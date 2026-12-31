@@ -85295,11 +85295,73 @@ In South India the same: *Brahmadeya* villages with an own council (*sabha*): Ut
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The founder of the Chutiya kingdom was', 'The founder of the Chutiya kingdom was
-', '**Idea:** **Birpal**, also called **Gayapal**, who claimed descent from Bhishmaka.
+', '**Answer: (C) Birpal.**
+
+### The idea, as a story
+Round **Sadiya**, where the Brahmaputra steps out of the hills, lived the **Chutiyas**. Their tale: a chief on the *Swarnagiri* hill, **Birpal**, prays to Kuber; the god gives his wife a son. He counts himself of the line of **Bhishmaka**. About 1187 he founds the kingdom.
+
+### This question
+→ **Birpal** (also *Gayapal*). Option **(C)**.
+
+### Why not the others
+- **(A) Ratnadhvajpal** is the main trap: his **son**: the greatest, who made it large.
+- **(B) Dhirnarayan**: the last but one.
+- **(D) Nitipal**: the **last**: once a cowherd.
+
+### First, greatest, last
+| | Chutiya |
+|---|---|
+| first | **Birpal** |
+| greatest | **Ratnadhvajpal** (Gaurinarayan) |
+| last | **Nitipal**, husband of **Sadhani** |
+| end | **1523**, Suhungmung |
+
+### The land
+north bank from Sadiya to Biswanath; they had **guns** (69 were captured) and fine craftsmen: goldsmiths, weavers, blacksmiths, whom the Ahoms took over.
+
+### Their goddess
+*Kechaikhati* in the **Tamreswari** temple.
+
+All kings end in **-pal**: Birpal, Ratnadhvajpal, Nitipal: "protector".
+
+```remember
+*Bir* = hero, **first**: Birpal. *Niti*pal = last.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The founder of the Chutiya kingdom was'), stem_md = 'The founder of the Chutiya kingdom was
-', solution_md = '**Idea:** **Birpal**, also called **Gayapal**, who claimed descent from Bhishmaka.
+', solution_md = '**Answer: (C) Birpal.**
+
+### The idea, as a story
+Round **Sadiya**, where the Brahmaputra steps out of the hills, lived the **Chutiyas**. Their tale: a chief on the *Swarnagiri* hill, **Birpal**, prays to Kuber; the god gives his wife a son. He counts himself of the line of **Bhishmaka**. About 1187 he founds the kingdom.
+
+### This question
+→ **Birpal** (also *Gayapal*). Option **(C)**.
+
+### Why not the others
+- **(A) Ratnadhvajpal** is the main trap: his **son**: the greatest, who made it large.
+- **(B) Dhirnarayan**: the last but one.
+- **(D) Nitipal**: the **last**: once a cowherd.
+
+### First, greatest, last
+| | Chutiya |
+|---|---|
+| first | **Birpal** |
+| greatest | **Ratnadhvajpal** (Gaurinarayan) |
+| last | **Nitipal**, husband of **Sadhani** |
+| end | **1523**, Suhungmung |
+
+### The land
+north bank from Sadiya to Biswanath; they had **guns** (69 were captured) and fine craftsmen: goldsmiths, weavers, blacksmiths, whom the Ahoms took over.
+
+### Their goddess
+*Kechaikhati* in the **Tamreswari** temple.
+
+All kings end in **-pal**: Birpal, Ratnadhvajpal, Nitipal: "protector".
+
+```remember
+*Bir* = hero, **first**: Birpal. *Niti*pal = last.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85330,7 +85392,30 @@ In South India the same: *Brahmadeya* villages with an own council (*sabha*): Ut
 3. He married his son to the daughter of the Kamata king Sandhya.
 
 Which of the statements given above are correct?
-', '**Idea:** All three. The east–west marriage linked the Chutiyas with Kamata.
+', '**Answer: (D) 1, 2 and 3.**
+
+### The idea, as a story
+**Gaurinarayan** is a good boy''s name; when he had conquered the chief Bhadrasena and others, he needed a greater one: **Ratnadhvajpal**, "jewel banner". New town: ***Ratan**pur*. Then he looked for a partner in the west: **Sandhya** of Kamata, father of a daughter. At first Sandhya said no; Ratnadhvajpal marched towards Kamata; then he said yes.
+
+### This question
+1 ✓ · 2 ✓ (north bank, some say Majuli) · 3 ✓ son married Sandhya''s daughter → **all**. Option **(D)**.
+
+### Why not the others
+- **(A) 1 and 2 only** is the main trap: Kamata is so far away! But through this wedding east and west of Assam came together.
+- **(B)**, **(C)**: each leaves out a true one.
+
+### Hook
+***Ratna***dhvaj → ***Ratan***pur: jewel → jewel town.
+
+### Afterwards
+He built **Sadiya** too. By the tale, a son was sent to the king of Gauda for learning and died there; his body was buried by custom of the Gaudas; from *sa* (corpse) + *diya* (give) comes *Sadiya*. A tale, no proof.
+
+### Time
+early 13th century: just when **Sukapha** comes: neighbours for 300 years.
+
+```remember
+Jewel banner, jewel town, bride from **Kamata**: all three.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements about Ratnadhvajpal: 1. His original name was Gaurinarayan. 2. He set up his capital at Ratanpur on the north bank of the...'), stem_md = 'Consider the following statements about Ratnadhvajpal:
@@ -85339,7 +85424,30 @@ Which of the statements given above are correct?
 3. He married his son to the daughter of the Kamata king Sandhya.
 
 Which of the statements given above are correct?
-', solution_md = '**Idea:** All three. The east–west marriage linked the Chutiyas with Kamata.
+', solution_md = '**Answer: (D) 1, 2 and 3.**
+
+### The idea, as a story
+**Gaurinarayan** is a good boy''s name; when he had conquered the chief Bhadrasena and others, he needed a greater one: **Ratnadhvajpal**, "jewel banner". New town: ***Ratan**pur*. Then he looked for a partner in the west: **Sandhya** of Kamata, father of a daughter. At first Sandhya said no; Ratnadhvajpal marched towards Kamata; then he said yes.
+
+### This question
+1 ✓ · 2 ✓ (north bank, some say Majuli) · 3 ✓ son married Sandhya''s daughter → **all**. Option **(D)**.
+
+### Why not the others
+- **(A) 1 and 2 only** is the main trap: Kamata is so far away! But through this wedding east and west of Assam came together.
+- **(B)**, **(C)**: each leaves out a true one.
+
+### Hook
+***Ratna***dhvaj → ***Ratan***pur: jewel → jewel town.
+
+### Afterwards
+He built **Sadiya** too. By the tale, a son was sent to the king of Gauda for learning and died there; his body was buried by custom of the Gaudas; from *sa* (corpse) + *diya* (give) comes *Sadiya*. A tale, no proof.
+
+### Time
+early 13th century: just when **Sukapha** comes: neighbours for 300 years.
+
+```remember
+Jewel banner, jewel town, bride from **Kamata**: all three.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85365,11 +85473,69 @@ Which of the statements given above are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Sadiya was originally known as', 'Sadiya was originally known as
-', '**Idea:** **Sindhukshetra**, on the Kundil river. Kundina was Bhishmaka''s legendary capital.
+', '**Answer: (B) Sindhukshetra.**
+
+### The idea, as a story
+Before it was called Sadiya, the place where Lohit, Dibang and Dihang meet had a Sanskrit name: ***Sindhu-kshetra***: "field of the **stream**": *sindhu* = big water (as in Indus). It suits: nowhere in India do such rivers come together.
+
+### This question
+→ **Sindhukshetra**. Option **(B)**.
+
+### Why not the others
+- **(A) Kundina** is the main trap: *Kundil* river, *Kundina* = seat of **Bhishmaka** in the legend, near by, but older and another place.
+- **(C) Ratanpur**: town of Ratnadhvajpal.
+- **(D) Haruppeswara**: Tezpur, Salastambha.
+
+### Sadiya through the time
+| Year | |
+|---|---|
+| 13th c. | capital of the **Chutiyas** |
+| **1523** | **Sadiya-khowa Gohain** (Ahom) |
+| 1794 | the **Khamtis** take it |
+| **1839** | Khamti rising: Colonel **White** killed |
+| **1836** | first **American Baptist** mission: Nathan Brown |
+| **1926** | birth of **Bhupen Hazarika** |
+| 1950 | the earthquake flood washes the town away |
+| 2017 | *Bhupen Hazarika Setu*: Dhola to **Sadiya**, 9.15 km |
+
+NW-2 begins here.
+
+```remember
+Field of the great water: **Sindhukshetra = Sadiya**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Sadiya was originally known as'), stem_md = 'Sadiya was originally known as
-', solution_md = '**Idea:** **Sindhukshetra**, on the Kundil river. Kundina was Bhishmaka''s legendary capital.
+', solution_md = '**Answer: (B) Sindhukshetra.**
+
+### The idea, as a story
+Before it was called Sadiya, the place where Lohit, Dibang and Dihang meet had a Sanskrit name: ***Sindhu-kshetra***: "field of the **stream**": *sindhu* = big water (as in Indus). It suits: nowhere in India do such rivers come together.
+
+### This question
+→ **Sindhukshetra**. Option **(B)**.
+
+### Why not the others
+- **(A) Kundina** is the main trap: *Kundil* river, *Kundina* = seat of **Bhishmaka** in the legend, near by, but older and another place.
+- **(C) Ratanpur**: town of Ratnadhvajpal.
+- **(D) Haruppeswara**: Tezpur, Salastambha.
+
+### Sadiya through the time
+| Year | |
+|---|---|
+| 13th c. | capital of the **Chutiyas** |
+| **1523** | **Sadiya-khowa Gohain** (Ahom) |
+| 1794 | the **Khamtis** take it |
+| **1839** | Khamti rising: Colonel **White** killed |
+| **1836** | first **American Baptist** mission: Nathan Brown |
+| **1926** | birth of **Bhupen Hazarika** |
+| 1950 | the earthquake flood washes the town away |
+| 2017 | *Bhupen Hazarika Setu*: Dhola to **Sadiya**, 9.15 km |
+
+NW-2 begins here.
+
+```remember
+Field of the great water: **Sindhukshetra = Sadiya**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85395,11 +85561,73 @@ Which of the statements given above are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Chutiya kingdom was annexed to the Ahom kingdom in 1523 by', 'The Chutiya kingdom was annexed to the Ahom kingdom in 1523 by
-', '**Idea:** **Suhungmung** (Dihingia Raja). He appointed the **Sadiyakhowa Gohain**.
+', '**Answer: (C) Suhungmung.**
+
+### The idea, as a story
+**Suhungmung** waits patiently. On the Chutiya throne sits **Nitipal**, a man who can''t rule; the nobles are angry. In 1522-23 the Ahoms attack from river and land. Nitipal falls; his wife **Sadhani** jumps. The Chutiya land becomes a province; its governor gets the title "he who eats Sadiya": **Sadiya-khowa Gohain**.
+
+### This question
+→ **Suhungmung**. Option **(C)**.
+
+### Why not the others
+- **(A) Sukapha**: 300 years earlier, the founder. The main trap for "conqueror".
+- **(B) Sukhampha**: grandson: *Khora Raja*: beaten by the **Koches**.
+- **(D) Pratap Singha**: 1603-41: Mughals.
+
+### What did the Ahoms win?
+1. land up to the hills in the east
+2. **iron** and **gold** workers, weavers
+3. **69 guns**: first firearms
+4. Hindu priests: the court becomes more Hindu: *Swarganarayan*
+
+### Suhungmung''s list
+| Year | Beaten |
+|---|---|
+| 1505 | Bhuyans |
+| **1523** | **Chutiya** |
+| 1527, **1532-33** | Bengal (Bar Ujir, **Turbak**) |
+| **1536** | **Kachari** (Detchung) |
+
+*-khowa* = he who eats, that is: lives on the income: so *Marangi-khowa*, *Solal-gohain*.
+
+```remember
+Three victories of **Suhungmung**: **1523, 1533, 1536**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Chutiya kingdom was annexed to the Ahom kingdom in 1523 by'), stem_md = 'The Chutiya kingdom was annexed to the Ahom kingdom in 1523 by
-', solution_md = '**Idea:** **Suhungmung** (Dihingia Raja). He appointed the **Sadiyakhowa Gohain**.
+', solution_md = '**Answer: (C) Suhungmung.**
+
+### The idea, as a story
+**Suhungmung** waits patiently. On the Chutiya throne sits **Nitipal**, a man who can''t rule; the nobles are angry. In 1522-23 the Ahoms attack from river and land. Nitipal falls; his wife **Sadhani** jumps. The Chutiya land becomes a province; its governor gets the title "he who eats Sadiya": **Sadiya-khowa Gohain**.
+
+### This question
+→ **Suhungmung**. Option **(C)**.
+
+### Why not the others
+- **(A) Sukapha**: 300 years earlier, the founder. The main trap for "conqueror".
+- **(B) Sukhampha**: grandson: *Khora Raja*: beaten by the **Koches**.
+- **(D) Pratap Singha**: 1603-41: Mughals.
+
+### What did the Ahoms win?
+1. land up to the hills in the east
+2. **iron** and **gold** workers, weavers
+3. **69 guns**: first firearms
+4. Hindu priests: the court becomes more Hindu: *Swarganarayan*
+
+### Suhungmung''s list
+| Year | Beaten |
+|---|---|
+| 1505 | Bhuyans |
+| **1523** | **Chutiya** |
+| 1527, **1532-33** | Bengal (Bar Ujir, **Turbak**) |
+| **1536** | **Kachari** (Detchung) |
+
+*-khowa* = he who eats, that is: lives on the income: so *Marangi-khowa*, *Solal-gohain*.
+
+```remember
+Three victories of **Suhungmung**: **1523, 1533, 1536**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85425,11 +85653,57 @@ Which of the statements given above are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which Ahom king was treacherously murdered by the Chutiyas?', 'Which Ahom king was treacherously murdered by the Chutiyas?
-', '**Idea:** **Sutupha** (14th century), killed at a meeting arranged by the Chutiya king.
+', '**Answer: (B) Sutupha.**
+
+### The idea, as a story
+Two kings make peace. The Chutiya king says: "Come, let''s watch a **boat race** on the Safrai river." **Sutupha** steps into the boat without his guard. The boat pushes off; he''s killed. **1376**. So deep was the hatred between the two peoples for 150 years.
+
+### This question
+→ **Sutupha**. Option **(B)**.
+
+### Why not the others
+- **(A) Sukhangpha**: made peace with **Kamata** by marrying Rajani. The main trap: name so much alike.
+- **(C) Sudangpha**: *Bamuni Konwar*, 1397.
+- **(D) Suklenmung**: *Garhgayan Raja*; killed too, but by his own son, they say (1552).
+
+### What came after
+Four years **without a king** (1376-80). Then **Tao Khamti**: he went to punish the Chutiyas, but his queen at home did wrong; the nobles killed him (1389); again no king for eight years. Then a boy grown up in a Brahmin''s house was brought: **Sudangpha**.
+
+So one murder led to the first **Hindu** influence at the Ahom court.
+
+### Chain
+Sutupha † → empty → Tao Khamti † → empty → **Bamuni Konwar** 1397
+
+```remember
+Boat race with a knife: **Sutupha**, 1376.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Ahom king was treacherously murdered by the Chutiyas?'), stem_md = 'Which Ahom king was treacherously murdered by the Chutiyas?
-', solution_md = '**Idea:** **Sutupha** (14th century), killed at a meeting arranged by the Chutiya king.
+', solution_md = '**Answer: (B) Sutupha.**
+
+### The idea, as a story
+Two kings make peace. The Chutiya king says: "Come, let''s watch a **boat race** on the Safrai river." **Sutupha** steps into the boat without his guard. The boat pushes off; he''s killed. **1376**. So deep was the hatred between the two peoples for 150 years.
+
+### This question
+→ **Sutupha**. Option **(B)**.
+
+### Why not the others
+- **(A) Sukhangpha**: made peace with **Kamata** by marrying Rajani. The main trap: name so much alike.
+- **(C) Sudangpha**: *Bamuni Konwar*, 1397.
+- **(D) Suklenmung**: *Garhgayan Raja*; killed too, but by his own son, they say (1552).
+
+### What came after
+Four years **without a king** (1376-80). Then **Tao Khamti**: he went to punish the Chutiyas, but his queen at home did wrong; the nobles killed him (1389); again no king for eight years. Then a boy grown up in a Brahmin''s house was brought: **Sudangpha**.
+
+So one murder led to the first **Hindu** influence at the Ahom court.
+
+### Chain
+Sutupha † → empty → Tao Khamti † → empty → **Bamuni Konwar** 1397
+
+```remember
+Boat race with a knife: **Sutupha**, 1376.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85455,11 +85729,63 @@ Which of the statements given above are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following statements about Sati Sadhani is NOT correct?', 'Which one of the following statements about Sati Sadhani is NOT correct?
-', '**Idea:** She **refused** the Sadiyakhowa Gohain''s proposal and jumped from **Chandragiri hill**.
+', '**Answer: (C) She married the Sadiyakhowa Gohain after the Ahom victory.**
+
+### The idea, as a story
+**Sadhani**, daughter of King **Dhirnarayan**, was married to **Nitipal**, who had won her in a contest (he shot a squirrel off the roof pole with his bow). He couldn''t rule. When the Ahoms came, she herself went to the hill **Chandragiri** with a hundred and twenty women and rolled stones down. Nitipal fell. The new governor wanted her as a wife. She took the king''s treasures in her arms, and **jumped**.
+
+### This question
+**NOT** correct → "She **married** the Sadiyakhowa Gohain". Option **(C)**.
+
+### Why not the others
+**(A)** daughter of Dhirnarayan ✓, **(B)** wife of Nitipal ✓, **(D)** 120 women with stones ✓. The main trap is (D): sounds like a film, but it''s told so.
+
+The word *Sati* in her name already says: she belonged to one only.
+
+### Four women of Assam who said no
+| Who | To whom |
+|---|---|
+| **Sadhani** 1523 | governor |
+| **Mula Gabharu** 1532 | Turbak: went to fight |
+| **Joymoti** 1679 | Lora Raja: kept silent |
+| **Kanaklata** 1942 | police at Gohpur |
+
+### Remembered
+*Sati Sadhani Divas*: **21 April**; bridge, university in **Golaghat**.
+
+```remember
+Not a bride again: she **jumped** from Chandragiri.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following statements about Sati Sadhani is NOT correct?'), stem_md = 'Which one of the following statements about Sati Sadhani is NOT correct?
-', solution_md = '**Idea:** She **refused** the Sadiyakhowa Gohain''s proposal and jumped from **Chandragiri hill**.
+', solution_md = '**Answer: (C) She married the Sadiyakhowa Gohain after the Ahom victory.**
+
+### The idea, as a story
+**Sadhani**, daughter of King **Dhirnarayan**, was married to **Nitipal**, who had won her in a contest (he shot a squirrel off the roof pole with his bow). He couldn''t rule. When the Ahoms came, she herself went to the hill **Chandragiri** with a hundred and twenty women and rolled stones down. Nitipal fell. The new governor wanted her as a wife. She took the king''s treasures in her arms, and **jumped**.
+
+### This question
+**NOT** correct → "She **married** the Sadiyakhowa Gohain". Option **(C)**.
+
+### Why not the others
+**(A)** daughter of Dhirnarayan ✓, **(B)** wife of Nitipal ✓, **(D)** 120 women with stones ✓. The main trap is (D): sounds like a film, but it''s told so.
+
+The word *Sati* in her name already says: she belonged to one only.
+
+### Four women of Assam who said no
+| Who | To whom |
+|---|---|
+| **Sadhani** 1523 | governor |
+| **Mula Gabharu** 1532 | Turbak: went to fight |
+| **Joymoti** 1679 | Lora Raja: kept silent |
+| **Kanaklata** 1942 | police at Gohpur |
+
+### Remembered
+*Sati Sadhani Divas*: **21 April**; bridge, university in **Golaghat**.
+
+```remember
+Not a bride again: she **jumped** from Chandragiri.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85485,11 +85811,75 @@ Which of the statements given above are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Sati Sadhani Divas is observed in Assam on', 'Sati Sadhani Divas is observed in Assam on
-', '**Idea:** **21 April**, the day she gave her life. (2 December is Sukapha Divas / Asom Divas; 24 November is Lachit Divas.)
+', '**Answer: (B) 21 April.**
+
+### The idea
+Assam''s calendar has a day for each hero. Best learnt as a year:
+
+| Day | Whom |
+|---|---|
+| 17 January | Jyoti Prasad: Silpi |
+| **21 April** | **Sati Sadhani** |
+| 20 June | Bishnu Rabha |
+| 28 July | T. R. Phookan: Deshbhakti |
+| 20 September | Kanaklata (Gohpur 1942) |
+| **24 November** | **Lachit** |
+| **2 December** | **Sukapha**: Asom Divas |
+| 10 December | Swahid |
+
+### This question, step by step
+→ **21 April**. Option **(B)**.
+
+### Why not the others
+- **(A) 2 December** is the main trap: Ahoms too; the other side!
+- **(C) 24 November**: Lachit.
+- **(D) 15 January**: *Magh Bihu*, Army Day. (**Bir Chilarai Divas**: full moon of Magh, February.)
+
+### Hook
+April: a week after Bohag **Bihu**. In spring 1523/24 the last fight took place. The Ahom army is said to have attacked while the Chutiyas were celebrating **Bihu**, without weapons, as custom wanted!
+
+### Joymoti''s day
+*Sati Joymoti Divas*: 13th of Chaitra (27 March).
+
+```remember
+A week after Bihu: **21 April**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Sati Sadhani Divas is observed in Assam on'), stem_md = 'Sati Sadhani Divas is observed in Assam on
-', solution_md = '**Idea:** **21 April**, the day she gave her life. (2 December is Sukapha Divas / Asom Divas; 24 November is Lachit Divas.)
+', solution_md = '**Answer: (B) 21 April.**
+
+### The idea
+Assam''s calendar has a day for each hero. Best learnt as a year:
+
+| Day | Whom |
+|---|---|
+| 17 January | Jyoti Prasad: Silpi |
+| **21 April** | **Sati Sadhani** |
+| 20 June | Bishnu Rabha |
+| 28 July | T. R. Phookan: Deshbhakti |
+| 20 September | Kanaklata (Gohpur 1942) |
+| **24 November** | **Lachit** |
+| **2 December** | **Sukapha**: Asom Divas |
+| 10 December | Swahid |
+
+### This question, step by step
+→ **21 April**. Option **(B)**.
+
+### Why not the others
+- **(A) 2 December** is the main trap: Ahoms too; the other side!
+- **(C) 24 November**: Lachit.
+- **(D) 15 January**: *Magh Bihu*, Army Day. (**Bir Chilarai Divas**: full moon of Magh, February.)
+
+### Hook
+April: a week after Bohag **Bihu**. In spring 1523/24 the last fight took place. The Ahom army is said to have attacked while the Chutiyas were celebrating **Bihu**, without weapons, as custom wanted!
+
+### Joymoti''s day
+*Sati Joymoti Divas*: 13th of Chaitra (27 March).
+
+```remember
+A week after Bihu: **21 April**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85517,13 +85907,77 @@ Which of the statements given above are correct?
     VALUES (subj, tid, 'THEORY', 'Match the names of the Kacharis with their regions: List-I: a. Dimasa b. Mech c. Bodo-fisa List-II: 1. Goalpara and north Bengal 2. North Cachar Hills 3....', 'Match the names of the Kacharis with their regions:
 List-I: a. Dimasa b. Mech c. Bodo-fisa
 List-II: 1. Goalpara and north Bengal 2. North Cachar Hills 3. Brahmaputra valley
-', '**Idea:** Dimasa – NC Hills; Mech – Goalpara/north Bengal; Bodo-fisa – Brahmaputra valley.
+', '**Answer: (A) a-2, b-1, c-3.**
+
+### The idea
+One great family with many names; the river gives the name to one of them:
+
+- ***Di-ma-sa***: *di* = water, *ma* = big, *sa* = children: "children of the big river" → went into the **North Cachar Hills** → a-2
+- **Mech**: from the river **Mechi**: west: **Goalpara and North Bengal** → b-1
+- **Bodo-fisa**: "sons of the Bodo" → **Brahmaputra valley** → c-3
+
+### This question, step by step
+→ **a-2, b-1, c-3**. Option **(A)**.
+
+### Why not the others
+- **(D)** gives the Dimasa the valley: the main trap: "big river!" They lived there once (Dimapur), but moved up.
+- **(B)**, **(C)**: Mech in the hills or the valley.
+
+### The big family (Bodo-Kachari)
+Bodo, Dimasa, Rabha, Tiwa, Deori, Sonowal, Thengal, Garo, Tripuri, Koch, Moran, Chutiya, Barahi: Tibeto-Burman speech.
+
+"The Kacharis are the aborigines, or earliest known inhabitants, of the Brahmaputra valley": **Edward Gait**.
+
+### Proof in river names
+**Di**-hing, **Di**-khow, **Di**-sang, **Di**-bru, **Di**-khow: all begin with *water*.
+
+### Today
+| | |
+|---|---|
+| Dimasa | district **Dima Hasao**, Haflong |
+| Bodo | **BTR**, Kokrajhar |
+
+```remember
+**Dimasa hill, Mech west, Bodo-fisa valley**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the names of the Kacharis with their regions: List-I: a. Dimasa b. Mech c. Bodo-fisa List-II: 1. Goalpara and north Bengal 2. North Cachar Hills 3....'), stem_md = 'Match the names of the Kacharis with their regions:
 List-I: a. Dimasa b. Mech c. Bodo-fisa
 List-II: 1. Goalpara and north Bengal 2. North Cachar Hills 3. Brahmaputra valley
-', solution_md = '**Idea:** Dimasa – NC Hills; Mech – Goalpara/north Bengal; Bodo-fisa – Brahmaputra valley.
+', solution_md = '**Answer: (A) a-2, b-1, c-3.**
+
+### The idea
+One great family with many names; the river gives the name to one of them:
+
+- ***Di-ma-sa***: *di* = water, *ma* = big, *sa* = children: "children of the big river" → went into the **North Cachar Hills** → a-2
+- **Mech**: from the river **Mechi**: west: **Goalpara and North Bengal** → b-1
+- **Bodo-fisa**: "sons of the Bodo" → **Brahmaputra valley** → c-3
+
+### This question, step by step
+→ **a-2, b-1, c-3**. Option **(A)**.
+
+### Why not the others
+- **(D)** gives the Dimasa the valley: the main trap: "big river!" They lived there once (Dimapur), but moved up.
+- **(B)**, **(C)**: Mech in the hills or the valley.
+
+### The big family (Bodo-Kachari)
+Bodo, Dimasa, Rabha, Tiwa, Deori, Sonowal, Thengal, Garo, Tripuri, Koch, Moran, Chutiya, Barahi: Tibeto-Burman speech.
+
+"The Kacharis are the aborigines, or earliest known inhabitants, of the Brahmaputra valley": **Edward Gait**.
+
+### Proof in river names
+**Di**-hing, **Di**-khow, **Di**-sang, **Di**-bru, **Di**-khow: all begin with *water*.
+
+### Today
+| | |
+|---|---|
+| Dimasa | district **Dima Hasao**, Haflong |
+| Bodo | **BTR**, Kokrajhar |
+
+```remember
+**Dimasa hill, Mech west, Bodo-fisa valley**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85549,11 +86003,73 @@ List-II: 1. Goalpara and north Bengal 2. North Cachar Hills 3. Brahmaputra valle
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Kacharis claim their descent from', 'The Kacharis claim their descent from
-', '**Idea:** **Ghatotkacha**, son of Bhima and Hidimba (Dimapur = Hidimbapur).
+', '**Answer: (D) Ghatotkacha.**
+
+### The idea, as a story
+Bhima, the strong Pandava, meets in the forest **Hidimba**, a giant''s sister, and marries her. Their son: **Ghatotkacha**, bald as a pot, who fights in the Kurukshetra war and saves Arjuna by his death. The Kacharis say: "He''s our grandfather." Therefore their town is called *Hidimba-pur* → *Dimapur*, and the king ***Hidimbeswar***.
+
+### This question
+→ **Ghatotkacha**. Option **(D)**.
+
+### Why not the others
+- **(A) Bhishmaka**: Chutiyas. The main trap.
+- **(B) Naraka**: kings of old Kamarupa.
+- **(C) Banasura**: Akas, through Bhaluk.
+
+### Who comes from whom (table to keep)
+| People | Forefather |
+|---|---|
+| **Kachari** | **Ghatotkacha** |
+| Chutiya | Bhishmaka |
+| Koch | **Shiva** |
+| Ahom | **Indra** (Lengdon) |
+| Jaintia | goddess |
+| Manipur | **Babruvahana**, Arjuna''s son |
+
+### Where does *Dimapur* really come from?
+Probably *Dima* (big river: Dhansiri) + *pur*. The Hidimba story was put on later by Brahmins: the kings became Hindu at **Khaspur** (1790: Krishna Chandra crept through a copper cow!).
+
+### To see in Dimapur
+**mushroom-shaped pillars** of stone, 10th-15th century.
+
+```remember
+**Hidimba-pur → Dimapur**: son Ghatotkacha.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Kacharis claim their descent from'), stem_md = 'The Kacharis claim their descent from
-', solution_md = '**Idea:** **Ghatotkacha**, son of Bhima and Hidimba (Dimapur = Hidimbapur).
+', solution_md = '**Answer: (D) Ghatotkacha.**
+
+### The idea, as a story
+Bhima, the strong Pandava, meets in the forest **Hidimba**, a giant''s sister, and marries her. Their son: **Ghatotkacha**, bald as a pot, who fights in the Kurukshetra war and saves Arjuna by his death. The Kacharis say: "He''s our grandfather." Therefore their town is called *Hidimba-pur* → *Dimapur*, and the king ***Hidimbeswar***.
+
+### This question
+→ **Ghatotkacha**. Option **(D)**.
+
+### Why not the others
+- **(A) Bhishmaka**: Chutiyas. The main trap.
+- **(B) Naraka**: kings of old Kamarupa.
+- **(C) Banasura**: Akas, through Bhaluk.
+
+### Who comes from whom (table to keep)
+| People | Forefather |
+|---|---|
+| **Kachari** | **Ghatotkacha** |
+| Chutiya | Bhishmaka |
+| Koch | **Shiva** |
+| Ahom | **Indra** (Lengdon) |
+| Jaintia | goddess |
+| Manipur | **Babruvahana**, Arjuna''s son |
+
+### Where does *Dimapur* really come from?
+Probably *Dima* (big river: Dhansiri) + *pur*. The Hidimba story was put on later by Brahmins: the kings became Hindu at **Khaspur** (1790: Krishna Chandra crept through a copper cow!).
+
+### To see in Dimapur
+**mushroom-shaped pillars** of stone, 10th-15th century.
+
+```remember
+**Hidimba-pur → Dimapur**: son Ghatotkacha.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85582,14 +86098,82 @@ List-II: 1. Goalpara and north Bengal 2. North Cachar Hills 3. Brahmaputra valle
 1. Khaspur
 2. Dimapur
 3. Maibong
-', '**Idea:** **Dimapur → Maibong → Khaspur**.
+', '**Answer: (A) 2, 3, 1.**
+
+### The idea, as a story
+A people that retreats step by step before the Ahoms: from the plain into the hills, from the hills to the other side.
+
+1. **Dimapur** (plain, on the Dhansiri), brick walls. Till **1536**
+2. **Maibong** (hills, on the Mahur). About 1540 to 1750
+3. **Khaspur** (plain of Cachar, near Silchar). Till 1832
+
+### This question
+→ **2, 3, 1**. Option **(A)**.
+
+### Why not the others
+- **(C) 2, 1, 3** is the main trap: Khaspur before Maibong.
+- **(B)** begins with Maibong; **(D)** begins with Khaspur.
+
+### Hook
+**D - M - K**: "**D**imasas **M**ove to **K**achar". Going from north to south on the map.
+
+### At each place
+| Place | To see |
+|---|---|
+| Dimapur | stone mushrooms |
+| **Maibong** | temple cut out of **one rock** (*Ranachandi*, 1761) |
+| **Khaspur** | palace, Lion Gate |
+
+### Who drove them?
+Dimapur: **Suhungmung**. Maibong: attacked by **Rudra Singha** (1706), who caught **Tamradhvaj**.
+
+### End
+Last king **Govinda Chandra**, murdered in 1830; British **1832**. In the hills **Tularam Senapati** held on till 1854.
+
+```remember
+**D**imapur → **M**aibong → **K**haspur.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange the Kachari capitals in chronological order: 1. Khaspur 2. Dimapur 3. Maibong'), stem_md = 'Arrange the Kachari capitals in chronological order:
 1. Khaspur
 2. Dimapur
 3. Maibong
-', solution_md = '**Idea:** **Dimapur → Maibong → Khaspur**.
+', solution_md = '**Answer: (A) 2, 3, 1.**
+
+### The idea, as a story
+A people that retreats step by step before the Ahoms: from the plain into the hills, from the hills to the other side.
+
+1. **Dimapur** (plain, on the Dhansiri), brick walls. Till **1536**
+2. **Maibong** (hills, on the Mahur). About 1540 to 1750
+3. **Khaspur** (plain of Cachar, near Silchar). Till 1832
+
+### This question
+→ **2, 3, 1**. Option **(A)**.
+
+### Why not the others
+- **(C) 2, 1, 3** is the main trap: Khaspur before Maibong.
+- **(B)** begins with Maibong; **(D)** begins with Khaspur.
+
+### Hook
+**D - M - K**: "**D**imasas **M**ove to **K**achar". Going from north to south on the map.
+
+### At each place
+| Place | To see |
+|---|---|
+| Dimapur | stone mushrooms |
+| **Maibong** | temple cut out of **one rock** (*Ranachandi*, 1761) |
+| **Khaspur** | palace, Lion Gate |
+
+### Who drove them?
+Dimapur: **Suhungmung**. Maibong: attacked by **Rudra Singha** (1706), who caught **Tamradhvaj**.
+
+### End
+Last king **Govinda Chandra**, murdered in 1830; British **1832**. In the hills **Tularam Senapati** held on till 1854.
+
+```remember
+**D**imapur → **M**aibong → **K**haspur.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85615,11 +86199,61 @@ List-II: 1. Goalpara and north Bengal 2. North Cachar Hills 3. Brahmaputra valle
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Kachari king who was defeated and beheaded by the forces of Suhungmung in 1536 was', 'The Kachari king who was defeated and beheaded by the forces of Suhungmung in 1536 was
-', '**Idea:** **Detchung**. Afterwards the Kacharis moved to **Maibong** on the Mahur river.
+', '**Answer: (B) Detchung.**
+
+### The idea, as a story
+Suhungmung had himself set **Detchung** (*Dersongpha*) on the Kachari throne: a protected king. When he wanted to be free and killed Ahom soldiers, the army came up the **Dhansiri**. He fled to Jangmarang; was caught; **1536**: beheaded, his head buried at **Charaideo**, so that the Ahom kings could step over it. Dimapur was left to the jungle.
+
+### This question
+→ **Detchung**. Option **(B)**.
+
+### Why not the others
+- **(D) Tamradhvaj** is the main trap: also caught by the Ahoms; but by **Rudra Singha**, 1706-08; he was let go.
+- **(C) Satrudaman**: beat the Ahoms! 1618.
+- **(A) Bicharpatipha**: an early king.
+
+### Three meetings Ahom ↔ Kachari
+| Year | Ahom king | Kachari king | Result |
+|---|---|---|---|
+| **1536** | Suhungmung | **Detchung** | beheaded; Dimapur falls |
+| 1606-18 | Pratap Singha | **Satrudaman** | Ahoms lose; title *Pratapnarayan* |
+| **1706** | Rudra Singha | Tamradhvaj | submits |
+
+### New officer
+**Marangi-khowa Gohain** for the land won between Dhansiri and Kolong.
+
+```remember
+**D**etchung, **D**imapur, **d**ead 1536.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Kachari king who was defeated and beheaded by the forces of Suhungmung in 1536 was'), stem_md = 'The Kachari king who was defeated and beheaded by the forces of Suhungmung in 1536 was
-', solution_md = '**Idea:** **Detchung**. Afterwards the Kacharis moved to **Maibong** on the Mahur river.
+', solution_md = '**Answer: (B) Detchung.**
+
+### The idea, as a story
+Suhungmung had himself set **Detchung** (*Dersongpha*) on the Kachari throne: a protected king. When he wanted to be free and killed Ahom soldiers, the army came up the **Dhansiri**. He fled to Jangmarang; was caught; **1536**: beheaded, his head buried at **Charaideo**, so that the Ahom kings could step over it. Dimapur was left to the jungle.
+
+### This question
+→ **Detchung**. Option **(B)**.
+
+### Why not the others
+- **(D) Tamradhvaj** is the main trap: also caught by the Ahoms; but by **Rudra Singha**, 1706-08; he was let go.
+- **(C) Satrudaman**: beat the Ahoms! 1618.
+- **(A) Bicharpatipha**: an early king.
+
+### Three meetings Ahom ↔ Kachari
+| Year | Ahom king | Kachari king | Result |
+|---|---|---|---|
+| **1536** | Suhungmung | **Detchung** | beheaded; Dimapur falls |
+| 1606-18 | Pratap Singha | **Satrudaman** | Ahoms lose; title *Pratapnarayan* |
+| **1706** | Rudra Singha | Tamradhvaj | submits |
+
+### New officer
+**Marangi-khowa Gohain** for the land won between Dhansiri and Kolong.
+
+```remember
+**D**etchung, **D**imapur, **d**ead 1536.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85650,7 +86284,39 @@ List-II: 1. Goalpara and north Bengal 2. North Cachar Hills 3. Brahmaputra valle
 3. He renamed his capital Maibong as Kirtipur.
 
 Which of the statements given above are correct?
-', '**Idea:** All three. He was a contemporary of the Ahom king **Pratap Singha**.
+', '**Answer: (D) 1, 2 and 3.**
+
+### The idea, as a story
+**Jasa Narayan** collects titles like medals, one for each victory:
+
+- beats the king of **Jaintia**, Dhan Manik → ***Asi-mardan*** ("with the sword crushing")
+- beats the **Ahoms** at Raha (1606/18) → ***Pratap-narayan***
+- and calls himself *Satru-daman*: "subduer of enemies"
+
+Then his capital needs a finer name too: *Kirti-pur*: "town of fame".
+
+### This question
+1 ✓ · 2 ✓ · 3 ✓ → **all**. Option **(D)**.
+
+### Why not the others
+- **(C) 1 and 3 only** is the main trap: "a Kachari beat the Ahoms? Never!" But he did: the general **Sundar Gohain** fell.
+- **(A)**, **(B)**: leave out true ones.
+
+### Irony
+The Ahom king whom he beat was called **Pratap** Singha: so *Pratapnarayan* was a stab at him.
+
+### Why did Pratap Singha make peace?
+From the west came the **Mughals** (1615): one can''t fight on two sides. He gave him an Ahom noble''s daughter. That''s politics: "necessity, not race".
+
+### His coins
+*Jasanarayandeva*, Saka 1505 (1583): so we know he ruled long.
+
+### Kachari kings after him
+Naranarayan, Bhimdarpa, Indraballabh, Birdarpa, ... Tamradhvaj.
+
+```remember
+Three victories, three names: **Asimardan, Pratapnarayan, Kirtipur**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following about the Kachari king Satrudaman (Jasa Narayan): 1. He took the title Asimardan after defeating the Jaintia king Dhan Manik. 2. He...'), stem_md = 'Consider the following about the Kachari king Satrudaman (Jasa Narayan):
@@ -85659,7 +86325,39 @@ Which of the statements given above are correct?
 3. He renamed his capital Maibong as Kirtipur.
 
 Which of the statements given above are correct?
-', solution_md = '**Idea:** All three. He was a contemporary of the Ahom king **Pratap Singha**.
+', solution_md = '**Answer: (D) 1, 2 and 3.**
+
+### The idea, as a story
+**Jasa Narayan** collects titles like medals, one for each victory:
+
+- beats the king of **Jaintia**, Dhan Manik → ***Asi-mardan*** ("with the sword crushing")
+- beats the **Ahoms** at Raha (1606/18) → ***Pratap-narayan***
+- and calls himself *Satru-daman*: "subduer of enemies"
+
+Then his capital needs a finer name too: *Kirti-pur*: "town of fame".
+
+### This question
+1 ✓ · 2 ✓ · 3 ✓ → **all**. Option **(D)**.
+
+### Why not the others
+- **(C) 1 and 3 only** is the main trap: "a Kachari beat the Ahoms? Never!" But he did: the general **Sundar Gohain** fell.
+- **(A)**, **(B)**: leave out true ones.
+
+### Irony
+The Ahom king whom he beat was called **Pratap** Singha: so *Pratapnarayan* was a stab at him.
+
+### Why did Pratap Singha make peace?
+From the west came the **Mughals** (1615): one can''t fight on two sides. He gave him an Ahom noble''s daughter. That''s politics: "necessity, not race".
+
+### His coins
+*Jasanarayandeva*, Saka 1505 (1583): so we know he ruled long.
+
+### Kachari kings after him
+Naranarayan, Bhimdarpa, Indraballabh, Birdarpa, ... Tamradhvaj.
+
+```remember
+Three victories, three names: **Asimardan, Pratapnarayan, Kirtipur**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85685,11 +86383,71 @@ Which of the statements given above are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who were referred to as ''thapita-sanchita'' of the Ahoms?', 'Who were referred to as ''thapita-sanchita'' of the Ahoms?
-', '**Idea:** The **Kacharis**, a kingdom "established and preserved" under Ahom protection after 1526.
+', '**Answer: (C) The Kacharis.**
+
+### The idea
+***Thapita*** = set up, ***sanchita*** = kept, preserved. So: "whom we **set up** and **keep**": a king by the Ahoms'' grace.
+
+### This question, step by step
+1. Suhungmung put **Detchung** on the throne (1526-31) → the **Kacharis**. Option **(C)**.
+
+### Why not the others
+- **(A) Chutiyas**: were **swallowed** in 1523; no king left to be kept.
+- **(B) Koches** is the main trap: equal or stronger (1562). (Later the *Darrang Raja* was in such a position.)
+- **(D) Bhuyans**: dissolved, settled elsewhere.
+
+### Three ways to treat a neighbour
+| Way | Example |
+|---|---|
+| **swallow** | Chutiya 1523 |
+| **keep under protection** | **Kachari**, Jaintia, Darrang, Beltola, Rani, Dimarua |
+| **friend by gifts** | hill tribes: **posa** |
+
+Why not swallow the Kacharis as well? Too far, hilly, and as a buffer against the south quite useful.
+
+### The words in letters
+Ahom letters to the Kachari king begin: "to the *thapita-sanchita* ...". When **Tamradhvaj** (1706) refused to be addressed so and called himself equal, Rudra Singha marched. A war for two words!
+
+### Compare
+The British later: *subsidiary alliance*.
+
+```remember
+Set up and kept: **Kacharis**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who were referred to as ''thapita-sanchita'' of the Ahoms?'), stem_md = 'Who were referred to as ''thapita-sanchita'' of the Ahoms?
-', solution_md = '**Idea:** The **Kacharis**, a kingdom "established and preserved" under Ahom protection after 1526.
+', solution_md = '**Answer: (C) The Kacharis.**
+
+### The idea
+***Thapita*** = set up, ***sanchita*** = kept, preserved. So: "whom we **set up** and **keep**": a king by the Ahoms'' grace.
+
+### This question, step by step
+1. Suhungmung put **Detchung** on the throne (1526-31) → the **Kacharis**. Option **(C)**.
+
+### Why not the others
+- **(A) Chutiyas**: were **swallowed** in 1523; no king left to be kept.
+- **(B) Koches** is the main trap: equal or stronger (1562). (Later the *Darrang Raja* was in such a position.)
+- **(D) Bhuyans**: dissolved, settled elsewhere.
+
+### Three ways to treat a neighbour
+| Way | Example |
+|---|---|
+| **swallow** | Chutiya 1523 |
+| **keep under protection** | **Kachari**, Jaintia, Darrang, Beltola, Rani, Dimarua |
+| **friend by gifts** | hill tribes: **posa** |
+
+Why not swallow the Kacharis as well? Too far, hilly, and as a buffer against the south quite useful.
+
+### The words in letters
+Ahom letters to the Kachari king begin: "to the *thapita-sanchita* ...". When **Tamradhvaj** (1706) refused to be addressed so and called himself equal, Rudra Singha marched. A war for two words!
+
+### Compare
+The British later: *subsidiary alliance*.
+
+```remember
+Set up and kept: **Kacharis**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85715,11 +86473,67 @@ Which of the statements given above are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Koch settlers in Cachar after the Koch conquest of 1562 were known as', 'The Koch settlers in Cachar after the Koch conquest of 1562 were known as
-', '**Idea:** **Dehans**. **Kamalnarayan (Gohain Kamal)** was made governor of Cachar.
+', '**Answer: (D) Dehans.**
+
+### The idea, as a story
+After the campaign of 1562 **Chilarai** leaves his brother **Kamalnarayan** as governor in Cachar, and with him some thousand Koch soldiers with their families. They build villages round Khaspur and remain for good: the people call them ***Dehans*** (from *Dewan*). So their descendants today: **Dhehan** people of Cachar.
+
+### This question
+→ **Dehans**. Option **(D)**.
+
+### Why not the others
+- **(B) Paiks**: working men of the **Ahoms**. The main trap.
+- **(A) Khels**: groups of paiks by trade.
+- **(C) Bhuyans**: landlords.
+
+### The state of Khaspur
+Kamalnarayan''s line ruled there on its own for nearly 200 years. About 1745 the last Koch king gave his daughter **Kanchani** to the Kachari prince **Laxmichandra**: so Khaspur came to the **Kacharis** as a dowry: thus the third capital!
+
+### Kamalnarayan''s road
+***Gohain Kamal Ali***: from Koch Behar to Narayanpur (Lakhimpur), about 580 km, 1547: Assam''s first highway: like Sher Shah''s road at the same time.
+
+### Three brothers
+| Brother | Work |
+|---|---|
+| **Naranarayan** | king |
+| **Chilarai** | sword |
+| **Kamalnarayan** | **road**, Cachar |
+
+```remember
+Koch soldiers who stayed in Cachar: **Dehans**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Koch settlers in Cachar after the Koch conquest of 1562 were known as'), stem_md = 'The Koch settlers in Cachar after the Koch conquest of 1562 were known as
-', solution_md = '**Idea:** **Dehans**. **Kamalnarayan (Gohain Kamal)** was made governor of Cachar.
+', solution_md = '**Answer: (D) Dehans.**
+
+### The idea, as a story
+After the campaign of 1562 **Chilarai** leaves his brother **Kamalnarayan** as governor in Cachar, and with him some thousand Koch soldiers with their families. They build villages round Khaspur and remain for good: the people call them ***Dehans*** (from *Dewan*). So their descendants today: **Dhehan** people of Cachar.
+
+### This question
+→ **Dehans**. Option **(D)**.
+
+### Why not the others
+- **(B) Paiks**: working men of the **Ahoms**. The main trap.
+- **(A) Khels**: groups of paiks by trade.
+- **(C) Bhuyans**: landlords.
+
+### The state of Khaspur
+Kamalnarayan''s line ruled there on its own for nearly 200 years. About 1745 the last Koch king gave his daughter **Kanchani** to the Kachari prince **Laxmichandra**: so Khaspur came to the **Kacharis** as a dowry: thus the third capital!
+
+### Kamalnarayan''s road
+***Gohain Kamal Ali***: from Koch Behar to Narayanpur (Lakhimpur), about 580 km, 1547: Assam''s first highway: like Sher Shah''s road at the same time.
+
+### Three brothers
+| Brother | Work |
+|---|---|
+| **Naranarayan** | king |
+| **Chilarai** | sword |
+| **Kamalnarayan** | **road**, Cachar |
+
+```remember
+Koch soldiers who stayed in Cachar: **Dehans**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85745,11 +86559,75 @@ Which of the statements given above are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The final loss of Kachari sovereignty came', 'The final loss of Kachari sovereignty came
-', '**Idea:** Rudra Singha forced submission, but the Kacharis kept autonomy until the **British annexed Cachar (1832)**.
+', '**Answer: (B) under British rule (Cachar annexed in 1832).**
+
+### The idea, as a story
+A state dies really only when **nobody** of its own rules any more. The Kacharis bent often: before Suhungmung, the Koch, Rudra Singha; each time a Kachari king stayed. In 1824 **Govinda Chandra** puts himself under British protection (**Badarpur**). In 1830 he''s murdered, without an heir. The Company takes Cachar: **14 August 1832**.
+
+### This question
+→ **under British rule, 1832**. Option **(B)**.
+
+### Why not the others
+- **(A) Rudra Singha 1708** is the main trap: a great humiliation, but the king went home again.
+- **(C) Koches 1562**: tribute, 70,000 rupees and 60 elephants a year.
+- **(D) Mughals 1613**: took Koch Hajo, not Cachar.
+
+### Annexations by the British in the North-East
+| Year | Land |
+|---|---|
+| **1826** | Lower Assam |
+| **1832** | **Cachar** |
+| 1833 | Khasi hills |
+| **1835** | **Jaintia** |
+| **1838** | Upper Assam (Purandar) |
+| 1842 | Matak, Sadiya |
+| **1854** | North Cachar (Tularam) |
+| 1874 | Assam a province |
+
+By *doctrine of lapse* before **Dalhousie**!
+
+### Then
+Superintendent **T. Fisher**; Silchar from 1833. Tea, 1855.
+
+```remember
+Bent often, ended **1832** (Cachar), 1854 (hills).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The final loss of Kachari sovereignty came'), stem_md = 'The final loss of Kachari sovereignty came
-', solution_md = '**Idea:** Rudra Singha forced submission, but the Kacharis kept autonomy until the **British annexed Cachar (1832)**.
+', solution_md = '**Answer: (B) under British rule (Cachar annexed in 1832).**
+
+### The idea, as a story
+A state dies really only when **nobody** of its own rules any more. The Kacharis bent often: before Suhungmung, the Koch, Rudra Singha; each time a Kachari king stayed. In 1824 **Govinda Chandra** puts himself under British protection (**Badarpur**). In 1830 he''s murdered, without an heir. The Company takes Cachar: **14 August 1832**.
+
+### This question
+→ **under British rule, 1832**. Option **(B)**.
+
+### Why not the others
+- **(A) Rudra Singha 1708** is the main trap: a great humiliation, but the king went home again.
+- **(C) Koches 1562**: tribute, 70,000 rupees and 60 elephants a year.
+- **(D) Mughals 1613**: took Koch Hajo, not Cachar.
+
+### Annexations by the British in the North-East
+| Year | Land |
+|---|---|
+| **1826** | Lower Assam |
+| **1832** | **Cachar** |
+| 1833 | Khasi hills |
+| **1835** | **Jaintia** |
+| **1838** | Upper Assam (Purandar) |
+| 1842 | Matak, Sadiya |
+| **1854** | North Cachar (Tularam) |
+| 1874 | Assam a province |
+
+By *doctrine of lapse* before **Dalhousie**!
+
+### Then
+Superintendent **T. Fisher**; Silchar from 1833. Tea, 1855.
+
+```remember
+Bent often, ended **1832** (Cachar), 1854 (hills).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85775,11 +86653,73 @@ Which of the statements given above are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who was the founder of the Koch kingdom, and who was his father?', 'Who was the founder of the Koch kingdom, and who was his father?
-', '**Idea:** **Biswa Singha (Bisu)**, son of **Haria Mandal** of **Chikangram** (Goalpara).
+', '**Answer: (C) Biswa Singha; Haria Mandal.**
+
+### The idea
+Two generations: father = village head, son = king.
+
+- **Haria Mandal**: head of twelve Mech families at **Chikangram**, Goalpara
+- his son **Bisu** → **Biswa Singha**, king from **1515**
+
+### This question, step by step
+→ **Biswa Singha; Haria Mandal**. Option **(C)**.
+
+### Why not the others
+- **(A) Naranarayan; Biswa Singha** is the main trap: right father and son, but one step too late: he''s the **greatest**, not the founder.
+- **(D) Haria Mandal; Bisu**: turned round.
+- **(B) Chilarai; Haria**: grandfather.
+
+### From Bisu to Biswa
+He beats the Bhuyans one after another, uses the empty place that Hussain Shah left behind in **Kamata**, calls Brahmins; they say: "You''re a son of **Shiva**": so *Singha*. His brother *Sisu* becomes *Sishya Singha*, first of the **Raikats** of Baikunthapur.
+
+### The Koch house
+Haria → **Biswa Singha** (1515-40) → **Naranarayan** (1540-87) + Chilarai + Kamal → **1581** split:
+
+| Koch Behar | Koch Hajo |
+|---|---|
+| **Lakshminarayan** | **Raghudev** → **Parikshit** |
+
+### Capital
+Chikangram → Hingulabas → **Koch Behar** (Kamatapur region).
+
+```remember
+Village head''s boy **Bisu** = **Biswa Singha**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who was the founder of the Koch kingdom, and who was his father?'), stem_md = 'Who was the founder of the Koch kingdom, and who was his father?
-', solution_md = '**Idea:** **Biswa Singha (Bisu)**, son of **Haria Mandal** of **Chikangram** (Goalpara).
+', solution_md = '**Answer: (C) Biswa Singha; Haria Mandal.**
+
+### The idea
+Two generations: father = village head, son = king.
+
+- **Haria Mandal**: head of twelve Mech families at **Chikangram**, Goalpara
+- his son **Bisu** → **Biswa Singha**, king from **1515**
+
+### This question, step by step
+→ **Biswa Singha; Haria Mandal**. Option **(C)**.
+
+### Why not the others
+- **(A) Naranarayan; Biswa Singha** is the main trap: right father and son, but one step too late: he''s the **greatest**, not the founder.
+- **(D) Haria Mandal; Bisu**: turned round.
+- **(B) Chilarai; Haria**: grandfather.
+
+### From Bisu to Biswa
+He beats the Bhuyans one after another, uses the empty place that Hussain Shah left behind in **Kamata**, calls Brahmins; they say: "You''re a son of **Shiva**": so *Singha*. His brother *Sisu* becomes *Sishya Singha*, first of the **Raikats** of Baikunthapur.
+
+### The Koch house
+Haria → **Biswa Singha** (1515-40) → **Naranarayan** (1540-87) + Chilarai + Kamal → **1581** split:
+
+| Koch Behar | Koch Hajo |
+|---|---|
+| **Lakshminarayan** | **Raghudev** → **Parikshit** |
+
+### Capital
+Chikangram → Hingulabas → **Koch Behar** (Kamatapur region).
+
+```remember
+Village head''s boy **Bisu** = **Biswa Singha**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85807,13 +86747,81 @@ Which of the statements given above are correct?
     VALUES (subj, tid, 'THEORY', 'Match: List-I: a. Malladev b. Sukladhvaj c. Kamalnarayan List-II: 1. Gohain Kamal 2. Chilarai 3. Naranarayan', 'Match:
 List-I: a. Malladev b. Sukladhvaj c. Kamalnarayan
 List-II: 1. Gohain Kamal 2. Chilarai 3. Naranarayan
-', '**Idea:** Malladev = **Naranarayan**; Sukladhvaj = **Chilarai**; Kamalnarayan = **Gohain Kamal**.
+', '**Answer: (A) a-3, b-2, c-1.**
+
+### The idea
+Each brother has a birth name and a fame name:
+
+| Birth | Fame | Hook |
+|---|---|---|
+| **Malla**dev | **Naranarayan** | *malla* = wrestler; the king |
+| **Sukla**dhvaj | **Chilarai** | *sukla* = white; *chila* = **kite**: strikes like one |
+| **Kamal**narayan | **Gohain Kamal** | the same word: Kamal |
+
+### This question, step by step
+1. c: Kamal - Kamal: **1**: options (A), (B).
+2. b: Sukladhvaj = Chilarai: 2 → **(A)**: a-3, b-2, c-1.
+
+### Why not the others
+- **(B)** exchanges king and general: the main trap.
+- **(C)**, **(D)** fall by *Kamal*.
+
+### Chilarai
+| | |
+|---|---|
+| name | swift as a **kite** (*chila*), jumped over a river on his horse |
+| office | *Diwan*, general |
+| wars | **1562-65** |
+| faith | friend and nephew-in-law of **Sankardeva** (married Kamalapriya) |
+| cloth | **Vrindavani Vastra** |
+| death | smallpox at the Ganga, about 1571-75 |
+| day | *Bir Chilarai Divas*, full moon of Magh |
+
+Among the brothers no quarrel all their lives: that was their strength; the quarrel came with the **sons**.
+
+```remember
+Wrestler **Malla** = king; white **Sukla** = kite.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match: List-I: a. Malladev b. Sukladhvaj c. Kamalnarayan List-II: 1. Gohain Kamal 2. Chilarai 3. Naranarayan'), stem_md = 'Match:
 List-I: a. Malladev b. Sukladhvaj c. Kamalnarayan
 List-II: 1. Gohain Kamal 2. Chilarai 3. Naranarayan
-', solution_md = '**Idea:** Malladev = **Naranarayan**; Sukladhvaj = **Chilarai**; Kamalnarayan = **Gohain Kamal**.
+', solution_md = '**Answer: (A) a-3, b-2, c-1.**
+
+### The idea
+Each brother has a birth name and a fame name:
+
+| Birth | Fame | Hook |
+|---|---|---|
+| **Malla**dev | **Naranarayan** | *malla* = wrestler; the king |
+| **Sukla**dhvaj | **Chilarai** | *sukla* = white; *chila* = **kite**: strikes like one |
+| **Kamal**narayan | **Gohain Kamal** | the same word: Kamal |
+
+### This question, step by step
+1. c: Kamal - Kamal: **1**: options (A), (B).
+2. b: Sukladhvaj = Chilarai: 2 → **(A)**: a-3, b-2, c-1.
+
+### Why not the others
+- **(B)** exchanges king and general: the main trap.
+- **(C)**, **(D)** fall by *Kamal*.
+
+### Chilarai
+| | |
+|---|---|
+| name | swift as a **kite** (*chila*), jumped over a river on his horse |
+| office | *Diwan*, general |
+| wars | **1562-65** |
+| faith | friend and nephew-in-law of **Sankardeva** (married Kamalapriya) |
+| cloth | **Vrindavani Vastra** |
+| death | smallpox at the Ganga, about 1571-75 |
+| day | *Bir Chilarai Divas*, full moon of Magh |
+
+Among the brothers no quarrel all their lives: that was their strength; the quarrel came with the **sons**.
+
+```remember
+Wrestler **Malla** = king; white **Sukla** = kite.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85839,11 +86847,69 @@ List-II: 1. Gohain Kamal 2. Chilarai 3. Naranarayan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Treaty of Majuli (1563) was signed between', 'The Treaty of Majuli (1563) was signed between
-', '**Idea:** Between the **Ahoms** (Sukhampha) and the **Koches** (Naranarayan, Chilarai), after the Koch victory.
+', '**Answer: (D) the Ahoms and the Koches.**
+
+### The idea, as a story
+1562. A Koch fleet up the Brahmaputra; Chilarai by land on Gohain Kamal''s road. The Ahoms lose at the Dikhow, **Garhgaon** is taken; King **Sukhampha**, the lame, flees to Charaikhorong in the Naga hills. **Aikhek Buragohain** goes to ask for peace: **Majuli, 1563**: north bank to the Koch, 60 elephants, gold, silver, sons of nobles as hostages.
+
+### This question
+→ **Ahoms and Koches**. Option **(D)**.
+
+### Why not the others
+- **(C) Koches and Mughals**: 1596 Lakshminarayan''s submission. The main trap.
+- **(A)**, **(B)**: no treaty of this name.
+
+### Did it last?
+Hardly: a few years later the hostages came home (one tale: won by the king at a game of dice), and the north bank was Ahom again.
+
+### Ahom treaties in a row
+| Year | Place | With |
+|---|---|---|
+| 1401 | Patkai | Mungkong |
+| **1563** | **Majuli** | **Koch** |
+| **1639** | Asurar Ali | Mughal |
+| **1663** | Ghilajharighat | Mughal (Mir Jumla) |
+| 1793 | commerce | East India Company |
+| 1833 | Guwahati | British (Purandar) |
+
+(1826 Yandaboo: British and **Burma**, without any Ahom.)
+
+```remember
+**M**ajuli = Koch **M**alladev, 1563.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Treaty of Majuli (1563) was signed between'), stem_md = 'The Treaty of Majuli (1563) was signed between
-', solution_md = '**Idea:** Between the **Ahoms** (Sukhampha) and the **Koches** (Naranarayan, Chilarai), after the Koch victory.
+', solution_md = '**Answer: (D) the Ahoms and the Koches.**
+
+### The idea, as a story
+1562. A Koch fleet up the Brahmaputra; Chilarai by land on Gohain Kamal''s road. The Ahoms lose at the Dikhow, **Garhgaon** is taken; King **Sukhampha**, the lame, flees to Charaikhorong in the Naga hills. **Aikhek Buragohain** goes to ask for peace: **Majuli, 1563**: north bank to the Koch, 60 elephants, gold, silver, sons of nobles as hostages.
+
+### This question
+→ **Ahoms and Koches**. Option **(D)**.
+
+### Why not the others
+- **(C) Koches and Mughals**: 1596 Lakshminarayan''s submission. The main trap.
+- **(A)**, **(B)**: no treaty of this name.
+
+### Did it last?
+Hardly: a few years later the hostages came home (one tale: won by the king at a game of dice), and the north bank was Ahom again.
+
+### Ahom treaties in a row
+| Year | Place | With |
+|---|---|---|
+| 1401 | Patkai | Mungkong |
+| **1563** | **Majuli** | **Koch** |
+| **1639** | Asurar Ali | Mughal |
+| **1663** | Ghilajharighat | Mughal (Mir Jumla) |
+| 1793 | commerce | East India Company |
+| 1833 | Guwahati | British (Purandar) |
+
+(1826 Yandaboo: British and **Burma**, without any Ahom.)
+
+```remember
+**M**ajuli = Koch **M**alladev, 1563.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85869,11 +86935,69 @@ List-II: 1. Gohain Kamal 2. Chilarai 3. Naranarayan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who rebuilt the Kamakhya temple with bricks in 1565?', 'Who rebuilt the Kamakhya temple with bricks in 1565?
-', '**Idea:** **Naranarayan**.
+', '**Answer: (B) Naranarayan.**
+
+### The idea, as a story
+The old temple on the Nilachal lay in ruins; by tradition *Kalapahar*, a general of Bengal, had destroyed it. **Naranarayan** and Chilarai had seen the place in need on a campaign and made a vow. In **1565** it stood again: below old stone, above a beehive of **brick**. Master builder: **Meghamukdam**. Inside stand to this day the two brothers in stone, with folded hands.
+
+### This question
+→ **Naranarayan**. Option **(B)**.
+
+### Why not the others
+- **(A) Biswa Singha** is the main trap: his father: found the forgotten place and built a first small one.
+- **(C) Rudra Singha**: brought *Parvatiya Gosain* from Bengal.
+- **(D) Parikshitnarayan**: capital in North Guwahati.
+
+### The king and the Goddess
+Tale: priest *Kendukalai* let him peep while she danced; she cursed him: since then no one of the Koch house looks at the hill.
+
+### Who built what?
+| Temple | Builder |
+|---|---|
+| **Kamakhya** 1565 | **Naranarayan** |
+| **Hayagriva**, Hajo 1583 | **Raghudev** |
+| Umananda 1694 | **Gadadhar Singha** |
+| Sivadol 1734 | Ambika |
+| Navagraha, Vasistha | Rajeswar Singha |
+
+Faith: himself a friend of Sankardeva; he kept both.
+
+```remember
+Two brothers in stone: **Naranarayan 1565**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who rebuilt the Kamakhya temple with bricks in 1565?'), stem_md = 'Who rebuilt the Kamakhya temple with bricks in 1565?
-', solution_md = '**Idea:** **Naranarayan**.
+', solution_md = '**Answer: (B) Naranarayan.**
+
+### The idea, as a story
+The old temple on the Nilachal lay in ruins; by tradition *Kalapahar*, a general of Bengal, had destroyed it. **Naranarayan** and Chilarai had seen the place in need on a campaign and made a vow. In **1565** it stood again: below old stone, above a beehive of **brick**. Master builder: **Meghamukdam**. Inside stand to this day the two brothers in stone, with folded hands.
+
+### This question
+→ **Naranarayan**. Option **(B)**.
+
+### Why not the others
+- **(A) Biswa Singha** is the main trap: his father: found the forgotten place and built a first small one.
+- **(C) Rudra Singha**: brought *Parvatiya Gosain* from Bengal.
+- **(D) Parikshitnarayan**: capital in North Guwahati.
+
+### The king and the Goddess
+Tale: priest *Kendukalai* let him peep while she danced; she cursed him: since then no one of the Koch house looks at the hill.
+
+### Who built what?
+| Temple | Builder |
+|---|---|
+| **Kamakhya** 1565 | **Naranarayan** |
+| **Hayagriva**, Hajo 1583 | **Raghudev** |
+| Umananda 1694 | **Gadadhar Singha** |
+| Sivadol 1734 | Ambika |
+| Navagraha, Vasistha | Rajeswar Singha |
+
+Faith: himself a friend of Sankardeva; he kept both.
+
+```remember
+Two brothers in stone: **Naranarayan 1565**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85899,11 +87023,73 @@ List-II: 1. Gohain Kamal 2. Chilarai 3. Naranarayan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Naranarayan is called the ''Vikramaditya of Assam'' because', 'Naranarayan is called the ''Vikramaditya of Assam'' because
-', '**Idea:** Like Vikramaditya''s ''nine gems'', his court had scholars such as **Ram Saraswati, Ananta Kandali, Purushottam Vidyavagish, Bakul Kayastha**.
+', '**Answer: (C) he patronised many scholars at his court.**
+
+### The idea, as a story
+King **Vikramaditya** in Ujjain had nine jewels at his court, Kalidasa among them. **Naranarayan** too: whoever could write came to him: he gave rice, land and **paper**; for the *Mahabharata* he sent carts full of books to **Ram Saraswati**''s house! In his time Assam''s literature began to bloom.
+
+### This question
+→ **patronised many scholars**. Option **(C)**.
+
+### Why not the others
+- **(A) Started a new era** is the main trap: the real Vikramaditya did (**57 BC**).
+- **(B) Defeated the Mughals**: he was friends with **Akbar**.
+- **(D) Born at Ujjain**: no.
+
+### His jewels
+| Scholar | Work |
+|---|---|
+| **Ram Saraswati** | **Mahabharata** in Assamese |
+| **Ananta Kandali** | Ramayana, Bhagavata X |
+| **Purushottam Vidyavagish** | Sanskrit grammar *Prayoga-ratnamala* |
+| **Bakul Kayastha** | sums: *Kitabat Manjari* |
+| **Siddhantavagish** | law |
+| **Sankardeva** | *Ram Vijay* play |
+
+### His letter of 1555
+to the Ahom king: the oldest piece of Assamese **prose**: "*Lekhanam karyancha ...*"
+
+### Coins
+*Narayani taka*: used in Bhutan too.
+
+```remember
+Jewels at court: **Vikramaditya** of Assam.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Naranarayan is called the ''Vikramaditya of Assam'' because'), stem_md = 'Naranarayan is called the ''Vikramaditya of Assam'' because
-', solution_md = '**Idea:** Like Vikramaditya''s ''nine gems'', his court had scholars such as **Ram Saraswati, Ananta Kandali, Purushottam Vidyavagish, Bakul Kayastha**.
+', solution_md = '**Answer: (C) he patronised many scholars at his court.**
+
+### The idea, as a story
+King **Vikramaditya** in Ujjain had nine jewels at his court, Kalidasa among them. **Naranarayan** too: whoever could write came to him: he gave rice, land and **paper**; for the *Mahabharata* he sent carts full of books to **Ram Saraswati**''s house! In his time Assam''s literature began to bloom.
+
+### This question
+→ **patronised many scholars**. Option **(C)**.
+
+### Why not the others
+- **(A) Started a new era** is the main trap: the real Vikramaditya did (**57 BC**).
+- **(B) Defeated the Mughals**: he was friends with **Akbar**.
+- **(D) Born at Ujjain**: no.
+
+### His jewels
+| Scholar | Work |
+|---|---|
+| **Ram Saraswati** | **Mahabharata** in Assamese |
+| **Ananta Kandali** | Ramayana, Bhagavata X |
+| **Purushottam Vidyavagish** | Sanskrit grammar *Prayoga-ratnamala* |
+| **Bakul Kayastha** | sums: *Kitabat Manjari* |
+| **Siddhantavagish** | law |
+| **Sankardeva** | *Ram Vijay* play |
+
+### His letter of 1555
+to the Ahom king: the oldest piece of Assamese **prose**: "*Lekhanam karyancha ...*"
+
+### Coins
+*Narayani taka*: used in Bhutan too.
+
+```remember
+Jewels at court: **Vikramaditya** of Assam.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85930,12 +87116,64 @@ List-II: 1. Gohain Kamal 2. Chilarai 3. Naranarayan
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Assertion (A): Ralph Fitch visited Koch Bihar in 1585 and found Naranarayan a benevolent monarch. Reason (R): According to him, the people kept hospitals...', 'Assertion (A): Ralph Fitch visited Koch Bihar in 1585 and found Naranarayan a benevolent monarch.
 Reason (R): According to him, the people kept hospitals even for animals and birds and killed no living thing.
-', '**Idea:** **APSC CCE 2025 Q29.** Both true, and R explains A.
+', '**Answer: (A) Both A and R are true and R is the correct explanation of A.**
+
+### The idea, as a story
+**Ralph Fitch**, cloth merchant from London, first Englishman to see our corner, **1585**. He wonders: "There they be all **Gentiles** and they will kill nothing. They have **hospitals for sheep, goats, dogs, cats, birds** ...; when they be old and lame, they keep them until they die." Whose land is this? A mild king''s.
+
+### This question
+A ✓ (Naranarayan, a kind ruler). R ✓ (animal hospitals). *Because*: his judgement rests on just this observation ✓ → **(A)**. (APSC CCE 2025.)
+
+### Why not the others
+- **(D) R true, A false** is the main trap: Fitch doesn''t praise the king with many words; one concludes it from the picture of the land. The key takes both as true.
+- **(B)**, **(C)**: Fitch did write this.
+
+### Assertion and reason: test
+"Fitch found him kind, **because** in his land even birds have hospitals." It fits.
+
+### Others who came
+| | |
+|---|---|
+| Cabral, **Cacella** | Jesuits, 1626: first Europeans in Guwahati, on the way to Bhutan and Tibet |
+| Fitch | also Burma, Malacca; his report helped to found the **East India Company** (1600) |
+
+### Capital
+He calls the land *Couche*.
+
+```remember
+Hospital for birds = mild king: **Fitch 1585**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Assertion (A): Ralph Fitch visited Koch Bihar in 1585 and found Naranarayan a benevolent monarch. Reason (R): According to him, the people kept hospitals...'), stem_md = 'Assertion (A): Ralph Fitch visited Koch Bihar in 1585 and found Naranarayan a benevolent monarch.
 Reason (R): According to him, the people kept hospitals even for animals and birds and killed no living thing.
-', solution_md = '**Idea:** **APSC CCE 2025 Q29.** Both true, and R explains A.
+', solution_md = '**Answer: (A) Both A and R are true and R is the correct explanation of A.**
+
+### The idea, as a story
+**Ralph Fitch**, cloth merchant from London, first Englishman to see our corner, **1585**. He wonders: "There they be all **Gentiles** and they will kill nothing. They have **hospitals for sheep, goats, dogs, cats, birds** ...; when they be old and lame, they keep them until they die." Whose land is this? A mild king''s.
+
+### This question
+A ✓ (Naranarayan, a kind ruler). R ✓ (animal hospitals). *Because*: his judgement rests on just this observation ✓ → **(A)**. (APSC CCE 2025.)
+
+### Why not the others
+- **(D) R true, A false** is the main trap: Fitch doesn''t praise the king with many words; one concludes it from the picture of the land. The key takes both as true.
+- **(B)**, **(C)**: Fitch did write this.
+
+### Assertion and reason: test
+"Fitch found him kind, **because** in his land even birds have hospitals." It fits.
+
+### Others who came
+| | |
+|---|---|
+| Cabral, **Cacella** | Jesuits, 1626: first Europeans in Guwahati, on the way to Bhutan and Tibet |
+| Fitch | also Burma, Malacca; his report helped to found the **East India Company** (1600) |
+
+### Capital
+He calls the land *Couche*.
+
+```remember
+Hospital for birds = mild king: **Fitch 1585**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85961,11 +87199,65 @@ Reason (R): According to him, the people kept hospitals even for animals and bir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Bakul Kayastha of the Koch court is known for', 'Bakul Kayastha of the Koch court is known for
-', '**Idea:** **Kitabat Manjari**: arithmetic and accounts in Assamese verse (CCE 2025 Q34).
+', '**Answer: (D) a work on arithmetic in Assamese verse based on Lilavati (Kitabat Manjari).**
+
+### The idea, as a story
+A king gives land: how much rice, how many days, how much interest? One needs **sums**. The best book: ***Lilavati*** by **Bhaskara II** (1150), in Sanskrit. **Bakul Kayastha** turned it into Assamese verses that a clerk could learn by singing: ***Kitabat Manjari***. *Kitabat* = writing (Arabic: *kitab*).
+
+### This question
+→ **arithmetic in Assamese verse based on Lilavati**. Option **(D)**.
+
+### Why not the others
+- **(A) Assamese Mahabharata**: **Ram Saraswati**. The main trap.
+- **(C) Sanskrit grammar**: Purushottam.
+- **(B) Buranji of the Koch**: *Darrang Raj Vamsavali*, **Suryakhari Daivajna**.
+
+### Three parts of the book
+measuring land, book-keeping, sums of the merchants.
+
+### Lilavati?
+By the tale Bhaskara''s daughter: a pearl fell into the water clock, the lucky hour of her wedding passed; as a comfort he named the book after her.
+
+### Two Bhaskaras
+**Bhaskara I** (7th c.), **Bhaskara II** (1114-85): zero, *surds*. (And our king Bhaskara!)
+
+### Mathematicians from Assam
+*Kayasthika Ganit*: Assam''s own school of sums; many *Kaitheli Anka* manuscripts. Hridayananda Kayastha: *Jyotishmala*.
+
+```remember
+Sing your sums: **Bakul, Kitabat Manjari, Lilavati**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Bakul Kayastha of the Koch court is known for'), stem_md = 'Bakul Kayastha of the Koch court is known for
-', solution_md = '**Idea:** **Kitabat Manjari**: arithmetic and accounts in Assamese verse (CCE 2025 Q34).
+', solution_md = '**Answer: (D) a work on arithmetic in Assamese verse based on Lilavati (Kitabat Manjari).**
+
+### The idea, as a story
+A king gives land: how much rice, how many days, how much interest? One needs **sums**. The best book: ***Lilavati*** by **Bhaskara II** (1150), in Sanskrit. **Bakul Kayastha** turned it into Assamese verses that a clerk could learn by singing: ***Kitabat Manjari***. *Kitabat* = writing (Arabic: *kitab*).
+
+### This question
+→ **arithmetic in Assamese verse based on Lilavati**. Option **(D)**.
+
+### Why not the others
+- **(A) Assamese Mahabharata**: **Ram Saraswati**. The main trap.
+- **(C) Sanskrit grammar**: Purushottam.
+- **(B) Buranji of the Koch**: *Darrang Raj Vamsavali*, **Suryakhari Daivajna**.
+
+### Three parts of the book
+measuring land, book-keeping, sums of the merchants.
+
+### Lilavati?
+By the tale Bhaskara''s daughter: a pearl fell into the water clock, the lucky hour of her wedding passed; as a comfort he named the book after her.
+
+### Two Bhaskaras
+**Bhaskara I** (7th c.), **Bhaskara II** (1114-85): zero, *surds*. (And our king Bhaskara!)
+
+### Mathematicians from Assam
+*Kayasthika Ganit*: Assam''s own school of sums; many *Kaitheli Anka* manuscripts. Hridayananda Kayastha: *Jyotishmala*.
+
+```remember
+Sing your sums: **Bakul, Kitabat Manjari, Lilavati**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -85991,11 +87283,57 @@ Reason (R): According to him, the people kept hospitals even for animals and bir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is correct about Chilarai?', 'Which of the following is correct about Chilarai?
-', '**Idea:** He died of **smallpox** (between 1572 and 1575); the Koch kingdom then saw several years without war.
+', '**Answer: (B) He died of smallpox, after which the Koch wars stopped for several years.**
+
+### The idea, as a story
+No sword could touch him; a tiny virus did. On the campaign to Bengal, on the bank of the **Ganga**, **Chilarai** gets **smallpox** and dies, between 1571 and 1575. The king sits at home with a broken wing. For years the Koch army stays quiet. It was he who''d held the kingdom together; ten years later it splits.
+
+### This question
+→ **died of smallpox; the Koch wars stopped**. Option **(B)**.
+
+### Why not the others
+- **(A) Killed by the Ahoms** is the main trap: a hero dies in battle, one thinks.
+- **(C) King after Naranarayan**: died **before** him (1587).
+- **(D) Treaty with the Mughals 1596**: that was **Lakshminarayan**.
+
+### And his son?
+**Raghudev** had been thought of as the next king, for Naranarayan long had no child. Then **Lakshminarayan** is born. Raghudev goes angry to the east: **1581**.
+
+Chain: smallpox → no guardian → two heirs → split → Mughals in the house (1613).
+
+### Kings killed by smallpox
+Also **Louis XV** of France; it''s been wiped out since **1980** (last case in India, 1975: in **Karimganj**, Assam!).
+
+```remember
+The kite falls to a **virus**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is correct about Chilarai?'), stem_md = 'Which of the following is correct about Chilarai?
-', solution_md = '**Idea:** He died of **smallpox** (between 1572 and 1575); the Koch kingdom then saw several years without war.
+', solution_md = '**Answer: (B) He died of smallpox, after which the Koch wars stopped for several years.**
+
+### The idea, as a story
+No sword could touch him; a tiny virus did. On the campaign to Bengal, on the bank of the **Ganga**, **Chilarai** gets **smallpox** and dies, between 1571 and 1575. The king sits at home with a broken wing. For years the Koch army stays quiet. It was he who''d held the kingdom together; ten years later it splits.
+
+### This question
+→ **died of smallpox; the Koch wars stopped**. Option **(B)**.
+
+### Why not the others
+- **(A) Killed by the Ahoms** is the main trap: a hero dies in battle, one thinks.
+- **(C) King after Naranarayan**: died **before** him (1587).
+- **(D) Treaty with the Mughals 1596**: that was **Lakshminarayan**.
+
+### And his son?
+**Raghudev** had been thought of as the next king, for Naranarayan long had no child. Then **Lakshminarayan** is born. Raghudev goes angry to the east: **1581**.
+
+Chain: smallpox → no guardian → two heirs → split → Mughals in the house (1613).
+
+### Kings killed by smallpox
+Also **Louis XV** of France; it''s been wiped out since **1980** (last case in India, 1975: in **Karimganj**, Assam!).
+
+```remember
+The kite falls to a **virus**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86021,11 +87359,79 @@ Reason (R): According to him, the people kept hospitals even for animals and bir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Koch army conquered almost the whole of north-east India within about four years. These years were', 'The Koch army conquered almost the whole of north-east India within about four years. These years were
-', '**Idea:** **1562–65**: Ahoms, Kacharis, Manipur, Jaintia, Tripura, Sylhet, Khairam.
+', '**Answer: (C) 1562–1565.**
+
+### The idea, as a story
+Four years, one storm. **Chilarai** goes round the clock through the North-East:
+
+Ahom (1562) → Kachari → **Manipur** → Jaintia (killed the king himself) → **Tripura** → **Sylhet** → Khairam (Khasi). Everybody pays.
+
+### This question
+→ **1562-1565**. Option **(C)**.
+
+### Why not the others
+- **(B) 1540-1544**: Naranarayan had just begun. The main trap (first small wars with the Ahoms, 1543-47).
+- **(A) 1515-1519**: father **Biswa Singha**.
+- **(D) 1581-1585**: the split.
+
+One date you know: **Majuli 1563**: it lies in (C).
+
+### Why did it go so fast?
+1. **road**: Gohain Kamal Ali, ready since 1547
+2. **fleet** and land army together
+3. each neighbour alone
+4. Chilarai: surprise
+
+### What didn''t they do?
+They didn''t **keep** the lands: only tribute. So it fell apart soon. Compare the Ahoms: slowly, but they settled people: it lasted 600 years.
+
+### What did each pay (a year)?
+| | |
+|---|---|
+| Kachari | 70,000 rupees, 1,000 gold coins, 60 elephants |
+| Manipur | 20,000 rupees, 300 gold, 10 elephants |
+
+```remember
+Four years'' storm round **Majuli 1563**: 1562-65.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Koch army conquered almost the whole of north-east India within about four years. These years were'), stem_md = 'The Koch army conquered almost the whole of north-east India within about four years. These years were
-', solution_md = '**Idea:** **1562–65**: Ahoms, Kacharis, Manipur, Jaintia, Tripura, Sylhet, Khairam.
+', solution_md = '**Answer: (C) 1562–1565.**
+
+### The idea, as a story
+Four years, one storm. **Chilarai** goes round the clock through the North-East:
+
+Ahom (1562) → Kachari → **Manipur** → Jaintia (killed the king himself) → **Tripura** → **Sylhet** → Khairam (Khasi). Everybody pays.
+
+### This question
+→ **1562-1565**. Option **(C)**.
+
+### Why not the others
+- **(B) 1540-1544**: Naranarayan had just begun. The main trap (first small wars with the Ahoms, 1543-47).
+- **(A) 1515-1519**: father **Biswa Singha**.
+- **(D) 1581-1585**: the split.
+
+One date you know: **Majuli 1563**: it lies in (C).
+
+### Why did it go so fast?
+1. **road**: Gohain Kamal Ali, ready since 1547
+2. **fleet** and land army together
+3. each neighbour alone
+4. Chilarai: surprise
+
+### What didn''t they do?
+They didn''t **keep** the lands: only tribute. So it fell apart soon. Compare the Ahoms: slowly, but they settled people: it lasted 600 years.
+
+### What did each pay (a year)?
+| | |
+|---|---|
+| Kachari | 70,000 rupees, 1,000 gold coins, 60 elephants |
+| Manipur | 20,000 rupees, 300 gold, 10 elephants |
+
+```remember
+Four years'' storm round **Majuli 1563**: 1562-65.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86051,11 +87457,71 @@ Reason (R): According to him, the people kept hospitals even for animals and bir
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In 1581 the Koch kingdom was divided into Koch Behar and Koch Hajo along the river', 'In 1581 the Koch kingdom was divided into Koch Behar and Koch Hajo along the river
-', '**Idea:** The **Sankosh**: Koch Behar to the west, Koch Hajo to the east.
+', '**Answer: (D) Sankosh.**
+
+### The idea, as a story
+Two cousins, one kingdom. Uncle Naranarayan, old and wise, takes the map and says: "This river!" West of the **Sankosh** goes to his son **Lakshmi**, east of it to his nephew **Raghu**, who shall pay a yearly tribute and use the uncle''s name on the coins. He does so while the uncle lives; then no longer.
+
+### This question
+→ **Sankosh**. Option **(D)**.
+
+### Why not the others
+- **(B) Barnadi** is the main trap: border **Ahom-Mughal**, 1639.
+- **(C) Manas**: 1682 to 1826.
+- **(A) Karatoya**: west border of old Kamarupa.
+
+### Two states
+| | Koch **Behar** | Koch **Hajo** |
+|---|---|---|
+| side | west | east |
+| first | **Lakshminarayan** | **Raghudev** |
+| friend | **Mughals** | **Ahoms** |
+| end | 1949 to India, 1950 to Bengal | **1613** Mughal |
+
+Seat of Koch Hajo: *Ghilavijaypur*, later **Barnagar**, North Guwahati.
+
+### Border rivers of history
+Karatoya - **Sankosh 1581** - Manas 1682 - Barnadi 1639, from west to east.
+
+Today the Sankosh still separates **Assam and Bengal**.
+
+```remember
+Cousins at the **Sankosh**, 1581.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In 1581 the Koch kingdom was divided into Koch Behar and Koch Hajo along the river'), stem_md = 'In 1581 the Koch kingdom was divided into Koch Behar and Koch Hajo along the river
-', solution_md = '**Idea:** The **Sankosh**: Koch Behar to the west, Koch Hajo to the east.
+', solution_md = '**Answer: (D) Sankosh.**
+
+### The idea, as a story
+Two cousins, one kingdom. Uncle Naranarayan, old and wise, takes the map and says: "This river!" West of the **Sankosh** goes to his son **Lakshmi**, east of it to his nephew **Raghu**, who shall pay a yearly tribute and use the uncle''s name on the coins. He does so while the uncle lives; then no longer.
+
+### This question
+→ **Sankosh**. Option **(D)**.
+
+### Why not the others
+- **(B) Barnadi** is the main trap: border **Ahom-Mughal**, 1639.
+- **(C) Manas**: 1682 to 1826.
+- **(A) Karatoya**: west border of old Kamarupa.
+
+### Two states
+| | Koch **Behar** | Koch **Hajo** |
+|---|---|---|
+| side | west | east |
+| first | **Lakshminarayan** | **Raghudev** |
+| friend | **Mughals** | **Ahoms** |
+| end | 1949 to India, 1950 to Bengal | **1613** Mughal |
+
+Seat of Koch Hajo: *Ghilavijaypur*, later **Barnagar**, North Guwahati.
+
+### Border rivers of history
+Karatoya - **Sankosh 1581** - Manas 1682 - Barnadi 1639, from west to east.
+
+Today the Sankosh still separates **Assam and Bengal**.
+
+```remember
+Cousins at the **Sankosh**, 1581.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86086,7 +87552,40 @@ Reason (R): According to him, the people kept hospitals even for animals and bir
 3. Parikshitnarayan was the son of Lakshminarayan.
 
 Which of the statements given above are correct?
-', '**Idea:** **Parikshitnarayan** was the son of **Raghudev**, not of Lakshminarayan.
+', '**Answer: (A) 1 and 2 only.**
+
+### The idea
+Draw the family tree:
+
+Naranarayan → **Lakshminarayan** (Koch Behar)
+Chilarai → **Raghudev** (Koch Hajo) → **Parikshit**, **Balinarayan**
+
+### This question, step by step
+1. Lakshminarayan, son of Nara; Koch Behar; Mughal friend ✓.
+2. Raghudev, son of Chilarai; Koch Hajo ✓.
+3. Parikshit son of **Lakshmi** ✗: of **Raghudev**.
+4. **1 and 2 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap: all are called *-narayan*, so one mixes the lines. Test: Parikshit fought **against** Lakshmi: a son?
+- **(B)**, **(C)** contain 3.
+
+### Who did what?
+| Person | Remember |
+|---|---|
+| **Lakshminarayan** | bowed to **Akbar** 1596; sister to **Man Singh** |
+| **Raghudev** | **Hayagriva** temple 1583 |
+| **Parikshit** | daughter **Mangaldoi**; taken to Delhi 1613 |
+| **Balinarayan** | fled to the Ahoms: **Dharmanarayan**, Raja of Darrang 1616 |
+
+### So the great-power game
+Little brothers call big ones: Lakshmi → Mughals; Parikshit → Ahoms. And the big ones come into the house and stay.
+
+*Bijni* Rajas come from Parikshit; **Darrang** from Bali.
+
+```remember
+**Lakshmi** alone in the west; **Raghu → Parikshit, Bali** in the east.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following: 1. Lakshminarayan, son of Naranarayan, ruled Koch Behar and sought Mughal support. 2. Raghudev, son of Chilarai, ruled Koch Hajo. 3....'), stem_md = 'Consider the following:
@@ -86095,7 +87594,40 @@ Which of the statements given above are correct?
 3. Parikshitnarayan was the son of Lakshminarayan.
 
 Which of the statements given above are correct?
-', solution_md = '**Idea:** **Parikshitnarayan** was the son of **Raghudev**, not of Lakshminarayan.
+', solution_md = '**Answer: (A) 1 and 2 only.**
+
+### The idea
+Draw the family tree:
+
+Naranarayan → **Lakshminarayan** (Koch Behar)
+Chilarai → **Raghudev** (Koch Hajo) → **Parikshit**, **Balinarayan**
+
+### This question, step by step
+1. Lakshminarayan, son of Nara; Koch Behar; Mughal friend ✓.
+2. Raghudev, son of Chilarai; Koch Hajo ✓.
+3. Parikshit son of **Lakshmi** ✗: of **Raghudev**.
+4. **1 and 2 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap: all are called *-narayan*, so one mixes the lines. Test: Parikshit fought **against** Lakshmi: a son?
+- **(B)**, **(C)** contain 3.
+
+### Who did what?
+| Person | Remember |
+|---|---|
+| **Lakshminarayan** | bowed to **Akbar** 1596; sister to **Man Singh** |
+| **Raghudev** | **Hayagriva** temple 1583 |
+| **Parikshit** | daughter **Mangaldoi**; taken to Delhi 1613 |
+| **Balinarayan** | fled to the Ahoms: **Dharmanarayan**, Raja of Darrang 1616 |
+
+### So the great-power game
+Little brothers call big ones: Lakshmi → Mughals; Parikshit → Ahoms. And the big ones come into the house and stay.
+
+*Bijni* Rajas come from Parikshit; **Darrang** from Bali.
+
+```remember
+**Lakshmi** alone in the west; **Raghu → Parikshit, Bali** in the east.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86121,11 +87653,61 @@ Which of the statements given above are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which ruler gave his daughter Mangaldoi in marriage to the Ahom king Pratap Singha?', 'Which ruler gave his daughter Mangaldoi in marriage to the Ahom king Pratap Singha?
-', '**Idea:** **Parikshitnarayan** (1608), seeking Ahom help against Lakshminarayan.
+', '**Answer: (B) Parikshitnarayan.**
+
+### The idea, as a story
+**1608**. **Parikshit** of Koch Hajo is afraid: his uncle in the west has called the Mughals. Who can help? The Ahom king **Pratap Singha**. So he sends his daughter with 23 elephants, 60 horses and six families as a gift. She''s called **Mangaldoi**. The town on the river there bears her name until today: **Mangaldoi**, seat of **Darrang** district.
+
+### This question
+→ **Parikshitnarayan**. Option **(B)**.
+
+### Why not the others
+- **(C) Raghudev** is the main trap: his father; he too had tried for the Ahoms'' friendship and given a daughter (to **Sukhampha**, 1585: *Sankaldoi*).
+- **(A) Lakshminarayan**: the rival; on the Mughals'' side.
+- **(D) Balinarayan**: his brother; himself fled to the Ahoms.
+
+### Did it help?
+In 1612-13 the Ahoms were busy with the Kacharis: Parikshit had to give up at **Dhubri**; but in 1615, when the Mughals came nearer, war began.
+
+### Princesses'' names on the map
+| Name | Place |
+|---|---|
+| **Mangaldoi** | Darrang |
+| Joymoti | Joysagar |
+| *Rupahi*, *Phuleswari* | rivers, towns |
+
+```remember
+**P**arikshit → **P**ratap: Mangaldoi, 1608.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which ruler gave his daughter Mangaldoi in marriage to the Ahom king Pratap Singha?'), stem_md = 'Which ruler gave his daughter Mangaldoi in marriage to the Ahom king Pratap Singha?
-', solution_md = '**Idea:** **Parikshitnarayan** (1608), seeking Ahom help against Lakshminarayan.
+', solution_md = '**Answer: (B) Parikshitnarayan.**
+
+### The idea, as a story
+**1608**. **Parikshit** of Koch Hajo is afraid: his uncle in the west has called the Mughals. Who can help? The Ahom king **Pratap Singha**. So he sends his daughter with 23 elephants, 60 horses and six families as a gift. She''s called **Mangaldoi**. The town on the river there bears her name until today: **Mangaldoi**, seat of **Darrang** district.
+
+### This question
+→ **Parikshitnarayan**. Option **(B)**.
+
+### Why not the others
+- **(C) Raghudev** is the main trap: his father; he too had tried for the Ahoms'' friendship and given a daughter (to **Sukhampha**, 1585: *Sankaldoi*).
+- **(A) Lakshminarayan**: the rival; on the Mughals'' side.
+- **(D) Balinarayan**: his brother; himself fled to the Ahoms.
+
+### Did it help?
+In 1612-13 the Ahoms were busy with the Kacharis: Parikshit had to give up at **Dhubri**; but in 1615, when the Mughals came nearer, war began.
+
+### Princesses'' names on the map
+| Name | Place |
+|---|---|
+| **Mangaldoi** | Darrang |
+| Joymoti | Joysagar |
+| *Rupahi*, *Phuleswari* | rivers, towns |
+
+```remember
+**P**arikshit → **P**ratap: Mangaldoi, 1608.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86151,11 +87733,73 @@ Which of the statements given above are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Koch ruler who shifted his capital to North Guwahati was', 'The Koch ruler who shifted his capital to North Guwahati was
-', '**Idea:** **Parikshitnarayan**.
+', '**Answer: (C) Parikshitnarayan.**
+
+### The idea
+Follow the seat of **Koch Hajo**: Raghudev sat at **Barnagar** (Ghilajhar, Barpeta side). His son **Parikshit** wanted to sit nearer to his friends, the Ahoms, and farther from the Mughals: so upstream: **North Guwahati**.
+
+### This question, step by step
+→ **Parikshitnarayan**. Option **(C)**.
+
+### Why not the others
+- **(A) Raghudev** is the main trap: founder of Koch Hajo; built at **Hajo** and Pandunath.
+- **(B) Lakshminarayan**: Koch Behar.
+- **(D) Naranarayan**: Koch Behar; Kamakhya temple.
+
+### In North Guwahati still
+*Raja Duar*: "king''s gate"; the big tanks; *Parikshit''s Garh*.
+
+### Capitals in North Guwahati
+| When | Who |
+|---|---|
+| about 1100 | **Dharmapala**: Kamarupanagar |
+| about 1605 | **Parikshit** |
+
+Twice the same thought: north bank, hills, river as a moat.
+
+### His end
+Beaten at **Dhubri** in **1613**, brought to **Jahangir**; he promised seven lakh rupees and was set free, but died on the way home (Allahabad, about 1617).
+
+Then Guwahati and Hajo became a Mughal *sarkar*: *Sarkar Kamrup*, with four *sarkars* and *parganas*: thus the word **pargana** in Lower Assam.
+
+```remember
+Nearer to the Ahoms: **Parikshit**, North Guwahati.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Koch ruler who shifted his capital to North Guwahati was'), stem_md = 'The Koch ruler who shifted his capital to North Guwahati was
-', solution_md = '**Idea:** **Parikshitnarayan**.
+', solution_md = '**Answer: (C) Parikshitnarayan.**
+
+### The idea
+Follow the seat of **Koch Hajo**: Raghudev sat at **Barnagar** (Ghilajhar, Barpeta side). His son **Parikshit** wanted to sit nearer to his friends, the Ahoms, and farther from the Mughals: so upstream: **North Guwahati**.
+
+### This question, step by step
+→ **Parikshitnarayan**. Option **(C)**.
+
+### Why not the others
+- **(A) Raghudev** is the main trap: founder of Koch Hajo; built at **Hajo** and Pandunath.
+- **(B) Lakshminarayan**: Koch Behar.
+- **(D) Naranarayan**: Koch Behar; Kamakhya temple.
+
+### In North Guwahati still
+*Raja Duar*: "king''s gate"; the big tanks; *Parikshit''s Garh*.
+
+### Capitals in North Guwahati
+| When | Who |
+|---|---|
+| about 1100 | **Dharmapala**: Kamarupanagar |
+| about 1605 | **Parikshit** |
+
+Twice the same thought: north bank, hills, river as a moat.
+
+### His end
+Beaten at **Dhubri** in **1613**, brought to **Jahangir**; he promised seven lakh rupees and was set free, but died on the way home (Allahabad, about 1617).
+
+Then Guwahati and Hajo became a Mughal *sarkar*: *Sarkar Kamrup*, with four *sarkars* and *parganas*: thus the word **pargana** in Lower Assam.
+
+```remember
+Nearer to the Ahoms: **Parikshit**, North Guwahati.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86185,7 +87829,31 @@ Which of the statements given above are correct?
 2. Mangaldoi''s marriage to Pratap Singha
 3. Death of Naranarayan
 4. Treaty of Majuli
-', '**Idea:** Majuli (1563) → division (1581) → Naranarayan dies (1587) → Mangaldoi (1608).
+', '**Answer: (A) 4, 1, 3, 2.**
+
+### The idea
+Years: Majuli **1563** (4) → division **1581** (1) → Naranarayan''s death **1587** (3) → Mangaldoi **1608** (2).
+
+### This question, step by step
+→ **4, 1, 3, 2**. Option **(A)**.
+
+### Why not the others
+- **(C) 4, 3, 1, 2** is the main trap: "first the old king dies, then the sons divide". Here the king himself divided, **in his lifetime**, six years before his death.
+- **(D)**: Mangaldoi before the death.
+- **(B)**: division before Majuli.
+
+### The whole Koch history in one line
+1515 **Biswa Singha** → 1540 **Naranarayan** → 1547 road → 1562-65 storm → **1563 Majuli** → 1565 Kamakhya → about 1573 Chilarai † → **1581** split → **1587** → 1596 Akbar → **1608** Mangaldoi → **1613** Koch Hajo lost
+
+### Rise and fall
+50 years up, 50 years down: with one pair of brothers it rose, with one pair of cousins it fell.
+
+### Beside it
+1556 Akbar · 1568 Sankardeva † · 1576 Bengal Mughal · 1585 Fitch · 1603 Pratap Singha · 1605 Akbar †
+
+```remember
+**63 peace, 81 split, 87 death, 08 bride**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange in chronological order: 1. Division of the Koch kingdom 2. Mangaldoi''s marriage to Pratap Singha 3. Death of Naranarayan 4. Treaty of Majuli'), stem_md = 'Arrange in chronological order:
@@ -86193,7 +87861,31 @@ Which of the statements given above are correct?
 2. Mangaldoi''s marriage to Pratap Singha
 3. Death of Naranarayan
 4. Treaty of Majuli
-', solution_md = '**Idea:** Majuli (1563) → division (1581) → Naranarayan dies (1587) → Mangaldoi (1608).
+', solution_md = '**Answer: (A) 4, 1, 3, 2.**
+
+### The idea
+Years: Majuli **1563** (4) → division **1581** (1) → Naranarayan''s death **1587** (3) → Mangaldoi **1608** (2).
+
+### This question, step by step
+→ **4, 1, 3, 2**. Option **(A)**.
+
+### Why not the others
+- **(C) 4, 3, 1, 2** is the main trap: "first the old king dies, then the sons divide". Here the king himself divided, **in his lifetime**, six years before his death.
+- **(D)**: Mangaldoi before the death.
+- **(B)**: division before Majuli.
+
+### The whole Koch history in one line
+1515 **Biswa Singha** → 1540 **Naranarayan** → 1547 road → 1562-65 storm → **1563 Majuli** → 1565 Kamakhya → about 1573 Chilarai † → **1581** split → **1587** → 1596 Akbar → **1608** Mangaldoi → **1613** Koch Hajo lost
+
+### Rise and fall
+50 years up, 50 years down: with one pair of brothers it rose, with one pair of cousins it fell.
+
+### Beside it
+1556 Akbar · 1568 Sankardeva † · 1576 Bengal Mughal · 1585 Fitch · 1603 Pratap Singha · 1605 Akbar †
+
+```remember
+**63 peace, 81 split, 87 death, 08 bride**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86219,11 +87911,71 @@ Which of the statements given above are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'After Parikshitnarayan surrendered to the Mughals, his brother Balinarayan', 'After Parikshitnarayan surrendered to the Mughals, his brother Balinarayan
-', '**Idea:** He took refuge with the **Ahoms**, who later made him a vassal king of **Darrang**.
+', '**Answer: (D) took refuge with the Ahoms.**
+
+### The idea, as a story
+One brother goes to Delhi in chains; the other, **Balinarayan**, rides by night along the north bank to the Ahoms. **Pratap Singha** takes him in: "A guest isn''t given back." When the Mughals ask for him, war comes: **1615-16**. After the victory of **Samdhara** he gets a land of his own: **Darrang**, and a new name: **Dharmanarayan**.
+
+### This question
+→ **took refuge with the Ahoms**. Option **(D)**.
+
+### Why not the others
+- **(B) Fled to Tibet** is the main trap for those who guess: far off is safe.
+- **(C) Went to Delhi with him**: only Parikshit.
+- **(A) Governor of Bengal**: no.
+
+### Dharmanarayan
+He proved thankful: fought in the front row for 20 years; the Mughals called him the worst of all. Fell in 1637-38.
+
+### The Darrang Rajas
+| | |
+|---|---|
+| began | 1616 |
+| seat | Mangaldoi |
+| role | vassal, buffer in the west |
+| later | **Krishnanarayan** rises in 1791-92 with *barkandazes*: Captain Welsh |
+| book | *Darrang Raj Vamsavali*, with pictures |
+
+### Asylum as a cause of war
+Same thing 1822: the Burmese ask the British for refugees.
+
+```remember
+Bali runs **east**: Ahom guest → Raja of **Darrang**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'After Parikshitnarayan surrendered to the Mughals, his brother Balinarayan'), stem_md = 'After Parikshitnarayan surrendered to the Mughals, his brother Balinarayan
-', solution_md = '**Idea:** He took refuge with the **Ahoms**, who later made him a vassal king of **Darrang**.
+', solution_md = '**Answer: (D) took refuge with the Ahoms.**
+
+### The idea, as a story
+One brother goes to Delhi in chains; the other, **Balinarayan**, rides by night along the north bank to the Ahoms. **Pratap Singha** takes him in: "A guest isn''t given back." When the Mughals ask for him, war comes: **1615-16**. After the victory of **Samdhara** he gets a land of his own: **Darrang**, and a new name: **Dharmanarayan**.
+
+### This question
+→ **took refuge with the Ahoms**. Option **(D)**.
+
+### Why not the others
+- **(B) Fled to Tibet** is the main trap for those who guess: far off is safe.
+- **(C) Went to Delhi with him**: only Parikshit.
+- **(A) Governor of Bengal**: no.
+
+### Dharmanarayan
+He proved thankful: fought in the front row for 20 years; the Mughals called him the worst of all. Fell in 1637-38.
+
+### The Darrang Rajas
+| | |
+|---|---|
+| began | 1616 |
+| seat | Mangaldoi |
+| role | vassal, buffer in the west |
+| later | **Krishnanarayan** rises in 1791-92 with *barkandazes*: Captain Welsh |
+| book | *Darrang Raj Vamsavali*, with pictures |
+
+### Asylum as a cause of war
+Same thing 1822: the Burmese ask the British for refugees.
+
+```remember
+Bali runs **east**: Ahom guest → Raja of **Darrang**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86253,7 +88005,42 @@ Which of the statements given above are correct?
 2. Treaty of Majuli
 3. Beheading of the Kachari king Detchung
 4. Fall of Kamatapur to Hussain Shah
-', '**Idea:** Kamatapur (1498) → Chutiya annexation (1523) → Detchung (1536) → Majuli (1563).
+', '**Answer: (A) 4, 1, 3, 2.**
+
+### The idea
+| Event | Year |
+|---|---|
+| 4 Kamatapur falls to Hussain Shah | **1498** |
+| 1 Chutiya annexed | **1523** |
+| 3 Detchung beheaded | **1536** |
+| 2 Majuli | **1563** |
+
+### This question, step by step
+→ **4, 1, 3, 2**. Option **(A)**.
+
+### Why not the others
+- **(C) 4, 3, 1, 2** is the main trap: Kachari before Chutiya. Suhungmung first secured the **east** (Chutiya), then turned **south-west** (Kachari).
+- **(D)**: Majuli before Detchung.
+- **(B)**: Chutiya before Kamatapur.
+
+### One century, three endings and a beginning
+| End of | Beginning of |
+|---|---|
+| Kamata 1498 | Koch 1515 |
+| Chutiya 1523 | great Ahom state |
+| Dimapur 1536 | Maibong |
+
+About 1500 Assam had some ten small powers; in 1563 only two big ones: **Koch** and **Ahom**. In the same way in Europe and Hindustan at this time large states rose (1526 Babur).
+
+### Reason?
+**Guns**, better ploughing, a well-ordered army.
+
+### Who was king?
+Nilambar - Nitipal - Detchung - Sukhampha: the four losers!
+
+```remember
+**98, 23, 36, 63**: Kamata, Chutiya, Kachari, Majuli.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange in chronological order: 1. Annexation of the Chutiya kingdom 2. Treaty of Majuli 3. Beheading of the Kachari king Detchung 4. Fall of Kamatapur to...'), stem_md = 'Arrange in chronological order:
@@ -86261,7 +88048,42 @@ Which of the statements given above are correct?
 2. Treaty of Majuli
 3. Beheading of the Kachari king Detchung
 4. Fall of Kamatapur to Hussain Shah
-', solution_md = '**Idea:** Kamatapur (1498) → Chutiya annexation (1523) → Detchung (1536) → Majuli (1563).
+', solution_md = '**Answer: (A) 4, 1, 3, 2.**
+
+### The idea
+| Event | Year |
+|---|---|
+| 4 Kamatapur falls to Hussain Shah | **1498** |
+| 1 Chutiya annexed | **1523** |
+| 3 Detchung beheaded | **1536** |
+| 2 Majuli | **1563** |
+
+### This question, step by step
+→ **4, 1, 3, 2**. Option **(A)**.
+
+### Why not the others
+- **(C) 4, 3, 1, 2** is the main trap: Kachari before Chutiya. Suhungmung first secured the **east** (Chutiya), then turned **south-west** (Kachari).
+- **(D)**: Majuli before Detchung.
+- **(B)**: Chutiya before Kamatapur.
+
+### One century, three endings and a beginning
+| End of | Beginning of |
+|---|---|
+| Kamata 1498 | Koch 1515 |
+| Chutiya 1523 | great Ahom state |
+| Dimapur 1536 | Maibong |
+
+About 1500 Assam had some ten small powers; in 1563 only two big ones: **Koch** and **Ahom**. In the same way in Europe and Hindustan at this time large states rose (1526 Babur).
+
+### Reason?
+**Guns**, better ploughing, a well-ordered army.
+
+### Who was king?
+Nilambar - Nitipal - Detchung - Sukhampha: the four losers!
+
+```remember
+**98, 23, 36, 63**: Kamata, Chutiya, Kachari, Majuli.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86288,12 +88110,74 @@ Which of the statements given above are correct?
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Assertion (A): After 1613 the Mughal frontier touched the Ahom kingdom. Reason (R): The Mughals, allied with Lakshminarayan, conquered Koch Hajo and sent...', 'Assertion (A): After 1613 the Mughal frontier touched the Ahom kingdom.
 Reason (R): The Mughals, allied with Lakshminarayan, conquered Koch Hajo and sent Parikshitnarayan to Delhi.
-', '**Idea:** The conquest of Koch Hajo (R) brought the Mughals to the Ahom border (A), leading to the Ahom–Mughal wars.
+', '**Answer: (A) Both A and R are true and R is the correct explanation of A.**
+
+### The idea
+Say: "After 1613 the Mughal border touched the Ahom kingdom, **because** the Mughals had swallowed Koch Hajo." It was a **buffer**; the buffer is gone; so they stand face to face.
+
+### This question, step by step
+A ✓, R ✓, because ✓ → **(A)**.
+
+### Why not the others
+- **(B)** is the main trap. Test: what else lay between them? Only Koch Hajo. So R is the whole reason.
+- **(C)**, **(D)**: both statements are true.
+
+### What is a buffer state?
+A small land between two great ones, like a pillow. Take it away: they knock together.
+
+| Buffer | Between |
+|---|---|
+| **Koch Hajo** | Mughal / Ahom |
+| Bhutan, Nepal | India / China |
+| **Afghanistan** (19th c.) | Britain / Russia |
+
+### What followed?
+1615-16 **Samdhara** → 1637-39 → **Asurar Ali** 1639 → 1658 → **1662 Mir Jumla** → 1667 → **1671** → **1682**: seventy years of war.
+
+### Mughal officers then
+**Islam Khan**, governor in Dhaka; **Mukarram Khan** took Dhubri; writer **Mirza Nathan** was there.
+
+Dhaka itself had become capital of Bengal in 1610.
+
+```remember
+No pillow any more: **1613 → war 1615**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Assertion (A): After 1613 the Mughal frontier touched the Ahom kingdom. Reason (R): The Mughals, allied with Lakshminarayan, conquered Koch Hajo and sent...'), stem_md = 'Assertion (A): After 1613 the Mughal frontier touched the Ahom kingdom.
 Reason (R): The Mughals, allied with Lakshminarayan, conquered Koch Hajo and sent Parikshitnarayan to Delhi.
-', solution_md = '**Idea:** The conquest of Koch Hajo (R) brought the Mughals to the Ahom border (A), leading to the Ahom–Mughal wars.
+', solution_md = '**Answer: (A) Both A and R are true and R is the correct explanation of A.**
+
+### The idea
+Say: "After 1613 the Mughal border touched the Ahom kingdom, **because** the Mughals had swallowed Koch Hajo." It was a **buffer**; the buffer is gone; so they stand face to face.
+
+### This question, step by step
+A ✓, R ✓, because ✓ → **(A)**.
+
+### Why not the others
+- **(B)** is the main trap. Test: what else lay between them? Only Koch Hajo. So R is the whole reason.
+- **(C)**, **(D)**: both statements are true.
+
+### What is a buffer state?
+A small land between two great ones, like a pillow. Take it away: they knock together.
+
+| Buffer | Between |
+|---|---|
+| **Koch Hajo** | Mughal / Ahom |
+| Bhutan, Nepal | India / China |
+| **Afghanistan** (19th c.) | Britain / Russia |
+
+### What followed?
+1615-16 **Samdhara** → 1637-39 → **Asurar Ali** 1639 → 1658 → **1662 Mir Jumla** → 1667 → **1671** → **1682**: seventy years of war.
+
+### Mughal officers then
+**Islam Khan**, governor in Dhaka; **Mukarram Khan** took Dhubri; writer **Mirza Nathan** was there.
+
+Dhaka itself had become capital of Bengal in 1610.
+
+```remember
+No pillow any more: **1613 → war 1615**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86319,11 +88203,65 @@ Reason (R): The Mughals, allied with Lakshminarayan, conquered Koch Hajo and sen
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '(the topic Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions) Chandivar, great-great-grandfather of Sankardeva, was given land at...', '(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Chandivar, great-great-grandfather of Sankardeva, was given land at Bordowa by
-', '**Idea:** **Durlabhnarayan** of Kamata.
+', '**Answer: (A) Durlabhnarayan.**
+
+### The idea, as a story
+Where does **Sankardeva** come from? Go back five steps: Sankar ← Kusumbar ← Suryabar ← Rajdhar ← **Chandivar**. This Chandivar came with thirteen other families from Kannauj/Gauda as a gift of peace to **Durlabhnarayan** of Kamata, about 1330. First Langa-Maguri, then **Bordowa** in Nagaon.
+
+### This question
+→ **Durlabhnarayan**. Option **(A)**.
+
+### Why not the others
+- **(C) Naranarayan** is the main trap: patron of **Sankardeva himself**, 200 years later. Both end in *-narayan*, both with the name Sankar near by.
+- **(B) Sandhya**: 13th century.
+- **(D) Nilambar**: 1498.
+
+### Two Narayans, two ends of one story
+| | gave |
+|---|---|
+| **Durlabhnarayan** (1330) | land to the **forefather** |
+| **Naranarayan** (1543-68) | shelter to **Sankardeva** |
+
+### Chandivar
+learned and brave: when the Bhutias carried off people, he brought them back, among them his own son. Title ***Siromani** Bhuyan*, *Devidas*: worshipper of the goddess! His great-great-grandson preached against such worship.
+
+### Mark
+*gurmali*: Sankardeva 1449 → minus about 120 years = 1330 ✓.
+
+```remember
+Forefather: **Durlabh**; the saint: **Nara**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions) Chandivar, great-great-grandfather of Sankardeva, was given land at...'), stem_md = '(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Chandivar, great-great-grandfather of Sankardeva, was given land at Bordowa by
-', solution_md = '**Idea:** **Durlabhnarayan** of Kamata.
+', solution_md = '**Answer: (A) Durlabhnarayan.**
+
+### The idea, as a story
+Where does **Sankardeva** come from? Go back five steps: Sankar ← Kusumbar ← Suryabar ← Rajdhar ← **Chandivar**. This Chandivar came with thirteen other families from Kannauj/Gauda as a gift of peace to **Durlabhnarayan** of Kamata, about 1330. First Langa-Maguri, then **Bordowa** in Nagaon.
+
+### This question
+→ **Durlabhnarayan**. Option **(A)**.
+
+### Why not the others
+- **(C) Naranarayan** is the main trap: patron of **Sankardeva himself**, 200 years later. Both end in *-narayan*, both with the name Sankar near by.
+- **(B) Sandhya**: 13th century.
+- **(D) Nilambar**: 1498.
+
+### Two Narayans, two ends of one story
+| | gave |
+|---|---|
+| **Durlabhnarayan** (1330) | land to the **forefather** |
+| **Naranarayan** (1543-68) | shelter to **Sankardeva** |
+
+### Chandivar
+learned and brave: when the Bhutias carried off people, he brought them back, among them his own son. Title ***Siromani** Bhuyan*, *Devidas*: worshipper of the goddess! His great-great-grandson preached against such worship.
+
+### Mark
+*gurmali*: Sankardeva 1449 → minus about 120 years = 1330 ✓.
+
+```remember
+Forefather: **Durlabh**; the saint: **Nara**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86349,11 +88287,75 @@ Reason (R): The Mughals, allied with Lakshminarayan, conquered Koch Hajo and sen
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '(the topic Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions) Alauddin Hussain Shah''s invasion of 1498 took place during the reign of', '(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Alauddin Hussain Shah''s invasion of 1498 took place during the reign of
-', '**Idea:** **Nilambar**, the last Khen king.
+', '**Answer: (B) Nilambar.**
+
+### The idea
+Khens: **Niladhvaj → Chakradhvaj → Nilambar**. 1498 is the end: so the **last**.
+
+### This question, step by step
+→ **Nilambar**. Option **(B)**.
+
+### Why not the others
+- **(C) Niladhvaj** is the main trap: the same *Nil-*, but the **first**.
+- **(A) Chakradhvaj**: beat an earlier attack (Barbak Shah).
+- **(D) Indranarayan**: 1362, Sikandar Shah.
+
+### Nilambar
+| | |
+|---|---|
+| land | from the Karatoya to the Barnadi: largest Kamata |
+| road | from Kamatapur to Ghoraghat |
+| guilt | the terrible meal: served minister **Sachipatra** his own son |
+| punishment | Sachipatra brings **Hussain Shah** |
+| end | caught, escapes, never seen again |
+
+### After the fall
+**Daniel**, the Sultan''s son, governor at Hajo → killed by the Bhuyans → empty → **Koch**.
+
+### 1498 in the world
+**Vasco da Gama** lands at Calicut (May). **Sankardeva** is 49: just back from his first pilgrimage (about 1493).
+
+*Ambar* = sky, garment. *Pitambar* = he in yellow, *Digambar* = clad in sky (Jain!), *Nilambar* = in blue.
+
+```remember
+Last blue: **Nil-ambar 1498**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions) Alauddin Hussain Shah''s invasion of 1498 took place during the reign of'), stem_md = '(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Alauddin Hussain Shah''s invasion of 1498 took place during the reign of
-', solution_md = '**Idea:** **Nilambar**, the last Khen king.
+', solution_md = '**Answer: (B) Nilambar.**
+
+### The idea
+Khens: **Niladhvaj → Chakradhvaj → Nilambar**. 1498 is the end: so the **last**.
+
+### This question, step by step
+→ **Nilambar**. Option **(B)**.
+
+### Why not the others
+- **(C) Niladhvaj** is the main trap: the same *Nil-*, but the **first**.
+- **(A) Chakradhvaj**: beat an earlier attack (Barbak Shah).
+- **(D) Indranarayan**: 1362, Sikandar Shah.
+
+### Nilambar
+| | |
+|---|---|
+| land | from the Karatoya to the Barnadi: largest Kamata |
+| road | from Kamatapur to Ghoraghat |
+| guilt | the terrible meal: served minister **Sachipatra** his own son |
+| punishment | Sachipatra brings **Hussain Shah** |
+| end | caught, escapes, never seen again |
+
+### After the fall
+**Daniel**, the Sultan''s son, governor at Hajo → killed by the Bhuyans → empty → **Koch**.
+
+### 1498 in the world
+**Vasco da Gama** lands at Calicut (May). **Sankardeva** is 49: just back from his first pilgrimage (about 1493).
+
+*Ambar* = sky, garment. *Pitambar* = he in yellow, *Digambar* = clad in sky (Jain!), *Nilambar* = in blue.
+
+```remember
+Last blue: **Nil-ambar 1498**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86379,11 +88381,79 @@ Reason (R): The Mughals, allied with Lakshminarayan, conquered Koch Hajo and sen
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '(the topic Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions) Which inscription records the destruction of Bakhtiyar Khilji''s army in...', '(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Which inscription records the destruction of Bakhtiyar Khilji''s army in Kamarupa?
-', '**Idea:** The **Kanai-Barasi** rock inscription, North Guwahati (Saka 1127).
+', '**Answer: (C) Kanai-Barasi rock inscription.**
+
+### The idea, as a story
+Three inscriptions with **K** or **N**; only one is a **war report**. *Kanai Barasi*: "In the Saka year 1127, on 13 Chaitra, the Turks who came to Kamarupa were destroyed."
+
+### This question
+→ **Kanai-Barasi rock inscription**. Option **(C)**.
+
+### Why not the others
+- **(A) Kamauli grant** is the main trap: also K, also a war (against Tingyadeva), but about 1142.
+- **(B) Tezpur rock**: boats, 829.
+- **(D) Nidhanpur**: land, 7th century.
+
+Time helps: 1206: only (C) is so late.
+
+### Table of inscriptions by content
+| Inscription | About |
+|---|---|
+| Umachal | cave temple |
+| Badaganga | hermitage |
+| Nidhanpur, Doobi | land to Brahmins |
+| Tezpur | **boats** |
+| Bargaon | copper mines |
+| Kamauli | Vaidyadeva''s victory |
+| **Kanai Barasi** | **Turks'' end** |
+
+### Where?
+North Guwahati, below the hill, at the river.
+
+### A second monument
+The **stone bridge** at Silsako (Hajo side), over which Bakhtiyar may have come: destroyed by the earthquake of **1897**.
+
+```remember
+War report in one line: **Kanai Barasi, 1206**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions) Which inscription records the destruction of Bakhtiyar Khilji''s army in...'), stem_md = '(the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*) Which inscription records the destruction of Bakhtiyar Khilji''s army in Kamarupa?
-', solution_md = '**Idea:** The **Kanai-Barasi** rock inscription, North Guwahati (Saka 1127).
+', solution_md = '**Answer: (C) Kanai-Barasi rock inscription.**
+
+### The idea, as a story
+Three inscriptions with **K** or **N**; only one is a **war report**. *Kanai Barasi*: "In the Saka year 1127, on 13 Chaitra, the Turks who came to Kamarupa were destroyed."
+
+### This question
+→ **Kanai-Barasi rock inscription**. Option **(C)**.
+
+### Why not the others
+- **(A) Kamauli grant** is the main trap: also K, also a war (against Tingyadeva), but about 1142.
+- **(B) Tezpur rock**: boats, 829.
+- **(D) Nidhanpur**: land, 7th century.
+
+Time helps: 1206: only (C) is so late.
+
+### Table of inscriptions by content
+| Inscription | About |
+|---|---|
+| Umachal | cave temple |
+| Badaganga | hermitage |
+| Nidhanpur, Doobi | land to Brahmins |
+| Tezpur | **boats** |
+| Bargaon | copper mines |
+| Kamauli | Vaidyadeva''s victory |
+| **Kanai Barasi** | **Turks'' end** |
+
+### Where?
+North Guwahati, below the hill, at the river.
+
+### A second monument
+The **stone bridge** at Silsako (Hajo side), over which Bakhtiyar may have come: destroyed by the earthquake of **1897**.
+
+```remember
+War report in one line: **Kanai Barasi, 1206**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86409,11 +88479,79 @@ Reason (R): The Mughals, allied with Lakshminarayan, conquered Koch Hajo and sen
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '(the topic Ancient Assam: sources, names, legends and the three dynasties) The Chutiyas traced their descent from the legendary king Bhishmaka, whose...', '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) The Chutiyas traced their descent from the legendary king Bhishmaka, whose capital was
-', '**Idea:** **Kundina**, on the river Kundil.
+', '**Answer: (D) Kundina.**
+
+### The idea
+Kings of legend and their towns:
+
+| King | Town |
+|---|---|
+| **Bhishmaka** | **Kundina** (Sadiya) |
+| Bana | Sonitpur (Tezpur) |
+| Naraka | Pragjyotishpur (Guwahati) |
+| Mahiranga | Mairanka (Beltola) |
+
+All four stand in the options: so only the right pair is asked.
+
+### This question, step by step
+→ **Kundina**. Option **(D)**.
+
+### Why not the others
+- **(A) Sonitpur** is the main trap: also a father whose daughter Krishna''s family carries off (Usha).
+- **(B)**, **(C)**: Guwahati side.
+
+### Two love stories, don''t mix
+| Bride | Father | Groom | Place |
+|---|---|---|---|
+| **Rukmini** | **Bhishmaka** | **Krishna** himself | Kundina |
+| **Usha** | Bana | **Aniruddha** (his grandson) | Tezpur |
+
+### Really in Assam?
+In the Mahabharata Kundina is in **Vidarbha** (Maharashtra). In Assam people see it at the **Kundil** river; ruins of *Bhishmaknagar* near Roing (Arunachal), of the 8th to 15th century: a Chutiya fort. The Mishmi (*Chulikata*: cut hair) say Krishna punished them for holding him up.
+
+*Rukmini Haran*: play by **Sankardeva**.
+
+```remember
+Rukmini''s home: **Kundina**, river Kundil.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h04-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '(the topic Ancient Assam: sources, names, legends and the three dynasties) The Chutiyas traced their descent from the legendary king Bhishmaka, whose...'), stem_md = '(the topic *Ancient Assam: sources, names, legends and the three dynasties*) The Chutiyas traced their descent from the legendary king Bhishmaka, whose capital was
-', solution_md = '**Idea:** **Kundina**, on the river Kundil.
+', solution_md = '**Answer: (D) Kundina.**
+
+### The idea
+Kings of legend and their towns:
+
+| King | Town |
+|---|---|
+| **Bhishmaka** | **Kundina** (Sadiya) |
+| Bana | Sonitpur (Tezpur) |
+| Naraka | Pragjyotishpur (Guwahati) |
+| Mahiranga | Mairanka (Beltola) |
+
+All four stand in the options: so only the right pair is asked.
+
+### This question, step by step
+→ **Kundina**. Option **(D)**.
+
+### Why not the others
+- **(A) Sonitpur** is the main trap: also a father whose daughter Krishna''s family carries off (Usha).
+- **(B)**, **(C)**: Guwahati side.
+
+### Two love stories, don''t mix
+| Bride | Father | Groom | Place |
+|---|---|---|---|
+| **Rukmini** | **Bhishmaka** | **Krishna** himself | Kundina |
+| **Usha** | Bana | **Aniruddha** (his grandson) | Tezpur |
+
+### Really in Assam?
+In the Mahabharata Kundina is in **Vidarbha** (Maharashtra). In Assam people see it at the **Kundil** river; ruins of *Bhishmaknagar* near Roing (Arunachal), of the 8th to 15th century: a Chutiya fort. The Mishmi (*Chulikata*: cut hair) say Krishna punished them for holding him up.
+
+*Rukmini Haran*: play by **Sankardeva**.
+
+```remember
+Rukmini''s home: **Kundina**, river Kundil.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h04-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86439,11 +88577,71 @@ Reason (R): The Mughals, allied with Lakshminarayan, conquered Koch Hajo and sen
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Sukapha, the founder of the Ahom kingdom, belonged to which group and came from where?', 'Sukapha, the founder of the Ahom kingdom, belonged to which group and came from where?
-', '**Idea:** Sukapha was a **Shan** (Tai) prince from **Mong Mao**, in the Yunnan–Myanmar border region. He left in 1215 after a dispute with a brother.
+', '**Answer: (D) Shan branch of the Tai family, from Mong Mao.**
+
+### The idea, as a story
+A prince quarrels with his brother about the throne of **Mong Mao**, a Tai state where China''s Yunnan and Burma meet. **1215**: he takes 9,000 people, 300 horses, two elephants, and goes. Thirteen years on the way. His folk: **Shan**, a branch of the **Tai**, relatives of the Thai and Lao.
+
+### This question
+→ **Shan branch of the Tai, from Mong Mao**. Option **(D)**.
+
+### Why not the others
+- **(C) Burmese Mon from Pegu** is the main trap: he did come **through** Burma.
+- **(A) Bodo from the Garo hills**: the older people here.
+- **(B) Naga from Kohima**: he fought with them on the Patkai.
+
+### The Tai family
+| Branch | Where |
+|---|---|
+| **Shan** | Burma, Assam |
+| Siamese | Thailand |
+| Lao | Laos |
+| in Assam also | **Khamti, Phake, Aiton, Turung, Khamyang**: Buddhists |
+
+All the names *Shan, Siam, Asam, Ahom* are related.
+
+### Did he bring something new?
+**Wet rice** in fields with dams (*sali*), ploughing with **buffalo**, writing of history, a well-ordered state.
+
+Mother: *Blak Kham Sen*; the family traces back to **Khunlung and Khunlai**, who came down from heaven on a golden ladder.
+
+```remember
+**S**ukapha, **S**han, Mong **M**ao, 1215.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Sukapha, the founder of the Ahom kingdom, belonged to which group and came from where?'), stem_md = 'Sukapha, the founder of the Ahom kingdom, belonged to which group and came from where?
-', solution_md = '**Idea:** Sukapha was a **Shan** (Tai) prince from **Mong Mao**, in the Yunnan–Myanmar border region. He left in 1215 after a dispute with a brother.
+', solution_md = '**Answer: (D) Shan branch of the Tai family, from Mong Mao.**
+
+### The idea, as a story
+A prince quarrels with his brother about the throne of **Mong Mao**, a Tai state where China''s Yunnan and Burma meet. **1215**: he takes 9,000 people, 300 horses, two elephants, and goes. Thirteen years on the way. His folk: **Shan**, a branch of the **Tai**, relatives of the Thai and Lao.
+
+### This question
+→ **Shan branch of the Tai, from Mong Mao**. Option **(D)**.
+
+### Why not the others
+- **(C) Burmese Mon from Pegu** is the main trap: he did come **through** Burma.
+- **(A) Bodo from the Garo hills**: the older people here.
+- **(B) Naga from Kohima**: he fought with them on the Patkai.
+
+### The Tai family
+| Branch | Where |
+|---|---|
+| **Shan** | Burma, Assam |
+| Siamese | Thailand |
+| Lao | Laos |
+| in Assam also | **Khamti, Phake, Aiton, Turung, Khamyang**: Buddhists |
+
+All the names *Shan, Siam, Asam, Ahom* are related.
+
+### Did he bring something new?
+**Wet rice** in fields with dams (*sali*), ploughing with **buffalo**, writing of history, a well-ordered state.
+
+Mother: *Blak Kham Sen*; the family traces back to **Khunlung and Khunlai**, who came down from heaven on a golden ladder.
+
+```remember
+**S**ukapha, **S**han, Mong **M**ao, 1215.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86474,7 +88672,39 @@ Reason (R): The Mughals, allied with Lakshminarayan, conquered Koch Hajo and sen
 3. He made Charaideo his first permanent capital in 1228 itself.
 
 Which of the statements given above is/are correct?
-', '**Idea:** 1 and 2 are right. He reached Namrup on **2 December 1228**, but he kept moving (Tipam, Habung, etc.) and settled at **Charaideo only in 1253**. So 3 is wrong.
+', '**Answer: (D) 1 and 2 only.**
+
+### The idea, as a story
+Sukapha isn''t in a hurry. **1228** Khamjang, **Namrup** → Tipam: floods → Abhoypur → **Habung**: floods again → Simaluguri → at last a hill with good soil: **Charaideo**, **1253**. 25 years of looking for a home.
+
+### This question
+1. left Mong Mao **1215** ✓
+2. over the **Patkai**, Namrup **1228** ✓
+3. Charaideo **in 1228** ✗: 1253.
+
+→ **1 and 2 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all three** is the main trap: *in 1228 itself*: small word, big mistake. *Itself, only, never, all*: look twice.
+- **(A)**, **(C)**.
+
+### Dates in a row
+| Year | |
+|---|---|
+| **1215** | leaves |
+| **1228** | Namrup (2 December) |
+| **1253** | **Charaideo** |
+| **1268** | dies |
+
+### *Che-rai-doi*
+= shining town on the hill. Later no longer capital, but always the **holy** place: kings were crowned and buried here: the ***maidams***: World Heritage since **2024**.
+
+### Capitals
+Charaideo → Charagua → Bakata → **Garhgaon** → **Rangpur** → Jorhat
+
+```remember
+1215 go, **1228 come, 1253 settle**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements about Sukapha: 1. He left Mong Mao in 1215. 2. He entered the Brahmaputra valley through the Patkai and reached Namrup in...'), stem_md = 'Consider the following statements about Sukapha:
@@ -86483,7 +88713,39 @@ Which of the statements given above is/are correct?
 3. He made Charaideo his first permanent capital in 1228 itself.
 
 Which of the statements given above is/are correct?
-', solution_md = '**Idea:** 1 and 2 are right. He reached Namrup on **2 December 1228**, but he kept moving (Tipam, Habung, etc.) and settled at **Charaideo only in 1253**. So 3 is wrong.
+', solution_md = '**Answer: (D) 1 and 2 only.**
+
+### The idea, as a story
+Sukapha isn''t in a hurry. **1228** Khamjang, **Namrup** → Tipam: floods → Abhoypur → **Habung**: floods again → Simaluguri → at last a hill with good soil: **Charaideo**, **1253**. 25 years of looking for a home.
+
+### This question
+1. left Mong Mao **1215** ✓
+2. over the **Patkai**, Namrup **1228** ✓
+3. Charaideo **in 1228** ✗: 1253.
+
+→ **1 and 2 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all three** is the main trap: *in 1228 itself*: small word, big mistake. *Itself, only, never, all*: look twice.
+- **(A)**, **(C)**.
+
+### Dates in a row
+| Year | |
+|---|---|
+| **1215** | leaves |
+| **1228** | Namrup (2 December) |
+| **1253** | **Charaideo** |
+| **1268** | dies |
+
+### *Che-rai-doi*
+= shining town on the hill. Later no longer capital, but always the **holy** place: kings were crowned and buried here: the ***maidams***: World Heritage since **2024**.
+
+### Capitals
+Charaideo → Charagua → Bakata → **Garhgaon** → **Rangpur** → Jorhat
+
+```remember
+1215 go, **1228 come, 1253 settle**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86509,11 +88771,63 @@ Which of the statements given above is/are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The first local tribes of the Brahmaputra valley to come under Sukapha were:', 'The first local tribes of the Brahmaputra valley to come under Sukapha were:
-', '**Idea:** The **Morans** (chief Badaucha) and **Barahis** (chief Thakumtha) were the first. Sukapha used peace with some and force with others.
+', '**Answer: (D) Morans and Barahis.**
+
+### The idea, as a story
+When the newcomers arrive, they find in the jungle south of the river two peoples: **Morans**, chief **Badaucha**, and **Barahis**, chief **Thakumtha**. Sukapha weighs them: about 4,000 people, too many to fight. He invites them, eats with them, marries their daughters, makes them **cooks, wood cutters, doctors** at court: "they''re of one blood with us". And they call him *Aham* / *Asam*.
+
+### This question
+→ **Morans and Barahis**. Option **(D)**.
+
+### Why not the others
+- **(A) Chutiyas and Kacharis** is the main trap: they were **states**, conquered 300 years later.
+- **(B) Khasis, Jaintias**: south hills.
+- **(C) Mishings, Deoris**: north bank; came later.
+
+### Policy
+| To whom | How |
+|---|---|
+| Nagas of the Patkai | terror |
+| **Moran, Barahi** | **friendship, marriage** |
+
+### And later?
+The **Morans** were elephant catchers for the king; out of them came the revolt of **1769**: **Ragha Moran**: the first friends became the most dangerous rebels, because they were later humiliated.
+
+The Barahis melted wholly into the Ahoms. Moran: town and people today.
+
+```remember
+First friends: **M**oran and **B**arahi: cook together, marry.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first local tribes of the Brahmaputra valley to come under Sukapha were:'), stem_md = 'The first local tribes of the Brahmaputra valley to come under Sukapha were:
-', solution_md = '**Idea:** The **Morans** (chief Badaucha) and **Barahis** (chief Thakumtha) were the first. Sukapha used peace with some and force with others.
+', solution_md = '**Answer: (D) Morans and Barahis.**
+
+### The idea, as a story
+When the newcomers arrive, they find in the jungle south of the river two peoples: **Morans**, chief **Badaucha**, and **Barahis**, chief **Thakumtha**. Sukapha weighs them: about 4,000 people, too many to fight. He invites them, eats with them, marries their daughters, makes them **cooks, wood cutters, doctors** at court: "they''re of one blood with us". And they call him *Aham* / *Asam*.
+
+### This question
+→ **Morans and Barahis**. Option **(D)**.
+
+### Why not the others
+- **(A) Chutiyas and Kacharis** is the main trap: they were **states**, conquered 300 years later.
+- **(B) Khasis, Jaintias**: south hills.
+- **(C) Mishings, Deoris**: north bank; came later.
+
+### Policy
+| To whom | How |
+|---|---|
+| Nagas of the Patkai | terror |
+| **Moran, Barahi** | **friendship, marriage** |
+
+### And later?
+The **Morans** were elephant catchers for the king; out of them came the revolt of **1769**: **Ragha Moran**: the first friends became the most dangerous rebels, because they were later humiliated.
+
+The Barahis melted wholly into the Ahoms. Moran: town and people today.
+
+```remember
+First friends: **M**oran and **B**arahi: cook together, marry.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86539,11 +88853,73 @@ Which of the statements given above is/are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Sukapha ran his government with the help of two ministers. They were:', 'Sukapha ran his government with the help of two ministers. They were:
-', '**Idea:** The **Burhagohain** and **Bargohain** (the Patra Mantris of the start). The Barpatragohain came under Suhungmung; Barbarua and Barphukan under Pratap Singha.
+', '**Answer: (D) Burhagohain and Bargohain.**
+
+### The idea, as a story
+A king with two hands: the right one, **Burhagohain** (*Chao Phrang Mong*), the left one, **Bargohain** (*Chao Thao Mong*). Both came with him from Mong Mao, both of noble blood; without them he decides nothing. Later kings added more hands.
+
+### This question
+→ **Burhagohain and Bargohain**. Option **(D)**.
+
+### Why not the others
+| Office | By | When |
+|---|---|---|
+| **Burhagohain, Bargohain** | **Sukapha** | 1228 |
+| **Barpatragohain** | **Suhungmung** | 1527 |
+| **Barbarua, Barphukan** | **Pratap Singha** | 17th c. |
+
+- **(A) Barbarua and Barphukan** is the main trap: the best known pair; 400 years later.
+- **(C)**: mixed.
+- **(B) Rajkhowa, Hazarika**: officers of the paiks.
+
+2 + 1 + 2 = **5**: *Patra Mantris*.
+
+### The words
+*Burha* = old, *Bar* = great, *Gohain* = lord.
+
+### Power
+They could choose a king and take him down: this kept bad kings in check, but in weak times brought chaos (1670-81: seven kings in eleven years).
+
+Offices **hereditary** in certain families for the three Gohains.
+
+```remember
+First two hands: **Burha and Bar Gohain**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Sukapha ran his government with the help of two ministers. They were:'), stem_md = 'Sukapha ran his government with the help of two ministers. They were:
-', solution_md = '**Idea:** The **Burhagohain** and **Bargohain** (the Patra Mantris of the start). The Barpatragohain came under Suhungmung; Barbarua and Barphukan under Pratap Singha.
+', solution_md = '**Answer: (D) Burhagohain and Bargohain.**
+
+### The idea, as a story
+A king with two hands: the right one, **Burhagohain** (*Chao Phrang Mong*), the left one, **Bargohain** (*Chao Thao Mong*). Both came with him from Mong Mao, both of noble blood; without them he decides nothing. Later kings added more hands.
+
+### This question
+→ **Burhagohain and Bargohain**. Option **(D)**.
+
+### Why not the others
+| Office | By | When |
+|---|---|---|
+| **Burhagohain, Bargohain** | **Sukapha** | 1228 |
+| **Barpatragohain** | **Suhungmung** | 1527 |
+| **Barbarua, Barphukan** | **Pratap Singha** | 17th c. |
+
+- **(A) Barbarua and Barphukan** is the main trap: the best known pair; 400 years later.
+- **(C)**: mixed.
+- **(B) Rajkhowa, Hazarika**: officers of the paiks.
+
+2 + 1 + 2 = **5**: *Patra Mantris*.
+
+### The words
+*Burha* = old, *Bar* = great, *Gohain* = lord.
+
+### Power
+They could choose a king and take him down: this kept bad kings in check, but in weak times brought chaos (1670-81: seven kings in eleven years).
+
+Offices **hereditary** in certain families for the three Gohains.
+
+```remember
+First two hands: **Burha and Bar Gohain**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86569,11 +88945,75 @@ Which of the statements given above is/are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '''Mung-dun-sun-kham'', the name Sukapha gave to his kingdom, means:', '''Mung-dun-sun-kham'', the name Sukapha gave to his kingdom, means:
-', '**Idea:** *Mung-dun-sun-kham* = ''the country full of golden gardens''. ''Tiger from heaven'' is the meaning often given for the name **Sukapha** himself.
+', '**Answer: (A) Country full of golden gardens.**
+
+### The idea
+Take it apart: **mung** = country (as in *Mong Mao*, *Suhung**mung***), **dun** = garden, field, **kham** = **gold**. → "Country full of golden gardens".
+
+What is gold? A ripe rice field in November.
+
+### This question, step by step
+→ Option **(A)**.
+
+### Why not the others
+- **(C) Tiger from heaven** is the main trap: this is the meaning of his **own** name: ***Su-ka-pha***: *su* = tiger, *pha* = heaven.
+- **(B) Land of the rising sun**: Japan (Arunachal: land of the dawn).
+- **(D) Valley of the great river**: that''s *Dimasa*-like.
+
+### Small Tai dictionary
+| Word | Means |
+|---|---|
+| **su** | tiger |
+| **pha** | sky, heaven: Suteu**pha**, Subin**pha** ... |
+| **mung** | country |
+| **kham** | gold: *Kham-jang*, *Lung-kham* |
+| **nam** | water: **Nam**rup, **Nam**dang |
+| **chao** | lord |
+
+So nearly every Ahom king is a **tiger** of heaven: Su-...-pha.
+
+### River names: two languages
+*Di-* (Bodo): Dikhow, Dihing. *Nam-* (Tai): Namdang, Namsai. The older layer is *Di-*.
+
+```remember
+**kham** = gold: **golden** gardens.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '''Mung-dun-sun-kham'', the name Sukapha gave to his kingdom, means:'), stem_md = '''Mung-dun-sun-kham'', the name Sukapha gave to his kingdom, means:
-', solution_md = '**Idea:** *Mung-dun-sun-kham* = ''the country full of golden gardens''. ''Tiger from heaven'' is the meaning often given for the name **Sukapha** himself.
+', solution_md = '**Answer: (A) Country full of golden gardens.**
+
+### The idea
+Take it apart: **mung** = country (as in *Mong Mao*, *Suhung**mung***), **dun** = garden, field, **kham** = **gold**. → "Country full of golden gardens".
+
+What is gold? A ripe rice field in November.
+
+### This question, step by step
+→ Option **(A)**.
+
+### Why not the others
+- **(C) Tiger from heaven** is the main trap: this is the meaning of his **own** name: ***Su-ka-pha***: *su* = tiger, *pha* = heaven.
+- **(B) Land of the rising sun**: Japan (Arunachal: land of the dawn).
+- **(D) Valley of the great river**: that''s *Dimasa*-like.
+
+### Small Tai dictionary
+| Word | Means |
+|---|---|
+| **su** | tiger |
+| **pha** | sky, heaven: Suteu**pha**, Subin**pha** ... |
+| **mung** | country |
+| **kham** | gold: *Kham-jang*, *Lung-kham* |
+| **nam** | water: **Nam**rup, **Nam**dang |
+| **chao** | lord |
+
+So nearly every Ahom king is a **tiger** of heaven: Su-...-pha.
+
+### River names: two languages
+*Di-* (Bodo): Dikhow, Dihing. *Nam-* (Tai): Namdang, Namsai. The older layer is *Di-*.
+
+```remember
+**kham** = gold: **golden** gardens.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86604,7 +89044,36 @@ Which of the statements given above is/are correct?
 3. He forced all local people to convert to the Tai religion.
 
 Select the correct answer:
-', '**Idea:** 1 and 2 are right. Statement 3 is the opposite of the truth: Sukapha **respected local religion** and treated locals as equals.
+', '**Answer: (D) 1 and 2 only.**
+
+### The idea, as a story
+How do a few thousand strangers keep a land for 600 years? Not by the sword alone. Sukapha made his men take local wives, sit down to eat with all, take over what was good; and he took **new** land: he cut jungle and built dams, and didn''t rob anybody''s field. Children of such marriages were Ahoms.
+
+### This question
+1. local wives, local customs ✓
+2. opened **new** land ✓
+3. **forced** all to the Tai religion ✗: just the opposite.
+
+→ **1 and 2 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap: conqueror and force: so one thinks.
+- **(A)**: forgets 2.
+- **(C)**: contains 3.
+
+### Opposite direction!
+In the end it was the **Ahoms** who took over the land''s language (Assamese) and faith (Hindu): the few melt into the many.
+
+| | From Ahom to all | From all to Ahom |
+|---|---|---|
+| | the **name** Assam, history writing, wet rice, *me-dam-me-phi* | language, gods, caste |
+
+### Lesson
+"Unity in diversity" as a method of government. So the state speaks of *Bor Asom* ("greater Assam") and **2 December** is *Asom Divas*.
+
+```remember
+Marry, clear the jungle, **force nobody**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following helped Sukapha establish his rule in Assam? 1. He married local women and respected local customs. 2. He presented himself as a...'), stem_md = 'Which of the following helped Sukapha establish his rule in Assam?
@@ -86613,7 +89082,36 @@ Select the correct answer:
 3. He forced all local people to convert to the Tai religion.
 
 Select the correct answer:
-', solution_md = '**Idea:** 1 and 2 are right. Statement 3 is the opposite of the truth: Sukapha **respected local religion** and treated locals as equals.
+', solution_md = '**Answer: (D) 1 and 2 only.**
+
+### The idea, as a story
+How do a few thousand strangers keep a land for 600 years? Not by the sword alone. Sukapha made his men take local wives, sit down to eat with all, take over what was good; and he took **new** land: he cut jungle and built dams, and didn''t rob anybody''s field. Children of such marriages were Ahoms.
+
+### This question
+1. local wives, local customs ✓
+2. opened **new** land ✓
+3. **forced** all to the Tai religion ✗: just the opposite.
+
+→ **1 and 2 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap: conqueror and force: so one thinks.
+- **(A)**: forgets 2.
+- **(C)**: contains 3.
+
+### Opposite direction!
+In the end it was the **Ahoms** who took over the land''s language (Assamese) and faith (Hindu): the few melt into the many.
+
+| | From Ahom to all | From all to Ahom |
+|---|---|---|
+| | the **name** Assam, history writing, wet rice, *me-dam-me-phi* | language, gods, caste |
+
+### Lesson
+"Unity in diversity" as a method of government. So the state speaks of *Bor Asom* ("greater Assam") and **2 December** is *Asom Divas*.
+
+```remember
+Marry, clear the jungle, **force nobody**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86639,11 +89137,67 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '2 December is celebrated in Assam as Sukapha Divas (Asom Divas) because on this day:', '2 December is celebrated in Assam as Sukapha Divas (Asom Divas) because on this day:
-', '**Idea:** Sukapha reached **Namrup** on **2 December 1228**. Saraighat (1671) is remembered on Lachit Divas (24 November).
+', '**Answer: (A) Sukapha reached Namrup after crossing the Patkai.**
+
+### The idea, as a story
+Not a birth, not a coronation: an **arrival**. On **2 December 1228** a tired column comes down from the **Patkai** and stands before the plain at **Namrup**. From this day the history of Ahom Assam is counted.
+
+### This question
+→ **reached Namrup after crossing the Patkai**. Option **(A)**.
+
+### Why not the others
+- **(C) Settled at Charaideo** is the main trap: 1253: 25 years later.
+- **(B) Was born**: 1189, about; no day known.
+- **(D) Saraighat**: March 1671; Lachit: 24 November.
+
+### Arrival days in history
+| Day | Who arrived |
+|---|---|
+| **2 December 1228** | **Sukapha** |
+| 20 May 1498 | Vasco da Gama |
+| 12 October 1492 | Columbus |
+
+### Two names for the day
+*Sukapha Divas* = ***Asom Divas***: since 1996. On it *Assam Baibhav*, *Saurav*, *Gaurav* are announced.
+
+### Patkai today
+**Pangsau Pass** (1,136 m), Changlang; the **Stilwell Road** (Ledo to Kunming), 1945, went over the same mountains; *Lake of No Return* beside it. At **Mohbandha** near Jorhat: *Sukapha Samannay Kshetra*.
+
+```remember
+Day of **arrival**: Namrup, 2 December 1228.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '2 December is celebrated in Assam as Sukapha Divas (Asom Divas) because on this day:'), stem_md = '2 December is celebrated in Assam as Sukapha Divas (Asom Divas) because on this day:
-', solution_md = '**Idea:** Sukapha reached **Namrup** on **2 December 1228**. Saraighat (1671) is remembered on Lachit Divas (24 November).
+', solution_md = '**Answer: (A) Sukapha reached Namrup after crossing the Patkai.**
+
+### The idea, as a story
+Not a birth, not a coronation: an **arrival**. On **2 December 1228** a tired column comes down from the **Patkai** and stands before the plain at **Namrup**. From this day the history of Ahom Assam is counted.
+
+### This question
+→ **reached Namrup after crossing the Patkai**. Option **(A)**.
+
+### Why not the others
+- **(C) Settled at Charaideo** is the main trap: 1253: 25 years later.
+- **(B) Was born**: 1189, about; no day known.
+- **(D) Saraighat**: March 1671; Lachit: 24 November.
+
+### Arrival days in history
+| Day | Who arrived |
+|---|---|
+| **2 December 1228** | **Sukapha** |
+| 20 May 1498 | Vasco da Gama |
+| 12 October 1492 | Columbus |
+
+### Two names for the day
+*Sukapha Divas* = ***Asom Divas***: since 1996. On it *Assam Baibhav*, *Saurav*, *Gaurav* are announced.
+
+### Patkai today
+**Pangsau Pass** (1,136 m), Changlang; the **Stilwell Road** (Ledo to Kunming), 1945, went over the same mountains; *Lake of No Return* beside it. At **Mohbandha** near Jorhat: *Sukapha Samannay Kshetra*.
+
+```remember
+Day of **arrival**: Namrup, 2 December 1228.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86669,11 +89223,71 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The ''Satgharia Ahom'' (Ahoms of the seven houses) were clearly defined by:', 'The ''Satgharia Ahom'' (Ahoms of the seven houses) were clearly defined by:
-', '**Idea:** **Subinpha** (1281–1293) defined the seven noble houses: Chaopha, Burhagohain, Bargohain, Deodhai, Mohan, Bailung and Chiring.
+', '**Answer: (C) Subinpha.**
+
+### The idea, as a story
+Who''s a real Ahom? Those who had come over the Patkai, or also the children of local women? The grandson of the founder, **Subinpha** (1281-93), draws the line: **seven houses** (*sat ghar*): king''s, two ministers'', four of priests and others. The rest are ordinary Ahoms.
+
+### This question
+→ **Subinpha**. Option **(C)**.
+
+### Why not the others
+- **(A) Sukapha** is the main trap: with him came the families, but the list was made later.
+- **(B) Suteupha**: his son; beat the Kacharis back beyond the Dikhow.
+- **(D) Sudangpha**: 1397, Brahmin influence.
+
+### The seven
+**Chaopha** (king), **Burhagohain**, **Bargohain**, **Deodhai**, **Mohan**, **Bailung** (three kinds of priests), **Chiring**.
+
+1 king + 2 ministers + 3 priests + 1 = 7 ✓.
+
+### First four kings
+| King | |
+|---|---|
+| Sukapha 1228-68 | comes |
+| **Suteupha** 1268-81 | |
+| **Subinpha** 1281-93 | **seven houses** |
+| **Sukhangpha** 1293-1332 | Kamata, Rajani |
+
+*Satgharia* stands in books of families to this day: people still say "we''re *Satgharia*".
+
+```remember
+Third king, **seven** houses: **Subinpha**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The ''Satgharia Ahom'' (Ahoms of the seven houses) were clearly defined by:'), stem_md = 'The ''Satgharia Ahom'' (Ahoms of the seven houses) were clearly defined by:
-', solution_md = '**Idea:** **Subinpha** (1281–1293) defined the seven noble houses: Chaopha, Burhagohain, Bargohain, Deodhai, Mohan, Bailung and Chiring.
+', solution_md = '**Answer: (C) Subinpha.**
+
+### The idea, as a story
+Who''s a real Ahom? Those who had come over the Patkai, or also the children of local women? The grandson of the founder, **Subinpha** (1281-93), draws the line: **seven houses** (*sat ghar*): king''s, two ministers'', four of priests and others. The rest are ordinary Ahoms.
+
+### This question
+→ **Subinpha**. Option **(C)**.
+
+### Why not the others
+- **(A) Sukapha** is the main trap: with him came the families, but the list was made later.
+- **(B) Suteupha**: his son; beat the Kacharis back beyond the Dikhow.
+- **(D) Sudangpha**: 1397, Brahmin influence.
+
+### The seven
+**Chaopha** (king), **Burhagohain**, **Bargohain**, **Deodhai**, **Mohan**, **Bailung** (three kinds of priests), **Chiring**.
+
+1 king + 2 ministers + 3 priests + 1 = 7 ✓.
+
+### First four kings
+| King | |
+|---|---|
+| Sukapha 1228-68 | comes |
+| **Suteupha** 1268-81 | |
+| **Subinpha** 1281-93 | **seven houses** |
+| **Sukhangpha** 1293-1332 | Kamata, Rajani |
+
+*Satgharia* stands in books of families to this day: people still say "we''re *Satgharia*".
+
+```remember
+Third king, **seven** houses: **Subinpha**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86699,11 +89313,71 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which Ahom king married Rajani, daughter of the Kamata king Pratapdhvaj, the first marriage of an Ahom king with a Hindu princess?', 'Which Ahom king married Rajani, daughter of the Kamata king Pratapdhvaj, the first marriage of an Ahom king with a Hindu princess?
-', '**Idea:** **Sukhangpha** (1293–1332), after a war with Kamata.
+', '**Answer: (C) Sukhangpha.**
+
+### The idea, as a story
+War with Kamata, no winner. Then the peace gift: Princess **Rajani**, daughter of **Pratapdhvaj**: the first Hindu bride of an Ahom king: **Sukhangpha**. With her come servants, gods, a new language into the palace.
+
+### This question
+→ **Sukhangpha** (1293-1332). Option **(C)**.
+
+### Why not the others
+- **(B) Sukhrangpha** is the main trap: his **son**; only one *r* more! He had trouble with his half-brother *Chao Pulai*, Rajani''s son.
+- **(A) Suteupha**: second king.
+- **(D) Tao Khamti**: 1380-89.
+
+### Tell the two apart
+Sukh**a**ngpha - father - marries. Sukh**ra**ngpha - son - **ra**ge with his brother → office ***Charing Raja***.
+
+### Steps to Hindu custom at the Ahom court
+| King | Step |
+|---|---|
+| **Sukhangpha** 1300 | Hindu bride |
+| **Sudangpha** 1397 | grown up with a Brahmin |
+| **Suhungmung** 1497 | title *Swarganarayan*, Saka |
+| **Pratap Singha** 1603 | temples, Brahmin envoys |
+| **Jayadhvaj** 1654 | first **initiated** Vaishnava |
+| **Gadadhar, Rudra** | Shakta |
+
+350 years for one change: so slowly do customs move.
+
+```remember
+**Rajani** for **Sukhangpha** (without the r).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Ahom king married Rajani, daughter of the Kamata king Pratapdhvaj, the first marriage of an Ahom king with a Hindu princess?'), stem_md = 'Which Ahom king married Rajani, daughter of the Kamata king Pratapdhvaj, the first marriage of an Ahom king with a Hindu princess?
-', solution_md = '**Idea:** **Sukhangpha** (1293–1332), after a war with Kamata.
+', solution_md = '**Answer: (C) Sukhangpha.**
+
+### The idea, as a story
+War with Kamata, no winner. Then the peace gift: Princess **Rajani**, daughter of **Pratapdhvaj**: the first Hindu bride of an Ahom king: **Sukhangpha**. With her come servants, gods, a new language into the palace.
+
+### This question
+→ **Sukhangpha** (1293-1332). Option **(C)**.
+
+### Why not the others
+- **(B) Sukhrangpha** is the main trap: his **son**; only one *r* more! He had trouble with his half-brother *Chao Pulai*, Rajani''s son.
+- **(A) Suteupha**: second king.
+- **(D) Tao Khamti**: 1380-89.
+
+### Tell the two apart
+Sukh**a**ngpha - father - marries. Sukh**ra**ngpha - son - **ra**ge with his brother → office ***Charing Raja***.
+
+### Steps to Hindu custom at the Ahom court
+| King | Step |
+|---|---|
+| **Sukhangpha** 1300 | Hindu bride |
+| **Sudangpha** 1397 | grown up with a Brahmin |
+| **Suhungmung** 1497 | title *Swarganarayan*, Saka |
+| **Pratap Singha** 1603 | temples, Brahmin envoys |
+| **Jayadhvaj** 1654 | first **initiated** Vaishnava |
+| **Gadadhar, Rudra** | Shakta |
+
+350 years for one change: so slowly do customs move.
+
+```remember
+**Rajani** for **Sukhangpha** (without the r).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86729,11 +89403,71 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which Ahom king was treacherously murdered by a Chutiya king?', 'Which Ahom king was treacherously murdered by a Chutiya king?
-', '**Idea:** **Sutupha** (1364–76) was killed by the Chutiya king, which was followed by an interregnum (1376–80). Tao Khamti''s revenge campaign failed.
+', '**Answer: (A) Sutupha.**
+
+### The idea, as a story
+"Come to the boat race!" The Chutiya king smiles; **Sutupha** gets into his boat alone. In the middle of the river the knife. **1376**.
+
+### This question
+→ **Sutupha**. Option **(A)**.
+
+### Why not the others
+- **(B) Sukhrangpha** is the main trap: his predecessor (1332-64): quarrel with Chao Pulai; died in bed.
+- **(C) Supimpha**: 1493-97: a queen married to a Naga chief; killed by his own people.
+- **(D) Sujangpha**: 1407-22, son of Sudangpha.
+
+### What followed
+| Time | |
+|---|---|
+| 1376-80 | no king |
+| 1380-89 | **Tao Khamti**: war of revenge without success; killed by the ministers |
+| 1389-97 | no king |
+| **1397** | **Sudangpha**, *Bamuni Konwar* |
+
+So the three Gohains (then two) governed for twelve years **without** a king: a sign how strong they were.
+
+### Ahom kings murdered: more than a third
+Sutupha, Tao Khamti, Supimpha, **Suhungmung** himself (1539, by a servant, at his son''s order), and most of those of 1670-81.
+
+*Uneasy lies the head that wears a crown.*
+
+```remember
+Boat race 1376: **Sutupha**; revenge: Tao Khamti in vain.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Ahom king was treacherously murdered by a Chutiya king?'), stem_md = 'Which Ahom king was treacherously murdered by a Chutiya king?
-', solution_md = '**Idea:** **Sutupha** (1364–76) was killed by the Chutiya king, which was followed by an interregnum (1376–80). Tao Khamti''s revenge campaign failed.
+', solution_md = '**Answer: (A) Sutupha.**
+
+### The idea, as a story
+"Come to the boat race!" The Chutiya king smiles; **Sutupha** gets into his boat alone. In the middle of the river the knife. **1376**.
+
+### This question
+→ **Sutupha**. Option **(A)**.
+
+### Why not the others
+- **(B) Sukhrangpha** is the main trap: his predecessor (1332-64): quarrel with Chao Pulai; died in bed.
+- **(C) Supimpha**: 1493-97: a queen married to a Naga chief; killed by his own people.
+- **(D) Sujangpha**: 1407-22, son of Sudangpha.
+
+### What followed
+| Time | |
+|---|---|
+| 1376-80 | no king |
+| 1380-89 | **Tao Khamti**: war of revenge without success; killed by the ministers |
+| 1389-97 | no king |
+| **1397** | **Sudangpha**, *Bamuni Konwar* |
+
+So the three Gohains (then two) governed for twelve years **without** a king: a sign how strong they were.
+
+### Ahom kings murdered: more than a third
+Sutupha, Tao Khamti, Supimpha, **Suhungmung** himself (1539, by a servant, at his son''s order), and most of those of 1670-81.
+
+*Uneasy lies the head that wears a crown.*
+
+```remember
+Boat race 1376: **Sutupha**; revenge: Tao Khamti in vain.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86764,7 +89498,34 @@ Select the correct answer:
 3. He shifted the capital to Garhgaon.
 
 Which of the above is/are correct?
-', '**Idea:** 1 and 2 are right. Sudangpha''s capital was **Charagua** (near the Dihing). **Garhgaon** came under Suklenmung (1539–52).
+', '**Answer: (D) 1 and 2 only.**
+
+### The idea, as a story
+Tao Khamti''s younger queen is with child; the jealous elder one has her set on a raft. The raft drifts to **Habung**; a **Brahmin** takes her in; she dies, the boy grows up among his sons. At fifteen the ministers find him: a king! **Sudangpha**, called ***Bamuni Konwar***: "Brahmin prince" (1397). He brings his foster-father and his gods along to the palace.
+
+### This question
+1. grown up at **Habung** ✓
+2. first with ***Singarigharutha***, the coronation ceremony ✓
+3. capital to **Garhgaon** ✗: to **Charagua**.
+
+→ **1 and 2 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap. Garhgaon → *Garhgayan Raja* = **Suklenmung**, 1540: the name helps!
+- **(A)**, **(C)**.
+
+### *Singari-ghar-utha*
+= "going up into the house of *singari* wood". After it the king could strike coins and wear the gold; dear: that''s why Kamaleswar and Chandrakanta had to wait.
+
+### His time
+revolt of the Tipam chiefs; **1401** treaty with Mungkong: Patkai as border.
+
+### Capitals with kings
+Charaideo **Sukapha** - Charagua **Sudangpha** - Bakata **Suhungmung** - Garhgaon **Suklenmung** - Rangpur **Rudra** - Jorhat **Gaurinath**.
+
+```remember
+Raft baby, Brahmin boy: **Bamuni Konwar**, Charagua.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following about Sudangpha (Bamuni Konwar): 1. He was brought up in a Brahmin family at Habung. 2. He was the first Ahom king to perform the...'), stem_md = 'Consider the following about Sudangpha (Bamuni Konwar):
@@ -86773,7 +89534,34 @@ Which of the above is/are correct?
 3. He shifted the capital to Garhgaon.
 
 Which of the above is/are correct?
-', solution_md = '**Idea:** 1 and 2 are right. Sudangpha''s capital was **Charagua** (near the Dihing). **Garhgaon** came under Suklenmung (1539–52).
+', solution_md = '**Answer: (D) 1 and 2 only.**
+
+### The idea, as a story
+Tao Khamti''s younger queen is with child; the jealous elder one has her set on a raft. The raft drifts to **Habung**; a **Brahmin** takes her in; she dies, the boy grows up among his sons. At fifteen the ministers find him: a king! **Sudangpha**, called ***Bamuni Konwar***: "Brahmin prince" (1397). He brings his foster-father and his gods along to the palace.
+
+### This question
+1. grown up at **Habung** ✓
+2. first with ***Singarigharutha***, the coronation ceremony ✓
+3. capital to **Garhgaon** ✗: to **Charagua**.
+
+→ **1 and 2 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap. Garhgaon → *Garhgayan Raja* = **Suklenmung**, 1540: the name helps!
+- **(A)**, **(C)**.
+
+### *Singari-ghar-utha*
+= "going up into the house of *singari* wood". After it the king could strike coins and wear the gold; dear: that''s why Kamaleswar and Chandrakanta had to wait.
+
+### His time
+revolt of the Tipam chiefs; **1401** treaty with Mungkong: Patkai as border.
+
+### Capitals with kings
+Charaideo **Sukapha** - Charagua **Sudangpha** - Bakata **Suhungmung** - Garhgaon **Suklenmung** - Rangpur **Rudra** - Jorhat **Gaurinath**.
+
+```remember
+Raft baby, Brahmin boy: **Bamuni Konwar**, Charagua.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86799,11 +89587,59 @@ Which of the above is/are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The treaty of 1401 between the Ahoms and the king of Mungkong fixed which as the boundary between them?', 'The treaty of 1401 between the Ahoms and the king of Mungkong fixed which as the boundary between them?
-', '**Idea:** After Tao-Chulai''s rebellion, the 1401 treaty fixed the **Patkai** as the boundary with Mungkong (a Shan state).
+', '**Answer: (A) The Patkai hills.**
+
+### The idea, as a story
+A brother of a queen, Tao Sulai, is in love where he shouldn''t be, flees over the mountains and brings the king of **Mungkong** (*Mogaung*, Burma) with an army. After fighting in the hills they meet at a lake, dip their hands into the water, and swear: "This side yours, that side mine." The mountains between: the **Patkai**. **1401**.
+
+### This question
+→ **the Patkai hills**. Option **(A)**.
+
+### Why not the others
+- **(D) Naga hills** is the main trap: near by, but south; inside.
+- **(B) Dikhow**: river in Sivasagar: earlier border with the Kacharis.
+- **(C) Buri Dihing**: river inside Upper Assam.
+
+### *Pat-kai*
+By tradition from the oath: *pat* = cut, *kai* = **cock**: at the treaty a cock was killed: "Who breaks the word shall die like this cock." The old name was *Doi-kau-rong*.
+
+### It still is
+The Patkai is the border **India-Myanmar** to this day. On it: Pangsau Pass, *Nongyang* lake (where the oath was sworn), Dihing Patkai National Park (2021): "Amazon of the East".
+
+### First treaty of the Ahoms
+1401; then 1563, 1639, 1663.
+
+```remember
+Killed cock: **pat-kai**, border since **1401**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The treaty of 1401 between the Ahoms and the king of Mungkong fixed which as the boundary between them?'), stem_md = 'The treaty of 1401 between the Ahoms and the king of Mungkong fixed which as the boundary between them?
-', solution_md = '**Idea:** After Tao-Chulai''s rebellion, the 1401 treaty fixed the **Patkai** as the boundary with Mungkong (a Shan state).
+', solution_md = '**Answer: (A) The Patkai hills.**
+
+### The idea, as a story
+A brother of a queen, Tao Sulai, is in love where he shouldn''t be, flees over the mountains and brings the king of **Mungkong** (*Mogaung*, Burma) with an army. After fighting in the hills they meet at a lake, dip their hands into the water, and swear: "This side yours, that side mine." The mountains between: the **Patkai**. **1401**.
+
+### This question
+→ **the Patkai hills**. Option **(A)**.
+
+### Why not the others
+- **(D) Naga hills** is the main trap: near by, but south; inside.
+- **(B) Dikhow**: river in Sivasagar: earlier border with the Kacharis.
+- **(C) Buri Dihing**: river inside Upper Assam.
+
+### *Pat-kai*
+By tradition from the oath: *pat* = cut, *kai* = **cock**: at the treaty a cock was killed: "Who breaks the word shall die like this cock." The old name was *Doi-kau-rong*.
+
+### It still is
+The Patkai is the border **India-Myanmar** to this day. On it: Pangsau Pass, *Nongyang* lake (where the oath was sworn), Dihing Patkai National Park (2021): "Amazon of the East".
+
+### First treaty of the Ahoms
+1401; then 1563, 1639, 1663.
+
+```remember
+Killed cock: **pat-kai**, border since **1401**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86829,11 +89665,77 @@ Which of the above is/are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Chao Suhungmung was the first Ahom king to adopt a Hindu title. Which title? (APSC 2020)', 'Chao Suhungmung was the first Ahom king to adopt a Hindu title. Which title? (APSC 2020)
-', '**Idea:** **Swarganarayan**. Durlabhnarayan was a Kamata king.
+', '**Answer: (C) Swarganarayan.**
+
+### The idea, as a story
+*Chao-pha* = lord of **heaven**, in Tai. Translate it into Sanskrit: *swarga* = heaven, *narayan*, a god''s name: **Swarganarayan**. So **Suhungmung** could keep his old title and still sound Hindu. After him all kings are called *Swargadeo*.
+
+### This question
+→ **Swarganarayan**. Option **(C)**. (APSC 2020.)
+
+### Why not the others
+- **(D) Jayadhvaj**: a later king''s name (1648-63): *Jayadhvaj **Singha***. The main trap.
+- **(B) Udayaditya**: king in 1671.
+- **(A) Durlabhnarayan**: Kamata.
+
+### Names in two parts
+Each king had a Tai and a Hindu name:
+
+| Tai | Hindu |
+|---|---|
+| **Suhungmung** | **Swarganarayan**, Dihingia Raja |
+| Suklenmung | Garhgayan Raja |
+| Susengpha | **Pratap Singha** |
+| Sutamla | **Jayadhvaj Singha** |
+| Supungmung | Chakradhvaj Singha |
+| Supatpha | **Gadadhar Singha** |
+| Sukhrungpha | **Rudra Singha** |
+
+*Singha* begins with **Pratap** Singha.
+
+### Why just then?
+1523: with the Chutiya land many **Hindu** subjects came: a king must speak to all.
+
+```remember
+Heaven lord: **Chaopha → Swarganarayan**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Chao Suhungmung was the first Ahom king to adopt a Hindu title. Which title? (APSC 2020)'), stem_md = 'Chao Suhungmung was the first Ahom king to adopt a Hindu title. Which title? (APSC 2020)
-', solution_md = '**Idea:** **Swarganarayan**. Durlabhnarayan was a Kamata king.
+', solution_md = '**Answer: (C) Swarganarayan.**
+
+### The idea, as a story
+*Chao-pha* = lord of **heaven**, in Tai. Translate it into Sanskrit: *swarga* = heaven, *narayan*, a god''s name: **Swarganarayan**. So **Suhungmung** could keep his old title and still sound Hindu. After him all kings are called *Swargadeo*.
+
+### This question
+→ **Swarganarayan**. Option **(C)**. (APSC 2020.)
+
+### Why not the others
+- **(D) Jayadhvaj**: a later king''s name (1648-63): *Jayadhvaj **Singha***. The main trap.
+- **(B) Udayaditya**: king in 1671.
+- **(A) Durlabhnarayan**: Kamata.
+
+### Names in two parts
+Each king had a Tai and a Hindu name:
+
+| Tai | Hindu |
+|---|---|
+| **Suhungmung** | **Swarganarayan**, Dihingia Raja |
+| Suklenmung | Garhgayan Raja |
+| Susengpha | **Pratap Singha** |
+| Sutamla | **Jayadhvaj Singha** |
+| Supungmung | Chakradhvaj Singha |
+| Supatpha | **Gadadhar Singha** |
+| Sukhrungpha | **Rudra Singha** |
+
+*Singha* begins with **Pratap** Singha.
+
+### Why just then?
+1523: with the Chutiya land many **Hindu** subjects came: a king must speak to all.
+
+```remember
+Heaven lord: **Chaopha → Swarganarayan**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86865,7 +89767,36 @@ Which of the above is/are correct?
 4. The first census of the kingdom
 
 Select the correct answer:
-', '**Idea:** 1, 2 and 4. The **Barphukan** (and Barbarua) were created by **Pratap Singha** in the 17th century.
+', '**Answer: (A) 1, 2 and 4 only.**
+
+### The idea
+Sort offices by king: Sukapha 2 (Gohains), **Suhungmung 1** (Barpatragohain), **Pratap 2** (Barbarua, Barphukan).
+
+### This question, step by step
+1. Saka instead of Lakli ✓.
+2. **Barpatragohain** ✓.
+3. **Barphukan** ✗: Pratap Singha.
+4. First census ✓ (1510: men counted and put into groups).
+5. **1, 2 and 4 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap: *Barpatragohain* and *Barphukan* begin alike.
+- **(B)**, **(C)** contain 3.
+
+### Who was the first Barpatragohain?
+**Konseng** (*Kancheng*): by the tale a son of king Supimpha''s queen, who''d been given to a Naga chief: so really a half-brother of the king! Suhungmung saw it by his bearing and made him the **third** great minister, against the wish of the other two.
+
+### Suhungmung in five words
+**count, calendar, title, office, conquest**
+
+### 42 years on the throne (1497-1539)
+the longest beside Pratap Singha (38) and Sukhampha (51).
+
+His end: stabbed in sleep by a servant, **Ratiman**, at the wish of his son **Suklenmung**.
+
+```remember
+**Patra**gohain: Suhungmung. **Phukan, Barua**: Pratap.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following are associated with Suhungmung? 1. Adoption of the Saka era in place of the Lakli system 2. Creation of the office of Barpatragohain...'), stem_md = 'Which of the following are associated with Suhungmung?
@@ -86875,7 +89806,36 @@ Select the correct answer:
 4. The first census of the kingdom
 
 Select the correct answer:
-', solution_md = '**Idea:** 1, 2 and 4. The **Barphukan** (and Barbarua) were created by **Pratap Singha** in the 17th century.
+', solution_md = '**Answer: (A) 1, 2 and 4 only.**
+
+### The idea
+Sort offices by king: Sukapha 2 (Gohains), **Suhungmung 1** (Barpatragohain), **Pratap 2** (Barbarua, Barphukan).
+
+### This question, step by step
+1. Saka instead of Lakli ✓.
+2. **Barpatragohain** ✓.
+3. **Barphukan** ✗: Pratap Singha.
+4. First census ✓ (1510: men counted and put into groups).
+5. **1, 2 and 4 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap: *Barpatragohain* and *Barphukan* begin alike.
+- **(B)**, **(C)** contain 3.
+
+### Who was the first Barpatragohain?
+**Konseng** (*Kancheng*): by the tale a son of king Supimpha''s queen, who''d been given to a Naga chief: so really a half-brother of the king! Suhungmung saw it by his bearing and made him the **third** great minister, against the wish of the other two.
+
+### Suhungmung in five words
+**count, calendar, title, office, conquest**
+
+### 42 years on the throne (1497-1539)
+the longest beside Pratap Singha (38) and Sukhampha (51).
+
+His end: stabbed in sleep by a servant, **Ratiman**, at the wish of his son **Suklenmung**.
+
+```remember
+**Patra**gohain: Suhungmung. **Phukan, Barua**: Pratap.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86901,11 +89861,71 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In 1523 the Chutiya kingdom was annexed by the Ahoms. Which officer was appointed to govern it?', 'In 1523 the Chutiya kingdom was annexed by the Ahoms. Which officer was appointed to govern it?
-', '**Idea:** The **Sadiya-khowa Gohain**; the first was **Phrasengmung**. The Marangi-khowa Gohain governed the Kachari land (Dhansiri–Kalang) after 1536.
+', '**Answer: (D) Sadiya-khowa Gohain.**
+
+### The idea, as a story
+When you''ve eaten a new land, you must send somebody who "eats" it for you: ***khowa*** = eater, one who lives on its income. In the east: ***Sadiya*-khowa Gohain**. The first: **Phrasengmung** (*Borgohain*), the hero who later fell in fighting Turbak.
+
+### This question
+→ **Sadiya-khowa Gohain**. Option **(D)**.
+
+### Why not the others
+- **(A) Marangi-khowa Gohain** is the main trap: the same kind of name; but for the **Kachari** land on the **Dhansiri** (1536).
+- **(B) Solal Gohain**: Nagaon, Darrang part; *Kaliabor*.
+- **(C) Barphukan**: a century later; the whole west.
+
+The place in the name helps: Chutiya capital = **Sadiya**.
+
+### Governors of the Ahoms
+| Governor | Land |
+|---|---|
+| **Sadiya-khowa** | east |
+| **Marangi-khowa** | Dhansiri |
+| **Solal** | Kaliabor side |
+| *Kajalimukhia* | Kajali: speaks with the Mughals |
+| *Jagiyal* | Jagi |
+| **Barphukan** | Guwahati |
+
+### End of the office
+1794: **Khamtis** drive the last one out, their chief calls himself *Sadiyakhowa*; the British even recognised him in 1826.
+
+```remember
+Eater of the east: **Sadiya-khowa**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In 1523 the Chutiya kingdom was annexed by the Ahoms. Which officer was appointed to govern it?'), stem_md = 'In 1523 the Chutiya kingdom was annexed by the Ahoms. Which officer was appointed to govern it?
-', solution_md = '**Idea:** The **Sadiya-khowa Gohain**; the first was **Phrasengmung**. The Marangi-khowa Gohain governed the Kachari land (Dhansiri–Kalang) after 1536.
+', solution_md = '**Answer: (D) Sadiya-khowa Gohain.**
+
+### The idea, as a story
+When you''ve eaten a new land, you must send somebody who "eats" it for you: ***khowa*** = eater, one who lives on its income. In the east: ***Sadiya*-khowa Gohain**. The first: **Phrasengmung** (*Borgohain*), the hero who later fell in fighting Turbak.
+
+### This question
+→ **Sadiya-khowa Gohain**. Option **(D)**.
+
+### Why not the others
+- **(A) Marangi-khowa Gohain** is the main trap: the same kind of name; but for the **Kachari** land on the **Dhansiri** (1536).
+- **(B) Solal Gohain**: Nagaon, Darrang part; *Kaliabor*.
+- **(C) Barphukan**: a century later; the whole west.
+
+The place in the name helps: Chutiya capital = **Sadiya**.
+
+### Governors of the Ahoms
+| Governor | Land |
+|---|---|
+| **Sadiya-khowa** | east |
+| **Marangi-khowa** | Dhansiri |
+| **Solal** | Kaliabor side |
+| *Kajalimukhia* | Kajali: speaks with the Mughals |
+| *Jagiyal* | Jagi |
+| **Barphukan** | Guwahati |
+
+### End of the office
+1794: **Khamtis** drive the last one out, their chief calls himself *Sadiyakhowa*; the British even recognised him in 1826.
+
+```remember
+Eater of the east: **Sadiya-khowa**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86931,11 +89951,67 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Dimapur, the capital of the Kachari kingdom, was occupied by which Ahom king? (APSC 2014)', 'Dimapur, the capital of the Kachari kingdom, was occupied by which Ahom king? (APSC 2014)
-', '**Idea:** **Suhungmung**, in 1536; Kachari king **Detchung** was beheaded. Rudra Singha later also forced the Kacharis to submit, but the sack of Dimapur was under Suhungmung.
+', '**Answer: (C) Suhungmung.**
+
+### The idea, as a story
+Dimapur: a town with a brick wall, a moat, gate with holes in the bricks for coloured stones: like Bengal''s. In **1536** the Ahom boats come up the Dhansiri. King **Detchung** flees and dies. The town is given to the jungle; tigers live there till the railway comes in 1903.
+
+### This question
+→ **Suhungmung**. Option **(C)**. (APSC 2014.)
+
+### Why not the others
+- **(A) Rudra Singha** is the main trap: he too took a Kachari capital: **Maibong**, 1706-07.
+- **(B) Gadadhar Singha**: Mughals (1682), Nagas, Miris.
+- **(D) Rajeswar Singha**: 1765: Kachari king Sandhikari called to order.
+
+### Which capital fell to whom?
+| Capital | Year | Ahom king |
+|---|---|---|
+| **Dimapur** | **1536** | **Suhungmung** |
+| **Maibong** | 1706 | **Rudra Singha** |
+| Khaspur | never | (British 1832) |
+
+### Dimapur today
+largest town of **Nagaland**; till 1963 it belonged to Assam.
+
+### Why did the Kacharis lose?
+No guns, a divided nobility; the Ahoms knew the art of building forts.
+
+```remember
+**D**imapur by the **D**ihingia Raja, 1536.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Dimapur, the capital of the Kachari kingdom, was occupied by which Ahom king? (APSC 2014)'), stem_md = 'Dimapur, the capital of the Kachari kingdom, was occupied by which Ahom king? (APSC 2014)
-', solution_md = '**Idea:** **Suhungmung**, in 1536; Kachari king **Detchung** was beheaded. Rudra Singha later also forced the Kacharis to submit, but the sack of Dimapur was under Suhungmung.
+', solution_md = '**Answer: (C) Suhungmung.**
+
+### The idea, as a story
+Dimapur: a town with a brick wall, a moat, gate with holes in the bricks for coloured stones: like Bengal''s. In **1536** the Ahom boats come up the Dhansiri. King **Detchung** flees and dies. The town is given to the jungle; tigers live there till the railway comes in 1903.
+
+### This question
+→ **Suhungmung**. Option **(C)**. (APSC 2014.)
+
+### Why not the others
+- **(A) Rudra Singha** is the main trap: he too took a Kachari capital: **Maibong**, 1706-07.
+- **(B) Gadadhar Singha**: Mughals (1682), Nagas, Miris.
+- **(D) Rajeswar Singha**: 1765: Kachari king Sandhikari called to order.
+
+### Which capital fell to whom?
+| Capital | Year | Ahom king |
+|---|---|---|
+| **Dimapur** | **1536** | **Suhungmung** |
+| **Maibong** | 1706 | **Rudra Singha** |
+| Khaspur | never | (British 1832) |
+
+### Dimapur today
+largest town of **Nagaland**; till 1963 it belonged to Assam.
+
+### Why did the Kacharis lose?
+No guns, a divided nobility; the Ahoms knew the art of building forts.
+
+```remember
+**D**imapur by the **D**ihingia Raja, 1536.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86961,11 +90037,71 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The brave Assamese woman warrior Mula Gabharu died fighting against: (APSC 2020)', 'The brave Assamese woman warrior Mula Gabharu died fighting against: (APSC 2020)
-', '**Idea:** **Turbak**, the Bengal general (1532). She was the wife of the Ahom general Phrasengmung Borgohain.
+', '**Answer: (C) Turbak Khan.**
+
+### The idea, as a story
+1532. **Phrasengmung**, the general, goes to war without the protecting coat: it has to be spun, woven and sewn in **one** night (*kavach kapor*), and his wife couldn''t, being unwell. He falls. **Mula Gabharu** puts on his armour, rides an elephant straight at the enemy leader **Turbak**, for three days; on the fourth he kills her.
+
+### This question
+→ **Turbak Khan**. Option **(C)**. (APSC 2020.)
+
+### Why not the others
+- **(A) Mir Jumla** is the main trap: the most famous invader; 1662.
+- **(B) Det Chung**: Kachari king, 1536.
+- **(D) Mirza Nathan**: 1615 and after.
+
+### How did the war end?
+**Konseng Barpatragohain** beats Turbak at the **Bharali** (1533); he falls; his head is buried at Charaideo; the Ahoms follow up to the **Karatoya**.
+
+Booty: 28 elephants, 850 horses, **cannon**. The prisoners stay: metal workers: the ***Maria*** or *Garia*.
+
+### Names, 1532
+| | |
+|---|---|
+| Sultan of Bengal | Nusrat Shah |
+| general | **Turbak** |
+| woman | **Mula Gabharu** |
+| victor | Konseng |
+
+*Gabharu* = young woman; *Mula* her name.
+
+```remember
+Coat not ready, she fights herself: against **Turbak 1532**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The brave Assamese woman warrior Mula Gabharu died fighting against: (APSC 2020)'), stem_md = 'The brave Assamese woman warrior Mula Gabharu died fighting against: (APSC 2020)
-', solution_md = '**Idea:** **Turbak**, the Bengal general (1532). She was the wife of the Ahom general Phrasengmung Borgohain.
+', solution_md = '**Answer: (C) Turbak Khan.**
+
+### The idea, as a story
+1532. **Phrasengmung**, the general, goes to war without the protecting coat: it has to be spun, woven and sewn in **one** night (*kavach kapor*), and his wife couldn''t, being unwell. He falls. **Mula Gabharu** puts on his armour, rides an elephant straight at the enemy leader **Turbak**, for three days; on the fourth he kills her.
+
+### This question
+→ **Turbak Khan**. Option **(C)**. (APSC 2020.)
+
+### Why not the others
+- **(A) Mir Jumla** is the main trap: the most famous invader; 1662.
+- **(B) Det Chung**: Kachari king, 1536.
+- **(D) Mirza Nathan**: 1615 and after.
+
+### How did the war end?
+**Konseng Barpatragohain** beats Turbak at the **Bharali** (1533); he falls; his head is buried at Charaideo; the Ahoms follow up to the **Karatoya**.
+
+Booty: 28 elephants, 850 horses, **cannon**. The prisoners stay: metal workers: the ***Maria*** or *Garia*.
+
+### Names, 1532
+| | |
+|---|---|
+| Sultan of Bengal | Nusrat Shah |
+| general | **Turbak** |
+| woman | **Mula Gabharu** |
+| victor | Konseng |
+
+*Gabharu* = young woman; *Mula* her name.
+
+```remember
+Coat not ready, she fights herself: against **Turbak 1532**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -86995,7 +90131,45 @@ Select the correct answer:
 2. Turbak
 3. Mir Jumla
 4. Sikandar Shah
-', '**Idea:** **Bakhtiyar (1206) → Sikandar Shah (1362) → Turbak (1532) → Mir Jumla (1662).**
+', '**Answer: (A) 1-4-2-3.**
+
+### The idea
+**1206** Bakhtiyar (1) → **1362** Sikandar Shah (4) → **1532** Turbak (2) → **1662** Mir Jumla (3).
+
+### This question, step by step
+→ **1-4-2-3**. Option **(A)**. (APSC 2022.)
+
+### Why not the others
+- **(D) 1-2-4-3** is the main trap: Turbak and Sikandar exchanged.
+- **(B)**: Sikandar at the end; **(C)** begins with Turbak.
+
+### Two helps
+1. *Shah* of Bengal, 14th century: contemporary of **Firoz Tughluq**.
+2. Turbak: **Mula Gabharu**, Suhungmung: 16th.
+
+### Who ruled in Delhi then?
+| Year | Delhi | Assam |
+|---|---|---|
+| 1206 | Aibak begins | Prithu |
+| 1362 | Firoz Shah Tughluq | Kamata, Bhuyans |
+| 1532 | **Humayun** | Suhungmung |
+| 1662 | **Aurangzeb** | Jayadhvaj Singha |
+
+### How did it end each time?
+| | |
+|---|---|
+| 1206 | destroyed |
+| 1362 | called back |
+| 1533 | beaten, head cut off |
+| 1663 | peace after rain and fever |
+
+Never did an army from the west stay for long above **Guwahati**.
+
+This row was asked in 2022 in more than one form: keep it.
+
+```remember
+**06, 62, 32, 62**: Bakhtiyar, Sikandar, Turbak, Mir Jumla.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange these invasions of Assam in chronological order (APSC 2022): 1. Bakhtiyar Khilji 2. Turbak 3. Mir Jumla 4. Sikandar Shah'), stem_md = 'Arrange these invasions of Assam in chronological order (APSC 2022):
@@ -87003,7 +90177,45 @@ Select the correct answer:
 2. Turbak
 3. Mir Jumla
 4. Sikandar Shah
-', solution_md = '**Idea:** **Bakhtiyar (1206) → Sikandar Shah (1362) → Turbak (1532) → Mir Jumla (1662).**
+', solution_md = '**Answer: (A) 1-4-2-3.**
+
+### The idea
+**1206** Bakhtiyar (1) → **1362** Sikandar Shah (4) → **1532** Turbak (2) → **1662** Mir Jumla (3).
+
+### This question, step by step
+→ **1-4-2-3**. Option **(A)**. (APSC 2022.)
+
+### Why not the others
+- **(D) 1-2-4-3** is the main trap: Turbak and Sikandar exchanged.
+- **(B)**: Sikandar at the end; **(C)** begins with Turbak.
+
+### Two helps
+1. *Shah* of Bengal, 14th century: contemporary of **Firoz Tughluq**.
+2. Turbak: **Mula Gabharu**, Suhungmung: 16th.
+
+### Who ruled in Delhi then?
+| Year | Delhi | Assam |
+|---|---|---|
+| 1206 | Aibak begins | Prithu |
+| 1362 | Firoz Shah Tughluq | Kamata, Bhuyans |
+| 1532 | **Humayun** | Suhungmung |
+| 1662 | **Aurangzeb** | Jayadhvaj Singha |
+
+### How did it end each time?
+| | |
+|---|---|
+| 1206 | destroyed |
+| 1362 | called back |
+| 1533 | beaten, head cut off |
+| 1663 | peace after rain and fever |
+
+Never did an army from the west stay for long above **Guwahati**.
+
+This row was asked in 2022 in more than one form: keep it.
+
+```remember
+**06, 62, 32, 62**: Bakhtiyar, Sikandar, Turbak, Mir Jumla.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87029,11 +90241,73 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Rikkhvan ceremony performed by Suhungmung after the Chutiya victory was meant for:', 'The Rikkhvan ceremony performed by Suhungmung after the Chutiya victory was meant for:
-', '**Idea:** Rikkhvan was a Tai ceremony for **longevity/wellbeing**. Coronation was the Singarigharutha.
+', '**Answer: (C) Long life and wellbeing of the king and kingdom.**
+
+### The idea
+The Tai ceremonies by purpose:
+
+| Ceremony | For |
+|---|---|
+| ***Rikkhvan*** | ***khvan*** = life-spirit: call it back: **long life** |
+| ***Singarigharutha*** | **coronation** |
+| ***Me-dam-me-phi*** | **ancestors** (31 January) |
+| ***Chaklang*** | **marriage** |
+| ***Umpha***, *Saipha* | sacrifice for the fields |
+
+### This question, step by step
+→ **long life and wellbeing**. Option **(C)**.
+
+### Why not the others
+- **(A) Crowning** is the main trap: *Singarigharutha*.
+- **(B) Burying the dead**: *maidam*, by *Gharphalia* and *Lukhurakhun*.
+- **(D) Welcoming Hindu priests**: no.
+
+### What is *khvan*?
+The Tai believe: man has several life-spirits; a shock, war or illness drives them away; then one calls them back with rice, egg and thread. In Thailand and Laos people still do it: *su khwan*, *baci*: a cotton thread round the wrist.
+
+After the Chutiya victory of 1523 King **Suhungmung** had it done at Charaideo: thanks, and protection from the revenge of the dead.
+
+### Who performs?
+*Deodhai, Mohan, Bailung*.
+
+```remember
+***Khvan*** = life-spirit → **long life**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Rikkhvan ceremony performed by Suhungmung after the Chutiya victory was meant for:'), stem_md = 'The Rikkhvan ceremony performed by Suhungmung after the Chutiya victory was meant for:
-', solution_md = '**Idea:** Rikkhvan was a Tai ceremony for **longevity/wellbeing**. Coronation was the Singarigharutha.
+', solution_md = '**Answer: (C) Long life and wellbeing of the king and kingdom.**
+
+### The idea
+The Tai ceremonies by purpose:
+
+| Ceremony | For |
+|---|---|
+| ***Rikkhvan*** | ***khvan*** = life-spirit: call it back: **long life** |
+| ***Singarigharutha*** | **coronation** |
+| ***Me-dam-me-phi*** | **ancestors** (31 January) |
+| ***Chaklang*** | **marriage** |
+| ***Umpha***, *Saipha* | sacrifice for the fields |
+
+### This question, step by step
+→ **long life and wellbeing**. Option **(C)**.
+
+### Why not the others
+- **(A) Crowning** is the main trap: *Singarigharutha*.
+- **(B) Burying the dead**: *maidam*, by *Gharphalia* and *Lukhurakhun*.
+- **(D) Welcoming Hindu priests**: no.
+
+### What is *khvan*?
+The Tai believe: man has several life-spirits; a shock, war or illness drives them away; then one calls them back with rice, egg and thread. In Thailand and Laos people still do it: *su khwan*, *baci*: a cotton thread round the wrist.
+
+After the Chutiya victory of 1523 King **Suhungmung** had it done at Charaideo: thanks, and protection from the revenge of the dead.
+
+### Who performs?
+*Deodhai, Mohan, Bailung*.
+
+```remember
+***Khvan*** = life-spirit → **long life**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87068,7 +90342,42 @@ d. Bamuni Konwar
 2. Suklenmung
 3. Sudangpha
 4. Suhungmung
-', '**Idea:** Dihingia = **Suhungmung**; Garhgayan = **Suklenmung**; Khora (lame) = **Sukhampha**; Bamuni Konwar = **Sudangpha**.
+', '**Answer: (A) a-4, b-2, c-1, d-3.**
+
+### The idea
+The nicknames tell where or how:
+
+- **Dihingia**: lived on the river **Dihing** (Bakata) → **Suhungmung** (4)
+- **Garhgayan**: built **Garhgaon** → **Suklenmung** (2)
+- **Khora** = **lame** → **Sukhampha** (1)
+- **Bamuni** = grown up with a Brahmin → **Sudangpha** (3)
+
+### This question, step by step
+1. d-3 (Bamuni, surest): (A), (B), (C).
+2. b-2 → (A). a-4 ✓, c-1 ✓. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanges Dihingia and Garhgayan: the main trap: father and son!
+- **(C)** exchanges the lame one.
+
+### Row
+Sudangpha 1397 → ... → **Suhungmung** 1497 → **Suklenmung** 1539 → **Sukhampha** 1552 → Pratap 1603
+
+### More nicknames
+| Name | King |
+|---|---|
+| **Burha Raja** (old) | Pratap Singha |
+| **Bhaga Raja** (deposed) | Surampha |
+| *Naria Raja* (sick) | Sutingpha |
+| **Bhagania Raja** (fled) | Jayadhvaj |
+| **Lora Raja** (boy) | Sulikpha |
+| *Parvatiya Raja* | Sudaipha |
+
+The people''s humour gives the best memory hooks.
+
+```remember
+River **Dihing**, town **Garh**, **lame**, **Bamun**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the nickname with the king: a. Dihingia Raja b. Garhgayan Raja c. Khora Raja d. Bamuni Konwar 1. Sukhampha 2. Suklenmung 3. Sudangpha 4. Suhungmung'), stem_md = 'Match the nickname with the king:
@@ -87081,7 +90390,42 @@ d. Bamuni Konwar
 2. Suklenmung
 3. Sudangpha
 4. Suhungmung
-', solution_md = '**Idea:** Dihingia = **Suhungmung**; Garhgayan = **Suklenmung**; Khora (lame) = **Sukhampha**; Bamuni Konwar = **Sudangpha**.
+', solution_md = '**Answer: (A) a-4, b-2, c-1, d-3.**
+
+### The idea
+The nicknames tell where or how:
+
+- **Dihingia**: lived on the river **Dihing** (Bakata) → **Suhungmung** (4)
+- **Garhgayan**: built **Garhgaon** → **Suklenmung** (2)
+- **Khora** = **lame** → **Sukhampha** (1)
+- **Bamuni** = grown up with a Brahmin → **Sudangpha** (3)
+
+### This question, step by step
+1. d-3 (Bamuni, surest): (A), (B), (C).
+2. b-2 → (A). a-4 ✓, c-1 ✓. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanges Dihingia and Garhgayan: the main trap: father and son!
+- **(C)** exchanges the lame one.
+
+### Row
+Sudangpha 1397 → ... → **Suhungmung** 1497 → **Suklenmung** 1539 → **Sukhampha** 1552 → Pratap 1603
+
+### More nicknames
+| Name | King |
+|---|---|
+| **Burha Raja** (old) | Pratap Singha |
+| **Bhaga Raja** (deposed) | Surampha |
+| *Naria Raja* (sick) | Sutingpha |
+| **Bhagania Raja** (fled) | Jayadhvaj |
+| **Lora Raja** (boy) | Sulikpha |
+| *Parvatiya Raja* | Sudaipha |
+
+The people''s humour gives the best memory hooks.
+
+```remember
+River **Dihing**, town **Garh**, **lame**, **Bamun**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87107,11 +90451,73 @@ d. Bamuni Konwar
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Treaty of Majuli (1563) was signed after the Ahoms were defeated by:', 'The Treaty of Majuli (1563) was signed after the Ahoms were defeated by:
-', '**Idea:** The **Koch** army of **Naranarayan** and **Chilarai** beat the Ahoms at Dikhow and Handia (1562). King: **Sukhampha**.
+', '**Answer: (C) The Koches under Naranarayan and Chilarai.**
+
+### The idea, as a story
+**Majuli, 1563**: the island in the middle of the river, right between both armies. The loser: lame king **Sukhampha**, hiding in the Naga hills. The winners: two brothers from the west, **Naranarayan** and **Chilarai**.
+
+### This question
+→ **Koches**. Option **(C)**.
+
+### Why not the others
+- **(A) Mughals** is the main trap: with them **Asurar Ali** (1639) and **Ghilajharighat** (1663).
+- **(B) Kacharis**: were beaten.
+- **(D) Burmese**: 1817 and later.
+
+### A trick of the Koch
+At **Pichala** they put Brahmins and cows in front of the army (some tell it of the 1540s): the Ahoms didn''t want to shoot at them, and gave way.
+
+### Terms
+north bank; hostages, among them the king''s brother **Sundar Gohain**; 60 elephants, 60 maidens, gold, silver.
+
+### Afterwards the Ahoms learnt
+1. better forts and boats
+2. counting men properly → **paik** order of Momai Tamuli
+3. never again alone against two
+
+So a defeat made them ready for the **Mughals**.
+
+### Treaty ↔ king
+Majuli: **Sukhampha**. Asurar Ali: **Pratap**. Ghilajharighat: **Jayadhvaj**.
+
+```remember
+Island of peace after the **kite**: Koch 1563.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Treaty of Majuli (1563) was signed after the Ahoms were defeated by:'), stem_md = 'The Treaty of Majuli (1563) was signed after the Ahoms were defeated by:
-', solution_md = '**Idea:** The **Koch** army of **Naranarayan** and **Chilarai** beat the Ahoms at Dikhow and Handia (1562). King: **Sukhampha**.
+', solution_md = '**Answer: (C) The Koches under Naranarayan and Chilarai.**
+
+### The idea, as a story
+**Majuli, 1563**: the island in the middle of the river, right between both armies. The loser: lame king **Sukhampha**, hiding in the Naga hills. The winners: two brothers from the west, **Naranarayan** and **Chilarai**.
+
+### This question
+→ **Koches**. Option **(C)**.
+
+### Why not the others
+- **(A) Mughals** is the main trap: with them **Asurar Ali** (1639) and **Ghilajharighat** (1663).
+- **(B) Kacharis**: were beaten.
+- **(D) Burmese**: 1817 and later.
+
+### A trick of the Koch
+At **Pichala** they put Brahmins and cows in front of the army (some tell it of the 1540s): the Ahoms didn''t want to shoot at them, and gave way.
+
+### Terms
+north bank; hostages, among them the king''s brother **Sundar Gohain**; 60 elephants, 60 maidens, gold, silver.
+
+### Afterwards the Ahoms learnt
+1. better forts and boats
+2. counting men properly → **paik** order of Momai Tamuli
+3. never again alone against two
+
+So a defeat made them ready for the **Mughals**.
+
+### Treaty ↔ king
+Majuli: **Sukhampha**. Asurar Ali: **Pratap**. Ghilajharighat: **Jayadhvaj**.
+
+```remember
+Island of peace after the **kite**: Koch 1563.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87137,11 +90543,71 @@ d. Bamuni Konwar
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The earliest Ahom coins that still exist belong to the reign of:', 'The earliest Ahom coins that still exist belong to the reign of:
-', '**Idea:** **Suklenmung** (1539–52), the Garhgayan Raja.
+', '**Answer: (D) Suklenmung.**
+
+### The idea, as a story
+A king who builds a new capital, **Garhgaon**, and roads (*Naga Ali*), wants his name to go from hand to hand: coins, **1543-44**. Eight-sided, silver, with **Ahom** letters. Older ones may have been, but none has been found.
+
+### This question
+*earliest that still **exist*** → **Suklenmung**. Option **(D)**.
+
+### Why not the others
+- **(A) Sukapha** is the main trap: founder; but in his time one traded by barter.
+- **(C) Pratap Singha**: from 1603.
+- **(B) Rudra Singha**: 1696: coins every year.
+
+### Why so late?
+The *paik* pays with **work**, not with money. A state that needs no cash needs no mint. Coins then were for show and foreign trade.
+
+### Shape: eight corners
+because the *Yogini Tantra* calls Kamarupa *octagonal*.
+
+### Weights
+| Name | Part |
+|---|---|
+| *Mohur* | gold |
+| *Taka* | silver, 11.3 g |
+| *Adhali*, *Maha*, *Adhmahia*, *Charatiya* | half, quarter, eighth, sixteenth |
+
+Copper they never struck: small change was **cowries**.
+
+```remember
+New town, first coins: **Suklenmung**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The earliest Ahom coins that still exist belong to the reign of:'), stem_md = 'The earliest Ahom coins that still exist belong to the reign of:
-', solution_md = '**Idea:** **Suklenmung** (1539–52), the Garhgayan Raja.
+', solution_md = '**Answer: (D) Suklenmung.**
+
+### The idea, as a story
+A king who builds a new capital, **Garhgaon**, and roads (*Naga Ali*), wants his name to go from hand to hand: coins, **1543-44**. Eight-sided, silver, with **Ahom** letters. Older ones may have been, but none has been found.
+
+### This question
+*earliest that still **exist*** → **Suklenmung**. Option **(D)**.
+
+### Why not the others
+- **(A) Sukapha** is the main trap: founder; but in his time one traded by barter.
+- **(C) Pratap Singha**: from 1603.
+- **(B) Rudra Singha**: 1696: coins every year.
+
+### Why so late?
+The *paik* pays with **work**, not with money. A state that needs no cash needs no mint. Coins then were for show and foreign trade.
+
+### Shape: eight corners
+because the *Yogini Tantra* calls Kamarupa *octagonal*.
+
+### Weights
+| Name | Part |
+|---|---|
+| *Mohur* | gold |
+| *Taka* | silver, 11.3 g |
+| *Adhali*, *Maha*, *Adhmahia*, *Charatiya* | half, quarter, eighth, sixteenth |
+
+Copper they never struck: small change was **cowries**.
+
+```remember
+New town, first coins: **Suklenmung**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87170,14 +90636,78 @@ d. Bamuni Konwar
 1. They were created during the 16th century.
 2. They aided decentralisation of power.
 3. They were as much agents of the central government as autonomous heads of their areas.
-', '**Idea:** **2 and 3.** Pratap Singha created them in the early **17th** century, so 1 is wrong.
+', '**Answer: (A) 2 and 3 only.**
+
+### The idea
+Check the century: Pratap Singha ruled **1603-41** = the **17th** century.
+
+### This question, step by step
+1. Created in the **16th** century ✗.
+2. Decentralisation: two men for two halves ✓.
+3. Both agents of the king and masters in their area ✓.
+4. **2 and 3 only**. Option **(A)**. (APSC 2022.)
+
+### Why not the others
+- **(D) all** is the main trap: *16..* looks like 16th century! **1603 is 17th**: number of the century = first two digits **+ 1**.
+- **(B)**, **(C)** contain 1.
+
+### Two men
+| | **Barbarua** | **Barphukan** |
+|---|---|---|
+| area | Upper Assam, east of Kaliabor | west |
+| seat | at court | **Guwahati** |
+| paiks | 14,000 | 14,000 (or so) |
+| first | **Momai Tamuli** | **Langi Panisiya** |
+| tasks | justice, all departments | justice, army, **foreign affairs** with the west |
+
+### Why needed?
+The realm had doubled; the Mughals at the door; a king at Garhgaon can''t answer a letter from Dhaka in time.
+
+### And the danger
+Barphukan so far away: **Laluk Sola** sold Guwahati (1679), **Badan Chandra** brought the Burmese (1817).
+
+```remember
+16**03** = **17th** century.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which statements regarding the offices of Barbarua and Barphukan are correct? (APSC 2022) 1. They were created during the 16th century. 2. They aided...'), stem_md = 'Which statements regarding the offices of Barbarua and Barphukan are correct? (APSC 2022)
 1. They were created during the 16th century.
 2. They aided decentralisation of power.
 3. They were as much agents of the central government as autonomous heads of their areas.
-', solution_md = '**Idea:** **2 and 3.** Pratap Singha created them in the early **17th** century, so 1 is wrong.
+', solution_md = '**Answer: (A) 2 and 3 only.**
+
+### The idea
+Check the century: Pratap Singha ruled **1603-41** = the **17th** century.
+
+### This question, step by step
+1. Created in the **16th** century ✗.
+2. Decentralisation: two men for two halves ✓.
+3. Both agents of the king and masters in their area ✓.
+4. **2 and 3 only**. Option **(A)**. (APSC 2022.)
+
+### Why not the others
+- **(D) all** is the main trap: *16..* looks like 16th century! **1603 is 17th**: number of the century = first two digits **+ 1**.
+- **(B)**, **(C)** contain 1.
+
+### Two men
+| | **Barbarua** | **Barphukan** |
+|---|---|---|
+| area | Upper Assam, east of Kaliabor | west |
+| seat | at court | **Guwahati** |
+| paiks | 14,000 | 14,000 (or so) |
+| first | **Momai Tamuli** | **Langi Panisiya** |
+| tasks | justice, all departments | justice, army, **foreign affairs** with the west |
+
+### Why needed?
+The realm had doubled; the Mughals at the door; a king at Garhgaon can''t answer a letter from Dhaka in time.
+
+### And the danger
+Barphukan so far away: **Laluk Sola** sold Guwahati (1679), **Badan Chandra** brought the Burmese (1817).
+
+```remember
+16**03** = **17th** century.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87212,7 +90742,41 @@ d. Sadiya-khowa Gohain
 2. Phrasengmung
 3. Langi Panisiya
 4. Momai Tamuli
-', '**Idea:** Barbarua **Momai Tamuli**; Barphukan **Langi Panisiya**; Barpatragohain **Konseng**; Sadiya-khowa **Phrasengmung**.
+', '**Answer: (A) a-4, b-3, c-1, d-2.**
+
+### The idea
+Four firsts:
+
+- **Barbarua: Momai Tamuli** (Lachit''s father) → a-4
+- **Barphukan: Langi Panisiya** → b-3
+- **Barpatragohain: Konseng** → c-1
+- **Sadiya-khowa: Phrasengmung** → d-2
+
+### This question, step by step
+1. a-4: (A), (C).
+2. c-1 → **(A)**.
+
+### Why not the others
+- **(B)** exchanges Barbarua and Barphukan: the main trap: Lachit was Barphukan, so one takes his father for one too.
+- **(C)** exchanges Konseng and Phrasengmung.
+- **(D)**: Konseng as Barbarua.
+
+### Stories to the names
+| Name | Story |
+|---|---|
+| **Momai Tamuli** | *momai* = uncle, *tamuli* = betel man: pawned as a bond servant, seen by the king working in the garden |
+| **Langi Panisiya** | *pani-siya*: bailed out the water from the king''s boat: brave at Hajo |
+| **Konseng** | Naga chief''s house: king''s half-brother |
+| **Phrasengmung** | husband of **Mula Gabharu** |
+
+Two of the four rose from the bottom by work: under Pratap Singha this was possible.
+
+### Lachit
+Barphukan **1667**, the fifth or so.
+
+```remember
+Garden man **Barua**, boat man **Phukan**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the office with its first holder: a. Barbarua b. Barphukan c. Barpatragohain d. Sadiya-khowa Gohain 1. Konseng 2. Phrasengmung 3. Langi Panisiya 4....'), stem_md = 'Match the office with its first holder:
@@ -87225,7 +90789,41 @@ d. Sadiya-khowa Gohain
 2. Phrasengmung
 3. Langi Panisiya
 4. Momai Tamuli
-', solution_md = '**Idea:** Barbarua **Momai Tamuli**; Barphukan **Langi Panisiya**; Barpatragohain **Konseng**; Sadiya-khowa **Phrasengmung**.
+', solution_md = '**Answer: (A) a-4, b-3, c-1, d-2.**
+
+### The idea
+Four firsts:
+
+- **Barbarua: Momai Tamuli** (Lachit''s father) → a-4
+- **Barphukan: Langi Panisiya** → b-3
+- **Barpatragohain: Konseng** → c-1
+- **Sadiya-khowa: Phrasengmung** → d-2
+
+### This question, step by step
+1. a-4: (A), (C).
+2. c-1 → **(A)**.
+
+### Why not the others
+- **(B)** exchanges Barbarua and Barphukan: the main trap: Lachit was Barphukan, so one takes his father for one too.
+- **(C)** exchanges Konseng and Phrasengmung.
+- **(D)**: Konseng as Barbarua.
+
+### Stories to the names
+| Name | Story |
+|---|---|
+| **Momai Tamuli** | *momai* = uncle, *tamuli* = betel man: pawned as a bond servant, seen by the king working in the garden |
+| **Langi Panisiya** | *pani-siya*: bailed out the water from the king''s boat: brave at Hajo |
+| **Konseng** | Naga chief''s house: king''s half-brother |
+| **Phrasengmung** | husband of **Mula Gabharu** |
+
+Two of the four rose from the bottom by work: under Pratap Singha this was possible.
+
+### Lachit
+Barphukan **1667**, the fifth or so.
+
+```remember
+Garden man **Barua**, boat man **Phukan**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87251,11 +90849,73 @@ d. Sadiya-khowa Gohain
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The title of the overall administrative head of the Lower Assam region during Ahom rule was: (APSC 2013)', 'The title of the overall administrative head of the Lower Assam region during Ahom rule was: (APSC 2013)
-', '**Idea:** The **Barphukan**, viceroy of the west (HQ Kaliabar, then Kajali, later Guwahati).
+', '**Answer: (A) Barphukan.**
+
+### The idea, as a story
+The king sits in Garhgaon; Guwahati is two weeks away. There he needs a second I: the ***Bar-phukan***: "great Phukan": viceroy from Kaliabor to Goalpara, judge, general and foreign minister for the west.
+
+### This question
+Lower Assam → **Barphukan**. Option **(A)**. (APSC 2013.)
+
+### Why not the others
+- **(C) Barpatragohain** is the main trap: minister at court.
+- **(B) Rajkhowa**: over 3,000 paiks.
+- **(D) Khongea Barua**: a small officer.
+
+### Seats of the Barphukan
+**Kaliabor** → **Kajali** → **Guwahati** (after 1667): moving west with the border.
+
+### All Barphukans to know
+| Name | Known for |
+|---|---|
+| **Langi Panisiya** | first |
+| **Lachit** | 1667-72: **Saraighat** |
+| **Laluk Sola** | gave up Guwahati, 1679 |
+| *Sandikoi* | Itakhuli 1682 |
+| **Kalia Bhomora** | wanted to bridge the river at Tezpur; bridge of 1987 has his name |
+| **Badan Chandra** | Burmese, 1817 |
+
+### Council in Guwahati
+six Phukans: *Dopdar*: so a small government of its own.
+
+```remember
+Upper: Barbarua. **Lower: Barphukan**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The title of the overall administrative head of the Lower Assam region during Ahom rule was: (APSC 2013)'), stem_md = 'The title of the overall administrative head of the Lower Assam region during Ahom rule was: (APSC 2013)
-', solution_md = '**Idea:** The **Barphukan**, viceroy of the west (HQ Kaliabar, then Kajali, later Guwahati).
+', solution_md = '**Answer: (A) Barphukan.**
+
+### The idea, as a story
+The king sits in Garhgaon; Guwahati is two weeks away. There he needs a second I: the ***Bar-phukan***: "great Phukan": viceroy from Kaliabor to Goalpara, judge, general and foreign minister for the west.
+
+### This question
+Lower Assam → **Barphukan**. Option **(A)**. (APSC 2013.)
+
+### Why not the others
+- **(C) Barpatragohain** is the main trap: minister at court.
+- **(B) Rajkhowa**: over 3,000 paiks.
+- **(D) Khongea Barua**: a small officer.
+
+### Seats of the Barphukan
+**Kaliabor** → **Kajali** → **Guwahati** (after 1667): moving west with the border.
+
+### All Barphukans to know
+| Name | Known for |
+|---|---|
+| **Langi Panisiya** | first |
+| **Lachit** | 1667-72: **Saraighat** |
+| **Laluk Sola** | gave up Guwahati, 1679 |
+| *Sandikoi* | Itakhuli 1682 |
+| **Kalia Bhomora** | wanted to bridge the river at Tezpur; bridge of 1987 has his name |
+| **Badan Chandra** | Burmese, 1817 |
+
+### Council in Guwahati
+six Phukans: *Dopdar*: so a small government of its own.
+
+```remember
+Upper: Barbarua. **Lower: Barphukan**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87286,7 +90946,36 @@ d. Sadiya-khowa Gohain
 3. He signed the Treaty of Ghilajharighat with Mir Jumla.
 
 Which is/are correct?
-', '**Idea:** 1 and 2. He signed the **Treaty of Asurar Ali (1639)**, not Ghilajharighat (1663), which came after his time.
+', '**Answer: (C) 1 and 2 only.**
+
+### The idea
+When did he live? Active under **Pratap Singha** and a bit after: till about 1650. A treaty of **1663**: he was dead.
+
+### This question, step by step
+1. Put the paik system in order (1608-09) ✓.
+2. Each woman must spin a measure of yarn by evening; the men make baskets ✓: "Before the sun sets the *sereki* must be full."
+3. **Ghilajharighat** ✗: 1663; he signed **Asurar Ali** 1639.
+4. **1 and 2 only**. Option **(C)**.
+
+### Why not the others
+- **(D) all** is the main trap: he **did** sign a treaty with the Mughals: the other one.
+- **(A)**: 2 sounds too odd, but it''s true.
+- **(B)** contains 3.
+
+### Who signed what?
+| Treaty | Ahom | Mughal |
+|---|---|---|
+| **Asurar Ali 1639** | **Momai Tamuli** | **Allah Yar Khan** |
+| **Ghilajharighat 1663** | **Atan Buragohain** | **Mir Jumla**, Dilir Khan |
+
+### His order for the village
+raised paths, tanks, betel and bamboo round the house; each village mixed of all trades: weaver, potter, smith: this is the pattern of the Assamese village till today.
+
+Children: **Lachit**, Laluk, *Bharadhara*, **Pakhori Gabharu** (queen).
+
+```remember
+Father of the village: paiks, looms, **1639**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following about Momai Tamuli Barbarua: 1. He reorganised the paik system and fixed quotas of paiks for officers. 2. He made spinning and...'), stem_md = 'Consider the following about Momai Tamuli Barbarua:
@@ -87295,7 +90984,36 @@ Which is/are correct?
 3. He signed the Treaty of Ghilajharighat with Mir Jumla.
 
 Which is/are correct?
-', solution_md = '**Idea:** 1 and 2. He signed the **Treaty of Asurar Ali (1639)**, not Ghilajharighat (1663), which came after his time.
+', solution_md = '**Answer: (C) 1 and 2 only.**
+
+### The idea
+When did he live? Active under **Pratap Singha** and a bit after: till about 1650. A treaty of **1663**: he was dead.
+
+### This question, step by step
+1. Put the paik system in order (1608-09) ✓.
+2. Each woman must spin a measure of yarn by evening; the men make baskets ✓: "Before the sun sets the *sereki* must be full."
+3. **Ghilajharighat** ✗: 1663; he signed **Asurar Ali** 1639.
+4. **1 and 2 only**. Option **(C)**.
+
+### Why not the others
+- **(D) all** is the main trap: he **did** sign a treaty with the Mughals: the other one.
+- **(A)**: 2 sounds too odd, but it''s true.
+- **(B)** contains 3.
+
+### Who signed what?
+| Treaty | Ahom | Mughal |
+|---|---|---|
+| **Asurar Ali 1639** | **Momai Tamuli** | **Allah Yar Khan** |
+| **Ghilajharighat 1663** | **Atan Buragohain** | **Mir Jumla**, Dilir Khan |
+
+### His order for the village
+raised paths, tanks, betel and bamboo round the house; each village mixed of all trades: weaver, potter, smith: this is the pattern of the Assamese village till today.
+
+Children: **Lachit**, Laluk, *Bharadhara*, **Pakhori Gabharu** (queen).
+
+```remember
+Father of the village: paiks, looms, **1639**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87321,11 +91039,77 @@ Which is/are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following titles belonged to Pratap Singha?', 'Which of the following titles belonged to Pratap Singha?
-', '**Idea:** Pratap Singha (Susengpha) was **Burha Raja, Buddhi Swarganarayan, Gajapati**. Swarganarayan alone was Suhungmung''s title.
+', '**Answer: (D) Burha Raja, Buddhi Swarganarayan and Gajapati.**
+
+### The idea
+**Pratap Singha** came to the throne **old** (about 58) and ruled 38 years: *Burha Raja* = old king; was **wise**: *Buddhi* Swarganarayan; collected **elephants**, a thousand, and founded *Gajpur*, elephant town: ***Gaja-pati***.
+
+### This question, step by step
+→ **Burha Raja, Buddhi Swarganarayan, Gajapati**. Option **(D)**.
+
+### Why not the others
+- **(A) Swarganarayan only** is the main trap: this without *Buddhi* is **Suhungmung**.
+- **(B) Dihingia Raja**: Suhungmung too.
+- **(C) Bhagania Raja** (= fled: Jayadhvaj), **Khora Raja** (= lame: Sukhampha).
+
+### Pratap Singha, the builder of the state
+| Field | What |
+|---|---|
+| offices | **Barbarua, Barphukan** |
+| people | **paik** order, census |
+| Mughals | **Samdhara 1616**; Asurar Ali 1639 |
+| hills | **posa** |
+| west | Raja of **Darrang** |
+| building | roads, bridges, *Ladoigarh*, temples Dergaon (**Negheriting**), Biswanath |
+| markets | *hats* at the borders |
+
+First king with ***Singha***.
+
+### Tai name
+*Su-seng-pha*.
+
+He wished for a thousand elephants: hence *Gajpur*.
+
+```remember
+**Old, wise, elephants**: Pratap.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following titles belonged to Pratap Singha?'), stem_md = 'Which of the following titles belonged to Pratap Singha?
-', solution_md = '**Idea:** Pratap Singha (Susengpha) was **Burha Raja, Buddhi Swarganarayan, Gajapati**. Swarganarayan alone was Suhungmung''s title.
+', solution_md = '**Answer: (D) Burha Raja, Buddhi Swarganarayan and Gajapati.**
+
+### The idea
+**Pratap Singha** came to the throne **old** (about 58) and ruled 38 years: *Burha Raja* = old king; was **wise**: *Buddhi* Swarganarayan; collected **elephants**, a thousand, and founded *Gajpur*, elephant town: ***Gaja-pati***.
+
+### This question, step by step
+→ **Burha Raja, Buddhi Swarganarayan, Gajapati**. Option **(D)**.
+
+### Why not the others
+- **(A) Swarganarayan only** is the main trap: this without *Buddhi* is **Suhungmung**.
+- **(B) Dihingia Raja**: Suhungmung too.
+- **(C) Bhagania Raja** (= fled: Jayadhvaj), **Khora Raja** (= lame: Sukhampha).
+
+### Pratap Singha, the builder of the state
+| Field | What |
+|---|---|
+| offices | **Barbarua, Barphukan** |
+| people | **paik** order, census |
+| Mughals | **Samdhara 1616**; Asurar Ali 1639 |
+| hills | **posa** |
+| west | Raja of **Darrang** |
+| building | roads, bridges, *Ladoigarh*, temples Dergaon (**Negheriting**), Biswanath |
+| markets | *hats* at the borders |
+
+First king with ***Singha***.
+
+### Tai name
+*Su-seng-pha*.
+
+He wished for a thousand elephants: hence *Gajpur*.
+
+```remember
+**Old, wise, elephants**: Pratap.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87356,7 +91140,37 @@ Which is/are correct?
 3. Four paiks (later three) formed a got.
 
 Which are correct?
-', '**Idea:** 1 and 3. **Ga-mati** was **non-hereditary and non-transferable**: he could not sell it or pass it on.
+', '**Answer: (B) 1 and 3 only.**
+
+### The idea
+***Ga-mati*** = land for the **body** (*ga*): given for your labour. When the body is gone, the land goes back. So it can''t be sold.
+
+### This question, step by step
+1. Men of 16 to 50 registered ✓.
+2. two puras which he could **sell or leave to his son** ✗: state property.
+3. four, later three, make a *got* ✓.
+4. **1 and 3 only**. Option **(B)**.
+
+### Why not the others
+- **(D) all** is the main trap: *two puras of ga-mati* is right, and one overlooks the end of the sentence. In long statements the mistake sits at the **end**.
+- **(A)**, **(C)** contain 2.
+
+### How does a *got* work?
+Four men; **one** is away with the king for three months, the others till his field. Next quarter the next: so each serves a quarter of the year. In war two or three go at once.
+
+### Numbers
+| | |
+|---|---|
+| 1 pura | 4 bighas, about 1.3 acre |
+| ga-mati | 2 puras = 8 bighas of wet rice, free of tax |
+| house land (*bari*) | own, can be inherited |
+| pays | 1 rupee poll tax later |
+
+With **Rajeswar Singha** (or Purnananda) 4 → 3 men.
+
+```remember
+*Ga* = body: **land for work**, not for sale.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements about the paik system: 1. Every adult male between 16 and 50 was registered as a paik. 2. Each paik got two puras of...'), stem_md = 'Consider the following statements about the paik system:
@@ -87365,7 +91179,37 @@ Which are correct?
 3. Four paiks (later three) formed a got.
 
 Which are correct?
-', solution_md = '**Idea:** 1 and 3. **Ga-mati** was **non-hereditary and non-transferable**: he could not sell it or pass it on.
+', solution_md = '**Answer: (B) 1 and 3 only.**
+
+### The idea
+***Ga-mati*** = land for the **body** (*ga*): given for your labour. When the body is gone, the land goes back. So it can''t be sold.
+
+### This question, step by step
+1. Men of 16 to 50 registered ✓.
+2. two puras which he could **sell or leave to his son** ✗: state property.
+3. four, later three, make a *got* ✓.
+4. **1 and 3 only**. Option **(B)**.
+
+### Why not the others
+- **(D) all** is the main trap: *two puras of ga-mati* is right, and one overlooks the end of the sentence. In long statements the mistake sits at the **end**.
+- **(A)**, **(C)** contain 2.
+
+### How does a *got* work?
+Four men; **one** is away with the king for three months, the others till his field. Next quarter the next: so each serves a quarter of the year. In war two or three go at once.
+
+### Numbers
+| | |
+|---|---|
+| 1 pura | 4 bighas, about 1.3 acre |
+| ga-mati | 2 puras = 8 bighas of wet rice, free of tax |
+| house land (*bari*) | own, can be inherited |
+| pays | 1 rupee poll tax later |
+
+With **Rajeswar Singha** (or Purnananda) 4 → 3 men.
+
+```remember
+*Ga* = body: **land for work**, not for sale.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87395,7 +91239,43 @@ Which are correct?
 2. Bora
 3. Phukan
 4. Saikia
-', '**Idea:** **Bora (20) → Saikia (100) → Hazarika (1,000) → Phukan (6,000).** (Rajkhowa, about 3,000, sits between Hazarika and Phukan.)
+', '**Answer: (A) 2-4-1-3.**
+
+### The idea
+Old surnames, in rising order:
+
+| Officer | Men |
+|---|---|
+| **Bora** | 20 |
+| **Saikia** | 100 (*sa* = hundred) |
+| **Hazarika** | 1,000 (*hazar*) |
+| **Rajkhowa** | 3,000 |
+| **Phukan** | 6,000 |
+
+### This question, step by step
+Bora 2, Saikia 4, Hazarika 1, Phukan 3 → **2-4-1-3**. Option **(A)**.
+
+### Why not the others
+- **(B) 4-2-1-3** is the main trap: Saikia before Bora.
+- **(C)**: Hazarika before Saikia: but *hazar* > *sa*.
+- **(D)**: both.
+
+### Hook
+**Hazar**-ika = 1000, **Sa**-ikia = 100: the number is in the name. Bora: 20 = a *kuri* (score).
+
+### Simple sums
+How many Boras has a Saikia? 5. How many Saikias a Hazarika? 10. How many Hazarikas a Phukan? 6.
+
+$20\times5 = 100,\ \times10 = 1000,\ \times6 = 6000$ ✓
+
+### The Mughals had it too
+*Mansabdari*: from 10 to 5,000: also rank by a **number** of men.
+
+So your friends'' names (Bora, Saikia, Hazarika, Rajkhowa, Phukan, Barua) are military ranks of the 17th century.
+
+```remember
+**20, 100, 1000, 3000, 6000**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange these paik officers in increasing order of the number of paiks under them: 1. Hazarika 2. Bora 3. Phukan 4. Saikia'), stem_md = 'Arrange these paik officers in increasing order of the number of paiks under them:
@@ -87403,7 +91283,43 @@ Which are correct?
 2. Bora
 3. Phukan
 4. Saikia
-', solution_md = '**Idea:** **Bora (20) → Saikia (100) → Hazarika (1,000) → Phukan (6,000).** (Rajkhowa, about 3,000, sits between Hazarika and Phukan.)
+', solution_md = '**Answer: (A) 2-4-1-3.**
+
+### The idea
+Old surnames, in rising order:
+
+| Officer | Men |
+|---|---|
+| **Bora** | 20 |
+| **Saikia** | 100 (*sa* = hundred) |
+| **Hazarika** | 1,000 (*hazar*) |
+| **Rajkhowa** | 3,000 |
+| **Phukan** | 6,000 |
+
+### This question, step by step
+Bora 2, Saikia 4, Hazarika 1, Phukan 3 → **2-4-1-3**. Option **(A)**.
+
+### Why not the others
+- **(B) 4-2-1-3** is the main trap: Saikia before Bora.
+- **(C)**: Hazarika before Saikia: but *hazar* > *sa*.
+- **(D)**: both.
+
+### Hook
+**Hazar**-ika = 1000, **Sa**-ikia = 100: the number is in the name. Bora: 20 = a *kuri* (score).
+
+### Simple sums
+How many Boras has a Saikia? 5. How many Saikias a Hazarika? 10. How many Hazarikas a Phukan? 6.
+
+$20\times5 = 100,\ \times10 = 1000,\ \times6 = 6000$ ✓
+
+### The Mughals had it too
+*Mansabdari*: from 10 to 5,000: also rank by a **number** of men.
+
+So your friends'' names (Bora, Saikia, Hazarika, Rajkhowa, Phukan, Barua) are military ranks of the 17th century.
+
+```remember
+**20, 100, 1000, 3000, 6000**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87438,7 +91354,41 @@ d. Chamua
 2. Served temples and satras
 3. Tenants on nobles'' estates
 4. Could pay commutation money instead of labour
-', '**Idea:** Bilatiya = nobles'' estates; Dewaliya = temples/satras; Bahatiya = hill chiefs; Chamua = better-off paiks who could pay commutation.
+', '**Answer: (A) a-3, b-2, c-1, d-4.**
+
+### The idea
+- **Dewaliya**: *dewal* = **temple** → 2
+- **Chamua**: better sort: pays instead of working → 4
+- **Bahatiya**: live at the foot of the hills, serve **hill chiefs** (posa) → 1
+- **Bilatiya**: on **nobles''** estates (*bilat* = estate) → 3
+
+### This question, step by step
+1. b-2 (dewal): (A), (D).
+2. d-4 → **(A)**: a-3, b-2, c-1, d-4.
+
+### Why not the others
+- **(B)** exchanges nobles and temples: the main trap.
+- **(C)** exchanges temple and hill men.
+- **(D)**: Bilatiya with money.
+
+### Kinds of paiks
+| Kind | |
+|---|---|
+| **Kanri** | *kanr* = arrow: soldier and labourer: the common one |
+| **Chamua** | clerk, craftsman; money |
+| *Apaikan Chamua* | free from service: relatives of nobles |
+| **Dewaliya** | temple, Satra |
+| **Bilatiya** | nobles |
+| **Bahatiya** | *Dafla-bahatiya*, *Miri-bahatiya* |
+
+### Why did the state sicken?
+More and more *kanri* became *dewaliya* or monks to escape: fewer hands for the king: so **Gadadhar** attacked the Satras.
+
+And 1770-1800 the *Dafla-bahatiyas* rose with the Moamorias.
+
+```remember
+**Dewal** temple, **Bahatiya** hills, **Chamua** pays.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match: a. Bilatiya b. Dewaliya c. Bahatiya d. Chamua 1. Served hill chiefs 2. Served temples and satras 3. Tenants on nobles'' estates 4. Could pay...'), stem_md = 'Match:
@@ -87451,7 +91401,41 @@ d. Chamua
 2. Served temples and satras
 3. Tenants on nobles'' estates
 4. Could pay commutation money instead of labour
-', solution_md = '**Idea:** Bilatiya = nobles'' estates; Dewaliya = temples/satras; Bahatiya = hill chiefs; Chamua = better-off paiks who could pay commutation.
+', solution_md = '**Answer: (A) a-3, b-2, c-1, d-4.**
+
+### The idea
+- **Dewaliya**: *dewal* = **temple** → 2
+- **Chamua**: better sort: pays instead of working → 4
+- **Bahatiya**: live at the foot of the hills, serve **hill chiefs** (posa) → 1
+- **Bilatiya**: on **nobles''** estates (*bilat* = estate) → 3
+
+### This question, step by step
+1. b-2 (dewal): (A), (D).
+2. d-4 → **(A)**: a-3, b-2, c-1, d-4.
+
+### Why not the others
+- **(B)** exchanges nobles and temples: the main trap.
+- **(C)** exchanges temple and hill men.
+- **(D)**: Bilatiya with money.
+
+### Kinds of paiks
+| Kind | |
+|---|---|
+| **Kanri** | *kanr* = arrow: soldier and labourer: the common one |
+| **Chamua** | clerk, craftsman; money |
+| *Apaikan Chamua* | free from service: relatives of nobles |
+| **Dewaliya** | temple, Satra |
+| **Bilatiya** | nobles |
+| **Bahatiya** | *Dafla-bahatiya*, *Miri-bahatiya* |
+
+### Why did the state sicken?
+More and more *kanri* became *dewaliya* or monks to escape: fewer hands for the king: so **Gadadhar** attacked the Satras.
+
+And 1770-1800 the *Dafla-bahatiyas* rose with the Moamorias.
+
+```remember
+**Dewal** temple, **Bahatiya** hills, **Chamua** pays.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87477,11 +91461,83 @@ d. Chamua
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a got, the first levy (the first paik called for service) was known as:', 'In a got, the first levy (the first paik called for service) was known as:
-', '**Idea:** First **mul**, second **dewal**, third **tewal**. A **khel** is a group of paiks doing one kind of work.
+', '**Answer: (C) Mul.**
+
+### The idea
+Four names for one, two, three in Assamese colour:
+
+- ***mul*** = root, first
+- ***dewal*** = *do*, second
+- ***tewal*** = *te*, third
+
+### This question, step by step
+First → **mul**. Option **(C)**.
+
+### Why not the others
+- **(A) Dewal** is the main trap: sounds like *temple*; is the **second**.
+- **(B) Tewal**: third.
+- **(D) Khel**: not a man of the got, but the whole **group** of one trade.
+
+### In numbers
+Got of four: normal times: the *mul* goes; in need also the *dewal*; in great danger the *tewal* too. The fourth always stays with the fields. So in the worst case ¾ of all men are in the army, and there''s still rice.
+
+### Khel: by trade
+| Khel | Does |
+|---|---|
+| *Kanri* | archers |
+| *Naosaliya* | boats |
+| *Hiloidari* | guns |
+| *Sonowal* | wash **gold** |
+| *Dhenuchocha* | make bows |
+| *Tamuli* | betel gardens |
+| *Tirowal* | arrows |
+| **Hatimuria**, Hatighahi | elephants; grass for them |
+
+*Khel* today = village part; also "game".
+
+```remember
+**mul, do, te** = 1st, 2nd, 3rd call.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a got, the first levy (the first paik called for service) was known as:'), stem_md = 'In a got, the first levy (the first paik called for service) was known as:
-', solution_md = '**Idea:** First **mul**, second **dewal**, third **tewal**. A **khel** is a group of paiks doing one kind of work.
+', solution_md = '**Answer: (C) Mul.**
+
+### The idea
+Four names for one, two, three in Assamese colour:
+
+- ***mul*** = root, first
+- ***dewal*** = *do*, second
+- ***tewal*** = *te*, third
+
+### This question, step by step
+First → **mul**. Option **(C)**.
+
+### Why not the others
+- **(A) Dewal** is the main trap: sounds like *temple*; is the **second**.
+- **(B) Tewal**: third.
+- **(D) Khel**: not a man of the got, but the whole **group** of one trade.
+
+### In numbers
+Got of four: normal times: the *mul* goes; in need also the *dewal*; in great danger the *tewal* too. The fourth always stays with the fields. So in the worst case ¾ of all men are in the army, and there''s still rice.
+
+### Khel: by trade
+| Khel | Does |
+|---|---|
+| *Kanri* | archers |
+| *Naosaliya* | boats |
+| *Hiloidari* | guns |
+| *Sonowal* | wash **gold** |
+| *Dhenuchocha* | make bows |
+| *Tamuli* | betel gardens |
+| *Tirowal* | arrows |
+| **Hatimuria**, Hatighahi | elephants; grass for them |
+
+*Khel* today = village part; also "game".
+
+```remember
+**mul, do, te** = 1st, 2nd, 3rd call.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87507,11 +91563,71 @@ d. Chamua
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following was NOT a demerit of the paik system?', 'Which of the following was NOT a demerit of the paik system?
-', '**Idea:** The paik system did the opposite: it **avoided cash salaries and a standing army** by paying in land. That was a merit.
+', '**Answer: (C) It required the state to pay large cash salaries to soldiers.**
+
+### The idea
+What was the system''s **idea**? No money: **land for work**. So "large cash salaries" can''t be a fault of it: it had none at all.
+
+### This question, step by step
+**NOT** a demerit → **(C)**.
+
+### Why not the others
+- **(A)** no free trade ✓ demerit: who must always be ready can''t travel.
+- **(B)** gap between *chamua* and *kanri* ✓ demerit.
+- **(D)** harsh punishment for hiding ✓ demerit.
+
+The main trap is not reading *NOT*.
+
+### Good and bad on one page
+| Good | Bad |
+|---|---|
+| everybody has land | nobody is free |
+| army of a lakh at once | peasants, no trained soldiers |
+| roads, tanks, dams without tax | no money, no trade, no towns |
+| work goes round | officers use paiks for themselves |
+
+### And in the end?
+No standing army → against the **Burmese** useless. **Purnananda** set up a paid one only about 1800.
+
+When the British asked for taxes in **money** (1826 on), the old system broke wholly; and because the *kanri* knew no money, many ran away or rose: **Phulaguri** 1861, **Patharughat** 1894.
+
+```remember
+**Land for work, no cash**: that was its merit.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following was NOT a demerit of the paik system?'), stem_md = 'Which of the following was NOT a demerit of the paik system?
-', solution_md = '**Idea:** The paik system did the opposite: it **avoided cash salaries and a standing army** by paying in land. That was a merit.
+', solution_md = '**Answer: (C) It required the state to pay large cash salaries to soldiers.**
+
+### The idea
+What was the system''s **idea**? No money: **land for work**. So "large cash salaries" can''t be a fault of it: it had none at all.
+
+### This question, step by step
+**NOT** a demerit → **(C)**.
+
+### Why not the others
+- **(A)** no free trade ✓ demerit: who must always be ready can''t travel.
+- **(B)** gap between *chamua* and *kanri* ✓ demerit.
+- **(D)** harsh punishment for hiding ✓ demerit.
+
+The main trap is not reading *NOT*.
+
+### Good and bad on one page
+| Good | Bad |
+|---|---|
+| everybody has land | nobody is free |
+| army of a lakh at once | peasants, no trained soldiers |
+| roads, tanks, dams without tax | no money, no trade, no towns |
+| work goes round | officers use paiks for themselves |
+
+### And in the end?
+No standing army → against the **Burmese** useless. **Purnananda** set up a paid one only about 1800.
+
+When the British asked for taxes in **money** (1826 on), the old system broke wholly; and because the *kanri* knew no money, many ran away or rose: **Phulaguri** 1861, **Patharughat** 1894.
+
+```remember
+**Land for work, no cash**: that was its merit.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87537,11 +91653,69 @@ d. Chamua
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The paik system was fully organised (with quotas fixed for officers, 1608) under Pratap Singha by:', 'The paik system was fully organised (with quotas fixed for officers, 1608) under Pratap Singha by:
-', '**Idea:** **Momai Tamuli Barbarua**, the first Barbarua.
+', '**Answer: (B) Momai Tamuli Barbarua.**
+
+### The idea, as a story
+Pratap Singha says to the man he brought up from the garden: "Put my people in order." **Momai Tamuli** goes from house to house, counts, joins four men to a *got*, twenty to a Bora, and fixes how many each officer may have for himself. **1608-09**.
+
+### This question
+→ **Momai Tamuli Barbarua**. Option **(B)**.
+
+### Why not the others
+- **(A) Langi Panisiya** is the main trap: the other new officer: Barphukan in the west.
+- **(C) Atan Buragohain**: 1662-79: soul of Saraighat.
+- **(D) Konseng**: Barpatragohain, 1527.
+
+### Did he invent it?
+No: the Tai had something like it in Mong Mao; **Suhungmung** counted; **Momai** made it **complete**. Later **Atan** (1665) put it right again after Mir Jumla.
+
+| Step | Who |
+|---|---|
+| idea | Sukapha |
+| first census | Suhungmung 1510 |
+| **order** | **Momai Tamuli 1608** |
+| repair | Atan 1665 |
+| decay | after 1770 |
+
+### Son and father
+Father orders the paiks, son **Lachit** leads them to victory in 1671: without the first no second.
+
+```remember
+Garden man counts all: **Momai Tamuli**, 1608.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The paik system was fully organised (with quotas fixed for officers, 1608) under Pratap Singha by:'), stem_md = 'The paik system was fully organised (with quotas fixed for officers, 1608) under Pratap Singha by:
-', solution_md = '**Idea:** **Momai Tamuli Barbarua**, the first Barbarua.
+', solution_md = '**Answer: (B) Momai Tamuli Barbarua.**
+
+### The idea, as a story
+Pratap Singha says to the man he brought up from the garden: "Put my people in order." **Momai Tamuli** goes from house to house, counts, joins four men to a *got*, twenty to a Bora, and fixes how many each officer may have for himself. **1608-09**.
+
+### This question
+→ **Momai Tamuli Barbarua**. Option **(B)**.
+
+### Why not the others
+- **(A) Langi Panisiya** is the main trap: the other new officer: Barphukan in the west.
+- **(C) Atan Buragohain**: 1662-79: soul of Saraighat.
+- **(D) Konseng**: Barpatragohain, 1527.
+
+### Did he invent it?
+No: the Tai had something like it in Mong Mao; **Suhungmung** counted; **Momai** made it **complete**. Later **Atan** (1665) put it right again after Mir Jumla.
+
+| Step | Who |
+|---|---|
+| idea | Sukapha |
+| first census | Suhungmung 1510 |
+| **order** | **Momai Tamuli 1608** |
+| repair | Atan 1665 |
+| decay | after 1770 |
+
+### Son and father
+Father orders the paiks, son **Lachit** leads them to victory in 1671: without the first no second.
+
+```remember
+Garden man counts all: **Momai Tamuli**, 1608.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87567,11 +91741,65 @@ d. Chamua
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Under the Ahom posa system:', 'Under the Ahom posa system:
-', '**Idea:** Posa was a **conciliation** policy: dues from **bahatiya paiks**, khats and trade rights, in return for **suzerainty, tribute and peace**.
+', '**Answer: (B) Hill chiefs received fixed dues (rice, cloth etc.) from bahatiya paiks and in return accepted Ahom overlordship and stopped raids.**
+
+### The idea, as a story
+Winter; the rice is in. From the hills come the **Dafla**, take grain and people, and vanish. Pursue them? In vain. So **Pratap Singha** does arithmetic: war costs more than rice. "Villages X and Y give you each year so many measures of rice, cloth, salt; and you leave the rest in peace and are our people." *Posa* = collected gift.
+
+### This question
+→ **fixed dues from bahatiya paiks for overlordship and peace**. Option **(B)**.
+
+### Why not the others
+- **(A) Hill tribes paid cash revenue**: the other way round: they **got**. The main trap for quick readers.
+- **(C) Priests to convert**: no.
+- **(D) All soldiers from the tribes**: no.
+
+### With whom?
+**Nyishi (Dafla)**, Aka, Bhutia, Miri. For the Nagas other means: ***khats***.
+
+### Weak or wise?
+Both: as long as the king was strong, it was a wage; when weak, a blackmail.
+
+### The British
+paid on, first in goods, then **money** (from about 1852). India still pays a little: *posa* appears in the budget of Arunachal Pradesh!
+
+### Compare
+**Delhi** paid Pathan tribes at the Khyber in the same way.
+
+```remember
+Give rice, get **peace**: posa.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Under the Ahom posa system:'), stem_md = 'Under the Ahom posa system:
-', solution_md = '**Idea:** Posa was a **conciliation** policy: dues from **bahatiya paiks**, khats and trade rights, in return for **suzerainty, tribute and peace**.
+', solution_md = '**Answer: (B) Hill chiefs received fixed dues (rice, cloth etc.) from bahatiya paiks and in return accepted Ahom overlordship and stopped raids.**
+
+### The idea, as a story
+Winter; the rice is in. From the hills come the **Dafla**, take grain and people, and vanish. Pursue them? In vain. So **Pratap Singha** does arithmetic: war costs more than rice. "Villages X and Y give you each year so many measures of rice, cloth, salt; and you leave the rest in peace and are our people." *Posa* = collected gift.
+
+### This question
+→ **fixed dues from bahatiya paiks for overlordship and peace**. Option **(B)**.
+
+### Why not the others
+- **(A) Hill tribes paid cash revenue**: the other way round: they **got**. The main trap for quick readers.
+- **(C) Priests to convert**: no.
+- **(D) All soldiers from the tribes**: no.
+
+### With whom?
+**Nyishi (Dafla)**, Aka, Bhutia, Miri. For the Nagas other means: ***khats***.
+
+### Weak or wise?
+Both: as long as the king was strong, it was a wage; when weak, a blackmail.
+
+### The British
+paid on, first in goods, then **money** (from about 1852). India still pays a little: *posa* appears in the budget of Arunachal Pradesh!
+
+### Compare
+**Delhi** paid Pathan tribes at the Khyber in the same way.
+
+```remember
+Give rice, get **peace**: posa.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87597,11 +91825,73 @@ d. Chamua
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '''Khats'' in the Ahom hill policy were:', '''Khats'' in the Ahom hill policy were:
-', '**Idea:** **Khats** = foothill lands (plus fishery rights) given to hill chiefs.
+', '**Answer: (B) Fertile lands at the foot of the hills given to hill chiefs.**
+
+### The idea, as a story
+A hill chief has forest but no wet rice. "Take this field at the foot of my land," says the Ahom king; "my paiks till it for you." Now the chief has something to lose: if he raids, the field is gone. Land as a **leash of silk**: *khat*.
+
+### This question
+→ **fertile lands at the foot of the hills**. Option **(B)**.
+
+### Why not the others
+- **(A) Forts on the passes** is the main trap: *kotoki duar*, *garh*.
+- **(C) Tax on hill trade**: *hat*.
+- **(D) Hunting grounds**: *habi*.
+
+### Khat for whom?
+Mostly for **Naga** chiefs: *Naga khats*, looked after by a *Naga-Kataki*. Also fishing places (*bil*).
+
+### Two tools of the hill policy
+| Tool | For | What |
+|---|---|---|
+| **posa** | north: Dafla, Aka, Bhutia | goods |
+| **khat** | south: Nagas | land |
+
+And if neither helped: a punishing march, closing the passes (no salt!).
+
+### *Khat* also means
+the nobles'' private estates: *khat* with *likchous* and *bandi*. In the 19th century whole tea gardens were laid on old *khats*.
+
+Later the British drew the **Inner Line** (1873): not with gifts but with a fence.
+
+```remember
+Silk leash: **field at the foot of the hill**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '''Khats'' in the Ahom hill policy were:'), stem_md = '''Khats'' in the Ahom hill policy were:
-', solution_md = '**Idea:** **Khats** = foothill lands (plus fishery rights) given to hill chiefs.
+', solution_md = '**Answer: (B) Fertile lands at the foot of the hills given to hill chiefs.**
+
+### The idea, as a story
+A hill chief has forest but no wet rice. "Take this field at the foot of my land," says the Ahom king; "my paiks till it for you." Now the chief has something to lose: if he raids, the field is gone. Land as a **leash of silk**: *khat*.
+
+### This question
+→ **fertile lands at the foot of the hills**. Option **(B)**.
+
+### Why not the others
+- **(A) Forts on the passes** is the main trap: *kotoki duar*, *garh*.
+- **(C) Tax on hill trade**: *hat*.
+- **(D) Hunting grounds**: *habi*.
+
+### Khat for whom?
+Mostly for **Naga** chiefs: *Naga khats*, looked after by a *Naga-Kataki*. Also fishing places (*bil*).
+
+### Two tools of the hill policy
+| Tool | For | What |
+|---|---|---|
+| **posa** | north: Dafla, Aka, Bhutia | goods |
+| **khat** | south: Nagas | land |
+
+And if neither helped: a punishing march, closing the passes (no salt!).
+
+### *Khat* also means
+the nobles'' private estates: *khat* with *likchous* and *bandi*. In the 19th century whole tea gardens were laid on old *khats*.
+
+Later the British drew the **Inner Line** (1873): not with gifts but with a fence.
+
+```remember
+Silk leash: **field at the foot of the hill**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87627,11 +91917,77 @@ d. Chamua
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The posa system is credited (in the one-liner lists) to which Ahom king?', 'The posa system is credited (in the one-liner lists) to which Ahom king?
-', '**Idea:** **Pratap Singha**. It continued under later kings and even under the British.
+', '**Answer: (C) Pratap Singha.**
+
+### The idea
+**Pratap Singha** = the king of **systems**: paik, posa, two new offices. All "how do I run it?" belongs to him.
+
+### This question, step by step
+→ **Pratap Singha**. Option **(C)**.
+
+### Why not the others
+- **(B) Suhungmung** is the main trap: the king of **conquests** and titles.
+- **(A) Sukapha**: the coming.
+- **(D) Rudra Singha**: the king of **culture**: Rangpur, music, Bihu.
+
+### Four great kings, four words
+| King | Word |
+|---|---|
+| **Sukapha** | founding |
+| **Suhungmung** | conquest |
+| **Pratap Singha** | **system** |
+| **Rudra Singha** | culture |
+
+With these four words you solve half of all Ahom questions.
+
+### Why just then?
+1615: the Mughals. He who fights in the west needs quiet in the **north**: so gifts for the Dafla. Policy always has a reason outside.
+
+### Later
+**Gadadhar Singha** was harder: against the Nagas and Miris with fire; *Dafla Garh* wall. **Rudra** was content with visits: hill chiefs at his durbar with dances.
+
+The word *posa*: "raised by contribution", like *hundi* for a village feast.
+
+```remember
+System king: **Pratap**: paik, posa, Phukan.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The posa system is credited (in the one-liner lists) to which Ahom king?'), stem_md = 'The posa system is credited (in the one-liner lists) to which Ahom king?
-', solution_md = '**Idea:** **Pratap Singha**. It continued under later kings and even under the British.
+', solution_md = '**Answer: (C) Pratap Singha.**
+
+### The idea
+**Pratap Singha** = the king of **systems**: paik, posa, two new offices. All "how do I run it?" belongs to him.
+
+### This question, step by step
+→ **Pratap Singha**. Option **(C)**.
+
+### Why not the others
+- **(B) Suhungmung** is the main trap: the king of **conquests** and titles.
+- **(A) Sukapha**: the coming.
+- **(D) Rudra Singha**: the king of **culture**: Rangpur, music, Bihu.
+
+### Four great kings, four words
+| King | Word |
+|---|---|
+| **Sukapha** | founding |
+| **Suhungmung** | conquest |
+| **Pratap Singha** | **system** |
+| **Rudra Singha** | culture |
+
+With these four words you solve half of all Ahom questions.
+
+### Why just then?
+1615: the Mughals. He who fights in the west needs quiet in the **north**: so gifts for the Dafla. Policy always has a reason outside.
+
+### Later
+**Gadadhar Singha** was harder: against the Nagas and Miris with fire; *Dafla Garh* wall. **Rudra** was content with visits: hill chiefs at his durbar with dances.
+
+The word *posa*: "raised by contribution", like *hundi* for a village feast.
+
+```remember
+System king: **Pratap**: paik, posa, Phukan.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87657,11 +92013,71 @@ d. Chamua
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The main grounds of the early Ahom–Mughal conflict were:', 'The main grounds of the early Ahom–Mughal conflict were:
-', '**Idea:** **Boundary disputes** (after the Mughals took Kamrup, up to the Barnadi) and **trade** (Mughal traders entering Ahom land, e.g. Ratan Shah).
+', '**Answer: (B) Boundary disputes and commercial relations.**
+
+### The idea, as a story
+Two great shops side by side: where''s the fence, and who may sell? After 1613 the Mughals stand at the **Barnadi**. **Ratan Shah**, a merchant of the Mughals, rides into Ahom land to look for *agaru* and pepper; he''s taken for a spy, robbed and killed. The governor **Qasim Khan** has his reason: **1615**.
+
+### This question
+→ **boundary disputes and commercial relations**. Option **(B)**.
+
+### Why not the others
+- **(A) Religious differences** is the main trap: "Hindu against Muslim": wrong: Hindu Rajputs led Mughal armies; Bagh Hazarika, a Muslim, fought for the Ahoms.
+- **(C) A marriage**: gave friendship, not war.
+- **(D) Kamakhya**: no.
+
+### What did the Mughals want?
+**elephants**, aloe wood, gold sand, pepper, silk; and a way to China and Tibet.
+
+### And the Ahoms?
+Their western door: **Kamrup**; and they had taken in the refugee Balinarayan.
+
+### Causes in the exam language
+| Cause | Kind |
+|---|---|
+| border | political |
+| trade | economic |
+| Ratan Shah, Bali | **occasion** |
+
+Learn to separate *cause* and *occasion*: it''s asked again and again.
+
+```remember
+**Fence and shop**, not faith.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The main grounds of the early Ahom–Mughal conflict were:'), stem_md = 'The main grounds of the early Ahom–Mughal conflict were:
-', solution_md = '**Idea:** **Boundary disputes** (after the Mughals took Kamrup, up to the Barnadi) and **trade** (Mughal traders entering Ahom land, e.g. Ratan Shah).
+', solution_md = '**Answer: (B) Boundary disputes and commercial relations.**
+
+### The idea, as a story
+Two great shops side by side: where''s the fence, and who may sell? After 1613 the Mughals stand at the **Barnadi**. **Ratan Shah**, a merchant of the Mughals, rides into Ahom land to look for *agaru* and pepper; he''s taken for a spy, robbed and killed. The governor **Qasim Khan** has his reason: **1615**.
+
+### This question
+→ **boundary disputes and commercial relations**. Option **(B)**.
+
+### Why not the others
+- **(A) Religious differences** is the main trap: "Hindu against Muslim": wrong: Hindu Rajputs led Mughal armies; Bagh Hazarika, a Muslim, fought for the Ahoms.
+- **(C) A marriage**: gave friendship, not war.
+- **(D) Kamakhya**: no.
+
+### What did the Mughals want?
+**elephants**, aloe wood, gold sand, pepper, silk; and a way to China and Tibet.
+
+### And the Ahoms?
+Their western door: **Kamrup**; and they had taken in the refugee Balinarayan.
+
+### Causes in the exam language
+| Cause | Kind |
+|---|---|
+| border | political |
+| trade | economic |
+| Ratan Shah, Bali | **occasion** |
+
+Learn to separate *cause* and *occasion*: it''s asked again and again.
+
+```remember
+**Fence and shop**, not faith.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87692,7 +92108,34 @@ d. Chamua
 3. The Mughal force was sent by the Bengal governor Sheikh Qasim Khan.
 
 Which are correct?
-', '**Idea:** All three are correct.
+', '**Answer: (D) 1, 2 and 3.**
+
+### The idea, as a story
+**Samdhara**, where the **Bharali** flows into the Brahmaputra, January 1616. The Mughals under **Sayid Aba Bakr** and Satrajit have broken in. Pratap Singha himself comes; an attack at night, elephants first; Aba Bakr falls, thousands with him. In thanks for his help **Bali Narayan** becomes Raja of **Darrang**: *Dharmanarayan*.
+
+### This question
+1 ✓ · 2 ✓ · 3 ✓ (Sheikh **Qasim Khan**, governor in Dhaka) → **all**. Option **(D)**.
+
+### Why not the others
+- **(B) 1 and 2 only** is the main trap: the third name is strange; but an odd name isn''t yet false.
+- **(A)**, **(C)**.
+
+### Consequences
+1. Mughals see: Assam isn''t Koch Hajo.
+2. Office of **Barphukan** and fort at **Samdhara**.
+3. The war goes on with pauses till 1639.
+
+### Where?
+north bank, near today''s **Tezpur**.
+
+### Two battles there
+**1533** Turbak at the Bharali ✓ · **1616** Aba Bakr ✓: the same place, twice victory. In **1662** Mir Jumla took Samdhara; so a third time it failed.
+
+Source: **Mirza Nathan**, who was on the losing side.
+
+```remember
+Night of elephants: **Samdhara 1616**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements: 1. The Battle of Samdhara (1616) was a major Ahom victory over the Mughals. 2. After it, Pratap Singha made Bali Narayan...'), stem_md = 'Consider the following statements:
@@ -87701,7 +92144,34 @@ Which are correct?
 3. The Mughal force was sent by the Bengal governor Sheikh Qasim Khan.
 
 Which are correct?
-', solution_md = '**Idea:** All three are correct.
+', solution_md = '**Answer: (D) 1, 2 and 3.**
+
+### The idea, as a story
+**Samdhara**, where the **Bharali** flows into the Brahmaputra, January 1616. The Mughals under **Sayid Aba Bakr** and Satrajit have broken in. Pratap Singha himself comes; an attack at night, elephants first; Aba Bakr falls, thousands with him. In thanks for his help **Bali Narayan** becomes Raja of **Darrang**: *Dharmanarayan*.
+
+### This question
+1 ✓ · 2 ✓ · 3 ✓ (Sheikh **Qasim Khan**, governor in Dhaka) → **all**. Option **(D)**.
+
+### Why not the others
+- **(B) 1 and 2 only** is the main trap: the third name is strange; but an odd name isn''t yet false.
+- **(A)**, **(C)**.
+
+### Consequences
+1. Mughals see: Assam isn''t Koch Hajo.
+2. Office of **Barphukan** and fort at **Samdhara**.
+3. The war goes on with pauses till 1639.
+
+### Where?
+north bank, near today''s **Tezpur**.
+
+### Two battles there
+**1533** Turbak at the Bharali ✓ · **1616** Aba Bakr ✓: the same place, twice victory. In **1662** Mir Jumla took Samdhara; so a third time it failed.
+
+Source: **Mirza Nathan**, who was on the losing side.
+
+```remember
+Night of elephants: **Samdhara 1616**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87727,11 +92197,83 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Treaty of Asurar Ali (1639) fixed the Ahom–Mughal boundary at:', 'The Treaty of Asurar Ali (1639) fixed the Ahom–Mughal boundary at:
-', '**Idea:** **Barnadi** and **Asurar Ali**. The Bharali/Kalang lines come from **Ghilajharighat (1663)**; the Manas became the line after **Itakhuli (1682)**.
+', '**Answer: (B) Barnadi (north bank) and Asurar Ali (south bank).**
+
+### The idea
+Three treaties, three lines. The border moves like a tide:
+
+| Year | North | South |
+|---|---|---|
+| **1639 Asurar Ali** | **Barnadi** | **Asurar Ali** (road near Guwahati) |
+| **1663 Ghilajharighat** | **Bharali** (Mughals further east!) | **Kolong** |
+| **1682 Itakhuli** | **Manas** | Manas side |
+
+### This question, step by step
+1639 → **Barnadi and Asurar Ali**. Option **(B)**.
+
+### Why not the others
+- **(C) Bharali, Kalang** is the main trap: 1663.
+- **(A) Manas**: 1682.
+- **(D) Sankosh**: 1581, Koch.
+
+A help: the treaty is called **Asurar Ali**: so this name must stand in the line!
+
+### What does it mean?
+**Guwahati** went to the Mughals (till 1658, and again 1662-67, 1679-82).
+
+### Signed by
+**Allah Yar Khan** and **Momai Tamuli Barbarua**.
+
+For the first time the Mughals recognised the king of Assam as **independent** and he recognised their Kamrup.
+
+### Good for
+trade: twenty years of peace.
+
+*Asurar Ali*: old road, said to be built by *Asuras*.
+
+```remember
+Name = border: **Asurar Ali** and Barnadi, 1639.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Treaty of Asurar Ali (1639) fixed the Ahom–Mughal boundary at:'), stem_md = 'The Treaty of Asurar Ali (1639) fixed the Ahom–Mughal boundary at:
-', solution_md = '**Idea:** **Barnadi** and **Asurar Ali**. The Bharali/Kalang lines come from **Ghilajharighat (1663)**; the Manas became the line after **Itakhuli (1682)**.
+', solution_md = '**Answer: (B) Barnadi (north bank) and Asurar Ali (south bank).**
+
+### The idea
+Three treaties, three lines. The border moves like a tide:
+
+| Year | North | South |
+|---|---|---|
+| **1639 Asurar Ali** | **Barnadi** | **Asurar Ali** (road near Guwahati) |
+| **1663 Ghilajharighat** | **Bharali** (Mughals further east!) | **Kolong** |
+| **1682 Itakhuli** | **Manas** | Manas side |
+
+### This question, step by step
+1639 → **Barnadi and Asurar Ali**. Option **(B)**.
+
+### Why not the others
+- **(C) Bharali, Kalang** is the main trap: 1663.
+- **(A) Manas**: 1682.
+- **(D) Sankosh**: 1581, Koch.
+
+A help: the treaty is called **Asurar Ali**: so this name must stand in the line!
+
+### What does it mean?
+**Guwahati** went to the Mughals (till 1658, and again 1662-67, 1679-82).
+
+### Signed by
+**Allah Yar Khan** and **Momai Tamuli Barbarua**.
+
+For the first time the Mughals recognised the king of Assam as **independent** and he recognised their Kamrup.
+
+### Good for
+trade: twenty years of peace.
+
+*Asurar Ali*: old road, said to be built by *Asuras*.
+
+```remember
+Name = border: **Asurar Ali** and Barnadi, 1639.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87761,7 +92303,40 @@ Which are correct?
 2. The defeat of the Mughals was dramatically described in the Baharistan-i-Ghaibi.
 3. A Barphukan was appointed with headquarters at Kajali.
 4. The main grounds were boundary disputes and commercial relations.
-', '**Idea:** Per the key, **all four are true**, so none is false.
+', '**Answer: (D) None: all are true.**
+
+### The idea
+The question asks for the **false** ones. Test each:
+
+1. The Ahom king is regarded as Raja of Assam ✓ (in the treaty of 1639).
+2. *Baharistan-i-Ghaibi* describes the defeat vividly ✓ (Nathan was there).
+3. A Barphukan with seat at **Kajali** ✓.
+4. Border and trade as main grounds ✓.
+
+### This question, step by step
+None is false → **(D)**. (APSC 2024, by the key.)
+
+### Why not the others
+- **(C) 3 only** is the main trap: we connect the Barphukan with **Guwahati**; but this he became only after 1667; at first Kaliabor, **Kajali**.
+- **(A)**, **(B)**: no.
+
+*None* is a real possibility: don''t search until you find something.
+
+### The three phases, 1615-1682
+| Phase | Years | End |
+|---|---|---|
+| 1 | **1615-39** | Asurar Ali: draw |
+| 2 | **1662-63** | Ghilajharighat: Ahoms lose |
+| 3 | **1667-82** | Itakhuli: Ahoms win |
+
+draw - defeat - **victory**.
+
+### Kajali
+fort at the mouth of the Kolong/Kapili, south bank; the *Kajalimukhia Gohain* wrote the letters to the Mughals.
+
+```remember
+Kajali is right: so **nothing is false**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements about the Ahom–Mughal conflict of 1616–1639 is/are false? (APSC 2024) 1. The Ahom king came to be regarded as the Raja of...'), stem_md = 'Which of the following statements about the Ahom–Mughal conflict of 1616–1639 is/are false? (APSC 2024)
@@ -87769,7 +92344,40 @@ Which are correct?
 2. The defeat of the Mughals was dramatically described in the Baharistan-i-Ghaibi.
 3. A Barphukan was appointed with headquarters at Kajali.
 4. The main grounds were boundary disputes and commercial relations.
-', solution_md = '**Idea:** Per the key, **all four are true**, so none is false.
+', solution_md = '**Answer: (D) None: all are true.**
+
+### The idea
+The question asks for the **false** ones. Test each:
+
+1. The Ahom king is regarded as Raja of Assam ✓ (in the treaty of 1639).
+2. *Baharistan-i-Ghaibi* describes the defeat vividly ✓ (Nathan was there).
+3. A Barphukan with seat at **Kajali** ✓.
+4. Border and trade as main grounds ✓.
+
+### This question, step by step
+None is false → **(D)**. (APSC 2024, by the key.)
+
+### Why not the others
+- **(C) 3 only** is the main trap: we connect the Barphukan with **Guwahati**; but this he became only after 1667; at first Kaliabor, **Kajali**.
+- **(A)**, **(B)**: no.
+
+*None* is a real possibility: don''t search until you find something.
+
+### The three phases, 1615-1682
+| Phase | Years | End |
+|---|---|---|
+| 1 | **1615-39** | Asurar Ali: draw |
+| 2 | **1662-63** | Ghilajharighat: Ahoms lose |
+| 3 | **1667-82** | Itakhuli: Ahoms win |
+
+draw - defeat - **victory**.
+
+### Kajali
+fort at the mouth of the Kolong/Kapili, south bank; the *Kajalimukhia Gohain* wrote the letters to the Mughals.
+
+```remember
+Kajali is right: so **nothing is false**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87795,11 +92403,69 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which Ahom king, a disciple of Niranjan Dev, granted land for the Auniati Satra and was the first to formally accept Vaishnavism?', 'Which Ahom king, a disciple of Niranjan Dev, granted land for the Auniati Satra and was the first to formally accept Vaishnavism?
-', '**Idea:** **Jayadhvaj Singha (Sutamla)**, 1653. He also exempted celibate (kewaliya) bhakats from state labour and first used copper plates for land grants.
+', '**Answer: (B) Jayadhvaj Singha.**
+
+### The idea, as a story
+**Jayadhvaj Singha** (1648-63) invites the holy man **Niranjan Dev**, kneels, and lets himself be initiated: the first Ahom king who formally becomes a **Vaishnava**. He gives land on Majuli: **Auniati Satra**, 1653; and later *Dakhinpat* (Banamali Dev).
+
+### This question
+→ **Jayadhvaj Singha**. Option **(B)**.
+
+### Why not the others
+- **(D) Rudra Singha** is the main trap: also received initiation: first at Auniati, then turned to **Shakti**.
+- **(A) Pratap Singha**: gave to Hindu temples, but persecuted Mahantas.
+- **(C) Gadadhar Singha**: persecuted them harshly.
+
+### Kings and Satras: a see-saw
+| King | |
+|---|---|
+| Pratap | against |
+| **Jayadhvaj** | **for** |
+| **Gadadhar** | **against** |
+| Rudra | for, with rules (Majuli) |
+| Siva (Phuleswari) | Shakta: insult |
+
+### His other faces
+*Bhagania Raja*: fled before Mir Jumla. Died of grief 1663; last words to **Chakradhvaj**: "Take out the spear of shame from the nation''s breast."
+
+*Kewaliya* = celibate monks: he freed them from work.
+
+```remember
+First kneeling king: **Jayadhvaj, Auniati 1653**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Ahom king, a disciple of Niranjan Dev, granted land for the Auniati Satra and was the first to formally accept Vaishnavism?'), stem_md = 'Which Ahom king, a disciple of Niranjan Dev, granted land for the Auniati Satra and was the first to formally accept Vaishnavism?
-', solution_md = '**Idea:** **Jayadhvaj Singha (Sutamla)**, 1653. He also exempted celibate (kewaliya) bhakats from state labour and first used copper plates for land grants.
+', solution_md = '**Answer: (B) Jayadhvaj Singha.**
+
+### The idea, as a story
+**Jayadhvaj Singha** (1648-63) invites the holy man **Niranjan Dev**, kneels, and lets himself be initiated: the first Ahom king who formally becomes a **Vaishnava**. He gives land on Majuli: **Auniati Satra**, 1653; and later *Dakhinpat* (Banamali Dev).
+
+### This question
+→ **Jayadhvaj Singha**. Option **(B)**.
+
+### Why not the others
+- **(D) Rudra Singha** is the main trap: also received initiation: first at Auniati, then turned to **Shakti**.
+- **(A) Pratap Singha**: gave to Hindu temples, but persecuted Mahantas.
+- **(C) Gadadhar Singha**: persecuted them harshly.
+
+### Kings and Satras: a see-saw
+| King | |
+|---|---|
+| Pratap | against |
+| **Jayadhvaj** | **for** |
+| **Gadadhar** | **against** |
+| Rudra | for, with rules (Majuli) |
+| Siva (Phuleswari) | Shakta: insult |
+
+### His other faces
+*Bhagania Raja*: fled before Mir Jumla. Died of grief 1663; last words to **Chakradhvaj**: "Take out the spear of shame from the nation''s breast."
+
+*Kewaliya* = celibate monks: he freed them from work.
+
+```remember
+First kneeling king: **Jayadhvaj, Auniati 1653**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87834,7 +92500,49 @@ d. Supangmung
 2. Chakradhvaj Singha
 3. Pratap Singha
 4. Jayadhvaj Singha
-', '**Idea:** Susengpha = **Pratap**; Suremphaa = **Rajeswar** (not Surampha the Bhaga Raja); Sutamla = **Jayadhvaj**; Supangmung = **Chakradhvaj**.
+', '**Answer: (B) a-3, b-1, c-4, d-2.**
+
+### The idea
+Learn the four pairs:
+
+- **Su-seng-pha** = **Pratap** Singha (3)
+- **Su-rem-pha** = **Rajeswar** Singha (1)
+- **Su-tam-la** = **Jayadhvaj** (4)
+- **Su-pung-mung** = **Chakradhvaj** (2)
+
+### This question, step by step
+1. a-3: (A), (B), (C).
+2. b-1 → **(B)**. c-4, d-2 ✓. (APSC 2023.)
+
+### Why not the others
+- **(A)** exchanges Rajeswar and Chakradhvaj: the main trap.
+- **(C)**: Rem = Jayadhvaj.
+- **(D)**: all shifted.
+
+### Hooks
+| Tai | Hook |
+|---|---|
+| **Seng** | *Pratap* "Senior": the old king |
+| **Rem** | **R**em - **R**ajeswar |
+| **Tamla** | *tamla* (copper): first **copper** plates for land! |
+| **Pung-mung** | *mung* with **Chakra**: wheel of war 1667 |
+
+### Later kings too
+| Tai | Hindu |
+|---|---|
+| **Supatpha** | Gadadhar |
+| **Sukhrungpha** | Rudra |
+| **Sutanpha** | Siva |
+| Sunenpha | Pramatta |
+| **Sunyeopha** | Lakshmi |
+| **Suhitpungpha** | Gaurinath |
+| Suklingpha | Kamaleswar |
+
+*Surampha* (Bhaga Raja, 1641) isn''t *Surempha*.
+
+```remember
+**R**em-**R**ajeswar, **Tamla**-copper-Jayadhvaj.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the Tai names with the Ahom rulers (APSC 2023): a. Susenghphaa b. Suremphaa c. Sutamla d. Supangmung 1. Rajeswar Singha 2. Chakradhvaj Singha 3....'), stem_md = 'Match the Tai names with the Ahom rulers (APSC 2023):
@@ -87847,7 +92555,49 @@ d. Supangmung
 2. Chakradhvaj Singha
 3. Pratap Singha
 4. Jayadhvaj Singha
-', solution_md = '**Idea:** Susengpha = **Pratap**; Suremphaa = **Rajeswar** (not Surampha the Bhaga Raja); Sutamla = **Jayadhvaj**; Supangmung = **Chakradhvaj**.
+', solution_md = '**Answer: (B) a-3, b-1, c-4, d-2.**
+
+### The idea
+Learn the four pairs:
+
+- **Su-seng-pha** = **Pratap** Singha (3)
+- **Su-rem-pha** = **Rajeswar** Singha (1)
+- **Su-tam-la** = **Jayadhvaj** (4)
+- **Su-pung-mung** = **Chakradhvaj** (2)
+
+### This question, step by step
+1. a-3: (A), (B), (C).
+2. b-1 → **(B)**. c-4, d-2 ✓. (APSC 2023.)
+
+### Why not the others
+- **(A)** exchanges Rajeswar and Chakradhvaj: the main trap.
+- **(C)**: Rem = Jayadhvaj.
+- **(D)**: all shifted.
+
+### Hooks
+| Tai | Hook |
+|---|---|
+| **Seng** | *Pratap* "Senior": the old king |
+| **Rem** | **R**em - **R**ajeswar |
+| **Tamla** | *tamla* (copper): first **copper** plates for land! |
+| **Pung-mung** | *mung* with **Chakra**: wheel of war 1667 |
+
+### Later kings too
+| Tai | Hindu |
+|---|---|
+| **Supatpha** | Gadadhar |
+| **Sukhrungpha** | Rudra |
+| **Sutanpha** | Siva |
+| Sunenpha | Pramatta |
+| **Sunyeopha** | Lakshmi |
+| **Suhitpungpha** | Gaurinath |
+| Suklingpha | Kamaleswar |
+
+*Surampha* (Bhaga Raja, 1641) isn''t *Surempha*.
+
+```remember
+**R**em-**R**ajeswar, **Tamla**-copper-Jayadhvaj.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87873,11 +92623,75 @@ d. Supangmung
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Shihabuddin Talish, who accompanied Mir Jumla to Assam, wrote:', 'Shihabuddin Talish, who accompanied Mir Jumla to Assam, wrote:
-', '**Idea:** **Fathiya-i-Ibriya** (also called Tarikh-i-Asham). **Baharistan-i-Ghaibi** was by Mirza Nathan, about the earlier wars.
+', '**Answer: (B) Fathiya-i-Ibriya.**
+
+### The idea, as a story
+A clerk sits in the wet tent at Garhgaon in July 1662, writes by an oil lamp how the horses die and the rice runs out. **Shihabuddin Talish**. He names his book ***Fathiya-i-Ibriya***: "victory with a **warning**": bitter wit.
+
+### This question
+→ **Fathiya-i-Ibriya**. Option **(B)**.
+
+### Why not the others
+- **(A) Baharistan-i-Ghaibi** is the main trap: also a man of the army in Assam: **Mirza Nathan**, 1608-24.
+- **(C) Alamgirnama**: Muhammad Kazim, court history of Aurangzeb.
+- **(D) Padshahnama**: Abdul Hamid Lahori, **Shah Jahan**.
+
+### What does Talish tell us?
+- the palace of **Garhgaon**: 120 cubits, 66 pillars, work of 12,000 men
+- queens without a **veil**
+- opium and betel
+- the *maidams* opened: 90,000 rupees'' worth found
+- "there are no thieves"; one isn''t let out of the country
+
+### War reporters
+| War | Reporter |
+|---|---|
+| 1206 | Minhaj |
+| 1615 | Nathan |
+| **1662** | **Talish** |
+| 1792 | Wade |
+
+Dutch sailors were there too: **Glanius**.
+
+```remember
+Victory with a warning: **Talish 1662**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Shihabuddin Talish, who accompanied Mir Jumla to Assam, wrote:'), stem_md = 'Shihabuddin Talish, who accompanied Mir Jumla to Assam, wrote:
-', solution_md = '**Idea:** **Fathiya-i-Ibriya** (also called Tarikh-i-Asham). **Baharistan-i-Ghaibi** was by Mirza Nathan, about the earlier wars.
+', solution_md = '**Answer: (B) Fathiya-i-Ibriya.**
+
+### The idea, as a story
+A clerk sits in the wet tent at Garhgaon in July 1662, writes by an oil lamp how the horses die and the rice runs out. **Shihabuddin Talish**. He names his book ***Fathiya-i-Ibriya***: "victory with a **warning**": bitter wit.
+
+### This question
+→ **Fathiya-i-Ibriya**. Option **(B)**.
+
+### Why not the others
+- **(A) Baharistan-i-Ghaibi** is the main trap: also a man of the army in Assam: **Mirza Nathan**, 1608-24.
+- **(C) Alamgirnama**: Muhammad Kazim, court history of Aurangzeb.
+- **(D) Padshahnama**: Abdul Hamid Lahori, **Shah Jahan**.
+
+### What does Talish tell us?
+- the palace of **Garhgaon**: 120 cubits, 66 pillars, work of 12,000 men
+- queens without a **veil**
+- opium and betel
+- the *maidams* opened: 90,000 rupees'' worth found
+- "there are no thieves"; one isn''t let out of the country
+
+### War reporters
+| War | Reporter |
+|---|---|
+| 1206 | Minhaj |
+| 1615 | Nathan |
+| **1662** | **Talish** |
+| 1792 | Wade |
+
+Dutch sailors were there too: **Glanius**.
+
+```remember
+Victory with a warning: **Talish 1662**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87909,7 +92723,36 @@ d. Supangmung
 4. Aurangzeb ordered him to return to fight the Marathas.
 
 Select the correct answer:
-', '**Idea:** 1, 2 and 3. Statement 4 is made up; there was no such recall.
+', '**Answer: (B) 1, 2 and 3 only.**
+
+### The idea, as a story
+March 1662: **Mir Jumla** sits in Garhgaon, sends the news to Delhi. May: **rain**. The camps become islands. The Ahoms come at **night**, small groups, everywhere. Rice costs like gold; they eat horses. Fever: of 1,500 riders of one troop 450 are left. December: Mir Jumla himself is very **ill**. "Peace!" On the way back he dies on the boat, March 1663.
+
+### This question
+1 rain ✓ · 2 night attacks ✓ · 3 illness ✓ · 4 called back against the **Marathas** ✗ → **1, 2 and 3**. Option **(B)**.
+
+### Why not the others
+- **(D) all** is the main trap: Shivaji was active then (1663: Shaista Khan''s fingers). But no such order.
+- **(A)**, **(C)**.
+
+### *General Rain, General Fever*
+As *General Winter* beat Napoleon in Russia (1812): he took Moscow and lost the army.
+
+| | Moscow 1812 | Garhgaon 1662 |
+|---|---|---|
+| capital taken | yes | yes |
+| king caught | no | **no** |
+| beaten by | cold | rain |
+
+### Lesson of the Ahoms
+"Leave the capital, keep the army."
+
+### And yet
+the peace was hard: **Ghilajharighat**, January 1663.
+
+```remember
+**Rain, night, fever**; no Maratha.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Mir Jumla captured Garhgaon in March 1662 but soon accepted peace. The main reasons were: 1. The monsoon cut communications and food supplies. 2. Ahom night...'), stem_md = 'Mir Jumla captured Garhgaon in March 1662 but soon accepted peace. The main reasons were:
@@ -87919,7 +92762,36 @@ Select the correct answer:
 4. Aurangzeb ordered him to return to fight the Marathas.
 
 Select the correct answer:
-', solution_md = '**Idea:** 1, 2 and 3. Statement 4 is made up; there was no such recall.
+', solution_md = '**Answer: (B) 1, 2 and 3 only.**
+
+### The idea, as a story
+March 1662: **Mir Jumla** sits in Garhgaon, sends the news to Delhi. May: **rain**. The camps become islands. The Ahoms come at **night**, small groups, everywhere. Rice costs like gold; they eat horses. Fever: of 1,500 riders of one troop 450 are left. December: Mir Jumla himself is very **ill**. "Peace!" On the way back he dies on the boat, March 1663.
+
+### This question
+1 rain ✓ · 2 night attacks ✓ · 3 illness ✓ · 4 called back against the **Marathas** ✗ → **1, 2 and 3**. Option **(B)**.
+
+### Why not the others
+- **(D) all** is the main trap: Shivaji was active then (1663: Shaista Khan''s fingers). But no such order.
+- **(A)**, **(C)**.
+
+### *General Rain, General Fever*
+As *General Winter* beat Napoleon in Russia (1812): he took Moscow and lost the army.
+
+| | Moscow 1812 | Garhgaon 1662 |
+|---|---|---|
+| capital taken | yes | yes |
+| king caught | no | **no** |
+| beaten by | cold | rain |
+
+### Lesson of the Ahoms
+"Leave the capital, keep the army."
+
+### And yet
+the peace was hard: **Ghilajharighat**, January 1663.
+
+```remember
+**Rain, night, fever**; no Maratha.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87945,11 +92817,77 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following was NOT a term of the Treaty of Ghilajharighat (1663)?', 'Which of the following was NOT a term of the Treaty of Ghilajharighat (1663)?
-', '**Idea:** There was no term about moving the capital. The other three were real terms.
+', '**Answer: (D) The Ahom capital would move to Guwahati.**
+
+### The idea
+What does a **winner** ask for? Daughter, land, elephants, money, hostages. "Move your capital to Guwahati"? Guwahati had just been taken from them: impossible.
+
+### This question, step by step
+**NOT** a term → **(D)**.
+
+### Why not the others
+- **(A)** daughter to Delhi ✓ (**Ramani Gabharu**, six years old)
+- **(B)** Darrang west of the Bharali ✓
+- **(C)** 20 elephants a year ✓
+
+The main trap is (A): sounds like a tale, but it''s bitterly true.
+
+### The terms of 1663
+| | |
+|---|---|
+| war costs | 20,000 *tolas* gold, 120,000 *tolas* silver, 40 elephants at once |
+| each year | **20 elephants** |
+| land | west of **Bharali** and **Kolong** |
+| hostages | sons of the three Gohains |
+| girls | king''s daughter, daughter of the Tipam Raja |
+
+### The effect
+Humiliation → King dies → **Chakradhvaj**: "Better death than submission" → **Lachit** 1667.
+
+As with Germany after **Versailles**: a peace that is too hard carries the next war in it.
+
+*Ghilajharighat*: at Tipam, Namrup.
+
+```remember
+Gold, girls, land, elephants: but **no new capital**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following was NOT a term of the Treaty of Ghilajharighat (1663)?'), stem_md = 'Which of the following was NOT a term of the Treaty of Ghilajharighat (1663)?
-', solution_md = '**Idea:** There was no term about moving the capital. The other three were real terms.
+', solution_md = '**Answer: (D) The Ahom capital would move to Guwahati.**
+
+### The idea
+What does a **winner** ask for? Daughter, land, elephants, money, hostages. "Move your capital to Guwahati"? Guwahati had just been taken from them: impossible.
+
+### This question, step by step
+**NOT** a term → **(D)**.
+
+### Why not the others
+- **(A)** daughter to Delhi ✓ (**Ramani Gabharu**, six years old)
+- **(B)** Darrang west of the Bharali ✓
+- **(C)** 20 elephants a year ✓
+
+The main trap is (A): sounds like a tale, but it''s bitterly true.
+
+### The terms of 1663
+| | |
+|---|---|
+| war costs | 20,000 *tolas* gold, 120,000 *tolas* silver, 40 elephants at once |
+| each year | **20 elephants** |
+| land | west of **Bharali** and **Kolong** |
+| hostages | sons of the three Gohains |
+| girls | king''s daughter, daughter of the Tipam Raja |
+
+### The effect
+Humiliation → King dies → **Chakradhvaj**: "Better death than submission" → **Lachit** 1667.
+
+As with Germany after **Versailles**: a peace that is too hard carries the next war in it.
+
+*Ghilajharighat*: at Tipam, Namrup.
+
+```remember
+Gold, girls, land, elephants: but **no new capital**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -87975,11 +92913,61 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Ramoni Gabharu (Nang Sen), sent to the Mughal harem after 1663, was later married to:', 'Ramoni Gabharu (Nang Sen), sent to the Mughal harem after 1663, was later married to:
-', '**Idea:** She was renamed **Rahmat Banu Begum** and married **Muhammad Azam Shah** (Azamtara) in 1668.
+', '**Answer: (B) Muhammad Azam Shah, son of Aurangzeb.**
+
+### The idea, as a story
+A child of six leaves Garhgaon with an army that is going home. In Delhi she gets a new name: ***Rahmat Banu***. In May **1668** she''s married to Prince **Muhammad Azam**, son of **Aurangzeb**; dowry: 180,000 rupees. Ten years later her husband is governor of Bengal; her uncle **Laluk Sola** offers him Guwahati. She writes to him, says the tradition: "Don''t sell the land for which your brother Lachit gave his life."
+
+### This question
+→ **Muhammad Azam Shah**. Option **(B)**.
+
+### Why not the others
+- **(A) Aurangzeb** is the main trap: father-in-law.
+- **(C) Shah Shuja**: his brother, fled to Arakan 1660.
+- **(D) Mir Jumla''s son**: Muhammad Amin.
+
+### Azam
+*Azamtara*; built **Lalbagh Fort** in Dhaka, begun 1678: *Pari Bibi''s* tomb there: some say she''s our Ramani (others: daughter of Shaista Khan). Killed 1707 at **Jajau** fighting for the throne.
+
+### Family
+| | |
+|---|---|
+| father | Jayadhvaj Singha |
+| mother | **Pakhori Gabharu**, daughter of **Momai Tamuli** |
+| uncles | **Lachit**, Laluk |
+
+```remember
+Nang Sen → **Rahmat Banu** → Prince **Azam**, 1668.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Ramoni Gabharu (Nang Sen), sent to the Mughal harem after 1663, was later married to:'), stem_md = 'Ramoni Gabharu (Nang Sen), sent to the Mughal harem after 1663, was later married to:
-', solution_md = '**Idea:** She was renamed **Rahmat Banu Begum** and married **Muhammad Azam Shah** (Azamtara) in 1668.
+', solution_md = '**Answer: (B) Muhammad Azam Shah, son of Aurangzeb.**
+
+### The idea, as a story
+A child of six leaves Garhgaon with an army that is going home. In Delhi she gets a new name: ***Rahmat Banu***. In May **1668** she''s married to Prince **Muhammad Azam**, son of **Aurangzeb**; dowry: 180,000 rupees. Ten years later her husband is governor of Bengal; her uncle **Laluk Sola** offers him Guwahati. She writes to him, says the tradition: "Don''t sell the land for which your brother Lachit gave his life."
+
+### This question
+→ **Muhammad Azam Shah**. Option **(B)**.
+
+### Why not the others
+- **(A) Aurangzeb** is the main trap: father-in-law.
+- **(C) Shah Shuja**: his brother, fled to Arakan 1660.
+- **(D) Mir Jumla''s son**: Muhammad Amin.
+
+### Azam
+*Azamtara*; built **Lalbagh Fort** in Dhaka, begun 1678: *Pari Bibi''s* tomb there: some say she''s our Ramani (others: daughter of Shaista Khan). Killed 1707 at **Jajau** fighting for the throne.
+
+### Family
+| | |
+|---|---|
+| father | Jayadhvaj Singha |
+| mother | **Pakhori Gabharu**, daughter of **Momai Tamuli** |
+| uncles | **Lachit**, Laluk |
+
+```remember
+Nang Sen → **Rahmat Banu** → Prince **Azam**, 1668.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88005,11 +92993,75 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following was a reason for the Ahom defeat in 1662?', 'Which of the following was a reason for the Ahom defeat in 1662?
-', '**Idea:** **Defections and leaked secrets** were key. Ahom boats were **large and slow**; the Ahoms had firearms (since 1523); there was no Burmese attack then.
+', '**Answer: (B) Defections of nobles and vassal Rajas (Darrang, Dimarua) who revealed secrets.**
+
+### The idea, as a story
+A fort isn''t taken from outside if nobody opens the door from **inside**. In 1662 the Raja of Darrang and the Raja of Dimarua go over to the Mughals; Ahom nobles, angry that a man of low birth (**Manthir Bharali Barua**, a *bejdoloi*) leads the army, don''t move; **Baduli Phukan** even goes to Mir Jumla and shows him the hidden rice.
+
+### This question
+→ **defections and leaked secrets**. Option **(B)**.
+
+### Why not the others
+- **(A) Ahom boats faster**: would be a reason for victory! In fact they were slower.
+- **(C) No firearms at all**: *at all* is suspicious: guns since 1523; Talish praises their powder.
+- **(D) Burmese at the same time**: 150 years later.
+
+The main trap is (C).
+
+### Reasons for the defeat
+1. envy among the nobles
+2. vassals change sides
+3. forts given up without fighting (Jogighopa: cholera)
+4. fleet lost at **Kukurakata**, 300 boats
+
+### Compare
+| Lost by treason | |
+|---|---|
+| Kamata 1498 | Sachipatra |
+| **1662** | **Baduli Phukan** |
+| 1679 | **Laluk Sola** |
+| 1757 Plassey | Mir Jafar |
+| 1817 | **Badan Chandra** |
+
+```remember
+The door was opened from **inside**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following was a reason for the Ahom defeat in 1662?'), stem_md = 'Which of the following was a reason for the Ahom defeat in 1662?
-', solution_md = '**Idea:** **Defections and leaked secrets** were key. Ahom boats were **large and slow**; the Ahoms had firearms (since 1523); there was no Burmese attack then.
+', solution_md = '**Answer: (B) Defections of nobles and vassal Rajas (Darrang, Dimarua) who revealed secrets.**
+
+### The idea, as a story
+A fort isn''t taken from outside if nobody opens the door from **inside**. In 1662 the Raja of Darrang and the Raja of Dimarua go over to the Mughals; Ahom nobles, angry that a man of low birth (**Manthir Bharali Barua**, a *bejdoloi*) leads the army, don''t move; **Baduli Phukan** even goes to Mir Jumla and shows him the hidden rice.
+
+### This question
+→ **defections and leaked secrets**. Option **(B)**.
+
+### Why not the others
+- **(A) Ahom boats faster**: would be a reason for victory! In fact they were slower.
+- **(C) No firearms at all**: *at all* is suspicious: guns since 1523; Talish praises their powder.
+- **(D) Burmese at the same time**: 150 years later.
+
+The main trap is (C).
+
+### Reasons for the defeat
+1. envy among the nobles
+2. vassals change sides
+3. forts given up without fighting (Jogighopa: cholera)
+4. fleet lost at **Kukurakata**, 300 boats
+
+### Compare
+| Lost by treason | |
+|---|---|
+| Kamata 1498 | Sachipatra |
+| **1662** | **Baduli Phukan** |
+| 1679 | **Laluk Sola** |
+| 1757 Plassey | Mir Jafar |
+| 1817 | **Badan Chandra** |
+
+```remember
+The door was opened from **inside**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88035,11 +93087,77 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Koch king whose army defeated the Ahoms in 1562–63 was Naranarayan. What was his original name? (APSC 2020)', 'The Koch king whose army defeated the Ahoms in 1562–63 was Naranarayan. What was his original name? (APSC 2020)
-', '**Idea:** **Malladev**. Sukladhvaj was Chilarai, his brother and general.
+', '**Answer: (C) Malladev.**
+
+### The idea
+The Koch brothers: **Malla**dev (king), **Sukla**dhvaj (general), **Kamal**.
+
+### This question, step by step
+Naranarayan = **Malladev**. Option **(C)**. (APSC 2020.)
+
+### Why not the others
+- **(B) Sukladhvaj** is the main trap: his brother **Chilarai**.
+- **(D) Parikshit**: grand-nephew.
+- **(A) Nara Singh**: sounds like *Nara*-narayan; there was a brother *Narasingha*, who wanted the throne first and fled to Bhutan!
+
+### *Malla-dev*
+*malla* = wrestler; on his coins: *Sri Sri **Mallanarayan***.
+
+As a boy he studied with his brother in **Varanasi**; when their father died (1540), they hurried home and drove out Narasingha.
+
+### Koch quickly
+| Question | Answer |
+|---|---|
+| founder | Biswa Singha |
+| greatest | Naranarayan |
+| general | Chilarai |
+| road builder | Gohain Kamal |
+| temple | Kamakhya 1565 |
+| saint at court | Sankardeva |
+| split | 1581, Sankosh |
+
+If you can say this table by heart, all Koch questions are done.
+
+```remember
+Wrestler king: **Malla = Nara**narayan.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Koch king whose army defeated the Ahoms in 1562–63 was Naranarayan. What was his original name? (APSC 2020)'), stem_md = 'The Koch king whose army defeated the Ahoms in 1562–63 was Naranarayan. What was his original name? (APSC 2020)
-', solution_md = '**Idea:** **Malladev**. Sukladhvaj was Chilarai, his brother and general.
+', solution_md = '**Answer: (C) Malladev.**
+
+### The idea
+The Koch brothers: **Malla**dev (king), **Sukla**dhvaj (general), **Kamal**.
+
+### This question, step by step
+Naranarayan = **Malladev**. Option **(C)**. (APSC 2020.)
+
+### Why not the others
+- **(B) Sukladhvaj** is the main trap: his brother **Chilarai**.
+- **(D) Parikshit**: grand-nephew.
+- **(A) Nara Singh**: sounds like *Nara*-narayan; there was a brother *Narasingha*, who wanted the throne first and fled to Bhutan!
+
+### *Malla-dev*
+*malla* = wrestler; on his coins: *Sri Sri **Mallanarayan***.
+
+As a boy he studied with his brother in **Varanasi**; when their father died (1540), they hurried home and drove out Narasingha.
+
+### Koch quickly
+| Question | Answer |
+|---|---|
+| founder | Biswa Singha |
+| greatest | Naranarayan |
+| general | Chilarai |
+| road builder | Gohain Kamal |
+| temple | Kamakhya 1565 |
+| saint at court | Sankardeva |
+| split | 1581, Sankosh |
+
+If you can say this table by heart, all Koch questions are done.
+
+```remember
+Wrestler king: **Malla = Nara**narayan.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88065,11 +93183,71 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which Koch ruler gave his daughter Mangaldoi to Pratap Singha (1608) and sought Ahom friendship against his rival?', 'Which Koch ruler gave his daughter Mangaldoi to Pratap Singha (1608) and sought Ahom friendship against his rival?
-', '**Idea:** **Parikshit Narayan** of Koch Hajo. Lakshminarayan of Koch Behar sided with the Mughals.
+', '**Answer: (B) Parikshit Narayan.**
+
+### The idea
+**P** to **P**: **P**arikshit gives **Mangaldoi** to **P**ratap (1608).
+
+### This question, step by step
+→ **Parikshit Narayan**. Option **(B)**.
+
+### Why not the others
+- **(A) Lakshminarayan** is the main trap: the **rival**, on the Mughals'' side.
+- **(C) Pran Narayan**: Koch Behar about 1660: used Mir Jumla''s war to grab Kamrup.
+- **(D) Biswa Singha**: founder, 1515.
+
+### Reading help
+"against his rival": who''s the rival? If the answer were Lakshmi, the rival would be Parikshit. Who asked the **Ahoms**? The eastern one, neighbour of the Ahoms: Koch **Hajo**.
+
+### Two camps
+| | Friend |
+|---|---|
+| Koch Behar: **Lakshmi** | Mughals |
+| Koch Hajo: **Raghu, Parikshit** | Ahoms |
+
+### Koch Behar after that
+Lakshmi → Bir → **Pran** → ... → 1773 under the Company (against Bhutan) → 1949 India: last king **Jagaddipendra**; his sister **Gayatri Devi**, queen of Jaipur!
+
+### Pratap''s in-laws
+Koch, Kachari, and nobles: he had many queens: marriage as foreign policy.
+
+```remember
+**P**arikshit''s Mangaldoi to **P**ratap.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Koch ruler gave his daughter Mangaldoi to Pratap Singha (1608) and sought Ahom friendship against his rival?'), stem_md = 'Which Koch ruler gave his daughter Mangaldoi to Pratap Singha (1608) and sought Ahom friendship against his rival?
-', solution_md = '**Idea:** **Parikshit Narayan** of Koch Hajo. Lakshminarayan of Koch Behar sided with the Mughals.
+', solution_md = '**Answer: (B) Parikshit Narayan.**
+
+### The idea
+**P** to **P**: **P**arikshit gives **Mangaldoi** to **P**ratap (1608).
+
+### This question, step by step
+→ **Parikshit Narayan**. Option **(B)**.
+
+### Why not the others
+- **(A) Lakshminarayan** is the main trap: the **rival**, on the Mughals'' side.
+- **(C) Pran Narayan**: Koch Behar about 1660: used Mir Jumla''s war to grab Kamrup.
+- **(D) Biswa Singha**: founder, 1515.
+
+### Reading help
+"against his rival": who''s the rival? If the answer were Lakshmi, the rival would be Parikshit. Who asked the **Ahoms**? The eastern one, neighbour of the Ahoms: Koch **Hajo**.
+
+### Two camps
+| | Friend |
+|---|---|
+| Koch Behar: **Lakshmi** | Mughals |
+| Koch Hajo: **Raghu, Parikshit** | Ahoms |
+
+### Koch Behar after that
+Lakshmi → Bir → **Pran** → ... → 1773 under the Company (against Bhutan) → 1949 India: last king **Jagaddipendra**; his sister **Gayatri Devi**, queen of Jaipur!
+
+### Pratap''s in-laws
+Koch, Kachari, and nobles: he had many queens: marriage as foreign policy.
+
+```remember
+**P**arikshit''s Mangaldoi to **P**ratap.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88095,11 +93273,75 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Kanai-Barasi rock inscription at North Guwahati records the destruction of which invading army? (the topic Medieval Assam begins: Buranjis, Bhuyans and...', 'The Kanai-Barasi rock inscription at North Guwahati records the destruction of which invading army? (the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*)
-', '**Idea:** It says that on 13 Chaitra, Saka 1127 (**1205–06 AD**), "the Turks coming into Kamarupa were destroyed": the army of **Bakhtiyar Khilji**.
+', '**Answer: (B) The Turkish army of Bakhtiyar Khilji (1205–06).**
+
+### The idea
+**Saka 1127** + 78 = **1205-06**. Who came then? **Bakhtiyar**.
+
+### This question, step by step
+→ **Turkish army of Bakhtiyar Khilji**. Option **(B)**.
+
+### Why not the others
+| Army | Year |
+|---|---|
+| **Bakhtiyar** | **1206** |
+| Sikandar Shah (D) | 1362 = Saka 1284 |
+| Turbak (A) | 1532 = Saka 1454 |
+| Mir Jumla (C) | 1662 = Saka 1584 |
+
+The main trap is Turbak: *Tur**bak*** sounds like *Turks* (**Tur**ushka) on the rock!
+
+### The text, word by word
+*Sake turaga-yugmese madhumasa-trayodase / Kamarupam samagatya Turuskah kshayam ayayuh*
+
+- *turaga* = horse = **7**, *yugma* = pair = **2**, *isa* = **11**: read from the right: **11-2-7** = 1127 ✓
+- *madhu-masa* = Chaitra, *trayodasa* = 13th
+- *Turuskah kshayam ayayuh* = "the Turks went to ruin"
+
+A date hidden in words: chronogram.
+
+### Seven horses of the sun = 7
+so *horse* means seven. *Moon* 1, *eye* 2, *Veda* 4, *arrow* 5, *season* 6, *serpent* 8.
+
+```remember
+Horse-pair-eleven = **1127** Saka = 1206: **Bakhtiyar**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Kanai-Barasi rock inscription at North Guwahati records the destruction of which invading army? (the topic Medieval Assam begins: Buranjis, Bhuyans and...'), stem_md = 'The Kanai-Barasi rock inscription at North Guwahati records the destruction of which invading army? (the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*)
-', solution_md = '**Idea:** It says that on 13 Chaitra, Saka 1127 (**1205–06 AD**), "the Turks coming into Kamarupa were destroyed": the army of **Bakhtiyar Khilji**.
+', solution_md = '**Answer: (B) The Turkish army of Bakhtiyar Khilji (1205–06).**
+
+### The idea
+**Saka 1127** + 78 = **1205-06**. Who came then? **Bakhtiyar**.
+
+### This question, step by step
+→ **Turkish army of Bakhtiyar Khilji**. Option **(B)**.
+
+### Why not the others
+| Army | Year |
+|---|---|
+| **Bakhtiyar** | **1206** |
+| Sikandar Shah (D) | 1362 = Saka 1284 |
+| Turbak (A) | 1532 = Saka 1454 |
+| Mir Jumla (C) | 1662 = Saka 1584 |
+
+The main trap is Turbak: *Tur**bak*** sounds like *Turks* (**Tur**ushka) on the rock!
+
+### The text, word by word
+*Sake turaga-yugmese madhumasa-trayodase / Kamarupam samagatya Turuskah kshayam ayayuh*
+
+- *turaga* = horse = **7**, *yugma* = pair = **2**, *isa* = **11**: read from the right: **11-2-7** = 1127 ✓
+- *madhu-masa* = Chaitra, *trayodasa* = 13th
+- *Turuskah kshayam ayayuh* = "the Turks went to ruin"
+
+A date hidden in words: chronogram.
+
+### Seven horses of the sun = 7
+so *horse* means seven. *Moon* 1, *eye* 2, *Veda* 4, *arrow* 5, *season* 6, *serpent* 8.
+
+```remember
+Horse-pair-eleven = **1127** Saka = 1206: **Bakhtiyar**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88125,11 +93367,71 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which Bengal sultan captured Kamatapur in 1498, ending the Khen dynasty, just before Suhungmung''s reign? (the topic Medieval Assam begins: Buranjis, Bhuyans...', 'Which Bengal sultan captured Kamatapur in 1498, ending the Khen dynasty, just before Suhungmung''s reign? (the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*)
-', '**Idea:** **Alauddin Hussain Shah** (1498). His son **Nusrat Shah** sent the Bar Ujir (1527) and Turbak (1532) against the Ahoms.
+', '**Answer: (B) Alauddin Hussain Shah.**
+
+### The idea
+**1498**, Bengal → **Hussain Shah** (1493-1519), the greatest of them.
+
+### This question, step by step
+→ **Alauddin Hussain Shah**. Option **(B)**.
+
+### Why not the others
+- **(A) Nusrat Shah** is the main trap: his **son**: 1519-32: sent the Bar Ujir and **Turbak**.
+- **(C) Sikandar Shah**: 1362.
+- **(D) Iwaz**: 1227.
+
+### Father and son against Assam
+| | Year | Against |
+|---|---|---|
+| **Hussain Shah** | **1498** | Kamata (Nilambar): won, lost again |
+| **Nusrat Shah** | 1527, 1532 | Ahoms (**Suhungmung**): lost |
+
+### Why the word "just before Suhungmung"?
+Suhungmung becomes king in **1497**: so the events are practically at the same time: in the west the old state falls, in the east the new one rises.
+
+### Hussain Shah in Bengal
+Barasona mosque at Gaur; mild to Hindus; age of **Chaitanya** (1486-1533). Bengali *Mahabharata* for his general Paragal Khan.
+
+### Assam''s map in 1500
+Koch (soon), Bhuyans, Kachari, Chutiya, Ahom, Jaintia: a year later all begins to move.
+
+```remember
+Father **Hussain 1498**, son **Nusrat 1532**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h05-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Bengal sultan captured Kamatapur in 1498, ending the Khen dynasty, just before Suhungmung''s reign? (the topic Medieval Assam begins: Buranjis, Bhuyans...'), stem_md = 'Which Bengal sultan captured Kamatapur in 1498, ending the Khen dynasty, just before Suhungmung''s reign? (the topic *Medieval Assam begins: Buranjis, Bhuyans and the Turko-Afghan invasions*)
-', solution_md = '**Idea:** **Alauddin Hussain Shah** (1498). His son **Nusrat Shah** sent the Bar Ujir (1527) and Turbak (1532) against the Ahoms.
+', solution_md = '**Answer: (B) Alauddin Hussain Shah.**
+
+### The idea
+**1498**, Bengal → **Hussain Shah** (1493-1519), the greatest of them.
+
+### This question, step by step
+→ **Alauddin Hussain Shah**. Option **(B)**.
+
+### Why not the others
+- **(A) Nusrat Shah** is the main trap: his **son**: 1519-32: sent the Bar Ujir and **Turbak**.
+- **(C) Sikandar Shah**: 1362.
+- **(D) Iwaz**: 1227.
+
+### Father and son against Assam
+| | Year | Against |
+|---|---|---|
+| **Hussain Shah** | **1498** | Kamata (Nilambar): won, lost again |
+| **Nusrat Shah** | 1527, 1532 | Ahoms (**Suhungmung**): lost |
+
+### Why the word "just before Suhungmung"?
+Suhungmung becomes king in **1497**: so the events are practically at the same time: in the west the old state falls, in the east the new one rises.
+
+### Hussain Shah in Bengal
+Barasona mosque at Gaur; mild to Hindus; age of **Chaitanya** (1486-1533). Bengali *Mahabharata* for his general Paragal Khan.
+
+### Assam''s map in 1500
+Koch (soon), Bhuyans, Kachari, Chutiya, Ahom, Jaintia: a year later all begins to move.
+
+```remember
+Father **Hussain 1498**, son **Nusrat 1532**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h05-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88155,11 +93457,63 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Lachit was appointed Barphukan by:', 'Lachit was appointed Barphukan by:
-', '**Idea:** **Chakradhvaj Singha** (Supungmung), who wanted to undo the Treaty of Ghilajharighat.
+', '**Answer: (A) Chakradhvaj Singha.**
+
+### The idea, as a story
+**Jayadhvaj** dies of shame in 1663. His cousin **Chakradhvaj Singha** takes the throne; at Delhi''s envoys, who bring a robe of honour, he spits out: "What, shall I put on this rag? Better death!" He needs a man for the west. He tests the son of **Momai Tamuli**: servants snatch the turban off his head. The young man draws his sword and runs after them. "That''s he." **Lachit** gets the *hengdang* with the golden hilt: Barphukan, **1667**.
+
+### This question
+→ **Chakradhvaj Singha**. Option **(A)**.
+
+### Why not the others
+- **(C) Udayaditya Singha** is the main trap: king at the time of **Saraighat** (1671); but the appointment was four years earlier.
+- **(B) Jayadhvaj**: signed the shameful peace.
+- **(D) Gadadhar**: Itakhuli, 1682.
+
+### Four kings, one war
+| King | In the war |
+|---|---|
+| **Jayadhvaj** | loses 1662-63 |
+| **Chakradhvaj** | **appoints Lachit**; Guwahati back 1667; Alaboi |
+| **Udayaditya** | **Saraighat 1671** |
+| **Gadadhar** | **Itakhuli 1682** |
+
+### Lachit before
+*Ghora Barua* (horses), *Dulia*, *Simaluguria*, *Dolakasharia Barua*: from job to job upwards.
+
+```remember
+Turban test: **Chakradhvaj** picks **Lachit**, 1667.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Lachit was appointed Barphukan by:'), stem_md = 'Lachit was appointed Barphukan by:
-', solution_md = '**Idea:** **Chakradhvaj Singha** (Supungmung), who wanted to undo the Treaty of Ghilajharighat.
+', solution_md = '**Answer: (A) Chakradhvaj Singha.**
+
+### The idea, as a story
+**Jayadhvaj** dies of shame in 1663. His cousin **Chakradhvaj Singha** takes the throne; at Delhi''s envoys, who bring a robe of honour, he spits out: "What, shall I put on this rag? Better death!" He needs a man for the west. He tests the son of **Momai Tamuli**: servants snatch the turban off his head. The young man draws his sword and runs after them. "That''s he." **Lachit** gets the *hengdang* with the golden hilt: Barphukan, **1667**.
+
+### This question
+→ **Chakradhvaj Singha**. Option **(A)**.
+
+### Why not the others
+- **(C) Udayaditya Singha** is the main trap: king at the time of **Saraighat** (1671); but the appointment was four years earlier.
+- **(B) Jayadhvaj**: signed the shameful peace.
+- **(D) Gadadhar**: Itakhuli, 1682.
+
+### Four kings, one war
+| King | In the war |
+|---|---|
+| **Jayadhvaj** | loses 1662-63 |
+| **Chakradhvaj** | **appoints Lachit**; Guwahati back 1667; Alaboi |
+| **Udayaditya** | **Saraighat 1671** |
+| **Gadadhar** | **Itakhuli 1682** |
+
+### Lachit before
+*Ghora Barua* (horses), *Dulia*, *Simaluguria*, *Dolakasharia Barua*: from job to job upwards.
+
+```remember
+Turban test: **Chakradhvaj** picks **Lachit**, 1667.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88185,11 +93539,81 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Lachit Barphukan was the son of:', 'Lachit Barphukan was the son of:
-', '**Idea:** **Momai Tamuli Barbarua**, the first Barbarua. Laluk Sola was Lachit''s brother.
+', '**Answer: (D) Momai Tamuli Barbarua.**
+
+### The idea
+Father **Momai Tamuli**: once a garden worker, first **Barbarua**. Children: **Lachit**, **Laluk Sola**, daughter **Pakhori** (queen of Jayadhvaj).
+
+### This question, step by step
+→ **Momai Tamuli Barbarua**. Option **(D)**.
+
+### Why not the others
+- **(B) Laluk Sola** is the main trap: **brother**; the one saved Guwahati, the other sold it.
+- **(C) Langi Panisiya**: first Barphukan, about 1615.
+- **(A) Atan Buragohain**: prime minister; the brain behind Saraighat.
+
+### One family, light and shadow
+| Person | |
+|---|---|
+| Momai Tamuli | order of the paiks |
+| **Lachit** | **1671** |
+| **Laluk** | **1679** treason, 1680 murdered |
+| Pakhori | queen; mother of **Ramani** |
+
+So Lachit fought against the Mughal house into which his **niece** had been married!
+
+### Dates
+| | |
+|---|---|
+| born | 24 November **1622**, Charaideo |
+| Barphukan | 1667 |
+| dies | **April 1672**, Kaliabor (illness) |
+| grave | *Lachit Maidam*, **Hoolungapara**, Jorhat |
+
+Statue: 125 feet, *Statue of Valour*, 2024, at that very place.
+
+```remember
+Betel man''s son: **Momai → Lachit**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Lachit Barphukan was the son of:'), stem_md = 'Lachit Barphukan was the son of:
-', solution_md = '**Idea:** **Momai Tamuli Barbarua**, the first Barbarua. Laluk Sola was Lachit''s brother.
+', solution_md = '**Answer: (D) Momai Tamuli Barbarua.**
+
+### The idea
+Father **Momai Tamuli**: once a garden worker, first **Barbarua**. Children: **Lachit**, **Laluk Sola**, daughter **Pakhori** (queen of Jayadhvaj).
+
+### This question, step by step
+→ **Momai Tamuli Barbarua**. Option **(D)**.
+
+### Why not the others
+- **(B) Laluk Sola** is the main trap: **brother**; the one saved Guwahati, the other sold it.
+- **(C) Langi Panisiya**: first Barphukan, about 1615.
+- **(A) Atan Buragohain**: prime minister; the brain behind Saraighat.
+
+### One family, light and shadow
+| Person | |
+|---|---|
+| Momai Tamuli | order of the paiks |
+| **Lachit** | **1671** |
+| **Laluk** | **1679** treason, 1680 murdered |
+| Pakhori | queen; mother of **Ramani** |
+
+So Lachit fought against the Mughal house into which his **niece** had been married!
+
+### Dates
+| | |
+|---|---|
+| born | 24 November **1622**, Charaideo |
+| Barphukan | 1667 |
+| dies | **April 1672**, Kaliabor (illness) |
+| grave | *Lachit Maidam*, **Hoolungapara**, Jorhat |
+
+Statue: 125 feet, *Statue of Valour*, 2024, at that very place.
+
+```remember
+Betel man''s son: **Momai → Lachit**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88220,7 +93644,34 @@ Select the correct answer:
 3. Guru Gobind Singh accompanied Ram Singh to Assam.
 
 Which are correct?
-', '**Idea:** 1 and 2. It was the ninth Guru, **Guru Tegh Bahadur**, who accompanied Ram Singh (gurdwara at Dhubri).
+', '**Answer: (A) 1 and 2 only.**
+
+### The idea
+Which Guru? The one with the **gurdwara at Dhubri**: the **ninth**: **Guru Tegh Bahadur**. His son Gobind was then a child of three in Patna!
+
+### This question, step by step
+1. Guwahati retaken, November **1667** (Itakhuli fort) ✓.
+2. Aurangzeb sends **Raja Ram Singh** of Amber ✓.
+3. Guru **Gobind** Singh ✗: **Tegh Bahadur**.
+4. **1 and 2 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap: Gobind Singh is the warrior among the Gurus, so he seems to suit an army.
+- **(B)**: 2 is true as well.
+- **(C)**: contains 3.
+
+### Why the Guru?
+Ram Singh was a bit afraid of the magicians of Kamarupa: he took holy men along: the Guru and five *Pirs* (**Panchpir**, Dhubri). The Guru tried to make peace and let soldiers of both sides carry earth in their shields: the **mound** at Dhubri.
+
+### Why Ram Singh?
+son of **Jai Singh**; in his house in Agra **Shivaji** had escaped in 1666: so Assam was a punishment.
+
+### His army
+30,000 foot, 18,000 horse, 15,000 archers, 40 ships.
+
+```remember
+Dhubri''s Guru: number **nine**, Tegh Bahadur.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements: 1. The Ahoms recaptured Guwahati from the Mughals in 1667. 2. Aurangzeb then sent Raja Ram Singh of Amber to Assam. 3....'), stem_md = 'Consider the following statements:
@@ -88229,7 +93680,34 @@ Which are correct?
 3. Guru Gobind Singh accompanied Ram Singh to Assam.
 
 Which are correct?
-', solution_md = '**Idea:** 1 and 2. It was the ninth Guru, **Guru Tegh Bahadur**, who accompanied Ram Singh (gurdwara at Dhubri).
+', solution_md = '**Answer: (A) 1 and 2 only.**
+
+### The idea
+Which Guru? The one with the **gurdwara at Dhubri**: the **ninth**: **Guru Tegh Bahadur**. His son Gobind was then a child of three in Patna!
+
+### This question, step by step
+1. Guwahati retaken, November **1667** (Itakhuli fort) ✓.
+2. Aurangzeb sends **Raja Ram Singh** of Amber ✓.
+3. Guru **Gobind** Singh ✗: **Tegh Bahadur**.
+4. **1 and 2 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap: Gobind Singh is the warrior among the Gurus, so he seems to suit an army.
+- **(B)**: 2 is true as well.
+- **(C)**: contains 3.
+
+### Why the Guru?
+Ram Singh was a bit afraid of the magicians of Kamarupa: he took holy men along: the Guru and five *Pirs* (**Panchpir**, Dhubri). The Guru tried to make peace and let soldiers of both sides carry earth in their shields: the **mound** at Dhubri.
+
+### Why Ram Singh?
+son of **Jai Singh**; in his house in Agra **Shivaji** had escaped in 1666: so Assam was a punishment.
+
+### His army
+30,000 foot, 18,000 horse, 15,000 archers, 40 ships.
+
+```remember
+Dhubri''s Guru: number **nine**, Tegh Bahadur.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88255,11 +93733,67 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Battle of Alaboi (1669), in which the Ahoms lost about 10,000 soldiers, was fought because:', 'The Battle of Alaboi (1669), in which the Ahoms lost about 10,000 soldiers, was fought because:
-', '**Idea:** Lachit wanted to **avoid** open battle, but the king **ordered** it. Laluk''s betrayal came in 1679.
+', '**Answer: (D) King Chakradhvaj Singha ordered the Ahoms to accept Ram Singh''s challenge to a pitched battle.**
+
+### The idea, as a story
+Ram Singh writes mockingly: "Come out, let''s fight for one hour in the open!" Lachit thinks: "On the field his horse wins; on the river I." But the king in far Garhgaon is impatient and sends a **woman''s skirt** with the letter: "Fight, or wear this." So on **5 August 1669** at **Alaboi** near Dalgoma: the Rajput riders cut down **10,000** Ahoms in a day.
+
+### This question
+→ **King Chakradhvaj ordered it**. Option **(D)**.
+
+### Why not the others
+- **(A) Lachit wanted it** is the main trap: just the opposite.
+- **(B) Laluk Sola''s betrayal**: 1679.
+- **(C) Attack on Garhgaon**: Mir Jumla, 1662.
+
+### What was learnt?
+Never again on open ground. King dies soon after, 1670. New king, new patience: until **March 1671**, on the water.
+
+### Two battles, one lesson
+| | Alaboi 1669 | Saraighat 1671 |
+|---|---|---|
+| ground | field | **river** |
+| Mughal strength | cavalry | useless |
+| who decided | king from afar | man on the spot |
+| result | lost | **won** |
+
+Woman of the battle: **Madanavati**, in men''s clothes, on the Mughal side, tells a tradition.
+
+```remember
+King''s order, open field, 10,000 dead: **Alaboi**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Battle of Alaboi (1669), in which the Ahoms lost about 10,000 soldiers, was fought because:'), stem_md = 'The Battle of Alaboi (1669), in which the Ahoms lost about 10,000 soldiers, was fought because:
-', solution_md = '**Idea:** Lachit wanted to **avoid** open battle, but the king **ordered** it. Laluk''s betrayal came in 1679.
+', solution_md = '**Answer: (D) King Chakradhvaj Singha ordered the Ahoms to accept Ram Singh''s challenge to a pitched battle.**
+
+### The idea, as a story
+Ram Singh writes mockingly: "Come out, let''s fight for one hour in the open!" Lachit thinks: "On the field his horse wins; on the river I." But the king in far Garhgaon is impatient and sends a **woman''s skirt** with the letter: "Fight, or wear this." So on **5 August 1669** at **Alaboi** near Dalgoma: the Rajput riders cut down **10,000** Ahoms in a day.
+
+### This question
+→ **King Chakradhvaj ordered it**. Option **(D)**.
+
+### Why not the others
+- **(A) Lachit wanted it** is the main trap: just the opposite.
+- **(B) Laluk Sola''s betrayal**: 1679.
+- **(C) Attack on Garhgaon**: Mir Jumla, 1662.
+
+### What was learnt?
+Never again on open ground. King dies soon after, 1670. New king, new patience: until **March 1671**, on the water.
+
+### Two battles, one lesson
+| | Alaboi 1669 | Saraighat 1671 |
+|---|---|---|
+| ground | field | **river** |
+| Mughal strength | cavalry | useless |
+| who decided | king from afar | man on the spot |
+| result | lost | **won** |
+
+Woman of the battle: **Madanavati**, in men''s clothes, on the Mughal side, tells a tradition.
+
+```remember
+King''s order, open field, 10,000 dead: **Alaboi**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88285,11 +93819,59 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Lachit beheaded his maternal uncle because:', 'Lachit beheaded his maternal uncle because:
-', '**Idea:** He found the uncle **asleep** with the rampart unfinished and said: **"My uncle is not greater than my country."**
+', '**Answer: (A) The uncle was found asleep with the rampart work unfinished.**
+
+### The idea, as a story
+A wall of earth must stand by morning. Lachit, feverish, rides round at midnight. Nobody works; the overseer, his mother''s brother, sleeps: "They were tired." One stroke. ***Desatkoi momai dangor nohoy***: "**My uncle is not greater than my country.**" By dawn the wall is finished: ***Momai-kota Garh***.
+
+### This question
+→ **asleep with the rampart unfinished**. Option **(A)**.
+
+### Why not the others
+- **(B) Joined the Mughals** is the main trap: treason one would expect; but it was only laziness: that makes the story so sharp.
+- **(C) Poison**, **(D) refused at Alaboi**: no.
+
+### Where is it?
+Amingaon / North Guwahati, near Agyathuri: a rest of the wall can be seen.
+
+### Other words of Lachit
+- of the four Rajput Rajas: "Tell your master: I''ve enough grains of sand to grind you."
+- on Saraighat''s boat, ill: "If you want to run, run. The king put me here to do my duty. I''ll die here. Tell him so."
+
+### Different heroes, same rule
+**Brutus** condemned his own sons; *Titus*. "Duty before blood": a favourite topic for essays and emotional intelligence: self-control against feeling.
+
+```remember
+*Momai-kota* = **uncle-cut** wall: sleep, not treason.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Lachit beheaded his maternal uncle because:'), stem_md = 'Lachit beheaded his maternal uncle because:
-', solution_md = '**Idea:** He found the uncle **asleep** with the rampart unfinished and said: **"My uncle is not greater than my country."**
+', solution_md = '**Answer: (A) The uncle was found asleep with the rampart work unfinished.**
+
+### The idea, as a story
+A wall of earth must stand by morning. Lachit, feverish, rides round at midnight. Nobody works; the overseer, his mother''s brother, sleeps: "They were tired." One stroke. ***Desatkoi momai dangor nohoy***: "**My uncle is not greater than my country.**" By dawn the wall is finished: ***Momai-kota Garh***.
+
+### This question
+→ **asleep with the rampart unfinished**. Option **(A)**.
+
+### Why not the others
+- **(B) Joined the Mughals** is the main trap: treason one would expect; but it was only laziness: that makes the story so sharp.
+- **(C) Poison**, **(D) refused at Alaboi**: no.
+
+### Where is it?
+Amingaon / North Guwahati, near Agyathuri: a rest of the wall can be seen.
+
+### Other words of Lachit
+- of the four Rajput Rajas: "Tell your master: I''ve enough grains of sand to grind you."
+- on Saraighat''s boat, ill: "If you want to run, run. The king put me here to do my duty. I''ll die here. Tell him so."
+
+### Different heroes, same rule
+**Brutus** condemned his own sons; *Titus*. "Duty before blood": a favourite topic for essays and emotional intelligence: self-control against feeling.
+
+```remember
+*Momai-kota* = **uncle-cut** wall: sleep, not treason.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88315,11 +93897,75 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Battle of Saraighat (1671) took place during the reign of:', 'The Battle of Saraighat (1671) took place during the reign of:
-', '**Idea:** **Udayaditya Singha (Sunyatpha)**. Chakradhvaj had died in 1670 after Alaboi.
+', '**Answer: (D) Udayaditya Singha.**
+
+### The idea
+**1671**: who sat on the throne? Chakradhvaj died in 1670 → brother **Udayaditya** (1670-72).
+
+### This question, step by step
+→ **Udayaditya Singha**. Option **(D)**.
+
+### Why not the others
+- **(A) Chakradhvaj** is the main trap: he appointed Lachit and lost Alaboi; he didn''t live to see the victory.
+- **(C) Ramadhvaj**: 1672-74, brother, poisoned his predecessor.
+- **(B) Gadadhar**: 1681.
+
+### *Udaya-aditya* = rising sun
+the sun rose in his time: easy to keep.
+
+### Kings after Saraighat: the bad eleven years
+| King | Time |
+|---|---|
+| Udayaditya | 1670-72, killed |
+| **Ramadhvaj** | 1672-74, poisoned |
+| **Suhung** | 21 days |
+| **Gobar** | 24 days |
+| **Sujinpha** | 1675-77, blinded |
+| **Sudaipha** | 1677-79, killed |
+| **Sulikpha** (Lora) | 1679-81, killed |
+| **Gadadhar** | 1681: end of the chaos |
+
+First **Debera**, then Atan, then Laluk pulled the strings. So the greatest victory was followed at once by the worst time.
+
+```remember
+Sun rises: **Udayaditya, 1671**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Battle of Saraighat (1671) took place during the reign of:'), stem_md = 'The Battle of Saraighat (1671) took place during the reign of:
-', solution_md = '**Idea:** **Udayaditya Singha (Sunyatpha)**. Chakradhvaj had died in 1670 after Alaboi.
+', solution_md = '**Answer: (D) Udayaditya Singha.**
+
+### The idea
+**1671**: who sat on the throne? Chakradhvaj died in 1670 → brother **Udayaditya** (1670-72).
+
+### This question, step by step
+→ **Udayaditya Singha**. Option **(D)**.
+
+### Why not the others
+- **(A) Chakradhvaj** is the main trap: he appointed Lachit and lost Alaboi; he didn''t live to see the victory.
+- **(C) Ramadhvaj**: 1672-74, brother, poisoned his predecessor.
+- **(B) Gadadhar**: 1681.
+
+### *Udaya-aditya* = rising sun
+the sun rose in his time: easy to keep.
+
+### Kings after Saraighat: the bad eleven years
+| King | Time |
+|---|---|
+| Udayaditya | 1670-72, killed |
+| **Ramadhvaj** | 1672-74, poisoned |
+| **Suhung** | 21 days |
+| **Gobar** | 24 days |
+| **Sujinpha** | 1675-77, blinded |
+| **Sudaipha** | 1677-79, killed |
+| **Sulikpha** (Lora) | 1679-81, killed |
+| **Gadadhar** | 1681: end of the chaos |
+
+First **Debera**, then Atan, then Laluk pulled the strings. So the greatest victory was followed at once by the worst time.
+
+```remember
+Sun rises: **Udayaditya, 1671**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88345,11 +93991,59 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following about the Battle of Saraighat is NOT correct?', 'Which of the following about the Battle of Saraighat is NOT correct?
-', '**Idea:** The Mughals at Saraighat were led by **Ram Singh**. Mir Jumla had come in 1662 and died in 1663.
+', '**Answer: (D) The Mughals were led by Mir Jumla.**
+
+### The idea
+Mughal generals in Assam: **Mir Jumla 1662**, **Ram Singh 1669-71**. Mir Jumla had been dead for eight years.
+
+### This question, step by step
+**NOT** correct → "led by Mir Jumla". Option **(D)**.
+
+### Why not the others
+- **(A)** Lachit ill, naval attack ✓.
+- **(B)** on the Brahmaputra ✓.
+- **(C)** afterwards Ahom land to the **Manas** ✓ (till 1679, and for good from 1682): the main trap: "wasn''t that only Itakhuli?"
+
+### The day itself, March 1671
+Mughal ships push through; the Ahoms begin to give way. Lachit, burning with fever, has himself carried into a boat: seven boats go forward alone; the others are ashamed and turn. Boats side by side like a bridge from bank to bank. The Mughal admiral **Munnawar Khan** is shot from behind while smoking.
+
+### Ram Singh''s praise
+"Glory to the king, glory to the counsellors ... One single man leads all the forces! Even I, Ram Singh, being on the spot, have not been able to find any loophole. Every Assamese soldier can **row, shoot, dig trenches and handle guns**."
+
+### Commanders
+river: **Naosaliya Phukan**; **Bagh Hazarika** (Ismail Siddique) made the Mughal guns useless by night with water.
+
+```remember
+1662 Jumla, **1671 Ram Singh**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following about the Battle of Saraighat is NOT correct?'), stem_md = 'Which of the following about the Battle of Saraighat is NOT correct?
-', solution_md = '**Idea:** The Mughals at Saraighat were led by **Ram Singh**. Mir Jumla had come in 1662 and died in 1663.
+', solution_md = '**Answer: (D) The Mughals were led by Mir Jumla.**
+
+### The idea
+Mughal generals in Assam: **Mir Jumla 1662**, **Ram Singh 1669-71**. Mir Jumla had been dead for eight years.
+
+### This question, step by step
+**NOT** correct → "led by Mir Jumla". Option **(D)**.
+
+### Why not the others
+- **(A)** Lachit ill, naval attack ✓.
+- **(B)** on the Brahmaputra ✓.
+- **(C)** afterwards Ahom land to the **Manas** ✓ (till 1679, and for good from 1682): the main trap: "wasn''t that only Itakhuli?"
+
+### The day itself, March 1671
+Mughal ships push through; the Ahoms begin to give way. Lachit, burning with fever, has himself carried into a boat: seven boats go forward alone; the others are ashamed and turn. Boats side by side like a bridge from bank to bank. The Mughal admiral **Munnawar Khan** is shot from behind while smoking.
+
+### Ram Singh''s praise
+"Glory to the king, glory to the counsellors ... One single man leads all the forces! Even I, Ram Singh, being on the spot, have not been able to find any loophole. Every Assamese soldier can **row, shoot, dig trenches and handle guns**."
+
+### Commanders
+river: **Naosaliya Phukan**; **Bagh Hazarika** (Ismail Siddique) made the Mughal guns useless by night with water.
+
+```remember
+1662 Jumla, **1671 Ram Singh**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88380,7 +94074,43 @@ Which are correct?
 3. Delaying the enemy by negotiations to gain time
 
 Select the correct answer:
-', '**Idea:** 1 and 3. He **avoided** cavalry battles because the Mughal cavalry was stronger.
+', '**Answer: (A) 1 and 3 only.**
+
+### The idea
+Lachit''s rule: do what I''m good at, avoid what he''s good at.
+
+### This question, step by step
+1. Forts and river ✓.
+2. Open cavalry battle ✗: he shunned it.
+3. Gain time by letters ✓: "We''re friends, let''s talk ..." until the walls are ready.
+4. **1 and 3 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap: Alaboi was an open battle: but ordered by the king.
+- **(B)**, **(C)** contain 2.
+
+### His plan in four words
+| | |
+|---|---|
+| **earth** | walls between all hills of Guwahati: so the enemy has only the river |
+| **water** | small quick *bachari* boats |
+| **night** | *dagga juddha*: guerrilla |
+| **word** | talks, spies, false letters |
+
+Ram Singh complained: "Only thieves fight at night." Answer: "Only lions fight at night too."
+
+### Compare
+| | |
+|---|---|
+| **Shivaji** | hill forts, *ganimi kava*: at the same time! |
+| Vietnam | jungle |
+| Lachit | river |
+
+*Terrain is half the army.* For interviews: a fine example of **strategy**: choose the field where the strong is weak.
+
+```remember
+Walls and **waiting**, never the open field.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these was part of Lachit Barphukan''s strategy? 1. Building a network of forts and focusing on river defence 2. Seeking an open cavalry battle with...'), stem_md = 'Which of these was part of Lachit Barphukan''s strategy?
@@ -88389,7 +94119,43 @@ Select the correct answer:
 3. Delaying the enemy by negotiations to gain time
 
 Select the correct answer:
-', solution_md = '**Idea:** 1 and 3. He **avoided** cavalry battles because the Mughal cavalry was stronger.
+', solution_md = '**Answer: (A) 1 and 3 only.**
+
+### The idea
+Lachit''s rule: do what I''m good at, avoid what he''s good at.
+
+### This question, step by step
+1. Forts and river ✓.
+2. Open cavalry battle ✗: he shunned it.
+3. Gain time by letters ✓: "We''re friends, let''s talk ..." until the walls are ready.
+4. **1 and 3 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap: Alaboi was an open battle: but ordered by the king.
+- **(B)**, **(C)** contain 2.
+
+### His plan in four words
+| | |
+|---|---|
+| **earth** | walls between all hills of Guwahati: so the enemy has only the river |
+| **water** | small quick *bachari* boats |
+| **night** | *dagga juddha*: guerrilla |
+| **word** | talks, spies, false letters |
+
+Ram Singh complained: "Only thieves fight at night." Answer: "Only lions fight at night too."
+
+### Compare
+| | |
+|---|---|
+| **Shivaji** | hill forts, *ganimi kava*: at the same time! |
+| Vietnam | jungle |
+| Lachit | river |
+
+*Terrain is half the army.* For interviews: a fine example of **strategy**: choose the field where the strong is weak.
+
+```remember
+Walls and **waiting**, never the open field.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88415,11 +94181,79 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Lachit Borphukan Gold Medal is awarded to the best passing-out cadet of: (APSC 2023)', 'The Lachit Borphukan Gold Medal is awarded to the best passing-out cadet of: (APSC 2023)
-', '**Idea:** The **NDA**, Khadakwasla.
+', '**Answer: (D) National Defence Academy.**
+
+### The idea, as a story
+Pune, **Khadakwasla**: each half-year young officers of army, navy and air force march past. The best of all gets the ***Lachit Borphukan* Gold Medal**: since **1999**: started by Governor S. K. **Sinha**, himself a general. Why there? Lachit led land **and** water forces together; the **NDA** is the only school of all three.
+
+### This question
+→ **National Defence Academy**. Option **(D)**. (APSC 2023.)
+
+### Why not the others
+- **(A) Indian Military Academy**, Dehradun is the main trap: army only: *Sword of Honour*.
+- **(B) Army Cadet College**: from the ranks.
+- **(C) RIMC**, Dehradun: boys'' school.
+
+### Defence schools
+| School | Place |
+|---|---|
+| **NDA** | **Khadakwasla**, Pune |
+| **IMA** | Dehradun |
+| OTA | Chennai |
+| Naval Academy | Ezhimala, Kerala |
+| Air Force | Dundigal |
+| Sainik School Assam | **Goalpara** |
+
+### Lachit in our time
+| | |
+|---|---|
+| 400th birthday | November 2022, New Delhi |
+| statue | 125 ft, March 2024 |
+| *Lachit Divas* | 24 November |
+
+General Sinha also wrote about him.
+
+```remember
+River and land together → all three services → **NDA**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Lachit Borphukan Gold Medal is awarded to the best passing-out cadet of: (APSC 2023)'), stem_md = 'The Lachit Borphukan Gold Medal is awarded to the best passing-out cadet of: (APSC 2023)
-', solution_md = '**Idea:** The **NDA**, Khadakwasla.
+', solution_md = '**Answer: (D) National Defence Academy.**
+
+### The idea, as a story
+Pune, **Khadakwasla**: each half-year young officers of army, navy and air force march past. The best of all gets the ***Lachit Borphukan* Gold Medal**: since **1999**: started by Governor S. K. **Sinha**, himself a general. Why there? Lachit led land **and** water forces together; the **NDA** is the only school of all three.
+
+### This question
+→ **National Defence Academy**. Option **(D)**. (APSC 2023.)
+
+### Why not the others
+- **(A) Indian Military Academy**, Dehradun is the main trap: army only: *Sword of Honour*.
+- **(B) Army Cadet College**: from the ranks.
+- **(C) RIMC**, Dehradun: boys'' school.
+
+### Defence schools
+| School | Place |
+|---|---|
+| **NDA** | **Khadakwasla**, Pune |
+| **IMA** | Dehradun |
+| OTA | Chennai |
+| Naval Academy | Ezhimala, Kerala |
+| Air Force | Dundigal |
+| Sainik School Assam | **Goalpara** |
+
+### Lachit in our time
+| | |
+|---|---|
+| 400th birthday | November 2022, New Delhi |
+| statue | 125 ft, March 2024 |
+| *Lachit Divas* | 24 November |
+
+General Sinha also wrote about him.
+
+```remember
+River and land together → all three services → **NDA**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88445,11 +94279,79 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Lachit Divas is observed on:', 'Lachit Divas is observed on:
-', '**Idea:** **24 November**, Lachit''s birthday (1622). 2 December is Sukapha Divas; 14 April is Bohag Bihu.
+', '**Answer: (A) 24 November.**
+
+### The idea
+Two days, one week apart: **24 November** Lachit, **2 December** Sukapha. The hero comes before the founder.
+
+### This question, step by step
+→ **24 November**. Option **(A)**.
+
+### Why not the others
+- **(B) 2 December** is the main trap: Sukapha / Asom Divas.
+- **(C) 14 April**: Bohag Bihu.
+- **(D) 27 March**: Joymoti; also Kanai Barasi (1206).
+
+### 24 November is his **birthday**
+1622. Saraighat itself was in **March 1671**. His death: April 1672.
+
+### Hook
+A month before Christmas Eve: 24 November, 24 December.
+
+### Also in November
+| Day | |
+|---|---|
+| 5 November | Bhupen Hazarika''s death (2011) |
+| 7 November | C. V. Raman |
+| **24 November** | **Lachit**; also Guru Tegh Bahadur''s day (executed 1675) |
+| 26 November | Constitution Day |
+
+Two who faced each other at Dhubri and Guwahati in 1669 share the day!
+
+### State holiday?
+Celebrated by the state each year; in 2022 for three days in Vigyan Bhavan, Delhi.
+
+```remember
+**24** Nov Lachit, **2** Dec Sukapha.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Lachit Divas is observed on:'), stem_md = 'Lachit Divas is observed on:
-', solution_md = '**Idea:** **24 November**, Lachit''s birthday (1622). 2 December is Sukapha Divas; 14 April is Bohag Bihu.
+', solution_md = '**Answer: (A) 24 November.**
+
+### The idea
+Two days, one week apart: **24 November** Lachit, **2 December** Sukapha. The hero comes before the founder.
+
+### This question, step by step
+→ **24 November**. Option **(A)**.
+
+### Why not the others
+- **(B) 2 December** is the main trap: Sukapha / Asom Divas.
+- **(C) 14 April**: Bohag Bihu.
+- **(D) 27 March**: Joymoti; also Kanai Barasi (1206).
+
+### 24 November is his **birthday**
+1622. Saraighat itself was in **March 1671**. His death: April 1672.
+
+### Hook
+A month before Christmas Eve: 24 November, 24 December.
+
+### Also in November
+| Day | |
+|---|---|
+| 5 November | Bhupen Hazarika''s death (2011) |
+| 7 November | C. V. Raman |
+| **24 November** | **Lachit**; also Guru Tegh Bahadur''s day (executed 1675) |
+| 26 November | Constitution Day |
+
+Two who faced each other at Dhubri and Guwahati in 1669 share the day!
+
+### State holiday?
+Celebrated by the state each year; in 2022 for three days in Vigyan Bhavan, Delhi.
+
+```remember
+**24** Nov Lachit, **2** Dec Sukapha.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88476,12 +94378,70 @@ Select the correct answer:
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Assertion (A): Atan Buragohain said, "I am a minister and hence I cannot become king." Reason (R): The indispensable qualification of kingship was...', 'Assertion (A): Atan Buragohain said, "I am a minister and hence I cannot become king."
 Reason (R): The indispensable qualification of kingship was possession of blue blood. (APSC 2022)
-', '**Idea:** Only a male-line descendant of Sukapha could be king, so **R explains A**.
+', '**Answer: (D) Both A and R are true, and R is the correct explanation of A.**
+
+### The idea
+Say it: "I can''t become king, **because** a king must have royal blood." Atan himself gives the reason in his sentence.
+
+### This question, step by step
+A ✓. R ✓: only a descendant of **Sukapha** in the male line. Because ✓ → **(D)**. (APSC 2022.)
+
+### Why not the others
+- **(A)** is the main trap: "both true, but not the reason". But it''s exactly the reason.
+- **(B)**, **(C)**: both statements are true.
+
+Look at the order of the options: here "R explains A" is **(D)**, not (A)! Read the codes each time.
+
+### Atan Buragohain, the kingmaker
+Prime minister 1662-79. The nobles twice offered him the throne (1675, 1677). He refused. He put weak kings on the throne and ruled through them: until **Laluk Sola** had him killed (1679).
+
+### Rules for an Ahom king
+1. blood of Sukapha, father''s line
+2. **no scar** or bodily fault: so rivals were not killed but **maimed** (*angakhyat*): ear, eye
+3. chosen by the three Gohains
+
+This explains later: **Lora Raja** hunts princes; **Chandrakanta''s** ear, 1818.
+
+### Compare
+**Peshwas** ruled for the Chhatrapati; *Shoguns* for the emperor.
+
+```remember
+Minister yes, **blood no**: R explains A.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Assertion (A): Atan Buragohain said, "I am a minister and hence I cannot become king." Reason (R): The indispensable qualification of kingship was...'), stem_md = 'Assertion (A): Atan Buragohain said, "I am a minister and hence I cannot become king."
 Reason (R): The indispensable qualification of kingship was possession of blue blood. (APSC 2022)
-', solution_md = '**Idea:** Only a male-line descendant of Sukapha could be king, so **R explains A**.
+', solution_md = '**Answer: (D) Both A and R are true, and R is the correct explanation of A.**
+
+### The idea
+Say it: "I can''t become king, **because** a king must have royal blood." Atan himself gives the reason in his sentence.
+
+### This question, step by step
+A ✓. R ✓: only a descendant of **Sukapha** in the male line. Because ✓ → **(D)**. (APSC 2022.)
+
+### Why not the others
+- **(A)** is the main trap: "both true, but not the reason". But it''s exactly the reason.
+- **(B)**, **(C)**: both statements are true.
+
+Look at the order of the options: here "R explains A" is **(D)**, not (A)! Read the codes each time.
+
+### Atan Buragohain, the kingmaker
+Prime minister 1662-79. The nobles twice offered him the throne (1675, 1677). He refused. He put weak kings on the throne and ruled through them: until **Laluk Sola** had him killed (1679).
+
+### Rules for an Ahom king
+1. blood of Sukapha, father''s line
+2. **no scar** or bodily fault: so rivals were not killed but **maimed** (*angakhyat*): ear, eye
+3. chosen by the three Gohains
+
+This explains later: **Lora Raja** hunts princes; **Chandrakanta''s** ear, 1818.
+
+### Compare
+**Peshwas** ruled for the Chhatrapati; *Shoguns* for the emperor.
+
+```remember
+Minister yes, **blood no**: R explains A.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88507,11 +94467,77 @@ Reason (R): The indispensable qualification of kingship was possession of blue b
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which Ahom ruler had the shortest reign (21 days)?', 'Which Ahom ruler had the shortest reign (21 days)?
-', '**Idea:** **Suhung**, put up and then killed by **Debera**. Gobar ruled 24 days.
+', '**Answer: (A) Suhung (Samaguria Raja).**
+
+### The idea
+Shortest: **Suhung**, **21** days. Second: **Gobar**, **24** days. Both in **1675**.
+
+### This question, step by step
+→ **Suhung (Samaguria Raja)**. Option **(A)**.
+
+### Why not the others
+- **(B) Gobar** is the main trap: only three days longer; of the **Tungkhungia** line.
+- **(C) Sujinpha**: 2 years; blinded.
+- **(D) Sulikpha**: 2 years.
+
+### What happened in 1675?
+**Debera** (*Lahan Debera*), a Barbarua without conscience, puts puppets on the throne: Suhung wants to get rid of him; the king is poisoned/killed. Then Gobar. Then **Atan** comes with the army from Guwahati: Debera is executed; Gobar too.
+
+### Kings by length
+| | King | |
+|---|---|---|
+| shortest | **Suhung** | 21 days |
+| | **Gobar** | 24 days |
+| long | **Sukhampha** | 51 years |
+| | Suhungmung | 42 |
+| | Pratap Singha | 38 |
+
+### Average
+39-41 kings in **598** years: about 15 years each.
+
+### Hook
+**S**uhung - **s**hortest. 21 = three weeks.
+
+```remember
+**21 days Suhung, 24 days Gobar**: year 1675.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Ahom ruler had the shortest reign (21 days)?'), stem_md = 'Which Ahom ruler had the shortest reign (21 days)?
-', solution_md = '**Idea:** **Suhung**, put up and then killed by **Debera**. Gobar ruled 24 days.
+', solution_md = '**Answer: (A) Suhung (Samaguria Raja).**
+
+### The idea
+Shortest: **Suhung**, **21** days. Second: **Gobar**, **24** days. Both in **1675**.
+
+### This question, step by step
+→ **Suhung (Samaguria Raja)**. Option **(A)**.
+
+### Why not the others
+- **(B) Gobar** is the main trap: only three days longer; of the **Tungkhungia** line.
+- **(C) Sujinpha**: 2 years; blinded.
+- **(D) Sulikpha**: 2 years.
+
+### What happened in 1675?
+**Debera** (*Lahan Debera*), a Barbarua without conscience, puts puppets on the throne: Suhung wants to get rid of him; the king is poisoned/killed. Then Gobar. Then **Atan** comes with the army from Guwahati: Debera is executed; Gobar too.
+
+### Kings by length
+| | King | |
+|---|---|---|
+| shortest | **Suhung** | 21 days |
+| | **Gobar** | 24 days |
+| long | **Sukhampha** | 51 years |
+| | Suhungmung | 42 |
+| | Pratap Singha | 38 |
+
+### Average
+39-41 kings in **598** years: about 15 years each.
+
+### Hook
+**S**uhung - **s**hortest. 21 = three weeks.
+
+```remember
+**21 days Suhung, 24 days Gobar**: year 1675.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88537,11 +94563,67 @@ Reason (R): The indispensable qualification of kingship was possession of blue b
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The first ruler of the Tungkhungia faid was:', 'The first ruler of the Tungkhungia faid was:
-', '**Idea:** **Gobar** (24 days, 1675). His son **Gadadhar** began the long Tungkhungia rule in 1681.
+', '**Answer: (D) Gobar.**
+
+### The idea, as a story
+**Tungkhung**: a village on the Dikhow. A prince of a side line had lived there: hence ***Tungkhungia***. First of them on the throne: **Gobar**, 24 days, 1675. Then his son **Gadapani**, whom all want to kill and nobody finds: **Gadadhar**, 1681. From then on **only** Tungkhungias till the end: 145 years.
+
+### This question
+**First** → **Gobar**. Option **(D)**.
+
+### Why not the others
+- **(A) Gadadhar Singha** is the main trap: he began the **long** rule; most books start with him. But his father was before him, if only for 24 days.
+- **(B) Sudaipha**: *Parvatiya* line.
+- **(C) Rudra Singha**: grandson.
+
+### *Phoid*: branches of the royal tree
+| Branch | King |
+|---|---|
+| **Samuguria** | **Suhung**, **Sulikpha** |
+| **Parvatiya** | **Sudaipha** |
+| **Tungkhungia** | **Gobar**, Gadadhar, Rudra ... |
+| *Dihingia* | Sujinpha |
+
+### Tungkhungia line
+Gobar → **Gadadhar** → **Rudra** → Siva, Pramatta, Rajeswar, Lakshmi (four brothers) → Gaurinath → Kamaleswar, Chandrakanta → Purandar, Jogeswar
+
+Its book: ***Tungkhungia Buranji***.
+
+```remember
+24 days first, then 145 years: **Gobar**, father of Gadadhar.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first ruler of the Tungkhungia faid was:'), stem_md = 'The first ruler of the Tungkhungia faid was:
-', solution_md = '**Idea:** **Gobar** (24 days, 1675). His son **Gadadhar** began the long Tungkhungia rule in 1681.
+', solution_md = '**Answer: (D) Gobar.**
+
+### The idea, as a story
+**Tungkhung**: a village on the Dikhow. A prince of a side line had lived there: hence ***Tungkhungia***. First of them on the throne: **Gobar**, 24 days, 1675. Then his son **Gadapani**, whom all want to kill and nobody finds: **Gadadhar**, 1681. From then on **only** Tungkhungias till the end: 145 years.
+
+### This question
+**First** → **Gobar**. Option **(D)**.
+
+### Why not the others
+- **(A) Gadadhar Singha** is the main trap: he began the **long** rule; most books start with him. But his father was before him, if only for 24 days.
+- **(B) Sudaipha**: *Parvatiya* line.
+- **(C) Rudra Singha**: grandson.
+
+### *Phoid*: branches of the royal tree
+| Branch | King |
+|---|---|
+| **Samuguria** | **Suhung**, **Sulikpha** |
+| **Parvatiya** | **Sudaipha** |
+| **Tungkhungia** | **Gobar**, Gadadhar, Rudra ... |
+| *Dihingia* | Sujinpha |
+
+### Tungkhungia line
+Gobar → **Gadadhar** → **Rudra** → Siva, Pramatta, Rajeswar, Lakshmi (four brothers) → Gaurinath → Kamaleswar, Chandrakanta → Purandar, Jogeswar
+
+Its book: ***Tungkhungia Buranji***.
+
+```remember
+24 days first, then 145 years: **Gobar**, father of Gadadhar.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88573,7 +94655,42 @@ Reason (R): The indispensable qualification of kingship was possession of blue b
 4. He placed Gadadhar Singha on the throne.
 
 Which are correct?
-', '**Idea:** 1, 2 and 3. Laluk placed **Sulikpha (Lora Raja)** on the throne and hunted **Gadapani** (Gadadhar). Laluk was murdered in 1680.
+', '**Answer: (A) 1, 2 and 3 only.**
+
+### The idea
+**Laluk** and **Gadapani** are hunter and hunted. So he can''t have put him on the throne.
+
+### This question, step by step
+1. Lachit''s brother ✓.
+2. Gave up Guwahati **1679**, to Prince Azam ✓.
+3. Rule: prince with a bodily fault can''t be king ✓: to shut out rivals.
+4. Made **Gadadhar** king ✗: **Lora Raja** (Sulikpha).
+5. **1, 2 and 3 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap.
+- **(B)**: leaves out 3, which sounds cruel but is true.
+- **(C)** contains 4.
+
+### What did he want?
+To be king himself with the Mughals'' help: four lakh rupees from Azam. He called himself *Buraphukan*, wore royal things, married his five-year-old daughter to the boy king.
+
+### His end
+November **1680**: stabbed at night in bed by his own men, with his sons.
+
+### Barphukans, light and shadow
+| | |
+|---|---|
+| **Lachit** | loyal |
+| **Laluk** | sold **Guwahati** |
+| **Badan Chandra** | brought the **Burmese** |
+
+### Guwahati changes hands
+1613 M - 1658 A - 1662 M - **1667 A** - 1679 M - **1682 A** - 1826 British
+
+```remember
+Laluk: Lora Raja **up**, Gadapani **hunted**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following about Laluk Sola Barphukan: 1. He was the brother of Lachit. 2. He surrendered Guwahati to the Mughals in 1679. 3. He declared that a...'), stem_md = 'Consider the following about Laluk Sola Barphukan:
@@ -88583,7 +94700,42 @@ Which are correct?
 4. He placed Gadadhar Singha on the throne.
 
 Which are correct?
-', solution_md = '**Idea:** 1, 2 and 3. Laluk placed **Sulikpha (Lora Raja)** on the throne and hunted **Gadapani** (Gadadhar). Laluk was murdered in 1680.
+', solution_md = '**Answer: (A) 1, 2 and 3 only.**
+
+### The idea
+**Laluk** and **Gadapani** are hunter and hunted. So he can''t have put him on the throne.
+
+### This question, step by step
+1. Lachit''s brother ✓.
+2. Gave up Guwahati **1679**, to Prince Azam ✓.
+3. Rule: prince with a bodily fault can''t be king ✓: to shut out rivals.
+4. Made **Gadadhar** king ✗: **Lora Raja** (Sulikpha).
+5. **1, 2 and 3 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap.
+- **(B)**: leaves out 3, which sounds cruel but is true.
+- **(C)** contains 4.
+
+### What did he want?
+To be king himself with the Mughals'' help: four lakh rupees from Azam. He called himself *Buraphukan*, wore royal things, married his five-year-old daughter to the boy king.
+
+### His end
+November **1680**: stabbed at night in bed by his own men, with his sons.
+
+### Barphukans, light and shadow
+| | |
+|---|---|
+| **Lachit** | loyal |
+| **Laluk** | sold **Guwahati** |
+| **Badan Chandra** | brought the **Burmese** |
+
+### Guwahati changes hands
+1613 M - 1658 A - 1662 M - **1667 A** - 1679 M - **1682 A** - 1826 British
+
+```remember
+Laluk: Lora Raja **up**, Gadapani **hunted**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88609,11 +94761,73 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '''Lora Raja'' (boy king) was the popular name of:', '''Lora Raja'' (boy king) was the popular name of:
-', '**Idea:** **Sulikpha**, a 14-year-old prince of the **Samuguri** faid. **Parvatiya Raja** was Sudaipha.
+', '**Answer: (C) Sulikpha (Ratnadhvaj Singha).**
+
+### The idea
+*Lora* = **boy**. Fourteen years: **Sulikpha**, called *Ratnadhvaj Singha*.
+
+### This question, step by step
+→ **Sulikpha**. Option **(C)**.
+
+### Why not the others
+- **(D) Suhung** is the main trap: of the same **Samuguria** branch; 21 days, 1675.
+- **(A) Sudaipha**: *Parvatiya Raja*.
+- **(B) Sujinpha**: *Dihingia*; blinded; dashed his head against a stone.
+
+### Lora Raja''s reign (1679-81)
+Laluk rules through him; after Laluk''s death the boy himself becomes cruel. Each prince who could be king has an ear or eye cut. **Gadapani** can''t be found; his wife **Joymoti** is tortured.
+
+### Names of the bad years
+| Name | Means |
+|---|---|
+| Suhung | *Samaguria* |
+| Sudaipha | *Parvatiya* (lived at Charaideo hill) |
+| **Sulikpha** | ***Lora*** |
+
+### Why a boy?
+A strong minister wants a **weak** king. Everywhere the same: Sayyid brothers in Delhi (1713-20), and behind many a throne.
+
+### Ends
+Gadapani comes back in 1681 from the Garo hills, dressed as a peasant; the boy is banished, then killed.
+
+```remember
+**Lora = boy = Sulikpha**, hunter of princes.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '''Lora Raja'' (boy king) was the popular name of:'), stem_md = '''Lora Raja'' (boy king) was the popular name of:
-', solution_md = '**Idea:** **Sulikpha**, a 14-year-old prince of the **Samuguri** faid. **Parvatiya Raja** was Sudaipha.
+', solution_md = '**Answer: (C) Sulikpha (Ratnadhvaj Singha).**
+
+### The idea
+*Lora* = **boy**. Fourteen years: **Sulikpha**, called *Ratnadhvaj Singha*.
+
+### This question, step by step
+→ **Sulikpha**. Option **(C)**.
+
+### Why not the others
+- **(D) Suhung** is the main trap: of the same **Samuguria** branch; 21 days, 1675.
+- **(A) Sudaipha**: *Parvatiya Raja*.
+- **(B) Sujinpha**: *Dihingia*; blinded; dashed his head against a stone.
+
+### Lora Raja''s reign (1679-81)
+Laluk rules through him; after Laluk''s death the boy himself becomes cruel. Each prince who could be king has an ear or eye cut. **Gadapani** can''t be found; his wife **Joymoti** is tortured.
+
+### Names of the bad years
+| Name | Means |
+|---|---|
+| Suhung | *Samaguria* |
+| Sudaipha | *Parvatiya* (lived at Charaideo hill) |
+| **Sulikpha** | ***Lora*** |
+
+### Why a boy?
+A strong minister wants a **weak** king. Everywhere the same: Sayyid brothers in Delhi (1713-20), and behind many a throne.
+
+### Ends
+Gadapani comes back in 1681 from the Garo hills, dressed as a peasant; the boy is banished, then killed.
+
+```remember
+**Lora = boy = Sulikpha**, hunter of princes.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88639,11 +94853,71 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Jaymati, who was tortured to death at Jerenga Pathar, was:', 'Jaymati, who was tortured to death at Jerenga Pathar, was:
-', '**Idea:** Wife of **Gadapani** and mother of **Lai (Rudra Singha)** and Lechai. She refused to reveal her husband''s hiding place.
+', '**Answer: (D) The wife of Gadapani (Gadadhar Singha) and mother of Rudra Singha.**
+
+### The idea, as a story
+**Jerenga Pathar**, near Sivasagar, **1679/80**. A woman is tied to a thorn plant (*kotkora*), whipped, hot water poured. "Where''s **Gadapani**?" Silence. He himself comes by in disguise: "Tell them, foolish woman!" She: "Go away, stranger; why should a wife betray her husband?" Fourteen days. **Joymoti Konwari**.
+
+### This question
+→ **wife of Gadapani, mother of Rudra Singha**. Option **(D)**.
+
+### Why not the others
+- **(B) Manipuri queen of Rajeswar**: **Kuranganayani**.
+- **(C) First Bar Raja**: **Phuleswari**.
+- **(A) Mother of Lachit**: no; the main trap for those who mix the times.
+
+### Her sons
+**Lai** (→ **Rudra Singha**) and **Lechai**: hidden in the Naga hills.
+
+### Her memorials
+| | |
+|---|---|
+| **Joysagar** | tank dug in 45 days by Rudra, 1697 |
+| **Joydol** | temple at it |
+| *Fakuwa Dol* | her maidam |
+| *Joymoti* | film **1935** |
+| *Joymoti Konwari* | play, **Bezbaruah** 1915 |
+| *Sati Joymoti Award* | for women |
+
+Many historians note: the Buranjis hardly mention her: the people kept the story.
+
+```remember
+Silent at **Jerenga**: wife of Gadapani, mother of Rudra.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Jaymati, who was tortured to death at Jerenga Pathar, was:'), stem_md = 'Jaymati, who was tortured to death at Jerenga Pathar, was:
-', solution_md = '**Idea:** Wife of **Gadapani** and mother of **Lai (Rudra Singha)** and Lechai. She refused to reveal her husband''s hiding place.
+', solution_md = '**Answer: (D) The wife of Gadapani (Gadadhar Singha) and mother of Rudra Singha.**
+
+### The idea, as a story
+**Jerenga Pathar**, near Sivasagar, **1679/80**. A woman is tied to a thorn plant (*kotkora*), whipped, hot water poured. "Where''s **Gadapani**?" Silence. He himself comes by in disguise: "Tell them, foolish woman!" She: "Go away, stranger; why should a wife betray her husband?" Fourteen days. **Joymoti Konwari**.
+
+### This question
+→ **wife of Gadapani, mother of Rudra Singha**. Option **(D)**.
+
+### Why not the others
+- **(B) Manipuri queen of Rajeswar**: **Kuranganayani**.
+- **(C) First Bar Raja**: **Phuleswari**.
+- **(A) Mother of Lachit**: no; the main trap for those who mix the times.
+
+### Her sons
+**Lai** (→ **Rudra Singha**) and **Lechai**: hidden in the Naga hills.
+
+### Her memorials
+| | |
+|---|---|
+| **Joysagar** | tank dug in 45 days by Rudra, 1697 |
+| **Joydol** | temple at it |
+| *Fakuwa Dol* | her maidam |
+| *Joymoti* | film **1935** |
+| *Joymoti Konwari* | play, **Bezbaruah** 1915 |
+| *Sati Joymoti Award* | for women |
+
+Many historians note: the Buranjis hardly mention her: the people kept the story.
+
+```remember
+Silent at **Jerenga**: wife of Gadapani, mother of Rudra.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88669,11 +94943,79 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which statement about the first Assamese film ''Joymoti'' (1935) is false? (based on APSC 2024)', 'Which statement about the first Assamese film ''Joymoti'' (1935) is false? (based on APSC 2024)
-', '**Idea:** It was based on **Lakshminath Bezbaroa''s** play, not Padmanath Gohain Baruah''s.
+', '**Answer: (C) It was based on a drama by Padmanath Gohain Baruah.**
+
+### The idea
+The film is after a **play**. Whose? **Lakshminath Bezbaruah**: *Joymoti Konwari* (1915). Not Padmanath Gohain Baruah, who wrote a play *Jaymati* too (1900): that''s the snare.
+
+### This question, step by step
+**False** → **(C)**. (after APSC 2024)
+
+### Why not the others
+- **(A)** by **Jyoti Prasad** ✓
+- **(B)** firm **Chitralekha Movietone** ✓, studio *Chitraban* at **Bholaguri**
+- **(D)** on Gadapani''s wife ✓
+
+The main trap is (B): the odd firm''s name. *Chitralekha*: the painter friend of **Usha**: Jyoti loved this story (*Sonit Konwari*).
+
+### *Joymoti*
+| | |
+|---|---|
+| shown | **10 March 1935**, Raonak Hall, Calcutta |
+| Assam | Kumar Bhaskar Natya Mandir, Guwahati, 20 March |
+| Joymoti | **Aideu Handique**: afterwards nobody in the village would marry her |
+| Gadapani | Phunu Barua |
+| money | lost 50,000 rupees |
+
+### Second film
+*Indramalati* (1939): with a boy named **Bhupen Hazarika**.
+
+### Plays on Joymoti
+Padmanath Gohain Baruah 1900 · **Bezbaruah 1915**
+
+*Padmanath''s* others: *Gadadhar*, *Lachit Barphukan*, *Sadhani*.
+
+```remember
+Film ← **Bezbaruah''s** play.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which statement about the first Assamese film ''Joymoti'' (1935) is false? (based on APSC 2024)'), stem_md = 'Which statement about the first Assamese film ''Joymoti'' (1935) is false? (based on APSC 2024)
-', solution_md = '**Idea:** It was based on **Lakshminath Bezbaroa''s** play, not Padmanath Gohain Baruah''s.
+', solution_md = '**Answer: (C) It was based on a drama by Padmanath Gohain Baruah.**
+
+### The idea
+The film is after a **play**. Whose? **Lakshminath Bezbaruah**: *Joymoti Konwari* (1915). Not Padmanath Gohain Baruah, who wrote a play *Jaymati* too (1900): that''s the snare.
+
+### This question, step by step
+**False** → **(C)**. (after APSC 2024)
+
+### Why not the others
+- **(A)** by **Jyoti Prasad** ✓
+- **(B)** firm **Chitralekha Movietone** ✓, studio *Chitraban* at **Bholaguri**
+- **(D)** on Gadapani''s wife ✓
+
+The main trap is (B): the odd firm''s name. *Chitralekha*: the painter friend of **Usha**: Jyoti loved this story (*Sonit Konwari*).
+
+### *Joymoti*
+| | |
+|---|---|
+| shown | **10 March 1935**, Raonak Hall, Calcutta |
+| Assam | Kumar Bhaskar Natya Mandir, Guwahati, 20 March |
+| Joymoti | **Aideu Handique**: afterwards nobody in the village would marry her |
+| Gadapani | Phunu Barua |
+| money | lost 50,000 rupees |
+
+### Second film
+*Indramalati* (1939): with a boy named **Bhupen Hazarika**.
+
+### Plays on Joymoti
+Padmanath Gohain Baruah 1900 · **Bezbaruah 1915**
+
+*Padmanath''s* others: *Gadadhar*, *Lachit Barphukan*, *Sadhani*.
+
+```remember
+Film ← **Bezbaruah''s** play.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88699,11 +95041,63 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The last battle between the Ahoms and the Mughals was:', 'The last battle between the Ahoms and the Mughals was:
-', '**Idea:** **Itakhuli (1682)** under **Gadadhar Singha**; the **Manas** became the boundary.
+', '**Answer: (C) Battle of Itakhuli.**
+
+### The idea, as a story
+Guwahati was sold in 1679. Now a strong king sits on the throne: **Gadadhar**. In August **1682** he sends all he has: one stroke on **Itakhuli** (today *Sukreswar* hill), another on the north bank. The Mughal *faujdar* **Mansur Khan** runs away in the night. So much booty: 109 horses, gold, guns with inscriptions. They''re chased to the **Manas**. And never come back.
+
+### This question
+→ **Itakhuli**. Option **(C)**.
+
+### Why not the others
+- **(A) Saraighat** is the main trap: the **greatest** (1671); not the last.
+- **(B) Alaboi**: 1669.
+- **(D) Samdhara**: 1616: the first big one.
+
+### All Ahom-Mughal battles in a row
+**Samdhara 1616** → Hajo, Duimunisila 1638 → Kaliabor, Garhgaon 1662 → **Itakhuli fort 1667** → **Alaboi 1669** → **Saraighat 1671** → **Itakhuli 1682**
+
+(Itakhuli twice: 1667 Lachit, 1682 Gadadhar.)
+
+### Border
+**Manas**, until 1826.
+
+### Why did the Mughals not come again?
+Aurangzeb was bound in the **Deccan** from 1681 to his death: Marathas. So Shivaji''s people helped Assam without knowing.
+
+```remember
+First Samdhara, greatest Saraighat, **last Itakhuli 1682**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The last battle between the Ahoms and the Mughals was:'), stem_md = 'The last battle between the Ahoms and the Mughals was:
-', solution_md = '**Idea:** **Itakhuli (1682)** under **Gadadhar Singha**; the **Manas** became the boundary.
+', solution_md = '**Answer: (C) Battle of Itakhuli.**
+
+### The idea, as a story
+Guwahati was sold in 1679. Now a strong king sits on the throne: **Gadadhar**. In August **1682** he sends all he has: one stroke on **Itakhuli** (today *Sukreswar* hill), another on the north bank. The Mughal *faujdar* **Mansur Khan** runs away in the night. So much booty: 109 horses, gold, guns with inscriptions. They''re chased to the **Manas**. And never come back.
+
+### This question
+→ **Itakhuli**. Option **(C)**.
+
+### Why not the others
+- **(A) Saraighat** is the main trap: the **greatest** (1671); not the last.
+- **(B) Alaboi**: 1669.
+- **(D) Samdhara**: 1616: the first big one.
+
+### All Ahom-Mughal battles in a row
+**Samdhara 1616** → Hajo, Duimunisila 1638 → Kaliabor, Garhgaon 1662 → **Itakhuli fort 1667** → **Alaboi 1669** → **Saraighat 1671** → **Itakhuli 1682**
+
+(Itakhuli twice: 1667 Lachit, 1682 Gadadhar.)
+
+### Border
+**Manas**, until 1826.
+
+### Why did the Mughals not come again?
+Aurangzeb was bound in the **Deccan** from 1681 to his death: Marathas. So Shivaji''s people helped Assam without knowing.
+
+```remember
+First Samdhara, greatest Saraighat, **last Itakhuli 1682**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88729,11 +95123,67 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'As a great patron of Sakta Hinduism, an Ahom king built the Umananda temple on Peacock Island around 1694. Who? (APSC 2020)', 'As a great patron of Sakta Hinduism, an Ahom king built the Umananda temple on Peacock Island around 1694. Who? (APSC 2020)
-', '**Idea:** **Gadadhar Singha**.
+', '**Answer: (C) Gadadhar Singha.**
+
+### The idea, as a story
+A small green island opposite the *Deputy Commissioner''s* house in Guwahati: *Bhasmachal*, "hill of ashes": here Shiva burnt Kama. Because of its form called **Peacock** Island. King **Gadadhar**, a mighty eater, big and strong, friend of Shiva and the Goddess, has his Garhgayan Sandikoi Phukan build **Umananda**, 1694.
+
+### This question
+→ **Gadadhar Singha**. Option **(C)**. (APSC 2020.)
+
+### Why not the others
+- **(B) Rudra Singha** is the main trap: his son: the builder: but Joysagar, Joydol, Rangpur.
+- **(A) Siva Singha**: Sivasagar (Ambika).
+- **(D) Rajeswar Singha**: Navagraha, Basistha, Talatal, Karengghar.
+
+### Who built what: temples round Guwahati
+| Temple | King |
+|---|---|
+| Kamakhya | Naranarayan |
+| **Umananda** | **Gadadhar**, 1694 |
+| Aswaklanta, Sukreswar | Siva / Pramatta |
+| **Navagraha**, **Vasistha** | **Rajeswar** |
+| Rudreswar | Pramatta |
+| Ugratara | Siva Singha, 1725 |
+
+### Record
+*smallest inhabited river island* in the world, they say. Golden langurs were brought there in the 1980s; the last died in 2020.
+
+```remember
+Big **Gadadhar**, small island: **Umananda 1694**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'As a great patron of Sakta Hinduism, an Ahom king built the Umananda temple on Peacock Island around 1694. Who? (APSC 2020)'), stem_md = 'As a great patron of Sakta Hinduism, an Ahom king built the Umananda temple on Peacock Island around 1694. Who? (APSC 2020)
-', solution_md = '**Idea:** **Gadadhar Singha**.
+', solution_md = '**Answer: (C) Gadadhar Singha.**
+
+### The idea, as a story
+A small green island opposite the *Deputy Commissioner''s* house in Guwahati: *Bhasmachal*, "hill of ashes": here Shiva burnt Kama. Because of its form called **Peacock** Island. King **Gadadhar**, a mighty eater, big and strong, friend of Shiva and the Goddess, has his Garhgayan Sandikoi Phukan build **Umananda**, 1694.
+
+### This question
+→ **Gadadhar Singha**. Option **(C)**. (APSC 2020.)
+
+### Why not the others
+- **(B) Rudra Singha** is the main trap: his son: the builder: but Joysagar, Joydol, Rangpur.
+- **(A) Siva Singha**: Sivasagar (Ambika).
+- **(D) Rajeswar Singha**: Navagraha, Basistha, Talatal, Karengghar.
+
+### Who built what: temples round Guwahati
+| Temple | King |
+|---|---|
+| Kamakhya | Naranarayan |
+| **Umananda** | **Gadadhar**, 1694 |
+| Aswaklanta, Sukreswar | Siva / Pramatta |
+| **Navagraha**, **Vasistha** | **Rajeswar** |
+| Rudreswar | Pramatta |
+| Ugratara | Siva Singha, 1725 |
+
+### Record
+*smallest inhabited river island* in the world, they say. Golden langurs were brought there in the 1980s; the last died in 2020.
+
+```remember
+Big **Gadadhar**, small island: **Umananda 1694**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88768,7 +95218,39 @@ d. Suhitpungpha
 2. Gadadhar Singha
 3. Gaurinath Singha
 4. Siva Singha
-', '**Idea:** Supatpha = **Gadadhar**; Sukhrungpha = **Rudra**; Sutanpha = **Siva**; Suhitpungpha = **Gaurinath**.
+', '**Answer: (A) a-2, b-1, c-4, d-3.**
+
+### The idea
+- **Su-pat-pha** = **Gadadhar** (2)
+- **Su-khrung-pha** = **Rudra** (1): *k**hru**ng - **Ru**dra*
+- **Su-tan-pha** = **Siva** (4)
+- **Su-hit-pung-pha** = **Gaurinath** (3)
+
+They stand in the order of time: father, son, grandson, great-nephew.
+
+### This question, step by step
+1. a-2 → only **(A)**. Check b-1, c-4, d-3 ✓. (APSC 2025.)
+
+### Why not the others
+- **(C)** makes Supatpha Rudra: the main trap.
+- **(B)**, **(D)**: mixed.
+
+### Hooks
+| | |
+|---|---|
+| **Pat** | **P**ati = husband of Joymoti: Gadapani: *Su**pat**pha* |
+| **Khrung** | **Ru**dra |
+| **Tan** | *Tandava*: Shiva''s dance: **Siva** Singha |
+| **Hit-pung** | longest name, longest trouble: Gaurinath |
+
+### Eight pairs you now know
+Pratap **Suseng** · Jayadhvaj **Sutamla** · Chakradhvaj **Supung(mung)** · Gadadhar **Supat** · Rudra **Sukhrung** · Siva **Sutan** · Rajeswar **Surem** · Gaurinath **Suhitpung**
+
+APSC asked such rows in 2023 and 2025: learn them as a verse, aloud.
+
+```remember
+**Pat** (husband), Kh**ru**ng-**Ru**dra, **Tan**dava-Siva.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match (APSC 2025): a. Supatpha b. Sukhrungpha c. Sutanpha d. Suhitpungpha 1. Rudra Singha 2. Gadadhar Singha 3. Gaurinath Singha 4. Siva Singha'), stem_md = 'Match (APSC 2025):
@@ -88781,7 +95263,39 @@ d. Suhitpungpha
 2. Gadadhar Singha
 3. Gaurinath Singha
 4. Siva Singha
-', solution_md = '**Idea:** Supatpha = **Gadadhar**; Sukhrungpha = **Rudra**; Sutanpha = **Siva**; Suhitpungpha = **Gaurinath**.
+', solution_md = '**Answer: (A) a-2, b-1, c-4, d-3.**
+
+### The idea
+- **Su-pat-pha** = **Gadadhar** (2)
+- **Su-khrung-pha** = **Rudra** (1): *k**hru**ng - **Ru**dra*
+- **Su-tan-pha** = **Siva** (4)
+- **Su-hit-pung-pha** = **Gaurinath** (3)
+
+They stand in the order of time: father, son, grandson, great-nephew.
+
+### This question, step by step
+1. a-2 → only **(A)**. Check b-1, c-4, d-3 ✓. (APSC 2025.)
+
+### Why not the others
+- **(C)** makes Supatpha Rudra: the main trap.
+- **(B)**, **(D)**: mixed.
+
+### Hooks
+| | |
+|---|---|
+| **Pat** | **P**ati = husband of Joymoti: Gadapani: *Su**pat**pha* |
+| **Khrung** | **Ru**dra |
+| **Tan** | *Tandava*: Shiva''s dance: **Siva** Singha |
+| **Hit-pung** | longest name, longest trouble: Gaurinath |
+
+### Eight pairs you now know
+Pratap **Suseng** · Jayadhvaj **Sutamla** · Chakradhvaj **Supung(mung)** · Gadadhar **Supat** · Rudra **Sukhrung** · Siva **Sutan** · Rajeswar **Surem** · Gaurinath **Suhitpung**
+
+APSC asked such rows in 2023 and 2025: learn them as a verse, aloud.
+
+```remember
+**Pat** (husband), Kh**ru**ng-**Ru**dra, **Tan**dava-Siva.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88812,7 +95326,35 @@ d. Suhitpungpha
 3. Banamali Bapu of Dakhinpat Satra had refused to support him.
 
 Select the correct answer:
-', '**Idea:** All three were reasons.
+', '**Answer: (D) 1, 2 and 3.**
+
+### The idea, as a story
+On his flight **Gadapani** knocks at Satras. Some hide him; at **Dakhinpat** he''s shown the door. He also sees how rich they are: gold vessels, thousands of men who neither plough nor fight: "a kingdom in my kingdom". When he''s king, he strikes: eyes put out, idols melted, monks sent to build roads, forced to eat meat.
+
+### This question
+1 state within the state ✓ · 2 paiks became monks ✓ · 3 Dakhinpat''s refusal ✓ → **all**. Option **(D)**.
+
+### Why not the others
+- **(B) 1 and 2 only** is the main trap: one takes the personal reason for gossip.
+- **(A)**, **(C)**.
+
+### Reasons, sorted
+| Kind | |
+|---|---|
+| political | parallel power |
+| **economic** | workers lost |
+| religious | he was Shakta |
+| **personal** | insult |
+
+### Consequence
+Wound No. 1. Wound No. 2: Synod under Rudra (1702). Wound No. 3: **Phuleswari** (1720s-30s). Then the **Moamoria** explosion, **1769**. So a chain over 80 years.
+
+### Compare
+**Henry VIII** closed the monasteries of England (1536-40) for quite the same reasons: money and power.
+
+```remember
+Too rich, too many, too proud: **all three**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Why did Gadadhar Singha persecute the Vaishnava satras? 1. Satras had become ''a state within a state'' with many paiks and parallel officers. 2. Many paiks...'), stem_md = 'Why did Gadadhar Singha persecute the Vaishnava satras?
@@ -88821,7 +95363,35 @@ Select the correct answer:
 3. Banamali Bapu of Dakhinpat Satra had refused to support him.
 
 Select the correct answer:
-', solution_md = '**Idea:** All three were reasons.
+', solution_md = '**Answer: (D) 1, 2 and 3.**
+
+### The idea, as a story
+On his flight **Gadapani** knocks at Satras. Some hide him; at **Dakhinpat** he''s shown the door. He also sees how rich they are: gold vessels, thousands of men who neither plough nor fight: "a kingdom in my kingdom". When he''s king, he strikes: eyes put out, idols melted, monks sent to build roads, forced to eat meat.
+
+### This question
+1 state within the state ✓ · 2 paiks became monks ✓ · 3 Dakhinpat''s refusal ✓ → **all**. Option **(D)**.
+
+### Why not the others
+- **(B) 1 and 2 only** is the main trap: one takes the personal reason for gossip.
+- **(A)**, **(C)**.
+
+### Reasons, sorted
+| Kind | |
+|---|---|
+| political | parallel power |
+| **economic** | workers lost |
+| religious | he was Shakta |
+| **personal** | insult |
+
+### Consequence
+Wound No. 1. Wound No. 2: Synod under Rudra (1702). Wound No. 3: **Phuleswari** (1720s-30s). Then the **Moamoria** explosion, **1769**. So a chain over 80 years.
+
+### Compare
+**Henry VIII** closed the monasteries of England (1536-40) for quite the same reasons: money and power.
+
+```remember
+Too rich, too many, too proud: **all three**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88847,11 +95417,85 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The first Ahom ruler to introduce survey and measurement of land was:', 'The first Ahom ruler to introduce survey and measurement of land was:
-', '**Idea:** **Gadadhar Singha**; the work was carried on by later kings.
+', '**Answer: (A) Gadadhar Singha.**
+
+### The idea, as a story
+**Gadapani** as a fugitive in Lower Assam saw how the **Mughals** had measured each field with a rod and written it down: so one knows what one has. As king he sends surveyors from Koch Behar and Bengal through Upper Assam: first land survey of the Ahoms, with the *nal*.
+
+### This question
+→ **Gadadhar Singha**. Option **(A)**.
+
+### Why not the others
+- **(B) Pratap Singha** is the main trap: he counted **men** (paiks), not **fields**.
+- **(C) Rudra Singha**: went on: *Sivasagar, Nagaon*.
+- **(D) Siva Singha**: finished: Kamrup, Bakata: *Pera-kagaz*.
+
+### People first, then land
+| King | Counts |
+|---|---|
+| Suhungmung | heads |
+| Pratap | heads, put in order |
+| **Gadadhar** | **fields** |
+| Siva | both on paper |
+
+### The measure
+| | |
+|---|---|
+| *nal* | 12 feet of bamboo |
+| 1 nal × 1 nal | 1 *lecha* |
+| 20 lecha | 1 **katha** |
+| 5 katha | 1 **bigha** (14,400 sq ft) |
+| 4 bigha | 1 **pura** |
+
+So it''s still done in Assam.
+
+### Also his
+roads: *Dhodar Ali* ("road of the lazy": built by opium-eaters, whom he forced to work).
+
+```remember
+Refugee learns measuring: **Gadadhar**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first Ahom ruler to introduce survey and measurement of land was:'), stem_md = 'The first Ahom ruler to introduce survey and measurement of land was:
-', solution_md = '**Idea:** **Gadadhar Singha**; the work was carried on by later kings.
+', solution_md = '**Answer: (A) Gadadhar Singha.**
+
+### The idea, as a story
+**Gadapani** as a fugitive in Lower Assam saw how the **Mughals** had measured each field with a rod and written it down: so one knows what one has. As king he sends surveyors from Koch Behar and Bengal through Upper Assam: first land survey of the Ahoms, with the *nal*.
+
+### This question
+→ **Gadadhar Singha**. Option **(A)**.
+
+### Why not the others
+- **(B) Pratap Singha** is the main trap: he counted **men** (paiks), not **fields**.
+- **(C) Rudra Singha**: went on: *Sivasagar, Nagaon*.
+- **(D) Siva Singha**: finished: Kamrup, Bakata: *Pera-kagaz*.
+
+### People first, then land
+| King | Counts |
+|---|---|
+| Suhungmung | heads |
+| Pratap | heads, put in order |
+| **Gadadhar** | **fields** |
+| Siva | both on paper |
+
+### The measure
+| | |
+|---|---|
+| *nal* | 12 feet of bamboo |
+| 1 nal × 1 nal | 1 *lecha* |
+| 20 lecha | 1 **katha** |
+| 5 katha | 1 **bigha** (14,400 sq ft) |
+| 4 bigha | 1 **pura** |
+
+So it''s still done in Assam.
+
+### Also his
+roads: *Dhodar Ali* ("road of the lazy": built by opium-eaters, whom he forced to work).
+
+```remember
+Refugee learns measuring: **Gadadhar**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88877,11 +95521,75 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is NOT associated with Rudra Singha?', 'Which of the following is NOT associated with Rudra Singha?
-', '**Idea:** The **brick** Rang Ghar was built by **Pramatta Singha**. Rudra Singha had a bamboo-and-wood Rang Ghar.
+', '**Answer: (C) Building of the Rang Ghar in brick.**
+
+### The idea
+Two buildings, one name: first of **bamboo** (Rudra), then of **brick** (Pramatta).
+
+### This question, step by step
+**NOT** Rudra → **Rang Ghar in brick**. Option **(C)**.
+
+### Why not the others
+- **(A)** Bairagi khel ✓: monks as **spies and observers** all over India
+- **(B)** Bihu in the courtyard ✓
+- **(D)** **Ghanashyam** from Koch Behar ✓
+
+The main trap: one connects Rudra with everything at Rangpur.
+
+### Rudra Singha (1696-1714): "the greatest of the Tungkhungias"
+| Field | |
+|---|---|
+| town | **Rangpur**, brick |
+| mother | **Joysagar**, Joydol |
+| bridges | Namdang (one stone), **Dimow** |
+| wars | Kachari, Jaintia 1707-08 |
+| culture | musicians to Delhi; dress of the Mughals; Bihu, wrestling |
+| plan | league of Hindu kings against the Mughals; died at Guwahati while getting ready |
+
+### And the sons
+Siva → **Pramatta** (**Rang Ghar** 1746) → **Rajeswar** (Talatal upper parts, **Karengghar**).
+
+*Rang* = joy: *Rang-pur*, *Rang-ghar*, *Rangali*.
+
+```remember
+Bamboo **Rudra**, brick **Pramatta**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is NOT associated with Rudra Singha?'), stem_md = 'Which of the following is NOT associated with Rudra Singha?
-', solution_md = '**Idea:** The **brick** Rang Ghar was built by **Pramatta Singha**. Rudra Singha had a bamboo-and-wood Rang Ghar.
+', solution_md = '**Answer: (C) Building of the Rang Ghar in brick.**
+
+### The idea
+Two buildings, one name: first of **bamboo** (Rudra), then of **brick** (Pramatta).
+
+### This question, step by step
+**NOT** Rudra → **Rang Ghar in brick**. Option **(C)**.
+
+### Why not the others
+- **(A)** Bairagi khel ✓: monks as **spies and observers** all over India
+- **(B)** Bihu in the courtyard ✓
+- **(D)** **Ghanashyam** from Koch Behar ✓
+
+The main trap: one connects Rudra with everything at Rangpur.
+
+### Rudra Singha (1696-1714): "the greatest of the Tungkhungias"
+| Field | |
+|---|---|
+| town | **Rangpur**, brick |
+| mother | **Joysagar**, Joydol |
+| bridges | Namdang (one stone), **Dimow** |
+| wars | Kachari, Jaintia 1707-08 |
+| culture | musicians to Delhi; dress of the Mughals; Bihu, wrestling |
+| plan | league of Hindu kings against the Mughals; died at Guwahati while getting ready |
+
+### And the sons
+Siva → **Pramatta** (**Rang Ghar** 1746) → **Rajeswar** (Talatal upper parts, **Karengghar**).
+
+*Rang* = joy: *Rang-pur*, *Rang-ghar*, *Rangali*.
+
+```remember
+Bamboo **Rudra**, brick **Pramatta**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88907,11 +95615,69 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The architect of the Ahom capital Rangpur (at Meteka) was:', 'The architect of the Ahom capital Rangpur (at Meteka) was:
-', '**Idea:** **Ghanashyam Khanikar**, a mason from Koch Behar. Sukumar Barkath wrote Hastividyarnava; Krishnaram was the Parvatiya Gosain.
+', '**Answer: (C) Ghanashyam Khanikar.**
+
+### The idea, as a story
+**Ghanashyam**, master builder from Koch Behar, builds a whole town: Rangpur. When it''s done, he''s loaded with gifts and sent home. In his bag one finds a paper with plans: land, people, roads. A spy! He turns out to be a Muslim. He''s put to death. To the lake temple his name is given: ***Ghanashyam''s House***, ***Ghanashyam Dol***.
+
+### This question
+→ **Ghanashyam Khanikar**. Option **(C)**.
+
+### Why not the others
+- **(B) Sukumar Barkath** is the main trap: also an artist: **writer** of the elephant book.
+- **(A) Kaviraj Chakravarty**: poet: *Sankhachuda Vadha*, *Sakuntala*.
+- **(D) Krishnaram Nyayavagish**: priest: *Parvatiya Gosain*.
+
+### *Khanikar*
+= craftsman, wood carver, in the Satras: a surname.
+
+### Brick of Rangpur
+no cement: **rice** (*bora saul*), egg white, black gram, lime, molasses, snail shells: the *karal*. It has stood the earthquakes of 1897 and 1950.
+
+### Master builders
+| Building | Builder |
+|---|---|
+| Kamakhya | Meghamukdam |
+| **Rangpur** | **Ghanashyam** |
+
+A nice plan, a sad end: like the tale of the Taj Mahal''s masons.
+
+```remember
+Built and beheaded: **Ghanashyam**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The architect of the Ahom capital Rangpur (at Meteka) was:'), stem_md = 'The architect of the Ahom capital Rangpur (at Meteka) was:
-', solution_md = '**Idea:** **Ghanashyam Khanikar**, a mason from Koch Behar. Sukumar Barkath wrote Hastividyarnava; Krishnaram was the Parvatiya Gosain.
+', solution_md = '**Answer: (C) Ghanashyam Khanikar.**
+
+### The idea, as a story
+**Ghanashyam**, master builder from Koch Behar, builds a whole town: Rangpur. When it''s done, he''s loaded with gifts and sent home. In his bag one finds a paper with plans: land, people, roads. A spy! He turns out to be a Muslim. He''s put to death. To the lake temple his name is given: ***Ghanashyam''s House***, ***Ghanashyam Dol***.
+
+### This question
+→ **Ghanashyam Khanikar**. Option **(C)**.
+
+### Why not the others
+- **(B) Sukumar Barkath** is the main trap: also an artist: **writer** of the elephant book.
+- **(A) Kaviraj Chakravarty**: poet: *Sankhachuda Vadha*, *Sakuntala*.
+- **(D) Krishnaram Nyayavagish**: priest: *Parvatiya Gosain*.
+
+### *Khanikar*
+= craftsman, wood carver, in the Satras: a surname.
+
+### Brick of Rangpur
+no cement: **rice** (*bora saul*), egg white, black gram, lime, molasses, snail shells: the *karal*. It has stood the earthquakes of 1897 and 1950.
+
+### Master builders
+| Building | Builder |
+|---|---|
+| Kamakhya | Meghamukdam |
+| **Rangpur** | **Ghanashyam** |
+
+A nice plan, a sad end: like the tale of the Taj Mahal''s masons.
+
+```remember
+Built and beheaded: **Ghanashyam**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88937,11 +95703,57 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'King Siva Singha entrusted Krishnaram Bhattacharya, a Sakta priest from Bengal, with the Kamakhya temple. How is he popularly known? (APSC 2013)', 'King Siva Singha entrusted Krishnaram Bhattacharya, a Sakta priest from Bengal, with the Kamakhya temple. How is he popularly known? (APSC 2013)
-', '**Idea:** **Parvatiya Gosain** (the Gosain of the hill, Nilachal).
+', '**Answer: (C) Parvatiya Gosain.**
+
+### The idea, as a story
+**Rudra Singha** wants a guru, but a **Sudra** Mahant won''t do for him. From **Santipur** in Bengal (Nadia) he calls **Krishnaram**. The old man comes; the king changes his mind; Krishnaram leaves in anger; at that moment an earthquake shakes the temples! "Call him back!" Dying, Rudra tells his sons: be his disciples. **Siva Singha** gives him the temple on the **hill**: ***parvat***: **Parvatiya Gosain**.
+
+### This question
+→ **Parvatiya Gosain**. Option **(C)**. (APSC 2013.)
+
+### Why not the others
+- **(B) Kamakhya Gosain** is the main trap: that''s where he lived; but the name is after the **hill**.
+- **(D) Nawadwipor Gosain**: he came from near there: also a snare.
+- **(A) Kamrupiya**: no.
+
+### Effect
+The court becomes **Shakta**; under his spell **Phuleswari** too. The people remain Vaishnava: a gap between king and folk → 1769.
+
+### Also of this time
+Nati Gosain, Na-Gosain: families of priests until today.
+
+*Parvatiya **Raja*** = Sudaipha: another one.
+
+```remember
+Lives on the **parvat**: Parvatiya Gosain.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'King Siva Singha entrusted Krishnaram Bhattacharya, a Sakta priest from Bengal, with the Kamakhya temple. How is he popularly known? (APSC 2013)'), stem_md = 'King Siva Singha entrusted Krishnaram Bhattacharya, a Sakta priest from Bengal, with the Kamakhya temple. How is he popularly known? (APSC 2013)
-', solution_md = '**Idea:** **Parvatiya Gosain** (the Gosain of the hill, Nilachal).
+', solution_md = '**Answer: (C) Parvatiya Gosain.**
+
+### The idea, as a story
+**Rudra Singha** wants a guru, but a **Sudra** Mahant won''t do for him. From **Santipur** in Bengal (Nadia) he calls **Krishnaram**. The old man comes; the king changes his mind; Krishnaram leaves in anger; at that moment an earthquake shakes the temples! "Call him back!" Dying, Rudra tells his sons: be his disciples. **Siva Singha** gives him the temple on the **hill**: ***parvat***: **Parvatiya Gosain**.
+
+### This question
+→ **Parvatiya Gosain**. Option **(C)**. (APSC 2013.)
+
+### Why not the others
+- **(B) Kamakhya Gosain** is the main trap: that''s where he lived; but the name is after the **hill**.
+- **(D) Nawadwipor Gosain**: he came from near there: also a snare.
+- **(A) Kamrupiya**: no.
+
+### Effect
+The court becomes **Shakta**; under his spell **Phuleswari** too. The people remain Vaishnava: a gap between king and folk → 1769.
+
+### Also of this time
+Nati Gosain, Na-Gosain: families of priests until today.
+
+*Parvatiya **Raja*** = Sudaipha: another one.
+
+```remember
+Lives on the **parvat**: Parvatiya Gosain.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -88971,7 +95783,35 @@ Select the correct answer:
 2. he wanted to be the all-powerful supreme ruler of India
 3. he wanted to include a part of the river Ganga in his kingdom
 4. he wanted revenge on the Mughals
-', '**Idea:** Per the key: **1 and 3**.
+', '**Answer: (A) 1 and 3 only.**
+
+### The idea
+APSC''s key: **1 and 3**: a **league of Hindu kings**, and a piece of the **Ganga**.
+
+### This question, step by step
+1. Hindu confederacy ✓: letters to Rajas of Amber, Koch Behar, Tripura, Burdwan, Nadia.
+2. **All-powerful supreme ruler of India** ✗: too big.
+3. A part of the Ganga ✓: so that the Ahoms could bathe there.
+4. Revenge ✗ by the key.
+5. **1 and 3 only**. Option **(A)**. (APSC 2025.)
+
+### Why not the others
+- **(C) 1, 2, 3** is the main trap: a word like *all-powerful* is almost always false.
+- **(D) 4 only**: books do say that he wanted to drive the Mughals back; but the key doesn''t take *revenge* as the reason.
+- **(B)**: forgets 1.
+
+### What became of it?
+**1714**: 400,000 men gathered at **Guwahati**; the king falls ill and dies in August. The son has no wish for it. A great "if" in the history of Assam.
+
+### Beside it in India
+1707 Aurangzeb † · 1713 Farrukhsiyar · Maratha *Chauth*: the Mughal house was already shaking.
+
+### How do we know?
+***Tripura Buranji***: envoys Ratna Kandali and Arjun Das.
+
+```remember
+**League and Ganga**; no world ruler.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'King Rudra Singha planned to march into Bengal because (APSC 2025): 1. he wanted to form a Hindu confederacy 2. he wanted to be the all-powerful supreme...'), stem_md = 'King Rudra Singha planned to march into Bengal because (APSC 2025):
@@ -88979,7 +95819,35 @@ Select the correct answer:
 2. he wanted to be the all-powerful supreme ruler of India
 3. he wanted to include a part of the river Ganga in his kingdom
 4. he wanted revenge on the Mughals
-', solution_md = '**Idea:** Per the key: **1 and 3**.
+', solution_md = '**Answer: (A) 1 and 3 only.**
+
+### The idea
+APSC''s key: **1 and 3**: a **league of Hindu kings**, and a piece of the **Ganga**.
+
+### This question, step by step
+1. Hindu confederacy ✓: letters to Rajas of Amber, Koch Behar, Tripura, Burdwan, Nadia.
+2. **All-powerful supreme ruler of India** ✗: too big.
+3. A part of the Ganga ✓: so that the Ahoms could bathe there.
+4. Revenge ✗ by the key.
+5. **1 and 3 only**. Option **(A)**. (APSC 2025.)
+
+### Why not the others
+- **(C) 1, 2, 3** is the main trap: a word like *all-powerful* is almost always false.
+- **(D) 4 only**: books do say that he wanted to drive the Mughals back; but the key doesn''t take *revenge* as the reason.
+- **(B)**: forgets 1.
+
+### What became of it?
+**1714**: 400,000 men gathered at **Guwahati**; the king falls ill and dies in August. The son has no wish for it. A great "if" in the history of Assam.
+
+### Beside it in India
+1707 Aurangzeb † · 1713 Farrukhsiyar · Maratha *Chauth*: the Mughal house was already shaking.
+
+### How do we know?
+***Tripura Buranji***: envoys Ratna Kandali and Arjun Das.
+
+```remember
+**League and Ganga**; no world ruler.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89005,11 +95873,67 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Synod of Garhgaon (1702) under Rudra Singha decided that:', 'The Synod of Garhgaon (1702) under Rudra Singha decided that:
-', '**Idea:** It barred **Sudra Mahantas from initiating Brahmins**, a divide-and-rule step that angered the Sudra Mahantas.
+', '**Answer: (D) Sudra Mahantas could not initiate Brahmins.**
+
+### The idea, as a story
+A quarrel: may a Mahant who''s born a **Sudra** give *saran* to a Brahmin? For Sankardeva it was all one; he was a Kayastha and had Brahmins as pupils. King **Rudra** calls a meeting at **Garhgaon**, **1702**. Verdict: only **Brahmin** Mahantas may initiate Brahmins; Sudra Mahantas must wear earthen beads as a sign.
+
+### This question
+→ **Sudra Mahantas could not initiate Brahmins**. Option **(D)**.
+
+### Why not the others
+- **(A) All satras to Majuli** is the main trap: he did want them there under his eye; many went; but it wasn''t this decision.
+- **(B) Mayamara banned**: no.
+- **(C) Monks must work**: father Gadadhar.
+
+### Effect
+The Vaishnavas are split:
+
+| Side | Satras |
+|---|---|
+| Brahmin (**Brahma Samhati**) | Auniati, Dakhinpat, Garamur: friends of the king |
+| Sudra | **Mayamara**, Dihing, Bareghar: angry |
+
+"Divide and rule", 200 years before the British.
+
+### Remember the chain
+1690s Gadadhar - **1702 Synod** - 1730s Phuleswari - 1769 revolt
+
+```remember
+**Who may teach a Brahmin?** Only a Brahmin: 1702.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Synod of Garhgaon (1702) under Rudra Singha decided that:'), stem_md = 'The Synod of Garhgaon (1702) under Rudra Singha decided that:
-', solution_md = '**Idea:** It barred **Sudra Mahantas from initiating Brahmins**, a divide-and-rule step that angered the Sudra Mahantas.
+', solution_md = '**Answer: (D) Sudra Mahantas could not initiate Brahmins.**
+
+### The idea, as a story
+A quarrel: may a Mahant who''s born a **Sudra** give *saran* to a Brahmin? For Sankardeva it was all one; he was a Kayastha and had Brahmins as pupils. King **Rudra** calls a meeting at **Garhgaon**, **1702**. Verdict: only **Brahmin** Mahantas may initiate Brahmins; Sudra Mahantas must wear earthen beads as a sign.
+
+### This question
+→ **Sudra Mahantas could not initiate Brahmins**. Option **(D)**.
+
+### Why not the others
+- **(A) All satras to Majuli** is the main trap: he did want them there under his eye; many went; but it wasn''t this decision.
+- **(B) Mayamara banned**: no.
+- **(C) Monks must work**: father Gadadhar.
+
+### Effect
+The Vaishnavas are split:
+
+| Side | Satras |
+|---|---|
+| Brahmin (**Brahma Samhati**) | Auniati, Dakhinpat, Garamur: friends of the king |
+| Sudra | **Mayamara**, Dihing, Bareghar: angry |
+
+"Divide and rule", 200 years before the British.
+
+### Remember the chain
+1690s Gadadhar - **1702 Synod** - 1730s Phuleswari - 1769 revolt
+
+```remember
+**Who may teach a Brahmin?** Only a Brahmin: 1702.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89035,11 +95959,69 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Jaysagar tank was built by Rudra Singha in memory of:', 'Jaysagar tank was built by Rudra Singha in memory of:
-', '**Idea:** His mother **Jaymati**.
+', '**Answer: (B) His mother Jaymati.**
+
+### The idea, as a story
+Where she died, at **Jerenga**, there shall be water: her son digs a tank, larger than any made by hand before in India: **Joysagar**, 318 acres, in **45 days**, 1697. On the bank **Joydol**.
+
+### This question
+→ **his mother Joymoti**. Option **(B)**.
+
+### Why not the others
+- **(A) His wife** is the main trap: we think of the Taj Mahal: Shah Jahan for his wife. Here it''s a **son** for his **mother**.
+- **(C) Father Gadadhar**, **(D) Lachit**: no.
+
+### Tanks of Sivasagar
+| Tank | Builder | For |
+|---|---|---|
+| **Joysagar** | **Rudra** | mother |
+| **Sivasagar** (Borpukhuri), 1734 | **Ambika** | husband Siva |
+| **Gaurisagar** | **Phuleswari** | goddess |
+
+### Why are they full even in winter?
+Clay layer below, link to groundwater: water stands higher than the town around. Clever engineering: worth a line in an interview.
+
+### At Joysagar too
+*Vishnu Dol*, *Devi Dol*, *Ghanashyam''s house*; today there''s a college; thousands of ducks in winter.
+
+*Joy* = short for Joymoti, not "joy".
+
+```remember
+Son''s tears: **Joysagar** for **Joymoti**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Jaysagar tank was built by Rudra Singha in memory of:'), stem_md = 'Jaysagar tank was built by Rudra Singha in memory of:
-', solution_md = '**Idea:** His mother **Jaymati**.
+', solution_md = '**Answer: (B) His mother Jaymati.**
+
+### The idea, as a story
+Where she died, at **Jerenga**, there shall be water: her son digs a tank, larger than any made by hand before in India: **Joysagar**, 318 acres, in **45 days**, 1697. On the bank **Joydol**.
+
+### This question
+→ **his mother Joymoti**. Option **(B)**.
+
+### Why not the others
+- **(A) His wife** is the main trap: we think of the Taj Mahal: Shah Jahan for his wife. Here it''s a **son** for his **mother**.
+- **(C) Father Gadadhar**, **(D) Lachit**: no.
+
+### Tanks of Sivasagar
+| Tank | Builder | For |
+|---|---|---|
+| **Joysagar** | **Rudra** | mother |
+| **Sivasagar** (Borpukhuri), 1734 | **Ambika** | husband Siva |
+| **Gaurisagar** | **Phuleswari** | goddess |
+
+### Why are they full even in winter?
+Clay layer below, link to groundwater: water stands higher than the town around. Clever engineering: worth a line in an interview.
+
+### At Joysagar too
+*Vishnu Dol*, *Devi Dol*, *Ghanashyam''s house*; today there''s a college; thousands of ducks in winter.
+
+*Joy* = short for Joymoti, not "joy".
+
+```remember
+Son''s tears: **Joysagar** for **Joymoti**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89065,11 +96047,71 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who was the first ''Bar Raja''?', 'Who was the first ''Bar Raja''?
-', '**Idea:** **Phuleswari**, chief queen of **Siva Singha**, in **1722**. Then Ambika (Draupadi), then Sarbeswari (Anadari).
+', '**Answer: (C) Phuleswari (Pramatheswari).**
+
+### The idea, as a story
+Stargazers tell **Siva Singha**: "Under an evil star; you''ll lose the throne." A clever way out: he gives the royal umbrella to his queen: "Now **she** is king." **1722**: **Phuleswari**, once a temple dancer, becomes ***Bar Raja***: great king. New name: *Pramatheswari*.
+
+### This question
+→ **Phuleswari**. Option **(C)**.
+
+### Why not the others
+- **(A) Ambika** is the main trap: her sister, the **second** (1732).
+- **(B) Sarbeswari**: the **third** (1739).
+- **(D) Kuranganayani**: queen of Rajeswar; heroine of 1770.
+
+### Three in a row: P - A - S
+| Bar Raja | Did |
+|---|---|
+| **Phuleswari** | **Gaurisagar**; Persian coins; school; **insult** to the Mahantas |
+| **Ambika** (Draupadi) | **Sivasagar** tank, **Sivadol**; *Hastividyarnava* |
+| **Sarbeswari** (Anadari) | *Dharma Purana* |
+
+### Women on the throne of India
+**Razia** 1236 · **Nur Jahan** (behind Jahangir) · Bar Rajas 1722-44 · Ahilyabai Holkar 1767
+
+*Phul* = flower.
+
+### And was the star wrong?
+Siva Singha died in his bed, 1744. But the state had got its mortal wound.
+
+```remember
+**P**huleswari, **A**mbika, **S**arbeswari: PAS.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who was the first ''Bar Raja''?'), stem_md = 'Who was the first ''Bar Raja''?
-', solution_md = '**Idea:** **Phuleswari**, chief queen of **Siva Singha**, in **1722**. Then Ambika (Draupadi), then Sarbeswari (Anadari).
+', solution_md = '**Answer: (C) Phuleswari (Pramatheswari).**
+
+### The idea, as a story
+Stargazers tell **Siva Singha**: "Under an evil star; you''ll lose the throne." A clever way out: he gives the royal umbrella to his queen: "Now **she** is king." **1722**: **Phuleswari**, once a temple dancer, becomes ***Bar Raja***: great king. New name: *Pramatheswari*.
+
+### This question
+→ **Phuleswari**. Option **(C)**.
+
+### Why not the others
+- **(A) Ambika** is the main trap: her sister, the **second** (1732).
+- **(B) Sarbeswari**: the **third** (1739).
+- **(D) Kuranganayani**: queen of Rajeswar; heroine of 1770.
+
+### Three in a row: P - A - S
+| Bar Raja | Did |
+|---|---|
+| **Phuleswari** | **Gaurisagar**; Persian coins; school; **insult** to the Mahantas |
+| **Ambika** (Draupadi) | **Sivasagar** tank, **Sivadol**; *Hastividyarnava* |
+| **Sarbeswari** (Anadari) | *Dharma Purana* |
+
+### Women on the throne of India
+**Razia** 1236 · **Nur Jahan** (behind Jahangir) · Bar Rajas 1722-44 · Ahilyabai Holkar 1767
+
+*Phul* = flower.
+
+### And was the star wrong?
+Siva Singha died in his bed, 1744. But the state had got its mortal wound.
+
+```remember
+**P**huleswari, **A**mbika, **S**arbeswari: PAS.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89101,7 +96143,42 @@ Select the correct answer:
 4. It was composed under the patronage of Phuleswari.
 
 Which are correct?
-', '**Idea:** 1, 2 and 3. It was made under **Ambika** (the second Bar Raja). Phuleswari''s book was **Ghora Nidan** (on horses).
+', '**Answer: (A) 1, 2 and 3 only.**
+
+### The idea
+Sort books by queen: horse - Phuleswari, **elephant - Ambika**.
+
+### This question, step by step
+1. 1734, pictures, elephants ✓.
+2. writer **Sukumar Barkath** ✓.
+3. painters **Dilbar and Dosai** ✓.
+4. under **Phuleswari** ✗: **Ambika** and Siva Singha; Phuleswari had died in 1731.
+5. **1, 2 and 3 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap: the most famous of the queens gets everything.
+- **(B)**, **(C)** contain 4.
+
+### The book
+***Hasti-vidya-arnava*** = elephant-science-ocean. How to catch, tame, heal; what to feed; how each kind behaves. The painters were Muslims. Manuscript now with the **Asam**: *Historical and Antiquarian Studies*, Guwahati.
+
+### Why elephants?
+army, export, gift to the Mughals, timber.
+
+### Painted manuscripts
+| Book | |
+|---|---|
+| *Chitra Bhagavata* | Satra style, 16th-17th century |
+| ***Hastividyarnava*** | court style |
+| *Gita Govinda* | Rudra Singha, Kaviraj |
+| *Dharma Purana* | Sarbeswari |
+| *Sankhachuda Vadha* | |
+
+Elephant man of our time: **Parbati Barua** of Gauripur, Padma Shri 2024: "Hasti Kanya".
+
+```remember
+Ele**phant**: **Ambika 1734**; horse: Phuleswari.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following about Hastividyarnava: 1. It is an illustrated treatise on elephants dated 1734. 2. It was written by Sukumar Barkath. 3. It was...'), stem_md = 'Consider the following about Hastividyarnava:
@@ -89111,7 +96188,42 @@ Which are correct?
 4. It was composed under the patronage of Phuleswari.
 
 Which are correct?
-', solution_md = '**Idea:** 1, 2 and 3. It was made under **Ambika** (the second Bar Raja). Phuleswari''s book was **Ghora Nidan** (on horses).
+', solution_md = '**Answer: (A) 1, 2 and 3 only.**
+
+### The idea
+Sort books by queen: horse - Phuleswari, **elephant - Ambika**.
+
+### This question, step by step
+1. 1734, pictures, elephants ✓.
+2. writer **Sukumar Barkath** ✓.
+3. painters **Dilbar and Dosai** ✓.
+4. under **Phuleswari** ✗: **Ambika** and Siva Singha; Phuleswari had died in 1731.
+5. **1, 2 and 3 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap: the most famous of the queens gets everything.
+- **(B)**, **(C)** contain 4.
+
+### The book
+***Hasti-vidya-arnava*** = elephant-science-ocean. How to catch, tame, heal; what to feed; how each kind behaves. The painters were Muslims. Manuscript now with the **Asam**: *Historical and Antiquarian Studies*, Guwahati.
+
+### Why elephants?
+army, export, gift to the Mughals, timber.
+
+### Painted manuscripts
+| Book | |
+|---|---|
+| *Chitra Bhagavata* | Satra style, 16th-17th century |
+| ***Hastividyarnava*** | court style |
+| *Gita Govinda* | Rudra Singha, Kaviraj |
+| *Dharma Purana* | Sarbeswari |
+| *Sankhachuda Vadha* | |
+
+Elephant man of our time: **Parbati Barua** of Gauripur, Padma Shri 2024: "Hasti Kanya".
+
+```remember
+Ele**phant**: **Ambika 1734**; horse: Phuleswari.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89137,11 +96249,83 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '''Pera-kagaz'' of the Ahom period refers to:', '''Pera-kagaz'' of the Ahom period refers to:
-', '**Idea:** **Census and survey records**, made under the Darbadhara Barua and Jotokiya Barua in Siva Singha''s reign.
+', '**Answer: (B) Census and survey records.**
+
+### The idea, as a story
+A wooden **chest**: *pera*. In it rolls of paper: *kagaz*: which village, how many men, how much land. **Chest-papers**: the *database* of the Ahom state.
+
+### This question
+→ **census and survey records**. Option **(B)**.
+
+### Why not the others
+- **(D) Buranjis in Tai** is the main trap: they too lay in boxes; but they tell history.
+- **(A) Coins**, **(C) Treaties**: no.
+
+*Kagaz* is Persian: so of the time when Mughal ways were copied: Siva Singha (1714-44).
+
+### Two kinds
+| | |
+|---|---|
+| *Pera-kakat* | land and men |
+| *Buranji* | events |
+
+### What for?
+1. Who must serve? 2. Which land is free of tax? 3. How many can be called up?
+
+The British were glad: the first settlement of Lower Assam (David **Scott**, Captain **White**, 1826-28) used them.
+
+### Census today
+| | |
+|---|---|
+| first in India | 1872, complete **1881** |
+| Assam 2011 | 3.12 crore |
+| next | 2027: digital |
+
+Officers: *Darbadhara Barua*, *Jotokiya Barua*, *Majindar Barua* (king''s secretary).
+
+```remember
+**Pera** = chest, **kagaz** = paper: census in a box.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '''Pera-kagaz'' of the Ahom period refers to:'), stem_md = '''Pera-kagaz'' of the Ahom period refers to:
-', solution_md = '**Idea:** **Census and survey records**, made under the Darbadhara Barua and Jotokiya Barua in Siva Singha''s reign.
+', solution_md = '**Answer: (B) Census and survey records.**
+
+### The idea, as a story
+A wooden **chest**: *pera*. In it rolls of paper: *kagaz*: which village, how many men, how much land. **Chest-papers**: the *database* of the Ahom state.
+
+### This question
+→ **census and survey records**. Option **(B)**.
+
+### Why not the others
+- **(D) Buranjis in Tai** is the main trap: they too lay in boxes; but they tell history.
+- **(A) Coins**, **(C) Treaties**: no.
+
+*Kagaz* is Persian: so of the time when Mughal ways were copied: Siva Singha (1714-44).
+
+### Two kinds
+| | |
+|---|---|
+| *Pera-kakat* | land and men |
+| *Buranji* | events |
+
+### What for?
+1. Who must serve? 2. Which land is free of tax? 3. How many can be called up?
+
+The British were glad: the first settlement of Lower Assam (David **Scott**, Captain **White**, 1826-28) used them.
+
+### Census today
+| | |
+|---|---|
+| first in India | 1872, complete **1881** |
+| Assam 2011 | 3.12 crore |
+| next | 2027: digital |
+
+Officers: *Darbadhara Barua*, *Jotokiya Barua*, *Majindar Barua* (king''s secretary).
+
+```remember
+**Pera** = chest, **kagaz** = paper: census in a box.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89167,11 +96351,67 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Phuleswari''s action that deeply insulted the Mayamara Mahanta was:', 'Phuleswari''s action that deeply insulted the Mayamara Mahanta was:
-', '**Idea:** At a **Durga Puja** she forced the **Sudra Mahantas** to perform Sakta rituals, an insult "not to be forgotten or forgiven".
+', '**Answer: (B) Forcing Sudra Mahantas to bow before Durga, wear sacrificial blood and accept her prasad.**
+
+### The idea, as a story
+Durga Puja in Rangpur. **Phuleswari** has the Mahantas called. They worship only Krishna; blood is horror to them. Goats are killed. She commands: bow to the goddess, put the **blood** on your forehead, eat the offering! The Mahant of the **Moamaras** goes home, tells his disciples: "Shall we ever repay this?" Forty years they wait.
+
+### This question
+→ **bow before Durga, blood, prasad**. Option **(B)**.
+
+### Why not the others
+- **(A) Confiscating land**, **(C) executing disciples**: Gadadhar did such things. The main trap.
+- **(D) Banished to Namrup**: Gadadhar as well.
+
+### Why was it so deep?
+Not a blow against the body, but against **honour and faith**. History shows: that isn''t forgotten. **1857**: grease of cow and pig on the cartridges: the same kind of spark!
+
+| Insult | Explosion |
+|---|---|
+| blood on the forehead | **1769** |
+| greased cartridge | **1857** |
+
+### Who were the disciples?
+Morans, fishermen, Kacharis, Chutiyas, Ahoms of low rank: just those with the heaviest *paik* work: two angers in one.
+
+### *Ekasarana*
+"take refuge in **one**": the sect may bow to no other god.
+
+```remember
+**Blood on a Vaishnava''s forehead**: Phuleswari.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Phuleswari''s action that deeply insulted the Mayamara Mahanta was:'), stem_md = 'Phuleswari''s action that deeply insulted the Mayamara Mahanta was:
-', solution_md = '**Idea:** At a **Durga Puja** she forced the **Sudra Mahantas** to perform Sakta rituals, an insult "not to be forgotten or forgiven".
+', solution_md = '**Answer: (B) Forcing Sudra Mahantas to bow before Durga, wear sacrificial blood and accept her prasad.**
+
+### The idea, as a story
+Durga Puja in Rangpur. **Phuleswari** has the Mahantas called. They worship only Krishna; blood is horror to them. Goats are killed. She commands: bow to the goddess, put the **blood** on your forehead, eat the offering! The Mahant of the **Moamaras** goes home, tells his disciples: "Shall we ever repay this?" Forty years they wait.
+
+### This question
+→ **bow before Durga, blood, prasad**. Option **(B)**.
+
+### Why not the others
+- **(A) Confiscating land**, **(C) executing disciples**: Gadadhar did such things. The main trap.
+- **(D) Banished to Namrup**: Gadadhar as well.
+
+### Why was it so deep?
+Not a blow against the body, but against **honour and faith**. History shows: that isn''t forgotten. **1857**: grease of cow and pig on the cartridges: the same kind of spark!
+
+| Insult | Explosion |
+|---|---|
+| blood on the forehead | **1769** |
+| greased cartridge | **1857** |
+
+### Who were the disciples?
+Morans, fishermen, Kacharis, Chutiyas, Ahoms of low rank: just those with the heaviest *paik* work: two angers in one.
+
+### *Ekasarana*
+"take refuge in **one**": the sect may bow to no other god.
+
+```remember
+**Blood on a Vaishnava''s forehead**: Phuleswari.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89197,11 +96437,73 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Rang Ghar in brick was built by:', 'The Rang Ghar in brick was built by:
-', '**Idea:** **Pramatta Singha** (1744–51).
+', '**Answer: (C) Pramatta Singha.**
+
+### The idea, as a story
+*Rang Ghar* = house of joy: two storeys, eight sides, roof like an upturned **boat**, two stone crocodiles. The king sits up there; below in the field: buffalo fights, wrestling, *Rangali Bihu*. In brick: **Pramatta Singha**, 1746.
+
+### This question
+→ **Pramatta Singha**. Option **(C)**.
+
+### Why not the others
+- **(A) Rudra Singha** is the main trap: the older one of bamboo and wood.
+- **(B) Siva Singha**: Sivasagar.
+- **(D) Rajeswar Singha**: Talatal, Karengghar.
+
+### Pramatta Singha (1744-51)
+*pramatta* = one who''s drunk with joy: *Rang*! Quiet reign; new census; Rudreswar temple.
+
+### Four brothers on the throne
+| Son of Rudra | |
+|---|---|
+| **Siva** | queens |
+| **Pramatta** | **Rang Ghar** |
+| **Rajeswar** | palaces, pleasure |
+| **Lakshmi** | revolt |
+
+"All my sons shall be king one after another": Rudra''s wish on the deathbed. It cost dearly: always **older** men came.
+
+### *Oldest amphitheatre of Asia*?
+so the tourist books. It''s also on the logo of the 2007 National Games and on many things of the state.
+
+```remember
+**Rang** for the joyful one: **Pramatta 1746**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Rang Ghar in brick was built by:'), stem_md = 'The Rang Ghar in brick was built by:
-', solution_md = '**Idea:** **Pramatta Singha** (1744–51).
+', solution_md = '**Answer: (C) Pramatta Singha.**
+
+### The idea, as a story
+*Rang Ghar* = house of joy: two storeys, eight sides, roof like an upturned **boat**, two stone crocodiles. The king sits up there; below in the field: buffalo fights, wrestling, *Rangali Bihu*. In brick: **Pramatta Singha**, 1746.
+
+### This question
+→ **Pramatta Singha**. Option **(C)**.
+
+### Why not the others
+- **(A) Rudra Singha** is the main trap: the older one of bamboo and wood.
+- **(B) Siva Singha**: Sivasagar.
+- **(D) Rajeswar Singha**: Talatal, Karengghar.
+
+### Pramatta Singha (1744-51)
+*pramatta* = one who''s drunk with joy: *Rang*! Quiet reign; new census; Rudreswar temple.
+
+### Four brothers on the throne
+| Son of Rudra | |
+|---|---|
+| **Siva** | queens |
+| **Pramatta** | **Rang Ghar** |
+| **Rajeswar** | palaces, pleasure |
+| **Lakshmi** | revolt |
+
+"All my sons shall be king one after another": Rudra''s wish on the deathbed. It cost dearly: always **older** men came.
+
+### *Oldest amphitheatre of Asia*?
+so the tourist books. It''s also on the logo of the 2007 National Games and on many things of the state.
+
+```remember
+**Rang** for the joyful one: **Pramatta 1746**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89232,7 +96534,37 @@ Which are correct?
 3. He sent help to the Manipuri king Jai Singh against the Burmese.
 
 Select the correct answer:
-', '**Idea:** All correct. He was also **Kavi Churamani**, and married **Kuranganayani**.
+', '**Answer: (D) 1, 2 and 3.**
+
+### The idea
+**Rajeswar** (1751-69): much money, long peace, great buildings: like **Shah Jahan** before the storm.
+
+### This question, step by step
+1. "Shah Jahan among the Ahoms" ✓.
+2. **Talatal Ghar** ✓ (upper floors; *tal* = storey: floors underground).
+3. Help to **Jai Singh** (Bhagyachandra) of Manipur ✓.
+4. **all**. Option **(D)**.
+
+### Why not the others
+- **(B) 1 and 2 only** is the main trap: Manipur? Yes: the first army got lost in the jungle: ***Lata-kata ran***: "war of creeper-cutting"; the second time by the Kachari way. Thanks: Princess **Kuranganayani**.
+- **(A)**, **(C)**.
+
+### Talatal Ghar
+seven floors, three below ground, two tunnels: one to the Dikhow, one to Garhgaon, says the tale. It was above all an **army base**.
+
+### At the end of the reign
+real power with **Kirtichandra Barbarua**; the king fasts and prays. Two months after his death: **revolt**.
+
+| Shah Jahan | Rajeswar |
+|---|---|
+| Taj, Red Fort | Talatal, Karengghar, Navagraha |
+| Aurangzeb follows | Moamoria follows |
+
+*Kavi Churamani* = crest jewel of poets.
+
+```remember
+**Raj-eswar** builds like a **Shah**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is/are correct about Rajeswar Singha? 1. He was called ''the Shah Jahan among the Ahoms''. 2. He built the Talatal Ghar. 3. He sent...'), stem_md = 'Which of the following is/are correct about Rajeswar Singha?
@@ -89241,7 +96573,37 @@ Select the correct answer:
 3. He sent help to the Manipuri king Jai Singh against the Burmese.
 
 Select the correct answer:
-', solution_md = '**Idea:** All correct. He was also **Kavi Churamani**, and married **Kuranganayani**.
+', solution_md = '**Answer: (D) 1, 2 and 3.**
+
+### The idea
+**Rajeswar** (1751-69): much money, long peace, great buildings: like **Shah Jahan** before the storm.
+
+### This question, step by step
+1. "Shah Jahan among the Ahoms" ✓.
+2. **Talatal Ghar** ✓ (upper floors; *tal* = storey: floors underground).
+3. Help to **Jai Singh** (Bhagyachandra) of Manipur ✓.
+4. **all**. Option **(D)**.
+
+### Why not the others
+- **(B) 1 and 2 only** is the main trap: Manipur? Yes: the first army got lost in the jungle: ***Lata-kata ran***: "war of creeper-cutting"; the second time by the Kachari way. Thanks: Princess **Kuranganayani**.
+- **(A)**, **(C)**.
+
+### Talatal Ghar
+seven floors, three below ground, two tunnels: one to the Dikhow, one to Garhgaon, says the tale. It was above all an **army base**.
+
+### At the end of the reign
+real power with **Kirtichandra Barbarua**; the king fasts and prays. Two months after his death: **revolt**.
+
+| Shah Jahan | Rajeswar |
+|---|---|
+| Taj, Red Fort | Talatal, Karengghar, Navagraha |
+| Aurangzeb follows | Moamoria follows |
+
+*Kavi Churamani* = crest jewel of poets.
+
+```remember
+**Raj-eswar** builds like a **Shah**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89267,11 +96629,73 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The French traveller Jean-Baptiste Chevalier visited the Ahom capital in the mid-18th century during the reign of: (APSC 2025)', 'The French traveller Jean-Baptiste Chevalier visited the Ahom capital in the mid-18th century during the reign of: (APSC 2025)
-', '**Idea:** **Rajeswar Singha**.
+', '**Answer: (A) Rajeswar Singha.**
+
+### The idea
+**Mid-18th century** = about 1750-60 → **Rajeswar** (1751-69).
+
+### This question, step by step
+→ **Rajeswar Singha**. Option **(A)**. (APSC 2025.)
+
+### Why not the others
+- **(B) Rudra Singha** is the main trap: the most open one to the world; but 1696-1714.
+- **(D) Jayadhvaj**: 1650s.
+- **(C) Pratap Singha**: 1603-41.
+
+### Chevalier
+later the last French governor of **Chandernagore**. In 1755 he came to Assam for trade; his boat was towed up to Rangpur; he describes the palace, and how he was held like a guest and prisoner for months. His diary was found and printed only in the 20th century.
+
+### Europeans in the Ahom land
+| When | Who |
+|---|---|
+| 1626 | Cacella, Cabral (Jesuits) |
+| 1662 | Dutch sailors |
+| **1755** | **Chevalier** |
+| 1768 | **Lear**, salt trade at Goalpara |
+| 1792 | **Welsh**, **Wade** |
+| 1823 | Robert **Bruce** |
+
+### What did they want?
+**silk, elephants'' teeth, gold, long pepper**; and they brought **salt**. Salt was worth gold in Assam.
+
+```remember
+Middle of the century: 1755, **Rajeswar**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The French traveller Jean-Baptiste Chevalier visited the Ahom capital in the mid-18th century during the reign of: (APSC 2025)'), stem_md = 'The French traveller Jean-Baptiste Chevalier visited the Ahom capital in the mid-18th century during the reign of: (APSC 2025)
-', solution_md = '**Idea:** **Rajeswar Singha**.
+', solution_md = '**Answer: (A) Rajeswar Singha.**
+
+### The idea
+**Mid-18th century** = about 1750-60 → **Rajeswar** (1751-69).
+
+### This question, step by step
+→ **Rajeswar Singha**. Option **(A)**. (APSC 2025.)
+
+### Why not the others
+- **(B) Rudra Singha** is the main trap: the most open one to the world; but 1696-1714.
+- **(D) Jayadhvaj**: 1650s.
+- **(C) Pratap Singha**: 1603-41.
+
+### Chevalier
+later the last French governor of **Chandernagore**. In 1755 he came to Assam for trade; his boat was towed up to Rangpur; he describes the palace, and how he was held like a guest and prisoner for months. His diary was found and printed only in the 20th century.
+
+### Europeans in the Ahom land
+| When | Who |
+|---|---|
+| 1626 | Cacella, Cabral (Jesuits) |
+| 1662 | Dutch sailors |
+| **1755** | **Chevalier** |
+| 1768 | **Lear**, salt trade at Goalpara |
+| 1792 | **Welsh**, **Wade** |
+| 1823 | Robert **Bruce** |
+
+### What did they want?
+**silk, elephants'' teeth, gold, long pepper**; and they brought **salt**. Salt was worth gold in Assam.
+
+```remember
+Middle of the century: 1755, **Rajeswar**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89306,7 +96730,41 @@ d. Ghanashyam Dol
 2. Tezpur
 3. Maibong
 4. Guwahati
-', '**Idea:** Rock-cut temple **Maibong**; Bhubaneswari **Guwahati**; Mahabhairab **Tezpur**; Ghanashyam Dol **Joysagar**.
+', '**Answer: (B) a-3, b-4, c-2, d-1.**
+
+### The idea
+- **rock-cut temple** - **Maibong** (one stone) → a-3
+- **Bhubaneswari** - top of Nilachal, **Guwahati** → b-4
+- **Mahabhairab** - **Tezpur** (Bana) → c-2
+- **Ghanashyam Dol** - **Joysagar** → d-1
+
+### This question, step by step
+→ **(B)**. (APSC 2025.)
+
+### Why not the others
+- **(A)** exchanges the last two: the main trap: same first half.
+- **(C)**, **(D)**: rock temple elsewhere.
+
+Hook: *Ghanashyam* = builder of **Rangpur**, so at Joysagar.
+
+### Bhubaneswari
+above Kamakhya, highest point; from there the best view over the river. Not the city *Bhubaneswar*!
+
+### Maibong
+*Ranachandi* temple, 1761 (Saka 1683), by the Kachari king **Harischandra**: carved from a single boulder, unfinished; two storeys, roof like a hut: "Assam''s Ellora in small".
+
+### Famous temples by town
+| Town | Temples |
+|---|---|
+| Guwahati | Kamakhya, Bhubaneswari, Umananda, Navagraha, Ugratara, Vasistha |
+| Tezpur | Mahabhairab, Da Parbatia |
+| Sivasagar | Sivadol, Joydol, Ghanashyam |
+| Hajo | Hayagriva |
+| Dergaon | Negheriting |
+
+```remember
+One rock: **Maibong**; Bana''s: **Tezpur**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the monuments with places (APSC 2025): a. Rock-cut temple b. Bhubaneswari temple c. Mahabhairab temple d. Ghanashyam Dol 1. Joysagar 2. Tezpur 3....'), stem_md = 'Match the monuments with places (APSC 2025):
@@ -89319,7 +96777,41 @@ d. Ghanashyam Dol
 2. Tezpur
 3. Maibong
 4. Guwahati
-', solution_md = '**Idea:** Rock-cut temple **Maibong**; Bhubaneswari **Guwahati**; Mahabhairab **Tezpur**; Ghanashyam Dol **Joysagar**.
+', solution_md = '**Answer: (B) a-3, b-4, c-2, d-1.**
+
+### The idea
+- **rock-cut temple** - **Maibong** (one stone) → a-3
+- **Bhubaneswari** - top of Nilachal, **Guwahati** → b-4
+- **Mahabhairab** - **Tezpur** (Bana) → c-2
+- **Ghanashyam Dol** - **Joysagar** → d-1
+
+### This question, step by step
+→ **(B)**. (APSC 2025.)
+
+### Why not the others
+- **(A)** exchanges the last two: the main trap: same first half.
+- **(C)**, **(D)**: rock temple elsewhere.
+
+Hook: *Ghanashyam* = builder of **Rangpur**, so at Joysagar.
+
+### Bhubaneswari
+above Kamakhya, highest point; from there the best view over the river. Not the city *Bhubaneswar*!
+
+### Maibong
+*Ranachandi* temple, 1761 (Saka 1683), by the Kachari king **Harischandra**: carved from a single boulder, unfinished; two storeys, roof like a hut: "Assam''s Ellora in small".
+
+### Famous temples by town
+| Town | Temples |
+|---|---|
+| Guwahati | Kamakhya, Bhubaneswari, Umananda, Navagraha, Ugratara, Vasistha |
+| Tezpur | Mahabhairab, Da Parbatia |
+| Sivasagar | Sivadol, Joydol, Ghanashyam |
+| Hajo | Hayagriva |
+| Dergaon | Negheriting |
+
+```remember
+One rock: **Maibong**; Bana''s: **Tezpur**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89345,11 +96837,69 @@ d. Ghanashyam Dol
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Mayamara Satra was founded by:', 'The Mayamara Satra was founded by:
-', '**Idea:** **Aniruddhadeva**, around 1600.
+', '**Answer: (C) Aniruddhadeva.**
+
+### The idea, as a story
+**Aniruddhadeva** (1553-1626), pupil of **Gopaldev** of Bhawanipur, goes among the **Morans**, fishermen, hill people, whom others don''t look at. At *Khutiyapota* on a bil with many ***moa* fish** he founds a Satra: mockers say *Moa-mara*: "**fish-killers**". So a name of scorn becomes a name of honour.
+
+### This question
+→ **Aniruddhadeva**. Option **(C)**.
+
+### Why not the others
+- **(A) Sankardeva**: Batadrava. **(B) Madhavdeva**: Barpeta.
+- **(D) Damodardeva** is the main trap: founder of another direction: *Brahma Samhati* (Patbausi).
+
+### Who founded what?
+| Saint | Satra |
+|---|---|
+| Sankardeva | **Batadrava**, Patbausi |
+| Madhavdeva | **Barpeta**, Sundaridiya |
+| Damodardeva | Patbausi; Koch Behar |
+| Harideva | Maneri, Bahari |
+| **Gopaldev** | Bhawanipur, *Kaljhar*: **Kala Samhati** |
+| **Aniruddhadeva** | **Mayamara** |
+| Niranjan | Auniati |
+| Banamali | Dakhinpat |
+
+### Descendants
+*Mahants* of Dinjoy (Chabua), **Puranimati**. 1769: rising; the Mahant: **Astabhuj**, son **Saptabhuj** (eight arms, seven arms).
+
+```remember
+**Moa** fish, **A**niruddha: Mayamara about 1600.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Mayamara Satra was founded by:'), stem_md = 'The Mayamara Satra was founded by:
-', solution_md = '**Idea:** **Aniruddhadeva**, around 1600.
+', solution_md = '**Answer: (C) Aniruddhadeva.**
+
+### The idea, as a story
+**Aniruddhadeva** (1553-1626), pupil of **Gopaldev** of Bhawanipur, goes among the **Morans**, fishermen, hill people, whom others don''t look at. At *Khutiyapota* on a bil with many ***moa* fish** he founds a Satra: mockers say *Moa-mara*: "**fish-killers**". So a name of scorn becomes a name of honour.
+
+### This question
+→ **Aniruddhadeva**. Option **(C)**.
+
+### Why not the others
+- **(A) Sankardeva**: Batadrava. **(B) Madhavdeva**: Barpeta.
+- **(D) Damodardeva** is the main trap: founder of another direction: *Brahma Samhati* (Patbausi).
+
+### Who founded what?
+| Saint | Satra |
+|---|---|
+| Sankardeva | **Batadrava**, Patbausi |
+| Madhavdeva | **Barpeta**, Sundaridiya |
+| Damodardeva | Patbausi; Koch Behar |
+| Harideva | Maneri, Bahari |
+| **Gopaldev** | Bhawanipur, *Kaljhar*: **Kala Samhati** |
+| **Aniruddhadeva** | **Mayamara** |
+| Niranjan | Auniati |
+| Banamali | Dakhinpat |
+
+### Descendants
+*Mahants* of Dinjoy (Chabua), **Puranimati**. 1769: rising; the Mahant: **Astabhuj**, son **Saptabhuj** (eight arms, seven arms).
+
+```remember
+**Moa** fish, **A**niruddha: Mayamara about 1600.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89384,7 +96934,40 @@ d. Kaal
 2. Kamalabari
 3. Auniati
 4. Mayamara
-', '**Idea:** Brahma **Auniati**; Purush **Narowa**; Nika **Kamalabari**; Kaal **Mayamara**.
+', '**Answer: (D) a-3, b-1, c-2, d-4.**
+
+### The idea
+| Samhati | Satra | Hook |
+|---|---|---|
+| **Brahma** | **Auniati** | **B**rahmins; Damodardeva |
+| **Purush** | **Narowa** | grandson **Purush**ottam Thakur of Sankardeva; Narowa = Bordowa |
+| **Nika** | **Kamalabari** | *nika* = clean; Badala Ata, Madhavdeva''s |
+| **Kaal** | **Mayamara** | Gopaldev, *Kaljhar* |
+
+### This question, step by step
+1. d: Mayamara = Kaal: 4: (C), (D).
+2. a: Auniati = Brahma: 3 → **(D)**. (APSC 2025.)
+
+### Why not the others
+- **(C)** is the main trap: Brahma with Narowa.
+- **(A)**, **(B)** give the Mayamara to others.
+
+### Character
+| Samhati | |
+|---|---|
+| **Brahma** | keeps images, Vedic rites; king''s favourite |
+| **Purush** | stress on the **name** (*Nam*) |
+| **Nika** | strict cleanliness, celibacy, art of *Sattriya* |
+| **Kaal** | stress on the **Guru**; open to tribes; bows to nobody |
+
+Four stresses: *Deva, Nam, Bhakat, Guru*: the four pillars of the faith!
+
+### On Majuli
+Auniati, Dakhinpat, Garamur (Brahma), Kamalabari (Nika), Bengenaati, Samaguri (masks; Purush).
+
+```remember
+**B**rahma-Auniati, **N**ika-Kamalabari, **K**aal-Mayamara.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the Samhati with the Satra (APSC 2025): a. Brahma b. Purush c. Nika d. Kaal 1. Narowa 2. Kamalabari 3. Auniati 4. Mayamara'), stem_md = 'Match the Samhati with the Satra (APSC 2025):
@@ -89397,7 +96980,40 @@ d. Kaal
 2. Kamalabari
 3. Auniati
 4. Mayamara
-', solution_md = '**Idea:** Brahma **Auniati**; Purush **Narowa**; Nika **Kamalabari**; Kaal **Mayamara**.
+', solution_md = '**Answer: (D) a-3, b-1, c-2, d-4.**
+
+### The idea
+| Samhati | Satra | Hook |
+|---|---|---|
+| **Brahma** | **Auniati** | **B**rahmins; Damodardeva |
+| **Purush** | **Narowa** | grandson **Purush**ottam Thakur of Sankardeva; Narowa = Bordowa |
+| **Nika** | **Kamalabari** | *nika* = clean; Badala Ata, Madhavdeva''s |
+| **Kaal** | **Mayamara** | Gopaldev, *Kaljhar* |
+
+### This question, step by step
+1. d: Mayamara = Kaal: 4: (C), (D).
+2. a: Auniati = Brahma: 3 → **(D)**. (APSC 2025.)
+
+### Why not the others
+- **(C)** is the main trap: Brahma with Narowa.
+- **(A)**, **(B)** give the Mayamara to others.
+
+### Character
+| Samhati | |
+|---|---|
+| **Brahma** | keeps images, Vedic rites; king''s favourite |
+| **Purush** | stress on the **name** (*Nam*) |
+| **Nika** | strict cleanliness, celibacy, art of *Sattriya* |
+| **Kaal** | stress on the **Guru**; open to tribes; bows to nobody |
+
+Four stresses: *Deva, Nam, Bhakat, Guru*: the four pillars of the faith!
+
+### On Majuli
+Auniati, Dakhinpat, Garamur (Brahma), Kamalabari (Nika), Bengenaati, Samaguri (masks; Purush).
+
+```remember
+**B**rahma-Auniati, **N**ika-Kamalabari, **K**aal-Mayamara.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89423,11 +97039,65 @@ d. Kaal
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The first Moamoria rebellion broke out in 1769 during the reign of:', 'The first Moamoria rebellion broke out in 1769 during the reign of:
-', '**Idea:** **Lakshmi Singha**, the last son of Rudra Singha to rule.
+', '**Answer: (B) Lakshmi Singha.**
+
+### The idea, as a story
+Old king Rajeswar dies in June 1769. The youngest brother **Lakshmi Singha**, already 58, black-skinned: "not our father''s son," some whisper; even the priest refuses to initiate him. A weak start. In **November 1769** the drums of the Morans sound.
+
+### This question
+→ **Lakshmi Singha**. Option **(B)**.
+
+### Why not the others
+- **(A) Rajeswar Singha** is the main trap: in his time it was brewing; he died five months before.
+- **(C) Gaurinath**: **second** (1782) and the greater rising (1786-94).
+- **(D) Kamaleswar**: third phase, about 1799-1806.
+
+### Three waves
+| Wave | King | Leaders |
+|---|---|---|
+| **1769-70** | **Lakshmi** | **Ragha**, Nahar, **Ramakanta** as king |
+| 1782-94 | **Gaurinath** | Harihar Tanti, **Bharath Singha** |
+| 1795-1806 | Gaurinath, **Kamaleswar** | Phopai; **Sarbananda** |
+
+### Wave 1
+Lakshmi is caught; *Ramakanta*, Nahar''s son, king; Ragha *Barbarua*; the harem taken. After five months: Bihu night.
+
+Half of Assam''s people died till 1806, by estimate.
+
+```remember
+Fifth month of **Lakshmi**: 1769.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first Moamoria rebellion broke out in 1769 during the reign of:'), stem_md = 'The first Moamoria rebellion broke out in 1769 during the reign of:
-', solution_md = '**Idea:** **Lakshmi Singha**, the last son of Rudra Singha to rule.
+', solution_md = '**Answer: (B) Lakshmi Singha.**
+
+### The idea, as a story
+Old king Rajeswar dies in June 1769. The youngest brother **Lakshmi Singha**, already 58, black-skinned: "not our father''s son," some whisper; even the priest refuses to initiate him. A weak start. In **November 1769** the drums of the Morans sound.
+
+### This question
+→ **Lakshmi Singha**. Option **(B)**.
+
+### Why not the others
+- **(A) Rajeswar Singha** is the main trap: in his time it was brewing; he died five months before.
+- **(C) Gaurinath**: **second** (1782) and the greater rising (1786-94).
+- **(D) Kamaleswar**: third phase, about 1799-1806.
+
+### Three waves
+| Wave | King | Leaders |
+|---|---|---|
+| **1769-70** | **Lakshmi** | **Ragha**, Nahar, **Ramakanta** as king |
+| 1782-94 | **Gaurinath** | Harihar Tanti, **Bharath Singha** |
+| 1795-1806 | Gaurinath, **Kamaleswar** | Phopai; **Sarbananda** |
+
+### Wave 1
+Lakshmi is caught; *Ramakanta*, Nahar''s son, king; Ragha *Barbarua*; the harem taken. After five months: Bihu night.
+
+Half of Assam''s people died till 1806, by estimate.
+
+```remember
+Fifth month of **Lakshmi**: 1769.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89453,11 +97123,69 @@ d. Kaal
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The immediate cause of the 1769 rising was:', 'The immediate cause of the 1769 rising was:
-', '**Idea:** Kirtichandra had Nahar and Ragha beaten and Nahar''s ears cut off. The other options were longer-term causes or later events.
+', '**Answer: (B) The punishment of Nahar Khora and Ragha Moran by Kirtichandra Barbarua over a lean elephant.**
+
+### The idea, as a story
+**Nahar Khora** and **Ragha**, chiefs of the elephant catchers, bring the yearly tribute. **Kirtichandra Barbarua** looks: "This elephant is skin and bones! Do you mock me?" He has them flogged and **Nahar''s ears** cut off. On the way home they stop at their Mahant''s.
+
+### This question
+**Immediate** → **the lean elephant**. Option **(B)**.
+
+### Why not the others
+- **(A) Phuleswari''s Durga Puja** is the main trap: a **deep** cause, forty years older.
+- **(C) Captain Welsh**: 1792.
+- **(D) Synod of Garhgaon**: 1702.
+
+### Cause and spark
+| | |
+|---|---|
+| powder | 1690s Gadadhar, 1702 Synod, Phuleswari; heavy paik service |
+| **spark** | **elephant, 1769** |
+
+Other examples: World War I: powder: alliances; spark: **Sarajevo** 1914. 1857: spark: cartridge.
+
+### A second spark
+Shortly before, on a boat, the Mahant had greeted the new king, but overlooked the **Barbarua** beside him. Kirtichandra: "Am I nobody?" and insulted him.
+
+### His fate
+Kirtichandra: caught and killed by the rebels.
+
+```remember
+Powder old, **spark = lean elephant**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The immediate cause of the 1769 rising was:'), stem_md = 'The immediate cause of the 1769 rising was:
-', solution_md = '**Idea:** Kirtichandra had Nahar and Ragha beaten and Nahar''s ears cut off. The other options were longer-term causes or later events.
+', solution_md = '**Answer: (B) The punishment of Nahar Khora and Ragha Moran by Kirtichandra Barbarua over a lean elephant.**
+
+### The idea, as a story
+**Nahar Khora** and **Ragha**, chiefs of the elephant catchers, bring the yearly tribute. **Kirtichandra Barbarua** looks: "This elephant is skin and bones! Do you mock me?" He has them flogged and **Nahar''s ears** cut off. On the way home they stop at their Mahant''s.
+
+### This question
+**Immediate** → **the lean elephant**. Option **(B)**.
+
+### Why not the others
+- **(A) Phuleswari''s Durga Puja** is the main trap: a **deep** cause, forty years older.
+- **(C) Captain Welsh**: 1792.
+- **(D) Synod of Garhgaon**: 1702.
+
+### Cause and spark
+| | |
+|---|---|
+| powder | 1690s Gadadhar, 1702 Synod, Phuleswari; heavy paik service |
+| **spark** | **elephant, 1769** |
+
+Other examples: World War I: powder: alliances; spark: **Sarajevo** 1914. 1857: spark: cartridge.
+
+### A second spark
+Shortly before, on a boat, the Mahant had greeted the new king, but overlooked the **Barbarua** beside him. Kirtichandra: "Am I nobody?" and insulted him.
+
+### His fate
+Kirtichandra: caught and killed by the rebels.
+
+```remember
+Powder old, **spark = lean elephant**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89483,11 +97211,65 @@ d. Kaal
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Ragha Moran, the rebel Barbarua, was killed on Bohag Bihu 1770 by:', 'Ragha Moran, the rebel Barbarua, was killed on Bohag Bihu 1770 by:
-', '**Idea:** A **Huchari** (Bihu singers) party, planned by **Kuranganayani**.
+', '**Answer: (B) A Huchari party, through the plan of Kuranganayani.**
+
+### The idea, as a story
+**14 April 1770**, Bohag Bihu. Ragha, the rebel, sits as **Barbarua** in the palace and has taken the dead king''s widow **Kuranganayani** to himself. At night a **Huchari** troop comes to the yard with drum and *pepa*, sings the blessing. He bends down to give them the *gamosa* with betel. She strikes from behind; the singers draw swords from under their clothes.
+
+### This question
+→ **a Huchari party, planned by Kuranganayani**. Option **(B)**.
+
+### Why not the others
+- **(A) Purnananda** is the main trap: the great enemy of the Moamorias: but from 1782 on.
+- **(C) Welsh**: 1792.
+- **(D) Kirtichandra**: had been killed before.
+
+### Huchari
+singers of blessing who go from yard to yard at Bihu. Since then the custom had a dark side note: no weapons.
+
+### Then
+Lakshmi Singha freed, throne again; terrible revenge on the Morans: whole villages; the Mahant and son impaled. So the **second** wave was sure to come.
+
+### Heroines
+| | |
+|---|---|
+| **Kuranganayani** | princess of **Manipur**; *kuranga-nayani* = deer-eyed |
+| Joymoti, Mula Gabharu | |
+
+```remember
+Bihu song with **swords**: April 1770.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Ragha Moran, the rebel Barbarua, was killed on Bohag Bihu 1770 by:'), stem_md = 'Ragha Moran, the rebel Barbarua, was killed on Bohag Bihu 1770 by:
-', solution_md = '**Idea:** A **Huchari** (Bihu singers) party, planned by **Kuranganayani**.
+', solution_md = '**Answer: (B) A Huchari party, through the plan of Kuranganayani.**
+
+### The idea, as a story
+**14 April 1770**, Bohag Bihu. Ragha, the rebel, sits as **Barbarua** in the palace and has taken the dead king''s widow **Kuranganayani** to himself. At night a **Huchari** troop comes to the yard with drum and *pepa*, sings the blessing. He bends down to give them the *gamosa* with betel. She strikes from behind; the singers draw swords from under their clothes.
+
+### This question
+→ **a Huchari party, planned by Kuranganayani**. Option **(B)**.
+
+### Why not the others
+- **(A) Purnananda** is the main trap: the great enemy of the Moamorias: but from 1782 on.
+- **(C) Welsh**: 1792.
+- **(D) Kirtichandra**: had been killed before.
+
+### Huchari
+singers of blessing who go from yard to yard at Bihu. Since then the custom had a dark side note: no weapons.
+
+### Then
+Lakshmi Singha freed, throne again; terrible revenge on the Morans: whole villages; the Mahant and son impaled. So the **second** wave was sure to come.
+
+### Heroines
+| | |
+|---|---|
+| **Kuranganayani** | princess of **Manipur**; *kuranga-nayani* = deer-eyed |
+| Joymoti, Mula Gabharu | |
+
+```remember
+Bihu song with **swords**: April 1770.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89513,11 +97295,73 @@ d. Kaal
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which statement best describes the Moamoria rebellion?', 'Which statement best describes the Moamoria rebellion?
-', '**Idea:** It began over insults to the Mahanta but was **a people''s revolt** against forced labour, cruel punishments, noble dominance and caste divisions.
+', '**Answer: (B) A popular revolt against oppression, sparked by religious insults.**
+
+### The idea
+A **spark** isn''t the **fire**. The spark: religion. The fire: a people that must work a third of the year for nothing.
+
+### This question, step by step
+→ **a popular revolt against oppression, sparked by religious insults**. Option **(B)**.
+
+### Why not the others
+- **(A) simple Vaishnava against Shakta** is the main trap: *simple* gives it away. Other Vaishnavas (Auniati) stood with the king, and Shaktas with the rebels.
+- **(C) Mughal-backed**: no.
+- **(D) Nobles only**: just the reverse.
+
+### Who took part?
+Morans, Kacharis, Chutiyas, fishermen (*Kaivarta*), Ahom commoners, women in arms (**Radha and Rukmini**), later Singphos.
+
+### Against what?
+| | |
+|---|---|
+| *paik* service | |
+| cruel punishments | |
+| pride of the great | even clothes and shoes were ruled: commoners no shoes, no umbrella |
+| caste pride | |
+
+### Compare
+**French Revolution** (1789): in the same decades! Hunger + insult + weak king.
+
+Historians: **S. K. Bhuyan**: civil war; **Amalendu Guha**: peasant war against a feudal order.
+
+```remember
+Spark: **faith**. Fuel: **forced labour**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which statement best describes the Moamoria rebellion?'), stem_md = 'Which statement best describes the Moamoria rebellion?
-', solution_md = '**Idea:** It began over insults to the Mahanta but was **a people''s revolt** against forced labour, cruel punishments, noble dominance and caste divisions.
+', solution_md = '**Answer: (B) A popular revolt against oppression, sparked by religious insults.**
+
+### The idea
+A **spark** isn''t the **fire**. The spark: religion. The fire: a people that must work a third of the year for nothing.
+
+### This question, step by step
+→ **a popular revolt against oppression, sparked by religious insults**. Option **(B)**.
+
+### Why not the others
+- **(A) simple Vaishnava against Shakta** is the main trap: *simple* gives it away. Other Vaishnavas (Auniati) stood with the king, and Shaktas with the rebels.
+- **(C) Mughal-backed**: no.
+- **(D) Nobles only**: just the reverse.
+
+### Who took part?
+Morans, Kacharis, Chutiyas, fishermen (*Kaivarta*), Ahom commoners, women in arms (**Radha and Rukmini**), later Singphos.
+
+### Against what?
+| | |
+|---|---|
+| *paik* service | |
+| cruel punishments | |
+| pride of the great | even clothes and shoes were ruled: commoners no shoes, no umbrella |
+| caste pride | |
+
+### Compare
+**French Revolution** (1789): in the same decades! Hunger + insult + weak king.
+
+Historians: **S. K. Bhuyan**: civil war; **Amalendu Guha**: peasant war against a feudal order.
+
+```remember
+Spark: **faith**. Fuel: **forced labour**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89543,11 +97387,71 @@ d. Kaal
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Captain Welsh''s expedition to Assam (1792) was sent by:', 'Captain Welsh''s expedition to Assam (1792) was sent by:
-', '**Idea:** **Lord Cornwallis**, at Gaurinath Singha''s request. **Sir John Shore** later recalled Welsh.
+', '**Answer: (B) Lord Cornwallis.**
+
+### The idea, as a story
+King **Gaurinath** has fled to Guwahati, writes to Calcutta: "Robbers from Bengal (*barkandaz*) plunder my land." **Cornwallis** sees: true, they come from **our** territory; and trade could be good. September 1792: 360 sepoys under **Welsh**.
+
+### This question
+→ **Lord Cornwallis**. Option **(B)**.
+
+### Why not the others
+- **(C) Sir John Shore** is the main trap: he **called him back**, 1794: *non-intervention*.
+- **(A) Warren Hastings**: till 1785.
+- **(D) Wellesley**: from 1798.
+
+### What did Welsh do?
+Guwahati freed (Nov. 1792) → Darrang''s Krishnanarayan calmed → **trade treaty** Feb. 1793 → Rangpur retaken March 1794 → in the same month the order: home!
+
+The king begged with tears. Shore: "not our affair". Two months later Rangpur was lost; capital **Jorhat**.
+
+### Governors-General and Assam
+| | |
+|---|---|
+| **Cornwallis** | **sends** Welsh |
+| **Shore** | recalls |
+| Hastings (Marquess) | refuses Badan Chandra 1816 |
+| **Amherst** | war 1824 |
+| **Bentinck** | Purandar back 1833 |
+| **Auckland** | takes Upper Assam 1838 |
+
+```remember
+**C**ornwallis **c**omes, **Sh**ore **sh**uts.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Captain Welsh''s expedition to Assam (1792) was sent by:'), stem_md = 'Captain Welsh''s expedition to Assam (1792) was sent by:
-', solution_md = '**Idea:** **Lord Cornwallis**, at Gaurinath Singha''s request. **Sir John Shore** later recalled Welsh.
+', solution_md = '**Answer: (B) Lord Cornwallis.**
+
+### The idea, as a story
+King **Gaurinath** has fled to Guwahati, writes to Calcutta: "Robbers from Bengal (*barkandaz*) plunder my land." **Cornwallis** sees: true, they come from **our** territory; and trade could be good. September 1792: 360 sepoys under **Welsh**.
+
+### This question
+→ **Lord Cornwallis**. Option **(B)**.
+
+### Why not the others
+- **(C) Sir John Shore** is the main trap: he **called him back**, 1794: *non-intervention*.
+- **(A) Warren Hastings**: till 1785.
+- **(D) Wellesley**: from 1798.
+
+### What did Welsh do?
+Guwahati freed (Nov. 1792) → Darrang''s Krishnanarayan calmed → **trade treaty** Feb. 1793 → Rangpur retaken March 1794 → in the same month the order: home!
+
+The king begged with tears. Shore: "not our affair". Two months later Rangpur was lost; capital **Jorhat**.
+
+### Governors-General and Assam
+| | |
+|---|---|
+| **Cornwallis** | **sends** Welsh |
+| **Shore** | recalls |
+| Hastings (Marquess) | refuses Badan Chandra 1816 |
+| **Amherst** | war 1824 |
+| **Bentinck** | Purandar back 1833 |
+| **Auckland** | takes Upper Assam 1838 |
+
+```remember
+**C**ornwallis **c**omes, **Sh**ore **sh**uts.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89577,7 +97481,42 @@ d. Kaal
 2. Exports to pay 10% duty
 3. Rice and grains exempt from duty
 4. Two custom houses at Kandahar and Hadira
-', '**Idea:** Per the key: **1, 2 and 3**. The custom houses were at **Kandahar and Guwahati**, not Hadira.
+', '**Answer: (B) 1, 2 and 3 only.**
+
+### The idea
+A trade treaty says: how much duty, on what, where.
+
+### This question, step by step
+1. import 10% ✓
+2. export 10% ✓
+3. rice and grain free ✓
+4. customs houses at **Kandahar and Hadira** ✗: by the key: at **Kandahar and Guwahati**.
+5. **1, 2 and 3 only**. Option **(B)**. (APSC 2023.)
+
+### Why not the others
+- **(D) all** is the main trap: **Hadira Chowki** did exist: the old customs post at the mouth of the Manas, opposite Goalpara (also *Kandahar*, *Asura Chowki*). So a real name in the wrong place.
+- **(A)**, **(C)**.
+
+### Why rice free?
+Famine after the civil war, and Welsh''s troops had to eat.
+
+### Treaty, 28 February **1793**
+| | |
+|---|---|
+| between | Gaurinath and Welsh |
+| no European may settle | without leave of both |
+| agents | 12% |
+
+First commercial treaty of Assam. It wasn''t kept: no agent, no order.
+
+### What was traded?
+In: **salt**, broadcloth, copper. Out: muga, elephants'' teeth, pepper, lac, cotton.
+
+In 1808-09: imports 228,300 rupees: four fifths of it **salt**!
+
+```remember
+**10 in, 10 out, rice free**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Gaurinath Singha''s agreement with the East India Company (1793) included which terms? (APSC 2023) 1. Imports into Assam to pay 10% duty 2. Exports to pay...'), stem_md = 'Gaurinath Singha''s agreement with the East India Company (1793) included which terms? (APSC 2023)
@@ -89585,7 +97524,42 @@ d. Kaal
 2. Exports to pay 10% duty
 3. Rice and grains exempt from duty
 4. Two custom houses at Kandahar and Hadira
-', solution_md = '**Idea:** Per the key: **1, 2 and 3**. The custom houses were at **Kandahar and Guwahati**, not Hadira.
+', solution_md = '**Answer: (B) 1, 2 and 3 only.**
+
+### The idea
+A trade treaty says: how much duty, on what, where.
+
+### This question, step by step
+1. import 10% ✓
+2. export 10% ✓
+3. rice and grain free ✓
+4. customs houses at **Kandahar and Hadira** ✗: by the key: at **Kandahar and Guwahati**.
+5. **1, 2 and 3 only**. Option **(B)**. (APSC 2023.)
+
+### Why not the others
+- **(D) all** is the main trap: **Hadira Chowki** did exist: the old customs post at the mouth of the Manas, opposite Goalpara (also *Kandahar*, *Asura Chowki*). So a real name in the wrong place.
+- **(A)**, **(C)**.
+
+### Why rice free?
+Famine after the civil war, and Welsh''s troops had to eat.
+
+### Treaty, 28 February **1793**
+| | |
+|---|---|
+| between | Gaurinath and Welsh |
+| no European may settle | without leave of both |
+| agents | 12% |
+
+First commercial treaty of Assam. It wasn''t kept: no agent, no order.
+
+### What was traded?
+In: **salt**, broadcloth, copper. Out: muga, elephants'' teeth, pepper, lac, cotton.
+
+In 1808-09: imports 228,300 rupees: four fifths of it **salt**!
+
+```remember
+**10 in, 10 out, rice free**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89611,11 +97585,65 @@ d. Kaal
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Goalpara became a British possession in:', 'Goalpara became a British possession in:
-', '**Idea:** **1765**, with the Diwani of Bengal.
+', '**Answer: (B) 1765.**
+
+### The idea, as a story
+**1765**: after **Buxar** the poor Mughal emperor gives the Company the ***Diwani***: the right to gather taxes in Bengal, Bihar and Orissa. Goalpara was the furthest corner of **Bengal**: so it came to the British 61 years before the rest of Assam.
+
+### This question
+→ **1765**. Option **(B)**.
+
+### Why not the others
+- **(D) 1826** is the main trap: Yandaboo: the Ahom land. Goalpara wasn''t Ahom.
+- **(A) 1757**: Plassey: only influence.
+- **(C) 1793**: Permanent Settlement: **Goalpara** too (part): the only district of Assam with **zamindars**!
+
+### Consequences to this day
+| Goalpara | Rest of Assam |
+|---|---|
+| **zamindari** (Gauripur, Bijni, Mechpara) | **ryotwari** |
+| British 1765 | 1826-38 |
+| tenants'' troubles | |
+
+*Gauripur''s* zamindar **Pramathesh Barua**: film *Devdas* 1935; sister **Pratima Barua Pandey**: *Goalpariya* songs.
+
+### From Goalpara
+went back to Assam 1874, from Bengal''s *Rangpur* district (1822: *North-East Rangpur*). In 1947 Radcliffe left it with India.
+
+```remember
+With **Bengal''s Diwani, 1765**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Goalpara became a British possession in:'), stem_md = 'Goalpara became a British possession in:
-', solution_md = '**Idea:** **1765**, with the Diwani of Bengal.
+', solution_md = '**Answer: (B) 1765.**
+
+### The idea, as a story
+**1765**: after **Buxar** the poor Mughal emperor gives the Company the ***Diwani***: the right to gather taxes in Bengal, Bihar and Orissa. Goalpara was the furthest corner of **Bengal**: so it came to the British 61 years before the rest of Assam.
+
+### This question
+→ **1765**. Option **(B)**.
+
+### Why not the others
+- **(D) 1826** is the main trap: Yandaboo: the Ahom land. Goalpara wasn''t Ahom.
+- **(A) 1757**: Plassey: only influence.
+- **(C) 1793**: Permanent Settlement: **Goalpara** too (part): the only district of Assam with **zamindars**!
+
+### Consequences to this day
+| Goalpara | Rest of Assam |
+|---|---|
+| **zamindari** (Gauripur, Bijni, Mechpara) | **ryotwari** |
+| British 1765 | 1826-38 |
+| tenants'' troubles | |
+
+*Gauripur''s* zamindar **Pramathesh Barua**: film *Devdas* 1935; sister **Pratima Barua Pandey**: *Goalpariya* songs.
+
+### From Goalpara
+went back to Assam 1874, from Bengal''s *Rangpur* district (1822: *North-East Rangpur*). In 1947 Radcliffe left it with India.
+
+```remember
+With **Bengal''s Diwani, 1765**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89641,11 +97669,69 @@ d. Kaal
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The last capital of the Ahoms, to which Gaurinath Singha shifted, was:', 'The last capital of the Ahoms, to which Gaurinath Singha shifted, was:
-', '**Idea:** **Jorhat** (1794).
+', '**Answer: (C) Jorhat.**
+
+### The idea, as a story
+Rangpur isn''t safe any more: outside the walls the Moamorias. **1794**: **Gaurinath** moves with his court to a small market on the Bhogdoi with two bazaars: ***Jor-hat***: "twin market". **Purnananda** digs the Bhogdoi canal and brings people. Until 1826 the last capital.
+
+### This question
+→ **Jorhat**. Option **(C)**.
+
+### Why not the others
+- **(A) Rangpur** is the main trap: the splendid one before, 1698-1794.
+- **(B) Garhgaon**: 1540-1698.
+- **(D) Guwahati**: seat of the Barphukan; refuge for a time.
+
+### Capitals of the Ahoms, complete
+**Charaideo** 1253 → Charagua 1397 → Bakata 1497 → **Garhgaon** 1540 → **Rangpur** 1698 → **Jorhat** 1794
+
+### Jorhat
+| | |
+|---|---|
+| 1833-38 | seat of Purandar |
+| **Tocklai** | tea research |
+| Agricultural University | **1969** |
+| Asam Sahitya Sabha | seat |
+| Majuli | ferry at Nimati |
+
+*Jor* = pair: Masorhaat and Chowkihat.
+
+```remember
+*Jor-hat*, two markets, **last** capital 1794.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The last capital of the Ahoms, to which Gaurinath Singha shifted, was:'), stem_md = 'The last capital of the Ahoms, to which Gaurinath Singha shifted, was:
-', solution_md = '**Idea:** **Jorhat** (1794).
+', solution_md = '**Answer: (C) Jorhat.**
+
+### The idea, as a story
+Rangpur isn''t safe any more: outside the walls the Moamorias. **1794**: **Gaurinath** moves with his court to a small market on the Bhogdoi with two bazaars: ***Jor-hat***: "twin market". **Purnananda** digs the Bhogdoi canal and brings people. Until 1826 the last capital.
+
+### This question
+→ **Jorhat**. Option **(C)**.
+
+### Why not the others
+- **(A) Rangpur** is the main trap: the splendid one before, 1698-1794.
+- **(B) Garhgaon**: 1540-1698.
+- **(D) Guwahati**: seat of the Barphukan; refuge for a time.
+
+### Capitals of the Ahoms, complete
+**Charaideo** 1253 → Charagua 1397 → Bakata 1497 → **Garhgaon** 1540 → **Rangpur** 1698 → **Jorhat** 1794
+
+### Jorhat
+| | |
+|---|---|
+| 1833-38 | seat of Purandar |
+| **Tocklai** | tea research |
+| Agricultural University | **1969** |
+| Asam Sahitya Sabha | seat |
+| Majuli | ferry at Nimati |
+
+*Jor* = pair: Masorhaat and Chowkihat.
+
+```remember
+*Jor-hat*, two markets, **last** capital 1794.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89671,11 +97757,67 @@ d. Kaal
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Dandua Droh in Kamrup was led by and crushed by .', 'The Dandua Droh in Kamrup was led by ______ and crushed by ______.
-', '**Idea:** **Haradatta and Biradatta Choudhury**; crushed by **Kalia Bhomora Barphukan** (title Pratap Ballabh).
+', '**Answer: (B) Haradatta and Biradatta; Kalia Bhomora Barphukan.**
+
+### The idea, as a story
+Kamrup, about 1796. Taxes, bad officers: two brothers, *Choudhurys* of Jikeri, **Haradatta** and **Biradatta** (**Hara** and **Bira**), arm men with **sticks**: *danda* → ***Dandua***; they take North Guwahati. The new Barphukan comes: **Kalia Bhomora** ("black bumble-bee"), clever and hard. Hara''s daughter **Padumi** fights and dies too.
+
+### This question
+→ **Haradatta and Biradatta; Kalia Bhomora**. Option **(B)**.
+
+### Why not the others
+- **(A) Ragha and Nahar**: Moamoria 1769. The main trap.
+- **(C) Sarbananda, Bharath**: Moamoria later.
+- **(D) Krishnanarayan**: Darrang 1791.
+
+### Risings at the end of the 18th century
+| Rising | Where | Leader |
+|---|---|---|
+| Moamoria | Upper Assam | Ragha; Bharath |
+| Darrang | Darrang | Krishnanarayan |
+| **Dandua** | **Kamrup** | **Hara, Bira** |
+| Khamti | Sadiya | |
+
+So it burnt everywhere: the state was rotten.
+
+### Kalia Bhomora
+wanted to build a stone bridge at Tezpur; the stones still lie at Bhomoraguri; the bridge of **1987** is named after him; a second beside it.
+
+```remember
+**Sticks** of **Hara and Bira**, bee stings: Kalia Bhomora.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Dandua Droh in Kamrup was led by and crushed by .'), stem_md = 'The Dandua Droh in Kamrup was led by ______ and crushed by ______.
-', solution_md = '**Idea:** **Haradatta and Biradatta Choudhury**; crushed by **Kalia Bhomora Barphukan** (title Pratap Ballabh).
+', solution_md = '**Answer: (B) Haradatta and Biradatta; Kalia Bhomora Barphukan.**
+
+### The idea, as a story
+Kamrup, about 1796. Taxes, bad officers: two brothers, *Choudhurys* of Jikeri, **Haradatta** and **Biradatta** (**Hara** and **Bira**), arm men with **sticks**: *danda* → ***Dandua***; they take North Guwahati. The new Barphukan comes: **Kalia Bhomora** ("black bumble-bee"), clever and hard. Hara''s daughter **Padumi** fights and dies too.
+
+### This question
+→ **Haradatta and Biradatta; Kalia Bhomora**. Option **(B)**.
+
+### Why not the others
+- **(A) Ragha and Nahar**: Moamoria 1769. The main trap.
+- **(C) Sarbananda, Bharath**: Moamoria later.
+- **(D) Krishnanarayan**: Darrang 1791.
+
+### Risings at the end of the 18th century
+| Rising | Where | Leader |
+|---|---|---|
+| Moamoria | Upper Assam | Ragha; Bharath |
+| Darrang | Darrang | Krishnanarayan |
+| **Dandua** | **Kamrup** | **Hara, Bira** |
+| Khamti | Sadiya | |
+
+So it burnt everywhere: the state was rotten.
+
+### Kalia Bhomora
+wanted to build a stone bridge at Tezpur; the stones still lie at Bhomoraguri; the bridge of **1987** is named after him; a second beside it.
+
+```remember
+**Sticks** of **Hara and Bira**, bee stings: Kalia Bhomora.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89701,11 +97843,77 @@ d. Kaal
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which treaty was the humiliation that Chakradhvaj Singha and Lachit wanted to undo? (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))', 'Which treaty was the humiliation that Chakradhvaj Singha and Lachit wanted to undo? (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
-', '**Idea:** **Ghilajharighat (1663)**, signed after Mir Jumla''s invasion.
+', '**Answer: (C) Treaty of Ghilajharighat.**
+
+### The idea
+Which peace was the last before Lachit? **1663**: **Ghilajharighat**: elephants, gold, a princess.
+
+### This question, step by step
+→ **Treaty of Ghilajharighat**. Option **(C)**.
+
+### Why not the others
+- **(B) Asurar Ali** is the main trap: 1639: an honourable draw.
+- **(A) Majuli**: 1563, Koch.
+- **(D) Yandabo**: 1826.
+
+### How they undid it, step by step
+| Year | |
+|---|---|
+| 1663 | peace; pay to win time |
+| 1664-66 | tribute late, letters friendly; granaries filled, boats, guns, forts |
+| August 1667 | Lachit goes down the river |
+| **2 November 1667** | **Itakhuli** taken by night |
+| 1669 | Alaboi |
+| **March 1671** | **Saraighat** |
+
+Four years of quiet preparation. Chakradhvaj in the first week wanted to strike at once; Atan: "First rice, then war."
+
+### For your own exam
+A defeat analysed, then years of steady work: the pattern of all comebacks. 
+
+### *Ghilajhari Ghat*
+landing place near Tipam (Namrup).
+
+```remember
+Shame of **1663** → victory of **1671**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which treaty was the humiliation that Chakradhvaj Singha and Lachit wanted to undo? (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))'), stem_md = 'Which treaty was the humiliation that Chakradhvaj Singha and Lachit wanted to undo? (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
-', solution_md = '**Idea:** **Ghilajharighat (1663)**, signed after Mir Jumla''s invasion.
+', solution_md = '**Answer: (C) Treaty of Ghilajharighat.**
+
+### The idea
+Which peace was the last before Lachit? **1663**: **Ghilajharighat**: elephants, gold, a princess.
+
+### This question, step by step
+→ **Treaty of Ghilajharighat**. Option **(C)**.
+
+### Why not the others
+- **(B) Asurar Ali** is the main trap: 1639: an honourable draw.
+- **(A) Majuli**: 1563, Koch.
+- **(D) Yandabo**: 1826.
+
+### How they undid it, step by step
+| Year | |
+|---|---|
+| 1663 | peace; pay to win time |
+| 1664-66 | tribute late, letters friendly; granaries filled, boats, guns, forts |
+| August 1667 | Lachit goes down the river |
+| **2 November 1667** | **Itakhuli** taken by night |
+| 1669 | Alaboi |
+| **March 1671** | **Saraighat** |
+
+Four years of quiet preparation. Chakradhvaj in the first week wanted to strike at once; Atan: "First rice, then war."
+
+### For your own exam
+A defeat analysed, then years of steady work: the pattern of all comebacks. 
+
+### *Ghilajhari Ghat*
+landing place near Tipam (Namrup).
+
+```remember
+Shame of **1663** → victory of **1671**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89731,11 +97939,81 @@ d. Kaal
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The first Barbarua was and the office was created by . (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))', 'The first Barbarua was ______ and the office was created by ______. (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
-', '**Idea:** **Momai Tamuli**, under **Pratap Singha**.
+', '**Answer: (B) Momai Tamuli; Pratap Singha.**
+
+### The idea
+Office and king: **Barbarua ← Pratap Singha**. First man: **Momai Tamuli**.
+
+### This question, step by step
+→ **Momai Tamuli; Pratap Singha**. Option **(B)**.
+
+### Why not the others
+- **(C) Konseng; Pratap Singha** is the main trap: king right, man wrong: Konseng = Barpatragohain under Suhungmung.
+- **(A) Langi; Suhungmung**: both wrong for this office.
+- **(D) Atan; Jayadhvaj**: Atan was Buragohain.
+
+In questions with two blanks check **one** blank first: King = Pratap → (B), (C). Then the man.
+
+### Barbarua
+| | |
+|---|---|
+| means | great *Barua* |
+| area | from Kaliabor to Sadiya (what isn''t under the Gohains) |
+| court | next to the king |
+| family | not hereditary; **not** from the royal seven houses |
+
+### Barbaruas to know
+| Name | |
+|---|---|
+| **Momai Tamuli** | first |
+| **Debera** | puppet player 1674-75 |
+| **Kirtichandra** | lean elephant 1769 |
+| **Srinath Duara** | *Tungkhungia Buranji* |
+
+Two first men, one a gardener, one a water-bailer: *low born, high raised*: Pratap''s way of keeping the old nobles small.
+
+```remember
+Pratap''s gardener: **first Barbarua**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h06-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first Barbarua was and the office was created by . (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))'), stem_md = 'The first Barbarua was ______ and the office was created by ______. (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
-', solution_md = '**Idea:** **Momai Tamuli**, under **Pratap Singha**.
+', solution_md = '**Answer: (B) Momai Tamuli; Pratap Singha.**
+
+### The idea
+Office and king: **Barbarua ← Pratap Singha**. First man: **Momai Tamuli**.
+
+### This question, step by step
+→ **Momai Tamuli; Pratap Singha**. Option **(B)**.
+
+### Why not the others
+- **(C) Konseng; Pratap Singha** is the main trap: king right, man wrong: Konseng = Barpatragohain under Suhungmung.
+- **(A) Langi; Suhungmung**: both wrong for this office.
+- **(D) Atan; Jayadhvaj**: Atan was Buragohain.
+
+In questions with two blanks check **one** blank first: King = Pratap → (B), (C). Then the man.
+
+### Barbarua
+| | |
+|---|---|
+| means | great *Barua* |
+| area | from Kaliabor to Sadiya (what isn''t under the Gohains) |
+| court | next to the king |
+| family | not hereditary; **not** from the royal seven houses |
+
+### Barbaruas to know
+| Name | |
+|---|---|
+| **Momai Tamuli** | first |
+| **Debera** | puppet player 1674-75 |
+| **Kirtichandra** | lean elephant 1769 |
+| **Srinath Duara** | *Tungkhungia Buranji* |
+
+Two first men, one a gardener, one a water-bailer: *low born, high raised*: Pratap''s way of keeping the old nobles small.
+
+```remember
+Pratap''s gardener: **first Barbarua**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h06-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89761,11 +98039,73 @@ d. Kaal
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The founder of the Matak kingdom (Matak Rajya) was:', 'The founder of the Matak kingdom (Matak Rajya) was:
-', '**Idea:** **Sarbananda Singha**, the Moran leader at **Bengmara**, given the title **Barsenapati** by Purnananda Buragohain.
+', '**Answer: (D) Sarbananda Singha.**
+
+### The idea, as a story
+What do you do with rebels whom you can''t beat? Give them a corner with a title. **Purnananda** about 1805: "**Sarbananda**, stay in **Bengmara** and be my ***Barsenapati***": great general. So the **Matak Rajya** comes into being, where today **Tinsukia** lies.
+
+### This question
+→ **Sarbananda Singha**. Option **(D)**.
+
+### Why not the others
+- **(C) Bharath Singha** is the main trap: rebel king at Rangpur, 1791-97; struck coins; fell 1799.
+- **(A) Ragha Moran**: 1769-70.
+- **(B) Phopai**: third wave, killed.
+
+### Name
+*Bengmara* = "frog-killed"; Sarbananda had a triangular tank dug there: ***Tin-sukia*** = three-cornered!
+
+### Matak kingdom
+| | |
+|---|---|
+| ruler | **Sarbananda** → son **Matibar** |
+| town | Rangagora, Bengmara |
+| pays | yearly tribute |
+| end | **1842**, British |
+
+After Matibar''s death the sons didn''t accept the British terms: annexed.
+
+### *Matak*
+= "of one mind" (*mat-ek*), or Tai *mat* strong + *tak*. Today one of the **six** communities who ask for ST status.
+
+```remember
+Rebel with a title: **Sarbananda**, three-cornered tank.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The founder of the Matak kingdom (Matak Rajya) was:'), stem_md = 'The founder of the Matak kingdom (Matak Rajya) was:
-', solution_md = '**Idea:** **Sarbananda Singha**, the Moran leader at **Bengmara**, given the title **Barsenapati** by Purnananda Buragohain.
+', solution_md = '**Answer: (D) Sarbananda Singha.**
+
+### The idea, as a story
+What do you do with rebels whom you can''t beat? Give them a corner with a title. **Purnananda** about 1805: "**Sarbananda**, stay in **Bengmara** and be my ***Barsenapati***": great general. So the **Matak Rajya** comes into being, where today **Tinsukia** lies.
+
+### This question
+→ **Sarbananda Singha**. Option **(D)**.
+
+### Why not the others
+- **(C) Bharath Singha** is the main trap: rebel king at Rangpur, 1791-97; struck coins; fell 1799.
+- **(A) Ragha Moran**: 1769-70.
+- **(B) Phopai**: third wave, killed.
+
+### Name
+*Bengmara* = "frog-killed"; Sarbananda had a triangular tank dug there: ***Tin-sukia*** = three-cornered!
+
+### Matak kingdom
+| | |
+|---|---|
+| ruler | **Sarbananda** → son **Matibar** |
+| town | Rangagora, Bengmara |
+| pays | yearly tribute |
+| end | **1842**, British |
+
+After Matibar''s death the sons didn''t accept the British terms: annexed.
+
+### *Matak*
+= "of one mind" (*mat-ek*), or Tai *mat* strong + *tak*. Today one of the **six** communities who ask for ST status.
+
+```remember
+Rebel with a title: **Sarbananda**, three-cornered tank.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89796,7 +98136,38 @@ d. Kaal
 3. It was completely independent and paid nothing to the Ahoms.
 
 Which are correct?
-', '**Idea:** 1 and 2. Sarbananda agreed to **pay a yearly tribute** and accept Ahom overlordship, so 3 is wrong.
+', '**Answer: (D) 1 and 2 only.**
+
+### The idea
+*Completely* independent *and paid nothing*: two strong words: doubt.
+
+### This question, step by step
+1. between Brahmaputra and **Burhidihing** ✓: Dibrugarh-Tinsukia.
+2. title **Barsenapati** ✓.
+3. wholly independent, paid nothing ✗: tribute each year.
+4. **1 and 2 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap: in practice he did what he liked; so "independent" isn''t quite out of the air. But by law he was a vassal.
+- **(A)**, **(C)**.
+
+### What did he pay?
+*muga* thread, elephants'' teeth, and he should send 300 men when needed.
+
+### Why was it wise of Purnananda?
+1. peace after 36 years
+2. a wall towards Singphos and Khamtis
+3. the rebels had now something to lose: like *khats* for Nagas
+
+### For the British
+**David Scott** made a treaty with him too, May 1826: 300 soldiers instead of tribute. In 1835 the man had 60,000 subjects.
+
+### Today''s traces
+*Matak House*, Dibrugarh; Mahant of **Dinjoy** Satra; tea came into this land: **Chabua**, 1837.
+
+```remember
+Free in the house, **tribute** at the door.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following about the Matak Rajya: 1. It lay between the Brahmaputra and the Burhidihing. 2. Its ruler got the title Barsenapati. 3. It was...'), stem_md = 'Consider the following about the Matak Rajya:
@@ -89805,7 +98176,38 @@ Which are correct?
 3. It was completely independent and paid nothing to the Ahoms.
 
 Which are correct?
-', solution_md = '**Idea:** 1 and 2. Sarbananda agreed to **pay a yearly tribute** and accept Ahom overlordship, so 3 is wrong.
+', solution_md = '**Answer: (D) 1 and 2 only.**
+
+### The idea
+*Completely* independent *and paid nothing*: two strong words: doubt.
+
+### This question, step by step
+1. between Brahmaputra and **Burhidihing** ✓: Dibrugarh-Tinsukia.
+2. title **Barsenapati** ✓.
+3. wholly independent, paid nothing ✗: tribute each year.
+4. **1 and 2 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap: in practice he did what he liked; so "independent" isn''t quite out of the air. But by law he was a vassal.
+- **(A)**, **(C)**.
+
+### What did he pay?
+*muga* thread, elephants'' teeth, and he should send 300 men when needed.
+
+### Why was it wise of Purnananda?
+1. peace after 36 years
+2. a wall towards Singphos and Khamtis
+3. the rebels had now something to lose: like *khats* for Nagas
+
+### For the British
+**David Scott** made a treaty with him too, May 1826: 300 soldiers instead of tribute. In 1835 the man had 60,000 subjects.
+
+### Today''s traces
+*Matak House*, Dibrugarh; Mahant of **Dinjoy** Satra; tea came into this land: **Chabua**, 1837.
+
+```remember
+Free in the house, **tribute** at the door.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89831,11 +98233,79 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the third phase of the Moamoria rising (from 1795) the rebels allied with which hill tribes?', 'In the third phase of the Moamoria rising (from 1795) the rebels allied with which hill tribes?
-', '**Idea:** The **Singphos** and **Khamtis**; the **Dafla-bahatiyas** also rose under **Phopai**.
+', '**Answer: (C) Singphos and Khamtis.**
+
+### The idea
+Look at the map: Moran-Matak land is in the far **east**. Who are the neighbours there? **Singphos** and **Khamtis**.
+
+### This question, step by step
+→ **Singphos and Khamtis**. Option **(C)**.
+
+### Why not the others
+- **(A) Khasis, Garos**: Meghalaya. **(B) Mizos, Kukis**: south.
+- **(D) Akas, Bhutias** is the main trap: north bank; there the *Dafla-bahatiyas* rose.
+
+### Who are they?
+| | **Khamti** | **Singpho** |
+|---|---|---|
+| speech | Tai | Tibeto-Burman (*Kachin*) |
+| faith | Buddhist | Buddhist, before spirits |
+| came | about 1750 | about 1790 |
+| where | Lohit, Namsai, Narayanpur | Ingthong, Margherita |
+| known | took **Sadiya** 1794; rising **1839** | showed **tea** to Bruce: **Bisa Gam** |
+
+### Third wave
+| | |
+|---|---|
+| 1795-99 | *Dafla-bahatiyas* under **Phopai**, *Jakaria* false Khamti princes |
+| 1799 | Bharath killed |
+| 1805 | Sarbananda settled |
+
+With a new weapon the state won: a **paid standing army** (red coats) of Purnananda.
+
+Slaves: Singphos carried off thousands of Assamese; the British freed them.
+
+```remember
+Eastern neighbours: **Singpho, Khamti**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the third phase of the Moamoria rising (from 1795) the rebels allied with which hill tribes?'), stem_md = 'In the third phase of the Moamoria rising (from 1795) the rebels allied with which hill tribes?
-', solution_md = '**Idea:** The **Singphos** and **Khamtis**; the **Dafla-bahatiyas** also rose under **Phopai**.
+', solution_md = '**Answer: (C) Singphos and Khamtis.**
+
+### The idea
+Look at the map: Moran-Matak land is in the far **east**. Who are the neighbours there? **Singphos** and **Khamtis**.
+
+### This question, step by step
+→ **Singphos and Khamtis**. Option **(C)**.
+
+### Why not the others
+- **(A) Khasis, Garos**: Meghalaya. **(B) Mizos, Kukis**: south.
+- **(D) Akas, Bhutias** is the main trap: north bank; there the *Dafla-bahatiyas* rose.
+
+### Who are they?
+| | **Khamti** | **Singpho** |
+|---|---|---|
+| speech | Tai | Tibeto-Burman (*Kachin*) |
+| faith | Buddhist | Buddhist, before spirits |
+| came | about 1750 | about 1790 |
+| where | Lohit, Namsai, Narayanpur | Ingthong, Margherita |
+| known | took **Sadiya** 1794; rising **1839** | showed **tea** to Bruce: **Bisa Gam** |
+
+### Third wave
+| | |
+|---|---|
+| 1795-99 | *Dafla-bahatiyas* under **Phopai**, *Jakaria* false Khamti princes |
+| 1799 | Bharath killed |
+| 1805 | Sarbananda settled |
+
+With a new weapon the state won: a **paid standing army** (red coats) of Purnananda.
+
+Slaves: Singphos carried off thousands of Assamese; the British freed them.
+
+```remember
+Eastern neighbours: **Singpho, Khamti**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89866,7 +98336,40 @@ Which are correct?
 3. It challenged the monarchy, the paik system and aristocratic dominance.
 
 Select the correct answer:
-', '**Idea:** 1 and 3. It began over a religious insult but was **not a simple Vaishnava–Sakta fight**; it was a popular revolt against oppression.
+', '**Answer: (D) 1 and 3 only.**
+
+### The idea
+You know the trap word: ***simple***.
+
+### This question, step by step
+1. First great social and political movement of Assam ✓.
+2. *Simple* Vaishnava-Shakta fight ✗.
+3. Against king, paik service and nobles ✓.
+4. **1 and 3 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap: 2 stands in many old books.
+- **(A)**, **(C)** contain 2.
+
+### Proof against "only religion"
+1. Brahma Samhati Satras (**Vaishnava**) helped the king.
+2. Rebels, once in power, took over offices as before: *Ragha Barbarua*: so they wanted **power** as well.
+3. Many tribesmen without any sect joined.
+
+### Did they have a plan?
+No new order: they put a new king on the old throne. Therefore they failed in the end: **revolt**, not revolution.
+
+| | Revolt | Revolution |
+|---|---|---|
+| wants | other people on top | another **system** |
+| example | Moamoria | France 1789 |
+
+### In a Mains answer
+Causes: religious, economic, social, political. Course: three phases. Results: half the people gone, Burmese, British. That''s a full frame.
+
+```remember
+Not *simple*: **people against the system**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following best describes the Moamoria rebellion? 1. It was the first major socio-political movement in Assam. 2. It was essentially a simple...'), stem_md = 'Which of the following best describes the Moamoria rebellion?
@@ -89875,7 +98378,40 @@ Select the correct answer:
 3. It challenged the monarchy, the paik system and aristocratic dominance.
 
 Select the correct answer:
-', solution_md = '**Idea:** 1 and 3. It began over a religious insult but was **not a simple Vaishnava–Sakta fight**; it was a popular revolt against oppression.
+', solution_md = '**Answer: (D) 1 and 3 only.**
+
+### The idea
+You know the trap word: ***simple***.
+
+### This question, step by step
+1. First great social and political movement of Assam ✓.
+2. *Simple* Vaishnava-Shakta fight ✗.
+3. Against king, paik service and nobles ✓.
+4. **1 and 3 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap: 2 stands in many old books.
+- **(A)**, **(C)** contain 2.
+
+### Proof against "only religion"
+1. Brahma Samhati Satras (**Vaishnava**) helped the king.
+2. Rebels, once in power, took over offices as before: *Ragha Barbarua*: so they wanted **power** as well.
+3. Many tribesmen without any sect joined.
+
+### Did they have a plan?
+No new order: they put a new king on the old throne. Therefore they failed in the end: **revolt**, not revolution.
+
+| | Revolt | Revolution |
+|---|---|---|
+| wants | other people on top | another **system** |
+| example | Moamoria | France 1789 |
+
+### In a Mains answer
+Causes: religious, economic, social, political. Course: three phases. Results: half the people gone, Burmese, British. That''s a full frame.
+
+```remember
+Not *simple*: **people against the system**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89901,11 +98437,77 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which was NOT a weakness of the Moamoria rebels?', 'Which was NOT a weakness of the Moamoria rebels?
-', '**Idea:** They had **mass support** (commoners, some nobles, hill tribes, people of Darrang and Nowgong). The other three were real weaknesses.
+', '**Answer: (D) They had no support from common people.**
+
+### The idea
+The question: what was **NOT** a weakness? Look for the thing that they really **had**: people behind them.
+
+### This question, step by step
+"no support from common people" ✗ false: they had it → **(D)**.
+
+### Why not the others
+- **(A)** no strong centre ✓ weakness
+- **(B)** Mahantas clung to their privileges ✓: the main trap: sounds like praise of the leaders
+- **(C)** split into small lordships ✓
+
+### Why did they lose with so many people?
+| Lack | |
+|---|---|
+| one head | Ragha, Ramakanta, Nahar: three wills |
+| one aim | |
+| trained army | sticks and bows against guns |
+| discipline | plunder turned farmers against them |
+| friends | the British sided with the king |
+
+### The other side had
+**Purnananda**: calm, forts (*garh*) in a row, paid soldiers, patience.
+
+### A rule of history
+"**Numbers** start a rising, **organisation** wins it." Compare **1857**: brave, many leaders, no plan. And 1942.
+
+### After five months of Ragha''s power
+no land reform, no lighter paik work: so the peasants asked: "What''s different?"
+
+```remember
+People: **yes**. Plan and head: no.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which was NOT a weakness of the Moamoria rebels?'), stem_md = 'Which was NOT a weakness of the Moamoria rebels?
-', solution_md = '**Idea:** They had **mass support** (commoners, some nobles, hill tribes, people of Darrang and Nowgong). The other three were real weaknesses.
+', solution_md = '**Answer: (D) They had no support from common people.**
+
+### The idea
+The question: what was **NOT** a weakness? Look for the thing that they really **had**: people behind them.
+
+### This question, step by step
+"no support from common people" ✗ false: they had it → **(D)**.
+
+### Why not the others
+- **(A)** no strong centre ✓ weakness
+- **(B)** Mahantas clung to their privileges ✓: the main trap: sounds like praise of the leaders
+- **(C)** split into small lordships ✓
+
+### Why did they lose with so many people?
+| Lack | |
+|---|---|
+| one head | Ragha, Ramakanta, Nahar: three wills |
+| one aim | |
+| trained army | sticks and bows against guns |
+| discipline | plunder turned farmers against them |
+| friends | the British sided with the king |
+
+### The other side had
+**Purnananda**: calm, forts (*garh*) in a row, paid soldiers, patience.
+
+### A rule of history
+"**Numbers** start a rising, **organisation** wins it." Compare **1857**: brave, many leaders, no plan. And 1942.
+
+### After five months of Ragha''s power
+no land reform, no lighter paik work: so the peasants asked: "What''s different?"
+
+```remember
+People: **yes**. Plan and head: no.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89935,7 +98537,36 @@ Select the correct answer:
 2. Rise of feudal warlords and court intrigue
 3. Foreign intervention by barkandazes, the British and the Burmese
 4. Strengthening of the paik system
-', '**Idea:** 1, 2 and 3. The paik system **broke down**, it was not strengthened.
+', '**Answer: (A) 1, 2 and 3 only.**
+
+### The idea
+A civil war of 36 years: does it **strengthen** the state''s work order? Surely not.
+
+### This question, step by step
+1. people lost, villages empty ✓
+2. warlords, intrigue ✓
+3. foreigners come in: *barkandaz*, British, Burmese ✓
+4. paik system **stronger** ✗: broke down
+5. **1, 2 and 3 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap for quick readers.
+- **(B)**: forgets 3; **(C)** contains 4.
+
+### Numbers
+Before: some 24-30 lakh people. After 1806: about half; after the Burmese a third is left: about 7-8 lakh in **1826**. That''s why the British found so much "waste land" for **tea**, and brought workers from outside. So today''s Assam is a result of 1769!
+
+### Chain
+Moamoria → empty land + weak state → **Badan Chandra** → Burmese → British → tea → new peoples → today''s questions of land and language.
+
+If you''ve understood this chain, you''ve understood the modern history of Assam.
+
+### *Barkandaz*
+"lightning-thrower": hired gunmen from North India and Bengal.
+
+```remember
+Half the people gone, **paik order broken**, door open.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following were consequences of the Moamoria rebellion? 1. Massive population loss and deserted villages 2. Rise of feudal warlords and court...'), stem_md = 'Which of the following were consequences of the Moamoria rebellion?
@@ -89943,7 +98574,36 @@ Select the correct answer:
 2. Rise of feudal warlords and court intrigue
 3. Foreign intervention by barkandazes, the British and the Burmese
 4. Strengthening of the paik system
-', solution_md = '**Idea:** 1, 2 and 3. The paik system **broke down**, it was not strengthened.
+', solution_md = '**Answer: (A) 1, 2 and 3 only.**
+
+### The idea
+A civil war of 36 years: does it **strengthen** the state''s work order? Surely not.
+
+### This question, step by step
+1. people lost, villages empty ✓
+2. warlords, intrigue ✓
+3. foreigners come in: *barkandaz*, British, Burmese ✓
+4. paik system **stronger** ✗: broke down
+5. **1, 2 and 3 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap for quick readers.
+- **(B)**: forgets 3; **(C)** contains 4.
+
+### Numbers
+Before: some 24-30 lakh people. After 1806: about half; after the Burmese a third is left: about 7-8 lakh in **1826**. That''s why the British found so much "waste land" for **tea**, and brought workers from outside. So today''s Assam is a result of 1769!
+
+### Chain
+Moamoria → empty land + weak state → **Badan Chandra** → Burmese → British → tea → new peoples → today''s questions of land and language.
+
+If you''ve understood this chain, you''ve understood the modern history of Assam.
+
+### *Barkandaz*
+"lightning-thrower": hired gunmen from North India and Bengal.
+
+```remember
+Half the people gone, **paik order broken**, door open.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -89970,12 +98630,62 @@ Select the correct answer:
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Assertion (A): Purnananda Burhagohain created a standing army. Reason (R): The king was plotting to kill the Burhagohain. (APSC 2024)', 'Assertion (A): Purnananda Burhagohain created a standing army.
 Reason (R): The king was plotting to kill the Burhagohain. (APSC 2024)
-', '**Idea:** Per the key: both true, but the army was built to **save the monarchy from rebels and invaders**, not because of Chandrakanta''s (and Satram''s) plot.
+', '**Answer: (C) Both A and R are correct, but R is not the correct explanation of A.**
+
+### The idea
+Test the **because**: "Purnananda built an army, because the king wanted to kill him"? When did which happen?
+
+- army: from about **1795-1800** (Gaurinath, Kamaleswar)
+- plot of **Chandrakanta** and **Satram**: about **1814**
+
+### This question, step by step
+1. A ✓. 2. R ✓. 3. The reason comes **after** the deed: impossible → not the explanation → **(C)**. (APSC 2024.)
+
+### Why not the others
+- **(A)** is the main trap: it would sound so logical: fear → army.
+- **(B)**, **(D)**: both statements are true.
+
+Rule: **a cause must be older than its effect.** Always check the dates in assertion-reason questions.
+
+### The army
+red coats, flint guns bought in Calcutta, drilled like Welsh''s sepoys, paid in **money**: *Company*. Commander: *Captain*. It ended the Moamoria war.
+
+### The plot
+**Satram**, a betel-boy and friend of the young king: "Kill the old man!" It came out; Satram was banished and murdered. **Badan Chandra** was said to be in it: when he was to be arrested, his daughter **Pijou Gabharu**, married to Purnananda''s son, warned him → flight → **Burma**.
+
+```remember
+Army 1800, plot 1814: **no because**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Assertion (A): Purnananda Burhagohain created a standing army. Reason (R): The king was plotting to kill the Burhagohain. (APSC 2024)'), stem_md = 'Assertion (A): Purnananda Burhagohain created a standing army.
 Reason (R): The king was plotting to kill the Burhagohain. (APSC 2024)
-', solution_md = '**Idea:** Per the key: both true, but the army was built to **save the monarchy from rebels and invaders**, not because of Chandrakanta''s (and Satram''s) plot.
+', solution_md = '**Answer: (C) Both A and R are correct, but R is not the correct explanation of A.**
+
+### The idea
+Test the **because**: "Purnananda built an army, because the king wanted to kill him"? When did which happen?
+
+- army: from about **1795-1800** (Gaurinath, Kamaleswar)
+- plot of **Chandrakanta** and **Satram**: about **1814**
+
+### This question, step by step
+1. A ✓. 2. R ✓. 3. The reason comes **after** the deed: impossible → not the explanation → **(C)**. (APSC 2024.)
+
+### Why not the others
+- **(A)** is the main trap: it would sound so logical: fear → army.
+- **(B)**, **(D)**: both statements are true.
+
+Rule: **a cause must be older than its effect.** Always check the dates in assertion-reason questions.
+
+### The army
+red coats, flint guns bought in Calcutta, drilled like Welsh''s sepoys, paid in **money**: *Company*. Commander: *Captain*. It ended the Moamoria war.
+
+### The plot
+**Satram**, a betel-boy and friend of the young king: "Kill the old man!" It came out; Satram was banished and murdered. **Badan Chandra** was said to be in it: when he was to be arrested, his daughter **Pijou Gabharu**, married to Purnananda''s son, warned him → flight → **Burma**.
+
+```remember
+Army 1800, plot 1814: **no because**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90005,7 +98715,41 @@ Reason (R): The king was plotting to kill the Burhagohain. (APSC 2024)
 2. Sent the first peace mission to Bhutan
 3. Allowed paiks to demand the dismissal of the great Gohains
 4. Signed the Treaty of Yandabo
-', '**Idea:** 1, 2 and 3. Purnananda died in **1817**; Yandabo (1826) was signed by the **British and Burma**.
+', '**Answer: (D) 1, 2 and 3 only.**
+
+### The idea
+Purnananda died in **1817**; Yandabo: **1826**. So 4 is out at once.
+
+### This question, step by step
+1. put off the dear coronation ✓
+2. first peace mission to **Bhutan** ✓ (1801-02)
+3. paiks may ask for the dismissal of great lords ✓
+4. Yandabo ✗
+5. **1, 2 and 3 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap: "minister of the last kings" and "treaty of the last days".
+- **(A)**: leaves out 3, which is surprising: but he was wise.
+- **(C)** contains 4.
+
+### Purnananda Buragohain (1782-1817)
+| | |
+|---|---|
+| ended | Moamoria |
+| new | paid **army**; got of **three** instead of four |
+| settled | **Sarbananda** |
+| town | **Jorhat** |
+| kings under him | Gaurinath, Kamaleswar, Chandrakanta |
+| hard | persecuted opponents: Panimua''s plot 1803 |
+| end | as the Burmese come; diamond ring swallowed, says the tale |
+
+"He was the **Bismarck** of Assam": others: a tyrant. Both in one.
+
+His son **Ruchinath**; enemy: **Badan Chandra**.
+
+```remember
+Dead **1817**: so no Yandabo.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following measures were taken by Purnananda Buragohain? 1. Postponed the costly coronation of the king 2. Sent the first peace mission to...'), stem_md = 'Which of the following measures were taken by Purnananda Buragohain?
@@ -90013,7 +98757,41 @@ Reason (R): The king was plotting to kill the Burhagohain. (APSC 2024)
 2. Sent the first peace mission to Bhutan
 3. Allowed paiks to demand the dismissal of the great Gohains
 4. Signed the Treaty of Yandabo
-', solution_md = '**Idea:** 1, 2 and 3. Purnananda died in **1817**; Yandabo (1826) was signed by the **British and Burma**.
+', solution_md = '**Answer: (D) 1, 2 and 3 only.**
+
+### The idea
+Purnananda died in **1817**; Yandabo: **1826**. So 4 is out at once.
+
+### This question, step by step
+1. put off the dear coronation ✓
+2. first peace mission to **Bhutan** ✓ (1801-02)
+3. paiks may ask for the dismissal of great lords ✓
+4. Yandabo ✗
+5. **1, 2 and 3 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap: "minister of the last kings" and "treaty of the last days".
+- **(A)**: leaves out 3, which is surprising: but he was wise.
+- **(C)** contains 4.
+
+### Purnananda Buragohain (1782-1817)
+| | |
+|---|---|
+| ended | Moamoria |
+| new | paid **army**; got of **three** instead of four |
+| settled | **Sarbananda** |
+| town | **Jorhat** |
+| kings under him | Gaurinath, Kamaleswar, Chandrakanta |
+| hard | persecuted opponents: Panimua''s plot 1803 |
+| end | as the Burmese come; diamond ring swallowed, says the tale |
+
+"He was the **Bismarck** of Assam": others: a tyrant. Both in one.
+
+His son **Ruchinath**; enemy: **Badan Chandra**.
+
+```remember
+Dead **1817**: so no Yandabo.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90039,11 +98817,63 @@ Reason (R): The king was plotting to kill the Burhagohain. (APSC 2024)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which two Ahom rulers minted coins before their coronation ceremonies, because coronations were withheld on economic grounds?', 'Which two Ahom rulers minted coins before their coronation ceremonies, because coronations were withheld on economic grounds?
-', '**Idea:** **Kamaleswar Singha and Chandrakanta Singha** (Purnananda postponed the expensive Singarigharutha).
+', '**Answer: (A) Kamaleswar and Chandrakanta.**
+
+### The idea
+Who ruled under thrifty **Purnananda**? Gaurinath''s successors: **Kamaleswar** (1795-1811) and **Chandrakanta** (1811-18).
+
+### This question, step by step
+→ **Kamaleswar and Chandrakanta**. Option **(A)**.
+
+### Why not the others
+- **(B) Gaurinath and Kamaleswar** is the main trap: Gaurinath had been crowned (1780) before the great need.
+- **(C) Purandar**: crowned 1818.
+- **(D) Lakshmi**: crowned; Gaurinath too.
+
+### Rule and exception
+Rule: first ***Singarigharutha***, then coins. The ceremony took a week, needed animals, gold, gifts for all nobles: lakhs of rupees. After thirty years of war the chest was empty. So: coins without crown.
+
+*Kamaleswar and Chandrakanta were brothers*; both came as boys.
+
+### Coronation, what happens?
+He plants a **banyan** tree, kills a buffalo, sits in the house on *singari* posts with *Somdeo* round his neck, sword *Hengdang*; under the throne an animal and earth of all his land. *Charaideo*.
+
+### Kings from 1780
+Gaurinath 80 → **Kamaleswar 95** → **Chandrakanta 1811** → Purandar 18 → Chandra 19 → Jogeswar 21
+
+```remember
+Empty chest: two brothers **without crown**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which two Ahom rulers minted coins before their coronation ceremonies, because coronations were withheld on economic grounds?'), stem_md = 'Which two Ahom rulers minted coins before their coronation ceremonies, because coronations were withheld on economic grounds?
-', solution_md = '**Idea:** **Kamaleswar Singha and Chandrakanta Singha** (Purnananda postponed the expensive Singarigharutha).
+', solution_md = '**Answer: (A) Kamaleswar and Chandrakanta.**
+
+### The idea
+Who ruled under thrifty **Purnananda**? Gaurinath''s successors: **Kamaleswar** (1795-1811) and **Chandrakanta** (1811-18).
+
+### This question, step by step
+→ **Kamaleswar and Chandrakanta**. Option **(A)**.
+
+### Why not the others
+- **(B) Gaurinath and Kamaleswar** is the main trap: Gaurinath had been crowned (1780) before the great need.
+- **(C) Purandar**: crowned 1818.
+- **(D) Lakshmi**: crowned; Gaurinath too.
+
+### Rule and exception
+Rule: first ***Singarigharutha***, then coins. The ceremony took a week, needed animals, gold, gifts for all nobles: lakhs of rupees. After thirty years of war the chest was empty. So: coins without crown.
+
+*Kamaleswar and Chandrakanta were brothers*; both came as boys.
+
+### Coronation, what happens?
+He plants a **banyan** tree, kills a buffalo, sits in the house on *singari* posts with *Somdeo* round his neck, sword *Hengdang*; under the throne an animal and earth of all his land. *Charaideo*.
+
+### Kings from 1780
+Gaurinath 80 → **Kamaleswar 95** → **Chandrakanta 1811** → Purandar 18 → Chandra 19 → Jogeswar 21
+
+```remember
+Empty chest: two brothers **without crown**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90069,11 +98899,71 @@ Reason (R): The king was plotting to kill the Burhagohain. (APSC 2024)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Badan Chandra Barphukan, who brought the Burmese into Assam, first sought help from the British. What happened?', 'Badan Chandra Barphukan, who brought the Burmese into Assam, first sought help from the British. What happened?
-', '**Idea:** The **Governor-General refused**; Badan then went to King **Bodawpaya** at **Amarapura**.
+', '**Answer: (C) The Governor-General refused, so he went to the Burmese court at Amarapura.**
+
+### The idea, as a story
+**1816**. **Badan Chandra** in Calcutta: "Give me soldiers against the minister!" Governor-General **Lord Hastings**: "We don''t mix in." Whom else? In Calcutta he meets the envoy of **Burma**. He travels along to **Amarapura**, falls at **Bodawpaya''s** feet and tells of a rich land without a master. Early 1817: 8,000 Burmese on the march (16,000 at the end).
+
+### This question
+→ **refused; went to Amarapura**. Option **(C)**.
+
+### Why not the others
+- **(A) Sent troops with him** is the main trap: the British did come, but only seven years later and for themselves.
+- **(B) Arrested**, **(D) gave Goalpara**: no.
+
+### One man''s anger
+| Traitor | Brought |
+|---|---|
+| Sachipatra | Hussain Shah |
+| **Badan Chandra** | **Burma** |
+| Mir Jafar | British to Bengal |
+
+People say in Assam of a quarrelsome man: "a *Badan Barphukan*".
+
+### Burma then
+| King | |
+|---|---|
+| Alaungpaya | founds the house |
+| **Bodawpaya** (1782-1819) | Arakan 1785, Manipur, **Assam 1817** |
+| **Bagyidaw** (1819-37) | 1821; loses all 1826 |
+
+```remember
+Calcutta: **no**. Amarapura: yes.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Badan Chandra Barphukan, who brought the Burmese into Assam, first sought help from the British. What happened?'), stem_md = 'Badan Chandra Barphukan, who brought the Burmese into Assam, first sought help from the British. What happened?
-', solution_md = '**Idea:** The **Governor-General refused**; Badan then went to King **Bodawpaya** at **Amarapura**.
+', solution_md = '**Answer: (C) The Governor-General refused, so he went to the Burmese court at Amarapura.**
+
+### The idea, as a story
+**1816**. **Badan Chandra** in Calcutta: "Give me soldiers against the minister!" Governor-General **Lord Hastings**: "We don''t mix in." Whom else? In Calcutta he meets the envoy of **Burma**. He travels along to **Amarapura**, falls at **Bodawpaya''s** feet and tells of a rich land without a master. Early 1817: 8,000 Burmese on the march (16,000 at the end).
+
+### This question
+→ **refused; went to Amarapura**. Option **(C)**.
+
+### Why not the others
+- **(A) Sent troops with him** is the main trap: the British did come, but only seven years later and for themselves.
+- **(B) Arrested**, **(D) gave Goalpara**: no.
+
+### One man''s anger
+| Traitor | Brought |
+|---|---|
+| Sachipatra | Hussain Shah |
+| **Badan Chandra** | **Burma** |
+| Mir Jafar | British to Bengal |
+
+People say in Assam of a quarrelsome man: "a *Badan Barphukan*".
+
+### Burma then
+| King | |
+|---|---|
+| Alaungpaya | founds the house |
+| **Bodawpaya** (1782-1819) | Arakan 1785, Manipur, **Assam 1817** |
+| **Bagyidaw** (1819-37) | 1821; loses all 1826 |
+
+```remember
+Calcutta: **no**. Amarapura: yes.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90104,7 +98994,39 @@ Reason (R): The king was plotting to kill the Burhagohain. (APSC 2024)
 3. The Burmese removed Chandrakanta and crowned Jogeswar Singha.
 
 Which are correct?
-', '**Idea:** 1 and 2. In 1817 Badan let **Chandrakanta stay king** and became **Mantri Phukan**. **Jogeswar** was crowned in **1821**.
+', '**Answer: (D) 1 and 2 only.**
+
+### The idea
+Three invasions: who''s king afterwards?
+
+| Year | Burmese put in |
+|---|---|
+| **1817** | **Chandrakanta stays** |
+| **1819** | **Chandrakanta** back |
+| **1821** | **Jogeswar** (puppet) |
+
+### This question, step by step
+1. Defeat at **Ghiladhari** (near Kathalbari) ✓.
+2. Purnananda dies ✓.
+3. Chandrakanta removed, Jogeswar crowned ✗: only 1821.
+4. **1 and 2 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap: *puppet king* is right for the Burmese, but four years later.
+- **(A)**, **(C)**.
+
+### 1817 in short
+Purnananda sends **Daman Gogoi**; he fights a week; then the old minister dies of grief; his son Ruchinath flees; the army breaks. The Burmese enter Jorhat; Badan is ***Mantri Phukan***. They get a princess (**Hemo Aideo**), 50 elephants, much gold, and go home.
+
+### Then
+Badan murdered 1818 → Purandar king → second invasion 1819.
+
+### Assamese word for it
+***Manor din***: "the days of the **Man**" (Burmese): worst memory of the people.
+
+```remember
+1817: **Chandrakanta stays**; Jogeswar 1821.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following about the first Burmese invasion (1817): 1. The Ahom sepoys were defeated at Ghiladhari. 2. Purnananda Buragohain died on hearing...'), stem_md = 'Consider the following about the first Burmese invasion (1817):
@@ -90113,7 +99035,39 @@ Which are correct?
 3. The Burmese removed Chandrakanta and crowned Jogeswar Singha.
 
 Which are correct?
-', solution_md = '**Idea:** 1 and 2. In 1817 Badan let **Chandrakanta stay king** and became **Mantri Phukan**. **Jogeswar** was crowned in **1821**.
+', solution_md = '**Answer: (D) 1 and 2 only.**
+
+### The idea
+Three invasions: who''s king afterwards?
+
+| Year | Burmese put in |
+|---|---|
+| **1817** | **Chandrakanta stays** |
+| **1819** | **Chandrakanta** back |
+| **1821** | **Jogeswar** (puppet) |
+
+### This question, step by step
+1. Defeat at **Ghiladhari** (near Kathalbari) ✓.
+2. Purnananda dies ✓.
+3. Chandrakanta removed, Jogeswar crowned ✗: only 1821.
+4. **1 and 2 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap: *puppet king* is right for the Burmese, but four years later.
+- **(A)**, **(C)**.
+
+### 1817 in short
+Purnananda sends **Daman Gogoi**; he fights a week; then the old minister dies of grief; his son Ruchinath flees; the army breaks. The Burmese enter Jorhat; Badan is ***Mantri Phukan***. They get a princess (**Hemo Aideo**), 50 elephants, much gold, and go home.
+
+### Then
+Badan murdered 1818 → Purandar king → second invasion 1819.
+
+### Assamese word for it
+***Manor din***: "the days of the **Man**" (Burmese): worst memory of the people.
+
+```remember
+1817: **Chandrakanta stays**; Jogeswar 1821.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90144,7 +99098,39 @@ b. Third invasion (1821)
 
 1. Bagyidaw
 2. Bodawpaya
-', '**Idea:** **Bodawpaya** (1782–1819) for 1817 (and 1819); **Bagyidaw** (from 1819) for 1821.
+', '**Answer: (A) a-2, b-1.**
+
+### The idea
+**Bo**dawpaya comes **b**efore **Ba**gyidaw (grandfather, grandson). Change on the throne: **1819**.
+
+### This question, step by step
+1. 1817 → **Bodawpaya** (2). 2. 1821 → **Bagyidaw** (1).
+3. **a-2, b-1**. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanges them: the main trap. In the alphabet *Bag* comes before *Bod*: just the reverse of history!
+- **(C)**, **(D)**: same king twice.
+
+### The second invasion?
+Early 1819: still Bodawpaya (died June 1819).
+
+### Burmese generals in Assam
+| | |
+|---|---|
+| 1819 | **Ala Mingi** |
+| 1821 | **Mingimaha Tilowa** (*Mingimaha Bandula*, their greatest, 1822) |
+
+**Bandula** later fell at Danubyu, April 1825, by a rocket.
+
+### Capitals of Burma
+Amarapura → **Ava** (1821-) → Mandalay (1857) → Rangoon → Naypyidaw (2006). That''s why old books say "King of **Ava**".
+
+### Three Anglo-Burmese wars
+**1824-26** (Amherst) · 1852 (Dalhousie) · 1885 (Dufferin): then all Burma British.
+
+```remember
+Grandfather **Bodaw 1817**, grandson **Bagyi 1821**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the Burmese king with the invasion: a. First invasion (1817) b. Third invasion (1821) 1. Bagyidaw 2. Bodawpaya'), stem_md = 'Match the Burmese king with the invasion:
@@ -90153,7 +99139,39 @@ b. Third invasion (1821)
 
 1. Bagyidaw
 2. Bodawpaya
-', solution_md = '**Idea:** **Bodawpaya** (1782–1819) for 1817 (and 1819); **Bagyidaw** (from 1819) for 1821.
+', solution_md = '**Answer: (A) a-2, b-1.**
+
+### The idea
+**Bo**dawpaya comes **b**efore **Ba**gyidaw (grandfather, grandson). Change on the throne: **1819**.
+
+### This question, step by step
+1. 1817 → **Bodawpaya** (2). 2. 1821 → **Bagyidaw** (1).
+3. **a-2, b-1**. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanges them: the main trap. In the alphabet *Bag* comes before *Bod*: just the reverse of history!
+- **(C)**, **(D)**: same king twice.
+
+### The second invasion?
+Early 1819: still Bodawpaya (died June 1819).
+
+### Burmese generals in Assam
+| | |
+|---|---|
+| 1819 | **Ala Mingi** |
+| 1821 | **Mingimaha Tilowa** (*Mingimaha Bandula*, their greatest, 1822) |
+
+**Bandula** later fell at Danubyu, April 1825, by a rocket.
+
+### Capitals of Burma
+Amarapura → **Ava** (1821-) → Mandalay (1857) → Rangoon → Naypyidaw (2006). That''s why old books say "King of **Ava**".
+
+### Three Anglo-Burmese wars
+**1824-26** (Amherst) · 1852 (Dalhousie) · 1885 (Dufferin): then all Burma British.
+
+```remember
+Grandfather **Bodaw 1817**, grandson **Bagyi 1821**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90179,11 +99197,71 @@ b. Third invasion (1821)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Badan Chandra Barphukan was killed by:', 'Badan Chandra Barphukan was killed by:
-', '**Idea:** **Rup Singh Bongal**, a hired soldier; some coaching notes say he dug the **Bongal Pukhuri** with his reward.
+', '**Answer: (A) Rup Singh Bongal.**
+
+### The idea, as a story
+The Burmese are gone; Badan Chandra struts through Jorhat, humiliates everybody, even the queen mother (**Numali Rajmao**). In the morning, while washing his face, he''s struck down by a *subedar* from upper India: **Rup Singh**, called *Bongal* = foreigner. Paid by the queen mother and Dhani Barbarua, or by Ruchinath. **1818**.
+
+### This question
+→ **Rup Singh Bongal**. Option **(A)**.
+
+### Why not the others
+- **(B) Ruchinath** is the main trap: he **pulled the strings**, but didn''t do it himself.
+- **(C) Chandrakanta**: Badan was his man; he mourned: gave him a great funeral.
+- **(D) Burmese general**: they came to **avenge** him.
+
+### *Bongal*
+in Buranjis = everyone from the **west**: Mughals too; the English: *Boga* (white) *Bongal*.
+
+### *Bongal Pukhuri*
+tank in **Jorhat**: with the blood money, say people; for long nobody drank from it.
+
+### Murder → invasion
+Badan † → his friends run to Burma: "Avenge him!" → **1819**.
+
+| Year | Murdered |
+|---|---|
+| 1680 | Laluk Sola |
+| **1818** | **Badan Chandra** |
+| 1830 | Govinda Chandra |
+
+```remember
+Tank of blood: **Rup Singh**, Jorhat.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Badan Chandra Barphukan was killed by:'), stem_md = 'Badan Chandra Barphukan was killed by:
-', solution_md = '**Idea:** **Rup Singh Bongal**, a hired soldier; some coaching notes say he dug the **Bongal Pukhuri** with his reward.
+', solution_md = '**Answer: (A) Rup Singh Bongal.**
+
+### The idea, as a story
+The Burmese are gone; Badan Chandra struts through Jorhat, humiliates everybody, even the queen mother (**Numali Rajmao**). In the morning, while washing his face, he''s struck down by a *subedar* from upper India: **Rup Singh**, called *Bongal* = foreigner. Paid by the queen mother and Dhani Barbarua, or by Ruchinath. **1818**.
+
+### This question
+→ **Rup Singh Bongal**. Option **(A)**.
+
+### Why not the others
+- **(B) Ruchinath** is the main trap: he **pulled the strings**, but didn''t do it himself.
+- **(C) Chandrakanta**: Badan was his man; he mourned: gave him a great funeral.
+- **(D) Burmese general**: they came to **avenge** him.
+
+### *Bongal*
+in Buranjis = everyone from the **west**: Mughals too; the English: *Boga* (white) *Bongal*.
+
+### *Bongal Pukhuri*
+tank in **Jorhat**: with the blood money, say people; for long nobody drank from it.
+
+### Murder → invasion
+Badan † → his friends run to Burma: "Avenge him!" → **1819**.
+
+| Year | Murdered |
+|---|---|
+| 1680 | Laluk Sola |
+| **1818** | **Badan Chandra** |
+| 1830 | Govinda Chandra |
+
+```remember
+Tank of blood: **Rup Singh**, Jorhat.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90209,11 +99287,71 @@ b. Third invasion (1821)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Why did Ruchinath Buragohain have Chandrakanta Singha''s ear cut off in 1818?', 'Why did Ruchinath Buragohain have Chandrakanta Singha''s ear cut off in 1818?
-', '**Idea:** By Ahom custom a maimed prince was **ineligible**; Ruchinath then crowned **Purandar Singha**.
+', '**Answer: (C) Because a prince with a physical defect could not remain king.**
+
+### The idea
+Old rule since Laluk: ***angakhyat***: a prince with a **scar** can''t be king. So one doesn''t need to kill: one cut is enough.
+
+### This question, step by step
+→ **physical defect = not eligible**. Option **(C)**.
+
+### Why not the others
+- **(A) Punishment for Badan''s murder**: Chandrakanta was **for** Badan. The main trap.
+- **(B) Helped the British**: 1818: no British yet.
+- **(D) Burmese custom**: Ahom''s own.
+
+### 1818
+**Ruchinath**, son of Purnananda, takes Jorhat; asks **Purandar''s** father Brajanath to be king: he too has a scar; so the son of ten: **Purandar Singha**. Chandrakanta loses the tip of his right **ear**.
+
+### And then?
+The Burmese in 1819 didn''t care for the ear: he became king again: the rule was dead.
+
+### Kings maimed
+| | |
+|---|---|
+| Sujinpha | blinded |
+| princes under Lora Raja | hundreds |
+| **Chandrakanta** | ear |
+
+In **Byzantium** too: they cut off noses, for an emperor had to be whole. Justinian II came back with a golden nose!
+
+```remember
+One cut in the **ear**: no king.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Why did Ruchinath Buragohain have Chandrakanta Singha''s ear cut off in 1818?'), stem_md = 'Why did Ruchinath Buragohain have Chandrakanta Singha''s ear cut off in 1818?
-', solution_md = '**Idea:** By Ahom custom a maimed prince was **ineligible**; Ruchinath then crowned **Purandar Singha**.
+', solution_md = '**Answer: (C) Because a prince with a physical defect could not remain king.**
+
+### The idea
+Old rule since Laluk: ***angakhyat***: a prince with a **scar** can''t be king. So one doesn''t need to kill: one cut is enough.
+
+### This question, step by step
+→ **physical defect = not eligible**. Option **(C)**.
+
+### Why not the others
+- **(A) Punishment for Badan''s murder**: Chandrakanta was **for** Badan. The main trap.
+- **(B) Helped the British**: 1818: no British yet.
+- **(D) Burmese custom**: Ahom''s own.
+
+### 1818
+**Ruchinath**, son of Purnananda, takes Jorhat; asks **Purandar''s** father Brajanath to be king: he too has a scar; so the son of ten: **Purandar Singha**. Chandrakanta loses the tip of his right **ear**.
+
+### And then?
+The Burmese in 1819 didn''t care for the ear: he became king again: the rule was dead.
+
+### Kings maimed
+| | |
+|---|---|
+| Sujinpha | blinded |
+| princes under Lora Raja | hundreds |
+| **Chandrakanta** | ear |
+
+In **Byzantium** too: they cut off noses, for an emperor had to be whole. Justinian II came back with a golden nose!
+
+```remember
+One cut in the **ear**: no king.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90239,11 +99377,63 @@ b. Third invasion (1821)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The period of Burmese rule in Assam is:', 'The period of Burmese rule in Assam is:
-', '**Idea:** **1821–1824**, with **Jogeswar Singha** as puppet king (the Manor upadrav).
+', '**Answer: (C) 1821–1824.**
+
+### The idea
+1817 and 1819: they came **and went**. 1821: they came and **stayed**, till the British drove them out.
+
+### This question, step by step
+→ **1821-1824**. Option **(C)**.
+
+### Why not the others
+- **(B) 1819-1821** is the main trap: then Chandrakanta ruled as their friend.
+- **(A) 1817-1819**: Chandrakanta, Purandar.
+- **(D) 1824-1826**: war; the British in Assam (Jan. 1825 Rangpur).
+
+### Those three years
+On the throne **Jogeswar**, brother of Hemo Aideo; real lord: Mingimaha Tilowa. People were burnt in prayer houses, taken away as slaves (30,000), the living flesh cut. The folk word: *Manor atyachar*; ballads: *Barphukanar Geet*, *Belimarar*.
+
+### 1822
+Chandrakanta''s last stand: **Mahgarh** (Jorhat), April 1822: he fought like a hero; the powder ran out (some was sand!). Then Hadira Chowki. He was later caught by a trick.
+
+### Year row
+1817 - 1819 - **1821** - 24 - **26**
+
+A third of the people that were left died or fled: to Bengal (Goalpara, Bhitarband), Bhutan, Cachar.
+
+```remember
+Came twice, **stayed the third time**: 1821-24.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The period of Burmese rule in Assam is:'), stem_md = 'The period of Burmese rule in Assam is:
-', solution_md = '**Idea:** **1821–1824**, with **Jogeswar Singha** as puppet king (the Manor upadrav).
+', solution_md = '**Answer: (C) 1821–1824.**
+
+### The idea
+1817 and 1819: they came **and went**. 1821: they came and **stayed**, till the British drove them out.
+
+### This question, step by step
+→ **1821-1824**. Option **(C)**.
+
+### Why not the others
+- **(B) 1819-1821** is the main trap: then Chandrakanta ruled as their friend.
+- **(A) 1817-1819**: Chandrakanta, Purandar.
+- **(D) 1824-1826**: war; the British in Assam (Jan. 1825 Rangpur).
+
+### Those three years
+On the throne **Jogeswar**, brother of Hemo Aideo; real lord: Mingimaha Tilowa. People were burnt in prayer houses, taken away as slaves (30,000), the living flesh cut. The folk word: *Manor atyachar*; ballads: *Barphukanar Geet*, *Belimarar*.
+
+### 1822
+Chandrakanta''s last stand: **Mahgarh** (Jorhat), April 1822: he fought like a hero; the powder ran out (some was sand!). Then Hadira Chowki. He was later caught by a trick.
+
+### Year row
+1817 - 1819 - **1821** - 24 - **26**
+
+A third of the people that were left died or fled: to Bengal (Goalpara, Bhitarband), Bhutan, Cachar.
+
+```remember
+Came twice, **stayed the third time**: 1821-24.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90269,11 +99459,75 @@ b. Third invasion (1821)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which Ahom rulers sat on the throne twice?', 'Which Ahom rulers sat on the throne twice?
-', '**Idea:** **Chandrakanta** (1811–18, 1819–21) and **Purandar** (1818–19, and 1833–38 under the British). Lakshmi Singha was also restored after capture, but the one-liner lists give these two.
+', '**Answer: (D) Chandrakanta Singha and Purandar Singha.**
+
+### The idea
+Up, down, up, down: the last years.
+
+| | First | Again |
+|---|---|---|
+| **Chandrakanta** | 1811-18 | **1819-21** (by the Burmese) |
+| **Purandar** | 1818-19 | **1833-38** (by the British) |
+
+### This question, step by step
+→ **Chandrakanta and Purandar**. Option **(D)**.
+
+### Why not the others
+- **(C) Lakshmi and Jogeswar** is the main trap: Lakshmi was for some months a prisoner (1769-70) and came back: strictly also twice; but the usual list names the other two; and Jogeswar ruled only once.
+- **(A)**, **(B)**: once each.
+
+### Who lifted whom?
+Each second time a **foreigner** put him there: so they weren''t masters.
+
+### Last picture of each
+| | |
+|---|---|
+| **Chandrakanta** | went to Calcutta for his rights, 1837; died 1839 in Guwahati |
+| **Purandar** | couldn''t pay 50,000 rupees a year; refused a pension; died **1846**, Jorhat |
+| **Jogeswar** | died 1825, Jogighopa |
+
+### And later?
+**Kandarpeswar Singha** (*Charing Raja*), Purandar''s grandson: 1857, **Maniram Dewan** wanted to make him king.
+
+```remember
+Twice each: **Chandra by Burma, Purandar by Britain**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Ahom rulers sat on the throne twice?'), stem_md = 'Which Ahom rulers sat on the throne twice?
-', solution_md = '**Idea:** **Chandrakanta** (1811–18, 1819–21) and **Purandar** (1818–19, and 1833–38 under the British). Lakshmi Singha was also restored after capture, but the one-liner lists give these two.
+', solution_md = '**Answer: (D) Chandrakanta Singha and Purandar Singha.**
+
+### The idea
+Up, down, up, down: the last years.
+
+| | First | Again |
+|---|---|---|
+| **Chandrakanta** | 1811-18 | **1819-21** (by the Burmese) |
+| **Purandar** | 1818-19 | **1833-38** (by the British) |
+
+### This question, step by step
+→ **Chandrakanta and Purandar**. Option **(D)**.
+
+### Why not the others
+- **(C) Lakshmi and Jogeswar** is the main trap: Lakshmi was for some months a prisoner (1769-70) and came back: strictly also twice; but the usual list names the other two; and Jogeswar ruled only once.
+- **(A)**, **(B)**: once each.
+
+### Who lifted whom?
+Each second time a **foreigner** put him there: so they weren''t masters.
+
+### Last picture of each
+| | |
+|---|---|
+| **Chandrakanta** | went to Calcutta for his rights, 1837; died 1839 in Guwahati |
+| **Purandar** | couldn''t pay 50,000 rupees a year; refused a pension; died **1846**, Jorhat |
+| **Jogeswar** | died 1825, Jogighopa |
+
+### And later?
+**Kandarpeswar Singha** (*Charing Raja*), Purandar''s grandson: 1857, **Maniram Dewan** wanted to make him king.
+
+```remember
+Twice each: **Chandra by Burma, Purandar by Britain**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90299,11 +99553,65 @@ b. Third invasion (1821)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Treaty of Badarpur (1824) was signed by the British with:', 'The Treaty of Badarpur (1824) was signed by the British with:
-', '**Idea:** **Govinda Chandra of Cachar**, with a yearly tribute of **Rs 10,000**. Jaintia''s Ram Singh also accepted protection but paid **no tribute**.
+', '**Answer: (A) Raja Govinda Chandra of Cachar.**
+
+### The idea, as a story
+**Badarpur**, on the Barak, 6 March **1824**, one day after the declaration of war. The Burmese stand in Cachar. King **Govinda Chandra** has lost his land to the Manipuri brothers; **David Scott** says: "We''ll get it back for you; you''re under our protection and pay **10,000 rupees** a year."
+
+### This question
+→ **Govinda Chandra of Cachar**. Option **(A)**.
+
+### Why not the others
+- **(B) Ram Singh of Jaintia** is the main trap: four days later the same kind of treaty, at Raja-ganj, but **without** tribute; he promised troops.
+- **(C) Gambhir Singh of Manipur**: got 500 men (*Manipur Levy*), won back his land himself.
+- **(D) Chandrakanta**: no treaty.
+
+### Three neighbours in 1824
+| | Treaty | Pays |
+|---|---|---|
+| **Cachar** | **Badarpur** | **10,000** |
+| Jaintia | 10 March | nothing |
+| Manipur | Yandaboo clause | |
+
+### How did it end?
+Cachar 1832 annexed, Jaintia 1835 (three British subjects sacrificed to the goddess), Manipur 1891.
+
+**Badarpur** today: railway junction in Sribhumi district.
+
+```remember
+*Badarpur* = **Barak** = Cachar: 10,000.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Treaty of Badarpur (1824) was signed by the British with:'), stem_md = 'The Treaty of Badarpur (1824) was signed by the British with:
-', solution_md = '**Idea:** **Govinda Chandra of Cachar**, with a yearly tribute of **Rs 10,000**. Jaintia''s Ram Singh also accepted protection but paid **no tribute**.
+', solution_md = '**Answer: (A) Raja Govinda Chandra of Cachar.**
+
+### The idea, as a story
+**Badarpur**, on the Barak, 6 March **1824**, one day after the declaration of war. The Burmese stand in Cachar. King **Govinda Chandra** has lost his land to the Manipuri brothers; **David Scott** says: "We''ll get it back for you; you''re under our protection and pay **10,000 rupees** a year."
+
+### This question
+→ **Govinda Chandra of Cachar**. Option **(A)**.
+
+### Why not the others
+- **(B) Ram Singh of Jaintia** is the main trap: four days later the same kind of treaty, at Raja-ganj, but **without** tribute; he promised troops.
+- **(C) Gambhir Singh of Manipur**: got 500 men (*Manipur Levy*), won back his land himself.
+- **(D) Chandrakanta**: no treaty.
+
+### Three neighbours in 1824
+| | Treaty | Pays |
+|---|---|---|
+| **Cachar** | **Badarpur** | **10,000** |
+| Jaintia | 10 March | nothing |
+| Manipur | Yandaboo clause | |
+
+### How did it end?
+Cachar 1832 annexed, Jaintia 1835 (three British subjects sacrificed to the goddess), Manipur 1891.
+
+**Badarpur** today: railway junction in Sribhumi district.
+
+```remember
+*Badarpur* = **Barak** = Cachar: 10,000.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90329,11 +99637,69 @@ b. Third invasion (1821)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'War against the King of Ava was declared on 5 March 1824 by the Governor-General:', 'War against the King of Ava was declared on 5 March 1824 by the Governor-General:
-', '**Idea:** **Lord Amherst**. (Hastings refused Badan in 1817; Cornwallis sent Welsh in 1792.)
+', '**Answer: (C) Lord Amherst.**
+
+### The idea
+Row: Hastings (till 1823) → **Amherst (1823-28)** → Bentinck (1828-35) → Auckland.
+
+### This question, step by step
+March 1824 → **Amherst**. Option **(C)**.
+
+### Why not the others
+- **(A) Hastings** is the main trap: refused Badan 1816-17; gone by January 1823.
+- **(B) Bentinck**: annexed Cachar 1832, Purandar 1833.
+- **(D) Cornwallis**: sent Welsh 1792.
+
+### The war in short
+| | |
+|---|---|
+| cause | Assam, Cachar, **Shahpuri** island |
+| fronts | Assam, Cachar, Arakan, **Rangoon** (by sea, May 1824) |
+| in Assam | **McMorine**, then Colonel **Richards**: Rangpur January 1825 |
+| cost | 15,000 British-Indian dead (most by fever), 5 crore rupees or more |
+| end | **Yandaboo** |
+
+### Barrackpore 1824
+Sepoys refused to cross the sea to Burma (loss of caste): **Binda Tiwari** hanged: forerunner of 1857.
+
+Amherst''s town: *Amherst* in Tenasserim. Lady Amherst''s **pheasant** is a bird from there!
+
+```remember
+**Am**herst against **Am**arapura, 1824.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'War against the King of Ava was declared on 5 March 1824 by the Governor-General:'), stem_md = 'War against the King of Ava was declared on 5 March 1824 by the Governor-General:
-', solution_md = '**Idea:** **Lord Amherst**. (Hastings refused Badan in 1817; Cornwallis sent Welsh in 1792.)
+', solution_md = '**Answer: (C) Lord Amherst.**
+
+### The idea
+Row: Hastings (till 1823) → **Amherst (1823-28)** → Bentinck (1828-35) → Auckland.
+
+### This question, step by step
+March 1824 → **Amherst**. Option **(C)**.
+
+### Why not the others
+- **(A) Hastings** is the main trap: refused Badan 1816-17; gone by January 1823.
+- **(B) Bentinck**: annexed Cachar 1832, Purandar 1833.
+- **(D) Cornwallis**: sent Welsh 1792.
+
+### The war in short
+| | |
+|---|---|
+| cause | Assam, Cachar, **Shahpuri** island |
+| fronts | Assam, Cachar, Arakan, **Rangoon** (by sea, May 1824) |
+| in Assam | **McMorine**, then Colonel **Richards**: Rangpur January 1825 |
+| cost | 15,000 British-Indian dead (most by fever), 5 crore rupees or more |
+| end | **Yandaboo** |
+
+### Barrackpore 1824
+Sepoys refused to cross the sea to Burma (loss of caste): **Binda Tiwari** hanged: forerunner of 1857.
+
+Amherst''s town: *Amherst* in Tenasserim. Lady Amherst''s **pheasant** is a bird from there!
+
+```remember
+**Am**herst against **Am**arapura, 1824.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90359,11 +99725,73 @@ b. Third invasion (1821)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Treaty of Yandabo was signed on:', 'The Treaty of Yandabo was signed on:
-', '**Idea:** **24 February 1826** (APSC 2022 matched Yandaboo with 1826).
+', '**Answer: (A) 24 February 1826.**
+
+### The idea, as a story
+The British stand four days from Ava. In the village **Yandaboo**, under a tree, the Burmese sign without reading. **24 February 1826**. With one paper 600 years of Ahom kings end, and no Assamese was at the table.
+
+### This question
+→ **24 February 1826**. Option **(A)**.
+
+### Why not the others
+- **(B) 5 March 1824**: declaration of war. The main trap: also a day of this war.
+- **(C) 24 November 1826**: day and month of Lachit: a snare.
+- **(D) 26 January 1828**: nothing.
+
+### Hook
+*24-2-26*: 24, 2, 26: 24 + 2 = **26**!
+
+### Around it
+| Date | |
+|---|---|
+| 5.3.1824 | war |
+| 28.3.1824 | British enter Guwahati |
+| 1.2.1825 | Rangpur surrenders |
+| **24.2.1826** | **Yandaboo** |
+
+General: **Archibald Campbell**; Burmese: *Legaing Atwinwun*.
+
+### 200 years
+February 2026: remembered in Assam: so there might be questions on it in the 2027 papers. A good reason to know the terms too.
+
+```remember
+**24 + 2 = 26**: 24 February 1826.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Treaty of Yandabo was signed on:'), stem_md = 'The Treaty of Yandabo was signed on:
-', solution_md = '**Idea:** **24 February 1826** (APSC 2022 matched Yandaboo with 1826).
+', solution_md = '**Answer: (A) 24 February 1826.**
+
+### The idea, as a story
+The British stand four days from Ava. In the village **Yandaboo**, under a tree, the Burmese sign without reading. **24 February 1826**. With one paper 600 years of Ahom kings end, and no Assamese was at the table.
+
+### This question
+→ **24 February 1826**. Option **(A)**.
+
+### Why not the others
+- **(B) 5 March 1824**: declaration of war. The main trap: also a day of this war.
+- **(C) 24 November 1826**: day and month of Lachit: a snare.
+- **(D) 26 January 1828**: nothing.
+
+### Hook
+*24-2-26*: 24, 2, 26: 24 + 2 = **26**!
+
+### Around it
+| Date | |
+|---|---|
+| 5.3.1824 | war |
+| 28.3.1824 | British enter Guwahati |
+| 1.2.1825 | Rangpur surrenders |
+| **24.2.1826** | **Yandaboo** |
+
+General: **Archibald Campbell**; Burmese: *Legaing Atwinwun*.
+
+### 200 years
+February 2026: remembered in Assam: so there might be questions on it in the 2027 papers. A good reason to know the terms too.
+
+```remember
+**24 + 2 = 26**: 24 February 1826.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90393,7 +99821,40 @@ b. Third invasion (1821)
 2. Gambhir Singh was recognised as ruler of Manipur.
 3. Assam was returned to Chandrakanta Singha.
 4. Burma ceded Arakan and Tenasserim.
-', '**Idea:** 1, 2 and 4. The treaty did **not** return Assam to any Ahom king; Assam passed into British hands.
+', '**Answer: (D) 1, 2 and 4 only.**
+
+### The idea
+Did the winner give Assam back? No: that''s just the point: silence. The treaty only says that **Burma** gives up; what the British will do isn''t said.
+
+### This question, step by step
+1. Burma gives up Assam (Cachar, Jaintia) ✓
+2. **Gambhir Singh** king of Manipur ✓
+3. Assam **returned to Chandrakanta** ✗
+4. **Arakan, Tenasserim** ceded ✓
+5. **1, 2 and 4 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap: the British had said at the beginning: "We don''t come to conquer." (Scott''s proclamation, 1824.)
+- **(A)**, **(C)**.
+
+### All terms
+| | |
+|---|---|
+| land | Arakan (4 provinces), Tenasserim |
+| money | **1 crore rupees** |
+| hands off | Assam, Cachar, Jaintia |
+| Manipur | Gambhir Singh |
+| envoy | British Resident at Ava |
+| trade | treaty of Nov. 1826 (Crawfurd) |
+
+### And Assam?
+1826-28 *temporarily* governed by Scott; 1828 Lower Assam kept; 1833 Upper to Purandar; 1838 taken back.
+
+So: conquest by **silence**.
+
+```remember
+Burma out; **nobody** gets Assam back.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following were terms of the Treaty of Yandabo? 1. Burma renounced all claims over Assam. 2. Gambhir Singh was recognised as ruler of Manipur....'), stem_md = 'Which of the following were terms of the Treaty of Yandabo?
@@ -90401,7 +99862,40 @@ b. Third invasion (1821)
 2. Gambhir Singh was recognised as ruler of Manipur.
 3. Assam was returned to Chandrakanta Singha.
 4. Burma ceded Arakan and Tenasserim.
-', solution_md = '**Idea:** 1, 2 and 4. The treaty did **not** return Assam to any Ahom king; Assam passed into British hands.
+', solution_md = '**Answer: (D) 1, 2 and 4 only.**
+
+### The idea
+Did the winner give Assam back? No: that''s just the point: silence. The treaty only says that **Burma** gives up; what the British will do isn''t said.
+
+### This question, step by step
+1. Burma gives up Assam (Cachar, Jaintia) ✓
+2. **Gambhir Singh** king of Manipur ✓
+3. Assam **returned to Chandrakanta** ✗
+4. **Arakan, Tenasserim** ceded ✓
+5. **1, 2 and 4 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap: the British had said at the beginning: "We don''t come to conquer." (Scott''s proclamation, 1824.)
+- **(A)**, **(C)**.
+
+### All terms
+| | |
+|---|---|
+| land | Arakan (4 provinces), Tenasserim |
+| money | **1 crore rupees** |
+| hands off | Assam, Cachar, Jaintia |
+| Manipur | Gambhir Singh |
+| envoy | British Resident at Ava |
+| trade | treaty of Nov. 1826 (Crawfurd) |
+
+### And Assam?
+1826-28 *temporarily* governed by Scott; 1828 Lower Assam kept; 1833 Upper to Purandar; 1838 taken back.
+
+So: conquest by **silence**.
+
+```remember
+Burma out; **nobody** gets Assam back.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90427,11 +99921,73 @@ b. Third invasion (1821)
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'David Scott was appointed Agent to the Governor-General for the North-East Frontier in:', 'David Scott was appointed Agent to the Governor-General for the North-East Frontier in:
-', '**Idea:** **1823**. He recommended action against the Burmese.
+', '**Answer: (A) 1823.**
+
+### The idea, as a story
+Before a war one sends a man who knows the ground. **David Scott**, judge at Rangpur, had tamed the **Garos** (1822: *non-regulated area*). **1823**: *Agent to the Governor-General, North-East Frontier*: eyes and ears. He writes: "If the Burmese hold Assam, Bengal lies open."
+
+### This question
+→ **1823**. Option **(A)**.
+
+### Why not the others
+- **(C) 1826** is the main trap: then the land was won; he had been there three years.
+- **(B) 1817**: first invasion.
+- **(D) 1833**: he''d been dead for two years (**August 1831**, Cherrapunji).
+
+### Scott''s steps
+| Year | Office |
+|---|---|
+| 1822 | Garo commissioner |
+| **1823** | **Agent** |
+| 1826 | with Colonel Richards joint commissioner |
+| **1828** | Commissioner of Assam |
+
+### He''s known for
+- first British ruler of Assam; wanted to keep Ahom ways, *ryot-sabha*
+- road Guwahati - **Nongkhlaw** - Sylhet → **U Tirot Sing**, April 1829
+- sent tea leaves to Calcutta
+- brought the first missionaries'' school (Singimari)
+
+Successor: Robertson; then **Jenkins** (1834-61).
+
+```remember
+Eyes first: **1823**, then war 1824.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'David Scott was appointed Agent to the Governor-General for the North-East Frontier in:'), stem_md = 'David Scott was appointed Agent to the Governor-General for the North-East Frontier in:
-', solution_md = '**Idea:** **1823**. He recommended action against the Burmese.
+', solution_md = '**Answer: (A) 1823.**
+
+### The idea, as a story
+Before a war one sends a man who knows the ground. **David Scott**, judge at Rangpur, had tamed the **Garos** (1822: *non-regulated area*). **1823**: *Agent to the Governor-General, North-East Frontier*: eyes and ears. He writes: "If the Burmese hold Assam, Bengal lies open."
+
+### This question
+→ **1823**. Option **(A)**.
+
+### Why not the others
+- **(C) 1826** is the main trap: then the land was won; he had been there three years.
+- **(B) 1817**: first invasion.
+- **(D) 1833**: he''d been dead for two years (**August 1831**, Cherrapunji).
+
+### Scott''s steps
+| Year | Office |
+|---|---|
+| 1822 | Garo commissioner |
+| **1823** | **Agent** |
+| 1826 | with Colonel Richards joint commissioner |
+| **1828** | Commissioner of Assam |
+
+### He''s known for
+- first British ruler of Assam; wanted to keep Ahom ways, *ryot-sabha*
+- road Guwahati - **Nongkhlaw** - Sylhet → **U Tirot Sing**, April 1829
+- sent tea leaves to Calcutta
+- brought the first missionaries'' school (Singimari)
+
+Successor: Robertson; then **Jenkins** (1834-61).
+
+```remember
+Eyes first: **1823**, then war 1824.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90466,7 +100022,38 @@ d. IMDT Act struck down
 2. 1826
 3. 2005
 4. 1947
-', '**Idea:** Yandaboo **1826**, Orunodoi **1846**, Assam Medical College **1947**, IMDT Act annulled **2005**.
+', '**Answer: (C) a-2, b-1, c-4, d-3.**
+
+### The idea
+| Event | Year |
+|---|---|
+| Yandaboo | **1826** (2) |
+| **Orunodoi** | **1846** (1) |
+| Assam Medical College | **1947** (4) |
+| IMDT struck down | **2005** (3) |
+
+### This question, step by step
+In order of time! → a-2, b-1, c-4, d-3. Option **(C)**. (APSC 2022.)
+
+### Why not the others
+- **(A)** exchanges the last two: the main trap for quick eyes.
+- **(B)**, **(D)**: Yandaboo wrong.
+
+The first pair strikes out half; the last decides.
+
+### More to each
+| | |
+|---|---|
+| **Orunodoi** | January 1846, **Sivasagar**, American Baptists; first editor **Nathan Brown**; "monthly paper, devoted to religion, science and general intelligence"; till 1882 |
+| **AMC** | 3 November 1947, Dibrugarh; from **Berry White** School 1900 |
+| **IMDT Act** | 1983: *Illegal Migrants (Determination by Tribunals)*; only for Assam; Supreme Court, case **Sarbananda Sonowal**, July 2005 |
+
+### Why was IMDT struck down?
+He who **accused** had to prove that a man was a foreigner. In other states (Foreigners Act 1946) the man himself must prove that he''s Indian.
+
+```remember
+26 - 46 - 1947 - **2005**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match (APSC 2022): a. Treaty of Yandaboo b. Orunodoi first published c. Assam Medical College d. IMDT Act struck down 1. 1846 2. 1826 3. 2005 4. 1947'), stem_md = 'Match (APSC 2022):
@@ -90479,7 +100066,38 @@ d. IMDT Act struck down
 2. 1826
 3. 2005
 4. 1947
-', solution_md = '**Idea:** Yandaboo **1826**, Orunodoi **1846**, Assam Medical College **1947**, IMDT Act annulled **2005**.
+', solution_md = '**Answer: (C) a-2, b-1, c-4, d-3.**
+
+### The idea
+| Event | Year |
+|---|---|
+| Yandaboo | **1826** (2) |
+| **Orunodoi** | **1846** (1) |
+| Assam Medical College | **1947** (4) |
+| IMDT struck down | **2005** (3) |
+
+### This question, step by step
+In order of time! → a-2, b-1, c-4, d-3. Option **(C)**. (APSC 2022.)
+
+### Why not the others
+- **(A)** exchanges the last two: the main trap for quick eyes.
+- **(B)**, **(D)**: Yandaboo wrong.
+
+The first pair strikes out half; the last decides.
+
+### More to each
+| | |
+|---|---|
+| **Orunodoi** | January 1846, **Sivasagar**, American Baptists; first editor **Nathan Brown**; "monthly paper, devoted to religion, science and general intelligence"; till 1882 |
+| **AMC** | 3 November 1947, Dibrugarh; from **Berry White** School 1900 |
+| **IMDT Act** | 1983: *Illegal Migrants (Determination by Tribunals)*; only for Assam; Supreme Court, case **Sarbananda Sonowal**, July 2005 |
+
+### Why was IMDT struck down?
+He who **accused** had to prove that a man was a foreigner. In other states (Foreigners Act 1946) the man himself must prove that he''s Indian.
+
+```remember
+26 - 46 - 1947 - **2005**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90505,11 +100123,77 @@ d. IMDT Act struck down
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following is NOT usually listed as a reason for the decline of the Ahoms?', 'Which of the following is NOT usually listed as a reason for the decline of the Ahoms?
-', '**Idea:** The Ahoms never converted to Islam. The others are standard reasons.
+', '**Answer: (D) The Ahoms'' conversion to Islam.**
+
+### The idea
+One option is simply untrue.
+
+### This question, step by step
+"conversion to **Islam**" ✗: they became **Hindus** → **(D)**.
+
+### Why not the others
+**(A)** paik system broken ✓, **(B)** nobles too mighty ✓, **(C)** weak kings after Rudra ✓. The main trap is (C): were they all weak? Rajeswar rich, Siva superstitious, Lakshmi old: yes.
+
+### Why did the Ahoms fall? Eight words
+1. **weak kings**
+2. mighty nobles
+3. **Moamoria**
+4. paik order broken
+5. no standing army
+6. lost their old faith and discipline: *superstition*
+7. isolation: nobody knew the new world, new guns
+8. **Burmese**
+
+### Order by time
+inner sickness (1714-69) → fever (1769-1806) → blow from outside (1817-26).
+
+"Great states are not murdered; they commit suicide." (Toynbee)
+
+### Muslims under the Ahoms
+Yet they were there and honoured: *Azan Fakir*, *Bagh Hazarika*, the *Maria* (metal), *Goria*: with offices such as *Parsi-parhia* (Persian reader), *Khanikar*. So Islam was present, not at the throne.
+
+**598 years** (1228-1826): longer than Mughals (331), Guptas or Mauryas.
+
+```remember
+Became **Hindu**, never Muslim.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is NOT usually listed as a reason for the decline of the Ahoms?'), stem_md = 'Which of the following is NOT usually listed as a reason for the decline of the Ahoms?
-', solution_md = '**Idea:** The Ahoms never converted to Islam. The others are standard reasons.
+', solution_md = '**Answer: (D) The Ahoms'' conversion to Islam.**
+
+### The idea
+One option is simply untrue.
+
+### This question, step by step
+"conversion to **Islam**" ✗: they became **Hindus** → **(D)**.
+
+### Why not the others
+**(A)** paik system broken ✓, **(B)** nobles too mighty ✓, **(C)** weak kings after Rudra ✓. The main trap is (C): were they all weak? Rajeswar rich, Siva superstitious, Lakshmi old: yes.
+
+### Why did the Ahoms fall? Eight words
+1. **weak kings**
+2. mighty nobles
+3. **Moamoria**
+4. paik order broken
+5. no standing army
+6. lost their old faith and discipline: *superstition*
+7. isolation: nobody knew the new world, new guns
+8. **Burmese**
+
+### Order by time
+inner sickness (1714-69) → fever (1769-1806) → blow from outside (1817-26).
+
+"Great states are not murdered; they commit suicide." (Toynbee)
+
+### Muslims under the Ahoms
+Yet they were there and honoured: *Azan Fakir*, *Bagh Hazarika*, the *Maria* (metal), *Goria*: with offices such as *Parsi-parhia* (Persian reader), *Khanikar*. So Islam was present, not at the throne.
+
+**598 years** (1228-1826): longer than Mughals (331), Guptas or Mauryas.
+
+```remember
+Became **Hindu**, never Muslim.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90535,11 +100219,79 @@ d. IMDT Act struck down
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The last independent Ahom ruler is generally taken to be:', 'The last independent Ahom ruler is generally taken to be:
-', '**Idea:** **Chandrakanta Singha**. Jogeswar was a Burmese puppet; Purandar''s last reign (1833–38) was under the British.
+', '**Answer: (D) Chandrakanta Singha.**
+
+### The idea
+*Independent* = not put there by a stranger and not paying. Go backwards:
+
+- 1833-38 **Purandar**: British vassal ✗
+- 1821-24 **Jogeswar**: Burmese puppet ✗
+- before: **Chandrakanta** ✓: who even fought against the Burmese in 1821-22
+
+### This question, step by step
+→ **Chandrakanta Singha**. Option **(D)**.
+
+### Why not the others
+- **(A) Purandar** is the main trap: the **last king** of all. *Last* ≠ *last independent*.
+- **(C) Jogeswar**: puppet.
+- **(B) Gaurinath**: 1795.
+
+### Three "lasts"
+| | |
+|---|---|
+| last **independent** | **Chandrakanta** |
+| last Burmese puppet | Jogeswar |
+| **last king** | **Purandar** (till 1838) |
+
+### Was Chandrakanta free in 1819-21?
+The Burmese had put him there; but he began to build a wall against them (Joypur) and paid no tribute: so books count him as independent.
+
+### Similar questions
+Last Mughal: Bahadur Shah II; last **great** Mughal: Aurangzeb. Last king of Koch Hajo: Parikshit. Last of the Varmans: Bhaskara.
+
+Read the **adjective**.
+
+```remember
+Last free: **Chandrakanta**; last at all: Purandar.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The last independent Ahom ruler is generally taken to be:'), stem_md = 'The last independent Ahom ruler is generally taken to be:
-', solution_md = '**Idea:** **Chandrakanta Singha**. Jogeswar was a Burmese puppet; Purandar''s last reign (1833–38) was under the British.
+', solution_md = '**Answer: (D) Chandrakanta Singha.**
+
+### The idea
+*Independent* = not put there by a stranger and not paying. Go backwards:
+
+- 1833-38 **Purandar**: British vassal ✗
+- 1821-24 **Jogeswar**: Burmese puppet ✗
+- before: **Chandrakanta** ✓: who even fought against the Burmese in 1821-22
+
+### This question, step by step
+→ **Chandrakanta Singha**. Option **(D)**.
+
+### Why not the others
+- **(A) Purandar** is the main trap: the **last king** of all. *Last* ≠ *last independent*.
+- **(C) Jogeswar**: puppet.
+- **(B) Gaurinath**: 1795.
+
+### Three "lasts"
+| | |
+|---|---|
+| last **independent** | **Chandrakanta** |
+| last Burmese puppet | Jogeswar |
+| **last king** | **Purandar** (till 1838) |
+
+### Was Chandrakanta free in 1819-21?
+The Burmese had put him there; but he began to build a wall against them (Joypur) and paid no tribute: so books count him as independent.
+
+### Similar questions
+Last Mughal: Bahadur Shah II; last **great** Mughal: Aurangzeb. Last king of Koch Hajo: Parikshit. Last of the Varmans: Bhaskara.
+
+Read the **adjective**.
+
+```remember
+Last free: **Chandrakanta**; last at all: Purandar.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90565,11 +100317,85 @@ d. IMDT Act struck down
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Patra Mantris (council of five) of the Ahoms were:', 'The Patra Mantris (council of five) of the Ahoms were:
-', '**Idea:** The three Gohains (Dangarias) + **Barbarua** + **Barphukan**.
+', '**Answer: (A) Burhagohain, Bargohain, Barpatragohain, Barbarua, Barphukan.**
+
+### The idea
+**3 Gohains + 2 Bars** (Barbarua, Barphukan) = five = ***Patra Mantris***.
+
+### This question, step by step
+→ **(A)**.
+
+### Why not the others
+- **(C)** is the main trap: true officers, but governors (Sadiya-khowa, Marangi-khowa) and a Phukan of the boats.
+- **(B)**: Rajkhowa, Hazarika: ranks of the paiks.
+- **(D)**: *Rajas* of Charing, Tipam, Namrup: **princes**.
+
+### The five by origin
+| Office | King | Kind |
+|---|---|---|
+| Burhagohain | Sukapha | born to it |
+| Bargohain | Sukapha | born to it |
+| Barpatragohain | Suhungmung | born to it |
+| **Barbarua** | Pratap | **chosen** by the king |
+| **Barphukan** | Pratap | **chosen** |
+
+### What could they do?
+Make and unmake kings; advise on war and peace; no great step without them. So: *monarchy + aristocracy*. **Gunabhiram**: "a mixed constitution".
+
+### Compare
+| | |
+|---|---|
+| Shivaji | *Ashta Pradhan* (8) |
+| Vikramaditya | Navaratna (9) |
+| **Ahom** | **Patra Mantri (5)** |
+| Assam today | Cabinet |
+
+*Patra* = vessel, minister.
+
+```remember
+**3 Gohain + 2 Bar = 5**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Patra Mantris (council of five) of the Ahoms were:'), stem_md = 'The Patra Mantris (council of five) of the Ahoms were:
-', solution_md = '**Idea:** The three Gohains (Dangarias) + **Barbarua** + **Barphukan**.
+', solution_md = '**Answer: (A) Burhagohain, Bargohain, Barpatragohain, Barbarua, Barphukan.**
+
+### The idea
+**3 Gohains + 2 Bars** (Barbarua, Barphukan) = five = ***Patra Mantris***.
+
+### This question, step by step
+→ **(A)**.
+
+### Why not the others
+- **(C)** is the main trap: true officers, but governors (Sadiya-khowa, Marangi-khowa) and a Phukan of the boats.
+- **(B)**: Rajkhowa, Hazarika: ranks of the paiks.
+- **(D)**: *Rajas* of Charing, Tipam, Namrup: **princes**.
+
+### The five by origin
+| Office | King | Kind |
+|---|---|---|
+| Burhagohain | Sukapha | born to it |
+| Bargohain | Sukapha | born to it |
+| Barpatragohain | Suhungmung | born to it |
+| **Barbarua** | Pratap | **chosen** by the king |
+| **Barphukan** | Pratap | **chosen** |
+
+### What could they do?
+Make and unmake kings; advise on war and peace; no great step without them. So: *monarchy + aristocracy*. **Gunabhiram**: "a mixed constitution".
+
+### Compare
+| | |
+|---|---|
+| Shivaji | *Ashta Pradhan* (8) |
+| Vikramaditya | Navaratna (9) |
+| **Ahom** | **Patra Mantri (5)** |
+| Assam today | Cabinet |
+
+*Patra* = vessel, minister.
+
+```remember
+**3 Gohain + 2 Bar = 5**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90600,7 +100426,39 @@ d. IMDT Act struck down
 3. They were appointed by the king from any family.
 
 Which are correct?
-', '**Idea:** 1 and 2. The Gohains were **hereditary**; it was the **Barbarua and Barphukan** who were appointed by the king.
+', '**Answer: (A) 1 and 2 only.**
+
+### The idea
+***Dangaria*** = "great man": title of the **three Gohains** only.
+
+### This question, step by step
+1. three hereditary Gohains ✓
+2. choose the king among those with a right ✓
+3. appointed by the king from **any** family ✗: that''s Barbarua and Barphukan
+4. **1 and 2 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap: 1 and 3 contradict each other: *hereditary* and *from any family* can''t both be: so (D) falls by logic alone, and (C) needs 3.
+- **(B)**: forgets 2.
+
+In statement questions look for two that exclude each other.
+
+### Could the king remove a Gohain?
+Yes, but he had to take the next from the **same** clan.
+
+### Two sorts of nobles
+| Born | Risen |
+|---|---|
+| 3 Gohains | Barbarua, Barphukan, Phukans |
+| keep the king in check | king''s own men |
+
+So the balance: the king used the **risen** against the **born**. The same did Akbar with Rajputs, Louis XIV with citizens.
+
+*Dangar* = big (Assamese).
+
+```remember
+*Dangaria* = **born** great.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following about the Dangarias: 1. They were the three hereditary Gohains. 2. They selected the king from among the legal claimants. 3. They...'), stem_md = 'Consider the following about the Dangarias:
@@ -90609,7 +100467,39 @@ Which are correct?
 3. They were appointed by the king from any family.
 
 Which are correct?
-', solution_md = '**Idea:** 1 and 2. The Gohains were **hereditary**; it was the **Barbarua and Barphukan** who were appointed by the king.
+', solution_md = '**Answer: (A) 1 and 2 only.**
+
+### The idea
+***Dangaria*** = "great man": title of the **three Gohains** only.
+
+### This question, step by step
+1. three hereditary Gohains ✓
+2. choose the king among those with a right ✓
+3. appointed by the king from **any** family ✗: that''s Barbarua and Barphukan
+4. **1 and 2 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap: 1 and 3 contradict each other: *hereditary* and *from any family* can''t both be: so (D) falls by logic alone, and (C) needs 3.
+- **(B)**: forgets 2.
+
+In statement questions look for two that exclude each other.
+
+### Could the king remove a Gohain?
+Yes, but he had to take the next from the **same** clan.
+
+### Two sorts of nobles
+| Born | Risen |
+|---|---|
+| 3 Gohains | Barbarua, Barphukan, Phukans |
+| keep the king in check | king''s own men |
+
+So the balance: the king used the **risen** against the **born**. The same did Akbar with Rajputs, Louis XIV with citizens.
+
+*Dangar* = big (Assamese).
+
+```remember
+*Dangaria* = **born** great.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90635,11 +100525,81 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The heir to the Ahom throne was usually made:', 'The heir to the Ahom throne was usually made:
-', '**Idea:** **Charing Raja**; the next in line was the **Tipam Raja**.
+', '**Answer: (C) Charing Raja.**
+
+### The idea
+Princes got lands with the title Raja: a ladder:
+
+**Charing Raja** (1st: heir) → **Tipam Raja** (2nd) → **Namrupia Raja** (3rd)
+
+### This question, step by step
+→ **Charing Raja**. Option **(C)**.
+
+### Why not the others
+- **(A) Tipam Raja** is the main trap: second.
+- **(B) Namrupia**: third.
+- **(D) Sadiya-khowa Gohain**: a noble, no prince.
+
+### Origin
+*Saring* land given to **Chao Pulai**, son of Rajani, 14th century.
+
+### *Chief* heirs elsewhere
+| | |
+|---|---|
+| Britain | Prince of **Wales** |
+| France | Dauphin |
+| **Ahom** | **Charing Raja** |
+
+### By law or custom?
+No fixed right of the eldest: brothers, sons, nephews: the Gohains chose. Rudra Singha''s wish "one brother after the other" made it worse.
+
+### Others of the family
+*Meldangia Gohain*, *Majumelia Raja*; queens: *Barkuwari*, *Parvatia*, *Raidangia*, *Tamuli Kuwari*; mother: *Rajmao*. Each had an own *mel* (estate) with paiks.
+
+1857: **Kandarpeswar** was called *Charing Raja*: heir to a throne that no longer was.
+
+```remember
+**C** comes first: **C**haring = **c**rown prince.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The heir to the Ahom throne was usually made:'), stem_md = 'The heir to the Ahom throne was usually made:
-', solution_md = '**Idea:** **Charing Raja**; the next in line was the **Tipam Raja**.
+', solution_md = '**Answer: (C) Charing Raja.**
+
+### The idea
+Princes got lands with the title Raja: a ladder:
+
+**Charing Raja** (1st: heir) → **Tipam Raja** (2nd) → **Namrupia Raja** (3rd)
+
+### This question, step by step
+→ **Charing Raja**. Option **(C)**.
+
+### Why not the others
+- **(A) Tipam Raja** is the main trap: second.
+- **(B) Namrupia**: third.
+- **(D) Sadiya-khowa Gohain**: a noble, no prince.
+
+### Origin
+*Saring* land given to **Chao Pulai**, son of Rajani, 14th century.
+
+### *Chief* heirs elsewhere
+| | |
+|---|---|
+| Britain | Prince of **Wales** |
+| France | Dauphin |
+| **Ahom** | **Charing Raja** |
+
+### By law or custom?
+No fixed right of the eldest: brothers, sons, nephews: the Gohains chose. Rudra Singha''s wish "one brother after the other" made it worse.
+
+### Others of the family
+*Meldangia Gohain*, *Majumelia Raja*; queens: *Barkuwari*, *Parvatia*, *Raidangia*, *Tamuli Kuwari*; mother: *Rajmao*. Each had an own *mel* (estate) with paiks.
+
+1857: **Kandarpeswar** was called *Charing Raja*: heir to a throne that no longer was.
+
+```remember
+**C** comes first: **C**haring = **c**rown prince.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90665,11 +100625,73 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Among the vassal states (Darrang, Rani, Beltola, Luki, Barduar, Dimarua, Neli, Gobha), which one did NOT pay an annual tribute?', 'Among the vassal states (Darrang, Rani, Beltola, Luki, Barduar, Dimarua, Neli, Gobha), which one did NOT pay an annual tribute?
-', '**Idea:** All paid tribute **except the Raja of Rani**.
+', '**Answer: (D) Rani.**
+
+### The idea
+All vassals pay: but one doesn''t: **Rani**. Why? As the *Raja of Rani* held the southern door towards the Khasi-Garo hills and had early helped the Ahoms.
+
+### This question, step by step
+→ **Rani**. Option **(D)**.
+
+### Why not the others
+- **(A) Darrang** is the main trap: the noblest of them; but paid and sent 6,000 men.
+- **(B) Dimarua**, **(C) Beltola**: paid.
+
+### Vassals and their places
+| Vassal | Where |
+|---|---|
+| **Darrang** | north bank, Mangaldoi |
+| **Rani**, Luki, Barduar, Beltola | south Kamrup |
+| **Dimarua** | Sonapur, Khetri |
+| **Gobha**, Neli, Khala | Morigaon (Tiwa) |
+| Topakuchi, Bagaribari | |
+
+### What did they owe?
+men for war and roads, goods, and to come at the call. What did they get? peace at home, own justice (no death sentence).
+
+### Still alive
+the **Gobha Raja** at *Junbeel Mela*, each January: takes "tax" in rice cakes.
+
+*Rani* today: forest and farm area west of Guwahati airport; its elephants visit **Deepor Beel**.
+
+```remember
+Queen''s name pays nothing: **Rani**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Among the vassal states (Darrang, Rani, Beltola, Luki, Barduar, Dimarua, Neli, Gobha), which one did NOT pay an annual tribute?'), stem_md = 'Among the vassal states (Darrang, Rani, Beltola, Luki, Barduar, Dimarua, Neli, Gobha), which one did NOT pay an annual tribute?
-', solution_md = '**Idea:** All paid tribute **except the Raja of Rani**.
+', solution_md = '**Answer: (D) Rani.**
+
+### The idea
+All vassals pay: but one doesn''t: **Rani**. Why? As the *Raja of Rani* held the southern door towards the Khasi-Garo hills and had early helped the Ahoms.
+
+### This question, step by step
+→ **Rani**. Option **(D)**.
+
+### Why not the others
+- **(A) Darrang** is the main trap: the noblest of them; but paid and sent 6,000 men.
+- **(B) Dimarua**, **(C) Beltola**: paid.
+
+### Vassals and their places
+| Vassal | Where |
+|---|---|
+| **Darrang** | north bank, Mangaldoi |
+| **Rani**, Luki, Barduar, Beltola | south Kamrup |
+| **Dimarua** | Sonapur, Khetri |
+| **Gobha**, Neli, Khala | Morigaon (Tiwa) |
+| Topakuchi, Bagaribari | |
+
+### What did they owe?
+men for war and roads, goods, and to come at the call. What did they get? peace at home, own justice (no death sentence).
+
+### Still alive
+the **Gobha Raja** at *Junbeel Mela*, each January: takes "tax" in rice cakes.
+
+*Rani* today: forest and farm area west of Guwahati airport; its elephants visit **Deepor Beel**.
+
+```remember
+Queen''s name pays nothing: **Rani**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90695,11 +100717,77 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Burhagohain''s territory lay:', 'The Burhagohain''s territory lay:
-', '**Idea:** Burhagohain: **north of the Dikhow to Sadiya**; Bargohain: **south of the Dikhow to Kaliabar**; Barphukan: **Kaliabar to Goalpara**.
+', '**Answer: (B) North of the Dikhow up to Sadiya.**
+
+### The idea
+The river **Dikhow** halves Upper Assam: north: **Burha**; south: **Bar**. West of Kaliabor: Barphukan.
+
+### This question, step by step
+→ **north of the Dikhow up to Sadiya**. Option **(B)**.
+
+### Why not the others
+- **(A) South of the Dikhow to Kaliabar** is the main trap: Bargohain.
+- **(C) West of Kaliabar**: Barphukan.
+- **(D) Around Guwahati**: Barphukan''s seat.
+
+### Map in a table
+| Who | From - to |
+|---|---|
+| **Burhagohain** | Sadiya - Gerelua, north of Dikhow |
+| **Bargohain** | Dikhow south - Kaliabor |
+| Barpatragohain | Daflagarh - Pichala (Lakhimpur) |
+| **Barbarua** | Kaliabor - Sadiya, the parts not under Gohains |
+| **Barphukan** | Kaliabor - Goalpara |
+
+### Hook
+**Bu**rha - **up** north-east; **Bar** - **b**elow.
+
+### Dikhow
+from the Naga hills past **Sivasagar**; till Suteupha the border with the Kacharis. River names with *di-*: water.
+
+### Why did they keep such lands?
+They fed 10,000 paiks each: their own power, not only a salary. So one could stand up to a king.
+
+```remember
+Dikhow: north **Burha**, south **Bar**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Burhagohain''s territory lay:'), stem_md = 'The Burhagohain''s territory lay:
-', solution_md = '**Idea:** Burhagohain: **north of the Dikhow to Sadiya**; Bargohain: **south of the Dikhow to Kaliabar**; Barphukan: **Kaliabar to Goalpara**.
+', solution_md = '**Answer: (B) North of the Dikhow up to Sadiya.**
+
+### The idea
+The river **Dikhow** halves Upper Assam: north: **Burha**; south: **Bar**. West of Kaliabor: Barphukan.
+
+### This question, step by step
+→ **north of the Dikhow up to Sadiya**. Option **(B)**.
+
+### Why not the others
+- **(A) South of the Dikhow to Kaliabar** is the main trap: Bargohain.
+- **(C) West of Kaliabar**: Barphukan.
+- **(D) Around Guwahati**: Barphukan''s seat.
+
+### Map in a table
+| Who | From - to |
+|---|---|
+| **Burhagohain** | Sadiya - Gerelua, north of Dikhow |
+| **Bargohain** | Dikhow south - Kaliabor |
+| Barpatragohain | Daflagarh - Pichala (Lakhimpur) |
+| **Barbarua** | Kaliabor - Sadiya, the parts not under Gohains |
+| **Barphukan** | Kaliabor - Goalpara |
+
+### Hook
+**Bu**rha - **up** north-east; **Bar** - **b**elow.
+
+### Dikhow
+from the Naga hills past **Sivasagar**; till Suteupha the border with the Kacharis. River names with *di-*: water.
+
+### Why did they keep such lands?
+They fed 10,000 paiks each: their own power, not only a salary. So one could stand up to a king.
+
+```remember
+Dikhow: north **Burha**, south **Bar**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90734,7 +100822,44 @@ d. Nyay Sodha Phukan
 2. Chief justice
 3. Navy and boat-building
 4. Firearms and gunpowder
-', '**Idea:** Naosaliya = **navy**; Khargharia = **gunpowder/firearms**; Hati Barua = **elephants**; Nyay Sodha = **chief justice**.
+', '**Answer: (A) a-3, b-4, c-1, d-2.**
+
+### The idea
+- **Nao**-saliya: *nao* boat → 3
+- **Khar**-gharia: *khar* = powder (saltpetre), house of powder → 4
+- **Hati** Barua → elephant → 1
+- **Nyay** Sodha → justice → 2
+
+### This question, step by step
+All four by the word: a-3, b-4, c-1, d-2. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanges boats and powder: the main trap.
+- **(C)** elephants as judge!
+- **(D)** boats with elephants.
+
+### More of them
+| Officer | Care |
+|---|---|
+| **Ghora** Barua | horses (Lachit began so) |
+| **Bhandari** Barua | treasury |
+| **Sonadar** Barua | goldsmiths, mint |
+| **Bezbarua** | **physicians**: *bez* = doctor: Lakshminath **Bezbaruah''s** family! |
+| Changrung | building |
+| *Tamuli Phukan* | gardens |
+| *Duarah* | gates |
+| **Kakati** | writers |
+| *Kataki* | envoys |
+| *Dolakasharia* | palanquins |
+
+Your friends'' surnames are the staff list of a palace.
+
+### *Khar*
+also the alkaline Assamese dish of banana ash: the same word: potash!
+
+```remember
+Boat, powder, elephant, law: **the word says it**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match: a. Naosaliya Phukan b. Khargharia Phukan c. Hati Barua d. Nyay Sodha Phukan 1. Elephants 2. Chief justice 3. Navy and boat-building 4. Firearms and...'), stem_md = 'Match:
@@ -90747,7 +100872,44 @@ d. Nyay Sodha Phukan
 2. Chief justice
 3. Navy and boat-building
 4. Firearms and gunpowder
-', solution_md = '**Idea:** Naosaliya = **navy**; Khargharia = **gunpowder/firearms**; Hati Barua = **elephants**; Nyay Sodha = **chief justice**.
+', solution_md = '**Answer: (A) a-3, b-4, c-1, d-2.**
+
+### The idea
+- **Nao**-saliya: *nao* boat → 3
+- **Khar**-gharia: *khar* = powder (saltpetre), house of powder → 4
+- **Hati** Barua → elephant → 1
+- **Nyay** Sodha → justice → 2
+
+### This question, step by step
+All four by the word: a-3, b-4, c-1, d-2. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanges boats and powder: the main trap.
+- **(C)** elephants as judge!
+- **(D)** boats with elephants.
+
+### More of them
+| Officer | Care |
+|---|---|
+| **Ghora** Barua | horses (Lachit began so) |
+| **Bhandari** Barua | treasury |
+| **Sonadar** Barua | goldsmiths, mint |
+| **Bezbarua** | **physicians**: *bez* = doctor: Lakshminath **Bezbaruah''s** family! |
+| Changrung | building |
+| *Tamuli Phukan* | gardens |
+| *Duarah* | gates |
+| **Kakati** | writers |
+| *Kataki* | envoys |
+| *Dolakasharia* | palanquins |
+
+Your friends'' surnames are the staff list of a palace.
+
+### *Khar*
+also the alkaline Assamese dish of banana ash: the same word: potash!
+
+```remember
+Boat, powder, elephant, law: **the word says it**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90773,11 +100935,67 @@ d. Nyay Sodha Phukan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Records show the Ahoms had firearms before Turbak''s invasion because:', 'Records show the Ahoms had firearms before Turbak''s invasion because:
-', '**Idea:** In **1523**, the Ahoms captured **69 firearms** from the Chutiyas.
+', '**Answer: (B) They captured 69 firearms from the Chutiyas in 1523.**
+
+### The idea
+Two dates compete: **1523** (Chutiya) and **1532** (Turbak). *Before Turbak* → the first.
+
+### This question, step by step
+→ **69 firearms from the Chutiyas, 1523**. Option **(B)**.
+
+### Why not the others
+- **(A) Mughals 1500**: there were none till 1526. 
+- **(C) Sukapha brought guns**: 1228: guns weren''t there yet.
+- **(D) Portuguese 1510**: Goa; the main trap: they did sell guns, but not here.
+
+Three fall by **dates** alone.
+
+### So what did Turbak bring?
+bigger cannon and the art of casting: his captured men taught it. Edward Gait still wrote: the Ahoms had their first guns from Turbak; the record of 1523 corrects him.
+
+### Ahom powder
+**Tavernier** (17th c.) even thought that powder was **invented** in Assam and went from there to Pegu and China. Exaggerated; but Talish too: "excellent".
+
+### Names of guns
+*Hiloi* (gun), *Bor-top* (cannon), *Bacha-top*, *Ramchangi*, *Jambur*. *Hiloidari*: gunners.
+
+Where did the Chutiyas get them? From **Tibet/China** or the west: still debated.
+
+```remember
+Not 1532 but **1523**: 69 guns.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Records show the Ahoms had firearms before Turbak''s invasion because:'), stem_md = 'Records show the Ahoms had firearms before Turbak''s invasion because:
-', solution_md = '**Idea:** In **1523**, the Ahoms captured **69 firearms** from the Chutiyas.
+', solution_md = '**Answer: (B) They captured 69 firearms from the Chutiyas in 1523.**
+
+### The idea
+Two dates compete: **1523** (Chutiya) and **1532** (Turbak). *Before Turbak* → the first.
+
+### This question, step by step
+→ **69 firearms from the Chutiyas, 1523**. Option **(B)**.
+
+### Why not the others
+- **(A) Mughals 1500**: there were none till 1526. 
+- **(C) Sukapha brought guns**: 1228: guns weren''t there yet.
+- **(D) Portuguese 1510**: Goa; the main trap: they did sell guns, but not here.
+
+Three fall by **dates** alone.
+
+### So what did Turbak bring?
+bigger cannon and the art of casting: his captured men taught it. Edward Gait still wrote: the Ahoms had their first guns from Turbak; the record of 1523 corrects him.
+
+### Ahom powder
+**Tavernier** (17th c.) even thought that powder was **invented** in Assam and went from there to Pegu and China. Exaggerated; but Talish too: "excellent".
+
+### Names of guns
+*Hiloi* (gun), *Bor-top* (cannon), *Bacha-top*, *Ramchangi*, *Jambur*. *Hiloidari*: gunners.
+
+Where did the Chutiyas get them? From **Tibet/China** or the west: still debated.
+
+```remember
+Not 1532 but **1523**: 69 guns.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90803,11 +101021,87 @@ d. Nyay Sodha Phukan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following was a fort on the NORTH bank of the Brahmaputra?', 'Which of the following was a fort on the NORTH bank of the Brahmaputra?
-', '**Idea:** North bank: **Samdhara, Singri, Saraighat, Agiathuti**. South bank: Lakhugarh, Simalugarh, Kaliabar, Kajali, Pandu.
+', '**Answer: (C) Samdhara.**
+
+### The idea
+North bank forts: **S** - **S** - **S**: **Samdhara, Singri, Saraighat**; + Agiathuti. South: the rest.
+
+### This question, step by step
+→ **Samdhara**. Option **(C)**.
+
+### Why not the others
+- **(B) Pandu** is the main trap: opposite Saraighat: **south**.
+- **(A) Kajali**: south, mouth of Kolong.
+- **(D) Kaliabar**: south; opposite Samdhara/Tezpur.
+
+### In pairs, face to face
+| North | South |
+|---|---|
+| **Samdhara** | **Simalugarh**, Kaliabor |
+| Singri | |
+| Agiathuti | |
+| **Saraighat** | **Pandu** |
+| Jogighopa | Goalpara (Pancharatna) |
+
+So a ship came between two fires. The same principle as at the Dardanelles.
+
+### *Garh*
+earth wall with ditch, bamboo spikes (*panji*), *Lakhugarh*, *Ladoigarh*, *Momai-kota-garh*, **Bibuthi Garh**.
+
+### Bridges at the same places today
+| | |
+|---|---|
+| Saraighat - Pandu | 1962, 2017 |
+| Bhomoraguri - Silghat (Kaliabor) | 1987 |
+| Jogighopa - Pancharatna | 1998 |
+
+Generals and engineers seek the same thing: the **narrowest** place.
+
+```remember
+**S**-forts north: **Samdhara**, Singri, Saraighat.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following was a fort on the NORTH bank of the Brahmaputra?'), stem_md = 'Which of the following was a fort on the NORTH bank of the Brahmaputra?
-', solution_md = '**Idea:** North bank: **Samdhara, Singri, Saraighat, Agiathuti**. South bank: Lakhugarh, Simalugarh, Kaliabar, Kajali, Pandu.
+', solution_md = '**Answer: (C) Samdhara.**
+
+### The idea
+North bank forts: **S** - **S** - **S**: **Samdhara, Singri, Saraighat**; + Agiathuti. South: the rest.
+
+### This question, step by step
+→ **Samdhara**. Option **(C)**.
+
+### Why not the others
+- **(B) Pandu** is the main trap: opposite Saraighat: **south**.
+- **(A) Kajali**: south, mouth of Kolong.
+- **(D) Kaliabar**: south; opposite Samdhara/Tezpur.
+
+### In pairs, face to face
+| North | South |
+|---|---|
+| **Samdhara** | **Simalugarh**, Kaliabor |
+| Singri | |
+| Agiathuti | |
+| **Saraighat** | **Pandu** |
+| Jogighopa | Goalpara (Pancharatna) |
+
+So a ship came between two fires. The same principle as at the Dardanelles.
+
+### *Garh*
+earth wall with ditch, bamboo spikes (*panji*), *Lakhugarh*, *Ladoigarh*, *Momai-kota-garh*, **Bibuthi Garh**.
+
+### Bridges at the same places today
+| | |
+|---|---|
+| Saraighat - Pandu | 1962, 2017 |
+| Bhomoraguri - Silghat (Kaliabor) | 1987 |
+| Jogighopa - Pancharatna | 1998 |
+
+Generals and engineers seek the same thing: the **narrowest** place.
+
+```remember
+**S**-forts north: **Samdhara**, Singri, Saraighat.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90833,11 +101127,75 @@ d. Nyay Sodha Phukan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the Ahom judicial system, who could inflict capital punishment?', 'In the Ahom judicial system, who could inflict capital punishment?
-', '**Idea:** **The three Gohains and the Barphukan**; death involving bloodshed needed the **king''s sanction**.
+', '**Answer: (B) Only the three Gohains and the Barphukan.**
+
+### The idea
+Death is the highest power: only the highest nobles: **three Gohains and the Barphukan**.
+
+### This question, step by step
+→ **(B)**.
+
+### Why not the others
+- **(C) Only the Barbarua** is the main trap: chief judge of Upper Assam; but he couldn''t order death by himself: he sat next to the king!
+- **(A) Any Phukan**, **(D) Rajkhowas**: small cases.
+
+The Barphukan could, for he was too far away to ask.
+
+### With or without blood
+Even they only **without bloodshed** (drowning, clubbing). With blood (beheading, impaling): **king** only.
+
+### Steps of the courts
+village *mel* → Barua / Rajkhowa → **Barbarua** or **Barphukan** → **King** (*Nyayasodha Phukan* examines for him)
+
+### Compare
+| Today | |
+|---|---|
+| Sessions judge | may sentence to death |
+| **High Court** | must confirm (as the king then) |
+| **President** | mercy, Article **72** (Governor: 161) |
+
+### Punishments
+hard: whole families; hot oil, eyes; theft: stolen goods round the neck, beating. Talish: "Their land is without thieves."
+
+```remember
+Death: **3 Gohains + Barphukan**; blood: king.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the Ahom judicial system, who could inflict capital punishment?'), stem_md = 'In the Ahom judicial system, who could inflict capital punishment?
-', solution_md = '**Idea:** **The three Gohains and the Barphukan**; death involving bloodshed needed the **king''s sanction**.
+', solution_md = '**Answer: (B) Only the three Gohains and the Barphukan.**
+
+### The idea
+Death is the highest power: only the highest nobles: **three Gohains and the Barphukan**.
+
+### This question, step by step
+→ **(B)**.
+
+### Why not the others
+- **(C) Only the Barbarua** is the main trap: chief judge of Upper Assam; but he couldn''t order death by himself: he sat next to the king!
+- **(A) Any Phukan**, **(D) Rajkhowas**: small cases.
+
+The Barphukan could, for he was too far away to ask.
+
+### With or without blood
+Even they only **without bloodshed** (drowning, clubbing). With blood (beheading, impaling): **king** only.
+
+### Steps of the courts
+village *mel* → Barua / Rajkhowa → **Barbarua** or **Barphukan** → **King** (*Nyayasodha Phukan* examines for him)
+
+### Compare
+| Today | |
+|---|---|
+| Sessions judge | may sentence to death |
+| **High Court** | must confirm (as the king then) |
+| **President** | mercy, Article **72** (Governor: 161) |
+
+### Punishments
+hard: whole families; hot oil, eyes; theft: stolen goods round the neck, beating. Talish: "Their land is without thieves."
+
+```remember
+Death: **3 Gohains + Barphukan**; blood: king.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90863,11 +101221,79 @@ d. Nyay Sodha Phukan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which statement about Ahom justice is correct?', 'Which statement about Ahom justice is correct?
-', '**Idea:** There was **no written code**; punishments were **harsh**. Appeals: **Barbarua/Barphukan → king**.
+', '**Answer: (B) Appeals from Upper Assam went to the Barbarua''s court and then could go to the king.**
+
+### The idea
+Upper Assam → **Barbarua** → king. Lower → Barphukan → king.
+
+### This question, step by step
+→ **(B)**.
+
+### Why not the others
+- **(A) Detailed written code** is the main trap: custom, not code; in Hindu matters the *sastras*; for later times: Kasinath Tamuli Phukan wrote some down.
+- **(C) Women judges in every village court**: *every*!
+- **(D) Mild and rare**: hard.
+
+### Principle
+"Eye for eye." And: a man of rank was punished with other means than a common one.
+
+### Good sides
+quick; hardly any cost; in person before the king: once in some days he sat in public.
+
+### Ordeals
+Hindu and Tai: holding a coin in hot oil, water; oath on the *Harivamsa* or a tulsi leaf.
+
+### From Ahom to British
+| Year | |
+|---|---|
+| 1826 | *Bar-Phukan''s court*, panchayats (Scott) |
+| **1837** | **Assam Code**: Jenkins: 10 rules |
+| 1860 | IPC |
+| **1948** | **Gauhati High Court**, 5 April |
+
+Bench history: first chief justice **R. F. Lodge**; serves today four states: Assam, Nagaland, Mizoram, Arunachal.
+
+```remember
+No code, but a **ladder**: Barbarua → king.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which statement about Ahom justice is correct?'), stem_md = 'Which statement about Ahom justice is correct?
-', solution_md = '**Idea:** There was **no written code**; punishments were **harsh**. Appeals: **Barbarua/Barphukan → king**.
+', solution_md = '**Answer: (B) Appeals from Upper Assam went to the Barbarua''s court and then could go to the king.**
+
+### The idea
+Upper Assam → **Barbarua** → king. Lower → Barphukan → king.
+
+### This question, step by step
+→ **(B)**.
+
+### Why not the others
+- **(A) Detailed written code** is the main trap: custom, not code; in Hindu matters the *sastras*; for later times: Kasinath Tamuli Phukan wrote some down.
+- **(C) Women judges in every village court**: *every*!
+- **(D) Mild and rare**: hard.
+
+### Principle
+"Eye for eye." And: a man of rank was punished with other means than a common one.
+
+### Good sides
+quick; hardly any cost; in person before the king: once in some days he sat in public.
+
+### Ordeals
+Hindu and Tai: holding a coin in hot oil, water; oath on the *Harivamsa* or a tulsi leaf.
+
+### From Ahom to British
+| Year | |
+|---|---|
+| 1826 | *Bar-Phukan''s court*, panchayats (Scott) |
+| **1837** | **Assam Code**: Jenkins: 10 rules |
+| 1860 | IPC |
+| **1948** | **Gauhati High Court**, 5 April |
+
+Bench history: first chief justice **R. F. Lodge**; serves today four states: Assam, Nagaland, Mizoram, Arunachal.
+
+```remember
+No code, but a **ladder**: Barbarua → king.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90893,11 +101319,77 @@ d. Nyay Sodha Phukan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Ahom foreign policy was guided mainly by:', 'The Ahom foreign policy was guided mainly by:
-', '**Idea:** **Political necessity, not race or religion.**
+', '**Answer: (C) Political necessity.**
+
+### The idea
+Look at the deeds: help to Hindu Koch **and** war with them; Muslims in the army; a Kachari prince protected **and** beaten. Only one rule explains all: **what''s needed now**.
+
+### This question, step by step
+→ **political necessity**. Option **(C)**.
+
+### Why not the others
+- **(A) Religion** is the main trap: for the Mughal wars; but Rudra''s *Hindu league* came only once and late.
+- **(B) Race**: they married everybody.
+- **(D) Trade profits**: they rather shut the doors.
+
+### The tools
+| Tool | For |
+|---|---|
+| war | Mughal |
+| **marriage** | Kamata, Koch, Manipur |
+| *thapita-sanchita* | Kachari, Jaintia |
+| **posa, khat** | hills |
+| asylum | Balinarayan |
+| letters, *Kataki* | all |
+
+### The great modern word
+***Realpolitik***: Bismarck; "no eternal friends, only eternal **interests**" (Palmerston).
+
+### India today
+*non-alignment*, then *strategic autonomy*: buys oil from Russia, chips from the USA: also necessity.
+
+And **Act East**: the Ahoms came from there; now India wants to go there.
+
+```remember
+Not god, not blood: **need**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Ahom foreign policy was guided mainly by:'), stem_md = 'The Ahom foreign policy was guided mainly by:
-', solution_md = '**Idea:** **Political necessity, not race or religion.**
+', solution_md = '**Answer: (C) Political necessity.**
+
+### The idea
+Look at the deeds: help to Hindu Koch **and** war with them; Muslims in the army; a Kachari prince protected **and** beaten. Only one rule explains all: **what''s needed now**.
+
+### This question, step by step
+→ **political necessity**. Option **(C)**.
+
+### Why not the others
+- **(A) Religion** is the main trap: for the Mughal wars; but Rudra''s *Hindu league* came only once and late.
+- **(B) Race**: they married everybody.
+- **(D) Trade profits**: they rather shut the doors.
+
+### The tools
+| Tool | For |
+|---|---|
+| war | Mughal |
+| **marriage** | Kamata, Koch, Manipur |
+| *thapita-sanchita* | Kachari, Jaintia |
+| **posa, khat** | hills |
+| asylum | Balinarayan |
+| letters, *Kataki* | all |
+
+### The great modern word
+***Realpolitik***: Bismarck; "no eternal friends, only eternal **interests**" (Palmerston).
+
+### India today
+*non-alignment*, then *strategic autonomy*: buys oil from Russia, chips from the USA: also necessity.
+
+And **Act East**: the Ahoms came from there; now India wants to go there.
+
+```remember
+Not god, not blood: **need**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90923,11 +101415,79 @@ d. Nyay Sodha Phukan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'After the Koch kingdom split, which statement is correct?', 'After the Koch kingdom split, which statement is correct?
-', '**Idea:** **Koch Hajo → Ahoms**; **Koch Behar → Mughals**, which made an Ahom–Mughal clash inevitable.
+', '**Answer: (B) Koch Hajo allied with the Ahoms and Koch Behar with the Mughals.**
+
+### The idea
+Geography: Hajo is next to the **Ahoms**, Behar next to the **Mughals**. Each leans on the nearer giant.
+
+### This question, step by step
+→ **Koch Hajo with the Ahoms, Koch Behar with the Mughals**. Option **(B)**.
+
+### Why not the others
+- **(A)** just turned round: the main trap.
+- **(C) Burmese**: 200 years later.
+- **(D) Both joined the Ahoms**: no.
+
+### Mind map
+**Lakshmi** - Behar - **Mughal** (sister to Man Singh, 1596)
+**Raghu, Parikshit** - Hajo - **Ahom** (Mangaldoi, 1608)
+
+### Result
+1612-13: Mughals + Lakshmi beat Parikshit. Lakshmi too got no thanks: was held in Dhaka and Agra for years.
+
+"Whoever calls the tiger against the wolf, must feed the tiger."
+
+### The same in all history
+| Quarrel at home | Giant comes |
+|---|---|
+| Koch cousins | Mughals, Ahoms |
+| Badan - Purnananda | Burma |
+| Carnatic princes | English, French |
+
+### Exams like this pair
+because it explains the wars of 1615-82. So remember the arrow: split **1581** → Mughal **1613** → war **1615**.
+
+```remember
+**Hajo with the Ahoms, Behar with the Mughals**: each with the nearer giant.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'After the Koch kingdom split, which statement is correct?'), stem_md = 'After the Koch kingdom split, which statement is correct?
-', solution_md = '**Idea:** **Koch Hajo → Ahoms**; **Koch Behar → Mughals**, which made an Ahom–Mughal clash inevitable.
+', solution_md = '**Answer: (B) Koch Hajo allied with the Ahoms and Koch Behar with the Mughals.**
+
+### The idea
+Geography: Hajo is next to the **Ahoms**, Behar next to the **Mughals**. Each leans on the nearer giant.
+
+### This question, step by step
+→ **Koch Hajo with the Ahoms, Koch Behar with the Mughals**. Option **(B)**.
+
+### Why not the others
+- **(A)** just turned round: the main trap.
+- **(C) Burmese**: 200 years later.
+- **(D) Both joined the Ahoms**: no.
+
+### Mind map
+**Lakshmi** - Behar - **Mughal** (sister to Man Singh, 1596)
+**Raghu, Parikshit** - Hajo - **Ahom** (Mangaldoi, 1608)
+
+### Result
+1612-13: Mughals + Lakshmi beat Parikshit. Lakshmi too got no thanks: was held in Dhaka and Agra for years.
+
+"Whoever calls the tiger against the wolf, must feed the tiger."
+
+### The same in all history
+| Quarrel at home | Giant comes |
+|---|---|
+| Koch cousins | Mughals, Ahoms |
+| Badan - Purnananda | Burma |
+| Carnatic princes | English, French |
+
+### Exams like this pair
+because it explains the wars of 1615-82. So remember the arrow: split **1581** → Mughal **1613** → war **1615**.
+
+```remember
+**Hajo with the Ahoms, Behar with the Mughals**: each with the nearer giant.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90953,11 +101513,85 @@ d. Nyay Sodha Phukan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The ''triarchic'' religious structure of the Ahom kings meant they:', 'The ''triarchic'' religious structure of the Ahom kings meant they:
-', '**Idea:** Sakta patronage + satra grants + **Ahom rituals/Deodhais**, plus tolerance of Islam.
+', '**Answer: (B) Patronised Saktism, supported Vaishnava satras and continued traditional Ahom rituals with Deodhai priests.**
+
+### The idea
+*Tri* = three. Not three gods, but three **houses of faith** under one king:
+
+1. **Shakti** (own guru: Parvatiya Gosain)
+2. **Vaishnava** Satras (gifts of land)
+3. old **Ahom** rites (Deodhai)
+
+### This question, step by step
+→ **(B)**.
+
+### Why not the others
+- **(A) Three gods only**: the main trap: three isn''t the number of gods.
+- **(C) Three state religions by law with Buddhism**: no law.
+- **(D) Three priests**: no.
+
+### Seen on one day
+Morning: prayer to the goddess. Noon: gift to Auniati. Evening: *Deodhai* reads the future from **chicken legs** (*kukura theng*)!
+
+### Tolerance to Muslims
+*Dargah* of **Azan Fakir**: land from **Gadadhar**, after an officer (Rupai) had put out his eyes unjustly; *peerpal* land.
+
+### Why so?
+Different people under one roof. The king belongs to **all**. Trouble came when one queen forgot it.
+
+### Ahom gods
+| | |
+|---|---|
+| **Pha-Tu-Ching** | creator |
+| **Lengdon** | Indra |
+| **Somdeo** | protector |
+
+Priests: *Deodhai, Mohan* (*Mohung*), *Bailung*.
+
+```remember
+Goddess, Krishna, **chicken legs**: three faiths, one king.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The ''triarchic'' religious structure of the Ahom kings meant they:'), stem_md = 'The ''triarchic'' religious structure of the Ahom kings meant they:
-', solution_md = '**Idea:** Sakta patronage + satra grants + **Ahom rituals/Deodhais**, plus tolerance of Islam.
+', solution_md = '**Answer: (B) Patronised Saktism, supported Vaishnava satras and continued traditional Ahom rituals with Deodhai priests.**
+
+### The idea
+*Tri* = three. Not three gods, but three **houses of faith** under one king:
+
+1. **Shakti** (own guru: Parvatiya Gosain)
+2. **Vaishnava** Satras (gifts of land)
+3. old **Ahom** rites (Deodhai)
+
+### This question, step by step
+→ **(B)**.
+
+### Why not the others
+- **(A) Three gods only**: the main trap: three isn''t the number of gods.
+- **(C) Three state religions by law with Buddhism**: no law.
+- **(D) Three priests**: no.
+
+### Seen on one day
+Morning: prayer to the goddess. Noon: gift to Auniati. Evening: *Deodhai* reads the future from **chicken legs** (*kukura theng*)!
+
+### Tolerance to Muslims
+*Dargah* of **Azan Fakir**: land from **Gadadhar**, after an officer (Rupai) had put out his eyes unjustly; *peerpal* land.
+
+### Why so?
+Different people under one roof. The king belongs to **all**. Trouble came when one queen forgot it.
+
+### Ahom gods
+| | |
+|---|---|
+| **Pha-Tu-Ching** | creator |
+| **Lengdon** | Indra |
+| **Somdeo** | protector |
+
+Priests: *Deodhai, Mohan* (*Mohung*), *Bailung*.
+
+```remember
+Goddess, Krishna, **chicken legs**: three faiths, one king.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -90983,11 +101617,83 @@ d. Nyay Sodha Phukan
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The tutelary (protecting) deity of the Ahoms was:', 'The tutelary (protecting) deity of the Ahoms was:
-', '**Idea:** **Chom-Cheng (Somdeo)**. Phuratara = creator; Lengdon = heaven (Indra); Lankuri = identified with Shiva.
+', '**Answer: (B) Chom-Cheng (Somdeo).**
+
+### The idea, as a story
+On his long way Sukapha carries a small thing wrapped in cloth: **Chom-Cheng**, a god like a jewel. (He''d stolen it from his grandfather''s house, some say.) Without it nobody can be king; it hangs round his neck at the coronation. Assamese: ***Somdeo***.
+
+### This question
+→ **Chom-Cheng (Somdeo)**. Option **(B)**.
+
+### Why not the others
+- **(A) Lengdon** is the main trap: forefather, lord of heaven = **Indra**.
+- **(C) Phuratara**: **creator**.
+- **(D) Lankuri**: = **Shiva**.
+
+### Ahom heaven
+| God | Hindu match |
+|---|---|
+| **Phuratara** / Pha | Brahma, creator |
+| **Lengdon** | Indra |
+| **Lankuri** | Shiva |
+| *Khaokham* | water, Ganga |
+| *Jan-Chai-Hung* | **Saraswati**: wise one |
+
+### Tutelary deities
+| House | Protector |
+|---|---|
+| **Ahom** | **Somdeo** |
+| Chutiya | Kechaikhati |
+| Koch | Kamateswari, Bhavani |
+| Kachari | **Ranachandi** (a sword!) |
+| Jaintia | Jainteswari |
+| Cholas | Nataraja |
+
+The Somdeo was lost in the Burmese time.
+
+```remember
+Jewel god at the neck: **Somdeo**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The tutelary (protecting) deity of the Ahoms was:'), stem_md = 'The tutelary (protecting) deity of the Ahoms was:
-', solution_md = '**Idea:** **Chom-Cheng (Somdeo)**. Phuratara = creator; Lengdon = heaven (Indra); Lankuri = identified with Shiva.
+', solution_md = '**Answer: (B) Chom-Cheng (Somdeo).**
+
+### The idea, as a story
+On his long way Sukapha carries a small thing wrapped in cloth: **Chom-Cheng**, a god like a jewel. (He''d stolen it from his grandfather''s house, some say.) Without it nobody can be king; it hangs round his neck at the coronation. Assamese: ***Somdeo***.
+
+### This question
+→ **Chom-Cheng (Somdeo)**. Option **(B)**.
+
+### Why not the others
+- **(A) Lengdon** is the main trap: forefather, lord of heaven = **Indra**.
+- **(C) Phuratara**: **creator**.
+- **(D) Lankuri**: = **Shiva**.
+
+### Ahom heaven
+| God | Hindu match |
+|---|---|
+| **Phuratara** / Pha | Brahma, creator |
+| **Lengdon** | Indra |
+| **Lankuri** | Shiva |
+| *Khaokham* | water, Ganga |
+| *Jan-Chai-Hung* | **Saraswati**: wise one |
+
+### Tutelary deities
+| House | Protector |
+|---|---|
+| **Ahom** | **Somdeo** |
+| Chutiya | Kechaikhati |
+| Koch | Kamateswari, Bhavani |
+| Kachari | **Ranachandi** (a sword!) |
+| Jaintia | Jainteswari |
+| Cholas | Nataraja |
+
+The Somdeo was lost in the Burmese time.
+
+```remember
+Jewel god at the neck: **Somdeo**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91022,7 +101728,40 @@ d. Peerpal
 2. For mosques/Muslim religious use
 3. To Brahmins
 4. For religious or charitable use
-', '**Idea:** Brahmottar = **Brahmins**; Dharmottar = **charity/religion**; Devottar = **temples**; Peerpal = **mosques**.
+', '**Answer: (A) a-3, b-4, c-1, d-2.**
+
+### The idea
+- **Brahm**-ottar → **Brahmins** (3)
+- **Dharm**-ottar → **religion, charity** (4)
+- **Dev**-ottar → **temple** (1)
+- **Peer**-pal → *pir*: **Muslims** (2)
+
+### This question, step by step
+All by the word: a-3, b-4, c-1, d-2. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanges Brahmin and charity.
+- **(C)** exchanges *dharma* and *deva*: the main trap: both sound pious. *Deva* = god lives in a temple; *dharma* = good works: Satra, tank, rest-house.
+- **(D)**: Brahmin with temple.
+
+### Together: ***Lakheraj***
+= *la* (without) + *khiraj* (tax). Arabic.
+
+### What happened to them?
+| When | |
+|---|---|
+| Chandrakanta | *kharikatana*: small tax |
+| 1834 on | British check the papers: without proof: half tax: ***Nisf-khiraj*** |
+| temples | stay *lakheraj* |
+| **1959** | Assam State Acquisition of Lands belonging to Religious Institutions Act |
+
+Angry about it: Brahmins, among them the old class of which **Maniram** became the voice.
+
+First **copper** plates for such gifts: Jayadhvaj.
+
+```remember
+Brahmin, dharma, deva, **pir**: listen to the word.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the rent-free lands: a. Brahmottar b. Dharmottar c. Devottar d. Peerpal 1. For temple upkeep 2. For mosques/Muslim religious use 3. To Brahmins 4. For...'), stem_md = 'Match the rent-free lands:
@@ -91035,7 +101774,40 @@ d. Peerpal
 2. For mosques/Muslim religious use
 3. To Brahmins
 4. For religious or charitable use
-', solution_md = '**Idea:** Brahmottar = **Brahmins**; Dharmottar = **charity/religion**; Devottar = **temples**; Peerpal = **mosques**.
+', solution_md = '**Answer: (A) a-3, b-4, c-1, d-2.**
+
+### The idea
+- **Brahm**-ottar → **Brahmins** (3)
+- **Dharm**-ottar → **religion, charity** (4)
+- **Dev**-ottar → **temple** (1)
+- **Peer**-pal → *pir*: **Muslims** (2)
+
+### This question, step by step
+All by the word: a-3, b-4, c-1, d-2. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanges Brahmin and charity.
+- **(C)** exchanges *dharma* and *deva*: the main trap: both sound pious. *Deva* = god lives in a temple; *dharma* = good works: Satra, tank, rest-house.
+- **(D)**: Brahmin with temple.
+
+### Together: ***Lakheraj***
+= *la* (without) + *khiraj* (tax). Arabic.
+
+### What happened to them?
+| When | |
+|---|---|
+| Chandrakanta | *kharikatana*: small tax |
+| 1834 on | British check the papers: without proof: half tax: ***Nisf-khiraj*** |
+| temples | stay *lakheraj* |
+| **1959** | Assam State Acquisition of Lands belonging to Religious Institutions Act |
+
+Angry about it: Brahmins, among them the old class of which **Maniram** became the voice.
+
+First **copper** plates for such gifts: Jayadhvaj.
+
+```remember
+Brahmin, dharma, deva, **pir**: listen to the word.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91068,7 +101840,45 @@ c. Ga-dhan
 1. Darrang
 2. Upper Assam
 3. Kamrup
-', '**Idea:** Ghar-kar (house tax) **Kamrup**; Juhal-kar/charoo-dhan (hearth tax) **Darrang**; Ga-dhan (poll tax) **Upper Assam**.
+', '**Answer: (A) a-3, b-1, c-2.**
+
+### The idea
+- **Ghar-kar** = **house** tax → Kamrup (3)
+- **Juhal-kar** = **hearth** tax (*juhal* = fireplace) → Darrang (1)
+- **Ga-dhan** = **body** money (*ga*) → Upper Assam (2)
+
+### This question, step by step
+→ a-3, b-1, c-2. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanges Kamrup and Darrang: the main trap: house and hearth are near.
+- **(C)**, **(D)**: poll tax in the west.
+
+### Why different?
+| Region | Whose old order |
+|---|---|
+| **Kamrup** | **Mughal**: pargana, money |
+| **Darrang** | Koch: *charu* = cooking pot: *charu-dhan* |
+| **Upper Assam** | Ahom: paik → instead of work, 1 to 2 rupees a **head** |
+
+Hill people at the edge paid by the **hoe**: *kordhan*.
+
+### Counting people by
+house, cooking pot, head, hoe, plough: each tax shows what one can **count easily**.
+
+### Professional taxes
+| | |
+|---|---|
+| *Jal-kar* | fishing (still so!) |
+| *Kordhan* | hoe |
+| gold washers | 1 tola a year |
+| *Kathi-kar*, *Hat* | wood, market |
+
+British 1832: *Gadhan* in Upper Assam; then ***Khiraj*** land tax by the *bigha*.
+
+```remember
+**House** Kamrup, **hearth** Darrang, **head** Upper.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the tax with the region: a. Ghar-kar b. Juhal-kar c. Ga-dhan 1. Darrang 2. Upper Assam 3. Kamrup'), stem_md = 'Match the tax with the region:
@@ -91079,7 +101889,45 @@ c. Ga-dhan
 1. Darrang
 2. Upper Assam
 3. Kamrup
-', solution_md = '**Idea:** Ghar-kar (house tax) **Kamrup**; Juhal-kar/charoo-dhan (hearth tax) **Darrang**; Ga-dhan (poll tax) **Upper Assam**.
+', solution_md = '**Answer: (A) a-3, b-1, c-2.**
+
+### The idea
+- **Ghar-kar** = **house** tax → Kamrup (3)
+- **Juhal-kar** = **hearth** tax (*juhal* = fireplace) → Darrang (1)
+- **Ga-dhan** = **body** money (*ga*) → Upper Assam (2)
+
+### This question, step by step
+→ a-3, b-1, c-2. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanges Kamrup and Darrang: the main trap: house and hearth are near.
+- **(C)**, **(D)**: poll tax in the west.
+
+### Why different?
+| Region | Whose old order |
+|---|---|
+| **Kamrup** | **Mughal**: pargana, money |
+| **Darrang** | Koch: *charu* = cooking pot: *charu-dhan* |
+| **Upper Assam** | Ahom: paik → instead of work, 1 to 2 rupees a **head** |
+
+Hill people at the edge paid by the **hoe**: *kordhan*.
+
+### Counting people by
+house, cooking pot, head, hoe, plough: each tax shows what one can **count easily**.
+
+### Professional taxes
+| | |
+|---|---|
+| *Jal-kar* | fishing (still so!) |
+| *Kordhan* | hoe |
+| gold washers | 1 tola a year |
+| *Kathi-kar*, *Hat* | wood, market |
+
+British 1832: *Gadhan* in Upper Assam; then ***Khiraj*** land tax by the *bigha*.
+
+```remember
+**House** Kamrup, **hearth** Darrang, **head** Upper.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91110,7 +101958,39 @@ c. Ga-dhan
 3. Taluks were under Talukdars helped by Thakurias and Patgiris.
 
 Which are correct?
-', '**Idea:** All three are correct.
+', '**Answer: (D) 1, 2 and 3.**
+
+### The idea, as a story
+From 1613 to 1682 the **Mughals** ordered Kamrup in their way. The Ahoms, when they came back, said: "Good, we leave it." So: **pargana** (26) under a **Choudhury**; below it **taluk** under a **Talukdar**; **Thakuria** and **Patgiri** help. Tax in **money**.
+
+### This question
+1 ✓ · 2 ✓ · 3 ✓ → **all**. Option **(D)**.
+
+### Why not the others
+- **(B) 1 and 2 only** is the main trap: the many names in 3.
+- **(A)**, **(C)**.
+
+### Surnames of Lower Assam!
+**Choudhury, Talukdar, Patgiri, Thakuria, Patowary, Majumdar (Mazumdar), Kanungo**: just so as Bora, Saikia, Hazarika are those of **Upper** Assam. So from a name you can often hear the region:
+
+| Upper: **men** counted | Lower: **land** counted |
+|---|---|
+| Bora, Saikia, Hazarika, Rajkhowa | Choudhury, Talukdar, Patgiri |
+
+One of the nicest facts of Assam''s history.
+
+### Later
+| British word | |
+|---|---|
+| **Mauza**, *Mauzadar* | instead of pargana |
+| Mandal | surveyor |
+| Gaonburha | village head |
+
+*Desh* in Nagaon, Darrang.
+
+```remember
+Lower Assam = **pargana**: Choudhury, Talukdar.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the pargana system of Kamrup: 1. Kamrup was divided into 26 parganas. 2. Each pargana was under a Choudhury. 3. Taluks were under Talukdars helped by...'), stem_md = 'In the pargana system of Kamrup:
@@ -91119,7 +101999,39 @@ Which are correct?
 3. Taluks were under Talukdars helped by Thakurias and Patgiris.
 
 Which are correct?
-', solution_md = '**Idea:** All three are correct.
+', solution_md = '**Answer: (D) 1, 2 and 3.**
+
+### The idea, as a story
+From 1613 to 1682 the **Mughals** ordered Kamrup in their way. The Ahoms, when they came back, said: "Good, we leave it." So: **pargana** (26) under a **Choudhury**; below it **taluk** under a **Talukdar**; **Thakuria** and **Patgiri** help. Tax in **money**.
+
+### This question
+1 ✓ · 2 ✓ · 3 ✓ → **all**. Option **(D)**.
+
+### Why not the others
+- **(B) 1 and 2 only** is the main trap: the many names in 3.
+- **(A)**, **(C)**.
+
+### Surnames of Lower Assam!
+**Choudhury, Talukdar, Patgiri, Thakuria, Patowary, Majumdar (Mazumdar), Kanungo**: just so as Bora, Saikia, Hazarika are those of **Upper** Assam. So from a name you can often hear the region:
+
+| Upper: **men** counted | Lower: **land** counted |
+|---|---|
+| Bora, Saikia, Hazarika, Rajkhowa | Choudhury, Talukdar, Patgiri |
+
+One of the nicest facts of Assam''s history.
+
+### Later
+| British word | |
+|---|---|
+| **Mauza**, *Mauzadar* | instead of pargana |
+| Mandal | surveyor |
+| Gaonburha | village head |
+
+*Desh* in Nagaon, Darrang.
+
+```remember
+Lower Assam = **pargana**: Choudhury, Talukdar.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91145,11 +102057,79 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Kalanimatia dhan, Re 1 per pura on highland cleared by paiks, was first imposed by:', 'Kalanimatia dhan, Re 1 per pura on highland cleared by paiks, was first imposed by:
-', '**Idea:** **Kamaleswar Singha**. **Chandrakanta** imposed the **kharikatana** tax on lakheraj lands.
+', '**Answer: (C) Kamaleswar Singha.**
+
+### The idea
+The name helps little; so keep the pair: **Kamaleswar - Kalanimatia**: **K - K**. And Chandrakanta - *kharikatana*.
+
+### This question, step by step
+→ **Kamaleswar Singha**. Option **(C)**.
+
+### Why not the others
+- **(D) Chandrakanta** is the main trap: his brother; his tax: ***kharikatana*** on *lakheraj* land.
+- **(A) Gadadhar**, **(B) Rudra**: measured, but no such tax.
+
+### Why now?
+Purnananda''s **paid army** needs cash. So for the first time tax on **high land** (*bari*, *faringati*) which paiks had cleared beside their free *ga-mati*: **1 rupee a pura**.
+
+### The state changes
+| Before | After 1795 |
+|---|---|
+| work | **money** |
+| people''s army | paid army |
+| everybody gives | taxes on land |
+
+That''s just the step that Europe took in the 16th-17th century. In Assam it came too late.
+
+### Kamaleswar (1795-1811)
+| | |
+|---|---|
+| came | as a boy |
+| ruler in fact | Purnananda |
+| events | Dandua, Sarbananda, Bhutan mission |
+| died | smallpox |
+
+```remember
+**K**amaleswar: **K**alanimatia, 1 rupee a pura.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Kalanimatia dhan, Re 1 per pura on highland cleared by paiks, was first imposed by:'), stem_md = 'Kalanimatia dhan, Re 1 per pura on highland cleared by paiks, was first imposed by:
-', solution_md = '**Idea:** **Kamaleswar Singha**. **Chandrakanta** imposed the **kharikatana** tax on lakheraj lands.
+', solution_md = '**Answer: (C) Kamaleswar Singha.**
+
+### The idea
+The name helps little; so keep the pair: **Kamaleswar - Kalanimatia**: **K - K**. And Chandrakanta - *kharikatana*.
+
+### This question, step by step
+→ **Kamaleswar Singha**. Option **(C)**.
+
+### Why not the others
+- **(D) Chandrakanta** is the main trap: his brother; his tax: ***kharikatana*** on *lakheraj* land.
+- **(A) Gadadhar**, **(B) Rudra**: measured, but no such tax.
+
+### Why now?
+Purnananda''s **paid army** needs cash. So for the first time tax on **high land** (*bari*, *faringati*) which paiks had cleared beside their free *ga-mati*: **1 rupee a pura**.
+
+### The state changes
+| Before | After 1795 |
+|---|---|
+| work | **money** |
+| people''s army | paid army |
+| everybody gives | taxes on land |
+
+That''s just the step that Europe took in the 16th-17th century. In Assam it came too late.
+
+### Kamaleswar (1795-1811)
+| | |
+|---|---|
+| came | as a boy |
+| ruler in fact | Purnananda |
+| events | Dandua, Sarbananda, Bhutan mission |
+| died | smallpox |
+
+```remember
+**K**amaleswar: **K**alanimatia, 1 rupee a pura.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91175,11 +102155,75 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The bamboo pole used in Ahom land surveys (nal) was how long?', 'The bamboo pole used in Ahom land surveys (nal) was how long?
-', '**Idea:** A **12-foot** bamboo pole.
+', '**Answer: (B) 12 feet.**
+
+### The idea
+A rod you can carry: 6 feet is short, 20 bends: **12 feet**: about two men high.
+
+### This question, step by step
+→ **12 feet**. Option **(B)**.
+
+### Why not the others
+- **(A) 6 feet** is the main trap: a man''s height, *hat* = 1.5 feet: 4 hats.
+- **(C) 20 feet**: no.
+- **(D) 1 pura**: that''s an **area**, not a length! Wrong kind of unit.
+
+### From rod to field
+| | |
+|---|---|
+| 1 *nal* | 12 ft = 8 hats |
+| 1 **lecha** | 1 nal × 1 nal = 144 sq ft |
+| 1 **katha** | 20 lecha = 2,880 sq ft |
+| 1 **bigha** | 5 katha = **14,400** sq ft |
+| 1 **pura** | 4 bigha = 57,600 sq ft |
+| 1 acre | 3.025 bigha |
+
+Check: $14{,}400 = 120\times120$: a bigha is a square of ten rods each way ✓.
+
+### Exam sum
+*How many bighas in 1 hectare?* 107,639 sq ft ÷ 14,400 = **7.47**.
+
+So the Ahom rod lives in each land deed of today: a real use for you when you buy land. (In West Bengal and Bihar the bigha is another!)
+
+```remember
+**12 ft** squared = lecha; 100 lecha = bigha.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The bamboo pole used in Ahom land surveys (nal) was how long?'), stem_md = 'The bamboo pole used in Ahom land surveys (nal) was how long?
-', solution_md = '**Idea:** A **12-foot** bamboo pole.
+', solution_md = '**Answer: (B) 12 feet.**
+
+### The idea
+A rod you can carry: 6 feet is short, 20 bends: **12 feet**: about two men high.
+
+### This question, step by step
+→ **12 feet**. Option **(B)**.
+
+### Why not the others
+- **(A) 6 feet** is the main trap: a man''s height, *hat* = 1.5 feet: 4 hats.
+- **(C) 20 feet**: no.
+- **(D) 1 pura**: that''s an **area**, not a length! Wrong kind of unit.
+
+### From rod to field
+| | |
+|---|---|
+| 1 *nal* | 12 ft = 8 hats |
+| 1 **lecha** | 1 nal × 1 nal = 144 sq ft |
+| 1 **katha** | 20 lecha = 2,880 sq ft |
+| 1 **bigha** | 5 katha = **14,400** sq ft |
+| 1 **pura** | 4 bigha = 57,600 sq ft |
+| 1 acre | 3.025 bigha |
+
+Check: $14{,}400 = 120\times120$: a bigha is a square of ten rods each way ✓.
+
+### Exam sum
+*How many bighas in 1 hectare?* 107,639 sq ft ÷ 14,400 = **7.47**.
+
+So the Ahom rod lives in each land deed of today: a real use for you when you buy land. (In West Bengal and Bihar the bigha is another!)
+
+```remember
+**12 ft** squared = lecha; 100 lecha = bigha.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91210,7 +102254,40 @@ Which are correct?
 3. Widow remarriage was accepted among the tribes.
 
 Select the correct answer:
-', '**Idea:** 1 and 3. Among tribes there was **bride-price**, not dowry.
+', '**Answer: (B) 1 and 3 only.**
+
+### The idea
+Dowry or bride-price? Among the tribes the **groom** pays or works for her: the girl is worth something: a pair of hands.
+
+### This question, step by step
+1. no veil, even queens ✓
+2. **dowry** common among tribes ✗: **bride-price** (*ga-dhan*: again the body word!)
+3. widows marry again ✓
+4. **1 and 3 only**. Option **(B)**.
+
+### Why not the others
+- **(D) all** is the main trap: *dowry* is read quickly as "marriage gift".
+- **(A)**: forgets 3. **(C)** contains 2.
+
+### Kinds of marriage
+| | |
+|---|---|
+| ***Chaklang*** | Ahom: sword and *temi* given, forefathers read out |
+| *Hom* | Brahmin way |
+| *Gandharva*: elope (*poluai nia*) | many tribes |
+| *Chapanibha* | groom lives and works at the bride''s house |
+
+### Women''s work
+**weaving**: each girl; *Momai Tamuli''s* order; **Gandhi 1921**: "Assamese women weave fairy tales in cloth."
+
+### Shadows
+queens died with the king in the maidam in older times; slaves; many wives of the great.
+
+Today: dowry law 1961; in Assam still rarer than in the north.
+
+```remember
+No veil, no dowry: **bride-price**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is correct about women in the Ahom period? 1. There was no purdah; even queens moved unveiled. 2. Dowry was common among the tribes....'), stem_md = 'Which of the following is correct about women in the Ahom period?
@@ -91219,7 +102296,40 @@ Select the correct answer:
 3. Widow remarriage was accepted among the tribes.
 
 Select the correct answer:
-', solution_md = '**Idea:** 1 and 3. Among tribes there was **bride-price**, not dowry.
+', solution_md = '**Answer: (B) 1 and 3 only.**
+
+### The idea
+Dowry or bride-price? Among the tribes the **groom** pays or works for her: the girl is worth something: a pair of hands.
+
+### This question, step by step
+1. no veil, even queens ✓
+2. **dowry** common among tribes ✗: **bride-price** (*ga-dhan*: again the body word!)
+3. widows marry again ✓
+4. **1 and 3 only**. Option **(B)**.
+
+### Why not the others
+- **(D) all** is the main trap: *dowry* is read quickly as "marriage gift".
+- **(A)**: forgets 3. **(C)** contains 2.
+
+### Kinds of marriage
+| | |
+|---|---|
+| ***Chaklang*** | Ahom: sword and *temi* given, forefathers read out |
+| *Hom* | Brahmin way |
+| *Gandharva*: elope (*poluai nia*) | many tribes |
+| *Chapanibha* | groom lives and works at the bride''s house |
+
+### Women''s work
+**weaving**: each girl; *Momai Tamuli''s* order; **Gandhi 1921**: "Assamese women weave fairy tales in cloth."
+
+### Shadows
+queens died with the king in the maidam in older times; slaves; many wives of the great.
+
+Today: dowry law 1961; in Assam still rarer than in the north.
+
+```remember
+No veil, no dowry: **bride-price**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91245,11 +102355,61 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who recorded that Assamese queens moved freely without purdah?', 'Who recorded that Assamese queens moved freely without purdah?
-', '**Idea:** **Shihabuddin Talish**, who came with **Mir Jumla** (1662).
+', '**Answer: (B) Shihabuddin Talish.**
+
+### The idea
+Who saw the palace from inside and wondered? The Muslim clerk of **Mir Jumla**: for him it was strange: **Talish**.
+
+### This question, step by step
+→ **Shihabuddin Talish**. Option **(B)**.
+
+### Why not the others
+- **(A) Mirza Nathan** is the main trap: also a Mughal reporter; but he came only to Kamrup, not to the Ahom court.
+- **(D) Chevalier**: a Frenchman wouldn''t wonder about a missing veil.
+- **(C) Welsh**: 1792.
+
+**Who wonders, writes it down**: each traveller notes what''s different from his home.
+
+### Talish says
+"The Rajahs of this country have never raised the finger of request for a bride ...; the wives of the Raja and the peasants alike do **not veil their faces** before anybody and move about in the market places with bare heads."
+
+And on men: strong, big eaters, eat all flesh; no turban, bare feet; houses of wood and bamboo, no brick except gates.
+
+### *Si-yu-ki* and *Fathiya*
+two best outside reports of old Assam: 643 and 1662: a thousand years apart!
+
+```remember
+Wonders about the missing veil: **Talish**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who recorded that Assamese queens moved freely without purdah?'), stem_md = 'Who recorded that Assamese queens moved freely without purdah?
-', solution_md = '**Idea:** **Shihabuddin Talish**, who came with **Mir Jumla** (1662).
+', solution_md = '**Answer: (B) Shihabuddin Talish.**
+
+### The idea
+Who saw the palace from inside and wondered? The Muslim clerk of **Mir Jumla**: for him it was strange: **Talish**.
+
+### This question, step by step
+→ **Shihabuddin Talish**. Option **(B)**.
+
+### Why not the others
+- **(A) Mirza Nathan** is the main trap: also a Mughal reporter; but he came only to Kamrup, not to the Ahom court.
+- **(D) Chevalier**: a Frenchman wouldn''t wonder about a missing veil.
+- **(C) Welsh**: 1792.
+
+**Who wonders, writes it down**: each traveller notes what''s different from his home.
+
+### Talish says
+"The Rajahs of this country have never raised the finger of request for a bride ...; the wives of the Raja and the peasants alike do **not veil their faces** before anybody and move about in the market places with bare heads."
+
+And on men: strong, big eaters, eat all flesh; no turban, bare feet; houses of wood and bamboo, no brick except gates.
+
+### *Si-yu-ki* and *Fathiya*
+two best outside reports of old Assam: 643 and 1662: a thousand years apart!
+
+```remember
+Wonders about the missing veil: **Talish**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91275,11 +102435,73 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Under Ahom family custom among commoners:', 'Under Ahom family custom among commoners:
-', '**Idea:** The **youngest son** got first choice; **daughters had no share** of paternal property (but could claim bridal gifts and maintenance).
+', '**Answer: (B) The youngest son got the first choice when property was divided.**
+
+### The idea, as a story
+Father dies. The older sons have long built houses of their own. Who stayed with the parents to the end? The **youngest**. So he chooses first, mostly the old house. That''s fair.
+
+### This question
+→ **the youngest son got the first choice**. Option **(B)**.
+
+### Why not the others
+- **(A) Daughters equal shares**: only since **2005** (Hindu Succession Amendment). The main trap for modern ears.
+- **(C) Eldest daughter gets the house**: among the **Khasi** the **youngest daughter** (*ka khadduh*).
+- **(D) To the temple**: no.
+
+### Who inherits? Three customs
+| People | |
+|---|---|
+| Hindu (north, old) | sons equally |
+| **Ahom commoners** | sons; **youngest** chooses first |
+| **Khasi, Jaintia, Garo** | through the **mother** |
+| Europe''s nobles | **eldest** son |
+
+### Word
+*ultimogeniture*: right of the last-born; *primogeniture*: of the first-born.
+
+Hindu law in Assam: **Dayabhaga** (Jimutavahana), as in Bengal; the rest of India: *Mitakshara*. A typical question!
+
+### Daughters
+brought gifts at marriage; loom and cloth.
+
+```remember
+Stayed longest, **chooses first**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Under Ahom family custom among commoners:'), stem_md = 'Under Ahom family custom among commoners:
-', solution_md = '**Idea:** The **youngest son** got first choice; **daughters had no share** of paternal property (but could claim bridal gifts and maintenance).
+', solution_md = '**Answer: (B) The youngest son got the first choice when property was divided.**
+
+### The idea, as a story
+Father dies. The older sons have long built houses of their own. Who stayed with the parents to the end? The **youngest**. So he chooses first, mostly the old house. That''s fair.
+
+### This question
+→ **the youngest son got the first choice**. Option **(B)**.
+
+### Why not the others
+- **(A) Daughters equal shares**: only since **2005** (Hindu Succession Amendment). The main trap for modern ears.
+- **(C) Eldest daughter gets the house**: among the **Khasi** the **youngest daughter** (*ka khadduh*).
+- **(D) To the temple**: no.
+
+### Who inherits? Three customs
+| People | |
+|---|---|
+| Hindu (north, old) | sons equally |
+| **Ahom commoners** | sons; **youngest** chooses first |
+| **Khasi, Jaintia, Garo** | through the **mother** |
+| Europe''s nobles | **eldest** son |
+
+### Word
+*ultimogeniture*: right of the last-born; *primogeniture*: of the first-born.
+
+Hindu law in Assam: **Dayabhaga** (Jimutavahana), as in Bengal; the rest of India: *Mitakshara*. A typical question!
+
+### Daughters
+brought gifts at marriage; loom and cloth.
+
+```remember
+Stayed longest, **chooses first**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91305,11 +102527,85 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Battle of Saraighat (1671) was fought during the reign of: (the topic Saraighat, the golden age and the Moamoria revolt (1663–1795))', 'The Battle of Saraighat (1671) was fought during the reign of: (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
-', '**Idea:** **Udayaditya Singha**; Chakradhvaj appointed Lachit and lost Alaboi (1669).
+', '**Answer: (B) Udayaditya Singha.**
+
+### The idea
+1667 **Chakra** appoints · 1669 Alaboi **Chakra** · 1670 † · **1671 Udayaditya** · 1682 Gadadhar
+
+### This question, step by step
+→ **Udayaditya Singha**. Option **(B)**.
+
+### Why not the others
+- **(A) Chakradhvaj** is the main trap: three of the great moments are his; not this one.
+- **(C) Gadadhar**: Itakhuli.
+- **(D) Jayadhvaj**: 1662-63.
+
+### Saraighat in numbers
+| | |
+|---|---|
+| month | **March 1671** |
+| river there | about 1 km wide: the narrowest |
+| Mughal | 4,000 dead, three admirals |
+| Lachit | seven boats at first |
+
+### Who''s who
+| Ahom | Mughal |
+|---|---|
+| **Lachit** Barphukan | **Ram Singh** |
+| **Atan** Buragohain | Rashid Khan |
+| Bagh Hazarika | **Munnawar Khan** (fleet) |
+| King Udayaditya | Emperor Aurangzeb |
+| | Shaista Khan (Bengal) |
+
+### A fine letter
+King Udayaditya before the battle allowed peace; Atan wrote: "What if he comes again next year?" So one fought on.
+
+*Sarai* = tray; *ghat* = landing.
+
+```remember
+Sun**rise** king: **Udayaditya 1671**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Battle of Saraighat (1671) was fought during the reign of: (the topic Saraighat, the golden age and the Moamoria revolt (1663–1795))'), stem_md = 'The Battle of Saraighat (1671) was fought during the reign of: (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
-', solution_md = '**Idea:** **Udayaditya Singha**; Chakradhvaj appointed Lachit and lost Alaboi (1669).
+', solution_md = '**Answer: (B) Udayaditya Singha.**
+
+### The idea
+1667 **Chakra** appoints · 1669 Alaboi **Chakra** · 1670 † · **1671 Udayaditya** · 1682 Gadadhar
+
+### This question, step by step
+→ **Udayaditya Singha**. Option **(B)**.
+
+### Why not the others
+- **(A) Chakradhvaj** is the main trap: three of the great moments are his; not this one.
+- **(C) Gadadhar**: Itakhuli.
+- **(D) Jayadhvaj**: 1662-63.
+
+### Saraighat in numbers
+| | |
+|---|---|
+| month | **March 1671** |
+| river there | about 1 km wide: the narrowest |
+| Mughal | 4,000 dead, three admirals |
+| Lachit | seven boats at first |
+
+### Who''s who
+| Ahom | Mughal |
+|---|---|
+| **Lachit** Barphukan | **Ram Singh** |
+| **Atan** Buragohain | Rashid Khan |
+| Bagh Hazarika | **Munnawar Khan** (fleet) |
+| King Udayaditya | Emperor Aurangzeb |
+| | Shaista Khan (Bengal) |
+
+### A fine letter
+King Udayaditya before the battle allowed peace; Atan wrote: "What if he comes again next year?" So one fought on.
+
+*Sarai* = tray; *ghat* = landing.
+
+```remember
+Sun**rise** king: **Udayaditya 1671**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91335,11 +102631,73 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The commercial treaty of 1793 between Gaurinath Singha and the British fixed import and export duties at: (the topic Saraighat, the golden age and the...', 'The commercial treaty of 1793 between Gaurinath Singha and the British fixed import and export duties at: (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
-', '**Idea:** **10%** each; rice and grain were **exempt**; agents got **12%** commission.
+', '**Answer: (B) 10%.**
+
+### The idea
+Treaty 1793: **10 - 10 - 0 - 12**: import 10%, export 10%, rice 0, agents 12.
+
+### This question, step by step
+→ **10%**. Option **(B)**.
+
+### Why not the others
+- **(C) 12%** is the main trap: the **agents''** share: a true number in the wrong place.
+- **(A) 5%**, **(D) 15%**: no.
+
+### Do a sum
+Salt worth 5,000 rupees comes in: duty 500; the agent keeps 12% of the duty: 60; the king gets 440.
+
+### Before it
+At Hadira Chowki the *Duaria Barua* had let nobody through and earned himself: one kept the trade with a few hands. The treaty wanted free trade.
+
+### Who gained?
+The British: they got the first foothold; **Goalpara** merchants: *Raush*, *Bogle*. King Gaurinath hoped for soldiers: Shore called them back.
+
+### Trade treaties in one line
+**1793 Gaurinath** · 1826 Burma · 1833 Purandar (not trade)
+
+### Same number today
+IGST, customs duty: *basic customs duty* on many goods is 10%: easy to compare.
+
+And in the FTAs of 2026 it goes towards 0.
+
+```remember
+**Ten in, ten out**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The commercial treaty of 1793 between Gaurinath Singha and the British fixed import and export duties at: (the topic Saraighat, the golden age and the...'), stem_md = 'The commercial treaty of 1793 between Gaurinath Singha and the British fixed import and export duties at: (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
-', solution_md = '**Idea:** **10%** each; rice and grain were **exempt**; agents got **12%** commission.
+', solution_md = '**Answer: (B) 10%.**
+
+### The idea
+Treaty 1793: **10 - 10 - 0 - 12**: import 10%, export 10%, rice 0, agents 12.
+
+### This question, step by step
+→ **10%**. Option **(B)**.
+
+### Why not the others
+- **(C) 12%** is the main trap: the **agents''** share: a true number in the wrong place.
+- **(A) 5%**, **(D) 15%**: no.
+
+### Do a sum
+Salt worth 5,000 rupees comes in: duty 500; the agent keeps 12% of the duty: 60; the king gets 440.
+
+### Before it
+At Hadira Chowki the *Duaria Barua* had let nobody through and earned himself: one kept the trade with a few hands. The treaty wanted free trade.
+
+### Who gained?
+The British: they got the first foothold; **Goalpara** merchants: *Raush*, *Bogle*. King Gaurinath hoped for soldiers: Shore called them back.
+
+### Trade treaties in one line
+**1793 Gaurinath** · 1826 Burma · 1833 Purandar (not trade)
+
+### Same number today
+IGST, customs duty: *basic customs duty* on many goods is 10%: easy to compare.
+
+And in the FTAs of 2026 it goes towards 0.
+
+```remember
+**Ten in, ten out**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91365,11 +102723,81 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Under the paik system, a Hazarika was in charge of about how many paiks? (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))', 'Under the paik system, a Hazarika was in charge of about how many paiks? (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
-', '**Idea:** **1,000** (Bora 20, Saikia 100, Hazarika 1,000, Rajkhowa ~3,000, Phukan 6,000).
+', '**Answer: (C) 1,000.**
+
+### The idea
+***Hazar*** = **thousand** (Persian). The answer is in the word.
+
+### This question, step by step
+→ **1,000**. Option **(C)**.
+
+### Why not the others
+- **(B) 100**: Saikia (*sa* = hundred). The main trap.
+- **(A) 20**: Bora.
+- **(D) 6,000**: Phukan.
+
+### Whole ladder
+Bora 20 → Saikia 100 → **Hazarika 1,000** → Rajkhowa 3,000 → Phukan 6,000
+
+### Try it
+A Phukan wants 1 paik from each got of 4 for road work: $6000/4 = 1500$ men at once.
+
+So the great armies in the Buranjis aren''t pure fantasy.
+
+### Famous names
+| | |
+|---|---|
+| **Bhupen Hazarika** | singer |
+| **Bagh Hazarika** | Saraighat |
+| **Atul Chandra Hazarika** | poet, playwright |
+| Dutiram Hazarika | Kali Bharat Buranji |
+
+*Hazari* mansabdar: with the Mughals too: rank 1,000.
+
+*Hazaribagh* = thousand gardens; *Hazratganj* isn''t the same word.
+
+```remember
+**Hazar = 1000**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h07-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Under the paik system, a Hazarika was in charge of about how many paiks? (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))'), stem_md = 'Under the paik system, a Hazarika was in charge of about how many paiks? (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
-', solution_md = '**Idea:** **1,000** (Bora 20, Saikia 100, Hazarika 1,000, Rajkhowa ~3,000, Phukan 6,000).
+', solution_md = '**Answer: (C) 1,000.**
+
+### The idea
+***Hazar*** = **thousand** (Persian). The answer is in the word.
+
+### This question, step by step
+→ **1,000**. Option **(C)**.
+
+### Why not the others
+- **(B) 100**: Saikia (*sa* = hundred). The main trap.
+- **(A) 20**: Bora.
+- **(D) 6,000**: Phukan.
+
+### Whole ladder
+Bora 20 → Saikia 100 → **Hazarika 1,000** → Rajkhowa 3,000 → Phukan 6,000
+
+### Try it
+A Phukan wants 1 paik from each got of 4 for road work: $6000/4 = 1500$ men at once.
+
+So the great armies in the Buranjis aren''t pure fantasy.
+
+### Famous names
+| | |
+|---|---|
+| **Bhupen Hazarika** | singer |
+| **Bagh Hazarika** | Saraighat |
+| **Atul Chandra Hazarika** | poet, playwright |
+| Dutiram Hazarika | Kali Bharat Buranji |
+
+*Hazari* mansabdar: with the Mughals too: rank 1,000.
+
+*Hazaribagh* = thousand gardens; *Hazratganj* isn''t the same word.
+
+```remember
+**Hazar = 1000**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h07-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91395,11 +102823,77 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The First Anglo-Burmese War was declared in March 1824 by which Governor-General?', 'The First Anglo-Burmese War was declared in March 1824 by which Governor-General?
-', '**Idea:** **Lord Amherst** (1823–28) declared war on **5 March 1824**. Hastings was before him; Bentinck (1828–35) and Auckland (1836–42) came after.
+', '**Answer: (D) Lord Amherst.**
+
+### The idea
+Put the Governors-General in a row and mark the wars:
+
+**Hastings** (to 1823) → **Amherst** (1823-28): Burma → **Bentinck** (1828-35): peace, reform → **Auckland** (1836-42): Afghanistan
+
+### This question, step by step
+March **1824** → **Amherst**. Option **(D)**.
+
+### Why not the others
+- **(A) Lord Hastings** is the main trap: he had sent Badan Chandra away in 1816; gone before the war.
+- **(C) Bentinck**: put Purandar back (1833).
+- **(B) Auckland**: took Upper Assam again (1838).
+
+### Governors-General and the North-East
+| Governor-General | Did |
+|---|---|
+| Cornwallis | sends Welsh 1792 |
+| Shore | calls him back 1794 |
+| **Amherst** | **war 1824, Yandabo 1826**; Lower Assam 1828 |
+| Bentinck | Cachar 1832, Jaintia 1835, Purandar 1833 |
+| Auckland | Upper Assam 1838 |
+| Ellenborough | Matak 1842 |
+| Dalhousie | North Cachar 1854 |
+
+With this table all annexation questions are answered.
+
+### Why war just then?
+Burmese on both sides: Cachar in the north, Shahpuri island in the south; Bengal felt in a pair of tongs.
+
+```remember
+**A**mherst fights **A**va; Bentinck reforms.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The First Anglo-Burmese War was declared in March 1824 by which Governor-General?'), stem_md = 'The First Anglo-Burmese War was declared in March 1824 by which Governor-General?
-', solution_md = '**Idea:** **Lord Amherst** (1823–28) declared war on **5 March 1824**. Hastings was before him; Bentinck (1828–35) and Auckland (1836–42) came after.
+', solution_md = '**Answer: (D) Lord Amherst.**
+
+### The idea
+Put the Governors-General in a row and mark the wars:
+
+**Hastings** (to 1823) → **Amherst** (1823-28): Burma → **Bentinck** (1828-35): peace, reform → **Auckland** (1836-42): Afghanistan
+
+### This question, step by step
+March **1824** → **Amherst**. Option **(D)**.
+
+### Why not the others
+- **(A) Lord Hastings** is the main trap: he had sent Badan Chandra away in 1816; gone before the war.
+- **(C) Bentinck**: put Purandar back (1833).
+- **(B) Auckland**: took Upper Assam again (1838).
+
+### Governors-General and the North-East
+| Governor-General | Did |
+|---|---|
+| Cornwallis | sends Welsh 1792 |
+| Shore | calls him back 1794 |
+| **Amherst** | **war 1824, Yandabo 1826**; Lower Assam 1828 |
+| Bentinck | Cachar 1832, Jaintia 1835, Purandar 1833 |
+| Auckland | Upper Assam 1838 |
+| Ellenborough | Matak 1842 |
+| Dalhousie | North Cachar 1854 |
+
+With this table all annexation questions are answered.
+
+### Why war just then?
+Burmese on both sides: Cachar in the north, Shahpuri island in the south; Bengal felt in a pair of tongs.
+
+```remember
+**A**mherst fights **A**va; Bentinck reforms.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91425,11 +102919,67 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In 1823 David Scott was appointed as', 'In 1823 David Scott was appointed as
-', '**Idea:** In **1823** Scott became **Agent to the Governor-General, North-East Frontier**. He became **Commissioner of Assam** only in **1828**.
+', '**Answer: (C) Agent to the Governor-General for the North-East Frontier.**
+
+### The idea, as a story
+A man, three hats, one after the other. 1823: watcher at the border: ***Agent to the Governor-General, North-East Frontier***. 1826: joint head of the new land. 1828: **Commissioner of Assam**. In 1823 Assam wasn''t British at all: so he couldn''t yet be its Commissioner.
+
+### This question
+→ **Agent to the Governor-General**. Option **(C)**.
+
+### Why not the others
+- **(A) Commissioner of Assam** is the main trap: his **later** hat, 1828.
+- **(B) Political Agent of Upper Assam**: John Bryan **Neufville**, later Adam **White**.
+- **(D) Resident at Ava**: Henry **Burney**, 1830.
+
+### David Scott (1786-1831)
+| | |
+|---|---|
+| before | judge in Rangpur; Garo hills 1822 |
+| 1824 | treaties with Cachar, Jaintia |
+| 1826 | treaties with Singphos, Khamtis, Mataks |
+| 1829 | road war with **U Tirot Sing** |
+| died | 20 August **1831**, Cherrapunji: grave there |
+
+He opposed burning of widows, freed 6,000 slaves of the Singphos, wanted missionaries for the hills.
+
+Successors: Robertson, Jenkins, Hopkinson.
+
+```remember
+**Agent 1823, Commissioner 1828**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In 1823 David Scott was appointed as'), stem_md = 'In 1823 David Scott was appointed as
-', solution_md = '**Idea:** In **1823** Scott became **Agent to the Governor-General, North-East Frontier**. He became **Commissioner of Assam** only in **1828**.
+', solution_md = '**Answer: (C) Agent to the Governor-General for the North-East Frontier.**
+
+### The idea, as a story
+A man, three hats, one after the other. 1823: watcher at the border: ***Agent to the Governor-General, North-East Frontier***. 1826: joint head of the new land. 1828: **Commissioner of Assam**. In 1823 Assam wasn''t British at all: so he couldn''t yet be its Commissioner.
+
+### This question
+→ **Agent to the Governor-General**. Option **(C)**.
+
+### Why not the others
+- **(A) Commissioner of Assam** is the main trap: his **later** hat, 1828.
+- **(B) Political Agent of Upper Assam**: John Bryan **Neufville**, later Adam **White**.
+- **(D) Resident at Ava**: Henry **Burney**, 1830.
+
+### David Scott (1786-1831)
+| | |
+|---|---|
+| before | judge in Rangpur; Garo hills 1822 |
+| 1824 | treaties with Cachar, Jaintia |
+| 1826 | treaties with Singphos, Khamtis, Mataks |
+| 1829 | road war with **U Tirot Sing** |
+| died | 20 August **1831**, Cherrapunji: grave there |
+
+He opposed burning of widows, freed 6,000 slaves of the Singphos, wanted missionaries for the hills.
+
+Successors: Robertson, Jenkins, Hopkinson.
+
+```remember
+**Agent 1823, Commissioner 1828**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91461,7 +103011,44 @@ Select the correct answer:
 4. The Ahom king''s request to the British for help under the Treaty of Guwahati.
 
 Select the correct answer:
-', '**Idea:** 1, 2 and 3 are real causes. Statement 4 is wrong: the **Treaty of Guwahati** was signed only in **1833**, long after the war.
+', '**Answer: (A) 1, 2 and 3 only.**
+
+### The idea
+Causes must be older than the war. Which "treaty" is too young? **Guwahati: 1833**.
+
+### This question, step by step
+1. Burmese in Cachar, threat to Jaintia ✓
+2. **Shahpuri** island, September 1823 ✓
+3. "Give us the refugees!" (Chandrakanta, Purandar, Arakanese) ✓
+4. Treaty of Guwahati ✗: nine years later.
+
+→ **1, 2 and 3 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap: a request for help sounds natural; and the treaty is real.
+- **(B)**: forgets 3.
+- **(C)** contains 4.
+
+### Causes, sorted
+| | |
+|---|---|
+| deep | two growing powers touch each other: Arakan 1785, Assam 1821 |
+| quarrels | refugees |
+| **spark** | Shahpuri, a sandbank at the mouth of the **Naf** |
+
+### Big claims
+The Burmese wanted even Bengal''s Chittagong, Dhaka and Murshidabad: "once they belonged to Arakan".
+
+### *Refugee* as a cause of war
+| | |
+|---|---|
+| 1615 | Balinarayan (Ahom-Mughal) |
+| **1824** | Assam princes (Burma-British) |
+| 1971 | one crore refugees (India-Pakistan) |
+
+```remember
+**Cachar, Shahpuri, refugees**: 1833 is too late.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following as causes of the First Anglo-Burmese War: 1. Burmese moves into Cachar and threats to Jaintia. 2. The Burmese attack on Shahpuri...'), stem_md = 'Consider the following as causes of the First Anglo-Burmese War:
@@ -91471,7 +103058,44 @@ Select the correct answer:
 4. The Ahom king''s request to the British for help under the Treaty of Guwahati.
 
 Select the correct answer:
-', solution_md = '**Idea:** 1, 2 and 3 are real causes. Statement 4 is wrong: the **Treaty of Guwahati** was signed only in **1833**, long after the war.
+', solution_md = '**Answer: (A) 1, 2 and 3 only.**
+
+### The idea
+Causes must be older than the war. Which "treaty" is too young? **Guwahati: 1833**.
+
+### This question, step by step
+1. Burmese in Cachar, threat to Jaintia ✓
+2. **Shahpuri** island, September 1823 ✓
+3. "Give us the refugees!" (Chandrakanta, Purandar, Arakanese) ✓
+4. Treaty of Guwahati ✗: nine years later.
+
+→ **1, 2 and 3 only**. Option **(A)**.
+
+### Why not the others
+- **(D) all** is the main trap: a request for help sounds natural; and the treaty is real.
+- **(B)**: forgets 3.
+- **(C)** contains 4.
+
+### Causes, sorted
+| | |
+|---|---|
+| deep | two growing powers touch each other: Arakan 1785, Assam 1821 |
+| quarrels | refugees |
+| **spark** | Shahpuri, a sandbank at the mouth of the **Naf** |
+
+### Big claims
+The Burmese wanted even Bengal''s Chittagong, Dhaka and Murshidabad: "once they belonged to Arakan".
+
+### *Refugee* as a cause of war
+| | |
+|---|---|
+| 1615 | Balinarayan (Ahom-Mughal) |
+| **1824** | Assam princes (Burma-British) |
+| 1971 | one crore refugees (India-Pakistan) |
+
+```remember
+**Cachar, Shahpuri, refugees**: 1833 is too late.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91497,11 +103121,65 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Burmese finally gave up Rangpur, the Ahom capital, to the British force under Colonel Richards in', 'The Burmese finally gave up Rangpur, the Ahom capital, to the British force under Colonel Richards in
-', '**Idea:** **31 January 1825.** The fighting in Assam was over by then; the treaty came a year later (**24 Feb 1826**).
+', '**Answer: (C) January 1825.**
+
+### The idea, as a story
+Cold season: the only time for war in Assam. Colonel **Richards** comes up from Guwahati. In **Rangpur** the Burmese quarrel among themselves; some want to fight, others to go. A Buddhist priest negotiates. **31 January 1825** they march out, nine hundred with their women, towards the Patkai; the rest had left before. The brick walls built by Rudra Singha see the red coats enter.
+
+### This question
+→ **January 1825**. Option **(C)**.
+
+### Why not the others
+- **(B) February 1826** is the main trap: the **treaty**; the fighting in Assam had been over for a year.
+- **(A) March 1824**: beginning; Guwahati taken.
+- **(D) April 1826**: ratification.
+
+### The war in Assam
+| Date | |
+|---|---|
+| March 1824 | Guwahati, without a fight |
+| May 1824 | back because of the rains; Burmese again in Kaliabor |
+| Oct. 1824 | new start |
+| **31 Jan 1825** | **Rangpur** |
+| 1825 | Singphos beaten; slaves freed |
+| 24 Feb 1826 | Yandabo |
+
+First commander: **McMorine**, died of cholera May 1824.
+
+```remember
+Fight ends **1825**, paper comes **1826**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Burmese finally gave up Rangpur, the Ahom capital, to the British force under Colonel Richards in'), stem_md = 'The Burmese finally gave up Rangpur, the Ahom capital, to the British force under Colonel Richards in
-', solution_md = '**Idea:** **31 January 1825.** The fighting in Assam was over by then; the treaty came a year later (**24 Feb 1826**).
+', solution_md = '**Answer: (C) January 1825.**
+
+### The idea, as a story
+Cold season: the only time for war in Assam. Colonel **Richards** comes up from Guwahati. In **Rangpur** the Burmese quarrel among themselves; some want to fight, others to go. A Buddhist priest negotiates. **31 January 1825** they march out, nine hundred with their women, towards the Patkai; the rest had left before. The brick walls built by Rudra Singha see the red coats enter.
+
+### This question
+→ **January 1825**. Option **(C)**.
+
+### Why not the others
+- **(B) February 1826** is the main trap: the **treaty**; the fighting in Assam had been over for a year.
+- **(A) March 1824**: beginning; Guwahati taken.
+- **(D) April 1826**: ratification.
+
+### The war in Assam
+| Date | |
+|---|---|
+| March 1824 | Guwahati, without a fight |
+| May 1824 | back because of the rains; Burmese again in Kaliabor |
+| Oct. 1824 | new start |
+| **31 Jan 1825** | **Rangpur** |
+| 1825 | Singphos beaten; slaves freed |
+| 24 Feb 1826 | Yandabo |
+
+First commander: **McMorine**, died of cholera May 1824.
+
+```remember
+Fight ends **1825**, paper comes **1826**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91527,11 +103205,67 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Maha Bandula, the Burmese general who had led the conquest of Assam, was killed in 1825 at', 'Maha Bandula, the Burmese general who had led the conquest of Assam, was killed in 1825 at
-', '**Idea:** He was killed by a British shell at **Danubyu** (April 1825) while defending Burma.
+', '**Answer: (D) Danubyu.**
+
+### The idea, as a story
+He conquered Assam in 1822 and had golden chains made, they say, to lead the Governor-General in. But when the British landed in **Rangoon** by sea, **Maha Bandula** was called back over the mountains: in the rains, 60,000 men. He lost near Rangoon, built a fort of teak at **Danubyu** on the Irrawaddy; walked up and down upright under his umbrella; **1 April 1825** a rocket hit him. Next morning the fort was empty.
+
+### This question
+→ **Danubyu**. Option **(D)**.
+
+### Why not the others
+- **(A) Rangoon** is the main trap: he fought there in December 1824 and lost.
+- **(C) Yandabo**: treaty, 1826.
+- **(B) Guwahati**: he was there earlier; not killed.
+
+### Two landings of a shell
+Similarly **Turenne** of France: one ball, war decided.
+
+### Burmese names
+| | |
+|---|---|
+| **Bandula** | general; national hero, a park in Yangon bears his name |
+| Mingimaha Tilowa | Assam 1821 |
+| Bagyidaw | king |
+
+### Two fronts
+By sea to Rangoon: this idea decided the war: you don''t fight where the enemy stands, but where his **heart** is.
+
+```remember
+Ban**dula** at **Danub**yu: April 1825.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Maha Bandula, the Burmese general who had led the conquest of Assam, was killed in 1825 at'), stem_md = 'Maha Bandula, the Burmese general who had led the conquest of Assam, was killed in 1825 at
-', solution_md = '**Idea:** He was killed by a British shell at **Danubyu** (April 1825) while defending Burma.
+', solution_md = '**Answer: (D) Danubyu.**
+
+### The idea, as a story
+He conquered Assam in 1822 and had golden chains made, they say, to lead the Governor-General in. But when the British landed in **Rangoon** by sea, **Maha Bandula** was called back over the mountains: in the rains, 60,000 men. He lost near Rangoon, built a fort of teak at **Danubyu** on the Irrawaddy; walked up and down upright under his umbrella; **1 April 1825** a rocket hit him. Next morning the fort was empty.
+
+### This question
+→ **Danubyu**. Option **(D)**.
+
+### Why not the others
+- **(A) Rangoon** is the main trap: he fought there in December 1824 and lost.
+- **(C) Yandabo**: treaty, 1826.
+- **(B) Guwahati**: he was there earlier; not killed.
+
+### Two landings of a shell
+Similarly **Turenne** of France: one ball, war decided.
+
+### Burmese names
+| | |
+|---|---|
+| **Bandula** | general; national hero, a park in Yangon bears his name |
+| Mingimaha Tilowa | Assam 1821 |
+| Bagyidaw | king |
+
+### Two fronts
+By sea to Rangoon: this idea decided the war: you don''t fight where the enemy stands, but where his **heart** is.
+
+```remember
+Ban**dula** at **Danub**yu: April 1825.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91557,11 +103291,83 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Treaty of Yandabo was signed on 24 February 1826 between', 'The Treaty of Yandabo was signed on 24 February 1826 between
-', '**Idea:** The parties were the **East India Company** and **His Majesty the King of Ava** (Bagyidaw). No Ahom ruler was a party.
+', '**Answer: (C) The East India Company and the King of Ava.**
+
+### The idea
+Who makes peace? Those who made war: **East India Company** and **Burma**. "King of **Ava**" is the old name for the king of Burma.
+
+### This question, step by step
+→ **the Company and the King of Ava**. Option **(C)**.
+
+### Why not the others
+- **(A) Company and Chandrakanta** is the main trap: the land in question was Assam: but no Assamese was asked.
+- **(B) British Crown and Siam**: the Crown rules only from 1858; Siam only gets named (Art. 10).
+- **(D) Ava and Manipur**: Manipur is a clause.
+
+### Words
+| Word | |
+|---|---|
+| **Company** | till 1858 |
+| **Crown** | from 1858 |
+| Ava | near Mandalay |
+| Burma | since 1989 *Myanmar* |
+
+"British Crown" before 1858 in an option → mostly wrong.
+
+### Lesson for politics
+A people that isn''t at the table is on the menu. So also Munich **1938**: Czechoslovakia wasn''t invited.
+
+### Treaties with an absent third
+| Treaty | Absent |
+|---|---|
+| **Yandabo 1826** | Assam |
+| Munich 1938 | Czechs |
+
+King: **Bagyidaw**; signed for him: Maha Min Hla Kyaw Htin.
+
+```remember
+War partners = peace partners: **Company + Ava**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Treaty of Yandabo was signed on 24 February 1826 between'), stem_md = 'The Treaty of Yandabo was signed on 24 February 1826 between
-', solution_md = '**Idea:** The parties were the **East India Company** and **His Majesty the King of Ava** (Bagyidaw). No Ahom ruler was a party.
+', solution_md = '**Answer: (C) The East India Company and the King of Ava.**
+
+### The idea
+Who makes peace? Those who made war: **East India Company** and **Burma**. "King of **Ava**" is the old name for the king of Burma.
+
+### This question, step by step
+→ **the Company and the King of Ava**. Option **(C)**.
+
+### Why not the others
+- **(A) Company and Chandrakanta** is the main trap: the land in question was Assam: but no Assamese was asked.
+- **(B) British Crown and Siam**: the Crown rules only from 1858; Siam only gets named (Art. 10).
+- **(D) Ava and Manipur**: Manipur is a clause.
+
+### Words
+| Word | |
+|---|---|
+| **Company** | till 1858 |
+| **Crown** | from 1858 |
+| Ava | near Mandalay |
+| Burma | since 1989 *Myanmar* |
+
+"British Crown" before 1858 in an option → mostly wrong.
+
+### Lesson for politics
+A people that isn''t at the table is on the menu. So also Munich **1938**: Czechoslovakia wasn''t invited.
+
+### Treaties with an absent third
+| Treaty | Absent |
+|---|---|
+| **Yandabo 1826** | Assam |
+| Munich 1938 | Czechs |
+
+King: **Bagyidaw**; signed for him: Maha Min Hla Kyaw Htin.
+
+```remember
+War partners = peace partners: **Company + Ava**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91587,11 +103393,71 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Yandabo, where the treaty of 1826 was signed, is located', 'Yandabo, where the treaty of 1826 was signed, is located
-', '**Idea:** Yandabo is a village on the **Irrawaddy** in **Burma (Myanmar)**, about four days'' march from the capital **Ava**.
+', '**Answer: (C) on the Irrawaddy river near Ava in Burma.**
+
+### The idea, as a story
+The British go up the **Irrawaddy**: Prome, Pagan ... only four days more to the capital. The king sends his people down the river: "Stop! We sign." The place where they meet: a village, **Yandabo**, on the bank; under a tree a tent of silk.
+
+### This question
+→ **on the Irrawaddy near Ava**. Option **(C)**.
+
+### Why not the others
+- **(A) Near Sadiya** is the main trap: the treaty is so important for Assam that one looks for it there.
+- **(B) Kabaw valley**: between Manipur and Burma: given to Burma in 1834.
+- **(D) Chittagong**: Shahpuri is near it: the start of the war.
+
+### Where were Assam''s treaties signed?
+| Treaty | Place |
+|---|---|
+| Majuli 1563 | Assam |
+| Asurar Ali 1639 | near Guwahati |
+| Ghilajharighat 1663 | Namrup |
+| **Yandabo 1826** | **Burma** |
+| Guwahati 1833 | Guwahati |
+| **Assam Accord 1985** | New **Delhi** |
+
+### River
+**Irrawaddy** (*Ayeyarwady*): about 2,200 km; Mandalay, Pagan; Orwell and Kipling wrote about it. Rice delta.
+
+"Yandaboo", "Yandabu", "Yandabo": all the same.
+
+```remember
+Fate of Assam signed on the **Irrawaddy**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Yandabo, where the treaty of 1826 was signed, is located'), stem_md = 'Yandabo, where the treaty of 1826 was signed, is located
-', solution_md = '**Idea:** Yandabo is a village on the **Irrawaddy** in **Burma (Myanmar)**, about four days'' march from the capital **Ava**.
+', solution_md = '**Answer: (C) on the Irrawaddy river near Ava in Burma.**
+
+### The idea, as a story
+The British go up the **Irrawaddy**: Prome, Pagan ... only four days more to the capital. The king sends his people down the river: "Stop! We sign." The place where they meet: a village, **Yandabo**, on the bank; under a tree a tent of silk.
+
+### This question
+→ **on the Irrawaddy near Ava**. Option **(C)**.
+
+### Why not the others
+- **(A) Near Sadiya** is the main trap: the treaty is so important for Assam that one looks for it there.
+- **(B) Kabaw valley**: between Manipur and Burma: given to Burma in 1834.
+- **(D) Chittagong**: Shahpuri is near it: the start of the war.
+
+### Where were Assam''s treaties signed?
+| Treaty | Place |
+|---|---|
+| Majuli 1563 | Assam |
+| Asurar Ali 1639 | near Guwahati |
+| Ghilajharighat 1663 | Namrup |
+| **Yandabo 1826** | **Burma** |
+| Guwahati 1833 | Guwahati |
+| **Assam Accord 1985** | New **Delhi** |
+
+### River
+**Irrawaddy** (*Ayeyarwady*): about 2,200 km; Mandalay, Pagan; Orwell and Kipling wrote about it. Rice delta.
+
+"Yandaboo", "Yandabu", "Yandabo": all the same.
+
+```remember
+Fate of Assam signed on the **Irrawaddy**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91623,7 +103489,39 @@ Select the correct answer:
 4. Captain Henry Ducie Chads
 
 Select the correct answer:
-', '**Idea:** **Campbell, Robertson and Chads** signed. **David Scott** was in Assam as Agent; he did not sign.
+', '**Answer: (D) 1, 2 and 4 only.**
+
+### The idea
+Who was **in Burma** with the army? General **Campbell**, civil commissioner **Robertson**, navy captain **Chads**. **Scott** was in Assam, 1,000 km away.
+
+### This question, step by step
+→ **1, 2 and 4 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap: Scott is the best known name of this time.
+- **(A)**, **(C)** contain 3.
+
+### Three men, three jobs
+| Name | |
+|---|---|
+| **Archibald Campbell** | general |
+| **T. C. Robertson** | civil: later Commissioner of **Assam** |
+| **Henry Ducie Chads** | navy: ships on the Irrawaddy |
+
+army + civil + navy: so easy to keep.
+
+### A first
+In this war the first **steamship** in battle: the ***Diana***: the Burmese called it "fire devil". A few years later steamers came up the Brahmaputra.
+
+### Scott at the same time
+prepared the treaties with Singphos and Khamtis (May 1826) and counted the houses of Kamrup.
+
+### Test-taker''s rule
+Ask of each name: *Where was he at that moment?* It helps with treaties, battles and meetings.
+
+```remember
+Army, civil, navy: **Campbell, Robertson, Chads**; no Scott.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following signed the Treaty of Yandabo on behalf of the British? 1. Sir Archibald Campbell 2. Thomas Campbell Robertson 3. David Scott 4....'), stem_md = 'Which of the following signed the Treaty of Yandabo on behalf of the British?
@@ -91633,7 +103531,39 @@ Select the correct answer:
 4. Captain Henry Ducie Chads
 
 Select the correct answer:
-', solution_md = '**Idea:** **Campbell, Robertson and Chads** signed. **David Scott** was in Assam as Agent; he did not sign.
+', solution_md = '**Answer: (D) 1, 2 and 4 only.**
+
+### The idea
+Who was **in Burma** with the army? General **Campbell**, civil commissioner **Robertson**, navy captain **Chads**. **Scott** was in Assam, 1,000 km away.
+
+### This question, step by step
+→ **1, 2 and 4 only**. Option **(D)**.
+
+### Why not the others
+- **(B) all** is the main trap: Scott is the best known name of this time.
+- **(A)**, **(C)** contain 3.
+
+### Three men, three jobs
+| Name | |
+|---|---|
+| **Archibald Campbell** | general |
+| **T. C. Robertson** | civil: later Commissioner of **Assam** |
+| **Henry Ducie Chads** | navy: ships on the Irrawaddy |
+
+army + civil + navy: so easy to keep.
+
+### A first
+In this war the first **steamship** in battle: the ***Diana***: the Burmese called it "fire devil". A few years later steamers came up the Brahmaputra.
+
+### Scott at the same time
+prepared the treaties with Singphos and Khamtis (May 1826) and counted the houses of Kamrup.
+
+### Test-taker''s rule
+Ask of each name: *Where was he at that moment?* It helps with treaties, battles and meetings.
+
+```remember
+Army, civil, navy: **Campbell, Robertson, Chads**; no Scott.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91659,11 +103589,71 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Under Article 2 of the Treaty of Yandabo, the King of Ava', 'Under Article 2 of the Treaty of Yandabo, the King of Ava
-', '**Idea:** Art. 2: Burma **renounces all claims** on **Assam and its dependencies** and the states of **Cachar and Jaintia**. It did not name any new ruler for Assam.
+', '**Answer: (A) renounced all claims on Assam, Cachar and Jaintia.**
+
+### The idea
+Article 2 in a word: **hands off**: Burma gives up *all claims* on **Assam, Cachar, Jaintia**, and won''t mix in there.
+
+### This question, step by step
+→ **renounced all claims on Assam, Cachar and Jaintia**. Option **(A)**.
+
+### Why not the others
+- **(C) Ceded Assam to the Crown for one crore** is the main trap: *one crore* is right, but Burma **pays** it! And Assam wasn''t ceded, only renounced.
+- **(B) Handed to Purandar**: 1833.
+- **(D) Shared**: no.
+
+### Renounce or cede?
+| Word | Means | Land |
+|---|---|---|
+| **renounce** | "I give up my claim" | **Assam, Cachar, Jaintia** |
+| **cede** | "I give it to you" | **Arakan, Tenasserim** |
+
+This small difference of law opened the question: whose is Assam now? The Company answered itself.
+
+### Articles
+1 peace · **2 Assam** · 3 Arakan · 4 Tenasserim · **5 one crore** · 6 no revenge · 7 envoys · 9 ships · 10 Siam
+
+(and Manipur: in Article 2 as well: **Gambhir Singh**)
+
+Sikkim gave Darjeeling 1835: *ceded* as gift.
+
+```remember
+Assam **renounced**, Arakan **ceded**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Under Article 2 of the Treaty of Yandabo, the King of Ava'), stem_md = 'Under Article 2 of the Treaty of Yandabo, the King of Ava
-', solution_md = '**Idea:** Art. 2: Burma **renounces all claims** on **Assam and its dependencies** and the states of **Cachar and Jaintia**. It did not name any new ruler for Assam.
+', solution_md = '**Answer: (A) renounced all claims on Assam, Cachar and Jaintia.**
+
+### The idea
+Article 2 in a word: **hands off**: Burma gives up *all claims* on **Assam, Cachar, Jaintia**, and won''t mix in there.
+
+### This question, step by step
+→ **renounced all claims on Assam, Cachar and Jaintia**. Option **(A)**.
+
+### Why not the others
+- **(C) Ceded Assam to the Crown for one crore** is the main trap: *one crore* is right, but Burma **pays** it! And Assam wasn''t ceded, only renounced.
+- **(B) Handed to Purandar**: 1833.
+- **(D) Shared**: no.
+
+### Renounce or cede?
+| Word | Means | Land |
+|---|---|---|
+| **renounce** | "I give up my claim" | **Assam, Cachar, Jaintia** |
+| **cede** | "I give it to you" | **Arakan, Tenasserim** |
+
+This small difference of law opened the question: whose is Assam now? The Company answered itself.
+
+### Articles
+1 peace · **2 Assam** · 3 Arakan · 4 Tenasserim · **5 one crore** · 6 no revenge · 7 envoys · 9 ships · 10 Siam
+
+(and Manipur: in Article 2 as well: **Gambhir Singh**)
+
+Sikkim gave Darjeeling 1835: *ceded* as gift.
+
+```remember
+Assam **renounced**, Arakan **ceded**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91689,11 +103679,65 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who was recognised as the Raja of Manipur under the Treaty of Yandabo?', 'Who was recognised as the Raja of Manipur under the Treaty of Yandabo?
-', '**Idea:** **Gambhir Singh**, who had freed Manipur with the British-armed **Manipur Levy**.
+', '**Answer: (C) Gambhir Singh.**
+
+### The idea, as a story
+Manipur was empty for seven years: *Chahi Taret Khuntakpa* (1819-26): the Burmese had driven out everybody. The prince **Gambhir Singh** gathers 500 refugees in Sylhet; the British give guns: ***Manipur Levy***. In June 1825 he frees the valley and drives the Burmese beyond the Ningthi. At Yandabo: "If he wishes to go back, the King of Ava shall not molest him."
+
+### This question
+→ **Gambhir Singh**. Option **(C)**.
+
+### Why not the others
+- **(A) Govinda Chandra**: **Cachar**. The main trap: also restored in these years.
+- **(D) Ram Singh**: Jaintia.
+- **(B) Tikendrajit**: Manipur, but **1891**: hanged.
+
+### Three small kings of 1824-26
+| King | Land | Afterwards |
+|---|---|---|
+| **Gambhir Singh** | **Manipur** | dies 1834 |
+| Govinda Chandra | Cachar | murdered 1830 |
+| Ram Singh | Jaintia | dies 1832 |
+
+### Later in Manipur
+1891: Anglo-Manipuri war: Quinton killed; **Tikendrajit** and General **Thangal** hanged on 13 August: *Patriots'' Day*. 1949: joins India. 21 January **1972**: state.
+
+Gambhir''s commander: **Nara Singh**.
+
+```remember
+Freed it himself: **Gambhir Singh, Manipur Levy**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who was recognised as the Raja of Manipur under the Treaty of Yandabo?'), stem_md = 'Who was recognised as the Raja of Manipur under the Treaty of Yandabo?
-', solution_md = '**Idea:** **Gambhir Singh**, who had freed Manipur with the British-armed **Manipur Levy**.
+', solution_md = '**Answer: (C) Gambhir Singh.**
+
+### The idea, as a story
+Manipur was empty for seven years: *Chahi Taret Khuntakpa* (1819-26): the Burmese had driven out everybody. The prince **Gambhir Singh** gathers 500 refugees in Sylhet; the British give guns: ***Manipur Levy***. In June 1825 he frees the valley and drives the Burmese beyond the Ningthi. At Yandabo: "If he wishes to go back, the King of Ava shall not molest him."
+
+### This question
+→ **Gambhir Singh**. Option **(C)**.
+
+### Why not the others
+- **(A) Govinda Chandra**: **Cachar**. The main trap: also restored in these years.
+- **(D) Ram Singh**: Jaintia.
+- **(B) Tikendrajit**: Manipur, but **1891**: hanged.
+
+### Three small kings of 1824-26
+| King | Land | Afterwards |
+|---|---|---|
+| **Gambhir Singh** | **Manipur** | dies 1834 |
+| Govinda Chandra | Cachar | murdered 1830 |
+| Ram Singh | Jaintia | dies 1832 |
+
+### Later in Manipur
+1891: Anglo-Manipuri war: Quinton killed; **Tikendrajit** and General **Thangal** hanged on 13 August: *Patriots'' Day*. 1949: joins India. 21 January **1972**: state.
+
+Gambhir''s commander: **Nara Singh**.
+
+```remember
+Freed it himself: **Gambhir Singh, Manipur Levy**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91719,11 +103763,71 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following was NOT a term of the Treaty of Yandabo?', 'Which of the following was NOT a term of the Treaty of Yandabo?
-', '**Idea:** No Ahom king was named in the treaty. Arakan/Tenasserim (Art. 3–4), one crore (Art. 5) and Siam (Art. 10) are all real terms.
+', '**Answer: (D) Burma recognised Chandrakanta Singha as the king of Assam.**
+
+### The idea
+Assam: only **silence**. So a named Ahom king can''t be in the treaty.
+
+### This question, step by step
+**NOT** a term → "recognised Chandrakanta". Option **(D)**.
+
+### Why not the others
+- **(A)** Arakan and Tenasserim ✓
+- **(B)** one crore ✓
+- **(C)** **Siam** included ✓: the main trap: what has Siam to do with it? It had been an ally of the British: Article 10 protects it from revenge.
+
+### NOT questions
+three true, one false: so tick what you know, and look at the rest twice. The surprising detail (Siam) is often true; the **smooth** one is false.
+
+### Whom does the treaty name?
+| Named | Not named |
+|---|---|
+| Gambhir Singh | Chandrakanta |
+| King of Siam | Purandar |
+| | any Assamese |
+
+### How did it feel in Assam?
+At first joy: "The Man are gone!" They welcomed the British as saviours. Two years later they understood: **Gomdhar Konwar**, 1828.
+
+**Maniram Dewan** as a young man was a friend and helper of Scott; in 1858 the British hanged him.
+
+```remember
+Siam **yes**, Ahom king **no**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following was NOT a term of the Treaty of Yandabo?'), stem_md = 'Which of the following was NOT a term of the Treaty of Yandabo?
-', solution_md = '**Idea:** No Ahom king was named in the treaty. Arakan/Tenasserim (Art. 3–4), one crore (Art. 5) and Siam (Art. 10) are all real terms.
+', solution_md = '**Answer: (D) Burma recognised Chandrakanta Singha as the king of Assam.**
+
+### The idea
+Assam: only **silence**. So a named Ahom king can''t be in the treaty.
+
+### This question, step by step
+**NOT** a term → "recognised Chandrakanta". Option **(D)**.
+
+### Why not the others
+- **(A)** Arakan and Tenasserim ✓
+- **(B)** one crore ✓
+- **(C)** **Siam** included ✓: the main trap: what has Siam to do with it? It had been an ally of the British: Article 10 protects it from revenge.
+
+### NOT questions
+three true, one false: so tick what you know, and look at the rest twice. The surprising detail (Siam) is often true; the **smooth** one is false.
+
+### Whom does the treaty name?
+| Named | Not named |
+|---|---|
+| Gambhir Singh | Chandrakanta |
+| King of Siam | Purandar |
+| | any Assamese |
+
+### How did it feel in Assam?
+At first joy: "The Man are gone!" They welcomed the British as saviours. Two years later they understood: **Gomdhar Konwar**, 1828.
+
+**Maniram Dewan** as a young man was a friend and helper of Scott; in 1858 the British hanged him.
+
+```remember
+Siam **yes**, Ahom king **no**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91749,11 +103853,87 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The ''Additional Article'' of the Treaty of Yandabo dealt with', 'The ''Additional Article'' of the Treaty of Yandabo dealt with
-', '**Idea:** It split the **one crore** into instalments: after **25 lakh**, the army goes back to **Rangoon**; after the next 25 lakh, it leaves Burma; the rest in two yearly instalments.
+', '**Answer: (D) the payment of the indemnity in instalments and the withdrawal of the British army.**
+
+### The idea
+One crore can''t be put on the table at once. So: **instalments**, and each payment moves the army a step back.
+
+### This question, step by step
+→ **indemnity in instalments and withdrawal of the army**. Option **(D)**.
+
+### Why not the others
+- **(B) Ambassadors**: Article 7. The main trap: also in the treaty.
+- **(A) Manipur''s border**: 1834, Kabaw.
+- **(C) Tea trade**: tea of Assam: 1830s.
+
+### Pay and go
+| Paid | Army |
+|---|---|
+| first **25 lakh** | back to **Rangoon** |
+| second 25 lakh | leaves Burma |
+| 50 lakh in two yearly parts | done |
+
+$25+25+25+25 = 100$ lakh = 1 crore ✓
+
+### Why such a plan?
+The soldier in the land is the **security**, like a pledge at a pawnshop.
+
+### Same in history
+| | |
+|---|---|
+| Germany → Allies, 1919-30 | Rhineland |
+| China 1842 (Nanking) | ports held |
+| **Ahom → Mughal 1663** | sons as pledge |
+
+The debt was paid up only in 1833, Burma was ruined; King Bagyidaw fell ill in mind.
+
+In today''s bank words: EMI with collateral.
+
+```remember
+*Additional* = **how to pay**: 25 lakh by 25 lakh.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The ''Additional Article'' of the Treaty of Yandabo dealt with'), stem_md = 'The ''Additional Article'' of the Treaty of Yandabo dealt with
-', solution_md = '**Idea:** It split the **one crore** into instalments: after **25 lakh**, the army goes back to **Rangoon**; after the next 25 lakh, it leaves Burma; the rest in two yearly instalments.
+', solution_md = '**Answer: (D) the payment of the indemnity in instalments and the withdrawal of the British army.**
+
+### The idea
+One crore can''t be put on the table at once. So: **instalments**, and each payment moves the army a step back.
+
+### This question, step by step
+→ **indemnity in instalments and withdrawal of the army**. Option **(D)**.
+
+### Why not the others
+- **(B) Ambassadors**: Article 7. The main trap: also in the treaty.
+- **(A) Manipur''s border**: 1834, Kabaw.
+- **(C) Tea trade**: tea of Assam: 1830s.
+
+### Pay and go
+| Paid | Army |
+|---|---|
+| first **25 lakh** | back to **Rangoon** |
+| second 25 lakh | leaves Burma |
+| 50 lakh in two yearly parts | done |
+
+$25+25+25+25 = 100$ lakh = 1 crore ✓
+
+### Why such a plan?
+The soldier in the land is the **security**, like a pledge at a pawnshop.
+
+### Same in history
+| | |
+|---|---|
+| Germany → Allies, 1919-30 | Rhineland |
+| China 1842 (Nanking) | ports held |
+| **Ahom → Mughal 1663** | sons as pledge |
+
+The debt was paid up only in 1833, Burma was ruined; King Bagyidaw fell ill in mind.
+
+In today''s bank words: EMI with collateral.
+
+```remember
+*Additional* = **how to pay**: 25 lakh by 25 lakh.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91779,11 +103959,69 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Treaty of Yandabo was ratified by the Governor-General in Council at Fort William on', 'The Treaty of Yandabo was ratified by the Governor-General in Council at Fort William on
-', '**Idea:** **11 April 1826**, signed by **Amherst**, Combermere, Harington and Bayley. (5 March 1824 = war declared; 2 March 1833 = Treaty of Guwahati.)
+', '**Answer: (A) 11 April 1826.**
+
+### The idea
+**Sign** and **ratify** are two steps. Sign: in the tent, 24 February. Then the paper goes by ship to Calcutta; the Governor-General in Council says yes: that takes weeks: **April**.
+
+### This question, step by step
+→ **11 April 1826**. Option **(A)**.
+
+### Why not the others
+- **(B) 24 February 1826** is the main trap: signing.
+- **(C) 2 March 1833**: Treaty of Guwahati.
+- **(D) 5 March 1824**: declaration of war.
+
+Read the verb: *ratified* must be **later** than signed and by not too much: only (A).
+
+### Sign - ratify today
+| Step | Who |
+|---|---|
+| sign | minister, ambassador |
+| **ratify** | cabinet (India), parliament (elsewhere) |
+| in force | at a fixed day |
+
+Example: India-UK trade agreement: signed 24 July 2025, in force later. **Paris Agreement**: signed 22 April 2016, India ratified on **2 October 2016**.
+
+### Council of 1826
+**Amherst**, **Combermere** (army), Harington, Bayley: *Fort William*, Calcutta.
+
+```remember
+Signed **February**, ratified **April**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Treaty of Yandabo was ratified by the Governor-General in Council at Fort William on'), stem_md = 'The Treaty of Yandabo was ratified by the Governor-General in Council at Fort William on
-', solution_md = '**Idea:** **11 April 1826**, signed by **Amherst**, Combermere, Harington and Bayley. (5 March 1824 = war declared; 2 March 1833 = Treaty of Guwahati.)
+', solution_md = '**Answer: (A) 11 April 1826.**
+
+### The idea
+**Sign** and **ratify** are two steps. Sign: in the tent, 24 February. Then the paper goes by ship to Calcutta; the Governor-General in Council says yes: that takes weeks: **April**.
+
+### This question, step by step
+→ **11 April 1826**. Option **(A)**.
+
+### Why not the others
+- **(B) 24 February 1826** is the main trap: signing.
+- **(C) 2 March 1833**: Treaty of Guwahati.
+- **(D) 5 March 1824**: declaration of war.
+
+Read the verb: *ratified* must be **later** than signed and by not too much: only (A).
+
+### Sign - ratify today
+| Step | Who |
+|---|---|
+| sign | minister, ambassador |
+| **ratify** | cabinet (India), parliament (elsewhere) |
+| in force | at a fixed day |
+
+Example: India-UK trade agreement: signed 24 July 2025, in force later. **Paris Agreement**: signed 22 April 2016, India ratified on **2 October 2016**.
+
+### Council of 1826
+**Amherst**, **Combermere** (army), Harington, Bayley: *Fort William*, Calcutta.
+
+```remember
+Signed **February**, ratified **April**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91809,11 +104047,75 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A signatory of the Treaty of Yandabo later became Commissioner of Assam. He was', 'A signatory of the Treaty of Yandabo later became Commissioner of Assam. He was
-', '**Idea:** **T. C. Robertson**, Civil Commissioner at Yandabo, became **Commissioner of Assam** after David Scott''s death (1831/32–34).
+', '**Answer: (C) Thomas Campbell Robertson.**
+
+### The idea
+Three signers: general, civil officer, captain. Who of them could govern a province? The **civil** one: **Robertson**.
+
+### This question, step by step
+→ **T. C. Robertson**. Option **(C)**.
+
+### Why not the others
+- **(D) Archibald Campbell** is the main trap: also a signer; later Governor in New Brunswick, Canada.
+- **(A) Jenkins**: Commissioner 1834-61; not at Yandabo.
+- **(B) Hopkinson**: 1861-74.
+
+Two conditions: *signer* **and** *Commissioner*: only one fulfils both.
+
+### Robertson in Assam (1831/32-34)
+| | |
+|---|---|
+| Purandar | brought back to Upper Assam, **1833** |
+| Lower Assam | four districts: Goalpara, Kamrup, Darrang, Nagaon |
+| officers | one for each: revenue + police + justice |
+| land | *pottah*: written lease |
+
+So the word *district* and *Principal Assistant* came with him.
+
+### Commissioners
+**Scott → Robertson → Jenkins → Hopkinson**: S-R-J-H: "**S**ome **R**ulers **J**ust **H**arass".
+
+After 1874: Chief Commissioner **Keatinge**.
+
+```remember
+Pen at Yandabo, chair in Assam: **Robertson**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A signatory of the Treaty of Yandabo later became Commissioner of Assam. He was'), stem_md = 'A signatory of the Treaty of Yandabo later became Commissioner of Assam. He was
-', solution_md = '**Idea:** **T. C. Robertson**, Civil Commissioner at Yandabo, became **Commissioner of Assam** after David Scott''s death (1831/32–34).
+', solution_md = '**Answer: (C) Thomas Campbell Robertson.**
+
+### The idea
+Three signers: general, civil officer, captain. Who of them could govern a province? The **civil** one: **Robertson**.
+
+### This question, step by step
+→ **T. C. Robertson**. Option **(C)**.
+
+### Why not the others
+- **(D) Archibald Campbell** is the main trap: also a signer; later Governor in New Brunswick, Canada.
+- **(A) Jenkins**: Commissioner 1834-61; not at Yandabo.
+- **(B) Hopkinson**: 1861-74.
+
+Two conditions: *signer* **and** *Commissioner*: only one fulfils both.
+
+### Robertson in Assam (1831/32-34)
+| | |
+|---|---|
+| Purandar | brought back to Upper Assam, **1833** |
+| Lower Assam | four districts: Goalpara, Kamrup, Darrang, Nagaon |
+| officers | one for each: revenue + police + justice |
+| land | *pottah*: written lease |
+
+So the word *district* and *Principal Assistant* came with him.
+
+### Commissioners
+**Scott → Robertson → Jenkins → Hopkinson**: S-R-J-H: "**S**ome **R**ulers **J**ust **H**arass".
+
+After 1874: Chief Commissioner **Keatinge**.
+
+```remember
+Pen at Yandabo, chair in Assam: **Robertson**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91840,12 +104142,80 @@ Select the correct answer:
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Assertion (A): The Treaty of Yandabo did not restore the Ahom monarchy in Assam. Reason (R): The treaty only made Burma give up its claims and did not say...', 'Assertion (A): The Treaty of Yandabo did not restore the Ahom monarchy in Assam.
 Reason (R): The treaty only made Burma give up its claims and did not say who would rule Assam.
-', '**Idea:** Both true, and R explains A: the treaty''s **silence** left the Company free to decide. It annexed Lower Assam in 1828 and Upper Assam in 1838.
+', '**Answer: (A) Both A and R are true and R is the correct explanation of A.**
+
+### The idea
+Say it: "The treaty did not bring the Ahoms back, **because** it said nothing on who would rule." Good reason.
+
+### This question, step by step
+A ✓, R ✓, because ✓ → **(A)**.
+
+### Why not the others
+- **(B)** is the main trap: "isn''t the real reason British greed?" Greed is the motive; the **silence** is the legal gap that made it possible: asked is about the treaty.
+- **(C)**, **(D)**: both are true.
+
+### What filled the silence?
+| Year | |
+|---|---|
+| 1826 | "for the time being" under Scott |
+| **1828** | **Lower Assam** kept |
+| **1833** | Upper: Purandar |
+| **1838** | Upper: taken again |
+
+Twelve years from saviour to owner.
+
+### Why not at once?
+1. unsure if the land would bring money
+2. fear of trouble with Ava
+3. wish for a cheap buffer
+
+Then came **tea** (1834), coal: now it was worth it.
+
+### Sentence for a Mains answer
+"By keeping silent on the future of Assam the Treaty of Yandabo made the Company the heir of the Ahoms without saying so."
+
+```remember
+**Silence** in the treaty = free hand for the Company.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Assertion (A): The Treaty of Yandabo did not restore the Ahom monarchy in Assam. Reason (R): The treaty only made Burma give up its claims and did not say...'), stem_md = 'Assertion (A): The Treaty of Yandabo did not restore the Ahom monarchy in Assam.
 Reason (R): The treaty only made Burma give up its claims and did not say who would rule Assam.
-', solution_md = '**Idea:** Both true, and R explains A: the treaty''s **silence** left the Company free to decide. It annexed Lower Assam in 1828 and Upper Assam in 1838.
+', solution_md = '**Answer: (A) Both A and R are true and R is the correct explanation of A.**
+
+### The idea
+Say it: "The treaty did not bring the Ahoms back, **because** it said nothing on who would rule." Good reason.
+
+### This question, step by step
+A ✓, R ✓, because ✓ → **(A)**.
+
+### Why not the others
+- **(B)** is the main trap: "isn''t the real reason British greed?" Greed is the motive; the **silence** is the legal gap that made it possible: asked is about the treaty.
+- **(C)**, **(D)**: both are true.
+
+### What filled the silence?
+| Year | |
+|---|---|
+| 1826 | "for the time being" under Scott |
+| **1828** | **Lower Assam** kept |
+| **1833** | Upper: Purandar |
+| **1838** | Upper: taken again |
+
+Twelve years from saviour to owner.
+
+### Why not at once?
+1. unsure if the land would bring money
+2. fear of trouble with Ava
+3. wish for a cheap buffer
+
+Then came **tea** (1834), coal: now it was worth it.
+
+### Sentence for a Mains answer
+"By keeping silent on the future of Assam the Treaty of Yandabo made the Company the heir of the Ahoms without saying so."
+
+```remember
+**Silence** in the treaty = free hand for the Company.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91871,11 +104241,71 @@ Reason (R): The treaty only made Burma give up its claims and did not say who wo
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Treaty of Badarpur (1824) was signed by the British with', 'The Treaty of Badarpur (1824) was signed by the British with
-', '**Idea:** **Govinda Chandra**, Raja of **Cachar**, became a British vassal by the **Treaty of Badarpur (1824)**.
+', '**Answer: (D) Govinda Chandra of Cachar.**
+
+### The idea, as a story
+March 1824. The Burmese stand between Manipur and Sylhet. **Scott** needs a friend on the Barak. King **Govinda Chandra** sits as a refugee in Sylhet: his throne has been taken by three Manipuri brothers (Marjit, Chourjit, Gambhir). At **Badarpur** they sign: protection against 10,000 rupees.
+
+### This question
+→ **Govinda Chandra of Cachar**. Option **(D)**.
+
+### Why not the others
+- **(A) Ram Singh** is the main trap: Jaintia; same week, other treaty.
+- **(B) Gambhir Singh**: Levy; Manipur.
+- **(C) Tularam**: chief of the North Cachar hills; treaty **1834**.
+
+### Hook
+**Ba**darpur - **Ba**rak - Cachar.
+
+### Govinda Chandra (1813-30)
+brother of **Krishna Chandra**; married his brother''s widow **Indraprabha**, princess of Manipur; no children. Murdered at Haritikar on 24 April **1830**. → no heir → **1832** British.
+
+### Kachari kings, last
+| | |
+|---|---|
+| 1790 | Krishna Chandra becomes Hindu |
+| 1813 | Govinda Chandra |
+| 1830 | † |
+
+Tularam''s father **Kahi Dan** had been killed by Govinda: so the son made a state of his own in the hills.
+
+```remember
+**Ba**darpur on the **Ba**rak: Govinda of Cachar.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Treaty of Badarpur (1824) was signed by the British with'), stem_md = 'The Treaty of Badarpur (1824) was signed by the British with
-', solution_md = '**Idea:** **Govinda Chandra**, Raja of **Cachar**, became a British vassal by the **Treaty of Badarpur (1824)**.
+', solution_md = '**Answer: (D) Govinda Chandra of Cachar.**
+
+### The idea, as a story
+March 1824. The Burmese stand between Manipur and Sylhet. **Scott** needs a friend on the Barak. King **Govinda Chandra** sits as a refugee in Sylhet: his throne has been taken by three Manipuri brothers (Marjit, Chourjit, Gambhir). At **Badarpur** they sign: protection against 10,000 rupees.
+
+### This question
+→ **Govinda Chandra of Cachar**. Option **(D)**.
+
+### Why not the others
+- **(A) Ram Singh** is the main trap: Jaintia; same week, other treaty.
+- **(B) Gambhir Singh**: Levy; Manipur.
+- **(C) Tularam**: chief of the North Cachar hills; treaty **1834**.
+
+### Hook
+**Ba**darpur - **Ba**rak - Cachar.
+
+### Govinda Chandra (1813-30)
+brother of **Krishna Chandra**; married his brother''s widow **Indraprabha**, princess of Manipur; no children. Murdered at Haritikar on 24 April **1830**. → no heir → **1832** British.
+
+### Kachari kings, last
+| | |
+|---|---|
+| 1790 | Krishna Chandra becomes Hindu |
+| 1813 | Govinda Chandra |
+| 1830 | † |
+
+Tularam''s father **Kahi Dan** had been killed by Govinda: so the son made a state of his own in the hills.
+
+```remember
+**Ba**darpur on the **Ba**rak: Govinda of Cachar.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91908,7 +104338,43 @@ c. Sadiya Khowa Gohain
 1. Khamtis
 2. Singphos
 3. Moamarias (Mataks)
-', '**Idea:** **Bisa Gam → Singphos; Matibar Barsenapati → Moamarias (Mataks); Sadiya Khowa Gohain → Khamtis.**
+', '**Answer: (A) a-2, b-3, c-1.**
+
+### The idea
+- **Bisa Gam**: *Gam* = chief of the **Singphos** → 2
+- **Barsenapati**: title of the **Mataks** → 3
+- **Sadiya-khowa**: taken over by the **Khamtis** in 1794 → 1
+
+### This question, step by step
+→ a-2, b-3, c-1. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanges Singpho and Khamti: the main trap: both in the far east, both Buddhist.
+- **(C)**: Bisa Gam with the Mataks.
+- **(D)**: Barsenapati with Khamtis: but *Barsenapati = Matak* is the surest pair.
+
+### Three treaties, May 1826
+| People | Terms |
+|---|---|
+| **Khamti** | hold Sadiya, 200 men, no revenue |
+| **Matak** | 300 men |
+| **Singpho** | 16 chiefs; free the slaves; no contact with Burma |
+
+### Later
+| People | End |
+|---|---|
+| Matak | 1842 |
+| Khamti | rose 1839 |
+| Singpho | rose 1830, 1839-43 |
+
+### Bisa Gam and tea
+He gave **Robert Bruce** tea plants in 1823, with **Maniram''s** help. The Singphos had drunk tea from bamboo tubes for ages: *phalap*.
+
+*Gam* is their own word for lord.
+
+```remember
+**Gam** Singpho, **Barsenapati** Matak, **Sadiya** Khamti.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the leaders with the peoples they led in 1826: a. Bisa Gam b. Matibar Barsenapati c. Sadiya Khowa Gohain 1. Khamtis 2. Singphos 3. Moamarias (Mataks)'), stem_md = 'Match the leaders with the peoples they led in 1826:
@@ -91919,7 +104385,43 @@ c. Sadiya Khowa Gohain
 1. Khamtis
 2. Singphos
 3. Moamarias (Mataks)
-', solution_md = '**Idea:** **Bisa Gam → Singphos; Matibar Barsenapati → Moamarias (Mataks); Sadiya Khowa Gohain → Khamtis.**
+', solution_md = '**Answer: (A) a-2, b-3, c-1.**
+
+### The idea
+- **Bisa Gam**: *Gam* = chief of the **Singphos** → 2
+- **Barsenapati**: title of the **Mataks** → 3
+- **Sadiya-khowa**: taken over by the **Khamtis** in 1794 → 1
+
+### This question, step by step
+→ a-2, b-3, c-1. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanges Singpho and Khamti: the main trap: both in the far east, both Buddhist.
+- **(C)**: Bisa Gam with the Mataks.
+- **(D)**: Barsenapati with Khamtis: but *Barsenapati = Matak* is the surest pair.
+
+### Three treaties, May 1826
+| People | Terms |
+|---|---|
+| **Khamti** | hold Sadiya, 200 men, no revenue |
+| **Matak** | 300 men |
+| **Singpho** | 16 chiefs; free the slaves; no contact with Burma |
+
+### Later
+| People | End |
+|---|---|
+| Matak | 1842 |
+| Khamti | rose 1839 |
+| Singpho | rose 1830, 1839-43 |
+
+### Bisa Gam and tea
+He gave **Robert Bruce** tea plants in 1823, with **Maniram''s** help. The Singphos had drunk tea from bamboo tubes for ages: *phalap*.
+
+*Gam* is their own word for lord.
+
+```remember
+**Gam** Singpho, **Barsenapati** Matak, **Sadiya** Khamti.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91945,11 +104447,79 @@ c. Sadiya Khowa Gohain
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When the Khamtis ''accepted British suzerainty'' in 1826, it meant that', 'When the Khamtis ''accepted British suzerainty'' in 1826, it meant that
-', '**Idea:** **Suzerainty** = overlordship: the stronger power controls foreign relations and defence; the local ruler keeps internal control.
+', '**Answer: (A) the British controlled their outside relations and defence while their chief ran internal affairs.**
+
+### The idea
+*Suzerain* = overlord. Picture a flat in a big house: inside you cook as you like; the front door is the landlord''s.
+
+- **front door**: foreign relations, defence → overlord
+- **kitchen**: own affairs → chief
+
+### This question, step by step
+→ **outside relations and defence British, inside their chief**. Option **(A)**.
+
+### Why not the others
+- **(B) Became British territory** is the main trap: that''s **annexation**.
+- **(C) Paid land revenue**: no: they were freed from it.
+- **(D) Replaced by an officer**: only after 1839.
+
+### Four steps of dependence
+| Word | Outside | Inside |
+|---|---|---|
+| ally | own | own |
+| **suzerainty / protectorate** | **other** | **own** |
+| paramountcy (princely states) | other | own, under watch |
+| **annexation** | other | other |
+
+### Examples
+Bhutan till 2007 (guided by India in foreign affairs, treaty 1949), **Sikkim** till 1975, princely states till 1947.
+
+### *Sovereign*
+own inside **and** outside: "We, the people ... SOVEREIGN": first word in India''s Preamble.
+
+APSC likes such words in GS II: learn suzerainty and sovereignty as a pair.
+
+```remember
+House mine, **front door yours**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When the Khamtis ''accepted British suzerainty'' in 1826, it meant that'), stem_md = 'When the Khamtis ''accepted British suzerainty'' in 1826, it meant that
-', solution_md = '**Idea:** **Suzerainty** = overlordship: the stronger power controls foreign relations and defence; the local ruler keeps internal control.
+', solution_md = '**Answer: (A) the British controlled their outside relations and defence while their chief ran internal affairs.**
+
+### The idea
+*Suzerain* = overlord. Picture a flat in a big house: inside you cook as you like; the front door is the landlord''s.
+
+- **front door**: foreign relations, defence → overlord
+- **kitchen**: own affairs → chief
+
+### This question, step by step
+→ **outside relations and defence British, inside their chief**. Option **(A)**.
+
+### Why not the others
+- **(B) Became British territory** is the main trap: that''s **annexation**.
+- **(C) Paid land revenue**: no: they were freed from it.
+- **(D) Replaced by an officer**: only after 1839.
+
+### Four steps of dependence
+| Word | Outside | Inside |
+|---|---|---|
+| ally | own | own |
+| **suzerainty / protectorate** | **other** | **own** |
+| paramountcy (princely states) | other | own, under watch |
+| **annexation** | other | other |
+
+### Examples
+Bhutan till 2007 (guided by India in foreign affairs, treaty 1949), **Sikkim** till 1975, princely states till 1947.
+
+### *Sovereign*
+own inside **and** outside: "We, the people ... SOVEREIGN": first word in India''s Preamble.
+
+APSC likes such words in GS II: learn suzerainty and sovereignty as a pair.
+
+```remember
+House mine, **front door yours**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -91975,11 +104545,81 @@ c. Sadiya Khowa Gohain
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'David Scott''s proposal of 1828 was to', 'David Scott''s proposal of 1828 was to
-', '**Idea:** Keep **Lower Assam up to Biswanath**; give **Upper Assam (Biswanath to Burhi Dihing)** to an **Ahom prince**. The first half was done in **1828**; the second only in **1833**.
+', '**Answer: (C) keep Lower Assam up to Biswanath and hand Upper Assam to an Ahom prince.**
+
+### The idea
+Scott, the thrifty: keep the good half that pays, give the costly half away. Cut: **Biswanath**.
+
+### This question, step by step
+→ **Lower Assam to Biswanath British; Upper Assam to an Ahom prince**. Option **(C)**.
+
+### Why not the others
+- **(A) Annex all** is the main trap: happened, but only in 1838 and by Jenkins'' advice.
+- **(B) All to Chandrakanta**: no.
+- **(D) Lower Assam to Darrang''s Raja**: no.
+
+### Why divide?
+| Lower | Upper |
+|---|---|
+| pargana, money taxes from Mughal time | paik, no money |
+| people quiet | nobles want their king |
+| pays | costs |
+
+### How it went
+| Year | |
+|---|---|
+| 1828 | first half: Lower annexed |
+| 1828-30 | revolts: "Give us our king!" (**Gomdhar**, **Piyali**) |
+| **1833** | second half: **Purandar** |
+| 1838 | undone |
+
+Two candidates were looked at: Chandrakanta (thought unfit) and **Purandar**: younger, polite.
+
+### Idea in world history
+*Indirect rule*: later famous in Nigeria (Lugard): a local king as a cheap governor.
+
+```remember
+Good half **keep**, other half to a **prince**: Biswanath.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'David Scott''s proposal of 1828 was to'), stem_md = 'David Scott''s proposal of 1828 was to
-', solution_md = '**Idea:** Keep **Lower Assam up to Biswanath**; give **Upper Assam (Biswanath to Burhi Dihing)** to an **Ahom prince**. The first half was done in **1828**; the second only in **1833**.
+', solution_md = '**Answer: (C) keep Lower Assam up to Biswanath and hand Upper Assam to an Ahom prince.**
+
+### The idea
+Scott, the thrifty: keep the good half that pays, give the costly half away. Cut: **Biswanath**.
+
+### This question, step by step
+→ **Lower Assam to Biswanath British; Upper Assam to an Ahom prince**. Option **(C)**.
+
+### Why not the others
+- **(A) Annex all** is the main trap: happened, but only in 1838 and by Jenkins'' advice.
+- **(B) All to Chandrakanta**: no.
+- **(D) Lower Assam to Darrang''s Raja**: no.
+
+### Why divide?
+| Lower | Upper |
+|---|---|
+| pargana, money taxes from Mughal time | paik, no money |
+| people quiet | nobles want their king |
+| pays | costs |
+
+### How it went
+| Year | |
+|---|---|
+| 1828 | first half: Lower annexed |
+| 1828-30 | revolts: "Give us our king!" (**Gomdhar**, **Piyali**) |
+| **1833** | second half: **Purandar** |
+| 1838 | undone |
+
+Two candidates were looked at: Chandrakanta (thought unfit) and **Purandar**: younger, polite.
+
+### Idea in world history
+*Indirect rule*: later famous in Nigeria (Lugard): a local king as a cheap governor.
+
+```remember
+Good half **keep**, other half to a **prince**: Biswanath.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92010,7 +104650,39 @@ c. Sadiya Khowa Gohain
 3. David Scott was Senior Commissioner and Colonel Richards Junior Commissioner.
 
 Which are correct?
-', '**Idea:** Statement 2 is wrong: Assam was a **non-regulation** province, ruled by officers with wide powers mixing British rules and local customs.
+', '**Answer: (C) 1 and 3 only.**
+
+### The idea
+**Regulation** province: Bengal laws apply. **Non-regulation**: new, wild lands: the officer decides himself. Assam, freshly conquered: *non-*.
+
+### This question, step by step
+1. Lower Assam annexed 1828 ✓
+2. Regulation province ✗
+3. **Scott** Senior, **Richards** Junior Commissioner ✓
+4. **1 and 3 only**. Option **(C)**.
+
+### Why not the others
+- **(D) all** is the main trap: the missing *non-*.
+- **(A)**, **(B)** contain 2.
+
+### Non-regulation
+| Area | |
+|---|---|
+| **Assam**, Arakan, Tenasserim | after 1826 |
+| **Punjab** | 1849: "Punjab school": patriarchal |
+| Oudh, Central Provinces | |
+
+Mark: *Commissioner, Deputy Commissioner* (instead of *Collector*): that''s why Assam and Punjab have a **DC** and not a Collector till now!
+
+### Senior and Junior
+Senior: Lower Assam; Junior: Upper: **Richards**, then Cooper, Neufville.
+
+### Later exceptions
+*Scheduled Districts* Act 1874 → *Backward Tracts* 1919 → *Excluded Areas* 1935 → **Sixth Schedule** 1950. So the idea "these hills need other laws" goes from 1822 (Garo) to today.
+
+```remember
+New land = **non**-regulation = DC.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements about Assam in 1828: 1. Lower Assam was annexed by the British. 2. Assam was made a regulation province where all Bengal...'), stem_md = 'Consider the following statements about Assam in 1828:
@@ -92019,7 +104691,39 @@ Which are correct?
 3. David Scott was Senior Commissioner and Colonel Richards Junior Commissioner.
 
 Which are correct?
-', solution_md = '**Idea:** Statement 2 is wrong: Assam was a **non-regulation** province, ruled by officers with wide powers mixing British rules and local customs.
+', solution_md = '**Answer: (C) 1 and 3 only.**
+
+### The idea
+**Regulation** province: Bengal laws apply. **Non-regulation**: new, wild lands: the officer decides himself. Assam, freshly conquered: *non-*.
+
+### This question, step by step
+1. Lower Assam annexed 1828 ✓
+2. Regulation province ✗
+3. **Scott** Senior, **Richards** Junior Commissioner ✓
+4. **1 and 3 only**. Option **(C)**.
+
+### Why not the others
+- **(D) all** is the main trap: the missing *non-*.
+- **(A)**, **(B)** contain 2.
+
+### Non-regulation
+| Area | |
+|---|---|
+| **Assam**, Arakan, Tenasserim | after 1826 |
+| **Punjab** | 1849: "Punjab school": patriarchal |
+| Oudh, Central Provinces | |
+
+Mark: *Commissioner, Deputy Commissioner* (instead of *Collector*): that''s why Assam and Punjab have a **DC** and not a Collector till now!
+
+### Senior and Junior
+Senior: Lower Assam; Junior: Upper: **Richards**, then Cooper, Neufville.
+
+### Later exceptions
+*Scheduled Districts* Act 1874 → *Backward Tracts* 1919 → *Excluded Areas* 1935 → **Sixth Schedule** 1950. So the idea "these hills need other laws" goes from 1822 (Garo) to today.
+
+```remember
+New land = **non**-regulation = DC.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92049,7 +104753,41 @@ Which are correct?
 2. Henry Hopkinson
 3. David Scott
 4. T. C. Robertson
-', '**Idea:** **Scott (1828–31) → Robertson (1831/32–34) → Jenkins (1834–61) → Hopkinson (1861–74).**
+', '**Answer: (A) 3-4-1-2.**
+
+### The idea
+**S - R - J - H**: **S**cott, **R**obertson, **J**enkins, **H**opkinson.
+
+### This question, step by step
+3 → 4 → 1 → 2. Option **(A)**.
+
+### Why not the others
+- **(D) 3-4-2-1** is the main trap: the last two exchanged. Jenkins: 1838 annexation; Hopkinson: 1861 on: Phulaguri.
+- **(B)**: Jenkins before Robertson.
+- **(C)**: Robertson before Scott.
+
+### One thing for each
+| Commissioner | Time | Remember |
+|---|---|---|
+| **Scott** | 1828-31 | first; Khasi road |
+| **Robertson** | 1831/32-34 | Purandar restored |
+| **Jenkins** | 1834-61 | **27 years**: tea, missions, annexes Upper Assam, *Assam Code* |
+| **Hopkinson** | 1861-74 | Phulaguri; split from Bengal |
+
+### Then
+| | |
+|---|---|
+| 1874 | **Chief Commissioner Keatinge** |
+| 1905 | Lieutenant-Governor **Fuller** (East Bengal and Assam) |
+| 1912 | Chief Commissioner Archdale Earle |
+| 1921 | Governor: **Beatson-Bell** |
+| 1950 | state: Governor Sri Prakasa / Jairamdas Daulatram |
+
+Four stairs up: Commissioner → Chief Commissioner → Lt-Governor → Governor.
+
+```remember
+**S R J H**, longest: **Jenkins**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange the Commissioners of Assam in correct order: 1. Francis Jenkins 2. Henry Hopkinson 3. David Scott 4. T. C. Robertson'), stem_md = 'Arrange the Commissioners of Assam in correct order:
@@ -92057,7 +104795,41 @@ Which are correct?
 2. Henry Hopkinson
 3. David Scott
 4. T. C. Robertson
-', solution_md = '**Idea:** **Scott (1828–31) → Robertson (1831/32–34) → Jenkins (1834–61) → Hopkinson (1861–74).**
+', solution_md = '**Answer: (A) 3-4-1-2.**
+
+### The idea
+**S - R - J - H**: **S**cott, **R**obertson, **J**enkins, **H**opkinson.
+
+### This question, step by step
+3 → 4 → 1 → 2. Option **(A)**.
+
+### Why not the others
+- **(D) 3-4-2-1** is the main trap: the last two exchanged. Jenkins: 1838 annexation; Hopkinson: 1861 on: Phulaguri.
+- **(B)**: Jenkins before Robertson.
+- **(C)**: Robertson before Scott.
+
+### One thing for each
+| Commissioner | Time | Remember |
+|---|---|---|
+| **Scott** | 1828-31 | first; Khasi road |
+| **Robertson** | 1831/32-34 | Purandar restored |
+| **Jenkins** | 1834-61 | **27 years**: tea, missions, annexes Upper Assam, *Assam Code* |
+| **Hopkinson** | 1861-74 | Phulaguri; split from Bengal |
+
+### Then
+| | |
+|---|---|
+| 1874 | **Chief Commissioner Keatinge** |
+| 1905 | Lieutenant-Governor **Fuller** (East Bengal and Assam) |
+| 1912 | Chief Commissioner Archdale Earle |
+| 1921 | Governor: **Beatson-Bell** |
+| 1950 | state: Governor Sri Prakasa / Jairamdas Daulatram |
+
+Four stairs up: Commissioner → Chief Commissioner → Lt-Governor → Governor.
+
+```remember
+**S R J H**, longest: **Jenkins**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92083,11 +104855,63 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'After the Company''s regular army left Assam (after 1826), the new local regiment raised was the', 'After the Company''s regular army left Assam (after 1826), the new local regiment raised was the
-', '**Idea:** The **Assam Light Infantry**, with Hindustani, Gorkha, some Manipuri and local soldiers, posted at **Biswanath** and **Sadiya**. (Assam Rifles came much later.)
+', '**Answer: (D) Assam Light Infantry.**
+
+### The idea, as a story
+The big army goes home; the jungle stays. One needs men who know leeches and fever: a **local** regiment: from the old *Cuttack Legion* (1817) comes the *Rangpur Light Infantry*, then ***Assam Light Infantry***; Gorkhas, Hindustanis, Manipuris. Headquarters **Biswanath**, outpost **Sadiya**.
+
+### This question
+→ **Assam Light Infantry**. Option **(D)**.
+
+### Why not the others
+- **(A) Assam Rifles** is the main trap: from the *Cachar Levy*, **1835**; name only since **1917**; "Sentinels of the North East"; HQ Shillong.
+- **(B) Sylhet Light Infantry**: 1824, for the Barak side.
+- **(C) Manipur Levy**: Gambhir Singh.
+
+### Family tree
+| Then | Today |
+|---|---|
+| **Assam Light Infantry** | 6th **Gorkha** Rifles (now British army) |
+| **Cachar Levy** | **Assam Rifles** (oldest paramilitary force) |
+| Sylhet Light Infantry | 8th Gorkha Rifles |
+| 1941: Assam Regiment | Shillong, "Tagra Raho" |
+
+### Dibrugarh 1857
+Soldiers of this very regiment (1st Assam Light Infantry) were ready to rise with **Maniram**.
+
+```remember
+Light infantry first, **Rifles** much later.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'After the Company''s regular army left Assam (after 1826), the new local regiment raised was the'), stem_md = 'After the Company''s regular army left Assam (after 1826), the new local regiment raised was the
-', solution_md = '**Idea:** The **Assam Light Infantry**, with Hindustani, Gorkha, some Manipuri and local soldiers, posted at **Biswanath** and **Sadiya**. (Assam Rifles came much later.)
+', solution_md = '**Answer: (D) Assam Light Infantry.**
+
+### The idea, as a story
+The big army goes home; the jungle stays. One needs men who know leeches and fever: a **local** regiment: from the old *Cuttack Legion* (1817) comes the *Rangpur Light Infantry*, then ***Assam Light Infantry***; Gorkhas, Hindustanis, Manipuris. Headquarters **Biswanath**, outpost **Sadiya**.
+
+### This question
+→ **Assam Light Infantry**. Option **(D)**.
+
+### Why not the others
+- **(A) Assam Rifles** is the main trap: from the *Cachar Levy*, **1835**; name only since **1917**; "Sentinels of the North East"; HQ Shillong.
+- **(B) Sylhet Light Infantry**: 1824, for the Barak side.
+- **(C) Manipur Levy**: Gambhir Singh.
+
+### Family tree
+| Then | Today |
+|---|---|
+| **Assam Light Infantry** | 6th **Gorkha** Rifles (now British army) |
+| **Cachar Levy** | **Assam Rifles** (oldest paramilitary force) |
+| Sylhet Light Infantry | 8th Gorkha Rifles |
+| 1941: Assam Regiment | Shillong, "Tagra Raho" |
+
+### Dibrugarh 1857
+Soldiers of this very regiment (1st Assam Light Infantry) were ready to rise with **Maniram**.
+
+```remember
+Light infantry first, **Rifles** much later.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92113,11 +104937,79 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following was true of Scott''s revenue system in Upper Assam?', 'Which of the following was true of Scott''s revenue system in Upper Assam?
-', '**Idea:** Instead of service, each paik paid **Rs 3**. **Janardan Barbarua** headed the department; **kheldars** and **mouzadars** collected.
+', '**Answer: (A) Paiks paid Rs 3 a year instead of personal service.**
+
+### The idea
+The big change in one line: **work → money**. The paik no longer digs the king''s road; he pays **3 rupees** a year.
+
+### This question, step by step
+→ **Rs 3 instead of service**. Option **(A)**.
+
+### Why not the others
+- **(B) Continued with service** is the main trap: that was the **old** order.
+- **(C) Permanently with zamindars**: Bengal, Goalpara.
+- **(D) Only in kind**: they wanted cash.
+
+### Is 3 rupees much?
+A maund of rice cost some annas; but nobody had coins: he had to sell his rice, mustard or opium to a trader (*Kaya*, Marwari) for any price. So with the tax came **money-lenders**.
+
+### Collectors
+| | |
+|---|---|
+| **Janardan Barbarua** | head |
+| *Kheldar* | by group of men |
+| *Mauzadar* | by area |
+
+At first by *khel* (men), later by *mauza* (land): the state changes from a list of **people** to a list of **fields**.
+
+### Three tax systems of British India
+| System | Where | With whom |
+|---|---|---|
+| Permanent | Bengal, Bihar, **Goalpara** | zamindar |
+| **Ryotwari** | Madras, Bombay, **Assam** | peasant |
+| Mahalwari | North-West, Punjab | village |
+
+```remember
+Road work gone, **three rupees** instead.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following was true of Scott''s revenue system in Upper Assam?'), stem_md = 'Which of the following was true of Scott''s revenue system in Upper Assam?
-', solution_md = '**Idea:** Instead of service, each paik paid **Rs 3**. **Janardan Barbarua** headed the department; **kheldars** and **mouzadars** collected.
+', solution_md = '**Answer: (A) Paiks paid Rs 3 a year instead of personal service.**
+
+### The idea
+The big change in one line: **work → money**. The paik no longer digs the king''s road; he pays **3 rupees** a year.
+
+### This question, step by step
+→ **Rs 3 instead of service**. Option **(A)**.
+
+### Why not the others
+- **(B) Continued with service** is the main trap: that was the **old** order.
+- **(C) Permanently with zamindars**: Bengal, Goalpara.
+- **(D) Only in kind**: they wanted cash.
+
+### Is 3 rupees much?
+A maund of rice cost some annas; but nobody had coins: he had to sell his rice, mustard or opium to a trader (*Kaya*, Marwari) for any price. So with the tax came **money-lenders**.
+
+### Collectors
+| | |
+|---|---|
+| **Janardan Barbarua** | head |
+| *Kheldar* | by group of men |
+| *Mauzadar* | by area |
+
+At first by *khel* (men), later by *mauza* (land): the state changes from a list of **people** to a list of **fields**.
+
+### Three tax systems of British India
+| System | Where | With whom |
+|---|---|---|
+| Permanent | Bengal, Bihar, **Goalpara** | zamindar |
+| **Ryotwari** | Madras, Bombay, **Assam** | peasant |
+| Mahalwari | North-West, Punjab | village |
+
+```remember
+Road work gone, **three rupees** instead.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92143,11 +105035,77 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The ''lakhiraj'' lands brought under revenue by Scott were', 'The ''lakhiraj'' lands brought under revenue by Scott were
-', '**Idea:** **Lakhiraj** = ''without revenue'': **devottar** (temples), **dharmottar** (religious bodies), **brahmottar** (Brahmins). Scott taxed them.
+', '**Answer: (C) revenue-free lands granted by the Ahom kings to temples, religious bodies and Brahmins.**
+
+### The idea
+*La-khiraj*: *la* = without (as in *la-waris*, without heir), *khiraj* = tax. Who had such land? Those near to **God**.
+
+### This question, step by step
+→ **revenue-free grants to temples, religious bodies, Brahmins**. Option **(C)**.
+
+### Why not the others
+- **(D) Fallow lands: juma-mati** is the main trap: other term: extra land of the paik.
+- **(A) Tea planters**: *Waste Land Rules* 1838.
+- **(B) Darrang''s Raja**: no.
+
+### Three kinds
+| Word | For |
+|---|---|
+| **Devottar** | temple |
+| **Dharmottar** | Satras, good works |
+| **Brahmottar** | Brahmins |
+
+### What did the British do?
+1. Scott: tax for them as well, "for the time being" (5-7 annas a pura)
+2. Bogle, Matthie: check each grant
+3. 1834 on: who has no proof pays half: ***nisf-khiraj*** (*nisf* = half, Arabic)
+4. *khiraj*: full
+
+So till today land papers in Kamrup say *khiraj*, *nisf-khiraj*, *lakhiraj*.
+
+### Who was hurt?
+Priests, Satras: people who could **write**: therefore complaints like *Anandaram Dhekial Phukan''s* memorandum (1853) and Maniram''s petition.
+
+```remember
+*La + khiraj* = **no tax**: God''s land.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The ''lakhiraj'' lands brought under revenue by Scott were'), stem_md = 'The ''lakhiraj'' lands brought under revenue by Scott were
-', solution_md = '**Idea:** **Lakhiraj** = ''without revenue'': **devottar** (temples), **dharmottar** (religious bodies), **brahmottar** (Brahmins). Scott taxed them.
+', solution_md = '**Answer: (C) revenue-free lands granted by the Ahom kings to temples, religious bodies and Brahmins.**
+
+### The idea
+*La-khiraj*: *la* = without (as in *la-waris*, without heir), *khiraj* = tax. Who had such land? Those near to **God**.
+
+### This question, step by step
+→ **revenue-free grants to temples, religious bodies, Brahmins**. Option **(C)**.
+
+### Why not the others
+- **(D) Fallow lands: juma-mati** is the main trap: other term: extra land of the paik.
+- **(A) Tea planters**: *Waste Land Rules* 1838.
+- **(B) Darrang''s Raja**: no.
+
+### Three kinds
+| Word | For |
+|---|---|
+| **Devottar** | temple |
+| **Dharmottar** | Satras, good works |
+| **Brahmottar** | Brahmins |
+
+### What did the British do?
+1. Scott: tax for them as well, "for the time being" (5-7 annas a pura)
+2. Bogle, Matthie: check each grant
+3. 1834 on: who has no proof pays half: ***nisf-khiraj*** (*nisf* = half, Arabic)
+4. *khiraj*: full
+
+So till today land papers in Kamrup say *khiraj*, *nisf-khiraj*, *lakhiraj*.
+
+### Who was hurt?
+Priests, Satras: people who could **write**: therefore complaints like *Anandaram Dhekial Phukan''s* memorandum (1853) and Maniram''s petition.
+
+```remember
+*La + khiraj* = **no tax**: God''s land.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92173,11 +105131,73 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The poll tax (kharikatana) collected in Lower Assam was known as', 'The poll tax (kharikatana) collected in Lower Assam was known as
-', '**Idea:** **Paik tax in Kamrup, hearth tax in Darrang.** (Ga-dhan was the Rs 2 paid for 3 puras of ga-mati.)
+', '**Answer: (D) Paik tax in Kamrup and hearth tax in Darrang.**
+
+### The idea
+**K**amrup: **p**aik (from Ahom time counted men). **D**arrang: **hearth** (*charu*: how many cooking fires?).
+
+### This question, step by step
+→ **Paik tax in Kamrup, hearth tax in Darrang**. Option **(D)**.
+
+### Why not the others
+- **(A)** just turned round: the main trap.
+- **(B) House tax in both**: no.
+- **(C) Ga-dhan**: the 2 rupees for 3 puras of *ga-mati*: other thing.
+
+### Don''t mix with the Ahom table
+In the **Ahom** time the note says: *Ghar-kar* in Kamrup, *Juhal-kar* (hearth) in Darrang, *Ga-dhan* Upper Assam. **Darrang = hearth** is the same in both: hold on to that.
+
+### Words in one place
+| Word | Meaning |
+|---|---|
+| *kharikatana* | poll tax |
+| *ga-dhan* | body money |
+| *juma* | sum of tax |
+| *barangani* | extra levy: hated! |
+
+### *Kharikatana*
+In Scott''s time in Lower Assam: about 1 rupee. With each empty year came a *barangani*: one for the deficit of others: those who stayed paid for those who had fled.
+
+Hearth tax: in England too (1662): people walled up their chimneys!
+
+```remember
+**D**arrang cooks: **hearth**; Kamrup: paik.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The poll tax (kharikatana) collected in Lower Assam was known as'), stem_md = 'The poll tax (kharikatana) collected in Lower Assam was known as
-', solution_md = '**Idea:** **Paik tax in Kamrup, hearth tax in Darrang.** (Ga-dhan was the Rs 2 paid for 3 puras of ga-mati.)
+', solution_md = '**Answer: (D) Paik tax in Kamrup and hearth tax in Darrang.**
+
+### The idea
+**K**amrup: **p**aik (from Ahom time counted men). **D**arrang: **hearth** (*charu*: how many cooking fires?).
+
+### This question, step by step
+→ **Paik tax in Kamrup, hearth tax in Darrang**. Option **(D)**.
+
+### Why not the others
+- **(A)** just turned round: the main trap.
+- **(B) House tax in both**: no.
+- **(C) Ga-dhan**: the 2 rupees for 3 puras of *ga-mati*: other thing.
+
+### Don''t mix with the Ahom table
+In the **Ahom** time the note says: *Ghar-kar* in Kamrup, *Juhal-kar* (hearth) in Darrang, *Ga-dhan* Upper Assam. **Darrang = hearth** is the same in both: hold on to that.
+
+### Words in one place
+| Word | Meaning |
+|---|---|
+| *kharikatana* | poll tax |
+| *ga-dhan* | body money |
+| *juma* | sum of tax |
+| *barangani* | extra levy: hated! |
+
+### *Kharikatana*
+In Scott''s time in Lower Assam: about 1 rupee. With each empty year came a *barangani*: one for the deficit of others: those who stayed paid for those who had fled.
+
+Hearth tax: in England too (1662): people walled up their chimneys!
+
+```remember
+**D**arrang cooks: **hearth**; Kamrup: paik.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92203,11 +105223,67 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Bar Panchayat set up at Guwahati in 1828 was', 'The Bar Panchayat set up at Guwahati in 1828 was
-', '**Idea:** From **1828**, the **Bar Panchayat** at **Guwahati** heard serious crimes: **3 judges, 2 Pandits, 6 assessors**.
+', '**Answer: (A) a court for serious crimes with 3 local judges, 2 Pandits and 6 assessors.**
+
+### The idea, as a story
+Scott thinks: "Let the people judge by their own law." So he sets up courts of natives, *Panchayats*: small ones, middle ones, and one **big** (*bar*) in **Guwahati** for murder and robbery: **three** judges, **two** Pandits who know the law books, **six** assessors as a jury: 3 + 2 + 6 = 11.
+
+### This question
+→ **court for serious crimes**. Option **(A)**.
+
+### Why not the others
+- **(B) Village council for small disputes** is the main trap: that''s what *Panchayat* means today. But *Bar* = **great**.
+- **(C) Council under Purandar**: no.
+- **(D) Tax board**: no.
+
+### Courts in 1828
+| Court | For |
+|---|---|
+| **Bar Panchayat** | serious crime; death only with Scott''s confirmation |
+| three small Panchayats | civil cases |
+| Upper Assam | Lambodar Barphukan''s court |
+
+### Why did it end?
+slow, bribes; from 1831 on officers took over: Robertson, Jenkins; *Assam Code* **1837**.
+
+### Later good example
+Panchayat law: 73rd Amendment 1992; **Assam Panchayat Act 1994**: Gaon Panchayat, Anchalik, Zila Parishad. (Assam''s first: 1948 *Rural Panchayat Act*.)
+
+```remember
+*Bar* = big: big crimes: **3 + 2 + 6**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Bar Panchayat set up at Guwahati in 1828 was'), stem_md = 'The Bar Panchayat set up at Guwahati in 1828 was
-', solution_md = '**Idea:** From **1828**, the **Bar Panchayat** at **Guwahati** heard serious crimes: **3 judges, 2 Pandits, 6 assessors**.
+', solution_md = '**Answer: (A) a court for serious crimes with 3 local judges, 2 Pandits and 6 assessors.**
+
+### The idea, as a story
+Scott thinks: "Let the people judge by their own law." So he sets up courts of natives, *Panchayats*: small ones, middle ones, and one **big** (*bar*) in **Guwahati** for murder and robbery: **three** judges, **two** Pandits who know the law books, **six** assessors as a jury: 3 + 2 + 6 = 11.
+
+### This question
+→ **court for serious crimes**. Option **(A)**.
+
+### Why not the others
+- **(B) Village council for small disputes** is the main trap: that''s what *Panchayat* means today. But *Bar* = **great**.
+- **(C) Council under Purandar**: no.
+- **(D) Tax board**: no.
+
+### Courts in 1828
+| Court | For |
+|---|---|
+| **Bar Panchayat** | serious crime; death only with Scott''s confirmation |
+| three small Panchayats | civil cases |
+| Upper Assam | Lambodar Barphukan''s court |
+
+### Why did it end?
+slow, bribes; from 1831 on officers took over: Robertson, Jenkins; *Assam Code* **1837**.
+
+### Later good example
+Panchayat law: 73rd Amendment 1992; **Assam Panchayat Act 1994**: Gaon Panchayat, Anchalik, Zila Parishad. (Assam''s first: 1948 *Rural Panchayat Act*.)
+
+```remember
+*Bar* = big: big crimes: **3 + 2 + 6**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92233,11 +105309,73 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'With which ruler did David Scott make a separate revenue agreement for Darrang, involving Rs 42,000 a year?', 'With which ruler did David Scott make a separate revenue agreement for Darrang, involving Rs 42,000 a year?
-', '**Idea:** **Raja Vijaynarayan** of Darrang (a Koch prince). He could not pay; his lands were **confiscated in 1828**.
+', '**Answer: (A) Raja Vijaynarayan.**
+
+### The idea
+**Darrang** was a small Koch kingdom since 1616: its Raja: **Vijaynarayan** (*-narayan* = Koch!).
+
+### This question, step by step
+→ **Raja Vijaynarayan**. Option **(A)**.
+
+### Why not the others
+- **(B) Ram Singh**: Jaintia; **(C) Govinda Chandra**: Cachar: neighbours of the same years: the main trap.
+- **(D) Prabhat Chandra Barua**: Raja of **Gauripur** (1873-1940), father of Pramathesh Barua.
+
+*-narayan* leads you: only one name in the list has it.
+
+### What happened?
+The Raja shall collect the tax and pay 42,000 rupees. The people are poor after the Burmese; he can''t. 1828: his land is taken; he''s left with a small pension.
+
+### The same pattern
+| Whom | Sum | End |
+|---|---|---|
+| **Vijaynarayan** | 42,000 | **1828** |
+| **Purandar** | 50,000 | **1838** |
+| Govinda Chandra | 10,000 | 1832 |
+
+"Set the sum too high, wait, take the land": three times in ten years.
+
+### From this family
+came the wish for a chronicle: ***Darrang Raj Vamsavali***, by Suryakhari Daivajna, about 1791, for **Samudranarayan**.
+
+```remember
+*-narayan* = Koch = **Darrang**: 42,000.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'With which ruler did David Scott make a separate revenue agreement for Darrang, involving Rs 42,000 a year?'), stem_md = 'With which ruler did David Scott make a separate revenue agreement for Darrang, involving Rs 42,000 a year?
-', solution_md = '**Idea:** **Raja Vijaynarayan** of Darrang (a Koch prince). He could not pay; his lands were **confiscated in 1828**.
+', solution_md = '**Answer: (A) Raja Vijaynarayan.**
+
+### The idea
+**Darrang** was a small Koch kingdom since 1616: its Raja: **Vijaynarayan** (*-narayan* = Koch!).
+
+### This question, step by step
+→ **Raja Vijaynarayan**. Option **(A)**.
+
+### Why not the others
+- **(B) Ram Singh**: Jaintia; **(C) Govinda Chandra**: Cachar: neighbours of the same years: the main trap.
+- **(D) Prabhat Chandra Barua**: Raja of **Gauripur** (1873-1940), father of Pramathesh Barua.
+
+*-narayan* leads you: only one name in the list has it.
+
+### What happened?
+The Raja shall collect the tax and pay 42,000 rupees. The people are poor after the Burmese; he can''t. 1828: his land is taken; he''s left with a small pension.
+
+### The same pattern
+| Whom | Sum | End |
+|---|---|---|
+| **Vijaynarayan** | 42,000 | **1828** |
+| **Purandar** | 50,000 | **1838** |
+| Govinda Chandra | 10,000 | 1832 |
+
+"Set the sum too high, wait, take the land": three times in ten years.
+
+### From this family
+came the wish for a chronicle: ***Darrang Raj Vamsavali***, by Suryakhari Daivajna, about 1791, for **Samudranarayan**.
+
+```remember
+*-narayan* = Koch = **Darrang**: 42,000.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92263,11 +105401,77 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following was NOT among Scott''s proposals to raise revenue in Lower Assam?', 'Which of the following was NOT among Scott''s proposals to raise revenue in Lower Assam?
-', '**Idea:** The first three were his proposals (along with **juma-mati** at 7 annas a pura). There was no ban on local tea growing.
+', '**Answer: (D) A ban on tea cultivation by local people.**
+
+### The idea
+"To **raise** revenue": a ban on tea brings no money. And in 1828 nobody grew tea yet.
+
+### This question, step by step
+**NOT** → **ban on tea cultivation**. Option **(D)**.
+
+### Why not the others
+- **(A)** poll tax also on slaves ✓: the main trap: slaves have nothing; the masters should pay for them.
+- **(B)** *sikka* rupee instead of *narayani* ✓: exchange loss at the peasants'' cost
+- **(C)** tax on **opium** ✓
+
+### His ideas to fill the chest
+| Idea | |
+|---|---|
+| slaves taxed | ✓ |
+| *juma-mati* taxed | 7 annas a pura |
+| coin change | **sikka** |
+| **opium** tax | land under poppy |
+
+### Opium in Assam
+| Year | |
+|---|---|
+| 18th c. | comes with Bengal soldiers; own poppy |
+| **1861** | growing forbidden, but the state **sells** it: → **Phulaguri** |
+| 1921-24 | Gandhi, **C. F. Andrews**, Kuladhar Chaliha: Opium Enquiry |
+| 1939 | Bardoloi''s campaign |
+
+By 1860 seven to eight of ten people used *kani*, they said. A state that lives on the vice of its people: a good topic for **ethics**.
+
+```remember
+A **ban** fills no chest.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following was NOT among Scott''s proposals to raise revenue in Lower Assam?'), stem_md = 'Which of the following was NOT among Scott''s proposals to raise revenue in Lower Assam?
-', solution_md = '**Idea:** The first three were his proposals (along with **juma-mati** at 7 annas a pura). There was no ban on local tea growing.
+', solution_md = '**Answer: (D) A ban on tea cultivation by local people.**
+
+### The idea
+"To **raise** revenue": a ban on tea brings no money. And in 1828 nobody grew tea yet.
+
+### This question, step by step
+**NOT** → **ban on tea cultivation**. Option **(D)**.
+
+### Why not the others
+- **(A)** poll tax also on slaves ✓: the main trap: slaves have nothing; the masters should pay for them.
+- **(B)** *sikka* rupee instead of *narayani* ✓: exchange loss at the peasants'' cost
+- **(C)** tax on **opium** ✓
+
+### His ideas to fill the chest
+| Idea | |
+|---|---|
+| slaves taxed | ✓ |
+| *juma-mati* taxed | 7 annas a pura |
+| coin change | **sikka** |
+| **opium** tax | land under poppy |
+
+### Opium in Assam
+| Year | |
+|---|---|
+| 18th c. | comes with Bengal soldiers; own poppy |
+| **1861** | growing forbidden, but the state **sells** it: → **Phulaguri** |
+| 1921-24 | Gandhi, **C. F. Andrews**, Kuladhar Chaliha: Opium Enquiry |
+| 1939 | Bardoloi''s campaign |
+
+By 1860 seven to eight of ten people used *kani*, they said. A state that lives on the vice of its people: a good topic for **ethics**.
+
+```remember
+A **ban** fills no chest.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92298,7 +105502,40 @@ Which are correct?
 3. Many people of Upper Assam migrated to the Matak region where taxes were low.
 
 Which are correct?
-', '**Idea:** All three are described in the notes. Cash taxes on a people with no cash, plus corrupt middlemen, led to **flight and anger**.
+', '**Answer: (D) 1, 2 and 3.**
+
+### The idea
+Three true pictures from the villages of the 1830s.
+
+### This question, step by step
+1. **Choudhurys** judge and tax man in one: took five to six times too much ✓
+2. **Nagaon**: he who stays pays for him who fled ✓ (*barangani*)
+3. Many go to the **Matak** land: Barsenapati asks little ✓
+4. **all**. Option **(D)**.
+
+### Why not the others
+- **(A) 1 and 2 only** is the main trap: a flight **into** Upper Assam seems odd; but there no British collector was.
+- **(B)**, **(C)**.
+
+### Why so bad?
+| Cause | |
+|---|---|
+| cash tax without cash | |
+| double power | who judges the judge? |
+| people already few | after the Burmese |
+| strangers as clerks | from Bengal, Sylhet: 1836 **Bengali** language too |
+
+### Chain
+tax → flight → empty land → "**waste** land" → tea gardens → workers from outside.
+
+### Reports of the time
+**Moffatt Mills** 1853: *Report on the Province of Assam*; to him **Anandaram Dhekial Phukan** gave his famous memorandum: schools, Assamese language, farming.
+
+**Separation of powers** (Article 50): just against such double power.
+
+```remember
+Judge = tax man, stayers pay, **run to the Mataks**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following about the impact of early British rule: 1. Choudhurys held both judicial and executive power and often collected five to six times...'), stem_md = 'Consider the following about the impact of early British rule:
@@ -92307,7 +105544,40 @@ Which are correct?
 3. Many people of Upper Assam migrated to the Matak region where taxes were low.
 
 Which are correct?
-', solution_md = '**Idea:** All three are described in the notes. Cash taxes on a people with no cash, plus corrupt middlemen, led to **flight and anger**.
+', solution_md = '**Answer: (D) 1, 2 and 3.**
+
+### The idea
+Three true pictures from the villages of the 1830s.
+
+### This question, step by step
+1. **Choudhurys** judge and tax man in one: took five to six times too much ✓
+2. **Nagaon**: he who stays pays for him who fled ✓ (*barangani*)
+3. Many go to the **Matak** land: Barsenapati asks little ✓
+4. **all**. Option **(D)**.
+
+### Why not the others
+- **(A) 1 and 2 only** is the main trap: a flight **into** Upper Assam seems odd; but there no British collector was.
+- **(B)**, **(C)**.
+
+### Why so bad?
+| Cause | |
+|---|---|
+| cash tax without cash | |
+| double power | who judges the judge? |
+| people already few | after the Burmese |
+| strangers as clerks | from Bengal, Sylhet: 1836 **Bengali** language too |
+
+### Chain
+tax → flight → empty land → "**waste** land" → tea gardens → workers from outside.
+
+### Reports of the time
+**Moffatt Mills** 1853: *Report on the Province of Assam*; to him **Anandaram Dhekial Phukan** gave his famous memorandum: schools, Assamese language, farming.
+
+**Separation of powers** (Article 50): just against such double power.
+
+```remember
+Judge = tax man, stayers pay, **run to the Mataks**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92333,11 +105603,75 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The first revolt in Assam against British rule (1828) was led by', 'The first revolt in Assam against British rule (1828) was led by
-', '**Idea:** **Gomdhar Konwar** (with **Dhananjay Borgohain**), crowned near Jorhat and stopped near **Mariani** by **Lt. Rutherford**.
+', '**Answer: (C) Gomdhar Konwar.**
+
+### The idea, as a story
+Two years after Yandabo the nobles see: these don''t go away. **November 1828**: at **Bosa** near Jorhat they set prince **Gomdhar** on the throne with the old rites; **Dhananjay Borgohain** leads. March to Rangpur! At **Mariani** Lieutenant **Rutherford** scatters them. Dhananjay flees to the Naga hills, Gomdhar gives himself up: seven years'' prison instead of death.
+
+### This question
+→ **Gomdhar Konwar**. Option **(C)**.
+
+### Why not the others
+- **(A) Piyali Phukan** is the main trap: **1830**, second: hanged.
+- **(D) U Tirot Sing**: Khasi hills, **1829**.
+- **(B) Maniram Dewan**: 1857.
+
+### First to last
+| Year | Who |
+|---|---|
+| **1828** | **Gomdhar** |
+| 1829-33 | **U Tirot Sing** |
+| 1830 | **Piyali Phukan**, Jeuram |
+| 1839 | Khamtis |
+| 1857-58 | **Maniram Dewan** |
+| 1861 | Phulaguri |
+| 1862 | **U Kiang Nangbah** |
+| 1894 | Patharughat |
+
+### Why failed?
+only nobles, no guns, people tired.
+
+The first freedom fighter of Assam: 29 years before 1857.
+
+```remember
+First: **G**omdhar, 1828; then T, P, M.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first revolt in Assam against British rule (1828) was led by'), stem_md = 'The first revolt in Assam against British rule (1828) was led by
-', solution_md = '**Idea:** **Gomdhar Konwar** (with **Dhananjay Borgohain**), crowned near Jorhat and stopped near **Mariani** by **Lt. Rutherford**.
+', solution_md = '**Answer: (C) Gomdhar Konwar.**
+
+### The idea, as a story
+Two years after Yandabo the nobles see: these don''t go away. **November 1828**: at **Bosa** near Jorhat they set prince **Gomdhar** on the throne with the old rites; **Dhananjay Borgohain** leads. March to Rangpur! At **Mariani** Lieutenant **Rutherford** scatters them. Dhananjay flees to the Naga hills, Gomdhar gives himself up: seven years'' prison instead of death.
+
+### This question
+→ **Gomdhar Konwar**. Option **(C)**.
+
+### Why not the others
+- **(A) Piyali Phukan** is the main trap: **1830**, second: hanged.
+- **(D) U Tirot Sing**: Khasi hills, **1829**.
+- **(B) Maniram Dewan**: 1857.
+
+### First to last
+| Year | Who |
+|---|---|
+| **1828** | **Gomdhar** |
+| 1829-33 | **U Tirot Sing** |
+| 1830 | **Piyali Phukan**, Jeuram |
+| 1839 | Khamtis |
+| 1857-58 | **Maniram Dewan** |
+| 1861 | Phulaguri |
+| 1862 | **U Kiang Nangbah** |
+| 1894 | Patharughat |
+
+### Why failed?
+only nobles, no guns, people tired.
+
+The first freedom fighter of Assam: 29 years before 1857.
+
+```remember
+First: **G**omdhar, 1828; then T, P, M.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92363,11 +105697,73 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Piyali Phukan, hanged at Sibsagar in 1830, was the son of', 'Piyali Phukan, hanged at Sibsagar in 1830, was the son of
-', '**Idea:** Son of **Badan Chandra Barphukan**, who had invited the Burmese. He and **Jeuram Dulia Barua** were hanged in **August 1830**.
+', '**Answer: (D) Badan Chandra Barphukan.**
+
+### The idea, as a story
+Irony: the father **Badan Chandra** brings the strangers into the land; the son **Piyali** gives his life to throw strangers out. 1830: with Dhananjay, his sons and **Jeuram Dulia Barua** he sets fire to the powder house in Rangpur. Betrayed. **August 1830**: hanged at **Sibsagar**, on the bank of the great tank.
+
+### This question
+→ **Badan Chandra Barphukan**. Option **(D)**.
+
+### Why not the others
+- **(C) Ruchinath**, **(A) Purnananda**: the **enemy** family. The main trap: also great names of the time.
+- **(B) Lachit**: 150 years earlier.
+
+### Two families
+| | Purnananda | Badan Chandra |
+|---|---|---|
+| son | **Ruchinath** | **Piyali**, Janmi |
+| daughter / wife | son married **Pijou** | daughter **Pijou** |
+
+### Piyali Phukan in art
+film ***Piyali Phukan*** (1955): Phani Sarma; music **Bhupen Hazarika**; President''s certificate of merit: one of the first for Assam.
+
+### Who was hanged?
+| Year | |
+|---|---|
+| **1830** | **Piyali, Jeuram** |
+| 1858 | **Maniram, Piyali Barua** (another Piyali!) |
+| 1862 | U Kiang Nangbah |
+| 1943 | **Kushal Konwar** |
+
+```remember
+Father opens the door, son dies closing it: **Badan → Piyali Phukan**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Piyali Phukan, hanged at Sibsagar in 1830, was the son of'), stem_md = 'Piyali Phukan, hanged at Sibsagar in 1830, was the son of
-', solution_md = '**Idea:** Son of **Badan Chandra Barphukan**, who had invited the Burmese. He and **Jeuram Dulia Barua** were hanged in **August 1830**.
+', solution_md = '**Answer: (D) Badan Chandra Barphukan.**
+
+### The idea, as a story
+Irony: the father **Badan Chandra** brings the strangers into the land; the son **Piyali** gives his life to throw strangers out. 1830: with Dhananjay, his sons and **Jeuram Dulia Barua** he sets fire to the powder house in Rangpur. Betrayed. **August 1830**: hanged at **Sibsagar**, on the bank of the great tank.
+
+### This question
+→ **Badan Chandra Barphukan**. Option **(D)**.
+
+### Why not the others
+- **(C) Ruchinath**, **(A) Purnananda**: the **enemy** family. The main trap: also great names of the time.
+- **(B) Lachit**: 150 years earlier.
+
+### Two families
+| | Purnananda | Badan Chandra |
+|---|---|---|
+| son | **Ruchinath** | **Piyali**, Janmi |
+| daughter / wife | son married **Pijou** | daughter **Pijou** |
+
+### Piyali Phukan in art
+film ***Piyali Phukan*** (1955): Phani Sarma; music **Bhupen Hazarika**; President''s certificate of merit: one of the first for Assam.
+
+### Who was hanged?
+| Year | |
+|---|---|
+| **1830** | **Piyali, Jeuram** |
+| 1858 | **Maniram, Piyali Barua** (another Piyali!) |
+| 1862 | U Kiang Nangbah |
+| 1943 | **Kushal Konwar** |
+
+```remember
+Father opens the door, son dies closing it: **Badan → Piyali Phukan**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92398,7 +105794,39 @@ Which are correct?
 3. The plot was betrayed by the Sadiya Khowa Gohain.
 
 Which are correct?
-', '**Idea:** All three are correct. The Sadiya Khowa Gohain handed the messenger **Haranath** to the Political Agent.
+', '**Answer: (D) 1, 2 and 3.**
+
+### The idea
+Second attempt, better planned: letters to **all** neighbours. Only one had too much to lose.
+
+### This question, step by step
+1. **Rupchand Konwar** as king ✓
+2. letters to Khamtis, Singphos, Khasis, Garos, Manipuris, Nagas ✓
+3. betrayed by the **Sadiya-khowa Gohain** (Khamti) ✓: caught the messenger Haranath and gave him to **Neufville**
+4. **all**. Option **(D)**.
+
+### Why not the others
+- **(B) 1 and 2 only** is the main trap: a Khamti as traitor of the plan, who nine years later rose himself (1839)!
+- **(A)**, **(C)**.
+
+### Why did he tell?
+He had just been recognised by the British; an Ahom king would have taken Sadiya back.
+
+### First and second plan
+| | 1828 | 1829-30 |
+|---|---|---|
+| king | **Gomdhar** | **Rupchand** |
+| head | Dhananjay | Dhananjay, sons, **Piyali** |
+| idea | attack at once | league of all peoples |
+| end | Mariani | spy; hanged two |
+
+The idea of a **league** of hill and plain against the strangers: new, and never forgotten.
+
+Dhananjay himself escaped to the Matak land.
+
+```remember
+Letters to all, one **tells**: Sadiya-khowa.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following about the revolt of 1829–30 led by Dhananjay Borgohain: 1. Rupchand Konwar was projected as the future king. 2. Secret letters were...'), stem_md = 'Consider the following about the revolt of 1829–30 led by Dhananjay Borgohain:
@@ -92407,7 +105835,39 @@ Which are correct?
 3. The plot was betrayed by the Sadiya Khowa Gohain.
 
 Which are correct?
-', solution_md = '**Idea:** All three are correct. The Sadiya Khowa Gohain handed the messenger **Haranath** to the Political Agent.
+', solution_md = '**Answer: (D) 1, 2 and 3.**
+
+### The idea
+Second attempt, better planned: letters to **all** neighbours. Only one had too much to lose.
+
+### This question, step by step
+1. **Rupchand Konwar** as king ✓
+2. letters to Khamtis, Singphos, Khasis, Garos, Manipuris, Nagas ✓
+3. betrayed by the **Sadiya-khowa Gohain** (Khamti) ✓: caught the messenger Haranath and gave him to **Neufville**
+4. **all**. Option **(D)**.
+
+### Why not the others
+- **(B) 1 and 2 only** is the main trap: a Khamti as traitor of the plan, who nine years later rose himself (1839)!
+- **(A)**, **(C)**.
+
+### Why did he tell?
+He had just been recognised by the British; an Ahom king would have taken Sadiya back.
+
+### First and second plan
+| | 1828 | 1829-30 |
+|---|---|---|
+| king | **Gomdhar** | **Rupchand** |
+| head | Dhananjay | Dhananjay, sons, **Piyali** |
+| idea | attack at once | league of all peoples |
+| end | Mariani | spy; hanged two |
+
+The idea of a **league** of hill and plain against the strangers: new, and never forgotten.
+
+Dhananjay himself escaped to the Matak land.
+
+```remember
+Letters to all, one **tells**: Sadiya-khowa.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92433,11 +105893,71 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'U Tirot Sing turned against the British mainly because', 'U Tirot Sing turned against the British mainly because
-', '**Idea:** He first agreed to the **road**, then feared it was the beginning of **aggression on his hills**.
+', '**Answer: (A) he feared the Guwahati–Sylhet road through the Khasi hills was the start of a take-over.**
+
+### The idea, as a story
+**Scott**: "A road from Guwahati over your hills to Sylhet; you''ll get tolls." **U Tirot Sing**, Syiem of **Nongkhlaw**, asks his council two days; yes. Then come soldiers, bungalows, workers from Bengal; one of them boasts: "Soon you''ll all pay tax!" The Syiem sees: the road isn''t a path, but a **rope**.
+
+### This question
+→ **feared that the road was the start of a take-over**. Option **(A)**.
+
+### Why not the others
+- **(C) Not recognised as Syiem** is the main trap: they treated with him as such.
+- **(B) Banned dances**: Jaintia 1862, partly. 
+- **(D) Raised the tribute**: he paid none.
+
+### 4 April 1829
+attack at Nongkhlaw: two officers and some fifty men killed. Scott himself had just gone to Cherrapunji. Then four years of war among rocks.
+
+### Roads and power
+| Road | |
+|---|---|
+| Roman roads | legions |
+| Gohain Kamal Ali | Koch army |
+| **Nongkhlaw road** | British |
+| railway in India | troops, cotton |
+
+So a hill people often fears the road, which the plains call *development*: still a question for policy today.
+
+Now *David Scott Trail* for walkers!
+
+```remember
+Road = **rope** round the hills.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'U Tirot Sing turned against the British mainly because'), stem_md = 'U Tirot Sing turned against the British mainly because
-', solution_md = '**Idea:** He first agreed to the **road**, then feared it was the beginning of **aggression on his hills**.
+', solution_md = '**Answer: (A) he feared the Guwahati–Sylhet road through the Khasi hills was the start of a take-over.**
+
+### The idea, as a story
+**Scott**: "A road from Guwahati over your hills to Sylhet; you''ll get tolls." **U Tirot Sing**, Syiem of **Nongkhlaw**, asks his council two days; yes. Then come soldiers, bungalows, workers from Bengal; one of them boasts: "Soon you''ll all pay tax!" The Syiem sees: the road isn''t a path, but a **rope**.
+
+### This question
+→ **feared that the road was the start of a take-over**. Option **(A)**.
+
+### Why not the others
+- **(C) Not recognised as Syiem** is the main trap: they treated with him as such.
+- **(B) Banned dances**: Jaintia 1862, partly. 
+- **(D) Raised the tribute**: he paid none.
+
+### 4 April 1829
+attack at Nongkhlaw: two officers and some fifty men killed. Scott himself had just gone to Cherrapunji. Then four years of war among rocks.
+
+### Roads and power
+| Road | |
+|---|---|
+| Roman roads | legions |
+| Gohain Kamal Ali | Koch army |
+| **Nongkhlaw road** | British |
+| railway in India | troops, cotton |
+
+So a hill people often fears the road, which the plains call *development*: still a question for policy today.
+
+Now *David Scott Trail* for walkers!
+
+```remember
+Road = **rope** round the hills.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92463,11 +105983,81 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The two British officers killed by the Khasis under U Tirot Sing at Nongkhlaw in 1829 were', 'The two British officers killed by the Khasis under U Tirot Sing at Nongkhlaw in 1829 were
-', '**Idea:** **Lieutenants Burlton and Bedingfield**. (Singer = Phulaguri 1861; Quinton = Manipur 1891.)
+', '**Answer: (B) Burlton and Bedingfield.**
+
+### The idea
+Two **B**s at Nongkhlaw: **B**urlton and **B**edingfield.
+
+### This question, step by step
+→ **Burlton and Bedingfield**. Option **(B)**.
+
+### Why not the others
+| Pair | Event |
+|---|---|
+| **Burlton, Bedingfield** | **Nongkhlaw 1829** |
+| Singer (Sconce) (A) | **Phulaguri 1861** |
+| Rutherford (C) | Mariani 1828; Richards: Rangpur 1825 |
+| Quinton, Grimwood (D) | **Manipur 1891** |
+
+The main trap is (D): also two officers killed in the hills.
+
+### What happened?
+**Bedingfield** was called to a talk and killed; **Burlton** held the house for a day and fled with his men; in the rain the powder got wet; near Nongpoh he was overtaken.
+
+### British officers killed in the North-East
+| Year | Who | By |
+|---|---|---|
+| 1829 | Burlton, Bedingfield | Khasis |
+| **1839** | **Adam White** | Khamtis |
+| **1861** | **Singer** | Phulaguri |
+| 1878/79 | Damant | Nagas, Khonoma |
+| **1891** | **Quinton** | Manipur |
+| **1911** | **Noel Williamson** | Adis |
+
+One table, six questions.
+
+```remember
+**B**urlton + **B**edingfield: two **B**s, 1829.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The two British officers killed by the Khasis under U Tirot Sing at Nongkhlaw in 1829 were'), stem_md = 'The two British officers killed by the Khasis under U Tirot Sing at Nongkhlaw in 1829 were
-', solution_md = '**Idea:** **Lieutenants Burlton and Bedingfield**. (Singer = Phulaguri 1861; Quinton = Manipur 1891.)
+', solution_md = '**Answer: (B) Burlton and Bedingfield.**
+
+### The idea
+Two **B**s at Nongkhlaw: **B**urlton and **B**edingfield.
+
+### This question, step by step
+→ **Burlton and Bedingfield**. Option **(B)**.
+
+### Why not the others
+| Pair | Event |
+|---|---|
+| **Burlton, Bedingfield** | **Nongkhlaw 1829** |
+| Singer (Sconce) (A) | **Phulaguri 1861** |
+| Rutherford (C) | Mariani 1828; Richards: Rangpur 1825 |
+| Quinton, Grimwood (D) | **Manipur 1891** |
+
+The main trap is (D): also two officers killed in the hills.
+
+### What happened?
+**Bedingfield** was called to a talk and killed; **Burlton** held the house for a day and fled with his men; in the rain the powder got wet; near Nongpoh he was overtaken.
+
+### British officers killed in the North-East
+| Year | Who | By |
+|---|---|---|
+| 1829 | Burlton, Bedingfield | Khasis |
+| **1839** | **Adam White** | Khamtis |
+| **1861** | **Singer** | Phulaguri |
+| 1878/79 | Damant | Nagas, Khonoma |
+| **1891** | **Quinton** | Manipur |
+| **1911** | **Noel Williamson** | Adis |
+
+One table, six questions.
+
+```remember
+**B**urlton + **B**edingfield: two **B**s, 1829.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92493,11 +106083,65 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following statements about U Tirot Sing is correct?', 'Which of the following statements about U Tirot Sing is correct?
-', '**Idea:** Syiem of **Nongkhlaw**; guerrilla war about four years; surrendered (usually dated **January 1833**), deported to **Dhaka**, died **17 July 1835**. (Jaintia 1862 = U Kiang Nangbah.)
+', '**Answer: (A) He was the Syiem of Nongkhlaw and died in Dhaka in 1835 after surrender.**
+
+### The idea, as a story
+He lives in a cave, wounded, betrayed by one of his own for gold. **January 1833** he gives himself up: life shall be spared. Before the court in Guwahati he says nothing of guilt. Exile: **Dhaka**. Someone offers him to go back as a king under the British. "Better die in my prison free than be a king who''s a slave." **17 July 1835** he dies there.
+
+### This question
+→ **Syiem of Nongkhlaw; died in Dhaka 1835**. Option **(A)**.
+
+### Why not the others
+- **(D) Jaintia rebellion 1862** is the main trap: **U Kiang Nangbah**.
+- **(B) Hanged at Sibsagar 1830**: Piyali Phukan.
+- **(C) Badarpur**: Govinda Chandra.
+
+### Three heroes of Meghalaya
+| Hero | People | Year | Day |
+|---|---|---|---|
+| **U Tirot Sing** | **Khasi** | 1829-33 | **17 July** |
+| **U Kiang Nangbah** | **Jaintia** | 1862 | **30 December** |
+| **Pa Togan Sangma** | **Garo** | 1872 | **12 December** |
+
+Meghalaya keeps all three days.
+
+### Words
+*Syiem* = chief; *U* = he (male), *Ka* = she; *Durbar* = council.
+
+```remember
+Tirot Sing: **T**wo ends: cave and **D**haka 1835.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following statements about U Tirot Sing is correct?'), stem_md = 'Which of the following statements about U Tirot Sing is correct?
-', solution_md = '**Idea:** Syiem of **Nongkhlaw**; guerrilla war about four years; surrendered (usually dated **January 1833**), deported to **Dhaka**, died **17 July 1835**. (Jaintia 1862 = U Kiang Nangbah.)
+', solution_md = '**Answer: (A) He was the Syiem of Nongkhlaw and died in Dhaka in 1835 after surrender.**
+
+### The idea, as a story
+He lives in a cave, wounded, betrayed by one of his own for gold. **January 1833** he gives himself up: life shall be spared. Before the court in Guwahati he says nothing of guilt. Exile: **Dhaka**. Someone offers him to go back as a king under the British. "Better die in my prison free than be a king who''s a slave." **17 July 1835** he dies there.
+
+### This question
+→ **Syiem of Nongkhlaw; died in Dhaka 1835**. Option **(A)**.
+
+### Why not the others
+- **(D) Jaintia rebellion 1862** is the main trap: **U Kiang Nangbah**.
+- **(B) Hanged at Sibsagar 1830**: Piyali Phukan.
+- **(C) Badarpur**: Govinda Chandra.
+
+### Three heroes of Meghalaya
+| Hero | People | Year | Day |
+|---|---|---|---|
+| **U Tirot Sing** | **Khasi** | 1829-33 | **17 July** |
+| **U Kiang Nangbah** | **Jaintia** | 1862 | **30 December** |
+| **Pa Togan Sangma** | **Garo** | 1872 | **12 December** |
+
+Meghalaya keeps all three days.
+
+### Words
+*Syiem* = chief; *U* = he (male), *Ka* = she; *Durbar* = council.
+
+```remember
+Tirot Sing: **T**wo ends: cave and **D**haka 1835.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92529,7 +106173,39 @@ Which are correct?
 4. The Company kept the right to annex his land if he oppressed his subjects.
 
 Which are correct?
-', '**Idea:** Statement 2 is wrong: the treaty said he would have **no power over the Moamaria (Matak) country**.
+', '**Answer: (B) 1, 3 and 4 only.**
+
+### The idea
+Purandar''s lease: what he gets, what he owes, what he may not.
+
+### This question, step by step
+1. **50,000** rupees a year ✓
+2. power over **Matak** ✗: expressly **no**: they stay with the Company
+3. no **Sati**, no cruel punishments ✓ (Bentinck, 1829!)
+4. annexation if he rules badly ✓
+5. **1, 3 and 4 only**. Option **(B)**.
+
+### Why not the others
+- **(D) all** is the main trap: *Upper Assam* seems to include the Mataks.
+- **(A)**, **(C)** contain 2.
+
+### Treaty of Guwahati, 2 March 1833
+| | |
+|---|---|
+| land | Upper Assam without **Sadiya** and **Matak** |
+| pays | **50,000** rajmohari rupees |
+| guard | British Political Agent at Jorhat |
+| justice | no cutting off of ears and noses |
+| door | clause 4: **back door** for annexation |
+
+### How long did it go well?
+Two years. 1835-38: behind with the payment. **1838** the door was used.
+
+Compare *subsidiary alliance* and Oudh, 1856: "misrule" as a reason.
+
+```remember
+**50,000**, no Sati, no **Matak**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following about the Treaty of Guwahati (1833): 1. Purandar Singha was to pay Rs 50,000 a year. 2. He was given power over the Matak country of...'), stem_md = 'Consider the following about the Treaty of Guwahati (1833):
@@ -92539,7 +106215,39 @@ Which are correct?
 4. The Company kept the right to annex his land if he oppressed his subjects.
 
 Which are correct?
-', solution_md = '**Idea:** Statement 2 is wrong: the treaty said he would have **no power over the Moamaria (Matak) country**.
+', solution_md = '**Answer: (B) 1, 3 and 4 only.**
+
+### The idea
+Purandar''s lease: what he gets, what he owes, what he may not.
+
+### This question, step by step
+1. **50,000** rupees a year ✓
+2. power over **Matak** ✗: expressly **no**: they stay with the Company
+3. no **Sati**, no cruel punishments ✓ (Bentinck, 1829!)
+4. annexation if he rules badly ✓
+5. **1, 3 and 4 only**. Option **(B)**.
+
+### Why not the others
+- **(D) all** is the main trap: *Upper Assam* seems to include the Mataks.
+- **(A)**, **(C)** contain 2.
+
+### Treaty of Guwahati, 2 March 1833
+| | |
+|---|---|
+| land | Upper Assam without **Sadiya** and **Matak** |
+| pays | **50,000** rajmohari rupees |
+| guard | British Political Agent at Jorhat |
+| justice | no cutting off of ears and noses |
+| door | clause 4: **back door** for annexation |
+
+### How long did it go well?
+Two years. 1835-38: behind with the payment. **1838** the door was used.
+
+Compare *subsidiary alliance* and Oudh, 1856: "misrule" as a reason.
+
+```remember
+**50,000**, no Sati, no **Matak**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92565,11 +106273,75 @@ Which are correct?
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which river marked the boundary on the south bank between Purandar Singha''s Upper Assam and British Lower Assam under the Treaty of Guwahati?', 'Which river marked the boundary on the south bank between Purandar Singha''s Upper Assam and British Lower Assam under the Treaty of Guwahati?
-', '**Idea:** East of the **Dhansiri** (south bank) and east of **Biswanath** (north bank) went to Purandar.
+', '**Answer: (B) Dhansiri.**
+
+### The idea
+Two banks, two marks: north **Biswanath**, south **Dhansiri** (at Bokakhat/Golaghat).
+
+### This question, step by step
+→ **Dhansiri**. Option **(B)**.
+
+### Why not the others
+- **(D) Dikhow** is the main trap: border between Burha- and Bargohain; Sivasagar: right in the middle of Purandar''s land.
+- **(C) Bharali**: north bank; 1663.
+- **(A) Kopili**: Nagaon/Karbi: further west.
+
+### Border rivers of Assam''s history
+| River | Year | Between |
+|---|---|---|
+| Karatoya | old | Kamarupa - Pundra |
+| **Sankosh** | 1581 | Koch - Koch |
+| **Barnadi** | 1639 | Ahom - Mughal |
+| **Bharali**, Kolong | 1663 | Ahom - Mughal |
+| **Manas** | 1682 | Ahom - Mughal |
+| **Dhansiri** | **1833** | Purandar - British |
+
+A favourite set for match questions: write it on one card.
+
+### Two Dhansiris
+**South**: from Nagaland (Laisang) past Dimapur, Golaghat to the river near Kaziranga: this one. **North**: Udalguri, from Bhutan/Arunachal.
+
+Capital of Purandar: **Jorhat**.
+
+```remember
+1833: **D**hansiri divides.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which river marked the boundary on the south bank between Purandar Singha''s Upper Assam and British Lower Assam under the Treaty of Guwahati?'), stem_md = 'Which river marked the boundary on the south bank between Purandar Singha''s Upper Assam and British Lower Assam under the Treaty of Guwahati?
-', solution_md = '**Idea:** East of the **Dhansiri** (south bank) and east of **Biswanath** (north bank) went to Purandar.
+', solution_md = '**Answer: (B) Dhansiri.**
+
+### The idea
+Two banks, two marks: north **Biswanath**, south **Dhansiri** (at Bokakhat/Golaghat).
+
+### This question, step by step
+→ **Dhansiri**. Option **(B)**.
+
+### Why not the others
+- **(D) Dikhow** is the main trap: border between Burha- and Bargohain; Sivasagar: right in the middle of Purandar''s land.
+- **(C) Bharali**: north bank; 1663.
+- **(A) Kopili**: Nagaon/Karbi: further west.
+
+### Border rivers of Assam''s history
+| River | Year | Between |
+|---|---|---|
+| Karatoya | old | Kamarupa - Pundra |
+| **Sankosh** | 1581 | Koch - Koch |
+| **Barnadi** | 1639 | Ahom - Mughal |
+| **Bharali**, Kolong | 1663 | Ahom - Mughal |
+| **Manas** | 1682 | Ahom - Mughal |
+| **Dhansiri** | **1833** | Purandar - British |
+
+A favourite set for match questions: write it on one card.
+
+### Two Dhansiris
+**South**: from Nagaland (Laisang) past Dimapur, Golaghat to the river near Kaziranga: this one. **North**: Udalguri, from Bhutan/Arunachal.
+
+Capital of Purandar: **Jorhat**.
+
+```remember
+1833: **D**hansiri divides.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92602,7 +106374,42 @@ c. Governor-General who agreed to restore Upper Assam
 1. Chandrakanta Singha
 2. Purandar Singha
 3. Lord William Bentinck
-', '**Idea:** **Purandar = last Ahom ruler; Chandrakanta = last independent Ahom ruler; Bentinck agreed** to Scott''s restoration plan.
+', '**Answer: (B) a-2, b-1, c-3.**
+
+### The idea
+- **last** → **Purandar** (2)
+- **last independent** → **Chandrakanta** (1)
+- **Bentinck** (3): Governor-General 1828-35
+
+### This question, step by step
+→ a-2, b-1, c-3. Option **(B)**.
+
+### Why not the others
+- **(A)** exchanges the two kings: the main trap.
+- **(C)**, **(D)** make a king out of Bentinck.
+
+First take the sure pair: *Governor-General = Bentinck*: (A) or (B) remain.
+
+### Last row of the Ahoms
+Gaurinath † 1795 → Kamaleswar † 1811 → **Chandrakanta** → Purandar → Chandrakanta → **Jogeswar** → (British) → **Purandar** 1833-38
+
+### Bentinck and Assam
+| Year | |
+|---|---|
+| 1829 | Sati forbidden |
+| 1832 | **Cachar** |
+| **1833** | **Upper Assam to Purandar** |
+| 1834 | **Tea Committee** |
+| 1835 | Jaintia (March; his last month) |
+
+He''s called a friend of peace: but took three lands here.
+
+### After 1838
+Purandar was offered 1,000 rupees a month, refused, lived at Jorhat, † 1846.
+
+```remember
+Last **P**urandar, last free **C**handrakanta.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match: a. Last Ahom ruler b. Last independent Ahom ruler c. Governor-General who agreed to restore Upper Assam 1. Chandrakanta Singha 2. Purandar Singha 3....'), stem_md = 'Match:
@@ -92613,7 +106420,42 @@ c. Governor-General who agreed to restore Upper Assam
 1. Chandrakanta Singha
 2. Purandar Singha
 3. Lord William Bentinck
-', solution_md = '**Idea:** **Purandar = last Ahom ruler; Chandrakanta = last independent Ahom ruler; Bentinck agreed** to Scott''s restoration plan.
+', solution_md = '**Answer: (B) a-2, b-1, c-3.**
+
+### The idea
+- **last** → **Purandar** (2)
+- **last independent** → **Chandrakanta** (1)
+- **Bentinck** (3): Governor-General 1828-35
+
+### This question, step by step
+→ a-2, b-1, c-3. Option **(B)**.
+
+### Why not the others
+- **(A)** exchanges the two kings: the main trap.
+- **(C)**, **(D)** make a king out of Bentinck.
+
+First take the sure pair: *Governor-General = Bentinck*: (A) or (B) remain.
+
+### Last row of the Ahoms
+Gaurinath † 1795 → Kamaleswar † 1811 → **Chandrakanta** → Purandar → Chandrakanta → **Jogeswar** → (British) → **Purandar** 1833-38
+
+### Bentinck and Assam
+| Year | |
+|---|---|
+| 1829 | Sati forbidden |
+| 1832 | **Cachar** |
+| **1833** | **Upper Assam to Purandar** |
+| 1834 | **Tea Committee** |
+| 1835 | Jaintia (March; his last month) |
+
+He''s called a friend of peace: but took three lands here.
+
+### After 1838
+Purandar was offered 1,000 rupees a month, refused, lived at Jorhat, † 1846.
+
+```remember
+Last **P**urandar, last free **C**handrakanta.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92639,11 +106481,73 @@ c. Governor-General who agreed to restore Upper Assam
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of the following was a reform of Purandar Singha?', 'Which of the following was a reform of Purandar Singha?
-', '**Idea:** He made **literacy** necessary for revenue officials, required **receipts**, raised salaries, punished enslaving a paik with **14 years**, and abolished **customs chowkies**. There was **no mint** (one cause of his trouble).
+', '**Answer: (B) Educational qualification for kheldars and receipts for every collection.**
+
+### The idea, as a story
+Was **Purandar** lazy? Look at his orders: the *kheldar* must be able to **read and write**; for each rupee a **receipt**; better pay so that they needn''t steal; he who makes a paik his slave: **14 years**; customs posts away. That''s quite modern!
+
+### This question
+→ **education for kheldars and receipts**. Option **(B)**.
+
+### Why not the others
+- **(A) Permanent Settlement**: Cornwallis 1793.
+- **(C) Abolished the paik system by law** is the main trap: it had passed into a money tax; the khels remained.
+- **(D) New mint**: he had **none**: his main trouble.
+
+### So why did he fail?
+| | |
+|---|---|
+| land without people | |
+| 50,000 in cash | |
+| **no mint** | no coins |
+| many ran to the Mataks | lower tax |
+| nobles old | |
+| **Jenkins** | wanted the land for tea |
+
+### A judgement
+**Adam White**: "He did his best, lower the tribute." **Jenkins**: "miser, annex." Calcutta listened to Jenkins.
+
+### Modern echo
+*receipts for each payment*: today UPI, online *khajana*: the same idea: transparency.
+
+```remember
+Reads, writes, **receipts**: Purandar the reformer.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following was a reform of Purandar Singha?'), stem_md = 'Which of the following was a reform of Purandar Singha?
-', solution_md = '**Idea:** He made **literacy** necessary for revenue officials, required **receipts**, raised salaries, punished enslaving a paik with **14 years**, and abolished **customs chowkies**. There was **no mint** (one cause of his trouble).
+', solution_md = '**Answer: (B) Educational qualification for kheldars and receipts for every collection.**
+
+### The idea, as a story
+Was **Purandar** lazy? Look at his orders: the *kheldar* must be able to **read and write**; for each rupee a **receipt**; better pay so that they needn''t steal; he who makes a paik his slave: **14 years**; customs posts away. That''s quite modern!
+
+### This question
+→ **education for kheldars and receipts**. Option **(B)**.
+
+### Why not the others
+- **(A) Permanent Settlement**: Cornwallis 1793.
+- **(C) Abolished the paik system by law** is the main trap: it had passed into a money tax; the khels remained.
+- **(D) New mint**: he had **none**: his main trouble.
+
+### So why did he fail?
+| | |
+|---|---|
+| land without people | |
+| 50,000 in cash | |
+| **no mint** | no coins |
+| many ran to the Mataks | lower tax |
+| nobles old | |
+| **Jenkins** | wanted the land for tea |
+
+### A judgement
+**Adam White**: "He did his best, lower the tribute." **Jenkins**: "miser, annex." Calcutta listened to Jenkins.
+
+### Modern echo
+*receipts for each payment*: today UPI, online *khajana*: the same idea: transparency.
+
+```remember
+Reads, writes, **receipts**: Purandar the reformer.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92670,12 +106574,82 @@ c. Governor-General who agreed to restore Upper Assam
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Assertion (A): Upper Assam was annexed in 1838. Reason (R): Adam White''s report recommended immediate annexation because Purandar was a ''rapacious miser''.', 'Assertion (A): Upper Assam was annexed in 1838.
 Reason (R): Adam White''s report recommended immediate annexation because Purandar was a ''rapacious miser''.
-', '**Idea:** A is true. R is false: it was **Jenkins''** report that called him a ''rapacious miser'' and urged annexation. **White** was fair and recommended **cutting the tribute by Rs 15,000**.
+', '**Answer: (C) A is true but R is false.**
+
+### The idea
+Two reports, two men:
+
+| **Jenkins** | **White** |
+|---|---|
+| "rapacious **miser**" | "do him justice" |
+| **annex** | cut tribute by **15,000** |
+
+### This question, step by step
+1. A ✓: 1838.
+2. R ✗: the words are **Jenkins''**.
+3. **A true, R false**. Option **(C)**.
+
+### Why not the others
+- **(A)** is the main trap: the contents are right, only the **name** is wrong. In reason sentences always check who said it.
+- **(B)**, **(D)**: no.
+
+### White, a decent man
+Political Agent; wrote *A Memoir of the late David Scott* (1831/32). He spoke for Purandar. A year later, January **1839**, he fell at **Sadiya** through the spears of the Khamtis: nine wounds.
+
+### Jenkins, the planner
+wrote already in 1833: bring European planters with money to Assam: "colonization". So Purandar was in the way.
+
+### Two schools of British thinking
+| | |
+|---|---|
+| Scott, White, Munro | rule through natives, softly |
+| **Jenkins**, Dalhousie | take over, develop, earn |
+
+Year row: 1833 lease → 1835 behind → two reports → **1838** September.
+
+```remember
+**J**enkins: "miser". **W**hite: fair.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Assertion (A): Upper Assam was annexed in 1838. Reason (R): Adam White''s report recommended immediate annexation because Purandar was a ''rapacious miser''.'), stem_md = 'Assertion (A): Upper Assam was annexed in 1838.
 Reason (R): Adam White''s report recommended immediate annexation because Purandar was a ''rapacious miser''.
-', solution_md = '**Idea:** A is true. R is false: it was **Jenkins''** report that called him a ''rapacious miser'' and urged annexation. **White** was fair and recommended **cutting the tribute by Rs 15,000**.
+', solution_md = '**Answer: (C) A is true but R is false.**
+
+### The idea
+Two reports, two men:
+
+| **Jenkins** | **White** |
+|---|---|
+| "rapacious **miser**" | "do him justice" |
+| **annex** | cut tribute by **15,000** |
+
+### This question, step by step
+1. A ✓: 1838.
+2. R ✗: the words are **Jenkins''**.
+3. **A true, R false**. Option **(C)**.
+
+### Why not the others
+- **(A)** is the main trap: the contents are right, only the **name** is wrong. In reason sentences always check who said it.
+- **(B)**, **(D)**: no.
+
+### White, a decent man
+Political Agent; wrote *A Memoir of the late David Scott* (1831/32). He spoke for Purandar. A year later, January **1839**, he fell at **Sadiya** through the spears of the Khamtis: nine wounds.
+
+### Jenkins, the planner
+wrote already in 1833: bring European planters with money to Assam: "colonization". So Purandar was in the way.
+
+### Two schools of British thinking
+| | |
+|---|---|
+| Scott, White, Munro | rule through natives, softly |
+| **Jenkins**, Dalhousie | take over, develop, earn |
+
+Year row: 1833 lease → 1835 behind → two reports → **1838** September.
+
+```remember
+**J**enkins: "miser". **W**hite: fair.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92701,11 +106675,67 @@ Reason (R): Adam White''s report recommended immediate annexation because Purand
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Apart from the unpaid tribute, which factor made the British keen to take back Upper Assam?', 'Apart from the unpaid tribute, which factor made the British keen to take back Upper Assam?
-', '**Idea:** **Tea** (found 1823; Tea Committee 1834; Assam Company 1839) and **coal and oil** made Upper Assam valuable.
+', '**Answer: (B) Discovery of the tea plant and signs of coal and petroleum.**
+
+### The idea, as a story
+1823 Bruce sees **tea**; 1834 a **Tea Committee**; 1836-38 first chests to London (sold January **1839**, eight chests of the first lot). And where does it grow? In **Upper** Assam: the land they''d just given away! Besides **coal** at Namrup and Makum (1825-28), oil seen floating at Supkong (Wilcox 1825).
+
+### This question
+→ **tea, and signs of coal and petroleum**. Option **(B)**.
+
+### Why not the others
+- **(D) Doctrine of Lapse** is the main trap: Dalhousie, 1848 on; and Purandar was alive with a son.
+- **(A) Burmese threat**: small (King Tharrawaddy grumbled in 1837).
+- **(C) Ahom nobles asked**: no.
+
+### Follow the money
+| Year | |
+|---|---|
+| 1834 | Tea Committee, 1 February |
+| **1838** | **annexed**; *Waste Land Rules* in the same year! |
+| **1839** | **Assam Company** |
+| 1866-67 | oil well Nahorpung |
+| 1881-83 | Dibru-Sadiya Railway to Margherita: coal |
+| **1889** | **Digboi** |
+| 1901 | refinery |
+
+Official reason: unpaid tribute. Real reason: leaves and black gold.
+
+```remember
+1838: smell of **tea**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Apart from the unpaid tribute, which factor made the British keen to take back Upper Assam?'), stem_md = 'Apart from the unpaid tribute, which factor made the British keen to take back Upper Assam?
-', solution_md = '**Idea:** **Tea** (found 1823; Tea Committee 1834; Assam Company 1839) and **coal and oil** made Upper Assam valuable.
+', solution_md = '**Answer: (B) Discovery of the tea plant and signs of coal and petroleum.**
+
+### The idea, as a story
+1823 Bruce sees **tea**; 1834 a **Tea Committee**; 1836-38 first chests to London (sold January **1839**, eight chests of the first lot). And where does it grow? In **Upper** Assam: the land they''d just given away! Besides **coal** at Namrup and Makum (1825-28), oil seen floating at Supkong (Wilcox 1825).
+
+### This question
+→ **tea, and signs of coal and petroleum**. Option **(B)**.
+
+### Why not the others
+- **(D) Doctrine of Lapse** is the main trap: Dalhousie, 1848 on; and Purandar was alive with a son.
+- **(A) Burmese threat**: small (King Tharrawaddy grumbled in 1837).
+- **(C) Ahom nobles asked**: no.
+
+### Follow the money
+| Year | |
+|---|---|
+| 1834 | Tea Committee, 1 February |
+| **1838** | **annexed**; *Waste Land Rules* in the same year! |
+| **1839** | **Assam Company** |
+| 1866-67 | oil well Nahorpung |
+| 1881-83 | Dibru-Sadiya Railway to Margherita: coal |
+| **1889** | **Digboi** |
+| 1901 | refinery |
+
+Official reason: unpaid tribute. Real reason: leaves and black gold.
+
+```remember
+1838: smell of **tea**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92736,7 +106766,39 @@ Reason (R): Adam White''s report recommended immediate annexation because Purand
 3. Trade was too small to bring in coins from outside.
 
 Select the correct answer:
-', '**Idea:** All three. Yet the treaty made him pay **his** tribute **in cash**.
+', '**Answer: (D) 1, 2 and 3.**
+
+### The idea
+You''re to pay in coins; where do coins come from? Mint: none. Trade: little. Habit: none. So all three.
+
+### This question, step by step
+1. money economy only just begun ✓
+2. no mint for *narayani*, *rajmohari* ✓
+3. too little trade ✓
+4. **all**. Option **(D)**.
+
+### Why not the others
+- **(B) 1 and 2 only** is the main trap: "3 is the same as 1": no: 1 is habit at home, 3 income from outside.
+- **(A)**, **(C)**.
+
+### Picture
+A village with rice, silk, fish: rich in things, poor in **coins**. When all must sell at once after the harvest, the price falls: he sells two maunds to get one rupee. The buyer: a *Keya* (Marwari) who also lends: 25-100% interest.
+
+### Coins
+| Coin | |
+|---|---|
+| *rajmohari* | Ahom |
+| *narayani* | Koch Behar |
+| *sikka* | Company |
+
+Exchange: the peasant lost at each step.
+
+### In terms of economics
+Deflation: fixed money tax + little money → real burden rises. Same as with gold-standard debts in **1930**.
+
+```remember
+No mint, no market, **no habit**: no cash.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Why could Purandar Singha''s subjects not pay their dues in cash? 1. The economy had only recently started using money. 2. There was no mint for narayani or...'), stem_md = 'Why could Purandar Singha''s subjects not pay their dues in cash?
@@ -92745,7 +106807,39 @@ Select the correct answer:
 3. Trade was too small to bring in coins from outside.
 
 Select the correct answer:
-', solution_md = '**Idea:** All three. Yet the treaty made him pay **his** tribute **in cash**.
+', solution_md = '**Answer: (D) 1, 2 and 3.**
+
+### The idea
+You''re to pay in coins; where do coins come from? Mint: none. Trade: little. Habit: none. So all three.
+
+### This question, step by step
+1. money economy only just begun ✓
+2. no mint for *narayani*, *rajmohari* ✓
+3. too little trade ✓
+4. **all**. Option **(D)**.
+
+### Why not the others
+- **(B) 1 and 2 only** is the main trap: "3 is the same as 1": no: 1 is habit at home, 3 income from outside.
+- **(A)**, **(C)**.
+
+### Picture
+A village with rice, silk, fish: rich in things, poor in **coins**. When all must sell at once after the harvest, the price falls: he sells two maunds to get one rupee. The buyer: a *Keya* (Marwari) who also lends: 25-100% interest.
+
+### Coins
+| Coin | |
+|---|---|
+| *rajmohari* | Ahom |
+| *narayani* | Koch Behar |
+| *sikka* | Company |
+
+Exchange: the peasant lost at each step.
+
+### In terms of economics
+Deflation: fixed money tax + little money → real burden rises. Same as with gold-standard debts in **1930**.
+
+```remember
+No mint, no market, **no habit**: no cash.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92771,11 +106865,67 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Cachar was annexed by the British in 1832 because', 'Cachar was annexed by the British in 1832 because
-', '**Idea:** **Govinda Chandra** was assassinated in **1830** (blamed on Gambhir Singh) with **no heir**; Cachar was annexed in **1832** under Bentinck. (Human sacrifice = Jaintia.)
+', '**Answer: (A) Raja Govinda Chandra was murdered and left no male heir.**
+
+### The idea, as a story
+**24 April 1830**, Haritikar: the king of Cachar is stabbed by men from Manipur in his guard; the trace leads to **Gambhir Singh**, who''d like Cachar himself. No son, no adopted son. Who takes it? Gambhir offers rent; Tularam claims; the widow **Indraprabha** begs. Calcutta: "we". **14 August 1832**.
+
+### This question
+→ **murdered without a male heir**. Option **(A)**.
+
+### Why not the others
+- **(D) Human sacrifice** is the main trap: **Jaintia**, 1835.
+- **(B) Joined the Burmese**: he was their victim.
+- **(C) Tularam invited**: he wanted it himself.
+
+### Two annexations, two reasons
+| | Cachar | Jaintia |
+|---|---|---|
+| year | **1832** | **1835** |
+| king | Govinda Chandra | Rajendra Singh |
+| reason | **no heir** | **sacrifice** of three British subjects |
+
+### *Lapse* before Dalhousie
+The idea existed: he made it a rule.
+
+### Cachar after 1832
+Superintendent **Fisher**; HQ Cherrapunji, Dudpatil, then **Silchar** (1833). Till 1874 to Dhaka division, then to Assam. Tea 1855. **Polo**: first club of the world, Silchar **1859**!
+
+```remember
+Cachar: **no heir**; Jaintia: altar.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Cachar was annexed by the British in 1832 because'), stem_md = 'Cachar was annexed by the British in 1832 because
-', solution_md = '**Idea:** **Govinda Chandra** was assassinated in **1830** (blamed on Gambhir Singh) with **no heir**; Cachar was annexed in **1832** under Bentinck. (Human sacrifice = Jaintia.)
+', solution_md = '**Answer: (A) Raja Govinda Chandra was murdered and left no male heir.**
+
+### The idea, as a story
+**24 April 1830**, Haritikar: the king of Cachar is stabbed by men from Manipur in his guard; the trace leads to **Gambhir Singh**, who''d like Cachar himself. No son, no adopted son. Who takes it? Gambhir offers rent; Tularam claims; the widow **Indraprabha** begs. Calcutta: "we". **14 August 1832**.
+
+### This question
+→ **murdered without a male heir**. Option **(A)**.
+
+### Why not the others
+- **(D) Human sacrifice** is the main trap: **Jaintia**, 1835.
+- **(B) Joined the Burmese**: he was their victim.
+- **(C) Tularam invited**: he wanted it himself.
+
+### Two annexations, two reasons
+| | Cachar | Jaintia |
+|---|---|---|
+| year | **1832** | **1835** |
+| king | Govinda Chandra | Rajendra Singh |
+| reason | **no heir** | **sacrifice** of three British subjects |
+
+### *Lapse* before Dalhousie
+The idea existed: he made it a rule.
+
+### Cachar after 1832
+Superintendent **Fisher**; HQ Cherrapunji, Dudpatil, then **Silchar** (1833). Till 1874 to Dhaka division, then to Assam. Tea 1855. **Polo**: first club of the world, Silchar **1859**!
+
+```remember
+Cachar: **no heir**; Jaintia: altar.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92801,11 +106951,71 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Jaintia was annexed in 1835 during the rule of', 'Jaintia was annexed in 1835 during the rule of
-', '**Idea:** **Rajendra Singh**, Ram Singh''s 17-year-old grand-nephew, lost his land on the charge of helping in the **sacrifice of Company subjects** before goddess Kali.
+', '**Answer: (B) Rajendra Singh.**
+
+### The idea, as a story
+**Nartiang**: temple of *Jainteswari*. In 1832 four men from Nagaon, British subjects, are caught at Gobha; one gets away; three are sacrificed. The British demand the guilty; the new king, a boy of 17, **Rajendra Singh**, says: "It was before my time." **15 March 1835**: Captain Lister in Jaintiapur. The king gives back the hills on his own: "Without the plains I can''t live."
+
+### This question
+→ **Rajendra Singh**. Option **(B)**.
+
+### Why not the others
+- **(A) Ram Singh** is the main trap: great-uncle: treaty of **1824**; † 1832.
+- **(C) Gambhir Singh**: Manipur.
+- **(D) Bijay Narayan**: Koch, Darrang.
+
+### Ram - Rajen
+**Ram** makes the treaty, **Rajendra** loses the land.
+
+### Jaintia
+| | |
+|---|---|
+| capitals | **Jaintiapur** (now Bangladesh), Nartiang (summer) |
+| Nartiang | forest of monoliths; one 8 m |
+| land | hills + plains to the Surma |
+| rising | 1860, **1862-63**: house tax, income tax: **U Kiang Nangbah** |
+
+Throne: to the sister''s son: *mother line*: hence grand-nephew.
+
+Pension: 500 rupees a month in Sylhet.
+
+```remember
+**Ram** signs, **Rajen** loses, 1835.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Jaintia was annexed in 1835 during the rule of'), stem_md = 'Jaintia was annexed in 1835 during the rule of
-', solution_md = '**Idea:** **Rajendra Singh**, Ram Singh''s 17-year-old grand-nephew, lost his land on the charge of helping in the **sacrifice of Company subjects** before goddess Kali.
+', solution_md = '**Answer: (B) Rajendra Singh.**
+
+### The idea, as a story
+**Nartiang**: temple of *Jainteswari*. In 1832 four men from Nagaon, British subjects, are caught at Gobha; one gets away; three are sacrificed. The British demand the guilty; the new king, a boy of 17, **Rajendra Singh**, says: "It was before my time." **15 March 1835**: Captain Lister in Jaintiapur. The king gives back the hills on his own: "Without the plains I can''t live."
+
+### This question
+→ **Rajendra Singh**. Option **(B)**.
+
+### Why not the others
+- **(A) Ram Singh** is the main trap: great-uncle: treaty of **1824**; † 1832.
+- **(C) Gambhir Singh**: Manipur.
+- **(D) Bijay Narayan**: Koch, Darrang.
+
+### Ram - Rajen
+**Ram** makes the treaty, **Rajendra** loses the land.
+
+### Jaintia
+| | |
+|---|---|
+| capitals | **Jaintiapur** (now Bangladesh), Nartiang (summer) |
+| Nartiang | forest of monoliths; one 8 m |
+| land | hills + plains to the Surma |
+| rising | 1860, **1862-63**: house tax, income tax: **U Kiang Nangbah** |
+
+Throne: to the sister''s son: *mother line*: hence grand-nephew.
+
+Pension: 500 rupees a month in Sylhet.
+
+```remember
+**Ram** signs, **Rajen** loses, 1835.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92835,7 +107045,41 @@ Select the correct answer:
 2. Jaintia
 3. North Cachar
 4. Cachar
-', '**Idea:** **Cachar 1832 → Jaintia 1835 → Matak 1842 → North Cachar 1854.**
+', '**Answer: (B) 4-2-1-3.**
+
+### The idea
+**C - J - M - N**: **C**achar 1832, **J**aintia 1835, **M**atak 1842, **N**orth Cachar 1854. In alphabetical order!
+
+### This question, step by step
+4 → 2 → 1 → 3. Option **(B)**.
+
+### Why not the others
+- **(D) 4-2-3-1** is the main trap: Matak last.
+- **(A)**: Jaintia first.
+- **(C)**: Matak before Jaintia.
+
+### All annexations in the North-East
+| Year | Land | Reason |
+|---|---|---|
+| 1828 | Lower Assam | Yandabo |
+| **1832** | **Cachar** | no heir |
+| 1833 | Khasi hills | war |
+| **1835** | **Jaintia** | sacrifice |
+| **1838** | Upper Assam | arrears |
+| **1842** | **Matak**, Sadiya | refused terms |
+| **1854** | **North Cachar** | misrule of Tularam''s sons |
+| 1866-81 | Naga hills | raids |
+| 1866-73 | Garo hills | raids |
+| 1890-95 | Lushai hills | raids |
+| 1891 | Manipur | protected state |
+
+Hook for the reasons: **heir, altar, debt**.
+
+In 26 years (1828-54) the whole plain with its rim was red on the map.
+
+```remember
+Alphabet: **C, J, M, N**: 32, 35, 42, 54.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange in chronological order of annexation: 1. Matak 2. Jaintia 3. North Cachar 4. Cachar'), stem_md = 'Arrange in chronological order of annexation:
@@ -92843,7 +107087,41 @@ Select the correct answer:
 2. Jaintia
 3. North Cachar
 4. Cachar
-', solution_md = '**Idea:** **Cachar 1832 → Jaintia 1835 → Matak 1842 → North Cachar 1854.**
+', solution_md = '**Answer: (B) 4-2-1-3.**
+
+### The idea
+**C - J - M - N**: **C**achar 1832, **J**aintia 1835, **M**atak 1842, **N**orth Cachar 1854. In alphabetical order!
+
+### This question, step by step
+4 → 2 → 1 → 3. Option **(B)**.
+
+### Why not the others
+- **(D) 4-2-3-1** is the main trap: Matak last.
+- **(A)**: Jaintia first.
+- **(C)**: Matak before Jaintia.
+
+### All annexations in the North-East
+| Year | Land | Reason |
+|---|---|---|
+| 1828 | Lower Assam | Yandabo |
+| **1832** | **Cachar** | no heir |
+| 1833 | Khasi hills | war |
+| **1835** | **Jaintia** | sacrifice |
+| **1838** | Upper Assam | arrears |
+| **1842** | **Matak**, Sadiya | refused terms |
+| **1854** | **North Cachar** | misrule of Tularam''s sons |
+| 1866-81 | Naga hills | raids |
+| 1866-73 | Garo hills | raids |
+| 1890-95 | Lushai hills | raids |
+| 1891 | Manipur | protected state |
+
+Hook for the reasons: **heir, altar, debt**.
+
+In 26 years (1828-54) the whole plain with its rim was red on the map.
+
+```remember
+Alphabet: **C, J, M, N**: 32, 35, 42, 54.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92869,11 +107147,83 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Tularam Senapati, who died in 1850, held power in', 'Tularam Senapati, who died in 1850, held power in
-', '**Idea:** **North Cachar** (today''s Dima Hasao). He claimed descent from the Kachari king **Tamradhvaj**. North Cachar was annexed in **1854**.
+', '**Answer: (A) North Cachar hills.**
+
+### The idea
+*Senapati* = general. **Tularam** of the family that had quarrelled with the Kachari kings: he keeps the **hills** when the plain of Cachar goes British: North Cachar: today''s **Dima Hasao**.
+
+### This question, step by step
+→ **North Cachar hills**. Option **(A)**.
+
+### Why not the others
+- **(B) Jaintia hills**: neighbour. The main trap.
+- **(C) Sadiya**: Khamtis.
+- **(D) Darrang**: Koch.
+
+### His road
+| Year | |
+|---|---|
+| 1813 on | father Kahi Dan killed; the son fights Govinda Chandra |
+| 1829 | the king must leave him a part |
+| **1834** | treaty with the British: rent: four elephant tusks a year; then 490 rupees |
+| **1850** | † |
+| **1854** | sons Nakul Ram, Braj Nath: annexed |
+
+Nakul Ram had made a raid on the Nagas and been killed (1853): reason to end it.
+
+### Dima Hasao
+| | |
+|---|---|
+| HQ | **Haflong**: only hill station of Assam |
+| place | **Jatinga**: birds; Umrangso: Kopili hydro |
+| council | **1951/52**, Sixth Schedule |
+| name | *North Cachar Hills* till 2010 |
+
+Rising there: **Sambhudhan Phonglo**, 1882-83, Maibong.
+
+```remember
+Hill general **Tularam**: N. C. Hills, 1854.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Tularam Senapati, who died in 1850, held power in'), stem_md = 'Tularam Senapati, who died in 1850, held power in
-', solution_md = '**Idea:** **North Cachar** (today''s Dima Hasao). He claimed descent from the Kachari king **Tamradhvaj**. North Cachar was annexed in **1854**.
+', solution_md = '**Answer: (A) North Cachar hills.**
+
+### The idea
+*Senapati* = general. **Tularam** of the family that had quarrelled with the Kachari kings: he keeps the **hills** when the plain of Cachar goes British: North Cachar: today''s **Dima Hasao**.
+
+### This question, step by step
+→ **North Cachar hills**. Option **(A)**.
+
+### Why not the others
+- **(B) Jaintia hills**: neighbour. The main trap.
+- **(C) Sadiya**: Khamtis.
+- **(D) Darrang**: Koch.
+
+### His road
+| Year | |
+|---|---|
+| 1813 on | father Kahi Dan killed; the son fights Govinda Chandra |
+| 1829 | the king must leave him a part |
+| **1834** | treaty with the British: rent: four elephant tusks a year; then 490 rupees |
+| **1850** | † |
+| **1854** | sons Nakul Ram, Braj Nath: annexed |
+
+Nakul Ram had made a raid on the Nagas and been killed (1853): reason to end it.
+
+### Dima Hasao
+| | |
+|---|---|
+| HQ | **Haflong**: only hill station of Assam |
+| place | **Jatinga**: birds; Umrangso: Kopili hydro |
+| council | **1951/52**, Sixth Schedule |
+| name | *North Cachar Hills* till 2010 |
+
+Rising there: **Sambhudhan Phonglo**, 1882-83, Maibong.
+
+```remember
+Hill general **Tularam**: N. C. Hills, 1854.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92899,11 +107249,57 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the Khamti attack on Sadiya in January 1839, the British officer killed was', 'In the Khamti attack on Sadiya in January 1839, the British officer killed was
-', '**Idea:** **Adam White**, Political Agent, was killed. **Hannay** led the British reprisals; the rebels surrendered by **December 1843**.
+', '**Answer: (B) Colonel Adam White.**
+
+### The idea, as a story
+**28 January 1839**, before dawn. Five hundred Khamtis come from four sides into **Sadiya**. They''d lost slaves, their Gohain''s office (1835), were now to pay tax. Colonel **Adam White** steps out of his bungalow into the dark to reach the lines; he falls under spears. Eighty killed. Then the Assam Light Infantry strikes back.
+
+### This question
+→ **Colonel Adam White**. Option **(B)**.
+
+### Why not the others
+- **(A) Hannay** is the main trap: he **led the revenge**; later coal, oil at Digboi''s forerunner, tea.
+- **(C) Rutherford**: Mariani 1828.
+- **(D) Jenkins**: Commissioner; † 1866 in Guwahati.
+
+### Khamtis afterwards
+part surrendered 1843, moved to **Narayanpur** (Lakhimpur), to the Tengapani, **Chowkham**, Namsai. The mission of the American Baptists in Sadiya (Brown, Cutter, since 1836) fled to **Jaipur**, then **Sivasagar**: there *Orunodoi* 1846! So through this rising the first printing press came to Sivasagar.
+
+### To see today
+Namsai: **Golden Pagoda** (*Kongmu Kham*), 2010. *Bhikkhu*, Theravada.
+
+Leaders: **Ranua Gohain**, Tawa Gohain.
+
+```remember
+Spears at dawn, Sadiya **1839**: **White**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the Khamti attack on Sadiya in January 1839, the British officer killed was'), stem_md = 'In the Khamti attack on Sadiya in January 1839, the British officer killed was
-', solution_md = '**Idea:** **Adam White**, Political Agent, was killed. **Hannay** led the British reprisals; the rebels surrendered by **December 1843**.
+', solution_md = '**Answer: (B) Colonel Adam White.**
+
+### The idea, as a story
+**28 January 1839**, before dawn. Five hundred Khamtis come from four sides into **Sadiya**. They''d lost slaves, their Gohain''s office (1835), were now to pay tax. Colonel **Adam White** steps out of his bungalow into the dark to reach the lines; he falls under spears. Eighty killed. Then the Assam Light Infantry strikes back.
+
+### This question
+→ **Colonel Adam White**. Option **(B)**.
+
+### Why not the others
+- **(A) Hannay** is the main trap: he **led the revenge**; later coal, oil at Digboi''s forerunner, tea.
+- **(C) Rutherford**: Mariani 1828.
+- **(D) Jenkins**: Commissioner; † 1866 in Guwahati.
+
+### Khamtis afterwards
+part surrendered 1843, moved to **Narayanpur** (Lakhimpur), to the Tengapani, **Chowkham**, Namsai. The mission of the American Baptists in Sadiya (Brown, Cutter, since 1836) fled to **Jaipur**, then **Sivasagar**: there *Orunodoi* 1846! So through this rising the first printing press came to Sivasagar.
+
+### To see today
+Namsai: **Golden Pagoda** (*Kongmu Kham*), 2010. *Bhikkhu*, Theravada.
+
+Leaders: **Ranua Gohain**, Tawa Gohain.
+
+```remember
+Spears at dawn, Sadiya **1839**: **White**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92929,11 +107325,79 @@ Select the correct answer:
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Matak kingdom was annexed by the British in', 'The Matak kingdom was annexed by the British in
-', '**Idea:** **December 1842**, after Maju Gohain refused a higher tribute and a split with the Marans. (1839 is the year Matibar Barsenapati died.)
+', '**Answer: (C) 1842.**
+
+### The idea
+After Upper Assam (1838) only one green spot is left in the east. **Matibar Barsenapati** dies in **1839**; his son **Maju Gohain** shall pay more and give up the Moran part: no. **1842**: done.
+
+### This question, step by step
+→ **1842**. Option **(C)**.
+
+### Why not the others
+- **(B) 1838** is the main trap: Upper Assam (Purandar), to which the Mataks **didn''t** belong.
+- **(A) 1826**: treaty with them.
+- **(D) 1854**: North Cachar.
+
+### Matak in dates
+| Year | |
+|---|---|
+| 1805 | **Sarbananda** |
+| 1826 | treaty: 300 soldiers |
+| 1835 | instead: 1,800 rupees |
+| 1839 | Matibar † |
+| **1842** | **annexed**, with **Sadiya** |
+
+Governor-General: **Ellenborough** (1842-44): he took **Sind** in 1843.
+
+### Then
+the best tea soil of the world lay here: Dibrugarh, Tinsukia, Chabua. Dibrugarh became HQ of **Lakhimpur** district (1842).
+
+So with 1842 the map of the valley was complete: 16 years from Yandabo.
+
+### Hook
+18**42** = 100 years before **Quit India**.
+
+```remember
+Last green spot: Matak **1842**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Matak kingdom was annexed by the British in'), stem_md = 'The Matak kingdom was annexed by the British in
-', solution_md = '**Idea:** **December 1842**, after Maju Gohain refused a higher tribute and a split with the Marans. (1839 is the year Matibar Barsenapati died.)
+', solution_md = '**Answer: (C) 1842.**
+
+### The idea
+After Upper Assam (1838) only one green spot is left in the east. **Matibar Barsenapati** dies in **1839**; his son **Maju Gohain** shall pay more and give up the Moran part: no. **1842**: done.
+
+### This question, step by step
+→ **1842**. Option **(C)**.
+
+### Why not the others
+- **(B) 1838** is the main trap: Upper Assam (Purandar), to which the Mataks **didn''t** belong.
+- **(A) 1826**: treaty with them.
+- **(D) 1854**: North Cachar.
+
+### Matak in dates
+| Year | |
+|---|---|
+| 1805 | **Sarbananda** |
+| 1826 | treaty: 300 soldiers |
+| 1835 | instead: 1,800 rupees |
+| 1839 | Matibar † |
+| **1842** | **annexed**, with **Sadiya** |
+
+Governor-General: **Ellenborough** (1842-44): he took **Sind** in 1843.
+
+### Then
+the best tea soil of the world lay here: Dibrugarh, Tinsukia, Chabua. Dibrugarh became HQ of **Lakhimpur** district (1842).
+
+So with 1842 the map of the valley was complete: 16 years from Yandabo.
+
+### Hook
+18**42** = 100 years before **Quit India**.
+
+```remember
+Last green spot: Matak **1842**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92960,12 +107424,82 @@ Select the correct answer:
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Assertion (A): Cachar was annexed by Lord Dalhousie under the Doctrine of Lapse. Reason (R): Raja Govinda Chandra of Cachar died without a male heir.', 'Assertion (A): Cachar was annexed by Lord Dalhousie under the Doctrine of Lapse.
 Reason (R): Raja Govinda Chandra of Cachar died without a male heir.
-', '**Idea:** R is true. A is false: Cachar was annexed in **1832** under **Bentinck**. Dalhousie came in **1848**.
+', '**Answer: (C) A is false but R is true.**
+
+### The idea
+**Dalhousie** arrives in **1848**. Anything before can''t be his.
+
+### This question, step by step
+1. A ✗: 1832, **Bentinck**.
+2. R ✓: no heir.
+3. In this question: **A false, R true** = option **(C)**.
+
+### Why not the others
+- **(A)** is the main trap: *no heir → lapse → Dalhousie* runs by itself in the head. The facts smell of him, but the date doesn''t.
+- **(B)**, **(D)**: no.
+
+Note the order of the codes: here (C) = "A false, R true": others print this as (D)!
+
+### States which Dalhousie took by lapse
+| Year | State |
+|---|---|
+| 1848 | **Satara** (first) |
+| 1849 | Jaitpur, **Sambalpur** |
+| 1850 | Baghat |
+| 1852 | Udaipur (Chhattisgarh) |
+| **1853** | **Jhansi** |
+| 1854 | **Nagpur** |
+
+**Oudh** 1856: *misrule*, not lapse.
+
+In the North-East under him: **North Cachar** 1854 (misrule).
+
+### Before him, same thinking
+Cachar 1832; Mandvi 1839, Kolaba 1840; policy of the Directors from 1834.
+
+```remember
+No heir, but **1832**: Bentinck, not Dalhousie.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Assertion (A): Cachar was annexed by Lord Dalhousie under the Doctrine of Lapse. Reason (R): Raja Govinda Chandra of Cachar died without a male heir.'), stem_md = 'Assertion (A): Cachar was annexed by Lord Dalhousie under the Doctrine of Lapse.
 Reason (R): Raja Govinda Chandra of Cachar died without a male heir.
-', solution_md = '**Idea:** R is true. A is false: Cachar was annexed in **1832** under **Bentinck**. Dalhousie came in **1848**.
+', solution_md = '**Answer: (C) A is false but R is true.**
+
+### The idea
+**Dalhousie** arrives in **1848**. Anything before can''t be his.
+
+### This question, step by step
+1. A ✗: 1832, **Bentinck**.
+2. R ✓: no heir.
+3. In this question: **A false, R true** = option **(C)**.
+
+### Why not the others
+- **(A)** is the main trap: *no heir → lapse → Dalhousie* runs by itself in the head. The facts smell of him, but the date doesn''t.
+- **(B)**, **(D)**: no.
+
+Note the order of the codes: here (C) = "A false, R true": others print this as (D)!
+
+### States which Dalhousie took by lapse
+| Year | State |
+|---|---|
+| 1848 | **Satara** (first) |
+| 1849 | Jaitpur, **Sambalpur** |
+| 1850 | Baghat |
+| 1852 | Udaipur (Chhattisgarh) |
+| **1853** | **Jhansi** |
+| 1854 | **Nagpur** |
+
+**Oudh** 1856: *misrule*, not lapse.
+
+In the North-East under him: **North Cachar** 1854 (misrule).
+
+### Before him, same thinking
+Cachar 1832; Mandvi 1839, Kolaba 1840; policy of the Directors from 1834.
+
+```remember
+No heir, but **1832**: Bentinck, not Dalhousie.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -92991,11 +107525,79 @@ Reason (R): Raja Govinda Chandra of Cachar died without a male heir.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The first Moamoria rebellion broke out in 1769 during the reign of (the topic Saraighat, the golden age and the Moamoria revolt (1663–1795))', 'The first Moamoria rebellion broke out in 1769 during the reign of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
-', '**Idea:** **Lakshmi Singha** (1769). Gaurinath faced the second rising and called **Captain Welsh** (1792).
+', '**Answer: (B) Lakshmi Singha.**
+
+### The idea
+June 1769 Rajeswar † → **Lakshmi Singha** → November 1769 revolt.
+
+### This question, step by step
+→ **Lakshmi Singha**. Option **(B)**.
+
+### Why not the others
+- **(A) Rajeswar Singha** is the main trap: same **year** on the throne, but dead when it began.
+- **(C) Gaurinath**: 2nd wave (1782-94), **Welsh**.
+- **(D) Kamaleswar**: end; Sarbananda.
+
+### Why it broke out, in five lines
+1. Gadadhar''s persecution (1690s)
+2. Synod of Garhgaon (1702)
+3. **Phuleswari''s** Durga Puja (about 1725-31)
+4. paik burden
+5. spark: **lean elephant**, Kirtichandra
+
+### Wave by wave
+| Wave | King | Outcome |
+|---|---|---|
+| 1769-70 | **Lakshmi** | Bihu night, king back |
+| 1782-94 | **Gaurinath** | capital Rangpur lost; Welsh; Jorhat |
+| 1795-1806 | **Kamaleswar** | Matak Rajya |
+
+### Hook
+**L**akshmi - **l**ean elephant - first. By time: **L, G, K**.
+
+Rebels'' coins: *Ramakanta*, *Bharath Singha*, *Sarbananda*.
+
+```remember
+**L**akshmi, 1769, **l**ean elephant.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first Moamoria rebellion broke out in 1769 during the reign of (the topic Saraighat, the golden age and the Moamoria revolt (1663–1795))'), stem_md = 'The first Moamoria rebellion broke out in 1769 during the reign of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
-', solution_md = '**Idea:** **Lakshmi Singha** (1769). Gaurinath faced the second rising and called **Captain Welsh** (1792).
+', solution_md = '**Answer: (B) Lakshmi Singha.**
+
+### The idea
+June 1769 Rajeswar † → **Lakshmi Singha** → November 1769 revolt.
+
+### This question, step by step
+→ **Lakshmi Singha**. Option **(B)**.
+
+### Why not the others
+- **(A) Rajeswar Singha** is the main trap: same **year** on the throne, but dead when it began.
+- **(C) Gaurinath**: 2nd wave (1782-94), **Welsh**.
+- **(D) Kamaleswar**: end; Sarbananda.
+
+### Why it broke out, in five lines
+1. Gadadhar''s persecution (1690s)
+2. Synod of Garhgaon (1702)
+3. **Phuleswari''s** Durga Puja (about 1725-31)
+4. paik burden
+5. spark: **lean elephant**, Kirtichandra
+
+### Wave by wave
+| Wave | King | Outcome |
+|---|---|---|
+| 1769-70 | **Lakshmi** | Bihu night, king back |
+| 1782-94 | **Gaurinath** | capital Rangpur lost; Welsh; Jorhat |
+| 1795-1806 | **Kamaleswar** | Matak Rajya |
+
+### Hook
+**L**akshmi - **l**ean elephant - first. By time: **L, G, K**.
+
+Rebels'' coins: *Ramakanta*, *Bharath Singha*, *Sarbananda*.
+
+```remember
+**L**akshmi, 1769, **l**ean elephant.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -93021,11 +107623,83 @@ Reason (R): Raja Govinda Chandra of Cachar died without a male heir.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Captain Welsh came to Assam in 1792 at the request of (the topic Saraighat, the golden age and the Moamoria revolt (1663–1795))', 'Captain Welsh came to Assam in 1792 at the request of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
-', '**Idea:** **Gaurinath Singha**, who could not control the Moamorias. Welsh''s visit gave the British their first close look at Assam.
+', '**Answer: (B) Gaurinath Singha.**
+
+### The idea
+Who was king in **1792**? 1780-95: **Gaurinath**.
+
+### This question, step by step
+→ **Gaurinath Singha**. Option **(B)**.
+
+### Why not the others
+- **(C) Chandrakanta** is the main trap: also called strangers, but the **Burmese**, 1817, through Badan.
+- **(A) Purandar**: asked the British in 1819 and later.
+- **(D) Rudra**: 1696-1714.
+
+### Who called whom?
+| King | Called | Year |
+|---|---|---|
+| **Gaurinath** | **Company** | **1792** |
+| Chandrakanta / Badan | Burma | 1817 |
+| Purandar | Company | 1833 (restored) |
+
+### Welsh''s visit
+| | |
+|---|---|
+| sent by | **Cornwallis** |
+| with him | Dr **Wade** (history), Ensign Wood (maps) |
+| does | Guwahati, Rangpur freed; trade treaty **1793** |
+| recalled | **Shore**, 1794 |
+| report | first inside look: soil, gold, muga |
+
+### The effect
+For Assam: two years'' rest. For the Company: **knowledge**. In 1824 they knew the way. "First comes the surveyor, then the soldier."
+
+Rangpur''s **palace** Welsh described: plays, music, ''savage pomp''.
+
+```remember
+1792 = **G**aurinath calls the **g**entlemen.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Captain Welsh came to Assam in 1792 at the request of (the topic Saraighat, the golden age and the Moamoria revolt (1663–1795))'), stem_md = 'Captain Welsh came to Assam in 1792 at the request of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
-', solution_md = '**Idea:** **Gaurinath Singha**, who could not control the Moamorias. Welsh''s visit gave the British their first close look at Assam.
+', solution_md = '**Answer: (B) Gaurinath Singha.**
+
+### The idea
+Who was king in **1792**? 1780-95: **Gaurinath**.
+
+### This question, step by step
+→ **Gaurinath Singha**. Option **(B)**.
+
+### Why not the others
+- **(C) Chandrakanta** is the main trap: also called strangers, but the **Burmese**, 1817, through Badan.
+- **(A) Purandar**: asked the British in 1819 and later.
+- **(D) Rudra**: 1696-1714.
+
+### Who called whom?
+| King | Called | Year |
+|---|---|---|
+| **Gaurinath** | **Company** | **1792** |
+| Chandrakanta / Badan | Burma | 1817 |
+| Purandar | Company | 1833 (restored) |
+
+### Welsh''s visit
+| | |
+|---|---|
+| sent by | **Cornwallis** |
+| with him | Dr **Wade** (history), Ensign Wood (maps) |
+| does | Guwahati, Rangpur freed; trade treaty **1793** |
+| recalled | **Shore**, 1794 |
+| report | first inside look: soil, gold, muga |
+
+### The effect
+For Assam: two years'' rest. For the Company: **knowledge**. In 1824 they knew the way. "First comes the surveyor, then the soldier."
+
+Rangpur''s **palace** Welsh described: plays, music, ''savage pomp''.
+
+```remember
+1792 = **G**aurinath calls the **g**entlemen.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -93051,11 +107725,81 @@ Reason (R): Raja Govinda Chandra of Cachar died without a male heir.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Battle of Saraighat (1671) was fought between the Ahoms under Lachit Barphukan and the Mughal army of (the topic Saraighat, the golden age and the...', 'The Battle of Saraighat (1671) was fought between the Ahoms under Lachit Barphukan and the Mughal army of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
-', '**Idea:** **Raja Ram Singh** of Amber led Aurangzeb''s army at Saraighat. **Mir Jumla** was the invader of 1662–63.
+', '**Answer: (B) Ram Singh of Amber.**
+
+### The idea
+| Year | Mughal general |
+|---|---|
+| 1615-16 | Aba Bakr |
+| 1662 | **Mir Jumla** |
+| **1669-71** | **Ram Singh** |
+| 1682 | Mansur Khan |
+
+### This question, step by step
+1671 → **Ram Singh of Amber**. Option **(B)**.
+
+### Why not the others
+- **(A) Mir Jumla** is the main trap: he **won** and took the capital, 1662-63; died 1663.
+- **(C) Man Singh**: Akbar''s general, an earlier man of the same house: Haldighati **1576**.
+- **(D) Islam Khan**: Dhaka 1610; Koch Hajo.
+
+### House of Amber (Kachhwaha)
+| | |
+|---|---|
+| **Man Singh** | Akbar; married a Koch princess |
+| **Jai Singh I** | against Shivaji: **Purandar 1665** |
+| **Ram Singh** | **Saraighat 1671** |
+| **Sawai Jai Singh II** | **Jaipur** 1727, Jantar Mantar |
+
+So one Rajput house meets us in three chapters of Indian history.
+
+*Treaty of Purandar* (1665, Shivaji): a **fort**; our Purandar: a king: don''t mix.
+
+### Why did he lose?
+River, not horses; Lachit; fever; and half a heart: he himself praised the Ahoms.
+
+```remember
+1662 Jumla wins, **1671 Ram** loses.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Battle of Saraighat (1671) was fought between the Ahoms under Lachit Barphukan and the Mughal army of (the topic Saraighat, the golden age and the...'), stem_md = 'The Battle of Saraighat (1671) was fought between the Ahoms under Lachit Barphukan and the Mughal army of (the topic *Saraighat, the golden age and the Moamoria revolt (1663–1795)*)
-', solution_md = '**Idea:** **Raja Ram Singh** of Amber led Aurangzeb''s army at Saraighat. **Mir Jumla** was the invader of 1662–63.
+', solution_md = '**Answer: (B) Ram Singh of Amber.**
+
+### The idea
+| Year | Mughal general |
+|---|---|
+| 1615-16 | Aba Bakr |
+| 1662 | **Mir Jumla** |
+| **1669-71** | **Ram Singh** |
+| 1682 | Mansur Khan |
+
+### This question, step by step
+1671 → **Ram Singh of Amber**. Option **(B)**.
+
+### Why not the others
+- **(A) Mir Jumla** is the main trap: he **won** and took the capital, 1662-63; died 1663.
+- **(C) Man Singh**: Akbar''s general, an earlier man of the same house: Haldighati **1576**.
+- **(D) Islam Khan**: Dhaka 1610; Koch Hajo.
+
+### House of Amber (Kachhwaha)
+| | |
+|---|---|
+| **Man Singh** | Akbar; married a Koch princess |
+| **Jai Singh I** | against Shivaji: **Purandar 1665** |
+| **Ram Singh** | **Saraighat 1671** |
+| **Sawai Jai Singh II** | **Jaipur** 1727, Jantar Mantar |
+
+So one Rajput house meets us in three chapters of Indian history.
+
+*Treaty of Purandar* (1665, Shivaji): a **fort**; our Purandar: a king: don''t mix.
+
+### Why did he lose?
+River, not horses; Lachit; fever; and half a heart: he himself praised the Ahoms.
+
+```remember
+1662 Jumla wins, **1671 Ram** loses.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -93081,11 +107825,89 @@ Reason (R): Raja Govinda Chandra of Cachar died without a male heir.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Sukapha, the founder of the Ahom kingdom, entered Assam in (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))', 'Sukapha, the founder of the Ahom kingdom, entered Assam in (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
-', '**Idea:** **1228.** The kingdom ended with the British annexation of Upper Assam in **1838**, 610 years later.
+', '**Answer: (B) 1228.**
+
+### The idea
+**1228**. Hook: 12-28: *twelve months, 28 days of February*: or: founded **1228**, 600 years less two = **1826**.
+
+### This question, step by step
+→ **1228**. Option **(B)**.
+
+### Why not the others
+- **(A) 1206** is the main trap: **Bakhtiyar''s** defeat; Delhi Sultanate begins: 22 years earlier.
+- **(D) 1526**: Panipat, Babur.
+- **(C) 1338**: Bengal becomes an independent sultanate (Fakhruddin).
+
+### Four dates, four beginnings
+| Year | Begins |
+|---|---|
+| 1206 | Delhi Sultanate |
+| **1228** | **Ahoms** |
+| 1336 | Vijayanagara |
+| 1526 | Mughals |
+
+### How long?
+| House | Years |
+|---|---|
+| **Ahom** | **598** (to 1826); 610 to 1838 |
+| Cholas (imperial) | about 430 |
+| Delhi Sultanate | 320 |
+| Mughals | 331 |
+
+Longest **unbroken** rule of one house in India''s medieval time.
+
+### Why so long? five reasons
+rice, paik order, friendly marriage, rain and rivers, history books: they **learnt** from mistakes.
+
+### Day
+2 December: *Asom Divas*.
+
+```remember
+1206 Delhi, **1228 Ahoms**, 1526 Mughals.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-h08-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Sukapha, the founder of the Ahom kingdom, entered Assam in (the topic The Ahoms rise: Sukapha to Mir Jumla (1228–1663))'), stem_md = 'Sukapha, the founder of the Ahom kingdom, entered Assam in (the topic *The Ahoms rise: Sukapha to Mir Jumla (1228–1663)*)
-', solution_md = '**Idea:** **1228.** The kingdom ended with the British annexation of Upper Assam in **1838**, 610 years later.
+', solution_md = '**Answer: (B) 1228.**
+
+### The idea
+**1228**. Hook: 12-28: *twelve months, 28 days of February*: or: founded **1228**, 600 years less two = **1826**.
+
+### This question, step by step
+→ **1228**. Option **(B)**.
+
+### Why not the others
+- **(A) 1206** is the main trap: **Bakhtiyar''s** defeat; Delhi Sultanate begins: 22 years earlier.
+- **(D) 1526**: Panipat, Babur.
+- **(C) 1338**: Bengal becomes an independent sultanate (Fakhruddin).
+
+### Four dates, four beginnings
+| Year | Begins |
+|---|---|
+| 1206 | Delhi Sultanate |
+| **1228** | **Ahoms** |
+| 1336 | Vijayanagara |
+| 1526 | Mughals |
+
+### How long?
+| House | Years |
+|---|---|
+| **Ahom** | **598** (to 1826); 610 to 1838 |
+| Cholas (imperial) | about 430 |
+| Delhi Sultanate | 320 |
+| Mughals | 331 |
+
+Longest **unbroken** rule of one house in India''s medieval time.
+
+### Why so long? five reasons
+rice, paik order, friendly marriage, rain and rivers, history books: they **learnt** from mistakes.
+
+### Day
+2 December: *Asom Divas*.
+
+```remember
+1206 Delhi, **1228 Ahoms**, 1526 Mughals.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-h08-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
