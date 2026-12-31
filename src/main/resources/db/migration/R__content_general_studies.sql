@@ -98961,7 +98961,7 @@ Purnananda died in **1817**; Yandabo: **1826**. So 4 is out at once.
 | hard | persecuted opponents: Panimua''s plot 1803 |
 | end | as the Burmese come; diamond ring swallowed, says the tale |
 
-"He was the **Bismarck** of Assam": others: a tyrant. Both in one.
+Some see in him a **Bismarck** of Assam, others a tyrant. Both in one.
 
 His son **Ruchinath**; enemy: **Badan Chandra**.
 
@@ -99003,7 +99003,7 @@ Purnananda died in **1817**; Yandabo: **1826**. So 4 is out at once.
 | hard | persecuted opponents: Panimua''s plot 1803 |
 | end | as the Burmese come; diamond ring swallowed, says the tale |
 
-"He was the **Bismarck** of Assam": others: a tyrant. Both in one.
+Some see in him a **Bismarck** of Assam, others a tyrant. Both in one.
 
 His son **Ruchinath**; enemy: **Badan Chandra**.
 
@@ -100142,7 +100142,7 @@ Burma out; **nobody** gets Assam back.
 ', '**Answer: (A) 1823.**
 
 ### The idea, as a story
-Before a war one sends a man who knows the ground. **David Scott**, judge at Rangpur, had tamed the **Garos** (1822: *non-regulated area*). **1823**: *Agent to the Governor-General, North-East Frontier*: eyes and ears. He writes: "If the Burmese hold Assam, Bengal lies open."
+Before a war one sends a man who knows the ground. **David Scott**, judge at Rangpur, had tamed the **Garos** (1822: *non-regulated area*). **1823**: *Agent to the Governor-General, North-East Frontier*: eyes and ears. His warning: whoever holds Assam stands at Bengal''s door.
 
 ### This question
 → **1823**. Option **(A)**.
@@ -100177,7 +100177,7 @@ Eyes first: **1823**, then war 1824.
 ', solution_md = '**Answer: (A) 1823.**
 
 ### The idea, as a story
-Before a war one sends a man who knows the ground. **David Scott**, judge at Rangpur, had tamed the **Garos** (1822: *non-regulated area*). **1823**: *Agent to the Governor-General, North-East Frontier*: eyes and ears. He writes: "If the Burmese hold Assam, Bengal lies open."
+Before a war one sends a man who knows the ground. **David Scott**, judge at Rangpur, had tamed the **Garos** (1822: *non-regulated area*). **1823**: *Agent to the Governor-General, North-East Frontier*: eyes and ears. His warning: whoever holds Assam stands at Bengal''s door.
 
 ### This question
 → **1823**. Option **(A)**.
@@ -100365,7 +100365,7 @@ One option is simply untrue.
 ### Order by time
 inner sickness (1714-69) → fever (1769-1806) → blow from outside (1817-26).
 
-"Great states are not murdered; they commit suicide." (Toynbee)
+"Civilisations die from suicide, not by murder": a saying linked with the historian Toynbee.
 
 ### Muslims under the Ahoms
 Yet they were there and honoured: *Azan Fakir*, *Bagh Hazarika*, the *Maria* (metal), *Goria*: with offices such as *Parsi-parhia* (Persian reader), *Khanikar*. So Islam was present, not at the throne.
@@ -100402,7 +100402,7 @@ One option is simply untrue.
 ### Order by time
 inner sickness (1714-69) → fever (1769-1806) → blow from outside (1817-26).
 
-"Great states are not murdered; they commit suicide." (Toynbee)
+"Civilisations die from suicide, not by murder": a saying linked with the historian Toynbee.
 
 ### Muslims under the Ahoms
 Yet they were there and honoured: *Azan Fakir*, *Bagh Hazarika*, the *Maria* (metal), *Goria*: with offices such as *Parsi-parhia* (Persian reader), *Khanikar*. So Islam was present, not at the throne.
@@ -100558,7 +100558,7 @@ Last free: **Chandrakanta**; last at all: Purandar.
 | **Barphukan** | Pratap | **chosen** |
 
 ### What could they do?
-Make and unmake kings; advise on war and peace; no great step without them. So: *monarchy + aristocracy*. **Gunabhiram**: "a mixed constitution".
+Make and unmake kings; advise on war and peace; no great step without them. So: *monarchy + aristocracy*.
 
 ### Compare
 | | |
@@ -100599,7 +100599,7 @@ Make and unmake kings; advise on war and peace; no great step without them. So: 
 | **Barphukan** | Pratap | **chosen** |
 
 ### What could they do?
-Make and unmake kings; advise on war and peace; no great step without them. So: *monarchy + aristocracy*. **Gunabhiram**: "a mixed constitution".
+Make and unmake kings; advise on war and peace; no great step without them. So: *monarchy + aristocracy*.
 
 ### Compare
 | | |
@@ -106723,7 +106723,7 @@ Was **Purandar** lazy? Look at his orders: the *kheldar* must be able to **read 
 | **Jenkins** | wanted the land for tea |
 
 ### A judgement
-**Adam White**: "He did his best, lower the tribute." **Jenkins**: "miser, annex." Calcutta listened to Jenkins.
+**Adam White**: be fair, lower the tribute. **Jenkins**: "rapacious miser", annex. Calcutta listened to Jenkins.
 
 ### Modern echo
 *receipts for each payment*: today UPI, online *khajana*: the same idea: transparency.
@@ -106758,7 +106758,7 @@ Was **Purandar** lazy? Look at his orders: the *kheldar* must be able to **read 
 | **Jenkins** | wanted the land for tea |
 
 ### A judgement
-**Adam White**: "He did his best, lower the tribute." **Jenkins**: "miser, annex." Calcutta listened to Jenkins.
+**Adam White**: be fair, lower the tribute. **Jenkins**: "rapacious miser", annex. Calcutta listened to Jenkins.
 
 ### Modern echo
 *receipts for each payment*: today UPI, online *khajana*: the same idea: transparency.
@@ -111197,7 +111197,7 @@ A new province must live from its own money: so rich **Sylhet** is added; then *
 Result: Assam had three language blocks: Assamese, **Bengali**, hills: root of many later quarrels (1960-61: **Silchar**, 19 May; 1972).
 
 ### Bardoloi''s view
-He wasn''t sad about Sylhet''s going: "so Assam becomes Assamese".
+He wasn''t very sad about Sylhet''s going: Assam became more Assamese by it.
 
 Today Karimganj = **Sribhumi** (since November 2024).
 
@@ -111231,7 +111231,7 @@ A new province must live from its own money: so rich **Sylhet** is added; then *
 Result: Assam had three language blocks: Assamese, **Bengali**, hills: root of many later quarrels (1960-61: **Silchar**, 19 May; 1972).
 
 ### Bardoloi''s view
-He wasn''t sad about Sylhet''s going: "so Assam becomes Assamese".
+He wasn''t very sad about Sylhet''s going: Assam became more Assamese by it.
 
 Today Karimganj = **Sribhumi** (since November 2024).
 
@@ -111536,7 +111536,7 @@ Dawn of prose: **Baptists, 1846, Sibsagar**.
 ', '**Answer: (B) Anandaram Dhekial Phukan.**
 
 ### The idea, as a story
-A young official, 26, writes in English to the British: "Your Bengali in our schools is as if one taught English children in Dutch." A hundred copies, free. As a servant of the government he signs only: ***A Native***. **1855**. **Anandaram Dhekial Phukan** lists 62 religious and 40 other Assamese books as proof.
+A young official, 26, writes in English to the British: Assamese is a language of its own, and children should learn in it. A hundred copies, free. As a servant of the government he signs only: ***A Native***. **1855**. **Anandaram Dhekial Phukan** lists 62 religious and 40 other Assamese books as proof.
 
 ### This question
 → **Anandaram Dhekial Phukan**. Option **(B)**.
@@ -111565,7 +111565,7 @@ A young official, 26, writes in English to the British: "Your Bengali in our sch
 ', solution_md = '**Answer: (B) Anandaram Dhekial Phukan.**
 
 ### The idea, as a story
-A young official, 26, writes in English to the British: "Your Bengali in our schools is as if one taught English children in Dutch." A hundred copies, free. As a servant of the government he signs only: ***A Native***. **1855**. **Anandaram Dhekial Phukan** lists 62 religious and 40 other Assamese books as proof.
+A young official, 26, writes in English to the British: Assamese is a language of its own, and children should learn in it. A hundred copies, free. As a servant of the government he signs only: ***A Native***. **1855**. **Anandaram Dhekial Phukan** lists 62 religious and 40 other Assamese books as proof.
 
 ### This question
 → **Anandaram Dhekial Phukan**. Option **(B)**.
@@ -115005,7 +115005,7 @@ May 1930: J. R. **Cunningham**, Director of Public Instruction, sends a paper: e
 | Rowlatt | order | Gandhi |
 
 ### All-India meaning
-"In no other province did the student strike reach such size because of one circular" (so historians of 1930-31).
+One circular emptied schools in the whole valley: the student strike became the heart of the movement in Assam.
 
 ### Schools born of it
 | School | Town |
@@ -115042,7 +115042,7 @@ May 1930: J. R. **Cunningham**, Director of Public Instruction, sends a paper: e
 | Rowlatt | order | Gandhi |
 
 ### All-India meaning
-"In no other province did the student strike reach such size because of one circular" (so historians of 1930-31).
+One circular emptied schools in the whole valley: the student strike became the heart of the movement in Assam.
 
 ### Schools born of it
 | School | Town |
@@ -119123,7 +119123,7 @@ The main trap is (A): one hardly knows its date.
 | 1948 | **University** (first Vice-Chancellor **K. K. Handiqui**), **High Court** (**R. F. Lodge**), **AIR** |
 | 1948 | Veterinary, Agricultural College (**Jorhat**) |
 
-"In two years he laid the bones of modern Assam."
+In two years he laid the bones of modern Assam.
 
 ### Gauhati or Guwahati?
 University and Court keep the old spelling **Gauhati**.
@@ -119137,8 +119137,6 @@ University and Court keep the old spelling **Gauhati**.
 | Murarichand, Sylhet | 1892 |
 | J. B. College, Jorhat | 1930 |
 | Handique Girls'' | 1939 |
-
-His saying: "A people without a university is a body without a head."
 
 ```remember
 Three in **1948**, Cotton in 1901.
@@ -119168,7 +119166,7 @@ The main trap is (A): one hardly knows its date.
 | 1948 | **University** (first Vice-Chancellor **K. K. Handiqui**), **High Court** (**R. F. Lodge**), **AIR** |
 | 1948 | Veterinary, Agricultural College (**Jorhat**) |
 
-"In two years he laid the bones of modern Assam."
+In two years he laid the bones of modern Assam.
 
 ### Gauhati or Guwahati?
 University and Court keep the old spelling **Gauhati**.
@@ -119182,8 +119180,6 @@ University and Court keep the old spelling **Gauhati**.
 | Murarichand, Sylhet | 1892 |
 | J. B. College, Jorhat | 1930 |
 | Handique Girls'' | 1939 |
-
-His saying: "A people without a university is a body without a head."
 
 ```remember
 Three in **1948**, Cotton in 1901.
@@ -119508,7 +119504,7 @@ From the chair of the Speaker to the chair of the CM: **M. M. Choudhury** and **
 ### Two careers
 | | Speaker | CM |
 |---|---|---|
-| **Mahendra Mohan Choudhury** | 1958-59, 1967-70 | **1970-72**; later Governor of Punjab |
+| **Mahendra Mohan Choudhury** | in the 1960s | **1970-72**; later Governor of Punjab |
 | **Jogendra Nath Hazarika** | 1978-79 | **Sept-Dec 1979** |
 
 M. M. Choudhury: the young man whom Bardoloi sent to Gandhi in 1946! Hospital in Guwahati (*MMC*) bears his name.
@@ -119548,7 +119544,7 @@ From the chair of the Speaker to the chair of the CM: **M. M. Choudhury** and **
 ### Two careers
 | | Speaker | CM |
 |---|---|---|
-| **Mahendra Mohan Choudhury** | 1958-59, 1967-70 | **1970-72**; later Governor of Punjab |
+| **Mahendra Mohan Choudhury** | in the 1960s | **1970-72**; later Governor of Punjab |
 | **Jogendra Nath Hazarika** | 1978-79 | **Sept-Dec 1979** |
 
 M. M. Choudhury: the young man whom Bardoloi sent to Gandhi in 1946! Hospital in Guwahati (*MMC*) bears his name.
@@ -124358,8 +124354,8 @@ Shoemaker + Pandit: **1813**.
 ### Life
 born Guwahati **1829**; Hindu College, Calcutta; Junior Assistant Commissioner in Nagaon; † **16 June 1859**.
 
-### Bronson on him
-"What Ram Mohan Roy was to Bengal, Anandaram was to Assam."
+### How people see him
+What Ram Mohan Roy was to Bengal, Anandaram was to Assam: so he''s often described.
 
 His daughter **Padmavati Devi Phukanani**: *Sudharmar Upakhyan* (1884): one of the first novels, by a woman!
 
@@ -124396,8 +124392,8 @@ Native who wrote English: **Anandaram**.
 ### Life
 born Guwahati **1829**; Hindu College, Calcutta; Junior Assistant Commissioner in Nagaon; † **16 June 1859**.
 
-### Bronson on him
-"What Ram Mohan Roy was to Bengal, Anandaram was to Assam."
+### How people see him
+What Ram Mohan Roy was to Bengal, Anandaram was to Assam: so he''s often described.
 
 His daughter **Padmavati Devi Phukanani**: *Sudharmar Upakhyan* (1884): one of the first novels, by a woman!
 
@@ -125849,6 +125845,7 @@ c-4 is easiest: *Chutia* - *Sati Sadhani* (Chutiya queen!): (B), (C). a-1: Deka 
 | 2022 | **Manoj Kumar Goswami**, *Bhool Satya* |
 | **2023** | **Pranavjyoti Deka** |
 | **2024** | **Sameer Tanti**, *Pharingbore Bator Kotha Jane* |
+| **2025** | **Debabrata Das** (Bodo: Sahaisuli Brahma) |
 
 Check the newest one in the news part: such lists change each year.
 
@@ -125886,6 +125883,7 @@ c-4 is easiest: *Chutia* - *Sati Sadhani* (Chutiya queen!): (B), (C). a-1: Deka 
 | 2022 | **Manoj Kumar Goswami**, *Bhool Satya* |
 | **2023** | **Pranavjyoti Deka** |
 | **2024** | **Sameer Tanti**, *Pharingbore Bator Kotha Jane* |
+| **2025** | **Debabrata Das** (Bodo: Sahaisuli Brahma) |
 
 Check the newest one in the news part: such lists change each year.
 
@@ -126983,7 +126981,7 @@ The Ahom king wants to catch wild elephants; all men have to stand in a ring; at
 ### Suhungmung in two lights
 great conqueror; but for Sankardeva a hard lord. In history one person has more than one face.
 
-After this he said: "One can''t live in a land without law": and went west.
+After this he went west for good.
 
 ```remember
 Elephant escaped, **Hari** dead: **Suhungmung**.
@@ -127015,7 +127013,7 @@ The Ahom king wants to catch wild elephants; all men have to stand in a ring; at
 ### Suhungmung in two lights
 great conqueror; but for Sankardeva a hard lord. In history one person has more than one face.
 
-After this he said: "One can''t live in a land without law": and went west.
+After this he went west for good.
 
 ```remember
 Elephant escaped, **Hari** dead: **Suhungmung**.
@@ -128433,7 +128431,7 @@ a-3, b-1, c-2, d-4 → Option **(D)**. (APSC CCE 2025.)
 | **Kaal** | Mayamara, Dihing, Bareghar, Budbari, Chechamukh |
 
 ### When did they split?
-After **Madhavdeva''s** death (1596): who''s the heir? Damodardeva had gone his own way already in 1568-: "Who''s the leader now, a Sudra?"
+After **Madhavdeva''s** death (1596): who''s the heir? Damodardeva had gone his own way already.
 
 *Samhati* = group held together (*sangha*).
 
@@ -128471,7 +128469,7 @@ a-3, b-1, c-2, d-4 → Option **(D)**. (APSC CCE 2025.)
 | **Kaal** | Mayamara, Dihing, Bareghar, Budbari, Chechamukh |
 
 ### When did they split?
-After **Madhavdeva''s** death (1596): who''s the heir? Damodardeva had gone his own way already in 1568-: "Who''s the leader now, a Sudra?"
+After **Madhavdeva''s** death (1596): who''s the heir? Damodardeva had gone his own way already.
 
 *Samhati* = group held together (*sangha*).
 
@@ -132497,7 +132495,7 @@ Total ÷ number: **1.25 lakh**.
 | Degree | **1,250** |
 | PG, B.Ed. | **2,500** |
 
-Start: 8 August / October **2024**. Married girls: out (except in PG). *Nijut Babu*: for boys, announced for 2026.
+Start: 8 August / October **2024**. Married girls: out (except in PG). *Nijut Babu* / *Babu Asoni*: for boys, since February 2026: 1,000 a month for degree, 2,000 for PG.
 
 ### Child marriage in Assam
 NFHS-5: **31.8%** of women 20-24 married before 18 (India 23.3). Police drives February 2023: over 3,000 arrests; Muslim Marriages Act repealed 2024.
@@ -132531,7 +132529,7 @@ Class instead of wedding: **Nijut Moina**.
 | Degree | **1,250** |
 | PG, B.Ed. | **2,500** |
 
-Start: 8 August / October **2024**. Married girls: out (except in PG). *Nijut Babu*: for boys, announced for 2026.
+Start: 8 August / October **2024**. Married girls: out (except in PG). *Nijut Babu* / *Babu Asoni*: for boys, since February 2026: 1,000 a month for degree, 2,000 for PG.
 
 ### Child marriage in Assam
 NFHS-5: **31.8%** of women 20-24 married before 18 (India 23.3). Police drives February 2023: over 3,000 arrests; Muslim Marriages Act repealed 2024.
@@ -134604,8 +134602,8 @@ Named after a man who never grew old: hanged at 38.
 | judge | C. M. Humphrey |
 | last | rope laid round his neck by himself, says tradition |
 
-### Sayings
-"I''ll go, others will come." Only a farmer named **Haladhar** knew the truth and later told that Kushal had been against violence.
+### Guilty?
+He was known for strict non-violence; most people hold him innocent.
 
 ### Dates of June
 15 June Kushal Konwar; 20 June **Rabha Divas**.
@@ -134641,8 +134639,8 @@ Named after a man who never grew old: hanged at 38.
 | judge | C. M. Humphrey |
 | last | rope laid round his neck by himself, says tradition |
 
-### Sayings
-"I''ll go, others will come." Only a farmer named **Haladhar** knew the truth and later told that Kushal had been against violence.
+### Guilty?
+He was known for strict non-violence; most people hold him innocent.
 
 ### Dates of June
 15 June Kushal Konwar; 20 June **Rabha Divas**.
@@ -134706,7 +134704,7 @@ $20.89/29.88 = 70\%$ of the target done.
 20.89 lakh × 1.3 lakh = **27,160 crore**: the biggest building programme of Assam''s history.
 
 ### Earthquake
-Assam: Zone V (new map 2025: all Himalaya zone **VI**): light houses of **bamboo** (*Ikra*, "Assam type") are safest: a pity that brick replaced them.
+Assam: Zone **V**, the highest (a new map with a zone VI came in late 2025 and was withdrawn in March 2026): light houses of **bamboo** (*Ikra*, "Assam type") are safest: a pity that brick replaced them.
 
 ```remember
 Target 29.9, **done 20.9** lakh.
@@ -134743,7 +134741,7 @@ $20.89/29.88 = 70\%$ of the target done.
 20.89 lakh × 1.3 lakh = **27,160 crore**: the biggest building programme of Assam''s history.
 
 ### Earthquake
-Assam: Zone V (new map 2025: all Himalaya zone **VI**): light houses of **bamboo** (*Ikra*, "Assam type") are safest: a pity that brick replaced them.
+Assam: Zone **V**, the highest (a new map with a zone VI came in late 2025 and was withdrawn in March 2026): light houses of **bamboo** (*Ikra*, "Assam type") are safest: a pity that brick replaced them.
 
 ```remember
 Target 29.9, **done 20.9** lakh.
@@ -134797,7 +134795,7 @@ All three → **(D)**.
 | medical colleges | 6 in 2015 → 14-15 by 2026; aim 24-25 |
 | **AIIMS** Guwahati | Changsari, 14 April **2023** |
 | cancer | 17 centres with **Tata** Trusts: ACCF |
-| MMR | SRS 2021-23: 110; before 195 |
+| MMR | 480 (2004-06), 110 (2021-23), **84** in the newest count of 2026: for the first time better than India (88) |
 | IMR | 30-32 |
 
 ### Old ones
@@ -134836,7 +134834,7 @@ All three → **(D)**.
 | medical colleges | 6 in 2015 → 14-15 by 2026; aim 24-25 |
 | **AIIMS** Guwahati | Changsari, 14 April **2023** |
 | cancer | 17 centres with **Tata** Trusts: ACCF |
-| MMR | SRS 2021-23: 110; before 195 |
+| MMR | 480 (2004-06), 110 (2021-23), **84** in the newest count of 2026: for the first time better than India (88) |
 | IMR | 30-32 |
 
 ### Old ones
