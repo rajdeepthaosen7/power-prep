@@ -51,6 +51,28 @@ class PaperRefTest {
     }
 
     @Test
+    void aptitudePartByNumber() {
+        assertThat(PaperRef.fromKey("GATE-2009").isAptitude("56")).isFalse();
+        assertThat(PaperRef.fromKey("GATE-2012").isAptitude("56")).isTrue();
+        assertThat(PaperRef.fromKey("GATE-2012").isAptitude("10")).isFalse();
+        assertThat(PaperRef.fromKey("GATE-2015-S2").isAptitude("S2-Q10")).isTrue();
+        assertThat(PaperRef.fromKey("GATE-2017_1").isAptitude("65")).isTrue();
+        assertThat(PaperRef.fromKey("GATE-2019").isAptitude("GA2")).isTrue();
+        assertThat(PaperRef.fromKey("GATE-2019").isAptitude("2")).isFalse();
+        assertThat(PaperRef.fromKey("GATE-2022").isAptitude("10")).isTrue();
+        assertThat(PaperRef.fromKey("GATE-2022").isAptitude("11")).isFalse();
+        assertThat(PaperRef.fromKey("ESE-2022").isAptitude("1")).isFalse();
+    }
+
+    @Test
+    void aWholePaperStartsWithItsAptitudePart() {
+        var picked = java.util.stream.Stream.of("1", "2", "GA1", "GA2").map(n -> new PyqRepository.Picked(n.hashCode(), "GATE-2019", n, null, 2019)).toList();
+        assertThat(PyqService.placed(PaperRef.fromKey("GATE-2019"), picked)).extracting(p -> p.question().qNo() + " " + p.section())
+            .containsExactly("GA1 General Aptitude", "GA2 General Aptitude", "1 Electrical Engineering", "2 Electrical Engineering");
+        assertThat(PyqService.placed(null, picked)).extracting(PyqRepository.Placed::section).containsOnlyNulls();
+    }
+
+    @Test
     void rejectsJunk() {
         assertThatThrownBy(() -> PaperRef.fromKey("GATE-20x")).isInstanceOf(BadRequestException.class);
         assertThatThrownBy(() -> PaperRef.fromKey("x'; DROP TABLE")).isInstanceOf(BadRequestException.class);

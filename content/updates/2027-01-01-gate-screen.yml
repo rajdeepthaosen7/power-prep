@@ -1,0 +1,11 @@
+title: GATE mocks have the screen of the real exam
+lines:
+  - "The growing GATE mocks and the whole GATE papers open on a screen like the one in the exam hall: sections, question palette, number pad, summary before you submit."
+  - "An answer counts only after Save & Next or Mark for Review & Next, as in the exam."
+  - "The scientific calculator is in every one of them. GATE papers from 2022 on open as a timed GATE test."
+links:
+  - page: /gate
+    label: GATE plan
+  - page: /pyq?view=papers
+    label: GATE papers
+prs: []
