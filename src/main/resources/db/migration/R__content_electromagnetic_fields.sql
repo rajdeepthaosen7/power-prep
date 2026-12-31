@@ -74,6 +74,7 @@ UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), 'Faraday''s law and induced emf', 'ef4-faraday', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), 'Displacement current and Maxwell''s equations', 'ef4-maxwell', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), 'Electromagnetic waves and skin effect', 'ef4-waves', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), 'Chapter 4 at a glance', 'ef4-chapter-summary', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'time-varying-fields'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('faraday-s-law-induced-emf-267', 'faraday-s-law-induced-emf-371', 'maxwell-s-equations-displacement-current-43');
 -- notes
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef1-vectors'), 1, 'Vector algebra and coordinate systems', '## Why we need vectors at all
@@ -3888,252 +3889,713 @@ $0.2\times4\times0.5$
 
 **Typical GATE-style question:** Two long parallel wires carry currents in the same direction. They (A) repel (B) attract (C) feel no force (D) twist. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-faraday'), 1, 'Faraday''s law and induced emf', '## From static to time-varying fields
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-faraday'), 1, 'Faraday''s law and induced emf', '## The idea: it is the change that counts
 
-So far E came from charges and B from steady currents, and the two were separate. Faraday (1831) found that a **changing** magnetic field produces an electric field. Maxwell then showed that a changing electric field produces a magnetic field. Together these make **electromagnetic waves**.
+After Oersted everybody knew: electricity makes magnetism. Faraday asked the opposite: **can magnetism make electricity?** For ten years he put magnets beside wires and looked at his meter. Nothing. The meter stood still.
+
+Then, in 1831, he noticed something small. At the moment when he **pushed the magnet in**, the needle jumped. While the magnet lay there, however strong, nothing. When he **pulled it out**, the needle jumped again, the other way. He had been looking for the wrong thing. A magnetic field does not make a voltage. **A changing one does.**
+
+Every generator, every transformer and every induction stove works on this one line.
+
+![Push: the needle jumps. Rest: nothing. Pull: it jumps the other way](fig:em4-magnet)
+
+## From static to time-varying fields
+
+Until now $\vec E$ came from charges and $\vec B$ from steady currents. They were two separate stories. From here on they are one: a changing $\vec B$ makes an $\vec E$, and in the next lesson a changing $\vec E$ makes a $\vec B$.
 
 ## Faraday''s law
 
+How large is the voltage? Faraday found that it does not matter **how** the flux through the loop changes. Only **how fast** it changes. If the coil has $N$ turns, each turn gives the same voltage, and they add.
+
 ```definition
-**Faraday''s law:** the emf induced in a closed loop equals the rate of decrease of the magnetic flux linking it:
-$$e = -\frac{d\psi}{dt} = -N\frac{d\phi}{dt}, \qquad \phi = \int\mathbf B\cdot d\mathbf S$$
-**Lenz''s law** is the minus sign: the induced current flows in the direction that **opposes** the change of flux that caused it.
+$$e = -N\frac{d\phi}{dt} = -\frac{d\psi}{dt}, \qquad \phi = \int\vec B\cdot d\vec S$$
+**Lenz''s law** is the minus sign: the induced current **opposes the change** that makes it.
 ```
+
+**Why must it oppose?** Suppose it helped. Then a small push of the magnet would make a current whose field pulls the magnet in further, which makes more current, which pulls more. You would get energy from nothing. Nature does not allow this. So the coil pushes back, and you must work against it. **That work is what becomes electrical energy.** This is why a loaded generator is hard to turn.
+
+"Opposes the change", not "opposes the field": if the flux is falling, the current tries to **keep it up**.
 
 ```formula
-Integral form: $\oint\mathbf E\cdot d\mathbf l = -\dfrac{d}{dt}\int\mathbf B\cdot d\mathbf S$
+Integral form: $\oint\vec E\cdot d\vec l = -\dfrac{d}{dt}\displaystyle\int\vec B\cdot d\vec S$
 
-Point form: $\nabla\times\mathbf E = -\dfrac{\partial\mathbf B}{\partial t}$
+Point form: $\nabla\times\vec E = -\dfrac{\partial\vec B}{\partial t}$
 ```
 
-So a time-varying E field is **not** conservative ($\nabla\times\mathbf E \ne 0$): the work round a closed path is the emf.
+The point form comes by Stokes: work round a very small loop for each unit of area is the curl. Now look what has happened. In electrostatics the curl of $\vec E$ was 0, and every point had a potential. With a changing $\vec B$ it is **not** 0. The lines of this new $\vec E$ are closed rings. If you walk once round, you gain a voltage. So such a field has no potential. **There are two kinds of electric field: one from charges, with a beginning and an end, and one from changing flux, in rings.**
 
 ## Two ways to change the flux
 
+$\phi = BA\cos\theta$. So you can change $B$ (transformer), $A$ (moving rod) or $\theta$ (turning coil).
+
 ```formula
-| Kind | Situation | emf |
+| Kind | What changes | Voltage |
 |---|---|---|
-| **Transformer (statically induced) emf** | loop fixed, B changes with time | $-\int\dfrac{\partial\mathbf B}{\partial t}\cdot d\mathbf S$ |
-| **Motional (dynamically induced) emf** | conductor moves in a steady B | $\oint(\mathbf u\times\mathbf B)\cdot d\mathbf l$; straight rod: $e = Blu$ |
+| **Transformer emf** | $\vec B$ in time, loop at rest | $-\displaystyle\int\frac{\partial\vec B}{\partial t}\cdot d\vec S$ |
+| **Motional emf** | the wire moves in a steady $\vec B$ | $\displaystyle\int(\vec u\times\vec B)\cdot d\vec l$, straight rod $Blu$ |
 ```
 
-Transformers work on the first kind; generators and motors on the second.
+### Where $Blu$ comes from, in two ways
 
-```example Power absorbed by a loop
-:::given
-One-turn loop 10 cm × 5 cm, resistance 0.4 Ω, perpendicular to $B = 0.25\sin(2\pi\cdot50\,t)$ T.
-:::find
-Average power absorbed.
-:::idea The changing flux makes a voltage in the loop, the voltage a current, the current heat.
-:::step Area
-$0.1\times0.05 = 0.005$ m²
-:::step Peak flux $= 0.25\times0.005$
-$1.25\times10^{-3}$ Wb
-:::step Peak emf $= \omega\phi_m = 314.16\times1.25\times10^{-3}$
-$0.393$ V
-:::step RMS emf $= 0.393/1.414$
-$0.278$ V
-:::step $P = E_{rms}^2/R = 0.0772/0.4$
-$0.19$ W
-:::answer
-About 0.19 W.
-:::remember **E_m = ωBA; rms = ÷ √2; P = E²/R.**
+![A rod on two rails: the area grows by l·u each second](fig:em4-rod)
+
+**By the flux.** A rod of length $l$ rolls on two rails with the speed $u$. In one second the area grows by $l\times u$. So the flux grows by $Blu$ each second. That is the voltage.
+
+**By the force.** The electrons in the rod move with it. So the magnetic force $q\vec u\times\vec B$ pushes them along the rod. For each coulomb this is $uB$ newtons, over the length $l$: the work is $Blu$ joules for each coulomb, and that is volts.
+
+Both give the same. The first is quicker, the second also works when there is no closed loop.
+
+```example Worked example 1: power taken by a loop (GATE 2015)
+A one-turn loop, 10 cm by 5 cm and 0.4 Ω, faces a field $B = 0.25\sin\omega t$ T at 50 Hz. Find the average power it takes.
+:::given $\given{A = 0.1\times0.05\ \text{m}^2},\ \given{B_m = 0.25\ \text{T}},\ \given{R = 0.4\ \Omega},\ \given{f = 50\ \text{Hz}}$
+:::find $P$
+:::idea Changing flux gives a voltage, the voltage a current, the current heat. For heat we need the rms value.
+:::step Peak flux.
+$0.25\times0.005 = 1.25\times10^{-3}$ Wb
+:::step Peak voltage: differentiating a sine brings down $\omega$.
+$314.16\times1.25\times10^{-3} = 0.393$ V
+:::step The rms value.
+$0.393/\sqrt2 = 0.278$ V
+:::step Power.
+$0.278^2/0.4 = 0.193$ W
+:::answer $\ans{P \approx 0.19\ \text{W}}$
+:::remember **$e_m = \omega BA$, then divide by √2, then $E^2/R$.**
 ```
 
-```example Motional emf
-:::given
-A 0.5 m rod moves at 10 m/s at right angles to a 0.2 T field.
-:::find
-emf.
-:::idea The moving rod sweeps over field.
-:::step $Blu = 0.2\times0.5\times10$
-$1$ V
-:::answer
-1 V.
-:::remember **e = Blu, all at right angles.**
+```example Worked example 2: two fields in one loop (GATE 2026)
+A flat loop in the $x$-$y$ plane has two separate regions. In $a_1$: $\vec B_1 = \dfrac{m}{\sqrt2}\sin\omega t\,(\vec a_x + \vec a_z)$. In $a_2$: $\vec B_2 = -\dfrac{n}{\sqrt2}\cos(2\omega t + \tfrac\pi4)(\vec a_y + \vec a_z)$. Find the rms value of the voltage.
+:::given $\given{\vec B_1\ \text{in}\ a_1},\ \given{\vec B_2\ \text{in}\ a_2}$, loop flat in the $x$-$y$ plane
+:::find $E_{rms}$
+:::idea A flat loop catches only the $z$ part. The two voltages have different frequencies, so their squares add.
+:::step Region 1: peak $\omega\times\dfrac{m}{\sqrt2}a_1$. Divide by $\sqrt2$.
+rms $= \dfrac{\omega ma_1}{2}$
+:::step Region 2: the frequency is $2\omega$, so peak $2\omega\times\dfrac{n}{\sqrt2}a_2$. Divide by $\sqrt2$.
+rms $= \omega na_2$
+:::step Different frequencies: add the squares.
+$E^2 = \dfrac{\omega^2m^2a_1^2}{4} + \omega^2n^2a_2^2$
+:::answer $\ans{E_{rms} = \dfrac{\omega}{2}\sqrt{m^2a_1^2 + 4n^2a_2^2}}$
+:::remember **Twice the frequency, twice the voltage.**
+```
+
+```example Worked example 3: a rod
+A rod of 0.5 m moves with 10 m/s at right angles to a field of 0.2 T. Find the voltage.
+:::given $\given{l = 0.5\ \text{m}},\ \given{u = 10\ \text{m/s}},\ \given{B = 0.2\ \text{T}}$
+:::find $e$
+:::idea Area swept in one second, times $B$.
+:::step Multiply.
+$0.2\times0.5\times10 = 1$
+:::answer $\ans{e = 1\ \text{V}}$
+:::remember **Only the part of the motion across the field counts.**
+```
+
+```example Worked example 4: a turning rod
+A rod of length 1 m turns about one end with 1500 rpm in a field of 0.1 T that is square to its plane. Find the voltage between its ends.
+:::given $\given{l = 1\ \text{m}},\ \given{N = 1500\ \text{rpm}},\ \given{B = 0.1\ \text{T}}$
+:::find $e$
+:::idea The outer end is fast, the inner end stands still. The average speed is half of the outer speed.
+:::step Angular speed.
+$\omega = 2\pi\times1500/60 = 157.1$ rad/s
+:::step Average speed.
+$\omega l/2 = 78.5$ m/s
+:::step $Blu$.
+$0.1\times1\times78.5$
+:::answer $\ans{e = 7.85\ \text{V}}$
+:::remember **Turning rod or disc: $e = \tfrac12B\omega l^2$.**
+```
+
+```example Worked example 5: a loop pulled away from a wire
+A square loop of side $a$ lies beside a long wire with steady current $I$. Its near side is at $x$, and it moves away with the speed $u$. Find the voltage.
+:::given $\given{I\ \text{steady}},\ \given{\text{side } a},\ \given{\text{speed } u}$
+:::find $e$
+:::idea Only the two sides that are parallel to the wire cut lines. Both give $Bau$, but in opposite directions round the loop. The near one is in the stronger field.
+:::step Near side and far side.
+$\dfrac{\mu_0I}{2\pi x}au$ and $\dfrac{\mu_0I}{2\pi(x + a)}au$
+:::step Subtract.
+$\dfrac{\mu_0Iau}{2\pi}\left(\dfrac1x - \dfrac{1}{x + a}\right)$
+:::answer $\ans{e = \dfrac{\mu_0Ia^2u}{2\pi x(x + a)}}$. The current runs so that it holds up the falling flux.
+:::remember **In a uniform field the two sides would cancel: no voltage. It needs a field that changes from place to place.**
+```
+
+### Eddy currents
+
+It need not be a wire. Put a solid piece of iron into a changing field, and the voltage drives currents in rings inside the metal: **eddy currents**. They heat the core. The cure is to cut the ring: build the core from thin sheets with varnish between them. The loss goes with the square of the thickness. Sometimes one wants them: in the induction stove, in the brake of an energy meter.
+
+## The reason behind each result
+
+```remember
+- **Change, not size:** flux at rest gives nothing.
+- **Minus sign:** otherwise energy would come from nothing.
+- **$\nabla\times\vec E \ne 0$:** the induced field runs in rings.
+- **$Blu$:** area swept in a second, times $B$.
+- **$\tfrac12B\omega l^2$:** the average speed is half of the outer one.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- $e = -d\psi/dt$; Lenz = the minus sign (opposes the change).
+- $e = -N\,d\phi/dt$. Lenz: opposes the change.
 - $\nabla\times\mathbf E = -\partial\mathbf B/\partial t$.
-- Transformer emf (B changes) and motional emf ($\mathbf u\times\mathbf B$).
+- Transformer: statically induced. Generator: dynamically induced.
+```
+
+### What GATE asks
+
+```remember
+- Voltage or power in a loop in $B_m\sin\omega t$.
+- Flat loop: only the part of $\vec B$ square to it.
+- Loop beside a wire: flux with ln.
 ```
 
 ```watchout
-- Use **rms** emf for average power: $P = E_{rms}^2/R$.
+- Average power needs the **rms** voltage.
+- Different frequencies: add squares of the rms values, never the values.
 ```
 
 **Typical GATE-style question:** Faraday''s law in point form is (A) ∇ × E = −∂B/∂t (B) ∇ · E = ρ/ε (C) ∇ × H = J (D) ∇ · B = 0. Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-maxwell'), 1, 'Displacement current and Maxwell''s equations', '## The problem Maxwell found
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-faraday') AND cs.slug = 'main'), 'em4-magnet', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 200">
+<rect x="10.0" y="40.0" width="28.0" height="24.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.6"/>
+<rect x="38.0" y="40.0" width="28.0" height="24.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.2" stroke-width="1.6"/>
+<text x="24.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<text x="52.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<ellipse cx="90.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<ellipse cx="100.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<ellipse cx="110.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<ellipse cx="120.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<ellipse cx="130.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<line x1="16.0" y1="22.0" x2="52.0" y2="22.0" stroke="currentColor" stroke-width="2"/><polygon points="60.0,22.0 52.0,25.6 52.0,18.4" fill="currentColor"/>
+<line x1="88.0" y1="76.0" x2="88.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="132.0" y1="76.0" x2="132.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="110.0" cy="122.0" r="26.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2"/>
+<line x1="88.0" y1="100.0" x2="90.0" y2="106.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="132.0" y1="100.0" x2="130.0" y2="106.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="110.0" y1="134.0" x2="124.8" y2="119.2" stroke="#e5484d" stroke-width="2.2"/><polygon points="129.8,114.2 127.1,121.4 122.6,116.9" fill="#e5484d"/>
+<text x="88.0" y="176.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">push in</text>
+<rect x="165.0" y="40.0" width="28.0" height="24.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.6"/>
+<rect x="193.0" y="40.0" width="28.0" height="24.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.2" stroke-width="1.6"/>
+<text x="179.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<text x="207.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<ellipse cx="245.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<ellipse cx="255.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<ellipse cx="265.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<ellipse cx="275.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<ellipse cx="285.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<line x1="243.0" y1="76.0" x2="243.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="287.0" y1="76.0" x2="287.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="265.0" cy="122.0" r="26.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2"/>
+<line x1="243.0" y1="100.0" x2="245.0" y2="106.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="287.0" y1="100.0" x2="285.0" y2="106.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="265.0" y1="134.0" x2="265.0" y2="113.0" stroke="currentColor" stroke-width="2.2"/><polygon points="265.0,106.0 268.1,113.0 261.9,113.0" fill="currentColor"/>
+<text x="243.0" y="176.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">at rest</text>
+<rect x="320.0" y="40.0" width="28.0" height="24.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.2" stroke-width="1.6"/>
+<rect x="348.0" y="40.0" width="28.0" height="24.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.2" stroke-width="1.6"/>
+<text x="334.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">S</text>
+<text x="362.0" y="52.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">N</text>
+<ellipse cx="400.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<ellipse cx="410.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<ellipse cx="420.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<ellipse cx="430.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<ellipse cx="440.0" cy="52.0" rx="6.0" ry="24.0" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="2"/>
+<line x1="370.0" y1="22.0" x2="334.0" y2="22.0" stroke="currentColor" stroke-width="2"/><polygon points="326.0,22.0 334.0,18.4 334.0,25.6" fill="currentColor"/>
+<line x1="398.0" y1="76.0" x2="398.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="442.0" y1="76.0" x2="442.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="420.0" cy="122.0" r="26.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2"/>
+<line x1="398.0" y1="100.0" x2="400.0" y2="106.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="442.0" y1="100.0" x2="440.0" y2="106.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="420.0" y1="134.0" x2="405.2" y2="119.2" stroke="#e5484d" stroke-width="2.2"/><polygon points="400.2,114.2 407.4,116.9 402.9,121.4" fill="#e5484d"/>
+<text x="398.0" y="176.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">pull out</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-faraday') AND cs.slug = 'main'), 'em4-rod', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 200">
+<circle cx="60.0" cy="60.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="55.5" y1="55.5" x2="64.5" y2="64.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="55.5" y1="64.5" x2="64.5" y2="55.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="60.0" cy="100.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="55.5" y1="95.5" x2="64.5" y2="104.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="55.5" y1="104.5" x2="64.5" y2="95.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="60.0" cy="140.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="55.5" y1="135.4" x2="64.5" y2="144.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="55.5" y1="144.6" x2="64.5" y2="135.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="105.0" cy="60.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="100.5" y1="55.5" x2="109.5" y2="64.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="100.5" y1="64.5" x2="109.5" y2="55.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="105.0" cy="100.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="100.5" y1="95.5" x2="109.5" y2="104.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="100.5" y1="104.5" x2="109.5" y2="95.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="105.0" cy="140.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="100.5" y1="135.4" x2="109.5" y2="144.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="100.5" y1="144.6" x2="109.5" y2="135.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="150.0" cy="60.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="145.4" y1="55.5" x2="154.6" y2="64.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="145.4" y1="64.5" x2="154.6" y2="55.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="150.0" cy="100.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="145.4" y1="95.5" x2="154.6" y2="104.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="145.4" y1="104.5" x2="154.6" y2="95.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="150.0" cy="140.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="145.4" y1="135.4" x2="154.6" y2="144.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="145.4" y1="144.6" x2="154.6" y2="135.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="195.0" cy="60.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="190.4" y1="55.5" x2="199.6" y2="64.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="190.4" y1="64.5" x2="199.6" y2="55.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="195.0" cy="100.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="190.4" y1="95.5" x2="199.6" y2="104.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="190.4" y1="104.5" x2="199.6" y2="95.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="195.0" cy="140.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="190.4" y1="135.4" x2="199.6" y2="144.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="190.4" y1="144.6" x2="199.6" y2="135.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="240.0" cy="60.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="235.4" y1="55.5" x2="244.6" y2="64.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="235.4" y1="64.5" x2="244.6" y2="55.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="240.0" cy="100.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="235.4" y1="95.5" x2="244.6" y2="104.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="235.4" y1="104.5" x2="244.6" y2="95.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="240.0" cy="140.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="235.4" y1="135.4" x2="244.6" y2="144.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="235.4" y1="144.6" x2="244.6" y2="135.4" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="285.0" cy="60.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="280.4" y1="55.5" x2="289.6" y2="64.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="280.4" y1="64.5" x2="289.6" y2="55.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="285.0" cy="100.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="280.4" y1="95.5" x2="289.6" y2="104.5" stroke="#1f9d55" stroke-width="1.6"/><line x1="280.4" y1="104.5" x2="289.6" y2="95.5" stroke="#1f9d55" stroke-width="1.6"/>
+<circle cx="285.0" cy="140.0" r="7.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/><line x1="280.4" y1="135.4" x2="289.6" y2="144.6" stroke="#1f9d55" stroke-width="1.6"/><line x1="280.4" y1="144.6" x2="289.6" y2="135.4" stroke="#1f9d55" stroke-width="1.6"/>
+<line x1="40.0" y1="35.0" x2="340.0" y2="35.0" stroke="currentColor" stroke-width="3"/>
+<line x1="40.0" y1="165.0" x2="340.0" y2="165.0" stroke="currentColor" stroke-width="3"/>
+<line x1="40.0" y1="35.0" x2="40.0" y2="165.0" stroke="currentColor" stroke-width="3"/>
+<rect x="214.0" y="35.0" width="44.0" height="130.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.2" stroke-width="0"/>
+<line x1="214.0" y1="28.0" x2="214.0" y2="172.0" stroke="#2f6bff" stroke-width="6"/>
+<line x1="258.0" y1="100.0" x2="298.0" y2="100.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="306.0,100.0 298.0,103.6 298.0,96.4" fill="#e5484d"/>
+<text x="290.0" y="86.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">u</text>
+<text x="200.0" y="120.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">rod</text>
+<line x1="236.0" y1="184.0" x2="220.0" y2="184.0" stroke="#e5484d" stroke-width="1.2"/><polygon points="214.0,184.0 220.0,181.3 220.0,186.7" fill="#e5484d"/><line x1="236.0" y1="184.0" x2="252.0" y2="184.0" stroke="#e5484d" stroke-width="1.2"/><polygon points="258.0,184.0 252.0,186.7 252.0,181.3" fill="#e5484d"/>
+<text x="236.0" y="194.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">u × 1 s</text>
+<line x1="356.0" y1="100.0" x2="356.0" y2="41.0" stroke="currentColor" stroke-width="1.2"/><polygon points="356.0,35.0 358.7,41.0 353.3,41.0" fill="currentColor"/><line x1="356.0" y1="100.0" x2="356.0" y2="159.0" stroke="currentColor" stroke-width="1.2"/><polygon points="356.0,165.0 353.3,159.0 358.7,159.0" fill="currentColor"/>
+<text x="370.0" y="100.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">l</text>
+<text x="120.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">B into the page</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-maxwell'), 1, 'Displacement current and Maxwell''s equations', '## The idea: a hole in Ampère''s law
 
-Ampère''s law in magnetostatics: $\nabla\times\mathbf H = \mathbf J$. Take the divergence of both sides. The divergence of a curl is always zero, so it forces $\nabla\cdot\mathbf J = 0$.
+A capacitor is charged through a wire. Take a loop round the wire and use Ampère: the current through the loop is $I$. Fine.
 
-But charge is conserved: the **continuity equation** says
+But "through the loop" means through **any** surface that has the loop as its edge. So stretch the surface like a soap film, until it passes **between the plates**. Now no charge crosses it. The current is 0. The same loop, the same field, and two different answers: $I$ and 0. Something is missing in the law.
+
+![The same loop, two surfaces: one is crossed by I, the other by nothing but a growing field](fig:em4-gap)
+
+Maxwell looked for what passes through the second surface. No charge, but there is an **electric field, and it is growing**. So he said: a changing electric field must count as a current as well.
+
+## The problem Maxwell found
+
+The same in formulas. Ampère: $\nabla\times\vec H = \vec J$. The divergence of a curl is always 0. So $\nabla\cdot\vec J = 0$ everywhere: charge could never pile up anywhere. But it does, on the plates. The truth is the **continuity equation**, which we know from Chapter 2:
 
 ```formula
-$$\nabla\cdot\mathbf J = -\frac{\partial\rho_v}{\partial t}$$
-(current flowing out of a small volume = rate at which the charge inside decreases)
+$$\nabla\cdot\vec J = -\frac{\partial\rho_v}{\partial t}$$
+What flows out is missing inside.
 ```
-
-When charge piles up somewhere (for example on the plates of a charging capacitor), $\partial\rho_v/\partial t \ne 0$ and Ampère''s law gives a contradiction.
 
 ## Displacement current
 
-Maxwell fixed **Ampère''s circuital law** by adding a new term. Using Gauss''s law $\rho_v = \nabla\cdot\mathbf D$:
+Now repair it. Gauss says $\rho_v = \nabla\cdot\vec D$. Put it into the continuity equation:
 
-$$\nabla\cdot\mathbf J + \frac{\partial\rho_v}{\partial t} = \nabla\cdot\left(\mathbf J + \frac{\partial\mathbf D}{\partial t}\right) = 0$$
+$$\nabla\cdot\vec J + \frac{\partial}{\partial t}(\nabla\cdot\vec D) = \nabla\cdot\left(\vec J + \frac{\partial\vec D}{\partial t}\right) = 0$$
+
+So it is the sum $\vec J + \dfrac{\partial\vec D}{\partial t}$ that has no divergence, not $\vec J$ alone. This sum may be the curl of something. So write it in the place of $\vec J$:
 
 ```formula
-$$\nabla\times\mathbf H = \mathbf J + \frac{\partial\mathbf D}{\partial t}$$
-$\mathbf J_d = \dfrac{\partial\mathbf D}{\partial t}$ = **displacement current density** (A/m²).
+$$\nabla\times\vec H = \vec J + \frac{\partial\vec D}{\partial t}$$
+$\vec J_d = \dfrac{\partial\vec D}{\partial t}$ is the **displacement current density**, in A/m².
 ```
 
-```remember
-- In the gap of a charging capacitor there is no conduction current, but the changing D gives a displacement current equal to the conduction current in the wires. So "current" is continuous round the circuit.
-- In a good conductor, conduction current ≫ displacement current; in a good dielectric, the opposite. The ratio is $\sigma/\omega\varepsilon$ (**loss tangent**).
+**Check with the capacitor.** The charge on the plate is $Q$, and $D = Q/A$. So $\dfrac{\partial D}{\partial t}\times A = \dfrac{dQ}{dt} = I$. The displacement current in the gap is exactly the current in the wire. The circuit is closed again.
+
+**It is called a current, but nothing flows.** The name is old. It only means: it makes a magnetic field like a current.
+
+### When does it matter?
+
+In a sine field $E$ with the angular frequency $\omega$, the conduction current is $\sigma E$ and the displacement current $\omega\varepsilon E$. Their ratio is
+
+$$\frac{\sigma}{\omega\varepsilon}$$
+
+- Much larger than 1: a **conductor**. For copper at 50 Hz it is about $10^{16}$. This is why we never needed the new term in machines and lines.
+- Much smaller than 1: an **insulator**.
+- The ratio is the **loss tangent** that we met as $\tan\delta$ in capacitors. It depends on the frequency: wet earth is a conductor at 50 Hz and nearly an insulator for radio waves.
+
+```example Worked example 1: size of the displacement current
+In air $E = 10\sin(10^6t)$ V/m. Find the peak displacement current density.
+:::given $\given{E_m = 10\ \text{V/m}},\ \given{\omega = 10^6}$
+:::find $J_d$
+:::idea Differentiate $D$. The derivative of the sine brings down $\omega$.
+:::step $J_d = \omega\varepsilon_0E_m$.
+$10^6\times8.85\times10^{-12}\times10$
+:::answer $\ans{J_d = 88.5\ \mu\text{A/m}^2}$, tiny
+:::remember **$J_d = \omega\varepsilon E$: it grows with the frequency.**
 ```
 
-```example Displacement current density
-:::given
-$\mathbf E = 10\sin(10^6t)$ V/m in air.
-:::find
-Peak displacement current density.
-:::idea A changing electric field acts like a current, though no charge moves. The faster it changes, the more.
-:::step $D = \varepsilon_0E$; $\dfrac{\partial D}{\partial t} = \varepsilon_0\times10\times10^6\cos(10^6t)$
-peak $= 8.854\times10^{-12}\times10^7$
-:::step Multiply
-$8.85\times10^{-5}$ A/m²
-:::answer
-About 88.5 µA/m².
-:::remember **J_d = ε dE/dt, peak ωεE.**
+```example Worked example 2: current in the gap of a capacitor
+A plate capacitor of 100 pF has $v = 200\sin(10^4t)$ V. Find the displacement current.
+:::given $\given{C = 100\ \text{pF}},\ \given{v = 200\sin10^4t}$
+:::find $i_d$
+:::idea It is equal to the current in the wire, $C\,dv/dt$.
+:::step Differentiate.
+$dv/dt = 2\times10^6\cos10^4t$
+:::step Multiply with $C$.
+$10^{-10}\times2\times10^6 = 2\times10^{-4}$
+:::answer $\ans{i_d = 0.2\cos(10^4t)\ \text{mA}}$
+:::remember **Displacement current in the gap = current in the wire.**
 ```
 
 ## Maxwell''s equations
 
+Now all is together. Four laws, and each says one simple thing:
+
 ```formula
-| Name | Point (differential) form | Integral form | Meaning |
+| Law | At a point | For a region | In words |
 |---|---|---|---|
-| Gauss''s law | $\nabla\cdot\mathbf D = \rho_v$ | $\oint\mathbf D\cdot d\mathbf S = Q_{enc}$ | charges are sources of D |
-| Gauss''s law for magnetism | $\nabla\cdot\mathbf B = 0$ | $\oint\mathbf B\cdot d\mathbf S = 0$ | no magnetic monopoles |
-| Faraday''s law | $\nabla\times\mathbf E = -\dfrac{\partial\mathbf B}{\partial t}$ | $\oint\mathbf E\cdot d\mathbf l = -\dfrac{d}{dt}\int\mathbf B\cdot d\mathbf S$ | changing B makes E |
-| Ampère–Maxwell law | $\nabla\times\mathbf H = \mathbf J + \dfrac{\partial\mathbf D}{\partial t}$ | $\oint\mathbf H\cdot d\mathbf l = I_{enc} + \dfrac{d}{dt}\int\mathbf D\cdot d\mathbf S$ | currents and changing D make H |
+| Gauss | $\nabla\cdot\vec D = \rho_v$ | $\oint\vec D\cdot d\vec S = Q$ | electric lines begin on charges |
+| Gauss, magnetic | $\nabla\cdot\vec B = 0$ | $\oint\vec B\cdot d\vec S = 0$ | magnetic lines never begin |
+| Faraday | $\nabla\times\vec E = -\dfrac{\partial\vec B}{\partial t}$ | $\oint\vec E\cdot d\vec l = -\dfrac{d\phi}{dt}$ | changing $\vec B$ makes rings of $\vec E$ |
+| Ampère and Maxwell | $\nabla\times\vec H = \vec J + \dfrac{\partial\vec D}{\partial t}$ | $\oint\vec H\cdot d\vec l = I + \dfrac{d}{dt}\int\vec D\cdot d\vec S$ | currents and changing $\vec D$ make rings of $\vec H$ |
 ```
 
-With $\mathbf D = \varepsilon\mathbf E$, $\mathbf B = \mu\mathbf H$, $\mathbf J = \sigma\mathbf E$.
+With them go three facts about materials: $\vec D = \varepsilon\vec E$, $\vec B = \mu\vec H$, $\vec J = \sigma\vec E$.
+
+**How to keep them in mind.** Two divergences: where do lines **begin**? Two curls: what do lines **circle round**? Electric first, magnetic second. The divergence of $\vec B$ is 0 because there is no magnetic charge. For the same reason there is no "magnetic current" in Faraday''s law.
 
 ```remember
-- **Two divergence** equations (sources) and **two curl** equations (circulation).
-- A "divergence of E equals $-\partial\mathbf B/\partial t$" is **not** a Maxwell equation: Faraday''s law is about the **curl** of E (and a divergence is a scalar, while $\partial\mathbf B/\partial t$ is a vector).
-- Static case ($\partial/\partial t = 0$): the equations split back into electrostatics and magnetostatics.
-- Sinusoidal steady state (phasors): replace $\partial/\partial t$ by $j\omega$.
+- Nothing changes in time: put $\partial/\partial t = 0$, and the four fall into electrostatics and magnetostatics.
+- Sine waves with phasors: put $j\omega$ for $\partial/\partial t$.
+- Maxwell corrected **Ampère''s** law. Faraday''s law stayed as it was.
+```
+
+```example Worked example 3: which is not a Maxwell equation? (APSC type)
+(A) $\nabla\cdot\vec D = \rho_v$ (B) $\nabla\cdot\vec E = -\dfrac{\partial\vec B}{\partial t}$ (C) $\nabla\cdot\vec B = 0$ (D) $\nabla\times\vec H = \vec J + \dfrac{\partial\vec D}{\partial t}$
+:::given four equations
+:::find the wrong one
+:::idea A divergence is a plain number. An arrow cannot be equal to a number.
+:::step In (B) the left side is a number and the right side an arrow.
+impossible
+:::step The right law has a curl.
+$\nabla\times\vec E = -\partial\vec B/\partial t$
+:::answer $\ans{\text{(B)}}$
+:::remember **Number = number, arrow = arrow. This test costs two seconds.**
+```
+
+```example Worked example 4: statements on the continuity equation (GATE 2006)
+$\nabla\cdot\vec J = -\dfrac{\partial\rho}{\partial t}$. True or not: (1) It is the point form of the continuity equation. (2) The outflow of current from each unit of volume equals the fall of its charge in each second. (3) It is Maxwell''s divergence equation. (4) It says that charge is conserved.
+:::given four statements
+:::find the true ones
+:::idea Read the equation in words.
+:::step (1), (2) and (4) all say: what flows out is missing inside.
+true
+:::step (3): Maxwell''s divergence equations are for $\vec D$ and $\vec B$.
+not true
+:::answer $\ans{1, 2\ \text{and}\ 4}$
+:::remember **Continuity is not one of the four. But it follows from them.**
+```
+
+## The reason behind each result
+
+```remember
+- **$\partial\vec D/\partial t$:** without it charge could never pile up.
+- **Displacement current = wire current:** $D = Q/A$.
+- **Not needed at 50 Hz in metals:** $\sigma/\omega\varepsilon$ is about $10^{16}$.
+- **div and curl:** begin and circle.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- Continuity: $\nabla\cdot\mathbf J = -\partial\rho_v/\partial t$.
-- Maxwell corrected **Ampère''s law** with displacement current $\partial\mathbf D/\partial t$.
-- Four equations: div D = ρ, div B = 0, curl E = −∂B/∂t, curl H = J + ∂D/∂t.
+- Name the law for a given equation, or find the wrong equation.
+- Maxwell''s correction: displacement current in **Ampère''s** law.
+- Integral and point forms.
+```
+
+### What GATE asks
+
+```remember
+- $\vec J$ from $\vec H$ by the curl; an unknown from $\nabla\cdot\vec B = 0$.
+- Meaning of the continuity equation.
 ```
 
 ```watchout
-- Faraday''s law is unchanged by Maxwell; only Ampère''s law got the new term.
+- Faraday''s law was not changed by Maxwell.
+- $\nabla\cdot\vec J = 0$ only when nothing changes in time.
 ```
 
 **Typical GATE-style question:** Displacement current density is (A) σE (B) ∂D/∂t (C) ∂B/∂t (D) ρv. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-waves'), 1, 'Electromagnetic waves and skin effect', '## Electromagnetic waves
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-maxwell') AND cs.slug = 'main'), 'em4-gap', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 220">
+<line x1="20.0" y1="110.0" x2="122.0" y2="110.0" stroke="currentColor" stroke-width="2.4"/><polygon points="130.0,110.0 122.0,113.6 122.0,106.4" fill="currentColor"/>
+<text x="50.0" y="94.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I</text>
+<line x1="130.0" y1="110.0" x2="190.0" y2="110.0" stroke="currentColor" stroke-width="2.4"/>
+<line x1="190.0" y1="50.0" x2="190.0" y2="170.0" stroke="currentColor" stroke-width="5"/>
+<line x1="270.0" y1="50.0" x2="270.0" y2="170.0" stroke="currentColor" stroke-width="5"/>
+<line x1="270.0" y1="110.0" x2="392.0" y2="110.0" stroke="currentColor" stroke-width="2.4"/><polygon points="400.0,110.0 392.0,113.6 392.0,106.4" fill="currentColor"/>
+<text x="380.0" y="94.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">I</text>
+<ellipse cx="120.0" cy="110.0" rx="14.0" ry="52.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.15" stroke-width="2.4"/>
+<text x="108.0" y="44.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">surface 1: I passes</text>
+<path d="M120 58 C 180 10 236 30 236 110 C 236 190 180 210 120 162" stroke="#e5484d" stroke-width="2.2" fill="#e5484d" fill-opacity="0.08" stroke-linejoin="round"/>
+<text x="240.0" y="26.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">surface 2: only a growing field</text>
+<line x1="194.0" y1="66.0" x2="258.0" y2="66.0" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="266.0,66.0 258.0,69.6 258.0,62.4" fill="#8e4ec6"/>
+<line x1="194.0" y1="88.0" x2="258.0" y2="88.0" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="266.0,88.0 258.0,91.6 258.0,84.4" fill="#8e4ec6"/>
+<line x1="194.0" y1="132.0" x2="258.0" y2="132.0" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="266.0,132.0 258.0,135.6 258.0,128.4" fill="#8e4ec6"/>
+<line x1="194.0" y1="154.0" x2="258.0" y2="154.0" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="266.0,154.0 258.0,157.6 258.0,150.4" fill="#8e4ec6"/>
+<text x="230.0" y="194.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">D grows</text>
+<text x="186.0" y="62.0" font-size="15" text-anchor="end" dominant-baseline="middle" fill="#e5484d">+</text>
+<text x="276.0" y="62.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">−</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-waves'), 1, 'Electromagnetic waves and skin effect', '## The idea: two fields that carry each other
 
-Maxwell''s two curl equations feed each other: a changing E makes H, a changing H makes E. In free space (no charges, no currents) they combine into a **wave equation**: E and H travel together as an **electromagnetic wave**.
+Look at the last two laws side by side, in empty space. A changing $\vec B$ makes a ring of $\vec E$. This new $\vec E$ is changing as well, so it makes a ring of $\vec B$ round it. This makes a new $\vec E$, a little further on. And so on. The two fields hand each other along through empty space, like two people who climb a wall by pulling each other up in turn. No wire, no charge, no air is needed.
+
+Maxwell worked out the speed. He put in two numbers that had been measured with coils and capacitors on a table, $\mu_0$ and $\varepsilon_0$, and out came $3\times10^8$ m/s. That was the speed of **light**. So light itself is such a wave. It is one of the finest moments in physics.
+
+## Electromagnetic waves
+
+In empty space: $\nabla\times\vec E = -\mu\dfrac{\partial\vec H}{\partial t}$ and $\nabla\times\vec H = \varepsilon\dfrac{\partial\vec E}{\partial t}$. Let $\vec E$ point along $y$ and change only along $x$. Then the two laws become very short:
+
+$$\frac{\partial E_y}{\partial x} = -\mu\frac{\partial H_z}{\partial t}, \qquad \frac{\partial H_z}{\partial x} = -\varepsilon\frac{\partial E_y}{\partial t}$$
+
+Differentiate the first with $x$ and the second with $t$, and take $H_z$ out:
 
 ```formula
-$$\nabla^2\mathbf E = \mu\varepsilon\frac{\partial^2\mathbf E}{\partial t^2}, \qquad v = \frac{1}{\sqrt{\mu\varepsilon}}, \qquad c = \frac{1}{\sqrt{\mu_0\varepsilon_0}} = 3\times10^8\ \text{m/s}$$
+$$\frac{\partial^2E_y}{\partial x^2} = \mu\varepsilon\frac{\partial^2E_y}{\partial t^2}$$
+$$v = \frac{1}{\sqrt{\mu\varepsilon}}, \qquad c = \frac{1}{\sqrt{\mu_0\varepsilon_0}} = 3\times10^8\ \text{m/s}$$
 ```
 
-This is how Maxwell predicted that light is an electromagnetic wave.
+**Why is this a wave?** Try any shape that slides along: $E = f(x - vt)$. Differentiating twice with $x$ gives $f''''$, twice with $t$ gives $v^2f''''$. So the equation is satisfied if $1 = \mu\varepsilon v^2$. A shape that slides along with the speed $v$: that is a wave. In a material it is slower: $v = c/\sqrt{\mu_r\varepsilon_r}$. In a cable with $\varepsilon_r = 2.3$ it is about two thirds of $c$. (The same speed came out for the travelling waves on a line in Power Systems.)
 
 ## Uniform plane wave in free space
 
-For a wave travelling in the $+x$ direction:
+![E and H are square to each other and to the way they travel](fig:em4-wave)
 
-```remember
-- **E**, **H** and the direction of travel are **mutually perpendicular** (a transverse wave). If E is along $y$, H is along $z$ ($\hat y\times\hat z = \hat x$, the direction of travel).
-- E and H are **in phase** in a lossless medium.
-- Example: $\mathbf E = E_0\cos(\omega t - kx)\,\hat y$, $\mathbf H = \dfrac{E_0}{\eta_0}\cos(\omega t - kx)\,\hat z$.
-```
+Put $E_y = E_0\cos(\omega t - \beta x)$ into the first short law and find $H_z$. You get $H_z = \dfrac{\beta}{\omega\mu}E_0\cos(\omega t - \beta x)$. So
+
+- $\vec E$ and $\vec H$ have the **same phase**,
+- they are **square** to each other, and both are square to the direction of travel. $\vec E\times\vec H$ points along the way,
+- their ratio is fixed:
 
 ```formula
-$$\eta = \frac{|E|}{|H|} = \sqrt{\frac\mu\varepsilon}, \qquad \eta_0 = \sqrt{\frac{\mu_0}{\varepsilon_0}} = 120\pi \approx 377\ \Omega \quad\text{(intrinsic impedance of free space)}$$
-$$\beta = k = \omega\sqrt{\mu\varepsilon} = \frac{2\pi}{\lambda}$$
+$$\eta = \frac EH = \sqrt{\frac\mu\varepsilon}, \qquad \eta_0 = \sqrt{\frac{\mu_0}{\varepsilon_0}} = 120\pi \approx 377\ \Omega$$
+$$\beta = \frac{2\pi}{\lambda} = \omega\sqrt{\mu\varepsilon}, \qquad v = f\lambda$$
 ```
 
-```example Field ratio
-:::given
-Plane wave in air with peak E = 377 V/m.
-:::find
-Peak H.
-:::idea In a wave E and H always go together in a fixed ratio, which in air is 377 Ω.
-:::step $H = E/\eta_0 = 377/377$
-$1$ A/m
-:::answer
-1 A/m.
-:::remember **E/H = 377 Ω.**
+$\eta$ is the **intrinsic impedance**: volts per metre over amperes per metre gives ohms.
+
+```example Worked example 1: the partner field
+A plane wave in air has a peak $E$ of 377 V/m. Find the peak $H$ and the average power through each m².
+:::given $\given{E_0 = 377\ \text{V/m}}$
+:::find $H_0$, $P_{avg}$
+:::idea In a wave $E$ and $H$ always go together, in the ratio 377 Ω.
+:::step $H_0$.
+$377/377 = 1$ A/m
+:::step The average of $\cos^2$ is one half.
+$\tfrac12\times377\times1$
+:::answer $\ans{H_0 = 1\ \text{A/m},\ P_{avg} = 188.5\ \text{W/m}^2}$
+:::remember **E/H = 377 Ω in air.**
 ```
 
-![A uniform plane wave: E and H at right angles to each other and to the direction of travel](fig:em4-wave)
+```example Worked example 2: read the wave
+$\vec E = 50\cos(6\pi\times10^8t - 4\pi x)\,\vec a_y$ V/m in a material with $\mu_r = 1$. Find the frequency, the wavelength and $\varepsilon_r$.
+:::given $\given{\omega = 6\pi\times10^8},\ \given{\beta = 4\pi}$
+:::find $f$, $\lambda$, $\varepsilon_r$
+:::idea The number at $t$ is ω, the number at $x$ is β. All else follows.
+:::step Frequency and wavelength.
+$f = 300$ MHz, $\lambda = 2\pi/4\pi = 0.5$ m
+:::step Speed.
+$v = f\lambda = 1.5\times10^8$ m/s
+:::step Compare with $c$.
+$\sqrt{\varepsilon_r} = 3/1.5 = 2$
+:::answer $\ans{f = 300\ \text{MHz},\ \lambda = 0.5\ \text{m},\ \varepsilon_r = 4}$
+:::remember **$v = \omega/\beta$. Minus sign: the wave goes to $+x$.**
+```
 
 ## Power flow: the Poynting vector
 
+How much energy does the wave carry? In each m³ there are $\frac12\varepsilon E^2$ and $\frac12\mu H^2$. With $E/H = \sqrt{\mu/\varepsilon}$ the two are **equal**, together $\varepsilon E^2$. It moves with the speed $v$. So through each m² pass $\varepsilon E^2v = E\times E\sqrt{\varepsilon/\mu} = EH$ watts.
+
 ```formula
-$$\mathbf P = \mathbf E\times\mathbf H\ \ (\text{W/m}^2), \qquad \text{average for a plane wave: } P_{avg} = \frac{E_0^2}{2\eta}$$
+$$\vec P = \vec E\times\vec H\ \ (\text{W/m}^2), \qquad P_{avg} = \frac{E_0^2}{2\eta}$$
 ```
 
-It points in the direction of energy flow.
+It points where the energy goes. A surprise: even in a simple DC circuit the energy travels in the space **round** the wires, not inside them. The wire only leads it.
 
 ## Waves in conductors: skin effect
 
-In a good conductor the wave decays quickly. It falls to $1/e$ (37 %) of its surface value in the **skin depth**:
+Let a wave meet metal. It drives currents, the currents make heat, and so the wave dies away quickly. In a good conductor $\vec J = \sigma\vec E$ is far larger than the displacement current, and the law becomes $\dfrac{\partial^2E}{\partial x^2} = j\omega\mu\sigma E$. The solution is $e^{-\gamma x}$ with $\gamma = \sqrt{j\omega\mu\sigma} = (1 + j)\sqrt{\pi f\mu\sigma}$, because $\sqrt j = \dfrac{1 + j}{\sqrt2}$. The real part makes it die away. After the depth $\delta$ it is down to $1/e = 37$ %:
 
 ```formula
 $$\delta = \frac{1}{\sqrt{\pi f\mu\sigma}}$$
 ```
 
+![The current crowds under the skin; at the depth δ it has fallen to 37 %](fig:em4-skin)
+
+**In plain words.** In a wire with AC, the flux that lies inside the wire goes round the middle more than round the skin. So the middle has more inductance and gets less current. The current moves outwards. The useful area is smaller, and the AC resistance is larger than the DC resistance.
+
 ```remember
-- Skin depth falls with frequency, permeability and conductivity. Copper at 50 Hz: about 9.3 mm; at 1 MHz: about 66 µm.
-- That is why AC resistance is higher than DC resistance (current crowds near the surface), why large conductors use stranded or hollow/ACSR construction, and why metal sheets shield high-frequency fields.
+- δ gets smaller with frequency, with μ and with σ.
+- Copper: 9.3 mm at 50 Hz, 66 µm at 1 MHz. Iron: much less, because of $\mu_r$.
+- This is why busbars are flat or hollow, why lines are stranded with steel in the middle, and why a thin metal sheet stops radio waves.
+```
+
+```example Worked example 3: skin depth of copper
+Find δ for copper at 50 Hz, with $\sigma = 5.8\times10^7$ S/m.
+:::given $\given{f = 50\ \text{Hz}},\ \given{\sigma = 5.8\times10^7},\ \mu = \mu_0$
+:::find $\delta$
+:::idea Put in, then the root.
+:::step The product.
+$\pi\times50\times4\pi\times10^{-7}\times5.8\times10^7 = 11450$
+:::step One over the root.
+$1/107$
+:::answer $\ans{\delta = 9.3\ \text{mm}}$
+:::remember **δ goes with $1/\sqrt f$: 100 times the frequency, one tenth of the depth.**
+```
+
+## A wave that meets a wall
+
+A sea wave runs at a slant against a harbour wall. Look only at the wall: where is the crest now, and where the next one? The distance **along the wall** is longer than the true distance between the crests, because you measure at a slant.
+
+![Along the wall the crests are further apart than along the ray](fig:em4-wall)
+
+If the angle between the ray and the normal of the wall is $\theta$, then $\lambda_{wall} = \dfrac{\lambda}{\sin\theta}$. It is always **larger** than λ. APSC asked this.
+
+## The reason behind each result
+
+```remember
+- **Wave:** each field makes the other.
+- **$c$ from $\mu_0$ and $\varepsilon_0$:** the shape $f(x - vt)$ fits only for $v = 1/\sqrt{\mu\varepsilon}$.
+- **377 Ω:** $\sqrt{\mu_0/\varepsilon_0}$.
+- **Poynting:** energy in 1 m³ times its speed.
+- **Skin effect:** the wave spends itself as heat.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- $v = 1/\sqrt{\mu\varepsilon}$; $c = 3\times10^8$ m/s.
-- Plane wave: E ⟂ H ⟂ direction; $\eta_0 = 377\ \Omega$.
-- Poynting $\mathbf E\times\mathbf H$; $P_{avg} = E_0^2/2\eta$.
-- Skin depth $\delta = 1/\sqrt{\pi f\mu\sigma}$.
+- $c = 1/\sqrt{\mu_0\varepsilon_0} = 3\times10^8$ m/s; $\eta_0 = 377\ \Omega$.
+- $\mathbf E \perp \mathbf H \perp$ direction of travel; same phase.
+- Skin depth falls with frequency.
+- Wavelength along a wall is larger than the wavelength in space.
+```
+
+### What GATE asks
+
+```remember
+- Waves are not in the GATE EE syllabus as a topic. Skin effect and the speed $1/\sqrt{\mu\varepsilon}$ come in Power Systems.
 ```
 
 ```watchout
-- $\eta_0 = 120\pi$ Ω (not $120\pi^2$).
+- $\eta_0 = 120\pi$ Ω, not $120\pi^2$.
+- Average power: do not forget the one half.
 ```
 
 **Typical GATE-style question:** The intrinsic impedance of free space is about (A) 50 Ω (B) 75 Ω (C) 377 Ω (D) 600 Ω. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-waves') AND cs.slug = 'main'), 'em4-wave', '<svg xmlns="http://www.w3.org/2000/svg" width="680" viewBox="0 0 680 300">
-<line x1="90.0" y1="150.0" x2="562.0" y2="150.0" stroke="currentColor" stroke-width="1.4"/><polygon points="570.0,150.0 562.0,153.6 562.0,146.4" fill="currentColor"/>
-<line x1="90.0" y1="150.0" x2="90.0" y2="48.0" stroke="currentColor" stroke-width="1.4"/><polygon points="90.0,40.0 93.6,48.0 86.4,48.0" fill="currentColor"/>
-<line x1="90.0" y1="150.0" x2="36.4" y2="190.2" stroke="currentColor" stroke-width="1.4"/><polygon points="30.0,195.0 34.2,187.3 38.6,193.1" fill="currentColor"/>
-<text x="578.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">z (travel)</text>
-<text x="96.0" y="38.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text>
-<text x="24.0" y="206.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">y</text>
-<polyline points="90.0,150.0 92.8,143.7 95.5,137.5 98.2,131.3 101.0,125.3 103.8,119.4 106.5,113.7 109.2,108.2 112.0,103.0 114.8,98.0 117.5,93.4 120.2,89.2 123.0,85.3 125.8,81.8 128.5,78.7 131.2,76.1 134.0,73.9 136.8,72.2 139.5,71.0 142.2,70.2 145.0,70.0 147.8,70.2 150.5,71.0 153.2,72.2 156.0,73.9 158.8,76.1 161.5,78.7 164.2,81.8 167.0,85.3 169.8,89.2 172.5,93.4 175.2,98.0 178.0,103.0 180.8,108.2 183.5,113.7 186.2,119.4 189.0,125.3 191.8,131.3 194.5,137.5 197.2,143.7 200.0,150.0 202.8,156.3 205.5,162.5 208.2,168.7 211.0,174.7 213.8,180.6 216.5,186.3 219.2,191.8 222.0,197.0 224.8,202.0 227.5,206.6 230.2,210.8 233.0,214.7 235.8,218.2 238.5,221.3 241.2,223.9 244.0,226.1 246.8,227.8 249.5,229.0 252.2,229.8 255.0,230.0 257.8,229.8 260.5,229.0 263.2,227.8 266.0,226.1 268.8,223.9 271.5,221.3 274.2,218.2 277.0,214.7 279.8,210.8 282.5,206.6 285.2,202.0 288.0,197.0 290.8,191.8 293.5,186.3 296.2,180.6 299.0,174.7 301.8,168.7 304.5,162.5 307.2,156.3 310.0,150.0 312.8,143.7 315.5,137.5 318.2,131.3 321.0,125.3 323.8,119.4 326.5,113.7 329.2,108.2 332.0,103.0 334.8,98.0 337.5,93.4 340.2,89.2 343.0,85.3 345.8,81.8 348.5,78.7 351.2,76.1 354.0,73.9 356.8,72.2 359.5,71.0 362.2,70.2 365.0,70.0 367.8,70.2 370.5,71.0 373.2,72.2 376.0,73.9 378.8,76.1 381.5,78.7 384.2,81.8 387.0,85.3 389.8,89.2 392.5,93.4 395.2,98.0 398.0,103.0 400.8,108.2 403.5,113.7 406.2,119.4 409.0,125.3 411.8,131.3 414.5,137.5 417.2,143.7 420.0,150.0 422.8,156.3 425.5,162.5 428.2,168.7 431.0,174.7 433.8,180.6 436.5,186.3 439.2,191.8 442.0,197.0 444.8,202.0 447.5,206.6 450.2,210.8 453.0,214.7 455.8,218.2 458.5,221.3 461.2,223.9 464.0,226.1 466.8,227.8 469.5,229.0 472.2,229.8 475.0,230.0 477.8,229.8 480.5,229.0 483.2,227.8 486.0,226.1 488.8,223.9 491.5,221.3 494.2,218.2 497.0,214.7 499.8,210.8 502.5,206.6 505.2,202.0 508.0,197.0 510.8,191.8 513.5,186.3 516.2,180.6 519.0,174.7 521.8,168.7 524.5,162.5 527.2,156.3 530.0,150.0" stroke="#e5484d" fill="none" stroke-width="2.2"/>
-<polyline points="90.0,150.0 90.4,151.9 90.8,153.8 91.2,155.6 91.7,157.4 92.3,159.2 92.9,160.9 93.6,162.5 94.4,164.1 95.3,165.6 96.3,167.0 97.4,168.2 98.7,169.4 100.2,170.5 101.8,171.4 103.5,172.2 105.5,172.8 107.6,173.3 109.9,173.7 112.3,173.9 115.0,174.0 117.8,173.9 120.9,173.7 124.1,173.3 127.5,172.8 131.0,172.2 134.8,171.4 138.7,170.5 142.7,169.4 146.9,168.2 151.3,167.0 155.8,165.6 160.4,164.1 165.1,162.5 169.9,160.9 174.8,159.2 179.7,157.4 184.7,155.6 189.8,153.8 194.9,151.9 200.0,150.0 205.1,148.1 210.2,146.2 215.3,144.4 220.3,142.6 225.2,140.8 230.1,139.1 234.9,137.5 239.6,135.9 244.2,134.4 248.7,133.0 253.1,131.8 257.3,130.6 261.3,129.5 265.2,128.6 269.0,127.8 272.5,127.2 275.9,126.7 279.1,126.3 282.2,126.1 285.0,126.0 287.7,126.1 290.1,126.3 292.4,126.7 294.5,127.2 296.5,127.8 298.2,128.6 299.8,129.5 301.3,130.6 302.6,131.8 303.7,133.0 304.7,134.4 305.6,135.9 306.4,137.5 307.1,139.1 307.7,140.8 308.3,142.6 308.8,144.4 309.2,146.2 309.6,148.1 310.0,150.0 310.4,151.9 310.8,153.8 311.2,155.6 311.7,157.4 312.3,159.2 312.9,160.9 313.6,162.5 314.4,164.1 315.3,165.6 316.3,167.0 317.4,168.2 318.7,169.4 320.2,170.5 321.8,171.4 323.5,172.2 325.5,172.8 327.6,173.3 329.9,173.7 332.3,173.9 335.0,174.0 337.8,173.9 340.9,173.7 344.1,173.3 347.5,172.8 351.0,172.2 354.8,171.4 358.7,170.5 362.7,169.4 366.9,168.2 371.3,167.0 375.8,165.6 380.4,164.1 385.1,162.5 389.9,160.9 394.8,159.2 399.7,157.4 404.7,155.6 409.8,153.8 414.9,151.9 420.0,150.0 425.1,148.1 430.2,146.2 435.3,144.4 440.3,142.6 445.2,140.8 450.1,139.1 454.9,137.5 459.6,135.9 464.2,134.4 468.7,133.0 473.1,131.8 477.3,130.6 481.3,129.5 485.2,128.6 489.0,127.8 492.5,127.2 495.9,126.7 499.1,126.3 502.2,126.1 505.0,126.0 507.7,126.1 510.1,126.3 512.4,126.7 514.5,127.2 516.5,127.8 518.2,128.6 519.8,129.5 521.3,130.6 522.6,131.8 523.7,133.0 524.7,134.4 525.6,135.9 526.4,137.5 527.1,139.1 527.7,140.8 528.3,142.6 528.8,144.4 529.2,146.2 529.6,148.1 530.0,150.0" stroke="#2f6bff" fill="none" stroke-width="2.2"/>
-<text x="180.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">E (along x)</text>
-<text x="200.0" y="230.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">H (along y)</text>
-<text x="330.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">E, H and the direction of travel are all at right angles; E and H are in phase</text>
-<text x="330.0" y="288.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">in free space E / H = η₀ ≈ 377 Ω (120π) and the speed is c = 1 / √(μ₀ε₀)</text>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-waves') AND cs.slug = 'main'), 'em4-wave', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 230">
+<line x1="40.0" y1="120.0" x2="412.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/><polygon points="420.0,120.0 412.0,123.6 412.0,116.4" fill="currentColor"/>
+<text x="414.0" y="138.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">travels</text>
+<line x1="50.0" y1="120.0" x2="50.0" y2="92.9" stroke="#e5484d" stroke-width="1"/>
+<line x1="50.0" y1="120.0" x2="37.7" y2="132.3" stroke="#2f6bff" stroke-width="1"/>
+<line x1="66.0" y1="120.0" x2="66.0" y2="58.5" stroke="#e5484d" stroke-width="1"/>
+<line x1="66.0" y1="120.0" x2="38.1" y2="147.9" stroke="#2f6bff" stroke-width="1"/>
+<line x1="82.0" y1="120.0" x2="82.0" y2="45.0" stroke="#e5484d" stroke-width="1"/>
+<line x1="82.0" y1="120.0" x2="48.0" y2="154.0" stroke="#2f6bff" stroke-width="1"/>
+<line x1="98.0" y1="120.0" x2="98.0" y2="57.0" stroke="#e5484d" stroke-width="1"/>
+<line x1="98.0" y1="120.0" x2="69.4" y2="148.6" stroke="#2f6bff" stroke-width="1"/>
+<line x1="114.0" y1="120.0" x2="114.0" y2="90.3" stroke="#e5484d" stroke-width="1"/>
+<line x1="114.0" y1="120.0" x2="100.6" y2="133.4" stroke="#2f6bff" stroke-width="1"/>
+<line x1="130.0" y1="120.0" x2="130.0" y2="133.8" stroke="#e5484d" stroke-width="1"/>
+<line x1="130.0" y1="120.0" x2="136.2" y2="113.8" stroke="#2f6bff" stroke-width="1"/>
+<line x1="146.0" y1="120.0" x2="146.0" y2="172.5" stroke="#e5484d" stroke-width="1"/>
+<line x1="146.0" y1="120.0" x2="169.8" y2="96.2" stroke="#2f6bff" stroke-width="1"/>
+<line x1="162.0" y1="120.0" x2="162.0" y2="193.5" stroke="#e5484d" stroke-width="1"/>
+<line x1="162.0" y1="120.0" x2="195.3" y2="86.7" stroke="#2f6bff" stroke-width="1"/>
+<line x1="178.0" y1="120.0" x2="178.0" y2="189.4" stroke="#e5484d" stroke-width="1"/>
+<line x1="178.0" y1="120.0" x2="209.5" y2="88.5" stroke="#2f6bff" stroke-width="1"/>
+<line x1="194.0" y1="120.0" x2="194.0" y2="161.8" stroke="#e5484d" stroke-width="1"/>
+<line x1="194.0" y1="120.0" x2="213.0" y2="101.0" stroke="#2f6bff" stroke-width="1"/>
+<line x1="210.0" y1="120.0" x2="210.0" y2="120.0" stroke="#e5484d" stroke-width="1"/>
+<line x1="210.0" y1="120.0" x2="210.0" y2="120.0" stroke="#2f6bff" stroke-width="1"/>
+<line x1="226.0" y1="120.0" x2="226.0" y2="78.2" stroke="#e5484d" stroke-width="1"/>
+<line x1="226.0" y1="120.0" x2="207.0" y2="139.0" stroke="#2f6bff" stroke-width="1"/>
+<line x1="242.0" y1="120.0" x2="242.0" y2="50.6" stroke="#e5484d" stroke-width="1"/>
+<line x1="242.0" y1="120.0" x2="210.5" y2="151.5" stroke="#2f6bff" stroke-width="1"/>
+<line x1="258.0" y1="120.0" x2="258.0" y2="46.5" stroke="#e5484d" stroke-width="1"/>
+<line x1="258.0" y1="120.0" x2="224.7" y2="153.3" stroke="#2f6bff" stroke-width="1"/>
+<line x1="274.0" y1="120.0" x2="274.0" y2="67.5" stroke="#e5484d" stroke-width="1"/>
+<line x1="274.0" y1="120.0" x2="250.2" y2="143.8" stroke="#2f6bff" stroke-width="1"/>
+<line x1="290.0" y1="120.0" x2="290.0" y2="106.2" stroke="#e5484d" stroke-width="1"/>
+<line x1="290.0" y1="120.0" x2="283.8" y2="126.2" stroke="#2f6bff" stroke-width="1"/>
+<line x1="306.0" y1="120.0" x2="306.0" y2="149.7" stroke="#e5484d" stroke-width="1"/>
+<line x1="306.0" y1="120.0" x2="319.4" y2="106.6" stroke="#2f6bff" stroke-width="1"/>
+<line x1="322.0" y1="120.0" x2="322.0" y2="183.0" stroke="#e5484d" stroke-width="1"/>
+<line x1="322.0" y1="120.0" x2="350.6" y2="91.4" stroke="#2f6bff" stroke-width="1"/>
+<line x1="338.0" y1="120.0" x2="338.0" y2="195.0" stroke="#e5484d" stroke-width="1"/>
+<line x1="338.0" y1="120.0" x2="372.0" y2="86.0" stroke="#2f6bff" stroke-width="1"/>
+<line x1="354.0" y1="120.0" x2="354.0" y2="181.5" stroke="#e5484d" stroke-width="1"/>
+<line x1="354.0" y1="120.0" x2="381.9" y2="92.1" stroke="#2f6bff" stroke-width="1"/>
+<line x1="370.0" y1="120.0" x2="370.0" y2="147.1" stroke="#e5484d" stroke-width="1"/>
+<line x1="370.0" y1="120.0" x2="382.3" y2="107.7" stroke="#2f6bff" stroke-width="1"/>
+<polyline points="40.0,120.0 44.0,109.0 48.0,98.1 52.0,87.8 56.0,78.2 60.0,69.5 64.0,61.9 68.0,55.5 72.0,50.6 76.0,47.2 80.0,45.3 84.0,45.1 88.0,46.5 92.0,49.6 96.0,54.1 100.0,60.1 104.0,67.5 108.0,75.9 112.0,85.3 116.0,95.5 120.0,106.2 124.0,117.2 128.0,128.3 132.0,139.2 136.0,149.7 140.0,159.5 144.0,168.4 148.0,176.3 152.0,183.0 156.0,188.3 160.0,192.1 164.0,194.4 168.0,195.0 172.0,194.0 176.0,191.3 180.0,187.1 184.0,181.5 188.0,174.5 192.0,166.3 196.0,157.1 200.0,147.1 204.0,136.5 208.0,125.5 212.0,114.5 216.0,103.5 220.0,92.9 224.0,82.9 228.0,73.7 232.0,65.5 236.0,58.5 240.0,52.9 244.0,48.7 248.0,46.0 252.0,45.0 256.0,45.6 260.0,47.9 264.0,51.7 268.0,57.0 272.0,63.7 276.0,71.6 280.0,80.5 284.0,90.3 288.0,100.8 292.0,111.7 296.0,122.8 300.0,133.8 304.0,144.5 308.0,154.7 312.0,164.1 316.0,172.5 320.0,179.9 324.0,185.9 328.0,190.4 332.0,193.5 336.0,194.9 340.0,194.7 344.0,192.8 348.0,189.4 352.0,184.5 356.0,178.1 360.0,170.5 364.0,161.8 368.0,152.2 372.0,141.9 376.0,131.0 380.0,120.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="40.0,120.0 39.0,125.0 38.1,129.9 37.4,134.6 37.0,139.0 37.1,142.9 37.6,146.4 38.8,149.2 40.5,151.5 43.0,153.0 46.1,153.9 50.1,153.9 54.7,153.3 60.1,151.9 66.1,149.9 72.9,147.1 80.2,143.8 88.0,140.0 96.3,135.7 104.9,131.1 113.8,126.2 122.7,121.3 131.8,116.2 140.7,111.3 149.4,106.6 157.9,102.1 166.0,98.0 173.5,94.5 180.6,91.4 187.0,89.0 192.7,87.3 197.7,86.3 202.0,86.0 205.5,86.5 208.3,87.7 210.4,89.6 211.9,92.1 212.7,95.3 213.0,99.0 212.8,103.2 212.3,107.7 211.5,112.5 210.5,117.5 209.5,122.5 208.5,127.5 207.7,132.3 207.2,136.8 207.0,141.0 207.3,144.7 208.1,147.9 209.6,150.4 211.7,152.3 214.5,153.5 218.0,154.0 222.3,153.7 227.3,152.7 233.0,151.0 239.4,148.6 246.5,145.5 254.0,142.0 262.1,137.9 270.6,133.4 279.3,128.7 288.2,123.8 297.3,118.7 306.2,113.8 315.1,108.9 323.7,104.3 332.0,100.0 339.8,96.2 347.1,92.9 353.9,90.1 359.9,88.1 365.3,86.7 369.9,86.1 373.9,86.1 377.0,87.0 379.5,88.5 381.2,90.8 382.4,93.6 382.9,97.1 383.0,101.0 382.6,105.4 381.9,110.1 381.0,115.0 380.0,120.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="82.0" y="30.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">E</text>
+<text x="34.0" y="168.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">H</text>
+<line x1="167.0" y1="206.0" x2="88.0" y2="206.0" stroke="currentColor" stroke-width="1.2"/><polygon points="82.0,206.0 88.0,203.3 88.0,208.7" fill="currentColor"/><line x1="167.0" y1="206.0" x2="246.0" y2="206.0" stroke="currentColor" stroke-width="1.2"/><polygon points="252.0,206.0 246.0,208.7 246.0,203.3" fill="currentColor"/>
+<text x="167.0" y="220.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">λ</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-waves') AND cs.slug = 'main'), 'em4-skin', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<circle cx="100.0" cy="95.0" r="72.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2"/>
+<circle cx="100.0" cy="95.0" r="68.0" stroke="#e5484d" fill="none" fill-opacity="0" stroke-width="8" stroke-opacity="0.5"/>
+<circle cx="100.0" cy="95.0" r="60.0" stroke="#e5484d" fill="none" fill-opacity="0" stroke-width="8" stroke-opacity="0.35"/>
+<circle cx="100.0" cy="95.0" r="51.0" stroke="#e5484d" fill="none" fill-opacity="0" stroke-width="8" stroke-opacity="0.22"/>
+<circle cx="100.0" cy="95.0" r="40.0" stroke="#e5484d" fill="none" fill-opacity="0" stroke-width="8" stroke-opacity="0.12"/>
+<text x="100.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">little</text>
+<text x="100.0" y="184.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">AC crowds under the skin</text>
+<line x1="240.0" y1="160.0" x2="403.0" y2="160.0" stroke="currentColor" stroke-width="1.3"/><polygon points="410.0,160.0 403.0,163.2 403.0,156.8" fill="currentColor"/><line x1="240.0" y1="160.0" x2="240.0" y2="27.0" stroke="currentColor" stroke-width="1.3"/><polygon points="240.0,20.0 243.2,27.0 236.8,27.0" fill="currentColor"/><text x="416.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">depth</text><text x="248.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">J</text>
+<polyline points="240.0,45.0 242.0,50.0 244.0,54.8 246.0,59.4 248.0,63.7 250.0,67.9 252.0,71.9 254.0,75.7 256.0,79.4 258.0,82.9 260.0,86.3 262.0,89.5 264.0,92.5 266.0,95.5 268.0,98.3 270.0,101.0 272.0,103.5 274.0,106.0 276.0,108.3 278.0,110.6 280.0,112.7 282.0,114.8 284.0,116.7 286.0,118.6 288.0,120.4 290.0,122.1 292.0,123.8 294.0,125.4 296.0,126.9 298.0,128.3 300.0,129.7 302.0,131.0 304.0,132.3 306.0,133.5 308.0,134.6 310.0,135.7 312.0,136.8 314.0,137.8 316.0,138.8 318.0,139.7 320.0,140.6 322.0,141.4 324.0,142.2 326.0,143.0 328.0,143.7 330.0,144.4 332.0,145.1 334.0,145.8 336.0,146.4 338.0,147.0 340.0,147.5 342.0,148.1 344.0,148.6 346.0,149.1 348.0,149.6 350.0,150.0 352.0,150.5 354.0,150.9 356.0,151.3 358.0,151.6 360.0,152.0 362.0,152.4 364.0,152.7 366.0,153.0 368.0,153.3 370.0,153.6 372.0,153.9 374.0,154.1 376.0,154.4 378.0,154.6 380.0,154.9 382.0,155.1 384.0,155.3 386.0,155.5 388.0,155.7 390.0,155.9 392.0,156.1 394.0,156.2 396.0,156.4 398.0,156.6 400.0,156.7" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="285.0" y1="160.0" x2="285.0" y2="117.7" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="240.0" y1="117.7" x2="285.0" y2="117.7" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="285.0" y="176.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">δ</text>
+<text x="232.0" y="117.7" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">37 %</text>
+<text x="232.0" y="45.0" font-size="11" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 %</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-waves') AND cs.slug = 'main'), 'em4-wall', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 210">
+<line x1="20.0" y1="180.0" x2="380.0" y2="180.0" stroke="currentColor" stroke-width="4"/>
+<line x1="200.0" y1="180.0" x2="200.0" y2="40.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="212.0" y="44.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">normal</text>
+<line x1="110.0" y1="180.0" x2="56.4" y2="135.0" stroke="#2f6bff" stroke-width="2"/>
+<line x1="200.0" y1="180.0" x2="100.4" y2="96.4" stroke="#2f6bff" stroke-width="2"/>
+<line x1="290.0" y1="180.0" x2="190.4" y2="96.4" stroke="#2f6bff" stroke-width="2"/>
+<line x1="119.7" y1="84.2" x2="192.9" y2="171.9" stroke="#e5484d" stroke-width="2.6"/><polygon points="198.0,178.0 190.1,174.2 195.6,169.6" fill="#e5484d"/>
+<polyline points="200.0,130.0 199.1,130.0 198.3,130.0 197.4,130.1 196.5,130.1 195.6,130.2 194.8,130.3 193.9,130.4 193.0,130.5 192.2,130.6 191.3,130.8 190.5,130.9 189.6,131.1 188.8,131.3 187.9,131.5 187.1,131.7 186.2,131.9 185.4,132.2 184.5,132.4 183.7,132.7 182.9,133.0 182.1,133.3 181.3,133.6 180.5,134.0 179.7,134.3 178.9,134.7 178.1,135.1 177.3,135.4 176.5,135.9 175.8,136.3 175.0,136.7 174.2,137.1 173.5,137.6 172.8,138.1 172.0,138.5 171.3,139.0 170.6,139.5 169.9,140.1 169.2,140.6 168.5,141.1 167.9,141.7" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="184.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ</text>
+<line x1="245.0" y1="194.0" x2="206.0" y2="194.0" stroke="currentColor" stroke-width="1.2"/><polygon points="200.0,194.0 206.0,191.3 206.0,196.7" fill="currentColor"/><line x1="245.0" y1="194.0" x2="284.0" y2="194.0" stroke="currentColor" stroke-width="1.2"/><polygon points="290.0,194.0 284.0,196.7 284.0,191.3" fill="currentColor"/>
+<text x="300.0" y="196.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">λ / sin θ, longer</text>
+<line x1="223.9" y1="118.0" x2="238.6" y2="135.6" stroke="#1f9d55" stroke-width="1.2"/><polygon points="242.5,140.1 236.6,137.3 240.7,133.8" fill="#1f9d55"/><line x1="223.9" y1="118.0" x2="209.2" y2="100.4" stroke="#1f9d55" stroke-width="1.2"/><polygon points="205.3,95.8 211.2,98.7 207.1,102.2" fill="#1f9d55"/>
+<text x="256.0" y="98.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">λ</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-chapter-summary'), 1, 'Chapter 4 at a glance', '## The whole chapter on one page
+
+### The chain of ideas
+
+1. A **changing** flux makes a voltage: Faraday. Its current opposes the change: Lenz.
+2. A changing electric field makes a magnetic field: Maxwell''s **displacement current**. It closes the circuit through the capacitor.
+3. Four equations: two say where lines begin, two say what they circle round.
+4. The two changing fields carry each other: a **wave** with the speed of light.
+5. In metal the wave dies within the **skin depth**.
+
+![The chapter as one map](fig:em4-map)
+
+### Formulas
+
+```formula
+- $e = -N\dfrac{d\phi}{dt}$; peak $\omega NBA$; rod $Blu$; turning rod $\tfrac12B\omega l^2$.
+- $\nabla\cdot\vec D = \rho_v$; $\nabla\cdot\vec B = 0$; $\nabla\times\vec E = -\dfrac{\partial\vec B}{\partial t}$; $\nabla\times\vec H = \vec J + \dfrac{\partial\vec D}{\partial t}$.
+- $\nabla\cdot\vec J = -\dfrac{\partial\rho_v}{\partial t}$; $J_d = \omega\varepsilon E$; ratio $\dfrac{\sigma}{\omega\varepsilon}$.
+- $v = \dfrac{1}{\sqrt{\mu\varepsilon}} = \dfrac\omega\beta = f\lambda$; $\eta = \sqrt{\dfrac\mu\varepsilon}$, in air 377 Ω.
+- $\vec P = \vec E\times\vec H$; $P_{avg} = \dfrac{E_0^2}{2\eta}$; $\delta = \dfrac{1}{\sqrt{\pi f\mu\sigma}}$.
+```
+
+### Traps
+
+```watchout
+- Flux at rest gives no voltage, however strong.
+- Power in a loop: rms voltage.
+- Different frequencies: add squares.
+- Maxwell changed Ampère''s law, not Faraday''s.
+- A divergence is a number, a curl is an arrow.
+- $J_d$ is 90° ahead of $\sigma E$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef4-chapter-summary') AND cs.slug = 'main'), 'em4-map', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 260">
+<rect x="10.0" y="10.0" width="200.0" height="50.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="110.0" y="26.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">changing B makes E</text><text x="110.0" y="43.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Faraday</text>
+<rect x="250.0" y="10.0" width="200.0" height="50.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="350.0" y="26.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">changing D makes H</text><text x="350.0" y="43.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Maxwell</text>
+<line x1="211.0" y1="26.0" x2="240.0" y2="26.0" stroke="currentColor" stroke-width="1.8"/><polygon points="248.0,26.0 240.0,29.6 240.0,22.4" fill="currentColor"/>
+<line x1="249.0" y1="46.0" x2="220.0" y2="46.0" stroke="currentColor" stroke-width="1.8"/><polygon points="212.0,46.0 220.0,42.4 220.0,49.6" fill="currentColor"/>
+<rect x="10.0" y="104.0" width="200.0" height="44.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="110.0" y="117.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">generator, transformer,</text><text x="110.0" y="134.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">eddy currents</text>
+<rect x="250.0" y="104.0" width="200.0" height="44.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="350.0" y="117.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">current through</text><text x="350.0" y="134.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">the capacitor</text>
+<line x1="110.0" y1="61.0" x2="110.0" y2="94.0" stroke="currentColor" stroke-width="1.8"/><polygon points="110.0,102.0 106.4,94.0 113.6,94.0" fill="currentColor"/>
+<line x1="350.0" y1="61.0" x2="350.0" y2="94.0" stroke="currentColor" stroke-width="1.8"/><polygon points="350.0,102.0 346.4,94.0 353.6,94.0" fill="currentColor"/>
+<rect x="130.0" y="176.0" width="200.0" height="34.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="193.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">wave, c = 1/√(μ₀ε₀)</text>
+<rect x="130.0" y="222.0" width="200.0" height="32.0" rx="7" stroke="#d9822b" fill="#d9822b" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="238.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">in metal: skin depth δ</text>
+<line x1="230.0" y1="62.0" x2="230.0" y2="166.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="230.0,174.0 226.4,166.0 233.6,166.0" fill="#1f9d55"/>
+<line x1="230.0" y1="211.0" x2="230.0" y2="215.0" stroke="currentColor" stroke-width="1.8"/><polygon points="230.0,221.0 227.3,215.0 232.7,215.0" fill="currentColor"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 -- questions
