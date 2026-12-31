@@ -1,0 +1,7 @@
+title: "Diodes rewritten from the basics, for GATE mock 4"
+lines:
+  - "How a p-n junction builds its own wall, and why the current is an exponential. A new lesson."
+  - "One method for every diode circuit: guess, solve, test. With clippers, clampers, doublers, Zener and series regulators, 11 pictures and 26 worked examples."
+links:
+  - chapter: analog-digital/diodes
+prs: []
