@@ -1,76 +1,52 @@
-## English grammar at a glance
+This page is only for the last look before a test. Every line was a small story in the lessons. If a line feels like something to learn by heart, go back and read its story instead.
 
-Use this page for quick revision before a test. Every line was explained in the lessons before; if a line does not make sense, go back to its lesson rather than learning it by heart.
+**How much it counts:** in the 2023 APSC papers English was 25 of 100 questions for APGCL and AEGCL, and 75 of 100 for APDCL.
 
-**Weight:** in the 2023 APSC GS papers, English was 25 of 100 questions in APGCL and AEGCL, and 75 of 100 in APDCL.
+## The verb and its subject
 
-### Agreement
+- The verb says the number a second time, like a check bit. Ask "who or what?" and cover the phrase in between: *The price ~~of onions~~ **is***.
+- *And* adds. *With, along with, as well as* do not. *Or, nor*: the nearer one decides.
+- One at a time, so singular: *each, every, either, neither, none, everyone*. ***None** of us*, never *nobody of us*.
+- *A pair of, the number of*: one. *A number of*: many. *One of the best **players who have***.
 
-- Find the real subject; ignore a phrase in between (*The price **of** onions **is***).
-- *A and B* → plural; *A with / along with / as well as B* → follows A.
-- *Each, every, either, neither, none, no one, everyone* → singular.
-- *Either … or / neither … nor* → verb agrees with the **nearer** subject.
-- *A number of* → plural; *the number of* → singular. *A pair of* → singular.
-- *One of the* + plural noun + **who/that + plural verb**: *one of the best players **who have***.
-- Uncountable (*advice, news, information, furniture, scenery*) → no plural, singular verb.
+## Time
 
-### Tenses
+- Beads on a string: simple past. The older bead: ***had** gone*. A bridge to now: ***have** lost* (never with *yesterday*). A line with a length: ***has been / had been** working*.
+- *Since* + starting point. *For* + length.
+- States cannot be filmed: *own, know, believe* take no *-ing*.
+- *When he **comes*** (no *will*). *Did not **go***.
+- If a noun fits after *to*, use *-ing*: *look forward to **meeting**, closer to **being***. If not, V1: *aim to **provide***.
 
-- Present perfect (*has done*) with *since, for, already, yet, just, ever*; **never** with a finished time (*yesterday, last year, ago*).
-- Past perfect (*had done*) = the earlier of two past actions.
-- Past perfect continuous (*had been doing*) = an action going on for a time up to a past moment.
-- *Since* + point; *for* + length.
-- No *will* after *when, if, before, as soon as, unless* (time / condition clauses).
-- *did* + V1 (*did not go*, never *did not went*).
-- Stative verbs (*know, believe, love, own, seem*) not in -ing form.
-- Preposition + V-ing (*aim at providing, closer to being, look forward to meeting*). *aim to provide* is also right.
+## If, tag, voice, message
 
-### Conditionals, voice, narration
+- Both verbs on the same step: *rains, will stay* · *were, would buy* · *had come, would have met*.
+- *Had you … / Were I …* = *if* is hidden. Not real: ***were*** for all.
+- Tag: the helper from the question, turned over: *sings, doesn't she?*
+- Passive: *be* in the same time + V3. *Has picked → has been picked. By whom **was she** taught?*
+- Passing on: one step back. A question becomes a statement: *whether **we had** taken, where **you live***.
 
-| Type | If-clause | Main clause |
-|---|---|---|
-| Real | present | will + V1 |
-| Unreal present | past (were) | would + V1 |
-| Unreal past | had + V3 | would have + V3 |
+## Small words
 
-- *I wish / If only* + *were* (present), + *had + V3* (past).
-- *Unless* = if not (no extra *not*). *Lest … should*.
-- Passive = be (in the same tense) + V3. Continuous: *is being done*; perfect: *has been done*; modal: *must be done*.
-- Two objects: either object can become the subject.
-- Indirect speech: tense one step back, pronouns and time words change, questions go to statement order.
+- *At* point, *on* surface or day, *in* box. *Arrived home.*
+- *With* a person, *at* an act, *over* a matter, *of* an illness, *from* a giver, *to* = arrow (*senior to, familiar to me*), *for* a feeling (*pity for*), *in* trust (*confidence in*), *after* = chase (*hanker after*), *by* = near (*put by*, save).
+- Nothing after *discuss, enter, reach, resemble, attend, request, fight a fire*.
+- *Drag **on**, look back **on**, bring **out**, put **off**, give **up**, hand**outs**. Exchange views. Door to door.*
+- *A / an* by sound. **-m** receives: *whom, him, me*. *A time **when***.
+- *-ly* leans on a verb. If *is* fits, no *-ly*: *sounds sweet*.
+- *So* = result, *so that* = wish. *No sooner … than*, *hardly … when*. No *but* after *although*.
+- *Tell* a person. *Invitation* is the card. *Lend* is the act. *Advi**c**e* is the thing.
 
-### Prepositions and phrases
+## Working with sentences
 
-- **at** a point (9 pm), **on** a day, **in** a period / a space.
-- No preposition after *discuss, reach, enter, attend, resemble, marry, request, fight (a fire)*; *arrive / reach / come **home***.
-- *angry with* a person, *at* a thing; *familiar to* a person, *with* a thing; *die of* a disease; *senior / superior / prior **to***; *prefer A to B*.
-- Extra words are errors: *return back, discuss about, cope up with*.
-- *put by* = save; *put off* = postpone; *bring out* = publish; *give up* = stop; *drag on* = go on too long.
-- Collocations: *exchange views, make a mistake, pay attention, heavy rain*.
+- Noun clause = *what?* Adjective clause = *which?* Adverb clause = *when, why, how, if?* Infinitive = *what for?*
+- Blank: which way does the current flow? Own word first, then check the seat.
+- Improve: grammar, pattern, word, length. "No correction" can be right.
+- Error round: number, time, small word, article, pronoun, *-ly*, twins, matching parts.
+- PQRS: each part asks, the next one answers.
+- Yes to no: *not* + the opposite (*not guilty*). *What a lonely house **it is**! Not bigger than.*
 
-### Small words
+## Reading
 
-- *a / an* by **sound**: *an hour, an honest man, an MLA, an intense; a university, a one-day match*.
-- After a preposition: *me, him, her, us, them, whom* (*between you and me*).
-- Reflexive when subject = object: *hurt herself, enjoyed ourselves*.
-- *a time **when**, a place **where**, the reason **why***.
-- Verb → adverb (*sings sweetly*); linking verb → adjective (*sounds sweet, looks happy*).
-- **so** = result; **so that** = purpose. *No sooner … **than***; *hardly … **when***. No *but* after *although*.
-- **say** + words; **tell** + person. **invitation** = noun. **lend** = verb; **loan** = noun.
-
-### Sentence skills
-
-- **Completion:** clue words: *because, and, so* = same direction; *but, although, yet* = opposite. Predict, then check the part of speech and the preposition after the blank.
-- **Improvement:** grammar → fixed pattern → word choice → conciseness; "No improvement" is a real answer.
-- **Error spotting:** agreement, tense, pronoun, preposition, article, adjective/adverb, word choice, extra words, parallelism, then "No error".
-- **PQRS:** first part from the opening; noun + its who/which clause together; *just as … so*; check agreement at the end.
-- **Noun clause from a question:** statement order (*Tell me where you live*).
-- **Degree:** *as big as* (plain adjective); *not as big as* = *not bigger than*; *than any **other***.
-- **Negative without change of meaning:** not + opposite (*innocent* → *not guilty*).
-- **Exclamation:** *What a lonely house it is! How cold it is!*
-
-### Reading
-
-- **Comprehension:** answer from the passage only; reject too wide, too narrow, twisted, outside.
-- **Cloze:** read all first; fit grammar and passage; the next sentence often gives the word.
-- **Conclusions:** follows only if definitely true. Two "some" statements → no definite conclusion; look for the either-or pair.
+- The honest witness: only what is written, or what must be true from it.
+- Out: too wide, too narrow, twisted, from outside.
+- Holes: look after the hole. Two times *some*: nothing definite.

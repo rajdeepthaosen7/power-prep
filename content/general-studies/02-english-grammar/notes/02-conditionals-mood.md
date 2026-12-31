@@ -1,336 +1,285 @@
-## What this lesson covers
+In the last lesson the verb learnt to carry number and time. But people do not only report facts. They also **imagine**, **ask for a nod**, **hide the doer**, and **pass on what others said**.
 
-The last lesson fixed the verb's number and tense. This lesson covers four more things the exam does with verbs:
+Each of these gave trouble with the plain sentence. Each trouble was cured in the same place: the small **helping verb** at the front (*is, was, has, had, will, would, do, did*). So keep your eye on the helper all through this lesson.
 
-1. **Conditionals** (*if* sentences) and the **subjunctive** (*if I were, I wish I were*).
-2. **Question tags** (*…, doesn't she?*).
-3. **Voice**: active and passive.
-4. **Narration**: direct and indirect (reported) speech.
+## Part 1: "If", or how far from the truth are you?
 
-All four follow from one idea: the **helping verb** (*is, was, has, had, will, would, can, do, did*) carries the tense, and the rest of the sentence is built around it. Keep your eye on the helping verb and these topics become mechanical.
+### First, the plain "if"
 
-## Part 1: Conditional sentences
+Mridul looks at the sky. *"If it **rains**, we **will stay** home."* It may really rain. This is an honest condition: a present form after *if*, and *will* in the result.
 
-### The idea
+(No *will* after *if*. You met the reason in the last lesson: one *will* in the sentence has already told us about the future.)
 
-A conditional sentence has two parts: the **if-clause** (the condition) and the **main clause** (the result). *If it rains (condition), we will stay home (result).*
+Some things are so sure that even *will* is not needed: *If you heat ice, it **melts**.*
 
-What changes from one type to another is **how real** the condition is. English shows "less real" by moving the verb **one step back into the past**. That single idea explains the whole table.
+### Its limit: how do I say that it is not true?
+
+Now Mridul dreams: *"If I am rich, I will buy a car."* His friend sits up. "Are you rich? Since when?" The plain form sounds like a real chance. English needed a way to say, **"I am only imagining."**
+
+The way it found is beautiful. The past is far from now. So to show that something is **far from the truth**, step the verb **back into the past**, though the time is still today:
+
+- *If I **were** rich, I **would buy** a car.* (I am not.)
+
+*Am* stepped back to *were*, and *will* stepped back to *would*. Both together, one step.
+
+### The next limit: what about a chance that is already gone?
+
+Yesterday he missed a call and lost the job. He wants to imagine a different **yesterday**. But the past form is already used up for dreams about today. So he takes **one more step back**:
+
+- *If I **had answered**, I **would have got** the job.* (I did not, and I did not.)
+
+![Each step away from the truth is one step back for both verbs](fig:gs2-ladder)
 
 ```formula
-| Type | How real? | If-clause | Main clause | Example |
-|---|---|---|---|---|
-| Zero | always true | present | present | If you heat ice, it **melts**. |
-| **First** | possible in future | **present** | **will** + V1 | If it **rains**, we **will stay** home. |
-| **Second** | unreal now / unlikely | **past** (*were*) | **would** + V1 | If I **were** rich, I **would buy** a car. |
-| **Third** | unreal past (did not happen) | **had** + V3 | **would have** + V3 | If you **had come**, you **would have met** her. |
+| Where are you? | After *if* | In the result | Example |
+|---|---|---|---|
+| It may happen (first) | present | **will** + V1 | *If it **rains**, we **will stay** home.* |
+| Only a dream about now (second) | past, ***were*** | **would** + V1 | *If I **were** rich, I **would buy** a car.* |
+| A chance already lost (third) | **had** + V3 | **would have** + V3 | *If I **had answered**, I **would have got** it.* |
 ```
 
-Read the table as a ladder:
-- First conditional: real present → *if + present*, *will*.
-- Second: one step less real → each verb one step back: present → **past**, *will* → **would**.
-- Third: about the past, which cannot be changed → one more step back: past → **past perfect** (*had* + V3), *would* → **would have** + V3.
+You need not remember the names *first, second, third*. Remember that **both verbs stand on the same step.** The examiner puts one on the wrong step. You bring it back.
 
-### The commonest error: mixing two types
-
-The two halves must come from the **same row**. Most exam questions give one half correct and ask you to fix the other.
-
-```example Fix the main clause (APGCL 2023)
-"He would surely assist me if I had requested him to do so." Improve the underlined part.
-:::given
-If-clause: *had requested* (had + V3).
-:::find
-The right main clause.
-:::step had + V3 in the if-clause
-third conditional (the request never happened)
-:::step Third conditional main clause
-would have + V3
-:::answer
-**would have surely assisted me.** The options with *will* belong to the first conditional, so they are out at once.
+```example One verb on the wrong step (APGCL 2023)
+Improve: "He **would surely assist me** if I had requested him to do so." (would have surely assisted / would surely assisted / will have surely assisted / will be assisting)
+:::given after *if*: *had requested*
+:::find the result verb on the same step
+:::idea *Had requested* tells us that the chance is lost. So the result must also be a lost one.
+:::step had + V3 is the last step.
+a lost chance
+:::step The result on that step is would have + V3.
+would have assisted
+:::answer **would have surely assisted me**
+Both options with *will* fall at once: *will* lives on the first step.
+:::remember ***Had* on one side, *would have* on the other.**
 ```
 
-```example Inverted condition (APGCL 2023)
+### When "if" goes missing
+
+In formal English *if* may drop out. Then the helper jumps to the front to mark its empty place:
+
+- *If you had come* → ***Had** you come*
+- *If I were you* → ***Were** I you*
+- *If you should need help* → ***Should** you need help*
+
+So when a sentence starts with *Had, Were* or *Should* and has no question mark, put the *if* back in your head and check the steps.
+
+```example The hidden "if" (APGCL 2023)
 Find the error: "Had you not (A) / reached in time (B) / we will have lost (C) / our lives (D)."
-:::given
-"Had you not reached" = "If you had not reached".
-:::find
-The wrong part.
-:::step If + had + V3
-third conditional
-:::step Main clause must be would have + V3
-"will have lost" is wrong
-:::answer
-**(C).** Correct: *Had you not reached in time, we **would** have lost our lives.*
+:::given *Had you not reached* = *If you had not reached*
+:::find the part on the wrong step
+:::idea Put *if* back first. Then it is an ordinary pair.
+:::step After *if*: had + V3.
+a lost chance (happily!)
+:::step So the result needs would have + V3.
+we **would** have lost
+:::answer **(C)**
+:::remember **Sentence starts with *Had*? Read it as *if … had*.**
 ```
 
-### Inverted conditionals (no "if")
+### Why "I were"?
 
-Formal English can drop *if* and put the helping verb first. The meaning does not change.
-- ***Had** you come* = If you had come (third).
-- ***Were** I rich* = If I were rich (second).
-- ***Should** you need help* = If you need help (first).
+*I were* sounds like a mistake. That is exactly its use. When you hear a strange form, you know that the thing is **not real**. So in dreams and wishes every person takes *were*:
 
-So when a sentence starts with *Had…, Were…, Should…* and is not a question, treat it as an *if*-clause.
+- *If she **were** a bird, she would fly.* (APGCL 2023) She is not a bird.
+- *I wish I **were** taller.*
+- *He talks as if he **were** the boss.* He is not.
 
-### The subjunctive "were"
+### Wish and "if only"
 
-For an **unreal** present condition or wish, English uses **were** with **every** subject, even *I, he, she, it*. Why? *Were* here is not the plural past; it is a special "unreal" form called the **subjunctive**. It signals "this is not true".
+*I wish* always means that the thing is not so. So the verb steps back in the same way:
 
-- *If she **were** a bird, she would fly.* (APGCL 2023: not *was*)
-- *If I **were** you, I would accept.*
-- *I wish I **were** taller.* (APDCL 2023)
-- *He talks as if he **were** the boss.* (he is not)
+- About now: *I wish I **knew** the answer.* (I do not.)
+- About a lost chance: *I wish I **had studied** harder.* (I did not.)
+- About someone's habit: *I wish you **would stop** talking.*
 
-### Wish and if only
+***If only*** is *I wish* with a sigh. APDCL 2023 asked for "If only I were a bit taller" as a statement: ***I wish I were a bit taller.*** Keep *were*, and keep *taller*.
 
-*Wish* and *if only* always talk about something unreal, so they push the verb one step back:
+### Unless and lest: small words with a "not" inside
 
-| Wish about | Form | Example |
-|---|---|---|
-| the present | past / *were* | *I wish I **were** taller. If only I **knew** the answer.* |
-| the past | had + V3 | *I wish I **had studied** harder.* |
-| the future (others) | would + V1 | *I wish you **would** stop talking.* |
+- **Unless** grew out of the old words *on less than*. Today it means **if not**. The *not* is already inside. *Unless you work, you will fail* ✓. *Unless you do not work* ✗ says it twice.
+- **Lest** means **so that … not**, with fear in it. *Walk slowly lest you **should** fall.* Again no extra *not*, and *should* follows it.
 
-```example If only → statement (APDCL 2023)
-"If only I were a bit taller." Make it a statement.
-:::given
-Options: I wish I was a bit taller / I wish I was a bit tall / I wish I were a bit taller / I wish I had been a bit tall.
-:::find
-The statement form.
-:::step "If only" = "I wish"
-I wish …
-:::step Unreal present wish keeps the subjunctive
-were
-:::step Keep "taller" (comparative, as in the original)
-a bit taller
-:::answer
-**I wish I were a bit taller.**
-```
+## Part 2: The question tag, or asking for a nod
 
-### Unless, lest, provided
+In Hindi you add one small *na?* to any sentence, and the listener nods. Many of us do the same in English and add *isn't it?* everywhere: *She sings well, isn't it?*
 
-- **Unless = if not.** Never add another *not*: *Unless you work hard, you will fail* ✓; *Unless you do not work hard* ✗ (double negative).
-- **Lest = for fear that**, followed by **should** (or the bare verb): *Work hard lest you **should** fail.* Never *lest you should not*.
-- **Provided (that), as long as, in case** work like *if*: *You may go provided you **finish** your work.*
+**Its limit:** English listeners look for an *is* in the sentence, and there is none. English has no single tag for all sentences. It **builds a fresh one from the sentence itself**:
 
-## Part 2: Question tags
+1. Take the **helper** of the sentence. *He **is** late* → *is*.
+2. **Turn it over.** You said yes, so the tag asks, "or not?" You said no, so it asks, "or yes?"
+3. Put a **pronoun**.
 
-A question tag is a short question added at the end to ask for agreement: *It is hot, **isn't it**?*
+*He is late, **isn't he**? She cannot swim, **can she**?*
 
-### How a tag is built
+And if there is no helper at all? Then call the spare one: **do, does, did**.
 
-1. Take the **helping verb** of the sentence. If there is none, use **do / does / did** in the same tense.
-2. Flip it: **positive sentence → negative tag**; **negative sentence → positive tag**. (The tag asks "is it the other way?", so it takes the opposite form.)
-3. Use a **pronoun** for the subject.
-
-```example Tag with no helping verb (AEGCL 2023)
-"Pranita sings very well, ___?"
-:::given
-Positive sentence; verb *sings* (present, singular), no helping verb.
-:::find
-The tag.
-:::step No helping verb, present singular
+```example No helper in sight (AEGCL 2023)
+"Pranita sings very well, ___?" (does she / doesn't she / isn't she / aren't she)
+:::given *sings*: today, one person, no helper
+:::find the tag
+:::idea Ask the sentence as a question: "**Does** she sing well?" The helper that comes out is the one for the tag.
+:::step Helper that comes out.
 does
-:::step Positive sentence → negative tag
+:::step The sentence says yes, so turn it over.
 doesn't
-:::step Subject Pranita → pronoun
+:::step Pronoun for Pranita.
 she
-:::answer
-**doesn't she?** *Isn't she* is wrong because the sentence has no *is*.
+:::answer **doesn't she?**
+*Isn't she* needs an *is* in the sentence.
+:::remember **Make it a question. The helper that appears makes the tag, turned over.**
 ```
 
-```remember
-Special tags:
-- *I am right, **aren't I**?* (not *amn't I*)
-- *Let's go, **shall we**?* — *Open the door, **will you / won't you**?* (an order)
-- *Nobody / no one / none came, **did they**?* (these words are negative in sense → positive tag; the pronoun is *they*)
-- *He **hardly / seldom / scarcely** comes, **does he**?* (these words are negative → positive tag)
-- *Everybody / somebody is here, **aren't they**?*
-- *There is a problem, **isn't there**?* — *This is your bag, **isn't it**?*
-- *He **has** a car* (possess) → *hasn't he* or *doesn't he*; *He **has** lunch at 1* (action) → *doesn't he*.
-```
+A few tags look odd until you see the hidden word:
 
-## Part 3: Active and passive voice
+- *Nobody came, **did they**?* **No**body already says no. So do *hardly, seldom, scarcely, never, few*: *He hardly comes, **does he**?*
+- *Let us go, **shall we**?* The full question is "Shall we go?"
+- *Open the door, **will you**?* The full question is "Will you open it?"
+- *I am right, **aren't I**?* English never got a comfortable *amn't*.
+- *Everybody is here, **aren't they**?* You see many people, so *they*.
 
-### The idea
+## Part 3: The passive, or who stands in the light
 
-In the **active voice** the subject **does** the action: *The dog bit her.* In the **passive voice** the subject **receives** the action: *She was bitten by the dog.*
+Mridul comes home without his purse. What does he shout? *"Someone has picked my pocket!"* That is **active**: the doer stands first.
 
-We use the passive when the receiver matters more, or the doer is unknown or obvious: *My pocket has been picked* (who did it is unknown).
+**Its limit:** who is this *someone*? Nobody knows. The most important place in the sentence is given to a person we know nothing about. At the police station he says: *"My **pocket has been picked**."* Now the light falls on the thing that matters. This is the **passive**.
 
-### How to change active → passive, step by step
+So the passive is not a trick for examiners. We use it when the doer is unknown, or everybody knows him, or he does not matter: *The bridge **was built** in 1987.*
 
-1. The **object** of the active sentence becomes the **subject** of the passive.
-2. The verb becomes **a form of "be" in the same tense + V3**.
-3. The old subject goes after **by** (often dropped when it is *someone, people, they*).
-4. Pronouns change case: *I → me, he → him, they → them* (and back).
+### How to turn the light
 
-Only a verb **with an object** can be made passive. *He sleeps* has no object, so it has no passive.
+1. The **object** walks to the front. (No object, no passive. *He sleeps*: nobody receives anything.)
+2. The main verb goes to **V3**.
+3. A form of **be** comes before it. It takes over the **time** from the old verb, exactly.
+4. The old doer goes to the end with *by*, or goes home if he is only *someone, people, they*.
 
-```formula
-**The "be" part copies the tense of the active verb:**
+![Turning a sentence round: the time must not change](fig:gs2-voice)
 
-| Active tense | Active | Passive (be + V3) |
+Step 3 is the one that is tested. Look how *be* wears the clothes of the old verb:
+
+| Active | What it says about time | Passive |
 |---|---|---|
-| Simple present | writes / write | **is / are** written |
-| Present continuous | is writing | **is being** written |
-| Present perfect | has written | **has been** written |
-| Simple past | wrote | **was / were** written |
-| Past continuous | was writing | **was being** written |
-| Past perfect | had written | **had been** written |
-| Simple future | will write | **will be** written |
-| Future perfect | will have written | **will have been** written |
-| Modal (can, must, should…) | can write | **can be** written |
-| Infinitive | to write | **to be** written |
-```
+| *writes* | daily | ***is** written* |
+| *is writing* | in the middle | ***is being** written* |
+| *has written* | bridge to now | ***has been** written* |
+| *wrote* | past | ***was** written* |
+| *was writing* | in the middle, past | ***was being** written* |
+| *had written* | the older one | ***had been** written* |
+| *will write* | future | ***will be** written* |
+| *can / must write* | after a helper | ***can be / must be** written* |
 
-Perfect continuous tenses (*has been writing*) and the future continuous are not normally made passive.
-
-```example Present perfect (APDCL 2023)
-"Someone has picked my pocket." Change the voice.
-:::given
-Active, present perfect; object *my pocket*; subject *someone*.
-:::find
-The passive.
-:::step Object becomes subject
-My pocket
-:::step Present perfect passive = has been + V3
+```example Keep the time (APDCL 2023)
+Change the voice: "Someone has picked my pocket." (was picked / has been picked / had been picked / someone had picked)
+:::given *has picked*: the bridge to now
+:::find the passive with the same time
+:::idea The pocket moves to the front. The *has* must stay, because the loss still matters now.
+:::step Object to the front.
+My pocket …
+:::step *has* stays, *be* becomes *been*, then V3.
 has been picked
-:::step "by someone" adds nothing
+:::step *By someone* tells nothing.
 drop it
-:::answer
-**My pocket has been picked.** *Was picked* changes the tense.
+:::answer **My pocket has been picked.**
+*Was picked* and *had been picked* changed the time.
+:::remember **Only the light moves. The time stays.**
 ```
 
-```example Future with an exclamation (APDCL 2023)
-"Alas! We shall hear his voice no more." Change the voice.
-:::given
-Future simple; object *his voice*.
-:::find
-The passive.
-:::step Object becomes subject
-His voice
-:::step Future passive = will be + V3
-will be heard
-:::step Keep "Alas!" and "no more"; drop "by us"
-Alas! … no more
-:::answer
-**Alas! His voice will be heard no more.**
-```
+More from the same paper, APDCL 2023. Say each step to yourself.
 
-### Two subjects joined, or two clauses
+- *A dog bit her on her left leg.* → *She **was bitten** by a dog on her left leg.* *Bit* is past, so *was*. After *be* comes V3, *bitten*.
+- *Alas! We shall hear his voice no more.* → *Alas! His voice **will be heard** no more.* *Shall hear* is future, so *will be*. The *Alas!* and the *no more* stay.
+- *All desire wealth and some acquire it.* → *Wealth is desired by all and (is) acquired by **some**.* Two small sentences, so turn both. *Some* must not become *few*; that changes the meaning.
 
-Change each clause on its own and keep the words exactly: *All desire wealth and some acquire it* → *Wealth is desired by all and (is) acquired by **some*** (APDCL 2023). Changing *some* to *few* changes the meaning.
+### When there are two objects
 
-### Questions in the passive
+*They gave him a chair.* He receives something, and the chair is also given. Two objects, so either one can walk into the light: *He was given a chair. A chair was given to him.*
 
-Keep question order: helping verb **before** the subject.
-- *Did he write the letter?* → ***Was** the letter written by him?*
-- *Who taught her to dance?* → ***By whom was** she taught to dance?* (APDCL 2023) — *who* (subject) becomes *by whom*, and the question order stays: *was she*, not *she was*.
-- *Whom did you invite?* → *Who was invited by you?*
-- *Has the villain been caught?* (passive) → *Has someone caught the villain?* (active)
-
-### Orders and requests
-
-Use **let** + object + **be** + V3:
-- *Shut the door.* → *Let the door **be shut**.*
-- *Please help me.* → *You are requested to help me.*
-
-### Verbs with two objects
-
-*They refused him admittance* has two objects: *him* (person) and *admittance* (thing). Either can become the passive subject:
-- *He was refused admittance.* (person first, the usual one)
-- *Admittance was refused to him.*
-
-```example Passive to active (APDCL 2023)
-"He was refused admittance." Change the voice.
-:::given
-The sentence is already passive (*was refused*).
-:::find
-The active form.
-:::step The doer is not named, so use "they"
-They
-:::step Passive past → active simple past
+```example Back to active (APDCL 2023)
+Change the voice: "He was refused admittance." (Admittance was refused to him / He was refused admittance / They refused to admit him / They refused him admittance)
+:::given passive already: *was refused*; no doer named
+:::find the active sentence
+:::idea The sentence is already in the dark about the doer. To make it active, somebody must stand in front again. When we do not know him, *they* will do.
+:::step Put a doer in front.
+They …
+:::step *was refused* is past, so the active verb is past.
 refused
-:::step Both objects come back after the verb
+:::step Both objects go back behind the verb.
 him admittance
-:::answer
-**They refused him admittance.** *Admittance was refused to him* is just another passive, so it is not a change of voice.
+:::answer **They refused him admittance.**
+*Admittance was refused to him* is still passive: only the other object came into the light. *They refused to admit him* has the meaning, but changes the words.
+:::remember **"Change the voice" means active ↔ passive, not one passive to another.**
 ```
 
-## Part 4: Direct and indirect speech (narration)
+### Questions and orders
 
-### The idea
+A question must still look like a question after the change: **the helper stands before the subject.**
 
-**Direct speech** gives the speaker's exact words in quotation marks: *He said, "I am tired."* **Indirect (reported) speech** reports the meaning without the exact words: *He said that he was tired.*
+- *Did he write it?* → ***Was it** written by him?*
+- *Who taught her to dance?* → ***By whom was she** taught to dance?* (APDCL 2023) The doer *who* now stands after *by*, so it becomes *whom*. And then *was she*, not *she was*, because we are still asking.
 
-When we report, we stand at a **later time and another place** than the speaker. So three things shift: the **tense** moves back, the **pronouns** change to fit the reporter, and words of **time and place** change.
+An order has no visible doer, so we use *let*: *Shut the door.* → *Let the door **be shut**.* A polite request becomes *You are requested to …*
 
-### Step 1: Reporting verb
+## Part 4: Passing on a message
 
-- Statement: *said* → *said* / *told + person*: *He told me that…*
-- Question: *said* → **asked / enquired**.
-- Order or request: *said* → **ordered / told / requested / advised** + **to** + V1.
-- Exclamation: *exclaimed with joy / sorrow*.
+On Monday, in Tezpur, Haren tells Mridul: **"I will come here tomorrow."**
 
-### Step 2: Tense moves one step back (when the reporting verb is past)
+On Wednesday, in Guwahati, the boss asks, "What did Haren say?" If Mridul repeats the words, *"I will come here tomorrow"*, everything is wrong. **I**? It is not Mridul who comes. **Here**? Not Guwahati. **Tomorrow**? Not Thursday.
 
-| Direct | Indirect |
-|---|---|
-| is / am / are | was / were |
-| writes | wrote |
-| is writing | was writing |
-| has written | had written |
-| wrote | had written |
-| will / can / may | would / could / might |
+He can put Haren's exact words in inverted commas. That is **direct speech**. Or he can stand where he is, on Wednesday, in Guwahati, and tell the **meaning** from there. That is **indirect speech**:
 
-The tense does **not** change when the reporting verb is present (*He says, "I am tired"* → *He says that he is tired*) or when the words state a universal truth (*The sun rises in the east*).
+*Haren said that **he would come there the next day**.*
 
-### Step 3: Pronouns and time words
+Every change has the same cause: **another speaker, a later time, another place.**
 
-- Pronouns follow the reporter's point of view: *He said to me, "**I** will help **you**"* → *He told me that **he** would help **me***.
-- **now → then, today → that day, tomorrow → the next day, yesterday → the previous day, here → there, this → that, ago → before.**
+| What changed | Direct | Indirect |
+|---|---|---|
+| the speaker | I, my, you | he, his, me |
+| the time | is, has, will, can; wrote | was, had, would, could; had written |
+| | now, today, tomorrow, yesterday, ago | then, that day, the next day, the previous day, before |
+| the place | here, this | there, that |
 
-### Questions: use statement word order
+The verb goes one step back, because on Wednesday Monday is past. If you say *Haren **says** …*, no time has passed, and nothing moves back. Nor does a truth that never ages: *He said that the sun **rises** in the east.*
 
-A reported question is no longer a question, so it loses the question order and the question mark.
+*Said to me* becomes *told me*: *He **told me** that he was tired.*
 
-- **Wh-question:** keep the wh-word: *He said, "Where do you live?"* → *He asked where **I lived**.* (not *where did I live*)
-- **Yes/no question:** add **if / whether**: *He said, "Have you taken your tea?"* → *He asked **whether we had taken** our tea.* (APDCL 2023: *had we taken* ✗)
+### Passing on a question
 
-```example Reported yes/no question (APDCL 2023)
-"He asked **had we taken** our tea." Choose the acceptable form.
-:::given
-Options: whether we taken / whether we took / whether we have taken / whether we had taken.
-:::find
-The correct reported question.
-:::step Yes/no question → whether
+*"Have you taken your tea?"* he asked. When you pass this on, are **you** asking anybody? No. You are only telling. So the question becomes a plain statement: **subject first, then verb**, and no question mark.
+
+One more thing is missing. A yes-or-no question has no question word to hang on to. So we give it a hook: **whether** or **if**.
+
+```example A question that is no longer a question (APDCL 2023)
+Correct: "He asked **had we taken** our tea." (whether we taken / whether we took / whether we have taken / whether we had taken)
+:::given *He asked* … and a yes-or-no question
+:::find the reported form
+:::idea Nobody is asking now. So the words must stand in the order of a statement, behind a hook.
+:::step Yes-or-no question: give it a hook.
 whether …
-:::step Statement order
-we had taken (subject before verb)
-:::step Reporting verb asked is past; have taken → had taken
+:::step Statement order: subject, then verb.
+we … taken
+:::step *have taken* goes one step back.
 had taken
-:::answer
-**whether we had taken.**
+:::answer **whether we had taken**
+:::remember **Hook, subject, verb. *Whether we had*, never *had we*.**
 ```
 
-The same statement-order rule holds in any question placed inside a sentence (a noun clause): *Tell me where **you live*** ✓, not *where do you live* (APDCL 2023, see the sentence-skills lesson).
+If the question already has a word like *where* or *why*, that word is the hook: *He asked me **where I lived***, not *where did I live*. The same thing happens in *Tell me **where you live***. You will meet it again in the next lessons, because APSC likes it.
 
-### Orders and requests
+### Passing on an order
 
-*He said to me, "Shut the door."* → *He **ordered me to shut** the door.*
-*She said, "Please help me."* → *She **requested** me **to help** her.*
-Negative: *"Don't go"* → *told me **not to go***.
+An order points forward, so *to + V1* fits: *"Shut the door."* → *He **ordered me to shut** the door.* A request: *She **requested me to help** her.* With no: *He told me **not to go**.*
 
-## How the exam asks it
+## Short summary for the exam
 
 ```remember
-- Conditionals: first = if + present, will; second = if + past/were, would; third = if + had + V3, would have + V3. Never mix rows.
-- *Had you…, Were I…, Should you…* at the start = an *if*-clause.
-- Unreal wish or condition → *were* for every person. *Unless* = if not; no extra *not*.
-- Tag: helping verb (or do/does/did), opposite polarity, pronoun. *Nobody… did they? I am… aren't I? Let's… shall we?*
-- Passive = be (same tense) + V3. *Has picked → has been picked; shall hear → will be heard; who → by whom (with question order).*
-- Reported speech: tense one step back; questions take statement order; yes/no → whether/if.
+- *If* + present → *will*. *If* + past (*were*) → *would*. *If* + *had* + V3 → *would have* + V3. Both verbs on the **same step**.
+- *Had you …, Were I …, Should you …* = *if* is hidden.
+- Not real → *were* for everybody: *if she were, I wish I were, as if he were*.
+- *Unless, lest* already hold a *not*. *Lest … should*.
+- Tag: the helper that comes out in the question, turned over, with a pronoun. *Nobody came, did they? Let us go, shall we? I am, aren't I?*
+- Passive = *be* in the **same time** + V3. *Has picked → has been picked. Bit → was bitten. Shall hear → will be heard.*
+- *Who taught her?* → *By whom **was she** taught?* *He was refused admittance* → *They refused him admittance.*
+- Reported speech: one step back; new pronouns, times, places. Questions: *whether* or the question word, then **subject before verb**.
 ```
 
-**Typical APSC question:** "If he ___ harder, he would have passed." (A) worked (B) had worked (C) works (D) has worked. Answer: (B), because *would have passed* is the third conditional.
+**Typical APSC question:** "If he ___ harder, he would have passed." (A) worked (B) had worked (C) works (D) has worked. Answer: (B). *Would have passed* is a lost chance, so the other verb stands on the same step.

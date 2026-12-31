@@ -1,222 +1,221 @@
-## Why this lesson
+In the error questions of APSC the big words are nearly always right. The mistake sits in something tiny: *a* for *an*, *which* for *when*, *so that* for *so*, *say* for *tell*.
 
-Many APSC error-spotting and improvement questions turn on small words: **a** or **an**, **which** or **when**, **so** or **so that**, **say** or **tell**, **sweet** or **sweetly**. None of these is hard once you know the reason behind it. This lesson collects them: nouns, articles, pronouns, relative words, adjectives and adverbs, conjunctions, and the pairs of words that are most often confused.
+Tiny words look as if they have no meaning, so we stop looking at them. This lesson gives each one a small story. Once you know **what job it was born for**, a wrong one starts to feel wrong.
 
-## Part 1: Nouns — countable and uncountable
+## Part 1: Can you count it?
 
-```definition
-- A **countable noun** names things you can count one by one: *a book, two books; a chair, three chairs*. It has a singular and a plural.
-- An **uncountable noun** names a mass, a substance or an idea that you do not count as separate pieces: *water, rice, advice, information, furniture, luggage, equipment, news*. It has **no plural** and takes a **singular** verb.
+You go to the market. *Two eggs, three lemons*, easy. Now the oil. *Two oils*? No: *two **bottles** of oil*. Oil has no pieces. To count it, you must first put it into something.
+
+English treats every noun in one of these two ways.
+
+- **Egg nouns (countable):** *a book, two books*.
+- **Oil nouns (uncountable):** *water, rice, money*, and also, here is the surprise, ***advice, information, news, furniture, luggage, equipment, scenery, knowledge***.
+
+Why is *furniture* oil? Because it is not the name of a chair. It is the name of the whole lot together, chairs, tables, beds, as one mass. You can count the chairs in it, not the furniture. *Luggage* is the same for bags, *scenery* for all that you see from the hill.
+
+From this one idea come all the rules:
+
+- No plural **-s**: *a lot of **advice***. Put it in a bottle to count it: *a **piece** of advice, an **item** of luggage*.
+- A **singular** verb: *The scenery **is** beautiful.*
+- ***Much*** and ***less*** with oil, ***many*** and ***fewer*** with eggs: *less water, fewer mistakes*.
+
+```example Is it already right? (APDCL 2023)
+Improve: "Most people in the world like to give a lot of **advice**." (invoices / advices / advises / none of the above)
+:::given *a lot of* + a noun
+:::find whether the word needs any change
+:::idea Is advice eggs or oil? You cannot have three advices, so it is oil, and oil takes no *-s*.
+:::step *Advices*: a plural of oil.
+wrong
+:::step *Advises*: that is the verb (*he advises me*).
+wrong seat
+:::step The word in the sentence has no fault.
+leave it
+:::answer **None of the above**
+:::remember **Advi*c*e is the thing (like i*c*e). Advi*s*e is the act.**
 ```
-
-Why can't you say *advices*? Advice is like water: you can have "a lot of" it, but not "three" of it. To count it, you count a container: *a piece of advice, two pieces of advice*.
-
-| Uncountable (no -s, singular verb) | To count it, say |
-|---|---|
-| advice, information, news, knowledge | a piece of advice / information |
-| furniture, luggage, baggage, equipment, machinery | a piece of furniture, an item of luggage |
-| scenery, poetry, jewellery, stationery | a beautiful **scene**, a **poem**, a **jewel** |
-| bread, rice, sugar, water, money | a loaf of bread, a kilo of rice |
-
-- *Most people like to give a lot of **advice**.* (APDCL 2023: *advices* is wrong; *advises* is the verb; so the sentence is already correct.)
-- *The **scenery** of Kashmir **is** beautiful* (not *sceneries are*).
-- *Mathematics, physics, economics, news* look plural but are singular: *Mathematics **is** my favourite subject.*
 
 ```watchout
-**Words that are always plural:** *scissors, trousers, spectacles, cattle, police, people*: *The police **are** coming. The cattle **are** grazing.* And words with a number before them used as an adjective stay singular: *a **ten-rupee** note, a **five-year** plan* (not *ten-rupees note*).
+In *a five-**year** plan, a ten-**rupee** note*, the number and the noun together work as an adjective. Adjectives have no plural in English, so no *-s*.
 ```
 
-### Fewer or less, many or much
+## Part 2: a, an, the
 
-- **fewer / many / a number of** + countable plural: *fewer mistakes, many books*.
-- **less / much / an amount of** + uncountable: *less water, much advice*.
+### First there was only "an"
 
-## Part 2: Articles — a, an, the
+Long ago English had no *a*. There was only **an**, and it meant **one**: *an apple, an book*.
 
-### A or an: the rule is about SOUND, not spelling
+**Its limit:** say *an book* quickly, five times. The tongue trips over *n-b*. So people dropped the *n* before such words: *a book*. Before a vowel sound they kept it, because *a apple* leaves a hole between two open sounds, and the *n* fills it.
 
-```formula
-**a** before a word that begins with a **consonant sound**; **an** before a word that begins with a **vowel sound** (a, e, i, o, u as sounds).
-```
+So the rule was made by the **tongue**, not by the pen. **Do not look at the letter. Listen to the sound.**
 
-Why sound? The article exists to make speech smooth: *an apple* is easier to say than *a apple*, because two vowel sounds bump into each other. So what matters is how the next word **sounds**.
-
-| Spelled with a vowel, sounds like a consonant → **a** | Spelled with a consonant, sounds like a vowel → **an** |
+| You hear a vowel: **an** | You hear a consonant: **a** |
 |---|---|
-| **a** university (yoo-) | **an** hour (h is silent) |
-| **a** European (yoo-) | **an** honest man, **an** heir, **an** honour |
-| **a** one-day match (wun-) | **an** MLA (em-), **an** MBA, **an** X-ray (ex-) |
-| **a** useful book (yoo-) | **an** NCC cadet (en-), **an** SOS |
+| **an** hour, **an** honest man, **an** heir (*h* is silent) | **a** university, **a** European, **a** useful tool (you hear *yoo*) |
+| **an** MLA (*em*), **an** NCC cadet (*en*), **an** X-ray (*ex*) | **a** one-day match (you hear *wun*) |
 
-- *The government has embarked on **an intense** industrialization programme.* (APDCL 2023: *a intense* is the error; the article goes with the word right after it, here *intense*, which begins with a vowel sound.)
+It listens only to the word **right after it**: *a programme*, but ***an intense** programme*. That was the error in APDCL 2023: *has embarked on **a intense** industrialization programme*.
 
-### When to use "the"
+### Then came "the", for the one we both know
 
-*A / an* = one of many, not identified. *The* = a particular one that both of us know.
+*Give me **a** pen.* Any pen. *Give me **the** pen.* You and I both know which one. *The* is the small brother of *that*: it points a finger.
 
-Use **the** with:
-- something already mentioned or made clear: *I saw a dog. **The** dog was black.*
-- the only one of its kind: *the sun, the earth, the sky*.
-- superlatives and ordinals: *the best, the first, the last, the only*.
-- rivers, seas, oceans, mountain ranges, groups of islands: *the Brahmaputra, the Indian Ocean, the Himalayas, the Andamans*.
-- famous books, newspapers, ships, trains: *the Ramayana, the Assam Tribune*.
-- a class as a whole: *The rich should help the poor. The cow is a useful animal.*
-- musical instruments: *She plays **the** guitar.*
+So ask, "**Do we both know which one?**"
 
-Use **no article** with:
-- names of persons, cities, countries (most), single mountains, lakes: *Guwahati, India, Mount Everest, Lake Chilika* (but *the USA, the UK, the Netherlands*, because of *States, Kingdom, lands*).
-- languages, subjects, games, meals: *She speaks Assamese. He plays cricket. We had lunch.*
-- *school, college, church, hospital, prison, bed* when used for their **main purpose**: *He goes to school* (as a student); *He went to **the** school to meet the teacher* (as a visitor).
+- There is only one: ***the** sun, **the** best, **the** first, **the** only*.
+- You just spoke of it: *I saw a dog. **The** dog was black.*
+- One name for something spread out or made of many: ***the** Brahmaputra, **the** Himalayas, **the** Andamans, **the** USA* (many states). Also ***the** Ramayana, **the** Assam Tribune*.
+- A whole group: ***the** rich, **the** poor*. An instrument: *she plays **the** guitar*.
+
+A name that already points at one thing needs no finger: *Guwahati, India, Mount Everest, Lake Chilika, Assamese, cricket, lunch*.
+
+One pretty pair: *He goes to **school*** (to learn, that is what schools are for). *His father went to **the school*** (that building, to meet the teacher). The same with *hospital, prison, church, bed*.
 
 ## Part 3: Pronouns
 
-### Case: I or me, he or him, who or whom
+### Who does it, and who gets it?
 
-A pronoun changes form with its job:
+Look at these: *hi**m**, the**m**, who**m***. In old English **-m** was the mark of the one who **receives**. Nearly all nouns lost such marks. The pronouns kept them.
 
-| Subject form (does the action) | Object form (receives it, or after a preposition) | Possessive |
+| Does it | he | they | who | I | she | we |
+|---|---|---|---|---|---|---|
+| **Gets it** | hi**m** | the**m** | who**m** | **m**e | her | us |
+
+So *who* or *whom*? Answer the question with *he* or *him*. ***Whom** did you meet? I met hi**m**.* Both have the *m*.
+
+After a preposition somebody is always at the receiving end: *with **him**, for **me**, between you and **me**, by **whom***.
+
+*He is taller than **I**.* Finish it in your head: *than I **am***.
+
+### When the arrow comes back
+
+*Neeta hurt her.* Whom did Neeta hurt? Some other girl! But if she slipped, and the pain is her own, the arrow turns and comes back to the doer. For that we need a special word, one that bends back: *Neeta slipped and hurt **herself*** (APSC JE, PWD 2023). *Myself, himself, themselves* do the same. (*Hisself* does not exist.)
+
+- *We **enjoyed ourselves** at the party.* Enjoy needs something to enjoy.
+- *Keep quiet, take rest*: no arrow, so no *yourself*.
+
+### The words that hang a clause on a noun
+
+You saw the adjective clause in the last lesson: *the pen **that I gave you***. The hanging word must fit the noun, as a hook fits its ring.
+
+| The noun is | Hook | Because |
 |---|---|---|
-| I | me | my / mine |
-| he / she | him / her | his / her / hers |
-| we / they | us / them | our / their |
-| who | whom | whose |
+| a person who acts | **who** | he: *the man **who** came* |
+| a person who receives | **whom** | hi**m**: *the customer **whom** he had cheated* |
+| an owner | **whose** | his: *the boy **whose** pen I took* |
+| a thing | **which, that** | *the book **which** I bought* |
+| a **time** | **when** | = **at** which: *a time **when** …* |
+| a **place** | **where** | = **in** which: *the house **where** many had gathered* |
+| a **reason** | **why** | = **for** which: *the reason **why** he left* |
 
-- After a **preposition** use the object form: *between you and **me***, *for him and **me***, *with whom*.
-- The **verb "to be"** takes the subject form in formal English: *It is **I**.*
-- In comparisons, finish the sentence in your head: *He is taller than **I** (am).* *I like you more than **him*** (= more than I like him).
-
-### Reflexive pronouns: myself, herself, themselves
-
-```definition
-A **reflexive pronoun** (*myself, yourself, himself, herself, itself, ourselves, yourselves, themselves*) is used when the subject and the object are **the same person**.
+```example The hook for a time (APDCL 2023)
+Find the error: "At a time which most firms (A) / were finding it difficult (B) / to raise money, we succeeded (C) / in raising the necessary funds (D)."
+:::given *a time* + hook + *most firms were finding it difficult*
+:::find the faulty part
+:::idea Take the clause off the hook and say it as a sentence of its own. Do you need a small word to put *time* back?
+:::step Say it alone.
+Most firms were finding it difficult **at** that time.
+:::step *Which* holds only *time*. The *at* falls to the ground.
+which ✗
+:::step *When* = *at which*. It holds both.
+at a time **when** most firms …
+:::answer **(A)**
+:::remember **when = at which, where = in which, why = for which.**
 ```
 
-- *Neeta slipped on the floor and hurt **herself**.* (APSC PWD JE 2023: she hurt *her own* body.)
-- Some verbs need it: *enjoy oneself, avail oneself of, absent oneself from, pride oneself on*. *We **enjoyed ourselves** at the party* (not *We enjoyed*).
-- Some verbs do **not** take it: *keep, stop, rest, hide, turn, bathe, qualify*: *Keep quiet* (not *keep yourself quiet*).
-- Never use *hisself* or *theirselves*.
+After *all, everything, nothing, the only, the best* we hang with **that**: *All **that** glitters is not gold.*
 
-### Each, every, either, neither, none, no one
+## Part 4: "Sweet" or "sweetly"?
 
-All of these are **singular**: they pick out one at a time.
+*A **sweet** song.* The song is sweet. *Sweet* leans on a **noun**: an adjective.
 
-- *Each of the boys **has** done **his** homework.*
-- ***Neither** of the answers **is** correct.*
-- ***None** of her answers **was** pertinent to the question.* (APGCL 2023)
-- *Everyone must bring **his or her** own book.*
+*She sings ___.* Now nobody says that she is made of sugar. The question is **how she does it**. A word that leans on the **verb** needs a tail to show it: *sweet**ly***. So: *Mausumi sings very **sweetly*** (APGCL 2023; *very sweet* was the error).
 
-```watchout
-*None* can take a plural verb when it clearly means "not any of them" in everyday English (*None of them have arrived*), but in exams the safe answer is the **singular**. *No one* and *nobody* are **always** singular and are never followed by *of*: ***None** of them came* (not *no one of them*).
+**But then why do we say *the song sounds sweet*?** Is *sounds* not a verb?
+
+Look closely. The song is not *doing* anything. *Sounds* here is almost an equals sign: *song **=** sweet*. The sweet belongs to the song again, a noun. Verbs that work as an equals sign are called **linking verbs**: *be, seem, look, sound, taste, smell, feel, become, turn*.
+
+**Test: put *is* in its place.**
+
+- *The food tastes good.* The food **is** good ✓. So: adjective.
+- *She looks happy.* She **is** happy ✓.
+- *She looked carefully at the map.* She **is** carefully ✗. She is doing something. So: *-ly*.
+
+**Comparing.** Short words take *-er, -est*. Long ones would break the tongue (*beautifuller*), so they take *more, most*. Never both: *more better* ✗. And a thing that is already full cannot be fuller: *most unique, more perfect* ✗.
+
+## Part 5: The joining words
+
+Each joining word was born for one meaning. Say the meaning in place of the word, and the wrong one falls out.
+
+**So or so that?** *So* looks **back**: this is what happened as a result. *So that* looks **forward**: this is what I want.
+
+- *It was raining, **so** I got wet.* (result)
+- *I took an umbrella **so that** I would not get wet.* (wish)
+
+```example Nobody wants to be cold (APDCL 2023)
+Find the error: "He hadn't taken (A) / any warm clothes (B) / with him (C) / so that he felt cold (D)."
+:::given two facts: no warm clothes, felt cold
+:::find the faulty part
+:::idea *So that* means "in order that". Put it in and listen.
+:::step "He took no clothes **in order that** he would feel cold."
+Who would do that?
+:::step Feeling cold was the result, not the plan.
+so he felt cold
+:::answer **(D)**
+:::remember ***So* = that is why. *So that* = in order that.**
 ```
 
-### Relative pronouns and relative adverbs
+- ***Although*** already says "but something else happened". So no *but* after it: *Although he was ill, he came.*
+- ***Till*** and ***unless*** and ***lest*** have a "not" inside. *Wait till I come*, never *till I do not come*.
+- ***Not only … but also, either … or, neither … nor*** are the two pans of a balance. Put the same kind of thing in each: *not only **clever** but also **hard-working***.
+- ***As soon as*** needs no partner. ***No sooner*** wants *than*; ***hardly*** wants *when*. You know the race and the clock from the last lesson.
 
-These words begin an adjective clause that describes the noun just before them (see Part 1 of the sentence-skills lesson).
+## Part 6: The twins
 
-| Word | Used for | Example |
-|---|---|---|
-| **who** | a person, as subject | *the man **who** came* |
-| **whom** | a person, as object | *the customer **whom** he had cheated* |
-| **whose** | possession | *the boy **whose** pen I took* |
-| **which** | a thing or animal | *the book **which** I bought* |
-| **that** | a person or thing (no comma before it) | *the pen **that** I gave you* |
-| **when** | a **time** (= at which) | *at a time **when** most firms…* |
-| **where** | a **place** (= in which) | *the house **where** many people had gathered* |
-| **why** | a **reason** | *the reason **why** he left* |
+Two words, almost the same face, different jobs. Do not learn a list. For each pair, keep **one picture** that tells them apart.
 
-Why *when* and not *which* in APDCL 2023 (*At a time **which** most firms were finding it difficult…*)? The clause needs a word that means "**at** that time". *Which* stands only for the noun (*a time*) and leaves the preposition missing; *when* already includes "at which". So: *At a time **when** most firms…* (or the longer *at a time **at which***).
+**Say and tell.** You **say words**. You **tell a person**. *He **said** that he was tired. He **told me** that he was tired.* In *tired of people saying him what to do* there is a person, *him*, so: ***telling** him* (APDCL 2023).
+
+**Invite and invitation.** *Invite* is the act. The card in your hand is an ***invitation***. *He sent me twenty **invitations*** (APDCL 2023). People say *an invite* in chats; the exam does not.
+
+**Lend, loan, borrow.** The bank **lends**. You **borrow**. What passes between you is the **loan**. *If you **lend** him a book, he will lend it to someone else* (APGCL 2023; *have loan* was the error).
+
+**The act has an S, the thing has a C.** *Advi**s**e* (act), *advi**c**e* (thing). *Practi**s**e* (act), *practi**c**e* (thing).
+
+**Affect and effect.** **A** comes first: the rain **a**ffects the road (act). Then comes the **e**nd: the **e**ffect (thing).
+
+**Principal and principle.** The princi**pal** is your **pal**, a person (or the main thing). A princip**le** is a ru**le**.
+
+**Beside and besides.** Beside = at my side. Beside**s** adds something, and the *s* is added too.
+
+**Lose and loose.** *Loose* has a double *o*, so much room that it falls off. *Lose* has already lost one *o*.
+
+**Lie and lay, rise and raise.** The hen lies down, then she lays an egg. See the first lesson.
+
+**Economic and economical.** *Economic* policy is about money matters. An *economical* scooter saves money.
+
+**Historic and historical.** A *historic* day makes history. A *historical* novel is only about history.
+
+**Continual and continuous.** *Continual* phone calls come again and again. A *continuous* line has no gap.
+
+**Stationary and stationery.** Station**e**ry has the *e* of **e**nvelope. Station**a**ry has the *a* of p**a**rked.
+
+**Canvas and canvass.** *Canvas* is cloth. *Canvass* is to go round asking for votes, with one *s* more for all that walking.
+
+**Eligible and illegible.** *Eligible* = can be **el**ected, chosen. *Il-legible* = **not** readable, like a doctor's hand.
+
+**Symptom and symposium.** Fever is a **symptom**, a sign of illness (APSC JE, PWD 2023). A **symposium** began in Greece as a drinking party where friends talked; now it is a meeting of experts, without the wine.
+
+## Short summary for the exam
 
 ```remember
-Use **that**, not *which*, after: *all, everything, nothing, the only, the same*, and superlatives: *This is the best book **that** I have read. All **that** glitters is not gold.*
+- Oil nouns (*advice, information, furniture, luggage, news, scenery*): no *-s*, singular verb, *much / less*.
+- *a / an* by **sound** of the very next word: *an hour, an MLA, an intense; a university, a one-day match*.
+- *the* = we both know which one.
+- **-m** receives: *him, them, whom, me*. *Between you and me. Hurt herself.*
+- *a time **when**, a place **where**, a reason **why**. All **that** …*
+- Leans on a verb → *-ly* (*sings sweetly*). *Is* fits in its place → no *-ly* (*sounds sweet*).
+- *so* = result, *so that* = wish. No *but* after *although*.
+- *Tell* a person. *Invitation* is the card. *Lend* is the act, *loan* the thing.
 ```
 
-## Part 4: Adjective or adverb
-
-```definition
-- An **adjective** describes a **noun**: *a **sweet** song, a **quick** answer*.
-- An **adverb** describes a **verb**, an adjective or another adverb: *she sings **sweetly**, he answered **quickly**, **very** good*.
-```
-
-The test: ask what the word describes. In *Mausumi sings very ___*, the blank describes *sings* (how does she sing?), a verb, so you need the adverb **sweetly** (APGCL 2023: *very sweet* is the error).
-
-### The exception: linking verbs take an adjective
-
-**Linking verbs** do not show an action; they connect the subject to a description of the subject: *be, seem, appear, become, look, sound, smell, taste, feel, grow, turn, remain*.
-
-- *The song sounds **sweet**.* (the song is sweet)
-- *The food tastes **good**.* *She looks **happy**.* *The milk turned **sour**.*
-
-Why? Here the word describes the **subject** (the song, the food), not the action. Check: if you can replace the verb with *is* and it still makes sense, it is a linking verb and takes an adjective.
-
-```watchout
-*look* is a linking verb in *She looks happy* (= she is happy), but an action verb in *She looked **carefully** at the map* (how did she look? carefully). The same verb can be either; decide by the meaning.
-```
-
-### Degrees of comparison (quick rules)
-
-- One syllable: **-er, -est** (*tall, taller, tallest*). Two or more syllables: **more, most** (*more beautiful*).
-- Irregular: *good, better, best; bad, worse, worst; much/many, more, most; little, less, least*.
-- Never double them: *more better*, *most tallest* are wrong.
-- Some words take **to**, not *than*: *senior, junior, superior, inferior, prior, prefer*.
-- Words that cannot be compared (they are already absolute): *unique, perfect, complete, ideal, round*. *Most unique* is wrong.
-
-## Part 5: Conjunctions that are often confused
-
-| Pair | Meaning | Example |
-|---|---|---|
-| **so** | result (therefore) | *He hadn't taken warm clothes, **so** he felt cold.* |
-| **so that** | purpose (in order that) | *He took warm clothes **so that** he would not feel cold.* |
-| **because** | reason | *He felt cold **because** he had no warm clothes.* |
-| **although / though** | contrast; never followed by *but* | *Although he was ill, he came* (not *although … but*). |
-| **unless** | if not; already negative | *Unless you work hard, you will fail* (not *unless you do not*). |
-| **lest** | for fear that; takes **should** | *Walk carefully lest you **should** fall.* |
-| **no sooner … than** | immediately after | *No sooner had he left **than** it rained.* |
-| **hardly / scarcely … when** | immediately after | *Hardly had he left **when** it rained.* |
-| **as soon as** | immediately after | *As soon as he left, it rained.* |
-| **not only … but also** | both; the two parts must match in form | *He is not only **clever** but also **hard-working**.* |
-| **either … or / neither … nor** | one of two / none of two (never *neither … or*) | |
-| **till / until** | up to a time; already contains the idea of "not before" | *Wait **till** I come* (not *till I do not come*). |
-
-Why *so* and not *so that* in APDCL 2023 (*He hadn't taken any warm clothes with him so that he felt cold*)? Feeling cold was the **result** of not taking clothes, not his **purpose**. Nobody leaves clothes behind *in order to* feel cold. So the result word **so** is correct.
-
-## Part 6: Words that are often confused
-
-Learn each pair with its job, not as a list of spellings.
-
-| Pair | The difference | Example |
-|---|---|---|
-| **say / tell** | *say* + the words (or *say to* someone); *tell* + the **person** | *He **said** that he was tired. He **told me** what to do.* (APDCL 2023: *saying him* ✗ → *telling him*) |
-| **invite / invitation** | *invite* is the **verb**; *invitation* is the noun (*invite* as a noun is informal) | *He sent me twenty **invitations**.* (APDCL 2023) |
-| **lend / loan / borrow** | *lend* = give for a time (verb); *loan* = the thing lent (mainly a noun); *borrow* = take for a time | *If you **lend** him a book…* (APGCL 2023); *I borrowed a book **from** him.* |
-| **advice / advise** | noun / verb | *His **advice** was good. I **advise** you to rest.* |
-| **practice / practise** | noun / verb (British spelling) | |
-| **affect / effect** | *affect* = verb (to influence); *effect* = noun (a result) | *Smoking **affects** health. It has a bad **effect**.* |
-| **principal / principle** | head, or main / a rule or belief | *the **principal** of the college; a man of **principle*** |
-| **beside / besides** | next to / in addition to | |
-| **lose / loose** | fail to keep (verb) / not tight (adjective) | |
-| **lie / lay** | *lie* (lay, lain) = rest; *lay* (laid, laid) = put down something | *I **lay** down yesterday. She **laid** the book on the table.* |
-| **rise / raise** | *rise* = go up by itself; *raise* = lift something | *Prices **rise**. They **raised** the price.* |
-| **economic / economical** | about the economy / saving money | |
-| **historic / historical** | famous in history / about history | |
-| **continual / continuous** | again and again / without a break | |
-| **stationary / stationery** | not moving / writing materials | |
-| **canvas / canvass** | cloth / ask for votes | |
-| **eligible / illegible** | qualified / cannot be read | |
-| **symptom / symposium** | a sign of illness / a meeting for discussion | *the first **symptom** of infection* (APSC PWD JE 2023) |
-
-## How the exam asks it
-
-```remember
-- Uncountable nouns (*advice, information, furniture, luggage, news, scenery*) have no plural and take a singular verb.
-- **a / an by sound:** *an hour, an honest man, an MLA, an intense; a university, a European, a one-day match.*
-- After a preposition: *me, him, her, us, them, whom*. Same person as subject: *herself, themselves*.
-- *Each, every, either, neither, none, no one* → singular verb.
-- *a time **when**, a place **where**, the reason **why***; *that* after *all, only, superlatives*.
-- Verb → adverb (*sings sweetly*); linking verb (*looks, sounds, tastes, seems*) → adjective (*sounds sweet*).
-- **so** = result, **so that** = purpose; *lest … should*; *no sooner … than*; *hardly … when*; no *but* after *although*; no *not* after *unless* or *till*.
-- **say** + words, **tell** + person; **invitation** (noun); **lend** (verb), **loan** (noun).
-```
-
-**Typical APSC question:** Spot the error: "He was tired (A) / of people (B) / saying him (C) / what to do (D)." Answer: (C); *tell* is used with the person: *telling him what to do*.
-
-**Probable question:** Fill in the blank: "She is ___ honest woman." (a / an / the / no article). Answer: **an**; the *h* in *honest* is silent, so the word begins with a vowel sound.
+**Typical APSC question:** Fill in the blank: "She is ___ honest woman." (a / an / the / no article). Answer: **an**. The *h* is silent; your ear meets *o* first.

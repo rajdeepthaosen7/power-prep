@@ -1806,1795 +1806,1701 @@ Read the lessons first; this page is for the last days before the exam.
 APSC''s provisional key differs from the portal on two questions: APGCL 2023 **Q55** (Bar-On domains: portal keeps the five composite scales, key says the intrapersonal subscales) and **Q71** (reliable but not valid: portal keeps "correct", key says "incorrect"). Learn the reasoning, and know both answers.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-agreement-tense'), 1, 'Subject-verb agreement and tenses', '## How APSC tests grammar
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-agreement-tense'), 1, 'Subject-verb agreement and tenses', 'It is two in the morning. Mridul is alone at a small substation by the river, and he must phone the control room in Guwahati. It is raining and the line crackles. Every second word is lost.
 
-About 25 of the 100 Paper II questions are English in the APGCL and AEGCL 2023 papers. The APDCL 2023 paper was different: **75 of its 100 questions were English**. So English can be a quarter of the paper or most of it, and every mark here is cheap once the rules are clear.
+Keep that bad phone line in your mind. Almost every rule in this lesson is there for one reason: **so that the listener gets the message right even when a part of it is lost.** Nobody sat down to make rules. People kept being misunderstood, and each time they added one small thing that cured it.
 
-The grammar questions come in a few shapes: **fill in the blank**, **improve the underlined part**, **spot the part with the error**, **rearrange the parts**, **change the voice or narration**, **join or transform sentences**, and **passage completion (cloze)**. All of them test the same small set of rules. This lesson starts with the two rules that are tested most: the **verb must agree with its subject**, and the **verb must be in the right tense**.
+## From one word to a sentence
 
-We will not just list rules. For each rule we ask *why* English works that way, because a rule you understand is a rule you can use on a sentence you have never seen.
+**First came one word.** Mridul shouts, *"Fire!"* If you stand beside him, it is enough. You can see what is burning.
 
-## The words we need first
+**Its limit:** on the phone nobody can see. What is burning? So he adds a **name** to the **happening**: *"Transformer burns."* Now there is something the talk is about, and something said about it. That pair is the smallest full sentence.
 
-A sentence is built from a few kinds of words. You only need these names to follow every lesson in this chapter.
+**The next limit:** the control room asks, "Which transformer? How badly? Burning where?" So helper words gather around the two: *"The **old** transformer burns **fiercely** **near** the gate **and** the wind is rising."*
 
-```definition
-- **Noun:** a name of a person, place, thing or idea: *Neeta, Guwahati, table, honesty*.
-- **Pronoun:** a word used in place of a noun: *he, she, it, they, me, him, herself, who, none*.
-- **Verb:** a word that tells an action or a state: *run, write, is, own, seem*.
-- **Adjective:** a word that describes a noun: *a **sweet** song, a **lonely** house*.
-- **Adverb:** a word that describes a verb, an adjective or another adverb: *she sings **sweetly***, *very tired*.
-- **Preposition:** a small word placed before a noun to show its relation to another word: *in, on, at, of, with, from, to*.
-- **Conjunction:** a joining word: *and, but, because, although, so, when, if*.
-- **Article:** *a, an, the* (a special kind of adjective).
-```
+That is all the family of words you need for this chapter.
 
 ```definition
-- **Subject:** the person or thing the sentence is about; it does the action. In *The captain has arrived*, the subject is *the captain*.
-- **Object:** the person or thing that receives the action. In *Neeta wrote **a letter***, the object is *a letter*.
-- **Predicate:** everything in the sentence that is not the subject: the verb and what follows it.
+- **Noun:** a name: *Mridul, transformer, river, honesty*. **Pronoun:** a short word used instead of the name: *he, it, they, him, who, none*.
+- **Verb:** the happening or the state: *burns, writes, is, owns*.
+- **Adjective:** describes a **noun**: *the **old** transformer*. **Adverb:** describes a **verb**: *burns **fiercely***.
+- **Preposition:** a small word that places a noun: ***near** the gate, **on** the table*. **Conjunction:** a joining word: *and, but, because, if*.
+- **Subject:** who or what the verb is about. **Object:** who or what receives the action. *Mridul (subject) called (verb) the control room (object).*
 ```
 
-How do you find the subject quickly? Ask **"who or what does the action?"** In *The prices of essential commodities have risen*, ask "what has risen?" The answer is *the prices*, not *commodities*. *Commodities* is only part of the describing phrase *of essential commodities*.
+To find the subject, put **"who or what?"** before the verb. *The transformer burns.* What burns? The transformer.
 
-## Part 1: Subject–verb agreement
+## Part 1: The verb repeats the number
 
-### The basic rule and why it exists
+### Why the verb copies its subject
+
+Now the line crackles again: *"The transf– … –s burning."* One transformer, or all three? It matters: do we send one fire engine or three?
+
+English protects this message by saying the number **twice**, once on the subject and once on the verb:
+
+- *The transformer **is** burning.* (one)
+- *The transformers **are** burning.* (many)
+
+If you lose one half, the other half still tells you. Engineers do the same with a **check bit**: a small extra signal, sent only so that the receiver can catch a mistake. When the two do not agree, something is wrong.
+
+![The verb repeats the number of the real subject](fig:gs2-agree)
 
 ```definition
-**Subject–verb agreement:** the verb must match its subject in **number**. Singular subject → singular verb (*is, was, has, goes*). Plural subject → plural verb (*are, were, have, go*).
+**Subject and verb agree in number.** One: *is, was, has, does, goes*. Many: *are, were, have, do, go*.
 ```
 
-Why does English do this? The verb carries a small signal that repeats the number of the subject: *the boy **runs*** (one), *the boys **run*** (many). If the two signals disagree, the reader cannot be sure how many people are meant. So the exam checks whether you can find the **real** subject and match the verb to it.
+One thing looks upside down. A noun takes **-s** when it is **many** (*boys*), but a verb takes **-s** when it is **one** (*the boy plays*). So the *-s* usually sits on only one of the two: *the boy plays*, *the boys play*.
 
-Notice something odd: in the present tense, a singular verb has the **-s** (*he goes*) while a plural noun has the **-s** (*boys*). So "s on the noun, no s on the verb" usually means plural; "no s on the noun, s on the verb" usually means singular.
+The whole exam on this rule is one game: **the examiner hides the real subject, and you find it.** Here are his hiding places, one after another.
 
-| Singular | Plural |
-|---|---|
-| is, was, has, does, goes | are, were, have, do, go |
-| The boy **plays**. | The boys **play**. |
+### Hiding place 1: a phrase in between
 
-*Was/were* is the only past tense that changes with number. *Had, went, wrote* are the same for both.
+*The prices of essential commodities ___ risen.* The word standing next to the blank is *commodities*. It shouts, "Copy me!" But put the question: what has risen? **The prices.** *Of essential commodities* only tells you which prices. It is noise between the subject and its verb.
 
-### Rule 1: Find the real subject; ignore phrases in between
-
-A describing phrase often stands between the subject and the verb. It does not change the subject.
-
-```example Phrase between subject and verb (APDCL 2023)
-"The prices of essential commodities **has risen** unprecedentedly." Choose the correct form.
-:::given
-The sentence above.
-:::find
-The correct verb.
+```example Noise between the two (APDCL 2023)
+Improve: "The prices of essential commodities **has risen** unprecedentedly." (has rosen / has rising / have risen / have rose)
+:::given subject somewhere before the verb; a phrase in between
+:::find the right verb
+:::idea Cover the *of* phrase with your thumb. What is left is the real sentence.
 :::step Ask "what has risen?"
-the prices
-:::step "of essential commodities" only describes which prices
-ignore it
-:::step "prices" is plural
-plural verb: have
-:::step Past participle of rise (rise, rose, risen)
-risen
-:::answer
-**have risen.** The trap is the word *commodities* standing next to the verb.
+the prices (many)
+:::step Many needs the plural verb.
+have
+:::step Third form of *rise*: rise, rose, **risen**.
+have risen
+:::answer **have risen**
+*Have rose* fails because after *have* we need the third form.
+:::remember **Cover the *of* phrase, then choose the verb.**
 ```
 
-The same logic covers **with, along with, together with, as well as, besides, including, accompanied by, in addition to**. These words add information but do not join two subjects into one plural subject. Only **and** does that.
+### Hiding place 2: "with" pretends to be "and"
 
-- *The captain, with his players, **is** here.* (subject: the captain)
-- *The captain and his players **are** here.* (subject: the captain + the players, joined by *and*)
-- *The teacher, as well as the students, **was** present.*
+*Mridul and Haren **are** on duty.* Two men joined by **and**: many.
+
+*Mridul, **along with** Haren, **is** on duty.* Here the sentence is about Mridul. Haren only comes along, like a bag. Nothing was added to the subject.
+
+So only **and** makes a sum. These words do not: *with, along with, together with, as well as, besides, including, accompanied by, in addition to*. Cover them with your thumb too: *The captain, with his players, **is** here.*
 
 ```watchout
-*And* makes a plural subject, but not when the two nouns name **one** person or one idea: *The secretary and treasurer **is** absent* (one person who holds both posts). *Bread and butter **is** his breakfast* (one dish). Compare *The secretary and **the** treasurer **are** absent*: the second *the* shows two people.
+Sometimes *and* joins two names for **one** thing. *The secretary and treasurer **is** absent*: one person holds both posts. *The secretary and **the** treasurer **are** absent*: the second *the* brings a second person. *Bread and butter **is** my breakfast*: one dish.
 ```
 
-### Rule 2: Words that are always singular
+### Hiding place 3: words that look at one at a time
 
-These words think of **one at a time**, so they take a singular verb:
+The teacher takes the roll call. She looks at one face, ticks, looks at the next. She never sees the class as a crowd. The words **each, every, either, neither, everyone, somebody, nobody, none** do the same: they look at people **one by one**, so the verb is singular.
 
-- **each, every, either, neither, everyone, everybody, someone, somebody, anyone, nobody, no one, everything, nothing**
-- *Each of the boys **has** a book.* *Every student **was** present.* *Neither of the answers **is** right.*
-- *Every* and *each* stay singular even with two nouns joined by *and*: *Every boy and every girl **was** given a prize.*
+- *Each of the boys **has** a book.*
+- *Neither of the answers **is** right* (not this one, and not that one).
+- *Every boy and every girl **was** given a sweet.* Even with *and*, *every* still walks from child to child.
 
-Why? *Each* and *every* point at members **one by one**. *Neither* means "not this one and not that one", again one at a time.
+And **none**? It is *not one*, squeezed together. So in the exam it is singular: *None of her answers **was** pertinent* (APGCL 2023). In daily talk you will also hear *none are*; the exam keeps the old rule.
 
-```remember
-**none:** in formal and exam English, *none of* + plural noun takes a **singular** verb, because *none* = *not one*. *None of her answers **was** pertinent.* *None of us **is** late.* Modern spoken English also allows *were/are*, but the exam keeps the formal rule.
-
-**No one / nobody** are never followed by *of*: *None of us* ✓, *No one of us* ✗, *Nobody of us* ✗. (APDCL 2023)
+```example None, no one, nobody (APDCL 2023)
+Fill in: "___ of us is late today." (No one / Nobody / None / None any)
+:::given the words *of us* come after the blank
+:::find the word that can stand before *of*
+:::idea *None* is *not one*. You can say "not one **of us**". But *nobody* already has the word *body* inside: "no person of us" is too much.
+:::step Try each before *of us*.
+No one of us ✗, Nobody of us ✗, None any of us ✗
+:::step *None* = not one.
+not one of us is late
+:::answer **None**
+:::remember ***None of us*, never *nobody of us* or *no one of us*.**
 ```
 
-### Rule 3: Either…or, neither…nor, not only…but also → the nearer subject
+### Hiding place 4: "or" means only one of them
 
-When two subjects are joined by *or, either…or, neither…nor, not only…but also*, the verb agrees with the **subject nearer to it**.
+*Either the manager or his assistants ___ to blame.* With *or*, only one side will be blamed. We do not know which. So which one should the verb copy? English took the easiest way: the verb copies the one it can **see**, the nearer one.
 
-- *Neither the teacher nor the students **were** present.* (nearer: students)
-- *Neither the students nor the teacher **was** present.* (nearer: teacher)
-- *Either you or he **has** to go.*
+- *Neither the teacher nor the **students were** present.*
+- *Neither the students nor the **teacher was** present.*
+- *Either you or **he has** to go.*
 
-Why the nearer one? With *or* the sentence speaks about **only one** of the two, so the verb simply copies the one it can "see". Good writers put the plural subject last so that the plural verb sounds natural.
+The same holds for *not only … but also*.
 
-### Rule 4: A pair of, a number of, the number of
+### Hiding place 5: the container and the count
 
-- **A pair of** scissors / trousers / shoes / spectacles: the subject is *pair* → singular. *A pair of sharp scissors **is** lying on the table.* (APGCL 2023)
-- Without *a pair of*, these words are plural: *The scissors **are** sharp. My trousers **are** torn.*
-- **The number of** + plural noun → singular, because the subject is *the number* (one figure). *The number of cars **is** rising.*
-- **A number of** + plural noun → plural, because *a number of* only means *many*. *A number of cars **are** parked outside.*
+*A pair of scissors.* The scissors have two blades, so the word *scissors* itself is plural: *The scissors **are** sharp.* But say *a **pair** of scissors* and you have put them in a box and counted the box: **one** pair.
 
-### Rule 5: Nouns that look plural but are singular, and the reverse
+- *A pair of scissors **is** lying on the table.*
+- ***The number** of cars **is** rising.* What is rising? One figure in a register.
+- *A number of cars **are** parked outside.* What is parked? Not a figure! Here *a number of* only means *many*.
+- *Five hundred rupees **is** a lot for a shirt.* One price, not five hundred things.
 
-- **Singular in meaning:** *news, mathematics, physics, economics, politics* (as subjects), *measles, mumps, billiards*. *The news **is** good.* *Mathematics **is** my favourite subject.*
-- **Always plural:** *cattle, police, people, poultry, clergy*. *The police **have** arrived.* *Cattle **are** grazing.*
-- **Uncountable nouns** never take a plural form and take a singular verb: *advice, information, furniture, luggage, baggage, equipment, scenery, machinery, poetry*. *His advice **was** useful.* Not *advices*, *informations*, *furnitures*. (APDCL 2023 tested *advice*; the next-but-one lesson explains countable and uncountable nouns fully.)
-- **Amounts** of money, time or distance seen as one total → singular: *Five hundred rupees **is** a lot for a shirt.* *Ten kilometres **is** a long walk.*
+```example Pair, lie and lay together (APGCL 2023)
+"A pair of sharp scissors ___ on the table." (are lying / is lying / are laying / is laying)
+:::given subject: *a pair*; the scissors are resting there
+:::find the right verb form
+:::idea Two small questions, one after the other: how many boxes? And are the scissors resting, or putting something down?
+:::step How many?
+one pair: *is* (*are* goes out)
+:::step Do the scissors put something down?
+no, they rest: *lie*, so *lying* (*laying* goes out)
+:::answer **is lying**
+:::remember **Count the box (*pair*), not what is in it.**
+```
 
-### Rule 6: Collective nouns
+### Hiding place 6: words that wear the wrong coat
 
-A **collective noun** names a group: *committee, team, jury, family, crowd, audience, government*.
+- **Look like many, but are one:** *news, mathematics, physics, economics, measles*. *News* once meant "new things", but now we hear it as one report: *The news **is** good.*
+- **Look like one, but are many:** *police, cattle, people*. *The police **have** come.* You see many men, not one.
+- **Cannot be counted at all:** *advice, information, furniture, luggage, equipment, scenery*. They are like water: a lot of it, never three of it. So no plural *-s*, and a singular verb: *His advice **was** useful.*
 
-- Acting as **one unit** → singular: *The committee **has** taken its decision.*
-- Members acting **separately**, often disagreeing → plural: *The committee **were** divided in their opinions.*
+### Hiding place 7: a team
 
-The exam usually wants the singular. Watch the pronoun too: *its* with singular, *their* with plural, never mixed.
+Is a team one or many? Look at what it is doing.
 
-### Rule 7: The relative pronoun takes the number of its noun
+- All acting as one body: *The committee **has** given **its** report.*
+- The members pulling apart: *The committee **were** divided in **their** opinions.* You cannot be divided if you are one.
 
-In *He is one of the best players who **have** played for India*, *who* refers to *players* (many players have played; he is one of them), so the verb is plural. But in *He is the only one of the players who **has** scored*, *who* refers to *the only one*.
+The exam mostly wants the singular. Never mix the two in one sentence.
 
-Also learn: **one of the + plural noun**: *one of the best **players*** (not *player*).
+### Hiding place 8: "who" is only a mirror
 
-## Part 2: Tenses
+*Who, which, that* have no number of their own. They show the number of the noun they reflect.
 
-### The idea behind tenses
+- *He is one of the best **players who have** played for India.* Who played? Many players. He is one of them.
+- *He is **the only one** of the players **who has** scored.* Who scored? Only one.
 
-A tense answers two questions about an action:
+Notice also: *one of the best **players***. You pick one out of **many**, so the noun after *one of the* is always plural.
 
-1. **When?** Past, present or future.
-2. **How?** Simple (a plain fact or habit), continuous (in progress), perfect (complete before a point of time), perfect continuous (in progress up to a point of time).
+## Part 2: Tense, or how to keep a log book
 
-3 times × 4 forms = the 12 tenses. You do not need to memorise 12 boxes. You need to see what each form *means*, then the right one picks itself.
+Mridul''s senior, Bhaskar-da, hands him the station log book. "Write so that a man who was not here can follow the night," he says.
+
+### The first try: only the simple past
+
+Mridul writes: *The fuse blew. The lamp went out. I went to the store.*
+
+One thing after another, like beads on a string. This is the **simple past**, and for most stories it is enough. Beside it stands the **simple present** for what is true every day: *Water **boils** at 100 °C. The night shift **starts** at ten.*
+
+### Its first limit: two past things, told in the wrong order
+
+Next he writes: *When the engineer came, the fire went out.* Bhaskar-da frowns. "Did the fire go out **before** he came, or because he came?"
+
+The beads have no order any more. So English made a form that says "**this one is older**": **had + V3**, the **past perfect**.
+
+- *When the engineer came, the fire **had gone** out.* First the fire died, then he came. Nobody can misread it.
+
+(V1, V2, V3 are the three forms of a verb: *write, wrote, written*.)
+
+```example Which happened first? (APGCL 2023)
+Improve: "The thief stole the cycle **which he bought yesterday**." (that he bought / that he was bought / that he has bought / that he had bought yesterday)
+:::given two past actions: *stole*, *bought*
+:::find the form for the older one
+:::idea The buying is older than the stealing. The older bead takes *had*.
+:::step Put them on a line.
+bought → stole
+:::step Older past action = had + V3.
+had bought
+:::answer **that he had bought yesterday**
+*Has bought* cannot stand with *yesterday*; see the next step of the story.
+:::remember **Of two past actions, the older one wears *had*.**
+```
+
+### The second limit: old, but it still matters now
+
+*I lost my key* only tells what happened. The listener asks: "And now? Do you have it?"
+
+*I **have lost** my key.* You can hear the word *have*: you **have** the result in your hand **now**. The door is still shut. This is the **present perfect**, a bridge from the past to today.
+
+A bridge must have one foot in today. So it can never stand with a word that has closed the door on the past: *yesterday, last week, in 2020, two days ago*.
+
+- *I have met him yesterday* ✗. *I **met** him yesterday* ✓.
+- *I **have met** him already* ✓. *I **have lived** here since 2020* ✓ (since 2020 **up to now**).
+
+### The third limit: a photograph is not a film
+
+*I read when he came* sounds as if you began to read at that moment. But you were in the middle of it. For something **in the middle**, we use **be + -ing**, the continuous: *I **was reading** when he came. She **is singing** now.*
+
+### The last limit: how long did it go on?
+
+At the end of the night Mridul wants to write that he was tired **because of the hours before**. *I was working* shows only the middle. *I had worked* shows only that it was over. So the two tools are joined: **have/had been + -ing**. It draws a line that has a **length**.
+
+- *She **has been working** since 5 am.* The line runs up to **now**. She is still at it.
+- *She was tired, because she **had been working** since 5 am.* The line runs up to a moment **in the past**.
+
+![The four pictures of time](fig:gs2-time)
+
+```example Has been or had been? (APDCL 2023)
+Improve: "She felt exhausted as she **was working** since 5 am in the morning." (has been working / had been working / is working / none)
+:::given *since 5 am* gives a line with a length; *felt* is past
+:::find where the line ends
+:::idea Look for the end of the line. Does it end today, or at some moment in the past?
+:::step The line starts at 5 am and has a length.
+… been working
+:::step It ends when she *felt* tired, a past moment.
+had
+:::answer **had been working**
+*Has been working* would mean that she is working even now.
+:::remember **Line up to now: *has been*. Line up to a past moment: *had been*.**
+```
+
+With such a line come two small words. **Since** marks the **starting point** (*since Monday, since 5 am*). **For** gives the **length** (*for two days*). You can see a starting point on a clock or calendar; you cannot see "two days" there.
+
+```watchout
+A length alone does not need *had been*. *Last night the dog **was barking** for a long time* is right, because no later moment closes the line. (APSC JE, PWD 2023)
+```
+
+Now look back. You did not learn twelve boxes. You met four tools, each made because the one before it left a question open.
 
 ```formula
-| | Past | Present | Future |
-|---|---|---|---|
-| **Simple** | wrote | writes / write | will write |
-| **Continuous** (be + -ing) | was/were writing | is/am/are writing | will be writing |
-| **Perfect** (have + V3) | had written | has/have written | will have written |
-| **Perfect continuous** (have been + -ing) | had been writing | has/have been writing | will have been writing |
-```
-
-V1, V2, V3 are the three forms of a verb: *write – wrote – written*. V3 is called the **past participle**.
-
-### What each form means
-
-```definition
-- **Simple present:** habits and facts that are always true. *She **sings** well. Water **boils** at 100 °C.*
-- **Present continuous:** an action going on now. *She **is singing** now.*
-- **Present perfect:** a past action whose result matters **now**, with no finished past time named. *I **have lost** my key* (so I cannot open the door now).
-- **Present perfect continuous:** an action that began in the past and is **still going on now**. *She **has been working** since 5 am* (and she is still working).
-- **Simple past:** an action finished at a known past time. *I **lost** my key yesterday.*
-- **Past continuous:** an action in progress at a past moment. *I **was reading** when he came.*
-- **Past perfect:** the **earlier** of two past actions. *The train **had left** before we reached.*
-- **Past perfect continuous:** an action that went on for some time **up to an earlier past moment**. *She **had been working** since 5 am, so she felt tired (at that later past moment).*
-```
-
-### The three most-tested tense rules
-
-**1. Present perfect never goes with a finished past time.** *Yesterday, last week, in 2020, ago* name a finished time, so they need the simple past.
-- *I **have met** him yesterday* ✗ → *I **met** him yesterday* ✓.
-
-**2. The earlier of two past actions takes the past perfect.**
-
-```example Two past actions (APGCL 2023)
-"The thief stole the cycle which he **bought** yesterday." Improve the underlined part.
-:::given
-The sentence above.
-:::find
-The correct form.
-:::step Put the two actions on a time line
-first the buying, then the stealing
-:::step Both are past; buying is the earlier one
-earlier past action takes had + V3
-:::answer
-**that he had bought yesterday.** *Has bought* is wrong twice: present perfect with *yesterday*, and not the earlier-past form.
-```
-
-**3. Since / for, and the perfect continuous.**
-- **since** + a **point** of time: *since Monday, since 5 am, since 2020*.
-- **for** + a **length** of time: *for two hours, for many months*.
-- An action that started at a point and is still going on now → **has/have been + -ing**: *She **has been working** since 5 am.*
-- The same, but measured up to a **past** moment → **had been + -ing**.
-
-```example Present or past perfect continuous? (APDCL 2023)
-"She felt exhausted as she **was working** since 5 am in the morning." Improve the part in italics.
-:::given
-Options: has been working / had been working / is working / none of the above.
-:::find
-The correct form.
-:::step The main verb "felt" is past
-the story is told in the past
-:::step The work began at 5 am and went on up to the moment she felt exhausted
-action continuing up to a past moment
-:::step That is the past perfect continuous
-had been + working
-:::answer
-**had been working.** *Has been working* would mean "still working now", which does not fit *felt*.
-```
-
-```watchout
-**Past continuous or past perfect continuous?** Use *had been + -ing* only when there is a **later past moment** to measure up to (*felt, came, when he arrived*). With no such moment, the plain past continuous is right: *Last night the dog **was barking** for a long time.* (A similar question came in the APSC PWD JE 2023 GS paper.)
-```
-
-### Stative verbs have no continuous form
-
-Some verbs describe a **state**, not an action. A state just *is*; it does not "go on and finish" like running. So these verbs are not used in the *-ing* form.
-
-- **Owning:** own, have (= possess), belong, possess, contain
-- **Thinking:** know, believe, understand, mean, remember, suppose
-- **Feeling:** like, love, hate, want, prefer, wish
-- **Seeming:** seem, appear (= seem), consist, resemble
-
-*Friends who **own** a farm* ✓, not *who are owning* (APGCL 2023). *I **know** him* ✓, not *I am knowing him*. *This box **contains** books* ✓.
-
-Some of these verbs can take *-ing* when they mean an **action**: *I am **having** lunch* (eating, not possessing). *She is **thinking** about the plan* (an act of thinking, not an opinion).
-
-### No future after when, if, as soon as, until, before, unless
-
-In a **time clause** or **condition clause**, English uses the **present** tense for a future meaning. The future is already shown by *will* in the main clause, so it is not repeated.
-
-- *I will call you when he **comes*** ✓ (not *will come*).
-- *If it **rains**, we will stay home* ✓.
-- *Wait here until I **return*** ✓.
-
-### After did, does, do, can, will, must: the base form
-
-A helping verb already carries the tense, so the main verb goes back to its base form (V1).
-- *He did not **go*** ✓, not *did not went*.
-- *Does she **know**?* ✓, not *does she knows*.
-- *You must **come*** ✓, not *must to come*.
-
-### Sequence of tenses
-
-If the main verb is in the past, the verb in the joined clause usually moves to a past form too.
-- *He said that he **was** ill* (not *is ill*).
-- *I knew that she **would** come* (not *will come*).
-- **Exception:** a universal truth stays in the present: *The teacher said that the earth **moves** round the sun.*
-
-## Part 3: Verb forms you must know
-
-### Irregular verbs that the exam uses
-
-Most verbs make V2 and V3 with *-ed* (*work, worked, worked*). The irregular ones must be known by heart. These came up in APSC papers or are common traps.
-
-| V1 | V2 (past) | V3 (past participle) |
+| Tool | What it answers | Example |
 |---|---|---|
-| bite | bit | **bitten** |
-| rise | rose | **risen** |
-| arise | arose | arisen |
-| lie (rest) | **lay** | lain |
-| lay (put) | **laid** | laid |
-| lie (tell a lie) | lied | lied |
-| hang (a thing) | hung | hung |
-| hang (a person, as punishment) | hanged | hanged |
-| bear (carry, give birth) | bore | borne / born |
-| begin | began | begun |
-| drink | drank | drunk |
-| swim | swam | swum |
-| ring | rang | rung |
-| write | wrote | written |
-| break | broke | broken |
-| choose | chose | chosen |
-| forbid | forbade | forbidden |
-| steal | stole | stolen |
-| fly | flew | flown |
-| draw | drew | drawn |
-| hurt / cost / cut / put / let / set | same | same |
-
-```example The passive needs V3 (APDCL 2023)
-Change the voice: "A dog bit her on her left leg."
-:::given
-Active sentence in the simple past.
-:::find
-The passive.
-:::step Passive = form of be + V3
-was + V3
-:::step V3 of bite
-bitten
-:::answer
-**She was bitten by a dog on her left leg.** *Was bit* is wrong because *bit* is V2.
+| **Simple** | what happens, what happened | *writes, wrote, will write* |
+| **Continuous** = be + -ing | was it in the middle? | *is / was / will be writing* |
+| **Perfect** = have + V3 | was it over before that? | *has / had / will have written* |
+| **Perfect continuous** = have been + -ing | how long did it go on till then? | *has / had / will have been writing* |
 ```
 
-### Lie / lay, rise / raise, sit / set
+### Verbs that cannot be filmed
 
-Each pair has one verb with **no object** (the subject itself moves or rests) and one verb **with an object** (the subject moves something else).
+You can film a man running. Can you film a man **owning** a farm? There is nothing to see. He just owns it, today and tomorrow.
 
-| No object (the subject itself) | Needs an object (moves something) |
+*Own, belong, contain, have* (possess), *know, believe, understand, like, love, want, seem* are **states**, not actions. The *-ing* form is a film camera, and a state gives it nothing to film.
+
+- *Friends who **own** a farm* ✓. *Friends who are owning a farm* ✗ (APGCL 2023).
+- *I **know** him* ✓. *I am knowing him* ✗.
+- But *I am **having** lunch* ✓: here *have* means eat, and eating can be filmed.
+
+### Two places where a word already did the job
+
+**After *when, if, until, as soon as, before, unless*:** *I will call you when he **comes**.* The word *will* has already told us that this is about the future. Saying *when he will come* tells it twice.
+
+**After *did, does, can, will, must*:** *He did not **go**.* The helper *did* already carries the past. The main verb can put its bag down and return to V1. *He did not went* ✗. *Does she **know**?* ✓
+
+### When the main verb is past, the rest follows
+
+*He said that he **was** ill. I knew that she **would** come.* We stand at a past moment and look from there. Only a truth that never ages stays as it is: *He said that the earth **moves** round the sun.*
+
+## Part 3: The shapes of a verb
+
+### V1, V2, V3: families, not a list
+
+Most verbs just add *-ed*. The old, daily verbs kept their old shapes. They look wild, but they walk in families. Say each family aloud.
+
+| Family | Members |
 |---|---|
-| **lie** = rest, be flat: lie – lay – lain – lying | **lay** = put down: lay – laid – laid – laying |
-| **rise** = go up: rise – rose – risen | **raise** = lift: raise – raised – raised |
-| **sit**: sit – sat – sat | **set** = place: set – set – set |
+| **i, a, u** | begin, began, **begun**; drink, drank, **drunk**; ring, rang, **rung**; swim, swam, **swum** |
+| **-en at the end** | write, wrote, **written**; rise, rose, **risen**; arise, arose, **arisen**; bite, bit, **bitten**; break, broke, **broken**; choose, chose, **chosen**; steal, stole, **stolen**; forbid, forbade, **forbidden** |
+| **-wn at the end** | fly, flew, **flown**; draw, drew, **drawn** |
+| **never change** | cut, put, let, set, hurt, cost |
+| **two meanings, two shapes** | hang a shirt: **hung**; hang a man: **hanged**. Bear a pain: bore, **borne**; a child is **born** |
 
-How to choose: ask **"is the subject doing it to something?"**
-- *A pair of sharp scissors **is lying** on the table.* The scissors rest; nothing is being put down → *lie*. (APGCL 2023) *Is laying* would mean the scissors are putting something down.
-- *She **laid** the book on the table* (put the book). *He **lay** down* (rested). *Prices have **risen*** (went up by themselves). *The shop has **raised** prices* (lifted them).
+Two words need V3 after them: **have** and the passive **be**. *It has **risen**. She was **bitten** by a dog.* (APDCL 2023: *was bit* ✗, because *bit* is V2.)
 
-### Verb + to-verb, or verb + -ing?
+### Lie and lay, rise and raise
 
-After some verbs the next verb takes **to + V1** (the infinitive); after others it takes **V1 + -ing** (the gerund). The logic: *to* points **forward**, towards a goal or a future act; *-ing* names an activity as a **thing** that already exists.
+Two cousins, always mixed up. One does it **alone**; the other does it **to something**.
 
-- **to + V1** (looking forward): *want, hope, decide, plan, aim, agree, refuse, promise, expect, manage, fail*. *He decided **to leave**. The department aims **to provide** data.*
-- **-ing** (the activity itself): *enjoy, avoid, finish, mind, suggest, deny, practise, consider, keep, give up, can''t help*. *She enjoys **singing**. Avoid **making** noise. Don''t **give up singing**.*
-- **Both, with a change of meaning:** *stop to smoke* (stop in order to smoke) vs *stop smoking* (give it up); *remember to post* (do not forget, future) vs *remember posting* (recall the past act).
+| Alone (no object) | To something (needs an object) |
+|---|---|
+| **lie**, lay, lain, lying: *I **lie** on the bed.* | **lay**, laid, laid, laying: *I **lay** the book on the bed.* |
+| **rise**, rose, risen: *Prices **rise**.* | **raise**, raised, raised: *The shop **raises** prices.* |
+| **sit**, sat, sat | **set**, set, set |
 
-```remember
-**After a preposition, a verb always takes -ing**, because a preposition must be followed by a noun, and the *-ing* form is the noun form of a verb.
-- *He is fond **of reading**. She succeeded **in raising** funds. Thank you **for coming**.*
-- *aim **at providing*** ✓ = *aim **to provide*** ✓; *aim to providing* ✗ (APDCL 2023).
+A hen shows it best. She **lies** down (alone). Then she **lays** an egg (an object!). The trouble comes only because yesterday''s form of *lie* is also *lay*: *Yesterday I **lay** in bed all day.* And to *lie*, not telling the truth, is a plain verb: *lied, lied*.
+
+### Two verbs together: "to go" or "going"?
+
+*To* is an old direction word: *to the market, to school*. Put it before a verb and it still points **forward**, to something not yet done. The *-ing* form is different. It turns the action into a **thing** that you can hold, like, or throw away.
+
+- Pointing forward: *want, hope, decide, plan, agree, promise, refuse, aim* **to do**. *He decided **to leave**.* The leaving is still ahead.
+- Holding a thing: *enjoy, avoid, finish, mind, suggest, keep, give up* **doing**. *I enjoy **singing**. Don''t give up **singing**.*
+
+Now one pair explains itself:
+
+- *He stopped **to smoke**.* He stopped walking; the smoking is ahead.
+- *He stopped **smoking**.* The thing he stopped is the smoking.
+
+And because *to* points at a goal, it also answers **"what for?"**: *She is working hard **to rise** high in life.* This is the **infinitive of purpose**. (*Infinitive* is only the name for *to + V1*.) You will use it in the lesson on joining sentences.
+
+### After a preposition, always the -ing form
+
+A preposition stands before a **noun**. If a verb wants that seat, it must first become a thing: *fond **of reading**, succeeded **in raising** funds, thank you **for coming**, aim **at providing***.
+
+Here is the trap. The word *to* has two jobs. Sometimes it is the arrow of *to go*. Sometimes it is an ordinary preposition, and then it wants *-ing*. **Test: can you put a noun after it?**
+
+- *I look forward to **the holiday*** ✓. So *I look forward to **meeting** you*.
+- *I am used to **the noise*** ✓. So *I am used to **working** late*.
+- *We object to **the plan*** ✓. So *We object to **being called***.
+- *We decided to the holiday* ✗. So *We decided to **go***.
+
+```example The two jobs of "to" (APDCL 2023)
+Improve: "English today is **closer to been** a world language than any other has been in history." (closer for been / closer upon been / closer to being / no correction)
+:::given *closer to* + some form of *be*
+:::find the form after *to*
+:::idea Try a noun: *closer to **the gate***. It works, so *to* is a preposition here.
+:::step Preposition: the verb must become a thing.
+being
+:::answer **closer to being**
+*Aim **to provide** data* (APDCL 2023) is the other job: you cannot say "aim to the data", so V1 follows.
+:::remember **If a noun fits after *to*, use *-ing*.**
 ```
-
-### When "to" is a preposition, not part of an infinitive
-
-In a few common phrases *to* is a **preposition**, so the verb after it takes **-ing**. The test: if you can put a noun after *to*, it is a preposition.
-
-- *look forward **to meeting** you* (you can say *look forward to the holiday*)
-- *be used **to working** late* (= be accustomed to)
-- *object **to being** called*, *be committed **to improving***, *with a view **to finding***
-- *closer **to being** a world language* (APDCL 2023: *closer to been* ✗)
-- *contribute **to making***, *devoted **to helping***
 
 ```watchout
-*used to + V1* (a past habit: *I used to **swim***) is different from *be used to + -ing* (accustomed: *I am used to **swimming***). The *be* makes the difference.
+*I **used to** swim* = I did it long ago, no more. *I **am used to** swimming* = it is no trouble to me. The small word *am* changes everything.
 ```
 
-## How the exam asks it
+## Short summary for the exam
+
+Everything here was explained above. If a line looks strange, go back to its story.
 
 ```remember
-- Find the subject by asking "who or what does it?"; ignore *of…, with…, along with…, as well as…* phrases.
-- *Each, every, either, neither, none, no one, everyone* → singular. *Either…or / neither…nor* → nearer subject.
-- *A pair of* → singular; *the number of* → singular; *a number of* → plural. *Advice, information, furniture, news* → singular, no plural form.
-- Finished past time (*yesterday, ago, last year*) → simple past, never present perfect.
-- Earlier of two past actions → had + V3. Going on up to a past moment → had been + -ing; up to now → has been + -ing.
-- Stative verbs (*own, know, believe, contain, belong*) take no -ing.
-- No *will* after *when, if, until, as soon as*.
-- *Did/does/can/must* + V1. Preposition + verb-ing (*look forward to meeting*).
-- Lie (rest) – lay – lain; lay (put) – laid – laid; bite – bit – bitten; rise – rose – risen.
+- Find the subject: ask "who or what?" and cover *of …, with …, along with …, as well as …*
+- *and* adds. *or, nor* → the nearer one decides.
+- *Each, every, either, neither, none, everyone* → one. *None of us*, never *nobody of us*.
+- *A pair of, the number of* → one. *A number of* → many. *One of the* + plural noun.
+- *News, advice, information, furniture, mathematics* → one. *Police, cattle, people* → many.
+- *Yesterday, ago, last year* → simple past, never *has done*.
+- Older of two past actions → *had* + V3. A line up to a past moment → *had been* + -ing; up to now → *has been* + -ing.
+- *since* + starting point, *for* + length.
+- *own, know, believe, contain, belong* → no -ing. No *will* after *when, if, until, as soon as*. *Did, can, must* + V1.
+- *lie, lay, lain* = rest; *lay, laid, laid* = put. A preposition takes *-ing*: *look forward to meeting*.
 ```
 
-**Typical APSC question:** Choose the correct verb: "The captain, along with his players, ___ arrived." (A) have (B) has (C) are (D) were. Answer: (B), because the subject is *the captain*.
+**Typical APSC question:** "The captain, along with his players, ___ arrived." (A) have (B) has (C) are (D) were. Answer: (B). Cover *along with his players*; one captain is left.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-conditionals'), 1, 'Conditionals, question tags, voice and narration', '## What this lesson covers
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-agreement-tense') AND cs.slug = 'main'), 'gs2-agree', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 170">
+<rect x="8.0" y="66.0" width="110.0" height="38.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="63.0" y="85.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">The prices</text><rect x="126.0" y="66.0" width="168.0" height="38.0" rx="6" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.1" stroke-dasharray="5 4"/><text x="210.0" y="85.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">of essential commodities</text><rect x="302.0" y="66.0" width="110.0" height="38.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="357.0" y="85.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">have risen</text><path d="M 63 62 C 90 14, 330 14, 357 56" fill="none" stroke="#1f9d55" stroke-width="2"/><polygon points="357.0,60.0 350.8,52.3 358.6,50.3" fill="#1f9d55"/><text x="210.0" y="14.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">many → many: the two must agree</text><text x="63.0" y="122.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">real subject</text><text x="210.0" y="122.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">noise: cover it</text><text x="357.0" y="122.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">verb</text><text x="210.0" y="152.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">What has risen? The prices.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-agreement-tense') AND cs.slug = 'main'), 'gs2-time', '<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 330">
+<text x="10.0" y="10.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">The older bead</text><line x1="20.0" y1="44.0" x2="330.0" y2="44.0" stroke="#8a8f98" stroke-width="1.4"/><line x1="300.0" y1="30.0" x2="300.0" y2="54.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="3 3"/><text x="300.0" y="63.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">now</text><text x="344.0" y="37.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">fire had gone out</text>
+<text x="344.0" y="52.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">when he came</text><circle cx="110" cy="44" r="6" fill="#8e4ec6"/><circle cx="210" cy="44" r="6" fill="#2f6bff"/><text x="110.0" y="63.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">had gone</text><text x="210.0" y="63.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">came</text><text x="10.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">The bridge to now</text><line x1="20.0" y1="124.0" x2="330.0" y2="124.0" stroke="#8a8f98" stroke-width="1.4"/><line x1="300.0" y1="110.0" x2="300.0" y2="134.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="3 3"/><text x="300.0" y="143.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">now</text><text x="344.0" y="117.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">I have lost</text>
+<text x="344.0" y="132.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">my key</text><circle cx="120" cy="124" r="6" fill="#1f9d55"/><path d="M 120 118 C 160 92, 260 92, 296 116" fill="none" stroke="#1f9d55" stroke-width="2"/><polygon points="298.0,119.0 288.4,116.5 293.5,110.2" fill="#1f9d55"/><text x="120.0" y="143.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">have lost</text><text x="10.0" y="170.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">A line up to now</text><line x1="20.0" y1="204.0" x2="330.0" y2="204.0" stroke="#8a8f98" stroke-width="1.4"/><line x1="300.0" y1="190.0" x2="300.0" y2="214.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="3 3"/><text x="300.0" y="223.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">now</text><text x="344.0" y="197.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">She has been</text>
+<text x="344.0" y="212.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">working</text><rect x="100" y="199" width="200" height="10" rx="4" fill="#d9822b"/><text x="100.0" y="223.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">since 5 am</text><text x="200.0" y="188.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">has been working</text><text x="10.0" y="250.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">A line up to a past moment</text><line x1="20.0" y1="284.0" x2="330.0" y2="284.0" stroke="#8a8f98" stroke-width="1.4"/><line x1="300.0" y1="270.0" x2="300.0" y2="294.0" stroke="#8a8f98" stroke-width="1.2" stroke-dasharray="3 3"/><text x="300.0" y="303.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">now</text><text x="344.0" y="277.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">She had been</text>
+<text x="344.0" y="292.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">working, so</text>
+<text x="344.0" y="307.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">she felt tired</text><rect x="60" y="279" width="150" height="10" rx="4" fill="#e5484d"/><text x="60.0" y="303.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">since 5 am</text><circle cx="212" cy="284" r="6" fill="#2f6bff"/><text x="212.0" y="303.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">felt</text><text x="135.0" y="270.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">had been working</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-conditionals'), 1, 'Conditionals, question tags, voice and narration', 'In the last lesson the verb learnt to carry number and time. But people do not only report facts. They also **imagine**, **ask for a nod**, **hide the doer**, and **pass on what others said**.
 
-The last lesson fixed the verb''s number and tense. This lesson covers four more things the exam does with verbs:
+Each of these gave trouble with the plain sentence. Each trouble was cured in the same place: the small **helping verb** at the front (*is, was, has, had, will, would, do, did*). So keep your eye on the helper all through this lesson.
 
-1. **Conditionals** (*if* sentences) and the **subjunctive** (*if I were, I wish I were*).
-2. **Question tags** (*…, doesn''t she?*).
-3. **Voice**: active and passive.
-4. **Narration**: direct and indirect (reported) speech.
+## Part 1: "If", or how far from the truth are you?
 
-All four follow from one idea: the **helping verb** (*is, was, has, had, will, would, can, do, did*) carries the tense, and the rest of the sentence is built around it. Keep your eye on the helping verb and these topics become mechanical.
+### First, the plain "if"
 
-## Part 1: Conditional sentences
+Mridul looks at the sky. *"If it **rains**, we **will stay** home."* It may really rain. This is an honest condition: a present form after *if*, and *will* in the result.
 
-### The idea
+(No *will* after *if*. You met the reason in the last lesson: one *will* in the sentence has already told us about the future.)
 
-A conditional sentence has two parts: the **if-clause** (the condition) and the **main clause** (the result). *If it rains (condition), we will stay home (result).*
+Some things are so sure that even *will* is not needed: *If you heat ice, it **melts**.*
 
-What changes from one type to another is **how real** the condition is. English shows "less real" by moving the verb **one step back into the past**. That single idea explains the whole table.
+### Its limit: how do I say that it is not true?
+
+Now Mridul dreams: *"If I am rich, I will buy a car."* His friend sits up. "Are you rich? Since when?" The plain form sounds like a real chance. English needed a way to say, **"I am only imagining."**
+
+The way it found is beautiful. The past is far from now. So to show that something is **far from the truth**, step the verb **back into the past**, though the time is still today:
+
+- *If I **were** rich, I **would buy** a car.* (I am not.)
+
+*Am* stepped back to *were*, and *will* stepped back to *would*. Both together, one step.
+
+### The next limit: what about a chance that is already gone?
+
+Yesterday he missed a call and lost the job. He wants to imagine a different **yesterday**. But the past form is already used up for dreams about today. So he takes **one more step back**:
+
+- *If I **had answered**, I **would have got** the job.* (I did not, and I did not.)
+
+![Each step away from the truth is one step back for both verbs](fig:gs2-ladder)
 
 ```formula
-| Type | How real? | If-clause | Main clause | Example |
-|---|---|---|---|---|
-| Zero | always true | present | present | If you heat ice, it **melts**. |
-| **First** | possible in future | **present** | **will** + V1 | If it **rains**, we **will stay** home. |
-| **Second** | unreal now / unlikely | **past** (*were*) | **would** + V1 | If I **were** rich, I **would buy** a car. |
-| **Third** | unreal past (did not happen) | **had** + V3 | **would have** + V3 | If you **had come**, you **would have met** her. |
+| Where are you? | After *if* | In the result | Example |
+|---|---|---|---|
+| It may happen (first) | present | **will** + V1 | *If it **rains**, we **will stay** home.* |
+| Only a dream about now (second) | past, ***were*** | **would** + V1 | *If I **were** rich, I **would buy** a car.* |
+| A chance already lost (third) | **had** + V3 | **would have** + V3 | *If I **had answered**, I **would have got** it.* |
 ```
 
-Read the table as a ladder:
-- First conditional: real present → *if + present*, *will*.
-- Second: one step less real → each verb one step back: present → **past**, *will* → **would**.
-- Third: about the past, which cannot be changed → one more step back: past → **past perfect** (*had* + V3), *would* → **would have** + V3.
+You need not remember the names *first, second, third*. Remember that **both verbs stand on the same step.** The examiner puts one on the wrong step. You bring it back.
 
-### The commonest error: mixing two types
-
-The two halves must come from the **same row**. Most exam questions give one half correct and ask you to fix the other.
-
-```example Fix the main clause (APGCL 2023)
-"He would surely assist me if I had requested him to do so." Improve the underlined part.
-:::given
-If-clause: *had requested* (had + V3).
-:::find
-The right main clause.
-:::step had + V3 in the if-clause
-third conditional (the request never happened)
-:::step Third conditional main clause
-would have + V3
-:::answer
-**would have surely assisted me.** The options with *will* belong to the first conditional, so they are out at once.
+```example One verb on the wrong step (APGCL 2023)
+Improve: "He **would surely assist me** if I had requested him to do so." (would have surely assisted / would surely assisted / will have surely assisted / will be assisting)
+:::given after *if*: *had requested*
+:::find the result verb on the same step
+:::idea *Had requested* tells us that the chance is lost. So the result must also be a lost one.
+:::step had + V3 is the last step.
+a lost chance
+:::step The result on that step is would have + V3.
+would have assisted
+:::answer **would have surely assisted me**
+Both options with *will* fall at once: *will* lives on the first step.
+:::remember ***Had* on one side, *would have* on the other.**
 ```
 
-```example Inverted condition (APGCL 2023)
+### When "if" goes missing
+
+In formal English *if* may drop out. Then the helper jumps to the front to mark its empty place:
+
+- *If you had come* → ***Had** you come*
+- *If I were you* → ***Were** I you*
+- *If you should need help* → ***Should** you need help*
+
+So when a sentence starts with *Had, Were* or *Should* and has no question mark, put the *if* back in your head and check the steps.
+
+```example The hidden "if" (APGCL 2023)
 Find the error: "Had you not (A) / reached in time (B) / we will have lost (C) / our lives (D)."
-:::given
-"Had you not reached" = "If you had not reached".
-:::find
-The wrong part.
-:::step If + had + V3
-third conditional
-:::step Main clause must be would have + V3
-"will have lost" is wrong
-:::answer
-**(C).** Correct: *Had you not reached in time, we **would** have lost our lives.*
+:::given *Had you not reached* = *If you had not reached*
+:::find the part on the wrong step
+:::idea Put *if* back first. Then it is an ordinary pair.
+:::step After *if*: had + V3.
+a lost chance (happily!)
+:::step So the result needs would have + V3.
+we **would** have lost
+:::answer **(C)**
+:::remember **Sentence starts with *Had*? Read it as *if … had*.**
 ```
 
-### Inverted conditionals (no "if")
+### Why "I were"?
 
-Formal English can drop *if* and put the helping verb first. The meaning does not change.
-- ***Had** you come* = If you had come (third).
-- ***Were** I rich* = If I were rich (second).
-- ***Should** you need help* = If you need help (first).
+*I were* sounds like a mistake. That is exactly its use. When you hear a strange form, you know that the thing is **not real**. So in dreams and wishes every person takes *were*:
 
-So when a sentence starts with *Had…, Were…, Should…* and is not a question, treat it as an *if*-clause.
+- *If she **were** a bird, she would fly.* (APGCL 2023) She is not a bird.
+- *I wish I **were** taller.*
+- *He talks as if he **were** the boss.* He is not.
 
-### The subjunctive "were"
+### Wish and "if only"
 
-For an **unreal** present condition or wish, English uses **were** with **every** subject, even *I, he, she, it*. Why? *Were* here is not the plural past; it is a special "unreal" form called the **subjunctive**. It signals "this is not true".
+*I wish* always means that the thing is not so. So the verb steps back in the same way:
 
-- *If she **were** a bird, she would fly.* (APGCL 2023: not *was*)
-- *If I **were** you, I would accept.*
-- *I wish I **were** taller.* (APDCL 2023)
-- *He talks as if he **were** the boss.* (he is not)
+- About now: *I wish I **knew** the answer.* (I do not.)
+- About a lost chance: *I wish I **had studied** harder.* (I did not.)
+- About someone''s habit: *I wish you **would stop** talking.*
 
-### Wish and if only
+***If only*** is *I wish* with a sigh. APDCL 2023 asked for "If only I were a bit taller" as a statement: ***I wish I were a bit taller.*** Keep *were*, and keep *taller*.
 
-*Wish* and *if only* always talk about something unreal, so they push the verb one step back:
+### Unless and lest: small words with a "not" inside
 
-| Wish about | Form | Example |
-|---|---|---|
-| the present | past / *were* | *I wish I **were** taller. If only I **knew** the answer.* |
-| the past | had + V3 | *I wish I **had studied** harder.* |
-| the future (others) | would + V1 | *I wish you **would** stop talking.* |
+- **Unless** grew out of the old words *on less than*. Today it means **if not**. The *not* is already inside. *Unless you work, you will fail* ✓. *Unless you do not work* ✗ says it twice.
+- **Lest** means **so that … not**, with fear in it. *Walk slowly lest you **should** fall.* Again no extra *not*, and *should* follows it.
 
-```example If only → statement (APDCL 2023)
-"If only I were a bit taller." Make it a statement.
-:::given
-Options: I wish I was a bit taller / I wish I was a bit tall / I wish I were a bit taller / I wish I had been a bit tall.
-:::find
-The statement form.
-:::step "If only" = "I wish"
-I wish …
-:::step Unreal present wish keeps the subjunctive
-were
-:::step Keep "taller" (comparative, as in the original)
-a bit taller
-:::answer
-**I wish I were a bit taller.**
-```
+## Part 2: The question tag, or asking for a nod
 
-### Unless, lest, provided
+In Hindi you add one small *na?* to any sentence, and the listener nods. Many of us do the same in English and add *isn''t it?* everywhere: *She sings well, isn''t it?*
 
-- **Unless = if not.** Never add another *not*: *Unless you work hard, you will fail* ✓; *Unless you do not work hard* ✗ (double negative).
-- **Lest = for fear that**, followed by **should** (or the bare verb): *Work hard lest you **should** fail.* Never *lest you should not*.
-- **Provided (that), as long as, in case** work like *if*: *You may go provided you **finish** your work.*
+**Its limit:** English listeners look for an *is* in the sentence, and there is none. English has no single tag for all sentences. It **builds a fresh one from the sentence itself**:
 
-## Part 2: Question tags
+1. Take the **helper** of the sentence. *He **is** late* → *is*.
+2. **Turn it over.** You said yes, so the tag asks, "or not?" You said no, so it asks, "or yes?"
+3. Put a **pronoun**.
 
-A question tag is a short question added at the end to ask for agreement: *It is hot, **isn''t it**?*
+*He is late, **isn''t he**? She cannot swim, **can she**?*
 
-### How a tag is built
+And if there is no helper at all? Then call the spare one: **do, does, did**.
 
-1. Take the **helping verb** of the sentence. If there is none, use **do / does / did** in the same tense.
-2. Flip it: **positive sentence → negative tag**; **negative sentence → positive tag**. (The tag asks "is it the other way?", so it takes the opposite form.)
-3. Use a **pronoun** for the subject.
-
-```example Tag with no helping verb (AEGCL 2023)
-"Pranita sings very well, ___?"
-:::given
-Positive sentence; verb *sings* (present, singular), no helping verb.
-:::find
-The tag.
-:::step No helping verb, present singular
+```example No helper in sight (AEGCL 2023)
+"Pranita sings very well, ___?" (does she / doesn''t she / isn''t she / aren''t she)
+:::given *sings*: today, one person, no helper
+:::find the tag
+:::idea Ask the sentence as a question: "**Does** she sing well?" The helper that comes out is the one for the tag.
+:::step Helper that comes out.
 does
-:::step Positive sentence → negative tag
+:::step The sentence says yes, so turn it over.
 doesn''t
-:::step Subject Pranita → pronoun
+:::step Pronoun for Pranita.
 she
-:::answer
-**doesn''t she?** *Isn''t she* is wrong because the sentence has no *is*.
+:::answer **doesn''t she?**
+*Isn''t she* needs an *is* in the sentence.
+:::remember **Make it a question. The helper that appears makes the tag, turned over.**
 ```
 
-```remember
-Special tags:
-- *I am right, **aren''t I**?* (not *amn''t I*)
-- *Let''s go, **shall we**?* — *Open the door, **will you / won''t you**?* (an order)
-- *Nobody / no one / none came, **did they**?* (these words are negative in sense → positive tag; the pronoun is *they*)
-- *He **hardly / seldom / scarcely** comes, **does he**?* (these words are negative → positive tag)
-- *Everybody / somebody is here, **aren''t they**?*
-- *There is a problem, **isn''t there**?* — *This is your bag, **isn''t it**?*
-- *He **has** a car* (possess) → *hasn''t he* or *doesn''t he*; *He **has** lunch at 1* (action) → *doesn''t he*.
-```
+A few tags look odd until you see the hidden word:
 
-## Part 3: Active and passive voice
+- *Nobody came, **did they**?* **No**body already says no. So do *hardly, seldom, scarcely, never, few*: *He hardly comes, **does he**?*
+- *Let us go, **shall we**?* The full question is "Shall we go?"
+- *Open the door, **will you**?* The full question is "Will you open it?"
+- *I am right, **aren''t I**?* English never got a comfortable *amn''t*.
+- *Everybody is here, **aren''t they**?* You see many people, so *they*.
 
-### The idea
+## Part 3: The passive, or who stands in the light
 
-In the **active voice** the subject **does** the action: *The dog bit her.* In the **passive voice** the subject **receives** the action: *She was bitten by the dog.*
+Mridul comes home without his purse. What does he shout? *"Someone has picked my pocket!"* That is **active**: the doer stands first.
 
-We use the passive when the receiver matters more, or the doer is unknown or obvious: *My pocket has been picked* (who did it is unknown).
+**Its limit:** who is this *someone*? Nobody knows. The most important place in the sentence is given to a person we know nothing about. At the police station he says: *"My **pocket has been picked**."* Now the light falls on the thing that matters. This is the **passive**.
 
-### How to change active → passive, step by step
+So the passive is not a trick for examiners. We use it when the doer is unknown, or everybody knows him, or he does not matter: *The bridge **was built** in 1987.*
 
-1. The **object** of the active sentence becomes the **subject** of the passive.
-2. The verb becomes **a form of "be" in the same tense + V3**.
-3. The old subject goes after **by** (often dropped when it is *someone, people, they*).
-4. Pronouns change case: *I → me, he → him, they → them* (and back).
+### How to turn the light
 
-Only a verb **with an object** can be made passive. *He sleeps* has no object, so it has no passive.
+1. The **object** walks to the front. (No object, no passive. *He sleeps*: nobody receives anything.)
+2. The main verb goes to **V3**.
+3. A form of **be** comes before it. It takes over the **time** from the old verb, exactly.
+4. The old doer goes to the end with *by*, or goes home if he is only *someone, people, they*.
 
-```formula
-**The "be" part copies the tense of the active verb:**
+![Turning a sentence round: the time must not change](fig:gs2-voice)
 
-| Active tense | Active | Passive (be + V3) |
+Step 3 is the one that is tested. Look how *be* wears the clothes of the old verb:
+
+| Active | What it says about time | Passive |
 |---|---|---|
-| Simple present | writes / write | **is / are** written |
-| Present continuous | is writing | **is being** written |
-| Present perfect | has written | **has been** written |
-| Simple past | wrote | **was / were** written |
-| Past continuous | was writing | **was being** written |
-| Past perfect | had written | **had been** written |
-| Simple future | will write | **will be** written |
-| Future perfect | will have written | **will have been** written |
-| Modal (can, must, should…) | can write | **can be** written |
-| Infinitive | to write | **to be** written |
-```
+| *writes* | daily | ***is** written* |
+| *is writing* | in the middle | ***is being** written* |
+| *has written* | bridge to now | ***has been** written* |
+| *wrote* | past | ***was** written* |
+| *was writing* | in the middle, past | ***was being** written* |
+| *had written* | the older one | ***had been** written* |
+| *will write* | future | ***will be** written* |
+| *can / must write* | after a helper | ***can be / must be** written* |
 
-Perfect continuous tenses (*has been writing*) and the future continuous are not normally made passive.
-
-```example Present perfect (APDCL 2023)
-"Someone has picked my pocket." Change the voice.
-:::given
-Active, present perfect; object *my pocket*; subject *someone*.
-:::find
-The passive.
-:::step Object becomes subject
-My pocket
-:::step Present perfect passive = has been + V3
+```example Keep the time (APDCL 2023)
+Change the voice: "Someone has picked my pocket." (was picked / has been picked / had been picked / someone had picked)
+:::given *has picked*: the bridge to now
+:::find the passive with the same time
+:::idea The pocket moves to the front. The *has* must stay, because the loss still matters now.
+:::step Object to the front.
+My pocket …
+:::step *has* stays, *be* becomes *been*, then V3.
 has been picked
-:::step "by someone" adds nothing
+:::step *By someone* tells nothing.
 drop it
-:::answer
-**My pocket has been picked.** *Was picked* changes the tense.
+:::answer **My pocket has been picked.**
+*Was picked* and *had been picked* changed the time.
+:::remember **Only the light moves. The time stays.**
 ```
 
-```example Future with an exclamation (APDCL 2023)
-"Alas! We shall hear his voice no more." Change the voice.
-:::given
-Future simple; object *his voice*.
-:::find
-The passive.
-:::step Object becomes subject
-His voice
-:::step Future passive = will be + V3
-will be heard
-:::step Keep "Alas!" and "no more"; drop "by us"
-Alas! … no more
-:::answer
-**Alas! His voice will be heard no more.**
-```
+More from the same paper, APDCL 2023. Say each step to yourself.
 
-### Two subjects joined, or two clauses
+- *A dog bit her on her left leg.* → *She **was bitten** by a dog on her left leg.* *Bit* is past, so *was*. After *be* comes V3, *bitten*.
+- *Alas! We shall hear his voice no more.* → *Alas! His voice **will be heard** no more.* *Shall hear* is future, so *will be*. The *Alas!* and the *no more* stay.
+- *All desire wealth and some acquire it.* → *Wealth is desired by all and (is) acquired by **some**.* Two small sentences, so turn both. *Some* must not become *few*; that changes the meaning.
 
-Change each clause on its own and keep the words exactly: *All desire wealth and some acquire it* → *Wealth is desired by all and (is) acquired by **some*** (APDCL 2023). Changing *some* to *few* changes the meaning.
+### When there are two objects
 
-### Questions in the passive
+*They gave him a chair.* He receives something, and the chair is also given. Two objects, so either one can walk into the light: *He was given a chair. A chair was given to him.*
 
-Keep question order: helping verb **before** the subject.
-- *Did he write the letter?* → ***Was** the letter written by him?*
-- *Who taught her to dance?* → ***By whom was** she taught to dance?* (APDCL 2023) — *who* (subject) becomes *by whom*, and the question order stays: *was she*, not *she was*.
-- *Whom did you invite?* → *Who was invited by you?*
-- *Has the villain been caught?* (passive) → *Has someone caught the villain?* (active)
-
-### Orders and requests
-
-Use **let** + object + **be** + V3:
-- *Shut the door.* → *Let the door **be shut**.*
-- *Please help me.* → *You are requested to help me.*
-
-### Verbs with two objects
-
-*They refused him admittance* has two objects: *him* (person) and *admittance* (thing). Either can become the passive subject:
-- *He was refused admittance.* (person first, the usual one)
-- *Admittance was refused to him.*
-
-```example Passive to active (APDCL 2023)
-"He was refused admittance." Change the voice.
-:::given
-The sentence is already passive (*was refused*).
-:::find
-The active form.
-:::step The doer is not named, so use "they"
-They
-:::step Passive past → active simple past
+```example Back to active (APDCL 2023)
+Change the voice: "He was refused admittance." (Admittance was refused to him / He was refused admittance / They refused to admit him / They refused him admittance)
+:::given passive already: *was refused*; no doer named
+:::find the active sentence
+:::idea The sentence is already in the dark about the doer. To make it active, somebody must stand in front again. When we do not know him, *they* will do.
+:::step Put a doer in front.
+They …
+:::step *was refused* is past, so the active verb is past.
 refused
-:::step Both objects come back after the verb
+:::step Both objects go back behind the verb.
 him admittance
-:::answer
-**They refused him admittance.** *Admittance was refused to him* is just another passive, so it is not a change of voice.
+:::answer **They refused him admittance.**
+*Admittance was refused to him* is still passive: only the other object came into the light. *They refused to admit him* has the meaning, but changes the words.
+:::remember **"Change the voice" means active ↔ passive, not one passive to another.**
 ```
 
-## Part 4: Direct and indirect speech (narration)
+### Questions and orders
 
-### The idea
+A question must still look like a question after the change: **the helper stands before the subject.**
 
-**Direct speech** gives the speaker''s exact words in quotation marks: *He said, "I am tired."* **Indirect (reported) speech** reports the meaning without the exact words: *He said that he was tired.*
+- *Did he write it?* → ***Was it** written by him?*
+- *Who taught her to dance?* → ***By whom was she** taught to dance?* (APDCL 2023) The doer *who* now stands after *by*, so it becomes *whom*. And then *was she*, not *she was*, because we are still asking.
 
-When we report, we stand at a **later time and another place** than the speaker. So three things shift: the **tense** moves back, the **pronouns** change to fit the reporter, and words of **time and place** change.
+An order has no visible doer, so we use *let*: *Shut the door.* → *Let the door **be shut**.* A polite request becomes *You are requested to …*
 
-### Step 1: Reporting verb
+## Part 4: Passing on a message
 
-- Statement: *said* → *said* / *told + person*: *He told me that…*
-- Question: *said* → **asked / enquired**.
-- Order or request: *said* → **ordered / told / requested / advised** + **to** + V1.
-- Exclamation: *exclaimed with joy / sorrow*.
+On Monday, in Tezpur, Haren tells Mridul: **"I will come here tomorrow."**
 
-### Step 2: Tense moves one step back (when the reporting verb is past)
+On Wednesday, in Guwahati, the boss asks, "What did Haren say?" If Mridul repeats the words, *"I will come here tomorrow"*, everything is wrong. **I**? It is not Mridul who comes. **Here**? Not Guwahati. **Tomorrow**? Not Thursday.
 
-| Direct | Indirect |
-|---|---|
-| is / am / are | was / were |
-| writes | wrote |
-| is writing | was writing |
-| has written | had written |
-| wrote | had written |
-| will / can / may | would / could / might |
+He can put Haren''s exact words in inverted commas. That is **direct speech**. Or he can stand where he is, on Wednesday, in Guwahati, and tell the **meaning** from there. That is **indirect speech**:
 
-The tense does **not** change when the reporting verb is present (*He says, "I am tired"* → *He says that he is tired*) or when the words state a universal truth (*The sun rises in the east*).
+*Haren said that **he would come there the next day**.*
 
-### Step 3: Pronouns and time words
+Every change has the same cause: **another speaker, a later time, another place.**
 
-- Pronouns follow the reporter''s point of view: *He said to me, "**I** will help **you**"* → *He told me that **he** would help **me***.
-- **now → then, today → that day, tomorrow → the next day, yesterday → the previous day, here → there, this → that, ago → before.**
-
-### Questions: use statement word order
-
-A reported question is no longer a question, so it loses the question order and the question mark.
-
-- **Wh-question:** keep the wh-word: *He said, "Where do you live?"* → *He asked where **I lived**.* (not *where did I live*)
-- **Yes/no question:** add **if / whether**: *He said, "Have you taken your tea?"* → *He asked **whether we had taken** our tea.* (APDCL 2023: *had we taken* ✗)
-
-```example Reported yes/no question (APDCL 2023)
-"He asked **had we taken** our tea." Choose the acceptable form.
-:::given
-Options: whether we taken / whether we took / whether we have taken / whether we had taken.
-:::find
-The correct reported question.
-:::step Yes/no question → whether
-whether …
-:::step Statement order
-we had taken (subject before verb)
-:::step Reporting verb asked is past; have taken → had taken
-had taken
-:::answer
-**whether we had taken.**
-```
-
-The same statement-order rule holds in any question placed inside a sentence (a noun clause): *Tell me where **you live*** ✓, not *where do you live* (APDCL 2023, see the sentence-skills lesson).
-
-### Orders and requests
-
-*He said to me, "Shut the door."* → *He **ordered me to shut** the door.*
-*She said, "Please help me."* → *She **requested** me **to help** her.*
-Negative: *"Don''t go"* → *told me **not to go***.
-
-## How the exam asks it
-
-```remember
-- Conditionals: first = if + present, will; second = if + past/were, would; third = if + had + V3, would have + V3. Never mix rows.
-- *Had you…, Were I…, Should you…* at the start = an *if*-clause.
-- Unreal wish or condition → *were* for every person. *Unless* = if not; no extra *not*.
-- Tag: helping verb (or do/does/did), opposite polarity, pronoun. *Nobody… did they? I am… aren''t I? Let''s… shall we?*
-- Passive = be (same tense) + V3. *Has picked → has been picked; shall hear → will be heard; who → by whom (with question order).*
-- Reported speech: tense one step back; questions take statement order; yes/no → whether/if.
-```
-
-**Typical APSC question:** "If he ___ harder, he would have passed." (A) worked (B) had worked (C) works (D) has worked. Answer: (B), because *would have passed* is the third conditional.
-', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-prepositions'), 1, 'Prepositions, phrasal verbs and fixed phrases', '## What a preposition does
-
-```definition
-A **preposition** is a small word placed **before a noun or pronoun** to show how that noun is related to another word: place (*in the room*), time (*at 9 pm*), direction (*into the house*), cause (*died of cholera*), and so on.
-```
-
-Prepositions are the biggest single source of APSC fill-in-the-blank questions: in the 2023 papers alone, APDCL asked six in a row (Q50–55) and AEGCL asked three. Some prepositions follow a clear logic (time and place). Many others are **fixed partners** of a particular word and must simply be learnt, the way you learn a person''s name. This lesson does the logical ones first, then the fixed partners, then phrasal verbs.
-
-## Part 1: At, on, in — the logic
-
-Think of three sizes of "container":
-
-| | **at** (a point) | **on** (a surface / a day) | **in** (inside a space / a period) |
-|---|---|---|---|
-| **Time** | at 9 pm, at noon, at night, at the moment | on Monday, on 15 August, on my birthday | in May, in 2026, in the morning, in summer, in two hours |
-| **Place** | at the station, at the door, at home, at school | on the table, on the wall, on the road, on page 5 | in the room, in Guwahati, in India, in the box |
-
-The logic: **at** treats the time or place as a single **point**; **on** as a **surface** (a day is a "flat" unit on a calendar); **in** as something with **space inside** (a month, a year, a city).
-
-- *They will leave the school **at** 9 PM.* (a clock time is a point) (AEGCL 2023)
-- *in the morning / in the evening* but *at night*; *on Monday morning* (the day decides).
-
-```remember
-**Arrive, reach, home**
-- **arrive at** a small place (station, airport, office); **arrive in** a city or country (*arrived in Delhi*).
-- **reach** takes **no** preposition: *reached the station* (not *reached at*).
-- **home** after a verb of motion takes **no** preposition: *go home, come home, reach home, **arrived home*** (APGCL 2023: *arrived in home* ✗). But *at home* when there is no motion: *She is at home.*
-```
-
-### Time words that are often confused
-
-- **since** + a point (*since Monday*); **for** + a length (*for two days*); **from** … **to/till** for a start and end (*from 9 to 5*).
-- **by** = not later than (*finish it by Friday*); **until/till** = up to that time (*wait until Friday*).
-- **in** = at the end of a period (*I will come in an hour*); **within** = before the end of it (*within an hour*).
-- **during** + a noun (*during the war*); **while** + a clause (*while he was asleep*).
-
-### Place and direction words
-
-- **in** (position) / **into** (movement inside): *He is in the room. He walked into the room.*
-- **on** (position) / **onto** (movement on to a surface).
-- **between** two; **among** more than two: *Divide it between the two brothers / among the four of them.*
-- **beside** = next to; **besides** = in addition to.
-- **across** = from one side to the other of a surface; **through** = from one end to the other of a space (*through the forest, through the tunnel*).
-
-## Part 2: Fixed partners (learn them like names)
-
-Here the preposition is fixed by the word before it. The logic is often historical, so the fastest way is to learn the pair as **one unit**: say "angry-with-a-person" as one word.
-
-### Partners of verbs
-
-| Phrase | Example |
-|---|---|
-| quarrel **with** a person, **over / about** a thing | *They quarrelled **over** a plot of land.* (AEGCL 2023) |
-| die **of** a disease; **from** a wound or cause; **by** violence | *He died **of** cholera.* (APDCL 2023) |
-| hanker **after / for** (long for) | *It is bad to hanker **after** wealth.* (APDCL 2023 key: *after*) |
-| comply **with**, abide **by**, conform **to** | *comply with the rules* |
-| prefer A **to** B | *I prefer tea **to** coffee* (never *than*) |
-| insist **on**, depend **on**, rely **on** | *He insisted **on** going.* |
-| accuse **of**; charge **with** | *accused **of** theft; charged **with** theft* |
-| congratulate **on**; apologise **to** a person **for** a thing | |
-| agree **with** a person, **to** a proposal, **on** a point | |
-| consist **of**; belong **to**; refer **to**; object **to** | |
-| divide **into**; translate **into** | |
-| look **at** (point the eyes); glance **at / over / through** | *He just glanced **at / over** the letter.* |
-| succeed **in**; persist **in**; believe **in** | *succeeded **in** raising funds* |
-
-### Partners of adjectives and nouns
-
-| Phrase | Example |
-|---|---|
-| angry **with** a person, **at / about** a thing or act | *The teacher was angry **at** his misconduct.* (APDCL 2023) |
-| familiar **to** a person; familiar **with** a thing | *Your face is familiar **to** me.* (APDCL 2023) *I am familiar **with** this road.* |
-| confidence **in**; faith **in**; interest **in** | *He has no confidence **in** his friends.* (APDCL 2023) |
-| pity **for** (the feeling); **have / take pity on** (the act) | *He has no pity **for** the poor.* (APDCL 2023 key: *for*) |
-| a gift **from** someone, **to / for** someone | *The watch is a gift **from** my father.* (AEGCL 2023) |
-| superior / inferior / senior / junior / prior **to** | *He is senior **to** me* (these Latin words never take *than*) |
-| married **to**; engaged **to** | |
-| independent **of**; dependent **on** | |
-| fond **of**; proud **of**; afraid **of**; aware **of**; capable **of** | |
-| good **at**; bad **at**; clever **at** | |
-| responsible **to** a person, **for** a thing | |
-| different **from**; similar **to**; identical **with / to** | |
-| key **to**; solution **to**; answer **to** | |
-| pertinent / relevant **to** | *answers pertinent **to** the question* (APGCL 2023) |
-
-### Verbs that take NO preposition
-
-These verbs take their object **directly**. Adding a preposition is a classic "spot the error" trap.
-
-- **discuss** a topic: *We discussed her project* (not *discussed on / about*) (APDCL 2023)
-- **reach** a place; **enter** a room; **attend** a meeting; **resemble** someone; **marry** someone; **order** something; **request** something (*request your help*, not *request for*); **answer** a question; **accompany** someone; **ask** someone (*ask him*, not *ask to him*).
-- **fight** a fire / a battle / an election: *fighting **the fire*** (APDCL 2023 marks *fighting against the fire* as the error). *Fight **against*** is used for a cause, an evil or an enemy you oppose: *fight against corruption, fight against injustice*.
-
-```watchout
-**Extra words** are a favourite error. These pairs already contain the meaning of the extra word, so it is wrong:
-*return back, revert back, repeat again, discuss about, cope up with* (say *cope with*), *combine together, enter into the room* (say *enter the room*), *ascend up, descend down*.
-```
-
-## Part 3: Phrasal verbs
-
-### What they are
-
-```definition
-A **phrasal verb** is a verb + a small word (*up, out, off, on, in, by, back, down*) that together have **a new meaning** you cannot always guess from the parts: *give up* = stop trying; *put off* = postpone.
-```
-
-Why can''t you guess them? The small word often adds a picture: *up* = completely or upward (*use up, eat up*), *out* = to the end or into view (*bring out, find out*), *on* = continuing (*drag on, carry on*), *off* = away or stopped (*call off, put off*), *back* = returning (*look back*). Use the picture as a hint, then check the meaning below.
-
-| Phrasal verb | Meaning | Example |
+| What changed | Direct | Indirect |
 |---|---|---|
-| **drag on** | go on for too long | *The custody battle **dragged on** for months.* (AEGCL 2023) |
-| drag down | make worse or sadder | |
-| **look back on** | think about the past | *He started to **look back on** his life.* (AEGCL 2023) |
-| look after | take care of | |
-| look into | investigate | |
-| look up to | respect | |
-| look forward to | wait eagerly for (+ -ing) | |
-| **put by** | save for later | *Put **by** something for the rainy days.* (APDCL 2023, our answer) |
-| put off | postpone | |
-| put up with | tolerate | |
-| put up | give someone a place to stay; raise | |
-| put out | extinguish (a fire) | |
-| put in | spend (time, effort); install | |
-| **bring out** | publish; make clear | *Nationalists **brought out** newspapers.* (APDCL 2023) |
-| bring up | raise (a child); mention | |
-| bring about | cause to happen | |
-| **give up** | stop; abandon | *Don''t **give up** singing.* (APSC PWD JE 2023) |
-| give in | surrender | |
-| give away | give free; reveal | |
-| give off | send out (smell, heat) | |
-| call off | cancel | |
-| call on | visit | |
-| carry out | perform | |
-| carry on | continue | |
-| break down | stop working; lose control | |
-| break out | start suddenly (war, fire) | |
-| get along / on with | have a friendly relationship | |
-| get over | recover from | |
-| make up for | compensate | |
-| make out | understand | |
-| turn down | reject | |
-| turn up | arrive, appear | |
-| run out of | have no more | |
-| set up | establish | |
-| take after | resemble (a parent) | |
-| take up | begin (a hobby, job) | |
-| come across | find by chance | |
-| go through | examine; suffer | |
+| the speaker | I, my, you | he, his, me |
+| the time | is, has, will, can; wrote | was, had, would, could; had written |
+| | now, today, tomorrow, yesterday, ago | then, that day, the next day, the previous day, before |
+| the place | here, this | there, that |
 
-**Nouns made from phrasal verbs:** *handout* = free money or food given to the needy (*too proud to ask for **handouts***, AEGCL 2023); *breakdown*, *outbreak*, *setback*, *drawback*, *hand-me-downs* (used clothes passed on).
+The verb goes one step back, because on Wednesday Monday is past. If you say *Haren **says** …*, no time has passed, and nothing moves back. Nor does a truth that never ages: *He said that the sun **rises** in the east.*
 
-## Part 4: Fixed word pairs (collocations)
+*Said to me* becomes *told me*: *He **told me** that he was tired.*
 
-```definition
-A **collocation** is a pair of words that English speakers always put together. Another word with the same meaning sounds wrong: we **exchange views**, not *exchange opinions*; we **make a mistake**, not *do a mistake*.
+### Passing on a question
+
+*"Have you taken your tea?"* he asked. When you pass this on, are **you** asking anybody? No. You are only telling. So the question becomes a plain statement: **subject first, then verb**, and no question mark.
+
+One more thing is missing. A yes-or-no question has no question word to hang on to. So we give it a hook: **whether** or **if**.
+
+```example A question that is no longer a question (APDCL 2023)
+Correct: "He asked **had we taken** our tea." (whether we taken / whether we took / whether we have taken / whether we had taken)
+:::given *He asked* … and a yes-or-no question
+:::find the reported form
+:::idea Nobody is asking now. So the words must stand in the order of a statement, behind a hook.
+:::step Yes-or-no question: give it a hook.
+whether …
+:::step Statement order: subject, then verb.
+we … taken
+:::step *have taken* goes one step back.
+had taken
+:::answer **whether we had taken**
+:::remember **Hook, subject, verb. *Whether we had*, never *had we*.**
 ```
 
-| Collocation | Not |
-|---|---|
-| **exchange views** (APDCL 2023) | exchange opinions / words |
-| **make** a mistake, a decision, progress, an effort | do a mistake |
-| **do** homework, a favour, one''s duty, business | make homework |
-| **take** a decision / a step / a chance | |
-| **pay** attention / a visit / a compliment | give attention |
-| **heavy** rain / traffic; **strong** tea; **high** wind | big rain, powerful tea |
-| **commit** a crime / suicide; **bear** a loss | do a crime |
-| **lay** the foundation; **pass** a law / a resolution | |
-| **bring out** a newspaper; **deliver** a speech / a lecture | |
+If the question already has a word like *where* or *why*, that word is the hook: *He asked me **where I lived***, not *where did I live*. The same thing happens in *Tell me **where you live***. You will meet it again in the next lessons, because APSC likes it.
 
-## Part 5: Fixed phrases that are often broken
+### Passing on an order
 
-- **door to door** (not *doors to doors*), **hand in hand**, **side by side**, **day by day**, **face to face** (APGCL 2023)
-- **one of the** + plural noun: *one of the best **players***
-- **as soon as**; **no sooner … than**; **hardly / scarcely … when**: *No sooner had he left **than** it rained.* (*No sooner … then* ✗; APSC PWD JE 2023 tested this.)
-- **too … to** (*too proud to ask*); **so … that** (*so proud that he would not ask*). Never *too … that*.
-- **lest … should**: *Work hard lest you **should** fail.*
-- **It is time / high time** + past tense: *It is time we **left**.*
-- **the reason is that** (not *the reason is because*); **between you and me** (not *I*).
+An order points forward, so *to + V1* fits: *"Shut the door."* → *He **ordered me to shut** the door.* A request: *She **requested me to help** her.* With no: *He told me **not to go**.*
 
-```example Phrasal verb from the picture of the particle (AEGCL 2023)
-"The custody battle for the child ___ for many months." (A) dragged of (B) dragged down (C) dragged on (D) dragged in
-:::given
-"for many months" = continuing a long time.
-:::find
-The phrasal verb.
-:::step "on" gives the picture of continuing
-dragged on
-:::step "dragged down" means made worse; "of" and "in" make no phrasal verb here
-eliminate A, B, D
-:::answer
-**(C) dragged on** = went on for too long.
-```
-
-## How the exam asks it
+## Short summary for the exam
 
 ```remember
-- Time: **at** a point (9 pm), **on** a day (Monday), **in** a period (May, 2026, the morning).
-- *arrive home / reach home* (no preposition); *arrive at* a place, *in* a city.
-- No preposition after *discuss, reach, enter, attend, resemble, marry, request, fight (a fire)*.
-- Fixed partners: *angry with a person, at a thing; familiar to a person, with a thing; die of a disease; confidence in; senior to; prefer to; comply with; quarrel with a person over a thing.*
-- Extra words are errors: *return back, discuss about, cope up with*.
-- Phrasal verbs: *put by* = save, *put off* = postpone, *bring out* = publish, *give up* = stop, *drag on* = go on too long.
-- Collocations: *exchange views, make a mistake, pay attention, heavy rain.*
+- *If* + present → *will*. *If* + past (*were*) → *would*. *If* + *had* + V3 → *would have* + V3. Both verbs on the **same step**.
+- *Had you …, Were I …, Should you …* = *if* is hidden.
+- Not real → *were* for everybody: *if she were, I wish I were, as if he were*.
+- *Unless, lest* already hold a *not*. *Lest … should*.
+- Tag: the helper that comes out in the question, turned over, with a pronoun. *Nobody came, did they? Let us go, shall we? I am, aren''t I?*
+- Passive = *be* in the **same time** + V3. *Has picked → has been picked. Bit → was bitten. Shall hear → will be heard.*
+- *Who taught her?* → *By whom **was she** taught?* *He was refused admittance* → *They refused him admittance.*
+- Reported speech: one step back; new pronouns, times, places. Questions: *whether* or the question word, then **subject before verb**.
 ```
 
-**Typical APSC question:** Fill in the blank: "He is senior ___ me by two years." (A) than (B) to (C) from (D) over. Answer: (B); *senior, junior, superior, inferior, prior* take *to*.
+**Typical APSC question:** "If he ___ harder, he would have passed." (A) worked (B) had worked (C) works (D) has worked. Answer: (B). *Would have passed* is a lost chance, so the other verb stands on the same step.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-sentence'), 1, 'Completion, improvement, error spotting, rearranging', '## What this lesson covers
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-conditionals') AND cs.slug = 'main'), 'gs2-ladder', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 250">
+<rect x="118.0" y="22.0" width="314.0" height="46.0" rx="6" stroke="#1f9d55" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.12"/><text x="8.0" y="45.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">It may happen</text><text x="190.0" y="45.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">rains</text><text x="350.0" y="45.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">will stay</text><line x1="190.0" y1="72.0" x2="190.0" y2="92.0" stroke="currentColor" stroke-width="1.8"/><polygon points="190.0,92.0 185.9,83.0 194.1,83.0" fill="currentColor"/><line x1="350.0" y1="72.0" x2="350.0" y2="92.0" stroke="currentColor" stroke-width="1.8"/><polygon points="350.0,92.0 345.9,83.0 354.1,83.0" fill="currentColor"/><text x="270.0" y="83.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one step back</text><rect x="118.0" y="96.0" width="314.0" height="46.0" rx="6" stroke="#d9822b" stroke-width="1.6" fill="#d9822b" fill-opacity="0.12"/><text x="8.0" y="119.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Only a dream</text><text x="190.0" y="119.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">were</text><text x="350.0" y="119.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">would buy</text><line x1="190.0" y1="146.0" x2="190.0" y2="166.0" stroke="currentColor" stroke-width="1.8"/><polygon points="190.0,166.0 185.9,157.0 194.1,157.0" fill="currentColor"/><line x1="350.0" y1="146.0" x2="350.0" y2="166.0" stroke="currentColor" stroke-width="1.8"/><polygon points="350.0,166.0 345.9,157.0 354.1,157.0" fill="currentColor"/><text x="270.0" y="157.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one step back</text><rect x="118.0" y="170.0" width="314.0" height="46.0" rx="6" stroke="#e5484d" stroke-width="1.6" fill="#e5484d" fill-opacity="0.12"/><text x="8.0" y="193.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">Chance is gone</text><text x="190.0" y="193.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">had come</text><text x="350.0" y="193.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">would have met</text><text x="190.0" y="10.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">if …</text><text x="350.0" y="10.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">result</text><text x="275.0" y="240.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Both verbs always stand on the same step.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-conditionals') AND cs.slug = 'main'), 'gs2-voice', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 190">
+<rect x="8.0" y="20.0" width="110.0" height="36.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="63.0" y="38.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Someone</text><rect x="160.0" y="20.0" width="110.0" height="36.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="215.0" y="38.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">has picked</text><rect x="312.0" y="20.0" width="110.0" height="36.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="367.0" y="38.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">my pocket</text><rect x="8.0" y="128.0" width="110.0" height="36.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="63.0" y="146.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">My pocket</text><rect x="140.0" y="128.0" width="150.0" height="36.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#1f9d55" fill-opacity="0.15"/>
+<text x="215.0" y="146.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">has been picked</text><rect x="312.0" y="128.0" width="110.0" height="36.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15" stroke-dasharray="5 4"/>
+<text x="367.0" y="146.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">(by someone)</text><line x1="360.0" y1="60.0" x2="76.0" y2="123.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="76.0,123.0 83.9,117.1 85.7,125.0" fill="#2f6bff"/><line x1="64.0" y1="60.0" x2="354.0" y2="123.0" stroke="#8a8f98" stroke-width="1.6" stroke-dasharray="5 4"/><polygon points="354.0,123.0 344.3,125.0 346.1,117.1" fill="#8a8f98"/><line x1="215.0" y1="60.0" x2="215.0" y2="123.0" stroke="#1f9d55" stroke-width="1.8"/><polygon points="215.0,123.0 210.9,114.0 219.1,114.0" fill="#1f9d55"/><text x="215.0" y="8.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">active</text><text x="215.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">passive: has stays has</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-prepositions'), 1, 'Prepositions, phrasal verbs and fixed phrases', 'Why do we die **of** cholera but **from** a wound? Why are we angry **with** a man but **at** his mistake? Most books print a long list and say, "Learn it."
 
-Most APSC English questions are not "name the rule" questions. They hand you a sentence and ask you to **complete** it, **improve** it, **find the error**, **rearrange** it, or **change its form**. Each type has a method. This lesson gives the method for each, with the logic, and shows it on real APSC 2023 questions. The rules the methods use (agreement, tense, prepositions, articles, conjunctions) are taught in the other lessons of this chapter; links are given where you need them.
+There is a better way. Each small word began as a **picture that you can see**: a point, a table top, a box, an arrow, two people face to face. Later people used the same picture for things that cannot be seen, like anger, death and time. If you keep the picture, most of the list explains itself.
 
-## Part 1: Phrases, clauses and the three kinds of sentence
+So this lesson has about ten pictures, not two hundred phrases.
 
-You need these three words to understand transformation questions ("combine using a noun clause", "make it a complex sentence").
+## What came first, and why these small words were needed
+
+*Mridul table.* What about them? Is he on it, under it, near it? In old English the ending of the noun carried a part of this meaning, as in Sanskrit or Assamese (*ghor, ghor**ot**, ghor**oloi***: house, in the house, to the house). With time English lost those endings. Then the listener could not tell who was where. So small separate words took over the work, and they stand **before** the noun.
 
 ```definition
-- A **phrase** is a group of words **without** its own subject + verb: *in the morning, to rise high, taking a taxi*.
-- A **clause** is a group of words **with** its own subject + verb: *he takes a taxi, where you live*.
-- A **main (independent) clause** makes sense alone: *Return the pen.*
-- A **subordinate (dependent) clause** cannot stand alone; it does a job inside the main clause: *that I gave you* (tells which pen).
+A **preposition** is a small word placed before a noun to show how it is related to the rest: *the book **on** the table, a train **to** Guwahati*.
 ```
 
-A subordinate clause is named by the job it does, exactly like a single word:
+## Picture 1: a point, a surface, a box (at, on, in)
 
-| Clause | Does the job of | Starts with | Example |
+Your sister phones: "Where are you?"
+
+- *"**At** the station."* She only needs a dot on the map.
+- *"**On** platform 2."* A flat place, and you stand on it.
+- *"**In** the coach."* Walls around you.
+
+![At is a point, on is a surface, in is a box](fig:gs2-aton)
+
+Now time. A clock shows **points**. A calendar page has **squares** that you put things on. A month or a year is a **box** with many days inside.
+
+| | at (a point) | on (a surface) | in (a box) |
 |---|---|---|---|
-| **Noun clause** | a noun (subject or object) | that, what, where, why, how, whether, if | *Tell me **where you live**.* (object of *tell*) |
-| **Adjective (relative) clause** | an adjective: describes a noun | who, whom, whose, which, that, when, where | *Return the pen **that I gave you**.* |
-| **Adverb clause** | an adverb: tells when, why, how, on what condition | when, while, because, if, although, so that, as | ***When he goes home**, he takes a taxi.* |
+| **Place** | at the door, at home, at the station | on the wall, on the road, on page 5 | in the room, in Guwahati, in India |
+| **Time** | at 9 PM, at noon, at night | on Monday, on 15 August, on my birthday | in May, in 2026, in summer, in the morning |
+
+*They will leave the school **at** 9 PM* (AEGCL 2023). A clock time is a point.
+
+If two are possible, the **nearest** word decides: *in the morning*, but *on Monday morning*.
+
+With movement, add the arrow: *He is **in** the room. He walked **into** the room. The cat jumped **onto** the table.*
+
+### Coming to a place
+
+- *Arrive* sees the end of the journey. The end is a point or a box: *arrive **at** the station, arrive **in** Delhi*.
+- *Reach* already has *to* inside it: *reach the station*. No small word.
+- **Home** is not only a building here. It means "to my own place", so the direction is already inside the word: *go home, come home, reach home, **arrived home***. (APGCL 2023: *arrived in home* ✗.) When nobody moves, *home* is a point again: *She is **at** home.*
+
+### Some time words that are easy to mix
+
+- *Finish it **by** Friday*: any day before, Friday is the last. *Wait **till** Friday*: all the days up to it.
+- *I will come **in** an hour*: when the hour is over. ***Within** an hour*: before it is over.
+- ***During** the war* (a noun follows). ***While** he slept* (a sentence follows).
+
+## Picture 2: face to face (with)
+
+Today *with* means *together*. But in very old English it meant **against**. You can still hear it in *withstand*, to stand against. So *with* is the picture of **two people facing each other**, as friends or as enemies.
+
+That is why it goes with **persons**: *angry **with** a person, quarrel **with** a person, agree **with** a person, fight **with** a person*. It is also for keeping step with something: *comply **with** the rules, cope **with** the work, familiar **with** the road, identical **with***.
+
+And the **matter** between the two people? It lies on the table, and they lean **over** it: *They quarrelled **over** a plot of land* (AEGCL 2023).
+
+## Picture 3: an eye or an arrow hits a point (at)
+
+*At* is a point, so it is also a **target**. You look **at** it, throw a stone **at** it, laugh **at** it. A thing that somebody did can be the target of your anger too:
+
+- *The teacher was angry **at** his misconduct.* (APDCL 2023) The misconduct is the target. With the boy himself she is angry **with** him, face to face.
+- *Surprised **at**, good **at**, clever **at**, aim **at**, glance **at***.
+
+```example Person or thing? (APDCL 2023)
+"The teacher was angry ___ his misconduct." (with / in / for / at)
+:::given what follows the blank is *misconduct*, an act
+:::find the small word
+:::idea Can you stand face to face with a misconduct? No. You can only point at it.
+:::step Person → *with*. Act or thing → *at* (or *about*).
+misconduct is an act
+:::answer **at**
+:::remember **Angry *with* the boy, *at* what he did.**
+```
+
+## Picture 4: out of the inside, or from outside (of, from)
+
+**Of** shows a part that belongs to the thing, or comes out of its **inside**. **From** shows a **starting place outside**.
+
+- *He died **of** cholera* (APDCL 2023). The illness was in his own body. *Die **of** hunger, **of** old age*.
+- *He died **from** a wound.* It came from outside.
+- *The watch is a gift **from** my father* (AEGCL 2023). It started at him and travelled to you.
+- ***Different from, independent of***: *from* holds it away; *of* says "in the matter of".
+
+*Of* also names the **matter** that a feeling or a charge is about: *fond of, proud of, afraid of, aware of, capable of, accused **of** theft*. (But *charged **with** theft*: the charge is put face to face with him.) *Consist **of***: made out of these parts.
+
+## Picture 5: the arrow (to)
+
+*To* is an arrow from here to there: *go to school, belong **to**, refer **to**, listen **to**, married **to**, the key **to** the door, an answer **to** a question, similar **to***.
+
+- *Your face is familiar **to** me* (APDCL 2023). The arrow runs from the face to me. It reaches me as known. Turn the sentence round and there is no arrow, only two who know each other: *I am familiar **with** your face.*
+- *None of her answers was **pertinent to** the question* (APGCL 2023). The answer must point at the question.
+- *Object **to**, look forward **to***: remember, a noun or *-ing* follows.
+
+**Why *senior to* and not *senior than*?** *Senior, junior, superior, inferior, prior* came ready-made from Latin. They were already comparative there (*senior* = older), so they never needed the English *-er … than*. English simply set an arrow: *He is senior **to** me.* The same with *prefer tea **to** coffee*.
+
+## Picture 6: standing in front, reaching out (for)
+
+*For* is an open hand: you want something, or you give something. *Wait **for**, ask **for**, search **for**, apologise **for** a mistake, responsible **for** the work*. Warm or bitter feelings go out through the same hand: *love **for**, respect **for**, pity **for***.
+
+- *He has no pity **for** the poor* (APDCL 2023). It is a feeling that goes out to them. When you *do* the kind act, it comes down **on** them: *take pity **on** the poor*.
+
+## Picture 7: running behind (after)
+
+A child runs **after** a kite. He wants it, and it is always in front of him. So: *It is bad to hanker **after** wealth* (APDCL 2023; *hanker for* is also heard, the key said *after*). And a mother who walks behind her small child to keep it safe **looks after** it.
+
+## Picture 8: resting inside, resting on top (in, on)
+
+Trust is like money kept **inside** a box: *confidence **in** his friends* (APDCL 2023), *faith **in**, belief **in**, interest **in**, succeed **in**, persist **in***.
+
+When you put your whole weight on something, you are **on** it: *depend **on**, rely **on**, insist **on**, congratulate someone **on** something*.
+
+## Picture 9: close beside (by)
+
+*By* means **near**: *Sit by me.* What you keep near is safe, and what you stay near you obey: *abide **by** the rules, stand **by** a friend*.
+
+*You should put **by** something for the rainy days* (APDCL 2023). Put it **by your side**, do not spend it. So *put by* = **save**.
+
+### Four small pairs to keep apart
+
+- ***Between** two, **among** many*: *Share it **between** the two brothers, **among** the four of them.* You can hear *two* in be**twee**n, as in *twin*.
+- ***Beside** me* = at my **side**. ***Besides** me* = other than me, in addition.
+- ***Across** the road*: over a flat thing, side to side. ***Through** the tunnel*: with walls around you.
+- ***Into*** also shows a change of form, as if you walked into a new room: *divide it **into** parts, translate it **into** Assamese*.
+
+## No small word at all: the verb already holds it
+
+Some verbs carry the preposition **inside**. Say the meaning slowly and you will hear it:
+
+| Verb | What is already inside | So |
+|---|---|---|
+| **discuss** | talk **about** | *We discussed her project.* (APDCL 2023: *discussed on* ✗) |
+| **enter** | go **into** | *enter the room* |
+| **reach** | get **to** | *reach the station* |
+| **resemble** | look **like** | *She resembles her aunt.* |
+| **attend** | be present **at** | *attend the meeting* |
+| **marry** | join in marriage **with** | *He married a doctor.* |
+| **request, order** | ask **for** | *request your help* |
+| **answer, accompany, ask** a person | reply **to**, go **with**, speak **to** | *Ask him.* |
+
+If you add the word again, you say it twice: *discuss about* is "talk about about". The same thing is wrong with *return **back**, repeat **again**, revert **back**, combine **together**, cope **up** with*.
+
+### And "fight"?
+
+Houses burn, and people pour water. What do they do to the fire? They act **straight on it**. So: *They spent the whole night **fighting the fire*** (that is why he is a **fire-fighter**). You also *fight an election, a disease, a battle*.
+
+*Against* is for an enemy that you cannot touch with your hands, an idea or a wrong: *fight **against** corruption, **against** injustice*.
+
+```example One word too many (APDCL 2023)
+Find the error: "They spent (A) / the whole night (B) / fighting against (C) / the fire (D)."
+:::given four parts, all with easy words
+:::find the part with something missing or extra
+:::idea When every word looks easy, suspect the small word. Is it needed?
+:::step *spend* + time + *-ing* is the right pattern.
+A, B are fine
+:::step What do fire-fighters fight?
+a fire, straight
+:::answer **(C)**: *fighting the fire*
+:::remember **Fight a fire. Fight *against* an idea.**
+```
+
+## Phrasal verbs: when the picture joins a verb
+
+*Give up, bring out, look back on.* First English borrowed learned words for such things: *abandon, publish, recollect*. They are correct but stiff. Ordinary people went on in their own way: take a small daily verb and add a picture word. That gives a **phrasal verb**.
 
 ```definition
-- **Simple sentence:** one main clause. *Taking a taxi, he goes home.*
-- **Compound sentence:** two main clauses joined by *and, but, or, so, yet*. *He takes a taxi and goes home.*
-- **Complex sentence:** one main clause + one or more subordinate clauses. *When he goes home, he takes a taxi.*
+A **phrasal verb** = a daily verb + a small picture word. Together they get a new meaning: *put off* = postpone.
 ```
 
-```watchout
-**A noun clause made from a question is a statement, not a question.** The helping verb does not jump in front of the subject any more:
-*Where **do you live**?* → *Tell me where **you live**.* (not *where do you live*)
-*What **is his name**?* → *I don''t know what **his name is**.*
-This was APDCL 2023 Q6; option (A) *Tell me where do you live* is the trap.
+So do not learn the pair. Look at the **picture word**, for it does the work.
+
+**ON = the wheel keeps turning.**
+- *The custody battle for the child **dragged on** for many months* (AEGCL 2023): went on too long. *Carry on* = continue. *Drag **down*** would pull it lower: a different picture.
+
+**BACK ON = turn round and rest your eyes on the road behind you.**
+- *He started to **look back on** his life* (AEGCL 2023). You stand on a hill, you turn **back**, and your eyes rest **on** the road you came. So: think about the past.
+
+```example Two pictures in one phrase (AEGCL 2023)
+"He started to ___ his life and then decided to embark on another journey." (look back on / look back in / look back from / look back down)
+:::given he thinks about his old life, then begins a new journey
+:::find the phrase for "think about the past"
+:::idea *Back* turns his head. Then ask: where do his eyes rest?
+:::step The life lies behind him like a road seen from a hill.
+eyes rest **on** it
+:::step *In, from, down* give no place where the eyes can rest.
+cross them out
+:::answer **look back on**
+:::remember **Look back *on* the past. Look forward *to* the future.**
 ```
 
-## Part 2: Sentence completion (one or two blanks)
+**OUT = from the inside into the open, or to the very end.**
+- *Nationalists began to **bring out** newspapers* (APDCL 2023): publish. *Find out* = discover. *Carry out* = do it to the end. *Break out* = start suddenly (a fire breaks out). *Put out a fire*: the light is gone. *Run out of* = nothing left inside. *Make out* = understand.
+- A **handout** is what a hand gives **out** to the poor, free food or money. *His uncle is too proud to ask for **hand outs*** (AEGCL 2023).
 
-### The method
+**OFF = away from here.**
+- *Put off* = push to another day. *Call off* = cancel. *Give off* = send out a smell or heat.
 
-1. **Read the whole sentence first**, ignoring the options. Most of the meaning is already there.
-2. Find the **clue words**. They tell you the direction of the blank:
-   - **Same direction:** *and, because, since, so, therefore, as a result, ; (semicolon)* → the blank agrees with the rest.
-   - **Opposite direction:** *but, although, though, yet, however, despite, instead, while* → the blank is the opposite.
-3. **Predict your own word** before looking at the options, then pick the option closest to it.
-4. For two blanks, solve the **easier blank first** and cross out every option that fails it.
-5. Check the **grammar fit** too: the word after the blank may demand a particular preposition (*pertinent **to***, *drawback **of***).
+**UP = upward, or till it is full and finished.**
+- *Give up* = stop trying (hands up!). *Bring up* = raise a child. *Set up* = start an office. *Turn up* = appear. *Take up* = begin a hobby. *Look up to* = respect. *Put up with* = bear it.
 
-### Why it works
+**DOWN = lower, or no longer running.**
+- *Break down* = stop working. *Turn down* = refuse.
 
-The examiner must make one option clearly right, so the sentence always carries enough evidence. Your job is to read the evidence, not to guess which word "sounds nice".
+**IN = you go inside and stop fighting.**
+- *Give in* = surrender. *Put in* hours = spend them inside the work.
 
-```example One blank with a preposition clue (APGCL 2023)
-"Neeta failed to qualify in the examination because none of her answers was ___ to the question." (directive / attended / pertinent / allusive)
-:::given
-"because" = same direction; she failed, so the answers did not fit the question.
-:::find
-A word meaning "relevant", which takes "to".
-:::step Predict
-relevant to
-:::step pertinent = relevant; allusive = hinting indirectly; directive = giving orders
-pertinent
-:::answer
-**pertinent.** *Pertinent to* = relevant to.
+**OVER, THROUGH, ACROSS, AFTER, INTO, FOR**
+- *Get **over** an illness*: climb over the wall and be free. *Go **through** the file* (or a hard time): from one end to the other. *Come **across** an old photo*: it crosses your way by chance. *Take **after** his father*: he comes behind him, so he resembles him. *Look **into** the matter*: put your eyes inside, investigate. *Make up **for** lost time*: put something in its place.
+
+Three more by situation: *bring **about*** a change = cause it. *Give **away*** a secret, or a thing for free. *Call **on*** a friend = visit. *Get **along with*** him = live as friends.
+
+## Word friends: why "exchange views" and not "exchange opinions"
+
+*Strong tea* and *powerful tea* mean the same, but one of them sounds foreign. Some words have walked together so long that people expect both. Such a pair is a **collocation**. There is no deep reason. It is like a jacket and its own trousers.
+
+Hear them in one small scene:
+
+> The two ministers **paid a visit** to the dam in **heavy rain**. Over **strong tea** they **exchanged views**. One **delivered a speech**, one **laid the foundation** of a school. Nobody **made a mistake**, everybody **did his duty**, and the engineers **made progress**. In the evening they **took a decision** to **pass a law** against people who **commit crimes** on the river.
+
+*They exchanged **views** on how India and the US could co-operate* (APDCL 2023). *Views* and *exchange* are old friends.
+
+*Make* is for something that did not exist before (*a mistake, a decision, an effort, progress*). *Do* is for work already waiting for you (*homework, duty, business, a favour*).
+
+### Phrases that must not be broken
+
+- *Door to door, face to face, side by side, hand in hand, day by day*. One door, then the next door: always singular. (APGCL 2023: *doors to doors* ✗.)
+- *Too proud **to** ask* = so proud **that** he does not ask. *Too* wants *to*, *so* wants *that*.
+- *It is time we **left**.* We are still here, so it is not real yet: the verb steps back, as in the last lesson.
+- *Between you and **me***: after a preposition, *me*.
+- *The reason is **that** …*, not *because*: *reason* and *because* say the same thing twice.
+
+## Short summary for the exam
+
+```remember
+- **at** point, **on** surface or day, **in** box, month, year. *At 9 PM.* *Arrived home*, no small word.
+- **with** a person, **at** an act, **over** the matter: *angry with him, at his misconduct; quarrel over land*.
+- **of** from inside (*died of cholera*), **from** outside (*a gift from my father*).
+- **to** = arrow: *familiar to me, senior to, prefer A to B, pertinent to*. **for** = feeling goes out: *pity for*. **in** = trust: *confidence in*. **after** = chase: *hanker after*. **by** = near: *put by* (save).
+- No small word: *discuss, enter, reach, resemble, attend, marry, request, fight a fire*. *Fight against* only an idea.
+- *drag on* = go on too long. *look back on* = think of the past. *bring out* = publish. *put off* = postpone. *give up* = stop. *handouts* = free help.
+- *Exchange views. Door to door.* Never *return back, discuss about, cope up with*.
 ```
+
+**Typical APSC question:** "He is senior ___ me by two years." (A) than (B) to (C) from (D) over. Answer: (B). *Senior* is a ready-made Latin comparative, and it takes the arrow.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-prepositions') AND cs.slug = 'main'), 'gs2-aton', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 180">
+<circle cx="70" cy="80" r="7" fill="#e5484d"/><circle cx="70" cy="80" r="22" fill="none" stroke="#e5484d" stroke-width="1.4" stroke-dasharray="4 4"/><line x1="155.0" y1="96.0" x2="265.0" y2="96.0" stroke="#2f6bff" stroke-width="4"/><rect x="188.0" y="66.0" width="44.0" height="27.0" rx="3" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.25"/><rect x="300.0" y="48.0" width="100.0" height="64.0" rx="3" stroke="#1f9d55" stroke-width="3" fill="none"/><circle cx="350" cy="82" r="11" fill="#1f9d55"/><text x="70.0" y="22.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">at</text><text x="70.0" y="138.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">at the station</text><text x="70.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">at 9 PM</text><text x="210.0" y="22.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">on</text><text x="210.0" y="138.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">on the platform</text><text x="210.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">on Monday</text><text x="350.0" y="22.0" font-size="20" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">in</text><text x="350.0" y="138.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">in the coach</text><text x="350.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">in May</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-sentence'), 1, 'Completion, improvement, error spotting, rearranging', 'Mridul writes his first inspection report and gives it to Bhaskar-da:
+
+> *The pump is old. The pump makes a noise. The seal is broken. Water comes out. I called the store. The store was closed.*
+
+Every sentence is correct. But Bhaskar-da says, "I have to do all the thinking myself. Does the water come out **because** the seal is broken? Did you call the store **before** or **after** you saw it?"
+
+The report has facts, but no **links** between the facts. This lesson is about links. First we see how sentences grew them. Then every APSC question type in this area, joining, filling, improving, finding errors, arranging and changing, becomes one question: **is the link right?**
+
+## Part 1: How sentences learnt to hold hands
+
+### Step 1: one fact, one sentence (simple)
+
+*The pump is old.* One subject, one verb. This is a **simple sentence**. Clear, but a page full of them sounds like a telegram.
+
+### Step 2: join them with "and" (compound)
+
+*The pump is old **and** it makes a noise.* Two full sentences side by side, equal, like two people holding hands. This is a **compound sentence**. The joining words are *and, but, or, so, yet*.
+
+**Its limit:** *and* only adds. It does not say **how** the two belong together.
+
+### Step 3: let one sentence serve the other (complex)
+
+*Water comes out **because** the seal is broken.* Now one sentence is the master, and the other serves it by giving the reason. The servant cannot walk alone. If you say only *"because the seal is broken"*, everyone waits for the rest. This is a **complex sentence**.
+
+```definition
+- **Clause:** a group of words with its own subject and verb. **Phrase:** a group without them: *in the morning, near the gate*.
+- **Main clause:** can stand alone. **Subordinate clause:** cannot; it does a job for the main clause.
+- **Simple** = one main clause. **Compound** = two main clauses. **Complex** = one main clause + a serving clause.
+```
+
+### The three servants
+
+A serving clause does the job that a single word could do. So it carries the name of that word.
+
+| The gap to fill | One word could do it | A whole clause can do it too | Name |
+|---|---|---|---|
+| *Tell me ___.* (tell **what**?) | *Tell me **the address**.* (a noun) | *Tell me **where you live**.* | **noun clause** |
+| *Return the ___ pen.* (**which** pen?) | *the **red** pen* (an adjective) | *the pen **that I gave you*** | **adjective clause** |
+| *He takes a taxi ___.* (**when**?) | *He takes a taxi **daily**.* (an adverb) | ***When he goes home**, he takes a taxi.* | **adverb clause** |
+
+Now the names are not strange any more. Ask what the clause tells: *what*, *which one*, or *when / why / how / if*.
+
+## Part 2: Joining two sentences
+
+APDCL 2023 asked four of these in a row, Q5 to Q8. They only tell you **which servant to use**.
+
+```example With a noun clause (APDCL 2023)
+Combine: "Where do you live? Tell me." (Tell me where do you live / Tell me where you live / Where you live, tell me / Where you are living, please tell me)
+:::given a question and the request *Tell me*
+:::find one sentence in which the question becomes the thing to be told
+:::idea When you ask, you turn the words round to say "I am asking": *where **do you** live*. Inside *Tell me …* nobody is asking any more. It is only a thing, like *the address*. So it turns back.
+:::step Tell me what? Put the question into that gap.
+Tell me [where do you live]
+:::step It is a thing now, not a question: subject first, and *do* goes home.
+where **you live**
+:::answer **Tell me where you live.**
+*Tell me where do you live* is what most of us say in India, and that is why it is offered. *Where you live, tell me* is a noun clause standing on its head.
+:::remember **Inside another sentence, a question becomes a statement: *what time it is*, not *what time is it*.**
+```
+
+Practise it with your own mouth: *I don''t know **what his name is**. Ask her **when the bus leaves**. Do you know **why he left**?*
+
+- **With an adverb clause:** *He goes home; he takes a taxi.* When does he take it? → ***When he goes home**, he takes a taxi.* The options *when going home* and *while going home* have no subject and verb inside, so they are phrases, not clauses.
+- **Into a complex sentence:** *I gave you a pen yesterday. Please return it.* Which pen? → *Please return the pen **that I gave you**.* The option with *and* is only compound.
+- **With an infinitive:** *to + V1* points at a goal, as you saw in the first lesson. So ask, "**What for?**"
+
+```example With an infinitive (APDCL 2023)
+Join: "She wants to rise high in life. She is working hard." (She wants to rise high in life by working hard / She is working hard to rise high in life / …)
+:::given one sentence is the work, the other is the goal
+:::find the joined sentence with *to* + verb
+:::idea Working is the road. Rising is the goal. *To* is the arrow from the road to the goal.
+:::step What does she do?
+She is working hard
+:::step What for?
+**to rise** high in life
+:::answer By the grammar books: **She is working hard to rise high in life.**
+APSC''s key marked the other one: *She wants to rise high in life by working hard.* It also has an infinitive (*to rise*), after *wants*. So if this **same** question comes back, mark APSC''s answer. In a **new** question, use the arrow of purpose.
+:::remember **Infinitive = the goal. Ask "what for?"**
+```
+
+Two more ways, both useful:
+
+- **With -ing:** the smaller action hangs on the bigger one: ***Taking** a taxi, he goes home.*
+- **With a name beside a name:** *Tagore, **a poet**, won the Nobel Prize.*
+
+### "No sooner" is a race
+
+*He left. At once it rained.* The two events run a race, and they finish almost together. *Sooner* is a comparative like *faster*, so it needs **than**: *No sooner had he left **than** it rained.*
+
+The other pair is not a comparison but a clock: ***Hardly** had he left **when** it rained.* And both begin with a word of "not", which pulls the helper in front of the subject: ***had he** left*, ***did he** see*.
+
+## Part 3: Sentence completion, or following the current
+
+In a circuit you do not guess a voltage. You follow the current from what is known. A blank is the same. **The rest of the sentence already tells you the answer.** You only have to find which way the current flows.
+
+- **Same direction:** *because, since, so, and, therefore*. The blank agrees with what is known.
+- **It turns round:** *but, although, yet, however, instead, in spite of*. The blank is the opposite.
+
+So: read to the end first. Cover the options. Put **your own simple word** in the blank. Only then look for the option that means your word.
+
+```example Find your own word first (APDCL 2023)
+"Since you have failed in three of the last four tests, you cannot afford to be ___ about passing the term." (relevant / sanguine / intolerance / passive)
+:::given *since* = same direction; three failures
+:::find how he must **not** feel now
+:::idea A friend who has failed three times says, "Don''t worry, I will pass!" What would you tell him? "You cannot be so **sure and cheerful**."
+:::step My own word.
+too hopeful
+:::step Which option means hopeful?
+*sanguine*: from the Latin for blood. Red cheeks, cheerful heart.
+:::step Check the others.
+*intolerance* is a noun and cannot stand after *be*; *passive* and *relevant* do not fit a man who hopes
+:::answer **sanguine**
+:::remember **First your own word, then the options.**
+```
+
+```example The last part gives it away (APDCL 2023)
+"After several ___ attempts to send the missile into space, the spacecraft was finally launched successfully." (successful / abortive / difficult / excellent)
+:::given *finally … successfully*
+:::find what the attempts before were like
+:::idea If something works **finally**, what happened before? It did not work.
+:::step My own word.
+failed
+:::step Which option means failed?
+*abortive*: born too early to live
+:::answer **abortive**
+*Difficult* is possible, but it does not explain *finally*.
+:::remember ***Finally, at last, but* tell you that the earlier part was the opposite.**
+```
+
+With two blanks, start with the **easier** one.
 
 ```example Two blanks (APGCL 2023)
-"The teacher was ___ by her students because she often ___ them for not working hard enough."
-(respected, taunted) / (resented, rebuked) / (disrespected, eulogized) / (cherished, berated)
-:::given
-"because she often ___ them for not working" = the second blank is a scolding word.
-:::find
-The best pair.
-:::step Second blank (easier): scolding words are rebuked, taunted, berated; "eulogized" means praised, so C is out
-A, B, D left
-:::step A teacher who often scolds is disliked, so the first blank is negative: respected and cherished are positive
-B
-:::answer
-**resented, rebuked.**
+"The teacher was ___ by her students because she often ___ them for not working hard enough." (respected, taunted / resented, rebuked / disrespected, eulogized / cherished, berated)
+:::given *because* = same direction; *for not working hard*
+:::find the pair
+:::idea What does a teacher do to lazy students? And do they like it?
+:::step Second blank: she scolded them.
+*eulogized* (praised) goes out
+:::step First blank: so they disliked her.
+*respected* and *cherished* (held dear) go out
+:::answer **resented, rebuked**
+:::remember **Two blanks: solve the easier one, cross out, then the other.**
 ```
 
-```example The logic of a drawback (APGCL 2023)
-"One ___ the new scheme is that it might actually ___ those applicants that it was intended to encourage."
-:::given
-"might actually … those it was meant to encourage" = it does the opposite of encouraging.
-:::find
-The best pair.
-:::step Second blank = opposite of encourage
-daunt (discourage)
-:::step Doing the opposite of its aim is a bad point
-drawback of
-:::answer
-**drawback of, daunt.**
-```
+More from the papers, in short:
 
-```example A contrast from "failed" (APDCL 2023)
-"Since you have failed in three of the last four tests, you cannot afford to be ___ about passing the term." (relevant / sanguine / intolerance / passive)
-:::given
-"Since … failed" = reason; "cannot afford to be ___" = an attitude that is wrong after failing.
-:::find
-A word for "too hopeful".
-:::step sanguine = cheerfully optimistic; "intolerance" is a noun and cannot follow "be"
-sanguine
-:::answer
-**sanguine**: after failing three tests you cannot afford to be over-confident.
-```
-
-### Words APSC has used in completion questions
-
-Learn these as a set; each has appeared in a 2023 paper.
-
-| Word | Meaning | Example |
-|---|---|---|
-| **pertinent** (to) | relevant | answers pertinent to the question |
-| allusive | hinting indirectly | an allusive remark |
-| directive | an official order | a government directive |
-| **resent** | feel bitter about, dislike | students resented the teacher |
-| **rebuke** | scold sharply | she rebuked them |
-| taunt | mock, tease cruelly | |
-| berate | scold angrily | |
-| eulogize | praise highly | |
-| **daunt** | discourage, make afraid | the cost daunts applicants |
-| drawback | disadvantage | |
-| **abortive** | failed, unsuccessful | several abortive attempts (APDCL 2023) |
-| **sanguine** | cheerfully hopeful | |
-| **salutary** | good for you (though perhaps unpleasant) | a salutary effect on the economy (APDCL 2023) |
-| **symptom** | sign of a disease | the first symptom of infection (APSC PWD JE 2023) |
-| symposium | a meeting to discuss a subject | |
-| shell-shocked | badly shocked | They were all shell-shocked at his failure. |
-
-The noun after the blank often decides it. *A salutary **effect***, *abortive **attempts***, *exchanged **views***, *bring out **newspapers***: these are fixed pairs (see Collocations in the prepositions lesson).
-
-```watchout
-**Part of speech check.** If the blank comes after *be, is, was* and before *about/of*, it needs an **adjective**; a noun like *intolerance* cannot fit, however good its meaning. If the blank comes after *a / an / the*, you need a noun or adjective; after *to* (infinitive) you need a verb. This one check removes one or two options in many questions.
-```
-
-## Part 3: Sentence improvement
-
-You are given a sentence with one part in italics or bold, and options to replace it, usually with a last option "No improvement" or "No correction is required".
-
-### The method
-
-1. Read the sentence and ask: **is the marked part actually wrong?** Check, in this order:
-   - **Grammar:** agreement, tense, verb form after *to* / a preposition, article, pronoun.
-   - **Fixed patterns:** the right preposition, *aim to do* or *aim at doing*, *closer to being*.
-   - **Word choice:** wrong word for the meaning (*loan/lend*, *say/tell*, *invite/invitation*).
-   - **Conciseness:** a long way of saying what one word says.
-2. If nothing is wrong, choose **No improvement**. Do not be afraid of it: APDCL 2023 Q10 (*They were all shell-shocked at his failure*) had "No correction is required" as the answer.
-3. If something is wrong, the right option must fix it **without** adding a new error.
-
-### Conciseness: the shortest correct option often wins
-
-Good English says a thing once, in the fewest clear words. When a phrase only goes round in a circle, the one-word verb is better.
-
-- *I have come to **request** your help* → *to **ask** your help* (APDCL 2023: "make a request for" is longer, not better).
-- *He **took a critical position on** the government''s stand* → *He **criticised** the government''s stand.* (APDCL 2023)
-- *in spite of the fact that* → *although*; *at this point of time* → *now*; *due to the fact that* → *because*.
-
-```watchout
-Shorter wins only if it is **also correct and keeps the meaning**. Never pick a short option that breaks grammar or changes the meaning.
-```
-
-```example Verb pattern after "aims" (APDCL 2023)
-"The Indian Meteorological Department aims **to providing with** satellite-based data …" (to provided / at providing with / to provide / No correction)
-:::given
-*aim to + V1* or *aim at + V-ing*. "Provide" here has a direct object (data), so no "with".
-:::find
-The correct replacement.
-:::step "to providing": "to" here is the infinitive marker, so it needs V1
-to provide
-:::step "at providing with": the pattern is right but "with" is wrong: provide **data**, or provide **someone with** data
-reject
-:::answer
-**to provide.**
-```
-
-```example Preposition + -ing (APDCL 2023)
-"English today is **closer to been** a world language than any other has been in history."
-:::given
-*close to* is an adjective + preposition, so "to" is a preposition here, not the infinitive marker.
-:::find
-The verb form after it.
-:::step After a preposition, a verb takes the -ing form
-closer to being
-:::answer
-**closer to being.** Same logic as *look forward to meeting, used to working, object to paying*.
-```
-
-## Part 4: Spotting the error
-
-The sentence is split into three or four parts (A, B, C, and often D "No error"). Exactly one part has a mistake, or none does.
-
-### The method
-
-Read the whole sentence once for meaning. Then run through this checklist on each part; most errors fall in the first five.
+- *One ___ the new scheme is that it might actually ___ those applicants that it was intended to encourage.* The scheme does the **opposite** of encouraging, so it must **daunt** (frighten away) them. That is a bad point: a **drawback of** it. (APGCL 2023)
+- *Neeta failed because none of her answers was ___ to the question.* My own word: relevant. **Pertinent**. (APGCL 2023)
+- *The decision will have a ___ effect on the economy.* An adjective must stand before *effect*. *Neglect* and *lesson* are nouns, and a *select effect* means nothing. **Salutary**: from the Latin for health, so "doing good". (APDCL 2023)
+- *I find the hot summer weather ___ me and leaves me very tired.* **Disturbs**; weather does not *bore* or *boil* a man. (APDCL 2023)
+- *They exchanged ___.* **Views**, its old friend. *Nationalists began to ___ newspapers.* **Bring out**. (APDCL 2023) *Publish* means the same, so it was a close call; the key wanted the phrase.
 
 ```remember
-**Error-spotting checklist**
-1. **Subject–verb agreement:** find the real subject (ignore phrases in between). *Neither of the boys **has**.*
-2. **Tense:** does the time word fit the tense? (*last night* → past; *since 2020* → present perfect; no *will* after *when/if*).
-3. **Pronoun:** case after a preposition (*between you and **me***), reflexive (*hurt **herself***), agreement with *each / everyone* (**his or her**).
-4. **Preposition:** wrong one, missing one, or an extra one (*discuss about*, *fighting against the fire*).
-5. **Articles:** *a / an* by **sound** (*an hour, a university, **an intense***).
-6. **Adjective or adverb:** a verb is described by an adverb (*sings **sweetly***); a linking verb takes an adjective (*looks **sweet***).
-7. **Word choice:** *say/tell, lend/loan, invite/invitation, so/so that, which/when*.
-8. **Fixed phrases and extra words:** *door to door, no sooner … than, return back, cope up with*.
-9. **Parallel structure:** items joined by *and / or* must be the same form (*to read, to write and **to speak***).
-10. Only when all nine pass: **No error**.
+**Look at the seat before you choose the guest.** After *a / the* and before a noun: an adjective. After *be*: an adjective. After *to*: V1. One or two options often cannot even sit there.
 ```
 
-Why this order? The first four are where most mistakes are made, so you find the answer quickly in most questions, and you still check everything before choosing "No error".
+All these hard words live in the vocabulary story, *Start here: the hard words, told as one story*. Meet them there.
 
-The 2023 APDCL error questions, solved with the checklist:
+## Part 4: Sentence improvement, or the red pen
 
-| Sentence | Check that catches it | Correct |
+Bhaskar-da takes his red pen. He asks four questions, always in the same order:
+
+1. **Is the grammar right?** Number, time, the form after *to* or a preposition, *a* or *an*.
+2. **Is the fixed pattern right?** *aim **to do**, aim **at doing**, closer **to being***.
+3. **Is it the right word?** *say* or *tell*, *lend* or *loan*.
+4. **Can it be shorter?**
+
+And if all four say yes, he gives the sentence back. **"No correction is required" is a real answer.** *They were all shell-shocked at his failure* was correct as it stood (APDCL 2023). A soldier is stunned by exploding shells; a family can be stunned by bad news.
+
+**About shorter.** Offices love long words for small things. *He took a critical position on the government''s stand.* What did he do? He **criticised** it (APDCL 2023). *I have come to request your help* → *to **ask** your help* (APDCL 2023), while *make a request for* only makes it longer. *In spite of the fact that* is *although*. *At this point of time* is *now*.
+
+But shorter wins only if it is also **correct** and says the **same**.
+
+```example A small word too many (APDCL 2023)
+Improve: "The Indian Meteorological Department aims **to providing with** satellite-based data …" (to provided / at providing with / to provide / no correction)
+:::given *aims to …*; what follows is *data*, the thing given
+:::find the right pattern
+:::idea *Aim* has two correct coats: *aim **to do*** and *aim **at doing***. The sentence has mixed the two.
+:::step *at providing with*: the pattern is right, but *with*?
+you provide **data**, or you provide **people with** data; here only data
+:::step *to* + V1.
+to provide data
+:::answer **to provide**
+:::remember ***Aim to provide* or *aim at providing*, never half of each.**
+```
+
+## Part 5: Spotting the error, or the inspection round
+
+On an inspection round you do not stare at the whole station and hope. You walk the same path every time: breaker, transformer, relay. Do the same with a sentence.
+
+```remember
+**The round:**
+1. **Number:** who is the real subject? *Neither of the boys **has**.*
+2. **Time:** does the time word agree with the verb?
+3. **Small words:** a preposition that is wrong, missing or extra. *Fighting ~~against~~ the fire.*
+4. **a, an, the:** by sound. ***an** intense programme*.
+5. **Pronoun:** *between you and **me***, *hurt **herself***.
+6. **-ly or not?** *sings sweet**ly***.
+7. **Twins:** *say / tell, lend / loan, invite / invitation, so / so that, which / when*.
+8. **Matching parts:** *to read, to write and **to speak***.
+
+Nothing found? Then **No error**.
+```
+
+Walk with these APSC sentences. Try each one before you look at the right side.
+
+| Sentence | Found at | Because |
 |---|---|---|
-| They spent the whole night **fighting against** the fire. | 4. preposition | *fighting the fire* (we fight a fire directly) |
-| The government has embarked on **a intense** industrialization programme. | 5. article | *an intense* (begins with a vowel sound) |
-| **At a time which** most firms were finding it difficult … | 7. word choice (relative word) | *At a time **when*** (for a time, use *when*) |
-| He sent me twenty **invites** in the last six months … | 7. word choice | *invitations* (*invite* is the verb in formal English) |
-| He was tired of people **saying him** what to do. | 7. word choice | *telling him* (*tell* + person; *say* + words) |
-| He hadn''t taken any warm clothes with him **so that** he felt cold. | 7. word choice (conjunction) | *so he felt cold* (*so* = result; *so that* = purpose) |
-| Mausumi sings **very sweet** when she is in a good mood. (APGCL) | 6. adjective/adverb | *very sweetly* |
-| If you **have loan** him a book … (APGCL) | 7 and 2 | *If you **lend** him a book* |
+| *They spent the whole night **fighting against** the fire.* | 3 | you fight a fire straight |
+| *has embarked on **a intense** … programme* | 4 | *intense* begins with a vowel sound |
+| *At a time **which** most firms were finding it difficult …* | 7 | a time needs ***when*** |
+| *He sent me twenty **invites**.* | 7 | *invite* is the act, ***invitation*** the card |
+| *tired of people **saying** him what to do* | 7 | you **tell** a person |
+| *He hadn''t taken any warm clothes **so that** he felt cold.* | 7 | nobody plans to feel cold: ***so*** |
+| *Mausumi sings very **sweet**.* | 6 | how does she sing? ***sweetly*** |
+| *If you have **loan** him a book …* | 7 | *loan* is the thing; the act is ***lend*** |
 
-The reasons behind rows 3 to 6 are taught in the lesson "Nouns, articles, pronouns, conjunctions and confusing words".
+The next lesson tells the story of each twin.
 
-## Part 5: Ordering words and parts (PQRS)
+## Part 6: Arranging the parts, or coupling the coaches
 
-You are given the start of a sentence and four jumbled parts P, Q, R, S.
+A sentence cut into P, Q, R, S is a train with its coaches uncoupled. Each coach has a **hook** that fits only one other coach.
 
-### The method
+1. **Which coach fits the engine?** The given opening asks for something. After *from* comes a noun. After *The grocer* comes *who …* or a verb.
+2. **Which hooks must meet?**
+   - *who, which, whom, that* must stand **right behind** the noun they describe.
+   - a verb looks for its object; *we must have* … what?
+   - fixed pairs: *just as … so*, *not only … but also*, *before everything else but*.
+3. **Use the options.** Often only one or two begin with the right coach.
+4. **Read the whole train once**, and check the number of the verb.
 
-1. **Find the part that must come first.** It has to continue the given opening grammatically. After a preposition (*from*) you need a noun; after a subject (*The grocer*) you need a verb or a *who*-clause.
-2. **Find the pairs that must sit together:**
-   - a noun and the *who / which / that* clause that describes it (the clause comes **right after** its noun);
-   - a pronoun (*he, it, these*) and the noun it stands for (the noun comes first);
-   - a verb and its object; fixed pairs like *just as … so*, *not only … but also*, *either … or*, *before everything else but*.
-3. **Use the options.** Usually only one or two options start with the right part. Test only those by reading the whole sentence aloud in your head.
-4. **Final check:** subject–verb agreement in the finished sentence.
-
-```example Opening after a preposition (APGCL 2023)
-"Our body takes in many toxins from — P: we eat, and we must have / Q: a process of purging these impurities / R: the atmosphere and the food"
-:::given
-"from" needs a noun next.
-:::find
-The order.
-:::step Only R begins with a noun
-R
-:::step "the food" + "we eat" (the food that we eat)
-R P
-:::step "must have" needs an object
-R P Q
-:::answer
-**RPQ:** *…from the atmosphere and the food we eat, and we must have a process of purging these impurities.*
-```
-
-```example A who-clause right after its noun (APGCL 2023)
-"The grocer — P: did not listen to protests of the customer / Q: who was in the habit of weighing less / R: whom he had cheated / S: with great audacity"
-:::given
-Two relative clauses: Q describes the grocer, R describes the customer.
-:::find
-The order.
-:::step Q must follow "The grocer"; R must follow "the customer" (in P)
-Q P R
-:::step "with great audacity" tells how he did not listen, so it ends the sentence
-Q P R S
-:::answer
-**QPRS.**
-```
-
-```example A paired connector and agreement (APDCL 2023)
-"Just as lightning accompanies thunder — P. was mingled with / Q. so in my character / R. the mutterings of my wrath / S. a flash of humour"
-:::given
-*Just as … so …* is a fixed pair.
-:::find
-The order.
-:::step Q comes first
+```example Two "who" hooks (APGCL 2023)
+"The grocer": P did not listen to protests of the customer / Q who was in the habit of weighing less / R whom he had cheated / S with great audacity
+:::given two hooks: *who …* (Q) and *whom …* (R)
+:::find the order
+:::idea Who weighs less? The grocer. Who was cheated? The customer. Hang each hook behind its man.
+:::step Behind *The grocer*.
 Q
-:::step Subject + verb must agree: "a flash of humour **was**" (singular); "the mutterings **was**" would be wrong
-Q S P R
-:::answer
-**QSPR.** APSC''s provisional key gave QRPS, which makes "the mutterings … was": a plural subject with a singular verb. In the exam, if the key''s option appears again, think twice; our answer follows the grammar.
+:::step The verb of the grocer comes, and it ends in *the customer*.
+P, then R right behind it
+:::step How did he not listen? With great audacity (shameless courage).
+S
+:::answer **QPRS**
+:::remember **A *who* clause stands right behind its own person.**
 ```
 
-## Part 6: Joining sentences and transformation
-
-These questions ask you to change the **form** of a sentence without changing its **meaning**. Every method below keeps the meaning and only changes the grammar.
-
-### Joining two sentences
-
-| Use | How | Example |
-|---|---|---|
-| **Infinitive** (to + V1) | the second action is the purpose of the first | *She is working hard. She wants to rise high.* → *She is working hard **to rise** high in life.* |
-| **Participle** (V-ing / V3) | one action happens with or before the other | *He goes home. He takes a taxi.* → ***Taking** a taxi, he goes home.* |
-| **Noun clause** | one sentence becomes the object | *Where do you live? Tell me.* → *Tell me **where you live**.* |
-| **Adverb clause** | one sentence tells when / why / on what condition | *He goes home; he takes a taxi.* → ***When he goes home**, he takes a taxi.* |
-| **Adjective (relative) clause** | one sentence describes a noun in the other | *I gave you a pen yesterday. Please return it.* → *Please return the pen **that I gave you**.* |
-| **Apposition** | a noun phrase placed beside a noun | *Tagore was a poet. He won the Nobel Prize.* → *Tagore, **a poet**, won the Nobel Prize.* |
-| **No sooner … than** | one thing happened immediately after another | *He left. At once it rained.* → *No sooner **had he left than** it rained.* |
-
-```watchout
-**APDCL 2023 Q5 (infinitive):** "She wants to rise high in life. She is working hard." The grammar-book answer is *She is working hard **to rise** high in life* (the infinitive of purpose). APSC''s key gave *She wants to rise high in life by working hard.* If this exact question appears, mark the key''s answer; in a new question, use the infinitive of purpose.
+```example Hook to hook (APGCL 2023)
+"Our body takes in many toxins from": P we eat, and we must have / Q a process of purging these impurities / R the atmosphere and the food
+:::given *from* asks for a noun
+:::find the order
+:::idea Let each part ask for the next one.
+:::step from what?
+R: the atmosphere and the food
+:::step which food?
+P: (that) we eat, and we must have …
+:::step must have what?
+Q: a process of purging (washing out) these impurities
+:::answer **RPQ**
+:::remember **Each part asks a question. The next part answers it.**
 ```
 
-```watchout
-**No sooner … than, not then.** *No sooner* is a comparative (like *sooner than*), so it pairs with **than**. The verb after *No sooner* is inverted: *No sooner **did he see** the police than he ran* / *No sooner **had he left** than …*. Likewise *Hardly / Scarcely … **when***. (APSC PWD JE 2023 tested this.)
-```
+- *When it began to rain suddenly …*: **QRSP**. We ran for shelter → to the neighbouring house → where many people had gathered → to celebrate the new year. *Where* hangs behind *house*. (APGCL 2023)
+- *All religions are …*: **SQPR**. bound together → in a holy partnership → to advance the cause of peace, → justice and freedom. (APDCL 2023)
+- *Tagore was a poet …*: **RPSQ**. before everything else **but** → he was a versatile writer **who** → **wrote** novels, plays … → **that** are all considered the best. (APDCL 2023)
+- *Divide and rule has always been …*: **PSRQ**. the motto → **of** imperial rulers → **who** never govern → by consensus. (APDCL 2023)
+- *Just as lightning accompanies thunder …*: *Just as* waits for *so*. **QSPR**: so in my character → a flash of humour → **was** mingled with → the mutterings of my wrath. The verb *was* needs **one** thing before it, *a flash*. APSC''s first key said QRPS, but *the mutterings … was* breaks the number rule, so the portal keeps QSPR. (APDCL 2023)
 
-### Degree of comparison
+## Part 7: Same fact, different coat (transformation)
 
-One fact can be said in three degrees. The trick is to keep the **meaning** the same.
+The rule for all of these is in the question itself: **without changing the meaning**. The man stays the same; only his coat changes. After every change ask, "Is it still the same man?"
 
-| Degree | Form | Example |
-|---|---|---|
-| Superlative | the + -est / most | *This is **the tallest** building in the city.* |
-| Comparative | -er / more … **than** | *This building is **taller than any other** building in the city.* |
-| Positive | **as / so … as** | ***No other** building in the city is **as tall as** this.* |
+### Yes to no
 
-- *as … as* takes the **plain** adjective (*as big as*), never *as bigger as*.
-- *not as big as* (positive) = *not bigger than* (comparative). APDCL 2023: *This car is not as big as my old car* → ***This car is not bigger than my old car.***
-- In "*than any other*", keep **other**; without it the thing is compared with itself.
+*She is declared innocent.* Now use *not*. If you only add it, *She is **not** declared innocent*, you have sent her to jail. So you must turn **twice**: put *not*, and turn the word to its opposite. Two turns, and you face the same way again.
 
-### Affirmative to negative (and back)
+*She is **not** declared **guilty**.* (APDCL 2023) In the same way: *He is always on time* = *He is **never late***. *Everyone was present* = ***No one** was **absent***.
 
-To keep the meaning, put **not** in and replace the word with its **opposite**: two negatives make the same positive meaning.
+### Three ways to compare
 
-- *She is declared **innocent**.* → *She is **not** declared **guilty**.* (APDCL 2023)
-- *He is **always** on time.* → *He is **never** late.*
-- *Everyone was present.* → *No one was absent.*
-- *Only a fool would say so.* → *None but a fool would say so.*
+- *This is **the tallest** building in the city.* (it alone, above all)
+- *It is **taller than any other** building in the city.* (it against each other one; without *other* it would compete with itself)
+- ***No other** building in the city is **as tall as** this.* (all the others fall short)
 
-```watchout
-*She is not declared innocent* (option A) **changes** the meaning. *She is declared guilty* changes the meaning too. Only "not + opposite" keeps it.
-```
+*As … as* already does the comparing, so the word between stays plain: *as big as*, never *as bigger as*. And *This car is not as big as my old car* → *This car is **not bigger than** my old car.* (APDCL 2023)
 
-### Statement (assertive) to exclamation, and back
+### A fact to a cry
 
-| Statement | Exclamation |
-|---|---|
-| It is a **very** lonely house. | **What a** lonely house **it is**! |
-| It is **very** cold. | **How** cold **it is**! |
+*It is a very lonely house.* Say it with feeling: *What a lonely house **it is**!* (APDCL 2023) The feeling jumps to the front, and *very* is not needed any more. But you are **not asking**, so *it is* stays in plain order. *What a lonely house is it!* is a question in the wrong coat.
 
-- **What a / an** + adjective + **noun** + subject + verb; **How** + adjective (no noun) + subject + verb.
-- After the exclamation word the order is the **statement order** (*it is*), never the question order (*is it*). That is why APDCL 2023''s answer is *What a lonely house **it is**!* and not *What a lonely house is it!*
-- Going back: drop *What a / How*, add **very**: *How cold it is!* → *It is very cold.*
+- With a noun: ***What a** lonely **house** it is!* Without a noun: ***How** lonely it is!*
 
-### Other transformations you should recognise
+### Too … to
 
-- **Voice** (active ↔ passive) and **narration** (direct ↔ indirect): see the lesson "Conditionals, question tags, voice and narration".
-- **Wish:** *If only I were taller* → *I wish I **were** a bit taller.* (APDCL 2023)
-- **Too … to ↔ so … that … not:** *He is too weak to walk* → *He is **so** weak **that** he **cannot** walk.*
+*He is **too** weak **to** walk* = *He is **so** weak **that** he **cannot** walk.* *Too* has a hidden *not* inside. In the longer coat you must show it.
 
-## How the exam asks it
+Voice, reported speech and *If only → I wish* are in the lesson *Conditionals, question tags, voice and narration*.
+
+## Short summary for the exam
 
 ```remember
-- **Completion:** read the whole sentence, find clue words (because = same, but/although = opposite), predict a word, check the part of speech and the preposition after the blank.
-- **Improvement:** check grammar → fixed pattern → word choice → conciseness. "No improvement" is a real answer.
-- **Error spotting:** agreement, tense, pronoun, preposition, article, adjective/adverb, word choice, extra words, parallelism; only then "No error".
-- **PQRS:** find the first part from the opening, keep noun + its who/which clause together, use the options, check agreement at the end.
-- **Noun clause from a question:** statement order (*where you live*).
-- **Degrees:** *as … as* plain adjective; *not as big as* = *not bigger than*; keep *other* in "than any other".
-- **Affirmative ↔ negative:** not + opposite word.
-- **Exclamation:** *What a + adj + noun + it is!*; *How + adj + it is!*
-- **No sooner … than; hardly / scarcely … when.**
+- Noun clause = *what?* Adjective clause = *which?* Adverb clause = *when, why, how, if?*
+- Question inside a sentence → statement order: *Tell me where **you live***.
+- Infinitive = *what for?* *She is working hard **to rise***. (That one APDCL question: key says *She wants to rise … by working hard*.)
+- *No sooner … than. Hardly … when.*
+- Blank: which way does the current flow (*because* same, *but* opposite)? Your own word first. Then check the seat.
+- Improve: grammar, pattern, word, length. "No correction" can be right.
+- Error: number, time, small word, article, pronoun, -ly, twins, matching parts.
+- PQRS: each part asks, the next answers. *Who / whom / that* right behind its noun.
+- Yes to no: *not* + the opposite. *What a … it is! How … it is!* *As big as; not bigger than.*
 ```
 
-**Typical APSC question:** Spot the error: "Neither of the boys (A) / have done (B) / his homework (C) / No error (D)." Answer: (B); *neither* is singular, so *has done*.
-
-**Probable question:** Change to negative without changing the meaning: "Only the brave deserve the fair." Answer: *None but the brave deserve the fair.*
+**Typical APSC question:** Combine using a noun clause: "What is his name? I do not know." (A) I do not know what is his name. (B) I do not know what his name is. (C) What is his name, I do not know. (D) His name I do not know what. Answer: (B). Nobody is asking any more, so subject first.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-parts'), 1, 'Nouns, articles, pronouns, conjunctions and confusing words', '## Why this lesson
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-parts'), 1, 'Nouns, articles, pronouns, conjunctions and confusing words', 'In the error questions of APSC the big words are nearly always right. The mistake sits in something tiny: *a* for *an*, *which* for *when*, *so that* for *so*, *say* for *tell*.
 
-Many APSC error-spotting and improvement questions turn on small words: **a** or **an**, **which** or **when**, **so** or **so that**, **say** or **tell**, **sweet** or **sweetly**. None of these is hard once you know the reason behind it. This lesson collects them: nouns, articles, pronouns, relative words, adjectives and adverbs, conjunctions, and the pairs of words that are most often confused.
+Tiny words look as if they have no meaning, so we stop looking at them. This lesson gives each one a small story. Once you know **what job it was born for**, a wrong one starts to feel wrong.
 
-## Part 1: Nouns — countable and uncountable
+## Part 1: Can you count it?
 
-```definition
-- A **countable noun** names things you can count one by one: *a book, two books; a chair, three chairs*. It has a singular and a plural.
-- An **uncountable noun** names a mass, a substance or an idea that you do not count as separate pieces: *water, rice, advice, information, furniture, luggage, equipment, news*. It has **no plural** and takes a **singular** verb.
+You go to the market. *Two eggs, three lemons*, easy. Now the oil. *Two oils*? No: *two **bottles** of oil*. Oil has no pieces. To count it, you must first put it into something.
+
+English treats every noun in one of these two ways.
+
+- **Egg nouns (countable):** *a book, two books*.
+- **Oil nouns (uncountable):** *water, rice, money*, and also, here is the surprise, ***advice, information, news, furniture, luggage, equipment, scenery, knowledge***.
+
+Why is *furniture* oil? Because it is not the name of a chair. It is the name of the whole lot together, chairs, tables, beds, as one mass. You can count the chairs in it, not the furniture. *Luggage* is the same for bags, *scenery* for all that you see from the hill.
+
+From this one idea come all the rules:
+
+- No plural **-s**: *a lot of **advice***. Put it in a bottle to count it: *a **piece** of advice, an **item** of luggage*.
+- A **singular** verb: *The scenery **is** beautiful.*
+- ***Much*** and ***less*** with oil, ***many*** and ***fewer*** with eggs: *less water, fewer mistakes*.
+
+```example Is it already right? (APDCL 2023)
+Improve: "Most people in the world like to give a lot of **advice**." (invoices / advices / advises / none of the above)
+:::given *a lot of* + a noun
+:::find whether the word needs any change
+:::idea Is advice eggs or oil? You cannot have three advices, so it is oil, and oil takes no *-s*.
+:::step *Advices*: a plural of oil.
+wrong
+:::step *Advises*: that is the verb (*he advises me*).
+wrong seat
+:::step The word in the sentence has no fault.
+leave it
+:::answer **None of the above**
+:::remember **Advi*c*e is the thing (like i*c*e). Advi*s*e is the act.**
 ```
-
-Why can''t you say *advices*? Advice is like water: you can have "a lot of" it, but not "three" of it. To count it, you count a container: *a piece of advice, two pieces of advice*.
-
-| Uncountable (no -s, singular verb) | To count it, say |
-|---|---|
-| advice, information, news, knowledge | a piece of advice / information |
-| furniture, luggage, baggage, equipment, machinery | a piece of furniture, an item of luggage |
-| scenery, poetry, jewellery, stationery | a beautiful **scene**, a **poem**, a **jewel** |
-| bread, rice, sugar, water, money | a loaf of bread, a kilo of rice |
-
-- *Most people like to give a lot of **advice**.* (APDCL 2023: *advices* is wrong; *advises* is the verb; so the sentence is already correct.)
-- *The **scenery** of Kashmir **is** beautiful* (not *sceneries are*).
-- *Mathematics, physics, economics, news* look plural but are singular: *Mathematics **is** my favourite subject.*
 
 ```watchout
-**Words that are always plural:** *scissors, trousers, spectacles, cattle, police, people*: *The police **are** coming. The cattle **are** grazing.* And words with a number before them used as an adjective stay singular: *a **ten-rupee** note, a **five-year** plan* (not *ten-rupees note*).
+In *a five-**year** plan, a ten-**rupee** note*, the number and the noun together work as an adjective. Adjectives have no plural in English, so no *-s*.
 ```
 
-### Fewer or less, many or much
+## Part 2: a, an, the
 
-- **fewer / many / a number of** + countable plural: *fewer mistakes, many books*.
-- **less / much / an amount of** + uncountable: *less water, much advice*.
+### First there was only "an"
 
-## Part 2: Articles — a, an, the
+Long ago English had no *a*. There was only **an**, and it meant **one**: *an apple, an book*.
 
-### A or an: the rule is about SOUND, not spelling
+**Its limit:** say *an book* quickly, five times. The tongue trips over *n-b*. So people dropped the *n* before such words: *a book*. Before a vowel sound they kept it, because *a apple* leaves a hole between two open sounds, and the *n* fills it.
 
-```formula
-**a** before a word that begins with a **consonant sound**; **an** before a word that begins with a **vowel sound** (a, e, i, o, u as sounds).
-```
+So the rule was made by the **tongue**, not by the pen. **Do not look at the letter. Listen to the sound.**
 
-Why sound? The article exists to make speech smooth: *an apple* is easier to say than *a apple*, because two vowel sounds bump into each other. So what matters is how the next word **sounds**.
-
-| Spelled with a vowel, sounds like a consonant → **a** | Spelled with a consonant, sounds like a vowel → **an** |
+| You hear a vowel: **an** | You hear a consonant: **a** |
 |---|---|
-| **a** university (yoo-) | **an** hour (h is silent) |
-| **a** European (yoo-) | **an** honest man, **an** heir, **an** honour |
-| **a** one-day match (wun-) | **an** MLA (em-), **an** MBA, **an** X-ray (ex-) |
-| **a** useful book (yoo-) | **an** NCC cadet (en-), **an** SOS |
+| **an** hour, **an** honest man, **an** heir (*h* is silent) | **a** university, **a** European, **a** useful tool (you hear *yoo*) |
+| **an** MLA (*em*), **an** NCC cadet (*en*), **an** X-ray (*ex*) | **a** one-day match (you hear *wun*) |
 
-- *The government has embarked on **an intense** industrialization programme.* (APDCL 2023: *a intense* is the error; the article goes with the word right after it, here *intense*, which begins with a vowel sound.)
+It listens only to the word **right after it**: *a programme*, but ***an intense** programme*. That was the error in APDCL 2023: *has embarked on **a intense** industrialization programme*.
 
-### When to use "the"
+### Then came "the", for the one we both know
 
-*A / an* = one of many, not identified. *The* = a particular one that both of us know.
+*Give me **a** pen.* Any pen. *Give me **the** pen.* You and I both know which one. *The* is the small brother of *that*: it points a finger.
 
-Use **the** with:
-- something already mentioned or made clear: *I saw a dog. **The** dog was black.*
-- the only one of its kind: *the sun, the earth, the sky*.
-- superlatives and ordinals: *the best, the first, the last, the only*.
-- rivers, seas, oceans, mountain ranges, groups of islands: *the Brahmaputra, the Indian Ocean, the Himalayas, the Andamans*.
-- famous books, newspapers, ships, trains: *the Ramayana, the Assam Tribune*.
-- a class as a whole: *The rich should help the poor. The cow is a useful animal.*
-- musical instruments: *She plays **the** guitar.*
+So ask, "**Do we both know which one?**"
 
-Use **no article** with:
-- names of persons, cities, countries (most), single mountains, lakes: *Guwahati, India, Mount Everest, Lake Chilika* (but *the USA, the UK, the Netherlands*, because of *States, Kingdom, lands*).
-- languages, subjects, games, meals: *She speaks Assamese. He plays cricket. We had lunch.*
-- *school, college, church, hospital, prison, bed* when used for their **main purpose**: *He goes to school* (as a student); *He went to **the** school to meet the teacher* (as a visitor).
+- There is only one: ***the** sun, **the** best, **the** first, **the** only*.
+- You just spoke of it: *I saw a dog. **The** dog was black.*
+- One name for something spread out or made of many: ***the** Brahmaputra, **the** Himalayas, **the** Andamans, **the** USA* (many states). Also ***the** Ramayana, **the** Assam Tribune*.
+- A whole group: ***the** rich, **the** poor*. An instrument: *she plays **the** guitar*.
+
+A name that already points at one thing needs no finger: *Guwahati, India, Mount Everest, Lake Chilika, Assamese, cricket, lunch*.
+
+One pretty pair: *He goes to **school*** (to learn, that is what schools are for). *His father went to **the school*** (that building, to meet the teacher). The same with *hospital, prison, church, bed*.
 
 ## Part 3: Pronouns
 
-### Case: I or me, he or him, who or whom
+### Who does it, and who gets it?
 
-A pronoun changes form with its job:
+Look at these: *hi**m**, the**m**, who**m***. In old English **-m** was the mark of the one who **receives**. Nearly all nouns lost such marks. The pronouns kept them.
 
-| Subject form (does the action) | Object form (receives it, or after a preposition) | Possessive |
+| Does it | he | they | who | I | she | we |
+|---|---|---|---|---|---|---|
+| **Gets it** | hi**m** | the**m** | who**m** | **m**e | her | us |
+
+So *who* or *whom*? Answer the question with *he* or *him*. ***Whom** did you meet? I met hi**m**.* Both have the *m*.
+
+After a preposition somebody is always at the receiving end: *with **him**, for **me**, between you and **me**, by **whom***.
+
+*He is taller than **I**.* Finish it in your head: *than I **am***.
+
+### When the arrow comes back
+
+*Neeta hurt her.* Whom did Neeta hurt? Some other girl! But if she slipped, and the pain is her own, the arrow turns and comes back to the doer. For that we need a special word, one that bends back: *Neeta slipped and hurt **herself*** (APSC JE, PWD 2023). *Myself, himself, themselves* do the same. (*Hisself* does not exist.)
+
+- *We **enjoyed ourselves** at the party.* Enjoy needs something to enjoy.
+- *Keep quiet, take rest*: no arrow, so no *yourself*.
+
+### The words that hang a clause on a noun
+
+You saw the adjective clause in the last lesson: *the pen **that I gave you***. The hanging word must fit the noun, as a hook fits its ring.
+
+| The noun is | Hook | Because |
 |---|---|---|
-| I | me | my / mine |
-| he / she | him / her | his / her / hers |
-| we / they | us / them | our / their |
-| who | whom | whose |
+| a person who acts | **who** | he: *the man **who** came* |
+| a person who receives | **whom** | hi**m**: *the customer **whom** he had cheated* |
+| an owner | **whose** | his: *the boy **whose** pen I took* |
+| a thing | **which, that** | *the book **which** I bought* |
+| a **time** | **when** | = **at** which: *a time **when** …* |
+| a **place** | **where** | = **in** which: *the house **where** many had gathered* |
+| a **reason** | **why** | = **for** which: *the reason **why** he left* |
 
-- After a **preposition** use the object form: *between you and **me***, *for him and **me***, *with whom*.
-- The **verb "to be"** takes the subject form in formal English: *It is **I**.*
-- In comparisons, finish the sentence in your head: *He is taller than **I** (am).* *I like you more than **him*** (= more than I like him).
-
-### Reflexive pronouns: myself, herself, themselves
-
-```definition
-A **reflexive pronoun** (*myself, yourself, himself, herself, itself, ourselves, yourselves, themselves*) is used when the subject and the object are **the same person**.
+```example The hook for a time (APDCL 2023)
+Find the error: "At a time which most firms (A) / were finding it difficult (B) / to raise money, we succeeded (C) / in raising the necessary funds (D)."
+:::given *a time* + hook + *most firms were finding it difficult*
+:::find the faulty part
+:::idea Take the clause off the hook and say it as a sentence of its own. Do you need a small word to put *time* back?
+:::step Say it alone.
+Most firms were finding it difficult **at** that time.
+:::step *Which* holds only *time*. The *at* falls to the ground.
+which ✗
+:::step *When* = *at which*. It holds both.
+at a time **when** most firms …
+:::answer **(A)**
+:::remember **when = at which, where = in which, why = for which.**
 ```
 
-- *Neeta slipped on the floor and hurt **herself**.* (APSC PWD JE 2023: she hurt *her own* body.)
-- Some verbs need it: *enjoy oneself, avail oneself of, absent oneself from, pride oneself on*. *We **enjoyed ourselves** at the party* (not *We enjoyed*).
-- Some verbs do **not** take it: *keep, stop, rest, hide, turn, bathe, qualify*: *Keep quiet* (not *keep yourself quiet*).
-- Never use *hisself* or *theirselves*.
+After *all, everything, nothing, the only, the best* we hang with **that**: *All **that** glitters is not gold.*
 
-### Each, every, either, neither, none, no one
+## Part 4: "Sweet" or "sweetly"?
 
-All of these are **singular**: they pick out one at a time.
+*A **sweet** song.* The song is sweet. *Sweet* leans on a **noun**: an adjective.
 
-- *Each of the boys **has** done **his** homework.*
-- ***Neither** of the answers **is** correct.*
-- ***None** of her answers **was** pertinent to the question.* (APGCL 2023)
-- *Everyone must bring **his or her** own book.*
+*She sings ___.* Now nobody says that she is made of sugar. The question is **how she does it**. A word that leans on the **verb** needs a tail to show it: *sweet**ly***. So: *Mausumi sings very **sweetly*** (APGCL 2023; *very sweet* was the error).
 
-```watchout
-*None* can take a plural verb when it clearly means "not any of them" in everyday English (*None of them have arrived*), but in exams the safe answer is the **singular**. *No one* and *nobody* are **always** singular and are never followed by *of*: ***None** of them came* (not *no one of them*).
+**But then why do we say *the song sounds sweet*?** Is *sounds* not a verb?
+
+Look closely. The song is not *doing* anything. *Sounds* here is almost an equals sign: *song **=** sweet*. The sweet belongs to the song again, a noun. Verbs that work as an equals sign are called **linking verbs**: *be, seem, look, sound, taste, smell, feel, become, turn*.
+
+**Test: put *is* in its place.**
+
+- *The food tastes good.* The food **is** good ✓. So: adjective.
+- *She looks happy.* She **is** happy ✓.
+- *She looked carefully at the map.* She **is** carefully ✗. She is doing something. So: *-ly*.
+
+**Comparing.** Short words take *-er, -est*. Long ones would break the tongue (*beautifuller*), so they take *more, most*. Never both: *more better* ✗. And a thing that is already full cannot be fuller: *most unique, more perfect* ✗.
+
+## Part 5: The joining words
+
+Each joining word was born for one meaning. Say the meaning in place of the word, and the wrong one falls out.
+
+**So or so that?** *So* looks **back**: this is what happened as a result. *So that* looks **forward**: this is what I want.
+
+- *It was raining, **so** I got wet.* (result)
+- *I took an umbrella **so that** I would not get wet.* (wish)
+
+```example Nobody wants to be cold (APDCL 2023)
+Find the error: "He hadn''t taken (A) / any warm clothes (B) / with him (C) / so that he felt cold (D)."
+:::given two facts: no warm clothes, felt cold
+:::find the faulty part
+:::idea *So that* means "in order that". Put it in and listen.
+:::step "He took no clothes **in order that** he would feel cold."
+Who would do that?
+:::step Feeling cold was the result, not the plan.
+so he felt cold
+:::answer **(D)**
+:::remember ***So* = that is why. *So that* = in order that.**
 ```
 
-### Relative pronouns and relative adverbs
+- ***Although*** already says "but something else happened". So no *but* after it: *Although he was ill, he came.*
+- ***Till*** and ***unless*** and ***lest*** have a "not" inside. *Wait till I come*, never *till I do not come*.
+- ***Not only … but also, either … or, neither … nor*** are the two pans of a balance. Put the same kind of thing in each: *not only **clever** but also **hard-working***.
+- ***As soon as*** needs no partner. ***No sooner*** wants *than*; ***hardly*** wants *when*. You know the race and the clock from the last lesson.
 
-These words begin an adjective clause that describes the noun just before them (see Part 1 of the sentence-skills lesson).
+## Part 6: The twins
 
-| Word | Used for | Example |
-|---|---|---|
-| **who** | a person, as subject | *the man **who** came* |
-| **whom** | a person, as object | *the customer **whom** he had cheated* |
-| **whose** | possession | *the boy **whose** pen I took* |
-| **which** | a thing or animal | *the book **which** I bought* |
-| **that** | a person or thing (no comma before it) | *the pen **that** I gave you* |
-| **when** | a **time** (= at which) | *at a time **when** most firms…* |
-| **where** | a **place** (= in which) | *the house **where** many people had gathered* |
-| **why** | a **reason** | *the reason **why** he left* |
+Two words, almost the same face, different jobs. Do not learn a list. For each pair, keep **one picture** that tells them apart.
 
-Why *when* and not *which* in APDCL 2023 (*At a time **which** most firms were finding it difficult…*)? The clause needs a word that means "**at** that time". *Which* stands only for the noun (*a time*) and leaves the preposition missing; *when* already includes "at which". So: *At a time **when** most firms…* (or the longer *at a time **at which***).
+**Say and tell.** You **say words**. You **tell a person**. *He **said** that he was tired. He **told me** that he was tired.* In *tired of people saying him what to do* there is a person, *him*, so: ***telling** him* (APDCL 2023).
+
+**Invite and invitation.** *Invite* is the act. The card in your hand is an ***invitation***. *He sent me twenty **invitations*** (APDCL 2023). People say *an invite* in chats; the exam does not.
+
+**Lend, loan, borrow.** The bank **lends**. You **borrow**. What passes between you is the **loan**. *If you **lend** him a book, he will lend it to someone else* (APGCL 2023; *have loan* was the error).
+
+**The act has an S, the thing has a C.** *Advi**s**e* (act), *advi**c**e* (thing). *Practi**s**e* (act), *practi**c**e* (thing).
+
+**Affect and effect.** **A** comes first: the rain **a**ffects the road (act). Then comes the **e**nd: the **e**ffect (thing).
+
+**Principal and principle.** The princi**pal** is your **pal**, a person (or the main thing). A princip**le** is a ru**le**.
+
+**Beside and besides.** Beside = at my side. Beside**s** adds something, and the *s* is added too.
+
+**Lose and loose.** *Loose* has a double *o*, so much room that it falls off. *Lose* has already lost one *o*.
+
+**Lie and lay, rise and raise.** The hen lies down, then she lays an egg. See the first lesson.
+
+**Economic and economical.** *Economic* policy is about money matters. An *economical* scooter saves money.
+
+**Historic and historical.** A *historic* day makes history. A *historical* novel is only about history.
+
+**Continual and continuous.** *Continual* phone calls come again and again. A *continuous* line has no gap.
+
+**Stationary and stationery.** Station**e**ry has the *e* of **e**nvelope. Station**a**ry has the *a* of p**a**rked.
+
+**Canvas and canvass.** *Canvas* is cloth. *Canvass* is to go round asking for votes, with one *s* more for all that walking.
+
+**Eligible and illegible.** *Eligible* = can be **el**ected, chosen. *Il-legible* = **not** readable, like a doctor''s hand.
+
+**Symptom and symposium.** Fever is a **symptom**, a sign of illness (APSC JE, PWD 2023). A **symposium** began in Greece as a drinking party where friends talked; now it is a meeting of experts, without the wine.
+
+## Short summary for the exam
 
 ```remember
-Use **that**, not *which*, after: *all, everything, nothing, the only, the same*, and superlatives: *This is the best book **that** I have read. All **that** glitters is not gold.*
+- Oil nouns (*advice, information, furniture, luggage, news, scenery*): no *-s*, singular verb, *much / less*.
+- *a / an* by **sound** of the very next word: *an hour, an MLA, an intense; a university, a one-day match*.
+- *the* = we both know which one.
+- **-m** receives: *him, them, whom, me*. *Between you and me. Hurt herself.*
+- *a time **when**, a place **where**, a reason **why**. All **that** …*
+- Leans on a verb → *-ly* (*sings sweetly*). *Is* fits in its place → no *-ly* (*sounds sweet*).
+- *so* = result, *so that* = wish. No *but* after *although*.
+- *Tell* a person. *Invitation* is the card. *Lend* is the act, *loan* the thing.
 ```
 
-## Part 4: Adjective or adverb
-
-```definition
-- An **adjective** describes a **noun**: *a **sweet** song, a **quick** answer*.
-- An **adverb** describes a **verb**, an adjective or another adverb: *she sings **sweetly**, he answered **quickly**, **very** good*.
-```
-
-The test: ask what the word describes. In *Mausumi sings very ___*, the blank describes *sings* (how does she sing?), a verb, so you need the adverb **sweetly** (APGCL 2023: *very sweet* is the error).
-
-### The exception: linking verbs take an adjective
-
-**Linking verbs** do not show an action; they connect the subject to a description of the subject: *be, seem, appear, become, look, sound, smell, taste, feel, grow, turn, remain*.
-
-- *The song sounds **sweet**.* (the song is sweet)
-- *The food tastes **good**.* *She looks **happy**.* *The milk turned **sour**.*
-
-Why? Here the word describes the **subject** (the song, the food), not the action. Check: if you can replace the verb with *is* and it still makes sense, it is a linking verb and takes an adjective.
-
-```watchout
-*look* is a linking verb in *She looks happy* (= she is happy), but an action verb in *She looked **carefully** at the map* (how did she look? carefully). The same verb can be either; decide by the meaning.
-```
-
-### Degrees of comparison (quick rules)
-
-- One syllable: **-er, -est** (*tall, taller, tallest*). Two or more syllables: **more, most** (*more beautiful*).
-- Irregular: *good, better, best; bad, worse, worst; much/many, more, most; little, less, least*.
-- Never double them: *more better*, *most tallest* are wrong.
-- Some words take **to**, not *than*: *senior, junior, superior, inferior, prior, prefer*.
-- Words that cannot be compared (they are already absolute): *unique, perfect, complete, ideal, round*. *Most unique* is wrong.
-
-## Part 5: Conjunctions that are often confused
-
-| Pair | Meaning | Example |
-|---|---|---|
-| **so** | result (therefore) | *He hadn''t taken warm clothes, **so** he felt cold.* |
-| **so that** | purpose (in order that) | *He took warm clothes **so that** he would not feel cold.* |
-| **because** | reason | *He felt cold **because** he had no warm clothes.* |
-| **although / though** | contrast; never followed by *but* | *Although he was ill, he came* (not *although … but*). |
-| **unless** | if not; already negative | *Unless you work hard, you will fail* (not *unless you do not*). |
-| **lest** | for fear that; takes **should** | *Walk carefully lest you **should** fall.* |
-| **no sooner … than** | immediately after | *No sooner had he left **than** it rained.* |
-| **hardly / scarcely … when** | immediately after | *Hardly had he left **when** it rained.* |
-| **as soon as** | immediately after | *As soon as he left, it rained.* |
-| **not only … but also** | both; the two parts must match in form | *He is not only **clever** but also **hard-working**.* |
-| **either … or / neither … nor** | one of two / none of two (never *neither … or*) | |
-| **till / until** | up to a time; already contains the idea of "not before" | *Wait **till** I come* (not *till I do not come*). |
-
-Why *so* and not *so that* in APDCL 2023 (*He hadn''t taken any warm clothes with him so that he felt cold*)? Feeling cold was the **result** of not taking clothes, not his **purpose**. Nobody leaves clothes behind *in order to* feel cold. So the result word **so** is correct.
-
-## Part 6: Words that are often confused
-
-Learn each pair with its job, not as a list of spellings.
-
-| Pair | The difference | Example |
-|---|---|---|
-| **say / tell** | *say* + the words (or *say to* someone); *tell* + the **person** | *He **said** that he was tired. He **told me** what to do.* (APDCL 2023: *saying him* ✗ → *telling him*) |
-| **invite / invitation** | *invite* is the **verb**; *invitation* is the noun (*invite* as a noun is informal) | *He sent me twenty **invitations**.* (APDCL 2023) |
-| **lend / loan / borrow** | *lend* = give for a time (verb); *loan* = the thing lent (mainly a noun); *borrow* = take for a time | *If you **lend** him a book…* (APGCL 2023); *I borrowed a book **from** him.* |
-| **advice / advise** | noun / verb | *His **advice** was good. I **advise** you to rest.* |
-| **practice / practise** | noun / verb (British spelling) | |
-| **affect / effect** | *affect* = verb (to influence); *effect* = noun (a result) | *Smoking **affects** health. It has a bad **effect**.* |
-| **principal / principle** | head, or main / a rule or belief | *the **principal** of the college; a man of **principle*** |
-| **beside / besides** | next to / in addition to | |
-| **lose / loose** | fail to keep (verb) / not tight (adjective) | |
-| **lie / lay** | *lie* (lay, lain) = rest; *lay* (laid, laid) = put down something | *I **lay** down yesterday. She **laid** the book on the table.* |
-| **rise / raise** | *rise* = go up by itself; *raise* = lift something | *Prices **rise**. They **raised** the price.* |
-| **economic / economical** | about the economy / saving money | |
-| **historic / historical** | famous in history / about history | |
-| **continual / continuous** | again and again / without a break | |
-| **stationary / stationery** | not moving / writing materials | |
-| **canvas / canvass** | cloth / ask for votes | |
-| **eligible / illegible** | qualified / cannot be read | |
-| **symptom / symposium** | a sign of illness / a meeting for discussion | *the first **symptom** of infection* (APSC PWD JE 2023) |
-
-## How the exam asks it
-
-```remember
-- Uncountable nouns (*advice, information, furniture, luggage, news, scenery*) have no plural and take a singular verb.
-- **a / an by sound:** *an hour, an honest man, an MLA, an intense; a university, a European, a one-day match.*
-- After a preposition: *me, him, her, us, them, whom*. Same person as subject: *herself, themselves*.
-- *Each, every, either, neither, none, no one* → singular verb.
-- *a time **when**, a place **where**, the reason **why***; *that* after *all, only, superlatives*.
-- Verb → adverb (*sings sweetly*); linking verb (*looks, sounds, tastes, seems*) → adjective (*sounds sweet*).
-- **so** = result, **so that** = purpose; *lest … should*; *no sooner … than*; *hardly … when*; no *but* after *although*; no *not* after *unless* or *till*.
-- **say** + words, **tell** + person; **invitation** (noun); **lend** (verb), **loan** (noun).
-```
-
-**Typical APSC question:** Spot the error: "He was tired (A) / of people (B) / saying him (C) / what to do (D)." Answer: (C); *tell* is used with the person: *telling him what to do*.
-
-**Probable question:** Fill in the blank: "She is ___ honest woman." (a / an / the / no article). Answer: **an**; the *h* in *honest* is silent, so the word begins with a vowel sound.
+**Typical APSC question:** Fill in the blank: "She is ___ honest woman." (a / an / the / no article). Answer: **an**. The *h* is silent; your ear meets *o* first.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-reading'), 1, 'Comprehension, cloze, instructions, verbal deduction and word groups', '## Why this lesson
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-reading'), 1, 'Comprehension, cloze, instructions, verbal deduction and word groups', 'Up to now we looked at one sentence at a time. This lesson is about **reading**: a passage, a set of steps, a pair of statements. The APSC syllabus calls it *comprehension, instructions, verbal deduction, word groups*. APDCL 2023 gave eight marks to one passage with blanks.
 
-The APSC syllabus for Paper II English ends with: *word groups, instructions, reasoning and verbal deduction, comprehension*. These are **reading** skills rather than grammar rules, and APDCL 2023 gave eight marks (Q77–84) to a single passage with blanks. This lesson gives a method for each: reading comprehension, passage completion (cloze), following instructions, verbal deduction (statements and conclusions), and word groups.
+One idea holds the whole lesson together. Think of an honest witness in court. The judge asks him, "Did the man steal the bag?" He says: "I saw him **pick it up**. More I do not know."
 
-## Part 1: Reading comprehension
+**Answer only from what is there. Not from what is likely, not from what you know from outside.** Almost every wrong option in these questions says a little more than the witness saw.
 
-### What the questions test
+## Part 1: Comprehension
 
-A comprehension passage is followed by questions of a few fixed kinds. Knowing the kind tells you where to look.
+### The first way, and why it fails
 
-| Question kind | What it asks | Where the answer is |
-|---|---|---|
-| **Fact (detail)** | "According to the passage, what…" | stated in one or two lines; find the key word and read around it |
-| **Main idea / title** | "The passage is mainly about…", "A suitable title is…" | the whole passage; usually the first and last sentences |
-| **Inference** | "It can be inferred that…", "The author suggests…" | not stated directly but **must** be true from what is stated |
-| **Vocabulary in context** | "The word *X* as used in the passage means…" | the sentence around the word |
-| **Tone / attitude** | "The author''s tone is…" (critical, neutral, admiring, ironic) | the choice of words: praise words, blame words, or neither |
+Most of us read the passage slowly, try to keep all of it in the head, then read the questions, forget, and read again. The time is gone.
 
-### The method
+**The better way:** go to the market with a shopping list.
 
-1. **Read the questions first** (not the options), so you know what to look for.
-2. **Read the passage once at normal speed**, asking "what is this about, and what is the writer''s point?" Note the topic of each paragraph in two or three words.
-3. For each question, **go back to the passage** and find the line. Do not answer from memory or from your own knowledge.
-4. **Eliminate** options. Wrong options are usually one of these four:
-   - **Too wide:** says more than the passage (*all, always, never, only* when the passage said *some* or *often*).
-   - **Too narrow:** true, but only a small detail when the question asks for the main idea.
-   - **Twisted:** uses the passage''s words but changes the meaning (reverses cause and effect, or who did what).
-   - **Outside:** may be true in real life, but the passage does not say it.
-5. For an **inference**, choose the option that **must** follow from the passage, not one that only **might**.
+1. Read the **questions** first (not the options). That is your list.
+2. Read the passage **once**, at normal speed. After each paragraph say in two or three words what it was about.
+3. For each question go **back to the line**. Do not trust your memory.
+4. Now compare the options with that line, like the judge.
 
-```watchout
-For "the word X as used in the passage means", the dictionary meaning you know best is often the **trap**. A word can have several meanings; the sentence decides. Replace the word with each option in the sentence and keep the one that keeps the sentence''s meaning.
+### Four ways in which a witness lies
+
+> *Since the new bridge opened, the ferry, which once carried two thousand people a day, has fewer than two hundred passengers.*
+
+| Wrong option | What is wrong with it |
+|---|---|
+| *Nobody uses the ferry now.* | **too wide**: two hundred still do. Watch *all, never, only, always* |
+| *The ferry carried two thousand people a day* (when asked for the main idea) | **too narrow**: true, but only a detail |
+| *The bridge closed because of the ferry.* | **twisted**: same words, cause and effect turned round |
+| *Bridges are safer than ferries.* | **from outside**: perhaps true, but the passage does not say so |
+
+### When the answer is not written
+
+Sometimes they ask, "What can be **inferred**?" You must take one small step from the line, but only a step that **must** be true.
+
+```example One safe step
+From the passage about the ferry, what can be inferred? (A) The ferry will close soon. (B) Most of the former ferry passengers now use the bridge. (C) The bridge is unsafe. (D) The ferry was always unpopular.
+:::given 2000 passengers before, under 200 after the bridge opened
+:::find what must follow
+:::idea Ask of each option: could the passage be true and this be false?
+:::step (A) The owner may keep it running at a loss.
+can be false
+:::step (C) is never spoken of; (D) fights with "once carried two thousand".
+out
+:::step (B) The people still have to cross. The change came with the bridge.
+follows
+:::answer **(B)**
+:::remember **"May be" is not an inference. "Must be" is.**
 ```
 
-```example Inference, not a guess
-Passage line: "Since the new bridge opened, the ferry, which once carried two thousand people a day, has fewer than two hundred passengers."
-Which can be inferred? (A) The ferry will close soon. (B) Most former ferry passengers now use the bridge. (C) The bridge is unsafe. (D) The ferry was always unpopular.
-:::given
-Passengers fell from 2000 to under 200 after the bridge opened.
-:::find
-What must follow from this.
-:::step (A) might happen but is not stated or forced; (C) is outside; (D) contradicts "once carried two thousand"
-eliminate A, C, D
-:::step The people did not stop travelling; the most direct reading is that they moved to the bridge
-B
-:::answer
-**(B).** An inference stays as close to the text as possible.
-```
+Two more kinds of question:
 
-## Part 2: Passage completion (cloze)
+- **A word in the passage.** Many words have several meanings, and the one you know best is the trap. Put each option **into the sentence** and listen. *The bank was steep*: no money there.
+- **The writer''s tone.** Collect his colour words. *Brave, wise*: admiring. *So-called, sadly*: critical. No colour at all: neutral.
 
-A cloze test is a passage with numbered blanks; each blank has four options. APDCL 2023 Q77–84 was one.
+**Title or main idea:** it must cover the whole passage like a lid, not too big, not too small. The first and last sentences help.
 
-### Why it is easier than it looks
+## Part 2: The passage with holes (cloze)
 
-Each blank is tested by **two** things at once: the **grammar** of its own sentence, and the **meaning** of the whole passage. An option has to pass both. Most wrong options fail one of them clearly.
+A whole passage with eight holes looks harder than eight single blanks. In truth it is **easier**. Around a single blank you have one sentence. Here you have the whole passage helping you, and the **next** sentence often says the missing word aloud.
 
-### The method
+1. Read it all once **with the holes**. What is it about?
+2. At each hole look at the **seat**: does it need a thing, an act, a describing word?
+3. Look **after** the hole, not only before it.
+4. Choose the word that is an old friend of its neighbours.
 
-1. **Read the whole passage first**, without filling anything. Find the topic and the direction of the writer''s argument.
-2. For each blank, decide the **part of speech** it needs (noun after *the*, verb after a subject, adjective before a noun).
-3. Use the words **after** the blank too: they often repeat or explain the answer.
-4. Prefer the word that forms a **natural pair** with its neighbours (collocation): *rumours **circulate***, *literary **genres***, *cultural **performance***.
-5. Read the finished sentence once to check.
+Here is the APDCL 2023 passage (Q77 to Q84), told step by step. It is about songs, riddles and stories that people pass on by mouth.
 
-```example Using the next sentence (APDCL 2023 Q77)
-"Anyone studying the culture of India needs to study India''s oral traditions of which **(77)** ___ is an important part. Folklore pervades **(78)** ___ and families…"
-Options for 77: folk literature / folk belief / folklore / folktale.
-:::given
-The very next sentence begins "Folklore pervades…".
-:::find
-The part of the oral traditions that the passage is about.
-:::step The passage keeps talking about folklore, and the next sentence picks the word up
-folklore
-:::step "folktale" is only one kind of folklore; "folk literature" suggests writing, but this is oral
-reject the others
-:::answer
-**folklore.**
-```
+> *Anyone studying the culture of India needs to study India''s oral traditions of which (77) ___ is an important part. **Folklore** pervades (78) ___ and families …*
 
-The rest of that passage, with the reason for each answer:
+- **(77) folklore.** The next sentence begins with the word itself. *Folktale* is only one piece of it.
+- **(78) childhood.** *childhood and families*: two parts of a life. *Playgrounds* and *nurseries* are places, *infancy* is only the first months.
+- **(79)** *the language of the ___ parts of the people*: **non-literate**. Who keeps songs in the mouth? Those who do not write. *Primitive* would be an insult, and the writer respects them.
+- **(80)** *Wherever people live, folklore ___*: **grows**. The next lines say that new jokes and songs keep coming.
+- **(81)** *New jokes, proverbs … ___ in the oral tradition*: **circulate**. They go round from mouth to mouth, like coins from hand to hand.
+- **(82)** *specific ___ such as proverbs, riddles*: **genres**, which means kinds.
+- **(83)** *non-verbal modes ___ dances, games*: **include**. A list follows.
+- **(84)** *Every kind of Indian cultural ___*: **performance**. Dance, song and play are all performed.
 
-| Blank | Answer | Why |
-|---|---|---|
-| (78) Folklore pervades ___ and families | **childhood** | *childhood and families*: two parts of everyday life; *infancy* is too narrow, *playgrounds / nurseries* are places |
-| (79) the symbolic language of the ___ parts of the people | **non-literate** | oral tradition belongs to people who do not read and write; *primitive* is an insulting judgement the passage does not make |
-| (80) Wherever people live, folklore ___ | **grows** | the next clause says new jokes and songs keep appearing: it grows |
-| (81) new jokes, proverbs… ___ in the oral tradition | **circulate** | stories and jokes *circulate* (pass from person to person) |
-| (82) Verbal folklore has specific ___ such as proverbs, riddles… | **genres** | proverbs and riddles are *kinds* (genres) of folklore |
-| (83) non-verbal modes ___ dances, games… | **include** | a list of examples follows: *include* |
-| (84) Every kind of Indian cultural ___ is indebted to oral traditions | **performance** | dances, songs, plays are *performances* |
+See how seldom you needed a dictionary. You needed the neighbours.
 
-## Part 3: Following instructions
+## Part 3: Instructions
 
-The syllabus word **instructions** refers to questions that test whether you can read and follow written directions exactly. Two common forms:
+*"In the word POWERFUL, interchange the first and last letters, then remove every vowel."*
 
-1. **Direction-following puzzles:** "Write the word ELECTRIC. Remove the third and fifth letters. Replace the last letter by the first. What word do you get?"
-2. **Instruction passages:** a short set of steps (a notice, a recipe, an application procedure), then questions like "What should a candidate do first?" or "Which step is not mentioned?"
+Everybody can do this. Marks are lost only because we do two steps at once in the head. So work as you follow a switching order in a substation: **one step, write down the new state, next step.**
 
-### The method
-
-- Do the steps **in the given order**, one at a time, writing each result down. Most mistakes come from doing two steps in your head at once.
-- After each step, **recount positions** from the new word, unless the instruction says "of the original word".
-- Watch for **condition words**: *only if, unless, except, before, after, at least, not more than*. They change which steps apply.
-
-```example Step by step
-"In the word POWERFUL, interchange the first and last letters, then remove every vowel. How many letters remain?"
-:::given
-POWERFUL.
-:::find
-Letters left.
-:::step Interchange first (P) and last (L)
+```example One step at a time
+In POWERFUL, interchange the first and last letters, then remove every vowel. How many letters remain?
+:::given POWERFUL
+:::find the number of letters at the end
+:::idea After each step the word is a new word. Write it.
+:::step Interchange P and L.
 LOWERFUP
-:::step Remove vowels O, E, U
+:::step Take out O, E, U.
 LWRFP
-:::answer
-**5 letters.**
+:::answer **5 letters**
+:::remember **New step, new word on paper.**
 ```
 
-## Part 4: Reasoning and verbal deduction
+Two warnings. "The third letter" means the third of the **new** word, unless they say *of the original word*. And watch the condition words: *only if, unless, except, before, at least, not more than*.
 
-**Verbal deduction** means drawing only those conclusions that **must** follow from given statements, whether or not they are true in real life. The exam treats the statements as true, even if they are odd (*All cats are trees*).
+## Part 4: What must follow? (verbal deduction)
 
-### Statements and conclusions
+The honest witness again. The statement is taken as true, even a mad one like *All cats are trees*. A conclusion **follows** only if it cannot be false.
 
-A conclusion **follows** only if it is **definitely** true from the statement. If it only **might** be true, or needs outside knowledge, it does **not** follow.
+*Statement: The government has made helmets compulsory for two-wheeler riders.*
 
-```example Does it follow?
-Statement: "The government has made helmets compulsory for two-wheeler riders."
-Conclusion I: Riding without a helmet is not allowed. Conclusion II: Accidents will stop.
-:::given
-Helmets are now compulsory.
-:::find
-Which conclusion must follow.
-:::step Compulsory means riding without one is not allowed
-I follows
-:::step Helmets reduce injury, but the statement says nothing about accidents stopping
-II does not follow
-:::answer
-**Only I follows.**
-```
+- *Riding without a helmet is not allowed.* That is what *compulsory* means. **Follows.**
+- *Accidents will stop.* We all hope so. The statement never promised it. **Does not follow.**
 
-```watchout
-**Strong words weaken a conclusion.** A conclusion with *all, only, always, never, definitely, will surely* usually goes beyond the statement and does not follow, unless the statement itself uses equally strong words.
-```
+Big words, *all, always, never, only, surely*, are usually a promise that nobody made.
 
-### Syllogisms (All, Some, No)
+### All, some, no: draw circles
 
-A syllogism gives two statements with *all, some* or *no*, and asks which conclusions follow. The safest way is to **draw circles** (Venn diagrams), in the **least overlapping** way that still obeys the statements, and check whether each conclusion is forced.
+Long ago people argued about such sentences in words and got lost. In the 1880s John Venn drew **circles**, and the argument was over in seconds.
 
-```formula
-**Rules you can check quickly**
-- All A are B + All B are C ⇒ All A are C.
-- All A are B + No B is C ⇒ No A is C.
-- Some A are B + All B are C ⇒ Some A are C.
-- Some A are B + Some B are C ⇒ **no** definite conclusion about A and C.
-- All A are B does **not** give All B are A; it gives only **Some B are A**.
-- "Some A are not B" never turns around: it does not give "Some B are not A".
-- Two "some" statements, or two negative statements, give no definite conclusion.
-```
+- *All A are B*: the A circle sits **inside** B.
+- *Some A are B*: the circles **overlap**.
+- *No A is B*: they stand **apart**.
 
-```example Two "some" statements
-Statements: Some pens are books. Some books are bags.
-Conclusions: I. Some pens are bags. II. No pen is a bag.
-:::given
-Two "some" statements.
-:::find
-Which follows.
-:::step Draw pens overlapping books, books overlapping bags, pens and bags apart: I is not forced
-I does not follow
-:::step Now draw pens and bags overlapping: II is not forced either
-II does not follow
-:::step But I and II together cover every case (some pens are bags, or none is), and exactly one must be true
+![All, some, no: three pictures](fig:gs2-venn)
+
+Now the famous traps can be seen:
+
+- *All A are B* does **not** give *All B are A*. The big circle is not inside the small one. You only get *Some B are A*.
+- *All A are B, all B are C*: a box in a box in a box. So *All A are C*.
+- *All A are B, no B is C*: A sits in B, and B is far from C. So *No A is C*.
+- *Some A are B, all B are C*: the part of A inside B is also inside C. So *Some A are C*.
+- *Some A are B, some B are C*: A touches B on the left, C touches B on the right. A and C may meet or not. **Nothing definite.**
+
+```example Two times "some"
+Statements: Some pens are books. Some books are bags. Conclusions: I. Some pens are bags. II. No pen is a bag.
+:::given two overlaps with *books* in the middle
+:::find what follows
+:::idea Draw it twice, in two different ways. What holds in both drawings follows.
+:::step Drawing 1: pens and bags apart.
+I is false
+:::step Drawing 2: pens and bags overlap.
+II is false
+:::step But in every drawing one of the two is true. There is no third way.
 either I or II
-:::answer
-**Either I or II follows.** This "either-or" pair appears when two conclusions are about the same two items, one says *some are*, the other *no … is*, and neither follows alone.
+:::answer **Either I or II follows.**
+:::remember ***Some are* and *none is*, about the same two things: when neither follows alone, one of the two must be true.**
 ```
 
-### Other verbal reasoning forms you may meet
+Three relatives of this question:
 
-- **Assumption:** something the writer must take for granted for the statement to make sense. *"Use our toothpaste for whiter teeth"* assumes people want whiter teeth.
-- **Cause and effect:** decide which event caused the other, or whether both come from a third cause.
-- **Course of action:** choose the practical, reasonable step that solves the stated problem; reject extreme ones (*ban, close down, dismiss everyone*).
+- **Assumption:** what the speaker silently takes for granted. *"Use our toothpaste for whiter teeth"* takes for granted that you want white teeth.
+- **Cause and effect:** which came first, and did it bring the other? Or do both come from a third thing?
+- **Course of action:** the sensible step that treats the problem. Not the wild one: *close all schools, dismiss everyone*.
+
+The reasoning chapter has more of these.
 
 ## Part 5: Word groups
 
-**Word groups** appears in the syllabus between "fill in the blanks" and "instructions". In APSC-style papers it usually takes one of these forms:
+*Happy, joyful, cheerful, gloomy.* Which one is the stranger at the family dinner? Look for what **three** of them share. Then the fourth stands up by himself: *gloomy*.
 
-1. **Odd one out:** find the word that does not belong with the others. *Happy, Joyful, Cheerful, Gloomy* → **Gloomy** (the others are synonyms).
-2. **Words of one family:** *Which word does not belong to the group of musical instruments?* Or group by part of speech: *Quick, Quickly, Fast, Rapid* → **Quickly** (the only adverb-only word; the others can be adjectives).
-3. **Collective nouns:** *a **flock** of sheep, a **swarm** of bees, a **bunch** of keys, a **pride** of lions, a **galaxy** of stars*. These are in the English vocabulary chapter, lesson "Idioms, one-word substitution, collective nouns, spellings".
-4. **Word formation:** noun, verb, adjective and adverb forms of one word: *decide, decision, decisive, decisively*.
+The thing they share may be the meaning, the kind of thing (three instruments and a book), or the job in a sentence: *quick, fast, rapid* describe nouns, *quickly* describes a verb.
 
-### The method for odd one out
+A family can also be built from **one** word. This helps in fill-in questions, because the seat decides which member may sit:
 
-Look for the **strongest common link** among three of the four: same meaning, opposite meaning, same category, same part of speech, same root. If two different links seem possible, the one that leaves exactly one word out is the answer.
-
-| Word | Noun | Adjective | Adverb |
+| Act | Thing | Describes a thing | Describes an act |
 |---|---|---|---|
 | decide | decision | decisive | decisively |
 | succeed | success | successful | successfully |
-| apply | application | applicable | – |
 | differ | difference | different | differently |
 | strengthen | strength | strong | strongly |
 | beautify | beauty | beautiful | beautifully |
 
-## How the exam asks it
+Names for groups (*a flock of sheep, a pride of lions*) are in the vocabulary chapter.
+
+## Short summary for the exam
 
 ```remember
-- **Comprehension:** read questions first, find the line, reject options that are too wide, too narrow, twisted or outside the passage. An inference must follow, not just might follow.
-- **Cloze:** read the whole passage first; each blank must fit the grammar and the passage; the sentence after the blank often holds the answer; prefer natural word pairs.
-- **Instructions:** one step at a time, recount after each step, watch *only if / except / before*.
-- **Statements and conclusions:** follows only if definitely true from the statement; strong words usually fail.
-- **Syllogisms:** draw circles; two "some" or two negatives give no definite conclusion; "All A are B" gives only "Some B are A"; look for the either-or pair.
-- **Word groups:** odd one out by meaning, category or part of speech; collective nouns are in the vocabulary chapter.
+- Be the honest witness: only what is written, or what **must** be true from it.
+- Questions first, then the passage once, then back to the line.
+- Throw out: too wide, too narrow, twisted, from outside.
+- Holes: read all once; look **after** the hole; look at the seat; old friends together.
+- Instructions: one step, write the new state.
+- *All A are B* gives only *some B are A*. Two times *some*: nothing definite. *Some are / none is*: either-or.
+- Odd one out: what do three share?
 ```
 
-**Probable question:** "Statements: All engineers are graduates. Some graduates are teachers. Conclusions: I. Some engineers are teachers. II. All graduates are engineers." Answer: **neither follows**; the "some" link through graduates does not reach engineers, and "All engineers are graduates" does not turn around.
+**Typical question:** "All engineers are graduates. Some graduates are teachers. I. Some engineers are teachers. II. All graduates are engineers." Answer: **neither follows**. The teachers may touch the graduates'' circle on the far side, away from the engineers.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-grammar-chapter-summary'), 1, 'English grammar at a glance', '## English grammar at a glance
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-reading') AND cs.slug = 'main'), 'gs2-venn', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 160">
+<circle cx="72" cy="66" r="48" fill="#2f6bff" fill-opacity="0.16" stroke="#2f6bff" stroke-width="2"/><circle cx="72" cy="80" r="22" fill="#d9822b" fill-opacity="0.16" stroke="#d9822b" stroke-width="2"/><text x="72.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text><text x="72.0" y="38.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text><text x="72.0" y="134.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">All A are B</text><text x="72.0" y="151.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">some B are A</text><circle cx="190" cy="68" r="36" fill="#d9822b" fill-opacity="0.16" stroke="#d9822b" stroke-width="2"/><circle cx="232" cy="68" r="36" fill="#2f6bff" fill-opacity="0.16" stroke="#2f6bff" stroke-width="2"/><text x="174.0" y="68.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text><text x="248.0" y="68.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text><text x="211.0" y="134.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Some A are B</text><circle cx="328" cy="68" r="30" fill="#d9822b" fill-opacity="0.16" stroke="#d9822b" stroke-width="2"/><circle cx="394" cy="68" r="30" fill="#2f6bff" fill-opacity="0.16" stroke="#2f6bff" stroke-width="2"/><text x="328.0" y="68.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">A</text><text x="394.0" y="68.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">B</text><text x="361.0" y="134.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">No A is B</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-grammar-chapter-summary'), 1, 'English grammar at a glance', 'This page is only for the last look before a test. Every line was a small story in the lessons. If a line feels like something to learn by heart, go back and read its story instead.
 
-Use this page for quick revision before a test. Every line was explained in the lessons before; if a line does not make sense, go back to its lesson rather than learning it by heart.
+**How much it counts:** in the 2023 APSC papers English was 25 of 100 questions for APGCL and AEGCL, and 75 of 100 for APDCL.
 
-**Weight:** in the 2023 APSC GS papers, English was 25 of 100 questions in APGCL and AEGCL, and 75 of 100 in APDCL.
+## The verb and its subject
 
-### Agreement
+- The verb says the number a second time, like a check bit. Ask "who or what?" and cover the phrase in between: *The price ~~of onions~~ **is***.
+- *And* adds. *With, along with, as well as* do not. *Or, nor*: the nearer one decides.
+- One at a time, so singular: *each, every, either, neither, none, everyone*. ***None** of us*, never *nobody of us*.
+- *A pair of, the number of*: one. *A number of*: many. *One of the best **players who have***.
 
-- Find the real subject; ignore a phrase in between (*The price **of** onions **is***).
-- *A and B* → plural; *A with / along with / as well as B* → follows A.
-- *Each, every, either, neither, none, no one, everyone* → singular.
-- *Either … or / neither … nor* → verb agrees with the **nearer** subject.
-- *A number of* → plural; *the number of* → singular. *A pair of* → singular.
-- *One of the* + plural noun + **who/that + plural verb**: *one of the best players **who have***.
-- Uncountable (*advice, news, information, furniture, scenery*) → no plural, singular verb.
+## Time
 
-### Tenses
+- Beads on a string: simple past. The older bead: ***had** gone*. A bridge to now: ***have** lost* (never with *yesterday*). A line with a length: ***has been / had been** working*.
+- *Since* + starting point. *For* + length.
+- States cannot be filmed: *own, know, believe* take no *-ing*.
+- *When he **comes*** (no *will*). *Did not **go***.
+- If a noun fits after *to*, use *-ing*: *look forward to **meeting**, closer to **being***. If not, V1: *aim to **provide***.
 
-- Present perfect (*has done*) with *since, for, already, yet, just, ever*; **never** with a finished time (*yesterday, last year, ago*).
-- Past perfect (*had done*) = the earlier of two past actions.
-- Past perfect continuous (*had been doing*) = an action going on for a time up to a past moment.
-- *Since* + point; *for* + length.
-- No *will* after *when, if, before, as soon as, unless* (time / condition clauses).
-- *did* + V1 (*did not go*, never *did not went*).
-- Stative verbs (*know, believe, love, own, seem*) not in -ing form.
-- Preposition + V-ing (*aim at providing, closer to being, look forward to meeting*). *aim to provide* is also right.
+## If, tag, voice, message
 
-### Conditionals, voice, narration
+- Both verbs on the same step: *rains, will stay* · *were, would buy* · *had come, would have met*.
+- *Had you … / Were I …* = *if* is hidden. Not real: ***were*** for all.
+- Tag: the helper from the question, turned over: *sings, doesn''t she?*
+- Passive: *be* in the same time + V3. *Has picked → has been picked. By whom **was she** taught?*
+- Passing on: one step back. A question becomes a statement: *whether **we had** taken, where **you live***.
 
-| Type | If-clause | Main clause |
-|---|---|---|
-| Real | present | will + V1 |
-| Unreal present | past (were) | would + V1 |
-| Unreal past | had + V3 | would have + V3 |
+## Small words
 
-- *I wish / If only* + *were* (present), + *had + V3* (past).
-- *Unless* = if not (no extra *not*). *Lest … should*.
-- Passive = be (in the same tense) + V3. Continuous: *is being done*; perfect: *has been done*; modal: *must be done*.
-- Two objects: either object can become the subject.
-- Indirect speech: tense one step back, pronouns and time words change, questions go to statement order.
+- *At* point, *on* surface or day, *in* box. *Arrived home.*
+- *With* a person, *at* an act, *over* a matter, *of* an illness, *from* a giver, *to* = arrow (*senior to, familiar to me*), *for* a feeling (*pity for*), *in* trust (*confidence in*), *after* = chase (*hanker after*), *by* = near (*put by*, save).
+- Nothing after *discuss, enter, reach, resemble, attend, request, fight a fire*.
+- *Drag **on**, look back **on**, bring **out**, put **off**, give **up**, hand**outs**. Exchange views. Door to door.*
+- *A / an* by sound. **-m** receives: *whom, him, me*. *A time **when***.
+- *-ly* leans on a verb. If *is* fits, no *-ly*: *sounds sweet*.
+- *So* = result, *so that* = wish. *No sooner … than*, *hardly … when*. No *but* after *although*.
+- *Tell* a person. *Invitation* is the card. *Lend* is the act. *Advi**c**e* is the thing.
 
-### Prepositions and phrases
+## Working with sentences
 
-- **at** a point (9 pm), **on** a day, **in** a period / a space.
-- No preposition after *discuss, reach, enter, attend, resemble, marry, request, fight (a fire)*; *arrive / reach / come **home***.
-- *angry with* a person, *at* a thing; *familiar to* a person, *with* a thing; *die of* a disease; *senior / superior / prior **to***; *prefer A to B*.
-- Extra words are errors: *return back, discuss about, cope up with*.
-- *put by* = save; *put off* = postpone; *bring out* = publish; *give up* = stop; *drag on* = go on too long.
-- Collocations: *exchange views, make a mistake, pay attention, heavy rain*.
+- Noun clause = *what?* Adjective clause = *which?* Adverb clause = *when, why, how, if?* Infinitive = *what for?*
+- Blank: which way does the current flow? Own word first, then check the seat.
+- Improve: grammar, pattern, word, length. "No correction" can be right.
+- Error round: number, time, small word, article, pronoun, *-ly*, twins, matching parts.
+- PQRS: each part asks, the next one answers.
+- Yes to no: *not* + the opposite (*not guilty*). *What a lonely house **it is**! Not bigger than.*
 
-### Small words
+## Reading
 
-- *a / an* by **sound**: *an hour, an honest man, an MLA, an intense; a university, a one-day match*.
-- After a preposition: *me, him, her, us, them, whom* (*between you and me*).
-- Reflexive when subject = object: *hurt herself, enjoyed ourselves*.
-- *a time **when**, a place **where**, the reason **why***.
-- Verb → adverb (*sings sweetly*); linking verb → adjective (*sounds sweet, looks happy*).
-- **so** = result; **so that** = purpose. *No sooner … **than***; *hardly … **when***. No *but* after *although*.
-- **say** + words; **tell** + person. **invitation** = noun. **lend** = verb; **loan** = noun.
-
-### Sentence skills
-
-- **Completion:** clue words: *because, and, so* = same direction; *but, although, yet* = opposite. Predict, then check the part of speech and the preposition after the blank.
-- **Improvement:** grammar → fixed pattern → word choice → conciseness; "No improvement" is a real answer.
-- **Error spotting:** agreement, tense, pronoun, preposition, article, adjective/adverb, word choice, extra words, parallelism, then "No error".
-- **PQRS:** first part from the opening; noun + its who/which clause together; *just as … so*; check agreement at the end.
-- **Noun clause from a question:** statement order (*Tell me where you live*).
-- **Degree:** *as big as* (plain adjective); *not as big as* = *not bigger than*; *than any **other***.
-- **Negative without change of meaning:** not + opposite (*innocent* → *not guilty*).
-- **Exclamation:** *What a lonely house it is! How cold it is!*
-
-### Reading
-
-- **Comprehension:** answer from the passage only; reject too wide, too narrow, twisted, outside.
-- **Cloze:** read all first; fit grammar and passage; the next sentence often gives the word.
-- **Conclusions:** follows only if definitely true. Two "some" statements → no definite conclusion; look for the either-or pair.
+- The honest witness: only what is written, or what must be true from it.
+- Out: too wide, too narrow, twisted, from outside.
+- Holes: look after the hole. Two times *some*: nothing definite.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-word-stories'), 1, 'Start here: the hard words, told as one story', '## Read this like a story, not like a list
 
