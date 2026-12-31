@@ -14,6 +14,25 @@ A first-order linear equation can always be solved by one trick: multiply by the
 - **Constant input:** $\dfrac{dy}{dt} + ay = b$ gives $y = \dfrac{b}{a} + \left(y(0) - \dfrac{b}{a}\right)e^{-at}$.
 ```
 
+### Why the integrating factor works
+
+Look at the product rule: $\dfrac{d}{dx}(uy) = u\dfrac{dy}{dx} + u'y$. The left side of our equation, $\dfrac{dy}{dx} + Py$, is almost of this form. It only lacks a factor $u$. So multiply the equation by an unknown $u$:
+
+$$u\frac{dy}{dx} + uPy = uQ$$
+
+For the left side to be exactly $\dfrac{d}{dx}(uy)$ we need $u' = uP$. That is a separable equation for $u$: $\dfrac{du}u = P\,dx$, so $\ln u = \int P\,dx$ and $u = e^{\int P\,dx}$. **This is where the strange factor comes from: it is chosen so that the left side closes up into one derivative.** Then integrate both sides.
+
+### Why the answer to a constant input looks like this
+
+$\dfrac{dy}{dt} + ay = b$. After a long time nothing changes any more: $\dfrac{dy}{dt} = 0$, so $y = \dfrac ba$. This is the **final value**. How does the distance $z = y - \dfrac ba$ from it behave? Put in: $\dfrac{dz}{dt} = -az$. So the distance dies away as $e^{-at}$. In words:
+
+```remember
+$$y = \text{final} + (\text{start} - \text{final})\,e^{-t/\tau}, \qquad \tau = \frac1a$$
+This is the formula of every RC and RL circuit.
+```
+
+![Start, final value, and an exponential between them](fig:de-first)
+
 ```example Worked example 1: constant input
 Solve $\dfrac{dy}{dx} + y = 1$ with $y(0) = 0$.
 :::given $P = 1$, $Q = 1$, IF $= e^x$
@@ -64,6 +83,10 @@ A voltage obeys $\dfrac{dv}{dt} + 0.5v = 0$ with $v(0) = 10$. Find $v(2)$ and $v
 - The interval ends where $P$ or $Q$ breaks down (usually where the old coefficient of $y'$ is zero).
 - Any smaller interval that still contains $x_0$ also works; an interval that crosses a break point does not.
 ```
+
+### Why a break point stops the solution
+
+$P$ says how strongly $y$ pulls on its own change. Where $P$ becomes infinite, the slope may become infinite, and the solution can run off to infinity there. Behind this wall the starting value has no more say: you could continue there with any constant. So the promise "exactly one solution" holds only up to the first wall on each side of the starting point.
 
 ```example Worked example 5: the interval for a unique solution
 On which interval is $(x^2 - 4)\dfrac{dy}{dx} + xy = 1$, $y(1) = 0$, sure to have a unique solution?

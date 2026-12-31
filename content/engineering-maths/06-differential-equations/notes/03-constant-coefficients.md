@@ -8,6 +8,24 @@ Most GATE differential equations look like $y'' + by' + cy = 0$ with two startin
 - The general solution has two arbitrary constants $C_1, C_2$; two conditions fix them.
 ```
 
+### Why we try $e^{mx}$
+
+We look for a function that, added to its own first and second derivative (with some numbers), gives zero **for all** $x$. So the function and its derivatives must have the same shape, or they could not cancel. Which function keeps its shape when it is differentiated? The exponential: $(e^{mx})' = me^{mx}$. Put it in:
+
+$$(am^2 + bm + c)\,e^{mx} = 0$$
+
+$e^{mx}$ is never zero, so the bracket must be. **The differential equation has become a quadratic.**
+
+**Why may we add two solutions?** The equation is linear and its right side is 0. If $y_1$ gives 0 and $y_2$ gives 0, then $C_1y_1 + C_2y_2$ gives $0 + 0$.
+
+**Why the extra $x$ for a double root?** One root gives only one function, but we need two constants. Imagine the two roots are not quite equal: $m$ and $m + h$. Then $\dfrac{e^{(m + h)x} - e^{mx}}{h}$ is also a solution. Let $h\to0$. This is the derivative of $e^{mx}$ with respect to $m$: $\;xe^{mx}$. So this is the second function.
+
+**Why cos and sin for complex roots?** By Euler, $e^{(\alpha\pm i\beta)x} = e^{\alpha x}(\cos\beta x\pm i\sin\beta x)$. Half the sum of the two is $e^{\alpha x}\cos\beta x$, half their difference over $i$ is $e^{\alpha x}\sin\beta x$. Both are real, and both are solutions.
+
+![Three kinds of roots, three kinds of movement](fig:de-roots)
+
+A door with a closer shows all three. Strong oil brake: it creeps shut (two real roots). Weak brake: it swings to and fro (complex roots). Just right: it shuts as fast as possible without swinging (double root). In a circuit this is **overdamped, underdamped, critically damped**.
+
 | Roots of $am^2 + bm + c = 0$ | General solution |
 |---|---|
 | real and different, $m_1 \ne m_2$ | $y = C_1e^{m_1x} + C_2e^{m_2x}$ |

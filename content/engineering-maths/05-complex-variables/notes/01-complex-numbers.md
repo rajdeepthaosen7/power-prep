@@ -1,5 +1,15 @@
 A complex number is a point in a plane: one step along the real axis and one step up the imaginary axis. Electrical engineers already use them as phasors, so most of this lesson will feel familiar. GATE asks about them as quick 1-mark questions: roots, powers like $i^i$, and where a point moves under $1/z$.
 
+## The idea: a number that can turn
+
+Multiply a number by $-1$: it jumps to the other side of zero. That is half a turn, 180°. Now ask: which number do I multiply by to make a **quarter** turn? If I do it twice, I must have half a turn, that is $-1$. So the number we look for has the square $-1$. We call it $i$.
+
+So $i$ is nothing mysterious: **multiplying by $i$ turns by 90°.** To have room for turning, the numbers need a plane, not only a line. That is all.
+
+![Multiplying by i is a quarter turn; doing it twice gives minus 1](fig:cv-turn)
+
+Now it is clear why engineers love them. An alternating voltage is an arrow that turns. A coil turns the phase by $+90°$ (times $j$), a capacitor by $-90°$ (divided by $j$).
+
 ## Forms of a complex number
 
 ```definition
@@ -19,6 +29,12 @@ A complex number is a point in a plane: one step along the real axis and one ste
 - $|z - a| = r$ is a circle of radius $r$ with centre at the point $a$.
 ```
 
+### Why $e^{i\theta} = \cos\theta + i\sin\theta$
+
+Let a point move so that its place is $z = e^{i\theta}$, with $\theta$ as time. Its velocity is the derivative: $\dfrac{dz}{d\theta} = i\,e^{i\theta} = i\,z$. So the velocity is always the place vector, **turned by 90°**. Something that always moves at right angles to its own radius, with speed 1, goes round the unit circle. It begins at $e^0 = 1$. After the time $\theta$ it has gone the arc $\theta$, so it stands at the angle $\theta$, and there the coordinates are $\cos\theta$ and $\sin\theta$.
+
+**From this comes the rule of multiplication:** $r_1e^{i\theta_1}\cdot r_2e^{i\theta_2} = r_1r_2\,e^{i(\theta_1 + \theta_2)}$. Multiply the lengths, **add the angles**. And $\dfrac1z$: one over the length, minus the angle.
+
 ```example Worked example 1: into polar form
 Write $z = 1 + i\sqrt3$ in polar form.
 :::given $x = 1$, $y = \sqrt3$
@@ -30,7 +46,7 @@ $r = \sqrt{1 + 3} = 2$, $\quad \tan\theta = \sqrt3$ with $x, y > 0$, so $\theta 
 :::remember **r = √(x² + y²), θ = tan⁻¹(y/x) (mind the quadrant).**
 ```
 
-```example Worked example 2: where does $1/z$ go?
+```example Worked example 2: where does 1/z go?
 $z = 3 + 4i$. Find $1/z$ and say where it lies.
 :::given $|z| = 5$, $z$ in the first quadrant
 :::find $1/z$
@@ -45,7 +61,7 @@ $\dfrac{1}{3 + 4i} = \dfrac{3 - 4i}{25} = 0.12 - 0.16i$
 A point **inside** the unit circle ($r < 1$) goes **outside** under $1/z$ ($1/r > 1$), and the reverse. A point in the first quadrant goes to the fourth, because the angle changes sign.
 ```
 
-```example Worked example 3: $z\bar z$ on a circle
+```example Worked example 3: zz̄ on a circle
 What does $f(z) = z\bar z$ do to the points of the circle $|z| = 2$?
 :::given $z\bar z = |z|^2$
 :::find $f(z)$ on the circle
@@ -66,7 +82,15 @@ $f(z) = |z|^2 = 4$
 - **General power:** $a^b = e^{b\ln a}$. It can have many values, one for each $k$.
 ```
 
-```example Worked example 4: square roots of $i$
+### Why there are exactly $n$ roots, spread evenly
+
+We look for $z$ with $z^n = w$. Raising to the power $n$ multiplies the angle by $n$. So the angle of $z$ must be $\phi/n$. But the angle $\phi$ of $w$ may just as well be called $\phi + 360°$: it is the same point. Then the root has the angle $\dfrac{\phi + 360°}n$, and that is a **different** point. Go on: each full turn of $w$ moves the root on by $\dfrac{360°}n$. After $n$ steps you are back at the first one.
+
+![The three cube roots of −8: same length, 120° apart](fig:cv-roots)
+
+The same idea explains why $\ln z$ and $i^i$ have many values: the angle has many names.
+
+```example Worked example 4: square roots of i
 Find both square roots of $i$.
 :::given $i = e^{i\pi/2}$, so $R = 1$, $\phi = \pi/2$
 :::find $z_0$ and $z_1$
@@ -77,7 +101,7 @@ $z_0 = e^{i\pi/4}$, $\quad z_1 = e^{i(\pi/4 + \pi)} = e^{i5\pi/4}$
 :::remember **√i = ±(1 + i)/√2.**
 ```
 
-```example Worked example 5: cube roots of $-8$
+```example Worked example 5: cube roots of −8
 Find the cube roots of $-8$.
 :::given $-8 = 8e^{i\pi}$
 :::find $z_k = 2e^{i(\pi + 2k\pi)/3}$, $k = 0, 1, 2$
@@ -88,7 +112,7 @@ $\pi/3$, $\pi$, $5\pi/3$
 :::remember **R^(1/3), angles (φ + 2kπ)/3.**
 ```
 
-```example Worked example 6: the value of $i^i$
+```example Worked example 6: i to the power i
 Find all values of $i^i$.
 :::given $i^i = e^{i\ln i}$ and $\ln i = i\left(\tfrac\pi2 + 2k\pi\right)$ (because $|i| = 1$, so $\ln 1 = 0$)
 :::find $e^{i\ln i}$

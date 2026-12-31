@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 240">
+<circle cx="30.0" cy="120.0" r="5" fill="currentColor"/>
+<text x="30.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1000</text>
+<line x1="36.0" y1="118.0" x2="135.0" y2="63.8" stroke="#2f6bff" stroke-width="1.8"/><polygon points="142.0,60.0 136.7,67.0 133.3,60.7" fill="#2f6bff"/>
+<text x="80.0" y="78.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">60 %</text>
+<rect x="144.0" y="44.0" width="72.0" height="32.0" rx="6" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="180.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">600</text>
+<text x="180.0" y="32.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">machine 1</text>
+<line x1="217.0" y1="60.0" x2="302.3" y2="38.0" stroke="currentColor" stroke-width="1.8"/><polygon points="310.0,36.0 303.2,41.5 301.4,34.5" fill="currentColor"/>
+<line x1="217.0" y1="60.0" x2="302.3" y2="82.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="310.0,84.0 301.4,85.5 303.2,78.5" fill="#e5484d"/>
+<text x="345.0" y="36.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">588 good</text>
+<text x="345.0" y="84.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">12 bad</text>
+<text x="262.0" y="88.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">2 %</text>
+<line x1="36.0" y1="122.0" x2="135.0" y2="176.2" stroke="#1f9d55" stroke-width="1.8"/><polygon points="142.0,180.0 133.3,179.3 136.7,173.0" fill="#1f9d55"/>
+<text x="80.0" y="164.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">40 %</text>
+<rect x="144.0" y="164.0" width="72.0" height="32.0" rx="6" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="180.0" y="180.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">400</text>
+<text x="180.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">machine 2</text>
+<line x1="217.0" y1="180.0" x2="302.3" y2="158.0" stroke="currentColor" stroke-width="1.8"/><polygon points="310.0,156.0 303.2,161.5 301.4,154.5" fill="currentColor"/>
+<line x1="217.0" y1="180.0" x2="302.3" y2="202.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="310.0,204.0 301.4,205.5 303.2,198.5" fill="#e5484d"/>
+<text x="345.0" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">380 good</text>
+<text x="345.0" y="204.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">20 bad</text>
+<text x="262.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">5 %</text>
+<line x1="396.0" y1="76.0" x2="412.0" y2="76.0" stroke="#e5484d" stroke-width="1.6"/>
+<line x1="396.0" y1="212.0" x2="412.0" y2="212.0" stroke="#e5484d" stroke-width="1.6"/>
+<line x1="412.0" y1="76.0" x2="412.0" y2="212.0" stroke="#e5484d" stroke-width="1.6"/>
+<text x="420.0" y="134.0" font-size="16" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">32</text>
+<text x="420.0" y="152.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">bad</text>
+</svg>

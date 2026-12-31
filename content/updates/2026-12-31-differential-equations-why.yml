@@ -1,0 +1,6 @@
+title: "Differential equations: now with the reason behind every method, for GATE mock 5"
+lines:
+  - "Why the integrating factor works, why we try an exponential, why a double root needs an extra x, and where the heat and wave equations come from. 6 pictures."
+links:
+  - chapter: engineering-maths/differential-equations
+prs: []

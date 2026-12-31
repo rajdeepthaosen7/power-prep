@@ -10,6 +10,16 @@ A partial differential equation has an unknown that depends on two or more varia
 - **Poisson's equation:** $\nabla^2u = f(x, y)$, Laplace with a source term.
 ```
 
+### Where they come from
+
+**Heat.** Take a short piece of a rod. Heat flows from hot to cold, the more the steeper the temperature falls. The piece gets warmer if more flows in on one side than flows out on the other, that is, if the **slope differs** at its two ends. A difference of slopes is a curvature, $u_{xx}$. So: speed of warming $u_t$ = constant × curvature $u_{xx}$. In a valley of the temperature curve (curved up) it gets warmer, on a hill colder. Everything becomes flat.
+
+**Wave.** Take a short piece of a string. The tension pulls at both ends along the string. If the string is straight, the two pulls cancel. If it is curved, a force is left, proportional to the curvature. But force gives **acceleration**, $u_{tt}$, not speed. So $u_{tt} = c^2u_{xx}$. Because of the inertia the string shoots over the middle and comes back: it oscillates.
+
+**Laplace.** Wait until the heat has come to rest: $u_t = 0$. Then $\nabla^2u = 0$. The potential $V$ in a space without charge obeys the same equation. With charge it is Poisson: $\nabla^2V = -\rho/\varepsilon$.
+
+![Curvature decides: heat flows into the valley, a string is pulled back](fig:de-pde)
+
 ```formula
 - **Type of** $A\,u_{xx} + B\,u_{xy} + C\,u_{yy} + (\text{lower terms}) = 0$, from $B^2 - 4AC$:
   - $B^2 - 4AC < 0$: **elliptic** (Laplace, Poisson)
@@ -28,7 +38,7 @@ Name each: (a) $u_t = 4u_{xx}$ (b) $u_{tt} = 9u_{xx}$ (c) $u_{xx} + u_{yy} = 0$ 
 :::remember **One: heat. Two: wave. None: Laplace; with a source: Poisson.**
 ```
 
-```example Worked example 2: classify by $B^2 - 4AC$
+```example Worked example 2: classify by B² − 4AC
 Classify (a) $u_{xx} + 4u_{xy} + 4u_{yy} = 0$ (b) $u_{xx} - u_{yy} = 0$ (c) $u_{xx} + u_{yy} = 0$.
 :::given (a) $A = 1, B = 4, C = 4$ (b) $A = 1, B = 0, C = -1$ (c) $A = 1, B = 0, C = 1$
 :::find $B^2 - 4AC$ for each
@@ -56,6 +66,12 @@ Does $u = e^{x}\cos y$ satisfy Laplace's equation?
 - **String** $u_{tt} = c^2u_{xx}$ with both ends fixed: $u = \displaystyle\sum \sin\frac{n\pi x}{L}\left(a_n\cos\frac{n\pi ct}{L} + b_n\sin\frac{n\pi ct}{L}\right)$.
 - **d'Alembert:** every solution of $u_{tt} = c^2u_{xx}$ has the form $f(x - ct) + g(x + ct)$.
 ```
+
+### Why both sides must be a constant, and why it is negative
+
+After dividing, the left side depends only on $t$ and the right side only on $x$. Change $t$ and hold $x$ fixed: the right side can't change. So the left side can't either. Both are the same constant.
+
+If this constant were positive, $T$ would grow for ever: a rod that heats itself up. And $X$ could not be 0 at both ends. So it is negative, written $-k^2$. Then $X$ is a sine, and the ends at 0 allow only those sines that fit into the rod: half a wave, two halves, three. That is why $k = n\pi/L$: the same as the tones of a guitar string.
 
 ```example Worked example 4: heat in a rod
 Solve $u_t = u_{xx}$ for $0 < x < \pi$ with $u(0, t) = u(\pi, t) = 0$ and $u(x, 0) = 3\sin x$. Find $u(\pi/2, 1)$.

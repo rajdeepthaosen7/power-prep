@@ -11,6 +11,18 @@ Cauchy's integral formula is the tool for the most common GATE question in this 
 - $\dfrac{1}{2\pi i}\displaystyle\oint_C \frac{f(z)}{z - a}\,dz = f(a)$: the factor $\dfrac{1}{2\pi i}$ in front just removes the $2\pi i$.
 ```
 
+### Why the formula is true
+
+Shrink the loop to a tiny circle round $a$ (allowed, see the last lesson). On this tiny circle $f(z)$ is almost the same everywhere: it is $f(a)$. So take it out of the integral:
+
+$$\oint\frac{f(z)}{z - a}\,dz \approx f(a)\oint\frac{dz}{z - a} = f(a)\cdot2\pi i$$
+
+The smaller the circle, the more exact. And since the size doesn't matter, it **is** exact.
+
+This is a remarkable thing: whoever knows an analytic function on the rim knows it everywhere inside.
+
+**The higher powers** come by differentiating both sides with respect to $a$. Each time the left side gets one more $(z - a)$ below and a factor 1, 2, 3 …, and the right side gets one more dash on $f$. That is where $\dfrac{f^{(n)}(a)}{n!}$ comes from.
+
 ```example Worked example 1: the simplest case
 Find $\displaystyle\oint_{|z| = 2} \frac{e^z}{z - 1}\,dz$.
 :::given $f(z) = e^z$, $a = 1$, $|1| < 2$ so $a$ is inside

@@ -14,7 +14,17 @@ Some random variables come up so often that they have names. This lesson covers 
 - With $n$ tosses of a fair coin, heads $-$ tails $= 2(\text{heads}) - n$, so the difference always has the **same parity** (odd or even) as $n$.
 ```
 
-```example Worked example 1: exactly $k$ successes
+### Where the binomial formula comes from
+
+Toss 5 times. What is the chance of exactly 2 successes? Take **one** such row, for example S S F F F. Its chance is $p\,p\,q\,q\,q = p^2q^3$. But S F S F F also has 2 successes, and the same chance. How many such rows are there? As many as ways to choose the 2 places out of 5: $\binom52 = 10$. So
+
+$$P = \underbrace{\binom nk}_{\text{how many rows}}\times\underbrace{p^kq^{n-k}}_{\text{chance of each}}$$
+
+**Mean.** Each try gives on average $p$ successes. $n$ tries give $np$. No sum is needed.
+
+**Variance.** One try is 1 or 0. Then $X^2 = X$, so $E[X^2] = p$ and the variance is $p - p^2 = pq$. Independent tries: the variances add, $npq$. It is largest for $p = \frac12$, where we know the least.
+
+```example Worked example 1: exactly k successes
 A fair die is rolled 4 times. Find the probability of exactly two sixes.
 :::given $n = 4$, $p = \tfrac16$, $q = \tfrac56$
 :::find $P(X = 2)$
@@ -60,6 +70,12 @@ heads $= 4.5$, not a whole number
 - Fair coin, first head on an odd toss: $\dfrac{1/2}{1 - 1/4} = \dfrac23$.
 ```
 
+### Why the mean of the geometric is $\frac1p$
+
+A die shows a six in one of six rolls. So you wait 6 rolls on average. That is $\frac1p$, and it is what common sense says.
+
+The proof is short. Let the mean be $m$. You must make one try in any case. With chance $q$ it fails, and you stand where you were at the beginning, with again $m$ tries before you. So $m = 1 + qm$, and $m = \frac{1}{1 - q} = \frac1p$.
+
 ```example Worked example 4: expected number of tries
 A switch works on each try with probability 0.2. On average, how many tries are needed until it first works?
 :::given $p = 0.2$
@@ -92,6 +108,15 @@ $q^2p = 0.64 \times 0.2$
 - Mean $= \lambda$, $\quad$ Variance $= \lambda$ (mean and variance are equal).
 - $P(X \ge 1) = 1 - e^{-\lambda}$, $\quad P(X \ge 2) = 1 - e^{-\lambda}(1 + \lambda)$.
 ```
+
+### Where the Poisson formula comes from
+
+A telephone rings on average $\lambda = 3$ times an hour. Cut the hour into $n$ tiny pieces. In each piece it rings with the small chance $p = \frac\lambda n$, or not. That is a binomial. Now let $n$ grow without end.
+
+- No call: $\left(1 - \frac\lambda n\right)^n \to e^{-\lambda}$. (This limit is from the calculus chapter.)
+- $k$ calls: $\binom nk$ becomes $\frac{n^k}{k!}$ for large $n$, and $p^k = \frac{\lambda^k}{n^k}$. The $n^k$ cancels, and $\frac{\lambda^k}{k!}$ is left.
+
+Together: $\frac{e^{-\lambda}\lambda^k}{k!}$. So **the Poisson is a binomial with very many tries and a very small chance**. The variance $npq$ becomes $\lambda$, since $q \to 1$.
 
 ```example Worked example 6: Poisson in place of binomial
 1% of resistors are faulty. Find the chance of at least one faulty resistor in a box of 200 (use Poisson).
