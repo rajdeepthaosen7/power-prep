@@ -1408,5 +1408,6 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-31-vector-calculus-why', 1, 'chapter', 'Ch 4. Vector calculus', 'Maths book', '/study/engineering-maths/c/vector-calculus'),
   ('2027-01-01-gate-screen', 1, 'page', 'GATE plan', '', '/gate'),
   ('2027-01-01-gate-screen', 2, 'page', 'GATE papers', '', '/pyq?view=papers'),
+  ('2027-01-01-gate-screen', 3, 'pr', 'Content PR #256', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/256'),
   ('2027-01-01-growing-mocks-base-first', 1, 'page', 'GATE plan', '', '/gate'),
   ('2027-01-01-growing-mocks-base-first', 2, 'pr', 'Content PR #255', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/255');
