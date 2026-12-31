@@ -60,7 +60,7 @@ class JdbcOfficeRepository implements OfficeRepository {
         if (f.bySource()) w.append(" AND EXISTS (SELECT 1 FROM question_source qs JOIN source s ON s.id = qs.source_id")
             .append(" WHERE qs.question_id = p.id AND qs.q_no NOT LIKE '~%' AND ").append(f.from().sql())
             .append(" AND s.year BETWEEN :yf AND :yt)");
-        w.append(f.bySource() ? " AND (NOT p.sealed OR " + SealedPapers.pickedFrom("yf") + ")" : " AND NOT p.sealed");
+        w.append(f.bySource() ? " AND (NOT p.sealed OR " + SealedPapers.pickedByHand("yf", "yt") + ")" : " AND NOT p.sealed");
         if (f.subject() != null) w.append(" AND p.subject_slug = :subject");
         if (f.chapter() != null) w.append(" AND p.chapter_slug = :chapter");
         switch (f.status()) {

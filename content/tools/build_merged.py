@@ -80,6 +80,11 @@ def main():
                        f"SELECT m.user_id, {k}, m.reason, m.updated_at FROM mistake_note m "
                        f"WHERE m.question_id = {d} AND {k} IS NOT NULL ON CONFLICT (user_id, question_id) DO NOTHING;")
             out.append(f"DELETE FROM mistake_note WHERE question_id = {d} AND {k} IS NOT NULL;")
+            lb = p.get("labels") or {}
+            letters = "".join((lb[x] or "-") if x in lb else x for x in "ABCD")
+            out.append(f"INSERT INTO question_merged(dropped_id, kept_id, letters) SELECT d.id, k.id, '{letters}' FROM question d, question k "
+                       f"WHERE d.content_key = '{p['drop']}' AND k.content_key = '{p['keep']}' "
+                       "ON CONFLICT (dropped_id) DO UPDATE SET kept_id = EXCLUDED.kept_id, letters = EXCLUDED.letters;")
         out.append(f"DELETE FROM question_source WHERE question_id = {d};")
         out.append(f"UPDATE question SET status = 'RETIRED', updated_at = now() WHERE id = {d} AND status <> 'RETIRED';")
         out.append("")

@@ -91,7 +91,7 @@ questions:
       **Answer: (B) constant.**
   - n: 5
     marks: 1
-    also: [{code: JMAEGCL-2023, q: "41", marks: 1}]
+    also: [{code: JMAEGCL-2023, q: "41", marks: 1}, {code: FOREST-2025, q: "28", marks: 1}, {code: UTO-2025, q: "24", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: em3-efficiency

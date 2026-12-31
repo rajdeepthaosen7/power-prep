@@ -338,39 +338,6 @@
     **Also remember:** cross-magnetising AT/pole $= Z I_c (1/2P - \theta_m/360)$.
 
     **Asked before:** UPPCL AE (Electrical) 2019, the same question with different numbers.
-- key: aegcl-2023-9
-  topic: em2-motor
-  sources:
-  - code: AEGCL-2023
-    q: '9'
-    marks: 1.5
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    The current drawn by a 220 V d.c. motor of armature resistance 0.5 Ω and back e.m.f. 200 V is
-  options:
-  - label: A
-    md: 40 A
-    correct: true
-  - label: B
-    md: 44 A
-  - label: C
-    md: 400 A
-  - label: D
-    md: 440 A
-  solution: |
-    **Idea:** $I_a = (V - E_b)/R_a$.
-
-    **Steps:** $(220 - 200)/0.5 = $ **40 A**.
-
-    **Trap:** 440 A is $V/R_a$, the current at standstill.
-
-    **Also remember:** for a generator, $E = V + I_aR_a$.
-
-    **Asked before (APSC):** APSC JM (AEGCL) 2023 Q34: 250 V, 2 Ω, back emf 225 V gives 12.5 A, same method.
 - key: aegcl-2023-12
   topic: em2-starting-control-braking
   sources:

@@ -46,6 +46,12 @@ class JdbcQuestionBank implements QuestionBank {
     }
 
     @Override
+    public Optional<KeptCopy> keptCopy(int questionId) {
+        return jdbc.sql("SELECT kept_id AS question_id, letters FROM question_merged WHERE dropped_id = :id")
+            .param("id", questionId).query(Rows.of(KeptCopy.class)).optional();
+    }
+
+    @Override
     public Map<Integer, List<OptionRow>> options(Collection<Integer> ids) {
         if (ids.isEmpty()) return Map.of();
         return jdbc.sql("""

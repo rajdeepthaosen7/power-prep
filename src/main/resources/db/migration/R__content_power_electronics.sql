@@ -21956,7 +21956,7 @@ Uncontrolled: diode. **Semi: SCR, TRIAC (on only).** Fully: GTO, BJT, MOSFET, IG
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('GATE-2012', '24')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('GATE-2012', '24'), ('FOREST-2025', '93')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -22049,7 +22049,8 @@ The 20 A rating does not matter. Both currents are only in milliamperes and grow
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '24', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '93', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('24', '93');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
@@ -24715,119 +24716,6 @@ SCR: one way. **TRIAC: both ways, one gate.** DIAC: both ways, no gate, used to 
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-thyristor-family');
-  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-scr';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-93';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '93')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'The typical ratio of latching current to holding current in a 20 A thyristor is', 'The typical ratio of latching current to holding current in a 20 A thyristor is
-', '**Answer: (C) 2.0.**
-
-### The idea
-An SCR (thyristor) is a switch that keeps itself on. Two small currents decide whether it can:
-
-- **Latching current $I_L$:** the anode current that must be reached **during turn-on**, before the gate pulse ends. Below it, the SCR goes off again as soon as the pulse is removed.
-- **Holding current $I_H$:** the lowest anode current at which it **stays on** later. Below it, the SCR turns off.
-
-### Why the latching current is larger
-Just after triggering, only a small area near the gate conducts, and only a little charge has collected inside. The SCR needs a stronger current to become sure of itself. Once the whole area is conducting and full of charge, a weaker current is enough. A heavy car needs a big push to start and a small push to keep rolling. So
-
-```formula
-$$I_L > I_H \qquad I_L \approx 2 \text{ to } 3 \times I_H$$
-```
-
-![The ON line of the SCR ends at the holding current. Below it the device goes back to OFF.](fig:sol-forest-2025-93)
-
-### This question, step by step
-1. The ratio asked is latching ÷ holding. It must be **more than 1**.
-2. That removes (B) 0.5 and (D) 1.0.
-3. The typical value is 2 to 3. So **2.0**, option **(C)**. (5.0 is too large.)
-
-The 20 A rating is only there to describe the device. Both $I_L$ and $I_H$ are in milliamperes.
-
-### Why not the others
-- **(B) 0.5** is holding ÷ latching, the ratio upside down.
-- **(D) 1.0** would mean that starting and staying on need the same current.
-- **(A) 5.0** is on the right side of 1 but much more than typical.
-
-```remember
-**L**atching is **L**arger, about double. This is GATE 2012 Q24 with the options in a new order, so read the option values and not the letters.
-```
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-93', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The typical ratio of latching current to holding current in a 20 A thyristor is'), stem_md = 'The typical ratio of latching current to holding current in a 20 A thyristor is
-', solution_md = '**Answer: (C) 2.0.**
-
-### The idea
-An SCR (thyristor) is a switch that keeps itself on. Two small currents decide whether it can:
-
-- **Latching current $I_L$:** the anode current that must be reached **during turn-on**, before the gate pulse ends. Below it, the SCR goes off again as soon as the pulse is removed.
-- **Holding current $I_H$:** the lowest anode current at which it **stays on** later. Below it, the SCR turns off.
-
-### Why the latching current is larger
-Just after triggering, only a small area near the gate conducts, and only a little charge has collected inside. The SCR needs a stronger current to become sure of itself. Once the whole area is conducting and full of charge, a weaker current is enough. A heavy car needs a big push to start and a small push to keep rolling. So
-
-```formula
-$$I_L > I_H \qquad I_L \approx 2 \text{ to } 3 \times I_H$$
-```
-
-![The ON line of the SCR ends at the holding current. Below it the device goes back to OFF.](fig:sol-forest-2025-93)
-
-### This question, step by step
-1. The ratio asked is latching ÷ holding. It must be **more than 1**.
-2. That removes (B) 0.5 and (D) 1.0.
-3. The typical value is 2 to 3. So **2.0**, option **(C)**. (5.0 is too large.)
-
-The 20 A rating is only there to describe the device. Both $I_L$ and $I_H$ are in milliamperes.
-
-### Why not the others
-- **(B) 0.5** is holding ÷ latching, the ratio upside down.
-- **(D) 1.0** would mean that starting and staying on need the same current.
-- **(A) 5.0** is on the right side of 1 but much more than typical.
-
-```remember
-**L**atching is **L**arger, about double. This is GATE 2012 Q24 with the options in a new order, so read the option values and not the letters.
-```
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'forest-2025-93', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '93', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('93');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '5.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '2.0', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1.0', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-forest-2025-93', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 320">
-<line x1="258.2" y1="207.6" x2="470.5" y2="207.6" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="472.5,207.6 466.5,204.6 466.5,210.6" fill="currentColor"/>
-<line x1="258.2" y1="288.0" x2="258.2" y2="18.0" stroke="currentColor" stroke-width="1.2"/>
-<polygon points="258.2,16.0 255.2,22.0 261.2,22.0" fill="currentColor"/>
-<text x="478.5" y="207.6" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">anode voltage</text>
-<text x="264.2" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">anode current</text>
-<polyline points="258.2,207.6 406.9,191.9" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
-<polyline points="406.9,191.9 283.0,149.3" fill="none" stroke="#2f6bff" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
-<polyline points="283.0,149.3 297.9,37.0" fill="none" stroke="#2f6bff" stroke-width="2.2" stroke-linejoin="round"/>
-<polyline points="258.2,207.6 332.6,197.8" fill="none" stroke="#1f9d55" stroke-width="2.2" stroke-linejoin="round"/>
-<polyline points="332.6,197.8 283.0,149.3" fill="none" stroke="#1f9d55" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="5 4" opacity="0.8"/>
-<polyline points="258.2,207.6 109.6,216.6 94.7,275.0" fill="none" stroke="#e5484d" stroke-width="2.2" stroke-linejoin="round"/>
-<text x="412.9" y="185.9" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">breakover V<tspan dy="4" font-size="9">BO</tspan><tspan dy="-4"> (gate open)</tspan></text>
-<text x="337.5" y="225.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">with gate current it turns on earlier</text>
-<text x="293.0" y="149.3" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">holding current I<tspan dy="4" font-size="9">H</tspan></text>
-<text x="308.4" y="59.4" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">on state (about 1 to 2 V drop)</text>
-<text x="183.9" y="204.6" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">reverse blocking</text>
-<text x="102.7" y="266.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">reverse breakdown</text>
-</svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe1-scr');
   SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe1-intro-devices';
   SELECT id INTO qid FROM question WHERE content_key = 'pe1-p-001';
@@ -29453,70 +29341,6 @@ Heat in a resistor: **rms**. Full-wave rectifying does not change it.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '648', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '720', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '800', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');
-  SELECT id INTO subj FROM subject WHERE slug = 'power-electronics';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'pe2-single-phase';
-  SELECT id INTO qid FROM question WHERE content_key = 'aephe-2024-16';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEPHE-2024', '16')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'A single-phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The a.c. supply side current...', 'A single-phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The a.c. supply side current waveform will be
-', '**Answer: (C) square.**
-
-### The idea
-On the DC side the big inductance holds the current steady: always $I_d$. The bridge is a clever crossing. In the positive half it sends this current out of the source one way, in the negative half the other way. So the source sees $+I_d$, then $-I_d$, then $+I_d$. Flat top, flat bottom, quick change: a **square** wave.
-
-### This question
-Option **(C)**.
-
-### Why not the others
-- **(A) sinusoidal** would be so with a pure **resistor**. The trap: the supply voltage is a sine, so one thinks its current is too.
-- **(B) constant d.c.** is the current on the **load** side.
-- **(D)** no.
-
-```remember
-Square wave: rms $= I_d$, first harmonic $= \dfrac{2\sqrt2}{\pi}I_d = 0.9I_d$. So distortion factor 0.9, and pf = 0.9 for the diode bridge. Harmonics: 3, 5, 7 …
-```
-
-**Asked before (APSC):** AE PHE 2024 Q16.
-', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'aephe-2024-16', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single-phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The a.c. supply side current...'), stem_md = 'A single-phase diode bridge rectifier supplies a highly inductive load. The load current can be assumed to be ripple free. The a.c. supply side current waveform will be
-', solution_md = '**Answer: (C) square.**
-
-### The idea
-On the DC side the big inductance holds the current steady: always $I_d$. The bridge is a clever crossing. In the positive half it sends this current out of the source one way, in the negative half the other way. So the source sees $+I_d$, then $-I_d$, then $+I_d$. Flat top, flat bottom, quick change: a **square** wave.
-
-### This question
-Option **(C)**.
-
-### Why not the others
-- **(A) sinusoidal** would be so with a pure **resistor**. The trap: the supply voltage is a sine, so one thinks its current is too.
-- **(B) constant d.c.** is the current on the **load** side.
-- **(D)** no.
-
-```remember
-Square wave: rms $= I_d$, first harmonic $= \dfrac{2\sqrt2}{\pi}I_d = 0.9I_d$. So distortion factor 0.9, and pf = 0.9 for the diode bridge. Harmonics: 3, 5, 7 …
-```
-
-**Asked before (APSC):** AE PHE 2024 Q16.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'aephe-2024-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEPHE-2024'), '16', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('16');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'sinusoidal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'constant d.c.', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'square', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'triangular', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('pe2-single-phase');

@@ -58,7 +58,7 @@ class JdbcPyqRepository implements PyqRepository {
             if (paper.qPrefix() != null) sql.append(" AND qs.q_no LIKE :prefix");
         } else {
             sql.append(" AND q.subject_id = (SELECT id FROM subject WHERE slug = :subject) AND s.year BETWEEN :from AND :to")
-                .append(" AND (q.id NOT IN (SELECT question_id FROM sealed_question) OR " + SealedPapers.pickedFrom("from") + ")");
+                .append(" AND (q.id NOT IN (SELECT question_id FROM sealed_question) OR " + SealedPapers.pickedByHand("from", "to") + ")");
             if (sel.chapter() != null) sql.append(" AND t.chapter_id = (SELECT c.id FROM chapter c JOIN subject sb ON sb.id = c.subject_id"
                 + " WHERE sb.slug = :subject AND c.slug = :chapter)");
         }
@@ -103,7 +103,7 @@ class JdbcPyqRepository implements PyqRepository {
 
     @Override
     public List<Integer> sealedYears() {
-        return jdbc.sql("SELECT year FROM sealed_paper WHERE (now() AT TIME ZONE 'Asia/Kolkata')::date < opens_on ORDER BY year").query(Integer.class).list();
+        return jdbc.sql("SELECT year FROM sealed_paper WHERE (now() AT TIME ZONE 'Asia/Kolkata')::date BETWEEN sealed_from AND opens_on - 1 ORDER BY year").query(Integer.class).list();
     }
 
     @Override
