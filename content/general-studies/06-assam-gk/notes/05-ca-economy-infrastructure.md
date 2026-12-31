@@ -54,7 +54,7 @@
 - **Tea Board** rule re-enforced: at least **50 %** of a factory's tea must be sold through **public auction**. A Tea Board committee has proposed a **Minimum Sustainable Price** for tea (costs studied by ICMAI). Tea Board launched the voluntary **"Tea Mark"** certification.
 - **Chota Tingrai Tea Estate (Tinsukia)** sold **India's first commercially produced matcha tea** (Rs 3,000/kg at GTAC). **Deckiajuli** tea set a GTAC record of Rs 1,103/kg.
 - **Guwahati Tea Auction Centre** was set up on **25 September 1970**; Dibrugarh held its **first tea e-auction** on 25 September 2026.
-- **Tocklai** (Jorhat), tea research since 1901, is one of the world's oldest tea research centres.
+- **Tocklai** (Jorhat), tea research station since 1911, is one of the world's oldest tea research centres.
 - NETA (North Eastern Tea Association, HQ Golaghat) gave its Lifetime Achievement Award to **Piyush Desai** (Wagh Bakri).
 - **Mission Senehjori** (Rs 411 crore, DoNER minister **Jyotiraditya Scindia**, June): for the **Muga silk** value chain (Muga = *Antheraea assamensis*, GI). **Eri** ("peace silk") is being blended with Rajasthan's **Kota Doria**.
 - **First export of GI-tagged Joha rice** (25 t to the UK and Italy, March); **Baksa honey** to the USA; both through **APEDA** (Ministry of Commerce).

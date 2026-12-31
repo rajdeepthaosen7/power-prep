@@ -15,7 +15,7 @@ INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUE
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'English vocabulary', 'english-vocabulary', 3, 'Two story lessons that let you meet the hard words and sayings of APSC papers in use; word parts (prefixes, roots, suffixes) and the traps in synonym and antonym questions; every APSC word with its meaning; idioms with their stories, one-word substitutions by root, collective nouns and spelling rules.', 'English') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'Numerical aptitude', 'aptitude-arithmetic', 4, 'Speed, distance and time (relative speed, trains, boats, races, late/early); percentages, profit and discount, ratio, averages, ages, mixtures; time and work, pipes, simple and compound interest; divisibility, clocks, calendars and areas.', 'Aptitude and reasoning') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'Reasoning', 'reasoning', 5, 'Number and letter series, analogies, coding, meaningful order; directions, shadows, blood relations, seating; cubes, dice and counting figures; statement and conclusion, assumptions, syllogisms and verbal deduction.', 'Aptitude and reasoning') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
-INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'Assam GK', 'assam-gk', 6, 'Full notes on Assam''s history from ancient Kamarupa to today (Ahoms, Burmese invasions, British rule, freedom struggle, after 1947); Assamese literature, Jnanpith winners, sobriquets; Sankardeva, satras and culture; state schemes; rivers, national parks and sanctuaries; Assam current affairs January-November 2026.', 'GK') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
+INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'Assam GK', 'assam-gk', 6, 'Full notes on Assam''s history from ancient Kamarupa to today (Ahoms, Burmese invasions, British rule, freedom struggle, after 1947); Assamese literature, Jnanpith winners, sobriquets; Sankardeva, satras and culture; state schemes; rivers, bridges and floods, national parks, the economy and the budget; Assam current affairs January-November 2026.', 'GK') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'General knowledge', 'static-gk', 7, 'Important days, awards and their fields, Constitution basics, abbreviations; science facts, capitals, operations and sports; books and authors, firsts and nicknames; inventions, discoveries, instruments and units; dances, theatre and national symbols; computer basics; everyday science, space and environment; abbreviations and who''s who.', 'GK') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
 INSERT INTO chapter(subject_id, name, slug, sort_order, description, part) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), 'Current affairs 2026', 'current-affairs-2026', 8, 'National and international current affairs of 2026 for the January 2027 exams; who holds which post, big events and the Budget 2026-27; power-sector figures, records and schemes; space, science and defence; summits and new leaders; awards, books and sports.', 'GK') ON CONFLICT (subject_id, slug) DO UPDATE SET name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, description = EXCLUDED.description, part = EXCLUDED.part, updated_at = now();
 -- topics
@@ -63,12 +63,15 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Assamese literature: from the Charyapadas to the Jnanpith', 'gs-as-literature', 13) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Sankardeva, the Satras and the living culture of Assam', 'gs-as-sankardeva', 14) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Literature and culture: one-page revision', 'gs-as-culture', 15) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Geography and wildlife', 'gs-as-geography', 16) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Assam''s flagship schemes: Orunodoi, Nijut Moina, MMUA and more', 'gs-as-schemes', 17) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Current affairs 2026: polity, government and schemes', 'gs-as-ca-polity', 18) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Current affairs 2026: economy, infrastructure and energy', 'gs-as-ca-economy', 19) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Current affairs 2026: environment and wildlife', 'gs-as-ca-environment', 20) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Current affairs 2026: culture, people, awards and sports', 'gs-as-ca-culture', 21) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Land, rivers, bridges and floods: one boat trip', 'gs-as-land', 16) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'National parks, sanctuaries and wildlife', 'gs-as-geography', 17) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Assam''s economy: tea, oil, silk and power', 'gs-as-economy', 18) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Assam''s budget and the money words', 'gs-as-budget', 19) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Assam''s flagship schemes: Orunodoi, Nijut Moina, MMUA and more', 'gs-as-schemes', 20) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Current affairs 2026: polity, government and schemes', 'gs-as-ca-polity', 21) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Current affairs 2026: economy, infrastructure and energy', 'gs-as-ca-economy', 22) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Current affairs 2026: environment and wildlife', 'gs-as-ca-environment', 23) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'Current affairs 2026: culture, people, awards and sports', 'gs-as-ca-culture', 24) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'Days, awards, Constitution and abbreviations', 'gs-st-days-awards', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'Science, world and sports', 'gs-st-science', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'Books, authors, firsts and nicknames', 'gs-st-books', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -13518,57 +13521,757 @@ Homen Borgohain did **not** win the Jnanpith (he won the Sahitya Akademi for *Pi
 
 **Typical APSC question:** Who is known as Rupkonwar? (A) Bishnu Prasad Rabha (B) Bhupen Hazarika (C) Jyoti Prasad Agarwala (D) Lakshminath Bezbaroa. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-geography'), 1, 'Geography and wildlife', '## Land and rivers
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-land'), 1, 'Land, rivers, bridges and floods: one boat trip', 'Lists of rivers, bridges and districts are hard to remember because nothing joins them. But one thing does join almost all of Assam: the **Brahmaputra**. So we will not learn a list. We will take a boat.
 
-```remember
-- **Brahmaputra** (Yarlung Tsangpo in Tibet, Siang/Dihang in Arunachal) and **Barak** are the two valleys.
-- **Majuli**: largest river island of India (now a district).
-- **Umananda**: smallest inhabited river island (Guwahati).
-- **Bogibeel bridge** (Dibrugarh): India''s longest rail-cum-road bridge (4.94 km, 2018).
-- **Dhola–Sadiya (Bhupen Hazarika) Setu** over the Lohit: 9.15 km (2017).
-- **Digboi**: Asia''s oldest oil refinery (1901); Assam''s refineries: Digboi, Guwahati (Noonmati, 1962), Bongaigaon, Numaligarh.
+> Nitul has finished college and has two free weeks. His uncle, Harish-khura, runs a cargo boat and needs a helper for one trip, from **Sadiya** in the east to **Dhubri** in the west. "Bring no book," says the uncle. "The river will teach you in order."
+
+That is the trick of this whole lesson. **If you know what comes after what on the river, you know the map of Assam.**
+
+![The boat trip: places in the order the river meets them](fig:gs6-river)
+
+## Part 1: Where are we? The shape of Assam
+
+Before they start, Harish-khura draws Assam on the back of a rice bag. It looks like a bird with two wings and a body.
+
+- The long wing on top is the **Brahmaputra valley**, east to west, and most people live here.
+- The short wing at the bottom is the **Barak valley** (Cachar, Sribhumi and Hailakandi), with **Silchar** as its main town. Its river, the **Barak**, comes from the hills of Manipur and goes to Bangladesh, where it splits into the **Surma** and the **Kushiyara**.
+- The body between them is the **hills**: **Karbi Anglong** and **Dima Hasao**. The **Barail range** runs here, and **Haflong** in Dima Hasao is called the only hill station of Assam.
+
+Why two valleys and not one? Because the hills stand between them, so water on one side runs to the Brahmaputra and water on the other side to the Barak. The two valleys also differ in language and history for the same reason: for centuries it was hard to cross.
+
+> "And who are our neighbours?" asks Nitul.
+> "Count round the clock," says the uncle.
+
+Seven states touch Assam: **Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya** and **West Bengal**. Two countries touch it: **Bhutan** in the north and **Bangladesh** in the south-west. **Sikkim does not touch Assam**, and neither does China or Myanmar. That is the usual trap. West Bengal matters most, because the thin strip there, the **Siliguri corridor** or "Chicken''s Neck", is the only land link between the North-East and the rest of India.
+
+The size is **78,438 sq km**, about **2.4%** of India''s land, with about **2.6%** of its people. There are **35 districts**. By area the largest is **Karbi Anglong** and the smallest is **South Salmara-Mankachar**.
+
+## Part 2: One river, many names
+
+The boat waits near **Sadiya**. Here Nitul sees something strange. Three big rivers come in, and only one goes out.
+
+The **Siang** (also called **Dihang**), the **Dibang** and the **Lohit** meet near here. Only **after** they meet do we say **Brahmaputra**.
+
+> "So where was it before?" 
+> "In Tibet," says Harish-khura. "It starts near Kailash as a cold thin stream and runs *east* for more than a thousand kilometres behind the Himalaya. There they call it **Yarlung Tsangpo**. Then it finds a gap, turns sharply south, and falls into Arunachal. There it is the Siang. Here it is ours."
+
+It is like one person with a pet name at home, a full name at school and an employee number in office. In Bangladesh it gets one more name, **Jamuna**.
+
+```example Which name, where?
+A question gives four names, *Tsangpo, Siang, Brahmaputra, Jamuna*, and asks for the order from the source to the sea.
+:::given the four names of one river
+:::find the order of flow
+:::idea Do not recall a list. Travel with the water: it is born in Tibet, falls through Arunachal, crosses Assam, and leaves through Bangladesh.
+:::step Tibet: **Tsangpo**.
+it is the Tibetan name
+:::step Arunachal Pradesh: **Siang** or Dihang.
+after the sharp turn south
+:::step Assam: **Brahmaputra**.
+after Dibang and Lohit join
+:::step Bangladesh: **Jamuna**.
+then it meets the Ganga (Padma)
+:::answer **Tsangpo → Siang → Brahmaputra → Jamuna**
+:::remember One river, one trip: Tibet, Arunachal, Assam, Bangladesh.
 ```
 
-## National parks (8)
+**A small surprise.** *Brahmaputra* means "son of Brahma". Most Indian rivers have a woman''s name. This one is called a son, a **nad** and not a *nadi*. So people also call it **Luit** or **Burha Luit**, the old one.
 
-| National park | District(s) | Known for |
-|---|---|---|
-| **Kaziranga** | Golaghat, Nagaon, Sonitpur | one-horned rhino; UNESCO World Heritage (1985) |
-| **Manas** | Baksa, Chirang (BTR) | UNESCO WHS; tiger, golden langur, pygmy hog |
-| **Nameri** | **Sonitpur** | white-winged wood duck; Jia Bharali river |
-| **Orang** | Darrang, Sonitpur | "mini Kaziranga" (Rajiv Gandhi Orang NP) |
-| **Dibru-Saikhowa** | Tinsukia, Dibrugarh | feral horses |
-| **Raimona** | **Kokrajhar** | golden langur (2021) |
-| **Dehing Patkai** | Dibrugarh, Tinsukia | "Amazon of the East"; rainforest (2021) |
-| **Sikhna Jwhwlao** | **Chirang**, Kokrajhar (BTR) | golden langur; Assam''s **8th** national park (Feb 2025), links Raimona and Manas |
+## Part 3: The boat starts, and the bridges come one by one
 
-## Wildlife sanctuaries to know
+For most of history there was no bridge on this river. A train from the rest of India stopped at **Amingaon**, passengers got down, crossed by ferry to **Pandu**, and sat in another train. If the river was angry, everybody waited.
 
-| Sanctuary | District |
+That was the limit. So the first bridge was a big day for Assam. After that, each new bridge was built because one more part of the valley was tired of waiting. Now watch them from the boat, going **down** the river.
+
+**1. Dhola–Sadiya bridge (Bhupen Hazarika Setu), 2017.** It crosses the **Lohit**, near Sadiya, and is **9.15 km** long. Before it, going from this corner of Assam to eastern Arunachal needed a ferry, and an army tank could not cross in a flood. So this one is strong enough for tanks. It is a **road** bridge.
+
+**2. Bogibeel bridge, 2018.** Near **Dibrugarh**, to **Dhemaji** on the north bank, **4.94 km**. Trains below, cars above. It is India''s **longest rail-cum-road bridge**. Remember the pair: *Dhola–Sadiya is the longer one, but it has no train.*
+
+**3. Kolia Bhomora Setu, 1987.** Between **Tezpur** (north) and **Kaliabor** (south), about **3 km**. Kolia Bhomora Phukan was an Ahom officer who had planned a bridge here about two hundred years earlier. The plan waited; the name stayed.
+
+**4. The Guwahati bridges.** The oldest is **Saraighat bridge, 1962**, the **first** bridge on the Brahmaputra, rail and road. The ferry days ended here. It is named after the battle of 1671, fought on this same water. A second Saraighat bridge for road came in **2017**. The newest is the **Kumar Bhaskar Varma Setu**, opened on **14 February 2026**, from Guwahati to **North Guwahati**, for road only.
+
+**5. Naranarayan Setu, 1998.** Between **Jogighopa** (north) and **Pancharatna** (south, Goalpara), rail and road. Naranarayan was the great Koch king, and this was Koch country. The names are not random: **each bridge carries the name of a person or battle of its own place.**
+
+```example Longest, or longest with a train?
+Question: "The longest rail-cum-road bridge in India is" (A) Saraighat (B) Bogibeel (C) Dhola–Sadiya (D) Naranarayan Setu
+:::given four Assam bridges
+:::find the longest one that carries both a train and a road
+:::idea Read the condition, not only the word *longest*.
+:::step Dhola–Sadiya is 9.15 km, the longest here, but it carries only a road.
+so it is out
+:::step Bogibeel is 4.94 km with a railway below and a road above.
+it satisfies both
+:::step Saraighat and Naranarayan also carry trains, but they are much shorter.
+about 1.3 km and 2.3 km
+:::answer **(B) Bogibeel**
+:::remember Dhola–Sadiya for *longest road*, Bogibeel for *longest rail-cum-road*, Saraighat for *first*.
+```
+
+**What comes next.** The bridges are still not enough, so the next idea goes *under* the river: a tunnel for road and rail between **Gohpur** (north) and **Numaligarh** (south), approved in 2026. It is in the lesson *Current affairs 2026: economy, infrastructure and energy*.
+
+## Part 4: The rivers that join on the way
+
+> Nitul sees that the rivers coming from the right are wide, pale and full of sand. The ones from the left are narrow, brown and twisting.
+> "Why are they so different, Khura?"
+
+Going down the river, the **right hand is the north bank** and the **left hand is the south bank**.
+
+**North bank rivers** fall from the high Himalaya. They come down very steeply, so they carry stones and sand and drop it all when they reach flat land. They are wide and they keep changing their path. **South bank rivers** come from lower and softer hills (Naga, Patkai, Karbi, Meghalaya). They are slower, deeper, and carry mud.
+
+| From the north (right hand) | From the south (left hand) |
 |---|---|
-| **Pobitora** | **Morigaon** — highest density of one-horned rhinos |
-| **Hollongapar Gibbon** | **Jorhat** — only apes of India (hoolock gibbon) |
-| **Laokhowa** | **Nagaon** |
-| **Pani-Dihing** (bird) | **Sivasagar** |
-| Chakrashila | Dhubri, Kokrajhar — golden langur |
-| Sonai Rupai | Sonitpur |
-| Garampani | Karbi Anglong — hot springs |
+| **Subansiri**, the largest tributary | **Burhi Dihing** |
+| **Jia Bharali** (Kameng in Arunachal) | **Disang, Dikhow** (Sivasagar side) |
+| **Manas** (from Bhutan) | **Dhansiri** (from Nagaland) |
+| **Sankosh** (near the West Bengal border) | **Kopili** (from the Meghalaya and Dima Hasao hills) |
 
-```remember
-State symbols: animal **one-horned rhinoceros**, bird **white-winged wood duck (Deo hanh)**, flower **Kopou phool (foxtail orchid)**, tree **Hollong**.
+You don''t need this table alone. Tie each river to one thing you already know:
+
+- **Subansiri** means gold (*subarna*). People once washed gold dust from its sand. Today it gives another gold: the **Subansiri Lower** hydro project at **Gerukamukh**, 8 units of 250 MW, which makes **2,000 MW**.
+- **Jia Bharali** runs along **Nameri National Park**, near Tezpur.
+- **Manas** gives its name to **Manas National Park**.
+- **Dhansiri** is the river of **Golaghat** and Numaligarh.
+- **Kopili** is the electric river of the south: the old **Kopili** project of NEEPCO, and APGCL''s new **Lower Kopili, 120 MW**, opened on **13 March 2026** in Dima Hasao.
+
+## Part 5: Majuli, the island that is getting smaller
+
+On the fifth day the river opens like a sea. On the right is **Majuli**.
+
+Majuli was not always an island. Old accounts say two rivers ran side by side here with land between them. Around **1750** a great flood came, the river cut a new path to the south, and the land in between was left with water on all sides. That land is Majuli.
+
+It is the **largest river island** in India, and Guinness calls it the largest in the world. In **2016** it became **India''s first river-island district**. Sankardeva met Madhavdeva here, so it is full of **satras**.
+
+But the same river that made it is eating it. In the early 1900s it was about **1,250 sq km**. It is far smaller now, and different sources give different figures, so do not learn one.
+
+Near Guwahati there is a tiny opposite of Majuli: **Umananda**, a small hill in the river with a Shiva temple on it. Books call it the **smallest inhabited river island**.
+
+> *Majuli and Umananda: the biggest and the smallest, on the same river.* Learn them as a pair and you will never mix them.
+
+## Part 6: Why does it flood every single year?
+
+At night the boat is tied to a tree. In the morning the tree is gone.
+
+> "Every year," says Harish-khura. "People in Delhi think we are careless. Sit. I will show you with this tea."
+
+He pours tea slowly into a flat plate. It spreads. He pours fast. It goes over the edge. Then he puts sugar in the plate and pours again. Now even slow tea goes over.
+
+Those are the three causes:
+
+1. **Too much water, too fast.** The monsoon rain is heavy, and the hills are close and steep. So the rain of a whole mountain side reaches the flat valley in a day or two.
+2. **A flat, narrow plate.** The valley is only about 80 km wide on average, with hills on both sides. The water has nowhere to go.
+3. **Sugar in the plate: silt.** The river brings a huge amount of sand and mud, and its bed keeps rising. The **great earthquake of 15 August 1950** made it much worse. Whole hillsides fell into the rivers, and the bed near Dibrugarh rose. Erosion has been severe since then.
+
+**Embankments, and their limit.** The first idea was simple: build a wall along the river. Assam has built thousands of kilometres since the 1950s. But a wall keeps the **silt** in as well as the water. So the bed rises inside the wall, and when the wall breaks, the water falls on the village from a height. That is why people now speak of other steps too: storing water higher up, reviving **beels** (wetlands) that can drink the extra water, warning people early, and houses on stilts (*chang ghar*), which the Mising people have always built.
+
+**The size of it**, from the Water Resources Department of Assam:
+
+- **39.58%** of Assam is flood prone. For all India it is about **10%**. So Assam''s share is about **four times** the national one.
+- Since **1950** the rivers have eaten about **4.27 lakh hectares**, more than **7%** of the state. That is close to **8,000 hectares every year**.
+
+A flood goes back home after a week. **Eroded land never comes back.** That is why erosion is the deeper wound.
+
+```example How many times the national figure?
+"Assam''s flood-prone share of area is roughly how many times that of India?" (A) 2 (B) 4 (C) 6 (D) 10
+:::given Assam about 39.58%, India about 10.2%
+:::find the ratio
+:::idea You only need the two rough numbers, forty and ten.
+:::step 39.58 ÷ 10.2 is close to 40 ÷ 10.
+rounding is enough here
+:::step 40 ÷ 10 = 4
+the nearest option
+:::answer **(B) 4 times**
+:::remember "Forty in Assam, ten in India."
 ```
 
-## How the exam asks it
+## Part 7: Rain, wind and oil under the ground
+
+**Climate.** Assam has a warm, wet **monsoon** climate, and rain comes mostly from June to September. But some rain comes earlier, in March and April, with sudden evening storms. In Assam the storm is **Bordoisila**. In the story she is a daughter rushing to her mother''s house for Bihu, and rushing back after it, breaking branches on the way. It is what the books call *pre-monsoon thunderstorms* (in Bengal, *Kalbaisakhi*). This early rain is why tea bushes give their first good leaves before the monsoon.
+
+**Under the ground.** The boat passed a lot of wealth in the first two days. All of it sits in the east, because old forests and sea mud were buried there:
+
+- **Oil and gas**: **Digboi, Naharkatia, Moran** and the Sivasagar side.
+- **Coal**: **Makum** field, around Margherita and Ledo in Tinsukia. It burns well but has a lot of **sulphur**, which is its limit.
+- **Limestone**: in the hills, **Dima Hasao** and **Karbi Anglong**. So the cement factories are there.
+
+How this wealth became money is the story of the lesson on **Assam''s economy**.
+
+> At Dhubri the boat stops. Bangladesh is just ahead. Nitul closes his eyes and finds that he can see it all, from Sadiya to here, in order.
+> "Now," says Harish-khura, "you may buy the book."
+
+## Short summary for the exam
 
 ```remember
-- Majuli: largest river island; Umananda: smallest inhabited river island.
-- Kaziranga and Manas are UNESCO World Heritage Sites.
-- Assam has **8** national parks; the newest is Sikhna Jwhwlao (2025). Older books say 7, and before 2021 they said 5.
-- Pobitora (Morigaon): highest density of one-horned rhinos. Hollongapar Gibbon: Jorhat.
+- **Assam:** 78,438 sq km (about 2.4% of India), **35** districts. Neighbours: **7 states** and **2 countries** (Bhutan, Bangladesh). Sikkim does not touch it.
+- **Two valleys:** Brahmaputra and **Barak** (Surma and Kushiyara in Bangladesh), with the Karbi and Dima Hasao hills between. **Haflong:** hill station.
+- **One river:** Tsangpo (Tibet) → Siang or Dihang (Arunachal) → Brahmaputra, after **Dibang and Lohit** join → Jamuna (Bangladesh).
+- **Bridges going down the river:** Dhola–Sadiya (Lohit, **9.15 km**, 2017) → **Bogibeel** (4.94 km, 2018, longest rail-cum-road) → Kolia Bhomora (Tezpur–Kaliabor, 1987) → Kumar Bhaskar Varma Setu (Guwahati, 2026) and **Saraighat** (1962, the first) → Naranarayan (Jogighopa–Pancharatna, 1998).
+- **North bank:** Subansiri (largest), Jia Bharali, Manas, Sankosh. **South bank:** Burhi Dihing, Disang, Dikhow, Dhansiri, Kopili.
+- **Majuli:** largest river island, a district since **2016**. **Umananda:** smallest inhabited river island.
+- **Floods:** **39.58%** of the state is flood prone (India about 10%). About **4.27 lakh ha** eroded since 1950. Earthquake of **1950**.
+- **Coal:** Makum. **Limestone:** Dima Hasao, Karbi Anglong.
+```
+
+**Typical APSC question:** The first bridge over the Brahmaputra in Assam is (A) Kolia Bhomora Setu (B) Saraighat Bridge (C) Naranarayan Setu (D) Bogibeel Bridge. Answer: (B)
+
+*Checked on 31 December 2026 with the Water Resources Department of Assam (floods), the state''s "Assam at a Glance" (area, districts) and news reports of 2026 (the new bridge and Lower Kopili). The number of districts can change, so look once before the exam.*
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-land') AND cs.slug = 'main'), 'gs6-river', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 640">
+<path d="M 220 44 L 220 612" stroke="#2f6bff" stroke-width="16" stroke-opacity="0.28" fill="none"/><text x="100.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">NORTH BANK</text><text x="340.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98" font-weight="bold">SOUTH BANK</text><text x="220.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Sadiya (east)</text><text x="220.0" y="630.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">Dhubri (west), then Bangladesh</text><text x="198.0" y="72.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">Siang and Dibang join</text><text x="242.0" y="72.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">Lohit joins</text><text x="242.0" y="112.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Dhola–Sadiya bridge, 2017</text><line x1="216.0" y1="112.0" x2="236.0" y2="112.0" stroke="#e5484d" stroke-width="5"/><text x="198.0" y="156.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">Dhemaji</text><text x="242.0" y="156.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Dibrugarh</text><line x1="204.0" y1="156.0" x2="236.0" y2="156.0" stroke="#e5484d" stroke-width="5"/><text x="198.0" y="180.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">Bogibeel bridge, 2018</text><text x="198.0" y="226.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55">Majuli (island)</text><text x="242.0" y="226.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Jorhat</text><ellipse cx="220" cy="226" rx="7" ry="20" fill="#1f9d55"/><text x="198.0" y="266.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8a8f98">Subansiri joins</text><text x="242.0" y="306.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8a8f98">Golaghat, Dhansiri joins</text><text x="242.0" y="346.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Kaziranga</text><text x="198.0" y="386.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">Tezpur, Jia Bharali joins</text><text x="242.0" y="386.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Kaliabor</text><line x1="204.0" y1="386.0" x2="236.0" y2="386.0" stroke="#e5484d" stroke-width="5"/><text x="198.0" y="410.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">Kolia Bhomora bridge, 1987</text><text x="198.0" y="456.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">North Guwahati</text><text x="242.0" y="456.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Guwahati</text><line x1="204.0" y1="456.0" x2="236.0" y2="456.0" stroke="#e5484d" stroke-width="5"/><text x="198.0" y="480.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">Saraighat bridge, 1962 (first)</text><text x="242.0" y="480.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Umananda, tiny island</text><text x="198.0" y="530.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">Jogighopa, Manas joins</text><text x="242.0" y="530.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Pancharatna</text><line x1="204.0" y1="530.0" x2="236.0" y2="530.0" stroke="#e5484d" stroke-width="5"/><text x="198.0" y="554.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">Naranarayan bridge, 1998</text><text x="242.0" y="554.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Goalpara</text><circle cx="220" cy="480" r="4" fill="#1f9d55"/><polygon points="220.0,596.0 212.8,580.0 227.2,580.0" fill="#2f6bff"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-geography'), 1, 'National parks, sanctuaries and wildlife', '"Match the park with its district" is a favourite question, and it feels like pure by-heart work: names on the left, names on the right. It is not. **Every park is where it is for a reason**, and each one was saved for one animal. Find the reason and the animal, and the district comes by itself.
+
+We will go with Rubi, who has just joined the forest department. For her first year she is sent from one park to the next, and she writes one page about each.
+
+## Part 1: Why does Assam have so much life?
+
+Before she leaves, her old teacher spreads a map of Asia.
+
+> "Put your finger on Assam," he says. "Now tell me. To the west?"
+> "The plains of India."
+> "To the south-east?"
+> "Myanmar, Thailand, Malaysia. Hot rainforest."
+> "To the north-east?"
+> "China."
+> "So you are standing at a **crossing of three roads**. Animals and plants came from all three sides and stayed."
+
+That is the whole idea. The science books give each road a name: the **Indian**, the **Indo-Malayan (Indo-Malaysian)** and the **Indo-Chinese** region. Assam lies in the zone where all three meet. So you find the rhino and the swamp deer of the Indian grassland here, and also the **hoolock gibbon** and the **hollong** tree of the south-east Asian forest.
+
+```example The crossing (APDCL 2023)
+Assam is part of the Eastern Himalayan Biodiversity Region. In which transitional zone is it located? (A) Indian (B) Indo-Malaysian (C) Indo-Chinese (D) All of the above
+:::given three regions, and *all of the above*
+:::find which one Assam belongs to
+:::idea A transitional zone is a crossing, not a home. A crossing touches every road that enters it.
+:::step From the west comes the **Indian** side.
+rhino, swamp deer, grassland
+:::step From the south-east comes the **Indo-Malaysian** side.
+gibbon, hollong, rainforest
+:::step From the north-east comes the **Indo-Chinese** side.
+all three meet here
+:::answer **(D) All of the above**
+:::remember Many pick only one because the word *Indian* looks safe. Think of a **crossing**.
+```
+
+## Part 2: The first park, and the lady who asked about the rhino
+
+Rubi''s first posting is **Kaziranga**.
+
+An old story is told there. Around 1904 Lady Curzon, wife of the Viceroy, came to see the famous rhino of Assam. She saw only footprints. So few were left that it was hiding from everyone. She asked her husband to do something, and in **1905** the government began to protect the area. It became a sanctuary later, a **national park in 1974**, and a **UNESCO World Heritage Site in 1985**.
+
+> "Why here and not in some other place?" Rubi asks the mahout.
+> "Look down," he says. The elephant''s feet are in water.
+
+Kaziranga lies on the **south bank of the Brahmaputra**. Every year the flood covers most of it. That sounds bad, but the flood brings new soil and kills the old weeds, and so tall grass comes up fresh every year. **Rhinos eat grass.** No flood, no grass; no grass, no rhino.
+
+But the flood is also the danger. When the water rises, animals walk south to the **Karbi hills**, and a highway stands in between. That is why an **elevated road** is being built there now: cars above, animals below.
+
+So the districts follow the river and the hills: **Golaghat, Nagaon** and **Sonitpur**, with the **Karbi Anglong** hills just behind. Kaziranga has the most one-horned rhinos in the world, about **2,600** in the count of 2022. Its "big five" are rhino, tiger, elephant, wild buffalo and swamp deer.
+
+## Part 3: Walk along the north bank
+
+Kaziranga is the south bank. Now Rubi crosses to the **north bank** and goes from **west to east**, along the foot of Bhutan and Arunachal. This walk has five parks. Learn them as a walk.
+
+**Raimona (Kokrajhar), the gate in the west.** This is the last forest before West Bengal, along the Sankosh river. It is saved for the **golden langur**, a monkey the colour of straw, which lives only in this small part of Assam and Bhutan. It became a park in **June 2021**.
+
+**Sikhna Jwhwlao (Chirang and Kokrajhar), the bridge.** Raimona and Manas were two islands of forest. A langur from one could not safely reach the other. The forest between them was called Chirang-Ripu. Making it a park joined the two. So in **2025** it became the **eighth and newest** national park, named after a Bodo hero.
+
+**Manas (Baksa and Chirang), the river from Bhutan.** The Manas river comes out of the hills here, and the forest goes on into Bhutan on the other side. It is the second **UNESCO World Heritage Site (1985)**. It is the home of the smallest wild pig in the world, the **pygmy hog**, along with tiger, golden langur and wild buffalo. During the years of trouble around 1990 many animals were killed and the UN put it on the "in danger" list in 1992. Rhinos were brought back from Pobitora and Kaziranga, and in **2011** it came off the list.
+
+**Orang (Darrang, Udalguri and Sonitpur), the small Kaziranga.** It is on the river bank again, so again there is flood, grass and rhino. It is small, so people call it *mini Kaziranga*.
+
+**Nameri (Sonitpur), the forest by the Jia Bharali.** This one is on the Arunachal border. There is not much grass. It is thick wet forest with quiet pools. So the star is not a rhino but a shy bird, the **white-winged wood duck**, which needs a still pool inside a forest.
+
+![Rubi''s year: the parks where they stand](fig:gs6-parks)
+
+## Part 4: The far east: horses and rain
+
+Two parks are left, both near **Tinsukia** and **Dibrugarh**.
+
+**Dibru-Saikhowa.** This is a river island forest between the Lohit, the Dibru and the Brahmaputra. It is known for **feral horses**. *Feral* means tame animals that became wild. The story told here is that they are the great-grandchildren of army horses left behind in the Second World War.
+
+**Dehing Patkai.** Behind the coal and oil towns stands a wall of trees 50 metres tall, the **rainforest** of the hollong. People call it the "**Amazon of the East**". It became a park in **June 2021**, a few days after Raimona. So 2021 took the count from **5 to 7**, and Sikhna Jwhwlao made it **8**.
+
+| Park | District | Why it is there | Saved for |
+|---|---|---|---|
+| **Kaziranga** | Golaghat, Nagaon, Sonitpur | flood grassland, south bank | rhino |
+| **Raimona** | **Kokrajhar** | the western gate | golden langur |
+| **Sikhna Jwhwlao** | **Chirang**, Kokrajhar | joins Raimona and Manas | golden langur |
+| **Manas** | Baksa, Chirang | river from Bhutan | pygmy hog, tiger |
+| **Orang** | Darrang, Udalguri, Sonitpur | flood grassland, north bank | rhino |
+| **Nameri** | **Sonitpur** | forest by the Jia Bharali | white-winged wood duck |
+| **Dibru-Saikhowa** | Tinsukia, Dibrugarh | river island forest | feral horses |
+| **Dehing Patkai** | Dibrugarh, Tinsukia | rainforest | hollong, hoolock gibbon |
+
+**Four of them are also tiger reserves: Manas, Kaziranga, Nameri and Orang.** A tiger reserve is not a different place. It is a second badge from the Central government, with money and rules for the tiger. *Manas was in the very first list of Project Tiger in 1973.*
+
+## Part 5: What is a sanctuary, and why not make all of them parks?
+
+> "If a park is better, why not make everything a park?" asks Rubi.
+> "Because people live there too," says the range officer.
+
+In a **national park** the rule is strict: no grazing, no private rights. In a **wildlife sanctuary** some use by local people can be allowed. So a small forest with villages around it is easier to save as a sanctuary. Assam has **17** or more of them. The exam asks only a few, and each has a hook.
+
+**Pobitora (Morigaon).** Very small, near Guwahati, and packed with rhinos. So it has the **highest density** of one-horned rhinos in the world. *Kaziranga has the most rhinos. Pobitora has the most rhinos per square kilometre.* It is like a small tea stall with twenty people against a stadium with two thousand. The stall is more crowded.
+
+**Hollongapar Gibbon (Jorhat).** *Hollong* trees plus *gibbon*, both are in the name. The **hoolock gibbon** is the **only ape in India**. It has no tail, sings in the morning and almost never comes to the ground. A railway line cuts this forest into two, and the gibbons could not cross it. Tea gardens stand all around, and that is your hook for **Jorhat**, the tea city.
+
+**Laokhowa (Nagaon).** *Lao* means gourd in Assamese. It is on the south bank next to Kaziranga, so the same grass and the same district side, **Nagaon**. Its rhinos were killed off in the troubled year 1983, and people are now bringing it back.
+
+**Pani-Dihing (Sivasagar).** *Pani* is water, and it is between the river Dihing side and the Disang. It is a wetland, so it is a **bird** sanctuary. **Sivasagar** itself means a tank of water. Water to water.
+
+**Others in one line:** **Chakrashila** (Dhubri and Kokrajhar), golden langur. **Garampani** (Karbi Anglong), *garam pani* = hot water, so hot springs. **Sonai Rupai** (Sonitpur). **Deepor Beel** (Guwahati), the only **Ramsar site** of Assam, that is, a wetland of world importance.
+
+```example Six pairs without fear (AEGCL 2023)
+Match: a. Nameri, b. Raimona, c. Laokhowa, d. Gibbon, e. Pabitora, f. Pani-Dihing with 1. Jorhat, 2. Nagaon, 3. Morigaon, 4. Kokrajhar, 5. Sivasagar, 6. Sonitpur.
+Options: (A) a-5, b-4, c-1, d-6, e-3, f-2 (B) a-6, b-4, c-2, d-1, e-3, f-5 (C) a-2, b-1, c-6, d-4, e-3, f-5 (D) a-6, b-3, c-1, d-2, e-3, f-5
+:::given six places and six districts
+:::find the option with all pairs right
+:::idea You don''t need all six. Start with the two you are most sure of and cut the options.
+:::step Gibbon is **Jorhat**, d-1.
+the tea city; only (B) has d-1
+:::step Check with one more: Raimona is the western gate, **Kokrajhar**, b-4.
+(B) agrees
+:::step One more for safety: Nameri is on the Jia Bharali near Tezpur, **Sonitpur**, a-6.
+(B) agrees
+:::answer **(B)**
+:::remember In matching questions, one sure pair is often enough. Use the second only to check.
+```
+
+## Part 6: The four symbols, from the same walk
+
+At the end of the year Rubi is asked to paint the state symbols on the office wall. She does not open a book. She has met all four.
+
+- **Animal: one-horned rhinoceros.** Kaziranga.
+- **Bird: white-winged wood duck (Deo Hanh).** Nameri and Dehing Patkai. *Deo hanh* means spirit duck. In the dark forest you hear a ghost-like call and never see the bird.
+- **Tree: hollong.** Dehing Patkai, and the Gibbon sanctuary.
+- **Flower: foxtail orchid (Kopou phool).** It opens in April, so girls wear it in the hair at Bohag Bihu.
+
+```watchout
+The **great hornbill** is the bird of Arunachal (and Kerala), not of Assam. It is put in the options because it also lives in our forests.
+```
+
+## Part 7: One forest, two numbers
+
+A last thing that confuses many. One report says forest is **34%** of Assam, another says **36%**. Which is wrong? Neither.
+
+- **Recorded forest area** is what the *papers* say: land written as forest in government records. It may even have no trees today. (About **34%**.)
+- **Forest cover** is what the *satellite* sees: land with trees on it, whoever owns it. Your bamboo garden can count. (About **36%** in the 2023 report.)
+
+It is like the attendance register and the students really sitting in the class.
+
+## Short summary for the exam
+
+```remember
+- **Assam is a crossing** of the Indian, Indo-Malaysian and Indo-Chinese regions, so the answer is *all of the above*.
+- **8 national parks:** Kaziranga (south bank) → Raimona, Sikhna Jwhwlao, Manas, Orang, Nameri (north bank, west to east) → Dibru-Saikhowa, Dehing Patkai (far east).
+- It was **5** before 2021, **7** after Raimona and Dehing Patkai (June 2021), **8** with **Sikhna Jwhwlao** (2025). Older books are behind.
+- **UNESCO World Heritage, 1985:** Kaziranga and Manas (both natural). Assam''s third site, the **Moidams of Charaideo** (2024), is cultural.
+- **Tiger reserves (4):** Manas, Kaziranga, Nameri, Orang.
+- **Districts:** Nameri: Sonitpur. Raimona: Kokrajhar. **Pobitora: Morigaon** (highest rhino density). **Gibbon: Jorhat** (only ape of India). **Laokhowa: Nagaon.** **Pani-Dihing: Sivasagar** (birds). Chakrashila: Dhubri and Kokrajhar.
+- **Ramsar site:** Deepor Beel.
+- **Symbols:** rhino, white-winged wood duck (Deo Hanh), hollong, foxtail orchid (Kopou phool).
 ```
 
 **Typical APSC question:** Pobitora Wildlife Sanctuary is in which district? (A) Nagaon (B) Morigaon (C) Jorhat (D) Golaghat. Answer: (B)
+
+*Checked on 31 December 2026. The number of national parks and sanctuaries can change with a new notification.*
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-geography') AND cs.slug = 'main'), 'gs6-parks', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 270">
+<path d="M 18 196 C 110 150, 190 190, 260 140 S 380 90, 440 44" fill="none" stroke="#2f6bff" stroke-width="12" stroke-opacity="0.3"/><text x="36.0" y="222.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Dhubri</text><text x="420.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Sadiya</text><text x="150.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Guwahati</text><text x="160.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">Bhutan and Arunachal hills</text><circle cx="34" cy="112" r="6" fill="#1f9d55"/><text x="34.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">Raimona</text><text x="34.0" y="149.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">langur</text><circle cx="92" cy="92" r="6" fill="#1f9d55"/><text x="92.0" y="60.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">Sikhna Jwhwlao</text><text x="92.0" y="75.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">joins two</text><circle cx="150" cy="112" r="6" fill="#1f9d55"/><text x="146.0" y="134.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">Manas</text><text x="146.0" y="149.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">pygmy hog</text><circle cx="206" cy="128" r="6" fill="#e5484d"/><text x="206.0" y="92.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Orang</text><text x="206.0" y="107.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rhino</text><circle cx="262" cy="86" r="6" fill="#8e4ec6"/><text x="262.0" y="50.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">Nameri</text><text x="262.0" y="65.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">wood duck</text><circle cx="276" cy="176" r="6" fill="#e5484d"/><text x="276.0" y="196.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="bold">Kaziranga</text><text x="276.0" y="211.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rhino</text><circle cx="392" cy="58" r="6" fill="#d9822b"/><text x="330.0" y="32.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">Dibru-Saikhowa</text><text x="330.0" y="47.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">horses</text><circle cx="418" cy="116" r="6" fill="#8e4ec6"/><text x="400.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">Dehing Patkai</text><text x="400.0" y="153.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rainforest</text><text x="230.0" y="256.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">West: langurs. River grass: rhinos. East: rain forest.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-economy'), 1, 'Assam''s economy: tea, oil, silk and power', 'The word *economy* makes people think of big numbers. So let us start with something small enough to hold: **one kilo of green tea leaves**.
+
+## Part 1: The kilo that grew in value
+
+Junali has a small tea garden behind her house in Golaghat, about two hectares. In the morning she plucks one basket.
+
+- She sells the leaves to a factory. Suppose she gets **₹25** a kilo.
+- The factory dries, rolls and packs them. After counting the leaf that went in, suppose it adds **₹60**.
+- A trader, a truck and a shop take it to a kitchen in Guwahati. Suppose they add **₹40**.
+
+(The prices are only for the idea.)
+
+Three kinds of work happened, and every job in the world falls into one of these three:
+
+1. **Primary**, taken straight from nature: farming, tea leaves, fish, forest.
+2. **Secondary** or industry, making things: factory, refinery, building, electricity.
+3. **Tertiary** or services, doing things for others: truck, shop, bank, school, hospital.
+
+Now add the value added by **everybody in Assam for one year**: Junali, the factory, the truck, the teacher, the doctor. That one number is Assam''s **GSDP**, the Gross State Domestic Product. For the whole country the same thing is called GDP.
+
+> "Why only the *added* value?" asks Junali''s son. "Why not add up all the prices?"
+> "Because my ₹25 is already sitting inside the factory''s price," she says. "If you add both, you count my leaves twice."
+
+## Part 2: Did we really grow, or did only the prices grow?
+
+Last year Junali sold 1,000 kilos at ₹20. This year she sold the same 1,000 kilos at ₹25. Her income went up by 25%. Did she grow more tea? No. **Only the price moved.**
+
+That is the limit of the simple number. So a second number was invented:
+
+- **At current prices (nominal):** this year''s goods at this year''s prices. It mixes both.
+- **At constant prices (real):** this year''s goods at the prices of one fixed old year, the **base year**. Now the price is frozen, so any rise is a real rise. (Assam''s present figures use 2011-12 as the base.)
+
+For Assam in **2025-26** (first estimate, state Economic Survey):
+
+- GSDP at current prices: about **₹7.45 lakh crore**, up about **16%**
+- real growth: about **10%**
+
+The gap between 16 and 10 is mostly prices.
+
+**One more limit.** A big family with a big income can still be poor per head. So we divide by the number of people. That is **per capita income**. For Assam it is about **₹1.85 lakh a year**, and it is still **below the all-India average**. Assam makes about **2%** of India''s income with about **2.6%** of India''s people. In that small gap lies the whole problem.
+
+```example Which one shows real growth?
+In a year a state''s income rises by 12% at current prices and by 5% at constant prices. What do we learn? (A) production rose 12% (B) production rose 5% and the rest is mainly price rise (C) prices fell (D) the population rose 7%
+:::given 12% at current prices, 5% at constant prices
+:::find what rose, and by how much
+:::idea Constant price means the price is frozen. So what is left is production.
+:::step With frozen prices the rise is 5%.
+so production rose about 5%
+:::step With live prices it is 12%.
+the extra, about 7%, came from prices
+:::answer **(B)**
+:::remember **Constant = real.** Current = real + price rise.
+```
+
+## Part 3: Where the people are, and where the money is
+
+Here is the most important picture of Assam''s economy. Out of every ₹100 made in 2025-26:
+
+![Out of every 100 rupees made in Assam](fig:gs6-sectors)
+
+**Services** give about **44**, **industry** about **35 to 36**, and **farming** about **20**.
+
+Now look at people. **About 70% of the village people** live mainly by farming. So **most of the people share the smallest slice**. That is why villages feel poor even in a year when the state grows fast.
+
+Why does farming give so little here, with such good soil and so much water? It is a chain, and each part pulls the next:
+
+> floods come every year → a farmer is afraid to spend on seed and fertiliser → mostly **one crop**, the rain-fed one → little to sell → no money to buy a pump → again one crop
+
+The main crop is **rice**, and its three names are three seasons. They are a story of how farmers fought the flood:
+
+- **Sali**, the winter rice, planted in the rains and cut in November and December. It is the biggest, but it stands in the field in the flood season. That is its limit.
+- **Ahu**, the autumn rice, sown in spring on higher land and cut before the worst flood. It is safe but gives little, so very few grow it now.
+- **Boro**, the summer rice, planted in winter when there is **no flood at all**. It gives the **highest yield**. But no rain either, so it needs a pump. That is its limit.
+
+*Bihu fits here too.* **Kati Bihu** is when Sali stands green and the granary is empty. **Magh Bihu** (Bhogali) is after Sali is cut and everybody eats.
+
+## Part 4: Tea, the first big industry
+
+The Singpho people of upper Assam drank tea long before anyone sold it. In **1823** **Robert Bruce** learned of the plant from the Singpho chief **Bisa Gam**. His brother **C. A. Bruce** grew it for the Company. Britain was buying all its tea from China then and did not like that. A tea of its own was a dream.
+
+- **1838:** the first Assam tea was sent to London, and it was sold there in January 1839.
+- **1839:** the **Assam Company** was formed.
+- **Maniram Dewan** became the first Assamese tea planter. (He was hanged in 1858, after the revolt of 1857.)
+- **1911:** the research station at **Tocklai, Jorhat**.
+- **1970:** the **Guwahati Tea Auction Centre**.
+
+**The old model and its limit.** For 150 years tea meant a big estate with a manager''s bungalow and labour lines. Workers were brought from central India, and their life was hard. A village boy could only watch from outside the fence.
+
+**The new idea** came around the late 1970s: *why can''t I grow tea on my own two hectares?* This is the **small tea grower**, people like Junali. She has land up to **10.12 hectares**, and she sells leaves to a **bought-leaf factory**.
+
+How big did this idea become? In **2025** Assam made about **688 million kg** of tea, a little over **half of India''s 1,370**. Small growers gave about **half of Assam''s part**.
+
+And the limit of the new idea? Junali owns no factory. If the factory says ₹18 today, she has to take it, because plucked leaves die by evening. So the fight today is over a **fair price for green leaf**.
+
+```example Half and half again
+In 2025 India made about 1,370 million kg of tea and Assam about 688. Assam''s share is about (A) 25% (B) 33% (C) 50% (D) 75%
+:::given Assam 688, India 1,370
+:::find the share in per cent
+:::idea Don''t divide long numbers. Ask what half of India is.
+:::step Half of 1,370 is 685.
+easy in the head
+:::step Assam''s 688 is almost the same.
+so the share is about half
+:::answer **(C) about 50%**
+:::remember Assam is half of India''s tea, and small growers are about half of Assam''s.
+```
+
+## Part 5: Oil, and an elephant with black feet
+
+In the 1880s a British company was laying a railway to bring out coal and tea from the far east of Assam. The story goes that an elephant came back from the jungle with black, oily feet. The men followed the marks to a pool. The engineer shouted to his digger, "**Dig, boy, dig!**" That is how people explain the name **Digboi**. It may be only a story, but you will not forget the place now.
+
+- **1889:** drilling began at Digboi.
+- **1901:** the **Digboi refinery**, the **first in India** and one of the oldest in the world that still works.
+
+**Then came a fight.** After Independence much more oil was found at Naharkatia and Moran. The plan was to send the crude to **Barauni in Bihar** to be refined. People in Assam asked, "Our oil, and only the pipe is ours?" The **refinery movement** of 1956-57 followed. So the next refineries each have a reason:
+
+1. **Digboi, 1901:** because oil was found there.
+2. **Guwahati (Noonmati), 1962:** because of the refinery movement. It was the first refinery of the public sector in India.
+3. **Bongaigaon, 1979:** more oil, more demand from people, this time in lower Assam.
+4. **Numaligarh, opened in 1999:** promised in the **Assam Accord of 1985**. So it is called the *Accord refinery*.
+
+Numaligarh is now being made three times bigger, from **3 to 9 million tonnes** a year. But Assam does not have so much crude, so a pipeline brings it from **Paradip** port in Odisha. *See the turn: once Assam''s oil went out by pipe to be refined. Now the world''s oil comes in.*
+
+The company that finds oil here, **Oil India Limited**, has its field headquarters at **Duliajan**.
+
+## Part 6: Silk, the gold that is not dug out
+
+Assam has three silks, and each is known by its colour and its leaf.
+
+- **Muga**, golden by nature, no dye. The worm lives on the **som** tree, in the open air. It does well almost nowhere but in the Brahmaputra valley, so Assam makes around **90%** of India''s muga. This is why it has a **GI tag**.
+- **Eri**, creamy and warm like wool. The worm eats **castor** (*era*) leaves. The moth is allowed to fly out first, so it is called **peace silk** or *ahimsa* silk.
+- **Pat** (mulberry), white and shining. The worm eats **mulberry** leaves.
+
+The weaving town is **Sualkuchi**, near Guwahati, called the **Manchester of Assam**.
+
+*Which silk is not from Assam?* **Tasar.** It comes mainly from Jharkhand and Chhattisgarh.
+
+## Part 7: Electricity: why three companies?
+
+This part is about your own exam, so go slowly.
+
+Once there was one office for everything: the **Assam State Electricity Board (ASEB)**. It made power, carried it and sold it. If money was lost, nobody could say where. Was the power station weak? Were the lines leaking? Were bills not paid? One big purse hides every hole. **That was the limit.**
+
+So the **Electricity Act 2003** asked states to open the purse. In **December 2004** ASEB was divided by the *job*:
+
+![One board becomes three companies](fig:gs6-power)
+
+- **APGCL**: Assam Power **Generation** Corporation. It **makes** power.
+- **AEGCL**: Assam Electricity **Grid** Corporation. It **carries** power on high-voltage lines.
+- **APDCL**: Assam Power **Distribution** Company. It **sells** power to your house and sends the bill.
+
+Follow one unit of electricity from the machine to your fan and you have the order G, G, D: *generate, grid, distribute*.
+
+**APGCL''s stations.** It has two gas stations and its hydro stations, all near their fuel:
+
+- **Namrup** (Dibrugarh side) and **Lakwa** (Charaideo and Sivasagar side), both on **gas**, because the gas fields are there.
+- **Karbi Langpi**, **100 MW** hydro, Karbi Anglong.
+- **Lower Kopili**, **120 MW** hydro, Dima Hasao, opened on **13 March 2026**.
+
+**And the limit today.** The demand on a hot evening crossed **3,000 MW** for the first time on **11 August 2026**. APGCL''s own stations make only a few hundred. So Assam buys most of its power from outside. In summer, when you hear of load shedding, this is the reason. That is also why solar and new plants are in the news every month.
+
+```example Who should get the call?
+A village has poles and wires, but the bill is wrong. A 220 kV line falls in a storm. A turbine at Karbi Langpi stops. Which company looks after each?
+:::given three problems
+:::find the company for each
+:::idea Ask what the job is: making, carrying or selling.
+:::step The bill belongs to selling.
+**APDCL**
+:::step A 220 kV line is carrying at high voltage.
+**AEGCL**
+:::step A turbine is making.
+**APGCL**
+:::answer **Bill: APDCL. Line: AEGCL. Turbine: APGCL.**
+:::remember One letter tells you: **G**eneration, **G**rid, **D**istribution. In the name AP**G**CL the G is generation, in AE**G**CL it is grid.
+```
+
+## Part 8: The people behind the numbers
+
+The last full count of people was the **Census of 2011**, because the 2021 one was delayed. So exam questions still use it. Read it as a story of change from 2001:
+
+- People: about **3.12 crore**. Growth over ten years **17%**, slower than before.
+- Women for every 1,000 men: **958**, up from 935. It is better than India''s 943.
+- Literacy: **72.19%**, up from about 63%.
+- People per sq km: **398**.
+- Living in villages: about **86 of every 100**.
+
+**The extremes make sense if you think of the land.** The most crowded and most literate district is **Kamrup Metropolitan**, because it is Guwahati city. The emptiest is **Dima Hasao** with **44** people per sq km, because it is hills and forest.
+
+## Short summary for the exam
+
+```remember
+- **GSDP:** value added by all inside the state in a year. **Constant price = real growth.** 2025-26 (first estimate): about **₹7.45 lakh crore**, real growth about **10%**, per capita income about **₹1.85 lakh** (below India''s average). About **2%** of India''s income.
+- **Sectors:** services about **44%** > industry about **35%** > farming about **20%**. But about 70% of village people live by farming.
+- **Rice:** Sali (winter, largest area), Boro (summer, highest yield), Ahu (autumn, least).
+- **Tea:** Robert Bruce **1823**, first tea to London **1838**, Assam Company **1839**, Tocklai **1911**, Guwahati auction centre **1970**. About **half** of India''s tea. Small grower: up to **10.12 ha**.
+- **Oil:** Digboi, drilling 1889, refinery **1901** (first in India). Four refineries: **Digboi, Guwahati (1962), Bongaigaon, Numaligarh** (Assam Accord). Oil India: **Duliajan**.
+- **Silk:** Muga (golden, som), Eri (castor, peace silk), Pat (mulberry). **Tasar is not from Assam.** Sualkuchi: Manchester of Assam.
+- **ASEB → December 2004 →** APGCL (makes), AEGCL (carries), APDCL (sells). Karbi Langpi **100 MW**, Lower Kopili **120 MW** (2026).
+- **Census 2011:** 3.12 crore people, sex ratio **958**, literacy **72.19%**, density **398**. Most crowded: Kamrup Metro. Least: Dima Hasao.
+```
+
+**Typical APSC question:** The body that carries electricity over high-voltage lines in Assam is (A) APGCL (B) AEGCL (C) APDCL (D) NEEPCO. Answer: (B)
+
+*Checked on 31 December 2026: state Economic Survey 2025-26 and "Assam at a Glance" (income, people), Tea Board figures for 2025 as reported in the press (they can still be revised), Power Department of Assam and news of March 2026 (power stations). The income figures are first estimates and will change.*
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-economy') AND cs.slug = 'main'), 'gs6-sectors', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 130">
+<rect x="12.0" y="34" width="82.3" height="44" rx="4" fill="#1f9d55" fill-opacity="0.22" stroke="#1f9d55" stroke-width="1.6"/><text x="53.6" y="56.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">20</text><text x="53.6" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">farming</text><rect x="97.3" y="34" width="144.7" height="44" rx="4" fill="#d9822b" fill-opacity="0.22" stroke="#d9822b" stroke-width="1.6"/><text x="170.1" y="56.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#d9822b" font-weight="bold">36</text><text x="170.1" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">industry</text><rect x="245.0" y="34" width="180.0" height="44" rx="4" fill="#2f6bff" fill-opacity="0.22" stroke="#2f6bff" stroke-width="1.6"/><text x="335.5" y="56.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">44</text><text x="335.5" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">services</text><text x="220.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2025-26. But most village people live by the green part.</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-economy') AND cs.slug = 'main'), 'gs6-power', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 220">
+<rect x="130.0" y="8.0" width="180.0" height="36.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.15"/>
+<text x="220.0" y="26.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">ASEB: one board</text><text x="220.0" y="66.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">December 2004: divided by job</text><rect x="18.0" y="92.0" width="116.0" height="36.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#d9822b" fill-opacity="0.15"/>
+<text x="76.0" y="110.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">APGCL</text><text x="76.0" y="146.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">Generation</text><text x="76.0" y="166.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">makes</text><line x1="136.0" y1="110.0" x2="160.0" y2="110.0" stroke="currentColor" stroke-width="1.8"/><polygon points="160.0,110.0 151.0,114.0 151.0,106.0" fill="currentColor"/><rect x="162.0" y="92.0" width="116.0" height="36.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#e5484d" fill-opacity="0.15"/>
+<text x="220.0" y="110.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">AEGCL</text><text x="220.0" y="146.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Grid</text><text x="220.0" y="166.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">carries</text><line x1="280.0" y1="110.0" x2="304.0" y2="110.0" stroke="currentColor" stroke-width="1.8"/><polygon points="304.0,110.0 295.0,114.0 295.0,106.0" fill="currentColor"/><rect x="306.0" y="92.0" width="116.0" height="36.0" rx="6" stroke="currentColor" stroke-width="1.6" fill="#2f6bff" fill-opacity="0.15"/>
+<text x="364.0" y="110.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="bold">APDCL</text><text x="364.0" y="146.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Distribution</text><text x="364.0" y="166.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sells</text><text x="220.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">machine → tall towers → your fan</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-budget'), 1, 'Assam''s budget and the money words', 'Budget words look alike: *revenue deficit, fiscal deficit, primary deficit*. By-hearting three definitions does not work, because by evening they change places. So we will meet them in a house. Each word was invented because the one before it could not answer some question.
+
+## Part 1: The Saikia family writes a budget
+
+Mr Saikia of Jorhat sits at the kitchen table on the night of 31 March with a notebook. Mrs Saikia has the pen. A government''s year also ends that night: the **financial year** runs from **1 April to 31 March**.
+
+First page: **money that comes in.**
+
+1. Mr Saikia''s **salary**. He earns it himself.
+2. **Rent** from a small shop they own.
+3. Their elder son in Bengaluru sends a **fixed share** of his pay every month.
+4. An uncle sends money, but only "for the children''s **school fees**".
+
+A state has exactly the same four:
+
+| In the house | In the state | Example in Assam |
+|---|---|---|
+| salary | **own tax revenue** | State GST, tax on petrol, excise on liquor |
+| shop rent | **own non-tax revenue** | **royalty on crude oil**, forest fees |
+| son''s fixed share | **share in central taxes** (*devolution*) | decided by the Finance Commission |
+| uncle''s fee money | **grants from the Centre** | for a named purpose |
+
+None of these has to be returned. So all four together are called **revenue receipts**.
+
+Then Mrs Saikia writes a fifth line: **bank loan**. She writes it on a separate page.
+
+> "Why separate?" he asks. "Money is money."
+> "Because this one will come back to eat us," she says.
+
+A loan is a **capital receipt**. *It brings a debt.* That is the whole difference.
+
+## Part 2: Two kinds of spending
+
+Second page: **money that goes out.** Rice, electricity bill, fees, medicine. By the end of the month nothing of it is left. In a state these are salaries, pensions, interest, subsidies and scheme money: **revenue expenditure**.
+
+But this year they also want a new room. When that money is spent, *a room stands there*. In a state these are bridges, roads, hospitals: **capital expenditure**, or **capex**.
+
+> **Ask only one thing: when the money is gone, is something standing there?** If yes, capital. If no, revenue.
+
+```example Revenue or capital?
+Sort these: (i) pension of a retired teacher, (ii) a new bridge at Majuli, (iii) interest on an old loan, (iv) Orunodoi money sent to a family.
+:::given four kinds of state spending
+:::find which is capital expenditure
+:::idea After the money is spent, is something standing there that belongs to the state?
+:::step Pension: eaten by next month.
+revenue
+:::step Bridge: it stands for 100 years.
+**capital**
+:::step Interest: paid for the past, nothing new is built.
+revenue
+:::step Orunodoi: it helps a family, but the state owns nothing new.
+revenue
+:::answer **Only (ii), the bridge**
+:::remember *Useful* and *capital* are not the same word. Orunodoi is useful, and it is still revenue expenditure.
+```
+
+## Part 3: Three deficits, one after another
+
+Now add the two pages. The house is short of money. But *how* short, and is it a bad thing? Watch how one question gives birth to the next.
+
+**Question 1: "Is our regular income enough for our daily living?"**
+
+Income ₹50,000 a month. Rice, bills and fees ₹52,000. They are ₹2,000 short *even before the new room*. This is the **revenue deficit**: revenue spending minus revenue receipts. It is the most worrying one, because it means taking a loan **to buy rice**.
+
+*Its limit:* it tells nothing about the new room.
+
+**Question 2: "So how much must we borrow this year in all?"**
+
+Daily living ₹2,000 short, plus ₹10,000 a month for the room. Total ₹12,000. This is the **fiscal deficit**: all spending minus all income *except loans*. In short, **fiscal deficit = this year''s new borrowing**. A fiscal deficit for a new room is not bad by itself. For a state the usual safe line is **3% of its GSDP**.
+
+*Its limit:* suppose ₹4,000 of that is only interest on the loan that Mr Saikia''s father took. Is this year''s family careless, or is it paying for the past?
+
+**Question 3: "Leave out the old interest. Are *we* living within our means this year?"**
+
+₹12,000 − ₹4,000 = ₹8,000. This is the **primary deficit**: fiscal deficit minus interest.
+
+![Three questions, three deficits](fig:gs6-deficit)
+
+So don''t learn three definitions. Learn the three questions in order: *daily living? everything? without the old interest?*
+
+```example Find all three
+A state has revenue receipts of 100, revenue spending 105, capital spending 25, and no other income except loans. Out of the 105, interest is 12. Find the revenue, fiscal and primary deficits.
+:::given receipts 100; revenue spending 105 (interest 12 inside it); capital spending 25
+:::find three deficits
+:::idea Ask the three questions in order.
+:::step Daily living: 105 − 100 = **5**.
+revenue deficit
+:::step Everything: (105 + 25) − 100 = **30**.
+fiscal deficit = the loan needed this year
+:::step Without the old interest: 30 − 12 = **18**.
+primary deficit
+:::answer **Revenue 5, fiscal 30, primary 18**
+:::remember If interest is equal to the fiscal deficit, the primary deficit is **zero**: the whole new loan goes only to pay for old loans.
+```
+
+## Part 4: Now open Assam''s notebook for 2026-27
+
+2026 was an **election year** in Assam. In such a year the old government does not make plans for the new one. It takes permission only for a few months'' spending, called a **vote on account**. The new government then brings the full budget. So Assam''s budget came in July and not in the spring: on **10 July 2026**, by the Finance Minister **Jayanta Mallabaruah**.
+
+**The size.** About **₹1.57 lakh crore**. If you leave out the money that only repays old loans, it is about **₹1.48 lakh crore**. (Some news reports give a much bigger figure, because they count money that only passes through the government''s accounts.)
+
+**Where ₹100 of regular income comes from:**
+
+![Where Assam''s 100 rupees come from](fig:gs6-budget)
+
+- own taxes and own other income: about **₹36**
+- from the Centre: about **₹64**
+
+So Assam is like a young man whose family still sends two-thirds of his money. This is the weak point in every essay on Assam''s finance. The new government says it wants to raise the state''s own part to half by 2031.
+
+**Where it goes first.** Salaries, pensions and interest cannot be stopped. They are called **committed expenditure**, like an EMI. They take **₹63 of every ₹100** of regular income. So before any minister has a new idea, 63 is already gone.
+
+**The biggest heads:** **education** is the largest, about ₹25,900 crore. Then come social welfare with **Orunodoi** (about ₹3,700 crore), transport with roads and bridges, and health. In a poor state this order is easy to remember: *school first, then the kitchen, then the road, then the hospital.*
+
+**The three questions for Assam:**
+
+1. Daily living: receipts and revenue spending are both ₹1,18,562 crore. So the revenue deficit is planned at **zero**. *It is a balance, not a surplus.*
+2. Everything: fiscal deficit **3.0% of GSDP** (₹26,186 crore), right on the safe line.
+3. Compare last year. The plan for 2025-26 was 3.7%, and the changed figure became **6.7%**. A plan is not a result.
+
+```watchout
+The same year can have three figures. **BE**, budget estimate: the plan at the start. **RE**, revised estimate: the corrected guess during the year. **Actual**: the real account, known about two years later. When a question gives a figure, look for these two letters first.
+```
+
+## Part 5: Who decides the elder son''s share?
+
+Go back to the Saikia house. The son in Bengaluru earns a lot. He has two younger brothers at home as well. How much should he send in all, and how much to each? If the brothers fight over this every month, the family breaks. So every five years a respected old uncle comes, looks at everybody''s needs, and fixes it.
+
+That uncle is the **Finance Commission**. The President appoints it every five years under **Article 280**. He answers two questions:
+
+1. **How much goes to all the states together?** The 16th Finance Commission kept it at **41%** of the shared central taxes.
+2. **How much of that goes to each state?** For Assam it went **up from 3.13% to 3.26%**.
+
+The **16th Finance Commission** (chairman **Arvind Panagariya**) covers **2026-27 to 2030-31**.
+
+One more thing. The Centre also collects **cess** and **surcharge** on taxes. These are **not** shared with the states. That is why states complain when a tax is raised in the form of a cess.
+
+```example Who recommends it?
+The share of the states in central taxes is recommended by (A) NITI Aayog (B) the Reserve Bank of India (C) the Finance Commission (D) the GST Council
+:::given four national bodies
+:::find who fixes the states'' share in central taxes
+:::idea Think of what each uncle does in the family.
+:::step NITI Aayog gives advice and ideas, no fixed money.
+out
+:::step The RBI looks after money and banks, and the GST Council fixes GST rates.
+both have another job
+:::step The Finance Commission comes every five years to divide the taxes.
+Article 280
+:::answer **(C) the Finance Commission**
+:::remember Article **280**, every **5** years, **41%** to the states, Assam **3.26%**.
+```
+
+## Short summary for the exam
+
+```remember
+- **Revenue receipts** need no return: own tax, own non-tax (oil royalty), share in central taxes, grants. **Loans** are capital receipts.
+- **Capital expenditure** leaves something standing (bridge). Salary, pension, interest and Orunodoi are **revenue** expenditure.
+- **Revenue deficit** = daily living. **Fiscal deficit** = total new borrowing. **Primary deficit** = fiscal deficit − interest. Safe line for a state: about **3% of GSDP**.
+- **Assam Budget 2026-27:** 10 July 2026, Jayanta Mallabaruah, about **₹1.57 lakh crore**. Fiscal deficit **3.0%**, revenue account in **balance**. **64%** of revenue from the Centre. Committed expenditure **63%**. Biggest head: **education**. Orunodoi about ₹3,700 crore.
+- **16th Finance Commission:** Article **280**, Arvind Panagariya, **2026-31**, states'' share **41%**, Assam **3.26%** (was 3.13%). Cess and surcharge are not shared.
+- **BE** = plan, **RE** = corrected guess, **Actual** = result.
+```
+
+**Typical APSC question:** Fiscal deficit minus interest payments is called (A) revenue deficit (B) primary deficit (C) budget deficit (D) capital deficit. Answer: (B)
+
+*Checked on 31 December 2026 with the PRS analysis of the Assam Budget 2026-27. These are budget estimates and will change in the next budget.*
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-budget') AND cs.slug = 'main'), 'gs6-deficit', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 250">
+<text x="10.0" y="18.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">1. Only daily living</text><rect x="10" y="34" width="42" height="26" rx="4" fill="#e5484d" fill-opacity="0.3" stroke="#e5484d" stroke-width="1.6"/><text x="276.0" y="47.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="bold">5  revenue deficit</text><text x="10.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">2. Everything we must borrow</text><rect x="10" y="106" width="252" height="26" rx="4" fill="#d9822b" fill-opacity="0.3" stroke="#d9822b" stroke-width="1.6"/><text x="276.0" y="119.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#d9822b" font-weight="bold">30  fiscal deficit</text><text x="10.0" y="162.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="bold">3. Take out the old interest</text><rect x="10" y="178" width="151" height="26" rx="4" fill="#1f9d55" fill-opacity="0.3" stroke="#1f9d55" stroke-width="1.6"/><rect x="161.2" y="178.0" width="100.8" height="26.0" rx="4" stroke="#8a8f98" stroke-width="1.6" fill="#8a8f98" fill-opacity="0.08" stroke-dasharray="4 4"/><text x="211.2" y="191.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8a8f98">interest 12</text><text x="276.0" y="191.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">18  primary deficit</text><text x="220.0" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Receipts 100, daily spending 105, new building 25</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-budget') AND cs.slug = 'main'), 'gs6-budget', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 130">
+<rect x="12.0" y="34" width="146.8" height="44" rx="4" fill="#1f9d55" fill-opacity="0.22" stroke="#1f9d55" stroke-width="1.6"/><text x="85.9" y="56.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">36</text><text x="85.9" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Assam''s own</text><rect x="161.8" y="34" width="163.4" height="44" rx="4" fill="#2f6bff" fill-opacity="0.22" stroke="#2f6bff" stroke-width="1.6"/><text x="244.0" y="56.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="bold">40</text><text x="244.0" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">share in taxes</text><rect x="328.2" y="34" width="96.8" height="44" rx="4" fill="#8e4ec6" fill-opacity="0.22" stroke="#8e4ec6" stroke-width="1.6"/><text x="377.1" y="56.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="bold">24</text><text x="377.1" y="20.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">grants</text><text x="220.0" y="106.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Budget 2026-27: blue and purple come from the Centre, 64.</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-as-schemes'), 1, 'Assam''s flagship schemes: Orunodoi, Nijut Moina, MMUA and more', '**10 March 2026. A village bank branch in Lower Assam.**
 
 Since morning there is a long line of women outside the small bank. Some carry babies. Some have walked from the next village. A phone buzzes, then another, then ten more. The same message: *"₹9,000 credited to your account."*
@@ -14313,7 +15016,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 - **Tea Board** rule re-enforced: at least **50 %** of a factory''s tea must be sold through **public auction**. A Tea Board committee has proposed a **Minimum Sustainable Price** for tea (costs studied by ICMAI). Tea Board launched the voluntary **"Tea Mark"** certification.
 - **Chota Tingrai Tea Estate (Tinsukia)** sold **India''s first commercially produced matcha tea** (Rs 3,000/kg at GTAC). **Deckiajuli** tea set a GTAC record of Rs 1,103/kg.
 - **Guwahati Tea Auction Centre** was set up on **25 September 1970**; Dibrugarh held its **first tea e-auction** on 25 September 2026.
-- **Tocklai** (Jorhat), tea research since 1901, is one of the world''s oldest tea research centres.
+- **Tocklai** (Jorhat), tea research station since 1911, is one of the world''s oldest tea research centres.
 - NETA (North Eastern Tea Association, HQ Golaghat) gave its Lifetime Achievement Award to **Piyush Desai** (Wagh Bakri).
 - **Mission Senehjori** (Rs 411 crore, DoNER minister **Jyotiraditya Scindia**, June): for the **Muga silk** value chain (Muga = *Antheraea assamensis*, GI). **Eri** ("peace silk") is being blended with Rajasthan''s **Kota Doria**.
 - **First export of GI-tagged Joha rice** (25 t to the UK and Italy, March); **Baksa honey** to the USA; both through **APEDA** (Ministry of Commerce).
@@ -64113,6 +64816,1536 @@ Assam = meeting point of **three** regions. Hotspots: Eastern **Himalaya** and *
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-geography');
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-land';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g01-001';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of these States does not share a border with Assam?', 'Which of these States does **not** share a border with Assam?
+', '**Idea:** Go round Assam like a clock: Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya and West Bengal. That is seven. Sikkim lies beyond West Bengal, so it never touches Assam.
+
+**Also remember:** Seven States and two countries, **Bhutan** and **Bangladesh**, touch Assam.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g01-001', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these States does not share a border with Assam?'), stem_md = 'Which of these States does **not** share a border with Assam?
+', solution_md = '**Idea:** Go round Assam like a clock: Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya and West Bengal. That is seven. Sikkim lies beyond West Bengal, so it never touches Assam.
+
+**Also remember:** Seven States and two countries, **Bhutan** and **Bangladesh**, touch Assam.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g01-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Tripura', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Sikkim', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'West Bengal', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Mizoram', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-land');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-land';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g01-002';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The river takes the name Brahmaputra after the Siang (Dihang) is joined by', 'The river takes the name Brahmaputra after the Siang (Dihang) is joined by
+', '**Idea:** Near Sadiya three rivers come together: the Siang from the north, and the Dibang and the Lohit from the east. Only below this meeting do we use the name Brahmaputra. The Subansiri and the Manas join much later, further west.
+
+**Also remember:** Tsangpo in Tibet, Siang in Arunachal, Brahmaputra in Assam, Jamuna in Bangladesh.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g01-002', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The river takes the name Brahmaputra after the Siang (Dihang) is joined by'), stem_md = 'The river takes the name Brahmaputra after the Siang (Dihang) is joined by
+', solution_md = '**Idea:** Near Sadiya three rivers come together: the Siang from the north, and the Dibang and the Lohit from the east. Only below this meeting do we use the name Brahmaputra. The Subansiri and the Manas join much later, further west.
+
+**Also remember:** Tsangpo in Tibet, Siang in Arunachal, Brahmaputra in Assam, Jamuna in Bangladesh.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g01-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the Subansiri and the Manas', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the Dibang and the Lohit', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the Dhansiri and the Kopili', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the Barak and the Kushiyara', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-land');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-land';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g01-003';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The first bridge built across the Brahmaputra in Assam is', 'The first bridge built across the Brahmaputra in Assam is
+', '**Idea:** Before 1962 trains stopped at the river and people crossed by ferry between Amingaon and Pandu. The Saraighat Bridge of **1962** ended that. Kolia Bhomora came in 1987, Naranarayan in 1998 and Bogibeel in 2018.
+
+**Also remember:** It carries both rail and road.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g01-003', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first bridge built across the Brahmaputra in Assam is'), stem_md = 'The first bridge built across the Brahmaputra in Assam is
+', solution_md = '**Idea:** Before 1962 trains stopped at the river and people crossed by ferry between Amingaon and Pandu. The Saraighat Bridge of **1962** ended that. Kolia Bhomora came in 1987, Naranarayan in 1998 and Bogibeel in 2018.
+
+**Also remember:** It carries both rail and road.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g01-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the Saraighat Bridge', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the Kolia Bhomora Setu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the Naranarayan Setu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the Bogibeel Bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-land');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-land';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g01-004';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which statement about the Dhola–Sadiya bridge (Bhupen Hazarika Setu) is correct?', 'Which statement about the Dhola–Sadiya bridge (Bhupen Hazarika Setu) is correct?
+', '**Idea:** It stands at the eastern corner of Assam, on the Lohit, and has no railway. The longest bridge with both rail and road is Bogibeel (4.94 km). Tezpur and Kaliabor are joined by the Kolia Bhomora Setu.
+
+**Also remember:** Longest road bridge of these: Dhola–Sadiya. Longest rail-cum-road: Bogibeel.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g01-004', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which statement about the Dhola–Sadiya bridge (Bhupen Hazarika Setu) is correct?'), stem_md = 'Which statement about the Dhola–Sadiya bridge (Bhupen Hazarika Setu) is correct?
+', solution_md = '**Idea:** It stands at the eastern corner of Assam, on the Lohit, and has no railway. The longest bridge with both rail and road is Bogibeel (4.94 km). Tezpur and Kaliabor are joined by the Kolia Bhomora Setu.
+
+**Also remember:** Longest road bridge of these: Dhola–Sadiya. Longest rail-cum-road: Bogibeel.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g01-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'It is India''s longest rail-cum-road bridge', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'It joins Tezpur and Kaliabor', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'It was the first bridge over the Brahmaputra', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'It is a road bridge over the Lohit, about 9.15 km long', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-land');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-land';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g01-005';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A boat goes down the Brahmaputra from Sadiya to Dhubri. In which order does it pass these bridges?', 'A boat goes down the Brahmaputra from Sadiya to Dhubri. In which order does it pass these bridges?
+', '**Idea:** Put a town with each bridge: Bogibeel is at Dibrugarh, Kolia Bhomora at Tezpur, Saraighat at Guwahati, Naranarayan at Jogighopa. From east to west the towns come in just this order.
+
+**Also remember:** The river flows from **east to west** in Assam.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g01-005', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A boat goes down the Brahmaputra from Sadiya to Dhubri. In which order does it pass these bridges?'), stem_md = 'A boat goes down the Brahmaputra from Sadiya to Dhubri. In which order does it pass these bridges?
+', solution_md = '**Idea:** Put a town with each bridge: Bogibeel is at Dibrugarh, Kolia Bhomora at Tezpur, Saraighat at Guwahati, Naranarayan at Jogighopa. From east to west the towns come in just this order.
+
+**Also remember:** The river flows from **east to west** in Assam.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g01-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Saraighat, Bogibeel, Naranarayan, Kolia Bhomora', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Kolia Bhomora, Bogibeel, Saraighat, Naranarayan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Bogibeel, Kolia Bhomora, Saraighat, Naranarayan', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Bogibeel, Saraighat, Kolia Bhomora, Naranarayan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-land');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-land';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g01-006';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The largest tributary of the Brahmaputra is', 'The largest tributary of the Brahmaputra is
+', '**Idea:** The Subansiri comes from the high Himalaya on the north side and brings far more water than the south bank rivers. Kopili, Burhi Dihing and Dikhow all come from the lower hills in the south.
+
+**Also remember:** The 2,000 MW Subansiri Lower project is at **Gerukamukh**.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g01-006', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The largest tributary of the Brahmaputra is'), stem_md = 'The largest tributary of the Brahmaputra is
+', solution_md = '**Idea:** The Subansiri comes from the high Himalaya on the north side and brings far more water than the south bank rivers. Kopili, Burhi Dihing and Dikhow all come from the lower hills in the south.
+
+**Also remember:** The 2,000 MW Subansiri Lower project is at **Gerukamukh**.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g01-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the Kopili', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the Burhi Dihing', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the Subansiri', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the Dikhow', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-land');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-land';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g01-007';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of these rivers joins the Brahmaputra from the south bank?', 'Which of these rivers joins the Brahmaputra from the **south** bank?
+', '**Idea:** The south bank rivers come from the Naga, Karbi and Meghalaya hills. The Kopili comes from the Meghalaya and Dima Hasao side. Subansiri, Manas and Jia Bharali all fall from the Himalaya, so they come from the north.
+
+**Also remember:** South: Burhi Dihing, Disang, Dikhow, Dhansiri, Kopili.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g01-007', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these rivers joins the Brahmaputra from the south bank?'), stem_md = 'Which of these rivers joins the Brahmaputra from the **south** bank?
+', solution_md = '**Idea:** The south bank rivers come from the Naga, Karbi and Meghalaya hills. The Kopili comes from the Meghalaya and Dima Hasao side. Subansiri, Manas and Jia Bharali all fall from the Himalaya, so they come from the north.
+
+**Also remember:** South: Burhi Dihing, Disang, Dikhow, Dhansiri, Kopili.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g01-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Subansiri', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Manas', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Jia Bharali', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Kopili', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-land');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-land';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g01-008';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In 2016 Majuli became', 'In 2016 Majuli became
+', '**Idea:** Majuli is a large island in the Brahmaputra and the centre of the satras. In 2016 the island was made a district by itself, the first of its kind in India. It has been proposed to UNESCO, but it is not on the World Heritage list.
+
+**Also remember:** Umananda, near Guwahati, is the smallest inhabited river island.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g01-008', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In 2016 Majuli became'), stem_md = 'In 2016 Majuli became
+', solution_md = '**Idea:** Majuli is a large island in the Brahmaputra and the centre of the satras. In 2016 the island was made a district by itself, the first of its kind in India. It has been proposed to UNESCO, but it is not on the World Heritage list.
+
+**Also remember:** Umananda, near Guwahati, is the smallest inhabited river island.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g01-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a wildlife sanctuary', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'a UNESCO World Heritage Site', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the capital of a hill district council', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'India''s first river-island district', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-land');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-land';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g01-009';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'According to the Water Resources Department of Assam, about what part of the State is flood prone?', 'According to the Water Resources Department of Assam, about what part of the State is flood prone?
+', '**Idea:** The figure is **39.58%**. The all-India figure is about 10%, so Assam''s share is close to four times the national one. The valley is flat and narrow with steep hills on both sides, and that is the reason.
+
+**Also remember:** Forty in Assam, ten in India.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g01-009', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to the Water Resources Department of Assam, about what part of the State is flood prone?'), stem_md = 'According to the Water Resources Department of Assam, about what part of the State is flood prone?
+', solution_md = '**Idea:** The figure is **39.58%**. The all-India figure is about 10%, so Assam''s share is close to four times the national one. The valley is flat and narrow with steep hills on both sides, and that is the reason.
+
+**Also remember:** Forty in Assam, ten in India.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g01-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'About 40%', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'About 10%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'About 20%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'About 65%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-land');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-land';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g01-010';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Embankments alone do not solve the flood problem of Assam mainly because', 'Embankments alone do not solve the flood problem of Assam mainly because
+', '**Idea:** A wall keeps the silt in along with the water. Year by year the bed becomes higher, so the same wall protects less. When it breaks, water falls on the fields from a height.
+
+**Also remember:** The earthquake of **1950** sent huge amounts of soil into the rivers.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g01-010', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Embankments alone do not solve the flood problem of Assam mainly because'), stem_md = 'Embankments alone do not solve the flood problem of Assam mainly because
+', solution_md = '**Idea:** A wall keeps the silt in along with the water. Year by year the bed becomes higher, so the same wall protects less. When it breaks, water falls on the fields from a height.
+
+**Also remember:** The earthquake of **1950** sent huge amounts of soil into the rivers.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g01-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the monsoon rain is very little', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'they stop all fishing', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the river bed inside them keeps rising with silt', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the river has no tributaries', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-land');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-land';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g01-011';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Makum field of Assam is known for', 'The Makum field of Assam is known for
+', '**Idea:** Makum, around Margherita and Ledo in Tinsukia district, is Assam''s coalfield. The coal burns well but has much sulphur. Limestone comes from Dima Hasao and Karbi Anglong.
+
+**Also remember:** The first railways of upper Assam were laid for coal and tea.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g01-011', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Makum field of Assam is known for'), stem_md = 'The Makum field of Assam is known for
+', solution_md = '**Idea:** Makum, around Margherita and Ledo in Tinsukia district, is Assam''s coalfield. The coal burns well but has much sulphur. Limestone comes from Dima Hasao and Karbi Anglong.
+
+**Also remember:** The first railways of upper Assam were laid for coal and tea.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g01-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'limestone', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'coal', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'natural gas', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'iron ore', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-land');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-land';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g01-012';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Barak river, near the border of Bangladesh, divides into', 'The Barak river, near the border of Bangladesh, divides into
+', '**Idea:** The Barak comes from the hills of Manipur, passes Silchar and splits at the Bangladesh border into the Surma and the Kushiyara. The Dibang and the Lohit belong to the Brahmaputra, in the far east.
+
+**Also remember:** Barak valley districts: Cachar, Sribhumi and Hailakandi.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g01-012', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Barak river, near the border of Bangladesh, divides into'), stem_md = 'The Barak river, near the border of Bangladesh, divides into
+', solution_md = '**Idea:** The Barak comes from the hills of Manipur, passes Silchar and splits at the Bangladesh border into the Surma and the Kushiyara. The Dibang and the Lohit belong to the Brahmaputra, in the far east.
+
+**Also remember:** Barak valley districts: Cachar, Sribhumi and Hailakandi.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g01-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the Surma and the Kushiyara', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the Padma and the Meghna', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the Dibang and the Lohit', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the Teesta and the Torsa', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-land');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-geography';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g03-001';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'How many national parks did Assam have after Sikhna Jwhwlao was declared one in 2025?', 'How many national parks did Assam have after Sikhna Jwhwlao was declared one in 2025?
+', '**Idea:** There were five for a long time. Raimona and Dehing Patkai came in June 2021 and made it seven. Sikhna Jwhwlao in 2025 is the eighth.
+
+**Also remember:** Older books say five or seven, so check the year of the book.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g03-001', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'How many national parks did Assam have after Sikhna Jwhwlao was declared one in 2025?'), stem_md = 'How many national parks did Assam have after Sikhna Jwhwlao was declared one in 2025?
+', solution_md = '**Idea:** There were five for a long time. Raimona and Dehing Patkai came in June 2021 and made it seven. Sikhna Jwhwlao in 2025 is the eighth.
+
+**Also remember:** Older books say five or seven, so check the year of the book.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g03-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Five', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Eight', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Six', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Seven', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-geography');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-geography';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g03-002';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Sikhna Jwhwlao National Park is important for animals mainly because it', 'Sikhna Jwhwlao National Park is important for animals mainly because it
+', '**Idea:** It is the Chirang-Ripu forest, which lies between Raimona and Manas. With all three protected, a golden langur can move from one end to the other without leaving the forest.
+
+**Also remember:** Districts: Chirang and Kokrajhar.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g03-002', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Sikhna Jwhwlao National Park is important for animals mainly because it'), stem_md = 'Sikhna Jwhwlao National Park is important for animals mainly because it
+', solution_md = '**Idea:** It is the Chirang-Ripu forest, which lies between Raimona and Manas. With all three protected, a golden langur can move from one end to the other without leaving the forest.
+
+**Also remember:** Districts: Chirang and Kokrajhar.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g03-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'joins the forests of Raimona and Manas', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'is the largest wetland of Assam', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'has the most rhinos in the world', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'lies on the bank of the Lohit', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-geography');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-geography';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g03-003';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The highest density of one-horned rhinos is found in', 'The highest density of one-horned rhinos is found in
+', '**Idea:** Density means how many in each square kilometre. Kaziranga has the largest **number** of rhinos, but it is a big place. Pobitora is very small and full of rhinos, so it is the most crowded.
+
+**Also remember:** Pobitora is in **Morigaon** district.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g03-003', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The highest density of one-horned rhinos is found in'), stem_md = 'The highest density of one-horned rhinos is found in
+', solution_md = '**Idea:** Density means how many in each square kilometre. Kaziranga has the largest **number** of rhinos, but it is a big place. Pobitora is very small and full of rhinos, so it is the most crowded.
+
+**Also remember:** Pobitora is in **Morigaon** district.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g03-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Kaziranga National Park', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Orang National Park', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Manas National Park', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Pobitora Wildlife Sanctuary', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-geography');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-geography';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g03-004';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The only ape of India, the hoolock gibbon, gives its name to a sanctuary in', 'The only ape of India, the hoolock gibbon, gives its name to a sanctuary in
+', '**Idea:** It is the Hollongapar Gibbon sanctuary, a small forest with tea gardens on all sides. Jorhat is the tea city, and that is the hook.
+
+**Also remember:** A monkey has a tail, an ape has none.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g03-004', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The only ape of India, the hoolock gibbon, gives its name to a sanctuary in'), stem_md = 'The only ape of India, the hoolock gibbon, gives its name to a sanctuary in
+', solution_md = '**Idea:** It is the Hollongapar Gibbon sanctuary, a small forest with tea gardens on all sides. Jorhat is the tea city, and that is the hook.
+
+**Also remember:** A monkey has a tail, an ape has none.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g03-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Nagaon', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Sivasagar', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Jorhat', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Sonitpur', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-geography');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-geography';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g03-005';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Laokhowa Wildlife Sanctuary is in the district of', 'Laokhowa Wildlife Sanctuary is in the district of
+', '**Idea:** Laokhowa lies on the south bank near Kaziranga, with the same kind of grassland. That side is Nagaon. Kokrajhar and Baksa are in the west, below Bhutan, and Tinsukia is in the far east.
+
+**Also remember:** It was asked in the matching question of AEGCL 2023.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g03-005', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Laokhowa Wildlife Sanctuary is in the district of'), stem_md = 'Laokhowa Wildlife Sanctuary is in the district of
+', solution_md = '**Idea:** Laokhowa lies on the south bank near Kaziranga, with the same kind of grassland. That side is Nagaon. Kokrajhar and Baksa are in the west, below Bhutan, and Tinsukia is in the far east.
+
+**Also remember:** It was asked in the matching question of AEGCL 2023.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g03-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Kokrajhar', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Tinsukia', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Nagaon', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Baksa', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-geography');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-geography';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g03-006';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Match the park with the animal it is best known for: (i) Dibru-Saikhowa (ii) Manas (iii) Raimona, with (p) golden langur (q) feral horse (r) pygmy hog', 'Match the park with the animal it is best known for: (i) Dibru-Saikhowa (ii) Manas (iii) Raimona, with (p) golden langur (q) feral horse (r) pygmy hog
+', '**Idea:** Start with the pair nobody can mix up: horses that became wild live in Dibru-Saikhowa, so (i)-q. Raimona is the western gate, kept for the golden langur, so (iii)-p. The pygmy hog is left for Manas.
+
+**Also remember:** Golden langurs also live in Manas, so do the sure pairs first.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g03-006', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the park with the animal it is best known for: (i) Dibru-Saikhowa (ii) Manas (iii) Raimona, with (p) golden langur (q) feral horse (r) pygmy hog'), stem_md = 'Match the park with the animal it is best known for: (i) Dibru-Saikhowa (ii) Manas (iii) Raimona, with (p) golden langur (q) feral horse (r) pygmy hog
+', solution_md = '**Idea:** Start with the pair nobody can mix up: horses that became wild live in Dibru-Saikhowa, so (i)-q. Raimona is the western gate, kept for the golden langur, so (iii)-p. The pygmy hog is left for Manas.
+
+**Also remember:** Golden langurs also live in Manas, so do the sure pairs first.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g03-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '(i)-p, (ii)-q, (iii)-r', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '(i)-r, (ii)-p, (iii)-q', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '(i)-q, (ii)-p, (iii)-r', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '(i)-q, (ii)-r, (iii)-p', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-geography');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-geography';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g03-007';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which group has only tiger reserves of Assam?', 'Which group has only tiger reserves of Assam?
+', '**Idea:** Assam has four tiger reserves, and all four are national parks too: Manas (in the first list of 1973), Nameri, Kaziranga and Orang. Pobitora and Laokhowa are sanctuaries, and the others are parks without this badge.
+
+**Also remember:** A tiger reserve is a second badge on the same forest.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g03-007', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which group has only tiger reserves of Assam?'), stem_md = 'Which group has only tiger reserves of Assam?
+', solution_md = '**Idea:** Assam has four tiger reserves, and all four are national parks too: Manas (in the first list of 1973), Nameri, Kaziranga and Orang. Pobitora and Laokhowa are sanctuaries, and the others are parks without this badge.
+
+**Also remember:** A tiger reserve is a second badge on the same forest.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g03-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Manas, Raimona, Nameri, Pobitora', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Kaziranga, Orang, Dehing Patkai, Laokhowa', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Nameri, Dibru-Saikhowa, Manas, Raimona', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Manas, Kaziranga, Nameri, Orang', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-geography');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-geography';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g03-008';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The State bird of Assam is', 'The State bird of Assam is
+', '**Idea:** It is the Deo Hanh, the spirit duck, which hides in quiet forest pools and is hardly ever seen. The great hornbill is the bird of Arunachal Pradesh and Kerala, and the sarus crane of Uttar Pradesh.
+
+**Also remember:** Animal: rhino. Tree: hollong. Flower: foxtail orchid (Kopou phool).
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-g03-008', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The State bird of Assam is'), stem_md = 'The State bird of Assam is
+', solution_md = '**Idea:** It is the Deo Hanh, the spirit duck, which hides in quiet forest pools and is hardly ever seen. The great hornbill is the bird of Arunachal Pradesh and Kerala, and the sarus crane of Uttar Pradesh.
+
+**Also remember:** Animal: rhino. Tree: hollong. Flower: foxtail orchid (Kopou phool).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-g03-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'the white-winged wood duck', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'the great hornbill', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'the Bengal florican', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'the Sarus crane', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-geography');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-geography';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g03-009';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The yearly flood is useful to Kaziranga because it', 'The yearly flood is useful to Kaziranga because it
+', '**Idea:** The flood leaves new soil and kills old weeds, so tall grass comes up again. Rhinos eat grass. The danger is that animals must walk south to the Karbi hills when the water is high, and the highway is in the way.
+
+**Also remember:** No flood, no grass. No grass, no rhino.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g03-009', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The yearly flood is useful to Kaziranga because it'), stem_md = 'The yearly flood is useful to Kaziranga because it
+', solution_md = '**Idea:** The flood leaves new soil and kills old weeds, so tall grass comes up again. Rhinos eat grass. The danger is that animals must walk south to the Karbi hills when the water is high, and the highway is in the way.
+
+**Also remember:** No flood, no grass. No grass, no rhino.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g03-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'keeps tourists away in summer', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'brings the animals down from the Himalaya', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'renews the grassland on which the rhino feeds', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'turns the park into a rainforest', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-geography');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-geography';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-g03-010';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The only Ramsar site of Assam is', 'The only Ramsar site of Assam is
+', '**Idea:** Ramsar sites are wetlands of world importance, named after the town in Iran where the agreement was signed. In Assam only Deepor Beel, on the edge of Guwahati, is on the list so far.
+
+**Also remember:** *Beel* means a large natural pond or lake.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-g03-010', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The only Ramsar site of Assam is'), stem_md = 'The only Ramsar site of Assam is
+', solution_md = '**Idea:** Ramsar sites are wetlands of world importance, named after the town in Iran where the agreement was signed. In Assam only Deepor Beel, on the edge of Guwahati, is on the list so far.
+
+**Also remember:** *Beel* means a large natural pond or lake.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-g03-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Son Beel', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Deepor Beel', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Maguri Beel', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Chandubi Lake', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-geography');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-economy';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e01-001';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The total value added by everybody inside a State in one year is called its', 'The total value added by everybody inside a State in one year is called its
+', '**Idea:** Each worker adds a little value: the farmer, the factory, the truck driver, the teacher. Add all of it for one year and you get the GSDP. Divide the income by the number of people, and it becomes per capita income.
+
+**Also remember:** For the whole country it is GDP.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e01-001', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The total value added by everybody inside a State in one year is called its'), stem_md = 'The total value added by everybody inside a State in one year is called its
+', solution_md = '**Idea:** Each worker adds a little value: the farmer, the factory, the truck driver, the teacher. Add all of it for one year and you get the GSDP. Divide the income by the number of people, and it becomes per capita income.
+
+**Also remember:** For the whole country it is GDP.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e01-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'fiscal deficit', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'per capita income', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'capital receipt', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Gross State Domestic Product', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-economy');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-economy';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e01-002';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'To see how much production really increased, we use figures at', 'To see how much production really increased, we use figures at
+', '**Idea:** Current prices mix two things, more goods and higher prices. At constant prices the price is frozen at one base year, so any rise is a rise in goods. That is real growth.
+
+**Also remember:** Constant = real. Current = nominal.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e01-002', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'To see how much production really increased, we use figures at'), stem_md = 'To see how much production really increased, we use figures at
+', solution_md = '**Idea:** Current prices mix two things, more goods and higher prices. At constant prices the price is frozen at one base year, so any rise is a rise in goods. That is real growth.
+
+**Also remember:** Constant = real. Current = nominal.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e01-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'current prices', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'retail prices', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'constant prices', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'export prices', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-economy');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-economy';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e01-003';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In 2025-26, which sector had the largest share in Assam''s economy?', 'In 2025-26, which sector had the largest share in Assam''s economy?
+', '**Idea:** Services give about 44 of every 100 rupees, industry about 35 and farming about 20. The trap is that most village **people** live by farming, but it does not give most of the **money**.
+
+**Also remember:** Most people share the smallest slice.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e01-003', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In 2025-26, which sector had the largest share in Assam''s economy?'), stem_md = 'In 2025-26, which sector had the largest share in Assam''s economy?
+', solution_md = '**Idea:** Services give about 44 of every 100 rupees, industry about 35 and farming about 20. The trap is that most village **people** live by farming, but it does not give most of the **money**.
+
+**Also remember:** Most people share the smallest slice.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e01-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Agriculture', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Industry', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Services', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Mining', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-economy');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-economy';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e01-004';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The rice of Assam that is harvested in November and December and covers the largest area is', 'The rice of Assam that is harvested in November and December and covers the largest area is
+', '**Idea:** Sali is planted in the rains and cut in early winter. Boro is the summer crop with the highest yield, and Ahu the autumn crop with the smallest area. Tasar is a silk, not a rice.
+
+**Also remember:** Magh Bihu comes after the Sali harvest.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e01-004', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The rice of Assam that is harvested in November and December and covers the largest area is'), stem_md = 'The rice of Assam that is harvested in November and December and covers the largest area is
+', solution_md = '**Idea:** Sali is planted in the rains and cut in early winter. Boro is the summer crop with the highest yield, and Ahu the autumn crop with the smallest area. Tasar is a silk, not a rice.
+
+**Also remember:** Magh Bihu comes after the Sali harvest.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e01-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Ahu', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Boro', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Tasar', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Sali', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-economy');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-economy';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e01-005';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Boro rice gives a high yield in Assam, but its main need is', 'Boro rice gives a high yield in Assam, but its main need is
+', '**Idea:** Boro grows from winter to early summer, when there is no flood and also hardly any rain. So the farmer has to bring water with a pump. That is why it cannot spread everywhere.
+
+**Also remember:** Sali has rain but fears the flood. Boro has no flood but needs a pump.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e01-005', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Boro rice gives a high yield in Assam, but its main need is'), stem_md = 'Boro rice gives a high yield in Assam, but its main need is
+', solution_md = '**Idea:** Boro grows from winter to early summer, when there is no flood and also hardly any rain. So the farmer has to bring water with a pump. That is why it cannot spread everywhere.
+
+**Also remember:** Sali has rain but fears the flood. Boro has no flood but needs a pump.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e01-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'shade', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'flood water', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'cold storage', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'irrigation', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-economy');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-economy';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e01-006';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Assam Company, the first tea company of Assam, was formed in', 'The Assam Company, the first tea company of Assam, was formed in
+', '**Idea:** Follow the story: in 1823 Robert Bruce learned of the plant from the Singpho chief, in 1838 the first tea was sent to London, and when it sold well the company was formed in 1839. 1901 is the year of the Digboi refinery.
+
+**Also remember:** CCE has used **1835** as the wrong year.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e01-006', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Assam Company, the first tea company of Assam, was formed in'), stem_md = 'The Assam Company, the first tea company of Assam, was formed in
+', solution_md = '**Idea:** Follow the story: in 1823 Robert Bruce learned of the plant from the Singpho chief, in 1838 the first tea was sent to London, and when it sold well the company was formed in 1839. 1901 is the year of the Digboi refinery.
+
+**Also remember:** CCE has used **1835** as the wrong year.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e01-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1839', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '1823', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1835', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1901', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-economy');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-economy';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e01-007';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In Assam a small tea grower is one who has land up to about', 'In Assam a small tea grower is one who has land up to about
+', '**Idea:** The limit is 10.12 hectares, which is 25 acres. Small growers now give about half of the tea made in Assam. They have no factory, so they sell green leaf to bought-leaf factories.
+
+**Also remember:** 25 acres = 10.12 hectares.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e01-007', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In Assam a small tea grower is one who has land up to about'), stem_md = 'In Assam a small tea grower is one who has land up to about
+', solution_md = '**Idea:** The limit is 10.12 hectares, which is 25 acres. Small growers now give about half of the tea made in Assam. They have no factory, so they sell green leaf to bought-leaf factories.
+
+**Also remember:** 25 acres = 10.12 hectares.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e01-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '1 hectare', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2 hectares', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '10.12 hectares', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '50 hectares', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-economy');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-economy';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e01-008';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'India''s first oil refinery was opened in 1901 at', 'India''s first oil refinery was opened in 1901 at
+', '**Idea:** Drilling at Digboi began in 1889, and the refinery followed in 1901. Noonmati (Guwahati) came in 1962 and Numaligarh in 1999. Barauni is in Bihar.
+
+**Also remember:** "Dig, boy, dig!" is the story behind the name.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e01-008', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'India''s first oil refinery was opened in 1901 at'), stem_md = 'India''s first oil refinery was opened in 1901 at
+', solution_md = '**Idea:** Drilling at Digboi began in 1889, and the refinery followed in 1901. Noonmati (Guwahati) came in 1962 and Numaligarh in 1999. Barauni is in Bihar.
+
+**Also remember:** "Dig, boy, dig!" is the story behind the name.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e01-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Noonmati', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Digboi', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Numaligarh', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Barauni', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-economy');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-economy';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e01-009';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which refinery was set up as a promise of the Assam Accord of 1985?', 'Which refinery was set up as a promise of the Assam Accord of 1985?
+', '**Idea:** Digboi was there since 1901, Guwahati came after the refinery movement of the 1950s, and Bongaigaon was working by 1979. Only Numaligarh, opened in 1999, came after 1985.
+
+**Also remember:** It is being expanded from 3 to 9 million tonnes a year.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e01-009', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which refinery was set up as a promise of the Assam Accord of 1985?'), stem_md = 'Which refinery was set up as a promise of the Assam Accord of 1985?
+', solution_md = '**Idea:** Digboi was there since 1901, Guwahati came after the refinery movement of the 1950s, and Bongaigaon was working by 1979. Only Numaligarh, opened in 1999, came after 1985.
+
+**Also remember:** It is being expanded from 3 to 9 million tonnes a year.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e01-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Numaligarh', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Digboi', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Guwahati', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Bongaigaon', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-economy');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-economy';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e01-010';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of these silks is not a traditional silk of Assam?', 'Which of these silks is **not** a traditional silk of Assam?
+', '**Idea:** Assam''s three are Muga (golden), Eri (warm, from castor leaves) and Pat (white, from mulberry leaves). Tasar comes mainly from Jharkhand and Chhattisgarh.
+
+**Also remember:** Eri is called peace silk, because the moth flies out first.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e01-010', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these silks is not a traditional silk of Assam?'), stem_md = 'Which of these silks is **not** a traditional silk of Assam?
+', solution_md = '**Idea:** Assam''s three are Muga (golden), Eri (warm, from castor leaves) and Pat (white, from mulberry leaves). Tasar comes mainly from Jharkhand and Chhattisgarh.
+
+**Also remember:** Eri is called peace silk, because the moth flies out first.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e01-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Muga', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Tasar', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Eri', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Pat (mulberry)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-economy');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-economy';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e01-011';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In December 2004 the Assam State Electricity Board was divided. The company that carries power over high-voltage lines is', 'In December 2004 the Assam State Electricity Board was divided. The company that carries power over high-voltage lines is
+', '**Idea:** The G in AEGCL is for **Grid**. APGCL generates power and APDCL distributes it and sends the bill. NEEPCO is a central company, not a part of the old board.
+
+**Also remember:** Make, carry, sell: APGCL, AEGCL, APDCL.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e01-011', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In December 2004 the Assam State Electricity Board was divided. The company that carries power over high-voltage lines is'), stem_md = 'In December 2004 the Assam State Electricity Board was divided. The company that carries power over high-voltage lines is
+', solution_md = '**Idea:** The G in AEGCL is for **Grid**. APGCL generates power and APDCL distributes it and sends the bill. NEEPCO is a central company, not a part of the old board.
+
+**Also remember:** Make, carry, sell: APGCL, AEGCL, APDCL.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e01-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'APGCL', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'AEGCL', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'APDCL', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'NEEPCO', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-economy');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-economy';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e01-012';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The Lower Kopili hydro project, opened in March 2026, has a capacity of', 'The Lower Kopili hydro project, opened in March 2026, has a capacity of
+', '**Idea:** Lower Kopili is APGCL''s 120 MW station in Dima Hasao. The older Karbi Langpi station has 100 MW. The 2,000 MW project is Subansiri Lower, and it belongs to NHPC.
+
+**Also remember:** Karbi Langpi 100, Lower Kopili 120.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e01-012', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Lower Kopili hydro project, opened in March 2026, has a capacity of'), stem_md = 'The Lower Kopili hydro project, opened in March 2026, has a capacity of
+', solution_md = '**Idea:** Lower Kopili is APGCL''s 120 MW station in Dima Hasao. The older Karbi Langpi station has 100 MW. The 2,000 MW project is Subansiri Lower, and it belongs to NHPC.
+
+**Also remember:** Karbi Langpi 100, Lower Kopili 120.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e01-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '120 MW', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '12 MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '600 MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2,000 MW', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-economy');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-economy';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e01-013';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'According to the Census of 2011, which district of Assam has the lowest density of population?', 'According to the Census of 2011, which district of Assam has the lowest density of population?
+', '**Idea:** Dima Hasao is hills and forest, so only 44 people live in each square kilometre. Kamrup Metropolitan is Guwahati city, so it is the most crowded.
+
+**Also remember:** For the whole State the density is 398.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e01-013', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to the Census of 2011, which district of Assam has the lowest density of population?'), stem_md = 'According to the Census of 2011, which district of Assam has the lowest density of population?
+', solution_md = '**Idea:** Dima Hasao is hills and forest, so only 44 people live in each square kilometre. Kamrup Metropolitan is Guwahati city, so it is the most crowded.
+
+**Also remember:** For the whole State the density is 398.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e01-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Kamrup Metropolitan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Majuli', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Dhubri', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Dima Hasao', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-economy');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-budget';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e02-001';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Which of these is a capital expenditure of the State government?', 'Which of these is a **capital** expenditure of the State government?
+', '**Idea:** Ask what is standing there after the money is gone. A bridge stands for many years. Pension, interest and aid are used up, so they are revenue expenditure, even if they are very useful.
+
+**Also remember:** Useful and capital are not the same word.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e02-001', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these is a capital expenditure of the State government?'), stem_md = 'Which of these is a **capital** expenditure of the State government?
+', solution_md = '**Idea:** Ask what is standing there after the money is gone. A bridge stands for many years. Pension, interest and aid are used up, so they are revenue expenditure, even if they are very useful.
+
+**Also remember:** Useful and capital are not the same word.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e02-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Paying pensions', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Building a bridge', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Paying interest on old loans', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Paying monthly aid under Orunodoi', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-budget');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-budget';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e02-002';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Total borrowing that a government needs in one year is shown by its', 'Total borrowing that a government needs in one year is shown by its
+', '**Idea:** Fiscal deficit is all spending minus all income except loans. The gap can be filled only by borrowing, so it is the new loan of the year. Revenue deficit covers only daily running costs.
+
+**Also remember:** The usual safe line for a State is about 3% of its GSDP.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e02-002', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Total borrowing that a government needs in one year is shown by its'), stem_md = 'Total borrowing that a government needs in one year is shown by its
+', solution_md = '**Idea:** Fiscal deficit is all spending minus all income except loans. The gap can be filled only by borrowing, so it is the new loan of the year. Revenue deficit covers only daily running costs.
+
+**Also remember:** The usual safe line for a State is about 3% of its GSDP.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e02-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'fiscal deficit', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'revenue deficit', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'trade deficit', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'primary deficit', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-budget');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-budget';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e02-003';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A State has a fiscal deficit of ₹30 crore and pays ₹12 crore as interest. Its primary deficit is', 'A State has a fiscal deficit of ₹30 crore and pays ₹12 crore as interest. Its primary deficit is
+', '**Idea:** Primary deficit asks how much this year alone is short, without the burden of old loans. So take the interest out: 30 − 12 = **18**.
+
+**Also remember:** If the answer is zero, all new loans go only to pay old interest.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e02-003', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A State has a fiscal deficit of ₹30 crore and pays ₹12 crore as interest. Its primary deficit is'), stem_md = 'A State has a fiscal deficit of ₹30 crore and pays ₹12 crore as interest. Its primary deficit is
+', solution_md = '**Idea:** Primary deficit asks how much this year alone is short, without the burden of old loans. So take the interest out: 30 − 12 = **18**.
+
+**Also remember:** If the answer is zero, all new loans go only to pay old interest.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e02-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '₹42 crore', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '₹18 crore', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '₹12 crore', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '₹2.5 crore', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-budget');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-budget';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e02-004';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'A revenue deficit is a worry because it means the government is', 'A revenue deficit is a worry because it means the government is
+', '**Idea:** Revenue deficit means regular income is less than regular spending. The gap is filled with a loan, but nothing is built with it. It is like a family that takes a loan to buy rice.
+
+**Also remember:** A loan for a new room at least leaves a room.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e02-004', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A revenue deficit is a worry because it means the government is'), stem_md = 'A revenue deficit is a worry because it means the government is
+', solution_md = '**Idea:** Revenue deficit means regular income is less than regular spending. The gap is filled with a loan, but nothing is built with it. It is like a family that takes a loan to buy rice.
+
+**Also remember:** A loan for a new room at least leaves a room.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e02-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'building too many roads', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'borrowing for its daily running costs', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'collecting too much tax', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'lending to other States', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-budget');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-budget';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e02-005';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'The share of the States in the central taxes is recommended by the', 'The share of the States in the central taxes is recommended by the
+', '**Idea:** The President appoints a Finance Commission every five years under **Article 280** to divide the taxes between the Centre and the States, and then among the States. NITI Aayog only gives advice.
+
+**Also remember:** The 16th Commission covers 2026-27 to 2030-31.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e02-005', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The share of the States in the central taxes is recommended by the'), stem_md = 'The share of the States in the central taxes is recommended by the
+', solution_md = '**Idea:** The President appoints a Finance Commission every five years under **Article 280** to divide the taxes between the Centre and the States, and then among the States. NITI Aayog only gives advice.
+
+**Also remember:** The 16th Commission covers 2026-27 to 2030-31.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e02-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Finance Commission', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'NITI Aayog', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Reserve Bank of India', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Election Commission', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-budget');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-budget';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e02-006';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Under the 16th Finance Commission, Assam''s share in the taxes given to the States is', 'Under the 16th Finance Commission, Assam''s share in the taxes given to the States is
+', '**Idea:** Assam went up from 3.13% to **3.26%**. The figure 41% is something else: it is the part of the shared taxes that goes to **all** States together, and it did not change.
+
+**Also remember:** Two questions: how much for all (41%), how much for Assam (3.26%).
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e02-006', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Under the 16th Finance Commission, Assam''s share in the taxes given to the States is'), stem_md = 'Under the 16th Finance Commission, Assam''s share in the taxes given to the States is
+', solution_md = '**Idea:** Assam went up from 3.13% to **3.26%**. The figure 41% is something else: it is the part of the shared taxes that goes to **all** States together, and it did not change.
+
+**Also remember:** Two questions: how much for all (41%), how much for Assam (3.26%).
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e02-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '3.26%, less than before', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '41%, the same as before', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1.26%, less than before', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '3.26%, more than before', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-budget');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-budget';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e02-007';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In the Assam Budget 2026-27, about what part of the revenue receipts comes from the Centre?', 'In the Assam Budget 2026-27, about what part of the revenue receipts comes from the Centre?
+', '**Idea:** About 40 of every 100 rupees come as the share in central taxes and about 24 as grants, together **64**. Assam''s own taxes and other income give the other 36.
+
+**Also remember:** 36 is the trap: it is the State''s **own** part.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e02-007', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the Assam Budget 2026-27, about what part of the revenue receipts comes from the Centre?'), stem_md = 'In the Assam Budget 2026-27, about what part of the revenue receipts comes from the Centre?
+', solution_md = '**Idea:** About 40 of every 100 rupees come as the share in central taxes and about 24 as grants, together **64**. Assam''s own taxes and other income give the other 36.
+
+**Also remember:** 36 is the trap: it is the State''s **own** part.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e02-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '16%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '36%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '64%', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '90%', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-budget');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-budget';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e02-008';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'In a budget paper, "RE" next to a figure means', 'In a budget paper, "RE" next to a figure means
+', '**Idea:** BE is the plan made at the start of the year. RE is the corrected guess made while the year is going on. The actual figure comes later, when the accounts are closed.
+
+**Also remember:** For 2025-26 Assam''s fiscal deficit was 3.7% in BE and 6.7% in RE.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e02-008', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a budget paper, "RE" next to a figure means'), stem_md = 'In a budget paper, "RE" next to a figure means
+', solution_md = '**Idea:** BE is the plan made at the start of the year. RE is the corrected guess made while the year is going on. The actual figure comes later, when the accounts are closed.
+
+**Also remember:** For 2025-26 Assam''s fiscal deficit was 3.7% in BE and 6.7% in RE.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e02-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'real expenditure', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'revenue earned', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'revised estimate', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'reserve estimate', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-budget');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-budget';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e02-009';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Salaries, pensions and interest together are called', 'Salaries, pensions and interest together are called
+', '**Idea:** They must be paid before anything else, like an EMI. In Assam''s Budget for 2026-27 they take about **63%** of the revenue receipts, so little is free for new work.
+
+**Also remember:** Capital outlay is money for roads, buildings and other assets.
+', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'asst-e02-009', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Salaries, pensions and interest together are called'), stem_md = 'Salaries, pensions and interest together are called
+', solution_md = '**Idea:** They must be paid before anything else, like an EMI. In Assam''s Budget for 2026-27 they take about **63%** of the revenue receipts, so little is free for new work.
+
+**Also remember:** Capital outlay is money for roads, buildings and other assets.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'asst-e02-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'capital outlay', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'grants-in-aid', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'plan holiday', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'committed expenditure', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-budget');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-budget';
+  SELECT id INTO qid FROM question WHERE content_key = 'asst-e02-010';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN ((NULL, NULL)) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'THEORY', 'Royalty on crude oil is, for the State of Assam,', 'Royalty on crude oil is, for the State of Assam,
+', '**Idea:** It is not a tax. It is a price paid for taking oil out of Assam''s ground, like rent for a shop. So it is the State''s own income of the non-tax kind.
+
+**Also remember:** State GST and excise on liquor are own **tax** revenue.
+', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'asst-e02-010', 'PRACTICE') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Royalty on crude oil is, for the State of Assam,'), stem_md = 'Royalty on crude oil is, for the State of Assam,
+', solution_md = '**Idea:** It is not a tax. It is a price paid for taking oil out of Assam''s ground, like rent for a shop. So it is the State''s own income of the non-tax kind.
+
+**Also remember:** State GST and excise on liquor are own **tax** revenue.
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'asst-e02-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
+  END IF;
+  DELETE FROM question_source WHERE question_id = qid;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN (NULL);
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'a loan', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'own tax revenue', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'a grant from the Centre', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'own non-tax revenue', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('gs-as-budget');
+  SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'gs-as-anc-sources';
   SELECT id INTO qid FROM question WHERE content_key = 'asst-h01-001';
   IF qid IS NULL THEN
@@ -100343,55 +102576,67 @@ INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELEC
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-s01-fresh', 'Assam GK test: Assam''s flagship schemes: Orunodoi, Nijut Moina, MMUA and more', 'CHAPTER', 25, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '50 questions, one or more on every fact of this topic, with a few on earlier topics. Our own questions in APSC style.', 29) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-s01-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-s01-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-s01-001'), (2, 'asst-s01-002'), (3, 'asst-s01-003'), (4, 'asst-s01-004'), (5, 'asst-s01-005'), (6, 'asst-s01-006'), (7, 'asst-s01-007'), (8, 'asst-s01-008'), (9, 'asst-s01-009'), (10, 'asst-s01-010'), (11, 'asst-s01-011'), (12, 'asst-s01-012'), (13, 'asst-s01-013'), (14, 'asst-s01-014'), (15, 'asst-s01-015'), (16, 'asst-s01-016'), (17, 'asst-s01-017'), (18, 'asst-s01-018'), (19, 'asst-s01-019'), (20, 'asst-s01-020'), (21, 'asst-s01-021'), (22, 'asst-s01-022'), (23, 'asst-s01-023'), (24, 'asst-s01-024'), (25, 'asst-s01-025'), (26, 'asst-s01-026'), (27, 'asst-s01-027'), (28, 'asst-s01-028'), (29, 'asst-s01-029'), (30, 'asst-s01-030'), (31, 'asst-s01-031'), (32, 'asst-s01-032'), (33, 'asst-s01-033'), (34, 'asst-s01-034'), (35, 'asst-s01-035'), (36, 'asst-s01-036'), (37, 'asst-s01-037'), (38, 'asst-s01-038'), (39, 'asst-s01-039'), (40, 'asst-s01-040'), (41, 'asst-s01-041'), (42, 'asst-s01-042'), (43, 'asst-s01-043'), (44, 'asst-s01-044'), (45, 'asst-s01-045'), (46, 'asst-s01-046'), (47, 'asst-s01-047'), (48, 'asst-s01-048'), (49, 'asst-s01-049'), (50, 'asst-s01-050')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-mock-pyq', 'General knowledge: APSC questions', 'CHAPTER', 23, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'PYQ', 'All 45 APSC 2023 GS questions of this chapter, asked the APSC way.', 30) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-g01-fresh', 'Assam GK test: Land, rivers, bridges and floods of Assam', 'CHAPTER', 6, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '12 questions, one on each main fact of this lesson. Our own questions in APSC style.', 30) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-g01-fresh');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-g01-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-g01-001'), (2, 'asst-g01-002'), (3, 'asst-g01-003'), (4, 'asst-g01-004'), (5, 'asst-g01-005'), (6, 'asst-g01-006'), (7, 'asst-g01-007'), (8, 'asst-g01-008'), (9, 'asst-g01-009'), (10, 'asst-g01-010'), (11, 'asst-g01-011'), (12, 'asst-g01-012')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-g03-fresh', 'Assam GK test: National parks, sanctuaries and symbols of Assam', 'CHAPTER', 5, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '10 questions, one on each main fact of this lesson. Our own questions in APSC style.', 31) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-g03-fresh');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-g03-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-g03-001'), (2, 'asst-g03-002'), (3, 'asst-g03-003'), (4, 'asst-g03-004'), (5, 'asst-g03-005'), (6, 'asst-g03-006'), (7, 'asst-g03-007'), (8, 'asst-g03-008'), (9, 'asst-g03-009'), (10, 'asst-g03-010')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-e01-fresh', 'Assam GK test: Assam''s economy: tea, oil, silk, power', 'CHAPTER', 7, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '13 questions, one on each main fact of this lesson. Our own questions in APSC style.', 32) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-e01-fresh');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-e01-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-e01-001'), (2, 'asst-e01-002'), (3, 'asst-e01-003'), (4, 'asst-e01-004'), (5, 'asst-e01-005'), (6, 'asst-e01-006'), (7, 'asst-e01-007'), (8, 'asst-e01-008'), (9, 'asst-e01-009'), (10, 'asst-e01-010'), (11, 'asst-e01-011'), (12, 'asst-e01-012'), (13, 'asst-e01-013')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-assam-e02-fresh', 'Assam GK test: Assam''s budget and the money words', 'CHAPTER', 5, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'assam-gk'), 'FRESH', '10 questions, one on each main fact of this lesson. Our own questions in APSC style.', 33) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-assam-e02-fresh');
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-assam-e02-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'asst-e02-001'), (2, 'asst-e02-002'), (3, 'asst-e02-003'), (4, 'asst-e02-004'), (5, 'asst-e02-005'), (6, 'asst-e02-006'), (7, 'asst-e02-007'), (8, 'asst-e02-008'), (9, 'asst-e02-009'), (10, 'asst-e02-010')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-mock-pyq', 'General knowledge: APSC questions', 'CHAPTER', 23, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'PYQ', 'All 45 APSC 2023 GS questions of this chapter, asked the APSC way.', 34) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-mock-pyq');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'aegcl-gs-2023-51'), (2, 'aegcl-gs-2023-52'), (3, 'aegcl-gs-2023-54'), (4, 'aegcl-gs-2023-55'), (5, 'aegcl-gs-2023-57'), (6, 'aegcl-gs-2023-60'), (7, 'aegcl-gs-2023-61'), (8, 'aegcl-gs-2023-64'), (9, 'aegcl-gs-2023-67'), (10, 'aegcl-gs-2023-70'), (11, 'aegcl-gs-2023-71'), (12, 'aegcl-gs-2023-75'), (13, 'apgcl-gs-2023-87'), (14, 'apgcl-gs-2023-89'), (15, 'apgcl-gs-2023-90'), (16, 'apgcl-gs-2023-92'), (17, 'apgcl-gs-2023-93'), (18, 'apgcl-gs-2023-95'), (19, 'apgcl-gs-2023-96'), (20, 'apgcl-gs-2023-97'), (21, 'apgcl-gs-2023-98'), (22, 'apdcl-gs-2023-17'), (23, 'apdcl-gs-2023-18'), (24, 'apdcl-gs-2023-19'), (25, 'apdcl-gs-2023-20'), (26, 'apdcl-gs-2023-21'), (27, 'apdcl-gs-2023-22'), (28, 'apdcl-gs-2023-23'), (29, 'apdcl-gs-2023-25'), (30, 'apdcl-gs-2023-26'), (31, 'apdcl-gs-2023-27'), (32, 'apdcl-gs-2023-28'), (33, 'apdcl-gs-2023-29'), (34, 'apdcl-gs-2023-30'), (35, 'apdcl-gs-2023-31'), (36, 'apdcl-gs-2023-32'), (37, 'apdcl-gs-2023-33'), (38, 'apdcl-gs-2023-34'), (39, 'apdcl-gs-2023-35'), (40, 'apdcl-gs-2023-36'), (41, 'apdcl-gs-2023-37'), (42, 'apdcl-gs-2023-38'), (43, 'apdcl-gs-2023-39'), (44, 'apdcl-gs-2023-40'), (45, 'apdcl-gs-2023-41')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-days-fresh', 'General knowledge test: Days, awards, Constitution and abbreviations', 'CHAPTER', 7, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '13 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 31) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-days-fresh', 'General knowledge test: Days, awards, Constitution and abbreviations', 'CHAPTER', 7, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '13 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 35) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-days-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-days-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-001'), (2, 'gsst-p-002'), (3, 'gsst-p-003'), (4, 'gsst-p-004'), (5, 'gsst-p-005'), (6, 'gsst-p-006'), (7, 'gsst-p-007'), (8, 'gsst-p-008'), (9, 'gsst-p-009'), (10, 'gsst-p-010'), (11, 'gsst-p-011'), (12, 'gsst-p-012'), (13, 'gsst-p-013')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-science-fresh', 'General knowledge test: Science, world and sports', 'CHAPTER', 6, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '12 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 32) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-science-fresh', 'General knowledge test: Science, world and sports', 'CHAPTER', 6, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '12 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 36) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-science-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-science-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-014'), (2, 'gsst-p-015'), (3, 'gsst-p-016'), (4, 'gsst-p-017'), (5, 'gsst-p-018'), (6, 'gsst-p-019'), (7, 'gsst-p-020'), (8, 'gsst-p-021'), (9, 'gsst-p-022'), (10, 'gsst-p-023'), (11, 'gsst-p-024'), (12, 'gsst-p-025')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-books-fresh', 'General knowledge test: Books, authors, firsts and nicknames', 'CHAPTER', 10, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '19 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 33) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-books-fresh', 'General knowledge test: Books, authors, firsts and nicknames', 'CHAPTER', 10, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '19 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 37) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-books-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-books-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-026'), (2, 'gsst-p-027'), (3, 'gsst-p-028'), (4, 'gsst-p-029'), (5, 'gsst-p-030'), (6, 'gsst-p-031'), (7, 'gsst-p-032'), (8, 'gsst-p-033'), (9, 'gsst-p-034'), (10, 'gsst-p-035'), (11, 'gsst-p-036'), (12, 'gsst-p-037'), (13, 'gsst-p-038'), (14, 'gsst-p-039'), (15, 'gsst-p-040'), (16, 'gsst-p-041'), (17, 'gsst-p-042'), (18, 'gsst-p-043'), (19, 'gsst-p-044')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-inventions-fresh', 'General knowledge test: Inventions, discoveries, instruments and units', 'CHAPTER', 10, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '19 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 34) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-inventions-fresh', 'General knowledge test: Inventions, discoveries, instruments and units', 'CHAPTER', 10, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '19 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 38) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-inventions-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-inventions-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-045'), (2, 'gsst-p-046'), (3, 'gsst-p-047'), (4, 'gsst-p-048'), (5, 'gsst-p-049'), (6, 'gsst-p-050'), (7, 'gsst-p-051'), (8, 'gsst-p-052'), (9, 'gsst-p-053'), (10, 'gsst-p-054'), (11, 'gsst-p-055'), (12, 'gsst-p-056'), (13, 'gsst-p-057'), (14, 'gsst-p-058'), (15, 'gsst-p-059'), (16, 'gsst-p-060'), (17, 'gsst-p-061'), (18, 'gsst-p-062'), (19, 'gsst-p-063')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-culture-fresh', 'General knowledge test: Dances, theatre, symbols and music', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 35) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-culture-fresh', 'General knowledge test: Dances, theatre, symbols and music', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 39) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-culture-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-culture-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-064'), (2, 'gsst-p-065'), (3, 'gsst-p-066'), (4, 'gsst-p-067'), (5, 'gsst-p-068'), (6, 'gsst-p-069'), (7, 'gsst-p-070'), (8, 'gsst-p-071'), (9, 'gsst-p-072'), (10, 'gsst-p-073'), (11, 'gsst-p-074'), (12, 'gsst-p-075'), (13, 'gsst-p-076'), (14, 'gsst-p-077'), (15, 'gsst-p-078')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-computer-fresh', 'General knowledge test: Computer basics', 'CHAPTER', 10, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '19 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 36) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-computer-fresh', 'General knowledge test: Computer basics', 'CHAPTER', 10, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '19 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 40) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-computer-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-computer-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-079'), (2, 'gsst-p-080'), (3, 'gsst-p-081'), (4, 'gsst-p-082'), (5, 'gsst-p-083'), (6, 'gsst-p-084'), (7, 'gsst-p-085'), (8, 'gsst-p-086'), (9, 'gsst-p-087'), (10, 'gsst-p-088'), (11, 'gsst-p-089'), (12, 'gsst-p-090'), (13, 'gsst-p-091'), (14, 'gsst-p-092'), (15, 'gsst-p-093'), (16, 'gsst-p-094'), (17, 'gsst-p-095'), (18, 'gsst-p-096'), (19, 'gsst-p-097')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-everyday-science-fresh', 'General knowledge test: Everyday science, space and environment', 'CHAPTER', 10, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '20 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 37) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-everyday-science-fresh', 'General knowledge test: Everyday science, space and environment', 'CHAPTER', 10, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '20 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 41) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-everyday-science-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-everyday-science-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-098'), (2, 'gsst-p-099'), (3, 'gsst-p-100'), (4, 'gsst-p-101'), (5, 'gsst-p-102'), (6, 'gsst-p-103'), (7, 'gsst-p-104'), (8, 'gsst-p-105'), (9, 'gsst-p-106'), (10, 'gsst-p-107'), (11, 'gsst-p-108'), (12, 'gsst-p-109'), (13, 'gsst-p-110'), (14, 'gsst-p-111'), (15, 'gsst-p-112'), (16, 'gsst-p-113'), (17, 'gsst-p-114'), (18, 'gsst-p-115'), (19, 'gsst-p-116'), (20, 'gsst-p-117')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-abbrev-fresh', 'General knowledge test: Abbreviations and who''s who', 'CHAPTER', 7, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '14 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 38) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-abbrev-fresh', 'General knowledge test: Abbreviations and who''s who', 'CHAPTER', 7, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'FRESH', '14 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 42) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-abbrev-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-abbrev-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-118'), (2, 'gsst-p-119'), (3, 'gsst-p-120'), (4, 'gsst-p-121'), (5, 'gsst-p-122'), (6, 'gsst-p-123'), (7, 'gsst-p-124'), (8, 'gsst-p-125'), (9, 'gsst-p-126'), (10, 'gsst-p-127'), (11, 'gsst-p-128'), (12, 'gsst-p-129'), (13, 'gsst-p-130'), (14, 'gsst-p-131')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-mix', 'General knowledge: 25 questions at APSC pace', 'CHAPTER', 13, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'MIX', 'One 25-question block from all eight lessons, APSC 2023 questions and ours mixed.', 39) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-static-gk-mix', 'General knowledge: 25 questions at APSC pace', 'CHAPTER', 13, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'static-gk'), 'MIX', 'One 25-question block from all eight lessons, APSC 2023 questions and ours mixed.', 43) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-static-gk-mix');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-static-gk-mix'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsst-p-001'), (2, 'aegcl-gs-2023-51'), (3, 'gsst-p-002'), (4, 'aegcl-gs-2023-57'), (5, 'gsst-p-014'), (6, 'aegcl-gs-2023-67'), (7, 'gsst-p-015'), (8, 'apgcl-gs-2023-87'), (9, 'gsst-p-026'), (10, 'apgcl-gs-2023-93'), (11, 'gsst-p-027'), (12, 'apgcl-gs-2023-98'), (13, 'gsst-p-045'), (14, 'apdcl-gs-2023-20'), (15, 'gsst-p-046'), (16, 'apdcl-gs-2023-25'), (17, 'gsst-p-064'), (18, 'apdcl-gs-2023-29'), (19, 'gsst-p-065'), (20, 'apdcl-gs-2023-33'), (21, 'gsst-p-079'), (22, 'gsst-p-080'), (23, 'gsst-p-098'), (24, 'gsst-p-099'), (25, 'gsst-p-118')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-india-fresh', 'Current affairs test: India: posts, events and Budget 2026-27', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '16 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 40) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-india-fresh', 'Current affairs test: India: posts, events and Budget 2026-27', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '16 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 44) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-ca26-india-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-ca26-india-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsca-p-001'), (2, 'gsca-p-002'), (3, 'gsca-p-003'), (4, 'gsca-p-004'), (5, 'gsca-p-005'), (6, 'gsca-p-006'), (7, 'gsca-p-007'), (8, 'gsca-p-008'), (9, 'gsca-p-009'), (10, 'gsca-p-010'), (11, 'gsca-p-011'), (12, 'gsca-p-012'), (13, 'gsca-p-013'), (14, 'gsca-p-014'), (15, 'gsca-p-015'), (16, 'gsca-p-016')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-power-fresh', 'Current affairs test: Power and energy news 2026', 'CHAPTER', 9, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '17 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 41) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-power-fresh', 'Current affairs test: Power and energy news 2026', 'CHAPTER', 9, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '17 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 45) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-ca26-power-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-ca26-power-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsca-p-017'), (2, 'gsca-p-018'), (3, 'gsca-p-019'), (4, 'gsca-p-020'), (5, 'gsca-p-021'), (6, 'gsca-p-022'), (7, 'gsca-p-023'), (8, 'gsca-p-024'), (9, 'gsca-p-025'), (10, 'gsca-p-026'), (11, 'gsca-p-027'), (12, 'gsca-p-028'), (13, 'gsca-p-029'), (14, 'gsca-p-030'), (15, 'gsca-p-031'), (16, 'gsca-p-032'), (17, 'gsca-p-033')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-science-fresh', 'Current affairs test: Space, science and defence 2026', 'CHAPTER', 7, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '14 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 42) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-science-fresh', 'Current affairs test: Space, science and defence 2026', 'CHAPTER', 7, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '14 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 46) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-ca26-science-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-ca26-science-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsca-p-034'), (2, 'gsca-p-035'), (3, 'gsca-p-036'), (4, 'gsca-p-037'), (5, 'gsca-p-038'), (6, 'gsca-p-039'), (7, 'gsca-p-040'), (8, 'gsca-p-041'), (9, 'gsca-p-042'), (10, 'gsca-p-043'), (11, 'gsca-p-044'), (12, 'gsca-p-045'), (13, 'gsca-p-046'), (14, 'gsca-p-047')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-world-fresh', 'Current affairs test: World: summits and leaders 2026', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 43) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-world-fresh', 'Current affairs test: World: summits and leaders 2026', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 47) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-ca26-world-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-ca26-world-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsca-p-048'), (2, 'gsca-p-049'), (3, 'gsca-p-050'), (4, 'gsca-p-051'), (5, 'gsca-p-052'), (6, 'gsca-p-053'), (7, 'gsca-p-054'), (8, 'gsca-p-055'), (9, 'gsca-p-056'), (10, 'gsca-p-057'), (11, 'gsca-p-058'), (12, 'gsca-p-059'), (13, 'gsca-p-060'), (14, 'gsca-p-061'), (15, 'gsca-p-062')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-awards-fresh', 'Current affairs test: Awards and books 2026', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 44) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-awards-fresh', 'Current affairs test: Awards and books 2026', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 48) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-ca26-awards-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-ca26-awards-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsca-p-063'), (2, 'gsca-p-064'), (3, 'gsca-p-065'), (4, 'gsca-p-066'), (5, 'gsca-p-067'), (6, 'gsca-p-068'), (7, 'gsca-p-069'), (8, 'gsca-p-070'), (9, 'gsca-p-071'), (10, 'gsca-p-072'), (11, 'gsca-p-073'), (12, 'gsca-p-074'), (13, 'gsca-p-075'), (14, 'gsca-p-076'), (15, 'gsca-p-077')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-sports-fresh', 'Current affairs test: Sports 2026', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 45) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-sports-fresh', 'Current affairs test: Sports 2026', 'CHAPTER', 8, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'FRESH', '15 questions, one or more on every fact of this lesson. Our own questions in APSC style.', 49) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-ca26-sports-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-ca26-sports-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsca-p-078'), (2, 'gsca-p-079'), (3, 'gsca-p-080'), (4, 'gsca-p-081'), (5, 'gsca-p-082'), (6, 'gsca-p-083'), (7, 'gsca-p-084'), (8, 'gsca-p-085'), (9, 'gsca-p-086'), (10, 'gsca-p-087'), (11, 'gsca-p-088'), (12, 'gsca-p-089'), (13, 'gsca-p-090'), (14, 'gsca-p-091'), (15, 'gsca-p-092')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-mix', 'Current affairs 2026: 25-question round', 'CHAPTER', 13, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'MIX', 'One 25-question block at APSC pace, from all six lessons, with more power-sector questions as a power exam would ask.', 46) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('gs-ca26-mix', 'Current affairs 2026: 25-question round', 'CHAPTER', 13, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'MIX', 'One 25-question block at APSC pace, from all six lessons, with more power-sector questions as a power exam would ask.', 50) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'gs-ca26-mix');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'gs-ca26-mix'), v.pos, qq.id, NULL FROM (VALUES (1, 'gsca-p-017'), (2, 'gsca-p-019'), (3, 'gsca-p-022'), (4, 'gsca-p-025'), (5, 'gsca-p-028'), (6, 'gsca-p-031'), (7, 'gsca-p-001'), (8, 'gsca-p-004'), (9, 'gsca-p-007'), (10, 'gsca-p-010'), (11, 'gsca-p-013'), (12, 'gsca-p-048'), (13, 'gsca-p-051'), (14, 'gsca-p-055'), (15, 'gsca-p-059'), (16, 'gsca-p-063'), (17, 'gsca-p-066'), (18, 'gsca-p-070'), (19, 'gsca-p-074'), (20, 'gsca-p-078'), (21, 'gsca-p-083'), (22, 'gsca-p-088'), (23, 'gsca-p-034'), (24, 'gsca-p-038'), (25, 'gsca-p-043')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
 -- whole past papers

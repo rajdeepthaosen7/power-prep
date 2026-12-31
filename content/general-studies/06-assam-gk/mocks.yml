@@ -731,3 +731,72 @@
   - asst-s01-048
   - asst-s01-049
   - asst-s01-050
+
+- code: gs-assam-g01-fresh
+  title: "Assam GK test: Land, rivers, bridges and floods of Assam"
+  variant: FRESH
+  description: "12 questions, one on each main fact of this lesson. Our own questions in APSC style."
+  questions:
+  - asst-g01-001
+  - asst-g01-002
+  - asst-g01-003
+  - asst-g01-004
+  - asst-g01-005
+  - asst-g01-006
+  - asst-g01-007
+  - asst-g01-008
+  - asst-g01-009
+  - asst-g01-010
+  - asst-g01-011
+  - asst-g01-012
+
+- code: gs-assam-g03-fresh
+  title: "Assam GK test: National parks, sanctuaries and symbols of Assam"
+  variant: FRESH
+  description: "10 questions, one on each main fact of this lesson. Our own questions in APSC style."
+  questions:
+  - asst-g03-001
+  - asst-g03-002
+  - asst-g03-003
+  - asst-g03-004
+  - asst-g03-005
+  - asst-g03-006
+  - asst-g03-007
+  - asst-g03-008
+  - asst-g03-009
+  - asst-g03-010
+
+- code: gs-assam-e01-fresh
+  title: "Assam GK test: Assam's economy: tea, oil, silk, power"
+  variant: FRESH
+  description: "13 questions, one on each main fact of this lesson. Our own questions in APSC style."
+  questions:
+  - asst-e01-001
+  - asst-e01-002
+  - asst-e01-003
+  - asst-e01-004
+  - asst-e01-005
+  - asst-e01-006
+  - asst-e01-007
+  - asst-e01-008
+  - asst-e01-009
+  - asst-e01-010
+  - asst-e01-011
+  - asst-e01-012
+  - asst-e01-013
+
+- code: gs-assam-e02-fresh
+  title: "Assam GK test: Assam's budget and the money words"
+  variant: FRESH
+  description: "10 questions, one on each main fact of this lesson. Our own questions in APSC style."
+  questions:
+  - asst-e02-001
+  - asst-e02-002
+  - asst-e02-003
+  - asst-e02-004
+  - asst-e02-005
+  - asst-e02-006
+  - asst-e02-007
+  - asst-e02-008
+  - asst-e02-009
+  - asst-e02-010

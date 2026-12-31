@@ -1,0 +1,767 @@
+# Our own APSC-style MCQs for the four Assam story lessons (land, wildlife, economy, budget), 31 Dec 2026.
+# Facts checked with state and central sources on that day; the year is given where a figure changes.
+
+- key: asst-g01-001
+  topic: gs-as-land
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "Which of these States does **not** share a border with Assam?"
+  options:
+    - {label: A, md: "Tripura"}
+    - {label: B, md: "Sikkim", correct: true}
+    - {label: C, md: "West Bengal"}
+    - {label: D, md: "Mizoram"}
+  solution: |
+    **Idea:** Go round Assam like a clock: Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya and West Bengal. That is seven. Sikkim lies beyond West Bengal, so it never touches Assam.
+
+    **Also remember:** Seven States and two countries, **Bhutan** and **Bangladesh**, touch Assam.
+
+- key: asst-g01-002
+  topic: gs-as-land
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "The river takes the name Brahmaputra after the Siang (Dihang) is joined by"
+  options:
+    - {label: A, md: "the Subansiri and the Manas"}
+    - {label: B, md: "the Dibang and the Lohit", correct: true}
+    - {label: C, md: "the Dhansiri and the Kopili"}
+    - {label: D, md: "the Barak and the Kushiyara"}
+  solution: |
+    **Idea:** Near Sadiya three rivers come together: the Siang from the north, and the Dibang and the Lohit from the east. Only below this meeting do we use the name Brahmaputra. The Subansiri and the Manas join much later, further west.
+
+    **Also remember:** Tsangpo in Tibet, Siang in Arunachal, Brahmaputra in Assam, Jamuna in Bangladesh.
+
+- key: asst-g01-003
+  topic: gs-as-land
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "The first bridge built across the Brahmaputra in Assam is"
+  options:
+    - {label: A, md: "the Saraighat Bridge", correct: true}
+    - {label: B, md: "the Kolia Bhomora Setu"}
+    - {label: C, md: "the Naranarayan Setu"}
+    - {label: D, md: "the Bogibeel Bridge"}
+  solution: |
+    **Idea:** Before 1962 trains stopped at the river and people crossed by ferry between Amingaon and Pandu. The Saraighat Bridge of **1962** ended that. Kolia Bhomora came in 1987, Naranarayan in 1998 and Bogibeel in 2018.
+
+    **Also remember:** It carries both rail and road.
+
+- key: asst-g01-004
+  topic: gs-as-land
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "Which statement about the Dhola–Sadiya bridge (Bhupen Hazarika Setu) is correct?"
+  options:
+    - {label: A, md: "It is India's longest rail-cum-road bridge"}
+    - {label: B, md: "It joins Tezpur and Kaliabor"}
+    - {label: C, md: "It was the first bridge over the Brahmaputra"}
+    - {label: D, md: "It is a road bridge over the Lohit, about 9.15 km long", correct: true}
+  solution: |
+    **Idea:** It stands at the eastern corner of Assam, on the Lohit, and has no railway. The longest bridge with both rail and road is Bogibeel (4.94 km). Tezpur and Kaliabor are joined by the Kolia Bhomora Setu.
+
+    **Also remember:** Longest road bridge of these: Dhola–Sadiya. Longest rail-cum-road: Bogibeel.
+
+- key: asst-g01-005
+  topic: gs-as-land
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "A boat goes down the Brahmaputra from Sadiya to Dhubri. In which order does it pass these bridges?"
+  options:
+    - {label: A, md: "Saraighat, Bogibeel, Naranarayan, Kolia Bhomora"}
+    - {label: B, md: "Kolia Bhomora, Bogibeel, Saraighat, Naranarayan"}
+    - {label: C, md: "Bogibeel, Kolia Bhomora, Saraighat, Naranarayan", correct: true}
+    - {label: D, md: "Bogibeel, Saraighat, Kolia Bhomora, Naranarayan"}
+  solution: |
+    **Idea:** Put a town with each bridge: Bogibeel is at Dibrugarh, Kolia Bhomora at Tezpur, Saraighat at Guwahati, Naranarayan at Jogighopa. From east to west the towns come in just this order.
+
+    **Also remember:** The river flows from **east to west** in Assam.
+
+- key: asst-g01-006
+  topic: gs-as-land
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "The largest tributary of the Brahmaputra is"
+  options:
+    - {label: A, md: "the Kopili"}
+    - {label: B, md: "the Burhi Dihing"}
+    - {label: C, md: "the Subansiri", correct: true}
+    - {label: D, md: "the Dikhow"}
+  solution: |
+    **Idea:** The Subansiri comes from the high Himalaya on the north side and brings far more water than the south bank rivers. Kopili, Burhi Dihing and Dikhow all come from the lower hills in the south.
+
+    **Also remember:** The 2,000 MW Subansiri Lower project is at **Gerukamukh**.
+
+- key: asst-g01-007
+  topic: gs-as-land
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "Which of these rivers joins the Brahmaputra from the **south** bank?"
+  options:
+    - {label: A, md: "Subansiri"}
+    - {label: B, md: "Manas"}
+    - {label: C, md: "Jia Bharali"}
+    - {label: D, md: "Kopili", correct: true}
+  solution: |
+    **Idea:** The south bank rivers come from the Naga, Karbi and Meghalaya hills. The Kopili comes from the Meghalaya and Dima Hasao side. Subansiri, Manas and Jia Bharali all fall from the Himalaya, so they come from the north.
+
+    **Also remember:** South: Burhi Dihing, Disang, Dikhow, Dhansiri, Kopili.
+
+- key: asst-g01-008
+  topic: gs-as-land
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "In 2016 Majuli became"
+  options:
+    - {label: A, md: "a wildlife sanctuary"}
+    - {label: B, md: "a UNESCO World Heritage Site"}
+    - {label: C, md: "the capital of a hill district council"}
+    - {label: D, md: "India's first river-island district", correct: true}
+  solution: |
+    **Idea:** Majuli is a large island in the Brahmaputra and the centre of the satras. In 2016 the island was made a district by itself, the first of its kind in India. It has been proposed to UNESCO, but it is not on the World Heritage list.
+
+    **Also remember:** Umananda, near Guwahati, is the smallest inhabited river island.
+
+- key: asst-g01-009
+  topic: gs-as-land
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "According to the Water Resources Department of Assam, about what part of the State is flood prone?"
+  options:
+    - {label: A, md: "About 40%", correct: true}
+    - {label: B, md: "About 10%"}
+    - {label: C, md: "About 20%"}
+    - {label: D, md: "About 65%"}
+  solution: |
+    **Idea:** The figure is **39.58%**. The all-India figure is about 10%, so Assam's share is close to four times the national one. The valley is flat and narrow with steep hills on both sides, and that is the reason.
+
+    **Also remember:** Forty in Assam, ten in India.
+
+- key: asst-g01-010
+  topic: gs-as-land
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "Embankments alone do not solve the flood problem of Assam mainly because"
+  options:
+    - {label: A, md: "the monsoon rain is very little"}
+    - {label: B, md: "they stop all fishing"}
+    - {label: C, md: "the river bed inside them keeps rising with silt", correct: true}
+    - {label: D, md: "the river has no tributaries"}
+  solution: |
+    **Idea:** A wall keeps the silt in along with the water. Year by year the bed becomes higher, so the same wall protects less. When it breaks, water falls on the fields from a height.
+
+    **Also remember:** The earthquake of **1950** sent huge amounts of soil into the rivers.
+
+- key: asst-g01-011
+  topic: gs-as-land
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "The Makum field of Assam is known for"
+  options:
+    - {label: A, md: "limestone"}
+    - {label: B, md: "coal", correct: true}
+    - {label: C, md: "natural gas"}
+    - {label: D, md: "iron ore"}
+  solution: |
+    **Idea:** Makum, around Margherita and Ledo in Tinsukia district, is Assam's coalfield. The coal burns well but has much sulphur. Limestone comes from Dima Hasao and Karbi Anglong.
+
+    **Also remember:** The first railways of upper Assam were laid for coal and tea.
+
+- key: asst-g01-012
+  topic: gs-as-land
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "The Barak river, near the border of Bangladesh, divides into"
+  options:
+    - {label: A, md: "the Surma and the Kushiyara", correct: true}
+    - {label: B, md: "the Padma and the Meghna"}
+    - {label: C, md: "the Dibang and the Lohit"}
+    - {label: D, md: "the Teesta and the Torsa"}
+  solution: |
+    **Idea:** The Barak comes from the hills of Manipur, passes Silchar and splits at the Bangladesh border into the Surma and the Kushiyara. The Dibang and the Lohit belong to the Brahmaputra, in the far east.
+
+    **Also remember:** Barak valley districts: Cachar, Sribhumi and Hailakandi.
+
+- key: asst-g03-001
+  topic: gs-as-geography
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "How many national parks did Assam have after Sikhna Jwhwlao was declared one in 2025?"
+  options:
+    - {label: A, md: "Five"}
+    - {label: B, md: "Eight", correct: true}
+    - {label: C, md: "Six"}
+    - {label: D, md: "Seven"}
+  solution: |
+    **Idea:** There were five for a long time. Raimona and Dehing Patkai came in June 2021 and made it seven. Sikhna Jwhwlao in 2025 is the eighth.
+
+    **Also remember:** Older books say five or seven, so check the year of the book.
+
+- key: asst-g03-002
+  topic: gs-as-geography
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "Sikhna Jwhwlao National Park is important for animals mainly because it"
+  options:
+    - {label: A, md: "joins the forests of Raimona and Manas", correct: true}
+    - {label: B, md: "is the largest wetland of Assam"}
+    - {label: C, md: "has the most rhinos in the world"}
+    - {label: D, md: "lies on the bank of the Lohit"}
+  solution: |
+    **Idea:** It is the Chirang-Ripu forest, which lies between Raimona and Manas. With all three protected, a golden langur can move from one end to the other without leaving the forest.
+
+    **Also remember:** Districts: Chirang and Kokrajhar.
+
+- key: asst-g03-003
+  topic: gs-as-geography
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "The highest density of one-horned rhinos is found in"
+  options:
+    - {label: A, md: "Kaziranga National Park"}
+    - {label: B, md: "Orang National Park"}
+    - {label: C, md: "Manas National Park"}
+    - {label: D, md: "Pobitora Wildlife Sanctuary", correct: true}
+  solution: |
+    **Idea:** Density means how many in each square kilometre. Kaziranga has the largest **number** of rhinos, but it is a big place. Pobitora is very small and full of rhinos, so it is the most crowded.
+
+    **Also remember:** Pobitora is in **Morigaon** district.
+
+- key: asst-g03-004
+  topic: gs-as-geography
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "The only ape of India, the hoolock gibbon, gives its name to a sanctuary in"
+  options:
+    - {label: A, md: "Nagaon"}
+    - {label: B, md: "Sivasagar"}
+    - {label: C, md: "Jorhat", correct: true}
+    - {label: D, md: "Sonitpur"}
+  solution: |
+    **Idea:** It is the Hollongapar Gibbon sanctuary, a small forest with tea gardens on all sides. Jorhat is the tea city, and that is the hook.
+
+    **Also remember:** A monkey has a tail, an ape has none.
+
+- key: asst-g03-005
+  topic: gs-as-geography
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "Laokhowa Wildlife Sanctuary is in the district of"
+  options:
+    - {label: A, md: "Kokrajhar"}
+    - {label: B, md: "Tinsukia"}
+    - {label: C, md: "Nagaon", correct: true}
+    - {label: D, md: "Baksa"}
+  solution: |
+    **Idea:** Laokhowa lies on the south bank near Kaziranga, with the same kind of grassland. That side is Nagaon. Kokrajhar and Baksa are in the west, below Bhutan, and Tinsukia is in the far east.
+
+    **Also remember:** It was asked in the matching question of AEGCL 2023.
+
+- key: asst-g03-006
+  topic: gs-as-geography
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "Match the park with the animal it is best known for: (i) Dibru-Saikhowa (ii) Manas (iii) Raimona, with (p) golden langur (q) feral horse (r) pygmy hog"
+  options:
+    - {label: A, md: "(i)-p, (ii)-q, (iii)-r"}
+    - {label: B, md: "(i)-r, (ii)-p, (iii)-q"}
+    - {label: C, md: "(i)-q, (ii)-p, (iii)-r"}
+    - {label: D, md: "(i)-q, (ii)-r, (iii)-p", correct: true}
+  solution: |
+    **Idea:** Start with the pair nobody can mix up: horses that became wild live in Dibru-Saikhowa, so (i)-q. Raimona is the western gate, kept for the golden langur, so (iii)-p. The pygmy hog is left for Manas.
+
+    **Also remember:** Golden langurs also live in Manas, so do the sure pairs first.
+
+- key: asst-g03-007
+  topic: gs-as-geography
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "Which group has only tiger reserves of Assam?"
+  options:
+    - {label: A, md: "Manas, Raimona, Nameri, Pobitora"}
+    - {label: B, md: "Kaziranga, Orang, Dehing Patkai, Laokhowa"}
+    - {label: C, md: "Nameri, Dibru-Saikhowa, Manas, Raimona"}
+    - {label: D, md: "Manas, Kaziranga, Nameri, Orang", correct: true}
+  solution: |
+    **Idea:** Assam has four tiger reserves, and all four are national parks too: Manas (in the first list of 1973), Nameri, Kaziranga and Orang. Pobitora and Laokhowa are sanctuaries, and the others are parks without this badge.
+
+    **Also remember:** A tiger reserve is a second badge on the same forest.
+
+- key: asst-g03-008
+  topic: gs-as-geography
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "The State bird of Assam is"
+  options:
+    - {label: A, md: "the white-winged wood duck", correct: true}
+    - {label: B, md: "the great hornbill"}
+    - {label: C, md: "the Bengal florican"}
+    - {label: D, md: "the Sarus crane"}
+  solution: |
+    **Idea:** It is the Deo Hanh, the spirit duck, which hides in quiet forest pools and is hardly ever seen. The great hornbill is the bird of Arunachal Pradesh and Kerala, and the sarus crane of Uttar Pradesh.
+
+    **Also remember:** Animal: rhino. Tree: hollong. Flower: foxtail orchid (Kopou phool).
+
+- key: asst-g03-009
+  topic: gs-as-geography
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "The yearly flood is useful to Kaziranga because it"
+  options:
+    - {label: A, md: "keeps tourists away in summer"}
+    - {label: B, md: "brings the animals down from the Himalaya"}
+    - {label: C, md: "renews the grassland on which the rhino feeds", correct: true}
+    - {label: D, md: "turns the park into a rainforest"}
+  solution: |
+    **Idea:** The flood leaves new soil and kills old weeds, so tall grass comes up again. Rhinos eat grass. The danger is that animals must walk south to the Karbi hills when the water is high, and the highway is in the way.
+
+    **Also remember:** No flood, no grass. No grass, no rhino.
+
+- key: asst-g03-010
+  topic: gs-as-geography
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "The only Ramsar site of Assam is"
+  options:
+    - {label: A, md: "Son Beel"}
+    - {label: B, md: "Deepor Beel", correct: true}
+    - {label: C, md: "Maguri Beel"}
+    - {label: D, md: "Chandubi Lake"}
+  solution: |
+    **Idea:** Ramsar sites are wetlands of world importance, named after the town in Iran where the agreement was signed. In Assam only Deepor Beel, on the edge of Guwahati, is on the list so far.
+
+    **Also remember:** *Beel* means a large natural pond or lake.
+
+- key: asst-e01-001
+  topic: gs-as-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "The total value added by everybody inside a State in one year is called its"
+  options:
+    - {label: A, md: "fiscal deficit"}
+    - {label: B, md: "per capita income"}
+    - {label: C, md: "capital receipt"}
+    - {label: D, md: "Gross State Domestic Product", correct: true}
+  solution: |
+    **Idea:** Each worker adds a little value: the farmer, the factory, the truck driver, the teacher. Add all of it for one year and you get the GSDP. Divide the income by the number of people, and it becomes per capita income.
+
+    **Also remember:** For the whole country it is GDP.
+
+- key: asst-e01-002
+  topic: gs-as-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "To see how much production really increased, we use figures at"
+  options:
+    - {label: A, md: "current prices"}
+    - {label: B, md: "retail prices"}
+    - {label: C, md: "constant prices", correct: true}
+    - {label: D, md: "export prices"}
+  solution: |
+    **Idea:** Current prices mix two things, more goods and higher prices. At constant prices the price is frozen at one base year, so any rise is a rise in goods. That is real growth.
+
+    **Also remember:** Constant = real. Current = nominal.
+
+- key: asst-e01-003
+  topic: gs-as-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "In 2025-26, which sector had the largest share in Assam's economy?"
+  options:
+    - {label: A, md: "Agriculture"}
+    - {label: B, md: "Industry"}
+    - {label: C, md: "Services", correct: true}
+    - {label: D, md: "Mining"}
+  solution: |
+    **Idea:** Services give about 44 of every 100 rupees, industry about 35 and farming about 20. The trap is that most village **people** live by farming, but it does not give most of the **money**.
+
+    **Also remember:** Most people share the smallest slice.
+
+- key: asst-e01-004
+  topic: gs-as-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "The rice of Assam that is harvested in November and December and covers the largest area is"
+  options:
+    - {label: A, md: "Ahu"}
+    - {label: B, md: "Boro"}
+    - {label: C, md: "Tasar"}
+    - {label: D, md: "Sali", correct: true}
+  solution: |
+    **Idea:** Sali is planted in the rains and cut in early winter. Boro is the summer crop with the highest yield, and Ahu the autumn crop with the smallest area. Tasar is a silk, not a rice.
+
+    **Also remember:** Magh Bihu comes after the Sali harvest.
+
+- key: asst-e01-005
+  topic: gs-as-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "Boro rice gives a high yield in Assam, but its main need is"
+  options:
+    - {label: A, md: "shade"}
+    - {label: B, md: "flood water"}
+    - {label: C, md: "cold storage"}
+    - {label: D, md: "irrigation", correct: true}
+  solution: |
+    **Idea:** Boro grows from winter to early summer, when there is no flood and also hardly any rain. So the farmer has to bring water with a pump. That is why it cannot spread everywhere.
+
+    **Also remember:** Sali has rain but fears the flood. Boro has no flood but needs a pump.
+
+- key: asst-e01-006
+  topic: gs-as-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "The Assam Company, the first tea company of Assam, was formed in"
+  options:
+    - {label: A, md: "1839", correct: true}
+    - {label: B, md: "1823"}
+    - {label: C, md: "1835"}
+    - {label: D, md: "1901"}
+  solution: |
+    **Idea:** Follow the story: in 1823 Robert Bruce learned of the plant from the Singpho chief, in 1838 the first tea was sent to London, and when it sold well the company was formed in 1839. 1901 is the year of the Digboi refinery.
+
+    **Also remember:** CCE has used **1835** as the wrong year.
+
+- key: asst-e01-007
+  topic: gs-as-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "In Assam a small tea grower is one who has land up to about"
+  options:
+    - {label: A, md: "1 hectare"}
+    - {label: B, md: "2 hectares"}
+    - {label: C, md: "10.12 hectares", correct: true}
+    - {label: D, md: "50 hectares"}
+  solution: |
+    **Idea:** The limit is 10.12 hectares, which is 25 acres. Small growers now give about half of the tea made in Assam. They have no factory, so they sell green leaf to bought-leaf factories.
+
+    **Also remember:** 25 acres = 10.12 hectares.
+
+- key: asst-e01-008
+  topic: gs-as-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "India's first oil refinery was opened in 1901 at"
+  options:
+    - {label: A, md: "Noonmati"}
+    - {label: B, md: "Digboi", correct: true}
+    - {label: C, md: "Numaligarh"}
+    - {label: D, md: "Barauni"}
+  solution: |
+    **Idea:** Drilling at Digboi began in 1889, and the refinery followed in 1901. Noonmati (Guwahati) came in 1962 and Numaligarh in 1999. Barauni is in Bihar.
+
+    **Also remember:** "Dig, boy, dig!" is the story behind the name.
+
+- key: asst-e01-009
+  topic: gs-as-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "Which refinery was set up as a promise of the Assam Accord of 1985?"
+  options:
+    - {label: A, md: "Numaligarh", correct: true}
+    - {label: B, md: "Digboi"}
+    - {label: C, md: "Guwahati"}
+    - {label: D, md: "Bongaigaon"}
+  solution: |
+    **Idea:** Digboi was there since 1901, Guwahati came after the refinery movement of the 1950s, and Bongaigaon was working by 1979. Only Numaligarh, opened in 1999, came after 1985.
+
+    **Also remember:** It is being expanded from 3 to 9 million tonnes a year.
+
+- key: asst-e01-010
+  topic: gs-as-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "Which of these silks is **not** a traditional silk of Assam?"
+  options:
+    - {label: A, md: "Muga"}
+    - {label: B, md: "Tasar", correct: true}
+    - {label: C, md: "Eri"}
+    - {label: D, md: "Pat (mulberry)"}
+  solution: |
+    **Idea:** Assam's three are Muga (golden), Eri (warm, from castor leaves) and Pat (white, from mulberry leaves). Tasar comes mainly from Jharkhand and Chhattisgarh.
+
+    **Also remember:** Eri is called peace silk, because the moth flies out first.
+
+- key: asst-e01-011
+  topic: gs-as-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "In December 2004 the Assam State Electricity Board was divided. The company that carries power over high-voltage lines is"
+  options:
+    - {label: A, md: "APGCL"}
+    - {label: B, md: "AEGCL", correct: true}
+    - {label: C, md: "APDCL"}
+    - {label: D, md: "NEEPCO"}
+  solution: |
+    **Idea:** The G in AEGCL is for **Grid**. APGCL generates power and APDCL distributes it and sends the bill. NEEPCO is a central company, not a part of the old board.
+
+    **Also remember:** Make, carry, sell: APGCL, AEGCL, APDCL.
+
+- key: asst-e01-012
+  topic: gs-as-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "The Lower Kopili hydro project, opened in March 2026, has a capacity of"
+  options:
+    - {label: A, md: "120 MW", correct: true}
+    - {label: B, md: "12 MW"}
+    - {label: C, md: "600 MW"}
+    - {label: D, md: "2,000 MW"}
+  solution: |
+    **Idea:** Lower Kopili is APGCL's 120 MW station in Dima Hasao. The older Karbi Langpi station has 100 MW. The 2,000 MW project is Subansiri Lower, and it belongs to NHPC.
+
+    **Also remember:** Karbi Langpi 100, Lower Kopili 120.
+
+- key: asst-e01-013
+  topic: gs-as-economy
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "According to the Census of 2011, which district of Assam has the lowest density of population?"
+  options:
+    - {label: A, md: "Kamrup Metropolitan"}
+    - {label: B, md: "Majuli"}
+    - {label: C, md: "Dhubri"}
+    - {label: D, md: "Dima Hasao", correct: true}
+  solution: |
+    **Idea:** Dima Hasao is hills and forest, so only 44 people live in each square kilometre. Kamrup Metropolitan is Guwahati city, so it is the most crowded.
+
+    **Also remember:** For the whole State the density is 398.
+
+- key: asst-e02-001
+  topic: gs-as-budget
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "Which of these is a **capital** expenditure of the State government?"
+  options:
+    - {label: A, md: "Paying pensions"}
+    - {label: B, md: "Building a bridge", correct: true}
+    - {label: C, md: "Paying interest on old loans"}
+    - {label: D, md: "Paying monthly aid under Orunodoi"}
+  solution: |
+    **Idea:** Ask what is standing there after the money is gone. A bridge stands for many years. Pension, interest and aid are used up, so they are revenue expenditure, even if they are very useful.
+
+    **Also remember:** Useful and capital are not the same word.
+
+- key: asst-e02-002
+  topic: gs-as-budget
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "Total borrowing that a government needs in one year is shown by its"
+  options:
+    - {label: A, md: "fiscal deficit", correct: true}
+    - {label: B, md: "revenue deficit"}
+    - {label: C, md: "trade deficit"}
+    - {label: D, md: "primary deficit"}
+  solution: |
+    **Idea:** Fiscal deficit is all spending minus all income except loans. The gap can be filled only by borrowing, so it is the new loan of the year. Revenue deficit covers only daily running costs.
+
+    **Also remember:** The usual safe line for a State is about 3% of its GSDP.
+
+- key: asst-e02-003
+  topic: gs-as-budget
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "A State has a fiscal deficit of ₹30 crore and pays ₹12 crore as interest. Its primary deficit is"
+  options:
+    - {label: A, md: "₹42 crore"}
+    - {label: B, md: "₹18 crore", correct: true}
+    - {label: C, md: "₹12 crore"}
+    - {label: D, md: "₹2.5 crore"}
+  solution: |
+    **Idea:** Primary deficit asks how much this year alone is short, without the burden of old loans. So take the interest out: 30 − 12 = **18**.
+
+    **Also remember:** If the answer is zero, all new loans go only to pay old interest.
+
+- key: asst-e02-004
+  topic: gs-as-budget
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "A revenue deficit is a worry because it means the government is"
+  options:
+    - {label: A, md: "building too many roads"}
+    - {label: B, md: "borrowing for its daily running costs", correct: true}
+    - {label: C, md: "collecting too much tax"}
+    - {label: D, md: "lending to other States"}
+  solution: |
+    **Idea:** Revenue deficit means regular income is less than regular spending. The gap is filled with a loan, but nothing is built with it. It is like a family that takes a loan to buy rice.
+
+    **Also remember:** A loan for a new room at least leaves a room.
+
+- key: asst-e02-005
+  topic: gs-as-budget
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "The share of the States in the central taxes is recommended by the"
+  options:
+    - {label: A, md: "Finance Commission", correct: true}
+    - {label: B, md: "NITI Aayog"}
+    - {label: C, md: "Reserve Bank of India"}
+    - {label: D, md: "Election Commission"}
+  solution: |
+    **Idea:** The President appoints a Finance Commission every five years under **Article 280** to divide the taxes between the Centre and the States, and then among the States. NITI Aayog only gives advice.
+
+    **Also remember:** The 16th Commission covers 2026-27 to 2030-31.
+
+- key: asst-e02-006
+  topic: gs-as-budget
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "Under the 16th Finance Commission, Assam's share in the taxes given to the States is"
+  options:
+    - {label: A, md: "3.26%, less than before"}
+    - {label: B, md: "41%, the same as before"}
+    - {label: C, md: "1.26%, less than before"}
+    - {label: D, md: "3.26%, more than before", correct: true}
+  solution: |
+    **Idea:** Assam went up from 3.13% to **3.26%**. The figure 41% is something else: it is the part of the shared taxes that goes to **all** States together, and it did not change.
+
+    **Also remember:** Two questions: how much for all (41%), how much for Assam (3.26%).
+
+- key: asst-e02-007
+  topic: gs-as-budget
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "In the Assam Budget 2026-27, about what part of the revenue receipts comes from the Centre?"
+  options:
+    - {label: A, md: "16%"}
+    - {label: B, md: "36%"}
+    - {label: C, md: "64%", correct: true}
+    - {label: D, md: "90%"}
+  solution: |
+    **Idea:** About 40 of every 100 rupees come as the share in central taxes and about 24 as grants, together **64**. Assam's own taxes and other income give the other 36.
+
+    **Also remember:** 36 is the trap: it is the State's **own** part.
+
+- key: asst-e02-008
+  topic: gs-as-budget
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "In a budget paper, \"RE\" next to a figure means"
+  options:
+    - {label: A, md: "real expenditure"}
+    - {label: B, md: "revenue earned"}
+    - {label: C, md: "revised estimate", correct: true}
+    - {label: D, md: "reserve estimate"}
+  solution: |
+    **Idea:** BE is the plan made at the start of the year. RE is the corrected guess made while the year is going on. The actual figure comes later, when the accounts are closed.
+
+    **Also remember:** For 2025-26 Assam's fiscal deficit was 3.7% in BE and 6.7% in RE.
+
+- key: asst-e02-009
+  topic: gs-as-budget
+  type: MCQ
+  nature: THEORY
+  difficulty: 2
+  status: REVIEWED
+  stem: "Salaries, pensions and interest together are called"
+  options:
+    - {label: A, md: "capital outlay"}
+    - {label: B, md: "grants-in-aid"}
+    - {label: C, md: "plan holiday"}
+    - {label: D, md: "committed expenditure", correct: true}
+  solution: |
+    **Idea:** They must be paid before anything else, like an EMI. In Assam's Budget for 2026-27 they take about **63%** of the revenue receipts, so little is free for new work.
+
+    **Also remember:** Capital outlay is money for roads, buildings and other assets.
+
+- key: asst-e02-010
+  topic: gs-as-budget
+  type: MCQ
+  nature: THEORY
+  difficulty: 1
+  status: REVIEWED
+  stem: "Royalty on crude oil is, for the State of Assam,"
+  options:
+    - {label: A, md: "a loan"}
+    - {label: B, md: "own tax revenue"}
+    - {label: C, md: "a grant from the Centre"}
+    - {label: D, md: "own non-tax revenue", correct: true}
+  solution: |
+    **Idea:** It is not a tax. It is a price paid for taking oil out of Assam's ground, like rent for a shop. So it is the State's own income of the non-tax kind.
+
+    **Also remember:** State GST and excise on liquor are own **tax** revenue.
