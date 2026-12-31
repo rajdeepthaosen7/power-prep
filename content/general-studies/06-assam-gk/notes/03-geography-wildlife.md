@@ -7,11 +7,17 @@ We will go with Rubi, who has just joined the forest department. For her first y
 Before she leaves, her old teacher spreads a map of Asia.
 
 > "Put your finger on Assam," he says. "Now tell me. To the west?"
+>
 > "The plains of India."
+>
 > "To the south-east?"
+>
 > "Myanmar, Thailand, Malaysia. Hot rainforest."
+>
 > "To the north-east?"
+>
 > "China."
+>
 > "So you are standing at a **crossing of three roads**. Animals and plants came from all three sides and stayed."
 
 That is the whole idea. The science books give each road a name: the **Indian**, the **Indo-Malayan (Indo-Malaysian)** and the **Indo-Chinese** region. Assam lies in the zone where all three meet. So you find the rhino and the swamp deer of the Indian grassland here, and also the **hoolock gibbon** and the **hollong** tree of the south-east Asian forest.
@@ -38,6 +44,7 @@ Rubi's first posting is **Kaziranga**.
 An old story is told there. Around 1904 Lady Curzon, wife of the Viceroy, came to see the famous rhino of Assam. She saw only footprints. So few were left that it was hiding from everyone. She asked her husband to do something, and in **1905** the government began to protect the area. It became a sanctuary later, a **national park in 1974**, and a **UNESCO World Heritage Site in 1985**.
 
 > "Why here and not in some other place?" Rubi asks the mahout.
+>
 > "Look down," he says. The elephant's feet are in water.
 
 Kaziranga lies on the **south bank of the Brahmaputra**. Every year the flood covers most of it. That sounds bad, but the flood brings new soil and kills the old weeds, and so tall grass comes up fresh every year. **Rhinos eat grass.** No flood, no grass; no grass, no rhino.
@@ -86,6 +93,7 @@ Two parks are left, both near **Tinsukia** and **Dibrugarh**.
 ## Part 5: What is a sanctuary, and why not make all of them parks?
 
 > "If a park is better, why not make everything a park?" asks Rubi.
+>
 > "Because people live there too," says the range officer.
 
 In a **national park** the rule is strict: no grazing, no private rights. In a **wildlife sanctuary** some use by local people can be allowed. So a small forest with villages around it is easier to save as a sanctuary. Assam has **17** or more of them. The exam asks only a few, and each has a hook.

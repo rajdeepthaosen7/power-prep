@@ -4143,6 +4143,7 @@ Moni''s shop sold 18 of its 24 umbrellas. The next shop sold 30 of its 50. Who d
 Tarun marks an umbrella at ₹100. Demand is good, so he raises it by 20%. It becomes 120. Then rain stops, and he cuts it by 20%.
 
 > "So we are back at 100," says Moni.
+>
 > "Are we?" He writes: 20% of **120** is 24. 120 − 24 = **96**.
 
 The first 20% was of 100. The second 20% was of 120. **Same percent, bigger base, bigger cut.** So up 20 and down 20 is always a loss.
@@ -4301,6 +4302,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ## Part 1: Why days cannot be added
 
 > Ananta can plaster a wall in 10 days. Biren needs 15. The owner asks, "If both work together, 25 days?"
+>
 > Everybody laughs. But why is it wrong?
 
 Because "10 days" does not tell how *much* Ananta does. It tells how *slow* he is. If you add two slownesses you get something slower. What we can add is **work done in one day**.
@@ -4604,6 +4606,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ## Part 1: The first question, "how big is each step?"
 
 > Dutta writes: 2, 6, 12, 20, 30, ?
+>
 > "Don''t look at the numbers," he says. "Look at the **gaps**."
 
 The gaps are 4, 6, 8, 10. Now it is easy: the next gap is 12, so 42.
@@ -4630,7 +4633,9 @@ APGCL 2023 gave a falling one: **17, 13, 11, 7, 5, ?** The gaps are 4, 2, 4, 2, 
 ## Part 2: The gaps run too fast
 
 > Next: 4, 9, 19, 39, ?
+>
 > Ila takes the gaps: 5, 10, 20. "They double!"
+>
 > "Then the numbers themselves are being doubled by somebody," says Dutta. "Check."
 
 4 × 2 + 1 = 9. 9 × 2 + 1 = 19. 19 × 2 + 1 = 39. So the next is **79** (APGCL 2023).
@@ -4657,6 +4662,7 @@ rule: ×2 + 8
 ## Part 3: The numbers that talk to their neighbours
 
 > 5, 3, 8, 11, ?, 30.
+>
 > The gaps are −2, 5, 3. Nothing. Doubling? No.
 
 Third question: **is each number made from the two before it?** 5 + 3 = 8. 3 + 8 = 11. So 8 + 11 = **19**, and 11 + 19 = 30 ✓ (AEGCL 2023).
@@ -4675,6 +4681,7 @@ Sometimes the numbers belong to a family, and you either recognise the family or
 And one that surprised everyone in 2023:
 
 > 17, 44, 62, 53, ?
+>
 > No order at all! Up, up, down.
 
 When numbers have **no order**, the secret is *inside* each number. 1 + 7 = 8. 4 + 4 = 8. 6 + 2 = 8. 5 + 3 = 8. So the next is the one whose digits add to 8: **26**.
@@ -4686,6 +4693,7 @@ When numbers have **no order**, the secret is *inside* each number. 1 + 7 = 8. 4
 A is 1, B is 2, up to Z, 26. You can''t count from A each time, so keep five pegs in the wall: **E J O T Y = 5, 10, 15, 20, 25.** R? It is two before T, so 18.
 
 > "And after Z?" 
+>
 > "It is a round track, like a clock. After Z comes A again."
 
 ```example Two letters jump together (AEGCL 2023)
@@ -4796,6 +4804,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 Draw a small plus sign. Up is **North**, right is **East**, down is **South**, left is **West**.
 
 > Kabir''s little brother asks, "If I face south, which way is my right hand?"
+>
 > Kabir does not think. He stands up, turns his back to the north wall, and lifts his right hand. It points **west**.
 
 Facing north, your right is east. Facing south, everything is reversed. That one thing, *facing south, right is west*, is behind half of the wrong answers. On paper, **turn the paper** so that the arrow you walk along points up. Then left and right are your own.
@@ -5052,6 +5061,7 @@ II falls
 Second case, and it is the other way round. A conclusion comes **after** the statement. An assumption lies **under** it, like the ground under a chair. You see only the chair.
 
 > A shop writes: "Use our toothpaste for whiter teeth."
+>
 > Why would they write it, unless they believed that people *want* white teeth?
 
 They never said it. But take it away and the advertisement is foolish. So the test is: **suppose it is false. Does the statement become foolish?** If yes, it was assumed.
@@ -13904,6 +13914,7 @@ Before they start, Harish-khura draws Assam on the back of a rice bag. It looks 
 Why two valleys and not one? Because the hills stand between them, so water on one side runs to the Brahmaputra and water on the other side to the Barak. The two valleys also differ in language and history for the same reason: for centuries it was hard to cross.
 
 > "And who are our neighbours?" asks Nitul.
+>
 > "Count round the clock," says the uncle.
 
 Seven states touch Assam: **Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya** and **West Bengal**. Two countries touch it: **Bhutan** in the north and **Bangladesh** in the south-west. **Sikkim does not touch Assam**, and neither does China or Myanmar. That is the usual trap. West Bengal matters most, because the thin strip there, the **Siliguri corridor** or "Chicken''s Neck", is the only land link between the North-East and the rest of India.
@@ -13917,6 +13928,7 @@ The boat waits near **Sadiya**. Here Nitul sees something strange. Three big riv
 The **Siang** (also called **Dihang**), the **Dibang** and the **Lohit** meet near here. Only **after** they meet do we say **Brahmaputra**.
 
 > "So where was it before?" 
+>
 > "In Tibet," says Harish-khura. "It starts near Kailash as a cold thin stream and runs *east* for more than a thousand kilometres behind the Himalaya. There they call it **Yarlung Tsangpo**. Then it finds a gap, turns sharply south, and falls into Arunachal. There it is the Siang. Here it is ours."
 
 It is like one person with a pet name at home, a full name at school and an employee number in office. In Bangladesh it gets one more name, **Jamuna**.
@@ -13976,6 +13988,7 @@ about 1.3 km and 2.3 km
 ## Part 4: The rivers that join on the way
 
 > Nitul sees that the rivers coming from the right are wide, pale and full of sand. The ones from the left are narrow, brown and twisting.
+>
 > "Why are they so different, Khura?"
 
 Going down the river, the **right hand is the north bank** and the **left hand is the south bank**.
@@ -14060,6 +14073,7 @@ the nearest option
 How this wealth became money is the story of the lesson on **Assam''s economy**.
 
 > At Dhubri the boat stops. Bangladesh is just ahead. Nitul closes his eyes and finds that he can see it all, from Sadiya to here, in order.
+>
 > "Now," says Harish-khura, "you may buy the book."
 
 ## Short summary for the exam
@@ -14092,11 +14106,17 @@ We will go with Rubi, who has just joined the forest department. For her first y
 Before she leaves, her old teacher spreads a map of Asia.
 
 > "Put your finger on Assam," he says. "Now tell me. To the west?"
+>
 > "The plains of India."
+>
 > "To the south-east?"
+>
 > "Myanmar, Thailand, Malaysia. Hot rainforest."
+>
 > "To the north-east?"
+>
 > "China."
+>
 > "So you are standing at a **crossing of three roads**. Animals and plants came from all three sides and stayed."
 
 That is the whole idea. The science books give each road a name: the **Indian**, the **Indo-Malayan (Indo-Malaysian)** and the **Indo-Chinese** region. Assam lies in the zone where all three meet. So you find the rhino and the swamp deer of the Indian grassland here, and also the **hoolock gibbon** and the **hollong** tree of the south-east Asian forest.
@@ -14123,6 +14143,7 @@ Rubi''s first posting is **Kaziranga**.
 An old story is told there. Around 1904 Lady Curzon, wife of the Viceroy, came to see the famous rhino of Assam. She saw only footprints. So few were left that it was hiding from everyone. She asked her husband to do something, and in **1905** the government began to protect the area. It became a sanctuary later, a **national park in 1974**, and a **UNESCO World Heritage Site in 1985**.
 
 > "Why here and not in some other place?" Rubi asks the mahout.
+>
 > "Look down," he says. The elephant''s feet are in water.
 
 Kaziranga lies on the **south bank of the Brahmaputra**. Every year the flood covers most of it. That sounds bad, but the flood brings new soil and kills the old weeds, and so tall grass comes up fresh every year. **Rhinos eat grass.** No flood, no grass; no grass, no rhino.
@@ -14171,6 +14192,7 @@ Two parks are left, both near **Tinsukia** and **Dibrugarh**.
 ## Part 5: What is a sanctuary, and why not make all of them parks?
 
 > "If a park is better, why not make everything a park?" asks Rubi.
+>
 > "Because people live there too," says the range officer.
 
 In a **national park** the rule is strict: no grazing, no private rights. In a **wildlife sanctuary** some use by local people can be allowed. So a small forest with villages around it is easier to save as a sanctuary. Assam has **17** or more of them. The exam asks only a few, and each has a hook.
@@ -14265,6 +14287,7 @@ Three kinds of work happened, and every job in the world falls into one of these
 Now add the value added by **everybody in Assam for one year**: Junali, the factory, the truck, the teacher, the doctor. That one number is Assam''s **GSDP**, the Gross State Domestic Product. For the whole country the same thing is called GDP.
 
 > "Why only the *added* value?" asks Junali''s son. "Why not add up all the prices?"
+>
 > "Because my ₹25 is already sitting inside the factory''s price," she says. "If you add both, you count my leaves twice."
 
 ## Part 2: Did we really grow, or did only the prices grow?
@@ -14488,6 +14511,7 @@ None of these has to be returned. So all four together are called **revenue rece
 Then Mrs Saikia writes a fifth line: **bank loan**. She writes it on a separate page.
 
 > "Why separate?" he asks. "Money is money."
+>
 > "Because this one will come back to eat us," she says.
 
 A loan is a **capital receipt**. *It brings a debt.* That is the whole difference.
@@ -16150,6 +16174,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 ## Evening 1: Which part of the Sun do we see?
 
 > "I see the whole Sun," says Aita.
+>
 > "You see its skin."
 
 The heat is made in the **core**. It takes a very long time to come out. The light at last escapes from a thin layer, and this is the one our eyes get: the **photosphere** (*photo* = light). Above it is the thin **chromosphere** and then the huge, faint **corona**, like the glow around a street lamp in fog. The corona is always there, but the photosphere is so bright that it hides it. Only in a **total eclipse**, when the Moon covers the bright skin, can you see the corona.
@@ -17808,6 +17833,7 @@ In Paris in 2015 India had promised: *by 2030, half of our capacity will not bur
 The biggest part of it is the sun. **Solar: 2.8 GW in 2014, about 175 GW now.** Wind about 59, big hydro about 57 (in GW), nuclear about 8.8.
 
 > Bikram''s daughter says, "So more than half of our electricity is clean!"
+>
 > "No," says Bikram. "Listen carefully. This is the question that everyone gets wrong."
 
 **Capacity** is how much a plant *can* make. **Generation** is how much it *did* make. A solar plant of 100 MW sleeps all night. A coal plant of 100 MW works at midnight also. So **coal still makes most of the electricity**.
@@ -17956,6 +17982,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 **12 January.** The old and trusted **PSLV**, flight C62, carries a watching satellite, **EOS-N1**, with the name **Anvesha** (*anveshan* = search), and 15 small ones. It rises well. Then something goes wrong in the upper part, and it never reaches orbit. The children are silent.
 
 > "Do we draw it?" asks one.
+>
 > "We draw this one biggest," says Tara. "Science that hides its failures is not science."
 
 ## April: people go round the Moon again
@@ -18258,6 +18285,7 @@ From Assam, five got the **Padma Shri**. They are in the Assam lesson.
 ## Part 3: Books, and one small word
 
 > "Booker, International Booker, what is the difference?" asks a student.
+>
 > "Did somebody have to **translate** it?" says baideo. "Then it is the International one."
 
 - **Booker 2026**, written in English: **M. John Harrison**, *The End of Everything*.

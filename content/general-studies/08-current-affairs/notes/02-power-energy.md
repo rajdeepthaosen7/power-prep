@@ -15,6 +15,7 @@ In Paris in 2015 India had promised: *by 2030, half of our capacity will not bur
 The biggest part of it is the sun. **Solar: 2.8 GW in 2014, about 175 GW now.** Wind about 59, big hydro about 57 (in GW), nuclear about 8.8.
 
 > Bikram's daughter says, "So more than half of our electricity is clean!"
+>
 > "No," says Bikram. "Listen carefully. This is the question that everyone gets wrong."
 
 **Capacity** is how much a plant *can* make. **Generation** is how much it *did* make. A solar plant of 100 MW sleeps all night. A coal plant of 100 MW works at midnight also. So **coal still makes most of the electricity**.

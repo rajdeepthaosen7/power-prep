@@ -25,6 +25,7 @@ None of these has to be returned. So all four together are called **revenue rece
 Then Mrs Saikia writes a fifth line: **bank loan**. She writes it on a separate page.
 
 > "Why separate?" he asks. "Money is money."
+>
 > "Because this one will come back to eat us," she says.
 
 A loan is a **capital receipt**. *It brings a debt.* That is the whole difference.

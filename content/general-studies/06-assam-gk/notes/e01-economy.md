@@ -19,6 +19,7 @@ Three kinds of work happened, and every job in the world falls into one of these
 Now add the value added by **everybody in Assam for one year**: Junali, the factory, the truck, the teacher, the doctor. That one number is Assam's **GSDP**, the Gross State Domestic Product. For the whole country the same thing is called GDP.
 
 > "Why only the *added* value?" asks Junali's son. "Why not add up all the prices?"
+>
 > "Because my ₹25 is already sitting inside the factory's price," she says. "If you add both, you count my leaves twice."
 
 ## Part 2: Did we really grow, or did only the prices grow?

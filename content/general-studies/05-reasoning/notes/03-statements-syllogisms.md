@@ -39,6 +39,7 @@ II falls
 Second case, and it is the other way round. A conclusion comes **after** the statement. An assumption lies **under** it, like the ground under a chair. You see only the chair.
 
 > A shop writes: "Use our toothpaste for whiter teeth."
+>
 > Why would they write it, unless they believed that people *want* white teeth?
 
 They never said it. But take it away and the advertisement is foolish. So the test is: **suppose it is false. Does the statement become foolish?** If yes, it was assumed.

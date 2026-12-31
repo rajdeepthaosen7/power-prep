@@ -3,6 +3,7 @@ This lesson is a mixed bag: the Sun, vaccines, capitals, army operations, sport.
 ## Evening 1: Which part of the Sun do we see?
 
 > "I see the whole Sun," says Aita.
+>
 > "You see its skin."
 
 The heat is made in the **core**. It takes a very long time to come out. The light at last escapes from a thin layer, and this is the one our eyes get: the **photosphere** (*photo* = light). Above it is the thin **chromosphere** and then the huge, faint **corona**, like the glow around a street lamp in fog. The corona is always there, but the photosphere is so bright that it hides it. Only in a **total eclipse**, when the Moon covers the bright skin, can you see the corona.

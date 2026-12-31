@@ -17,6 +17,7 @@ Before they start, Harish-khura draws Assam on the back of a rice bag. It looks 
 Why two valleys and not one? Because the hills stand between them, so water on one side runs to the Brahmaputra and water on the other side to the Barak. The two valleys also differ in language and history for the same reason: for centuries it was hard to cross.
 
 > "And who are our neighbours?" asks Nitul.
+>
 > "Count round the clock," says the uncle.
 
 Seven states touch Assam: **Arunachal Pradesh, Nagaland, Manipur, Mizoram, Tripura, Meghalaya** and **West Bengal**. Two countries touch it: **Bhutan** in the north and **Bangladesh** in the south-west. **Sikkim does not touch Assam**, and neither does China or Myanmar. That is the usual trap. West Bengal matters most, because the thin strip there, the **Siliguri corridor** or "Chicken's Neck", is the only land link between the North-East and the rest of India.
@@ -30,6 +31,7 @@ The boat waits near **Sadiya**. Here Nitul sees something strange. Three big riv
 The **Siang** (also called **Dihang**), the **Dibang** and the **Lohit** meet near here. Only **after** they meet do we say **Brahmaputra**.
 
 > "So where was it before?" 
+>
 > "In Tibet," says Harish-khura. "It starts near Kailash as a cold thin stream and runs *east* for more than a thousand kilometres behind the Himalaya. There they call it **Yarlung Tsangpo**. Then it finds a gap, turns sharply south, and falls into Arunachal. There it is the Siang. Here it is ours."
 
 It is like one person with a pet name at home, a full name at school and an employee number in office. In Bangladesh it gets one more name, **Jamuna**.
@@ -89,6 +91,7 @@ about 1.3 km and 2.3 km
 ## Part 4: The rivers that join on the way
 
 > Nitul sees that the rivers coming from the right are wide, pale and full of sand. The ones from the left are narrow, brown and twisting.
+>
 > "Why are they so different, Khura?"
 
 Going down the river, the **right hand is the north bank** and the **left hand is the south bank**.
@@ -173,6 +176,7 @@ the nearest option
 How this wealth became money is the story of the lesson on **Assam's economy**.
 
 > At Dhubri the boat stops. Bangladesh is just ahead. Nitul closes his eyes and finds that he can see it all, from Sadiya to here, in order.
+>
 > "Now," says Harish-khura, "you may buy the book."
 
 ## Short summary for the exam

@@ -17,6 +17,7 @@ Moni's shop sold 18 of its 24 umbrellas. The next shop sold 30 of its 50. Who di
 Tarun marks an umbrella at ₹100. Demand is good, so he raises it by 20%. It becomes 120. Then rain stops, and he cuts it by 20%.
 
 > "So we are back at 100," says Moni.
+>
 > "Are we?" He writes: 20% of **120** is 24. 120 − 24 = **96**.
 
 The first 20% was of 100. The second 20% was of 120. **Same percent, bigger base, bigger cut.** So up 20 and down 20 is always a loss.
