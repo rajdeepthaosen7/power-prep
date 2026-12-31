@@ -1249,7 +1249,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-31-gs-vocabulary-story', 1, 'lesson', 'Synonyms and antonyms', 'Paper II: General Studies', '/study/general-studies/c/english-vocabulary?topic=gs-en-words'),
   ('2026-12-31-gs-vocabulary-story', 2, 'lesson', 'Idioms, one-word substitution, collective nouns, spellings', 'Paper II: General Studies', '/study/general-studies/c/english-vocabulary?topic=gs-en-idioms'),
   ('2026-12-31-gs-vocabulary-story', 3, 'lesson', 'English vocabulary at a glance', 'Paper II: General Studies', '/study/general-studies/c/english-vocabulary?topic=gs-en-vocab-chapter-summary'),
-  ('2026-12-31-gs-vocabulary-story', 4, 'pr', 'Content PR #234', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/234'),
+  ('2026-12-31-gs-vocabulary-story', 4, 'pr', 'Content PR #235', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/235'),
   ('2026-12-31-lfc-gate-examples', 1, 'chapter', 'Ch 11. Load frequency control', 'Power Systems', '/study/power-systems/c/load-frequency-control'),
   ('2026-12-31-linear-algebra-why', 1, 'chapter', 'Ch 1. Linear algebra', 'Maths book', '/study/engineering-maths/c/linear-algebra'),
   ('2026-12-31-logic-converters-full', 1, 'chapter', 'Ch 4. Logic families and data converters', 'Analog & Digital', '/study/analog-digital/c/logic-families-converters'),
