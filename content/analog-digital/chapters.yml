@@ -69,7 +69,10 @@ chapters:
     dir: 06-transistors-amplifiers
     topics:
       - {slug: ad6-bjt, name: "BJT regions, biasing and gain", note: 01-bjt.md}
+      - {slug: ad6-amplifiers, name: "How a transistor amplifies", note: 03-amplifiers.md}
       - {slug: ad6-mosfet-feedback, name: "MOSFET amplifiers and feedback", note: 02-mosfet-feedback.md}
+      - {slug: ad6-feedback, name: "Negative feedback", note: 04-feedback.md}
+      - {slug: ad6-chapter-summary, name: "Chapter 6 at a glance", note: 05-chapter-summary.md}
     name: Transistors and amplifiers
     sort: 6
     description: BJT and MOSFET biasing and regions, small-signal amplifiers, current mirrors, gain in dB, feedback amplifiers, power amplifiers.

@@ -71,7 +71,10 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'diodes'), 'Zener regulator and special diodes', 'ad5-zener', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'diodes'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('diode-circuits-7', 'diode-rectifiers-peak-inverse-voltage-160', 'zener-regulator-162', 'semiconductor-devices-mos-capacitor-327');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'transistors-amplifiers'), 'BJT regions, biasing and gain', 'ad6-bjt', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
-INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'transistors-amplifiers'), 'MOSFET amplifiers and feedback', 'ad6-mosfet-feedback', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'transistors-amplifiers'), 'How a transistor amplifies', 'ad6-amplifiers', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'transistors-amplifiers'), 'MOSFET amplifiers and feedback', 'ad6-mosfet-feedback', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'transistors-amplifiers'), 'Negative feedback', 'ad6-feedback', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'transistors-amplifiers'), 'Chapter 6 at a glance', 'ad6-chapter-summary', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'transistors-amplifiers'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('bjt-biasing-region-of-operation-8', 'bjt-current-mirror-210', 'bjt-small-signal-amplifier-11', 'mosfet-region-of-operation-317', 'mosfet-small-signal-amplifier-325', 'mosfet-amplifiers-small-signal-334', 'amplifier-gain-in-db-158', 'feedback-amplifiers-impedance-240', 'power-amplifiers-push-pull-efficiency-178');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'op-amps'), 'The op-amp and its ideal model', 'ad7-basics', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'op-amps'), 'Feedback: negative or positive, and its four types', 'ad7-feedback', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -3232,114 +3235,365 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="164.3" y="231.2" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">while current changes a lot</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-bjt'), 1, 'BJT regions, biasing and gain', 'A transistor is a valve where a small current at the base controls a much bigger current at the collector. To use it as an amplifier we park it in the middle of its range (the Q point) so the signal can swing both ways. To use it as a switch we push it fully on (saturation) or fully off (cut-off). Most questions are about finding that Q point.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-bjt'), 1, 'BJT regions, biasing and gain', '## The idea: a small stream opens a big gate
+
+Think of a canal with a big gate. The gate is moved by a small side stream: a little more water there, and the gate opens wide. The energy of the big flow does not come from the small stream. It comes from the canal. The small stream only **commands**.
+
+A transistor is this gate for current. A small base current commands a large collector current. The energy comes from the supply $V_{CC}$. Two uses follow:
+
+- **Amplifier:** hold the gate half open and wiggle it.
+- **Switch:** fully open or fully shut.
 
 ## BJT basics
 
+### How it is built
+
+Take two p-n junctions back to back: n-p-n. Three parts with three sizes, and the sizes are the whole secret.
+
+- **Emitter:** very heavily doped. It has plenty of electrons to send.
+- **Base:** very **thin** and lightly doped. Few holes live there.
+- **Collector:** large, to get rid of the heat.
+
+### What happens inside
+
+Two batteries: base-emitter **forward**, collector-base **reverse**.
+
+1. The forward bias lowers the wall between emitter and base. A crowd of electrons walks into the base.
+2. In the base they should meet holes and vanish. But the base is thin and holes are few. Only about 1 in 100 meets one.
+3. The other 99 reach the border of the collector. There the field of the reverse-biased junction pulls them over, as water falls over the edge of a waterfall.
+4. The few holes that were used up must be delivered again from outside. **That is the base current.**
+
+![Inside an npn transistor: 99 of 100 electrons fall through to the collector](fig:ad6-inside)
+
+So the share that arrives is $\alpha\approx0.99$. The collector current is 99 parts, the base current 1 part, and the ratio of the two is $\beta = 99$.
+
 ```formula
-$$I_E = I_C + I_B, \qquad I_C = \beta I_B, \qquad \alpha = \frac{I_C}{I_E} = \frac{\beta}{1 + \beta}$$
+$$I_E = I_C + I_B$$
+$$\alpha = \frac{I_C}{I_E}, \qquad \beta = \frac{I_C}{I_B} = \frac{\alpha}{1 - \alpha}, \qquad \alpha = \frac{\beta}{1 + \beta}$$
+$$I_E = (\beta + 1)I_B$$
 ```
+
+**Why does $I_C$ hardly depend on the collector voltage?** Once the electrons reach the edge they fall over it, whether the waterfall is 2 m or 10 m high. So the collector acts as a **current source**. (A small dependence remains: more reverse voltage widens the depletion layer, the base gets thinner, and a few more electrons arrive. This is the **Early effect**.)
+
+**Can two diodes soldered back to back do the same?** No. Between them is a long wire full of electrons. Nobody would get across as in the thin base.
+
+```example Worked example 1: a small change in α, a large one in β
+A transistor has $\alpha = 0.98$. Another has $\alpha = 0.99$. Find both $\beta$.
+:::given $\given{\alpha = 0.98,\ 0.99}$
+:::find $\beta$
+:::idea $1 - \alpha$ is the part that gets lost. It halves.
+:::step First.
+$0.98/0.02 = 49$
+:::step Second.
+$0.99/0.01 = 99$
+:::answer $\ans{49\ \text{and}\ 99}$
+:::remember **This is why β differs so much from piece to piece.** A good circuit must not depend on it.
+```
+
+**The leakage.** The reverse junction leaks a little: $I_{CBO}$. It enters the base and is amplified like any base current. So
+
+$$I_C = \beta I_B + (1 + \beta)I_{CBO}$$
+
+It doubles for every 10 °C, and so a transistor can heat itself up: more heat, more leakage, more current, more heat. This is **thermal runaway**, and it is one reason why we need good biasing.
 
 ## Regions of operation
 
+There are two junctions, each forward or reverse. That gives four cases.
+
 | Region | BE junction | CB junction | Use |
 |---|---|---|---|
-| **Cut-off** | reverse | reverse | switch OFF |
+| **Cut-off** | reverse | reverse | switch off |
 | **Active** | forward | reverse | **amplifier** |
-| **Saturation** | forward | **forward** | switch ON ($V_{CE,sat} \approx 0.2$ V) |
-| Reverse active | reverse | forward | rarely used |
+| **Saturation** | forward | **forward** | switch on, $V_{CE}\approx0.2$ V |
+| Reverse active | reverse | forward | rare |
+
+### What is saturation?
+
+The base commands $\beta I_B$. But the current comes through $R_C$ from the supply, and the supply can push at most $(V_{CC} - 0.2)/R_C$ through it. If the base asks for more than this, it doesn''t get it. The gate is wide open, but the canal has no more water. That is saturation.
 
 ```remember
-**Test for saturation:** find $I_B$, then $\beta I_B$. If this is more than the largest possible collector current $\dfrac{V_{CC} - V_{CE,sat}}{R_C}$, the transistor is **saturated**.
-```
-
-```example Active or saturated?
-:::given
-$V_{CC} = 10$ V, $R_B = 100$ kΩ from 10 V, $R_C = 2$ kΩ, $\beta = 100$, $V_{BE} = 0.7$ V.
-:::find
-Region.
-:::idea The base asks for 9.3 mA, but the collector resistor can only let 4.9 mA through.
-:::step $I_B = (10 - 0.7)/100\text{ k}$
-$93$ µA
-:::step $\beta I_B$
-$9.3$ mA
-:::step Maximum $I_C = (10 - 0.2)/2\text{ k}$
-$4.9$ mA < 9.3 mA
-:::answer
-**Saturated** ($I_C = 4.9$ mA, $V_{CE} = 0.2$ V).
-:::remember **βI_B > I_C,max → saturated.**
+**Test:** compute what the base **asks for**, $\beta I_B$, and what the collector circuit **can give**, $\dfrac{V_{CC} - 0.2}{R_C}$. **The smaller of the two is the real current.** If "can give" is smaller: saturated.
 ```
 
 ![BJT output characteristics with the dc load line and the Q point](fig:ad6-bjt)
 
+**The load line.** $V_{CE} = V_{CC} - I_CR_C$ is a straight line in the picture of the curves. The transistor must obey its own curve and this line. So it sits where they cross: the **Q point**. More base current moves it up the line, until it hits the left wall (saturation).
+
+```example Worked example 2: active or saturated?
+$V_{CC} = 10$ V, $R_B = 100$ kΩ from 10 V, $R_C = 2$ kΩ, $\beta = 100$, $V_{BE} = 0.7$ V. Which region?
+:::given $\given{10\ \text{V}},\ \given{100\ \text{k}\Omega},\ \given{2\ \text{k}\Omega},\ \given{\beta = 100}$
+:::find region, $I_C$
+:::idea Asks for, can give.
+:::step Base current.
+$9.3/100 = 93$ µA
+:::step It asks for
+$100\times93\ \mu\text{A} = 9.3$ mA
+:::step The circuit can give
+$9.8/2 = 4.9$ mA
+:::answer $\ans{\text{saturated},\ I_C = 4.9\ \text{mA}}$
+:::remember **The smaller one wins.**
+```
+
+```example Worked example 3: with a Zener in the base (GATE 2011)
+A 5 V Zener feeds the base through 1 kΩ and a diode. $R_C = 2.2$ kΩ on 12 V, $\beta = 30$. Drops 0.7 V each, $V_{CE,sat} = 0.2$ V. Find $I_C$.
+:::given $\given{5\ \text{V}},\ \given{1\ \text{k}\Omega},\ \given{2.2\ \text{k}\Omega},\ \given{12\ \text{V}},\ \given{\beta = 30}$
+:::find $I_C$
+:::idea Base loop first, then the test.
+:::step Base current: 5 V minus two drops.
+$3.6/1 = 3.6$ mA
+:::step Asks for.
+$30\times3.6 = 108$ mA
+:::step Can give.
+$11.8/2.2 = 5.36$ mA
+:::answer $\ans{I_C = 5.36\ \text{mA (saturated)}}$
+:::remember **108 mA is the trap: β times without the test.**
+```
+
+```example Worked example 4: the largest collector resistor (GATE 2014)
+5 V drives the base through 2 kΩ. The collector goes through $R_C$ to 5 V. $\beta = 100$. The transistor must stay active. Find the largest $R_C$.
+:::given $\given{5\ \text{V}},\ \given{2\ \text{k}\Omega},\ \given{\beta = 100}$
+:::find $R_{C,max}$
+:::idea At the border both numbers are equal.
+:::step Base current and collector current.
+$4.3/2 = 2.15$ mA, $215$ mA
+:::step The drop may be at most $5 - 0.2$.
+$R_C = 4.8/0.215$
+:::answer $\ans{R_C = 22.3\ \Omega}$
+:::remember **A large R_C drives it into saturation.**
+```
+
+```example Worked example 5: a second path at the base (GATE 2006)
+$V_i = 5$ V goes through 15 kΩ to the base. From the base 100 kΩ lead to $-12$ V. $R_C = 2.2$ kΩ on 12 V, $\beta = 30$. Which region?
+:::given $\given{5\ \text{V}},\ \given{15,\ 100\ \text{k}\Omega},\ \given{-12\ \text{V}},\ \given{\beta = 30}$
+:::find region
+:::idea The base sits at 0.7 V. Add up the currents at this node.
+:::step In through 15 kΩ.
+$4.3/15 = 0.287$ mA
+:::step Away through 100 kΩ.
+$12.7/100 = 0.127$ mA
+:::step Left for the base; asks for.
+$0.16$ mA, $4.8$ mA
+:::step Can give.
+$11.8/2.2 = 5.4$ mA: more than 4.8
+:::answer $\ans{\text{active}}$
+:::remember **Kirchhoff at the base first.**
+```
+
 ## Biasing
 
-The **voltage-divider bias** with an emitter resistor is the most stable: $V_B = V_{CC}\dfrac{R_2}{R_1 + R_2}$, $V_E = V_B - 0.7$, $I_E = V_E/R_E$. The emitter resistor gives negative feedback that keeps $I_C$ steady against changes in $\beta$ and temperature.
+Biasing means: choose the resistors so that the Q point sits in the middle, and **stays there**. The enemies are $\beta$ (different in each piece) and heat.
+
+### One tool for all: the emitter resistor seen from the base
+
+The base loop contains $R_E$. But through $R_E$ flows $I_E = (\beta + 1)I_B$, not $I_B$. So its drop is $I_B(\beta + 1)R_E$. **Seen from the base, $R_E$ looks $(\beta + 1)$ times larger.**
 
 ```formula
-Stability factor $S = \dfrac{\partial I_C}{\partial I_{CO}}$: fixed bias $S = 1 + \beta$ (poor); voltage-divider bias $S$ small (good).
+$$I_B = \frac{V_{BB} - V_{BE}}{R_B + (\beta + 1)R_E}$$
+```
+
+And the other way round: **seen from the emitter, a base resistor looks $(\beta + 1)$ times smaller.** These two sentences solve half of all GATE questions on transistors.
+
+### Fixed bias, and why it is bad
+
+$R_B$ from the supply to the base, no $R_E$. $I_B$ is fixed, so $I_C = \beta I_B$ changes exactly as $\beta$ does. Replace the transistor and the Q point runs away.
+
+### The cure: an emitter resistor
+
+Suppose $I_C$ rises for some reason. Then the drop over $R_E$ rises and lifts the emitter. The base voltage is held. So $V_{BE}$ gets smaller, and the transistor closes a little. **The circuit corrects itself.** This is negative feedback.
+
+To hold the base voltage, use a **voltage divider**. If the divider current is much larger than $I_B$:
+
+$$V_B = V_{CC}\frac{R_2}{R_1 + R_2}, \qquad V_E = V_B - 0.7, \qquad I_E = \frac{V_E}{R_E}$$
+
+$\beta$ does not appear at all! If the divider is weak, use its Thevenin source and the formula above.
+
+![Voltage-divider bias: the base is held, the emitter resistor corrects](fig:ad6-bias)
+
+**Stability factor.** Differentiate $I_C = \beta I_B + (1 + \beta)I_{CO}$ with respect to $I_C$: $1 = \beta\dfrac{dI_B}{dI_C} + \dfrac{1 + \beta}{S}$. In the divider circuit the base loop gives $\dfrac{dI_B}{dI_C} = -\dfrac{R_E}{R_B + R_E}$. So
+
+```formula
+$$S = \frac{dI_C}{dI_{CO}} = \frac{1 + \beta}{1 + \beta\dfrac{R_E}{R_B + R_E}}$$
+Fixed bias ($R_E = 0$): $S = 1 + \beta$, bad. Large $R_E$, small $R_B$: $S\to1$, best.
+```
+
+```example Worked example 6: base resistor and emitter resistor (GATE 2003)
+4 V feeds the base through 33 kΩ. $R_E = 3.3$ kΩ, $h_{FE} = 99$, $V_{BE} = 0.7$ V. Find $I_C$.
+:::given $\given{4\ \text{V}},\ \given{33\ \text{k}\Omega},\ \given{3.3\ \text{k}\Omega},\ \given{\beta + 1 = 100}$
+:::find $I_C$
+:::idea Look from the emitter: 33 kΩ looks like 0.33 kΩ.
+:::step Loop from the emitter''s point of view.
+$I_E = 3.3/(3.3 + 0.33)$
+:::step $I_C$ is almost the same.
+$\approx I_E$
+:::answer $\ans{I_C\approx\dfrac{3.3}{3.63} = 0.91\ \text{mA}}$
+:::remember **Base to emitter: divide by β + 1.**
+```
+
+```example Worked example 7: a weak divider (GATE 2024)
+$R_1 = 100$ kΩ, $R_2 = 50$ kΩ, $R_C = 2$ kΩ, $R_E = 1$ kΩ, 12 V, $\beta = 100$. Find $I_C$ and $V_{CE}$.
+:::given $\given{100,\ 50\ \text{k}\Omega},\ \given{2,\ 1\ \text{k}\Omega},\ \given{12\ \text{V}}$
+:::find $I_C$, $V_{CE}$
+:::idea The divider is weak, so take Thevenin.
+:::step Thevenin source.
+$4$ V behind $100\parallel50 = 33.3$ kΩ
+:::step Base current.
+$3.3/(33.3 + 101) = 24.6$ µA
+:::step Collector current.
+$2.46$ mA
+:::step Voltage left over.
+$12 - 2.46\times2 - 2.48\times1$
+:::answer $\ans{I_C = 2.46\ \text{mA},\ V_{CE} = 4.6\ \text{V}}$
+:::remember **Without Thevenin you get 3.3 mA: wrong.**
+```
+
+```example Worked example 8: collector feedback (GATE 2015)
+$R_C$ goes from 15 V to the collector, $R_B$ from the collector to the base. The emitter is grounded. $\beta = 75$, $V_C = 9$ V. Find $R_B/R_C$.
+:::given $\given{15\ \text{V}},\ \given{V_C = 9\ \text{V}},\ \given{\beta = 75}$
+:::find $R_B/R_C$
+:::idea Through $R_C$ flow both currents, $76I_B$. Through $R_B$ only $I_B$.
+:::step Drop over $R_C$.
+$6 = 76I_BR_C$
+:::step Drop over $R_B$.
+$9 - 0.7 = 8.3 = I_BR_B$
+:::step Divide.
+$R_B/R_C = 8.3\times76/6$
+:::answer $\ans{105}$
+:::remember **R_C carries β + 1 parts here.** It corrects itself too: more $I_C$, lower $V_C$, less $I_B$.
+```
+
+```example Worked example 9: a pnp from the top (GATE 2021)
+A pnp has $R_E = 1.2$ kΩ from 12 V to the emitter and $R_C = 3.3$ kΩ from the collector to ground. $R_1 = 4.7$ kΩ from 12 V to the base, $R_2$ from the base to ground. $\beta = 100$. $R_C$ shall drop 5 V. Find $R_2$.
+:::given $\given{V_{RC} = 5\ \text{V}},\ \given{\beta = 100}$, a pnp: all currents turned round
+:::find $R_2$
+:::idea Start where you know something, and climb: collector, emitter, base.
+:::step Collector and emitter current.
+$5/3.3 = 1.515$ mA, $1.53$ mA
+:::step Emitter and base voltage.
+$12 - 1.84 = 10.16$ V, $10.16 - 0.7 = 9.46$ V
+:::step Current of $R_1$; the base of a pnp gives its current **out**.
+$2.54/4.7 = 0.540$ mA, $+0.015$ mA
+:::step Ohm for $R_2$.
+$9.46/0.555$
+:::answer $\ans{R_2 = 17.06\ \text{k}\Omega}$
+:::remember **pnp: the same with everything upside down.**
+```
+
+## Current mirror
+
+Two equal transistors with their bases joined and their emitters joined have the same $V_{BE}$. Same transistor, same $V_{BE}$: **same current**. Now let a resistor set the current in the first one (collector joined to base, so that it works as a diode). The second one copies it, whatever is connected to its collector.
+
+![Current mirror: the left side sets the current, the right side copies it](fig:ad6-mirror)
+
+```example Worked example 10: count the junctions (GATE 2004 and 2008)
+Emitters at $-5$ V. The left collector, joined to its base, goes through 1 kΩ to ground. (a) Find the current on the right. (b) Now a diode is added in series with the 1 kΩ.
+:::given $\given{5\ \text{V}},\ \given{1\ \text{k}\Omega}$, drops 0.7 V
+:::find $I$
+:::idea Only the left side decides.
+:::step (a) One junction in the path.
+$(5 - 0.7)/1 = 4.3$ mA
+:::step (b) Two junctions.
+$(5 - 1.4)/1 = 3.6$ mA
+:::answer $\ans{4.3\ \text{mA},\ 3.6\ \text{mA}}$
+:::remember **The voltage at the right collector does not matter.**
+```
+
+```example Worked example 11: a very small current (GATE 2017)
+The left transistor carries 1 mA. The right one has a resistor $R$ in its emitter and shall carry 1 µA. $V_T = 25$ mV. Find $R$.
+:::given $\given{1\ \text{mA}},\ \given{1\ \mu\text{A}},\ \given{V_T = 25\ \text{mV}}$
+:::find $R$
+:::idea $R$ takes the difference of the two $V_{BE}$. From $I = I_Se^{V/V_T}$ this is $V_T\ln(I_1/I_2)$.
+:::step Difference.
+$25\ln1000 = 172.7$ mV
+:::step Ohm with 1 µA.
+$172.7\ \text{mV}/1\ \mu\text{A}$
+:::answer $\ans{R = 172.7\ \text{k}\Omega}$
+:::remember **This is the Widlar source: small currents without giant resistors.**
 ```
 
 ## Small-signal amplifier
 
-```formula
-$$g_m = \frac{I_C}{V_T}, \qquad r_\pi = \frac{\beta}{g_m}$$
-Common emitter (no $R_E$ bypass issues): $$A_v = -g_mR_C = -\frac{\beta R_C}{r_\pi}$$
-With an unbypassed $R_E$: $A_v \approx -\dfrac{R_C}{R_E}$.
-```
+The full lesson is the next one, "How a transistor amplifies". In short:
 
-| Configuration | Voltage gain | Current gain | $Z_{in}$ | $Z_{out}$ | Phase |
-|---|---|---|---|---|---|
-| **CE** | high | high | medium | medium-high | **180°** |
-| **CB** | high | ≈ 1 | low | high | 0° |
-| **CC (emitter follower)** | ≈ 1 | high | high | low | 0° |
+```formula
+$$g_m = \frac{I_C}{V_T}, \qquad r_\pi = \frac{\beta}{g_m}, \qquad A_v = -g_mR_C$$
+With $R_E$ not bypassed: $A_v\approx-\dfrac{R_C}{R_E}$.
+```
 
 ## Gain in decibels
 
-```formula
-Power: $G_{dB} = 10\log\dfrac{P_2}{P_1}$; voltage (same impedance): $G_{dB} = 20\log\dfrac{V_2}{V_1}$.
-Cascade: total dB gain = sum of stage gains.
-```
+Also in the next lesson. Power: $10\log(P_2/P_1)$. Voltage: $20\log(V_2/V_1)$. Stages in a row: add the decibels.
 
-```example From dB to volts
-:::given
-Voltage gain 15 dB, input 0.8 V.
-:::find
-Output.
-:::idea dB is a way to count factors; go back with ten to the power.
-:::step $10^{15/20}$
-$5.62$
-:::step $0.8\times5.62$
-$4.5$ V
-:::answer
-**4.5 V.**
-:::remember **Voltage: 10^(dB/20). 6 dB ≈ × 2.**
-```
+## The reason behind each result
 
-```example Cable loss
-:::given
-Only 5 % of the input power reaches the end of a cable.
-:::find
-Loss in dB.
-:::idea A twentieth arrives. For power the logarithm is taken ten times.
-:::step $10\log(1/0.05) = 10\log20$
-$13.0$
-:::answer
-**13 dB.**
-:::remember **Power: 10 log. Half = 3 dB, a tenth = 10 dB.**
+```remember
+- **$\beta$ is large:** the base is thin and has few holes.
+- **Collector = current source:** whoever reaches the edge falls over it.
+- **Saturation:** the base asks for more than $R_C$ lets through.
+- **$R_E$ stabilises:** more current lifts the emitter and closes the transistor a little.
+- **Mirror:** same $V_{BE}$, same current.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- $I_C = \beta I_B$, $I_E = I_B + I_C$, $\alpha = \beta/(1+\beta)$.
-- Active region: BE forward, BC reverse. Saturation: both forward. Cut-off: both reverse.
-- Voltage-divider bias gives the most stable Q point.
-- CE: high voltage gain with 180° phase shift; CC (emitter follower): gain about 1, high input and low output resistance.
+- $\alpha$ and $\beta$, and one from the other.
+- Bias of the two junctions in each region.
+- The most stable bias: voltage divider.
+```
+
+### What GATE asks
+
+```remember
+- Region of operation, with the test.
+- Q point, or a resistor for a wanted Q point.
+- Current mirrors.
 ```
 
 **Typical GATE-style question:** A transistor has β = 99. Its α is (A) 0.99 (B) 0.9 (C) 1.01 (D) 0.5. Answer: (A)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-bjt') AND cs.slug = 'main'), 'ad6-inside', '<svg xmlns="http://www.w3.org/2000/svg" width="450" viewBox="0 0 450 240">
+<rect x="20.0" y="50.0" width="130.0" height="110.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.16" stroke-width="1.8"/>
+<rect x="150.0" y="50.0" width="34.0" height="110.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.14" stroke-width="1.8"/>
+<rect x="184.0" y="50.0" width="200.0" height="110.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.07" stroke-width="1.8"/>
+<text x="85.0" y="34.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">emitter n, crowded</text>
+<text x="167.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">base p, thin</text>
+<line x1="167.0" y1="26.0" x2="167.0" y2="48.0" stroke="#e5484d" stroke-width="1"/>
+<text x="290.0" y="34.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">collector n, large</text>
+<circle cx="36.0" cy="68.0" r="3.4" fill="#2f6bff"/>
+<circle cx="58.0" cy="68.0" r="3.4" fill="#2f6bff"/>
+<circle cx="80.0" cy="68.0" r="3.4" fill="#2f6bff"/>
+<circle cx="102.0" cy="68.0" r="3.4" fill="#2f6bff"/>
+<line x1="120.0" y1="68.0" x2="322.0" y2="68.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="330.0,68.0 322.0,71.6 322.0,64.4" fill="#2f6bff"/>
+<circle cx="42.0" cy="88.0" r="3.4" fill="#2f6bff"/>
+<circle cx="64.0" cy="88.0" r="3.4" fill="#2f6bff"/>
+<circle cx="86.0" cy="88.0" r="3.4" fill="#2f6bff"/>
+<circle cx="108.0" cy="88.0" r="3.4" fill="#2f6bff"/>
+<line x1="120.0" y1="88.0" x2="322.0" y2="88.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="330.0,88.0 322.0,91.6 322.0,84.4" fill="#2f6bff"/>
+<circle cx="36.0" cy="108.0" r="3.4" fill="#2f6bff"/>
+<circle cx="58.0" cy="108.0" r="3.4" fill="#2f6bff"/>
+<circle cx="80.0" cy="108.0" r="3.4" fill="#2f6bff"/>
+<circle cx="102.0" cy="108.0" r="3.4" fill="#2f6bff"/>
+<line x1="120.0" y1="108.0" x2="322.0" y2="108.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="330.0,108.0 322.0,111.6 322.0,104.4" fill="#2f6bff"/>
+<circle cx="42.0" cy="128.0" r="3.4" fill="#2f6bff"/>
+<circle cx="64.0" cy="128.0" r="3.4" fill="#2f6bff"/>
+<circle cx="86.0" cy="128.0" r="3.4" fill="#2f6bff"/>
+<circle cx="108.0" cy="128.0" r="3.4" fill="#2f6bff"/>
+<circle cx="36.0" cy="146.0" r="3.4" fill="#2f6bff"/>
+<circle cx="58.0" cy="146.0" r="3.4" fill="#2f6bff"/>
+<circle cx="80.0" cy="146.0" r="3.4" fill="#2f6bff"/>
+<circle cx="102.0" cy="146.0" r="3.4" fill="#2f6bff"/>
+<line x1="120.0" y1="146.0" x2="322.0" y2="146.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="330.0,146.0 322.0,149.6 322.0,142.4" fill="#2f6bff"/>
+<line x1="120.0" y1="128.0" x2="154.0" y2="128.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="162.0,128.0 154.0,131.6 154.0,124.4" fill="#2f6bff"/>
+<circle cx="168.0" cy="128.0" r="6.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.8"/>
+<line x1="168.0" y1="196.0" x2="168.0" y2="172.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="168.0,164.0 171.6,172.0 164.4,172.0" fill="#e5484d"/>
+<text x="168.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">I<tspan dy="4" font-size="78%">B</tspan><tspan dy="-4">: 1 part</tspan></text>
+<text x="70.0" y="184.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">I<tspan dy="4" font-size="78%">E</tspan><tspan dy="-4">: 100 parts</tspan></text>
+<text x="312.0" y="184.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">I<tspan dy="4" font-size="78%">C</tspan><tspan dy="-4">: 99 parts</tspan></text>
+<text x="225.0" y="230.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">arrows show electrons; current runs the other way</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-bjt') AND cs.slug = 'main'), 'ad6-bjt', '<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 310">
 <line x1="85.0" y1="274.0" x2="495.5" y2="274.0" stroke="currentColor" stroke-width="1.2"/>
 <polygon points="497.5,274.0 491.5,271.0 491.5,277.0" fill="currentColor"/>
@@ -3369,88 +3623,851 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="268.0" y="259.2" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">cut-off (IB = 0) along the axis</text>
 <text x="313.8" y="89.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">active region: IC = β IB (flat curves)</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-mosfet-feedback'), 1, 'MOSFET amplifiers and feedback', 'A MOSFET is controlled by voltage, not current: the gate is insulated, so it draws almost nothing. That makes it the switch inside every chip and power supply. The second half of the note is negative feedback, the trick of feeding part of the output back to the input to make an amplifier steady and predictable at the cost of some gain.
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-bjt') AND cs.slug = 'main'), 'ad6-bias', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 280">
+<line x1="60.0" y1="24.0" x2="220.0" y2="24.0" stroke="currentColor" stroke-width="2.2"/>
+<text x="234.0" y="24.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">V<tspan dy="4" font-size="78%">CC</tspan></text>
+<line x1="80.0" y1="24.0" x2="80.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="80.0,40.0 74.0,45.0 86.0,50.0 74.0,55.0 86.0,60.0 74.0,65.0 86.0,70.0 74.0,75.0 86.0,80.0 74.0,85.0 86.0,90.0 74.0,95.0 80.0,100.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="62.0" y="70.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">R<tspan dy="4" font-size="78%">1</tspan></text>
+<line x1="80.0" y1="100.0" x2="80.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="80.0" cy="130.0" r="3.5" fill="currentColor"/>
+<polyline points="80.0,160.0 74.0,165.0 86.0,170.0 74.0,175.0 86.0,180.0 74.0,185.0 86.0,190.0 74.0,195.0 86.0,200.0 74.0,205.0 86.0,210.0 74.0,215.0 80.0,220.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="62.0" y="190.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">R<tspan dy="4" font-size="78%">2</tspan></text>
+<line x1="80.0" y1="220.0" x2="80.0" y2="240.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="70.0" y1="240.0" x2="90.0" y2="240.0" stroke="currentColor" stroke-width="2.2"/><line x1="74.0" y1="244.0" x2="86.0" y2="244.0" stroke="currentColor" stroke-width="1.6"/><line x1="78.0" y1="248.0" x2="82.0" y2="248.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="80.0" y1="130.0" x2="164.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="180.0" y1="114.0" x2="180.0" y2="146.0" stroke="currentColor" stroke-width="3"/><line x1="164.0" y1="130.0" x2="180.0" y2="130.0" stroke="currentColor" stroke-width="1.6"/><line x1="180.0" y1="122.0" x2="200.0" y2="108.0" stroke="currentColor" stroke-width="1.6"/><line x1="200.0" y1="108.0" x2="200.0" y2="100.0" stroke="currentColor" stroke-width="1.6"/><line x1="180.0" y1="138.0" x2="194.3" y2="148.0" stroke="currentColor" stroke-width="1.6"/><polygon points="200.0,152.0 192.5,150.6 196.1,145.4" fill="currentColor"/><line x1="200.0" y1="152.0" x2="200.0" y2="160.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="200.0" y1="100.0" x2="200.0" y2="90.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="200.0,34.0 194.0,38.7 206.0,43.3 194.0,48.0 206.0,52.7 194.0,57.3 206.0,62.0 194.0,66.7 206.0,71.3 194.0,76.0 206.0,80.7 194.0,85.3 200.0,90.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="200.0" y1="24.0" x2="200.0" y2="34.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="216.0" y="62.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">R<tspan dy="4" font-size="78%">C</tspan></text>
+<polyline points="200.0,164.0 194.0,168.7 206.0,173.3 194.0,178.0 206.0,182.7 194.0,187.3 206.0,192.0 194.0,196.7 206.0,201.3 194.0,206.0 206.0,210.7 194.0,215.3 200.0,220.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="200.0" y1="160.0" x2="200.0" y2="164.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="200.0" y1="220.0" x2="200.0" y2="240.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="190.0" y1="240.0" x2="210.0" y2="240.0" stroke="currentColor" stroke-width="2.2"/><line x1="194.0" y1="244.0" x2="206.0" y2="244.0" stroke="currentColor" stroke-width="1.6"/><line x1="198.0" y1="248.0" x2="202.0" y2="248.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="216.0" y="192.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">R<tspan dy="4" font-size="78%">E</tspan></text>
+<text x="122.0" y="118.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">held</text>
+<text x="270.0" y="110.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">I<tspan dy="4" font-size="78%">C</tspan><tspan dy="-4"> rises</tspan></text><text x="270.0" y="130.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">→ emitter rises</text><text x="270.0" y="150.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">→ V<tspan dy="4" font-size="78%">BE</tspan><tspan dy="-4"> falls</tspan></text><text x="270.0" y="170.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">→ I<tspan dy="4" font-size="78%">C</tspan><tspan dy="-4"> falls back</tspan></text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-bjt') AND cs.slug = 'main'), 'ad6-mirror', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 230">
+<line x1="130.0" y1="22.0" x2="170.0" y2="22.0" stroke="currentColor" stroke-width="2.2"/>
+<text x="180.0" y="22.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">0 V</text>
+<polyline points="150.0,28.0 144.0,32.3 156.0,36.7 144.0,41.0 156.0,45.3 144.0,49.7 156.0,54.0 144.0,58.3 156.0,62.7 144.0,67.0 156.0,71.3 144.0,75.7 150.0,80.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="150.0" y1="22.0" x2="150.0" y2="28.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="134.0" y="54.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">1 k</text>
+<line x1="150.0" y1="82.0" x2="150.0" y2="96.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="150.0,104.0 146.4,96.0 153.6,96.0" fill="#e5484d"/>
+<text x="138.0" y="94.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="700">I</text>
+<line x1="150.0" y1="104.0" x2="150.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="134.0" x2="170.0" y2="166.0" stroke="currentColor" stroke-width="3"/><line x1="186.0" y1="150.0" x2="170.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/><line x1="170.0" y1="142.0" x2="150.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><line x1="150.0" y1="128.0" x2="150.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/><line x1="170.0" y1="158.0" x2="155.7" y2="168.0" stroke="currentColor" stroke-width="1.6"/><polygon points="150.0,172.0 153.9,165.4 157.5,170.6" fill="currentColor"/><line x1="150.0" y1="172.0" x2="150.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="150.0" cy="112.0" r="3.5" fill="currentColor"/>
+<line x1="150.0" y1="112.0" x2="192.0" y2="112.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="192.0" y1="112.0" x2="192.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="192.0" cy="150.0" r="3.5" fill="currentColor"/>
+<line x1="186.0" y1="150.0" x2="214.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="230.0" y1="134.0" x2="230.0" y2="166.0" stroke="currentColor" stroke-width="3"/><line x1="214.0" y1="150.0" x2="230.0" y2="150.0" stroke="currentColor" stroke-width="1.6"/><line x1="230.0" y1="142.0" x2="250.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/><line x1="250.0" y1="128.0" x2="250.0" y2="120.0" stroke="currentColor" stroke-width="1.6"/><line x1="230.0" y1="158.0" x2="244.3" y2="168.0" stroke="currentColor" stroke-width="1.6"/><polygon points="250.0,172.0 242.5,170.6 246.1,165.4" fill="currentColor"/><line x1="250.0" y1="172.0" x2="250.0" y2="180.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="150.0" y1="180.0" x2="150.0" y2="196.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="250.0" y1="180.0" x2="250.0" y2="196.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="130.0" y1="196.0" x2="270.0" y2="196.0" stroke="currentColor" stroke-width="2.2"/>
+<text x="280.0" y="196.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">−5 V</text>
+<line x1="250.0" y1="66.0" x2="250.0" y2="110.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="250.0,118.0 246.4,110.0 253.6,110.0" fill="#e5484d"/>
+<text x="264.0" y="90.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">I</text>
+<text x="284.0" y="90.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">the copy</text>
+<text x="200.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">same V<tspan dy="4" font-size="78%">BE</tspan><tspan dy="-4">, so the same current</tspan></text>
+<text x="84.0" y="150.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">sets it</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-amplifiers'), 1, 'How a transistor amplifies', '## The idea: wiggle a half-open gate
 
-## MOSFET
+The Q point holds the gate half open: a steady current flows. Now add a small signal at the base, a few millivolts. The base voltage wiggles, the collector current wiggles with it, and the current makes a **large** wiggle of voltage over $R_C$. That is amplification.
 
-```definition
-**Enhancement NMOS:** no channel at $V_{GS} = 0$; a channel forms when $V_{GS} > V_{TH}$. The gate is insulated (oxide), so the **gate current is zero**.
+The trick for the calculation: **look only at the wiggles**. The steady part is already done (bias). For the wiggles, a voltage that never changes is the same as ground.
+
+```remember
+**The signal picture of a circuit:**
+- $V_{CC}$ is ground (it doesn''t wiggle).
+- Large capacitors are wires.
+- The transistor is replaced by its small model.
 ```
+
+## The small model of a transistor
+
+**How strongly does the current follow the voltage?** $I_C = I_Se^{V_{BE}/V_T}$. Differentiate:
+
+$$g_m = \frac{dI_C}{dV_{BE}} = \frac{I_C}{V_T}$$
+
+At 1 mA: $1/26 = 38$ mA for each volt. It depends only on the current, not on the piece you bought. 
+
+**What does the source feel at the base?** The base current is $\beta$ times smaller than the collector current, so $i_b = g_mv_{be}/\beta$. The resistance is
+
+$$r_\pi = \frac{v_{be}}{i_b} = \frac{\beta}{g_m}$$
+
+**And looking into the emitter?** There the whole current flows, so the resistance is only $r_e = 1/g_m = 26\ \text{mV}/I_C$: 26 Ω at 1 mA. (The same as the $r_d$ of a diode.) And $r_\pi = \beta r_e$: again the rule "base sees $\beta$ times more".
+
+![The small model: a resistor at the base and a current source commanded by the base voltage](fig:ad6-pi)
 
 ```formula
-| Region | Condition | Drain current |
-|---|---|---|
-| Cut-off | $V_{GS} < V_{TH}$ | $0$ |
-| Triode (linear) | $V_{GS} > V_{TH}$, $V_{DS} < V_{GS} - V_{TH}$ | $k\left[(V_{GS} - V_{TH})V_{DS} - \frac12V_{DS}^2\right]$ |
-| **Saturation** (amplifier) | $V_{GS} > V_{TH}$, $V_{DS} \ge V_{GS} - V_{TH}$ | $\frac12k(V_{GS} - V_{TH})^2$ |
-Transconductance: $g_m = k(V_{GS} - V_{TH}) = \sqrt{2kI_D}$.
+$$g_m = \frac{I_C}{V_T}, \qquad r_\pi = \frac\beta{g_m}, \qquad r_e\approx\frac1{g_m}$$
 ```
 
-## MOSFET amplifiers
+## Common emitter: the gain, step by step
 
-| Configuration | Input / output | Voltage gain | Notes |
-|---|---|---|---|
-| **Common source** | gate / drain | $-g_mR_D$ (**inverting**) | main gain stage |
-| **Common gate** | source / drain | $+g_mR_D$ (**non-inverting**) | low input impedance |
-| **Common drain** (source follower) | gate / source | ≈ 1 | buffer; current gain **infinite** (ideal, no gate current) |
-
-```example Common-source gain
-:::given
-$R_D = 4.7$ kΩ, $g_m = 520$ µA/V.
-:::find
-Voltage gain.
-:::idea The gate voltage makes a current, the current a voltage on R_D. More current pulls the output down.
-:::step $A_v = -g_mR_D = -520\times10^{-6}\times4700$
-$-2.44$
-:::answer
-**−2.44.**
-:::remember **A = −g_mR_D.**
-```
-
-## Negative feedback
+1. $v_i$ is at the base, the emitter at ground: $v_{be} = v_i$.
+2. The current source draws $g_mv_i$.
+3. It comes through $R_C$. More current, larger drop, so the collector goes **down**: $v_o = -g_mv_iR_C$.
 
 ```formula
-$$A_f = \frac{A}{1 + A\beta}$$
-$A\beta$ = **loop gain**. If $A\beta \gg 1$: $A_f \approx 1/\beta$ (set by the passive feedback network).
+$$A_v = -g_mR_C = -\frac{\beta R_C}{r_\pi}$$
+```
+
+The minus sign is the 180° phase shift: input up, output down.
+
+**With a load** $R_L$ joined through a capacitor: for the signal it is parallel to $R_C$. Use $R_C\parallel R_L$.
+
+### An emitter resistor that is not bypassed
+
+Then the emitter follows the base, and most of $v_i$ sits over $R_E$: the signal current is about $v_i/R_E$ (exactly $v_i/(R_E + r_e)$). This same current goes through $R_C$:
+
+```formula
+$$A_v = -\frac{R_C}{R_E + r_e} \approx -\frac{R_C}{R_E}$$
+```
+
+Less gain. But now it is a ratio of two resistors, and neither $\beta$ nor heat matters. A **bypass capacitor** over $R_E$ gives both: for dc $R_E$ is there and holds the Q point, for the signal it is short-circuited and the gain is large.
+
+```example Worked example 1: gain at a given current
+$I_C = 2$ mA, $R_C = 3$ kΩ, $V_T = 25$ mV, emitter bypassed. Find the gain.
+:::given $\given{2\ \text{mA}},\ \given{3\ \text{k}\Omega}$
+:::find $A_v$
+:::idea First $g_m$ from the current.
+:::step Transconductance.
+$2/25 = 0.08$ S
+:::step Times $R_C$.
+$0.08\times3000 = 240$
+:::answer $\ans{A_v = -240}$
+:::remember **It is also: dc drop over R_C divided by V_T** (6 V over 25 mV).
+```
+
+```example Worked example 2: input resistance (GATE 2004)
+The base has two bias resistors of 10 kΩ. $R_E$ is bypassed. $\beta = 50$, $g_m = 10$ mS. Find $R_{in}$.
+:::given $\given{10,\ 10\ \text{k}\Omega},\ \given{\beta = 50},\ \given{g_m = 10\ \text{mS}}$
+:::find $R_{in}$
+:::idea For the signal the supply is ground: all three lie side by side.
+:::step Base resistance.
+$50/10\ \text{mS} = 5$ kΩ
+:::step Parallel.
+$10\parallel10\parallel5$
+:::answer $\ans{R_{in} = 2.5\ \text{k}\Omega}$
+:::remember **Don''t forget the bias resistors.**
+```
+
+```example Worked example 3: is it bypassed? (GATE 2014)
+A CE stage has 10 kΩ from the source to the base, $R_C = 10$ kΩ, $R_E = 1$ kΩ with a bypass capacitor, $h_{fe} = 100$. Find the mid-band gain. The base resistance itself is small.
+:::given $\given{R_S = 10\ \text{k}\Omega},\ \given{R_C = 10\ \text{k}\Omega},\ \given{\beta = 100}$
+:::find $|A_v|$
+:::idea Bypassed: the emitter is at ground. The base current is set by the 10 kΩ.
+:::step Base current.
+$i_b = v_i/10\text{k}$
+:::step Collector current through 10 kΩ.
+$v_o = 100\,i_b\times10\text{k}$
+:::answer $\ans{|A_v| = 100}$
+:::remember **10 would be R_C/R_E: right only without the capacitor.**
+```
+
+```example Worked example 4: feedback from the collector (GATE 2012)
+A signal comes through 10 kΩ to the base. 100 kΩ go from the collector to the base. $R_C = 12$ kΩ, $\beta = 100$. Find $|A_v|$.
+:::given $\given{R_S = 10\ \text{k}\Omega},\ \given{R_F = 100\ \text{k}\Omega}$
+:::find $|A_v|$
+:::idea The gain of the transistor alone is large, so the base hardly moves. What comes in through $R_S$ must leave through $R_F$.
+:::step Equal currents.
+$v_i/10 = -v_o/100$
+:::answer $\ans{|A_v|\approx10}$
+:::remember **You will see the same with the op-amp: R_F/R_S.**
+```
+
+## The three ways to connect it
+
+One terminal is common to input and output. All three follow from the same model.
+
+**Common collector (emitter follower).** Input at the base, output at the **emitter**. The emitter simply follows the base, 0.7 V lower. So the gain is about 1 and there is no turn-over. What is it good for? Its input feels $(\beta + 1)R_E$, very much, and its output has only about $r_e$, very little. It is a **buffer**: it can drive a heavy load without troubling the source.
+
+**Common base.** Input at the **emitter**, base at ground. Push the emitter up: $v_{be}$ gets smaller, less current, the collector goes up. So no turn-over, and the gain is $+g_mR_C$. But the source must deliver the whole current: input resistance only $r_e$, current gain about 1. It is used at high frequency, because the capacitance between collector and base doesn''t lie between output and input here.
+
+```remember
+| | Voltage gain | Current gain | $R_{in}$ | $R_{out}$ | Phase |
+|---|---|---|---|---|---|
+| **CE** | high | high | medium | medium | **180°** |
+| **CB** | high | about 1 | **low** | high | 0° |
+| **CC** | about 1 | high | **high** | **low** | 0° |
+```
+
+```example Worked example 5: from the base (GATE 2010)
+10 V feeds the base through 10 kΩ and the collector through 50 Ω. $R_E = 100\ \Omega$, output at the emitter, $\beta = 100$, $V_{BE} = 0.7$ V. Find $V_o$.
+:::given $\given{10\ \text{k}\Omega},\ \given{100\ \Omega},\ \given{\beta = 100}$
+:::find $V_o$
+:::idea From the base, 100 Ω look like 10 kΩ. So 9.3 V fall over two equal parts.
+:::step Half of it.
+$9.3/2 = 4.65$ V
+:::step Test: collector at $10 - 46.5\ \text{mA}\times50 = 7.7$ V.
+active, right
+:::answer $\ans{V_o = 4.65\ \text{V}}$
+:::remember **Emitter resistor × β, seen from the base.**
+```
+
+```example Worked example 6: into the emitter (GATE 2018)
+The base goes through 10 kΩ to a fixed voltage. The emitter is joined to terminal a, with 1 kΩ from a to b (ground). $\beta = 100$, $V_{BE}$ constant. Find the Thevenin resistance at a-b.
+:::given $\given{10\ \text{k}\Omega},\ \given{1\ \text{k}\Omega},\ \given{\beta = 100}$
+:::find $R_{Th}$
+:::idea Looking into the emitter, 10 kΩ are 101 times smaller.
+:::step Seen from the emitter.
+$10000/101 = 99\ \Omega$
+:::step Parallel to 1 kΩ.
+$99\parallel1000$
+:::answer $\ans{R_{Th} = 90.1\ \Omega}$
+:::remember **This is why a follower has a low output resistance.**
+```
+
+A **transformer** also changes impedances. What is the difference? The transformer only exchanges volts for amperes, $P_{out} = P_{in}$. The follower keeps the voltage and multiplies the current: $P_{out} > P_{in}$, with power from the supply (GATE 2009).
+
+## Power stages: how much of the supply reaches the load?
+
+- **Class A:** the Q point is in the middle, current flows all the time, also without a signal. At best 25 % (with a transformer 50 %).
+- **Class B (push-pull):** an npn delivers the positive half, a pnp the negative half. Without a signal no current. 
+- **Class AB:** a small bias keeps both just open, so that the gap of 0.7 V around zero (**crossover distortion**) vanishes.
+
+**Efficiency of class B.** In each half the same current flows from the supply $V_{CC}$ and through the load with the peak $V_p$. Load: mean of $V_pI_p\sin^2$ = $\dfrac{V_pI_p}2$. Supply: $V_{CC}$ × mean current $\dfrac{2I_p}\pi$. Divide:
+
+```formula
+$$\eta = \frac\pi4\,\frac{V_p}{V_{CC}} \qquad (\text{at most } 78.5\ \%)$$
+```
+
+```example Worked example 7: a square wave (GATE 2007)
+A push-pull follower on ±10 V drives 10 Ω. The input is a square wave of ±7 V. Find the efficiency.
+:::given $\given{\pm10\ \text{V}},\ \given{\pm7\ \text{V}}$, drop 0.7 V
+:::find $\eta$
+:::idea The output is constant in each half. So no sine and no π: just out over in.
+:::step Output.
+$7 - 0.7 = 6.3$ V
+:::step Same current from 10 V.
+$6.3/10$
+:::answer $\ans{\eta = 63\ \%}$
+:::remember **Square wave: V_out/V_supply. Sine: times π/4.**
+```
+
+## Frequency response: why the gain falls at both ends
+
+![Gain against frequency: coupling capacitors cut the low end, small stray capacitances the high end](fig:ad6-bode)
+
+- **Low frequency:** coupling and bypass capacitors are no longer wires. They block. The gain falls.
+- **High frequency:** the tiny capacitances of the junctions (some pF) become wires to ground. The gain falls.
+- **In between (mid band)** the gain is flat.
+- A **direct-coupled** amplifier has no coupling capacitors. So it stays flat **down to dc** (GATE 2005).
+
+The capacitance between collector and base is the worst one. Its one end moves by $v_i$, the other by $-|A|v_i$. So its voltage is $(1 + |A|)v_i$, and it draws as much current as a capacitor $(1 + |A|)$ times larger. This is the **Miller effect**.
+
+## Decibels
+
+A chain of stages multiplies gains: $20\times50\times0.8$. Logarithms turn this into a sum. So we count gains in decibels. The word is defined for **power**:
+
+$$\text{dB} = 10\log\frac{P_2}{P_1}$$
+
+And since $P\propto V^2$ at the same resistance, and $\log V^2 = 2\log V$, for voltages the 10 becomes 20.
+
+```formula
+Power: $10\log\dfrac{P_2}{P_1}$. Voltage or current: $20\log\dfrac{V_2}{V_1}$.
 ```
 
 ```remember
-**Benefits:** stable gain, wider bandwidth (gain × bandwidth constant), less distortion and noise, controlled impedances. **Cost:** lower gain.
-**Effect on impedances** (factor $1 + A\beta$):
-| Feedback type (sampling–mixing) | $Z_{in}$ | $Z_{out}$ | Ideal amplifier |
-|---|---|---|---|
-| Voltage–series (series–shunt) | ↑ | ↓ | voltage amplifier |
-| Current–series (series–series) | ↑ | ↑ | transconductance |
-| Voltage–shunt (shunt–shunt) | ↓ | ↓ | transresistance |
-| Current–shunt (shunt–series) | ↓ | ↑ | **current amplifier** |
-Rule: **series** connection raises impedance; **shunt** lowers it.
+Power: × 2 = 3 dB, × 10 = 10 dB. Voltage: × 2 = 6 dB, × 10 = 20 dB. Half power = −3 dB = voltage × 0.707.
 ```
 
-```example Current amplifier with feedback
-:::given
-CCCS: $Z_{in} = 10$ Ω, $Z_{out} = 100$ kΩ; negative feedback with loop gain 9.
-:::find
-Closed-loop output impedance.
-:::idea Feedback that looks at the output **current** makes it stiffer: a higher output impedance.
-:::step Current sampling (series at output) multiplies $Z_{out}$ by $1 + 9$
-$100\text{ k}\times10$
-:::answer
-**1000 kΩ** (and $Z_{in}$ falls to 1 Ω).
-:::remember **Series × (1 + Aβ), shunt ÷ (1 + Aβ).**
+```example Worked example 8: from dB to volts
+Voltage gain 15 dB, input 0.8 V. Find the output.
+:::given $\given{15\ \text{dB}},\ \given{0.8\ \text{V}}$
+:::find $V_2$
+:::idea Go back with ten to the power.
+:::step Factor.
+$10^{15/20} = 5.62$
+:::step Times the input.
+$0.8\times5.62$
+:::answer $\ans{4.5\ \text{V}}$
+:::remember **Voltage: divide by 20.**
+```
+
+```example Worked example 9: cable loss (GATE 2022)
+Only 5 % of the power reaches the end of a cable. Find the loss in dB.
+:::given $\given{P_2/P_1 = 0.05}$
+:::find loss
+:::idea A twentieth: a tenth (10 dB) and a half (3 dB).
+:::step Logarithm.
+$10\log20 = 13$
+:::answer $\ans{13\ \text{dB}}$
+:::remember **Power: 10 log.**
+```
+
+## The reason behind each result
+
+```remember
+- **$g_m = I_C/V_T$:** the slope of an exponential is proportional to its height.
+- **Minus sign of CE:** more current, more drop over $R_C$.
+- **$-R_C/R_E$:** the same current runs through both.
+- **Follower:** the emitter is tied to the base by a fixed 0.7 V.
+- **Gain falls at low frequency by large capacitors, at high frequency by small ones.**
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- MOSFET in saturation: $I_D = k(V_{GS} - V_T)^2$; transconductance $g_m = 2k(V_{GS} - V_T)$.
-- Enhancement type: no channel until $V_{GS} > V_T$.
-- Negative feedback: gain falls to $A/(1+A\beta)$; bandwidth rises by $(1+A\beta)$; distortion and noise fall.
-- Voltage-series feedback raises input resistance and lowers output resistance.
+- CE, CB, CC: gains, resistances, phase.
+- Class A, B, AB: efficiency and crossover distortion.
+- Decibels.
+```
+
+### What GATE asks
+
+```remember
+- Mid-band gain with or without bypass.
+- Resistance seen at the base or the emitter.
+- Efficiency of push-pull.
+```
+
+**Typical GATE-style question:** An unbypassed emitter resistor in a CE amplifier (A) raises the gain (B) lowers the gain and makes it stable (C) has no effect on the signal (D) turns the phase by 90°. Answer: (B)
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-amplifiers') AND cs.slug = 'main'), 'ad6-pi', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 190">
+<text x="30.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">base</text>
+<line x1="52.0" y1="40.0" x2="120.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="120.0,52.0 114.0,57.5 126.0,63.0 114.0,68.5 126.0,74.0 114.0,79.5 126.0,85.0 114.0,90.5 126.0,96.0 114.0,101.5 126.0,107.0 114.0,112.5 120.0,118.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="120.0" y1="40.0" x2="120.0" y2="52.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="104.0" y="84.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="700">r<tspan dy="4" font-size="78%">π</tspan></text>
+<line x1="120.0" y1="118.0" x2="120.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="120.0" y1="140.0" x2="300.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="210.0" cy="140.0" r="3.5" fill="currentColor"/>
+<line x1="210.0" y1="140.0" x2="210.0" y2="156.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="210.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">emitter</text>
+<polygon points="300.0,62.0 322.0,88.0 300.0,114.0 278.0,88.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<line x1="300.0" y1="74.0" x2="300.0" y2="94.0" stroke="#e5484d" stroke-width="2"/><polygon points="300.0,102.0 296.4,94.0 303.6,94.0" fill="#e5484d"/>
+<line x1="300.0" y1="62.0" x2="300.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="300.0" y1="114.0" x2="300.0" y2="140.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="300.0" y1="40.0" x2="370.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="404.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">collector</text>
+<text x="330.0" y="88.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">g<tspan dy="4" font-size="78%">m</tspan><tspan dy="-4"> v</tspan><tspan dy="4" font-size="78%">be</tspan></text>
+<line x1="142.0" y1="90.0" x2="142.0" y2="54.0" stroke="currentColor" stroke-width="1.2"/><polygon points="142.0,48.0 144.7,54.0 139.3,54.0" fill="currentColor"/><line x1="142.0" y1="90.0" x2="142.0" y2="126.0" stroke="currentColor" stroke-width="1.2"/><polygon points="142.0,132.0 139.3,126.0 144.7,126.0" fill="currentColor"/>
+<text x="150.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">v<tspan dy="4" font-size="78%">be</tspan></text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-amplifiers') AND cs.slug = 'main'), 'ad6-bode', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 210">
+<line x1="50.0" y1="160.0" x2="383.0" y2="160.0" stroke="currentColor" stroke-width="1.3"/><polygon points="390.0,160.0 383.0,163.2 383.0,156.8" fill="currentColor"/><line x1="50.0" y1="160.0" x2="50.0" y2="27.0" stroke="currentColor" stroke-width="1.3"/><polygon points="50.0,20.0 53.1,27.0 46.9,27.0" fill="currentColor"/><text x="396.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">f</text><text x="58.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">gain</text>
+<polyline points="56.0,150.0 130.0,60.0 290.0,60.0 380.0,150.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="3" stroke-linejoin="round"/>
+<line x1="56.0" y1="60.0" x2="130.0" y2="60.0" stroke="#1f9d55" stroke-width="2.4" stroke-dasharray="5 4"/>
+<line x1="130.0" y1="60.0" x2="130.0" y2="160.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="290.0" y1="60.0" x2="290.0" y2="160.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="210.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">mid band</text>
+<text x="86.0" y="46.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">direct coupled</text>
+<text x="88.0" y="178.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">large capacitors</text>
+<text x="88.0" y="194.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">block</text>
+<text x="336.0" y="178.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">small capacitors</text>
+<text x="336.0" y="194.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">short</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-mosfet-feedback'), 1, 'MOSFET amplifiers and feedback', '## The idea: a gate that is moved without touching
+
+The BJT needs a base current, small but not zero. In a chip with a billion transistors a billion small currents would melt it. Can we command a current **without any current**?
+
+Yes, with an electric field. A plate over the silicon, separated by a layer of glass, pulls electrons to the surface as a comb pulls bits of paper. No current goes through the glass. This is the **MOSFET**: Metal, Oxide, Semiconductor, Field Effect Transistor.
+
+## MOSFET
+
+### How it is built and what happens
+
+A p-type block. In it two n-type islands: **source** and **drain**. Between them, on the surface, the oxide (glass), and on top the **gate**.
+
+1. **Gate at 0:** between source and drain there are two junctions back to back. One always blocks. No current.
+2. **Gate positive:** it first pushes the holes away. When it is above the **threshold $V_{TH}$**, it pulls so many electrons to the surface that a thin n-layer appears: the **channel**. Now source and drain are joined.
+3. **More gate voltage:** a thicker channel, more current.
+
+![An n-channel MOSFET: the gate pulls electrons to the surface and makes a channel](fig:ad6-mos)
+
+```remember
+The gate is one plate of a capacitor. **No current flows into it** (except for charging). So the current gain is infinite.
+```
+
+### The current: derive it once
+
+Let $V(x)$ be the voltage in the channel at the place $x$: 0 at the source, $V_{DS}$ at the drain. The charge that the gate holds at $x$ depends on what is above the threshold **there**:
+
+$$q(x) = C_{ox}W\,[V_{GS} - V_{TH} - V(x)] \quad\text{for each metre}$$
+
+Current = charge for each metre × speed, and speed = mobility × field = $\mu\dfrac{dV}{dx}$. So $I_D\,dx = \mu C_{ox}W[V_{GS} - V_{TH} - V]\,dV$. The current is the same everywhere. Add up from source to drain (length $L$):
+
+$$I_D = \mu C_{ox}\frac WL\left[(V_{GS} - V_{TH})V_{DS} - \frac{V_{DS}^2}2\right]$$
+
+**What happens when $V_{DS}$ grows?** At the drain end the difference between gate and channel gets smaller. When $V_{DS} = V_{GS} - V_{TH}$, nothing is left there: the channel is **pinched off** at its end. From now on more drain voltage falls over the tiny gap, and the electrons that arrive are just swept across. The current stays constant. Put this border value into the formula:
+
+```formula
+With $k = \mu C_{ox}W/L$:
+
+| Region | Condition | Drain current |
+|---|---|---|
+| Cut-off | $V_{GS} < V_{TH}$ | $0$ |
+| **Triode** (linear) | $V_{DS} < V_{GS} - V_{TH}$ | $k\left[(V_{GS} - V_{TH})V_{DS} - \tfrac12V_{DS}^2\right]$ |
+| **Saturation** | $V_{DS}\ge V_{GS} - V_{TH}$ | $\tfrac12k(V_{GS} - V_{TH})^2$ |
+```
+
+![The curves of a MOSFET: first a resistor, after pinch-off a current source](fig:ad6-moscurve)
+
+```watchout
+**The word "saturation" means opposite things.** In a BJT it is the fully closed switch. In a MOSFET it is the flat part, where the amplifier works. The closed switch of a MOSFET is the **triode** region. Some books also write $I_D = K(V_{GS} - V_{TH})^2$ with $K = k/2$. Look which constant is given.
+```
+
+```example Worked example 1: gate tied to drain (GATE 2019)
+5 µA flow into an NMOS with its gate joined to the drain. $\mu_nC_{ox} = 100$ µA/V², $W/L = 10$, $V_{TH} = 0.5$ V. Find $V_{out}$ at the drain.
+:::given $\given{I = 5\ \mu\text{A}},\ \given{k = 1000\ \mu\text{A/V}^2},\ \given{V_{TH} = 0.5\ \text{V}}$
+:::find $V_{GS}$
+:::idea Gate = drain means $V_{DS} = V_{GS}$, larger than $V_{GS} - V_{TH}$. So always saturated.
+:::step Square law.
+$5 = \tfrac12\times1000\,x^2$
+:::step Solve.
+$x = 0.1$ V above threshold
+:::answer $\ans{V_{out} = 0.6\ \text{V}}$
+:::remember **Gate tied to drain: always saturated.**
+```
+
+```example Worked example 2: another resistor (GATE 2003)
+Gate and drain are joined and fed from 10 V through $R_D$. $V_{TH} = 2$ V. With 1 kΩ the current is 4 mA. What is it with 4 kΩ?
+:::given $\given{4\ \text{mA at}\ 1\ \text{k}\Omega},\ \given{V_{TH} = 2\ \text{V}}$
+:::find $I$ at 4 kΩ
+:::idea The first case gives the constant of the transistor.
+:::step First case: gate at $10 - 4 = 6$ V.
+$4 = K\cdot4^2,\ K = 0.25$
+:::step Second case: gate at $10 - 4I$.
+$I = 0.25(8 - 4I)^2$
+:::step Try the options: 1.4.
+$0.25\times2.4^2 = 1.44$ ✓
+:::answer $\ans{I\approx1.4\ \text{mA}}$
+:::remember **Not simply a quarter: with less current the gate voltage rises.**
+```
+
+```example Worked example 3: PMOS in the linear region (GATE 2004)
+A PMOS has its source at +4 V, its gate at 0 V, $V_T = -1$ V. The drain goes through $R$ to ground. The current is 1 mA. For which $R$ is it in the linear region?
+:::given $\given{V_{SG} = 4\ \text{V}},\ \given{|V_T| = 1\ \text{V}},\ \given{1\ \text{mA}}$
+:::find $R$
+:::idea A PMOS is the same upside down. Linear: little voltage over the transistor.
+:::step Border.
+$V_{SD} < 4 - 1 = 3$ V
+:::step So the resistor must take more than
+$4 - 3 = 1$ V
+:::answer $\ans{R > 1\ \text{k}\Omega}$
+:::remember **Large resistor, little left for the transistor: linear.**
+```
+
+### Four kinds, two questions
+
+1. **Is there a current at $V_{GS} = 0$?** No: **enhancement** (the channel must first be made). Yes: **depletion** (it is built in).
+2. **Which sign at the gate closes it?** The gate pushes away carriers of its own sign. Closed by minus: electrons, **n-channel**. Closed by plus: holes, **p-channel**.
+
+GATE 2003: current at 0, and it vanishes at a positive gate voltage. So: depletion, p-channel.
+
+```example Worked example 4: how much charge? (GATE 2020)
++3 V are applied to the gate of a MOS structure against its body. A box is drawn round everything, gate, oxide, silicon and body contact. How much charge is in the box?
+:::given both plates are inside the box
+:::find total charge
+:::idea A battery makes no charge. It moves it from one plate to the other.
+:::step As much plus on the gate as minus in the silicon.
+$+Q - Q$
+:::answer $\ans{0}$
+:::remember **It is a capacitor. A capacitor as a whole is neutral.**
+```
+
+## MOSFET amplifiers
+
+As with the BJT, look only at the wiggles. The slope of the square law:
+
+$$g_m = \frac{dI_D}{dV_{GS}} = k(V_{GS} - V_{TH}) = \sqrt{2kI_D} = \frac{2I_D}{V_{GS} - V_{TH}}$$
+
+The model is even simpler than before: the gate is **open** ($r_\pi = \infty$), and a current source $g_mv_{gs}$ lies from drain to source. In reality the flat part rises a little, so a large resistance $r_{ds}$ lies parallel to the source.
+
+```remember
+| Stage | In, out | Gain | Like |
+|---|---|---|---|
+| **Common source** | gate, drain | $-g_mR_D$ (turns over) | CE |
+| **Common gate** | source, drain | $+g_mR_D$ | CB, low $R_{in} = 1/g_m$ |
+| **Common drain** (follower) | gate, source | $\dfrac{g_mR_S}{1 + g_mR_S}\approx1$ | CC, buffer |
+```
+
+```example Worked example 5: from the curves (GATE 2005)
+In the flat region $I_D$ = 1, 2, 3, 4 mA for $V_{GS}$ = 1, 2, 3, 4 V. $R_D = 10$ kΩ. Find $g_m$ and the gain of the common source stage.
+:::given the four points, $\given{R_D = 10\ \text{k}\Omega}$
+:::find $g_m$, $A_v$
+:::idea Slope: change of current over change of voltage.
+:::step Slope.
+$1\ \text{mA}/1\ \text{V} = 1$ mS
+:::step Gain.
+$-1\times10$
+:::answer $\ans{g_m = 1\ \text{mS},\ A_v = -10}$
+:::remember **mS × kΩ is a plain number.**
+```
+
+```example Worked example 6: common source (GATE 2020)
+$R_D = 4.7$ kΩ, $g_m = 520$ µA/V. Find the gain.
+:::given $\given{4.7\ \text{k}\Omega},\ \given{0.52\ \text{mS}}$
+:::find $A_v$
+:::idea mS times kΩ, with a minus.
+:::step Multiply.
+$0.52\times4.7 = 2.44$
+:::answer $\ans{A_v = -2.44}$
+:::remember **A MOSFET gives much less gain than a BJT at the same current.**
+```
+
+```example Worked example 7: cascode (GATE 2025)
+$M_2$ (gate at a fixed voltage) stands on top of $M_1$. Both have $g_m$ and $r_{ds}$. Find the output impedance at the drain of $M_2$.
+:::given equal $\given{g_m,\ r_{ds}}$, gates without signal
+:::find $R_{out}$
+:::idea Push a test current $i$ into the output and find the voltage.
+:::step It goes down through $M_1$: the middle node rises by
+$v_x = i\,r_{ds}$
+:::step The gate of $M_2$ stands still, so its $v_{gs} = -v_x$. Its source gives $-g_mv_x$, and $r_{ds}$ of $M_2$ must carry
+$i + g_m\,i\,r_{ds}$
+:::step Voltage at the output.
+$v = i\,r_{ds} + (i + g_mi\,r_{ds})r_{ds}$
+:::answer $\ans{R_{out} = 2r_{ds} + g_mr_{ds}^2}$
+:::remember **M₂ defends itself: the resistance is multiplied by its gain.**
+```
+
+### BJT or MOSFET?
+
+| | BJT | MOSFET |
+|---|---|---|
+| Commanded by | base current | gate voltage |
+| Input resistance | some kΩ | nearly infinite |
+| $g_m$ at 1 mA | 38 mS, large | a few mS |
+| Switch closed | $V_{CE,sat}\approx0.2$ V | a resistor $r_{DS,on} = \dfrac{1}{k(V_{GS} - V_{TH})}$ |
+| Carriers | both kinds | one kind, so faster to switch off |
+
+## Negative feedback
+
+The full lesson is the next one, "Negative feedback". In short:
+
+```formula
+$$A_f = \frac{A}{1 + A\beta}$$
+Series connection multiplies an impedance by $1 + A\beta$, shunt connection divides it.
+```
+
+## The reason behind each result
+
+```remember
+- **No gate current:** glass.
+- **Threshold:** first the holes must go, then electrons come.
+- **Square law:** half the gate voltage gives half the charge and half the field.
+- **Flat after pinch-off:** the end of the channel is empty, more voltage falls only there.
+- **Infinite current gain of a follower:** something divided by zero.
+```
+
+## How the exam asks it
+
+### What APSC asks
+
+```remember
+- MOSFET: voltage controlled, very high input resistance.
+- Enhancement and depletion type.
+```
+
+### What GATE asks
+
+```remember
+- Conditions of the three regions.
+- Current or voltage with gate tied to drain.
+- Gain and sign of CS, CG, CD. Cascode.
+```
+
+**Typical GATE-style question:** An NMOS has $V_{TH} = 1$ V, $V_{GS} = 3$ V and $V_{DS} = 1$ V. It works in (A) cut-off (B) the triode region (C) saturation (D) breakdown. Answer: (B), because 1 is less than 3 − 1 = 2.
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-mosfet-feedback') AND cs.slug = 'main'), 'ad6-mos', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 230">
+<rect x="40.0" y="90.0" width="340.0" height="90.0" rx="0" stroke="#d9822b" fill="#d9822b" fill-opacity="0.1" stroke-width="1.8"/>
+<rect x="60.0" y="90.0" width="80.0" height="40.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.25" stroke-width="1.8"/>
+<rect x="280.0" y="90.0" width="80.0" height="40.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.25" stroke-width="1.8"/>
+<rect x="140.0" y="78.0" width="140.0" height="12.0" rx="0" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.18" stroke-width="1.2"/>
+<rect x="140.0" y="62.0" width="140.0" height="16.0" rx="0" stroke="currentColor" fill="currentColor" fill-opacity="0.25" stroke-width="1.8"/>
+<text x="100.0" y="112.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">n</text>
+<text x="320.0" y="112.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">n</text>
+<text x="210.0" y="160.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">p-type body</text>
+<line x1="100.0" y1="90.0" x2="100.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="100.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">source</text>
+<line x1="320.0" y1="90.0" x2="320.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="320.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">drain</text>
+<line x1="210.0" y1="62.0" x2="210.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="210.0" y="28.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">gate +</text>
+<text x="210.0" y="84.0" font-size="10" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">glass</text>
+<rect x="140.0" y="91.0" width="140.0" height="8.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.55" stroke-width="0"/>
+<text x="210.0" y="114.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">channel: electrons</text>
+<text x="210.0" y="208.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">no current through the glass: the gate commands by its field</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-mosfet-feedback') AND cs.slug = 'main'), 'ad6-moscurve', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 230">
+<line x1="50.0" y1="180.0" x2="373.0" y2="180.0" stroke="currentColor" stroke-width="1.3"/><polygon points="380.0,180.0 373.0,183.2 373.0,176.8" fill="currentColor"/><line x1="50.0" y1="180.0" x2="50.0" y2="27.0" stroke="currentColor" stroke-width="1.3"/><polygon points="50.0,20.0 53.1,27.0 46.9,27.0" fill="currentColor"/><text x="386.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V<tspan dy="4" font-size="78%">DS</tspan></text><text x="58.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">I<tspan dy="4" font-size="78%">D</tspan></text>
+<polyline points="50.0,180.0 53.4,177.4 56.8,174.9 60.2,172.5 63.6,170.3 67.0,168.2 70.4,166.2 73.8,164.4 77.2,162.7 80.6,161.2 84.0,159.8 87.4,158.5 90.8,157.3 94.2,156.3 97.6,155.4 101.0,154.7 104.4,154.1 107.8,153.6 111.2,153.3 114.6,153.1 118.0,153.0 121.4,153.0 124.8,153.0 128.2,153.0 131.6,153.0 135.0,153.0 138.4,153.0 141.8,153.0 145.2,153.0 148.6,153.0 152.0,153.0 155.4,153.0 158.8,153.0 162.2,153.0 165.6,153.0 169.0,153.0 172.4,153.0 175.8,153.0 179.2,153.0 182.6,153.0 186.0,153.0 189.4,153.0 192.8,153.0 196.2,153.0 199.6,153.0 203.0,153.0 206.4,153.0 209.8,153.0 213.2,153.0 216.6,153.0 220.0,153.0 223.4,153.0 226.8,153.0 230.2,153.0 233.6,153.0 237.0,153.0 240.4,153.0 243.8,153.0 247.2,153.0 250.6,153.0 254.0,153.0 257.4,153.0 260.8,153.0 264.2,153.0 267.6,153.0 271.0,153.0 274.4,153.0 277.8,153.0 281.2,153.0 284.6,153.0 288.0,153.0 291.4,153.0 294.8,153.0 298.2,153.0 301.6,153.0 305.0,153.0 308.4,153.0 311.8,153.0 315.2,153.0 318.6,153.0 322.0,153.0 325.4,153.0 328.8,153.0 332.2,153.0 335.6,153.0 339.0,153.0 342.4,153.0 345.8,153.0 349.2,153.0 352.6,153.0 356.0,153.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="50.0,180.0 53.4,175.7 56.8,171.6 60.2,167.6 63.6,163.8 67.0,160.1 70.4,156.5 73.8,153.1 77.2,149.8 80.6,146.6 84.0,143.6 87.4,140.6 90.8,137.9 94.2,135.2 97.6,132.8 101.0,130.4 104.4,128.2 107.8,126.1 111.2,124.1 114.6,122.3 118.0,120.6 121.4,119.0 124.8,117.6 128.2,116.3 131.6,115.2 135.0,114.2 138.4,113.3 141.8,112.6 145.2,112.0 148.6,111.5 152.0,111.1 155.4,110.9 158.8,110.9 162.2,110.9 165.6,110.9 169.0,110.9 172.4,110.9 175.8,110.9 179.2,110.9 182.6,110.9 186.0,110.9 189.4,110.9 192.8,110.9 196.2,110.9 199.6,110.9 203.0,110.9 206.4,110.9 209.8,110.9 213.2,110.9 216.6,110.9 220.0,110.9 223.4,110.9 226.8,110.9 230.2,110.9 233.6,110.9 237.0,110.9 240.4,110.9 243.8,110.9 247.2,110.9 250.6,110.9 254.0,110.9 257.4,110.9 260.8,110.9 264.2,110.9 267.6,110.9 271.0,110.9 274.4,110.9 277.8,110.9 281.2,110.9 284.6,110.9 288.0,110.9 291.4,110.9 294.8,110.9 298.2,110.9 301.6,110.9 305.0,110.9 308.4,110.9 311.8,110.9 315.2,110.9 318.6,110.9 322.0,110.9 325.4,110.9 328.8,110.9 332.2,110.9 335.6,110.9 339.0,110.9 342.4,110.9 345.8,110.9 349.2,110.9 352.6,110.9 356.0,110.9" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="50.0,180.0 53.4,174.1 56.8,168.4 60.2,162.8 63.6,157.3 67.0,152.0 70.4,146.8 73.8,141.7 77.2,136.8 80.6,132.0 84.0,127.3 87.4,122.8 90.8,118.4 94.2,114.2 97.6,110.1 101.0,106.1 104.4,102.2 107.8,98.5 111.2,94.9 114.6,91.5 118.0,88.2 121.4,85.0 124.8,82.0 128.2,79.1 131.6,76.3 135.0,73.7 138.4,71.2 141.8,68.8 145.2,66.6 148.6,64.5 152.0,62.5 155.4,60.7 158.8,59.0 162.2,57.5 165.6,56.1 169.0,54.8 172.4,53.6 175.8,52.6 179.2,51.8 182.6,51.0 186.0,50.4 189.4,49.9 192.8,49.6 196.2,49.4 199.6,49.3 203.0,49.3 206.4,49.3 209.8,49.3 213.2,49.3 216.6,49.3 220.0,49.3 223.4,49.3 226.8,49.3 230.2,49.3 233.6,49.3 237.0,49.3 240.4,49.3 243.8,49.3 247.2,49.3 250.6,49.3 254.0,49.3 257.4,49.3 260.8,49.3 264.2,49.3 267.6,49.3 271.0,49.3 274.4,49.3 277.8,49.3 281.2,49.3 284.6,49.3 288.0,49.3 291.4,49.3 294.8,49.3 298.2,49.3 301.6,49.3 305.0,49.3 308.4,49.3 311.8,49.3 315.2,49.3 318.6,49.3 322.0,49.3 325.4,49.3 328.8,49.3 332.2,49.3 335.6,49.3 339.0,49.3 342.4,49.3 345.8,49.3 349.2,49.3 352.6,49.3 356.0,49.3" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="50.0,180.0 53.4,179.9 56.8,179.7 60.2,179.4 63.6,178.9 67.0,178.3 70.4,177.6 73.8,176.7 77.2,175.7 80.6,174.5 84.0,173.2 87.4,171.8 90.8,170.3 94.2,168.6 97.6,166.8 101.0,164.8 104.4,162.7 107.8,160.5 111.2,158.1 114.6,155.6 118.0,153.0 121.4,150.2 124.8,147.3 128.2,144.3 131.6,141.1 135.0,137.8 138.4,134.4 141.8,130.8 145.2,127.1 148.6,123.2 152.0,119.2 155.4,115.1 158.8,110.9 162.2,106.5 165.6,102.0 169.0,97.3 172.4,92.5 175.8,87.6 179.2,82.5 182.6,77.3 186.0,72.0 189.4,66.5 192.8,60.9 196.2,55.2 199.6,49.3 203.0,43.3 206.4,37.2 209.8,30.9" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="212.0" y="30.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">border: V<tspan dy="4" font-size="78%">DS</tspan><tspan dy="-4"> = V</tspan><tspan dy="4" font-size="78%">GS</tspan><tspan dy="-4"> − V</tspan><tspan dy="4" font-size="78%">TH</tspan></text>
+<text x="80.0" y="38.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">triode:</text>
+<text x="80.0" y="54.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a resistor</text>
+<text x="300.0" y="140.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">saturation: a current source</text>
+<text x="364.0" y="160.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="300.0" y="62.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">more gate voltage</text>
+<line x1="290.0" y1="100.0" x2="290.0" y2="70.0" stroke="#2f6bff" stroke-width="1.8"/><polygon points="290.0,62.0 293.6,70.0 286.4,70.0" fill="#2f6bff"/>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-feedback'), 1, 'Negative feedback', '## The idea: look at what you do, and correct it
+
+Close your eyes and try to draw a straight line. It gets crooked. Open them, and it is straight, although your hand is no better. You **see** the error and correct it.
+
+An amplifier alone draws with its eyes shut. Its gain changes with heat, with the piece, with the load. **Negative feedback** opens its eyes: a part of the output is brought back and compared with the input. The amplifier then works on the difference.
+
+![Feedback: a part of the output is subtracted from the input](fig:ad6-fb)
+
+## The gain with feedback
+
+Three lines, read off the picture:
+
+1. The part brought back: $x_f = \beta x_o$.
+2. The amplifier sees only the difference: $x_d = x_i - \beta x_o$.
+3. It amplifies this: $x_o = A(x_i - \beta x_o)$.
+
+Bring $x_o$ to one side: $x_o(1 + A\beta) = Ax_i$.
+
+```formula
+$$A_f = \frac{A}{1 + A\beta}$$
+If $A\beta\gg1$: $\quad A_f\approx\dfrac1\beta$
+```
+
+$A\beta$ is the **loop gain**: the gain once round the loop. Look at the second formula: **$A$ is gone!** The gain is set only by $\beta$, and $\beta$ is made of two resistors. So a wild, changing amplifier becomes an exact one. We pay with gain, and gain is cheap.
+
+```example Worked example 1: a wild amplifier gets tame
+$A = 1000$, $\beta = 0.01$. Then $A$ falls to 500. Find $A_f$ before and after.
+:::given $\given{A = 1000 \to 500},\ \given{\beta = 0.01}$
+:::find $A_f$
+:::idea Put both in.
+:::step Before.
+$1000/11 = 90.9$
+:::step After.
+$500/6 = 83.3$
+:::answer $\ans{90.9 \to 83.3}$
+:::remember **A fell by 50 %, A_f only by 8 %.**
+```
+
+## What else we win
+
+**Stability.** Differentiate $A_f$ with respect to $A$ and divide by $A_f$:
+
+$$\frac{dA_f}{A_f} = \frac{1}{1 + A\beta}\,\frac{dA}{A}$$
+
+Every small change is divided by $1 + A\beta$. The same is true of distortion and of noise that arise **inside** the amplifier.
+
+**Bandwidth.** Let $A = \dfrac{A_0}{1 + jf/f_H}$. Put it into $A_f$ and multiply above and below by $1 + jf/f_H$:
+
+$$A_f = \frac{A_0}{1 + A_0\beta + jf/f_H} = \frac{A_0/(1 + A_0\beta)}{1 + jf/[f_H(1 + A_0\beta)]}$$
+
+The gain is divided by $1 + A_0\beta$, the bandwidth is **multiplied** by it. Their product stays the same.
+
+```formula
+$$\text{gain}\times\text{bandwidth} = \text{constant}$$
+```
+
+```example Worked example 2: bandwidth
+An amplifier has a gain of 1000 and a bandwidth of 10 kHz. With feedback the gain shall be 50. Find the new bandwidth.
+:::given $\given{1000},\ \given{10\ \text{kHz}},\ \given{A_f = 50}$
+:::find $BW_f$
+:::idea The product stays.
+:::step Product.
+$1000\times10\ \text{kHz} = 10$ MHz
+:::step Divide by the new gain.
+$10\ \text{MHz}/50$
+:::answer $\ans{200\ \text{kHz}}$
+:::remember **20 times less gain, 20 times more bandwidth.**
+```
+
+## Input and output resistance
+
+Don''t learn the table. Ask two questions.
+
+### 1. How is it joined at the input?
+
+- **Series:** the feedback voltage stands **against** the source, as someone who pushes back at the door. For the same current you must push harder. The source feels a **larger** resistance. In letters: the amplifier gets $v_d$, the source needs $v_i = v_d(1 + A\beta)$ for the same current. So $R_{in}(1 + A\beta)$.
+- **Shunt:** the feedback draws an extra **current** from the source. More current for the same voltage: a **smaller** resistance, $R_{in}/(1 + A\beta)$.
+
+### 2. What does it watch at the output?
+
+- **Voltage:** when a load pulls the voltage down, the amplifier sees it and pushes against it. The voltage hardly gives way, as with an ideal voltage source: **small** $R_{out}/(1 + A\beta)$.
+- **Current:** it defends the current. Like an ideal current source: **large** $R_{out}(1 + A\beta)$.
+
+```remember
+**Series: × (1 + Aβ). Shunt: ÷ (1 + Aβ).** At the input and at the output. (To watch a voltage you connect **across** the output: shunt. To watch a current you stand **in** its way: series.)
+
+| Name (output, input) | $R_{in}$ | $R_{out}$ | It becomes a good |
+|---|---|---|---|
+| Voltage-series | ↑ | ↓ | voltage amplifier |
+| Current-series | ↑ | ↑ | voltage to current |
+| Voltage-shunt | ↓ | ↓ | current to voltage |
+| Current-shunt | ↓ | ↑ | current amplifier |
+```
+
+```example Worked example 3: a current amplifier (GATE 2019)
+A current-controlled current source has $R_{in} = 10\ \Omega$ and $R_{out} = 100$ kΩ. It gets negative feedback with loop gain 9. Find the new output impedance.
+:::given $\given{100\ \text{k}\Omega},\ \given{A\beta = 9}$
+:::find $R_{out,f}$
+:::idea Its output is a current. So the feedback watches the current: series.
+:::step Factor.
+$1 + 9 = 10$
+:::step Multiply.
+$100\times10$
+:::answer $\ans{1000\ \text{k}\Omega}$
+:::remember **Good current source: large. R_in falls to 1 Ω.**
+```
+
+```example Worked example 4: more feedback (GATE 2013)
+The output **voltage** is sampled, and $v_f = kv_{out}$ is subtracted in **series** from the input. $k$ is increased. What happens to the impedances?
+:::given voltage watched, series at the input
+:::find $R_{in}$, $R_{out}$
+:::idea Two questions, two answers.
+:::step Series at the input.
+$R_{in}$ rises
+:::step Voltage at the output.
+$R_{out}$ falls
+:::answer $\ans{R_{in}\uparrow,\ R_{out}\downarrow}$
+:::remember **What we want from a voltage amplifier.**
+```
+
+### How to recognise the type in a circuit
+
+```remember
+- Does the feedback begin **directly at the output node**? It watches the voltage. Otherwise (at an emitter or source resistor in the way of the output current): the current.
+- Does it end **at the same node as the signal** (the base)? Shunt. At another node (the emitter)? Series.
+```
+
+```example Worked example 5: name it (GATE 2004)
+A CE stage has a resistor $R_F$ from the collector to the base. $R_E$ is bypassed. The output is at the collector. Which feedback is it?
+:::given $R_F$ from collector to base
+:::find the type
+:::idea Where does it begin, where does it end?
+:::step Begins at the output node.
+watches the voltage: shunt
+:::step Ends at the base, where the signal comes in.
+shunt
+:::answer $\ans{\text{shunt-shunt (voltage-shunt)}}$
+:::remember **R_E would be current-series, but it is bypassed.** The emitter follower is voltage-series with β = 1.
+```
+
+## When the correction comes too late
+
+Each stage delays the signal a little. At high frequency the delay can reach half a period. Then the part that comes back no longer subtracts: it **adds**. If the loop gain is still 1 at this frequency, the circuit keeps itself going without any input. It has become an **oscillator**.
+
+```formula
+Oscillation (Barkhausen): $\quad |A\beta| = 1\ $ and the phase once round the loop is $360°$.
+```
+
+An unwanted oscillation is a fault. A wanted one is a signal generator. You will meet it in the chapter on op-amps.
+
+## The reason behind each result
+
+```remember
+- **$A_f\approx1/\beta$:** the amplifier only makes the difference small; the resistors decide.
+- **Gain × bandwidth constant:** both are changed by the same factor $1 + A\beta$.
+- **Series raises:** someone pushes back. **Shunt lowers:** someone draws current too.
+- **Watching the voltage makes a voltage source, watching the current a current source.**
+```
+
+## How the exam asks it
+
+### What APSC asks
+
+```remember
+- $A_f = A/(1 + A\beta)$ with numbers.
+- Advantages of negative feedback: stable gain, bandwidth, less distortion.
+```
+
+### What GATE asks
+
+```remember
+- Type of feedback in a circuit.
+- Change of the input and output impedance.
 ```
 
 **Typical GATE-style question:** An amplifier with open-loop gain 1000 has negative feedback with β = 0.01. The closed-loop gain is about (A) 1000 (B) 100 (C) 91 (D) 10. Answer: (C), because 1000 / (1 + 10) ≈ 91.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-feedback') AND cs.slug = 'main'), 'ad6-fb', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 200">
+<text x="24.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">x<tspan dy="4" font-size="78%">i</tspan></text>
+<line x1="40.0" y1="60.0" x2="90.0" y2="60.0" stroke="currentColor" stroke-width="1.8"/><polygon points="98.0,60.0 90.0,63.6 90.0,56.4" fill="currentColor"/>
+<circle cx="112.0" cy="60.0" r="13.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<text x="112.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Σ</text>
+<text x="94.0" y="48.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="126.0" y="84.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">−</text>
+<line x1="126.0" y1="60.0" x2="168.0" y2="60.0" stroke="currentColor" stroke-width="1.8"/><polygon points="176.0,60.0 168.0,63.6 168.0,56.4" fill="currentColor"/>
+<text x="150.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x<tspan dy="4" font-size="78%">d</tspan></text>
+<rect x="178.0" y="38.0" width="90.0" height="44.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="223.0" y="60.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<line x1="268.0" y1="60.0" x2="340.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="340.0" y1="60.0" x2="382.0" y2="60.0" stroke="currentColor" stroke-width="1.8"/><polygon points="390.0,60.0 382.0,63.6 382.0,56.4" fill="currentColor"/>
+<text x="410.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">x<tspan dy="4" font-size="78%">o</tspan></text>
+<circle cx="330.0" cy="60.0" r="3.5" fill="currentColor"/>
+<line x1="330.0" y1="60.0" x2="330.0" y2="134.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="330.0" y1="134.0" x2="278.0" y2="134.0" stroke="currentColor" stroke-width="1.8"/><polygon points="270.0,134.0 278.0,130.4 278.0,137.6" fill="currentColor"/>
+<rect x="178.0" y="112.0" width="90.0" height="44.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="223.0" y="134.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="currentColor">β</text>
+<line x1="178.0" y1="134.0" x2="112.0" y2="134.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="112.0" y1="134.0" x2="112.0" y2="83.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="112.0,75.0 115.6,83.0 108.4,83.0" fill="#e5484d"/>
+<text x="94.0" y="116.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d">βx<tspan dy="4" font-size="78%">o</tspan></text>
+<text x="220.0" y="182.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">the amplifier works only on the difference</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-chapter-summary'), 1, 'Chapter 6 at a glance', '## The whole chapter on one page
+
+### The chain of ideas
+
+1. A thin base lets 99 of 100 electrons fall through: a small current commands a large one. **BJT.**
+2. Base asks, collector circuit gives: the **smaller** one is the current.
+3. $R_E$ holds the Q point: the circuit corrects itself.
+4. Wiggle it: $g_m$ turns voltage into current, $R_C$ turns current into voltage.
+5. No base current at all: a field through glass. **MOSFET.**
+6. Bring a part of the output back: **negative feedback** makes a wild amplifier exact.
+
+![The chapter as one map](fig:ad6-map)
+
+### Formulas
+
+```formula
+- $I_C = \beta I_B$, $I_E = (\beta + 1)I_B$, $\alpha = \beta/(1 + \beta)$.
+- $I_B = \dfrac{V_{BB} - 0.7}{R_B + (\beta + 1)R_E}$.
+- $g_m = I_C/V_T$, $r_\pi = \beta/g_m$, $A_v = -g_mR_C$, or $-R_C/R_E$.
+- MOSFET flat part: $I_D = \tfrac12k(V_{GS} - V_{TH})^2$, $g_m = k(V_{GS} - V_{TH})$, $A_v = -g_mR_D$.
+- Class B: $\eta = \dfrac\pi4\dfrac{V_p}{V_{CC}}$. dB: $10\log$ (power), $20\log$ (voltage).
+- $A_f = A/(1 + A\beta)$. Series ×, shunt ÷ by $(1 + A\beta)$.
+```
+
+### Traps
+
+```watchout
+- $\beta I_B$ without the saturation test.
+- A weak divider: take Thevenin.
+- Is $R_E$ bypassed?
+- "Saturation": closed switch in a BJT, amplifier in a MOSFET.
+- $\beta$ is the current gain in one place and the feedback share in another.
+- The ½ in the square law.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad6-chapter-summary') AND cs.slug = 'main'), 'ad6-map', '<svg xmlns="http://www.w3.org/2000/svg" width="450" viewBox="0 0 450 250">
+<rect x="10.0" y="14.0" width="200.0" height="42.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="110.0" y="26.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">BJT: a small current</text><text x="110.0" y="43.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">commands a large one</text>
+<rect x="240.0" y="14.0" width="200.0" height="42.0" rx="7" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.12" stroke-width="1.6"/><text x="340.0" y="26.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">MOSFET: a field</text><text x="340.0" y="43.5" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">commands, no current</text>
+<line x1="110.0" y1="57.0" x2="110.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/><polygon points="110.0,82.0 106.4,74.0 113.6,74.0" fill="currentColor"/>
+<line x1="340.0" y1="57.0" x2="340.0" y2="74.0" stroke="currentColor" stroke-width="1.8"/><polygon points="340.0,82.0 336.4,74.0 343.6,74.0" fill="currentColor"/>
+<rect x="10.0" y="84.0" width="200.0" height="40.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="110.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">bias: hold the Q point</text>
+<rect x="240.0" y="84.0" width="200.0" height="40.0" rx="7" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.12" stroke-width="1.6"/><text x="340.0" y="104.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">triode or saturation</text>
+<line x1="150.0" y1="125.0" x2="183.1" y2="144.0" stroke="currentColor" stroke-width="1.8"/><polygon points="190.0,148.0 181.3,147.1 184.9,140.9" fill="currentColor"/>
+<line x1="300.0" y1="125.0" x2="266.9" y2="144.0" stroke="currentColor" stroke-width="1.8"/><polygon points="260.0,148.0 265.1,140.9 268.7,147.1" fill="currentColor"/>
+<rect x="120.0" y="150.0" width="210.0" height="38.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="225.0" y="169.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">g<tspan dy="4" font-size="78%">m</tspan><tspan dy="-4">, then R: the gain</tspan></text>
+<line x1="225.0" y1="189.0" x2="225.0" y2="198.0" stroke="currentColor" stroke-width="1.8"/><polygon points="225.0,206.0 221.4,198.0 228.6,198.0" fill="currentColor"/>
+<rect x="120.0" y="208.0" width="210.0" height="34.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="225.0" y="225.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">feedback makes it exact</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad7-basics'), 1, 'The op-amp and its ideal model', '## What an op-amp is
 
 An **operational amplifier (op-amp)** is a ready-made amplifier on a small chip (the classic one is the 741). It has:
