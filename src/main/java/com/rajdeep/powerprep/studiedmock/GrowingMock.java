@@ -60,8 +60,8 @@ public record GrowingMock(int no, String maths, Set<String> chapters) {
         return new GrowingMock(no, maths, Collections.unmodifiableSet(chapters));
     }
 
-    /** The papers they are made from. 2023 to 2026 are taken whole, so a question that came again in one of those stays out too. */
-    static final int FIRST_YEAR = 2010, LAST_YEAR = 2022;
+    /** The papers they are made from. 2022, 2024, 2025 and 2026 are taken whole, so a question that came again after 2021 stays out too. */
+    static final int FIRST_YEAR = 2010, LAST_YEAR = 2021;
 
     static GrowingMock of(int no) {
         return ALL.stream().filter(m -> m.no() == no).findFirst().orElseThrow(() -> new NotFoundException("There is no growing mock " + no));
