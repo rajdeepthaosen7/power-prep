@@ -1299,7 +1299,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-31-gs-reasoning-story', 1, 'lesson', 'Series, analogies and coding', 'Paper II: General Studies', '/study/general-studies/c/reasoning?topic=gs-re-series'),
   ('2026-12-31-gs-reasoning-story', 2, 'lesson', 'Directions, relations, cubes and dice', 'Paper II: General Studies', '/study/general-studies/c/reasoning?topic=gs-re-directions'),
   ('2026-12-31-gs-reasoning-story', 3, 'lesson', 'Statements, syllogisms and verbal deduction', 'Paper II: General Studies', '/study/general-studies/c/reasoning?topic=gs-re-logic'),
-  ('2026-12-31-gs-reasoning-story', 4, 'pr', 'Content PR #999', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/999'),
+  ('2026-12-31-gs-reasoning-story', 4, 'pr', 'Content PR #242', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/242'),
   ('2026-12-31-gs-vocabulary-story', 1, 'lesson', 'Synonyms and antonyms', 'Paper II: General Studies', '/study/general-studies/c/english-vocabulary?topic=gs-en-words'),
   ('2026-12-31-gs-vocabulary-story', 2, 'lesson', 'Idioms, one-word substitution, collective nouns, spellings', 'Paper II: General Studies', '/study/general-studies/c/english-vocabulary?topic=gs-en-idioms'),
   ('2026-12-31-gs-vocabulary-story', 3, 'lesson', 'English vocabulary at a glance', 'Paper II: General Studies', '/study/general-studies/c/english-vocabulary?topic=gs-en-vocab-chapter-summary'),
