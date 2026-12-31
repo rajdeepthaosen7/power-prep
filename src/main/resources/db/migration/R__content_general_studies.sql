@@ -53527,19 +53527,73 @@ Pole, man standing, signal post: distance = **length of the train**. Platform, b
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A train 200 m long running at 72 km/h crosses a bridge 250 m long. The time taken is:', 'A train 200 m long running at 72 km/h crosses a bridge 250 m long. The time taken is:
-', '**Idea:** Passing a bridge, the train covers its length plus the bridge.
+', '**Answer: (C) 22.5 s.**
 
-**Steps:** 72 km/h = 20 m/s; $(200 + 250)/20 = 22.5$ s.
+### The idea
+When is a train "across" a bridge? Not when the engine reaches the end, but when the **last coach** leaves it. Follow the engine: it must run the whole bridge, and then one more train length, until the tail is off.
 
-**Trap:** $250/20 = 12.5$ forgets the train''s own length.
+```formula
+distance = train + bridge
+```
+
+### This question, step by step
+1. Speed: $72\times\dfrac5{18} = 20$ m/s. (72 ÷ 18 = 4, 4 × 5 = 20.)
+2. Distance: $200 + 250 = 450$ m.
+3. Time: $\dfrac{450}{20} = 22.5$ s. Option **(C)**.
+
+### Why not the others
+- **(D) 12.5 s** = 250 ÷ 20: the train is treated as a point. The main trap.
+- **(A) 10 s** = 200 ÷ 20: that''s the time to pass a **pole** or a standing man.
+- **(B) 25 s** comes from a rough guess with 500 m.
+
+### Where does 5/18 come from?
+1 km = 1000 m and 1 h = 3600 s: $\dfrac{1000}{3600} = \dfrac5{18}$. Keep a few by heart: 18 km/h = 5, 36 = 10, 54 = 15, **72 = 20**, 90 = 25 m/s.
+
+### Change one thing
+- It passes a **man** standing: 200 m → 10 s.
+- It passes a platform of 250 m: the same as the bridge.
+- How long is a man on the bridge covered by the train? Only 200 m → 10 s again.
+
+A nice link: 22.5 − 10 = 12.5 s is exactly the time for the bridge alone. Two times given → bridge length and speed can be found.
+
+```remember
+Bridge, platform, tunnel → **train + it**. Pole or man → only the train.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A train 200 m long running at 72 km/h crosses a bridge 250 m long. The time taken is:'), stem_md = 'A train 200 m long running at 72 km/h crosses a bridge 250 m long. The time taken is:
-', solution_md = '**Idea:** Passing a bridge, the train covers its length plus the bridge.
+', solution_md = '**Answer: (C) 22.5 s.**
 
-**Steps:** 72 km/h = 20 m/s; $(200 + 250)/20 = 22.5$ s.
+### The idea
+When is a train "across" a bridge? Not when the engine reaches the end, but when the **last coach** leaves it. Follow the engine: it must run the whole bridge, and then one more train length, until the tail is off.
 
-**Trap:** $250/20 = 12.5$ forgets the train''s own length.
+```formula
+distance = train + bridge
+```
+
+### This question, step by step
+1. Speed: $72\times\dfrac5{18} = 20$ m/s. (72 ÷ 18 = 4, 4 × 5 = 20.)
+2. Distance: $200 + 250 = 450$ m.
+3. Time: $\dfrac{450}{20} = 22.5$ s. Option **(C)**.
+
+### Why not the others
+- **(D) 12.5 s** = 250 ÷ 20: the train is treated as a point. The main trap.
+- **(A) 10 s** = 200 ÷ 20: that''s the time to pass a **pole** or a standing man.
+- **(B) 25 s** comes from a rough guess with 500 m.
+
+### Where does 5/18 come from?
+1 km = 1000 m and 1 h = 3600 s: $\dfrac{1000}{3600} = \dfrac5{18}$. Keep a few by heart: 18 km/h = 5, 36 = 10, 54 = 15, **72 = 20**, 90 = 25 m/s.
+
+### Change one thing
+- It passes a **man** standing: 200 m → 10 s.
+- It passes a platform of 250 m: the same as the bridge.
+- How long is a man on the bridge covered by the train? Only 200 m → 10 s again.
+
+A nice link: 22.5 − 10 = 12.5 s is exactly the time for the bridge alone. Two times given → bridge length and speed can be found.
+
+```remember
+Bridge, platform, tunnel → **train + it**. Pole or man → only the train.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -53565,15 +53619,73 @@ Pole, man standing, signal post: distance = **length of the train**. Platform, b
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two trains 120 m and 80 m long run on parallel tracks in opposite directions at 50 km/h and 40 km/h. How long do they take to cross each other?', 'Two trains 120 m and 80 m long run on parallel tracks in opposite directions at 50 km/h and 40 km/h. How long do they take to cross each other?
-', '**Idea:** Opposite directions: speeds add. Together they must cover both lengths.
+', '**Answer: (B) 8 s.**
 
-**Steps:** $90\times\frac5{18} = 25$ m/s; $\dfrac{120 + 80}{25} = 8$ s.
+### The idea
+Sit in one of the trains and look out. The other one rushes past at a terrible speed, because both speeds **add**. For you, your own train stands still, and the other one comes at 90 km/h.
+
+And how much must pass by? From nose to tail of both: the two lengths together.
+
+```formula
+$$t = \frac{L_1 + L_2}{v_1 + v_2}$$
+```
+
+### This question, step by step
+1. Speed together: 50 + 40 = 90 km/h = $90\times\dfrac5{18} = 25$ m/s.
+2. Lengths: 120 + 80 = 200 m.
+3. $\dfrac{200}{25} = 8$ s. Option **(B)**.
+
+### Why not the others
+- **(D) 80 s**: a decimal point slipped.
+- **(C) 18 s** and **(A) 10 s** come from half steps, such as using only one speed: 200 ÷ 11.1 = 18 s (only 40 km/h).
+
+### The same direction
+Then the speeds **subtract**: 10 km/h = 2.78 m/s, and the overtaking takes 200 ÷ 2.78 = **72 s**. Nine times as long, with the same trains!
+
+### A man at the window
+How long does a passenger of the first train see the second one? Now one side is a point: only the length of the **other** train counts: 80 ÷ 25 = **3.2 s**. This is a favourite follow-up.
+
+### Check by feeling
+Two trains meet: a few seconds of noise, and gone. 8 s fits, 80 s doesn''t.
+
+```remember
+Towards each other: **speeds add**. Always **both lengths**, unless one side is a man.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two trains 120 m and 80 m long run on parallel tracks in opposite directions at 50 km/h and 40 km/h. How long do they take to cross each other?'), stem_md = 'Two trains 120 m and 80 m long run on parallel tracks in opposite directions at 50 km/h and 40 km/h. How long do they take to cross each other?
-', solution_md = '**Idea:** Opposite directions: speeds add. Together they must cover both lengths.
+', solution_md = '**Answer: (B) 8 s.**
 
-**Steps:** $90\times\frac5{18} = 25$ m/s; $\dfrac{120 + 80}{25} = 8$ s.
+### The idea
+Sit in one of the trains and look out. The other one rushes past at a terrible speed, because both speeds **add**. For you, your own train stands still, and the other one comes at 90 km/h.
+
+And how much must pass by? From nose to tail of both: the two lengths together.
+
+```formula
+$$t = \frac{L_1 + L_2}{v_1 + v_2}$$
+```
+
+### This question, step by step
+1. Speed together: 50 + 40 = 90 km/h = $90\times\dfrac5{18} = 25$ m/s.
+2. Lengths: 120 + 80 = 200 m.
+3. $\dfrac{200}{25} = 8$ s. Option **(B)**.
+
+### Why not the others
+- **(D) 80 s**: a decimal point slipped.
+- **(C) 18 s** and **(A) 10 s** come from half steps, such as using only one speed: 200 ÷ 11.1 = 18 s (only 40 km/h).
+
+### The same direction
+Then the speeds **subtract**: 10 km/h = 2.78 m/s, and the overtaking takes 200 ÷ 2.78 = **72 s**. Nine times as long, with the same trains!
+
+### A man at the window
+How long does a passenger of the first train see the second one? Now one side is a point: only the length of the **other** train counts: 80 ÷ 25 = **3.2 s**. This is a favourite follow-up.
+
+### Check by feeling
+Two trains meet: a few seconds of noise, and gone. 8 s fits, 80 s doesn''t.
+
+```remember
+Towards each other: **speeds add**. Always **both lengths**, unless one side is a man.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -53599,15 +53711,69 @@ Pole, man standing, signal post: distance = **length of the train**. Platform, b
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A 100 m train at 60 km/h overtakes another 100 m train going the same way at 42 km/h. How long does the overtaking take?', 'A 100 m train at 60 km/h overtakes another 100 m train going the same way at 42 km/h. How long does the overtaking take?
-', '**Idea:** Same direction: speeds subtract.
+', '**Answer: (A) 40 s.**
 
-**Steps:** Relative speed $18\times\frac5{18} = 5$ m/s; distance 200 m; time 40 s.
+### The idea
+On the highway a bus wants to pass a truck that is only a little slower. It takes ages. What counts is not how fast the bus is, but how much **faster**: the difference.
+
+The fast train starts with its nose at the tail of the slow one, and ends with its tail at the nose of the slow one. So it must gain **both** lengths.
+
+```formula
+$$t = \frac{L_1 + L_2}{v_1 - v_2}$$
+```
+
+### This question, step by step
+1. Difference: 60 − 42 = 18 km/h = $18\times\dfrac5{18} = 5$ m/s.
+2. To gain: 100 + 100 = 200 m.
+3. $\dfrac{200}5 = 40$ s. Option **(A)**.
+
+### Why not the others
+- **(C) 20 s** = 100 ÷ 5: only one length. The main trap.
+- **(D) 12 s** = 200 ÷ 16.7: only the speed of the fast train.
+- **(B) 8 s**: near 200 ÷ 28.3 = 7 s: speeds added, as for trains that meet.
+
+### How far does the fast train run meanwhile?
+$16.67\times40 = 667$ m. This is why overtaking on a road is dangerous: "only 200 m to gain", but more than half a kilometre of free road needed.
+
+### Variation: find the length
+"A train at 60 km/h passes a man **walking** at 6 km/h the same way in 10 s": 54 km/h = 15 m/s → length 150 m. If he walks **towards** it: 66 km/h.
+
+```remember
+Same direction: **subtract** the speeds. Overtake = gain **both** lengths.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsa-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 100 m train at 60 km/h overtakes another 100 m train going the same way at 42 km/h. How long does the overtaking take?'), stem_md = 'A 100 m train at 60 km/h overtakes another 100 m train going the same way at 42 km/h. How long does the overtaking take?
-', solution_md = '**Idea:** Same direction: speeds subtract.
+', solution_md = '**Answer: (A) 40 s.**
 
-**Steps:** Relative speed $18\times\frac5{18} = 5$ m/s; distance 200 m; time 40 s.
+### The idea
+On the highway a bus wants to pass a truck that is only a little slower. It takes ages. What counts is not how fast the bus is, but how much **faster**: the difference.
+
+The fast train starts with its nose at the tail of the slow one, and ends with its tail at the nose of the slow one. So it must gain **both** lengths.
+
+```formula
+$$t = \frac{L_1 + L_2}{v_1 - v_2}$$
+```
+
+### This question, step by step
+1. Difference: 60 − 42 = 18 km/h = $18\times\dfrac5{18} = 5$ m/s.
+2. To gain: 100 + 100 = 200 m.
+3. $\dfrac{200}5 = 40$ s. Option **(A)**.
+
+### Why not the others
+- **(C) 20 s** = 100 ÷ 5: only one length. The main trap.
+- **(D) 12 s** = 200 ÷ 16.7: only the speed of the fast train.
+- **(B) 8 s**: near 200 ÷ 28.3 = 7 s: speeds added, as for trains that meet.
+
+### How far does the fast train run meanwhile?
+$16.67\times40 = 667$ m. This is why overtaking on a road is dangerous: "only 200 m to gain", but more than half a kilometre of free road needed.
+
+### Variation: find the length
+"A train at 60 km/h passes a man **walking** at 6 km/h the same way in 10 s": 54 km/h = 15 m/s → length 150 m. If he walks **towards** it: 66 km/h.
+
+```remember
+Same direction: **subtract** the speeds. Overtake = gain **both** lengths.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsa-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -53633,15 +53799,73 @@ Pole, man standing, signal post: distance = **length of the train**. Platform, b
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A boat goes 16 km/h downstream and 8 km/h upstream. The speed of the stream is:', 'A boat goes 16 km/h downstream and 8 km/h upstream. The speed of the stream is:
-', '**Idea:** Down $= b + s$, up $= b - s$, so $s = \dfrac{\text{down} - \text{up}}{2}$.
+', '**Answer: (D) 4 km/h.**
 
-**Steps:** $(16 - 8)/2 = 4$ km/h. (The boat''s own speed is $(16 + 8)/2 = 12$ km/h.)
+### The idea
+The river is like a moving walkway at an airport. Downstream it carries you: boat **+** stream. Upstream it holds you back: boat **−** stream.
+
+So the two given numbers stand equally far above and below the boat''s own speed. The middle is the boat, the distance from the middle is the stream.
+
+```formula
+$$\text{boat} = \frac{D + U}2 \qquad \text{stream} = \frac{D - U}2$$
+```
+
+### This question, step by step
+1. Downstream D = 16, upstream U = 8.
+2. Stream $= \dfrac{16 - 8}2 = 4$ km/h. Option **(D)**.
+3. Check: boat 12. 12 + 4 = 16 ✓, 12 − 4 = 8 ✓.
+
+### Why not the others
+- **(B) 12 km/h** is the speed of the **boat** in still water. The main trap: right calculation, wrong question. Read again what is asked.
+- **(A) 8 km/h** forgets to halve.
+- **(C) 6 km/h** has no way behind it.
+
+### On the number line
+8, then **12**, then 16: the stream is the step of 4 on each side. With this picture no formula is needed.
+
+### The next question of the series
+"He goes 24 km down and comes back. How long in all?" 24/16 + 24/8 = 1.5 + 3 = **4.5 h**. Average speed 48/4.5 = 10.7, **not** 12: the slow way takes longer and pulls the average down.
+
+If the stream is as fast as the boat, he never comes back.
+
+```remember
+Middle = **boat**, half the difference = **stream**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A boat goes 16 km/h downstream and 8 km/h upstream. The speed of the stream is:'), stem_md = 'A boat goes 16 km/h downstream and 8 km/h upstream. The speed of the stream is:
-', solution_md = '**Idea:** Down $= b + s$, up $= b - s$, so $s = \dfrac{\text{down} - \text{up}}{2}$.
+', solution_md = '**Answer: (D) 4 km/h.**
 
-**Steps:** $(16 - 8)/2 = 4$ km/h. (The boat''s own speed is $(16 + 8)/2 = 12$ km/h.)
+### The idea
+The river is like a moving walkway at an airport. Downstream it carries you: boat **+** stream. Upstream it holds you back: boat **−** stream.
+
+So the two given numbers stand equally far above and below the boat''s own speed. The middle is the boat, the distance from the middle is the stream.
+
+```formula
+$$\text{boat} = \frac{D + U}2 \qquad \text{stream} = \frac{D - U}2$$
+```
+
+### This question, step by step
+1. Downstream D = 16, upstream U = 8.
+2. Stream $= \dfrac{16 - 8}2 = 4$ km/h. Option **(D)**.
+3. Check: boat 12. 12 + 4 = 16 ✓, 12 − 4 = 8 ✓.
+
+### Why not the others
+- **(B) 12 km/h** is the speed of the **boat** in still water. The main trap: right calculation, wrong question. Read again what is asked.
+- **(A) 8 km/h** forgets to halve.
+- **(C) 6 km/h** has no way behind it.
+
+### On the number line
+8, then **12**, then 16: the stream is the step of 4 on each side. With this picture no formula is needed.
+
+### The next question of the series
+"He goes 24 km down and comes back. How long in all?" 24/16 + 24/8 = 1.5 + 3 = **4.5 h**. Average speed 48/4.5 = 10.7, **not** 12: the slow way takes longer and pulls the average down.
+
+If the stream is as fast as the boat, he never comes back.
+
+```remember
+Middle = **boat**, half the difference = **stream**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -53667,15 +53891,73 @@ Pole, man standing, signal post: distance = **length of the train**. Platform, b
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Walking at 4 km/h, Mina reaches school 10 minutes late. Walking at 5 km/h, Mina is 5 minutes early. How far is the school?', 'Walking at 4 km/h, Mina reaches school 10 minutes late. Walking at 5 km/h, Mina is 5 minutes early. How far is the school?
-', '**Idea:** The two times differ by 10 + 5 = 15 minutes = $\frac14$ h.
+', '**Answer: (C) 5 km.**
 
-**Steps:** $\dfrac d4 - \dfrac d5 = \dfrac14$ → $\dfrac{d}{20} = \dfrac14$ → $d = 5$ km.
+### The idea
+Mina walks the same way twice. School begins at a fixed time. 10 minutes late and 5 minutes early: on the time line these two arrivals lie 10 + 5 = **15 minutes** apart. That''s the whole secret.
+
+```formula
+$$\frac d{v_1} - \frac d{v_2} = \text{difference of the times}$$
+```
+
+### This question, step by step
+1. Difference: 15 min $= \dfrac14$ h.
+2. $\dfrac d4 - \dfrac d5 = \dfrac{5d - 4d}{20} = \dfrac d{20}$
+3. $\dfrac d{20} = \dfrac14 \Rightarrow d = 5$ km. Option **(C)**.
+
+### Why not the others
+- If you take 10 − 5 = 5 minutes, you get 1.67 km. That mistake is the most common; here it isn''t among the options, a small gift.
+- **(D) 4 km**, **(B) 3 km**, **(A) 6 km**: test them! 4 km: 60 and 48 min: difference 12 ✗. 6 km: 90 and 72: 18 ✗. **5 km: 75 and 60: 15 ✓.**
+
+Testing the options is often faster than the equation.
+
+### Short formula
+$$d = \frac{v_1v_2}{v_2 - v_1}\times t = \frac{4\times5}1\times\frac14 = 5$$
+
+### When does school begin?
+At 5 km/h Mina needs 60 minutes and is 5 early: so it begins **65 minutes** after she leaves. To be just in time: 5 km in 65 min = 4.6 km/h.
+
+### Late and late?
+"10 minutes late" and "4 minutes late": both on the same side → **subtract**: 6 minutes.
+
+```remember
+Late + early → **add**. Late + late → **subtract**. And turn minutes into hours.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Walking at 4 km/h, Mina reaches school 10 minutes late. Walking at 5 km/h, Mina is 5 minutes early. How far is the school?'), stem_md = 'Walking at 4 km/h, Mina reaches school 10 minutes late. Walking at 5 km/h, Mina is 5 minutes early. How far is the school?
-', solution_md = '**Idea:** The two times differ by 10 + 5 = 15 minutes = $\frac14$ h.
+', solution_md = '**Answer: (C) 5 km.**
 
-**Steps:** $\dfrac d4 - \dfrac d5 = \dfrac14$ → $\dfrac{d}{20} = \dfrac14$ → $d = 5$ km.
+### The idea
+Mina walks the same way twice. School begins at a fixed time. 10 minutes late and 5 minutes early: on the time line these two arrivals lie 10 + 5 = **15 minutes** apart. That''s the whole secret.
+
+```formula
+$$\frac d{v_1} - \frac d{v_2} = \text{difference of the times}$$
+```
+
+### This question, step by step
+1. Difference: 15 min $= \dfrac14$ h.
+2. $\dfrac d4 - \dfrac d5 = \dfrac{5d - 4d}{20} = \dfrac d{20}$
+3. $\dfrac d{20} = \dfrac14 \Rightarrow d = 5$ km. Option **(C)**.
+
+### Why not the others
+- If you take 10 − 5 = 5 minutes, you get 1.67 km. That mistake is the most common; here it isn''t among the options, a small gift.
+- **(D) 4 km**, **(B) 3 km**, **(A) 6 km**: test them! 4 km: 60 and 48 min: difference 12 ✗. 6 km: 90 and 72: 18 ✗. **5 km: 75 and 60: 15 ✓.**
+
+Testing the options is often faster than the equation.
+
+### Short formula
+$$d = \frac{v_1v_2}{v_2 - v_1}\times t = \frac{4\times5}1\times\frac14 = 5$$
+
+### When does school begin?
+At 5 km/h Mina needs 60 minutes and is 5 early: so it begins **65 minutes** after she leaves. To be just in time: 5 km in 65 min = 4.6 km/h.
+
+### Late and late?
+"10 minutes late" and "4 minutes late": both on the same side → **subtract**: 6 minutes.
+
+```remember
+Late + early → **add**. Late + late → **subtract**. And turn minutes into hours.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -53701,15 +53983,65 @@ Pole, man standing, signal post: distance = **length of the train**. Platform, b
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a 100 m race A beats B by 20 m. By how many metres will A beat B in a 400 m race (same speeds)?', 'In a 100 m race A beats B by 20 m. By how many metres will A beat B in a 400 m race (same speeds)?
-', '**Idea:** Speeds are in the ratio 100 : 80, so in the time A runs 400 m, B runs $400\times\frac{80}{100} = 320$ m.
+', '**Answer: (B) 80 m.**
 
-**Steps:** A wins by $400 - 320 = 80$ m.
+### The idea
+When A reaches the goal, B is still 20 m behind: he has run only 80 m. In the **same time** A does 100 and B does 80. That''s a ratio, and it stays the same however long the race is, as long as nobody gets tired.
+
+### This question, step by step
+1. A : B = 100 : 80 = 5 : 4.
+2. A runs 400 m. In this time B runs $400\times\dfrac45 = 320$ m.
+3. Lead: $400 - 320 = 80$ m. Option **(B)**.
+
+Shorter: four times the race, four times the lead: $4\times20 = 80$.
+
+### Why not the others
+- **(C) 20 m**: "the lead stays 20". The main trap. The lead grows with every metre.
+- **(D) 60 m** and **(A) 100 m**: free guesses.
+
+### And in time?
+If A runs 400 m in 50 s, B needs $50\times\dfrac54 = 62.5$ s: he comes 12.5 s later. In **distance** B is 20% shorter, in **time** he needs 25% more. Different base, different percent!
+
+### A classical follow-up: three runners
+A beats B by 20 m in 100 m, B beats C by 10 m in 100 m. By how much does A beat C? Not 30! B runs 80, and C runs 90% of that: 72. So A beats C by **28 m**.
+
+### Fair race
+B gets a start of 20 m? Then A runs 100 while B runs 80: both arrive together.
+
+```remember
+**Ratio of the ways in the same time** stays. For a longer race, multiply.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a 100 m race A beats B by 20 m. By how many metres will A beat B in a 400 m race (same speeds)?'), stem_md = 'In a 100 m race A beats B by 20 m. By how many metres will A beat B in a 400 m race (same speeds)?
-', solution_md = '**Idea:** Speeds are in the ratio 100 : 80, so in the time A runs 400 m, B runs $400\times\frac{80}{100} = 320$ m.
+', solution_md = '**Answer: (B) 80 m.**
 
-**Steps:** A wins by $400 - 320 = 80$ m.
+### The idea
+When A reaches the goal, B is still 20 m behind: he has run only 80 m. In the **same time** A does 100 and B does 80. That''s a ratio, and it stays the same however long the race is, as long as nobody gets tired.
+
+### This question, step by step
+1. A : B = 100 : 80 = 5 : 4.
+2. A runs 400 m. In this time B runs $400\times\dfrac45 = 320$ m.
+3. Lead: $400 - 320 = 80$ m. Option **(B)**.
+
+Shorter: four times the race, four times the lead: $4\times20 = 80$.
+
+### Why not the others
+- **(C) 20 m**: "the lead stays 20". The main trap. The lead grows with every metre.
+- **(D) 60 m** and **(A) 100 m**: free guesses.
+
+### And in time?
+If A runs 400 m in 50 s, B needs $50\times\dfrac54 = 62.5$ s: he comes 12.5 s later. In **distance** B is 20% shorter, in **time** he needs 25% more. Different base, different percent!
+
+### A classical follow-up: three runners
+A beats B by 20 m in 100 m, B beats C by 10 m in 100 m. By how much does A beat C? Not 30! B runs 80, and C runs 90% of that: 72. So A beats C by **28 m**.
+
+### Fair race
+B gets a start of 20 m? Then A runs 100 while B runs 80: both arrive together.
+
+```remember
+**Ratio of the ways in the same time** stays. For a longer race, multiply.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -53735,19 +54067,73 @@ Pole, man standing, signal post: distance = **length of the train**. Platform, b
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A monkey climbs a 20 m pole. Each minute it climbs 3 m and then slips back 2 m. In how many minutes does it reach the top?', 'A monkey climbs a 20 m pole. Each minute it climbs 3 m and then slips back 2 m. In how many minutes does it reach the top?
-', '**Idea:** It gains 1 m per minute, but in the last minute it reaches the top before slipping.
+', '**Answer: (A) 18.**
 
-**Steps:** It needs to reach 17 m first (then one 3 m climb gets it to 20). 17 m takes 17 minutes; the 18th minute takes it to the top.
+### The idea
+A thief climbs a wet wall: up 3, down 2. In a whole minute he gains only 1 m. But he is not going to slip once he sits **on top**. So the last climb is different from all the others: there is no "down 2" after it.
 
-**Trap:** 20 minutes forgets that the last climb has no slip.
+### This question, step by step
+1. The last jump is 3 m. It starts at $20 - 3 = 17$ m.
+2. Up to 17 m he gains 1 m per minute: 17 minutes.
+3. In the 18th minute: 17 + 3 = **20 m**: on top!
+4. **18 minutes**. Option **(A)**.
+
+### Why not the others
+- **(B) 20** = 20 ÷ 1: forgets that the last climb has no slip. The main trap.
+- **(C) 17** stops before the last climb.
+- **(D) 19** = one too many: "the slip of the last minute".
+
+```formula
+$$\text{minutes} = \frac{\text{height} - \text{climb}}{\text{climb} - \text{slip}} + 1$$
+```
+
+### Test with a small pole
+Pole of 4 m: after minute 1 he''s at 1 m; in minute 2 he climbs to 4. So 2 minutes; formula: $(4 - 3)/1 + 1 = 2$ ✓. Small numbers show you at once if a formula is right.
+
+### If it doesn''t divide
+Pole 20 m, up 5, down 2: $(20 - 5)/3 = 5$ → 6 minutes. Pole 21 m: 16/3 = 5.33 → round **up** to 6 → 7 minutes.
+
+### If the unit is "climbs in one minute, slips in the next"
+Then one round is 2 minutes: 17 rounds = 34 minutes, + 1 = 35. Read the text carefully.
+
+```remember
+Take off the **last climb** first, then divide by the gain, then **+1**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsa-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A monkey climbs a 20 m pole. Each minute it climbs 3 m and then slips back 2 m. In how many minutes does it reach the top?'), stem_md = 'A monkey climbs a 20 m pole. Each minute it climbs 3 m and then slips back 2 m. In how many minutes does it reach the top?
-', solution_md = '**Idea:** It gains 1 m per minute, but in the last minute it reaches the top before slipping.
+', solution_md = '**Answer: (A) 18.**
 
-**Steps:** It needs to reach 17 m first (then one 3 m climb gets it to 20). 17 m takes 17 minutes; the 18th minute takes it to the top.
+### The idea
+A thief climbs a wet wall: up 3, down 2. In a whole minute he gains only 1 m. But he is not going to slip once he sits **on top**. So the last climb is different from all the others: there is no "down 2" after it.
 
-**Trap:** 20 minutes forgets that the last climb has no slip.
+### This question, step by step
+1. The last jump is 3 m. It starts at $20 - 3 = 17$ m.
+2. Up to 17 m he gains 1 m per minute: 17 minutes.
+3. In the 18th minute: 17 + 3 = **20 m**: on top!
+4. **18 minutes**. Option **(A)**.
+
+### Why not the others
+- **(B) 20** = 20 ÷ 1: forgets that the last climb has no slip. The main trap.
+- **(C) 17** stops before the last climb.
+- **(D) 19** = one too many: "the slip of the last minute".
+
+```formula
+$$\text{minutes} = \frac{\text{height} - \text{climb}}{\text{climb} - \text{slip}} + 1$$
+```
+
+### Test with a small pole
+Pole of 4 m: after minute 1 he''s at 1 m; in minute 2 he climbs to 4. So 2 minutes; formula: $(4 - 3)/1 + 1 = 2$ ✓. Small numbers show you at once if a formula is right.
+
+### If it doesn''t divide
+Pole 20 m, up 5, down 2: $(20 - 5)/3 = 5$ → 6 minutes. Pole 21 m: 16/3 = 5.33 → round **up** to 6 → 7 minutes.
+
+### If the unit is "climbs in one minute, slips in the next"
+Then one round is 2 minutes: 17 rounds = 34 minutes, + 1 = 35. Read the text carefully.
+
+```remember
+Take off the **last climb** first, then divide by the gain, then **+1**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsa-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -53948,19 +54334,71 @@ If one runs **after** the other in the same direction, the gap closes only at th
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two trains start at the same time from P and Q towards each other. After they meet, they take 9 hours and 16 hours to reach Q and P respectively. The ratio...', 'Two trains start at the same time from P and Q towards each other. After they meet, they take 9 hours and 16 hours to reach Q and P respectively. The ratio of their speeds is:
-', '**Idea:** After meeting, $\dfrac{v_1}{v_2} = \sqrt{\dfrac{t_2}{t_1}}$ (the faster one has less left to cover relative to its speed).
+', '**Answer: (B) 4 : 3.**
 
-**Steps:** $\sqrt{\frac{16}{9}} = \frac43$, so 4 : 3.
+### The idea
+P and Q. The trains meet at M. Up to M both have run for the **same** time $t$. Then each has to run the stretch that the **other** has just done.
 
-**Trap:** 9 : 16 uses the times directly, without the square root.
+- The first train (speed $u$) has left the piece MQ, which the second did in time $t$: $u\times9 = v\times t$
+- The second ($v$) has left MP, which the first did in time $t$: $v\times16 = u\times t$
+
+### This question, step by step
+1. Divide the two: $\dfrac{9u}{16v} = \dfrac vu$
+2. $\dfrac{u^2}{v^2} = \dfrac{16}9$
+3. $\dfrac uv = \dfrac43$. Option **(B)**.
+
+### Why not the others
+- **(A) 16 : 9**: the square root is missing. The main trap.
+- **(C) 3 : 4** is turned over. Think: who needs less time for the rest (9 h) is the **faster** one. So the first number must be the larger.
+- **(D) 9 : 16**: both mistakes.
+
+```formula
+$$\frac{v_1}{v_2} = \sqrt{\frac{t_2}{t_1}}$$
+```
+
+### Why a root?
+The fast one has two advantages: it runs faster, **and** the stretch that is left for it is shorter (the slow one has done only little). Two times the same factor: $\frac43\times\frac43 = \frac{16}9$.
+
+### When did they meet?
+$t = \sqrt{9\times16} = 12$ hours after the start. In all: the first 21 h, the second 28 h: 28 : 21 = 4 : 3 ✓: a fine check.
+
+```remember
+After meeting: speeds = **root of the times, crosswise**. Meeting time = $\sqrt{t_1t_2}$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsa-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two trains start at the same time from P and Q towards each other. After they meet, they take 9 hours and 16 hours to reach Q and P respectively. The ratio...'), stem_md = 'Two trains start at the same time from P and Q towards each other. After they meet, they take 9 hours and 16 hours to reach Q and P respectively. The ratio of their speeds is:
-', solution_md = '**Idea:** After meeting, $\dfrac{v_1}{v_2} = \sqrt{\dfrac{t_2}{t_1}}$ (the faster one has less left to cover relative to its speed).
+', solution_md = '**Answer: (B) 4 : 3.**
 
-**Steps:** $\sqrt{\frac{16}{9}} = \frac43$, so 4 : 3.
+### The idea
+P and Q. The trains meet at M. Up to M both have run for the **same** time $t$. Then each has to run the stretch that the **other** has just done.
 
-**Trap:** 9 : 16 uses the times directly, without the square root.
+- The first train (speed $u$) has left the piece MQ, which the second did in time $t$: $u\times9 = v\times t$
+- The second ($v$) has left MP, which the first did in time $t$: $v\times16 = u\times t$
+
+### This question, step by step
+1. Divide the two: $\dfrac{9u}{16v} = \dfrac vu$
+2. $\dfrac{u^2}{v^2} = \dfrac{16}9$
+3. $\dfrac uv = \dfrac43$. Option **(B)**.
+
+### Why not the others
+- **(A) 16 : 9**: the square root is missing. The main trap.
+- **(C) 3 : 4** is turned over. Think: who needs less time for the rest (9 h) is the **faster** one. So the first number must be the larger.
+- **(D) 9 : 16**: both mistakes.
+
+```formula
+$$\frac{v_1}{v_2} = \sqrt{\frac{t_2}{t_1}}$$
+```
+
+### Why a root?
+The fast one has two advantages: it runs faster, **and** the stretch that is left for it is shorter (the slow one has done only little). Two times the same factor: $\frac43\times\frac43 = \frac{16}9$.
+
+### When did they meet?
+$t = \sqrt{9\times16} = 12$ hours after the start. In all: the first 21 h, the second 28 h: 28 : 21 = 4 : 3 ✓: a fine check.
+
+```remember
+After meeting: speeds = **root of the times, crosswise**. Meeting time = $\sqrt{t_1t_2}$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsa-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54070,19 +54508,77 @@ If the per cent is ugly and the number is nice, **change their places**. 25% = a
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The price of an item is raised by 20% and then cut by 20%. The net change is:', 'The price of an item is raised by 20% and then cut by 20%. The net change is:
-', '**Idea:** Net change $= a + b + \frac{ab}{100}$.
+', '**Answer: (D) 4% decrease.**
 
-**Steps:** $20 - 20 - \frac{400}{100} = -4\%$.
+### The idea
+"Up 20, down 20: back to the start!" So says the feeling. But 20% **of what**? The first 20% are taken from the small price, the second from the **bigger** one. So more goes away than came.
 
-**Trap:** The 20% cut is on the bigger, raised price, so it removes more than was added.
+### This question, step by step
+1. Take ₹100.
+2. Up 20%: ₹120.
+3. Down 20% of **120** = 24: ₹96.
+4. 100 → 96: **4% decrease**. Option **(D)**.
+
+### Why not the others
+- **(A) No change** is the main trap: the two percents have different bases.
+- **(B) 4% increase**: right size, wrong direction.
+- **(C) 2% decrease**: half remembered.
+
+```formula
+$$\text{net} = a + b + \frac{ab}{100} = 20 - 20 - \frac{400}{100} = -4$$
+```
+
+For equal up and down it is always a **loss** of $\dfrac{x^2}{100}$: 10% → 1%, 20% → 4%, 30% → 9%, 50% → 25%.
+
+### Does the order matter?
+First down, then up: 100 → 80 → 96. The same! Because $1.2\times0.8 = 0.8\times1.2$.
+
+### What should the cut be to come back to 100?
+120 → 100: $\dfrac{20}{120} = 16\frac23\%$.
+
+### From daily life
+"Price up 20% before the festival, then a grand 20% discount": the customer pays 96, the shop looks generous. And a share that falls by 50% must rise by **100%** to be back.
+
+```remember
+Same percent up and down → always **down by x²/100**. Multiply the factors: 1.2 × 0.8 = 0.96.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The price of an item is raised by 20% and then cut by 20%. The net change is:'), stem_md = 'The price of an item is raised by 20% and then cut by 20%. The net change is:
-', solution_md = '**Idea:** Net change $= a + b + \frac{ab}{100}$.
+', solution_md = '**Answer: (D) 4% decrease.**
 
-**Steps:** $20 - 20 - \frac{400}{100} = -4\%$.
+### The idea
+"Up 20, down 20: back to the start!" So says the feeling. But 20% **of what**? The first 20% are taken from the small price, the second from the **bigger** one. So more goes away than came.
 
-**Trap:** The 20% cut is on the bigger, raised price, so it removes more than was added.
+### This question, step by step
+1. Take ₹100.
+2. Up 20%: ₹120.
+3. Down 20% of **120** = 24: ₹96.
+4. 100 → 96: **4% decrease**. Option **(D)**.
+
+### Why not the others
+- **(A) No change** is the main trap: the two percents have different bases.
+- **(B) 4% increase**: right size, wrong direction.
+- **(C) 2% decrease**: half remembered.
+
+```formula
+$$\text{net} = a + b + \frac{ab}{100} = 20 - 20 - \frac{400}{100} = -4$$
+```
+
+For equal up and down it is always a **loss** of $\dfrac{x^2}{100}$: 10% → 1%, 20% → 4%, 30% → 9%, 50% → 25%.
+
+### Does the order matter?
+First down, then up: 100 → 80 → 96. The same! Because $1.2\times0.8 = 0.8\times1.2$.
+
+### What should the cut be to come back to 100?
+120 → 100: $\dfrac{20}{120} = 16\frac23\%$.
+
+### From daily life
+"Price up 20% before the festival, then a grand 20% discount": the customer pays 96, the shop looks generous. And a share that falls by 50% must rise by **100%** to be back.
+
+```remember
+Same percent up and down → always **down by x²/100**. Multiply the factors: 1.2 × 0.8 = 0.96.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54108,11 +54604,81 @@ If the per cent is ugly and the number is nice, **change their places**. 25% = a
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Successive discounts of 20% and 10% are equal to a single discount of:', 'Successive discounts of 20% and 10% are equal to a single discount of:
-', '**Steps:** $-20 - 10 + \frac{20\times10}{100} = -28\%$. Check: ₹100 → ₹80 → ₹72.
+', '**Answer: (C) 28%.**
+
+### The idea
+The second discount isn''t taken from the price tag, but from the price that is **left**. So it''s worth less than it sounds.
+
+### This question, step by step
+1. ₹100 → 20% off → ₹80.
+2. 10% of **80** = 8 → ₹72.
+3. In all 28 off: **28%**. Option **(C)**.
+
+### Why not the others
+- **(D) 30%** = 20 + 10: the main trap. Shops write "20% + 10%" just because it reads like 30.
+- **(B) 32%**: added in place of subtracted: 30 + 2.
+- **(A) 25%**: a rough middle.
+
+```formula
+$$a + b - \frac{ab}{100} = 20 + 10 - 2 = 28\%$$
+```
+
+Or with factors: $0.8\times0.9 = 0.72$: you pay 72%.
+
+### Which offer is better?
+"20% + 10%" (28%) or a flat 30%? The flat one. "50% + 20%" or "60% flat"? $0.5\times0.8 = 0.4$: 60%: the same.
+
+### Three discounts
+20%, 10%, 5%: $0.8\times0.9\times0.95 = 0.684$: 31.6% off. With three numbers use factors, never the formula.
+
+### Does the order matter?
+No: $0.9\times0.8$ is 0.72 too. A shopkeeper who offers you "to take the 20% first" gives you nothing.
+
+### Buy 2 get 1 free
+You pay 2 for 3 things: 33⅓% off.
+
+```remember
+Second discount works on what is **left**. Multiply: 0.8 × 0.9 = 0.72 → **28%**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Successive discounts of 20% and 10% are equal to a single discount of:'), stem_md = 'Successive discounts of 20% and 10% are equal to a single discount of:
-', solution_md = '**Steps:** $-20 - 10 + \frac{20\times10}{100} = -28\%$. Check: ₹100 → ₹80 → ₹72.
+', solution_md = '**Answer: (C) 28%.**
+
+### The idea
+The second discount isn''t taken from the price tag, but from the price that is **left**. So it''s worth less than it sounds.
+
+### This question, step by step
+1. ₹100 → 20% off → ₹80.
+2. 10% of **80** = 8 → ₹72.
+3. In all 28 off: **28%**. Option **(C)**.
+
+### Why not the others
+- **(D) 30%** = 20 + 10: the main trap. Shops write "20% + 10%" just because it reads like 30.
+- **(B) 32%**: added in place of subtracted: 30 + 2.
+- **(A) 25%**: a rough middle.
+
+```formula
+$$a + b - \frac{ab}{100} = 20 + 10 - 2 = 28\%$$
+```
+
+Or with factors: $0.8\times0.9 = 0.72$: you pay 72%.
+
+### Which offer is better?
+"20% + 10%" (28%) or a flat 30%? The flat one. "50% + 20%" or "60% flat"? $0.5\times0.8 = 0.4$: 60%: the same.
+
+### Three discounts
+20%, 10%, 5%: $0.8\times0.9\times0.95 = 0.684$: 31.6% off. With three numbers use factors, never the formula.
+
+### Does the order matter?
+No: $0.9\times0.8$ is 0.72 too. A shopkeeper who offers you "to take the 20% first" gives you nothing.
+
+### Buy 2 get 1 free
+You pay 2 for 3 things: 33⅓% off.
+
+```remember
+Second discount works on what is **left**. Multiply: 0.8 × 0.9 = 0.72 → **28%**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54138,15 +54704,83 @@ If the per cent is ugly and the number is nice, **change their places**. 25% = a
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The price of sugar rises by 25%. By what percentage must a family cut its use so that its spending stays the same?', 'The price of sugar rises by 25%. By what percentage must a family cut its use so that its spending stays the same?
-', '**Idea:** Cut $= \dfrac{r}{100 + r}\times100$.
+', '**Answer: (B) 20%.**
 
-**Steps:** $\frac{25}{125}\times100 = 20\%$.
+### The idea
+Spending = price × quantity. The family has a fixed ₹100 for sugar. If the price goes up by a quarter, the quantity must come down so that the product stays the same. Like a rectangle with a fixed area: wider → less high.
+
+### This question, step by step
+1. Old: price 100, use 100.
+2. New price **125**, new use $x$: $125x = 100\times100$.
+3. $x = 80$: 20 less: **20%**. Option **(B)**.
+
+### Why not the others
+- **(C) 25%** is the main trap: "up 25, down 25". Test: 125 × 75 = 9375, not 10000: they''d save too much.
+- **(A) 30%** and **(D) 15%**: no way leads there.
+
+```formula
+$$\text{cut} = \frac r{100 + r}\times100 = \frac{25}{125}\times100 = 20\%$$
+```
+
+### With fractions it takes two seconds
+Up by $\dfrac14$ → down by $\dfrac15$. The denominator grows by 1:
+
+| Price up | Use down |
+|---|---|
+| 1/4 = 25% | 1/5 = **20%** |
+| 1/3 = 33⅓% | 1/4 = 25% |
+| 1/5 = 20% | 1/6 = 16⅔% |
+| 1/2 = 50% | 1/3 = 33⅓% |
+| 1 = 100% | 1/2 = 50% |
+
+If the price **falls** by $\dfrac15$, the use can **rise** by $\dfrac14$: the table read from right to left.
+
+### The same in your field
+At constant power, current rises by 25% if the voltage falls by 20%: VI = constant.
+
+```remember
+Product fixed: up by **1/n** → down by **1/(n + 1)**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The price of sugar rises by 25%. By what percentage must a family cut its use so that its spending stays the same?'), stem_md = 'The price of sugar rises by 25%. By what percentage must a family cut its use so that its spending stays the same?
-', solution_md = '**Idea:** Cut $= \dfrac{r}{100 + r}\times100$.
+', solution_md = '**Answer: (B) 20%.**
 
-**Steps:** $\frac{25}{125}\times100 = 20\%$.
+### The idea
+Spending = price × quantity. The family has a fixed ₹100 for sugar. If the price goes up by a quarter, the quantity must come down so that the product stays the same. Like a rectangle with a fixed area: wider → less high.
+
+### This question, step by step
+1. Old: price 100, use 100.
+2. New price **125**, new use $x$: $125x = 100\times100$.
+3. $x = 80$: 20 less: **20%**. Option **(B)**.
+
+### Why not the others
+- **(C) 25%** is the main trap: "up 25, down 25". Test: 125 × 75 = 9375, not 10000: they''d save too much.
+- **(A) 30%** and **(D) 15%**: no way leads there.
+
+```formula
+$$\text{cut} = \frac r{100 + r}\times100 = \frac{25}{125}\times100 = 20\%$$
+```
+
+### With fractions it takes two seconds
+Up by $\dfrac14$ → down by $\dfrac15$. The denominator grows by 1:
+
+| Price up | Use down |
+|---|---|
+| 1/4 = 25% | 1/5 = **20%** |
+| 1/3 = 33⅓% | 1/4 = 25% |
+| 1/5 = 20% | 1/6 = 16⅔% |
+| 1/2 = 50% | 1/3 = 33⅓% |
+| 1 = 100% | 1/2 = 50% |
+
+If the price **falls** by $\dfrac15$, the use can **rise** by $\dfrac14$: the table read from right to left.
+
+### The same in your field
+At constant power, current rises by 25% if the voltage falls by 20%: VI = constant.
+
+```remember
+Product fixed: up by **1/n** → down by **1/(n + 1)**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54172,15 +54806,73 @@ If the per cent is ugly and the number is nice, **change their places**. 25% = a
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A''s salary is 25% more than B''s. By what percentage is B''s salary less than A''s?', 'A''s salary is 25% more than B''s. By what percentage is B''s salary less than A''s?
-', '**Idea:** The base changes. Take B = 100, then A = 125.
+', '**Answer: (A) 20%.**
 
-**Steps:** B is 25 less than 125: $\frac{25}{125} = 20\%$.
+### The idea
+The difference in rupees is the same from both sides. But the **percent** needs a base, and the base is the person after the word *than*. "More **than B''s**": base B. "Less **than A''s**": base A.
+
+### This question, step by step
+1. B = 100 → A = 125.
+2. Difference 25.
+3. Now the base is A = **125**: $\dfrac{25}{125} = \dfrac15 = 20\%$. Option **(A)**.
+
+### Why not the others
+- **(B) 25%** is the main trap: the same number turned round.
+- **(D) 33⅓%** belongs to *A is 50% more* (50/150).
+- **(C) 15%**: a guess.
+
+### See it as steps
+From 100 up to 125 the step of 25 looks big. From 125 down to 100 the same step looks smaller, for you stand on a higher floor.
+
+### In fractions
+A is $\dfrac14$ more → B is $\dfrac15$ less. *More by 1/n → less by 1/(n+1).* And back: *less by 1/5 → more by 1/4*.
+
+### Try
+- A is **100%** more than B → B is 50% less.
+- A is 20% **less** than B → B is **25%** more than A.
+- "A is 200% **of** B" is only double; "200% **more than** B" is triple! One small word.
+
+### Where it is used
+Voltage regulation and slip have the same question: percent of **what**? No-load or full-load? Always look for the base.
+
+```remember
+The base is what stands after ***than***. 1/4 more = 1/5 less.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A''s salary is 25% more than B''s. By what percentage is B''s salary less than A''s?'), stem_md = 'A''s salary is 25% more than B''s. By what percentage is B''s salary less than A''s?
-', solution_md = '**Idea:** The base changes. Take B = 100, then A = 125.
+', solution_md = '**Answer: (A) 20%.**
 
-**Steps:** B is 25 less than 125: $\frac{25}{125} = 20\%$.
+### The idea
+The difference in rupees is the same from both sides. But the **percent** needs a base, and the base is the person after the word *than*. "More **than B''s**": base B. "Less **than A''s**": base A.
+
+### This question, step by step
+1. B = 100 → A = 125.
+2. Difference 25.
+3. Now the base is A = **125**: $\dfrac{25}{125} = \dfrac15 = 20\%$. Option **(A)**.
+
+### Why not the others
+- **(B) 25%** is the main trap: the same number turned round.
+- **(D) 33⅓%** belongs to *A is 50% more* (50/150).
+- **(C) 15%**: a guess.
+
+### See it as steps
+From 100 up to 125 the step of 25 looks big. From 125 down to 100 the same step looks smaller, for you stand on a higher floor.
+
+### In fractions
+A is $\dfrac14$ more → B is $\dfrac15$ less. *More by 1/n → less by 1/(n+1).* And back: *less by 1/5 → more by 1/4*.
+
+### Try
+- A is **100%** more than B → B is 50% less.
+- A is 20% **less** than B → B is **25%** more than A.
+- "A is 200% **of** B" is only double; "200% **more than** B" is triple! One small word.
+
+### Where it is used
+Voltage regulation and slip have the same question: percent of **what**? No-load or full-load? Always look for the base.
+
+```remember
+The base is what stands after ***than***. 1/4 more = 1/5 less.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54288,11 +54980,77 @@ Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selli
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A shopkeeper marks goods 40% above cost and allows a 25% discount. His profit or loss is:', 'A shopkeeper marks goods 40% above cost and allows a 25% discount. His profit or loss is:
-', '**Steps:** CP 100 → MP 140 → SP $140\times0.75 = 105$: **5% profit**.
+', '**Answer: (C) 5% profit.**
+
+### The idea
+Three prices, one after another. The shopkeeper **buys** (CP), writes a fine high price on the tag (**MP**), and then smiles and gives a discount (**SP**). The discount is always taken from the **tag**, profit always counted from the **cost**.
+
+### This question, step by step
+1. CP = 100.
+2. Tag: 40% above: MP = 140.
+3. 25% off the **tag**: a quarter of 140 = 35: SP = 105.
+4. 105 against 100: **5% profit**. Option **(C)**.
+
+### Why not the others
+- **(D) 15% profit** = 40 − 25: the main trap. The two percents have different bases.
+- **(A) 5% loss**: right number, wrong sign.
+- **(B) 10% profit**: a guess between.
+
+```formula
+$$\frac{SP}{CP} = 1.40\times0.75 = 1.05$$
+```
+
+### Change one thing
+- Discount 30%: $1.4\times0.7 = 0.98$: 2% **loss**.
+- No profit, no loss: discount = 40/140 = **28.6%**.
+- He wants 20% profit after a 25% discount: MP = 120/0.75 = 160: 60% above cost.
+
+### Shop wisdom
+"25% off!" on a tag that was first raised by 40%: the customer is happy, and the shop too.
+
+### The chain
+CP → (+40%) → MP → (−25%) → SP. Write this line down: in every question on discount one piece of it is missing.
+
+```remember
+Discount from the **tag**, profit from the **cost**. Multiply: 1.4 × 0.75.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A shopkeeper marks goods 40% above cost and allows a 25% discount. His profit or loss is:'), stem_md = 'A shopkeeper marks goods 40% above cost and allows a 25% discount. His profit or loss is:
-', solution_md = '**Steps:** CP 100 → MP 140 → SP $140\times0.75 = 105$: **5% profit**.
+', solution_md = '**Answer: (C) 5% profit.**
+
+### The idea
+Three prices, one after another. The shopkeeper **buys** (CP), writes a fine high price on the tag (**MP**), and then smiles and gives a discount (**SP**). The discount is always taken from the **tag**, profit always counted from the **cost**.
+
+### This question, step by step
+1. CP = 100.
+2. Tag: 40% above: MP = 140.
+3. 25% off the **tag**: a quarter of 140 = 35: SP = 105.
+4. 105 against 100: **5% profit**. Option **(C)**.
+
+### Why not the others
+- **(D) 15% profit** = 40 − 25: the main trap. The two percents have different bases.
+- **(A) 5% loss**: right number, wrong sign.
+- **(B) 10% profit**: a guess between.
+
+```formula
+$$\frac{SP}{CP} = 1.40\times0.75 = 1.05$$
+```
+
+### Change one thing
+- Discount 30%: $1.4\times0.7 = 0.98$: 2% **loss**.
+- No profit, no loss: discount = 40/140 = **28.6%**.
+- He wants 20% profit after a 25% discount: MP = 120/0.75 = 160: 60% above cost.
+
+### Shop wisdom
+"25% off!" on a tag that was first raised by 40%: the customer is happy, and the shop too.
+
+### The chain
+CP → (+40%) → MP → (−25%) → SP. Write this line down: in every question on discount one piece of it is missing.
+
+```remember
+Discount from the **tag**, profit from the **cost**. Multiply: 1.4 × 0.75.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54318,15 +55076,71 @@ Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selli
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two bicycles are sold for ₹3,000 each, one at 20% profit and the other at 20% loss. On the whole there is:', 'Two bicycles are sold for ₹3,000 each, one at 20% profit and the other at 20% loss. On the whole there is:
-', '**Idea:** Same selling price, $x\%$ profit and $x\%$ loss → always a loss of $\frac{x^2}{100}\%$.
+', '**Answer: (B) 4% loss.**
 
-**Steps:** $\frac{400}{100} = 4\%$ loss. Check: costs 2500 + 3750 = 6250, sold for 6000.
+### The idea
+₹3,000 with profit and ₹3,000 with loss: "it cancels". Does it? The bicycle sold at a loss had cost **more**. So the 20% loss is taken from a big number, and the 20% profit from a small one. The loss wins.
+
+### This question, step by step
+1. With profit: cost $= \dfrac{3000}{1.2} = 2500$. Gain 500.
+2. With loss: cost $= \dfrac{3000}{0.8} = 3750$. Loss 750.
+3. In all: cost 6250, sold for 6000: loss 250.
+4. $\dfrac{250}{6250} = \dfrac1{25} = 4\%$ **loss**. Option **(B)**.
+
+### Why not the others
+- **(C) No profit no loss** is the main trap.
+- **(D) 4% profit**: wrong sign.
+- **(A) 2% loss**: half of it.
+
+```formula
+Same selling price, x% gain and x% loss: always a **loss of** $\dfrac{x^2}{100}\%$
+```
+
+The price of 3000 doesn''t matter at all. 10% → 1% loss, 25% → 6.25% loss.
+
+### Take care: equal COST is different
+If both bicycles **cost** the same, +20% and −20% do cancel: no profit, no loss. So first look: is the **selling** price equal or the **cost** price?
+
+### How much in rupees?
+$6000 = 96\%$ of the cost → loss $= 6000\times\dfrac4{96} = 250$. The question "loss in rupees" is asked as well. Not 4% of 6000 = 240!
+
+```remember
+Equal **SP**, ±x% → **loss x²/100**. Equal **CP** → zero.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two bicycles are sold for ₹3,000 each, one at 20% profit and the other at 20% loss. On the whole there is:'), stem_md = 'Two bicycles are sold for ₹3,000 each, one at 20% profit and the other at 20% loss. On the whole there is:
-', solution_md = '**Idea:** Same selling price, $x\%$ profit and $x\%$ loss → always a loss of $\frac{x^2}{100}\%$.
+', solution_md = '**Answer: (B) 4% loss.**
 
-**Steps:** $\frac{400}{100} = 4\%$ loss. Check: costs 2500 + 3750 = 6250, sold for 6000.
+### The idea
+₹3,000 with profit and ₹3,000 with loss: "it cancels". Does it? The bicycle sold at a loss had cost **more**. So the 20% loss is taken from a big number, and the 20% profit from a small one. The loss wins.
+
+### This question, step by step
+1. With profit: cost $= \dfrac{3000}{1.2} = 2500$. Gain 500.
+2. With loss: cost $= \dfrac{3000}{0.8} = 3750$. Loss 750.
+3. In all: cost 6250, sold for 6000: loss 250.
+4. $\dfrac{250}{6250} = \dfrac1{25} = 4\%$ **loss**. Option **(B)**.
+
+### Why not the others
+- **(C) No profit no loss** is the main trap.
+- **(D) 4% profit**: wrong sign.
+- **(A) 2% loss**: half of it.
+
+```formula
+Same selling price, x% gain and x% loss: always a **loss of** $\dfrac{x^2}{100}\%$
+```
+
+The price of 3000 doesn''t matter at all. 10% → 1% loss, 25% → 6.25% loss.
+
+### Take care: equal COST is different
+If both bicycles **cost** the same, +20% and −20% do cancel: no profit, no loss. So first look: is the **selling** price equal or the **cost** price?
+
+### How much in rupees?
+$6000 = 96\%$ of the cost → loss $= 6000\times\dfrac4{96} = 250$. The question "loss in rupees" is asked as well. Not 4% of 6000 = 240!
+
+```remember
+Equal **SP**, ±x% → **loss x²/100**. Equal **CP** → zero.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54352,19 +55166,89 @@ Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selli
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A dishonest dealer sells at cost price but uses a weight of 800 g instead of 1 kg. His gain per cent is:', 'A dishonest dealer sells at cost price but uses a weight of 800 g instead of 1 kg. His gain per cent is:
-', '**Idea:** Gain % $= \dfrac{\text{error}}{\text{true weight given}}\times100$.
+', '**Answer: (A) 25%.**
 
-**Steps:** $\frac{200}{800}\times100 = 25\%$.
+### The idea
+"I sell at cost price, sister, I swear!" It''s even true, per kilo. But his kilo has only 800 g. So he takes money for 1000 g and gives goods worth 800 g.
 
-**Trap:** $\frac{200}{1000} = 20\%$ uses the wrong base.
+What did it **cost** him? 800 g. What does he **earn**? The money for 200 g more.
+
+### This question, step by step
+1. Say 1 g costs ₹1. His cost: 800.
+2. He gets: 1000.
+3. Gain 200 on a cost of **800**: $\dfrac{200}{800} = \dfrac14 = 25\%$. Option **(A)**.
+
+### Why not the others
+- **(B) 20%** = 200 ÷ 1000: the main trap. The base of profit is what **he** spent.
+- **(C) 80%**: the 800 g read as a percent.
+- **(D) 12.5%** = half.
+
+```formula
+$$\text{gain} = \frac{\text{error}}{\text{true value} - \text{error}}\times100$$
+```
+
+### Common weights
+| Weight used | Gain |
+|---|---|
+| 900 g | 11.1% |
+| 800 g | **25%** |
+| 750 g | 33⅓% |
+| 500 g | 100% |
+
+### Two tricks at once
+He also adds 10% to the price: $1.1\times\dfrac{1000}{800} = 1.375$: 37.5% gain. Multiply, don''t add.
+
+And if he "sells at 10% **loss**" with 800 g: $0.9\times1.25 = 1.125$: still 12.5% **profit**!
+
+### From the buyer''s side
+The buyer loses 20%: he pays for 1000 and gets 800. The same trick, seen from two sides: 25% and 20%. Again 1/4 and 1/5.
+
+```remember
+Profit is counted on what he **gives** (800), not on what he says (1000).
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsa-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A dishonest dealer sells at cost price but uses a weight of 800 g instead of 1 kg. His gain per cent is:'), stem_md = 'A dishonest dealer sells at cost price but uses a weight of 800 g instead of 1 kg. His gain per cent is:
-', solution_md = '**Idea:** Gain % $= \dfrac{\text{error}}{\text{true weight given}}\times100$.
+', solution_md = '**Answer: (A) 25%.**
 
-**Steps:** $\frac{200}{800}\times100 = 25\%$.
+### The idea
+"I sell at cost price, sister, I swear!" It''s even true, per kilo. But his kilo has only 800 g. So he takes money for 1000 g and gives goods worth 800 g.
 
-**Trap:** $\frac{200}{1000} = 20\%$ uses the wrong base.
+What did it **cost** him? 800 g. What does he **earn**? The money for 200 g more.
+
+### This question, step by step
+1. Say 1 g costs ₹1. His cost: 800.
+2. He gets: 1000.
+3. Gain 200 on a cost of **800**: $\dfrac{200}{800} = \dfrac14 = 25\%$. Option **(A)**.
+
+### Why not the others
+- **(B) 20%** = 200 ÷ 1000: the main trap. The base of profit is what **he** spent.
+- **(C) 80%**: the 800 g read as a percent.
+- **(D) 12.5%** = half.
+
+```formula
+$$\text{gain} = \frac{\text{error}}{\text{true value} - \text{error}}\times100$$
+```
+
+### Common weights
+| Weight used | Gain |
+|---|---|
+| 900 g | 11.1% |
+| 800 g | **25%** |
+| 750 g | 33⅓% |
+| 500 g | 100% |
+
+### Two tricks at once
+He also adds 10% to the price: $1.1\times\dfrac{1000}{800} = 1.375$: 37.5% gain. Multiply, don''t add.
+
+And if he "sells at 10% **loss**" with 800 g: $0.9\times1.25 = 1.125$: still 12.5% **profit**!
+
+### From the buyer''s side
+The buyer loses 20%: he pays for 1000 and gets 800. The same trick, seen from two sides: 25% and 20%. Again 1/4 and 1/5.
+
+```remember
+Profit is counted on what he **gives** (800), not on what he says (1000).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsa-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54390,11 +55274,77 @@ Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selli
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', '₹1,200 is divided between A and B in the ratio 5 : 7. A''s share is:', '₹1,200 is divided between A and B in the ratio 5 : 7. A''s share is:
-', '**Steps:** 12 equal shares of ₹100; A gets 5 of them = ₹500.
+', '**Answer: (D) ₹500.**
+
+### The idea
+A ratio is a number of **equal shares**. 5 : 7 means: cut the money into $5 + 7 = 12$ equal heaps. A takes 5 heaps, B takes 7.
+
+### This question, step by step
+1. Heaps: 12.
+2. One heap: $\dfrac{1200}{12} = 100$.
+3. A: $5\times100 = 500$. Option **(D)**.
+4. Check: B gets 700; 500 + 700 = 1200 ✓.
+
+### Why not the others
+- **(A) ₹700** is B''s share. The main trap: right work, wrong person. Underline the name.
+- **(B) ₹600** is the half: the ratio is forgotten.
+- **(C) ₹400**: with 4 heaps.
+
+A second check: A''s number (5) is the smaller, so A must get less than half: under 600. This throws out (A) and (B) at once.
+
+### The three forms in which it comes
+- **Sum** given (1200): divide by 5 + 7 = 12.
+- **Difference** given ("B gets ₹200 more"): divide by 7 − 5 = 2: one heap 100.
+- **One share** given ("B has 700"): divide by 7.
+
+Always: *rupees ÷ heaps = one heap*.
+
+### With fractions
+"In the ratio $\dfrac12 : \dfrac13$": don''t use 2 : 3! Multiply by 6: **3 : 2**.
+
+### In a circuit
+The voltage divider is the same thing: 12 V over 5 Ω and 7 Ω: 5 V and 7 V.
+
+```remember
+Ratio → **count the heaps**, find one heap, multiply. Then look at the **name** asked.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '₹1,200 is divided between A and B in the ratio 5 : 7. A''s share is:'), stem_md = '₹1,200 is divided between A and B in the ratio 5 : 7. A''s share is:
-', solution_md = '**Steps:** 12 equal shares of ₹100; A gets 5 of them = ₹500.
+', solution_md = '**Answer: (D) ₹500.**
+
+### The idea
+A ratio is a number of **equal shares**. 5 : 7 means: cut the money into $5 + 7 = 12$ equal heaps. A takes 5 heaps, B takes 7.
+
+### This question, step by step
+1. Heaps: 12.
+2. One heap: $\dfrac{1200}{12} = 100$.
+3. A: $5\times100 = 500$. Option **(D)**.
+4. Check: B gets 700; 500 + 700 = 1200 ✓.
+
+### Why not the others
+- **(A) ₹700** is B''s share. The main trap: right work, wrong person. Underline the name.
+- **(B) ₹600** is the half: the ratio is forgotten.
+- **(C) ₹400**: with 4 heaps.
+
+A second check: A''s number (5) is the smaller, so A must get less than half: under 600. This throws out (A) and (B) at once.
+
+### The three forms in which it comes
+- **Sum** given (1200): divide by 5 + 7 = 12.
+- **Difference** given ("B gets ₹200 more"): divide by 7 − 5 = 2: one heap 100.
+- **One share** given ("B has 700"): divide by 7.
+
+Always: *rupees ÷ heaps = one heap*.
+
+### With fractions
+"In the ratio $\dfrac12 : \dfrac13$": don''t use 2 : 3! Multiply by 6: **3 : 2**.
+
+### In a circuit
+The voltage divider is the same thing: 12 V over 5 Ω and 7 Ω: 5 V and 7 V.
+
+```remember
+Ratio → **count the heaps**, find one heap, multiply. Then look at the **name** asked.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54420,15 +55370,73 @@ Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selli
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If A : B = 2 : 3 and B : C = 4 : 5, then A : B : C is:', 'If A : B = 2 : 3 and B : C = 4 : 5, then A : B : C is:
-', '**Idea:** Make B the same in both ratios.
+', '**Answer: (C) 8 : 12 : 15.**
 
-**Steps:** Multiply the first by 4 and the second by 3: 8 : 12 and 12 : 15 → 8 : 12 : 15.
+### The idea
+B stands in both ratios, but once as 3 and once as 4. It''s as if one measured in feet and the other in metres. Before the two can be joined, B must have the **same number** in both.
+
+### This question, step by step
+1. LCM of 3 and 4 = 12. So B = 12.
+2. First: $2 : 3 \to 8 : 12$ (times 4).
+3. Second: $4 : 5 \to 12 : 15$ (times 3).
+4. **8 : 12 : 15**. Option **(C)**.
+
+### Why not the others
+- **(D) 2 : 3 : 5** simply takes the outer numbers. The main trap: it gives B : C = 3 : 5, not 4 : 5.
+- **(A) 8 : 12 : 10**: the third wasn''t multiplied by 3, but by 2.
+- **(B) 4 : 6 : 5**: B : C = 6 : 5 would make C the smaller.
+
+Test an option in five seconds: is A : B = 2 : 3? Is B : C = 4 : 5? For (C): 8/12 = 2/3 ✓, 12/15 = 4/5 ✓.
+
+### The quick way for the eye
+$$A : B : C = (2\times4) : (3\times4) : (3\times5) = 8 : 12 : 15$$
+
+Left × left, right × left, right × right: an N shape.
+
+### And A : C?
+$\dfrac23\times\dfrac45 = \dfrac8{15}$: 8 : 15. B cancels like units do.
+
+### Use
+₹3,500 among the three: 35 heaps of 100: 800, 1200, 1500.
+
+```remember
+Make the **middle one equal**, then join. N-pattern: (2·4) : (3·4) : (3·5).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If A : B = 2 : 3 and B : C = 4 : 5, then A : B : C is:'), stem_md = 'If A : B = 2 : 3 and B : C = 4 : 5, then A : B : C is:
-', solution_md = '**Idea:** Make B the same in both ratios.
+', solution_md = '**Answer: (C) 8 : 12 : 15.**
 
-**Steps:** Multiply the first by 4 and the second by 3: 8 : 12 and 12 : 15 → 8 : 12 : 15.
+### The idea
+B stands in both ratios, but once as 3 and once as 4. It''s as if one measured in feet and the other in metres. Before the two can be joined, B must have the **same number** in both.
+
+### This question, step by step
+1. LCM of 3 and 4 = 12. So B = 12.
+2. First: $2 : 3 \to 8 : 12$ (times 4).
+3. Second: $4 : 5 \to 12 : 15$ (times 3).
+4. **8 : 12 : 15**. Option **(C)**.
+
+### Why not the others
+- **(D) 2 : 3 : 5** simply takes the outer numbers. The main trap: it gives B : C = 3 : 5, not 4 : 5.
+- **(A) 8 : 12 : 10**: the third wasn''t multiplied by 3, but by 2.
+- **(B) 4 : 6 : 5**: B : C = 6 : 5 would make C the smaller.
+
+Test an option in five seconds: is A : B = 2 : 3? Is B : C = 4 : 5? For (C): 8/12 = 2/3 ✓, 12/15 = 4/5 ✓.
+
+### The quick way for the eye
+$$A : B : C = (2\times4) : (3\times4) : (3\times5) = 8 : 12 : 15$$
+
+Left × left, right × left, right × right: an N shape.
+
+### And A : C?
+$\dfrac23\times\dfrac45 = \dfrac8{15}$: 8 : 15. B cancels like units do.
+
+### Use
+₹3,500 among the three: 35 heaps of 100: 800, 1200, 1500.
+
+```remember
+Make the **middle one equal**, then join. N-pattern: (2·4) : (3·4) : (3·5).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54454,11 +55462,83 @@ Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selli
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The mean proportional between 4 and 9 is:', 'The mean proportional between 4 and 9 is:
-', '**Steps:** $4 : x = x : 9$ → $x^2 = 36$ → $x = 6$.
+', '**Answer: (B) 6.**
+
+### The idea
+From 4 one goes to $x$, from $x$ to 9, **each time with the same factor**. The factor is 1.5: 4 → 6 → 9. That''s the mean *proportional*: the middle in **multiplying**. (The ordinary average is the middle in **adding**: 4 → 6.5 → 9, each time +2.5.)
+
+### This question, step by step
+1. $4 : x = x : 9$
+2. $x\times x = 4\times9 = 36$
+3. $x = 6$. Option **(B)**.
+
+### Why not the others
+- **(C) 6.5** is the ordinary average: the main trap.
+- **(A) 36**: the root is forgotten.
+- **(D) 13** = the sum.
+
+```formula
+$$x = \sqrt{ab}$$
+```
+
+It''s also called the **geometric mean**. It is never larger than the average: 6 < 6.5.
+
+### Its two cousins
+- **Third proportional** to 4 and 6: $4 : 6 = 6 : x$ → $x = 9$.
+- **Fourth proportional** to 4, 6, 10: $4 : 6 = 10 : x$ → $x = 15$.
+
+Just write the ratio with $x$ in the asked place, then multiply crosswise.
+
+### Where do you know it from?
+- A rectangle 4 × 9 has the same area as a **square** of side 6.
+- Maximum mutual inductance: $M = \sqrt{L_1L_2}$.
+- Resonance between two half-power points: $f_0 = \sqrt{f_1f_2}$.
+
+All the same geometric mean!
+
+```remember
+Mean proportional = $\sqrt{ab}$. Average = $\dfrac{a + b}2$. Don''t mix them.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The mean proportional between 4 and 9 is:'), stem_md = 'The mean proportional between 4 and 9 is:
-', solution_md = '**Steps:** $4 : x = x : 9$ → $x^2 = 36$ → $x = 6$.
+', solution_md = '**Answer: (B) 6.**
+
+### The idea
+From 4 one goes to $x$, from $x$ to 9, **each time with the same factor**. The factor is 1.5: 4 → 6 → 9. That''s the mean *proportional*: the middle in **multiplying**. (The ordinary average is the middle in **adding**: 4 → 6.5 → 9, each time +2.5.)
+
+### This question, step by step
+1. $4 : x = x : 9$
+2. $x\times x = 4\times9 = 36$
+3. $x = 6$. Option **(B)**.
+
+### Why not the others
+- **(C) 6.5** is the ordinary average: the main trap.
+- **(A) 36**: the root is forgotten.
+- **(D) 13** = the sum.
+
+```formula
+$$x = \sqrt{ab}$$
+```
+
+It''s also called the **geometric mean**. It is never larger than the average: 6 < 6.5.
+
+### Its two cousins
+- **Third proportional** to 4 and 6: $4 : 6 = 6 : x$ → $x = 9$.
+- **Fourth proportional** to 4, 6, 10: $4 : 6 = 10 : x$ → $x = 15$.
+
+Just write the ratio with $x$ in the asked place, then multiply crosswise.
+
+### Where do you know it from?
+- A rectangle 4 × 9 has the same area as a **square** of side 6.
+- Maximum mutual inductance: $M = \sqrt{L_1L_2}$.
+- Resonance between two half-power points: $f_0 = \sqrt{f_1f_2}$.
+
+All the same geometric mean!
+
+```remember
+Mean proportional = $\sqrt{ab}$. Average = $\dfrac{a + b}2$. Don''t mix them.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54484,15 +55564,75 @@ Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selli
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A invests ₹6,000 for 12 months and B invests ₹8,000 for 6 months. A profit of ₹5,000 is shared in the ratio:', 'A invests ₹6,000 for 12 months and B invests ₹8,000 for 6 months. A profit of ₹5,000 is shared in the ratio:
-', '**Idea:** Partnership profit is shared as money × time.
+', '**Answer: (A) 3 : 2.**
 
-**Steps:** $6000\times12 : 8000\times6 = 72 : 48 = 3 : 2$ (A ₹3,000, B ₹2,000).
+### The idea
+Who gives more: a friend who lends you ₹8,000 for six months, or one who lends ₹6,000 for a year? Money works as long as it stays. So we count **rupee-months**, just as one pays for units: kilowatt × hours.
+
+### This question, step by step
+1. A: $6000\times12 = 72{,}000$
+2. B: $8000\times6 = 48{,}000$
+3. Ratio 72 : 48 = **3 : 2**. Option **(A)**.
+4. In rupees: 5 heaps of 1000: A 3000, B 2000.
+
+### Why not the others
+- **(B) 3 : 4** is the ratio of the money alone: 6000 : 8000. The main trap: time is forgotten.
+- **(D) 4 : 3** is the same, turned over.
+- **(C) 1 : 1**: a guess.
+
+The time alone would give 2 : 1. So: $\dfrac34\times\dfrac21 = \dfrac32$ ✓: another way to the same result.
+
+### The text often hides the time
+- *"B joins after 4 months"* → in a year B''s money works **8** months.
+- *"A takes out half after 6 months"* → $6000\times6 + 3000\times6 = 54{,}000$.
+
+Draw a line with twelve months, and mark who has how much in each part.
+
+### If one also works
+"A gets 10% of the profit as manager": take this off **first**, then divide the rest.
+
+### The same idea elsewhere
+Energy = power × time; men × days for a job; charge = current × time (ampere-hours of a battery).
+
+```remember
+Partnership = **money × months**. Join later → fewer months.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A invests ₹6,000 for 12 months and B invests ₹8,000 for 6 months. A profit of ₹5,000 is shared in the ratio:'), stem_md = 'A invests ₹6,000 for 12 months and B invests ₹8,000 for 6 months. A profit of ₹5,000 is shared in the ratio:
-', solution_md = '**Idea:** Partnership profit is shared as money × time.
+', solution_md = '**Answer: (A) 3 : 2.**
 
-**Steps:** $6000\times12 : 8000\times6 = 72 : 48 = 3 : 2$ (A ₹3,000, B ₹2,000).
+### The idea
+Who gives more: a friend who lends you ₹8,000 for six months, or one who lends ₹6,000 for a year? Money works as long as it stays. So we count **rupee-months**, just as one pays for units: kilowatt × hours.
+
+### This question, step by step
+1. A: $6000\times12 = 72{,}000$
+2. B: $8000\times6 = 48{,}000$
+3. Ratio 72 : 48 = **3 : 2**. Option **(A)**.
+4. In rupees: 5 heaps of 1000: A 3000, B 2000.
+
+### Why not the others
+- **(B) 3 : 4** is the ratio of the money alone: 6000 : 8000. The main trap: time is forgotten.
+- **(D) 4 : 3** is the same, turned over.
+- **(C) 1 : 1**: a guess.
+
+The time alone would give 2 : 1. So: $\dfrac34\times\dfrac21 = \dfrac32$ ✓: another way to the same result.
+
+### The text often hides the time
+- *"B joins after 4 months"* → in a year B''s money works **8** months.
+- *"A takes out half after 6 months"* → $6000\times6 + 3000\times6 = 54{,}000$.
+
+Draw a line with twelve months, and mark who has how much in each part.
+
+### If one also works
+"A gets 10% of the profit as manager": take this off **first**, then divide the rest.
+
+### The same idea elsewhere
+Energy = power × time; men × days for a job; charge = current × time (ampere-hours of a battery).
+
+```remember
+Partnership = **money × months**. Join later → fewer months.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54518,11 +55658,77 @@ Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selli
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The average of 20 numbers is 45. Later it was found that 64 had been copied as 46. The correct average is:', 'The average of 20 numbers is 45. Later it was found that 64 had been copied as 46. The correct average is:
-', '**Steps:** Sum $= 20\times45 = 900$; correct sum $= 900 - 46 + 64 = 918$; average $= 45.9$.
+', '**Answer: (D) 45.9.**
+
+### The idea
+You needn''t do the whole sum again. The sum was **too small** by $64 - 46 = 18$. These 18 are missing in the pot of all 20 numbers. Shared out: $\dfrac{18}{20} = 0.9$ for each.
+
+### This question, step by step
+1. Mistake: true 64, written 46: 18 too few.
+2. Per number: $18\div20 = 0.9$.
+3. Correct average: $45 + 0.9 = 45.9$. Option **(D)**.
+
+The long way: $900 - 46 + 64 = 918$; $918\div20 = 45.9$ ✓.
+
+### Why not the others
+- **(A) 44.1** = 45 − 0.9: the wrong direction. The main trap. Ask: was the wrong number too small or too big? Too **small** → the average must go **up**.
+- **(C) 45**: "one number changes nothing".
+- **(B) 46.8** = 45 + 1.8: divided by 10.
+
+### Did you notice?
+46 and 64: digits turned round. The difference of such numbers is always a multiple of 9: 9 × (6 − 4) = 18. Accountants use this: if the cash is wrong by 18, 27 or 63, look for swapped digits first.
+
+### Two mistakes
+"64 read as 46, and 30 read as 50": +18 − 20 = −2 → average falls by 0.1.
+
+### Weighing in general
+
+```formula
+$$\text{change of the average} = \frac{\text{change of the sum}}{n}$$
+```
+
+This one line solves all questions of this type: replaced, joined, left, misread.
+
+```remember
+Don''t rebuild the sum. **Error ÷ n**, then think: up or down?
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The average of 20 numbers is 45. Later it was found that 64 had been copied as 46. The correct average is:'), stem_md = 'The average of 20 numbers is 45. Later it was found that 64 had been copied as 46. The correct average is:
-', solution_md = '**Steps:** Sum $= 20\times45 = 900$; correct sum $= 900 - 46 + 64 = 918$; average $= 45.9$.
+', solution_md = '**Answer: (D) 45.9.**
+
+### The idea
+You needn''t do the whole sum again. The sum was **too small** by $64 - 46 = 18$. These 18 are missing in the pot of all 20 numbers. Shared out: $\dfrac{18}{20} = 0.9$ for each.
+
+### This question, step by step
+1. Mistake: true 64, written 46: 18 too few.
+2. Per number: $18\div20 = 0.9$.
+3. Correct average: $45 + 0.9 = 45.9$. Option **(D)**.
+
+The long way: $900 - 46 + 64 = 918$; $918\div20 = 45.9$ ✓.
+
+### Why not the others
+- **(A) 44.1** = 45 − 0.9: the wrong direction. The main trap. Ask: was the wrong number too small or too big? Too **small** → the average must go **up**.
+- **(C) 45**: "one number changes nothing".
+- **(B) 46.8** = 45 + 1.8: divided by 10.
+
+### Did you notice?
+46 and 64: digits turned round. The difference of such numbers is always a multiple of 9: 9 × (6 − 4) = 18. Accountants use this: if the cash is wrong by 18, 27 or 63, look for swapped digits first.
+
+### Two mistakes
+"64 read as 46, and 30 read as 50": +18 − 20 = −2 → average falls by 0.1.
+
+### Weighing in general
+
+```formula
+$$\text{change of the average} = \frac{\text{change of the sum}}{n}$$
+```
+
+This one line solves all questions of this type: replaced, joined, left, misread.
+
+```remember
+Don''t rebuild the sum. **Error ÷ n**, then think: up or down?
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54548,15 +55754,75 @@ Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selli
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The average mark of 10 students is 50. A new student who scored 72 joins. The new average is:', 'The average mark of 10 students is 50. A new student who scored 72 joins. The new average is:
-', '**Idea:** sum = average × count.
+', '**Answer: (C) 52.**
 
-**Steps:** $(500 + 72)/11 = 52$.
+### The idea
+Ten friends have ₹50 each in the pocket. An eleventh comes with ₹72. He keeps 50 for himself, like the others, and has **22 extra**. These are shared among all **eleven**: 2 for each.
+
+### This question, step by step
+1. Extra: $72 - 50 = 22$.
+2. Shared by 11: $22\div11 = 2$.
+3. New average: $50 + 2 = 52$. Option **(C)**.
+
+The long way: $\dfrac{500 + 72}{11} = \dfrac{572}{11} = 52$ ✓.
+
+### Why not the others
+- **(A) 61** = (50 + 72) ÷ 2: treats the ten students as one. The main trap.
+- **(D) 51**: too small.
+- **(B) 54**: too big.
+
+A quick feeling: one against ten can''t move much. So the answer lies near 50, not in the middle.
+
+### Backwards
+"A new student joins, the average rises from 50 to 52. His mark?" He brings 50 for himself and 2 for each of 11: $50 + 22 = 72$.
+
+"A student **leaves**, and the average of the other 9 is 49": he took away 50 + 9 × 1 = **59**.
+
+### A favourite with cricket
+A batsman has an average of 40 in 9 innings. How much must he score in the 10th for an average of 42? $40 + 10\times2 = 60$.
+
+### Averages of groups
+10 students with 50 and 20 with 65: $\dfrac{500 + 1300}{30} = 60$, not 57.5.
+
+```remember
+New one = **old average + rise × new number of people**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The average mark of 10 students is 50. A new student who scored 72 joins. The new average is:'), stem_md = 'The average mark of 10 students is 50. A new student who scored 72 joins. The new average is:
-', solution_md = '**Idea:** sum = average × count.
+', solution_md = '**Answer: (C) 52.**
 
-**Steps:** $(500 + 72)/11 = 52$.
+### The idea
+Ten friends have ₹50 each in the pocket. An eleventh comes with ₹72. He keeps 50 for himself, like the others, and has **22 extra**. These are shared among all **eleven**: 2 for each.
+
+### This question, step by step
+1. Extra: $72 - 50 = 22$.
+2. Shared by 11: $22\div11 = 2$.
+3. New average: $50 + 2 = 52$. Option **(C)**.
+
+The long way: $\dfrac{500 + 72}{11} = \dfrac{572}{11} = 52$ ✓.
+
+### Why not the others
+- **(A) 61** = (50 + 72) ÷ 2: treats the ten students as one. The main trap.
+- **(D) 51**: too small.
+- **(B) 54**: too big.
+
+A quick feeling: one against ten can''t move much. So the answer lies near 50, not in the middle.
+
+### Backwards
+"A new student joins, the average rises from 50 to 52. His mark?" He brings 50 for himself and 2 for each of 11: $50 + 22 = 72$.
+
+"A student **leaves**, and the average of the other 9 is 49": he took away 50 + 9 × 1 = **59**.
+
+### A favourite with cricket
+A batsman has an average of 40 in 9 innings. How much must he score in the 10th for an average of 42? $40 + 10\times2 = 60$.
+
+### Averages of groups
+10 students with 50 and 20 with 65: $\dfrac{500 + 1300}{30} = 60$, not 57.5.
+
+```remember
+New one = **old average + rise × new number of people**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54582,11 +55848,81 @@ Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selli
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The average of the first 10 natural numbers is:', 'The average of the first 10 natural numbers is:
-', '**Steps:** Sum $= \frac{10\times11}{2} = 55$; average $= 5.5$.
+', '**Answer: (B) 5.5.**
+
+### The idea
+Write them in pairs from outside to inside: 1 + 10, 2 + 9, 3 + 8, ... each pair gives 11. The middle of each pair is 5.5. So the middle of all is 5.5.
+
+For numbers in equal steps the average is simply the middle between the **first and the last**.
+
+### This question, step by step
+1. First 1, last 10.
+2. $\dfrac{1 + 10}2 = 5.5$. Option **(B)**.
+
+By the sum: $\dfrac{10\times11}2 = 55$; $55\div10 = 5.5$ ✓.
+
+### Why not the others
+- **(A) 55** is the **sum**. The main trap: stopped one step too early.
+- **(C) 5** = 10 ÷ 2: the feeling "the middle of 10 is 5". That would be right for 0 to 10.
+- **(D) 6**: rounded.
+
+### Quick list
+| First n ... | Average |
+|---|---|
+| natural numbers | $\dfrac{n + 1}2$ |
+| even numbers (2, 4, 6 ...) | $n + 1$ |
+| odd numbers (1, 3, 5 ...) | $n$ |
+
+First 10 even numbers: 11. First 10 odd: 10. Test: 1, 3, 5: average 3 ✓.
+
+### The story of little Gauss
+The teacher wanted some peace and said: "Add all numbers from 1 to 100!" The boy wrote after a moment: 5050. He had seen 50 pairs of 101.
+
+### Any row with equal steps
+7, 12, 17, ..., 52: average $\dfrac{7 + 52}2 = 29.5$. No sum needed.
+
+```remember
+Equal steps → average = **(first + last) ÷ 2**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The average of the first 10 natural numbers is:'), stem_md = 'The average of the first 10 natural numbers is:
-', solution_md = '**Steps:** Sum $= \frac{10\times11}{2} = 55$; average $= 5.5$.
+', solution_md = '**Answer: (B) 5.5.**
+
+### The idea
+Write them in pairs from outside to inside: 1 + 10, 2 + 9, 3 + 8, ... each pair gives 11. The middle of each pair is 5.5. So the middle of all is 5.5.
+
+For numbers in equal steps the average is simply the middle between the **first and the last**.
+
+### This question, step by step
+1. First 1, last 10.
+2. $\dfrac{1 + 10}2 = 5.5$. Option **(B)**.
+
+By the sum: $\dfrac{10\times11}2 = 55$; $55\div10 = 5.5$ ✓.
+
+### Why not the others
+- **(A) 55** is the **sum**. The main trap: stopped one step too early.
+- **(C) 5** = 10 ÷ 2: the feeling "the middle of 10 is 5". That would be right for 0 to 10.
+- **(D) 6**: rounded.
+
+### Quick list
+| First n ... | Average |
+|---|---|
+| natural numbers | $\dfrac{n + 1}2$ |
+| even numbers (2, 4, 6 ...) | $n + 1$ |
+| odd numbers (1, 3, 5 ...) | $n$ |
+
+First 10 even numbers: 11. First 10 odd: 10. Test: 1, 3, 5: average 3 ✓.
+
+### The story of little Gauss
+The teacher wanted some peace and said: "Add all numbers from 1 to 100!" The boy wrote after a moment: 5050. He had seen 50 pairs of 101.
+
+### Any row with equal steps
+7, 12, 17, ..., 52: average $\dfrac{7 + 52}2 = 29.5$. No sum needed.
+
+```remember
+Equal steps → average = **(first + last) ÷ 2**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54612,11 +55948,71 @@ Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selli
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The ages of A and B are in the ratio 3 : 5. After 6 years the ratio will be 3 : 4. A''s present age is:', 'The ages of A and B are in the ratio 3 : 5. After 6 years the ratio will be 3 : 4. A''s present age is:
-', '**Steps:** $\dfrac{3x + 6}{5x + 6} = \dfrac34$ → $12x + 24 = 15x + 18$ → $x = 2$. A is 6, B is 10.
+', '**Answer: (A) 6 years.**
+
+### The idea
+When years go by, the ratio changes, but the **difference** of the ages never does. If you''re 4 years older than your sister today, you''ll still be so at 80. Use this fixed thing.
+
+### This question, step by step
+1. Today 3 : 5. Difference: **2** parts.
+2. Later 3 : 4. Difference: **1** part.
+3. The difference is the same number of years, so make it the same number of parts: 3 : 4 → **6 : 8** (difference 2).
+4. A: from 3 parts to 6 parts = 3 parts = 6 years → 1 part = 2 years.
+5. A today: $3\times2 = 6$ years. Option **(A)**.
+
+Check: 6 and 10; in six years 12 and 16 = 3 : 4 ✓.
+
+### Why not the others
+- **(C) 12 years** is A''s age **after** six years. The main trap.
+- **(D) 10 years** is **B''s** age today.
+- **(B) 9 years**: 9 and 15; later 15 and 21 = 5 : 7 ✗.
+
+### By equation
+$\dfrac{3x + 6}{5x + 6} = \dfrac34$: $12x + 24 = 15x + 18$: $x = 2$ ✓.
+
+### By testing
+Present ages must be 3 : 5, so A must be a multiple of 3: 6, 9, 12. That already removes 10. Then try 6 first.
+
+### A thought
+Ratios of ages always creep towards 1 : 1. At birth of the younger one it is infinite; at 80 and 84 almost equal. So if a question says that the ratio went from 3 : 4 to 3 : 5 later, it''s a misprint.
+
+```remember
+Age ratio: the **difference stays**. Make the differences equal, then read off one part.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The ages of A and B are in the ratio 3 : 5. After 6 years the ratio will be 3 : 4. A''s present age is:'), stem_md = 'The ages of A and B are in the ratio 3 : 5. After 6 years the ratio will be 3 : 4. A''s present age is:
-', solution_md = '**Steps:** $\dfrac{3x + 6}{5x + 6} = \dfrac34$ → $12x + 24 = 15x + 18$ → $x = 2$. A is 6, B is 10.
+', solution_md = '**Answer: (A) 6 years.**
+
+### The idea
+When years go by, the ratio changes, but the **difference** of the ages never does. If you''re 4 years older than your sister today, you''ll still be so at 80. Use this fixed thing.
+
+### This question, step by step
+1. Today 3 : 5. Difference: **2** parts.
+2. Later 3 : 4. Difference: **1** part.
+3. The difference is the same number of years, so make it the same number of parts: 3 : 4 → **6 : 8** (difference 2).
+4. A: from 3 parts to 6 parts = 3 parts = 6 years → 1 part = 2 years.
+5. A today: $3\times2 = 6$ years. Option **(A)**.
+
+Check: 6 and 10; in six years 12 and 16 = 3 : 4 ✓.
+
+### Why not the others
+- **(C) 12 years** is A''s age **after** six years. The main trap.
+- **(D) 10 years** is **B''s** age today.
+- **(B) 9 years**: 9 and 15; later 15 and 21 = 5 : 7 ✗.
+
+### By equation
+$\dfrac{3x + 6}{5x + 6} = \dfrac34$: $12x + 24 = 15x + 18$: $x = 2$ ✓.
+
+### By testing
+Present ages must be 3 : 5, so A must be a multiple of 3: 6, 9, 12. That already removes 10. Then try 6 first.
+
+### A thought
+Ratios of ages always creep towards 1 : 1. At birth of the younger one it is infinite; at 80 and 84 almost equal. So if a question says that the ratio went from 3 : 4 to 3 : 5 later, it''s a misprint.
+
+```remember
+Age ratio: the **difference stays**. Make the differences equal, then read off one part.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54642,11 +56038,69 @@ Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selli
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A father is now three times as old as his son. Ten years ago he was five times as old. The son''s present age is:', 'A father is now three times as old as his son. Ten years ago he was five times as old. The son''s present age is:
-', '**Steps:** Son $x$, father $3x$. $3x - 10 = 5(x - 10)$ → $3x - 10 = 5x - 50$ → $x = 20$.
+', '**Answer: (D) 20 years.**
+
+### The idea
+Again: the **difference** between father and son never changes. Today the father is 3 times the son: the difference is **2** sons. Ten years ago he was 5 times: the difference was **4** little sons.
+
+### This question, step by step
+1. $2\times\text{(son now)} = 4\times\text{(son then)}$
+2. So the son is now **twice** as old as ten years ago.
+3. Who doubles his age in 10 years? He was 10, he is **20**. Option **(D)**.
+4. Check: now 20 and 60 ✓ (3 times). Then 10 and 50 ✓ (5 times).
+
+### Why not the others
+- **(B) 10 years** is the son''s age **ten years ago**: the main trap.
+- **(A) 15**: father 45; then 5 and 35: 7 times ✗.
+- **(C) 25**: father 75; then 15 and 65: 4.3 times ✗.
+
+### By equation
+$3x - 10 = 5(x - 10)$. Take care: the 10 years go off from **both**, and the 5 multiplies the whole bracket. $3x - 10 = 5x - 50$, $x = 20$.
+
+The typical slip: $3x = 5(x - 10)$: $x = 25$: that is option (C)! The father''s ten years were forgotten.
+
+### Looking ahead
+When will he be twice as old? The difference is 40 → son 40, father 80: in 20 years.
+
+### Pattern
+"k times" → difference = (k − 1) × son. With this you solve most father-and-son questions in the head.
+
+```remember
+Difference = **(k − 1) sons**. It is the same then and now.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A father is now three times as old as his son. Ten years ago he was five times as old. The son''s present age is:'), stem_md = 'A father is now three times as old as his son. Ten years ago he was five times as old. The son''s present age is:
-', solution_md = '**Steps:** Son $x$, father $3x$. $3x - 10 = 5(x - 10)$ → $3x - 10 = 5x - 50$ → $x = 20$.
+', solution_md = '**Answer: (D) 20 years.**
+
+### The idea
+Again: the **difference** between father and son never changes. Today the father is 3 times the son: the difference is **2** sons. Ten years ago he was 5 times: the difference was **4** little sons.
+
+### This question, step by step
+1. $2\times\text{(son now)} = 4\times\text{(son then)}$
+2. So the son is now **twice** as old as ten years ago.
+3. Who doubles his age in 10 years? He was 10, he is **20**. Option **(D)**.
+4. Check: now 20 and 60 ✓ (3 times). Then 10 and 50 ✓ (5 times).
+
+### Why not the others
+- **(B) 10 years** is the son''s age **ten years ago**: the main trap.
+- **(A) 15**: father 45; then 5 and 35: 7 times ✗.
+- **(C) 25**: father 75; then 15 and 65: 4.3 times ✗.
+
+### By equation
+$3x - 10 = 5(x - 10)$. Take care: the 10 years go off from **both**, and the 5 multiplies the whole bracket. $3x - 10 = 5x - 50$, $x = 20$.
+
+The typical slip: $3x = 5(x - 10)$: $x = 25$: that is option (C)! The father''s ten years were forgotten.
+
+### Looking ahead
+When will he be twice as old? The difference is 40 → son 40, father 80: in 20 years.
+
+### Pattern
+"k times" → difference = (k − 1) × son. With this you solve most father-and-son questions in the head.
+
+```remember
+Difference = **(k − 1) sons**. It is the same then and now.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54672,15 +56126,69 @@ Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selli
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In what ratio must rice at ₹40/kg be mixed with rice at ₹55/kg so that the mixture is worth ₹45/kg?', 'In what ratio must rice at ₹40/kg be mixed with rice at ₹55/kg so that the mixture is worth ₹45/kg?
-', '**Idea:** Alligation: cheap : dear $= (d - m) : (m - c)$.
+', '**Answer: (C) 2 : 1.**
 
-**Steps:** $(55 - 45) : (45 - 40) = 10 : 5 = 2 : 1$.
+### The idea
+Think of a **seesaw**. The mixture price 45 is the point on which the plank rests. At the left end, 5 away, sits the cheap rice (40). At the right end, 10 away, the dear one (55). For balance the one who sits **nearer** must be **heavier**.
+
+### This question, step by step
+1. Distances: $45 - 40 = 5$ and $55 - 45 = 10$.
+2. Cheap : dear = **crosswise** = 10 : 5 = **2 : 1**. Option **(C)**.
+3. Check: 2 kg × 40 + 1 kg × 55 = 135; 135 ÷ 3 = 45 ✓.
+
+### Why not the others
+- **(D) 1 : 2** is turned over: the main trap. Feeling test: 45 is nearer to 40, so there must be **more of the cheap** one.
+- **(B) 8 : 11** = 40 : 55: the ratio of the prices.
+- **(A) 3 : 2**: test it: 3 × 40 + 2 × 55 = 230; ÷ 5 = 46 ✗.
+
+### The cross (alligation)
+| cheap 40 | | dear 55 |
+|---|---|---|
+| | **45** | |
+| 55 − 45 = **10** | | 45 − 40 = **5** |
+
+### Where else?
+Anything that mixes: milk and water, two alloys, marks of boys and girls, two speeds, two rates of interest. Water costs **₹0**: milk at ₹60 made into a mixture of ₹50: water : milk = 10 : 50 = 1 : 5.
+
+### A trap in the text
+"Mix so as to gain 10% by selling at ₹49.50": first find the **cost** of the mixture: 49.5 ÷ 1.1 = 45. Then the cross.
+
+```remember
+Seesaw: nearer to the middle = **more** of it. Differences **crosswise**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In what ratio must rice at ₹40/kg be mixed with rice at ₹55/kg so that the mixture is worth ₹45/kg?'), stem_md = 'In what ratio must rice at ₹40/kg be mixed with rice at ₹55/kg so that the mixture is worth ₹45/kg?
-', solution_md = '**Idea:** Alligation: cheap : dear $= (d - m) : (m - c)$.
+', solution_md = '**Answer: (C) 2 : 1.**
 
-**Steps:** $(55 - 45) : (45 - 40) = 10 : 5 = 2 : 1$.
+### The idea
+Think of a **seesaw**. The mixture price 45 is the point on which the plank rests. At the left end, 5 away, sits the cheap rice (40). At the right end, 10 away, the dear one (55). For balance the one who sits **nearer** must be **heavier**.
+
+### This question, step by step
+1. Distances: $45 - 40 = 5$ and $55 - 45 = 10$.
+2. Cheap : dear = **crosswise** = 10 : 5 = **2 : 1**. Option **(C)**.
+3. Check: 2 kg × 40 + 1 kg × 55 = 135; 135 ÷ 3 = 45 ✓.
+
+### Why not the others
+- **(D) 1 : 2** is turned over: the main trap. Feeling test: 45 is nearer to 40, so there must be **more of the cheap** one.
+- **(B) 8 : 11** = 40 : 55: the ratio of the prices.
+- **(A) 3 : 2**: test it: 3 × 40 + 2 × 55 = 230; ÷ 5 = 46 ✗.
+
+### The cross (alligation)
+| cheap 40 | | dear 55 |
+|---|---|---|
+| | **45** | |
+| 55 − 45 = **10** | | 45 − 40 = **5** |
+
+### Where else?
+Anything that mixes: milk and water, two alloys, marks of boys and girls, two speeds, two rates of interest. Water costs **₹0**: milk at ₹60 made into a mixture of ₹50: water : milk = 10 : 50 = 1 : 5.
+
+### A trap in the text
+"Mix so as to gain 10% by selling at ₹49.50": first find the **cost** of the mixture: 49.5 ÷ 1.1 = 45. Then the cross.
+
+```remember
+Seesaw: nearer to the middle = **more** of it. Differences **crosswise**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54706,19 +56214,75 @@ Profit and loss: always on the **cost**. ($\frac14$ on cost = $\frac15$ on selli
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A vessel has 40 litres of milk. 4 litres are taken out and replaced with water. This is done once more. How much milk is left?', 'A vessel has 40 litres of milk. 4 litres are taken out and replaced with water. This is done once more. How much milk is left?
-', '**Idea:** Each step keeps the fraction $1 - \frac rV$ of the milk.
+', '**Answer: (B) 32.4 litres.**
 
-**Steps:** $40\times\left(\frac{36}{40}\right)^2 = 40\times0.81 = 32.4$ litres.
+### The idea
+A dishonest milkman takes a jug out and pours water in. The first jug is pure milk. But the second jug is already a **mixture**: with it goes a bit of water too. So the second time less than 4 litres of milk leave.
 
-**Trap:** 32 litres assumes 4 litres of milk go out each time; the second time some of the 4 litres is water.
+Each time $\dfrac4{40} = \dfrac1{10}$ of everything goes out, so $\dfrac9{10}$ of the milk stays.
+
+```formula
+$$\text{milk} = V\left(1 - \frac rV\right)^n$$
+```
+
+### This question, step by step
+1. After the first time: $40\times0.9 = 36$ litres.
+2. After the second: $36\times0.9 = 32.4$ litres. Option **(B)**.
+
+### Why not the others
+- **(C) 32 litres** = 40 − 4 − 4: the main trap.
+- **(D) 36 litres**: only one time.
+- **(A) 30.4 litres**: a miscount.
+
+Control: it must be a little **more** than 32, because the second jug also carried off some water (0.4 l). ✓
+
+### More questions with the same cans
+- Water in it now: 40 − 32.4 = **7.6 l**.
+- Milk : water = 324 : 76 = 81 : 19. (81 = 9², 100 − 81 = 19.)
+- Third time: $32.4\times0.9 = 29.16$ l.
+
+### You know this curve
+Each step takes the same **fraction**: it is a discharging capacitor in steps, or a machine that loses 10% of its value each year, or the reverse of compound interest. The milk never becomes quite zero.
+
+```remember
+Each time multiply by **(1 − r/V)**. Never subtract the same litres twice.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsa-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A vessel has 40 litres of milk. 4 litres are taken out and replaced with water. This is done once more. How much milk is left?'), stem_md = 'A vessel has 40 litres of milk. 4 litres are taken out and replaced with water. This is done once more. How much milk is left?
-', solution_md = '**Idea:** Each step keeps the fraction $1 - \frac rV$ of the milk.
+', solution_md = '**Answer: (B) 32.4 litres.**
 
-**Steps:** $40\times\left(\frac{36}{40}\right)^2 = 40\times0.81 = 32.4$ litres.
+### The idea
+A dishonest milkman takes a jug out and pours water in. The first jug is pure milk. But the second jug is already a **mixture**: with it goes a bit of water too. So the second time less than 4 litres of milk leave.
 
-**Trap:** 32 litres assumes 4 litres of milk go out each time; the second time some of the 4 litres is water.
+Each time $\dfrac4{40} = \dfrac1{10}$ of everything goes out, so $\dfrac9{10}$ of the milk stays.
+
+```formula
+$$\text{milk} = V\left(1 - \frac rV\right)^n$$
+```
+
+### This question, step by step
+1. After the first time: $40\times0.9 = 36$ litres.
+2. After the second: $36\times0.9 = 32.4$ litres. Option **(B)**.
+
+### Why not the others
+- **(C) 32 litres** = 40 − 4 − 4: the main trap.
+- **(D) 36 litres**: only one time.
+- **(A) 30.4 litres**: a miscount.
+
+Control: it must be a little **more** than 32, because the second jug also carried off some water (0.4 l). ✓
+
+### More questions with the same cans
+- Water in it now: 40 − 32.4 = **7.6 l**.
+- Milk : water = 324 : 76 = 81 : 19. (81 = 9², 100 − 81 = 19.)
+- Third time: $32.4\times0.9 = 29.16$ l.
+
+### You know this curve
+Each step takes the same **fraction**: it is a discharging capacitor in steps, or a machine that loses 10% of its value each year, or the reverse of compound interest. The milk never becomes quite zero.
+
+```remember
+Each time multiply by **(1 − r/V)**. Never subtract the same litres twice.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsa-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54845,11 +56409,65 @@ Add the **rates**, never the days. The answer must be **less than the faster man
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A can finish a work in 12 days and B in 18 days. They start together, and A leaves after 4 days. In how many days in all is the work finished?', 'A can finish a work in 12 days and B in 18 days. They start together, and A leaves after 4 days. In how many days in all is the work finished?
-', '**Steps:** Work = 36 units; A 3/day, B 2/day. 4 days together: 20 units. Left 16 units for B: 8 days. Total $4 + 8 = 12$ days.
+', '**Answer: (D) 12.**
+
+### The idea
+Give the work a size that both can divide. LCM of 12 and 18 = **36** bricks. A lays 3 a day, B lays 2 a day. Now it is only counting bricks.
+
+### This question, step by step
+1. A: 36 ÷ 12 = 3. B: 36 ÷ 18 = 2. Together 5 a day.
+2. First 4 days: $4\times5 = 20$ bricks.
+3. Left: 16 bricks. B alone: $16\div2 = 8$ days.
+4. In all: $4 + 8 = 12$ days. Option **(D)**.
+
+### Why not the others
+- **(B) 8** is only B''s time **alone** at the end. The main trap: the question says *in all*.
+- **(A) 10** and **(C) 14**: miscounted.
+
+### A second way, very short
+B works from the first day to the last. A works 4 days: 12 bricks. The other 24 bricks are B''s: $24\div2 = 12$ days ✓. Look at the person who stays **to the end**: it saves a step.
+
+### Three forms of this question
+- *A leaves **after** 4 days*: as here.
+- *A leaves 4 days **before the end***: then B is alone for the last 4 days: 8 bricks; the other 28 together: 28 ÷ 5 = 5.6; in all 9.6 days.
+- *A **joins** after 4 days*: B first 8 bricks, then 28 ÷ 5 = 5.6: in all 9.6 days.
+
+The second and third are equal: the wall doesn''t care when B is alone.
+
+```remember
+LCM = number of bricks. Who stays to the end? Give him the **rest**. And read "in all".
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A can finish a work in 12 days and B in 18 days. They start together, and A leaves after 4 days. In how many days in all is the work finished?'), stem_md = 'A can finish a work in 12 days and B in 18 days. They start together, and A leaves after 4 days. In how many days in all is the work finished?
-', solution_md = '**Steps:** Work = 36 units; A 3/day, B 2/day. 4 days together: 20 units. Left 16 units for B: 8 days. Total $4 + 8 = 12$ days.
+', solution_md = '**Answer: (D) 12.**
+
+### The idea
+Give the work a size that both can divide. LCM of 12 and 18 = **36** bricks. A lays 3 a day, B lays 2 a day. Now it is only counting bricks.
+
+### This question, step by step
+1. A: 36 ÷ 12 = 3. B: 36 ÷ 18 = 2. Together 5 a day.
+2. First 4 days: $4\times5 = 20$ bricks.
+3. Left: 16 bricks. B alone: $16\div2 = 8$ days.
+4. In all: $4 + 8 = 12$ days. Option **(D)**.
+
+### Why not the others
+- **(B) 8** is only B''s time **alone** at the end. The main trap: the question says *in all*.
+- **(A) 10** and **(C) 14**: miscounted.
+
+### A second way, very short
+B works from the first day to the last. A works 4 days: 12 bricks. The other 24 bricks are B''s: $24\div2 = 12$ days ✓. Look at the person who stays **to the end**: it saves a step.
+
+### Three forms of this question
+- *A leaves **after** 4 days*: as here.
+- *A leaves 4 days **before the end***: then B is alone for the last 4 days: 8 bricks; the other 28 together: 28 ÷ 5 = 5.6; in all 9.6 days.
+- *A **joins** after 4 days*: B first 8 bricks, then 28 ÷ 5 = 5.6: in all 9.6 days.
+
+The second and third are equal: the wall doesn''t care when B is alone.
+
+```remember
+LCM = number of bricks. Who stays to the end? Give him the **rest**. And read "in all".
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54875,11 +56493,73 @@ Add the **rates**, never the days. The answer must be **less than the faster man
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A and B together can do a job in 8 days. A alone can do it in 12 days. B alone will take:', 'A and B together can do a job in 8 days. A alone can do it in 12 days. B alone will take:
-', '**Steps:** $\frac1b = \frac18 - \frac1{12} = \frac{3 - 2}{24} = \frac1{24}$ → 24 days.
+', '**Answer: (C) 24 days.**
+
+### The idea
+Together they are faster than A alone. What A doesn''t do, B does. So we take A''s part away from the common work. But we can''t subtract **days**: we subtract what is done **per day**.
+
+### This question, step by step
+1. LCM of 8 and 12 = 24 bricks.
+2. Together: 3 a day. A: 2 a day.
+3. B: $3 - 2 = 1$ a day.
+4. $24\div1 = 24$ days. Option **(C)**.
+
+With fractions: $\dfrac18 - \dfrac1{12} = \dfrac{3 - 2}{24} = \dfrac1{24}$ ✓.
+
+### Why not the others
+- **(A) 4 days** = 12 − 8: days subtracted. The main trap. Can it be? B alone in 4 days would be faster than both together. Impossible!
+- **(B) 16 days** = 2 × 8: right only if both were equally fast; then A would also need 16.
+- **(D) 20 days** = 12 + 8.
+
+### Think before you calculate
+A needs 12. If B were equal, together they''d need 6. They need 8, so B is **slower** than A: more than 12 days. This removes (A).
+
+### Quick formula
+$$B = \frac{A\times T}{A - T} = \frac{12\times8}{4} = 24$$
+
+It is the formula of parallel resistors: $R_2 = \dfrac{R_1R}{R_1 - R}$. Days behave like **ohms** in parallel, work per day like **siemens**.
+
+### Who does how much?
+In 8 days A lays 16, B 8 bricks: wages 2 : 1.
+
+```remember
+Never subtract days. Subtract the **work per day**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A and B together can do a job in 8 days. A alone can do it in 12 days. B alone will take:'), stem_md = 'A and B together can do a job in 8 days. A alone can do it in 12 days. B alone will take:
-', solution_md = '**Steps:** $\frac1b = \frac18 - \frac1{12} = \frac{3 - 2}{24} = \frac1{24}$ → 24 days.
+', solution_md = '**Answer: (C) 24 days.**
+
+### The idea
+Together they are faster than A alone. What A doesn''t do, B does. So we take A''s part away from the common work. But we can''t subtract **days**: we subtract what is done **per day**.
+
+### This question, step by step
+1. LCM of 8 and 12 = 24 bricks.
+2. Together: 3 a day. A: 2 a day.
+3. B: $3 - 2 = 1$ a day.
+4. $24\div1 = 24$ days. Option **(C)**.
+
+With fractions: $\dfrac18 - \dfrac1{12} = \dfrac{3 - 2}{24} = \dfrac1{24}$ ✓.
+
+### Why not the others
+- **(A) 4 days** = 12 − 8: days subtracted. The main trap. Can it be? B alone in 4 days would be faster than both together. Impossible!
+- **(B) 16 days** = 2 × 8: right only if both were equally fast; then A would also need 16.
+- **(D) 20 days** = 12 + 8.
+
+### Think before you calculate
+A needs 12. If B were equal, together they''d need 6. They need 8, so B is **slower** than A: more than 12 days. This removes (A).
+
+### Quick formula
+$$B = \frac{A\times T}{A - T} = \frac{12\times8}{4} = 24$$
+
+It is the formula of parallel resistors: $R_2 = \dfrac{R_1R}{R_1 - R}$. Days behave like **ohms** in parallel, work per day like **siemens**.
+
+### Who does how much?
+In 8 days A lays 16, B 8 bricks: wages 2 : 1.
+
+```remember
+Never subtract days. Subtract the **work per day**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54905,11 +56585,65 @@ Add the **rates**, never the days. The answer must be **less than the faster man
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A, B and C can do a job alone in 10, 12 and 15 days. Working together they finish it in:', 'A, B and C can do a job alone in 10, 12 and 15 days. Working together they finish it in:
-', '**Steps:** LCM 60 units: rates 6 + 5 + 4 = 15 units/day → 4 days.
+', '**Answer: (B) 4 days.**
+
+### The idea
+Three men, one wall. Give it 60 bricks, for 10, 12 and 15 all divide 60. Then each has a clear number per day.
+
+### This question, step by step
+1. A: 60 ÷ 10 = **6**. B: 60 ÷ 12 = **5**. C: 60 ÷ 15 = **4**.
+2. Together: 15 bricks a day.
+3. $60\div15 = 4$ days. Option **(B)**.
+
+### Why not the others
+- **(A) 12 days** is about the average of the three. But working together makes it **faster** than the fastest alone (10). So any answer of 10 or more is out.
+- **(C) 5 days** = 15 ÷ 3: right if all three were as slow as C.
+- **(D) 3 days**: three men, each as fast as A, would need 3.33. As B and C are slower, it must take longer. So 3 is out too.
+
+These two borders help: *slower than 10 ÷ 3 = 3.3 days, faster than 15 ÷ 3 = 5 days*. Only **4** lies between!
+
+### With fractions
+$\dfrac1{10} + \dfrac1{12} + \dfrac1{15} = \dfrac{6 + 5 + 4}{60} = \dfrac14$ ✓. It is three resistors in parallel: 10, 12, 15 Ω give 4 Ω.
+
+### Further with the same men
+- A and B: 60 ÷ 11 = 5.45 days.
+- Wages of ₹3,000: 6 : 5 : 4 → 1200, 1000, 800.
+- One after another, a day each: 15 bricks in 3 days → 12 days.
+
+```remember
+LCM = bricks. Add the **bricks per day**. Answer lies between fastest/3 and slowest/3.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A, B and C can do a job alone in 10, 12 and 15 days. Working together they finish it in:'), stem_md = 'A, B and C can do a job alone in 10, 12 and 15 days. Working together they finish it in:
-', solution_md = '**Steps:** LCM 60 units: rates 6 + 5 + 4 = 15 units/day → 4 days.
+', solution_md = '**Answer: (B) 4 days.**
+
+### The idea
+Three men, one wall. Give it 60 bricks, for 10, 12 and 15 all divide 60. Then each has a clear number per day.
+
+### This question, step by step
+1. A: 60 ÷ 10 = **6**. B: 60 ÷ 12 = **5**. C: 60 ÷ 15 = **4**.
+2. Together: 15 bricks a day.
+3. $60\div15 = 4$ days. Option **(B)**.
+
+### Why not the others
+- **(A) 12 days** is about the average of the three. But working together makes it **faster** than the fastest alone (10). So any answer of 10 or more is out.
+- **(C) 5 days** = 15 ÷ 3: right if all three were as slow as C.
+- **(D) 3 days**: three men, each as fast as A, would need 3.33. As B and C are slower, it must take longer. So 3 is out too.
+
+These two borders help: *slower than 10 ÷ 3 = 3.3 days, faster than 15 ÷ 3 = 5 days*. Only **4** lies between!
+
+### With fractions
+$\dfrac1{10} + \dfrac1{12} + \dfrac1{15} = \dfrac{6 + 5 + 4}{60} = \dfrac14$ ✓. It is three resistors in parallel: 10, 12, 15 Ω give 4 Ω.
+
+### Further with the same men
+- A and B: 60 ÷ 11 = 5.45 days.
+- Wages of ₹3,000: 6 : 5 : 4 → 1200, 1000, 800.
+- One after another, a day each: 15 bricks in 3 days → 12 days.
+
+```remember
+LCM = bricks. Add the **bricks per day**. Answer lies between fastest/3 and slowest/3.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54935,15 +56669,75 @@ Add the **rates**, never the days. The answer must be **less than the faster man
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', '12 men can build a wall in 15 days. How many days will 20 men take?', '12 men can build a wall in 15 days. How many days will 20 men take?
-', '**Idea:** men × days stays the same for the same job.
+', '**Answer: (A) 9 days.**
 
-**Steps:** $12\times15 = 20\times D$ → $D = 9$.
+### The idea
+The wall needs a fixed amount of work. Count it in **man-days**: one man working one day. 12 men × 15 days = 180 man-days. More men → fewer days, but the product stays 180.
+
+### This question, step by step
+1. Work: $12\times15 = 180$ man-days.
+2. 20 men: $180\div20 = 9$ days. Option **(A)**.
+
+### Why not the others
+- **(B) 25 days** = $15\times\dfrac{20}{12}$: the wrong way round. The main trap. Feeling test: more men, so it must be **less** than 15.
+- **(C) 10** and **(D) 12**: also less than 15, but not from 180.
+
+### Direct or inverse?
+Ask one question: "If this grows, does that grow?"
+
+- men ↑ → days ↓ : **inverse**: product constant
+- men ↑ → work done ↑ : **direct**: quotient constant
+
+### Same type in other clothes
+- 12 taps fill a tank in 15 min, 20 taps in 9 min.
+- Food for 12 people for 15 days, for 20 people for 9 days.
+- 60 km/h for 3 h, 90 km/h for 2 h.
+
+### With a change on the way
+12 men begin. After 5 days 8 more come. Done: 60. Left: 120 ÷ 20 = 6 days. In all **11** days.
+
+### And reality?
+1800 men won''t build the wall in 0.1 day: they''d stand on each other''s feet. In the exam all men are equal and never in the way.
+
+```remember
+Same job: **men × days = constant**. More men → fewer days.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '12 men can build a wall in 15 days. How many days will 20 men take?'), stem_md = '12 men can build a wall in 15 days. How many days will 20 men take?
-', solution_md = '**Idea:** men × days stays the same for the same job.
+', solution_md = '**Answer: (A) 9 days.**
 
-**Steps:** $12\times15 = 20\times D$ → $D = 9$.
+### The idea
+The wall needs a fixed amount of work. Count it in **man-days**: one man working one day. 12 men × 15 days = 180 man-days. More men → fewer days, but the product stays 180.
+
+### This question, step by step
+1. Work: $12\times15 = 180$ man-days.
+2. 20 men: $180\div20 = 9$ days. Option **(A)**.
+
+### Why not the others
+- **(B) 25 days** = $15\times\dfrac{20}{12}$: the wrong way round. The main trap. Feeling test: more men, so it must be **less** than 15.
+- **(C) 10** and **(D) 12**: also less than 15, but not from 180.
+
+### Direct or inverse?
+Ask one question: "If this grows, does that grow?"
+
+- men ↑ → days ↓ : **inverse**: product constant
+- men ↑ → work done ↑ : **direct**: quotient constant
+
+### Same type in other clothes
+- 12 taps fill a tank in 15 min, 20 taps in 9 min.
+- Food for 12 people for 15 days, for 20 people for 9 days.
+- 60 km/h for 3 h, 90 km/h for 2 h.
+
+### With a change on the way
+12 men begin. After 5 days 8 more come. Done: 60. Left: 120 ÷ 20 = 6 days. In all **11** days.
+
+### And reality?
+1800 men won''t build the wall in 0.1 day: they''d stand on each other''s feet. In the exam all men are equal and never in the way.
+
+```remember
+Same job: **men × days = constant**. More men → fewer days.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -54969,15 +56763,79 @@ Add the **rates**, never the days. The answer must be **less than the faster man
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', '10 men working 8 hours a day build one wall in 6 days. How many days will 12 men working 8 hours a day take to build two such walls?', '10 men working 8 hours a day build one wall in 6 days. How many days will 12 men working 8 hours a day take to build two such walls?
-', '**Idea:** $\dfrac{M_1D_1H_1}{W_1} = \dfrac{M_2D_2H_2}{W_2}$.
+', '**Answer: (D) 10 days.**
 
-**Steps:** $\dfrac{10\times6\times8}{1} = \dfrac{12\times D\times8}{2}$ → $480 = 48D$ → $D = 10$.
+### The idea
+Here men, hours, days **and** the number of walls change. Don''t juggle with four ratios. Count **man-hours**, and first find out what **one** wall costs.
+
+### This question, step by step
+1. One wall: $10\times8\times6 = 480$ man-hours.
+2. Two walls: $960$ man-hours.
+3. Per day: $12\times8 = 96$ man-hours.
+4. $960\div96 = 10$ days. Option **(D)**.
+
+### Why not the others
+- **(B) 5 days** forgets the **second** wall: the main trap. 480 ÷ 96 = 5.
+- **(A) 12 days** = 2 × 6: forgets that there are more men.
+- **(C) 8 days**: a guess.
+
+Rough estimate: two walls, so 12 days with the old gang; 12 men are a little faster → a bit less than 12: **10** ✓.
+
+```formula
+$$\frac{M_1D_1H_1}{W_1} = \frac{M_2D_2H_2}{W_2}$$
+```
+
+Here the hours are the same (8), so you may strike them out: $\dfrac{10\times6}1 = \dfrac{12D}2$.
+
+### A chain without formula
+$$D = 6\times\frac{10}{12}\times\frac21 = 10$$
+
+For each change ask: more or less? *More men → less days → 10/12. More walls → more days → 2/1.* This works for any number of changes.
+
+### Try
+15 men, 6 hours, 3 walls: $480\times3\div90 = 16$ days.
+
+```remember
+Cost of **one** job in man-hours × number of jobs ÷ man-hours per day.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsa-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '10 men working 8 hours a day build one wall in 6 days. How many days will 12 men working 8 hours a day take to build two such walls?'), stem_md = '10 men working 8 hours a day build one wall in 6 days. How many days will 12 men working 8 hours a day take to build two such walls?
-', solution_md = '**Idea:** $\dfrac{M_1D_1H_1}{W_1} = \dfrac{M_2D_2H_2}{W_2}$.
+', solution_md = '**Answer: (D) 10 days.**
 
-**Steps:** $\dfrac{10\times6\times8}{1} = \dfrac{12\times D\times8}{2}$ → $480 = 48D$ → $D = 10$.
+### The idea
+Here men, hours, days **and** the number of walls change. Don''t juggle with four ratios. Count **man-hours**, and first find out what **one** wall costs.
+
+### This question, step by step
+1. One wall: $10\times8\times6 = 480$ man-hours.
+2. Two walls: $960$ man-hours.
+3. Per day: $12\times8 = 96$ man-hours.
+4. $960\div96 = 10$ days. Option **(D)**.
+
+### Why not the others
+- **(B) 5 days** forgets the **second** wall: the main trap. 480 ÷ 96 = 5.
+- **(A) 12 days** = 2 × 6: forgets that there are more men.
+- **(C) 8 days**: a guess.
+
+Rough estimate: two walls, so 12 days with the old gang; 12 men are a little faster → a bit less than 12: **10** ✓.
+
+```formula
+$$\frac{M_1D_1H_1}{W_1} = \frac{M_2D_2H_2}{W_2}$$
+```
+
+Here the hours are the same (8), so you may strike them out: $\dfrac{10\times6}1 = \dfrac{12D}2$.
+
+### A chain without formula
+$$D = 6\times\frac{10}{12}\times\frac21 = 10$$
+
+For each change ask: more or less? *More men → less days → 10/12. More walls → more days → 2/1.* This works for any number of changes.
+
+### Try
+15 men, 6 hours, 3 walls: $480\times3\div90 = 16$ days.
+
+```remember
+Cost of **one** job in man-hours × number of jobs ÷ man-hours per day.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsa-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55003,15 +56861,71 @@ Add the **rates**, never the days. The answer must be **less than the faster man
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A can do a job in 6 days and B in 9 days. They do it together and are paid ₹1,500. A''s share is:', 'A can do a job in 6 days and B in 9 days. They do it together and are paid ₹1,500. A''s share is:
-', '**Idea:** Wages go in the ratio of work done = ratio of rates.
+', '**Answer: (C) ₹900.**
 
-**Steps:** Rates $\frac16 : \frac19 = 3 : 2$; A gets $\frac35\times1500 = ₹900$.
+### The idea
+Who does more, earns more. In the same time A lays more bricks than B. Give the job 18 bricks: A 3 a day, B 2 a day. So of every 5 bricks 3 are A''s.
+
+### This question, step by step
+1. A : B = $\dfrac16 : \dfrac19$ = 3 : 2 (times 18).
+2. 5 heaps: ₹1500 ÷ 5 = 300.
+3. A: $3\times300 = 900$. Option **(C)**.
+
+### Why not the others
+- **(D) ₹600** is the share of **B**, and it also comes from using the days 6 : 9 directly. The main trap: he who needs **more** days works **less**.
+- **(A) ₹750**: half and half.
+- **(B) ₹1,000** = two thirds: 6 : 3?
+
+Feeling test: A is faster → more than half → over 750. Only (B) and (C) are left.
+
+### Short cut for two people
+Days 6 and 9 → turn them over: **9 : 6** = 3 : 2.
+
+For **three** people turning over doesn''t work. Days 6, 8, 12: take the LCM 24: 4 : 3 : 2.
+
+### With a helper
+"A in 6 days, B in 8 days; with the help of a boy they finish in 3 days for ₹600." In 3 days A does $\frac36 = \frac12$ → ₹300, B $\frac38$ → ₹225, the boy the rest: **₹75**. Here one goes by the part of the job done.
+
+### If they work different numbers of days
+Then bricks per day × days worked: the same as rupee-months in partnership.
+
+```remember
+Wages follow the **work done**, so turn the days over: 1/6 : 1/9 = 3 : 2.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A can do a job in 6 days and B in 9 days. They do it together and are paid ₹1,500. A''s share is:'), stem_md = 'A can do a job in 6 days and B in 9 days. They do it together and are paid ₹1,500. A''s share is:
-', solution_md = '**Idea:** Wages go in the ratio of work done = ratio of rates.
+', solution_md = '**Answer: (C) ₹900.**
 
-**Steps:** Rates $\frac16 : \frac19 = 3 : 2$; A gets $\frac35\times1500 = ₹900$.
+### The idea
+Who does more, earns more. In the same time A lays more bricks than B. Give the job 18 bricks: A 3 a day, B 2 a day. So of every 5 bricks 3 are A''s.
+
+### This question, step by step
+1. A : B = $\dfrac16 : \dfrac19$ = 3 : 2 (times 18).
+2. 5 heaps: ₹1500 ÷ 5 = 300.
+3. A: $3\times300 = 900$. Option **(C)**.
+
+### Why not the others
+- **(D) ₹600** is the share of **B**, and it also comes from using the days 6 : 9 directly. The main trap: he who needs **more** days works **less**.
+- **(A) ₹750**: half and half.
+- **(B) ₹1,000** = two thirds: 6 : 3?
+
+Feeling test: A is faster → more than half → over 750. Only (B) and (C) are left.
+
+### Short cut for two people
+Days 6 and 9 → turn them over: **9 : 6** = 3 : 2.
+
+For **three** people turning over doesn''t work. Days 6, 8, 12: take the LCM 24: 4 : 3 : 2.
+
+### With a helper
+"A in 6 days, B in 8 days; with the help of a boy they finish in 3 days for ₹600." In 3 days A does $\frac36 = \frac12$ → ₹300, B $\frac38$ → ₹225, the boy the rest: **₹75**. Here one goes by the part of the job done.
+
+### If they work different numbers of days
+Then bricks per day × days worked: the same as rupee-months in partnership.
+
+```remember
+Wages follow the **work done**, so turn the days over: 1/6 : 1/9 = 3 : 2.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55037,11 +56951,75 @@ Add the **rates**, never the days. The answer must be **less than the faster man
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Two pipes fill a tank in 20 minutes and 30 minutes. If both are opened together, the tank is filled in:', 'Two pipes fill a tank in 20 minutes and 30 minutes. If both are opened together, the tank is filled in:
-', '**Steps:** $\frac{20\times30}{50} = 12$ minutes.
+', '**Answer: (B) 12 minutes.**
+
+### The idea
+Tank of 60 litres. The first pipe gives 3 litres a minute, the second 2. Together 5. It''s the same story as with workers; pipes only don''t ask for wages.
+
+### This question, step by step
+1. LCM of 20 and 30 = 60 litres.
+2. $60\div20 = 3$, $60\div30 = 2$; together 5.
+3. $60\div5 = 12$ minutes. Option **(B)**.
+
+Short: $\dfrac{20\times30}{20 + 30} = \dfrac{600}{50} = 12$ ✓.
+
+### Why not the others
+- **(C) 25 minutes** is the average: the main trap. Two pipes can''t be slower than the faster one alone (20).
+- **(A) 15 minutes** = 30 ÷ 2: right if both were like the slow one.
+- **(D) 10 minutes** = 20 ÷ 2: right if both were like the fast one.
+
+So the answer must lie between 10 and 15. Only 12 does!
+
+### It is two resistors in parallel
+$20\,\Omega \parallel 30\,\Omega = 12\,\Omega$. Whoever knows circuits, has this for nothing.
+
+### Changes that are asked
+- The second is closed after 6 minutes: 30 litres are in; the other 30 by the first: 10 min → in all **16**.
+- One after the other, a minute each: 5 litres in 2 minutes → 24 minutes.
+- Three pipes 20, 30, 60: 3 + 2 + 1 = 6 → 10 minutes.
+
+### Watch out
+The formula "product ÷ sum" works for **two** only.
+
+```remember
+Pipes = parallel resistors: $\dfrac{ab}{a + b}$. Between half of the fast and half of the slow.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Two pipes fill a tank in 20 minutes and 30 minutes. If both are opened together, the tank is filled in:'), stem_md = 'Two pipes fill a tank in 20 minutes and 30 minutes. If both are opened together, the tank is filled in:
-', solution_md = '**Steps:** $\frac{20\times30}{50} = 12$ minutes.
+', solution_md = '**Answer: (B) 12 minutes.**
+
+### The idea
+Tank of 60 litres. The first pipe gives 3 litres a minute, the second 2. Together 5. It''s the same story as with workers; pipes only don''t ask for wages.
+
+### This question, step by step
+1. LCM of 20 and 30 = 60 litres.
+2. $60\div20 = 3$, $60\div30 = 2$; together 5.
+3. $60\div5 = 12$ minutes. Option **(B)**.
+
+Short: $\dfrac{20\times30}{20 + 30} = \dfrac{600}{50} = 12$ ✓.
+
+### Why not the others
+- **(C) 25 minutes** is the average: the main trap. Two pipes can''t be slower than the faster one alone (20).
+- **(A) 15 minutes** = 30 ÷ 2: right if both were like the slow one.
+- **(D) 10 minutes** = 20 ÷ 2: right if both were like the fast one.
+
+So the answer must lie between 10 and 15. Only 12 does!
+
+### It is two resistors in parallel
+$20\,\Omega \parallel 30\,\Omega = 12\,\Omega$. Whoever knows circuits, has this for nothing.
+
+### Changes that are asked
+- The second is closed after 6 minutes: 30 litres are in; the other 30 by the first: 10 min → in all **16**.
+- One after the other, a minute each: 5 litres in 2 minutes → 24 minutes.
+- Three pipes 20, 30, 60: 3 + 2 + 1 = 6 → 10 minutes.
+
+### Watch out
+The formula "product ÷ sum" works for **two** only.
+
+```remember
+Pipes = parallel resistors: $\dfrac{ab}{a + b}$. Between half of the fast and half of the slow.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55067,11 +57045,73 @@ Add the **rates**, never the days. The answer must be **less than the faster man
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A pipe fills a tank in 6 hours. Because of a leak at the bottom it takes 8 hours. The leak alone can empty the full tank in:', 'A pipe fills a tank in 6 hours. Because of a leak at the bottom it takes 8 hours. The leak alone can empty the full tank in:
-', '**Steps:** Leak rate $= \frac16 - \frac18 = \frac1{24}$ → 24 hours.
+', '**Answer: (A) 24 hours.**
+
+### The idea
+The pipe works, the hole works against it. Without the hole: 6 hours. With it: 8. The leak is a small thief, who takes a part of every hour''s water.
+
+### This question, step by step
+1. LCM of 6 and 8 = 24 litres.
+2. Pipe: 4 litres an hour. Pipe with leak: 3 litres an hour.
+3. The leak steals $4 - 3 = 1$ litre an hour.
+4. A full tank of 24 litres: $24\div1 = 24$ hours. Option **(A)**.
+
+### Why not the others
+- **(C) 2 hours** = 8 − 6: hours subtracted. The main trap. A hole that empties the tank in 2 hours would be stronger than the pipe: the tank would never be full!
+- **(B) 14 hours** = 8 + 6.
+- **(D) 48 hours** = 8 × 6: the product, not yet divided.
+
+### Think first
+The leak slows the filling only a little (6 → 8). So it is weak: it needs **much** longer than 6 hours. (B), (A), (D) remain; then calculate.
+
+```formula
+$$\text{leak} = \frac{6\times8}{8 - 6} = 24$$
+```
+
+### Harder version
+"The leak empties the full tank in 24 hours. A tap of 6 litres a minute is open, then it takes 32 hours. How big is the tank?" Leak 1/24 − 1/32 = 1/96 = tap per hour = 360 l → 34,560 l.
+
+### You know him
+A battery with self-discharge; a capacitor with a leakage resistance: charging takes longer in the same way.
+
+```remember
+Leak = pipe **−** (pipe with leak), per hour. Never subtract the hours.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A pipe fills a tank in 6 hours. Because of a leak at the bottom it takes 8 hours. The leak alone can empty the full tank in:'), stem_md = 'A pipe fills a tank in 6 hours. Because of a leak at the bottom it takes 8 hours. The leak alone can empty the full tank in:
-', solution_md = '**Steps:** Leak rate $= \frac16 - \frac18 = \frac1{24}$ → 24 hours.
+', solution_md = '**Answer: (A) 24 hours.**
+
+### The idea
+The pipe works, the hole works against it. Without the hole: 6 hours. With it: 8. The leak is a small thief, who takes a part of every hour''s water.
+
+### This question, step by step
+1. LCM of 6 and 8 = 24 litres.
+2. Pipe: 4 litres an hour. Pipe with leak: 3 litres an hour.
+3. The leak steals $4 - 3 = 1$ litre an hour.
+4. A full tank of 24 litres: $24\div1 = 24$ hours. Option **(A)**.
+
+### Why not the others
+- **(C) 2 hours** = 8 − 6: hours subtracted. The main trap. A hole that empties the tank in 2 hours would be stronger than the pipe: the tank would never be full!
+- **(B) 14 hours** = 8 + 6.
+- **(D) 48 hours** = 8 × 6: the product, not yet divided.
+
+### Think first
+The leak slows the filling only a little (6 → 8). So it is weak: it needs **much** longer than 6 hours. (B), (A), (D) remain; then calculate.
+
+```formula
+$$\text{leak} = \frac{6\times8}{8 - 6} = 24$$
+```
+
+### Harder version
+"The leak empties the full tank in 24 hours. A tap of 6 litres a minute is open, then it takes 32 hours. How big is the tank?" Leak 1/24 − 1/32 = 1/96 = tap per hour = 360 l → 34,560 l.
+
+### You know him
+A battery with self-discharge; a capacitor with a leakage resistance: charging takes longer in the same way.
+
+```remember
+Leak = pipe **−** (pipe with leak), per hour. Never subtract the hours.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55097,15 +57137,87 @@ Add the **rates**, never the days. The answer must be **less than the faster man
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Pipe A fills a tank in 4 hours and pipe B empties it in 6 hours. If both are opened together on an empty tank, it fills in:', 'Pipe A fills a tank in 4 hours and pipe B empties it in 6 hours. If both are opened together on an empty tank, it fills in:
-', '**Idea:** An emptying pipe''s rate is subtracted.
+', '**Answer: (D) 12 hours.**
 
-**Steps:** $\frac14 - \frac16 = \frac1{12}$ → 12 hours.
+### The idea
+One hand pours in, the other lets out. The tank grows only by the **difference**. If the pouring pipe is stronger, it will be full some day.
+
+### This question, step by step
+1. LCM of 4 and 6 = 12 litres.
+2. A: +3 an hour. B: −2 an hour.
+3. Net: **+1** an hour.
+4. $12\div1 = 12$ hours. Option **(D)**.
+
+### Why not the others
+- **(B) 2.4 hours**: added in place of subtracted: 12 ÷ 5. The main trap: the word *empties* was overlooked. It can''t be: with a hole it''s slower than 4 hours, never faster.
+- **(C) 5 hours** = the average.
+- **(A) 10 hours** = 4 + 6.
+
+So the answer must be over 4 hours, clearly.
+
+```formula
+$$\frac1T = \frac1{\text{in}} - \frac1{\text{out}}$$
+```
+
+### Three cases
+- in stronger (4 h against 6 h): fills
+- equal: the level stays where it is
+- out stronger (6 h against 4 h): a full tank gets **empty** in 12 hours; an empty one stays empty
+
+### Often asked: B is opened later
+A alone for 2 hours: 6 litres. Then both: 6 left at +1: 6 hours. In all **8** hours.
+
+### Two in, one out
+4 h, 6 h in; 12 h out: 3 + 2 − 1 = 4 → 3 hours.
+
+### Life
+Income and spending: with ₹30 in and ₹20 out, savings grow by 10. Whoever closes the lower pipe a little fills the tank much sooner.
+
+```remember
+In is **plus**, out is **minus**. Check: with a hole it must take **longer**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Pipe A fills a tank in 4 hours and pipe B empties it in 6 hours. If both are opened together on an empty tank, it fills in:'), stem_md = 'Pipe A fills a tank in 4 hours and pipe B empties it in 6 hours. If both are opened together on an empty tank, it fills in:
-', solution_md = '**Idea:** An emptying pipe''s rate is subtracted.
+', solution_md = '**Answer: (D) 12 hours.**
 
-**Steps:** $\frac14 - \frac16 = \frac1{12}$ → 12 hours.
+### The idea
+One hand pours in, the other lets out. The tank grows only by the **difference**. If the pouring pipe is stronger, it will be full some day.
+
+### This question, step by step
+1. LCM of 4 and 6 = 12 litres.
+2. A: +3 an hour. B: −2 an hour.
+3. Net: **+1** an hour.
+4. $12\div1 = 12$ hours. Option **(D)**.
+
+### Why not the others
+- **(B) 2.4 hours**: added in place of subtracted: 12 ÷ 5. The main trap: the word *empties* was overlooked. It can''t be: with a hole it''s slower than 4 hours, never faster.
+- **(C) 5 hours** = the average.
+- **(A) 10 hours** = 4 + 6.
+
+So the answer must be over 4 hours, clearly.
+
+```formula
+$$\frac1T = \frac1{\text{in}} - \frac1{\text{out}}$$
+```
+
+### Three cases
+- in stronger (4 h against 6 h): fills
+- equal: the level stays where it is
+- out stronger (6 h against 4 h): a full tank gets **empty** in 12 hours; an empty one stays empty
+
+### Often asked: B is opened later
+A alone for 2 hours: 6 litres. Then both: 6 left at +1: 6 hours. In all **8** hours.
+
+### Two in, one out
+4 h, 6 h in; 12 h out: 3 + 2 − 1 = 4 → 3 hours.
+
+### Life
+Income and spending: with ₹30 in and ₹20 out, savings grow by 10. Whoever closes the lower pipe a little fills the tank much sooner.
+
+```remember
+In is **plus**, out is **minus**. Check: with a hole it must take **longer**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55211,15 +57323,73 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'At what rate of simple interest will a sum double itself in 8 years?', 'At what rate of simple interest will a sum double itself in 8 years?
-', '**Idea:** Doubling means interest = principal, so $RT = 100$.
+', '**Answer: (B) 12.5%.**
 
-**Steps:** $R = 100/8 = 12.5\%$.
+### The idea
+With **simple** interest the money lays the same egg every year. To double, all eggs together must be as big as the hen: 100 for 100. If this takes 8 years, each year brings an eighth of 100.
+
+### This question, step by step
+1. Double → interest = principal = 100.
+2. $\dfrac{100}8 = 12.5\%$ per year. Option **(B)**.
+
+By formula: $I = \dfrac{PRT}{100} = P \Rightarrow RT = 100$.
+
+### Why not the others
+- **(A) 15%** and **(D) 10%**: 15 × 8 = 120, 10 × 8 = 80: not 100.
+- **(C) 8%**: the number of years taken as a percent.
+
+The sharper trap is the word *double*: some put interest = **2P** and find 25%. Double the **amount** means interest once P.
+
+### Other multiples
+| Becomes | Interest | R × T |
+|---|---|---|
+| 2 times | P | 100 |
+| 3 times | 2P | 200 |
+| 4 times | 3P | 300 |
+
+So if it doubles in 8 years, it becomes **3 times** in **16** years, 4 times in 24. (With simple interest: *n* times in (n − 1) × 8.)
+
+### With compound interest it''s different
+There the eggs hatch too. Doubles in 8 years → **4 times** in 16, 8 times in 24. And the rate is only about 9%: rule of 72: $72\div8 = 9$.
+
+```remember
+Simple interest: double when **R × T = 100**. Triple: 200.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'At what rate of simple interest will a sum double itself in 8 years?'), stem_md = 'At what rate of simple interest will a sum double itself in 8 years?
-', solution_md = '**Idea:** Doubling means interest = principal, so $RT = 100$.
+', solution_md = '**Answer: (B) 12.5%.**
 
-**Steps:** $R = 100/8 = 12.5\%$.
+### The idea
+With **simple** interest the money lays the same egg every year. To double, all eggs together must be as big as the hen: 100 for 100. If this takes 8 years, each year brings an eighth of 100.
+
+### This question, step by step
+1. Double → interest = principal = 100.
+2. $\dfrac{100}8 = 12.5\%$ per year. Option **(B)**.
+
+By formula: $I = \dfrac{PRT}{100} = P \Rightarrow RT = 100$.
+
+### Why not the others
+- **(A) 15%** and **(D) 10%**: 15 × 8 = 120, 10 × 8 = 80: not 100.
+- **(C) 8%**: the number of years taken as a percent.
+
+The sharper trap is the word *double*: some put interest = **2P** and find 25%. Double the **amount** means interest once P.
+
+### Other multiples
+| Becomes | Interest | R × T |
+|---|---|---|
+| 2 times | P | 100 |
+| 3 times | 2P | 200 |
+| 4 times | 3P | 300 |
+
+So if it doubles in 8 years, it becomes **3 times** in **16** years, 4 times in 24. (With simple interest: *n* times in (n − 1) × 8.)
+
+### With compound interest it''s different
+There the eggs hatch too. Doubles in 8 years → **4 times** in 16, 8 times in 24. And the rate is only about 9%: rule of 72: $72\div8 = 9$.
+
+```remember
+Simple interest: double when **R × T = 100**. Triple: 200.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55245,11 +57415,77 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The compound interest on ₹10,000 at 10% per annum for 2 years is:', 'The compound interest on ₹10,000 at 10% per annum for 2 years is:
-', '**Steps:** $10000\times1.1^2 = 12100$; CI = ₹2,100. (SI would be ₹2,000; the extra ₹100 is interest on the first year''s interest.)
+', '**Answer: (A) ₹2,100.**
+
+### The idea
+**Compound**: at the end of the year the interest goes into the pot and works too. First year: 10% of 10,000. Second year: 10% of **11,000**.
+
+### This question, step by step
+1. Year 1: interest 1000 → 11,000.
+2. Year 2: interest **1100** → 12,100.
+3. Interest in all: 2100. Option **(A)**.
+
+By factor: $10{,}000\times1.1^2 = 12{,}100$; minus 10,000.
+
+### Why not the others
+- **(B) ₹2,000** is the simple interest: the main trap.
+- **(D) ₹1,100** is the interest of the second year only.
+- **(C) ₹2,200** = twice 1,100.
+
+(Another common slip: to give 12,100, the *amount*. Here it isn''t offered.)
+
+### Effective percent for 2 years
+$10 + 10 + \dfrac{10\times10}{100} = 21\%$: so 21% of 10,000 = 2,100 in one second. For 5%: 10.25%; for 20%: 44%; for 15%: 32.25%.
+
+### The numbers worth keeping
+$1.1^2 = 1.21$, $1.1^3 = 1.331$, $1.05^2 = 1.1025$, $1.2^2 = 1.44$, $1.2^3 = 1.728$.
+
+### And 3 years?
+$33.1\%$ → ₹3,310.
+
+### Which one do banks use?
+Fixed deposits: compound, usually every quarter. Flat-rate loans: "only 10%" on the full sum, though you pay it back month by month: in truth nearly 18%.
+
+```remember
+2 years at R%: **2R + R²/100** percent. 10% → **21%**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The compound interest on ₹10,000 at 10% per annum for 2 years is:'), stem_md = 'The compound interest on ₹10,000 at 10% per annum for 2 years is:
-', solution_md = '**Steps:** $10000\times1.1^2 = 12100$; CI = ₹2,100. (SI would be ₹2,000; the extra ₹100 is interest on the first year''s interest.)
+', solution_md = '**Answer: (A) ₹2,100.**
+
+### The idea
+**Compound**: at the end of the year the interest goes into the pot and works too. First year: 10% of 10,000. Second year: 10% of **11,000**.
+
+### This question, step by step
+1. Year 1: interest 1000 → 11,000.
+2. Year 2: interest **1100** → 12,100.
+3. Interest in all: 2100. Option **(A)**.
+
+By factor: $10{,}000\times1.1^2 = 12{,}100$; minus 10,000.
+
+### Why not the others
+- **(B) ₹2,000** is the simple interest: the main trap.
+- **(D) ₹1,100** is the interest of the second year only.
+- **(C) ₹2,200** = twice 1,100.
+
+(Another common slip: to give 12,100, the *amount*. Here it isn''t offered.)
+
+### Effective percent for 2 years
+$10 + 10 + \dfrac{10\times10}{100} = 21\%$: so 21% of 10,000 = 2,100 in one second. For 5%: 10.25%; for 20%: 44%; for 15%: 32.25%.
+
+### The numbers worth keeping
+$1.1^2 = 1.21$, $1.1^3 = 1.331$, $1.05^2 = 1.1025$, $1.2^2 = 1.44$, $1.2^3 = 1.728$.
+
+### And 3 years?
+$33.1\%$ → ₹3,310.
+
+### Which one do banks use?
+Fixed deposits: compound, usually every quarter. Flat-rate loans: "only 10%" on the full sum, though you pay it back month by month: in truth nearly 18%.
+
+```remember
+2 years at R%: **2R + R²/100** percent. 10% → **21%**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55275,15 +57511,85 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The difference between compound and simple interest on ₹5,000 for 2 years at 10% per annum is:', 'The difference between compound and simple interest on ₹5,000 for 2 years at 10% per annum is:
-', '**Idea:** For 2 years, CI − SI $= P\left(\frac R{100}\right)^2$.
+', '**Answer: (D) ₹50.**
 
-**Steps:** $5000\times0.01 = ₹50$.
+### The idea
+What''s the difference between simple and compound in two years? In the first year **nothing**. In the second year compound also earns interest **on the first year''s interest**. Only this small extra makes the difference.
+
+### This question, step by step
+1. First year''s interest: 10% of 5000 = 500.
+2. Interest on it in the second year: 10% of **500** = 50.
+3. Difference: ₹50. Option **(D)**.
+
+```formula
+$$CI - SI = P\left(\frac R{100}\right)^2 = 5000\times0.01 = 50$$
+```
+
+### Why not the others
+- **(B) ₹500** is the interest of one year.
+- **(A) ₹100**: 1% × 10,000, or the difference doubled.
+- **(C) ₹25**: half.
+
+### See it in percent
+Simple: 20%. Compound: 21%. Difference: **1%** of 5000 = 50. For 5% rate: 0.25%; for 20%: 4%.
+
+### Asked backwards
+"The difference for 2 years at 10% is ₹50. The sum?" $50\div0.01 = 5000$.
+
+"The difference is ₹50, the simple interest for 2 years ₹1,000. The rate?" One year: 500. $\dfrac{50}{500} = 10\%$. No principal needed: a pretty one.
+
+### Three years
+
+```formula
+$$P\,\frac{R^2(300 + R)}{100^3} = 5000\times0.031 = 155$$
+```
+
+(Simple 30%, compound 33.1%: 3.1%.)
+
+```remember
+The gap in 2 years = **interest on the first interest** = R% of R% of P.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The difference between compound and simple interest on ₹5,000 for 2 years at 10% per annum is:'), stem_md = 'The difference between compound and simple interest on ₹5,000 for 2 years at 10% per annum is:
-', solution_md = '**Idea:** For 2 years, CI − SI $= P\left(\frac R{100}\right)^2$.
+', solution_md = '**Answer: (D) ₹50.**
 
-**Steps:** $5000\times0.01 = ₹50$.
+### The idea
+What''s the difference between simple and compound in two years? In the first year **nothing**. In the second year compound also earns interest **on the first year''s interest**. Only this small extra makes the difference.
+
+### This question, step by step
+1. First year''s interest: 10% of 5000 = 500.
+2. Interest on it in the second year: 10% of **500** = 50.
+3. Difference: ₹50. Option **(D)**.
+
+```formula
+$$CI - SI = P\left(\frac R{100}\right)^2 = 5000\times0.01 = 50$$
+```
+
+### Why not the others
+- **(B) ₹500** is the interest of one year.
+- **(A) ₹100**: 1% × 10,000, or the difference doubled.
+- **(C) ₹25**: half.
+
+### See it in percent
+Simple: 20%. Compound: 21%. Difference: **1%** of 5000 = 50. For 5% rate: 0.25%; for 20%: 4%.
+
+### Asked backwards
+"The difference for 2 years at 10% is ₹50. The sum?" $50\div0.01 = 5000$.
+
+"The difference is ₹50, the simple interest for 2 years ₹1,000. The rate?" One year: 500. $\dfrac{50}{500} = 10\%$. No principal needed: a pretty one.
+
+### Three years
+
+```formula
+$$P\,\frac{R^2(300 + R)}{100^3} = 5000\times0.031 = 155$$
+```
+
+(Simple 30%, compound 33.1%: 3.1%.)
+
+```remember
+The gap in 2 years = **interest on the first interest** = R% of R% of P.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55309,19 +57615,85 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', '₹100 is invested at 10% per annum compounded half-yearly. The amount after one year is:', '₹100 is invested at 10% per annum compounded half-yearly. The amount after one year is:
-', '**Idea:** Half-yearly: half the rate, twice a year.
+', '**Answer: (C) ₹110.25.**
 
-**Steps:** $100\times1.05^2 = ₹110.25$.
+### The idea
+"Half-yearly" means: the bank doesn''t wait until December. In June it already adds the interest, and from July this works too. For half a year you get **half** the rate, but this happens **twice**.
 
-**Trap:** ₹110 treats it as simple interest for the year.
+### This question, step by step
+1. Rate per half year: 10 ÷ 2 = 5%.
+2. June: $100\times1.05 = 105$.
+3. December: $105\times1.05 = 110.25$. Option **(C)**.
+
+### Why not the others
+- **(D) ₹110**: once a year. The main trap. The 25 paise are just what the question is about.
+- **(A) ₹121**: 10% **twice**: that''s two years. The other frequent slip: the time was doubled, but the rate not halved.
+- **(B) ₹105**: only the first half.
+
+```formula
+$$A = P\left(1 + \frac{R}{100n}\right)^{nT}$$
+```
+
+$n$ = how often a year. Rate **divided** by $n$, time **multiplied** by $n$.
+
+### More often, more money?
+| Added | ₹100 becomes |
+|---|---|
+| yearly | 110.00 |
+| half-yearly | **110.25** |
+| quarterly | 110.38 |
+| daily | 110.52 |
+| at every moment | $100e^{0.1} = 110.52$ |
+
+It grows, but towards a limit: here the number $e$ was found, when Jacob Bernoulli thought about interest.
+
+### Name
+10% is the *nominal* rate, 10.25% the *effective* rate. In half-yearly questions the effective rate is often asked directly.
+
+```remember
+Half-yearly: **half the rate, double the times**. 1.05² = 1.1025.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '₹100 is invested at 10% per annum compounded half-yearly. The amount after one year is:'), stem_md = '₹100 is invested at 10% per annum compounded half-yearly. The amount after one year is:
-', solution_md = '**Idea:** Half-yearly: half the rate, twice a year.
+', solution_md = '**Answer: (C) ₹110.25.**
 
-**Steps:** $100\times1.05^2 = ₹110.25$.
+### The idea
+"Half-yearly" means: the bank doesn''t wait until December. In June it already adds the interest, and from July this works too. For half a year you get **half** the rate, but this happens **twice**.
 
-**Trap:** ₹110 treats it as simple interest for the year.
+### This question, step by step
+1. Rate per half year: 10 ÷ 2 = 5%.
+2. June: $100\times1.05 = 105$.
+3. December: $105\times1.05 = 110.25$. Option **(C)**.
+
+### Why not the others
+- **(D) ₹110**: once a year. The main trap. The 25 paise are just what the question is about.
+- **(A) ₹121**: 10% **twice**: that''s two years. The other frequent slip: the time was doubled, but the rate not halved.
+- **(B) ₹105**: only the first half.
+
+```formula
+$$A = P\left(1 + \frac{R}{100n}\right)^{nT}$$
+```
+
+$n$ = how often a year. Rate **divided** by $n$, time **multiplied** by $n$.
+
+### More often, more money?
+| Added | ₹100 becomes |
+|---|---|
+| yearly | 110.00 |
+| half-yearly | **110.25** |
+| quarterly | 110.38 |
+| daily | 110.52 |
+| at every moment | $100e^{0.1} = 110.52$ |
+
+It grows, but towards a limit: here the number $e$ was found, when Jacob Bernoulli thought about interest.
+
+### Name
+10% is the *nominal* rate, 10.25% the *effective* rate. In half-yearly questions the effective rate is often asked directly.
+
+```remember
+Half-yearly: **half the rate, double the times**. 1.05² = 1.1025.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55347,15 +57719,75 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A machine costing ₹50,000 loses 10% of its value every year. Its value after 2 years is:', 'A machine costing ₹50,000 loses 10% of its value every year. Its value after 2 years is:
-', '**Idea:** Depreciation is compound: multiply by $(1 - 0.1)$ each year.
+', '**Answer: (B) ₹40,500.**
 
-**Steps:** $50000\times0.9^2 = ₹40,500$.
+### The idea
+A machine gets older and loses value, each year 10% of what it is **then** worth. In the second year it has less to lose. It is compound interest with a minus.
+
+### This question, step by step
+1. After year 1: 50,000 − 5,000 = 45,000.
+2. After year 2: 45,000 − 4,500 = 40,500. Option **(B)**.
+
+By factor: $50{,}000\times0.9^2 = 50{,}000\times0.81 = 40{,}500$.
+
+### Why not the others
+- **(C) ₹40,000** = 2 × 5,000 off: the main trap. That''s the *straight-line* method. Read: "loses 10% of **its value**".
+- **(D) ₹45,000**: one year.
+- **(A) ₹41,000**: a slip.
+
+Control: a bit **more** than 40,000, since the second loss is smaller ✓.
+
+### In percent
+$-10 - 10 + 1 = -19\%$. Lost: ₹9,500.
+
+### Backwards
+"Its value today is ₹40,500; what was it two years ago?" $40{,}500\div0.81 = 50{,}000$. (Not + 19%!) "What will it be in two years?" $40{,}500\times0.81 = 32{,}805$. Look if they ask **ago** or **hence**.
+
+### Two methods in the office
+- **Straight line**: every year the same rupees; at the end zero.
+- **Diminishing balance**: every year the same percent; never quite zero.
+
+Both are in the economics of power stations, together with the *sinking fund*. Your GATE and APGCL papers like that too.
+
+```remember
+Loses x% each year → multiply by **(1 − x/100)** each year: 0.9 × 0.9 = 0.81.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A machine costing ₹50,000 loses 10% of its value every year. Its value after 2 years is:'), stem_md = 'A machine costing ₹50,000 loses 10% of its value every year. Its value after 2 years is:
-', solution_md = '**Idea:** Depreciation is compound: multiply by $(1 - 0.1)$ each year.
+', solution_md = '**Answer: (B) ₹40,500.**
 
-**Steps:** $50000\times0.9^2 = ₹40,500$.
+### The idea
+A machine gets older and loses value, each year 10% of what it is **then** worth. In the second year it has less to lose. It is compound interest with a minus.
+
+### This question, step by step
+1. After year 1: 50,000 − 5,000 = 45,000.
+2. After year 2: 45,000 − 4,500 = 40,500. Option **(B)**.
+
+By factor: $50{,}000\times0.9^2 = 50{,}000\times0.81 = 40{,}500$.
+
+### Why not the others
+- **(C) ₹40,000** = 2 × 5,000 off: the main trap. That''s the *straight-line* method. Read: "loses 10% of **its value**".
+- **(D) ₹45,000**: one year.
+- **(A) ₹41,000**: a slip.
+
+Control: a bit **more** than 40,000, since the second loss is smaller ✓.
+
+### In percent
+$-10 - 10 + 1 = -19\%$. Lost: ₹9,500.
+
+### Backwards
+"Its value today is ₹40,500; what was it two years ago?" $40{,}500\div0.81 = 50{,}000$. (Not + 19%!) "What will it be in two years?" $40{,}500\times0.81 = 32{,}805$. Look if they ask **ago** or **hence**.
+
+### Two methods in the office
+- **Straight line**: every year the same rupees; at the end zero.
+- **Diminishing balance**: every year the same percent; never quite zero.
+
+Both are in the economics of power stations, together with the *sinking fund*. Your GATE and APGCL papers like that too.
+
+```remember
+Loses x% each year → multiply by **(1 − x/100)** each year: 0.9 × 0.9 = 0.81.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55381,15 +57813,79 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Which of these numbers is divisible by 9?', 'Which of these numbers is divisible by 9?
-', '**Idea:** A number is divisible by 9 when its digit sum is.
+', '**Answer: (A) 7326.**
 
-**Steps:** 7 + 3 + 2 + 6 = 18, which is divisible by 9. The others give 14, 16, 13.
+### The idea
+Why does the sum of digits tell something about 9? Because 10 = 9 + 1, 100 = 99 + 1, 1000 = 999 + 1. Take 7326:
+
+$7\times1000 = 7\times999 + 7$, $3\times100 = 3\times99 + 3$, $2\times10 = 2\times9 + 2$, and 6.
+
+Everything with 999, 99, 9 is divisible by 9 anyway. What''s left is $7 + 3 + 2 + 6$: the digit sum!
+
+### This question, step by step
+1. 7326: 7 + 3 + 2 + 6 = **18** ✓ divisible by 9.
+2. 4532: 14 ✗. 8125: 16 ✗. 6214: 13 ✗.
+3. Option **(A)**. (7326 = 9 × 814.)
+
+### Why not the others
+**(B), (C), (D)** have digit sums 14, 16, 13. The digit sum gives even more: the **remainder**. 14 → 1 + 4 = 5: 4532 leaves 5 when divided by 9.
+
+The trap is to test for 3 only: 18 is fine for both; but a number like 7320 (sum 12) goes by 3 and not by 9.
+
+### The other rules
+| By | Look at |
+|---|---|
+| 2, 5, 10 | last digit |
+| 4 | last **two** digits |
+| 8 | last **three** digits |
+| 3, 9 | digit sum |
+| 6 | by 2 **and** 3 |
+| 11 | alternating sum |
+
+### Missing digit
+"73*6 is divisible by 9": 7 + 3 + 6 = 16, next multiple of 9 is 18 → * = **2**.
+
+```remember
+**9: digit sum** is a multiple of 9. It also gives the remainder.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Which of these numbers is divisible by 9?'), stem_md = 'Which of these numbers is divisible by 9?
-', solution_md = '**Idea:** A number is divisible by 9 when its digit sum is.
+', solution_md = '**Answer: (A) 7326.**
 
-**Steps:** 7 + 3 + 2 + 6 = 18, which is divisible by 9. The others give 14, 16, 13.
+### The idea
+Why does the sum of digits tell something about 9? Because 10 = 9 + 1, 100 = 99 + 1, 1000 = 999 + 1. Take 7326:
+
+$7\times1000 = 7\times999 + 7$, $3\times100 = 3\times99 + 3$, $2\times10 = 2\times9 + 2$, and 6.
+
+Everything with 999, 99, 9 is divisible by 9 anyway. What''s left is $7 + 3 + 2 + 6$: the digit sum!
+
+### This question, step by step
+1. 7326: 7 + 3 + 2 + 6 = **18** ✓ divisible by 9.
+2. 4532: 14 ✗. 8125: 16 ✗. 6214: 13 ✗.
+3. Option **(A)**. (7326 = 9 × 814.)
+
+### Why not the others
+**(B), (C), (D)** have digit sums 14, 16, 13. The digit sum gives even more: the **remainder**. 14 → 1 + 4 = 5: 4532 leaves 5 when divided by 9.
+
+The trap is to test for 3 only: 18 is fine for both; but a number like 7320 (sum 12) goes by 3 and not by 9.
+
+### The other rules
+| By | Look at |
+|---|---|
+| 2, 5, 10 | last digit |
+| 4 | last **two** digits |
+| 8 | last **three** digits |
+| 3, 9 | digit sum |
+| 6 | by 2 **and** 3 |
+| 11 | alternating sum |
+
+### Missing digit
+"73*6 is divisible by 9": 7 + 3 + 6 = 16, next multiple of 9 is 18 → * = **2**.
+
+```remember
+**9: digit sum** is a multiple of 9. It also gives the remainder.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55415,15 +57911,77 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Which of these numbers is divisible by 11?', 'Which of these numbers is divisible by 11?
-', '**Idea:** Alternating sum of digits must be 0 or a multiple of 11.
+', '**Answer: (D) 2541.**
 
-**Steps:** 2541: $1 - 4 + 5 - 2 = 0$ → divisible ($2541 = 11\times231$).
+### The idea
+For 11 the neighbours are 9·11 = 99 = 100 − 1 and 11 = 10 + 1. So 10 counts as −1, 100 as +1, 1000 as −1. Therefore the digits get **alternating** signs: plus, minus, plus, minus, beginning at the right.
+
+### This question, step by step
+1. 2541 from the right: $1 - 4 + 5 - 2 = 0$ ✓.
+2. 0 is a multiple of 11 → divisible. Option **(D)**. ($2541 = 11\times231$.)
+
+Or: odd places $1 + 5 = 6$, even places $4 + 2 = 6$: equal.
+
+### Why not the others
+All four options have the same digits 1, 2, 4, 5. So the digit sum doesn''t help; only the **order** counts:
+
+- **(A) 2451**: 1 − 5 + 4 − 2 = −2 ✗
+- **(B) 2514**: 4 − 1 + 5 − 2 = 6 ✗
+- **(C) 2154**: 4 − 5 + 1 − 2 = −2 ✗
+
+### The difference may also be 11
+9086: 6 − 8 + 0 − 9 = −11 ✓ divisible (11 × 826). Many expect only 0 and throw it away.
+
+### Quick finds
+- A palindrome with an even number of digits is always divisible by 11: 2552, 1221.
+- 4-digit numbers of the form *abab* are divisible by **101**: 2525 = 25 × 101.
+
+### By 7?
+Take off the last digit, double it, subtract: 203: 20 − 6 = 14 ✓.
+
+### Missing digit
+"52*7": 7 + 2 = 9 and 5 + x: x = 4 ✓ (5247 = 11 × 477).
+
+```remember
+**11: plus, minus, plus, minus** → 0 or a multiple of 11.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Which of these numbers is divisible by 11?'), stem_md = 'Which of these numbers is divisible by 11?
-', solution_md = '**Idea:** Alternating sum of digits must be 0 or a multiple of 11.
+', solution_md = '**Answer: (D) 2541.**
 
-**Steps:** 2541: $1 - 4 + 5 - 2 = 0$ → divisible ($2541 = 11\times231$).
+### The idea
+For 11 the neighbours are 9·11 = 99 = 100 − 1 and 11 = 10 + 1. So 10 counts as −1, 100 as +1, 1000 as −1. Therefore the digits get **alternating** signs: plus, minus, plus, minus, beginning at the right.
+
+### This question, step by step
+1. 2541 from the right: $1 - 4 + 5 - 2 = 0$ ✓.
+2. 0 is a multiple of 11 → divisible. Option **(D)**. ($2541 = 11\times231$.)
+
+Or: odd places $1 + 5 = 6$, even places $4 + 2 = 6$: equal.
+
+### Why not the others
+All four options have the same digits 1, 2, 4, 5. So the digit sum doesn''t help; only the **order** counts:
+
+- **(A) 2451**: 1 − 5 + 4 − 2 = −2 ✗
+- **(B) 2514**: 4 − 1 + 5 − 2 = 6 ✗
+- **(C) 2154**: 4 − 5 + 1 − 2 = −2 ✗
+
+### The difference may also be 11
+9086: 6 − 8 + 0 − 9 = −11 ✓ divisible (11 × 826). Many expect only 0 and throw it away.
+
+### Quick finds
+- A palindrome with an even number of digits is always divisible by 11: 2552, 1221.
+- 4-digit numbers of the form *abab* are divisible by **101**: 2525 = 25 × 101.
+
+### By 7?
+Take off the last digit, double it, subtract: 203: 20 − 6 = 14 ✓.
+
+### Missing digit
+"52*7": 7 + 2 = 9 and 5 + x: x = 4 ✓ (5247 = 11 × 477).
+
+```remember
+**11: plus, minus, plus, minus** → 0 or a multiple of 11.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55449,15 +58007,67 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'How many factors (divisors) does 72 have?', 'How many factors (divisors) does 72 have?
-', '**Idea:** $N = p^aq^b$ has $(a + 1)(b + 1)$ factors.
+', '**Answer: (C) 12.**
 
-**Steps:** $72 = 2^3\times3^2$ → $4\times3 = 12$.
+### The idea
+Every divisor of 72 is built from the bricks of 72: twos and threes. $72 = 2\times2\times2\times3\times3$. For a divisor I may take 0, 1, 2 or 3 twos: **4** choices. And 0, 1 or 2 threes: **3** choices. Each combines with each, like shirts and trousers.
+
+### This question, step by step
+1. $72 = 8\times9 = 2^3\times3^2$.
+2. $(3 + 1)\times(2 + 1) = 12$. Option **(C)**.
+
+### Why not the others
+- **(D) 8**, **(B) 9**, **(A) 10** come from counting by hand and losing some. Another slip is 3 × 2 = 6: the **+1** (take none) forgotten.
+
+Count in pairs to check: 1·72, 2·36, 3·24, 4·18, 6·12, 8·9: 6 pairs = 12 ✓.
+
+### Which numbers have an odd number of divisors?
+Only the **squares**: in 36 one pair is 6·6, and counts once: 9 divisors. All others come in pairs. (Known as the puzzle of the 100 lamps and 100 people.)
+
+### Further questions with 72
+- odd divisors: no twos: 3 (1, 3, 9)
+- even divisors: 12 − 3 = 9
+- sum of all: $(1 + 2 + 4 + 8)(1 + 3 + 9) = 15\times13 = 195$
+- divisors except 1 and itself: 10. (That''s option (A): read if the question says *proper*.)
+
+### Prime numbers
+$p^1$: 1 + 1 = 2 divisors.
+
+```remember
+Powers **plus one**, then multiply: $2^3\cdot3^2 \to 4\times3$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'How many factors (divisors) does 72 have?'), stem_md = 'How many factors (divisors) does 72 have?
-', solution_md = '**Idea:** $N = p^aq^b$ has $(a + 1)(b + 1)$ factors.
+', solution_md = '**Answer: (C) 12.**
 
-**Steps:** $72 = 2^3\times3^2$ → $4\times3 = 12$.
+### The idea
+Every divisor of 72 is built from the bricks of 72: twos and threes. $72 = 2\times2\times2\times3\times3$. For a divisor I may take 0, 1, 2 or 3 twos: **4** choices. And 0, 1 or 2 threes: **3** choices. Each combines with each, like shirts and trousers.
+
+### This question, step by step
+1. $72 = 8\times9 = 2^3\times3^2$.
+2. $(3 + 1)\times(2 + 1) = 12$. Option **(C)**.
+
+### Why not the others
+- **(D) 8**, **(B) 9**, **(A) 10** come from counting by hand and losing some. Another slip is 3 × 2 = 6: the **+1** (take none) forgotten.
+
+Count in pairs to check: 1·72, 2·36, 3·24, 4·18, 6·12, 8·9: 6 pairs = 12 ✓.
+
+### Which numbers have an odd number of divisors?
+Only the **squares**: in 36 one pair is 6·6, and counts once: 9 divisors. All others come in pairs. (Known as the puzzle of the 100 lamps and 100 people.)
+
+### Further questions with 72
+- odd divisors: no twos: 3 (1, 3, 9)
+- even divisors: 12 − 3 = 9
+- sum of all: $(1 + 2 + 4 + 8)(1 + 3 + 9) = 15\times13 = 195$
+- divisors except 1 and itself: 10. (That''s option (A): read if the question says *proper*.)
+
+### Prime numbers
+$p^1$: 1 + 1 = 2 divisors.
+
+```remember
+Powers **plus one**, then multiply: $2^3\cdot3^2 \to 4\times3$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55483,15 +58093,81 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The HCF of two numbers is 12 and their LCM is 360. If one number is 60, the other is:', 'The HCF of two numbers is 12 and their LCM is 360. If one number is 60, the other is:
-', '**Idea:** HCF × LCM = product of the two numbers.
+', '**Answer: (B) 72.**
 
-**Steps:** $12\times360 / 60 = 72$.
+### The idea
+Two numbers, 60 and ?. The HCF holds the bricks that **both** have; the LCM holds **all** the bricks that are needed. If you multiply HCF by LCM, each common brick is counted twice, just as in the product of the two numbers. So:
+
+```formula
+HCF × LCM = first number × second number
+```
+
+### This question, step by step
+1. $12\times360 = 4320$
+2. $4320\div60 = 72$. Option **(B)**.
+
+Easier: $360\div60 = 6$, $6\times12 = 72$. Divide first, then multiply: small numbers.
+
+### Why not the others
+- **(A) 36**: LCM of 36 and 60 = 180, not 360.
+- **(C) 48**: HCF 12 ✓, LCM 240 ✗.
+- **(D) 84**: LCM 420 ✗.
+
+All options are multiples of 12, so the HCF alone doesn''t decide.
+
+### See the bricks
+$60 = 12\times5$, $72 = 12\times6$. 5 and 6 share nothing. LCM = 12 × 5 × 6 = 360 ✓.
+
+### Three quick controls
+- The HCF must divide the LCM: 360 ÷ 12 = 30 ✓. If not, there are no such numbers.
+- The other number must be a divisor of the LCM: 84 isn''t one of 360 → out at once.
+- It works only for **two** numbers, not for three.
+
+### Next step
+"HCF 12, LCM 360. How many pairs?" $360\div12 = 30 = 1\cdot30 = 2\cdot15 = 3\cdot10 = 5\cdot6$: 4 pairs.
+
+```remember
+**HCF × LCM = a × b** (two numbers only). Divide first.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The HCF of two numbers is 12 and their LCM is 360. If one number is 60, the other is:'), stem_md = 'The HCF of two numbers is 12 and their LCM is 360. If one number is 60, the other is:
-', solution_md = '**Idea:** HCF × LCM = product of the two numbers.
+', solution_md = '**Answer: (B) 72.**
 
-**Steps:** $12\times360 / 60 = 72$.
+### The idea
+Two numbers, 60 and ?. The HCF holds the bricks that **both** have; the LCM holds **all** the bricks that are needed. If you multiply HCF by LCM, each common brick is counted twice, just as in the product of the two numbers. So:
+
+```formula
+HCF × LCM = first number × second number
+```
+
+### This question, step by step
+1. $12\times360 = 4320$
+2. $4320\div60 = 72$. Option **(B)**.
+
+Easier: $360\div60 = 6$, $6\times12 = 72$. Divide first, then multiply: small numbers.
+
+### Why not the others
+- **(A) 36**: LCM of 36 and 60 = 180, not 360.
+- **(C) 48**: HCF 12 ✓, LCM 240 ✗.
+- **(D) 84**: LCM 420 ✗.
+
+All options are multiples of 12, so the HCF alone doesn''t decide.
+
+### See the bricks
+$60 = 12\times5$, $72 = 12\times6$. 5 and 6 share nothing. LCM = 12 × 5 × 6 = 360 ✓.
+
+### Three quick controls
+- The HCF must divide the LCM: 360 ÷ 12 = 30 ✓. If not, there are no such numbers.
+- The other number must be a divisor of the LCM: 84 isn''t one of 360 → out at once.
+- It works only for **two** numbers, not for three.
+
+### Next step
+"HCF 12, LCM 360. How many pairs?" $360\div12 = 30 = 1\cdot30 = 2\cdot15 = 3\cdot10 = 5\cdot6$: 4 pairs.
+
+```remember
+**HCF × LCM = a × b** (two numbers only). Divide first.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55517,15 +58193,81 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The sum of the first 20 odd numbers is:', 'The sum of the first 20 odd numbers is:
-', '**Idea:** The sum of the first $n$ odd numbers is $n^2$.
+', '**Answer: (A) 400.**
 
-**Steps:** $20^2 = 400$.
+### The idea
+Lay stones in a square. 1 stone. Put 3 around it in an L: 2 × 2. Put 5 around: 3 × 3. Then 7: 4 × 4. Every odd number is exactly the next L-shaped border. So the first $n$ odd numbers make an $n\times n$ square.
+
+### This question, step by step
+1. $1 = 1^2$, $1 + 3 = 2^2$, $1 + 3 + 5 = 3^2$ ...
+2. First 20: $20^2 = 400$. Option **(A)**.
+
+### Why not the others
+- **(C) 420** = 20 × 21: that''s the sum of the first 20 **even** numbers. The main trap.
+- **(D) 441** = 21²: one too many.
+- **(B) 200**: half.
+
+### Take care of the wording
+- "First 20 odd numbers": n = 20 → 400. The last one is 2·20 − 1 = 39.
+- "Odd numbers **up to** 20": 1, 3, ..., 19: only **10** numbers → 100.
+- "Odd numbers up to 39": (39 + 1)/2 = 20 → 400.
+
+This difference costs many people a mark.
+
+### The other sums
+| Sum of the first n | |
+|---|---|
+| natural | $\dfrac{n(n + 1)}2$ |
+| even | $n(n + 1)$ |
+| odd | $n^2$ |
+| squares | $\dfrac{n(n + 1)(2n + 1)}6$ |
+| cubes | $\left[\dfrac{n(n + 1)}2\right]^2$ |
+
+### Galileo knew it too
+A falling stone covers 1, 3, 5, 7 parts in successive seconds: in all $n^2$. Hence $s = \frac12gt^2$.
+
+```remember
+First n odd numbers = **n²** (a square of stones). Even: n(n + 1).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The sum of the first 20 odd numbers is:'), stem_md = 'The sum of the first 20 odd numbers is:
-', solution_md = '**Idea:** The sum of the first $n$ odd numbers is $n^2$.
+', solution_md = '**Answer: (A) 400.**
 
-**Steps:** $20^2 = 400$.
+### The idea
+Lay stones in a square. 1 stone. Put 3 around it in an L: 2 × 2. Put 5 around: 3 × 3. Then 7: 4 × 4. Every odd number is exactly the next L-shaped border. So the first $n$ odd numbers make an $n\times n$ square.
+
+### This question, step by step
+1. $1 = 1^2$, $1 + 3 = 2^2$, $1 + 3 + 5 = 3^2$ ...
+2. First 20: $20^2 = 400$. Option **(A)**.
+
+### Why not the others
+- **(C) 420** = 20 × 21: that''s the sum of the first 20 **even** numbers. The main trap.
+- **(D) 441** = 21²: one too many.
+- **(B) 200**: half.
+
+### Take care of the wording
+- "First 20 odd numbers": n = 20 → 400. The last one is 2·20 − 1 = 39.
+- "Odd numbers **up to** 20": 1, 3, ..., 19: only **10** numbers → 100.
+- "Odd numbers up to 39": (39 + 1)/2 = 20 → 400.
+
+This difference costs many people a mark.
+
+### The other sums
+| Sum of the first n | |
+|---|---|
+| natural | $\dfrac{n(n + 1)}2$ |
+| even | $n(n + 1)$ |
+| odd | $n^2$ |
+| squares | $\dfrac{n(n + 1)(2n + 1)}6$ |
+| cubes | $\left[\dfrac{n(n + 1)}2\right]^2$ |
+
+### Galileo knew it too
+A falling stone covers 1, 3, 5, 7 parts in successive seconds: in all $n^2$. Hence $s = \frac12gt^2$.
+
+```remember
+First n odd numbers = **n²** (a square of stones). Even: n(n + 1).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55551,15 +58293,69 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'What is the angle between the hands of a clock at 3:40?', 'What is the angle between the hands of a clock at 3:40?
-', '**Idea:** Angle $= |30H - 5.5M|$.
+', '**Answer: (D) 130°.**
 
-**Steps:** $|90 - 220| = 130°$.
+### The idea
+The minute hand runs 360° in 60 minutes: **6°** a minute. The hour hand runs 30° in 60 minutes: **½°** a minute. And don''t forget: at 3:40 the small hand no longer stands on 3. It has gone two thirds of the way to 4.
+
+### This question, step by step
+1. Minute hand: $40\times6 = 240^\circ$.
+2. Hour hand: $3\times30 + 40\times\frac12 = 90 + 20 = 110^\circ$.
+3. Difference: $240 - 110 = 130^\circ$. Option **(D)**.
+
+```formula
+$$\theta = |30H - 5.5M| = |90 - 220| = 130°$$
+```
+
+### Why not the others
+- **(A) 120°**: the hour hand is set exactly on 4: 240 − 120. The main trap: an hour hand that jumps from number to number. (Left on 3, it would give 150°.)
+- **(B) 140°** and **(C) 125°**: rough guesses.
+
+### Look at the clock
+From the 8 (40 minutes) back to a bit before the 4: a little more than four hours: 4 × 30 = 120, plus 10. ✓
+
+### If it comes out over 180°
+Take 360 − θ. At 10:10: |300 − 55| = 245 → 115°.
+
+### Where does 5.5 come from?
+The big hand gains 6 − 0.5 = **5.5°** a minute on the small one. The relative speed again, like two runners on a round track. All clock questions live on this one number.
+
+```remember
+Big hand 6°/min, small hand ½°/min: $|30H - 5.5M|$. The hour hand **moves**!
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'What is the angle between the hands of a clock at 3:40?'), stem_md = 'What is the angle between the hands of a clock at 3:40?
-', solution_md = '**Idea:** Angle $= |30H - 5.5M|$.
+', solution_md = '**Answer: (D) 130°.**
 
-**Steps:** $|90 - 220| = 130°$.
+### The idea
+The minute hand runs 360° in 60 minutes: **6°** a minute. The hour hand runs 30° in 60 minutes: **½°** a minute. And don''t forget: at 3:40 the small hand no longer stands on 3. It has gone two thirds of the way to 4.
+
+### This question, step by step
+1. Minute hand: $40\times6 = 240^\circ$.
+2. Hour hand: $3\times30 + 40\times\frac12 = 90 + 20 = 110^\circ$.
+3. Difference: $240 - 110 = 130^\circ$. Option **(D)**.
+
+```formula
+$$\theta = |30H - 5.5M| = |90 - 220| = 130°$$
+```
+
+### Why not the others
+- **(A) 120°**: the hour hand is set exactly on 4: 240 − 120. The main trap: an hour hand that jumps from number to number. (Left on 3, it would give 150°.)
+- **(B) 140°** and **(C) 125°**: rough guesses.
+
+### Look at the clock
+From the 8 (40 minutes) back to a bit before the 4: a little more than four hours: 4 × 30 = 120, plus 10. ✓
+
+### If it comes out over 180°
+Take 360 − θ. At 10:10: |300 − 55| = 245 → 115°.
+
+### Where does 5.5 come from?
+The big hand gains 6 − 0.5 = **5.5°** a minute on the small one. The relative speed again, like two runners on a round track. All clock questions live on this one number.
+
+```remember
+Big hand 6°/min, small hand ½°/min: $|30H - 5.5M|$. The hour hand **moves**!
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55585,11 +58381,73 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The angle between the hands of a clock at 7:20 is:', 'The angle between the hands of a clock at 7:20 is:
-', '**Steps:** $|30\times7 - 5.5\times20| = |210 - 110| = 100°$.
+', '**Answer: (C) 100°.**
+
+### The idea
+Draw it in your mind: at 7:20 the big hand points to 4 (20 minutes). The small one is a third of the way from 7 to 8.
+
+From 4 to 7: three hours = 90°. Then the small hand''s extra: a third of 30° = 10°. In all 100°.
+
+### This question, step by step
+1. $30\times7 = 210$
+2. $5.5\times20 = 110$
+3. $210 - 110 = 100^\circ$. Option **(C)**.
+
+### Why not the others
+- **(A) 90°** forgets that the hour hand has moved on by 10°. The main trap: from 4 to 7 "exactly a right angle".
+- **(B) 80°** takes the 10° off in place of adding.
+- **(D) 110°** is 5.5 × 20 alone, or twice the extra.
+
+### Plus or minus?
+The small hand runs forward (clockwise). Here it stands **ahead** of the big one, so its movement makes the angle **bigger**: +10. At 3:40 the big hand was ahead, so there it made the angle smaller: 150 − 20 = 130. If you use the formula, the sign comes by itself.
+
+### Multiply by 5.5 without pain
+$5.5\times M$ = half of $11\times M$: 20 → 220 → 110. 40 → 440 → 220. 24 → 264 → 132.
+
+### Half hours
+At $H$:30 the angle is $|30H - 165|$: 7:30 → 45°, 9:30 → 105°, 12:30 → 165°.
+
+### Asked backwards
+"When between 7 and 8 is the angle 90°?" $210 - 5.5M = \pm90$: $M = 21.8$ and $54.5$ minutes.
+
+```remember
+Count on the dial, then add the small hand''s **½° per minute**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The angle between the hands of a clock at 7:20 is:'), stem_md = 'The angle between the hands of a clock at 7:20 is:
-', solution_md = '**Steps:** $|30\times7 - 5.5\times20| = |210 - 110| = 100°$.
+', solution_md = '**Answer: (C) 100°.**
+
+### The idea
+Draw it in your mind: at 7:20 the big hand points to 4 (20 minutes). The small one is a third of the way from 7 to 8.
+
+From 4 to 7: three hours = 90°. Then the small hand''s extra: a third of 30° = 10°. In all 100°.
+
+### This question, step by step
+1. $30\times7 = 210$
+2. $5.5\times20 = 110$
+3. $210 - 110 = 100^\circ$. Option **(C)**.
+
+### Why not the others
+- **(A) 90°** forgets that the hour hand has moved on by 10°. The main trap: from 4 to 7 "exactly a right angle".
+- **(B) 80°** takes the 10° off in place of adding.
+- **(D) 110°** is 5.5 × 20 alone, or twice the extra.
+
+### Plus or minus?
+The small hand runs forward (clockwise). Here it stands **ahead** of the big one, so its movement makes the angle **bigger**: +10. At 3:40 the big hand was ahead, so there it made the angle smaller: 150 − 20 = 130. If you use the formula, the sign comes by itself.
+
+### Multiply by 5.5 without pain
+$5.5\times M$ = half of $11\times M$: 20 → 220 → 110. 40 → 440 → 220. 24 → 264 → 132.
+
+### Half hours
+At $H$:30 the angle is $|30H - 165|$: 7:30 → 45°, 9:30 → 105°, 12:30 → 165°.
+
+### Asked backwards
+"When between 7 and 8 is the angle 90°?" $210 - 5.5M = \pm90$: $M = 21.8$ and $54.5$ minutes.
+
+```remember
+Count on the dial, then add the small hand''s **½° per minute**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55615,19 +58473,75 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'How many times do the hands of a clock coincide in a day (24 hours)?', 'How many times do the hands of a clock coincide in a day (24 hours)?
-', '**Idea:** The minute hand gains 5.5° a minute, so it laps the hour hand every $\frac{360}{5.5} = 65\frac5{11}$ minutes, which is 11 times in 12 hours.
+', '**Answer: (B) 22.**
 
-**Steps:** $2\times11 = 22$ times a day.
+### The idea
+Two runners on a round track. The fast one does a round in 1 hour, the slow one in 12. In 12 hours the fast one does 12 rounds, the slow one 1. So he overtakes him $12 - 1 = 11$ times.
 
-**Trap:** 24 assumes once every hour; between 11 and 1 they meet only once (at 12).
+### This question, step by step
+1. In 12 hours: 11 times.
+2. In 24 hours: **22**. Option **(B)**.
+
+### Why not the others
+- **(C) 24** says "once every hour". The main trap. Look at 11 to 1 o''clock: after 10:54 the next meeting is at **12:00** sharp. Between 11 and 12 there''s none of its own.
+- **(D) 11** is right for **half** a day. Read *in a day*.
+- **(A) 20**: two meetings lost.
+
+### How far apart?
+$\dfrac{12}{11}$ hours = 1 h 5 min 27 s = $65\frac5{11}$ minutes. So: 12:00, 1:05, 2:11, 3:16, 4:22, 5:27, 6:33, 7:38, 8:44, 9:49, 10:55, 12:00.
+
+### The whole family per day
+| Hands are | In 12 h | In 24 h |
+|---|---|---|
+| together (0°) | 11 | **22** |
+| opposite (180°) | 11 | **22** |
+| in one line (0° or 180°) | 22 | **44** |
+| at right angles (90°) | 22 | **44** |
+
+Learn only the 11: right angles happen twice in each lap.
+
+### Electrical cousin
+Two frequencies, 12 and 1 per half day: the *beat* is their difference, 11. A synchroscope works like this.
+
+```remember
+12 rounds − 1 round = **11 in 12 hours**, 22 a day. Right angles: 44.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'How many times do the hands of a clock coincide in a day (24 hours)?'), stem_md = 'How many times do the hands of a clock coincide in a day (24 hours)?
-', solution_md = '**Idea:** The minute hand gains 5.5° a minute, so it laps the hour hand every $\frac{360}{5.5} = 65\frac5{11}$ minutes, which is 11 times in 12 hours.
+', solution_md = '**Answer: (B) 22.**
 
-**Steps:** $2\times11 = 22$ times a day.
+### The idea
+Two runners on a round track. The fast one does a round in 1 hour, the slow one in 12. In 12 hours the fast one does 12 rounds, the slow one 1. So he overtakes him $12 - 1 = 11$ times.
 
-**Trap:** 24 assumes once every hour; between 11 and 1 they meet only once (at 12).
+### This question, step by step
+1. In 12 hours: 11 times.
+2. In 24 hours: **22**. Option **(B)**.
+
+### Why not the others
+- **(C) 24** says "once every hour". The main trap. Look at 11 to 1 o''clock: after 10:54 the next meeting is at **12:00** sharp. Between 11 and 12 there''s none of its own.
+- **(D) 11** is right for **half** a day. Read *in a day*.
+- **(A) 20**: two meetings lost.
+
+### How far apart?
+$\dfrac{12}{11}$ hours = 1 h 5 min 27 s = $65\frac5{11}$ minutes. So: 12:00, 1:05, 2:11, 3:16, 4:22, 5:27, 6:33, 7:38, 8:44, 9:49, 10:55, 12:00.
+
+### The whole family per day
+| Hands are | In 12 h | In 24 h |
+|---|---|---|
+| together (0°) | 11 | **22** |
+| opposite (180°) | 11 | **22** |
+| in one line (0° or 180°) | 22 | **44** |
+| at right angles (90°) | 22 | **44** |
+
+Learn only the 11: right angles happen twice in each lap.
+
+### Electrical cousin
+Two frequencies, 12 and 1 per half day: the *beat* is their difference, 11. A synchroscope works like this.
+
+```remember
+12 rounds − 1 round = **11 in 12 hours**, 22 a day. Right angles: 44.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55653,15 +58567,75 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'At what time between 4 and 5 o''clock are the hands of a clock together?', 'At what time between 4 and 5 o''clock are the hands of a clock together?
-', '**Idea:** At 4:00 the minute hand is 20 minute-spaces (120°) behind; it gains 5.5° a minute.
+', '**Answer: (A) 21 9/11 minutes past 4.**
 
-**Steps:** $120/5.5 = 21\frac9{11}$ minutes past 4.
+### The idea
+At 4 o''clock the small hand is 4 × 30 = **120°** ahead. The big hand hunts it and gains 5.5° each minute. When has it caught up?
+
+If the small hand waited, 20 minutes would be enough. But it runs on, so it takes a **bit more**.
+
+### This question, step by step
+1. Gap: 120°.
+2. Gain: 5.5° a minute.
+3. $\dfrac{120}{5.5} = \dfrac{240}{11} = 21\dfrac9{11}$ minutes. Option **(A)**.
+
+### Why not the others
+- **(B) 20 minutes past 4**: the small hand stands still. The main trap.
+- **(C) 22 minutes**: rounded; near, but an exact answer is offered.
+- **(D) 21 3/11**: the remainder wrong: 240 = 11 × 21 + **9**.
+
+```formula
+$$M = \frac{60}{11}H \quad\text{(hands together after H o''clock)}$$
+```
+
+$\dfrac{60}{11}\times4 = 21.8$ ✓. One line, all hours: 1 → 5 5/11, 2 → 10 10/11, 3 → 16 4/11, 4 → 21 9/11, 5 → 27 3/11.
+
+### Right angle and straight line
+- 90° between 4 and 5: gap to gain 120 − 90 = 30 or 120 + 90 = 210: $\dfrac{30}{5.5} = 5\frac5{11}$ and $\dfrac{210}{5.5} = 38\frac2{11}$ minutes.
+- 180°: 120 + 180 = 300: $54\frac6{11}$ minutes.
+
+### Achilles and the tortoise
+It''s this old riddle: he reaches the place where the tortoise was, but it has gone on. The sum of all the small pieces is finite: 21 9/11.
+
+```remember
+Gap ÷ **5.5**. Together after H: $\dfrac{60H}{11}$ minutes.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsa-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'At what time between 4 and 5 o''clock are the hands of a clock together?'), stem_md = 'At what time between 4 and 5 o''clock are the hands of a clock together?
-', solution_md = '**Idea:** At 4:00 the minute hand is 20 minute-spaces (120°) behind; it gains 5.5° a minute.
+', solution_md = '**Answer: (A) 21 9/11 minutes past 4.**
 
-**Steps:** $120/5.5 = 21\frac9{11}$ minutes past 4.
+### The idea
+At 4 o''clock the small hand is 4 × 30 = **120°** ahead. The big hand hunts it and gains 5.5° each minute. When has it caught up?
+
+If the small hand waited, 20 minutes would be enough. But it runs on, so it takes a **bit more**.
+
+### This question, step by step
+1. Gap: 120°.
+2. Gain: 5.5° a minute.
+3. $\dfrac{120}{5.5} = \dfrac{240}{11} = 21\dfrac9{11}$ minutes. Option **(A)**.
+
+### Why not the others
+- **(B) 20 minutes past 4**: the small hand stands still. The main trap.
+- **(C) 22 minutes**: rounded; near, but an exact answer is offered.
+- **(D) 21 3/11**: the remainder wrong: 240 = 11 × 21 + **9**.
+
+```formula
+$$M = \frac{60}{11}H \quad\text{(hands together after H o''clock)}$$
+```
+
+$\dfrac{60}{11}\times4 = 21.8$ ✓. One line, all hours: 1 → 5 5/11, 2 → 10 10/11, 3 → 16 4/11, 4 → 21 9/11, 5 → 27 3/11.
+
+### Right angle and straight line
+- 90° between 4 and 5: gap to gain 120 − 90 = 30 or 120 + 90 = 210: $\dfrac{30}{5.5} = 5\frac5{11}$ and $\dfrac{210}{5.5} = 38\frac2{11}$ minutes.
+- 180°: 120 + 180 = 300: $54\frac6{11}$ minutes.
+
+### Achilles and the tortoise
+It''s this old riddle: he reaches the place where the tortoise was, but it has gone on. The sum of all the small pieces is finite: 21 9/11.
+
+```remember
+Gap ÷ **5.5**. Together after H: $\dfrac{60H}{11}$ minutes.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsa-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55687,15 +58661,67 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A clock seen in a mirror shows 3:40. The actual time is:', 'A clock seen in a mirror shows 3:40. The actual time is:
-', '**Idea:** Mirror time + real time = 11:60 (that is, 12:00).
+', '**Answer: (D) 8:20.**
 
-**Steps:** 11:60 − 3:40 = 8:20.
+### The idea
+Look at a clock in the mirror: left and right are changed, up and down not. What stands at 3 seems to be at 9; what stands at 1 seems to be at 11. So the real time and the mirror time lie **equally far from 12** on both sides. Together they make 12 hours.
+
+### This question, step by step
+1. Write 12:00 as **11:60**, to be able to subtract.
+2. $11{:}60 - 3{:}40 = 8{:}20$. Option **(D)**.
+
+### Why not the others
+- **(A) 9:20** forgets to borrow: 12 − 3 = 9 and 60 − 40 = 20. The main trap. The hour hand between 3 and 4 becomes one between **8 and 9**, not between 9 and 10.
+- **(B) 8:40**: the minutes weren''t turned.
+- **(C) 4:20**: minutes turned, hour not.
+
+### Check with the hands
+At 3:40 the big hand points to 8. In the mirror: to 4 → 20 minutes ✓. The small hand stands before the 4 → in the mirror after the 8 ✓.
+
+### If the time is after 12
+Mirror 12:15: use 23:60: 23:60 − 12:15 = **11:45**.
+
+### Water image
+In water **up and down** change. 6 and 12 swap, 3 and 9 stay. Rule: 18:30 − time. For 3:40: 14:50 → 2:50. (If the time has more than 30 minutes, write 17:90.)
+
+### Turning the paper
+A quick way for figure questions too: hold the sheet against the light and look from behind: that''s the mirror image.
+
+```remember
+Mirror: **11:60 − time**. Water: **18:30 − time**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A clock seen in a mirror shows 3:40. The actual time is:'), stem_md = 'A clock seen in a mirror shows 3:40. The actual time is:
-', solution_md = '**Idea:** Mirror time + real time = 11:60 (that is, 12:00).
+', solution_md = '**Answer: (D) 8:20.**
 
-**Steps:** 11:60 − 3:40 = 8:20.
+### The idea
+Look at a clock in the mirror: left and right are changed, up and down not. What stands at 3 seems to be at 9; what stands at 1 seems to be at 11. So the real time and the mirror time lie **equally far from 12** on both sides. Together they make 12 hours.
+
+### This question, step by step
+1. Write 12:00 as **11:60**, to be able to subtract.
+2. $11{:}60 - 3{:}40 = 8{:}20$. Option **(D)**.
+
+### Why not the others
+- **(A) 9:20** forgets to borrow: 12 − 3 = 9 and 60 − 40 = 20. The main trap. The hour hand between 3 and 4 becomes one between **8 and 9**, not between 9 and 10.
+- **(B) 8:40**: the minutes weren''t turned.
+- **(C) 4:20**: minutes turned, hour not.
+
+### Check with the hands
+At 3:40 the big hand points to 8. In the mirror: to 4 → 20 minutes ✓. The small hand stands before the 4 → in the mirror after the 8 ✓.
+
+### If the time is after 12
+Mirror 12:15: use 23:60: 23:60 − 12:15 = **11:45**.
+
+### Water image
+In water **up and down** change. 6 and 12 swap, 3 and 9 stay. Rule: 18:30 − time. For 3:40: 14:50 → 2:50. (If the time has more than 30 minutes, write 17:90.)
+
+### Turning the paper
+A quick way for figure questions too: hold the sheet against the light and look from behind: that''s the mirror image.
+
+```remember
+Mirror: **11:60 − time**. Water: **18:30 − time**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55721,15 +58747,67 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', '15 August 2025 was a Friday. What day of the week was 15 August 2026?', '15 August 2025 was a Friday. What day of the week was 15 August 2026?
-', '**Idea:** A normal year has 1 odd day, so the weekday moves on by 1.
+', '**Answer: (C) Saturday.**
 
-**Steps:** No 29 February falls between the two dates: Friday + 1 = Saturday.
+### The idea
+A normal year has 365 days = 52 weeks + **1** day. So after a year, the same date is **one** weekday later. With a 29 February in between it is **two** days later (that''s why it''s called a *leap* year: the date leaps over a day).
+
+### This question, step by step
+1. From 15 August 2025 to 15 August 2026.
+2. Is there a 29 February between them? February 2026 has 28 days. No.
+3. Friday + 1 = **Saturday**. Option **(C)**.
+
+### Why not the others
+- **(A) Sunday** = +2: as in a leap year. The main trap for those who add two without looking.
+- **(B) Thursday** = −1: the direction backwards.
+- **(D) Friday**: no change: only if 52 weeks were exactly a year.
+
+### Which years are leap years here?
+2024, 2028. So:
+
+- 15 Aug 2023 (Tuesday) → 15 Aug 2024: 29 Feb 2024 lies between: +2 = **Thursday** ✓.
+- 15 Aug 2024 → 2025: +1 = Friday ✓.
+
+Attention: it isn''t the year number that counts, but whether **29 February lies between** the two dates. 1 January 2024 → 1 January 2025: +2. 1 March 2023 → 1 March 2024: +2 as well. 1 March 2024 → 1 March 2025: only +1.
+
+### Several years
+15 Aug 1947 was a Friday. To 2025: 78 years with 20 leap days (1948 to 2024): 78 + 20 = 98 = 14 × 7: again a **Friday** ✓.
+
+```remember
+One year = **+1** weekday; with a **29 Feb** in between **+2**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), '15 August 2025 was a Friday. What day of the week was 15 August 2026?'), stem_md = '15 August 2025 was a Friday. What day of the week was 15 August 2026?
-', solution_md = '**Idea:** A normal year has 1 odd day, so the weekday moves on by 1.
+', solution_md = '**Answer: (C) Saturday.**
 
-**Steps:** No 29 February falls between the two dates: Friday + 1 = Saturday.
+### The idea
+A normal year has 365 days = 52 weeks + **1** day. So after a year, the same date is **one** weekday later. With a 29 February in between it is **two** days later (that''s why it''s called a *leap* year: the date leaps over a day).
+
+### This question, step by step
+1. From 15 August 2025 to 15 August 2026.
+2. Is there a 29 February between them? February 2026 has 28 days. No.
+3. Friday + 1 = **Saturday**. Option **(C)**.
+
+### Why not the others
+- **(A) Sunday** = +2: as in a leap year. The main trap for those who add two without looking.
+- **(B) Thursday** = −1: the direction backwards.
+- **(D) Friday**: no change: only if 52 weeks were exactly a year.
+
+### Which years are leap years here?
+2024, 2028. So:
+
+- 15 Aug 2023 (Tuesday) → 15 Aug 2024: 29 Feb 2024 lies between: +2 = **Thursday** ✓.
+- 15 Aug 2024 → 2025: +1 = Friday ✓.
+
+Attention: it isn''t the year number that counts, but whether **29 February lies between** the two dates. 1 January 2024 → 1 January 2025: +2. 1 March 2023 → 1 March 2024: +2 as well. 1 March 2024 → 1 March 2025: only +1.
+
+### Several years
+15 Aug 1947 was a Friday. To 2025: 78 years with 20 leap days (1948 to 2024): 78 + 20 = 98 = 14 × 7: again a **Friday** ✓.
+
+```remember
+One year = **+1** weekday; with a **29 Feb** in between **+2**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55755,15 +58833,71 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of these years is NOT a leap year?', 'Which of these years is NOT a leap year?
-', '**Idea:** A century year is a leap year only if it is divisible by 400.
+', '**Answer: (B) 1900.**
 
-**Steps:** 1900 ÷ 400 is not exact, so 1900 had 365 days. 2000 was a leap year.
+### The idea
+The earth needs **365.2422** days for one round. Each year a quarter day is left over: after 4 years we put in one day. But a full quarter is a bit too much: 0.2500 against 0.2422. In 400 years this makes about 3 days too many. So Pope Gregory (1582) struck out three: the century years that aren''t divisible by 400.
+
+### This question, step by step
+1. 1996 ÷ 4 = 499 ✓ leap.
+2. 2024 ÷ 4 = 506 ✓ leap.
+3. Century years: test with **400**. 2000 ÷ 400 = 5 ✓ leap. 1900 ÷ 400 = 4.75 ✗ **not**.
+4. Option **(B)**.
+
+### Why not the others
+- **(C) 2000** is the main trap: whoever has learnt "century years are not leap years" strikes it out. It''s the exception of the exception.
+- **(A)** and **(D)** are ordinary ones.
+
+### The rule in three lines
+1. ÷ 4 → leap
+2. but ÷ 100 → not
+3. but ÷ 400 → leap after all
+
+Next: 2100, 2200, 2300 **not**, 2400 yes.
+
+### For the calendar questions
+100 years have 24 leap days → 124 odd days = 5. 200 years: 3. 300 years: 1. **400 years: 0**. So the calendar of 2001 is like that of 1601 or 2401.
+
+### A quick trick for ÷ 4
+Only the last **two** digits: 96 ✓, 24 ✓, 14 ✗. For centuries take the **first two** digits: 20 ÷ 4 ✓, 19 ÷ 4 ✗.
+
+```remember
+Century years need **400**: 1900 no, 2000 yes, 2100 no.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these years is NOT a leap year?'), stem_md = 'Which of these years is NOT a leap year?
-', solution_md = '**Idea:** A century year is a leap year only if it is divisible by 400.
+', solution_md = '**Answer: (B) 1900.**
 
-**Steps:** 1900 ÷ 400 is not exact, so 1900 had 365 days. 2000 was a leap year.
+### The idea
+The earth needs **365.2422** days for one round. Each year a quarter day is left over: after 4 years we put in one day. But a full quarter is a bit too much: 0.2500 against 0.2422. In 400 years this makes about 3 days too many. So Pope Gregory (1582) struck out three: the century years that aren''t divisible by 400.
+
+### This question, step by step
+1. 1996 ÷ 4 = 499 ✓ leap.
+2. 2024 ÷ 4 = 506 ✓ leap.
+3. Century years: test with **400**. 2000 ÷ 400 = 5 ✓ leap. 1900 ÷ 400 = 4.75 ✗ **not**.
+4. Option **(B)**.
+
+### Why not the others
+- **(C) 2000** is the main trap: whoever has learnt "century years are not leap years" strikes it out. It''s the exception of the exception.
+- **(A)** and **(D)** are ordinary ones.
+
+### The rule in three lines
+1. ÷ 4 → leap
+2. but ÷ 100 → not
+3. but ÷ 400 → leap after all
+
+Next: 2100, 2200, 2300 **not**, 2400 yes.
+
+### For the calendar questions
+100 years have 24 leap days → 124 odd days = 5. 200 years: 3. 300 years: 1. **400 years: 0**. So the calendar of 2001 is like that of 1601 or 2401.
+
+### A quick trick for ÷ 4
+Only the last **two** digits: 96 ✓, 24 ✓, 14 ✗. For centuries take the **first two** digits: 20 ÷ 4 ✓, 19 ÷ 4 ✗.
+
+```remember
+Century years need **400**: 1900 no, 2000 yes, 2100 no.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55789,11 +58923,75 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'If 1 January 2026 was a Thursday, what day was 26 January 2026?', 'If 1 January 2026 was a Thursday, what day was 26 January 2026?
-', '**Steps:** 26 January is 25 days after 1 January; $25 = 3\times7 + 4$, so 4 odd days. Thursday + 4 = **Monday**.
+', '**Answer: (A) Monday.**
+
+### The idea
+Every seven days the weekday comes back. So only the **remainder** after division by 7 matters.
+
+And count the **steps**, not the dates: from the 1st to the 2nd is one step. From the 1st to the 26th: 25 steps.
+
+### This question, step by step
+1. Steps: $26 - 1 = 25$.
+2. $25 = 3\times7 + 4$ → 4 days on.
+3. Thursday → Fri, Sat, Sun, **Mon**. Option **(A)**.
+
+Or: 1, 8, 15, 22 January are all Thursdays. 26 = 22 + 4 → Monday. Quick and safe.
+
+### Why not the others
+- **(C) Tuesday** = 26 steps, remainder 5: the first day counted too. The main trap.
+- **(B) Sunday** = one too few.
+- **(D) Thursday**: it would be the 22nd or 29th.
+
+### First day of each month
+From month to month the weekday moves on by the days beyond 28: a month with 31 days: **+3**, with 30: +2, February 28: **0**, 29: +1.
+
+So 1 February 2026: Thursday + 3 = Sunday; 1 March also Sunday; 1 April: +3 = Wednesday.
+
+### Republic Day in other years
+26 January 2027: one year later, no 29 February between: Monday + 1 = **Tuesday**.
+
+### Without any starting day
+Keep an anchor: in every year 4/4, 6/6, 8/8, 10/10 and 12/12 fall on the **same** weekday. 2026: Saturday. (John Conway''s *doomsday* trick.)
+
+```remember
+Steps = **date − date**, divide by 7, take the remainder.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsa-p-062', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If 1 January 2026 was a Thursday, what day was 26 January 2026?'), stem_md = 'If 1 January 2026 was a Thursday, what day was 26 January 2026?
-', solution_md = '**Steps:** 26 January is 25 days after 1 January; $25 = 3\times7 + 4$, so 4 odd days. Thursday + 4 = **Monday**.
+', solution_md = '**Answer: (A) Monday.**
+
+### The idea
+Every seven days the weekday comes back. So only the **remainder** after division by 7 matters.
+
+And count the **steps**, not the dates: from the 1st to the 2nd is one step. From the 1st to the 26th: 25 steps.
+
+### This question, step by step
+1. Steps: $26 - 1 = 25$.
+2. $25 = 3\times7 + 4$ → 4 days on.
+3. Thursday → Fri, Sat, Sun, **Mon**. Option **(A)**.
+
+Or: 1, 8, 15, 22 January are all Thursdays. 26 = 22 + 4 → Monday. Quick and safe.
+
+### Why not the others
+- **(C) Tuesday** = 26 steps, remainder 5: the first day counted too. The main trap.
+- **(B) Sunday** = one too few.
+- **(D) Thursday**: it would be the 22nd or 29th.
+
+### First day of each month
+From month to month the weekday moves on by the days beyond 28: a month with 31 days: **+3**, with 30: +2, February 28: **0**, 29: +1.
+
+So 1 February 2026: Thursday + 3 = Sunday; 1 March also Sunday; 1 April: +3 = Wednesday.
+
+### Republic Day in other years
+26 January 2027: one year later, no 29 February between: Monday + 1 = **Tuesday**.
+
+### Without any starting day
+Keep an anchor: in every year 4/4, 6/6, 8/8, 10/10 and 12/12 fall on the **same** weekday. 2026: Saturday. (John Conway''s *doomsday* trick.)
+
+```remember
+Steps = **date − date**, divide by 7, take the remainder.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsa-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55819,15 +59017,77 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'A rectangular field is 40 m by 30 m. A path 2 m wide runs all round it on the outside. The area of the path is:', 'A rectangular field is 40 m by 30 m. A path 2 m wide runs all round it on the outside. The area of the path is:
-', '**Idea:** Path outside: outer rectangle minus the field.
+', '**Answer: (D) 296 m².**
 
-**Steps:** $(40 + 4)(30 + 4) - 40\times30 = 1496 - 1200 = 296$ m².
+### The idea
+A frame around a picture. Its area = big rectangle − small rectangle. The path runs on **both** sides: left and right, so the length grows by $2 + 2$, not by 2.
+
+### This question, step by step
+1. Outside: $40 + 4 = 44$, $30 + 4 = 34$.
+2. $44\times34 = 1496$ m².
+3. Field: $40\times30 = 1200$ m².
+4. Path: $1496 - 1200 = 296$ m². Option **(D)**.
+
+### Why not the others
+- **(A) 280 m²** = 2 × (40 + 30) × 2: the four strips without the **corners**. The main trap: 4 corners of 2 × 2 = 16 are missing: 280 + 16 = 296 ✓.
+- **(B) 140 m²** ≈ only 2 added on each side: 42 × 32 − 1200 = 144.
+- **(C) 304 m²**: corners counted too often.
+
+```formula
+outside: $2w(l + b + 2w)$ and inside: $2w(l + b - 2w)$
+```
+
+Outside: $4\times(70 + 4) = 296$ ✓. **Inside**: $4\times66 = 264$.
+
+### Two roads through the middle
+"Two roads 2 m wide cross in the field": $2\times40 + 2\times30 - 2\times2 = 136$ m². The crossing lies in both roads, so take it off **once**.
+
+### Cost
+₹50 per m²: 296 × 50 = ₹14,800. Usually this is the last line of the question.
+
+### 44 × 34 in the head
+$44\times34 = (39 + 5)(39 - 5) = 1521 - 25 = 1496$.
+
+```remember
+Path outside: add the width **twice**. Don''t lose the four **corners**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-063', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A rectangular field is 40 m by 30 m. A path 2 m wide runs all round it on the outside. The area of the path is:'), stem_md = 'A rectangular field is 40 m by 30 m. A path 2 m wide runs all round it on the outside. The area of the path is:
-', solution_md = '**Idea:** Path outside: outer rectangle minus the field.
+', solution_md = '**Answer: (D) 296 m².**
 
-**Steps:** $(40 + 4)(30 + 4) - 40\times30 = 1496 - 1200 = 296$ m².
+### The idea
+A frame around a picture. Its area = big rectangle − small rectangle. The path runs on **both** sides: left and right, so the length grows by $2 + 2$, not by 2.
+
+### This question, step by step
+1. Outside: $40 + 4 = 44$, $30 + 4 = 34$.
+2. $44\times34 = 1496$ m².
+3. Field: $40\times30 = 1200$ m².
+4. Path: $1496 - 1200 = 296$ m². Option **(D)**.
+
+### Why not the others
+- **(A) 280 m²** = 2 × (40 + 30) × 2: the four strips without the **corners**. The main trap: 4 corners of 2 × 2 = 16 are missing: 280 + 16 = 296 ✓.
+- **(B) 140 m²** ≈ only 2 added on each side: 42 × 32 − 1200 = 144.
+- **(C) 304 m²**: corners counted too often.
+
+```formula
+outside: $2w(l + b + 2w)$ and inside: $2w(l + b - 2w)$
+```
+
+Outside: $4\times(70 + 4) = 296$ ✓. **Inside**: $4\times66 = 264$.
+
+### Two roads through the middle
+"Two roads 2 m wide cross in the field": $2\times40 + 2\times30 - 2\times2 = 136$ m². The crossing lies in both roads, so take it off **once**.
+
+### Cost
+₹50 per m²: 296 × 50 = ₹14,800. Usually this is the last line of the question.
+
+### 44 × 34 in the head
+$44\times34 = (39 + 5)(39 - 5) = 1521 - 25 = 1496$.
+
+```remember
+Path outside: add the width **twice**. Don''t lose the four **corners**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55853,15 +59113,89 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Each side of a square is increased by 10%. Its area increases by:', 'Each side of a square is increased by 10%. Its area increases by:
-', '**Idea:** Area changes twice by 10%: $10 + 10 + \frac{100}{100}$.
+', '**Answer: (C) 21%.**
 
-**Steps:** 21%. Check: $1.1^2 = 1.21$.
+### The idea
+The square grows in length **and** in breadth. Draw it: the old square of 100 tiles (10 × 10). A strip of 10 tiles at the right, a strip of 10 tiles on top, and **one** tile in the corner. In all 21 new tiles.
+
+### This question, step by step
+1. Side 10 → 11.
+2. Area 100 → 121.
+3. **+21%**. Option **(C)**.
+
+### Why not the others
+- **(A) 10%**: "side 10, area 10". The main trap for the hurried.
+- **(D) 20%** = 10 + 10: the corner tile is forgotten. The trap for the clever.
+- **(B) 11%**: the new side read as a percent.
+
+```formula
+$$a + b + \frac{ab}{100} = 10 + 10 + 1 = 21\%$$
+```
+
+### Other growths
+| Side | Area | Cube |
+|---|---|---|
+| +10% | +21% | +33.1% |
+| +20% | +44% | +72.8% |
+| +50% | +125% | +237.5% |
+| +100% | +300% | +700% |
+| −10% | −19% | −27.1% |
+
+### Rectangle
+Length +20%, breadth −20%: $-4\%$. Length +10%, breadth +20%: +32%.
+
+### Circle
+Radius +10% → area also +21%. It holds for **every** figure: area goes with the square of the size.
+
+### You use it daily
+Power $= \dfrac{V^2}R$: voltage +10% → power **+21%**. Current −10% → losses −19%. The same tiles.
+
+```remember
+Area goes with the **square**: 1.1² = 1.21. Don''t forget the corner.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsa-p-064', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Each side of a square is increased by 10%. Its area increases by:'), stem_md = 'Each side of a square is increased by 10%. Its area increases by:
-', solution_md = '**Idea:** Area changes twice by 10%: $10 + 10 + \frac{100}{100}$.
+', solution_md = '**Answer: (C) 21%.**
 
-**Steps:** 21%. Check: $1.1^2 = 1.21$.
+### The idea
+The square grows in length **and** in breadth. Draw it: the old square of 100 tiles (10 × 10). A strip of 10 tiles at the right, a strip of 10 tiles on top, and **one** tile in the corner. In all 21 new tiles.
+
+### This question, step by step
+1. Side 10 → 11.
+2. Area 100 → 121.
+3. **+21%**. Option **(C)**.
+
+### Why not the others
+- **(A) 10%**: "side 10, area 10". The main trap for the hurried.
+- **(D) 20%** = 10 + 10: the corner tile is forgotten. The trap for the clever.
+- **(B) 11%**: the new side read as a percent.
+
+```formula
+$$a + b + \frac{ab}{100} = 10 + 10 + 1 = 21\%$$
+```
+
+### Other growths
+| Side | Area | Cube |
+|---|---|---|
+| +10% | +21% | +33.1% |
+| +20% | +44% | +72.8% |
+| +50% | +125% | +237.5% |
+| +100% | +300% | +700% |
+| −10% | −19% | −27.1% |
+
+### Rectangle
+Length +20%, breadth −20%: $-4\%$. Length +10%, breadth +20%: +32%.
+
+### Circle
+Radius +10% → area also +21%. It holds for **every** figure: area goes with the square of the size.
+
+### You use it daily
+Power $= \dfrac{V^2}R$: voltage +10% → power **+21%**. Current −10% → losses −19%. The same tiles.
+
+```remember
+Area goes with the **square**: 1.1² = 1.21. Don''t forget the corner.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsa-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -55887,11 +59221,85 @@ Find **one year** first, then multiply. If it were **compound** interest, the re
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The circumference of a circle is 44 cm. Its area is (take π = 22/7):', 'The circumference of a circle is 44 cm. Its area is (take π = 22/7):
-', '**Steps:** $2\pi r = 44$ → $r = 7$ cm; area $= \frac{22}7\times49 = 154$ cm².
+', '**Answer: (B) 154 cm².**
+
+### The idea
+A string of 44 cm is laid in a circle. From the string we find the radius, from the radius the area. The radius is the door between the two.
+
+With $\pi = \dfrac{22}7$ the question setter loves radius **7** or its multiples: it cancels.
+
+### This question, step by step
+1. $2\times\dfrac{22}7\times r = 44$ → $\dfrac{44}7r = 44$ → $r = 7$ cm.
+2. Area: $\dfrac{22}7\times7\times7 = 22\times7 = 154$ cm². Option **(B)**.
+
+### Why not the others
+- **(D) 616 cm²** is the area for r = **14**: diameter taken as radius. The main trap. (616 = 4 × 154: double radius, four times the area.)
+- **(A) 77 cm²** is the **half** circle.
+- **(C) 144 cm²** = 12²: looks nice, no meaning.
+
+### Keep this little table
+| r | Circumference | Area |
+|---|---|---|
+| 3.5 | 22 | 38.5 |
+| **7** | **44** | **154** |
+| 14 | 88 | 616 |
+| 21 | 132 | 1386 |
+
+Then most circle questions are read off, not calculated.
+
+### Directly
+Area $= \dfrac{C^2}{4\pi} = \dfrac{44\times44\times7}{88} = 154$ ✓.
+
+### The same string as a square
+Side 11, area 121. As a circle: 154. With the same fence a circle always holds the **most**: that''s why wells, tanks and wires are round. The ratio is 14 : 11.
+
+### Wheel
+r = 7 cm: one turn = 44 cm; 1 km = 100,000 ÷ 44 ≈ 2273 turns.
+
+```remember
+$C \to r \to A$. **7, 44, 154** belong together.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsa-p-065', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The circumference of a circle is 44 cm. Its area is (take π = 22/7):'), stem_md = 'The circumference of a circle is 44 cm. Its area is (take π = 22/7):
-', solution_md = '**Steps:** $2\pi r = 44$ → $r = 7$ cm; area $= \frac{22}7\times49 = 154$ cm².
+', solution_md = '**Answer: (B) 154 cm².**
+
+### The idea
+A string of 44 cm is laid in a circle. From the string we find the radius, from the radius the area. The radius is the door between the two.
+
+With $\pi = \dfrac{22}7$ the question setter loves radius **7** or its multiples: it cancels.
+
+### This question, step by step
+1. $2\times\dfrac{22}7\times r = 44$ → $\dfrac{44}7r = 44$ → $r = 7$ cm.
+2. Area: $\dfrac{22}7\times7\times7 = 22\times7 = 154$ cm². Option **(B)**.
+
+### Why not the others
+- **(D) 616 cm²** is the area for r = **14**: diameter taken as radius. The main trap. (616 = 4 × 154: double radius, four times the area.)
+- **(A) 77 cm²** is the **half** circle.
+- **(C) 144 cm²** = 12²: looks nice, no meaning.
+
+### Keep this little table
+| r | Circumference | Area |
+|---|---|---|
+| 3.5 | 22 | 38.5 |
+| **7** | **44** | **154** |
+| 14 | 88 | 616 |
+| 21 | 132 | 1386 |
+
+Then most circle questions are read off, not calculated.
+
+### Directly
+Area $= \dfrac{C^2}{4\pi} = \dfrac{44\times44\times7}{88} = 154$ ✓.
+
+### The same string as a square
+Side 11, area 121. As a circle: 154. With the same fence a circle always holds the **most**: that''s why wells, tanks and wires are round. The ratio is 14 : 11.
+
+### Wheel
+r = 7 cm: one turn = 44 cm; 1 km = 100,000 ÷ 44 ≈ 2273 turns.
+
+```remember
+$C \to r \to A$. **7, 44, 154** belong together.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsa-p-065', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -59619,15 +63027,73 @@ See 1, 8, 27 → **cubes**. See 1, 4, 9 → **squares**. The wrong one is mostly
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the next number: 5, 10, 8, 16, 14, 28, ?', 'Find the next number: 5, 10, 8, 16, 14, 28, ?
-', '**Idea:** The steps alternate: ×2, −2, ×2, −2, …
+', '**Answer: (A) 26.**
 
-**Steps:** 28 − 2 = 26.
+### The idea
+Write the **steps** between the numbers, not the numbers themselves. A series is like footprints: look at how far each foot goes.
+
+$5 \to 10 \to 8 \to 16 \to 14 \to 28 \to\ ?$
+
+Up, a bit down, up, a bit down: a zigzag. So **two rules take turns**.
+
+### This question, step by step
+1. 5 → 10: ×2. 8 → 16: ×2. 14 → 28: ×2.
+2. 10 → 8: −2. 16 → 14: −2.
+3. After ×2 comes −2: $28 - 2 = 26$. Option **(A)**.
+
+### Why not the others
+- **(B) 56** does ×2 again. The main trap: one sees the last strong step and repeats it.
+- **(C) 30** = 28 + 2: wrong sign.
+- **(D) 24** = 28 − 4: thinks that the "minus" grows.
+
+### Why "+5" is a false friend
+5 → 10 may be +5 or ×2. The first pair can''t tell. Only 8 → 16 (+8) shows that it''s ×2. So never decide from **one** step; test with the next of the same kind.
+
+### Zigzag? Two ways to read it
+- **Rules in turn**: as here.
+- **Two series mixed**: odd places 5, 8, 14, ... and even places 10, 16, 28, ... Here too: the differences are 3, 6, (12): so the next odd one is 14 + 12 = **26** ✓. Two ways, one answer: now you are sure.
+
+### Fast scan for any series
+1. Differences. 2. Zigzag? 3. Growing fast → × or squares. 4. Primes, squares ± 1, cubes.
+
+```remember
+Zigzag → rules **take turns**. Ask: whose turn is it now?
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the next number: 5, 10, 8, 16, 14, 28, ?'), stem_md = 'Find the next number: 5, 10, 8, 16, 14, 28, ?
-', solution_md = '**Idea:** The steps alternate: ×2, −2, ×2, −2, …
+', solution_md = '**Answer: (A) 26.**
 
-**Steps:** 28 − 2 = 26.
+### The idea
+Write the **steps** between the numbers, not the numbers themselves. A series is like footprints: look at how far each foot goes.
+
+$5 \to 10 \to 8 \to 16 \to 14 \to 28 \to\ ?$
+
+Up, a bit down, up, a bit down: a zigzag. So **two rules take turns**.
+
+### This question, step by step
+1. 5 → 10: ×2. 8 → 16: ×2. 14 → 28: ×2.
+2. 10 → 8: −2. 16 → 14: −2.
+3. After ×2 comes −2: $28 - 2 = 26$. Option **(A)**.
+
+### Why not the others
+- **(B) 56** does ×2 again. The main trap: one sees the last strong step and repeats it.
+- **(C) 30** = 28 + 2: wrong sign.
+- **(D) 24** = 28 − 4: thinks that the "minus" grows.
+
+### Why "+5" is a false friend
+5 → 10 may be +5 or ×2. The first pair can''t tell. Only 8 → 16 (+8) shows that it''s ×2. So never decide from **one** step; test with the next of the same kind.
+
+### Zigzag? Two ways to read it
+- **Rules in turn**: as here.
+- **Two series mixed**: odd places 5, 8, 14, ... and even places 10, 16, 28, ... Here too: the differences are 3, 6, (12): so the next odd one is 14 + 12 = **26** ✓. Two ways, one answer: now you are sure.
+
+### Fast scan for any series
+1. Differences. 2. Zigzag? 3. Growing fast → × or squares. 4. Primes, squares ± 1, cubes.
+
+```remember
+Zigzag → rules **take turns**. Ask: whose turn is it now?
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -59653,15 +63119,71 @@ See 1, 8, 27 → **cubes**. See 1, 4, 9 → **squares**. The wrong one is mostly
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the next number: 11, 13, 17, 19, 23, ?', 'Find the next number: 11, 13, 17, 19, 23, ?
-', '**Idea:** These are prime numbers in order.
+', '**Answer: (D) 29.**
 
-**Steps:** After 23 the next prime is 29 (25 and 27 are not prime).
+### The idea
+Differences: 2, 4, 2, 4, ... "So next is +2: 25!" That''s what the setter hopes. But look at the numbers themselves: 11, 13, 17, 19, 23. None of them can be divided. They''re the **primes** in order.
+
+### This question, step by step
+1. After 23: is 24 prime? No. 25 = 5 × 5. 26 even. 27 = 3 × 9. 28 even.
+2. **29**: not by 2, 3, 5 → prime.
+3. Option **(D)**.
+
+### Why not the others
+- **(A) 25** follows the pattern +2, +4, +2, +4, **+2**. The main trap: a pattern that holds for four steps and still isn''t the rule. As both are possible, we take the **better known** series; and 25 breaks the primes.
+- **(B) 27** = 23 + 4.
+- **(C) 31** is the prime after 29: one was jumped over.
+
+### How to test a prime under 100
+Only divide by **2, 3, 5, 7**. (Because 11 × 11 = 121 > 100.)
+
+Those who cheat: **51** = 3 × 17, **57** = 3 × 19, **87** = 3 × 29, **91** = 7 × 13.
+
+### The primes up to 50
+2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47: fifteen. (Up to 100: 25.) 1 isn''t prime; 2 is the only even one.
+
+### Relatives in papers
+- squares of primes: 4, 9, 25, 49, **121**
+- sums of neighbours: 5, 8, 12, 18, 24 ...
+- prime + 1: 3, 4, 6, 8, 12, **14**
+
+```remember
+All odd, no clear steps → think of **primes**. Test with 2, 3, 5, 7.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the next number: 11, 13, 17, 19, 23, ?'), stem_md = 'Find the next number: 11, 13, 17, 19, 23, ?
-', solution_md = '**Idea:** These are prime numbers in order.
+', solution_md = '**Answer: (D) 29.**
 
-**Steps:** After 23 the next prime is 29 (25 and 27 are not prime).
+### The idea
+Differences: 2, 4, 2, 4, ... "So next is +2: 25!" That''s what the setter hopes. But look at the numbers themselves: 11, 13, 17, 19, 23. None of them can be divided. They''re the **primes** in order.
+
+### This question, step by step
+1. After 23: is 24 prime? No. 25 = 5 × 5. 26 even. 27 = 3 × 9. 28 even.
+2. **29**: not by 2, 3, 5 → prime.
+3. Option **(D)**.
+
+### Why not the others
+- **(A) 25** follows the pattern +2, +4, +2, +4, **+2**. The main trap: a pattern that holds for four steps and still isn''t the rule. As both are possible, we take the **better known** series; and 25 breaks the primes.
+- **(B) 27** = 23 + 4.
+- **(C) 31** is the prime after 29: one was jumped over.
+
+### How to test a prime under 100
+Only divide by **2, 3, 5, 7**. (Because 11 × 11 = 121 > 100.)
+
+Those who cheat: **51** = 3 × 17, **57** = 3 × 19, **87** = 3 × 29, **91** = 7 × 13.
+
+### The primes up to 50
+2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47: fifteen. (Up to 100: 25.) 1 isn''t prime; 2 is the only even one.
+
+### Relatives in papers
+- squares of primes: 4, 9, 25, 49, **121**
+- sums of neighbours: 5, 8, 12, 18, 24 ...
+- prime + 1: 3, 4, 6, 8, 12, **14**
+
+```remember
+All odd, no clear steps → think of **primes**. Test with 2, 3, 5, 7.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -59839,15 +63361,81 @@ Two letters = two series. Mirror pairs add to **27**: A-Z, B-Y, C-X, D-W, **E-V*
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'BDFH : CFIL :: DFHJ : ?', 'BDFH : CFIL :: DFHJ : ?
-', '**Idea:** In the first pair the letters move +1, +2, +3, +4 (B→C, D→F, F→I, H→L).
+', '**Answer: (A) EHKN.**
 
-**Steps:** D+1 = E, F+2 = H, H+3 = K, J+4 = N.
+### The idea
+Two pairs; the second must be made just like the first. So first find out what happened to BDFH, **letter by letter**.
+
+Give each letter its number (A = 1). A help: **E J O T Y** = 5, 10, 15, 20, 25.
+
+### This question, step by step
+1. First pair:
+
+| B 2 | D 4 | F 6 | H 8 |
+|---|---|---|---|
+| C 3 | F 6 | I 9 | L 12 |
+| **+1** | **+2** | **+3** | **+4** |
+
+2. The same on DFHJ: D + 1 = **E**, F + 2 = **H**, H + 3 = **K**, J + 4 = **N**.
+3. **EHKN**. Option **(A)**.
+
+### Why not the others
+- **(B) EGKN**: the second letter with +1.
+- **(C) EHJN**: the third with +2.
+- **(D) FHKN**: the first with +2.
+
+Each wrong one differs in **one** letter only. So if you''re in a hurry, don''t check the first letter only; two letters aren''t enough either.
+
+### A second way
+Look inside each group: BDFH runs in steps of 2, CFIL in steps of **3**. DFHJ runs in 2 → the answer must run in 3: E, H, K, N ✓. This throws out the others in three seconds: EGKN has steps 2, 4, 3.
+
+### Good to know
+- Opposite letters: A and Z, B and Y: numbers add to **27**.
+- CFIL ORUX: every third letter.
+- After Z comes A again: 27 → 1.
+
+```remember
+Write the **numbers** under the letters, find +1, +2, +3, +4, copy it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'BDFH : CFIL :: DFHJ : ?'), stem_md = 'BDFH : CFIL :: DFHJ : ?
-', solution_md = '**Idea:** In the first pair the letters move +1, +2, +3, +4 (B→C, D→F, F→I, H→L).
+', solution_md = '**Answer: (A) EHKN.**
 
-**Steps:** D+1 = E, F+2 = H, H+3 = K, J+4 = N.
+### The idea
+Two pairs; the second must be made just like the first. So first find out what happened to BDFH, **letter by letter**.
+
+Give each letter its number (A = 1). A help: **E J O T Y** = 5, 10, 15, 20, 25.
+
+### This question, step by step
+1. First pair:
+
+| B 2 | D 4 | F 6 | H 8 |
+|---|---|---|---|
+| C 3 | F 6 | I 9 | L 12 |
+| **+1** | **+2** | **+3** | **+4** |
+
+2. The same on DFHJ: D + 1 = **E**, F + 2 = **H**, H + 3 = **K**, J + 4 = **N**.
+3. **EHKN**. Option **(A)**.
+
+### Why not the others
+- **(B) EGKN**: the second letter with +1.
+- **(C) EHJN**: the third with +2.
+- **(D) FHKN**: the first with +2.
+
+Each wrong one differs in **one** letter only. So if you''re in a hurry, don''t check the first letter only; two letters aren''t enough either.
+
+### A second way
+Look inside each group: BDFH runs in steps of 2, CFIL in steps of **3**. DFHJ runs in 2 → the answer must run in 3: E, H, K, N ✓. This throws out the others in three seconds: EGKN has steps 2, 4, 3.
+
+### Good to know
+- Opposite letters: A and Z, B and Y: numbers add to **27**.
+- CFIL ORUX: every third letter.
+- After Z comes A again: 27 → 1.
+
+```remember
+Write the **numbers** under the letters, find +1, +2, +3, +4, copy it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -60317,15 +63905,87 @@ Write word and code one under the other. Note the shift (+1, −1, +2 ...). Then
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If APPLE is coded as YNNJC, how is MANGO coded?', 'If APPLE is coded as YNNJC, how is MANGO coded?
-', '**Idea:** A→Y, P→N, L→J, E→C: each letter moves 2 steps back.
+', '**Answer: (B) KYLEM.**
 
-**Steps:** M→K, A→Y, N→L, G→E, O→M: KYLEM.
+### The idea
+A code is a machine: letter in, letter out. Feed it with the known word, watch what it does, then feed it with the new one.
+
+### This question, step by step
+1. APPLE → YNNJC:
+
+| A | P | P | L | E |
+|---|---|---|---|---|
+| Y | N | N | J | C |
+| −2 | −2 | −2 | −2 | −2 |
+
+(A → Z → Y: before A comes Z again, as on a clock.)
+
+2. Both P give N: good sign: the same letter gives the same result.
+3. MANGO: M → **K**, A → **Y**, N → **L**, G → **E**, O → **M**.
+4. **KYLEM**. Option **(B)**.
+
+### Why not the others
+- **(D) KYLFM**: only G → F, one step back. The main trap: four letters right! Compare the options with each other and look where they differ: only in the 4th letter. Check that one twice.
+- **(A) LZMFN**: all **one** step back.
+- **(C) NBOHP**: one step forward.
+
+### Which letter to try first?
+Take a letter from the middle, such as L → J, not A, where one has to go round the corner.
+
+### Often used machines
+- all +1, all −1, all ±2
+- +1, +2, +3, ... growing
+- opposite letter (A ↔ Z)
+- word turned round, then moved
+
+### Decode
+To read a coded word, do the opposite: +2. KYLEM → MANGO ✓.
+
+```remember
+Find the step with **two** letters, check it with a third. Then compare the options where they **differ**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If APPLE is coded as YNNJC, how is MANGO coded?'), stem_md = 'If APPLE is coded as YNNJC, how is MANGO coded?
-', solution_md = '**Idea:** A→Y, P→N, L→J, E→C: each letter moves 2 steps back.
+', solution_md = '**Answer: (B) KYLEM.**
 
-**Steps:** M→K, A→Y, N→L, G→E, O→M: KYLEM.
+### The idea
+A code is a machine: letter in, letter out. Feed it with the known word, watch what it does, then feed it with the new one.
+
+### This question, step by step
+1. APPLE → YNNJC:
+
+| A | P | P | L | E |
+|---|---|---|---|---|
+| Y | N | N | J | C |
+| −2 | −2 | −2 | −2 | −2 |
+
+(A → Z → Y: before A comes Z again, as on a clock.)
+
+2. Both P give N: good sign: the same letter gives the same result.
+3. MANGO: M → **K**, A → **Y**, N → **L**, G → **E**, O → **M**.
+4. **KYLEM**. Option **(B)**.
+
+### Why not the others
+- **(D) KYLFM**: only G → F, one step back. The main trap: four letters right! Compare the options with each other and look where they differ: only in the 4th letter. Check that one twice.
+- **(A) LZMFN**: all **one** step back.
+- **(C) NBOHP**: one step forward.
+
+### Which letter to try first?
+Take a letter from the middle, such as L → J, not A, where one has to go round the corner.
+
+### Often used machines
+- all +1, all −1, all ±2
+- +1, +2, +3, ... growing
+- opposite letter (A ↔ Z)
+- word turned round, then moved
+
+### Decode
+To read a coded word, do the opposite: +2. KYLEM → MANGO ✓.
+
+```remember
+Find the step with **two** letters, check it with a third. Then compare the options where they **differ**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -60493,19 +64153,81 @@ Word → number: first try the **sum of the places**. Always test it on the **gi
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If ''sky'' is called ''sea'', ''sea'' is called ''water'', ''water'' is called ''air'' and ''air'' is called ''cloud'', what do fish live in?', 'If ''sky'' is called ''sea'', ''sea'' is called ''water'', ''water'' is called ''air'' and ''air'' is called ''cloud'', what do fish live in?
-', '**Idea:** Answer with the code word, not the real word.
+', '**Answer: (C) air.**
 
-**Steps:** Fish live in water, and water is called **air**.
+### The idea
+In this land the words are changed, but the world is the same. Fish still live in what we call water: the wet stuff. We only must use the **new name** for it.
 
-**Trap:** "water" is the real answer, not the code.
+### This question, step by step
+1. The real thing: fish live in **water**.
+2. How is *water* called here? "''water'' is called **''air''**."
+3. So the answer: **air**. Option **(C)**.
+
+### Why not the others
+- **(D) water** is the true answer, but not in this language. There, "water" is the name of the **sea**! This is the main trap.
+- **(A) sea**: here "sea" means the sky.
+- **(B) cloud**: the name of the air.
+
+### Read the arrows the right way
+"X is called Y": thing X → word Y.
+
+- sky → "sea"
+- sea → "water"
+- water → **"air"**
+- air → "cloud"
+
+You go **one** step to the right, once. Whoever goes twice lands on *cloud*.
+
+### The same type
+"If red is called blue, blue is called green, green is called white: what is the colour of grass?" Grass is green → **white**.
+
+"If a pen is called a book, a book a shoe: what do you read?" → **shoe**.
+
+### Two-step way for all
+1. Answer as a normal person. 2. Translate **once**.
+
+```remember
+First the true answer, then **one** step in the list. Water → "air".
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If ''sky'' is called ''sea'', ''sea'' is called ''water'', ''water'' is called ''air'' and ''air'' is called ''cloud'', what do fish live in?'), stem_md = 'If ''sky'' is called ''sea'', ''sea'' is called ''water'', ''water'' is called ''air'' and ''air'' is called ''cloud'', what do fish live in?
-', solution_md = '**Idea:** Answer with the code word, not the real word.
+', solution_md = '**Answer: (C) air.**
 
-**Steps:** Fish live in water, and water is called **air**.
+### The idea
+In this land the words are changed, but the world is the same. Fish still live in what we call water: the wet stuff. We only must use the **new name** for it.
 
-**Trap:** "water" is the real answer, not the code.
+### This question, step by step
+1. The real thing: fish live in **water**.
+2. How is *water* called here? "''water'' is called **''air''**."
+3. So the answer: **air**. Option **(C)**.
+
+### Why not the others
+- **(D) water** is the true answer, but not in this language. There, "water" is the name of the **sea**! This is the main trap.
+- **(A) sea**: here "sea" means the sky.
+- **(B) cloud**: the name of the air.
+
+### Read the arrows the right way
+"X is called Y": thing X → word Y.
+
+- sky → "sea"
+- sea → "water"
+- water → **"air"**
+- air → "cloud"
+
+You go **one** step to the right, once. Whoever goes twice lands on *cloud*.
+
+### The same type
+"If red is called blue, blue is called green, green is called white: what is the colour of grass?" Grass is green → **white**.
+
+"If a pen is called a book, a book a shoe: what do you read?" → **shoe**.
+
+### Two-step way for all
+1. Answer as a normal person. 2. Translate **once**.
+
+```remember
+First the true answer, then **one** step in the list. Water → "air".
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61008,15 +64730,71 @@ Turning **left** each time: E → N → W → S → E. Turning **right**: N → 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A man faces north. He turns 90° clockwise, then 180° anticlockwise, then 90° clockwise again. Which direction does he face now?', 'A man faces north. He turns 90° clockwise, then 180° anticlockwise, then 90° clockwise again. Which direction does he face now?
-', '**Idea:** Add the turns: clockwise +, anticlockwise −.
+', '**Answer: (D) North.**
 
-**Steps:** $+90 - 180 + 90 = 0°$: he faces north again.
+### The idea
+Stand up and do it. Or count: clockwise (right) is plus, anticlockwise (left) is minus. Only the **sum** matters, not the way.
+
+### This question, step by step
+1. $+90^\circ - 180^\circ + 90^\circ = 0^\circ$.
+2. No turn in the end: he faces **north** again. Option **(D)**.
+
+Step by step: north → (right) east → (180°) west → (right) **north** ✓.
+
+### Why not the others
+- **(C) West** stops after the second turn. The main trap.
+- **(B) East** stops after the first.
+- **(A) South**: 180° counted and the two 90° taken with different signs.
+
+### A compass in the head
+Clockwise: **N → E → S → W**: "**N**ever **E**at **S**oggy **W**affles". Each step 90°. Between them NE, SE, SW, NW: 45°.
+
+### If the sum is large
+$+450^\circ$: take off 360 → +90 → east. $-270^\circ$ = +90°.
+
+### 180° has no direction
+Half a turn to the left or to the right: you end in the same place. So the word *anticlockwise* beside 180° has no effect; it only wants to disturb you.
+
+### With walking
+Turning alone doesn''t change the place. If he also walks, draw a small map: 1 cm for 1 km.
+
+```remember
+Right **+**, left **−**, add. 0° or 360° = as at the start.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A man faces north. He turns 90° clockwise, then 180° anticlockwise, then 90° clockwise again. Which direction does he face now?'), stem_md = 'A man faces north. He turns 90° clockwise, then 180° anticlockwise, then 90° clockwise again. Which direction does he face now?
-', solution_md = '**Idea:** Add the turns: clockwise +, anticlockwise −.
+', solution_md = '**Answer: (D) North.**
 
-**Steps:** $+90 - 180 + 90 = 0°$: he faces north again.
+### The idea
+Stand up and do it. Or count: clockwise (right) is plus, anticlockwise (left) is minus. Only the **sum** matters, not the way.
+
+### This question, step by step
+1. $+90^\circ - 180^\circ + 90^\circ = 0^\circ$.
+2. No turn in the end: he faces **north** again. Option **(D)**.
+
+Step by step: north → (right) east → (180°) west → (right) **north** ✓.
+
+### Why not the others
+- **(C) West** stops after the second turn. The main trap.
+- **(B) East** stops after the first.
+- **(A) South**: 180° counted and the two 90° taken with different signs.
+
+### A compass in the head
+Clockwise: **N → E → S → W**: "**N**ever **E**at **S**oggy **W**affles". Each step 90°. Between them NE, SE, SW, NW: 45°.
+
+### If the sum is large
+$+450^\circ$: take off 360 → +90 → east. $-270^\circ$ = +90°.
+
+### 180° has no direction
+Half a turn to the left or to the right: you end in the same place. So the word *anticlockwise* beside 180° has no effect; it only wants to disturb you.
+
+### With walking
+Turning alone doesn''t change the place. If he also walks, draw a small map: 1 cm for 1 km.
+
+```remember
+Right **+**, left **−**, add. 0° or 360° = as at the start.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61042,15 +64820,89 @@ Turning **left** each time: E → N → W → S → E. Turning **right**: N → 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'One morning after sunrise, Arun stands facing a pole. The pole''s shadow falls exactly to Arun''s right. Which direction is Arun facing?', 'One morning after sunrise, Arun stands facing a pole. The pole''s shadow falls exactly to Arun''s right. Which direction is Arun facing?
-', '**Idea:** In the morning the Sun is in the east, so shadows fall to the **west**.
+', '**Answer: (C) South.**
 
-**Steps:** West is on your right only when you face south.
+### The idea
+The sun stands on one side, the shadow falls on the **other**. In the morning the sun is in the east → the shadow points **west**.
+
+Now a small thing in the text: it''s the **pole''s** shadow, and it falls to **Arun''s** right. So Arun''s right hand points to the west.
+
+### This question, step by step
+1. Morning: sun east, shadow west.
+2. Right hand = west.
+3. If right is west: turn yourself: facing **south**, the right hand points west ✓.
+4. Option **(C)**.
+
+### Why not the others
+- **(D) North** is the main trap: facing north, the right hand is **east**. We are used to looking at maps with north up.
+- **(A) East**: right hand = south. **(B) West**: right = north.
+
+### Table for the right hand
+| Facing | Right | Left |
+|---|---|---|
+| N | E | W |
+| E | S | N |
+| **S** | **W** | E |
+| W | N | S |
+
+The right hand is always the **next** in N → E → S → W.
+
+### Time of the day
+- Morning: shadow **west**, long
+- Noon: short, in Assam towards the **north** (the sun stands a bit to the south)
+- Evening: shadow **east**
+
+"At 12 noon" is usually used as: no shadow.
+
+### Two people
+If someone stands **opposite** Arun, the shadow falls to that person''s **left**.
+
+```remember
+Morning shadow = **west**, evening shadow = **east**. Then ask: which hand?
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One morning after sunrise, Arun stands facing a pole. The pole''s shadow falls exactly to Arun''s right. Which direction is Arun facing?'), stem_md = 'One morning after sunrise, Arun stands facing a pole. The pole''s shadow falls exactly to Arun''s right. Which direction is Arun facing?
-', solution_md = '**Idea:** In the morning the Sun is in the east, so shadows fall to the **west**.
+', solution_md = '**Answer: (C) South.**
 
-**Steps:** West is on your right only when you face south.
+### The idea
+The sun stands on one side, the shadow falls on the **other**. In the morning the sun is in the east → the shadow points **west**.
+
+Now a small thing in the text: it''s the **pole''s** shadow, and it falls to **Arun''s** right. So Arun''s right hand points to the west.
+
+### This question, step by step
+1. Morning: sun east, shadow west.
+2. Right hand = west.
+3. If right is west: turn yourself: facing **south**, the right hand points west ✓.
+4. Option **(C)**.
+
+### Why not the others
+- **(D) North** is the main trap: facing north, the right hand is **east**. We are used to looking at maps with north up.
+- **(A) East**: right hand = south. **(B) West**: right = north.
+
+### Table for the right hand
+| Facing | Right | Left |
+|---|---|---|
+| N | E | W |
+| E | S | N |
+| **S** | **W** | E |
+| W | N | S |
+
+The right hand is always the **next** in N → E → S → W.
+
+### Time of the day
+- Morning: shadow **west**, long
+- Noon: short, in Assam towards the **north** (the sun stands a bit to the south)
+- Evening: shadow **east**
+
+"At 12 noon" is usually used as: no shadow.
+
+### Two people
+If someone stands **opposite** Arun, the shadow falls to that person''s **left**.
+
+```remember
+Morning shadow = **west**, evening shadow = **east**. Then ask: which hand?
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61076,15 +64928,75 @@ Turning **left** each time: E → N → W → S → E. Turning **right**: N → 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the evening, two friends stand back to back. The shadow of the first friend falls straight in front of that friend. Which way is the second friend facing?', 'In the evening, two friends stand back to back. The shadow of the first friend falls straight in front of that friend. Which way is the second friend facing?
-', '**Idea:** In the evening the Sun is in the west, so shadows fall to the **east**.
+', '**Answer: (B) West.**
 
-**Steps:** The first friend faces east (the shadow is in front). Standing back to back, the second faces west.
+### The idea
+Evening: the sun goes down in the **west**. All shadows run away from it, to the **east**. The first friend sees his shadow straight in front: so he looks east and has the sun on his back.
+
+*Back to back* = they look in **opposite** directions.
+
+### This question, step by step
+1. Evening → shadow east.
+2. Shadow in front → first friend faces **east**.
+3. The second looks the other way: **west**. Option **(B)**. He has the sun in his eyes.
+
+### Why not the others
+- **(C) East** is the **first** friend. The main trap: the right work, but for the wrong person.
+- **(A)** and **(D)**: then the shadow would fall to one side.
+
+### Look at the words
+- *back to back* → opposite directions
+- *face to face* → also opposite directions!
+- *side by side* → usually the same direction
+- *one behind the other* → the same direction
+
+Many think that *face to face* means the same direction. If you look south at me, I look north at you.
+
+### Check with feeling
+Two people back to back in the evening: one is blinded by the sun (west), the other sees two long shadows on the road (east) ✓.
+
+### Turned round
+"In the morning Rita sees her shadow behind her": shadow west is behind → she faces **east**, into the sun.
+
+```remember
+Shadow in front = sun **behind**. Back to back = **opposite**. Read whose direction is asked.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the evening, two friends stand back to back. The shadow of the first friend falls straight in front of that friend. Which way is the second friend facing?'), stem_md = 'In the evening, two friends stand back to back. The shadow of the first friend falls straight in front of that friend. Which way is the second friend facing?
-', solution_md = '**Idea:** In the evening the Sun is in the west, so shadows fall to the **east**.
+', solution_md = '**Answer: (B) West.**
 
-**Steps:** The first friend faces east (the shadow is in front). Standing back to back, the second faces west.
+### The idea
+Evening: the sun goes down in the **west**. All shadows run away from it, to the **east**. The first friend sees his shadow straight in front: so he looks east and has the sun on his back.
+
+*Back to back* = they look in **opposite** directions.
+
+### This question, step by step
+1. Evening → shadow east.
+2. Shadow in front → first friend faces **east**.
+3. The second looks the other way: **west**. Option **(B)**. He has the sun in his eyes.
+
+### Why not the others
+- **(C) East** is the **first** friend. The main trap: the right work, but for the wrong person.
+- **(A)** and **(D)**: then the shadow would fall to one side.
+
+### Look at the words
+- *back to back* → opposite directions
+- *face to face* → also opposite directions!
+- *side by side* → usually the same direction
+- *one behind the other* → the same direction
+
+Many think that *face to face* means the same direction. If you look south at me, I look north at you.
+
+### Check with feeling
+Two people back to back in the evening: one is blinded by the sun (west), the other sees two long shadows on the road (east) ✓.
+
+### Turned round
+"In the morning Rita sees her shadow behind her": shadow west is behind → she faces **east**, into the sun.
+
+```remember
+Shadow in front = sun **behind**. Back to back = **opposite**. Read whose direction is asked.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61110,15 +65022,75 @@ Turning **left** each time: E → N → W → S → E. Turning **right**: N → 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'If north-east is called south and south-east is called west (all directions turned the same way), what is north called?', 'If north-east is called south and south-east is called west (all directions turned the same way), what is north called?
-', '**Idea:** Measure the turn in degrees clockwise from north: NE = 45°, S = 180°, so every direction is turned by +135°. Check: SE (135°) + 135° = 270° = west. ✓
+', '**Answer: (A) South-east.**
 
-**Steps:** North (0°) + 135° = 135° = **south-east**.
+### The idea
+Someone has turned the whole compass on the table. The names have moved, but all by the **same** angle. If you know the turn for one direction, you know it for all.
+
+### This question, step by step
+1. Degrees clockwise from north: N 0, NE 45, E 90, SE 135, S 180, SW 225, W 270, NW 315.
+2. NE (45) is called S (180): turn **+135°**.
+3. Test with the second: SE (135) + 135 = 270 = W ✓.
+4. North: 0 + 135 = 135 = **south-east**. Option **(A)**.
+
+### Why not the others
+- **(C) North-west** is the turn backwards (−45 or −135 wrongly counted). The main trap: *called* read in the other direction.
+- **(B) South-west** = +225°: a wrong turn.
+- **(D) East** = +90: a turn guessed too small.
+
+### Count in steps of 45°
+N, NE, E, SE, S, SW, W, NW. From NE to S: 1, 2, **3** steps. So everything goes 3 steps on: N → NE, E, **SE** ✓. No degrees needed.
+
+### The rest of the new compass
+| Real | Called |
+|---|---|
+| N | SE |
+| E | SW |
+| S | NW |
+| W | NE |
+
+### Backwards
+"What is really meant by *north* here?" Now go 3 steps **back**: N ← NW, W, **SW**. Real SW is called north. Check: 225 + 135 = 360 ✓.
+
+```remember
+One pair gives the turn, the second pair **tests** it. Count steps of 45°.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsr-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If north-east is called south and south-east is called west (all directions turned the same way), what is north called?'), stem_md = 'If north-east is called south and south-east is called west (all directions turned the same way), what is north called?
-', solution_md = '**Idea:** Measure the turn in degrees clockwise from north: NE = 45°, S = 180°, so every direction is turned by +135°. Check: SE (135°) + 135° = 270° = west. ✓
+', solution_md = '**Answer: (A) South-east.**
 
-**Steps:** North (0°) + 135° = 135° = **south-east**.
+### The idea
+Someone has turned the whole compass on the table. The names have moved, but all by the **same** angle. If you know the turn for one direction, you know it for all.
+
+### This question, step by step
+1. Degrees clockwise from north: N 0, NE 45, E 90, SE 135, S 180, SW 225, W 270, NW 315.
+2. NE (45) is called S (180): turn **+135°**.
+3. Test with the second: SE (135) + 135 = 270 = W ✓.
+4. North: 0 + 135 = 135 = **south-east**. Option **(A)**.
+
+### Why not the others
+- **(C) North-west** is the turn backwards (−45 or −135 wrongly counted). The main trap: *called* read in the other direction.
+- **(B) South-west** = +225°: a wrong turn.
+- **(D) East** = +90: a turn guessed too small.
+
+### Count in steps of 45°
+N, NE, E, SE, S, SW, W, NW. From NE to S: 1, 2, **3** steps. So everything goes 3 steps on: N → NE, E, **SE** ✓. No degrees needed.
+
+### The rest of the new compass
+| Real | Called |
+|---|---|
+| N | SE |
+| E | SW |
+| S | NW |
+| W | NE |
+
+### Backwards
+"What is really meant by *north* here?" Now go 3 steps **back**: N ← NW, W, **SW**. Real SW is called north. Check: 225 + 135 = 360 ✓.
+
+```remember
+One pair gives the turn, the second pair **tests** it. Count steps of 45°.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsr-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61236,15 +65208,69 @@ Read from the **end**, put a name for each piece. *My mother''s only son*: a man
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Pointing to a girl, Kamal says, "I am my mother''s only son. Her mother is my mother''s only daughter." How is the girl related to Kamal?', 'Pointing to a girl, Kamal says, "I am my mother''s only son. Her mother is my mother''s only daughter." How is the girl related to Kamal?
-', '**Idea:** The only daughter of Kamal''s mother is Kamal''s sister (Kamal says he is the only son).
+', '**Answer: (C) Niece.**
 
-**Steps:** The girl''s mother is Kamal''s sister, so the girl is Kamal''s **niece**.
+### The idea
+In blood-relation questions, begin at the **end** of the sentence and replace long pieces by short names.
+
+### This question, step by step
+1. "I am my mother''s **only son**": so Kamal has no brother.
+2. "**Her** mother is **my mother''s only daughter**": my mother''s daughter = my **sister**.
+3. So: the girl''s mother is my sister.
+4. My sister''s daughter = my **niece**. Option **(C)**.
+
+### Why not the others
+- **(D) Sister** is the girl''s **mother**. The main trap: one generation forgotten.
+- **(A) Daughter** would be right if her *father* were my mother''s only son: that''s the famous other version of this riddle!
+- **(B) Cousin** is the child of my uncle or aunt.
+
+### Draw it
+Mother → **Kamal** and **sister** (side by side). Sister → **girl** (one step below).
+
+Signs that save time: □ man, ○ woman, = married, a dash for brother or sister, a line down for a child. One line per generation.
+
+### Is the first sentence needed?
+Not really. "Only daughter" is enough to find the sister. It''s there to disturb, and to make you think of *his own* daughter.
+
+### And the other way?
+Kamal is the girl''s **maternal uncle** (mother''s brother): *mama*. In English both kinds are just *uncle*.
+
+```remember
+"My mother''s only daughter" = **my sister** (if a man speaks). Her child = niece or nephew.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Pointing to a girl, Kamal says, "I am my mother''s only son. Her mother is my mother''s only daughter." How is the girl related to Kamal?'), stem_md = 'Pointing to a girl, Kamal says, "I am my mother''s only son. Her mother is my mother''s only daughter." How is the girl related to Kamal?
-', solution_md = '**Idea:** The only daughter of Kamal''s mother is Kamal''s sister (Kamal says he is the only son).
+', solution_md = '**Answer: (C) Niece.**
 
-**Steps:** The girl''s mother is Kamal''s sister, so the girl is Kamal''s **niece**.
+### The idea
+In blood-relation questions, begin at the **end** of the sentence and replace long pieces by short names.
+
+### This question, step by step
+1. "I am my mother''s **only son**": so Kamal has no brother.
+2. "**Her** mother is **my mother''s only daughter**": my mother''s daughter = my **sister**.
+3. So: the girl''s mother is my sister.
+4. My sister''s daughter = my **niece**. Option **(C)**.
+
+### Why not the others
+- **(D) Sister** is the girl''s **mother**. The main trap: one generation forgotten.
+- **(A) Daughter** would be right if her *father* were my mother''s only son: that''s the famous other version of this riddle!
+- **(B) Cousin** is the child of my uncle or aunt.
+
+### Draw it
+Mother → **Kamal** and **sister** (side by side). Sister → **girl** (one step below).
+
+Signs that save time: □ man, ○ woman, = married, a dash for brother or sister, a line down for a child. One line per generation.
+
+### Is the first sentence needed?
+Not really. "Only daughter" is enough to find the sister. It''s there to disturb, and to make you think of *his own* daughter.
+
+### And the other way?
+Kamal is the girl''s **maternal uncle** (mother''s brother): *mama*. In English both kinds are just *uncle*.
+
+```remember
+"My mother''s only daughter" = **my sister** (if a man speaks). Her child = niece or nephew.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61270,15 +65296,77 @@ Read from the **end**, put a name for each piece. *My mother''s only son*: a man
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A is B''s sister. C is B''s mother. D is C''s father. E is D''s mother. How is A related to D?', 'A is B''s sister. C is B''s mother. D is C''s father. E is D''s mother. How is A related to D?
-', '**Idea:** Build the tree from the top: E → D → C → B and A.
+', '**Answer: (B) Granddaughter.**
 
-**Steps:** D is C''s father, and A is C''s daughter, so A is D''s **granddaughter**.
+### The idea
+Too many letters for the head: draw. Put the oldest on top, children below. Only one thing counts: how many **floors** lie between A and D?
+
+### This question, step by step
+1. A is B''s sister: same floor.
+2. C is B''s mother: one floor up. So also A''s mother.
+3. D is C''s father: two floors up.
+4. E is D''s mother: three floors up (not needed).
+
+| Floor | |
+|---|---|
+| 3 | E (great-grandmother) |
+| 2 | **D** (grandfather) |
+| 1 | C (mother) |
+| 0 | **A**, B |
+
+5. A is a girl (sister), two floors below D → **granddaughter**. Option **(B)**.
+
+### Why not the others
+- **(D) Grandmother**: the direction turned round. The main trap: *How is A related **to D***? = "A is D''s ...". A is the young one.
+- **(C) Daughter** is C.
+- **(A) Niece**: one floor down, but at the side.
+
+### Check the sex
+The word *sister* tells us that A is female. B''s sex isn''t told: B could be grandson or granddaughter. If they''d asked about B, the answer might be "cannot be decided". Never take the sex from a name or letter!
+
+### How to read the question
+"How is A related to D?" → fill in: **A is D''s ___.**
+
+```remember
+Draw **floors**. Two down = grandchild. Say: "A is D''s ..."
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A is B''s sister. C is B''s mother. D is C''s father. E is D''s mother. How is A related to D?'), stem_md = 'A is B''s sister. C is B''s mother. D is C''s father. E is D''s mother. How is A related to D?
-', solution_md = '**Idea:** Build the tree from the top: E → D → C → B and A.
+', solution_md = '**Answer: (B) Granddaughter.**
 
-**Steps:** D is C''s father, and A is C''s daughter, so A is D''s **granddaughter**.
+### The idea
+Too many letters for the head: draw. Put the oldest on top, children below. Only one thing counts: how many **floors** lie between A and D?
+
+### This question, step by step
+1. A is B''s sister: same floor.
+2. C is B''s mother: one floor up. So also A''s mother.
+3. D is C''s father: two floors up.
+4. E is D''s mother: three floors up (not needed).
+
+| Floor | |
+|---|---|
+| 3 | E (great-grandmother) |
+| 2 | **D** (grandfather) |
+| 1 | C (mother) |
+| 0 | **A**, B |
+
+5. A is a girl (sister), two floors below D → **granddaughter**. Option **(B)**.
+
+### Why not the others
+- **(D) Grandmother**: the direction turned round. The main trap: *How is A related **to D***? = "A is D''s ...". A is the young one.
+- **(C) Daughter** is C.
+- **(A) Niece**: one floor down, but at the side.
+
+### Check the sex
+The word *sister* tells us that A is female. B''s sex isn''t told: B could be grandson or granddaughter. If they''d asked about B, the answer might be "cannot be decided". Never take the sex from a name or letter!
+
+### How to read the question
+"How is A related to D?" → fill in: **A is D''s ___.**
+
+```remember
+Draw **floors**. Two down = grandchild. Say: "A is D''s ..."
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61304,15 +65392,77 @@ Read from the **end**, put a name for each piece. *My mother''s only son*: a man
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Introducing a woman, Ravi says, "She is the wife of the only son of my father''s mother." How is the woman related to Ravi?', 'Introducing a woman, Ravi says, "She is the wife of the only son of my father''s mother." How is the woman related to Ravi?
-', '**Idea:** My father''s mother''s only son is my father.
+', '**Answer: (A) Mother.**
 
-**Steps:** The wife of my father is my **mother**.
+### The idea
+Peel it like an onion, from the inside. Replace each piece by one word.
+
+### This question, step by step
+1. "my father''s mother" = **grandmother**
+2. "the only son of my grandmother" = my **father** (father is her son, and there''s only one)
+3. "the wife of my father" = my **mother**. Option **(A)**.
+
+### Why not the others
+- **(B) Aunt** is the main trap: "a son of grandmother" could be an uncle, his wife an aunt. But the word ***only*** closes this door: there is no uncle.
+- **(D) Grandmother** stops in the middle.
+- **(C) Sister**: no way leads there.
+
+### The strong word "only"
+| Words | Is |
+|---|---|
+| my father''s **only** son (a man speaks) | myself |
+| my grandfather''s **only** son | my father |
+| my mother''s **only** daughter (a woman speaks) | myself |
+| my father''s **only** daughter (a man speaks) | my sister |
+
+Without *only* several people are possible, and the answer may be "can''t be decided".
+
+### Paternal or maternal?
+- father''s side: *paternal* grandfather, uncle
+- mother''s side: *maternal*
+
+"My **mother''s** mother''s only son" would be the maternal uncle, and his wife an aunt. One word changed, another answer. So read slowly: **father''s** mother.
+
+```remember
+From the inside to the outside, piece by piece. **Only son of grandmother (father''s side) = father.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Introducing a woman, Ravi says, "She is the wife of the only son of my father''s mother." How is the woman related to Ravi?'), stem_md = 'Introducing a woman, Ravi says, "She is the wife of the only son of my father''s mother." How is the woman related to Ravi?
-', solution_md = '**Idea:** My father''s mother''s only son is my father.
+', solution_md = '**Answer: (A) Mother.**
 
-**Steps:** The wife of my father is my **mother**.
+### The idea
+Peel it like an onion, from the inside. Replace each piece by one word.
+
+### This question, step by step
+1. "my father''s mother" = **grandmother**
+2. "the only son of my grandmother" = my **father** (father is her son, and there''s only one)
+3. "the wife of my father" = my **mother**. Option **(A)**.
+
+### Why not the others
+- **(B) Aunt** is the main trap: "a son of grandmother" could be an uncle, his wife an aunt. But the word ***only*** closes this door: there is no uncle.
+- **(D) Grandmother** stops in the middle.
+- **(C) Sister**: no way leads there.
+
+### The strong word "only"
+| Words | Is |
+|---|---|
+| my father''s **only** son (a man speaks) | myself |
+| my grandfather''s **only** son | my father |
+| my mother''s **only** daughter (a woman speaks) | myself |
+| my father''s **only** daughter (a man speaks) | my sister |
+
+Without *only* several people are possible, and the answer may be "can''t be decided".
+
+### Paternal or maternal?
+- father''s side: *paternal* grandfather, uncle
+- mother''s side: *maternal*
+
+"My **mother''s** mother''s only son" would be the maternal uncle, and his wife an aunt. One word changed, another answer. So read slowly: **father''s** mother.
+
+```remember
+From the inside to the outside, piece by piece. **Only son of grandmother (father''s side) = father.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61338,15 +65488,83 @@ Read from the **end**, put a name for each piece. *My mother''s only son*: a man
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Five friends sit in a row facing north. C is in the middle. A is at the left end. B is to the immediate right of A. E is to the immediate left of D. Who is...', 'Five friends sit in a row facing north. C is in the middle. A is at the left end. B is to the immediate right of A. E is to the immediate left of D. Who is at the right end?
-', '**Idea:** Place the sure facts first.
+', '**Answer: (D) D.**
 
-**Steps:** Seats 1–5 from the left: A is 1, B is 2, C is 3. E is just left of D, so E is 4 and D is 5: **D** is at the right end.
+### The idea
+All look north, like you when you look at the paper. So *left* and *right* on the paper are also left and right for them. Draw five seats and begin with what is **sure**.
+
+### This question, step by step
+1. Seats: 1 2 3 4 5.
+2. C in the middle: seat 3.
+3. A at the left end: seat 1.
+4. B immediately to the right of A: seat 2.
+
+| 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|
+| A | B | C | ? | ? |
+
+5. E and D are left. E is immediately **left** of D: E 4, D 5.
+6. Right end: **D**. Option **(D)**.
+
+### Why not the others
+- **(A) E**: left and right mixed: "E is to the left **of D**" → D is on the right. The main trap.
+- **(B) C** and **(C) B** have their sure places.
+
+### Order of work
+First the *absolute* facts (middle, end), then the *relative* ones (beside, between), and last the *no*-facts (not at the end).
+
+### Facing south?
+Then everything turns: their left is on the **right** of your paper. So look first at the direction. A trick: turn the paper upside down.
+
+### Small words
+- *immediate* left = directly beside
+- *to the left of* = somewhere on the left
+- *second to the right* = one person between
+- *between A and C* = any order
+
+```remember
+Sure seats first. "E is left **of D**": put D, then E to its left.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Five friends sit in a row facing north. C is in the middle. A is at the left end. B is to the immediate right of A. E is to the immediate left of D. Who is...'), stem_md = 'Five friends sit in a row facing north. C is in the middle. A is at the left end. B is to the immediate right of A. E is to the immediate left of D. Who is at the right end?
-', solution_md = '**Idea:** Place the sure facts first.
+', solution_md = '**Answer: (D) D.**
 
-**Steps:** Seats 1–5 from the left: A is 1, B is 2, C is 3. E is just left of D, so E is 4 and D is 5: **D** is at the right end.
+### The idea
+All look north, like you when you look at the paper. So *left* and *right* on the paper are also left and right for them. Draw five seats and begin with what is **sure**.
+
+### This question, step by step
+1. Seats: 1 2 3 4 5.
+2. C in the middle: seat 3.
+3. A at the left end: seat 1.
+4. B immediately to the right of A: seat 2.
+
+| 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|
+| A | B | C | ? | ? |
+
+5. E and D are left. E is immediately **left** of D: E 4, D 5.
+6. Right end: **D**. Option **(D)**.
+
+### Why not the others
+- **(A) E**: left and right mixed: "E is to the left **of D**" → D is on the right. The main trap.
+- **(B) C** and **(C) B** have their sure places.
+
+### Order of work
+First the *absolute* facts (middle, end), then the *relative* ones (beside, between), and last the *no*-facts (not at the end).
+
+### Facing south?
+Then everything turns: their left is on the **right** of your paper. So look first at the direction. A trick: turn the paper upside down.
+
+### Small words
+- *immediate* left = directly beside
+- *to the left of* = somewhere on the left
+- *second to the right* = one person between
+- *between A and C* = any order
+
+```remember
+Sure seats first. "E is left **of D**": put D, then E to its left.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61372,15 +65590,69 @@ Read from the **end**, put a name for each piece. *My mother''s only son*: a man
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Four friends A, B, C and D sit round a square table, one on each side, facing the centre. A is opposite B. C is to the immediate left of A. Who is to the...', 'Four friends A, B, C and D sit round a square table, one on each side, facing the centre. A is opposite B. C is to the immediate left of A. Who is to the immediate left of B?
-', '**Idea:** Facing the centre, the person on your immediate left is the next seat **clockwise** (seen from above).
+', '**Answer: (C) D.**
 
-**Steps:** Seats N, E, S, W clockwise. A at N, B at S (opposite). Facing the centre, A''s left is the next seat clockwise: C at E. D takes W. B (at S) faces north; B''s left is the next seat clockwise from S, which is W: **D**.
+### The idea
+Round a table it is easy to mix the hands. Sit down in mind on one chair and look to the centre. Your **left** neighbour is the next one **clockwise** (seen from above, as you draw it). Let''s test: sit in the south, face north: left is west. From S to W is clockwise ✓.
+
+### This question, step by step
+1. A in the north. Opposite: B in the south.
+2. C is immediately left of A: from N clockwise → **east**: C.
+3. The free chair, west: **D**.
+4. B in the south: left = clockwise → **west** = D. Option **(C)**.
+
+| | A (N) | |
+|---|---|---|
+| D (W) | table | C (E) |
+| | **B (S)** | |
+
+### Why not the others
+- **(D) C** is on B''s **right**. The main trap: C is left of A, so one thinks C is "the left one". But B sits opposite and has everything turned round.
+- **(A) A** sits opposite.
+- **(B) Cannot be decided**: all four places are fixed.
+
+### Without a drawing
+A and B face each other. What is on A''s left is on B''s right. C is on A''s left → on B''s right. The other one, D, on B''s left ✓. Two seconds.
+
+### Facing outwards?
+Then left = **anti**clockwise. Look for this word first.
+
+```remember
+Facing the centre: **left = clockwise**, right = anticlockwise. Opposite people have opposite hands.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsr-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Four friends A, B, C and D sit round a square table, one on each side, facing the centre. A is opposite B. C is to the immediate left of A. Who is to the...'), stem_md = 'Four friends A, B, C and D sit round a square table, one on each side, facing the centre. A is opposite B. C is to the immediate left of A. Who is to the immediate left of B?
-', solution_md = '**Idea:** Facing the centre, the person on your immediate left is the next seat **clockwise** (seen from above).
+', solution_md = '**Answer: (C) D.**
 
-**Steps:** Seats N, E, S, W clockwise. A at N, B at S (opposite). Facing the centre, A''s left is the next seat clockwise: C at E. D takes W. B (at S) faces north; B''s left is the next seat clockwise from S, which is W: **D**.
+### The idea
+Round a table it is easy to mix the hands. Sit down in mind on one chair and look to the centre. Your **left** neighbour is the next one **clockwise** (seen from above, as you draw it). Let''s test: sit in the south, face north: left is west. From S to W is clockwise ✓.
+
+### This question, step by step
+1. A in the north. Opposite: B in the south.
+2. C is immediately left of A: from N clockwise → **east**: C.
+3. The free chair, west: **D**.
+4. B in the south: left = clockwise → **west** = D. Option **(C)**.
+
+| | A (N) | |
+|---|---|---|
+| D (W) | table | C (E) |
+| | **B (S)** | |
+
+### Why not the others
+- **(D) C** is on B''s **right**. The main trap: C is left of A, so one thinks C is "the left one". But B sits opposite and has everything turned round.
+- **(A) A** sits opposite.
+- **(B) Cannot be decided**: all four places are fixed.
+
+### Without a drawing
+A and B face each other. What is on A''s left is on B''s right. C is on A''s left → on B''s right. The other one, D, on B''s left ✓. Two seconds.
+
+### Facing outwards?
+Then left = **anti**clockwise. Look for this word first.
+
+```remember
+Facing the centre: **left = clockwise**, right = anticlockwise. Opposite people have opposite hands.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsr-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61548,15 +65820,103 @@ For $n$ cubes on an edge: 3 faces = **8** (corners), 2 faces = **12(n − 2)** (
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A cube painted on all faces is cut into 64 equal small cubes. How many small cubes have exactly two faces painted?', 'A cube painted on all faces is cut into 64 equal small cubes. How many small cubes have exactly two faces painted?
-', '**Idea:** Two painted faces = edge cubes, not corners: $12(n - 2)$.
+', '**Answer: (A) 24.**
 
-**Steps:** $12\times2 = 24$.
+### The idea
+$64 = 4\times4\times4$: so each edge of the big cube is cut in **4**. Take the painted cube apart in your mind:
+
+- **corner** pieces: 3 painted faces
+- **edge** pieces (without corners): **2**
+- middle of a face: 1
+- inside: 0
+
+### This question, step by step
+1. A cube has 12 edges.
+2. On each edge 4 small cubes, minus the 2 corners: 2.
+3. $12\times2 = 24$. Option **(A)**.
+
+### Why not the others
+- **(B) 8** is the number of corners: 3 faces painted. The main trap.
+- **(D) 12** is only the number of edges.
+- **(C) 16**: a miscount.
+
+(Whoever forgets to take off the corners gets 48.)
+
+```formula
+3 faces: 8
+
+2 faces: $12(n - 2)$
+
+1 face: $6(n - 2)^2$
+
+0 faces: $(n - 2)^3$
+```
+
+### Check by adding, n = 4
+$8 + 24 + 24 + 8 = 64$ ✓. This sum is the best control.
+
+### Why (n − 2)?
+At each end one layer is outside. What''s left between is n − 2.
+
+### Variations
+- *At least* two faces: 24 + 8 = 32.
+- No paint: $2^3 = 8$.
+- Cuts needed for 64 cubes: 3 in each direction: 9.
+- Two opposite faces unpainted: the formula fails; count by layers.
+
+```remember
+Corners 8, **edges 12(n − 2)**, faces 6(n − 2)², inside (n − 2)³. $64 = 4^3$ → n = 4.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A cube painted on all faces is cut into 64 equal small cubes. How many small cubes have exactly two faces painted?'), stem_md = 'A cube painted on all faces is cut into 64 equal small cubes. How many small cubes have exactly two faces painted?
-', solution_md = '**Idea:** Two painted faces = edge cubes, not corners: $12(n - 2)$.
+', solution_md = '**Answer: (A) 24.**
 
-**Steps:** $12\times2 = 24$.
+### The idea
+$64 = 4\times4\times4$: so each edge of the big cube is cut in **4**. Take the painted cube apart in your mind:
+
+- **corner** pieces: 3 painted faces
+- **edge** pieces (without corners): **2**
+- middle of a face: 1
+- inside: 0
+
+### This question, step by step
+1. A cube has 12 edges.
+2. On each edge 4 small cubes, minus the 2 corners: 2.
+3. $12\times2 = 24$. Option **(A)**.
+
+### Why not the others
+- **(B) 8** is the number of corners: 3 faces painted. The main trap.
+- **(D) 12** is only the number of edges.
+- **(C) 16**: a miscount.
+
+(Whoever forgets to take off the corners gets 48.)
+
+```formula
+3 faces: 8
+
+2 faces: $12(n - 2)$
+
+1 face: $6(n - 2)^2$
+
+0 faces: $(n - 2)^3$
+```
+
+### Check by adding, n = 4
+$8 + 24 + 24 + 8 = 64$ ✓. This sum is the best control.
+
+### Why (n − 2)?
+At each end one layer is outside. What''s left between is n − 2.
+
+### Variations
+- *At least* two faces: 24 + 8 = 32.
+- No paint: $2^3 = 8$.
+- Cuts needed for 64 cubes: 3 in each direction: 9.
+- Two opposite faces unpainted: the formula fails; count by layers.
+
+```remember
+Corners 8, **edges 12(n − 2)**, faces 6(n − 2)², inside (n − 2)³. $64 = 4^3$ → n = 4.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61582,15 +65942,79 @@ For $n$ cubes on an edge: 3 faces = **8** (corners), 2 faces = **12(n − 2)** (
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A cube painted red on all faces is cut into 125 equal small cubes. How many small cubes have exactly one face painted?', 'A cube painted red on all faces is cut into 125 equal small cubes. How many small cubes have exactly one face painted?
-', '**Idea:** One painted face = centre of each face: $6(n - 2)^2$.
+', '**Answer: (D) 54.**
 
-**Steps:** $n = 5$: $6\times9 = 54$.
+### The idea
+$125 = 5^3$, so n = 5. One painted face have those cubes that lie in the **middle of a side**, away from all edges. Look at one side: 5 × 5 little squares. Take off the border: a field of 3 × 3 = 9 remains.
+
+### This question, step by step
+1. One side: $(5 - 2)^2 = 9$.
+2. Six sides: $6\times9 = 54$. Option **(D)**.
+
+### Why not the others
+- **(A) 36** = 12 × 3: those with **two** faces. The main trap: the edges taken for the faces.
+- **(B) 27** = 3³: those **inside**, without any paint.
+- **(C) 64** = 4³: a wrong n.
+
+So every wrong option belongs to another kind of cube. Write the four numbers down once, then the answer can''t be missed:
+
+| Painted | n = 5 |
+|---|---|
+| 3 | 8 |
+| 2 | 36 |
+| **1** | **54** |
+| 0 | 27 |
+| sum | 125 ✓ |
+
+### Which kind wins?
+For small n the edges are more (n = 3: 12 against 6), at n = 4 equal (24 and 24), after that the faces. For very large n nearly all are inside.
+
+That''s physics: a small grain has much surface for its volume. So fine dust burns quickly, and a small motor cools better than a big one.
+
+### Backwards
+"54 cubes have exactly one painted face. How many small cubes?" $6(n - 2)^2 = 54$ → n = 5 → 125.
+
+```remember
+One face = field without the border: $6(n - 2)^2$. Check that all add up to n³.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A cube painted red on all faces is cut into 125 equal small cubes. How many small cubes have exactly one face painted?'), stem_md = 'A cube painted red on all faces is cut into 125 equal small cubes. How many small cubes have exactly one face painted?
-', solution_md = '**Idea:** One painted face = centre of each face: $6(n - 2)^2$.
+', solution_md = '**Answer: (D) 54.**
 
-**Steps:** $n = 5$: $6\times9 = 54$.
+### The idea
+$125 = 5^3$, so n = 5. One painted face have those cubes that lie in the **middle of a side**, away from all edges. Look at one side: 5 × 5 little squares. Take off the border: a field of 3 × 3 = 9 remains.
+
+### This question, step by step
+1. One side: $(5 - 2)^2 = 9$.
+2. Six sides: $6\times9 = 54$. Option **(D)**.
+
+### Why not the others
+- **(A) 36** = 12 × 3: those with **two** faces. The main trap: the edges taken for the faces.
+- **(B) 27** = 3³: those **inside**, without any paint.
+- **(C) 64** = 4³: a wrong n.
+
+So every wrong option belongs to another kind of cube. Write the four numbers down once, then the answer can''t be missed:
+
+| Painted | n = 5 |
+|---|---|
+| 3 | 8 |
+| 2 | 36 |
+| **1** | **54** |
+| 0 | 27 |
+| sum | 125 ✓ |
+
+### Which kind wins?
+For small n the edges are more (n = 3: 12 against 6), at n = 4 equal (24 and 24), after that the faces. For very large n nearly all are inside.
+
+That''s physics: a small grain has much surface for its volume. So fine dust burns quickly, and a small motor cools better than a big one.
+
+### Backwards
+"54 cubes have exactly one painted face. How many small cubes?" $6(n - 2)^2 = 54$ → n = 5 → 125.
+
+```remember
+One face = field without the border: $6(n - 2)^2$. Check that all add up to n³.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61725,15 +66149,67 @@ The number 27 was not needed at all! For 27, 64 or 1000 small cubes the answer i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Two positions of a die show: (1) 1 on top with 2 and 3 on the visible sides; (2) 1 on top with 4 and 5 on the visible sides. Which number is opposite 1?', 'Two positions of a die show: (1) 1 on top with 2 and 3 on the visible sides; (2) 1 on top with 4 and 5 on the visible sides. Which number is opposite 1?
-', '**Idea:** The numbers seen next to 1 are all adjacent to 1. A number has 4 neighbours and 1 opposite.
+', '**Answer: (B) 6.**
 
-**Steps:** 2, 3, 4, 5 all touch 1, so the only one left, **6**, is opposite 1.
+### The idea
+From one corner of a die you see three faces, and all three **touch** each other. Opposite faces never show together. So whoever is **seen** with 1 can''t be opposite 1.
+
+A face has 4 neighbours and 1 opposite.
+
+### This question, step by step
+1. Position 1: 2 and 3 touch 1.
+2. Position 2: 4 and 5 touch 1.
+3. Neighbours: 2, 3, 4, 5: all four found.
+4. Left: **6** → opposite 1. Option **(B)**.
+
+### Why not the others
+- **(A) Cannot be decided**: many think that two pictures aren''t enough. Here they are, for the four neighbours are all different. If the second picture showed 4 and **3**, one would be missing (5 or 6), and *then* it couldn''t be decided.
+- **(C) 2** and **(D) 4** are seen beside 1. Impossible. The main trap is to look at the two pictures and "turn" one into the other: not needed.
+
+### Shortcuts for dice
+- Two pictures with **one common face** in the same place: the others lie opposite in pairs.
+- *Standard die*: opposite faces add to **7**: 1 and 6, 2 and 5, 3 and 4. Use it only if the question says "standard".
+
+By the way, here 1 opposite 6 fits a standard die, but we didn''t use it. And 2 with 3, 4 with 5 say nothing yet about who is opposite 2.
+
+### Unfolded die
+In a strip of four in a net, the 1st and 3rd are opposite, and the 2nd and 4th.
+
+```remember
+**Seen together = neighbours.** Four neighbours known → the fifth is opposite.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Two positions of a die show: (1) 1 on top with 2 and 3 on the visible sides; (2) 1 on top with 4 and 5 on the visible sides. Which number is opposite 1?'), stem_md = 'Two positions of a die show: (1) 1 on top with 2 and 3 on the visible sides; (2) 1 on top with 4 and 5 on the visible sides. Which number is opposite 1?
-', solution_md = '**Idea:** The numbers seen next to 1 are all adjacent to 1. A number has 4 neighbours and 1 opposite.
+', solution_md = '**Answer: (B) 6.**
 
-**Steps:** 2, 3, 4, 5 all touch 1, so the only one left, **6**, is opposite 1.
+### The idea
+From one corner of a die you see three faces, and all three **touch** each other. Opposite faces never show together. So whoever is **seen** with 1 can''t be opposite 1.
+
+A face has 4 neighbours and 1 opposite.
+
+### This question, step by step
+1. Position 1: 2 and 3 touch 1.
+2. Position 2: 4 and 5 touch 1.
+3. Neighbours: 2, 3, 4, 5: all four found.
+4. Left: **6** → opposite 1. Option **(B)**.
+
+### Why not the others
+- **(A) Cannot be decided**: many think that two pictures aren''t enough. Here they are, for the four neighbours are all different. If the second picture showed 4 and **3**, one would be missing (5 or 6), and *then* it couldn''t be decided.
+- **(C) 2** and **(D) 4** are seen beside 1. Impossible. The main trap is to look at the two pictures and "turn" one into the other: not needed.
+
+### Shortcuts for dice
+- Two pictures with **one common face** in the same place: the others lie opposite in pairs.
+- *Standard die*: opposite faces add to **7**: 1 and 6, 2 and 5, 3 and 4. Use it only if the question says "standard".
+
+By the way, here 1 opposite 6 fits a standard die, but we didn''t use it. And 2 with 3, 4 with 5 say nothing yet about who is opposite 2.
+
+### Unfolded die
+In a strip of four in a net, the 1st and 3rd are opposite, and the 2nd and 4th.
+
+```remember
+**Seen together = neighbours.** Four neighbours known → the fifth is opposite.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61759,15 +66235,59 @@ The number 27 was not needed at all! For 27, 64 or 1000 small cubes the answer i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'On a die, 1 is adjacent to 2, 4 and 6. Which pair of numbers is certainly adjacent?', 'On a die, 1 is adjacent to 2, 4 and 6. Which pair of numbers is certainly adjacent?
-', '**Idea:** 1 has 4 neighbours; 2, 4, 6 are three of them, so the fourth is 3 or 5, and the other is opposite 1.
+', '**Answer: (A) 3 and 5.**
 
-**Steps:** The number opposite 1 touches every number except 1. So whichever of 3, 5 is opposite 1, it touches the other: **3 and 5** are adjacent for sure.
+### The idea
+Find the pair that is adjacent **for sure**, whatever the die looks like. 1 has four neighbours. Three are known: 2, 4, 6. The fourth is 3 or 5; the other one is opposite 1.
+
+### This question, step by step
+1. **Case 1**: 3 is opposite 1. A face touches all others except its opposite. So 3 touches 2, 4, **5**, 6.
+2. **Case 2**: 5 is opposite 1. So 5 touches 2, **3**, 4, 6.
+3. In both cases: **3 and 5 touch**. Option **(A)**.
+
+### Why not the others
+- **(B) 1 and 3** and **(D) 1 and 5**: each true in only one of the cases.
+- **(C) 2 and 4** is the main trap: both touch 1, so "they surely touch". Not so: 2 and 4 can be **opposite** each other, with 1 between them, like left and right wall with the ceiling between.
+
+### The method "in every case"
+For *certainly* or *must be true*: write all possible cases. What''s true in **all** of them is certain. What''s true in some is only possible.
+
+### A room
+You''re in a room: ceiling = 1. It touches the four walls. The floor is opposite. The floor touches every wall as well. So the opposite of 1 is a neighbour of all four neighbours of 1.
+
+And since one of 3, 5 is the floor and the other a wall, they touch. Done, in one sentence.
+
+```remember
+A face touches **all but one**. *Certain* = true in **every** case.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsr-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'On a die, 1 is adjacent to 2, 4 and 6. Which pair of numbers is certainly adjacent?'), stem_md = 'On a die, 1 is adjacent to 2, 4 and 6. Which pair of numbers is certainly adjacent?
-', solution_md = '**Idea:** 1 has 4 neighbours; 2, 4, 6 are three of them, so the fourth is 3 or 5, and the other is opposite 1.
+', solution_md = '**Answer: (A) 3 and 5.**
 
-**Steps:** The number opposite 1 touches every number except 1. So whichever of 3, 5 is opposite 1, it touches the other: **3 and 5** are adjacent for sure.
+### The idea
+Find the pair that is adjacent **for sure**, whatever the die looks like. 1 has four neighbours. Three are known: 2, 4, 6. The fourth is 3 or 5; the other one is opposite 1.
+
+### This question, step by step
+1. **Case 1**: 3 is opposite 1. A face touches all others except its opposite. So 3 touches 2, 4, **5**, 6.
+2. **Case 2**: 5 is opposite 1. So 5 touches 2, **3**, 4, 6.
+3. In both cases: **3 and 5 touch**. Option **(A)**.
+
+### Why not the others
+- **(B) 1 and 3** and **(D) 1 and 5**: each true in only one of the cases.
+- **(C) 2 and 4** is the main trap: both touch 1, so "they surely touch". Not so: 2 and 4 can be **opposite** each other, with 1 between them, like left and right wall with the ceiling between.
+
+### The method "in every case"
+For *certainly* or *must be true*: write all possible cases. What''s true in **all** of them is certain. What''s true in some is only possible.
+
+### A room
+You''re in a room: ceiling = 1. It touches the four walls. The floor is opposite. The floor touches every wall as well. So the opposite of 1 is a neighbour of all four neighbours of 1.
+
+And since one of 3, 5 is the floor and the other a wall, they touch. Done, in one sentence.
+
+```remember
+A face touches **all but one**. *Certain* = true in **every** case.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsr-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61793,15 +66313,77 @@ The number 27 was not needed at all! For 27, 64 or 1000 small cubes the answer i
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A triangle has three lines drawn from its top corner to the base, splitting it into 4 small triangles side by side. How many triangles are there in all?', 'A triangle has three lines drawn from its top corner to the base, splitting it into 4 small triangles side by side. How many triangles are there in all?
-', '**Idea:** Any choice of two of the 5 lines from the top corner (2 sides + 3 drawn lines) makes a triangle with the base.
+', '**Answer: (D) 10.**
 
-**Steps:** For $m = 4$ small triangles: $\frac{m(m + 1)}{2} = 10$.
+### The idea
+Don''t count wildly. Every triangle here has the **top corner** and a piece of the base. It is bordered by two of the lines that come from the top. Which two? Any two!
+
+Lines from the top: 2 sides + 3 drawn = **5**.
+
+### This question, step by step
+1. Choose 2 lines from 5: $\dfrac{5\times4}2 = 10$. Option **(D)**.
+2. Check by size: single ones 4, doubles 3, triples 2, the whole 1: $4 + 3 + 2 + 1 = 10$ ✓.
+
+### Why not the others
+- **(A) 4**: only the small ones. The main trap.
+- **(C) 7** = 4 + 3: the big ones forgotten.
+- **(B) 8**: lost two.
+
+```formula
+$$\frac{m(m + 1)}2 \quad (m = \text{small triangles side by side})$$
+```
+
+### If a line runs across, parallel to the base
+Then each choice gives a triangle at **each** level: with 1 cross line there are 2 levels: $10\times2 = 20$.
+
+### Other figures to know
+- Square with both diagonals: **8** triangles (4 small + 4 of two).
+- Triangle with sides in $n$ parts, full of small triangles: n = 2: 5, n = 3: 13, n = 4: 27.
+- Squares in a $n\times n$ board: $1^2 + 2^2 + \dots + n^2$: chess board 204.
+
+### Same thought elsewhere
+5 people shake hands: 10. 5 points on a line: 10 pieces. 5 stations: 10 kinds of fares. Always "choose 2 of 5".
+
+```remember
+Any **two lines** from the top make a triangle: choose 2 from 5 = 10.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A triangle has three lines drawn from its top corner to the base, splitting it into 4 small triangles side by side. How many triangles are there in all?'), stem_md = 'A triangle has three lines drawn from its top corner to the base, splitting it into 4 small triangles side by side. How many triangles are there in all?
-', solution_md = '**Idea:** Any choice of two of the 5 lines from the top corner (2 sides + 3 drawn lines) makes a triangle with the base.
+', solution_md = '**Answer: (D) 10.**
 
-**Steps:** For $m = 4$ small triangles: $\frac{m(m + 1)}{2} = 10$.
+### The idea
+Don''t count wildly. Every triangle here has the **top corner** and a piece of the base. It is bordered by two of the lines that come from the top. Which two? Any two!
+
+Lines from the top: 2 sides + 3 drawn = **5**.
+
+### This question, step by step
+1. Choose 2 lines from 5: $\dfrac{5\times4}2 = 10$. Option **(D)**.
+2. Check by size: single ones 4, doubles 3, triples 2, the whole 1: $4 + 3 + 2 + 1 = 10$ ✓.
+
+### Why not the others
+- **(A) 4**: only the small ones. The main trap.
+- **(C) 7** = 4 + 3: the big ones forgotten.
+- **(B) 8**: lost two.
+
+```formula
+$$\frac{m(m + 1)}2 \quad (m = \text{small triangles side by side})$$
+```
+
+### If a line runs across, parallel to the base
+Then each choice gives a triangle at **each** level: with 1 cross line there are 2 levels: $10\times2 = 20$.
+
+### Other figures to know
+- Square with both diagonals: **8** triangles (4 small + 4 of two).
+- Triangle with sides in $n$ parts, full of small triangles: n = 2: 5, n = 3: 13, n = 4: 27.
+- Squares in a $n\times n$ board: $1^2 + 2^2 + \dots + n^2$: chess board 204.
+
+### Same thought elsewhere
+5 people shake hands: 10. 5 points on a line: 10 pieces. 5 stations: 10 kinds of fares. Always "choose 2 of 5".
+
+```remember
+Any **two lines** from the top make a triangle: choose 2 from 5 = 10.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61913,13 +66495,71 @@ In a real school it is usually so. Our mind adds the *only* by itself. The exami
     VALUES (subj, tid, 'THEORY', 'Statement: "The government has decided to raise the price of petrol from next month." Conclusions: I. Petrol prices will be higher next month. II. People...', 'Statement: "The government has decided to raise the price of petrol from next month."
 
 Conclusions: I. Petrol prices will be higher next month. II. People will stop using cars.
-', '**Steps:** I is the plain result of the decision. II is a guess about people''s behaviour that the statement does not support.
+', '**Answer: (B) Only I follows.**
+
+### The idea
+A conclusion must **sit in the statement**. Think of the statement as a closed box: only what is inside may be taken out. Our knowledge about people, prices and politics stays outside.
+
+### This question, step by step
+1. **I**: "Prices will be higher next month." The government has *decided to raise the price from next month*. It''s the same thing in other words ✓.
+2. **II**: "People will stop using cars." Is a word about it in the box? No. And *stop* is very strong ✗.
+3. **Only I follows**. Option **(B)**.
+
+### Why not the others
+- **(D) Both** is the main trap. We think ahead: dearer petrol → less driving. Perhaps some will drive less. But *people will **stop** using cars*? Never.
+- **(A) Neither**: too careful: "perhaps they change the decision". In this type the statement is taken as **true**, and so carried out.
+- **(C)**: takes the guess and leaves the fact.
+
+### How strong are the words?
+| Usually follow | Usually don''t |
+|---|---|
+| the statement in other words | *all, none, never, only* |
+| *may, some, can* | what people will feel or do |
+| | what is good or bad |
+
+### Conclusion, assumption, action: don''t mix
+- *Conclusion*: comes **out of** the statement.
+- *Assumption*: was there **before** it.
+- *Course of action*: what to **do** next.
+
+```remember
+In the box or from my head? **Restated = follows. Guessed = doesn''t.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement: "The government has decided to raise the price of petrol from next month." Conclusions: I. Petrol prices will be higher next month. II. People...'), stem_md = 'Statement: "The government has decided to raise the price of petrol from next month."
 
 Conclusions: I. Petrol prices will be higher next month. II. People will stop using cars.
-', solution_md = '**Steps:** I is the plain result of the decision. II is a guess about people''s behaviour that the statement does not support.
+', solution_md = '**Answer: (B) Only I follows.**
+
+### The idea
+A conclusion must **sit in the statement**. Think of the statement as a closed box: only what is inside may be taken out. Our knowledge about people, prices and politics stays outside.
+
+### This question, step by step
+1. **I**: "Prices will be higher next month." The government has *decided to raise the price from next month*. It''s the same thing in other words ✓.
+2. **II**: "People will stop using cars." Is a word about it in the box? No. And *stop* is very strong ✗.
+3. **Only I follows**. Option **(B)**.
+
+### Why not the others
+- **(D) Both** is the main trap. We think ahead: dearer petrol → less driving. Perhaps some will drive less. But *people will **stop** using cars*? Never.
+- **(A) Neither**: too careful: "perhaps they change the decision". In this type the statement is taken as **true**, and so carried out.
+- **(C)**: takes the guess and leaves the fact.
+
+### How strong are the words?
+| Usually follow | Usually don''t |
+|---|---|
+| the statement in other words | *all, none, never, only* |
+| *may, some, can* | what people will feel or do |
+| | what is good or bad |
+
+### Conclusion, assumption, action: don''t mix
+- *Conclusion*: comes **out of** the statement.
+- *Assumption*: was there **before** it.
+- *Course of action*: what to **do** next.
+
+```remember
+In the box or from my head? **Restated = follows. Guessed = doesn''t.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61947,21 +66587,73 @@ Conclusions: I. Petrol prices will be higher next month. II. People will stop us
     VALUES (subj, tid, 'THEORY', 'Statement: "Some of the trains running today are late." Conclusions: I. All trains are late today. II. No train is on time today.', 'Statement: "Some of the trains running today are late."
 
 Conclusions: I. All trains are late today. II. No train is on time today.
-', '**Idea:** "Some" does not allow "all" or "no".
+', '**Answer: (A) Neither I nor II follows.**
 
-**Steps:** Both conclusions go too far.
+### The idea
+*Some* = at least one, perhaps more. About the rest we''re told **nothing**. Ten trains run; suppose three are late. The statement is true. Now test the conclusions in this picture.
 
-**Trap:** "Either I or II" is only for two conclusions where exactly one must be true.
+### This question, step by step
+1. **I**: *All* are late? In our picture seven are on time ✗.
+2. **II**: *No train is on time*? The same claim in other words! Seven are on time ✗.
+3. **Neither follows**. Option **(A)**.
+
+### Why not the others
+- **(D) Either I or II** is the main trap. It needs two conclusions of which **exactly one** must be true. Here I and II say the same: both are true together or false together. So they can''t be a pair of "either ... or".
+- **(B)** and **(C)**: from *some* to *all* is a jump.
+
+### When is "either ... or" right?
+1. Both have the **same subject and predicate**, and
+2. they''re **opposites**: *all A are B* / *some A are not B*; or *some A are B* / *no A is B*, and
+3. neither follows alone.
+
+Rewrite II: *No train is on time* = *All trains are late* = I. Not opposites.
+
+### What would follow?
+- *At least one train is late* ✓
+- *Not all trains are on time* ✓
+- *Some trains are on time*: **not** sure! Perhaps all are late: *some* doesn''t forbid *all*.
+
+The last one surprises. In daily talk "some" means "not all"; in logic it doesn''t.
+
+```remember
+**Some** never gives *all* or *none*. Same meaning twice ≠ either/or.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement: "Some of the trains running today are late." Conclusions: I. All trains are late today. II. No train is on time today.'), stem_md = 'Statement: "Some of the trains running today are late."
 
 Conclusions: I. All trains are late today. II. No train is on time today.
-', solution_md = '**Idea:** "Some" does not allow "all" or "no".
+', solution_md = '**Answer: (A) Neither I nor II follows.**
 
-**Steps:** Both conclusions go too far.
+### The idea
+*Some* = at least one, perhaps more. About the rest we''re told **nothing**. Ten trains run; suppose three are late. The statement is true. Now test the conclusions in this picture.
 
-**Trap:** "Either I or II" is only for two conclusions where exactly one must be true.
+### This question, step by step
+1. **I**: *All* are late? In our picture seven are on time ✗.
+2. **II**: *No train is on time*? The same claim in other words! Seven are on time ✗.
+3. **Neither follows**. Option **(A)**.
+
+### Why not the others
+- **(D) Either I or II** is the main trap. It needs two conclusions of which **exactly one** must be true. Here I and II say the same: both are true together or false together. So they can''t be a pair of "either ... or".
+- **(B)** and **(C)**: from *some* to *all* is a jump.
+
+### When is "either ... or" right?
+1. Both have the **same subject and predicate**, and
+2. they''re **opposites**: *all A are B* / *some A are not B*; or *some A are B* / *no A is B*, and
+3. neither follows alone.
+
+Rewrite II: *No train is on time* = *All trains are late* = I. Not opposites.
+
+### What would follow?
+- *At least one train is late* ✓
+- *Not all trains are on time* ✓
+- *Some trains are on time*: **not** sure! Perhaps all are late: *some* doesn''t forbid *all*.
+
+The last one surprises. In daily talk "some" means "not all"; in logic it doesn''t.
+
+```remember
+**Some** never gives *all* or *none*. Same meaning twice ≠ either/or.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -61989,17 +66681,77 @@ Conclusions: I. All trains are late today. II. No train is on time today.
     VALUES (subj, tid, 'THEORY', 'Statement: "Mohan will either go to Guwahati or to Shillong this weekend." Conclusions: I. Mohan will go to Guwahati. II. Mohan will not go to Guwahati.', 'Statement: "Mohan will either go to Guwahati or to Shillong this weekend."
 
 Conclusions: I. Mohan will go to Guwahati. II. Mohan will not go to Guwahati.
-', '**Idea:** I and II are opposites; exactly one of them must be true, but the statement does not say which.
+', '**Answer: (D) Either I or II follows.**
 
-**Steps:** So the answer is **either I or II**.
+### The idea
+A coin has two sides. I say: "It will be heads. Or it will not be heads." One of the two is **surely** right, but I don''t know which. That''s just the case here.
+
+### This question, step by step
+1. The statement: Guwahati **or** Shillong. Which? Not said.
+2. **I**: he goes to Guwahati: possible, not sure.
+3. **II**: he doesn''t go to Guwahati (so Shillong): possible, not sure.
+4. I and II are yes and no of the **same** thing: exactly one is true.
+5. **Either I or II follows**. Option **(D)**.
+
+### Why not the others
+- **(B) Neither** is the main trap. It''s true that neither is sure **alone**. But if the two together leave no gap, the better answer is *either I or II*.
+- **(C) Both**: yes and no at the same time? Impossible.
+- **(A) Only I**: only because Guwahati stands first.
+
+### The test in three questions
+1. Is I sure alone? No. Is II? No.
+2. Same person, same thing? Yes.
+3. Yes against no? Yes. → **either ... or**
+
+### If the conclusions were different
+I. *He goes to Guwahati.* II. *He goes to Shillong.* Again exactly one is true (by the statement) → either/or.
+
+I. *He goes to Guwahati.* II. *He goes to Delhi.* → both could be false → neither.
+
+### Electricity
+A switch is open or closed: two states, no third. That''s Boolean: $A + \bar A = 1$.
+
+```remember
+Not sure alone, but **yes against no** of the same thing → **either I or II**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsr-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement: "Mohan will either go to Guwahati or to Shillong this weekend." Conclusions: I. Mohan will go to Guwahati. II. Mohan will not go to Guwahati.'), stem_md = 'Statement: "Mohan will either go to Guwahati or to Shillong this weekend."
 
 Conclusions: I. Mohan will go to Guwahati. II. Mohan will not go to Guwahati.
-', solution_md = '**Idea:** I and II are opposites; exactly one of them must be true, but the statement does not say which.
+', solution_md = '**Answer: (D) Either I or II follows.**
 
-**Steps:** So the answer is **either I or II**.
+### The idea
+A coin has two sides. I say: "It will be heads. Or it will not be heads." One of the two is **surely** right, but I don''t know which. That''s just the case here.
+
+### This question, step by step
+1. The statement: Guwahati **or** Shillong. Which? Not said.
+2. **I**: he goes to Guwahati: possible, not sure.
+3. **II**: he doesn''t go to Guwahati (so Shillong): possible, not sure.
+4. I and II are yes and no of the **same** thing: exactly one is true.
+5. **Either I or II follows**. Option **(D)**.
+
+### Why not the others
+- **(B) Neither** is the main trap. It''s true that neither is sure **alone**. But if the two together leave no gap, the better answer is *either I or II*.
+- **(C) Both**: yes and no at the same time? Impossible.
+- **(A) Only I**: only because Guwahati stands first.
+
+### The test in three questions
+1. Is I sure alone? No. Is II? No.
+2. Same person, same thing? Yes.
+3. Yes against no? Yes. → **either ... or**
+
+### If the conclusions were different
+I. *He goes to Guwahati.* II. *He goes to Shillong.* Again exactly one is true (by the statement) → either/or.
+
+I. *He goes to Guwahati.* II. *He goes to Delhi.* → both could be false → neither.
+
+### Electricity
+A switch is open or closed: two states, no third. That''s Boolean: $A + \bar A = 1$.
+
+```remember
+Not sure alone, but **yes against no** of the same thing → **either I or II**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsr-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -62027,17 +66779,83 @@ Conclusions: I. Mohan will go to Guwahati. II. Mohan will not go to Guwahati.
     VALUES (subj, tid, 'THEORY', 'Statement: "Use our toothpaste for whiter teeth." (an advertisement) Assumptions: I. People want whiter teeth. II. Other toothpastes do not whiten teeth.', 'Statement: "Use our toothpaste for whiter teeth." (an advertisement)
 
 Assumptions: I. People want whiter teeth. II. Other toothpastes do not whiten teeth.
-', '**Idea:** An assumption is what the writer must take for granted. Test: if it were false, would the statement still make sense?
+', '**Answer: (C) Only I is implicit.**
 
-**Steps:** If nobody wanted whiter teeth, the advertisement would be pointless, so I is assumed. The advert does not need other brands to fail, so II is not.
+### The idea
+An **assumption** is what the speaker silently takes for granted. He doesn''t say it, because he thinks it''s clear. "Shut the window" assumes that it is open.
+
+**The test**: turn the assumption into its opposite. If the statement now becomes foolish, it was an assumption.
+
+### This question, step by step
+1. **I**: *People want whiter teeth.* Opposite: nobody wants them. Then the advertisement is money thrown away → **assumed** ✓.
+2. **II**: *Other toothpastes don''t whiten.* Opposite: others whiten as well. Is the advert now senseless? No, one can still sell one''s own ✗.
+3. **Only I**. Option **(C)**.
+
+### Why not the others
+- **(A) Both** is the main trap. Buyers often **feel** that an advert says "only ours". But the words are only "use our toothpaste".
+- **(B) Neither**: thinks that an advert is just talk.
+- **(D)**: the reverse.
+
+### The word that would change it
+"***Only*** our toothpaste gives you whiter teeth": now II is even **said**.
+
+### What adverts nearly always assume
+- people read or see them
+- people want the thing promised
+- people can buy it
+
+### What isn''t assumed
+- that others are bad
+- that **all** will buy
+- that it is the best
+
+### Assumption or conclusion?
+Before the sentence, or after it? Assumption lies **under** it, like a foundation; conclusion grows **out** of it, like a branch.
+
+```remember
+Turn it round: does the statement **fall**? Then it''s an assumption.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement: "Use our toothpaste for whiter teeth." (an advertisement) Assumptions: I. People want whiter teeth. II. Other toothpastes do not whiten teeth.'), stem_md = 'Statement: "Use our toothpaste for whiter teeth." (an advertisement)
 
 Assumptions: I. People want whiter teeth. II. Other toothpastes do not whiten teeth.
-', solution_md = '**Idea:** An assumption is what the writer must take for granted. Test: if it were false, would the statement still make sense?
+', solution_md = '**Answer: (C) Only I is implicit.**
 
-**Steps:** If nobody wanted whiter teeth, the advertisement would be pointless, so I is assumed. The advert does not need other brands to fail, so II is not.
+### The idea
+An **assumption** is what the speaker silently takes for granted. He doesn''t say it, because he thinks it''s clear. "Shut the window" assumes that it is open.
+
+**The test**: turn the assumption into its opposite. If the statement now becomes foolish, it was an assumption.
+
+### This question, step by step
+1. **I**: *People want whiter teeth.* Opposite: nobody wants them. Then the advertisement is money thrown away → **assumed** ✓.
+2. **II**: *Other toothpastes don''t whiten.* Opposite: others whiten as well. Is the advert now senseless? No, one can still sell one''s own ✗.
+3. **Only I**. Option **(C)**.
+
+### Why not the others
+- **(A) Both** is the main trap. Buyers often **feel** that an advert says "only ours". But the words are only "use our toothpaste".
+- **(B) Neither**: thinks that an advert is just talk.
+- **(D)**: the reverse.
+
+### The word that would change it
+"***Only*** our toothpaste gives you whiter teeth": now II is even **said**.
+
+### What adverts nearly always assume
+- people read or see them
+- people want the thing promised
+- people can buy it
+
+### What isn''t assumed
+- that others are bad
+- that **all** will buy
+- that it is the best
+
+### Assumption or conclusion?
+Before the sentence, or after it? Assumption lies **under** it, like a foundation; conclusion grows **out** of it, like a branch.
+
+```remember
+Turn it round: does the statement **fall**? Then it''s an assumption.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -62065,13 +66883,77 @@ Assumptions: I. People want whiter teeth. II. Other toothpastes do not whiten te
     VALUES (subj, tid, 'THEORY', 'Statement: "Please submit your application before 31 December so that it can be considered." Assumptions: I. Applications after 31 December may not be...', 'Statement: "Please submit your application before 31 December so that it can be considered."
 
 Assumptions: I. Applications after 31 December may not be considered. II. People can read and follow the notice.
-', '**Steps:** A deadline only makes sense if late forms may be left out (I), and a notice is written because the writer takes for granted that people will read and act on it (II).
+', '**Answer: (B) Both I and II are implicit.**
+
+### The idea
+A clerk pins up a notice. What does he silently believe? That somebody will **read** it, and that the date has a **meaning**. Without these he''d save the paper. Test each by turning it round.
+
+### This question, step by step
+1. **I**: *Late applications may not be considered.* Opposite: late ones are treated just the same. Then why write "before 31 December **so that** it can be considered"? Senseless → **assumed** ✓.
+2. **II**: *People can read and follow the notice.* Opposite: nobody can. Then the notice is useless → **assumed** ✓.
+3. **Both**. Option **(B)**.
+
+### Why not the others
+- **(C) Only I** is the main trap: II looks too simple to be an assumption. But just the simplest things are assumed: they are so clear that nobody says them.
+- **(D) Only II**: overlooks *so that it can be considered*.
+- **(A) Neither**.
+
+### Notice the soft word "may"
+*May not be considered* ✓. If I said: "Late applications will be **burnt**" or "will never be accepted in any case": too strong.
+
+### For every notice, order or request
+Assumed is always:
+- it reaches the people
+- they understand it
+- they **can** do it
+- it has some use
+
+"Please don''t walk on the grass" assumes that people might, and that they''ll listen.
+
+### Compare with the toothpaste type
+There II was about **others**: not needed. Here II is about the **readers**: needed.
+
+```remember
+Notice, order, advert → "people will read and can follow" is **always** assumed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement: "Please submit your application before 31 December so that it can be considered." Assumptions: I. Applications after 31 December may not be...'), stem_md = 'Statement: "Please submit your application before 31 December so that it can be considered."
 
 Assumptions: I. Applications after 31 December may not be considered. II. People can read and follow the notice.
-', solution_md = '**Steps:** A deadline only makes sense if late forms may be left out (I), and a notice is written because the writer takes for granted that people will read and act on it (II).
+', solution_md = '**Answer: (B) Both I and II are implicit.**
+
+### The idea
+A clerk pins up a notice. What does he silently believe? That somebody will **read** it, and that the date has a **meaning**. Without these he''d save the paper. Test each by turning it round.
+
+### This question, step by step
+1. **I**: *Late applications may not be considered.* Opposite: late ones are treated just the same. Then why write "before 31 December **so that** it can be considered"? Senseless → **assumed** ✓.
+2. **II**: *People can read and follow the notice.* Opposite: nobody can. Then the notice is useless → **assumed** ✓.
+3. **Both**. Option **(B)**.
+
+### Why not the others
+- **(C) Only I** is the main trap: II looks too simple to be an assumption. But just the simplest things are assumed: they are so clear that nobody says them.
+- **(D) Only II**: overlooks *so that it can be considered*.
+- **(A) Neither**.
+
+### Notice the soft word "may"
+*May not be considered* ✓. If I said: "Late applications will be **burnt**" or "will never be accepted in any case": too strong.
+
+### For every notice, order or request
+Assumed is always:
+- it reaches the people
+- they understand it
+- they **can** do it
+- it has some use
+
+"Please don''t walk on the grass" assumes that people might, and that they''ll listen.
+
+### Compare with the toothpaste type
+There II was about **others**: not needed. Here II is about the **readers**: needed.
+
+```remember
+Notice, order, advert → "people will read and can follow" is **always** assumed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -62099,17 +66981,75 @@ Assumptions: I. Applications after 31 December may not be considered. II. People
     VALUES (subj, tid, 'THEORY', 'Statement: "Many villages in the district were flooded after heavy rain." Courses of action: I. The district administration should send relief to the...', 'Statement: "Many villages in the district were flooded after heavy rain."
 
 Courses of action: I. The district administration should send relief to the flooded villages. II. All the villages should be moved to another district.
-', '**Idea:** A course of action must be practical and solve the problem in the statement.
+', '**Answer: (A) Only I follows.**
 
-**Steps:** Relief (I) is practical and needed. Moving all villages (II) is extreme and impractical.
+### The idea
+You''re the officer in charge. A problem lies on the table. Two proposals. Stamp *yes* only if the step
+
+1. **helps** with this problem,
+2. can really be **done**, and
+3. isn''t bigger than the problem.
+
+### This question, step by step
+1. **I**: send relief: food, boats, medicine. Helps ✓, can be done ✓, right size ✓.
+2. **II**: move **all** villages to another district. Thousands of families, fields, schools. Can''t be done, and the flood goes in two weeks ✗.
+3. **Only I**. Option **(A)**.
+
+### Why not the others
+- **(C) Both** is the main trap. "Then the problem is solved for ever!" Yes, but one doesn''t cut off the head because of a headache.
+- **(D) Neither**: relief is just the first duty of the administration.
+- **(B)**: skips the simple thing.
+
+### Words that make you careful
+*all, immediately ban, close down for ever, punish everyone, shift the whole city*: nearly always wrong. *inquire, set up a committee, send help, warn, repair, make people aware*: nearly always right.
+
+### Other checks
+- Don''t doubt the facts: "First find out whether it rained" ✗.
+- An action may cure the **trouble now** (relief) or the **cause** (stronger embankments). Both kinds are accepted.
+- A step that makes a new, bigger problem ✗.
+
+"The embankments should be checked and repaired" would follow here too.
+
+```remember
+Helps + **can be done** + right size = yes. *All, ban, for ever* = usually no.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement: "Many villages in the district were flooded after heavy rain." Courses of action: I. The district administration should send relief to the...'), stem_md = 'Statement: "Many villages in the district were flooded after heavy rain."
 
 Courses of action: I. The district administration should send relief to the flooded villages. II. All the villages should be moved to another district.
-', solution_md = '**Idea:** A course of action must be practical and solve the problem in the statement.
+', solution_md = '**Answer: (A) Only I follows.**
 
-**Steps:** Relief (I) is practical and needed. Moving all villages (II) is extreme and impractical.
+### The idea
+You''re the officer in charge. A problem lies on the table. Two proposals. Stamp *yes* only if the step
+
+1. **helps** with this problem,
+2. can really be **done**, and
+3. isn''t bigger than the problem.
+
+### This question, step by step
+1. **I**: send relief: food, boats, medicine. Helps ✓, can be done ✓, right size ✓.
+2. **II**: move **all** villages to another district. Thousands of families, fields, schools. Can''t be done, and the flood goes in two weeks ✗.
+3. **Only I**. Option **(A)**.
+
+### Why not the others
+- **(C) Both** is the main trap. "Then the problem is solved for ever!" Yes, but one doesn''t cut off the head because of a headache.
+- **(D) Neither**: relief is just the first duty of the administration.
+- **(B)**: skips the simple thing.
+
+### Words that make you careful
+*all, immediately ban, close down for ever, punish everyone, shift the whole city*: nearly always wrong. *inquire, set up a committee, send help, warn, repair, make people aware*: nearly always right.
+
+### Other checks
+- Don''t doubt the facts: "First find out whether it rained" ✗.
+- An action may cure the **trouble now** (relief) or the **cause** (stronger embankments). Both kinds are accepted.
+- A step that makes a new, bigger problem ✗.
+
+"The embankments should be checked and repaired" would follow here too.
+
+```remember
+Helps + **can be done** + right size = yes. *All, ban, for ever* = usually no.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -62137,17 +67077,69 @@ Courses of action: I. The district administration should send relief to the floo
     VALUES (subj, tid, 'THEORY', 'Events: (A) The price of onions rose sharply in the market. (B) Heavy rain damaged the onion crop in the main growing states. Which is true?', 'Events: (A) The price of onions rose sharply in the market. (B) Heavy rain damaged the onion crop in the main growing states.
 
 Which is true?
-', '**Idea:** Ask which event leads to the other.
+', '**Answer: (D) B is the cause and A is its effect.**
 
-**Steps:** A damaged crop means less supply, which pushes prices up: B causes A.
+### The idea
+Two pieces of news, and one of them may have pushed the other. Ask with the little word ***so***: "A, **so** B" or "B, **so** A". Which one sounds sensible?
+
+### This question, step by step
+1. "Onions became dear, **so** it rained heavily"? Nonsense: no market can make rain.
+2. "Rain damaged the crop, **so** onions became dear" ✓: less supply, same demand → higher price.
+3. **B is the cause, A is the effect**. Option **(D)**.
+
+### Why not the others
+- **(A)** is the main trap: A stands first in the text, so it''s felt as first in time. The order on the paper means nothing.
+- **(B) Common cause** would fit: *onion prices rose* / *potato prices rose* (both from the rain).
+- **(C) Independent**: would fit: *onion prices rose* / *a new bridge was opened*.
+
+### Three checks
+1. **Time**: the cause comes first. Rain in October, prices in November.
+2. **Way**: can I tell the steps between? Rain → rotten onions → fewer trucks → higher price ✓.
+3. **Place**: *main growing states*: these words are given so that the whole market is touched. In only one village it would not be enough.
+
+### Nature or man
+If one of the two is an event of **nature** (rain, drought, earthquake), it''s nearly always the cause.
+
+### Caution in life
+Two things at the same time needn''t have to do with each other. *Correlation isn''t causation.*
+
+```remember
+Say it with ***so***. Rain can lift prices; prices can''t make rain.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsr-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Events: (A) The price of onions rose sharply in the market. (B) Heavy rain damaged the onion crop in the main growing states. Which is true?'), stem_md = 'Events: (A) The price of onions rose sharply in the market. (B) Heavy rain damaged the onion crop in the main growing states.
 
 Which is true?
-', solution_md = '**Idea:** Ask which event leads to the other.
+', solution_md = '**Answer: (D) B is the cause and A is its effect.**
 
-**Steps:** A damaged crop means less supply, which pushes prices up: B causes A.
+### The idea
+Two pieces of news, and one of them may have pushed the other. Ask with the little word ***so***: "A, **so** B" or "B, **so** A". Which one sounds sensible?
+
+### This question, step by step
+1. "Onions became dear, **so** it rained heavily"? Nonsense: no market can make rain.
+2. "Rain damaged the crop, **so** onions became dear" ✓: less supply, same demand → higher price.
+3. **B is the cause, A is the effect**. Option **(D)**.
+
+### Why not the others
+- **(A)** is the main trap: A stands first in the text, so it''s felt as first in time. The order on the paper means nothing.
+- **(B) Common cause** would fit: *onion prices rose* / *potato prices rose* (both from the rain).
+- **(C) Independent**: would fit: *onion prices rose* / *a new bridge was opened*.
+
+### Three checks
+1. **Time**: the cause comes first. Rain in October, prices in November.
+2. **Way**: can I tell the steps between? Rain → rotten onions → fewer trucks → higher price ✓.
+3. **Place**: *main growing states*: these words are given so that the whole market is touched. In only one village it would not be enough.
+
+### Nature or man
+If one of the two is an event of **nature** (rain, drought, earthquake), it''s nearly always the cause.
+
+### Caution in life
+Two things at the same time needn''t have to do with each other. *Correlation isn''t causation.*
+
+```remember
+Say it with ***so***. Rain can lift prices; prices can''t make rain.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsr-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -62265,17 +67257,73 @@ What does **not** follow is *All tables are pens*. The big circle does not lie i
     VALUES (subj, tid, 'THEORY', 'Statements: All cats are dogs. Some dogs are rats. Conclusions: I. Some cats are rats. II. Some rats are dogs.', 'Statements: All cats are dogs. Some dogs are rats.
 
 Conclusions: I. Some cats are rats. II. Some rats are dogs.
-', '**Idea:** Draw the Venn diagram where the conclusion could be false. If you can, it does not follow.
+', '**Answer: (B) Only II follows.**
 
-**Steps:** The rats that are dogs may lie outside the cats circle, so I need not be true. II is just "some dogs are rats" turned round, so it follows.
+### The idea
+Draw circles. *All cats are dogs*: the cat circle lies **inside** the dog circle. *Some dogs are rats*: the rat circle cuts the dog circle **somewhere**. Does it reach the cats? We don''t know!
+
+### This question, step by step
+1. **I**: some cats are rats? Draw the rats at the other end of the dog circle, far from the cats. Both statements are true, and I is false ✗.
+2. **II**: some rats are dogs? The piece where they overlap belongs to both. *Some dogs are rats* turned round ✓.
+3. **Only II follows**. Option **(B)**.
+
+### Why not the others
+- **(D) Both** is the main trap: "cats are dogs, dogs are rats, so cats are rats". The chain breaks at the word *some*.
+- **(C) Only I**, **(A) Neither**: overlook the simple turning round.
+
+### When does a chain hold?
+| First | Second | Result |
+|---|---|---|
+| all A are B | **all** B are C | all A are C ✓ |
+| all A are B | **no** B is C | no A is C ✓ |
+| some A are B | **all** B are C | some A are C ✓ |
+| all A are B | **some** B are C | **nothing** ✗ |
+| some A are B | some B are C | **nothing** ✗ |
+
+The second line must begin with *all* or *no* for the middle thing (B). If it says *some B*, the chain is broken.
+
+### How to kill a conclusion
+Find **one** drawing where it fails. One is enough. To prove it, it must hold in **all** drawings.
+
+```remember
+The second statement says **some** → no chain. *Some A are B* turns round: **some B are A**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statements: All cats are dogs. Some dogs are rats. Conclusions: I. Some cats are rats. II. Some rats are dogs.'), stem_md = 'Statements: All cats are dogs. Some dogs are rats.
 
 Conclusions: I. Some cats are rats. II. Some rats are dogs.
-', solution_md = '**Idea:** Draw the Venn diagram where the conclusion could be false. If you can, it does not follow.
+', solution_md = '**Answer: (B) Only II follows.**
 
-**Steps:** The rats that are dogs may lie outside the cats circle, so I need not be true. II is just "some dogs are rats" turned round, so it follows.
+### The idea
+Draw circles. *All cats are dogs*: the cat circle lies **inside** the dog circle. *Some dogs are rats*: the rat circle cuts the dog circle **somewhere**. Does it reach the cats? We don''t know!
+
+### This question, step by step
+1. **I**: some cats are rats? Draw the rats at the other end of the dog circle, far from the cats. Both statements are true, and I is false ✗.
+2. **II**: some rats are dogs? The piece where they overlap belongs to both. *Some dogs are rats* turned round ✓.
+3. **Only II follows**. Option **(B)**.
+
+### Why not the others
+- **(D) Both** is the main trap: "cats are dogs, dogs are rats, so cats are rats". The chain breaks at the word *some*.
+- **(C) Only I**, **(A) Neither**: overlook the simple turning round.
+
+### When does a chain hold?
+| First | Second | Result |
+|---|---|---|
+| all A are B | **all** B are C | all A are C ✓ |
+| all A are B | **no** B is C | no A is C ✓ |
+| some A are B | **all** B are C | some A are C ✓ |
+| all A are B | **some** B are C | **nothing** ✗ |
+| some A are B | some B are C | **nothing** ✗ |
+
+The second line must begin with *all* or *no* for the middle thing (B). If it says *some B*, the chain is broken.
+
+### How to kill a conclusion
+Find **one** drawing where it fails. One is enough. To prove it, it must hold in **all** drawings.
+
+```remember
+The second statement says **some** → no chain. *Some A are B* turns round: **some B are A**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -62303,17 +67351,73 @@ Conclusions: I. Some cats are rats. II. Some rats are dogs.
     VALUES (subj, tid, 'THEORY', 'Statements: No apple is a mango. All mangoes are fruits. Conclusions: I. No apple is a fruit. II. Some fruits are not apples.', 'Statements: No apple is a mango. All mangoes are fruits.
 
 Conclusions: I. No apple is a fruit. II. Some fruits are not apples.
-', '**Idea:** No A is B + all B are C → **some C are not A** (the mangoes are fruits that are not apples).
+', '**Answer: (A) Only II follows.**
 
-**Steps:** II follows. I does not: apples may still be fruits (outside the mango circle but inside the fruit circle).
+### The idea
+Circles: the mangoes lie **inside** the fruits. The apples don''t touch the mangoes. But where are the apples otherwise? Perhaps among the fruits (as in life), perhaps outside. The statements don''t tell.
+
+### This question, step by step
+1. **I**: *No apple is a fruit*? Draw apples inside the fruit circle, beside the mangoes: allowed! So I isn''t sure ✗.
+2. **II**: *Some fruits are not apples*? Look at the mangoes: they **are** fruits and they are **not** apples. There they are: some fruits that aren''t apples ✓.
+3. **Only II**. Option **(A)**.
+
+### Why not the others
+- **(B) Only I** and **(C) Both**: "apples aren''t mangoes, mangoes are fruits, so apples aren''t fruits". The main trap: a *no* wanders on wrongly. (In life it''s false as well, a good warning.)
+- **(D) Neither**: II is hard to see, for it speaks from the side of the fruits.
+
+### The hidden rule
+
+```formula
+**No** A is B + **all** B are C → **some C are not A**
+```
+
+The conclusion runs **backwards**: from C to A. *Some A are not C* wouldn''t follow!
+
+### Who gives the proof?
+Always look at the **middle** thing (mango). It''s in both sentences, so it''s the witness: what can it tell about the other two?
+
+### In numbers
+Mangoes 5, other fruits unknown. At least 5 fruits aren''t apples. Sure.
+
+```remember
+No A is B, all B are C → **some C are not A**. The middle thing is the witness.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statements: No apple is a mango. All mangoes are fruits. Conclusions: I. No apple is a fruit. II. Some fruits are not apples.'), stem_md = 'Statements: No apple is a mango. All mangoes are fruits.
 
 Conclusions: I. No apple is a fruit. II. Some fruits are not apples.
-', solution_md = '**Idea:** No A is B + all B are C → **some C are not A** (the mangoes are fruits that are not apples).
+', solution_md = '**Answer: (A) Only II follows.**
 
-**Steps:** II follows. I does not: apples may still be fruits (outside the mango circle but inside the fruit circle).
+### The idea
+Circles: the mangoes lie **inside** the fruits. The apples don''t touch the mangoes. But where are the apples otherwise? Perhaps among the fruits (as in life), perhaps outside. The statements don''t tell.
+
+### This question, step by step
+1. **I**: *No apple is a fruit*? Draw apples inside the fruit circle, beside the mangoes: allowed! So I isn''t sure ✗.
+2. **II**: *Some fruits are not apples*? Look at the mangoes: they **are** fruits and they are **not** apples. There they are: some fruits that aren''t apples ✓.
+3. **Only II**. Option **(A)**.
+
+### Why not the others
+- **(B) Only I** and **(C) Both**: "apples aren''t mangoes, mangoes are fruits, so apples aren''t fruits". The main trap: a *no* wanders on wrongly. (In life it''s false as well, a good warning.)
+- **(D) Neither**: II is hard to see, for it speaks from the side of the fruits.
+
+### The hidden rule
+
+```formula
+**No** A is B + **all** B are C → **some C are not A**
+```
+
+The conclusion runs **backwards**: from C to A. *Some A are not C* wouldn''t follow!
+
+### Who gives the proof?
+Always look at the **middle** thing (mango). It''s in both sentences, so it''s the witness: what can it tell about the other two?
+
+### In numbers
+Mangoes 5, other fruits unknown. At least 5 fruits aren''t apples. Sure.
+
+```remember
+No A is B, all B are C → **some C are not A**. The middle thing is the witness.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -62341,17 +67445,79 @@ Conclusions: I. No apple is a fruit. II. Some fruits are not apples.
     VALUES (subj, tid, 'THEORY', 'Statements: Some teachers are singers. Some singers are dancers. Conclusions: I. Some teachers are dancers. II. No teacher is a dancer.', 'Statements: Some teachers are singers. Some singers are dancers.
 
 Conclusions: I. Some teachers are dancers. II. No teacher is a dancer.
-', '**Idea:** Two "some" statements give no definite link between teachers and dancers. But I and II are exact opposites (some are / none are), so one of them must be true.
+', '**Answer: (D) Either I or II follows.**
 
-**Steps:** Neither follows by itself, and they form a complementary pair: **either I or II**.
+### The idea
+Two circles overlap: teachers and singers. Singers and dancers overlap too. But teachers and dancers? They may touch, or not. *Some* and *some* give no chain.
+
+Then look at the two conclusions: **some are** / **none is**. Yes and no of the same thing!
+
+### This question, step by step
+1. **I** alone: not sure. **II** alone: not sure.
+2. Same subject (teachers), same predicate (dancers)? Yes.
+3. *Some are* against *none is*: there''s no third way.
+4. **Either I or II follows**. Option **(D)**.
+
+### Why not the others
+- **(B) Neither** is the main trap: right up to step 1, then stopped too early.
+- **(A) Only I**: a chain over two *some*: doesn''t hold.
+- **(C) Both**: contradiction.
+
+### Which pairs are true opposites?
+| Pair | Either/or? |
+|---|---|
+| **some** A are B / **no** A is B | ✓ |
+| **all** A are B / **some** A are **not** B | ✓ |
+| all A are B / **no** A is B | ✗ (perhaps half of them) |
+| some A are B / some A are not B | usually ✗ for "exactly one": both can be true |
+
+(For the last pair, some books accept *either-or*, because at least one must be true. APSC-type papers mostly use the first two pairs.)
+
+### And with names changed?
+"Some teachers are dancers / No **dancer is a teacher**": the same as II turned round → still a pair ✓.
+
+```remember
+*Some ... some* → no chain. Then check: **some / no** of the same pair → **either-or**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsr-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statements: Some teachers are singers. Some singers are dancers. Conclusions: I. Some teachers are dancers. II. No teacher is a dancer.'), stem_md = 'Statements: Some teachers are singers. Some singers are dancers.
 
 Conclusions: I. Some teachers are dancers. II. No teacher is a dancer.
-', solution_md = '**Idea:** Two "some" statements give no definite link between teachers and dancers. But I and II are exact opposites (some are / none are), so one of them must be true.
+', solution_md = '**Answer: (D) Either I or II follows.**
 
-**Steps:** Neither follows by itself, and they form a complementary pair: **either I or II**.
+### The idea
+Two circles overlap: teachers and singers. Singers and dancers overlap too. But teachers and dancers? They may touch, or not. *Some* and *some* give no chain.
+
+Then look at the two conclusions: **some are** / **none is**. Yes and no of the same thing!
+
+### This question, step by step
+1. **I** alone: not sure. **II** alone: not sure.
+2. Same subject (teachers), same predicate (dancers)? Yes.
+3. *Some are* against *none is*: there''s no third way.
+4. **Either I or II follows**. Option **(D)**.
+
+### Why not the others
+- **(B) Neither** is the main trap: right up to step 1, then stopped too early.
+- **(A) Only I**: a chain over two *some*: doesn''t hold.
+- **(C) Both**: contradiction.
+
+### Which pairs are true opposites?
+| Pair | Either/or? |
+|---|---|
+| **some** A are B / **no** A is B | ✓ |
+| **all** A are B / **some** A are **not** B | ✓ |
+| all A are B / **no** A is B | ✗ (perhaps half of them) |
+| some A are B / some A are not B | usually ✗ for "exactly one": both can be true |
+
+(For the last pair, some books accept *either-or*, because at least one must be true. APSC-type papers mostly use the first two pairs.)
+
+### And with names changed?
+"Some teachers are dancers / No **dancer is a teacher**": the same as II turned round → still a pair ✓.
+
+```remember
+*Some ... some* → no chain. Then check: **some / no** of the same pair → **either-or**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsr-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -62379,17 +67545,91 @@ Conclusions: I. Some teachers are dancers. II. No teacher is a dancer.
     VALUES (subj, tid, 'THEORY', 'Statements: All engineers are graduates. No graduate is illiterate. Conclusion: ?', 'Statements: All engineers are graduates. No graduate is illiterate.
 
 Conclusion: ?
-', '**Idea:** All A are B + no B is C → no A is C.
+', '**Answer: (C) No engineer is illiterate.**
 
-**Steps:** Engineers sit inside the graduates circle, which does not touch the illiterate circle: no engineer is illiterate.
+### The idea
+Three circles. Engineers lie **inside** graduates. The circle of the illiterate stands apart and doesn''t touch the graduates. If it doesn''t touch the big circle, it can''t touch the small one inside.
+
+It''s like a house: if the thief can''t get into the house, he can''t be in the kitchen.
+
+### This question, step by step
+1. All engineers are graduates (A inside B).
+2. No graduate is illiterate (B and C apart).
+3. So **no engineer is illiterate**. Option **(C)**.
+
+### Why not the others
+- **(A) All graduates are engineers**: the first statement turned round. The main trap: *all A are B* never gives *all B are A*. Many graduates studied history.
+- **(B) Some illiterates are graduates**: just what statement 2 forbids.
+- **(D) Some engineers are illiterate**: the opposite of the result.
+
+```formula
+**all** A are B + **no** B is C → **no** A is C
+```
+
+### May I turn it round?
+*No* works in both directions: *No illiterate is an engineer* ✓. *All* doesn''t.
+
+| | Turned round |
+|---|---|
+| all A are B | some B are A |
+| no A is B | no B is A |
+| some A are B | some B are A |
+| some A are **not** B | nothing! |
+
+### More that follows
+*Some graduates are not illiterate* ✓. *Some graduates are engineers* ✓.
+
+### Same in life
+All substations are fenced areas; no fenced area is open to visitors → no substation is open to visitors.
+
+```remember
+Inside a circle that nobody touches → **nobody touches you**. all + no = **no**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statements: All engineers are graduates. No graduate is illiterate. Conclusion: ?'), stem_md = 'Statements: All engineers are graduates. No graduate is illiterate.
 
 Conclusion: ?
-', solution_md = '**Idea:** All A are B + no B is C → no A is C.
+', solution_md = '**Answer: (C) No engineer is illiterate.**
 
-**Steps:** Engineers sit inside the graduates circle, which does not touch the illiterate circle: no engineer is illiterate.
+### The idea
+Three circles. Engineers lie **inside** graduates. The circle of the illiterate stands apart and doesn''t touch the graduates. If it doesn''t touch the big circle, it can''t touch the small one inside.
+
+It''s like a house: if the thief can''t get into the house, he can''t be in the kitchen.
+
+### This question, step by step
+1. All engineers are graduates (A inside B).
+2. No graduate is illiterate (B and C apart).
+3. So **no engineer is illiterate**. Option **(C)**.
+
+### Why not the others
+- **(A) All graduates are engineers**: the first statement turned round. The main trap: *all A are B* never gives *all B are A*. Many graduates studied history.
+- **(B) Some illiterates are graduates**: just what statement 2 forbids.
+- **(D) Some engineers are illiterate**: the opposite of the result.
+
+```formula
+**all** A are B + **no** B is C → **no** A is C
+```
+
+### May I turn it round?
+*No* works in both directions: *No illiterate is an engineer* ✓. *All* doesn''t.
+
+| | Turned round |
+|---|---|
+| all A are B | some B are A |
+| no A is B | no B is A |
+| some A are B | some B are A |
+| some A are **not** B | nothing! |
+
+### More that follows
+*Some graduates are not illiterate* ✓. *Some graduates are engineers* ✓.
+
+### Same in life
+All substations are fenced areas; no fenced area is open to visitors → no substation is open to visitors.
+
+```remember
+Inside a circle that nobody touches → **nobody touches you**. all + no = **no**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -62557,11 +67797,81 @@ One **unbroken chain** of > signs → everything is decided. Two people hanging 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Among P, Q, R and S, P is richer than Q but poorer than R. S is richer than R. Who is the richest?', 'Among P, Q, R and S, P is richer than Q but poorer than R. S is richer than R. Who is the richest?
-', '**Steps:** R > P > Q, and S > R, so S > R > P > Q: **S** is the richest.
+', '**Answer: (D) S.**
+
+### The idea
+Don''t keep it in your head. Draw a ladder, and put each new person on it as you read.
+
+### This question, step by step
+1. "P is richer than Q": P above Q.
+2. "but poorer than R": R above P. So R > P > Q.
+3. "S is richer than R": S above R.
+4. **S > R > P > Q**. The richest: **S**. Option **(D)**.
+
+### Why not the others
+- **(A) R** is the main trap: whoever stops after the first sentence has R on top. The last fact turned it over.
+- **(B) P** is only named first.
+- **(C) Q** is the **poorest**.
+
+### Look at the subject of "but"
+*P is richer than Q **but poorer than R***: the second half still speaks of **P**, not of Q.
+
+### Next questions from the same facts
+- The second richest: R.
+- How many are poorer than R? Two.
+- Between S and P stands: R.
+
+### If a place stays open
+"P > Q, R > Q": then P and R can''t be compared. Draw them side by side and wait. If nothing comes, "cannot be decided" is the answer.
+
+### Reading help
+Use one sign only, > for "more". *Poorer, younger, shorter, slower* turn round: "P is poorer than R" → R > P. If you write < and > mixed, you''ll slip.
+
+### Same type
+Heights, ages, marks, speed, floors of a house. All are ladders.
+
+```remember
+One ladder, one sign **>**. Read to the **last** sentence before you answer.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsr-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Among P, Q, R and S, P is richer than Q but poorer than R. S is richer than R. Who is the richest?'), stem_md = 'Among P, Q, R and S, P is richer than Q but poorer than R. S is richer than R. Who is the richest?
-', solution_md = '**Steps:** R > P > Q, and S > R, so S > R > P > Q: **S** is the richest.
+', solution_md = '**Answer: (D) S.**
+
+### The idea
+Don''t keep it in your head. Draw a ladder, and put each new person on it as you read.
+
+### This question, step by step
+1. "P is richer than Q": P above Q.
+2. "but poorer than R": R above P. So R > P > Q.
+3. "S is richer than R": S above R.
+4. **S > R > P > Q**. The richest: **S**. Option **(D)**.
+
+### Why not the others
+- **(A) R** is the main trap: whoever stops after the first sentence has R on top. The last fact turned it over.
+- **(B) P** is only named first.
+- **(C) Q** is the **poorest**.
+
+### Look at the subject of "but"
+*P is richer than Q **but poorer than R***: the second half still speaks of **P**, not of Q.
+
+### Next questions from the same facts
+- The second richest: R.
+- How many are poorer than R? Two.
+- Between S and P stands: R.
+
+### If a place stays open
+"P > Q, R > Q": then P and R can''t be compared. Draw them side by side and wait. If nothing comes, "cannot be decided" is the answer.
+
+### Reading help
+Use one sign only, > for "more". *Poorer, younger, shorter, slower* turn round: "P is poorer than R" → R > P. If you write < and > mixed, you''ll slip.
+
+### Same type
+Heights, ages, marks, speed, floors of a house. All are ladders.
+
+```remember
+One ladder, one sign **>**. Read to the **last** sentence before you answer.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsr-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -62587,15 +67897,75 @@ One **unbroken chain** of > signs → everything is decided. Two people hanging 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In a class, Anil ranks 12th from the top and 18th from the bottom. How many students are there in the class?', 'In a class, Anil ranks 12th from the top and 18th from the bottom. How many students are there in the class?
-', '**Idea:** Total = rank from top + rank from bottom − 1 (Anil is counted twice).
+', '**Answer: (C) 29.**
 
-**Steps:** 12 + 18 − 1 = 29.
+### The idea
+Anil stands in the row and counts. Before him 11 pupils (he''s the 12th). Behind him 17 (he''s the 18th from the end). And he himself: **once**.
+
+### This question, step by step
+1. $11 + 1 + 17 = 29$. Option **(C)**.
+2. Short: $12 + 18 - 1 = 29$, for in 12 and in 18 Anil is counted, so twice.
+
+### Why not the others
+- **(D) 30** = 12 + 18: Anil is there twice. The main trap.
+- **(A) 28** = 30 − 2: taken away twice.
+- **(B) 31** = 30 + 1.
+
+```formula
+total = from top + from bottom − 1
+```
+
+### Test with a tiny class
+Three pupils; the middle one is 2nd from the top and 2nd from the bottom: 2 + 2 − 1 = 3 ✓. If you forget a formula, make a small case: takes three seconds.
+
+### The other forms
+- *Total 40, 12th from the top. From the bottom?* $40 - 12 + 1 = 29$.
+- *A is 10th from the left, B 12th from the right, 5 between them*: if they don''t overlap: $10 + 12 + 5 = 27$. If they do overlap: $10 + 12 - 5 - 2 = 15$. Two answers: look at what is said.
+- *They change places*, and A is now 20th from the left: total = new place of A from the left + old place of B from the right − 1.
+- *"passed", "failed"*: 12th among those who passed: add the failed ones.
+
+### Fence posts
+100 m of wire, a pole every 10 m: 11 poles, not 10. The same little 1.
+
+```remember
+Both ranks count him → **− 1**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsr-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In a class, Anil ranks 12th from the top and 18th from the bottom. How many students are there in the class?'), stem_md = 'In a class, Anil ranks 12th from the top and 18th from the bottom. How many students are there in the class?
-', solution_md = '**Idea:** Total = rank from top + rank from bottom − 1 (Anil is counted twice).
+', solution_md = '**Answer: (C) 29.**
 
-**Steps:** 12 + 18 − 1 = 29.
+### The idea
+Anil stands in the row and counts. Before him 11 pupils (he''s the 12th). Behind him 17 (he''s the 18th from the end). And he himself: **once**.
+
+### This question, step by step
+1. $11 + 1 + 17 = 29$. Option **(C)**.
+2. Short: $12 + 18 - 1 = 29$, for in 12 and in 18 Anil is counted, so twice.
+
+### Why not the others
+- **(D) 30** = 12 + 18: Anil is there twice. The main trap.
+- **(A) 28** = 30 − 2: taken away twice.
+- **(B) 31** = 30 + 1.
+
+```formula
+total = from top + from bottom − 1
+```
+
+### Test with a tiny class
+Three pupils; the middle one is 2nd from the top and 2nd from the bottom: 2 + 2 − 1 = 3 ✓. If you forget a formula, make a small case: takes three seconds.
+
+### The other forms
+- *Total 40, 12th from the top. From the bottom?* $40 - 12 + 1 = 29$.
+- *A is 10th from the left, B 12th from the right, 5 between them*: if they don''t overlap: $10 + 12 + 5 = 27$. If they do overlap: $10 + 12 - 5 - 2 = 15$. Two answers: look at what is said.
+- *They change places*, and A is now 20th from the left: total = new place of A from the left + old place of B from the right − 1.
+- *"passed", "failed"*: 12th among those who passed: add the failed ones.
+
+### Fence posts
+100 m of wire, a pole every 10 m: 11 poles, not 10. The same little 1.
+
+```remember
+Both ranks count him → **− 1**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsr-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -62623,17 +67993,79 @@ One **unbroken chain** of > signs → everything is decided. Two people hanging 
     VALUES (subj, tid, 'THEORY', 'All the doctors in a hospital wear white coats. Some people in the hospital wearing white coats are not doctors. Asha is wearing a white coat in the...', 'All the doctors in a hospital wear white coats. Some people in the hospital wearing white coats are not doctors. Asha is wearing a white coat in the hospital.
 
 Which statement must be true?
-', '**Idea:** "All doctors wear white coats" does not mean all white-coat wearers are doctors.
+', '**Answer: (B) Asha may or may not be a doctor.**
 
-**Steps:** Asha could be a doctor or one of the others in white coats, so nothing definite follows.
+### The idea
+"All doctors wear white coats": the circle of doctors lies inside the circle of white coats. Asha stands in the **large** circle. Is she in the small one? We don''t know. The second sentence even tells us that there are others in the large circle.
+
+### This question, step by step
+1. Asha: white coat ✓.
+2. White coats: doctors **and** some who aren''t.
+3. She may be one or the other.
+4. **She may or may not be a doctor**. Option **(B)**.
+
+### Why not the others
+- **(C) Asha is a doctor** is the main trap: the first sentence read backwards.
+- **(D) Asha is not a doctor**: the second sentence says *some*, not that **she** is one of them.
+- **(A)** is just what sentence 2 forbids.
+
+### The arrow has one direction
+doctor → white coat. From this follows only one other thing: **no** white coat → **no** doctor. (*Contrapositive*.)
+
+| Known | What follows |
+|---|---|
+| is a doctor | wears a white coat ✓ |
+| **white coat** | **nothing** |
+| not a doctor | nothing |
+| no white coat | not a doctor ✓ |
+
+### The same mistake in life
+"If it rains, the road is wet. The road is wet." So it rained? Perhaps the water tanker came by.
+
+"If the fuse is blown, the lamp is dark. The lamp is dark." The bulb may be broken! Every fault search in a circuit needs this care.
+
+```remember
+**All A are B**: from B you can''t go back to A. Only: **not B → not A**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsr-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'All the doctors in a hospital wear white coats. Some people in the hospital wearing white coats are not doctors. Asha is wearing a white coat in the...'), stem_md = 'All the doctors in a hospital wear white coats. Some people in the hospital wearing white coats are not doctors. Asha is wearing a white coat in the hospital.
 
 Which statement must be true?
-', solution_md = '**Idea:** "All doctors wear white coats" does not mean all white-coat wearers are doctors.
+', solution_md = '**Answer: (B) Asha may or may not be a doctor.**
 
-**Steps:** Asha could be a doctor or one of the others in white coats, so nothing definite follows.
+### The idea
+"All doctors wear white coats": the circle of doctors lies inside the circle of white coats. Asha stands in the **large** circle. Is she in the small one? We don''t know. The second sentence even tells us that there are others in the large circle.
+
+### This question, step by step
+1. Asha: white coat ✓.
+2. White coats: doctors **and** some who aren''t.
+3. She may be one or the other.
+4. **She may or may not be a doctor**. Option **(B)**.
+
+### Why not the others
+- **(C) Asha is a doctor** is the main trap: the first sentence read backwards.
+- **(D) Asha is not a doctor**: the second sentence says *some*, not that **she** is one of them.
+- **(A)** is just what sentence 2 forbids.
+
+### The arrow has one direction
+doctor → white coat. From this follows only one other thing: **no** white coat → **no** doctor. (*Contrapositive*.)
+
+| Known | What follows |
+|---|---|
+| is a doctor | wears a white coat ✓ |
+| **white coat** | **nothing** |
+| not a doctor | nothing |
+| no white coat | not a doctor ✓ |
+
+### The same mistake in life
+"If it rains, the road is wet. The road is wet." So it rained? Perhaps the water tanker came by.
+
+"If the fuse is blown, the lamp is dark. The lamp is dark." The bulb may be broken! Every fault search in a circuit needs this care.
+
+```remember
+**All A are B**: from B you can''t go back to A. Only: **not B → not A**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsr-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
