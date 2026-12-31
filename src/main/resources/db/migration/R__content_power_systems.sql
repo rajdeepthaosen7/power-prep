@@ -18143,13 +18143,32 @@ The way of the flue gas: boiler → superheater → **economizer** (warms water)
 ', '**Answer: (C) One quarter.**
 
 ### The idea
-Twice the voltage: half the current for the same power. The wire''s heat goes with the current **squared**.
+Power is voltage times current. The heat in the line comes only from the **current**: $I^2R$. So send the same power with more voltage and less current.
 
-### This question
-$\tfrac14$. The great trap is (B): square forgotten.
+```formula
+$$I = \frac{P}{\sqrt3\,V\cos\varphi},\qquad P_{loss} = 3I^2R \propto \frac{1}{V^2}$$
+```
+
+### This question, step by step
+1. Twice the voltage: half the current.
+2. Loss ∝ I²: $\left(\dfrac12\right)^2 = $ **one quarter**, option **(C)**.
+
+### Why not the others
+- **(B)** half: only the current. This is the main trap.
+- **(A)** double: the wrong direction. **(D)** no.
+
+With numbers: 10 MW at 33 kV: 175 A. With 10 Ω per phase: $3\times175^2\times10 = 919$ kW: 9%. At 66 kV: 230 kW: 2.3%.
+
+Is there no resistance to V²/R here? A student may say: "loss = V²/R: more voltage, more loss". That V would be the voltage **along** the line, not the line voltage: this small drop halves too: and $\dfrac{(V/2)^2}{R}$ is again a quarter ✓.
+
+The voltage drop in volts: half. In percent: a quarter.
+
+The power factor works in the same way: loss ∝ $\dfrac{1}{\cos^2\varphi}$: from 0.7 to 1: half the loss.
+
+Why not go to any height? Insulators, towers, transformers, breakers get dearer, corona begins. So for each distance there is a best voltage: about 1 kV per km as a first guess.
 
 ```remember
-**Loss ∝ 1/V².** So power travels at high voltage.
+V × 2: I ½, loss **¼**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18157,13 +18176,32 @@ $\tfrac14$. The great trap is (B): square forgotten.
 ', solution_md = '**Answer: (C) One quarter.**
 
 ### The idea
-Twice the voltage: half the current for the same power. The wire''s heat goes with the current **squared**.
+Power is voltage times current. The heat in the line comes only from the **current**: $I^2R$. So send the same power with more voltage and less current.
 
-### This question
-$\tfrac14$. The great trap is (B): square forgotten.
+```formula
+$$I = \frac{P}{\sqrt3\,V\cos\varphi},\qquad P_{loss} = 3I^2R \propto \frac{1}{V^2}$$
+```
+
+### This question, step by step
+1. Twice the voltage: half the current.
+2. Loss ∝ I²: $\left(\dfrac12\right)^2 = $ **one quarter**, option **(C)**.
+
+### Why not the others
+- **(B)** half: only the current. This is the main trap.
+- **(A)** double: the wrong direction. **(D)** no.
+
+With numbers: 10 MW at 33 kV: 175 A. With 10 Ω per phase: $3\times175^2\times10 = 919$ kW: 9%. At 66 kV: 230 kW: 2.3%.
+
+Is there no resistance to V²/R here? A student may say: "loss = V²/R: more voltage, more loss". That V would be the voltage **along** the line, not the line voltage: this small drop halves too: and $\dfrac{(V/2)^2}{R}$ is again a quarter ✓.
+
+The voltage drop in volts: half. In percent: a quarter.
+
+The power factor works in the same way: loss ∝ $\dfrac{1}{\cos^2\varphi}$: from 0.7 to 1: half the loss.
+
+Why not go to any height? Insulators, towers, transformers, breakers get dearer, corona begins. So for each distance there is a best voltage: about 1 kV per km as a first guess.
 
 ```remember
-**Loss ∝ 1/V².** So power travels at high voltage.
+V × 2: I ½, loss **¼**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18193,13 +18231,35 @@ $\tfrac14$. The great trap is (B): square forgotten.
 ', '**Answer: (C) One quarter.**
 
 ### The idea
-Half the current may flow through four times the resistance for the same loss. So a quarter of the metal is enough.
+Power is voltage times current. The heat in the line comes only from the **current**: $I^2R$. So send the same power with more voltage and less current.
 
-### This question
-$\tfrac14$. The great trap is (B).
+```formula
+$$I = \frac{P}{\sqrt3\,V\cos\varphi},\qquad P_{loss} = 3I^2R \propto \frac{1}{V^2}$$
+```
+
+If the loss may stay the same, one can take a thinner wire at a higher voltage.
+
+### This question, step by step
+1. Loss = 3I²R fixed. I halves: R may become 4 times.
+2. $R = \rho\dfrac lA$: A becomes a quarter.
+3. Volume = A × l: **one quarter**, option **(C)**.
+
+### Why not the others
+- **(B)** half: forgets the square. This is the main trap: with the same **current density** it would be half. But the question keeps the loss.
+- **(A)** and **(D)** the wrong direction.
+
+So one advantage can be used in two ways: same wire: a quarter of the loss. Same loss: a quarter of the wire.
+
+```formula
+$$\text{volume} \propto \frac{1}{V^2\cos^2\varphi}$$
+```
+
+With numbers: 110 kV: 100 tonnes of aluminium. 220 kV: 25 tonnes. 440 kV: 6 tonnes: but then the wire would be so thin that corona appears: therefore at high voltages the wire is chosen by corona, not by loss: bundles.
+
+A favourite follow-up: comparing systems (dc 2 wires, ac 3 wires …) for the same maximum voltage to earth: the same idea: always loss equal, look at the volume.
 
 ```remember
-**Copper ∝ 1/V².**
+Same loss: copper ∝ **1/V²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18207,13 +18267,35 @@ $\tfrac14$. The great trap is (B).
 ', solution_md = '**Answer: (C) One quarter.**
 
 ### The idea
-Half the current may flow through four times the resistance for the same loss. So a quarter of the metal is enough.
+Power is voltage times current. The heat in the line comes only from the **current**: $I^2R$. So send the same power with more voltage and less current.
 
-### This question
-$\tfrac14$. The great trap is (B).
+```formula
+$$I = \frac{P}{\sqrt3\,V\cos\varphi},\qquad P_{loss} = 3I^2R \propto \frac{1}{V^2}$$
+```
+
+If the loss may stay the same, one can take a thinner wire at a higher voltage.
+
+### This question, step by step
+1. Loss = 3I²R fixed. I halves: R may become 4 times.
+2. $R = \rho\dfrac lA$: A becomes a quarter.
+3. Volume = A × l: **one quarter**, option **(C)**.
+
+### Why not the others
+- **(B)** half: forgets the square. This is the main trap: with the same **current density** it would be half. But the question keeps the loss.
+- **(A)** and **(D)** the wrong direction.
+
+So one advantage can be used in two ways: same wire: a quarter of the loss. Same loss: a quarter of the wire.
+
+```formula
+$$\text{volume} \propto \frac{1}{V^2\cos^2\varphi}$$
+```
+
+With numbers: 110 kV: 100 tonnes of aluminium. 220 kV: 25 tonnes. 440 kV: 6 tonnes: but then the wire would be so thin that corona appears: therefore at high voltages the wire is chosen by corona, not by loss: bundles.
+
+A favourite follow-up: comparing systems (dc 2 wires, ac 3 wires …) for the same maximum voltage to earth: the same idea: always loss equal, look at the volume.
 
 ```remember
-**Copper ∝ 1/V².**
+Same loss: copper ∝ **1/V²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18243,13 +18325,36 @@ $\tfrac14$. The great trap is (B).
 ', '**Answer: (B) 415 V.**
 
 ### The idea
-One phase at home: 230 V. Between two phases: √3 times.
+The usual way of the electricity in India:
 
-### This question
-$230\cdot1.73\approx 400$ to 415. The great trap is (A): line to neutral.
+| step | voltage |
+|---|---|
+| generator | 11 to 25 kV |
+| transmission | 220, 400, 765 kV |
+| sub-transmission | 66, 132 kV (33) |
+| primary distribution | 11 kV (33) |
+| secondary distribution | **415 V** three-phase, 230 V single-phase |
+
+### This question, step by step
+1. The last step, three-phase, line to line: **415 V**, option **(B)**.
+
+### Why not the others
+- **(A) 230 V** is from line to **neutral**: $\dfrac{415}{\sqrt3} = 240$. This is the main trap: read "line to line".
+- **(C) 11 kV** is primary distribution: up to the transformer on the pole.
+- **(D)** dc: no.
+
+From the pole transformer (11 kV/415 V, delta/star) four wires go to the houses: R, Y, B and neutral. Each house gets one phase and the neutral. A flour mill gets all three.
+
+Star on the low side: only so there is a neutral.
+
+The standard says today 400/230 V (IEC); in most Indian books and exams 415/240 or 415/230.
+
+Tolerance: ±6% at low voltage, so 216 to 244 V. ±3% for the frequency in old rules, today the grid is held at 49.90 to 50.05 Hz.
+
+How far may the 415 V line be? Some hundred metres: at such a low voltage the drop is large. That is why the transformer stands as near as possible to the houses.
 
 ```remember
-**415 between lines, 230 to neutral.**
+Homes: **415 V** between lines, 230 to neutral.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18257,13 +18362,36 @@ $230\cdot1.73\approx 400$ to 415. The great trap is (A): line to neutral.
 ', solution_md = '**Answer: (B) 415 V.**
 
 ### The idea
-One phase at home: 230 V. Between two phases: √3 times.
+The usual way of the electricity in India:
 
-### This question
-$230\cdot1.73\approx 400$ to 415. The great trap is (A): line to neutral.
+| step | voltage |
+|---|---|
+| generator | 11 to 25 kV |
+| transmission | 220, 400, 765 kV |
+| sub-transmission | 66, 132 kV (33) |
+| primary distribution | 11 kV (33) |
+| secondary distribution | **415 V** three-phase, 230 V single-phase |
+
+### This question, step by step
+1. The last step, three-phase, line to line: **415 V**, option **(B)**.
+
+### Why not the others
+- **(A) 230 V** is from line to **neutral**: $\dfrac{415}{\sqrt3} = 240$. This is the main trap: read "line to line".
+- **(C) 11 kV** is primary distribution: up to the transformer on the pole.
+- **(D)** dc: no.
+
+From the pole transformer (11 kV/415 V, delta/star) four wires go to the houses: R, Y, B and neutral. Each house gets one phase and the neutral. A flour mill gets all three.
+
+Star on the low side: only so there is a neutral.
+
+The standard says today 400/230 V (IEC); in most Indian books and exams 415/240 or 415/230.
+
+Tolerance: ±6% at low voltage, so 216 to 244 V. ±3% for the frequency in old rules, today the grid is held at 49.90 to 50.05 Hz.
+
+How far may the 415 V line be? Some hundred metres: at such a low voltage the drop is large. That is why the transformer stands as near as possible to the houses.
 
 ```remember
-**415 between lines, 230 to neutral.**
+Homes: **415 V** between lines, 230 to neutral.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18293,13 +18421,40 @@ $230\cdot1.73\approx 400$ to 415. The great trap is (A): line to neutral.
 ', '**Answer: (C) 21 kV.**
 
 ### The idea
-Hundreds of kilovolts would not fit into the narrow slots of a machine. So it makes a moderate voltage, and a transformer lifts it.
+The usual way of the electricity in India:
 
-### This question
-21 kV. The great trap is (A): the line behind the transformer.
+| step | voltage |
+|---|---|
+| generator | 11 to 25 kV |
+| transmission | 220, 400, 765 kV |
+| sub-transmission | 66, 132 kV (33) |
+| primary distribution | 11 kV (33) |
+| secondary distribution | **415 V** three-phase, 230 V single-phase |
+
+### This question, step by step
+1. Generator: 11 to 25 kV: **21 kV**, option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)**: transmission: after the transformer. This is the main trap: "large" does not mean 400 kV.
+- **(D) 415 V** small diesel sets.
+
+Why not more? The winding lies in slots of iron that is earthed. For 400 kV the insulation would be so thick that no room is left for copper. In a transformer there is oil and space.
+
+Why not less? A 500 MW machine at 415 V would carry 800 000 A. At 21 kV it is about 16 000 A: still enormous: hollow copper bars with water flowing inside.
+
+Typical in India:
+
+| unit | voltage |
+|---|---|
+| 60 MW | 10.5 to 11 kV |
+| 210 MW | 15.75 kV |
+| 500 MW | 21 kV |
+| 660 to 800 MW | 24 to 26 kV |
+
+The generator transformer: delta on the 21 kV side, star on the 400 kV side. The delta keeps earth faults and third harmonics away from the machine.
 
 ```remember
-**Alternators: 11 to 25 kV.**
+Alternator: **11 to 25 kV**, then step up.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18307,13 +18462,40 @@ Hundreds of kilovolts would not fit into the narrow slots of a machine. So it ma
 ', solution_md = '**Answer: (C) 21 kV.**
 
 ### The idea
-Hundreds of kilovolts would not fit into the narrow slots of a machine. So it makes a moderate voltage, and a transformer lifts it.
+The usual way of the electricity in India:
 
-### This question
-21 kV. The great trap is (A): the line behind the transformer.
+| step | voltage |
+|---|---|
+| generator | 11 to 25 kV |
+| transmission | 220, 400, 765 kV |
+| sub-transmission | 66, 132 kV (33) |
+| primary distribution | 11 kV (33) |
+| secondary distribution | **415 V** three-phase, 230 V single-phase |
+
+### This question, step by step
+1. Generator: 11 to 25 kV: **21 kV**, option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)**: transmission: after the transformer. This is the main trap: "large" does not mean 400 kV.
+- **(D) 415 V** small diesel sets.
+
+Why not more? The winding lies in slots of iron that is earthed. For 400 kV the insulation would be so thick that no room is left for copper. In a transformer there is oil and space.
+
+Why not less? A 500 MW machine at 415 V would carry 800 000 A. At 21 kV it is about 16 000 A: still enormous: hollow copper bars with water flowing inside.
+
+Typical in India:
+
+| unit | voltage |
+|---|---|
+| 60 MW | 10.5 to 11 kV |
+| 210 MW | 15.75 kV |
+| 500 MW | 21 kV |
+| 660 to 800 MW | 24 to 26 kV |
+
+The generator transformer: delta on the 21 kV side, star on the 400 kV side. The delta keeps earth faults and third harmonics away from the machine.
 
 ```remember
-**Alternators: 11 to 25 kV.**
+Alternator: **11 to 25 kV**, then step up.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18343,13 +18525,37 @@ Hundreds of kilovolts would not fit into the narrow slots of a machine. So it ma
 ', '**Answer: (B) Reduce the total reserve capacity needed.**
 
 ### The idea
-Neighbours share one spare gas cylinder; not each needs its own.
+Many stations joined together by lines: the **grid**.
 
-### This question
-Option (B). The great trap is (C): true that the fault level rises, but "only" is wrong.
+- good: one helps the other, less reserve, cheap stations run first, steady frequency
+- bad: every machine feeds into a short circuit, a fault can spread
+
+Each station needs a spare unit in case one fails. Alone: each has its own. Together: it is unlikely that all fail at the same moment: a few spare units are enough for all.
+
+### This question, step by step
+1. **Less reserve in total**, option **(B)**.
+
+### Why not the others
+- **(A)** more: the main trap: the opposite.
+- **(C)** the fault level does rise, but "only" is wrong.
+- **(D)** no.
+
+Example: five stations with units of 100 MW. Alone: 5 × 100 = 500 MW reserve. In the grid perhaps 150.
+
+Like neighbours who share one ladder.
+
+More advantages:
+
+- cheap stations (hydro, nuclear, pit-head coal) run fully, dear ones only at the peak
+- peaks at different hours in different regions: the total peak is smaller (diversity)
+- larger, more efficient units are possible
+- if a station fails, the lights stay on
+- the frequency is steadier
+
+Since 31 December 2013 India has **one** grid: "one nation, one grid, one frequency": about 500 GW of plants run in step. The Northeast is joined to it through the narrow Siliguri corridor.
 
 ```remember
-**Grid: shared reserve, higher fault level.**
+Grid: reserve is **shared**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18357,13 +18563,37 @@ Option (B). The great trap is (C): true that the fault level rises, but "only" i
 ', solution_md = '**Answer: (B) Reduce the total reserve capacity needed.**
 
 ### The idea
-Neighbours share one spare gas cylinder; not each needs its own.
+Many stations joined together by lines: the **grid**.
 
-### This question
-Option (B). The great trap is (C): true that the fault level rises, but "only" is wrong.
+- good: one helps the other, less reserve, cheap stations run first, steady frequency
+- bad: every machine feeds into a short circuit, a fault can spread
+
+Each station needs a spare unit in case one fails. Alone: each has its own. Together: it is unlikely that all fail at the same moment: a few spare units are enough for all.
+
+### This question, step by step
+1. **Less reserve in total**, option **(B)**.
+
+### Why not the others
+- **(A)** more: the main trap: the opposite.
+- **(C)** the fault level does rise, but "only" is wrong.
+- **(D)** no.
+
+Example: five stations with units of 100 MW. Alone: 5 × 100 = 500 MW reserve. In the grid perhaps 150.
+
+Like neighbours who share one ladder.
+
+More advantages:
+
+- cheap stations (hydro, nuclear, pit-head coal) run fully, dear ones only at the peak
+- peaks at different hours in different regions: the total peak is smaller (diversity)
+- larger, more efficient units are possible
+- if a station fails, the lights stay on
+- the frequency is steadier
+
+Since 31 December 2013 India has **one** grid: "one nation, one grid, one frequency": about 500 GW of plants run in step. The Northeast is joined to it through the narrow Siliguri corridor.
 
 ```remember
-**Grid: shared reserve, higher fault level.**
+Grid: reserve is **shared**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18393,13 +18623,35 @@ Option (B). The great trap is (C): true that the fault level rises, but "only" i
 ', '**Answer: (C) The fault levels (short-circuit currents) increase.**
 
 ### The idea
-In a fault every machine in the grid feeds it.
+Many stations joined together by lines: the **grid**.
 
-### This question
-Option (C). The great trap is (A): the frequency gets steadier.
+- good: one helps the other, less reserve, cheap stations run first, steady frequency
+- bad: every machine feeds into a short circuit, a fault can spread
+
+A short circuit is like a hole in a water net: the more pumps are connected, the more water shoots out.
+
+### This question, step by step
+1. More machines in parallel: smaller source impedance: **larger fault current**, option **(C)**.
+
+### Why not the others
+- **(A)** the frequency gets steadier. **(B)** less reserve. **(D)** co-ordination becomes possible.
+- The main trap: all three are advantages turned round.
+
+By formula: $MVA_f = \dfrac{S_{base}}{X_{pu}}$. Two equal grids side by side: X half, fault level double.
+
+What does it mean in practice? Breakers must be able to cut it: at 400 kV today 50 to 63 kA. Bus bars and transformers must stand the forces (∝ I²).
+
+What does one do?
+
+- reactors in the lines or between bus sections
+- split the bus bars
+- transformers with a higher impedance
+- link by **dc**: a dc line does not pass on fault current
+
+Other disadvantages: a fault can spread: 30 and 31 July 2012: 620 million people in northern, eastern and northeastern India without power. And the control is complicated.
 
 ```remember
-**The price of the grid: bigger breakers.**
+Grid: bad side = **higher fault level**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18407,13 +18659,35 @@ Option (C). The great trap is (A): the frequency gets steadier.
 ', solution_md = '**Answer: (C) The fault levels (short-circuit currents) increase.**
 
 ### The idea
-In a fault every machine in the grid feeds it.
+Many stations joined together by lines: the **grid**.
 
-### This question
-Option (C). The great trap is (A): the frequency gets steadier.
+- good: one helps the other, less reserve, cheap stations run first, steady frequency
+- bad: every machine feeds into a short circuit, a fault can spread
+
+A short circuit is like a hole in a water net: the more pumps are connected, the more water shoots out.
+
+### This question, step by step
+1. More machines in parallel: smaller source impedance: **larger fault current**, option **(C)**.
+
+### Why not the others
+- **(A)** the frequency gets steadier. **(B)** less reserve. **(D)** co-ordination becomes possible.
+- The main trap: all three are advantages turned round.
+
+By formula: $MVA_f = \dfrac{S_{base}}{X_{pu}}$. Two equal grids side by side: X half, fault level double.
+
+What does it mean in practice? Breakers must be able to cut it: at 400 kV today 50 to 63 kA. Bus bars and transformers must stand the forces (∝ I²).
+
+What does one do?
+
+- reactors in the lines or between bus sections
+- split the bus bars
+- transformers with a higher impedance
+- link by **dc**: a dc line does not pass on fault current
+
+Other disadvantages: a fault can spread: 30 and 31 July 2012: 620 million people in northern, eastern and northeastern India without power. And the control is complicated.
 
 ```remember
-**The price of the grid: bigger breakers.**
+Grid: bad side = **higher fault level**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18443,13 +18717,36 @@ Option (C). The great trap is (A): the frequency gets steadier.
 ', '**Answer: (B) Quality.**
 
 ### The idea
-Reliability: is it there? Quality: is it clean and steady?
+Two different questions to a supply:
 
-### This question
-Quality. The great trap is (A).
+- **Reliability**: is it there? How often and how long does it fail?
+- **Quality**: if it is there, is it good? Right voltage, right frequency, clean sine?
+
+### This question, step by step
+1. Harmonics, flicker, frequency deviation: the lamp burns, but not well: **quality**, option **(B)**.
+
+### Why not the others
+- **(A)** reliability: interruptions. This is the main trap.
+- **(C)** stability: staying in step after a disturbance. **(D)** price.
+
+A tap: does water come every day (reliability)? Is it clean (quality)?
+
+| problem | cause |
+|---|---|
+| harmonics | rectifiers, LED lamps, computers |
+| flicker | arc furnaces, welding |
+| sag (dip) | short circuit near by, start of a large motor |
+| swell | large load switched off |
+| unbalance | single-phase loads |
+
+How is it measured? Harmonics by **THD** (voltage below 5%). Reliability by **SAIFI** (how often per year) and **SAIDI** (how many hours).
+
+Remedies for quality: filters, capacitors, STATCOM, UPS. For reliability: a second line, ring instead of radial feeder.
+
+A dip of 0.1 s hardly disturbs a lamp, but stops a paper mill.
 
 ```remember
-**Outage: reliability. Flicker, harmonics: quality.**
+There, but **not clean**: quality.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18457,13 +18754,36 @@ Quality. The great trap is (A).
 ', solution_md = '**Answer: (B) Quality.**
 
 ### The idea
-Reliability: is it there? Quality: is it clean and steady?
+Two different questions to a supply:
 
-### This question
-Quality. The great trap is (A).
+- **Reliability**: is it there? How often and how long does it fail?
+- **Quality**: if it is there, is it good? Right voltage, right frequency, clean sine?
+
+### This question, step by step
+1. Harmonics, flicker, frequency deviation: the lamp burns, but not well: **quality**, option **(B)**.
+
+### Why not the others
+- **(A)** reliability: interruptions. This is the main trap.
+- **(C)** stability: staying in step after a disturbance. **(D)** price.
+
+A tap: does water come every day (reliability)? Is it clean (quality)?
+
+| problem | cause |
+|---|---|
+| harmonics | rectifiers, LED lamps, computers |
+| flicker | arc furnaces, welding |
+| sag (dip) | short circuit near by, start of a large motor |
+| swell | large load switched off |
+| unbalance | single-phase loads |
+
+How is it measured? Harmonics by **THD** (voltage below 5%). Reliability by **SAIFI** (how often per year) and **SAIDI** (how many hours).
+
+Remedies for quality: filters, capacitors, STATCOM, UPS. For reliability: a second line, ring instead of radial feeder.
+
+A dip of 0.1 s hardly disturbs a lamp, but stops a paper mill.
 
 ```remember
-**Outage: reliability. Flicker, harmonics: quality.**
+There, but **not clean**: quality.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18571,13 +18891,38 @@ Connected load = sum of the ratings of all appliances
 ', '**Answer: (A) 0.75.**
 
 ### The idea
-How much of what is there is really used at once?
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{9}{12}$. The great trap is (B): upside down.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+Not everything that is installed runs at the same time.
+
+### This question, step by step
+1. $\dfrac{9}{12} = $ **0.75**, option **(A)**.
+
+### Why not the others
+- **(B) 1.33** turned round. This is the main trap: a demand factor cannot be above 1.
+- **(C) 0.25** the part that is not used. **(D) 9** the demand itself.
+
+A house: lamps 0.5 kW, AC 2, geyser 2, iron 1, oven 1.5, washing machine 0.5: connected 7.5 kW. All together at once? Hardly: perhaps 4 kW: demand factor 0.53.
+
+Typical: a flat 0.5 to 0.7, a shop 0.7, a workshop 0.5, a cold store 0.9.
+
+What is it used for? To choose the main cable, the fuse and the transformer: not for 12 kW, only for 9. That saves money.
+
+It says nothing about the time: whether the 9 kW last five minutes or the whole day. That is the load factor: if the 12 kW consumer uses 54 kWh a day: average 2.25: load factor $\dfrac{2.25}{9} = 0.25$.
+
+For a group of consumers one also divides by the diversity factor.
 
 ```remember
-**Demand factor: at most 1.**
+Demand factor = **maximum ÷ connected** ≤ 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18585,13 +18930,38 @@ $\dfrac{9}{12}$. The great trap is (B): upside down.
 ', solution_md = '**Answer: (A) 0.75.**
 
 ### The idea
-How much of what is there is really used at once?
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{9}{12}$. The great trap is (B): upside down.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+Not everything that is installed runs at the same time.
+
+### This question, step by step
+1. $\dfrac{9}{12} = $ **0.75**, option **(A)**.
+
+### Why not the others
+- **(B) 1.33** turned round. This is the main trap: a demand factor cannot be above 1.
+- **(C) 0.25** the part that is not used. **(D) 9** the demand itself.
+
+A house: lamps 0.5 kW, AC 2, geyser 2, iron 1, oven 1.5, washing machine 0.5: connected 7.5 kW. All together at once? Hardly: perhaps 4 kW: demand factor 0.53.
+
+Typical: a flat 0.5 to 0.7, a shop 0.7, a workshop 0.5, a cold store 0.9.
+
+What is it used for? To choose the main cable, the fuse and the transformer: not for 12 kW, only for 9. That saves money.
+
+It says nothing about the time: whether the 9 kW last five minutes or the whole day. That is the load factor: if the 12 kW consumer uses 54 kWh a day: average 2.25: load factor $\dfrac{2.25}{9} = 0.25$.
+
+For a group of consumers one also divides by the diversity factor.
 
 ```remember
-**Demand factor: at most 1.**
+Demand factor = **maximum ÷ connected** ≤ 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18621,13 +18991,34 @@ $\dfrac{9}{12}$. The great trap is (B): upside down.
 ', '**Answer: (A) 0.4375.**
 
 ### The idea
-Average over peak.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{4200}{24} = 175$; $\dfrac{175}{400}$. The great trap is (C): mean of 400 and 100 without the hours.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+### This question, step by step
+1. Energy: $400\times6 + 100\times18 = 2400 + 1800 = 4200$ kWh.
+2. Average: $\dfrac{4200}{24} = 175$ kW.
+3. $\dfrac{175}{400} = $ **0.4375**, option **(A)**.
+
+### Why not the others
+- **(C) 0.625** averages 400 and 100: $\dfrac{250}{400}$, as if both lasted the same time. This is the main trap.
+- **(B) 0.25** is 100/400 or 6/24. **(D) 0.75** 18/24.
+
+In the head: as parts of 400: 6 hours at 1, 18 hours at ¼: $6 + 4.5 = 10.5$ hours of full load. $\dfrac{10.5}{24} = 0.4375$ ✓. "How many hours at full load would give the same energy?": a good picture of the load factor.
+
+What does 0.44 mean for the factory? It pays for 400 kW of maximum demand all day, but uses it badly. If it moved some work into the 18 hours: e.g. 250 kW for 6 h and 150 kW for 18 h: the same 4200 kWh: load factor 0.7, and a much smaller demand charge.
+
+For the station: the higher the load factor, the cheaper each unit.
 
 ```remember
-**LF = average ÷ maximum.**
+Average with the **hours** as weights.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18635,13 +19026,34 @@ $\dfrac{4200}{24} = 175$; $\dfrac{175}{400}$. The great trap is (C): mean of 400
 ', solution_md = '**Answer: (A) 0.4375.**
 
 ### The idea
-Average over peak.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{4200}{24} = 175$; $\dfrac{175}{400}$. The great trap is (C): mean of 400 and 100 without the hours.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+### This question, step by step
+1. Energy: $400\times6 + 100\times18 = 2400 + 1800 = 4200$ kWh.
+2. Average: $\dfrac{4200}{24} = 175$ kW.
+3. $\dfrac{175}{400} = $ **0.4375**, option **(A)**.
+
+### Why not the others
+- **(C) 0.625** averages 400 and 100: $\dfrac{250}{400}$, as if both lasted the same time. This is the main trap.
+- **(B) 0.25** is 100/400 or 6/24. **(D) 0.75** 18/24.
+
+In the head: as parts of 400: 6 hours at 1, 18 hours at ¼: $6 + 4.5 = 10.5$ hours of full load. $\dfrac{10.5}{24} = 0.4375$ ✓. "How many hours at full load would give the same energy?": a good picture of the load factor.
+
+What does 0.44 mean for the factory? It pays for 400 kW of maximum demand all day, but uses it badly. If it moved some work into the 18 hours: e.g. 250 kW for 6 h and 150 kW for 18 h: the same 4200 kWh: load factor 0.7, and a much smaller demand charge.
+
+For the station: the higher the load factor, the cheaper each unit.
 
 ```remember
-**LF = average ÷ maximum.**
+Average with the **hours** as weights.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18671,13 +19083,42 @@ $\dfrac{4200}{24} = 175$; $\dfrac{175}{400}$. The great trap is (C): mean of 400
 ', '**Answer: (B) 2.**
 
 ### The idea
-People do not all cook at the same minute. So the sum of the peaks is larger than the common peak.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{50}{25}$. The great trap is (A): upside down.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+The four do not have their peaks at the same moment: one cooks at 7, another irons at 9.
+
+### This question, step by step
+1. Sum: $20 + 15 + 10 + 5 = 50$.
+2. $\dfrac{50}{25} = $ **2**, option **(B)**.
+
+### Why not the others
+- **(A) 0.5** turned round (this is called coincidence factor). This is the main trap.
+- **(C) 1.25** 25/20. **(D) 4** the number of consumers.
+
+What does it bring? The transformer needs only 25 kW, not 50: half the cost. So a high diversity factor is good for the supplier.
+
+Everyday: a hotel has 100 bathrooms, but not a boiler for 100 showers at once.
+
+If all had their peak at the same moment: factor 1: the smallest possible value. On a hot evening with ACs it goes near to 1: then transformers fail.
+
+It is asked in two directions:
+
+- factor from the maxima (here)
+- station maximum = sum ÷ factor: with 1.6: 31 kW
+
+With demand factors: first maximum = connected × demand factor for each, then sum, then divide.
 
 ```remember
-**Diversity ≥ 1.**
+Diversity: **sum ÷ together** ≥ 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18685,13 +19126,42 @@ $\dfrac{50}{25}$. The great trap is (A): upside down.
 ', solution_md = '**Answer: (B) 2.**
 
 ### The idea
-People do not all cook at the same minute. So the sum of the peaks is larger than the common peak.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{50}{25}$. The great trap is (A): upside down.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+The four do not have their peaks at the same moment: one cooks at 7, another irons at 9.
+
+### This question, step by step
+1. Sum: $20 + 15 + 10 + 5 = 50$.
+2. $\dfrac{50}{25} = $ **2**, option **(B)**.
+
+### Why not the others
+- **(A) 0.5** turned round (this is called coincidence factor). This is the main trap.
+- **(C) 1.25** 25/20. **(D) 4** the number of consumers.
+
+What does it bring? The transformer needs only 25 kW, not 50: half the cost. So a high diversity factor is good for the supplier.
+
+Everyday: a hotel has 100 bathrooms, but not a boiler for 100 showers at once.
+
+If all had their peak at the same moment: factor 1: the smallest possible value. On a hot evening with ACs it goes near to 1: then transformers fail.
+
+It is asked in two directions:
+
+- factor from the maxima (here)
+- station maximum = sum ÷ factor: with 1.6: 31 kW
+
+With demand factors: first maximum = connected × demand factor for each, then sum, then divide.
 
 ```remember
-**Diversity ≥ 1.**
+Diversity: **sum ÷ together** ≥ 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18721,13 +19191,48 @@ $\dfrac{50}{25}$. The great trap is (A): upside down.
 ', '**Answer: (C) Greater than (or equal to) 1.**
 
 ### The idea
-The common peak can never exceed the sum of the single ones.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-Option (C). The great trap is (A): as with all the other factors.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+Can a group ever need more than all its members at their highest? No. At most the same, if all peaks fall together.
+
+### This question, step by step
+1. Sum of single maxima ≥ maximum together: factor **≥ 1**, option **(C)**.
+
+### Why not the others
+- **(A)** less than 1: all the **other** factors are so. This is the main trap.
+- **(B)** and **(D)** no.
+
+It is the only one of the usual factors above 1: keep that as an exception.
+
+Typical:
+
+| between | factor |
+|---|---|
+| houses | 3 to 5 |
+| shops | 1.5 |
+| factories | 1.2 to 1.5 |
+| feeders | 1.2 to 1.3 |
+| stations | 1.1 |
+
+The higher up one looks, the smaller: the groups are already mixed.
+
+So with more consumers per transformer the diversity gets better: that is one reason for large nets.
+
+If a question gives 0.7 as "diversity factor", its author means the reciprocal (coincidence factor): then multiply instead of divide. Look at what makes sense: the station''s maximum must be **smaller** than the sum.
+
+The aim of an electricity company: diversity factor high, load factor high: both make the units cheap.
 
 ```remember
-**The only one of these factors above 1.** The larger, the cheaper the supply.
+The only factor **above 1**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18735,13 +19240,48 @@ Option (C). The great trap is (A): as with all the other factors.
 ', solution_md = '**Answer: (C) Greater than (or equal to) 1.**
 
 ### The idea
-The common peak can never exceed the sum of the single ones.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-Option (C). The great trap is (A): as with all the other factors.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+Can a group ever need more than all its members at their highest? No. At most the same, if all peaks fall together.
+
+### This question, step by step
+1. Sum of single maxima ≥ maximum together: factor **≥ 1**, option **(C)**.
+
+### Why not the others
+- **(A)** less than 1: all the **other** factors are so. This is the main trap.
+- **(B)** and **(D)** no.
+
+It is the only one of the usual factors above 1: keep that as an exception.
+
+Typical:
+
+| between | factor |
+|---|---|
+| houses | 3 to 5 |
+| shops | 1.5 |
+| factories | 1.2 to 1.5 |
+| feeders | 1.2 to 1.3 |
+| stations | 1.1 |
+
+The higher up one looks, the smaller: the groups are already mixed.
+
+So with more consumers per transformer the diversity gets better: that is one reason for large nets.
+
+If a question gives 0.7 as "diversity factor", its author means the reciprocal (coincidence factor): then multiply instead of divide. Look at what makes sense: the station''s maximum must be **smaller** than the sum.
+
+The aim of an electricity company: diversity factor high, load factor high: both make the units cheap.
 
 ```remember
-**The only one of these factors above 1.** The larger, the cheaper the supply.
+The only factor **above 1**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18771,13 +19311,38 @@ Option (C). The great trap is (A): as with all the other factors.
 ', '**Answer: (C) 0.5.**
 
 ### The idea
-A year has 8760 hours.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{219000}{8760} = 25$; half of 50. The great trap: 365 · 12.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+A year has $24\times365 = 8760$ hours.
+
+### This question, step by step
+1. Average: $\dfrac{219\,000}{8760} = 25$ MW.
+2. $\dfrac{25}{50} = $ **0.5**, option **(C)**.
+
+### Why not the others
+- The others come from a wrong number of hours or a slip: with 8000: 0.55. The main trap is 8760: learn it like your phone number.
+
+A shortcut: $50\times8760 = 438\,000$. Half of it: 219 000 ✓. Useful multiples: 8760 × 25 = 219 000, × 50 = 438 000, × 100 = 876 000. The examiner likes them: 219, 438, 876 in a question tell you that it comes out even.
+
+If the installed capacity is 60 MW: capacity factor $\dfrac{25}{60} = 0.42$. Reserve: 10 MW.
+
+What does 0.5 mean? As if the station ran half of the year with 50 MW and stood still for the other half.
+
+Typical: a net for homes 0.4 to 0.5, with industry 0.6 to 0.8. All India about 0.8 to 0.85 (many machines run through).
+
+Units: MWh ÷ h = MW ✓. If the energy is in kWh and the demand in MW: first the same unit.
 
 ```remember
-**8760: learn it.**
+Year = **8760 h**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18785,13 +19350,38 @@ $\dfrac{219000}{8760} = 25$; half of 50. The great trap: 365 · 12.
 ', solution_md = '**Answer: (C) 0.5.**
 
 ### The idea
-A year has 8760 hours.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{219000}{8760} = 25$; half of 50. The great trap: 365 · 12.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+A year has $24\times365 = 8760$ hours.
+
+### This question, step by step
+1. Average: $\dfrac{219\,000}{8760} = 25$ MW.
+2. $\dfrac{25}{50} = $ **0.5**, option **(C)**.
+
+### Why not the others
+- The others come from a wrong number of hours or a slip: with 8000: 0.55. The main trap is 8760: learn it like your phone number.
+
+A shortcut: $50\times8760 = 438\,000$. Half of it: 219 000 ✓. Useful multiples: 8760 × 25 = 219 000, × 50 = 438 000, × 100 = 876 000. The examiner likes them: 219, 438, 876 in a question tell you that it comes out even.
+
+If the installed capacity is 60 MW: capacity factor $\dfrac{25}{60} = 0.42$. Reserve: 10 MW.
+
+What does 0.5 mean? As if the station ran half of the year with 50 MW and stood still for the other half.
+
+Typical: a net for homes 0.4 to 0.5, with industry 0.6 to 0.8. All India about 0.8 to 0.85 (many machines run through).
+
+Units: MWh ÷ h = MW ✓. If the energy is in kWh and the demand in MW: first the same unit.
 
 ```remember
-**8760: learn it.**
+Year = **8760 h**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18821,13 +19411,44 @@ $\dfrac{219000}{8760} = 25$; half of 50. The great trap: 365 · 12.
 ', '**Answer: (A) 0.4.**
 
 ### The idea
-Average against what the plant **could** give.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{40}{100}$. The great trap is (D): the maximum demand is for the load factor.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+### This question, step by step
+1. Average ÷ capacity: $\dfrac{40}{100} = $ **0.4**, option **(A)**.
+
+### Why not the others
+- **(D)** "needs the maximum demand": this is true for the **load** factor. This is the main trap.
+- **(B) 0.6** the unused part. **(C) 2.5** turned round.
+
+What does it tell? How well the money that was spent for building is used. In India it is called **PLF** (plant load factor) for thermal stations: about 65 to 70%.
+
+Typical capacity factors:
+
+| plant | per cent |
+|---|---|
+| nuclear | 80 |
+| coal | 65 |
+| hydro | 35 |
+| wind | 25 to 35 |
+| solar | 18 to 22 |
+
+So 100 MW of solar give in a year about as much as 30 MW of coal. "100 MW" alone says little.
+
+The link: capacity factor = load factor × utilisation factor. If the maximum demand here were 80 MW: load factor 0.5, utilisation 0.8: $0.5\times0.8 = 0.4$ ✓.
+
+If capacity = maximum demand (no reserve): both factors are the same.
 
 ```remember
-**Capacity factor: ÷ plant. Load factor: ÷ peak.**
+Capacity factor: average ÷ **plate value**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18835,13 +19456,44 @@ $\dfrac{40}{100}$. The great trap is (D): the maximum demand is for the load fac
 ', solution_md = '**Answer: (A) 0.4.**
 
 ### The idea
-Average against what the plant **could** give.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{40}{100}$. The great trap is (D): the maximum demand is for the load factor.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+### This question, step by step
+1. Average ÷ capacity: $\dfrac{40}{100} = $ **0.4**, option **(A)**.
+
+### Why not the others
+- **(D)** "needs the maximum demand": this is true for the **load** factor. This is the main trap.
+- **(B) 0.6** the unused part. **(C) 2.5** turned round.
+
+What does it tell? How well the money that was spent for building is used. In India it is called **PLF** (plant load factor) for thermal stations: about 65 to 70%.
+
+Typical capacity factors:
+
+| plant | per cent |
+|---|---|
+| nuclear | 80 |
+| coal | 65 |
+| hydro | 35 |
+| wind | 25 to 35 |
+| solar | 18 to 22 |
+
+So 100 MW of solar give in a year about as much as 30 MW of coal. "100 MW" alone says little.
+
+The link: capacity factor = load factor × utilisation factor. If the maximum demand here were 80 MW: load factor 0.5, utilisation 0.8: $0.5\times0.8 = 0.4$ ✓.
+
+If capacity = maximum demand (no reserve): both factors are the same.
 
 ```remember
-**Capacity factor: ÷ plant. Load factor: ÷ peak.**
+Capacity factor: average ÷ **plate value**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18871,13 +19523,44 @@ $\dfrac{40}{100}$. The great trap is (D): the maximum demand is for the load fac
 ', '**Answer: (B) 0.45.**
 
 ### The idea
-Average/peak times peak/plant: the peak cancels.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$0.6\cdot0.75$. The great trap is (A): divided.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+```formula
+$$\underbrace{\frac{\text{avg}}{\text{cap}}}_{\text{capacity}} = \underbrace{\frac{\text{avg}}{\text{max}}}_{\text{load}}\times\underbrace{\frac{\text{max}}{\text{cap}}}_{\text{utilisation}}$$
+```
+
+The maximum demand cancels.
+
+### This question, step by step
+1. $0.6\times0.75 = $ **0.45**, option **(B)**.
+
+### Why not the others
+- **(A) 0.8** divides. This is the main trap.
+- **(C) 1.35** adds. **(D) 0.15** subtracts.
+
+A sense test: the capacity factor is always the smallest of the three: only 0.45 and 0.15 remain.
+
+With numbers: capacity 100 MW: maximum 75, average 45 ✓. If formulas mix you up: always take 100 MW and calculate.
+
+Reserve: 25 MW. In a year: $45\times8760 = 394\,200$ MWh.
+
+Turned round: load factor = $\dfrac{0.45}{0.75}$. Such tasks come often: two of the three are given.
+
+"Reserve capacity" can be asked from the two factors: capacity = $\dfrac{\text{average}}{CF}$, maximum = $\dfrac{\text{average}}{LF}$, difference = reserve.
+
+If the utilisation factor is 1, there is no reserve: dangerous: one failure and the lights go out.
 
 ```remember
-**CF = LF × UF.**
+**CF = LF × UF**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18885,13 +19568,44 @@ $0.6\cdot0.75$. The great trap is (A): divided.
 ', solution_md = '**Answer: (B) 0.45.**
 
 ### The idea
-Average/peak times peak/plant: the peak cancels.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$0.6\cdot0.75$. The great trap is (A): divided.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+```formula
+$$\underbrace{\frac{\text{avg}}{\text{cap}}}_{\text{capacity}} = \underbrace{\frac{\text{avg}}{\text{max}}}_{\text{load}}\times\underbrace{\frac{\text{max}}{\text{cap}}}_{\text{utilisation}}$$
+```
+
+The maximum demand cancels.
+
+### This question, step by step
+1. $0.6\times0.75 = $ **0.45**, option **(B)**.
+
+### Why not the others
+- **(A) 0.8** divides. This is the main trap.
+- **(C) 1.35** adds. **(D) 0.15** subtracts.
+
+A sense test: the capacity factor is always the smallest of the three: only 0.45 and 0.15 remain.
+
+With numbers: capacity 100 MW: maximum 75, average 45 ✓. If formulas mix you up: always take 100 MW and calculate.
+
+Reserve: 25 MW. In a year: $45\times8760 = 394\,200$ MWh.
+
+Turned round: load factor = $\dfrac{0.45}{0.75}$. Such tasks come often: two of the three are given.
+
+"Reserve capacity" can be asked from the two factors: capacity = $\dfrac{\text{average}}{CF}$, maximum = $\dfrac{\text{average}}{LF}$, difference = reserve.
+
+If the utilisation factor is 1, there is no reserve: dangerous: one failure and the lights go out.
 
 ```remember
-**CF = LF × UF.**
+**CF = LF × UF**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18921,13 +19635,31 @@ $0.6\cdot0.75$. The great trap is (A): divided.
 ', '**Answer: (B) 15 MW.**
 
 ### The idea
-What is left when the need is greatest.
+Reserve = what could still be delivered at the moment of the highest demand.
 
-### This question
-$80-65$. The great trap is (D): the ratio.
+### This question, step by step
+1. $80 - 65 = $ **15 MW**, option **(B)**.
+
+### Why not the others
+- **(D) 0.81** is the utilisation factor $\dfrac{65}{80}$: no MW. This is the main trap.
+- **(A) 65** the maximum. **(C) 145** the sum.
+
+As a share: 15 of 65: 23% reserve. India plans with about 15 to 20%.
+
+Is it enough? If the station has units of 20 MW and one fails at the peak: 60 MW left: 5 MW are missing. So the reserve should be at least as large as the **largest unit**. That is why it matters how large the units are: four of 20 MW: not enough. Eight of 10: enough.
+
+The usual exam form: average 39 MW, load factor 0.6, capacity factor 0.4875: maximum 65, capacity 80, reserve 15.
+
+Kinds of reserve:
+
+- spinning: running, not fully loaded: seconds
+- hot: boiler hot, not running: some hours less
+- cold: standing still: many hours
+
+In a grid a part of the reserve lies with the neighbour.
 
 ```remember
-**Reserve = plant − peak.**
+Reserve = **capacity − maximum demand**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18935,13 +19667,31 @@ $80-65$. The great trap is (D): the ratio.
 ', solution_md = '**Answer: (B) 15 MW.**
 
 ### The idea
-What is left when the need is greatest.
+Reserve = what could still be delivered at the moment of the highest demand.
 
-### This question
-$80-65$. The great trap is (D): the ratio.
+### This question, step by step
+1. $80 - 65 = $ **15 MW**, option **(B)**.
+
+### Why not the others
+- **(D) 0.81** is the utilisation factor $\dfrac{65}{80}$: no MW. This is the main trap.
+- **(A) 65** the maximum. **(C) 145** the sum.
+
+As a share: 15 of 65: 23% reserve. India plans with about 15 to 20%.
+
+Is it enough? If the station has units of 20 MW and one fails at the peak: 60 MW left: 5 MW are missing. So the reserve should be at least as large as the **largest unit**. That is why it matters how large the units are: four of 20 MW: not enough. Eight of 10: enough.
+
+The usual exam form: average 39 MW, load factor 0.6, capacity factor 0.4875: maximum 65, capacity 80, reserve 15.
+
+Kinds of reserve:
+
+- spinning: running, not fully loaded: seconds
+- hot: boiler hot, not running: some hours less
+- cold: standing still: many hours
+
+In a grid a part of the reserve lies with the neighbour.
 
 ```remember
-**Reserve = plant − peak.**
+Reserve = **capacity − maximum demand**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18971,13 +19721,25 @@ $80-65$. The great trap is (D): the ratio.
 ', '**Answer: (C) The energy consumed in the period.**
 
 ### The idea
-Height kW, width hours: kWh.
+The **load curve** shows the load hour after hour. The **load duration curve** sorts the same hours: the highest first, the lowest last. Like pupils who line up by height.
 
-### This question
-Energy. The great trap is (D).
+### This question, step by step
+1. Each strip = kW × hours = kWh. All strips together: the **energy**. Sorting changes nothing. Option **(C)**.
+
+### Why not the others
+- **(A)** maximum demand: the height at the left end. **(D)** load factor: area ÷ surrounding rectangle. This is the main trap: both can be read from it, but the area itself is energy.
+- **(B)** no.
+
+What does it show better than the load curve? "For how many hours is the load above 40 MW?" One reads it at once. So one decides: what runs all the time (base), what only for some hours (peak).
+
+Example: a horizontal line at 30 MW: the area below: base plant. The small hill above, on the left: peak plant: much power, little energy.
+
+If it is a straight line from 100 MW to 20 MW: average 60: load factor 0.6. GATE likes such trapezoids.
+
+Integrated further: the **integrated load duration curve**: energy up to each height: tells how many units a plant of a given size will produce.
 
 ```remember
-**Same area as the load curve, only sorted.**
+Area = **energy**, sorted or not.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -18985,13 +19747,25 @@ Energy. The great trap is (D).
 ', solution_md = '**Answer: (C) The energy consumed in the period.**
 
 ### The idea
-Height kW, width hours: kWh.
+The **load curve** shows the load hour after hour. The **load duration curve** sorts the same hours: the highest first, the lowest last. Like pupils who line up by height.
 
-### This question
-Energy. The great trap is (D).
+### This question, step by step
+1. Each strip = kW × hours = kWh. All strips together: the **energy**. Sorting changes nothing. Option **(C)**.
+
+### Why not the others
+- **(A)** maximum demand: the height at the left end. **(D)** load factor: area ÷ surrounding rectangle. This is the main trap: both can be read from it, but the area itself is energy.
+- **(B)** no.
+
+What does it show better than the load curve? "For how many hours is the load above 40 MW?" One reads it at once. So one decides: what runs all the time (base), what only for some hours (peak).
+
+Example: a horizontal line at 30 MW: the area below: base plant. The small hill above, on the left: peak plant: much power, little energy.
+
+If it is a straight line from 100 MW to 20 MW: average 60: load factor 0.6. GATE likes such trapezoids.
+
+Integrated further: the **integrated load duration curve**: energy up to each height: tells how many units a plant of a given size will produce.
 
 ```remember
-**Same area as the load curve, only sorted.**
+Area = **energy**, sorted or not.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19021,13 +19795,41 @@ Energy. The great trap is (D).
 ', '**Answer: (C) 0.75.**
 
 ### The idea
-Only the hours in which it **ran** count.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{60000}{80000}$. The great trap is (A): divided by 8760 hours: the capacity factor.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+The **use** factor asks: how well was the plant loaded **while it was running**?
+
+### This question, step by step
+1. Possible in this time: $20\times4000 = 80\,000$ MWh.
+2. $\dfrac{60\,000}{80\,000} = $ **0.75**, option **(C)**.
+
+### Why not the others
+- **(A) 0.34** is the **capacity** factor: with 8760 h: $\dfrac{60\,000}{175\,200}$. This is the main trap: "ran for 4000 hours" decides.
+- **(B)** and **(D)** no.
+
+So on average it gave 15 MW when it ran. It stood still for 4760 hours.
+
+The two together tell the story: capacity factor low, use factor high: a peak plant that is well loaded for a few hours. Both low: badly planned.
+
+A bus: how full it is while driving (use), how full on average including the nights in the depot (capacity).
+
+The use factor is never smaller than the capacity factor. If a plant runs all year: equal.
+
+A peak plant must run near full load, because at half load its efficiency is poor.
+
+If it had to stop for repair: outage. Availability = hours in which it **could** have run ÷ 8760.
 
 ```remember
-**Use factor: hours run. Capacity factor: whole year.**
+Use factor: only the hours **run**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19035,13 +19837,41 @@ $\dfrac{60000}{80000}$. The great trap is (A): divided by 8760 hours: the capaci
 ', solution_md = '**Answer: (C) 0.75.**
 
 ### The idea
-Only the hours in which it **ran** count.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{60000}{80000}$. The great trap is (A): divided by 8760 hours: the capacity factor.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+The **use** factor asks: how well was the plant loaded **while it was running**?
+
+### This question, step by step
+1. Possible in this time: $20\times4000 = 80\,000$ MWh.
+2. $\dfrac{60\,000}{80\,000} = $ **0.75**, option **(C)**.
+
+### Why not the others
+- **(A) 0.34** is the **capacity** factor: with 8760 h: $\dfrac{60\,000}{175\,200}$. This is the main trap: "ran for 4000 hours" decides.
+- **(B)** and **(D)** no.
+
+So on average it gave 15 MW when it ran. It stood still for 4760 hours.
+
+The two together tell the story: capacity factor low, use factor high: a peak plant that is well loaded for a few hours. Both low: badly planned.
+
+A bus: how full it is while driving (use), how full on average including the nights in the depot (capacity).
+
+The use factor is never smaller than the capacity factor. If a plant runs all year: equal.
+
+A peak plant must run near full load, because at half load its efficiency is poor.
+
+If it had to stop for repair: outage. Availability = hours in which it **could** have run ÷ 8760.
 
 ```remember
-**Use factor: hours run. Capacity factor: whole year.**
+Use factor: only the hours **run**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19071,13 +19901,37 @@ $\dfrac{60000}{80000}$. The great trap is (A): divided by 8760 hours: the capaci
 ', '**Answer: (C) 25 MW.**
 
 ### The idea
-The peaks do not meet: divide the sum.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{30}{1.2}$. The great trap is (A): multiplied.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+### This question, step by step
+1. Sum: 30 MW.
+2. The feeders do not peak together: $\dfrac{30}{1.2} = $ **25 MW**, option **(C)**.
+
+### Why not the others
+- **(A) 36** multiplies. This is the main trap. Test: the station''s maximum must be **smaller** than the sum.
+- **(B) 30** no diversity. **(D) 24** $30\times0.8$.
+
+The common longer form: connected load, demand factor, diversity: homes 1500 kW, demand factor 0.6: 900. Factory 2000 × 0.8 = 1600. Sum 2500. Diversity 1.25: 2000 kW. Three steps, always in this order.
+
+Then with the load factor: at 0.5 the station gives $25\times0.5\times24 = 300$ MWh a day.
+
+And the size of the plant: maximum + reserve: say 30 MW.
+
+There can be two diversity factors: among the consumers of one feeder, and among the feeders. Then divide twice, each at its place.
+
+In real life one measures it: meters at each feeder and at the station note the highest value and its time.
 
 ```remember
-**The common peak is smaller than the sum.**
+Station maximum = sum **÷** diversity.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19085,13 +19939,37 @@ $\dfrac{30}{1.2}$. The great trap is (A): multiplied.
 ', solution_md = '**Answer: (C) 25 MW.**
 
 ### The idea
-The peaks do not meet: divide the sum.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{30}{1.2}$. The great trap is (A): multiplied.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+### This question, step by step
+1. Sum: 30 MW.
+2. The feeders do not peak together: $\dfrac{30}{1.2} = $ **25 MW**, option **(C)**.
+
+### Why not the others
+- **(A) 36** multiplies. This is the main trap. Test: the station''s maximum must be **smaller** than the sum.
+- **(B) 30** no diversity. **(D) 24** $30\times0.8$.
+
+The common longer form: connected load, demand factor, diversity: homes 1500 kW, demand factor 0.6: 900. Factory 2000 × 0.8 = 1600. Sum 2500. Diversity 1.25: 2000 kW. Three steps, always in this order.
+
+Then with the load factor: at 0.5 the station gives $25\times0.5\times24 = 300$ MWh a day.
+
+And the size of the plant: maximum + reserve: say 30 MW.
+
+There can be two diversity factors: among the consumers of one feeder, and among the feeders. Then divide twice, each at its place.
+
+In real life one measures it: meters at each feeder and at the station note the highest value and its time.
 
 ```remember
-**The common peak is smaller than the sum.**
+Station maximum = sum **÷** diversity.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19121,13 +19999,38 @@ $\dfrac{30}{1.2}$. The great trap is (A): multiplied.
 ', '**Answer: (B) Raise the temperature of steam above its saturation temperature.**
 
 ### The idea
-Wet steam carries drops that hammer the blades. So it is heated again, without water, until really dry.
+A steam station: coal heats water, steam turns the turbine, the turbine turns the generator.
 
-### This question
-Hotter, same pressure. The great trap is (A): the pump makes the pressure.
+- **economiser**: warms the feed water with waste gas
+- boiler: makes steam
+- **superheater**: makes the steam hotter
+- turbine
+- **condenser**: turns the steam back into water
+- **air preheater**: warms the air for the fire with the last heat of the gas
+
+Water boils at a fixed temperature for each pressure (saturation). The steam is still wet at first: with small drops. In the superheater it is heated further, without water: it gets dry and hotter.
+
+### This question, step by step
+1. **Above saturation temperature**, option **(B)**.
+
+### Why not the others
+- **(A)** pressure: made by the feed pump, not here. This is the main trap: in the superheater the pressure even falls a little.
+- **(C)** feed water: economiser. **(D)** ash: electrostatic precipitator.
+
+What does it bring?
+
+- more energy in each kilogram: less steam for the same power
+- higher efficiency: the hotter the start, the better
+- no drops: at 3000 rpm the blade tips move at 500 m/s: drops act like sand and eat the blades
+
+At 170 bar: water boils at 352 °C. Superheated to 540 °C. Why not more? The steel would creep. New plants with special alloys: 600 °C and more.
+
+A **reheater** does the same once again after the first turbine.
+
+The superheater lies in the hottest gas, near the furnace. If too little steam flows through, it burns: so it needs protection at start.
 
 ```remember
-**Superheater: hotter. Economiser: water. Preheater: air.**
+Superheater: same pressure, **hotter and dry**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19135,13 +20038,38 @@ Hotter, same pressure. The great trap is (A): the pump makes the pressure.
 ', solution_md = '**Answer: (B) Raise the temperature of steam above its saturation temperature.**
 
 ### The idea
-Wet steam carries drops that hammer the blades. So it is heated again, without water, until really dry.
+A steam station: coal heats water, steam turns the turbine, the turbine turns the generator.
 
-### This question
-Hotter, same pressure. The great trap is (A): the pump makes the pressure.
+- **economiser**: warms the feed water with waste gas
+- boiler: makes steam
+- **superheater**: makes the steam hotter
+- turbine
+- **condenser**: turns the steam back into water
+- **air preheater**: warms the air for the fire with the last heat of the gas
+
+Water boils at a fixed temperature for each pressure (saturation). The steam is still wet at first: with small drops. In the superheater it is heated further, without water: it gets dry and hotter.
+
+### This question, step by step
+1. **Above saturation temperature**, option **(B)**.
+
+### Why not the others
+- **(A)** pressure: made by the feed pump, not here. This is the main trap: in the superheater the pressure even falls a little.
+- **(C)** feed water: economiser. **(D)** ash: electrostatic precipitator.
+
+What does it bring?
+
+- more energy in each kilogram: less steam for the same power
+- higher efficiency: the hotter the start, the better
+- no drops: at 3000 rpm the blade tips move at 500 m/s: drops act like sand and eat the blades
+
+At 170 bar: water boils at 352 °C. Superheated to 540 °C. Why not more? The steel would creep. New plants with special alloys: 600 °C and more.
+
+A **reheater** does the same once again after the first turbine.
+
+The superheater lies in the hottest gas, near the furnace. If too little steam flows through, it burns: so it needs protection at start.
 
 ```remember
-**Superheater: hotter. Economiser: water. Preheater: air.**
+Superheater: same pressure, **hotter and dry**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19171,13 +20099,36 @@ Hotter, same pressure. The great trap is (A): the pump makes the pressure.
 ', '**Answer: (B) Maintain a low back pressure (vacuum) at the turbine exhaust.**
 
 ### The idea
-Steam turned to water shrinks more than a thousand times: a vacuum that pulls the steam through.
+A steam station: coal heats water, steam turns the turbine, the turbine turns the generator.
 
-### This question
-Option (B). The great trap is (D).
+- **economiser**: warms the feed water with waste gas
+- boiler: makes steam
+- **superheater**: makes the steam hotter
+- turbine
+- **condenser**: turns the steam back into water
+- **air preheater**: warms the air for the fire with the last heat of the gas
+
+When steam turns into water, it shrinks to a thousandth of its volume. In the closed condenser a **vacuum** arises: about 0.1 bar instead of 1.
+
+### This question, step by step
+1. The steam is sucked through the turbine and can expand further: more work. **Low back pressure**, option **(B)**.
+
+### Why not the others
+- **(A)** boiler pressure: feed pump. **(C)** superheater. **(D)** air: air preheater.
+- The main trap is to see it only as a machine for saving water: that is its second job.
+
+How much does it bring? Exhaust at 1 bar: efficiency about 25%. At 0.05 bar: 35 to 40%.
+
+The second use: the condensate is very clean water and goes back into the boiler. A 500 MW unit moves 1500 tonnes of steam per hour: one could not clean so much new water.
+
+The price: about half of all the heat of the coal goes away with the cooling water: 50 to 60 m³ per second for a large station. Therefore they stand at rivers, or have cooling towers.
+
+In winter the water is colder, the vacuum better: the station gives a bit more.
+
+Air that leaks in spoils the vacuum: ejectors pump it out.
 
 ```remember
-**Condenser: vacuum, and pure water back.**
+Condenser: **vacuum** behind the turbine.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19185,13 +20136,36 @@ Option (B). The great trap is (D).
 ', solution_md = '**Answer: (B) Maintain a low back pressure (vacuum) at the turbine exhaust.**
 
 ### The idea
-Steam turned to water shrinks more than a thousand times: a vacuum that pulls the steam through.
+A steam station: coal heats water, steam turns the turbine, the turbine turns the generator.
 
-### This question
-Option (B). The great trap is (D).
+- **economiser**: warms the feed water with waste gas
+- boiler: makes steam
+- **superheater**: makes the steam hotter
+- turbine
+- **condenser**: turns the steam back into water
+- **air preheater**: warms the air for the fire with the last heat of the gas
+
+When steam turns into water, it shrinks to a thousandth of its volume. In the closed condenser a **vacuum** arises: about 0.1 bar instead of 1.
+
+### This question, step by step
+1. The steam is sucked through the turbine and can expand further: more work. **Low back pressure**, option **(B)**.
+
+### Why not the others
+- **(A)** boiler pressure: feed pump. **(C)** superheater. **(D)** air: air preheater.
+- The main trap is to see it only as a machine for saving water: that is its second job.
+
+How much does it bring? Exhaust at 1 bar: efficiency about 25%. At 0.05 bar: 35 to 40%.
+
+The second use: the condensate is very clean water and goes back into the boiler. A 500 MW unit moves 1500 tonnes of steam per hour: one could not clean so much new water.
+
+The price: about half of all the heat of the coal goes away with the cooling water: 50 to 60 m³ per second for a large station. Therefore they stand at rivers, or have cooling towers.
+
+In winter the water is colder, the vacuum better: the station gives a bit more.
+
+Air that leaks in spoils the vacuum: ejectors pump it out.
 
 ```remember
-**Condenser: vacuum, and pure water back.**
+Condenser: **vacuum** behind the turbine.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19221,13 +20195,35 @@ Option (B). The great trap is (D).
 ', '**Answer: (C) Flue gases leaving the economiser.**
 
 ### The idea
-Nothing is wasted: the gases first heat steam, then water, then air.
+A steam station: coal heats water, steam turns the turbine, the turbine turns the generator.
 
-### This question
-Option (C). The great trap is (A): steam is too dear.
+- **economiser**: warms the feed water with waste gas
+- boiler: makes steam
+- **superheater**: makes the steam hotter
+- turbine
+- **condenser**: turns the steam back into water
+- **air preheater**: warms the air for the fire with the last heat of the gas
+
+Each degree that goes out of the chimney is lost coal. So the gas has to give its heat away step by step, on its way from the furnace to the chimney.
+
+### This question, step by step
+1. Furnace (1300 °C) → superheater → reheater → economiser (350 °C) → **air preheater** (140 °C) → precipitator → chimney.
+2. So with flue gas after the economiser: option **(C)**.
+
+### Why not the others
+- **(A)** live steam: too valuable. **(B)** electric: foolish: 3 units of heat for one unit of electricity.
+- **(D)** the cooling water has only 40 °C. This is the main trap: also waste heat, but too cold.
+
+What does hot air bring? The coal dries and burns better and faster. A rule: 20 °C less in the flue gas is 1% more efficiency.
+
+Why not cool the gas down to 30 °C? It contains sulphur: below 130 °C sulphuric acid forms on the metal ("acid dew point").
+
+The usual kind (Ljungström): a slowly turning wheel with metal sheets: they warm up in the gas and give the heat to the air on the other side.
+
+Keep: economiser = **water**, preheater = **air**. Both with waste gas.
 
 ```remember
-**Superheater → economiser → air preheater → filter → chimney.**
+Air preheater: **flue gas** after the economiser.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19235,13 +20231,35 @@ Option (C). The great trap is (A): steam is too dear.
 ', solution_md = '**Answer: (C) Flue gases leaving the economiser.**
 
 ### The idea
-Nothing is wasted: the gases first heat steam, then water, then air.
+A steam station: coal heats water, steam turns the turbine, the turbine turns the generator.
 
-### This question
-Option (C). The great trap is (A): steam is too dear.
+- **economiser**: warms the feed water with waste gas
+- boiler: makes steam
+- **superheater**: makes the steam hotter
+- turbine
+- **condenser**: turns the steam back into water
+- **air preheater**: warms the air for the fire with the last heat of the gas
+
+Each degree that goes out of the chimney is lost coal. So the gas has to give its heat away step by step, on its way from the furnace to the chimney.
+
+### This question, step by step
+1. Furnace (1300 °C) → superheater → reheater → economiser (350 °C) → **air preheater** (140 °C) → precipitator → chimney.
+2. So with flue gas after the economiser: option **(C)**.
+
+### Why not the others
+- **(A)** live steam: too valuable. **(B)** electric: foolish: 3 units of heat for one unit of electricity.
+- **(D)** the cooling water has only 40 °C. This is the main trap: also waste heat, but too cold.
+
+What does hot air bring? The coal dries and burns better and faster. A rule: 20 °C less in the flue gas is 1% more efficiency.
+
+Why not cool the gas down to 30 °C? It contains sulphur: below 130 °C sulphuric acid forms on the metal ("acid dew point").
+
+The usual kind (Ljungström): a slowly turning wheel with metal sheets: they warm up in the gas and give the heat to the air on the other side.
+
+Keep: economiser = **water**, preheater = **air**. Both with waste gas.
 
 ```remember
-**Superheater → economiser → air preheater → filter → chimney.**
+Air preheater: **flue gas** after the economiser.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19271,13 +20289,34 @@ Option (C). The great trap is (A): steam is too dear.
 ', '**Answer: (A) 860 kcal.**
 
 ### The idea
-3600 kJ, and 4.186 kJ make one kcal.
+1 kWh = 3600 kJ = **860 kcal**. If the station had no loss, each unit would need 860 kcal of coal heat. With efficiency η it needs more:
 
-### This question
-860. The great trap is (C): kJ.
+```formula
+$$\text{heat per kWh} = \frac{860}{\eta},\qquad \text{coal} = \frac{\text{energy}\times860}{\eta\times CV}$$
+```
+
+### This question, step by step
+1. $1\text{ kWh} = 1000\text{ W}\times3600\text{ s} = 3600$ kJ.
+2. 1 kcal = 4.186 kJ: $\dfrac{3600}{4.186} = $ **860 kcal**, option **(A)**.
+
+### Why not the others
+- **(C) 3600** is right in **kJ**. This is the main trap.
+- **(B) 4186** joule in one kilocalorie. **(D) 746** watt in one horse power.
+
+All four are real numbers: only the units differ.
+
+What can one do with 860 kcal? Heat 10 litres of water by 86 °C: a bucket of hot water costs one unit. That is a good picture: 1 kWh = a bucket of nearly boiling water.
+
+One kg of Indian coal has 3500 to 4500 kcal: 4 to 5 units of heat. A station with 35% makes 1.5 units of it: so about 0.65 kg of coal per unit.
+
+In food: a person needs 2400 kcal a day = 2.8 kWh: as an engine we are a 115 W lamp.
+
+Diesel: 10 000 kcal/kg. LPG: 11 000.
+
+"Heat rate" of a station: $\dfrac{860}{\eta}$: at 40%: 2150 kcal/kWh.
 
 ```remember
-**1 kWh = 3600 kJ = 860 kcal.**
+1 kWh = 3600 kJ = **860 kcal**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19285,13 +20324,34 @@ Option (C). The great trap is (A): steam is too dear.
 ', solution_md = '**Answer: (A) 860 kcal.**
 
 ### The idea
-3600 kJ, and 4.186 kJ make one kcal.
+1 kWh = 3600 kJ = **860 kcal**. If the station had no loss, each unit would need 860 kcal of coal heat. With efficiency η it needs more:
 
-### This question
-860. The great trap is (C): kJ.
+```formula
+$$\text{heat per kWh} = \frac{860}{\eta},\qquad \text{coal} = \frac{\text{energy}\times860}{\eta\times CV}$$
+```
+
+### This question, step by step
+1. $1\text{ kWh} = 1000\text{ W}\times3600\text{ s} = 3600$ kJ.
+2. 1 kcal = 4.186 kJ: $\dfrac{3600}{4.186} = $ **860 kcal**, option **(A)**.
+
+### Why not the others
+- **(C) 3600** is right in **kJ**. This is the main trap.
+- **(B) 4186** joule in one kilocalorie. **(D) 746** watt in one horse power.
+
+All four are real numbers: only the units differ.
+
+What can one do with 860 kcal? Heat 10 litres of water by 86 °C: a bucket of hot water costs one unit. That is a good picture: 1 kWh = a bucket of nearly boiling water.
+
+One kg of Indian coal has 3500 to 4500 kcal: 4 to 5 units of heat. A station with 35% makes 1.5 units of it: so about 0.65 kg of coal per unit.
+
+In food: a person needs 2400 kcal a day = 2.8 kWh: as an engine we are a 115 W lamp.
+
+Diesel: 10 000 kcal/kg. LPG: 11 000.
+
+"Heat rate" of a station: $\dfrac{860}{\eta}$: at 40%: 2150 kcal/kWh.
 
 ```remember
-**1 kWh = 3600 kJ = 860 kcal.**
+1 kWh = 3600 kJ = **860 kcal**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19321,13 +20381,33 @@ Option (C). The great trap is (A): steam is too dear.
 ', '**Answer: (C) 20 tonnes.**
 
 ### The idea
-Electricity in heat units, divided by efficiency and by the heat of a kilogram.
+1 kWh = 3600 kJ = **860 kcal**. If the station had no loss, each unit would need 860 kcal of coal heat. With efficiency η it needs more:
 
-### This question
-$\dfrac{20\,000\cdot860}{0.2\cdot4300} = 20\,000$ kg. The great trap is (A): times 0.2.
+```formula
+$$\text{heat per kWh} = \frac{860}{\eta},\qquad \text{coal} = \frac{\text{energy}\times860}{\eta\times CV}$$
+```
+
+### This question, step by step
+1. In one hour: 20 000 kWh.
+2. Heat needed: $\dfrac{20\,000\times860}{0.2} = 86\times10^6$ kcal.
+3. $\dfrac{86\times10^6}{4300} = 20\,000$ kg = **20 tonnes**, option **(C)**.
+
+### Why not the others
+- **(A) 4** forgets the efficiency (or multiplies by it). This is the main trap: less than perfect means **more** coal.
+- **(B) 17.2** no. **(D) 86** shifts.
+
+A nice number: $4300 = 5\times860$. So 1 kg of coal holds exactly 5 kWh. At 20%: 1 kWh. So 1 kg per unit: 20 000 kg ✓. With 860, 1720, 2150, 4300, 5160, 6450 one can always cancel.
+
+A day: 480 t: a goods train of 58 wagons carries 3500 t: enough for a week. A 500 MW unit with 38%: 260 t per hour: nearly two trains a day.
+
+20% is poor: small old station. With 40% half as much.
+
+Ash: Indian coal has 35 to 45%: from 20 t remain 8 t of ash per hour: a large problem: used for cement and bricks.
+
+CO₂: about 1 kg for each kWh.
 
 ```remember
-**About 0.5 to 1 kg of coal per unit.** Here 1 ✓.
+Coal: **÷ η**, never × η.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19335,13 +20415,33 @@ $\dfrac{20\,000\cdot860}{0.2\cdot4300} = 20\,000$ kg. The great trap is (A): tim
 ', solution_md = '**Answer: (C) 20 tonnes.**
 
 ### The idea
-Electricity in heat units, divided by efficiency and by the heat of a kilogram.
+1 kWh = 3600 kJ = **860 kcal**. If the station had no loss, each unit would need 860 kcal of coal heat. With efficiency η it needs more:
 
-### This question
-$\dfrac{20\,000\cdot860}{0.2\cdot4300} = 20\,000$ kg. The great trap is (A): times 0.2.
+```formula
+$$\text{heat per kWh} = \frac{860}{\eta},\qquad \text{coal} = \frac{\text{energy}\times860}{\eta\times CV}$$
+```
+
+### This question, step by step
+1. In one hour: 20 000 kWh.
+2. Heat needed: $\dfrac{20\,000\times860}{0.2} = 86\times10^6$ kcal.
+3. $\dfrac{86\times10^6}{4300} = 20\,000$ kg = **20 tonnes**, option **(C)**.
+
+### Why not the others
+- **(A) 4** forgets the efficiency (or multiplies by it). This is the main trap: less than perfect means **more** coal.
+- **(B) 17.2** no. **(D) 86** shifts.
+
+A nice number: $4300 = 5\times860$. So 1 kg of coal holds exactly 5 kWh. At 20%: 1 kWh. So 1 kg per unit: 20 000 kg ✓. With 860, 1720, 2150, 4300, 5160, 6450 one can always cancel.
+
+A day: 480 t: a goods train of 58 wagons carries 3500 t: enough for a week. A 500 MW unit with 38%: 260 t per hour: nearly two trains a day.
+
+20% is poor: small old station. With 40% half as much.
+
+Ash: Indian coal has 35 to 45%: from 20 t remain 8 t of ash per hour: a large problem: used for cement and bricks.
+
+CO₂: about 1 kg for each kWh.
 
 ```remember
-**About 0.5 to 1 kg of coal per unit.** Here 1 ✓.
+Coal: **÷ η**, never × η.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19371,13 +20471,37 @@ $\dfrac{20\,000\cdot860}{0.2\cdot4300} = 20\,000$ kg. The great trap is (A): tim
 ', '**Answer: (A) 31.5 %.**
 
 ### The idea
-One after the other: multiply.
+Losses one after the other: each machine passes on only a part of what it gets. So **multiply**.
 
-### This question
-$0.35\cdot0.9$. The great trap is (B): divided.
+### This question, step by step
+1. $0.35\times0.90 = 0.315 = $ **31.5%**, option **(A)**.
+
+### Why not the others
+- **(B) 38.9** divides. This is the main trap: a chain can never be better than its weakest part: below 35.
+- **(C) 55** subtracts. **(D) 125** adds.
+
+By that test alone only (A) remains.
+
+What is meant by "thermal efficiency"? Heat of the coal → mechanical energy at the shaft. It contains boiler (90%), steam cycle (40%). "Overall": coal → electrical energy at the terminals.
+
+A picture of 100 kg of coal:
+
+| goes to | kg |
+|---|---|
+| chimney | 10 |
+| condenser | 53 |
+| friction, generator | 4 |
+| own use | 2 |
+| sold | 31 |
+
+The largest loss is the condenser: not bad engineering, but a law of nature (Carnot): between 540 °C and 40 °C at most 61%.
+
+Large generators have in reality 98 to 99%, not 90.
+
+Heat rate: $\dfrac{860}{0.315} = 2730$ kcal/kWh.
 
 ```remember
-**The chain is weaker than its weakest link.**
+In a chain: **multiply**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19385,13 +20509,37 @@ $0.35\cdot0.9$. The great trap is (B): divided.
 ', solution_md = '**Answer: (A) 31.5 %.**
 
 ### The idea
-One after the other: multiply.
+Losses one after the other: each machine passes on only a part of what it gets. So **multiply**.
 
-### This question
-$0.35\cdot0.9$. The great trap is (B): divided.
+### This question, step by step
+1. $0.35\times0.90 = 0.315 = $ **31.5%**, option **(A)**.
+
+### Why not the others
+- **(B) 38.9** divides. This is the main trap: a chain can never be better than its weakest part: below 35.
+- **(C) 55** subtracts. **(D) 125** adds.
+
+By that test alone only (A) remains.
+
+What is meant by "thermal efficiency"? Heat of the coal → mechanical energy at the shaft. It contains boiler (90%), steam cycle (40%). "Overall": coal → electrical energy at the terminals.
+
+A picture of 100 kg of coal:
+
+| goes to | kg |
+|---|---|
+| chimney | 10 |
+| condenser | 53 |
+| friction, generator | 4 |
+| own use | 2 |
+| sold | 31 |
+
+The largest loss is the condenser: not bad engineering, but a law of nature (Carnot): between 540 °C and 40 °C at most 61%.
+
+Large generators have in reality 98 to 99%, not 90.
+
+Heat rate: $\dfrac{860}{0.315} = 2730$ kcal/kWh.
 
 ```remember
-**The chain is weaker than its weakest link.**
+In a chain: **multiply**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19421,13 +20569,33 @@ $0.35\cdot0.9$. The great trap is (B): divided.
 ', '**Answer: (C) 221 bar.**
 
 ### The idea
-Above this pressure there is no more boiling: water glides into steam.
+Normally water boils: bubbles, water below, steam above. The higher the pressure, the smaller the difference between the two. At **221 bar** and 374 °C it disappears: water turns into steam without boiling: the **critical point**.
 
-### This question
-221 bar at 374 °C. The great trap is (A): MPa (22.1).
+### This question, step by step
+1. **221 bar**, option **(C)**.
+
+### Why not the others
+- **(B) 100** bar: an ordinary boiler. This is the main trap: "high" but not critical.
+- **(A) 22** in MPa! 22.1 MPa = 221 bar: watch the unit. **(D) 500** no.
+
+What follows?
+
+- no drum is needed: nothing to separate: **once-through** boiler
+- less water inside: starts faster
+- higher temperature and pressure: better efficiency
+
+| kind | pressure | efficiency |
+|---|---|---|
+| subcritical | 170 bar, 540 °C | 35 to 38% |
+| supercritical | 250 bar, 565 °C | 40 to 42% |
+| ultra-supercritical | 280 bar, 600 °C | 44 to 46% |
+
+From 38 to 42% means 10% less coal and CO₂ for the same unit.
+
+In India all new large units (660, 800 MW) are supercritical. First: Mundra and Sipat. The 250 MW units of Bongaigaon (NTPC, Assam) are subcritical.
 
 ```remember
-**22.1 MPa = 221 bar.**
+Critical: **221 bar, 374 °C**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19435,13 +20603,33 @@ Above this pressure there is no more boiling: water glides into steam.
 ', solution_md = '**Answer: (C) 221 bar.**
 
 ### The idea
-Above this pressure there is no more boiling: water glides into steam.
+Normally water boils: bubbles, water below, steam above. The higher the pressure, the smaller the difference between the two. At **221 bar** and 374 °C it disappears: water turns into steam without boiling: the **critical point**.
 
-### This question
-221 bar at 374 °C. The great trap is (A): MPa (22.1).
+### This question, step by step
+1. **221 bar**, option **(C)**.
+
+### Why not the others
+- **(B) 100** bar: an ordinary boiler. This is the main trap: "high" but not critical.
+- **(A) 22** in MPa! 22.1 MPa = 221 bar: watch the unit. **(D) 500** no.
+
+What follows?
+
+- no drum is needed: nothing to separate: **once-through** boiler
+- less water inside: starts faster
+- higher temperature and pressure: better efficiency
+
+| kind | pressure | efficiency |
+|---|---|---|
+| subcritical | 170 bar, 540 °C | 35 to 38% |
+| supercritical | 250 bar, 565 °C | 40 to 42% |
+| ultra-supercritical | 280 bar, 600 °C | 44 to 46% |
+
+From 38 to 42% means 10% less coal and CO₂ for the same unit.
+
+In India all new large units (660, 800 MW) are supercritical. First: Mundra and Sipat. The 250 MW units of Bongaigaon (NTPC, Assam) are subcritical.
 
 ```remember
-**22.1 MPa = 221 bar.**
+Critical: **221 bar, 374 °C**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19471,13 +20659,32 @@ Above this pressure there is no more boiling: water glides into steam.
 ', '**Answer: (B) Draws the flue gases out of the furnace and sends them to the chimney.**
 
 ### The idea
-FD pushes air in, ID pulls smoke out.
+A fire needs air in and smoke out. In a large furnace one needs fans for both:
 
-### This question
-Option (B). The great trap is (A): FD.
+- **FD** (forced draught): **pushes** fresh air in, before the furnace
+- **ID** (induced draught): **pulls** the smoke out, before the chimney
+
+### This question, step by step
+1. ID: **draws the gases out**, option **(B)**.
+
+### Why not the others
+- **(A)** FD. This is the main trap.
+- **(D)** coal: PA fan (primary air). **(C)** no.
+
+Forced = by pressing. Induced = by sucking.
+
+Both together: **balanced draught**: the pressure in the furnace is just a little below the outside. So no hot gas comes out through gaps, and not much cold air gets in.
+
+Which of the two needs more power? ID: hot gas has a larger volume, and there is more of it. For 500 MW: about 2 × 3 MW.
+
+It also has the harder life: hot, dusty gas: therefore it stands **behind** the ash catcher (precipitator).
+
+If both ID fans fail, everything must be shut down at once, else fire comes out of the furnace.
+
+Small old plants have only **natural** draught: a tall chimney: hot air rises. The tall chimneys of today (275 m) are for spreading the smoke, not for the draught.
 
 ```remember
-**Forced: in. Induced: out.**
+FD **pushes** air in, ID **pulls** gas out.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19485,13 +20692,32 @@ Option (B). The great trap is (A): FD.
 ', solution_md = '**Answer: (B) Draws the flue gases out of the furnace and sends them to the chimney.**
 
 ### The idea
-FD pushes air in, ID pulls smoke out.
+A fire needs air in and smoke out. In a large furnace one needs fans for both:
 
-### This question
-Option (B). The great trap is (A): FD.
+- **FD** (forced draught): **pushes** fresh air in, before the furnace
+- **ID** (induced draught): **pulls** the smoke out, before the chimney
+
+### This question, step by step
+1. ID: **draws the gases out**, option **(B)**.
+
+### Why not the others
+- **(A)** FD. This is the main trap.
+- **(D)** coal: PA fan (primary air). **(C)** no.
+
+Forced = by pressing. Induced = by sucking.
+
+Both together: **balanced draught**: the pressure in the furnace is just a little below the outside. So no hot gas comes out through gaps, and not much cold air gets in.
+
+Which of the two needs more power? ID: hot gas has a larger volume, and there is more of it. For 500 MW: about 2 × 3 MW.
+
+It also has the harder life: hot, dusty gas: therefore it stands **behind** the ash catcher (precipitator).
+
+If both ID fans fail, everything must be shut down at once, else fire comes out of the furnace.
+
+Small old plants have only **natural** draught: a tall chimney: hot air rises. The tall chimneys of today (275 m) are for spreading the smoke, not for the draught.
 
 ```remember
-**Forced: in. Induced: out.**
+FD **pushes** air in, ID **pulls** gas out.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19521,13 +20747,39 @@ Option (B). The great trap is (A): FD.
 ', '**Answer: (B) Joints placed in the direct flame for easy welding.**
 
 ### The idea
-A joint is the weakest place: keep it away from the fire.
+A question with **NOT**: three are good, one is bad. Mark the word.
 
-### This question
-Asked is what is **not** wanted. The great trap: missing the NOT.
+### This question, step by step
+1. Joints directly in the flame: they get hottest, and a weld is always the weakest place: they crack. A good boiler has **none** there. Option **(B)**.
+
+### Why not the others
+- **(A)** quick start ✓ good. **(C)** much steam from little fuel ✓. **(D)** easy to inspect ✓.
+- The main trap: missing the NOT and taking the first good answer.
+
+"Easy welding" is a bait: sounds like an advantage.
+
+What makes a good boiler?
+
+- safe: valves, thick enough, tested
+- efficient
+- quick to start and to follow the load
+- all parts easy to reach for cleaning
+- good circulation of water: so that no pipe gets dry
+- soot and scale do not settle
+- light, small, cheap
+
+Two kinds:
+
+| fire tube | water tube |
+|---|---|
+| hot gas in the pipes | water in the pipes |
+| up to 25 bar | up to 300 bar |
+| small factories | power stations |
+
+Why water in the pipes for high pressure? A thin pipe stands more pressure than a large drum.
 
 ```remember
-**No joints in the flame.**
+Joints **away** from the flame.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19535,13 +20787,39 @@ Asked is what is **not** wanted. The great trap: missing the NOT.
 ', solution_md = '**Answer: (B) Joints placed in the direct flame for easy welding.**
 
 ### The idea
-A joint is the weakest place: keep it away from the fire.
+A question with **NOT**: three are good, one is bad. Mark the word.
 
-### This question
-Asked is what is **not** wanted. The great trap: missing the NOT.
+### This question, step by step
+1. Joints directly in the flame: they get hottest, and a weld is always the weakest place: they crack. A good boiler has **none** there. Option **(B)**.
+
+### Why not the others
+- **(A)** quick start ✓ good. **(C)** much steam from little fuel ✓. **(D)** easy to inspect ✓.
+- The main trap: missing the NOT and taking the first good answer.
+
+"Easy welding" is a bait: sounds like an advantage.
+
+What makes a good boiler?
+
+- safe: valves, thick enough, tested
+- efficient
+- quick to start and to follow the load
+- all parts easy to reach for cleaning
+- good circulation of water: so that no pipe gets dry
+- soot and scale do not settle
+- light, small, cheap
+
+Two kinds:
+
+| fire tube | water tube |
+|---|---|
+| hot gas in the pipes | water in the pipes |
+| up to 25 bar | up to 300 bar |
+| small factories | power stations |
+
+Why water in the pipes for high pressure? A thin pipe stands more pressure than a large drum.
 
 ```remember
-**No joints in the flame.**
+Joints **away** from the flame.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19571,13 +20849,36 @@ Asked is what is **not** wanted. The great trap: missing the NOT.
 ', '**Answer: (B) 17.7 MW.**
 
 ### The idea
-Weight of the water per second × height × efficiency.
+Water falls: its weight times the height is the energy.
 
-### This question
-About $10\cdot20\cdot100\cdot0.9 = 18\,000$ kW, a little less. The great trap is (C): efficiency forgotten.
+```formula
+$$P = \rho gQH\eta = 9.81\,Q\,H\,\eta\ \text{ kW}$$
+```
+
+(Q in m³/s, H in m)
+
+### This question, step by step
+1. $9.81\times20\times100 = 19\,620$ kW.
+2. × 0.9: 17 658 kW = **17.7 MW**, option **(B)**.
+
+### Why not the others
+- **(C) 19.6** forgets the efficiency. This is the main trap.
+- **(A)** and **(D)** powers of ten: kW and MW.
+
+In the head: with g = 10: 20 000 × 0.9 = 18 MW, minus 2%: 17.7 ✓.
+
+A picture: 20 m³ per second = 20 tonnes, falling 100 m, every second.
+
+A quick rule: 1 m³/s and 100 m give nearly 1 MW (0.98, minus loss: 0.9). So Q × H/100 = MW roughly.
+
+For a year with 0.5 load factor: $17.7\times0.5\times8760 = 77\,300$ MWh.
+
+From a reservoir: energy per million m³ and 100 m: $\dfrac{10^9\times9.81\times100\times0.9}{3.6\times10^6} = 245\,000$ kWh. GATE likes this form: volume instead of flow.
+
+Subansiri (Assam/Arunachal): 2000 MW with about 90 m: over 2500 m³ per second. The same 2000 MW at 900 m would need only a tenth. So high head needs little water.
 
 ```remember
-**P (kW) = 9.81 Q H η.**
+**9.81 · Q · H · η** in kW.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19585,13 +20886,36 @@ About $10\cdot20\cdot100\cdot0.9 = 18\,000$ kW, a little less. The great trap is
 ', solution_md = '**Answer: (B) 17.7 MW.**
 
 ### The idea
-Weight of the water per second × height × efficiency.
+Water falls: its weight times the height is the energy.
 
-### This question
-About $10\cdot20\cdot100\cdot0.9 = 18\,000$ kW, a little less. The great trap is (C): efficiency forgotten.
+```formula
+$$P = \rho gQH\eta = 9.81\,Q\,H\,\eta\ \text{ kW}$$
+```
+
+(Q in m³/s, H in m)
+
+### This question, step by step
+1. $9.81\times20\times100 = 19\,620$ kW.
+2. × 0.9: 17 658 kW = **17.7 MW**, option **(B)**.
+
+### Why not the others
+- **(C) 19.6** forgets the efficiency. This is the main trap.
+- **(A)** and **(D)** powers of ten: kW and MW.
+
+In the head: with g = 10: 20 000 × 0.9 = 18 MW, minus 2%: 17.7 ✓.
+
+A picture: 20 m³ per second = 20 tonnes, falling 100 m, every second.
+
+A quick rule: 1 m³/s and 100 m give nearly 1 MW (0.98, minus loss: 0.9). So Q × H/100 = MW roughly.
+
+For a year with 0.5 load factor: $17.7\times0.5\times8760 = 77\,300$ MWh.
+
+From a reservoir: energy per million m³ and 100 m: $\dfrac{10^9\times9.81\times100\times0.9}{3.6\times10^6} = 245\,000$ kWh. GATE likes this form: volume instead of flow.
+
+Subansiri (Assam/Arunachal): 2000 MW with about 90 m: over 2500 m³ per second. The same 2000 MW at 900 m would need only a tenth. So high head needs little water.
 
 ```remember
-**P (kW) = 9.81 Q H η.**
+**9.81 · Q · H · η** in kW.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19621,13 +20945,29 @@ About $10\cdot20\cdot100\cdot0.9 = 18\,000$ kW, a little less. The great trap is
 ', '**Answer: (B) Protect the penstock from water hammer.**
 
 ### The idea
-A long column of water cannot stop at once. The surge tank gives it room to rise.
+The way of the water: reservoir → **penstock** (pipe down) → turbine → **draft tube** → tail race. Beside it: **surge tank** (against pressure shocks), **spillway** (for floods).
 
-### This question
-Option (B). The great trap is (A): the reservoir.
+When a load goes off, the turbine gate must close quickly. But in the pipe a column of water, hundreds of tonnes, is running. It cannot stop at once: it pushes: a pressure shock: **water hammer**. At home the pipe knocks when a tap is closed fast.
+
+### This question, step by step
+1. The surge tank, an open tower near the turbine: the water shoots up there instead of bursting the pipe: **protects the penstock**, option **(B)**.
+
+### Why not the others
+- **(A)** storing for months: the reservoir. This is the main trap: "tank".
+- **(C)** head: given by the mountain. **(D)** silt: settling basin.
+
+It helps in both directions: if the load suddenly comes on, the gate opens: the tank gives water at once, until the long column has started to move.
+
+It works like a capacitor on a dc line, or like a flywheel.
+
+Where does it stand? Between the long, nearly level tunnel and the steep penstock: as near to the turbine as possible.
+
+Not needed if the station stands directly at the dam (short pipe).
+
+Pelton wheels have an additional trick: a **deflector** pushes the jet away from the wheel at once, while the nozzle closes slowly.
 
 ```remember
-**A tap shut quickly makes the pipe knock: the same.**
+Surge tank: against **water hammer**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19635,13 +20975,29 @@ Option (B). The great trap is (A): the reservoir.
 ', solution_md = '**Answer: (B) Protect the penstock from water hammer.**
 
 ### The idea
-A long column of water cannot stop at once. The surge tank gives it room to rise.
+The way of the water: reservoir → **penstock** (pipe down) → turbine → **draft tube** → tail race. Beside it: **surge tank** (against pressure shocks), **spillway** (for floods).
 
-### This question
-Option (B). The great trap is (A): the reservoir.
+When a load goes off, the turbine gate must close quickly. But in the pipe a column of water, hundreds of tonnes, is running. It cannot stop at once: it pushes: a pressure shock: **water hammer**. At home the pipe knocks when a tap is closed fast.
+
+### This question, step by step
+1. The surge tank, an open tower near the turbine: the water shoots up there instead of bursting the pipe: **protects the penstock**, option **(B)**.
+
+### Why not the others
+- **(A)** storing for months: the reservoir. This is the main trap: "tank".
+- **(C)** head: given by the mountain. **(D)** silt: settling basin.
+
+It helps in both directions: if the load suddenly comes on, the gate opens: the tank gives water at once, until the long column has started to move.
+
+It works like a capacitor on a dc line, or like a flywheel.
+
+Where does it stand? Between the long, nearly level tunnel and the steep penstock: as near to the turbine as possible.
+
+Not needed if the station stands directly at the dam (short pipe).
+
+Pelton wheels have an additional trick: a **deflector** pushes the jet away from the wheel at once, while the nozzle closes slowly.
 
 ```remember
-**A tap shut quickly makes the pipe knock: the same.**
+Surge tank: against **water hammer**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19671,13 +21027,25 @@ Option (B). The great trap is (A): the reservoir.
 ', '**Answer: (B) Reaction turbines.**
 
 ### The idea
-A widening pipe behind the wheel sucks the water out and wins some more height. It must be full of water.
+The way of the water: reservoir → **penstock** (pipe down) → turbine → **draft tube** → tail race. Beside it: **surge tank** (against pressure shocks), **spillway** (for floods).
 
-### This question
-Francis, Kaplan. The great trap is (A): Pelton turns in open air.
+A Kaplan or Francis wheel stands some metres **above** the lower water level. These metres would be lost. A pipe that gets wider leads the water down: its weight sucks at the wheel: the metres are won back. And as it gets wider, the water slows down: its speed is turned into pressure.
+
+### This question, step by step
+1. It works only if the wheel is completely filled with water: **reaction** turbine, option **(B)**.
+
+### Why not the others
+- **(A)** and **(C)** Pelton = impulse: free jet in air: there is nothing to suck. This is the main trap. (A) and (C) also mean the same: neither can be the single answer.
+- **(D)** gas: no.
+
+How much does it bring? With a head of 20 m and the wheel 4 m above the water: 20%. At a Kaplan the water leaves with much speed: without a draft tube up to half of the energy would be lost.
+
+Limit: if it sucks too strongly (below the vapour pressure), bubbles form and collapse again: **cavitation**: eats the metal. So the wheel may stand at most about 5 to 7 m above, often it even stands below.
+
+Shapes: straight cone (best for vertical small ones), elbow type (usual).
 
 ```remember
-**Pelton: no draft tube.**
+Draft tube: **Francis, Kaplan**, never Pelton.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19685,13 +21053,25 @@ Francis, Kaplan. The great trap is (A): Pelton turns in open air.
 ', solution_md = '**Answer: (B) Reaction turbines.**
 
 ### The idea
-A widening pipe behind the wheel sucks the water out and wins some more height. It must be full of water.
+The way of the water: reservoir → **penstock** (pipe down) → turbine → **draft tube** → tail race. Beside it: **surge tank** (against pressure shocks), **spillway** (for floods).
 
-### This question
-Francis, Kaplan. The great trap is (A): Pelton turns in open air.
+A Kaplan or Francis wheel stands some metres **above** the lower water level. These metres would be lost. A pipe that gets wider leads the water down: its weight sucks at the wheel: the metres are won back. And as it gets wider, the water slows down: its speed is turned into pressure.
+
+### This question, step by step
+1. It works only if the wheel is completely filled with water: **reaction** turbine, option **(B)**.
+
+### Why not the others
+- **(A)** and **(C)** Pelton = impulse: free jet in air: there is nothing to suck. This is the main trap. (A) and (C) also mean the same: neither can be the single answer.
+- **(D)** gas: no.
+
+How much does it bring? With a head of 20 m and the wheel 4 m above the water: 20%. At a Kaplan the water leaves with much speed: without a draft tube up to half of the energy would be lost.
+
+Limit: if it sucks too strongly (below the vapour pressure), bubbles form and collapse again: **cavitation**: eats the metal. So the wheel may stand at most about 5 to 7 m above, often it even stands below.
+
+Shapes: straight cone (best for vertical small ones), elbow type (usual).
 
 ```remember
-**Pelton: no draft tube.**
+Draft tube: **Francis, Kaplan**, never Pelton.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19721,13 +21101,33 @@ Francis, Kaplan. The great trap is (A): Pelton turns in open air.
 ', '**Answer: (D) Pelton.**
 
 ### The idea
-High head: fast jet, little water: spoons on a wheel.
+| turbine | head | water | kind | specific speed |
+|---|---|---|---|---|
+| **Pelton** | above 300 m | little | impulse: free jet | low |
+| **Francis** | 30 to 300 m | medium | reaction | medium |
+| **Kaplan** | below 30 m | much | reaction, like a ship''s screw | high |
 
-### This question
-Pelton. The great trap is (C): 30 to 300 m.
+### This question, step by step
+1. 500 m: high: **Pelton**, option **(D)**.
+
+### Why not the others
+- **(C)** Francis: 30 to 300 m, in special cases up to 600. This is the main trap.
+- **(A)** Kaplan and **(B)** propeller: low heads. Both are the same family.
+
+At 500 m the water comes out of the nozzle at $\sqrt{2gH} = \sqrt{10\,000} = 100$ m/s = 360 km/h. Such a jet hits the buckets, which move with about half of this speed: then the water has given nearly everything and falls down.
+
+Why not a Francis? At 50 bar it would be hard to keep it tight, and the small gaps would wear out, above all with sand.
+
+Why not a Pelton at 20 m? The jet would be slow: the wheel would have to be huge.
+
+Remember with P: **P**elton = high **P**ressure.
+
+Examples in India: Pykara and the Mahatma Gandhi station at Jog (Pelton), Bhakra (Francis, about 120 m).
+
+Efficiency of all three: 88 to 94%.
 
 ```remember
-**High Pelton, medium Francis, low Kaplan.**
+High: **Pelton**. Middle: Francis. Low: Kaplan.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19735,13 +21135,33 @@ Pelton. The great trap is (C): 30 to 300 m.
 ', solution_md = '**Answer: (D) Pelton.**
 
 ### The idea
-High head: fast jet, little water: spoons on a wheel.
+| turbine | head | water | kind | specific speed |
+|---|---|---|---|---|
+| **Pelton** | above 300 m | little | impulse: free jet | low |
+| **Francis** | 30 to 300 m | medium | reaction | medium |
+| **Kaplan** | below 30 m | much | reaction, like a ship''s screw | high |
 
-### This question
-Pelton. The great trap is (C): 30 to 300 m.
+### This question, step by step
+1. 500 m: high: **Pelton**, option **(D)**.
+
+### Why not the others
+- **(C)** Francis: 30 to 300 m, in special cases up to 600. This is the main trap.
+- **(A)** Kaplan and **(B)** propeller: low heads. Both are the same family.
+
+At 500 m the water comes out of the nozzle at $\sqrt{2gH} = \sqrt{10\,000} = 100$ m/s = 360 km/h. Such a jet hits the buckets, which move with about half of this speed: then the water has given nearly everything and falls down.
+
+Why not a Francis? At 50 bar it would be hard to keep it tight, and the small gaps would wear out, above all with sand.
+
+Why not a Pelton at 20 m? The jet would be slow: the wheel would have to be huge.
+
+Remember with P: **P**elton = high **P**ressure.
+
+Examples in India: Pykara and the Mahatma Gandhi station at Jog (Pelton), Bhakra (Francis, about 120 m).
+
+Efficiency of all three: 88 to 94%.
 
 ```remember
-**High Pelton, medium Francis, low Kaplan.**
+High: **Pelton**. Middle: Francis. Low: Kaplan.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19771,13 +21191,33 @@ Pelton. The great trap is (C): 30 to 300 m.
 ', '**Answer: (B) Medium heads.**
 
 ### The idea
-In the middle between the two others.
+| turbine | head | water | kind | specific speed |
+|---|---|---|---|---|
+| **Pelton** | above 300 m | little | impulse: free jet | low |
+| **Francis** | 30 to 300 m | medium | reaction | medium |
+| **Kaplan** | below 30 m | much | reaction, like a ship''s screw | high |
 
-### This question
-Option (B). The great trap is (A).
+### This question, step by step
+1. Francis: **medium**, option **(B)**.
+
+### Why not the others
+- **(A)** very high: Pelton. **(C)** very low: Kaplan. **(D)** tides: bulb turbines (a kind of Kaplan).
+- The main trap: Francis covers the widest range, so (A) and (C) tempt too: "only" makes (C) wrong.
+
+How does it work? The water comes in from outside through a spiral pipe (like a snail), all round the wheel, flows inwards between the blades and leaves downwards in the middle: "**mixed flow**". The pressure falls while it goes through the wheel: **reaction**.
+
+It is the most used turbine: about 60% of the hydro power of the world.
+
+A great advantage: turned backwards it is a good **pump**: in pumped storage one machine does both.
+
+Its weakness: at part load (below 60%) the efficiency falls, and it shakes. The Kaplan with its movable blades is better there.
+
+The gates that regulate the water: "guide vanes" or "wicket gates", moved by the governor.
+
+Most medium-head stations in India have Francis machines.
 
 ```remember
-**Francis is also the usual one for pumped storage.**
+Francis: **30 to 300 m**, mixed flow, reaction.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19785,13 +21225,33 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) Medium heads.**
 
 ### The idea
-In the middle between the two others.
+| turbine | head | water | kind | specific speed |
+|---|---|---|---|---|
+| **Pelton** | above 300 m | little | impulse: free jet | low |
+| **Francis** | 30 to 300 m | medium | reaction | medium |
+| **Kaplan** | below 30 m | much | reaction, like a ship''s screw | high |
 
-### This question
-Option (B). The great trap is (A).
+### This question, step by step
+1. Francis: **medium**, option **(B)**.
+
+### Why not the others
+- **(A)** very high: Pelton. **(C)** very low: Kaplan. **(D)** tides: bulb turbines (a kind of Kaplan).
+- The main trap: Francis covers the widest range, so (A) and (C) tempt too: "only" makes (C) wrong.
+
+How does it work? The water comes in from outside through a spiral pipe (like a snail), all round the wheel, flows inwards between the blades and leaves downwards in the middle: "**mixed flow**". The pressure falls while it goes through the wheel: **reaction**.
+
+It is the most used turbine: about 60% of the hydro power of the world.
+
+A great advantage: turned backwards it is a good **pump**: in pumped storage one machine does both.
+
+Its weakness: at part load (below 60%) the efficiency falls, and it shakes. The Kaplan with its movable blades is better there.
+
+The gates that regulate the water: "guide vanes" or "wicket gates", moved by the governor.
+
+Most medium-head stations in India have Francis machines.
 
 ```remember
-**Francis is also the usual one for pumped storage.**
+Francis: **30 to 300 m**, mixed flow, reaction.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19821,13 +21281,39 @@ Option (B). The great trap is (A).
 ', '**Answer: (D) Kaplan.**
 
 ### The idea
-Low head, much water: a ship''s propeller, quick for its head.
+| turbine | head | water | kind | specific speed |
+|---|---|---|---|---|
+| **Pelton** | above 300 m | little | impulse: free jet | low |
+| **Francis** | 30 to 300 m | medium | reaction | medium |
+| **Kaplan** | below 30 m | much | reaction, like a ship''s screw | high |
 
-### This question
-Kaplan. The great trap is (A): there the lowest.
+**Specific speed**: imagine each turbine made so small that it gives 1 unit of power with 1 m of head. How fast would it turn? It is a number for the **shape**, not the real speed.
+
+```formula
+$$N_s = \frac{N\sqrt P}{H^{5/4}}$$
+```
+
+### This question, step by step
+1. H is in the denominator with a high power: low head: large $N_s$. Lowest head: **Kaplan**, option **(D)**.
+
+### Why not the others
+- **(A)** and **(B)** Pelton: lowest: 10 to 30 with one jet, up to 60 with several.
+- **(C)** Francis: 60 to 300.
+- The main trap: a Pelton looks fast because of its jet at 100 m/s. But specific speed is something else.
+
+| turbine | N_s |
+|---|---|
+| Pelton, 1 jet | 10 to 35 |
+| Pelton, more jets | 35 to 60 |
+| Francis | 60 to 300 |
+| Kaplan | 300 to 1000 |
+
+More jets: more power on the same wheel: $N_s$ grows with $\sqrt{\text{number}}$.
+
+What is it for? Given are head, power and speed: calculate $N_s$, look into the table: this turbine. Example: 10 MW, 300 rpm, 100 m: $300\times\dfrac{100}{316} = 95$ (P in kW): Francis.
 
 ```remember
-**Head down, specific speed up.**
+Low head, **high N_s**: Kaplan.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19835,13 +21321,39 @@ Kaplan. The great trap is (A): there the lowest.
 ', solution_md = '**Answer: (D) Kaplan.**
 
 ### The idea
-Low head, much water: a ship''s propeller, quick for its head.
+| turbine | head | water | kind | specific speed |
+|---|---|---|---|---|
+| **Pelton** | above 300 m | little | impulse: free jet | low |
+| **Francis** | 30 to 300 m | medium | reaction | medium |
+| **Kaplan** | below 30 m | much | reaction, like a ship''s screw | high |
 
-### This question
-Kaplan. The great trap is (A): there the lowest.
+**Specific speed**: imagine each turbine made so small that it gives 1 unit of power with 1 m of head. How fast would it turn? It is a number for the **shape**, not the real speed.
+
+```formula
+$$N_s = \frac{N\sqrt P}{H^{5/4}}$$
+```
+
+### This question, step by step
+1. H is in the denominator with a high power: low head: large $N_s$. Lowest head: **Kaplan**, option **(D)**.
+
+### Why not the others
+- **(A)** and **(B)** Pelton: lowest: 10 to 30 with one jet, up to 60 with several.
+- **(C)** Francis: 60 to 300.
+- The main trap: a Pelton looks fast because of its jet at 100 m/s. But specific speed is something else.
+
+| turbine | N_s |
+|---|---|
+| Pelton, 1 jet | 10 to 35 |
+| Pelton, more jets | 35 to 60 |
+| Francis | 60 to 300 |
+| Kaplan | 300 to 1000 |
+
+More jets: more power on the same wheel: $N_s$ grows with $\sqrt{\text{number}}$.
+
+What is it for? Given are head, power and speed: calculate $N_s$, look into the table: this turbine. Example: 10 MW, 300 rpm, 100 m: $300\times\dfrac{100}{316} = 95$ (P in kW): Francis.
 
 ```remember
-**Head down, specific speed up.**
+Low head, **high N_s**: Kaplan.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19871,13 +21383,30 @@ Kaplan. The great trap is (A): there the lowest.
 ', '**Answer: (B) Peak load plant.**
 
 ### The idea
-A battery of water: at night up, in the evening down.
+Electricity cannot be stored in large amounts. But water can. Two lakes, one above, one below:
 
-### This question
-Peak. The great trap is (A).
+- night: cheap surplus: pump the water **up**
+- evening: let it fall: electricity for the **peak**
+
+### This question, step by step
+1. **Peak load plant**, option **(B)**.
+
+### Why not the others
+- **(A)** base load: it has water only for some hours. This is the main trap.
+- **(C)** it does help nuclear stations (which run through the night), but not only them, and not as standby. **(D)** no.
+
+Efficiency: about 75 to 80%: of 4 units one gets 3 back. So it uses more than it makes: it is a **storage**, no source. Worth it, because a unit at 7 in the evening is worth three times that at 3 at night.
+
+It starts in 2 to 3 minutes. It can also run empty as a synchronous condenser and hold the voltage.
+
+Today it is needed for a new reason: solar gives most at noon: store it for the evening.
+
+In India: Nagarjuna Sagar, Srisailam, Purulia (900 MW), Tehri (1000 MW), Kadamparai. Many new ones are planned.
+
+The load factor of the whole grid improves: valley filled, peak cut.
 
 ```remember
-**It loses energy (75% back), but gains at the right hour.**
+Pumped storage: up at night, down at the **peak**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19885,13 +21414,30 @@ Peak. The great trap is (A).
 ', solution_md = '**Answer: (B) Peak load plant.**
 
 ### The idea
-A battery of water: at night up, in the evening down.
+Electricity cannot be stored in large amounts. But water can. Two lakes, one above, one below:
 
-### This question
-Peak. The great trap is (A).
+- night: cheap surplus: pump the water **up**
+- evening: let it fall: electricity for the **peak**
+
+### This question, step by step
+1. **Peak load plant**, option **(B)**.
+
+### Why not the others
+- **(A)** base load: it has water only for some hours. This is the main trap.
+- **(C)** it does help nuclear stations (which run through the night), but not only them, and not as standby. **(D)** no.
+
+Efficiency: about 75 to 80%: of 4 units one gets 3 back. So it uses more than it makes: it is a **storage**, no source. Worth it, because a unit at 7 in the evening is worth three times that at 3 at night.
+
+It starts in 2 to 3 minutes. It can also run empty as a synchronous condenser and hold the voltage.
+
+Today it is needed for a new reason: solar gives most at noon: store it for the evening.
+
+In India: Nagarjuna Sagar, Srisailam, Purulia (900 MW), Tehri (1000 MW), Kadamparai. Many new ones are planned.
+
+The load factor of the whole grid improves: valley filled, peak cut.
 
 ```remember
-**It loses energy (75% back), but gains at the right hour.**
+Pumped storage: up at night, down at the **peak**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19921,13 +21467,29 @@ Peak. The great trap is (A).
 ', '**Answer: (C) Penstock.**
 
 ### The idea
-The steep pressure pipe.
+The way of the water: reservoir → **penstock** (pipe down) → turbine → **draft tube** → tail race. Beside it: **surge tank** (against pressure shocks), **spillway** (for floods).
 
-### This question
-Penstock. The great trap is (A): behind the turbine.
+### This question, step by step
+1. Steel pipe from above to the turbine: **penstock**, option **(C)**.
+
+### Why not the others
+- **(A)** draft tube: **behind** the turbine. This is the main trap.
+- **(B)** tail race: channel that takes the water away. **(D)** spillway: way out for floods.
+
+The order: reservoir → trash rack (keeps out wood) → tunnel → surge tank → **penstock** → valve → turbine → draft tube → tail race.
+
+The penstock must stand the full pressure: 10 m of water = 1 bar: at 300 m: 30 bar, plus the water hammer. So below it is thicker than above.
+
+How thick should it be inside? Large: little friction, but dear steel. The best speed is 3 to 6 m/s. Example: 20 m³/s at 5 m/s: 4 m²: 2.26 m diameter.
+
+Loss of head by friction: 2 to 5%: "gross head" minus loss = "net head": this one counts in the formula.
+
+**Forebay**: small basin at the end of an open channel, before the penstock: does the job of the surge tank there.
+
+When it is emptied, air must get in, else the outer pressure crushes it: air valve at the top.
 
 ```remember
-**Reservoir → penstock → turbine → draft tube → tail race.**
+Penstock: **down to** the turbine.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19935,13 +21497,29 @@ Penstock. The great trap is (A): behind the turbine.
 ', solution_md = '**Answer: (C) Penstock.**
 
 ### The idea
-The steep pressure pipe.
+The way of the water: reservoir → **penstock** (pipe down) → turbine → **draft tube** → tail race. Beside it: **surge tank** (against pressure shocks), **spillway** (for floods).
 
-### This question
-Penstock. The great trap is (A): behind the turbine.
+### This question, step by step
+1. Steel pipe from above to the turbine: **penstock**, option **(C)**.
+
+### Why not the others
+- **(A)** draft tube: **behind** the turbine. This is the main trap.
+- **(B)** tail race: channel that takes the water away. **(D)** spillway: way out for floods.
+
+The order: reservoir → trash rack (keeps out wood) → tunnel → surge tank → **penstock** → valve → turbine → draft tube → tail race.
+
+The penstock must stand the full pressure: 10 m of water = 1 bar: at 300 m: 30 bar, plus the water hammer. So below it is thicker than above.
+
+How thick should it be inside? Large: little friction, but dear steel. The best speed is 3 to 6 m/s. Example: 20 m³/s at 5 m/s: 4 m²: 2.26 m diameter.
+
+Loss of head by friction: 2 to 5%: "gross head" minus loss = "net head": this one counts in the formula.
+
+**Forebay**: small basin at the end of an open channel, before the penstock: does the job of the surge tank there.
+
+When it is emptied, air must get in, else the outer pressure crushes it: air valve at the top.
 
 ```remember
-**Reservoir → penstock → turbine → draft tube → tail race.**
+Penstock: **down to** the turbine.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19971,13 +21549,40 @@ Penstock. The great trap is (A): behind the turbine.
 ', '**Answer: (B) As a free jet at atmospheric pressure.**
 
 ### The idea
-The nozzle turns all pressure into speed; the jet strikes the buckets.
+| turbine | head | water | kind | specific speed |
+|---|---|---|---|---|
+| **Pelton** | above 300 m | little | impulse: free jet | low |
+| **Francis** | 30 to 300 m | medium | reaction | medium |
+| **Kaplan** | below 30 m | much | reaction, like a ship''s screw | high |
 
-### This question
-Option (B). The great trap is (D): reaction turbine.
+Two ways to use falling water:
+
+- **impulse**: first turn all the pressure into speed (nozzle), then let the jet hit the buckets. Like a hose on a toy wheel.
+- **reaction**: the wheel is full of water under pressure; the pressure falls inside the wheel. Like a lawn sprinkler.
+
+### This question, step by step
+1. Impulse: **free jet at atmospheric pressure**, option **(B)**.
+
+### Why not the others
+- **(A)** closed and under pressure and **(D)** pressure drop across the runner: reaction. This is the main trap: two options with the same meaning.
+- **(C)** draft tube: reaction only.
+
+The housing of a Pelton wheel only keeps the water from splashing: it need not be tight.
+
+| | impulse | reaction |
+|---|---|---|
+| example | Pelton | Francis, Kaplan |
+| pressure at the wheel | the same before and behind | falls |
+| wheel | hit at one or a few places | filled all round |
+| height above tail water | must be above | may be lower |
+| draft tube | no | yes |
+
+The best speed of the bucket: half the speed of the jet. In reality 0.46.
+
+Steam turbines are divided in the same way: de Laval, Curtis (impulse), Parsons (reaction).
 
 ```remember
-**Impulse: speed. Reaction: pressure too.**
+Impulse: **free jet**, 1 atmosphere.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19985,13 +21590,40 @@ Option (B). The great trap is (D): reaction turbine.
 ', solution_md = '**Answer: (B) As a free jet at atmospheric pressure.**
 
 ### The idea
-The nozzle turns all pressure into speed; the jet strikes the buckets.
+| turbine | head | water | kind | specific speed |
+|---|---|---|---|---|
+| **Pelton** | above 300 m | little | impulse: free jet | low |
+| **Francis** | 30 to 300 m | medium | reaction | medium |
+| **Kaplan** | below 30 m | much | reaction, like a ship''s screw | high |
 
-### This question
-Option (B). The great trap is (D): reaction turbine.
+Two ways to use falling water:
+
+- **impulse**: first turn all the pressure into speed (nozzle), then let the jet hit the buckets. Like a hose on a toy wheel.
+- **reaction**: the wheel is full of water under pressure; the pressure falls inside the wheel. Like a lawn sprinkler.
+
+### This question, step by step
+1. Impulse: **free jet at atmospheric pressure**, option **(B)**.
+
+### Why not the others
+- **(A)** closed and under pressure and **(D)** pressure drop across the runner: reaction. This is the main trap: two options with the same meaning.
+- **(C)** draft tube: reaction only.
+
+The housing of a Pelton wheel only keeps the water from splashing: it need not be tight.
+
+| | impulse | reaction |
+|---|---|---|
+| example | Pelton | Francis, Kaplan |
+| pressure at the wheel | the same before and behind | falls |
+| wheel | hit at one or a few places | filled all round |
+| height above tail water | must be above | may be lower |
+| draft tube | no | yes |
+
+The best speed of the bucket: half the speed of the jet. In reality 0.46.
+
+Steam turbines are divided in the same way: de Laval, Curtis (impulse), Parsons (reaction).
 
 ```remember
-**Impulse: speed. Reaction: pressure too.**
+Impulse: **free jet**, 1 atmosphere.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20021,13 +21653,33 @@ Option (B). The great trap is (D): reaction turbine.
 ', '**Answer: (B) The minimum flow of the river.**
 
 ### The idea
-Firm: what one can promise, also in the dry season.
+**Firm capacity**: the power one can promise at any time, also in the worst week of the year.
 
-### This question
-Option (B). The great trap is (A).
+Run-of-river without pondage: no store: what flows is used at once.
+
+### This question, step by step
+1. The driest time decides: **minimum flow**, option **(B)**.
+
+### Why not the others
+- **(A)** flood: most of it runs away unused. This is the main trap: the turbines may be built for more, but it cannot be promised.
+- **(C)** catchment: tells the total of the year, not the lowest day. **(D)** no.
+
+In Assam''s rivers the monsoon brings 10 to 20 times the winter flow. A plant with 100 MW installed may have 15 MW firm.
+
+Example: minimum 30 m³/s, head 20 m, η 0.85: $9.81\times30\times20\times0.85 = 5$ MW.
+
+What exceeds it: **secondary** power: when there is water: sold cheaply.
+
+How to raise the firm capacity?
+
+- pondage: hours or days
+- a reservoir: evens out the whole year
+- a thermal station as a partner: in winter coal, in summer water: "hydro-thermal co-ordination"
+
+The tool is the **flow duration curve**: sorted flows: the value that is there for 90 or 95% of the time.
 
 ```remember
-**Firm = the worst day.**
+Firm = the **driest** time.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20035,13 +21687,33 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) The minimum flow of the river.**
 
 ### The idea
-Firm: what one can promise, also in the dry season.
+**Firm capacity**: the power one can promise at any time, also in the worst week of the year.
 
-### This question
-Option (B). The great trap is (A).
+Run-of-river without pondage: no store: what flows is used at once.
+
+### This question, step by step
+1. The driest time decides: **minimum flow**, option **(B)**.
+
+### Why not the others
+- **(A)** flood: most of it runs away unused. This is the main trap: the turbines may be built for more, but it cannot be promised.
+- **(C)** catchment: tells the total of the year, not the lowest day. **(D)** no.
+
+In Assam''s rivers the monsoon brings 10 to 20 times the winter flow. A plant with 100 MW installed may have 15 MW firm.
+
+Example: minimum 30 m³/s, head 20 m, η 0.85: $9.81\times30\times20\times0.85 = 5$ MW.
+
+What exceeds it: **secondary** power: when there is water: sold cheaply.
+
+How to raise the firm capacity?
+
+- pondage: hours or days
+- a reservoir: evens out the whole year
+- a thermal station as a partner: in winter coal, in summer water: "hydro-thermal co-ordination"
+
+The tool is the **flow duration curve**: sorted flows: the value that is there for 90 or 95% of the time.
 
 ```remember
-**Firm = the worst day.**
+Firm = the **driest** time.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20071,13 +21743,38 @@ Option (B). The great trap is (A).
 ', '**Answer: (B) Slow down fast neutrons.**
 
 ### The idea
-Fast neutrons fly past. Slow ones are caught and split the next atom.
+Uranium atoms split, and each time 2 to 3 fast neutrons fly out. To split the next atom they must be slow. So a reactor has:
 
-### This question
-Option (B). The great trap is (A): control rods.
+- **moderator**: slows them (heavy water, graphite, water)
+- **control rods**: catch them (boron, cadmium, hafnium)
+- **coolant**: carries the heat away
+- **shield**: protects people
+
+### This question, step by step
+1. **Slows down fast neutrons**, option **(B)**.
+
+### Why not the others
+- **(A)** absorbs: control rods. This is the main trap.
+- **(C)** heat: coolant. **(D)** radiation: shield. So each option is one part of the reactor.
+
+Why must they be slow? A fast neutron rushes past the uranium-235 nucleus. A slow one stays near long enough to be caught: the chance is about 500 times larger.
+
+How does one brake them? By hitting light nuclei: billiards: a ball that hits another of equal weight gives away much of its speed. Heavy nuclei: it only bounces off.
+
+| moderator | |
+|---|---|
+| ordinary water | best brake, but swallows some: fuel must be enriched |
+| **heavy water** | swallows hardly any: natural uranium is enough |
+| graphite | cheap, large core |
+
+From 2 MeV down to 0.025 eV: in ordinary water about 18 hits, in heavy water 35, in graphite 115.
+
+In water reactors the water is moderator and coolant at the same time: if it boils away, the chain reaction stops by itself.
+
+A fast breeder has none.
 
 ```remember
-**Moderator slows, rods swallow, coolant carries.**
+Moderator **brakes**, control rod **catches**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20085,13 +21782,38 @@ Option (B). The great trap is (A): control rods.
 ', solution_md = '**Answer: (B) Slow down fast neutrons.**
 
 ### The idea
-Fast neutrons fly past. Slow ones are caught and split the next atom.
+Uranium atoms split, and each time 2 to 3 fast neutrons fly out. To split the next atom they must be slow. So a reactor has:
 
-### This question
-Option (B). The great trap is (A): control rods.
+- **moderator**: slows them (heavy water, graphite, water)
+- **control rods**: catch them (boron, cadmium, hafnium)
+- **coolant**: carries the heat away
+- **shield**: protects people
+
+### This question, step by step
+1. **Slows down fast neutrons**, option **(B)**.
+
+### Why not the others
+- **(A)** absorbs: control rods. This is the main trap.
+- **(C)** heat: coolant. **(D)** radiation: shield. So each option is one part of the reactor.
+
+Why must they be slow? A fast neutron rushes past the uranium-235 nucleus. A slow one stays near long enough to be caught: the chance is about 500 times larger.
+
+How does one brake them? By hitting light nuclei: billiards: a ball that hits another of equal weight gives away much of its speed. Heavy nuclei: it only bounces off.
+
+| moderator | |
+|---|---|
+| ordinary water | best brake, but swallows some: fuel must be enriched |
+| **heavy water** | swallows hardly any: natural uranium is enough |
+| graphite | cheap, large core |
+
+From 2 MeV down to 0.025 eV: in ordinary water about 18 hits, in heavy water 35, in graphite 115.
+
+In water reactors the water is moderator and coolant at the same time: if it boils away, the chain reaction stops by itself.
+
+A fast breeder has none.
 
 ```remember
-**Moderator slows, rods swallow, coolant carries.**
+Moderator **brakes**, control rod **catches**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20121,13 +21843,36 @@ Option (B). The great trap is (A): control rods.
 ', '**Answer: (B) Natural uranium with heavy water as moderator and coolant.**
 
 ### The idea
-Heavy water swallows hardly any neutrons, so uranium need not be enriched. Good for India.
+Uranium atoms split, and each time 2 to 3 fast neutrons fly out. To split the next atom they must be slow. So a reactor has:
 
-### This question
-Option (B). The great trap is (A): Tarapur''s old BWR.
+- **moderator**: slows them (heavy water, graphite, water)
+- **control rods**: catch them (boron, cadmium, hafnium)
+- **coolant**: carries the heat away
+- **shield**: protects people
+
+India has little uranium and at first had no plant for enriching it. With **heavy water** one can use uranium just as it comes from the mine (0.7% U-235). So India chose the **PHWR**: pressurised heavy water reactor.
+
+### This question, step by step
+1. Natural uranium, heavy water for both: option **(B)**.
+
+### Why not the others
+- **(A)** enriched, ordinary water: PWR and BWR (Kudankulam, Tarapur 1 and 2). This is the main trap.
+- **(C)** plutonium, sodium: fast breeder (Kalpakkam). **(D)** thorium: future.
+
+India''s three steps (Homi Bhabha):
+
+- 1: PHWR with natural uranium: makes also plutonium
+- 2: fast breeder with this plutonium: makes more fuel, and U-233 from thorium
+- 3: reactors with thorium and U-233: India has much thorium in the sands of Kerala
+
+Units: 220, 540, 700 MW: Rawatbhata, Kakrapar, Narora, Kaiga, Tarapur 3 and 4, Kalpakkam.
+
+A practical advantage: the fuel can be changed **while running**: it lies in single horizontal tubes. A PWR must be stopped for it.
+
+Heavy water is dear: a reactor needs some hundred tonnes.
 
 ```remember
-**PHWR: Kaiga, Kakrapar, Narora, Rawatbhata.**
+PHWR: **natural** uranium + **heavy** water.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20135,13 +21880,36 @@ Option (B). The great trap is (A): Tarapur''s old BWR.
 ', solution_md = '**Answer: (B) Natural uranium with heavy water as moderator and coolant.**
 
 ### The idea
-Heavy water swallows hardly any neutrons, so uranium need not be enriched. Good for India.
+Uranium atoms split, and each time 2 to 3 fast neutrons fly out. To split the next atom they must be slow. So a reactor has:
 
-### This question
-Option (B). The great trap is (A): Tarapur''s old BWR.
+- **moderator**: slows them (heavy water, graphite, water)
+- **control rods**: catch them (boron, cadmium, hafnium)
+- **coolant**: carries the heat away
+- **shield**: protects people
+
+India has little uranium and at first had no plant for enriching it. With **heavy water** one can use uranium just as it comes from the mine (0.7% U-235). So India chose the **PHWR**: pressurised heavy water reactor.
+
+### This question, step by step
+1. Natural uranium, heavy water for both: option **(B)**.
+
+### Why not the others
+- **(A)** enriched, ordinary water: PWR and BWR (Kudankulam, Tarapur 1 and 2). This is the main trap.
+- **(C)** plutonium, sodium: fast breeder (Kalpakkam). **(D)** thorium: future.
+
+India''s three steps (Homi Bhabha):
+
+- 1: PHWR with natural uranium: makes also plutonium
+- 2: fast breeder with this plutonium: makes more fuel, and U-233 from thorium
+- 3: reactors with thorium and U-233: India has much thorium in the sands of Kerala
+
+Units: 220, 540, 700 MW: Rawatbhata, Kakrapar, Narora, Kaiga, Tarapur 3 and 4, Kalpakkam.
+
+A practical advantage: the fuel can be changed **while running**: it lies in single horizontal tubes. A PWR must be stopped for it.
+
+Heavy water is dear: a reactor needs some hundred tonnes.
 
 ```remember
-**PHWR: Kaiga, Kakrapar, Narora, Rawatbhata.**
+PHWR: **natural** uranium + **heavy** water.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20171,13 +21939,34 @@ Option (B). The great trap is (A): Tarapur''s old BWR.
 ', '**Answer: (C) Has no moderator and uses liquid sodium as coolant.**
 
 ### The idea
-"Fast": the neutrons shall stay fast, so nothing may slow them. Water would.
+Uranium atoms split, and each time 2 to 3 fast neutrons fly out. To split the next atom they must be slow. So a reactor has:
 
-### This question
-Option (C). The great trap is (A).
+- **moderator**: slows them (heavy water, graphite, water)
+- **control rods**: catch them (boron, cadmium, hafnium)
+- **coolant**: carries the heat away
+- **shield**: protects people
+
+A fast breeder works with **fast** neutrons. So there must be nothing that brakes them.
+
+### This question, step by step
+1. No moderator. The coolant must not brake either: no water: **liquid sodium**. Option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)** moderators: would spoil the idea. This is the main trap: the word "fast" excludes them.
+- **(D)** boron swallows neutrons: it stops a reactor.
+
+"Breeder": it makes more fuel than it uses: one neutron keeps the chain going, another turns U-238 (useless) into plutonium-239 (fuel). A layer of U-238 lies round the core.
+
+Why sodium? It melts at 98 °C, boils only at 883 °C: no pressure needed; carries heat very well; hardly brakes neutrons. Its danger: it burns in air and reacts violently with water. So there are two sodium circuits before the steam.
+
+The fuel must be rich: 15 to 25% plutonium or U-235, because fast neutrons split badly.
+
+India: test reactor FBTR (1985) and the PFBR with 500 MW, both at Kalpakkam near Chennai.
+
+It is stage 2 of the three-stage plan.
 
 ```remember
-**Breeds more fuel than it burns: Kalpakkam.**
+FBR: **no moderator, sodium**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20185,13 +21974,34 @@ Option (C). The great trap is (A).
 ', solution_md = '**Answer: (C) Has no moderator and uses liquid sodium as coolant.**
 
 ### The idea
-"Fast": the neutrons shall stay fast, so nothing may slow them. Water would.
+Uranium atoms split, and each time 2 to 3 fast neutrons fly out. To split the next atom they must be slow. So a reactor has:
 
-### This question
-Option (C). The great trap is (A).
+- **moderator**: slows them (heavy water, graphite, water)
+- **control rods**: catch them (boron, cadmium, hafnium)
+- **coolant**: carries the heat away
+- **shield**: protects people
+
+A fast breeder works with **fast** neutrons. So there must be nothing that brakes them.
+
+### This question, step by step
+1. No moderator. The coolant must not brake either: no water: **liquid sodium**. Option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)** moderators: would spoil the idea. This is the main trap: the word "fast" excludes them.
+- **(D)** boron swallows neutrons: it stops a reactor.
+
+"Breeder": it makes more fuel than it uses: one neutron keeps the chain going, another turns U-238 (useless) into plutonium-239 (fuel). A layer of U-238 lies round the core.
+
+Why sodium? It melts at 98 °C, boils only at 883 °C: no pressure needed; carries heat very well; hardly brakes neutrons. Its danger: it burns in air and reacts violently with water. So there are two sodium circuits before the steam.
+
+The fuel must be rich: 15 to 25% plutonium or U-235, because fast neutrons split badly.
+
+India: test reactor FBTR (1985) and the PFBR with 500 MW, both at Kalpakkam near Chennai.
+
+It is stage 2 of the three-stage plan.
 
 ```remember
-**Breeds more fuel than it burns: Kalpakkam.**
+FBR: **no moderator, sodium**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20221,13 +22031,33 @@ Option (C). The great trap is (A).
 ', '**Answer: (B) Brayton (Joule) cycle.**
 
 ### The idea
-Press air, burn, let it expand: as a jet engine does.
+A gas turbine: a compressor presses air together, fuel burns in it, the hot gas turns the turbine. All without steam. It is a jet engine with a generator. Its cycle: **Brayton** (or Joule).
 
-### This question
-Brayton. The great trap is (A): steam.
+### This question, step by step
+1. Option **(B)**.
+
+### Why not the others
+- **(A)** Rankine: steam. This is the main trap.
+- **(C)** Otto: petrol engine. **(D)** Carnot: the ideal, only in books.
+
+| cycle | machine |
+|---|---|
+| Rankine | steam station |
+| Brayton | gas turbine, aeroplane |
+| Otto | petrol |
+| Diesel | diesel engine |
+| Brayton + Rankine | combined cycle |
+
+About two thirds of the turbine''s power goes into its own compressor! Only a third is left for the generator. In steam plants the pump needs 1 to 2%: pressing water is easy, pressing air is hard.
+
+Efficiency alone: 30 to 40%; exhaust still 550 °C hot. So put a boiler behind it: combined cycle: 55 to 60%.
+
+It must be started by a motor: first air is needed. Then it is at full load in 10 to 15 minutes: good for the peak.
+
+Assam has much natural gas: Namrup, Lakwa (APGCL), Kathalguri (NEEPCO).
 
 ```remember
-**Steam Rankine, gas Brayton, petrol Otto.**
+Gas: **Brayton**. Steam: Rankine.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20235,13 +22065,33 @@ Brayton. The great trap is (A): steam.
 ', solution_md = '**Answer: (B) Brayton (Joule) cycle.**
 
 ### The idea
-Press air, burn, let it expand: as a jet engine does.
+A gas turbine: a compressor presses air together, fuel burns in it, the hot gas turns the turbine. All without steam. It is a jet engine with a generator. Its cycle: **Brayton** (or Joule).
 
-### This question
-Brayton. The great trap is (A): steam.
+### This question, step by step
+1. Option **(B)**.
+
+### Why not the others
+- **(A)** Rankine: steam. This is the main trap.
+- **(C)** Otto: petrol engine. **(D)** Carnot: the ideal, only in books.
+
+| cycle | machine |
+|---|---|
+| Rankine | steam station |
+| Brayton | gas turbine, aeroplane |
+| Otto | petrol |
+| Diesel | diesel engine |
+| Brayton + Rankine | combined cycle |
+
+About two thirds of the turbine''s power goes into its own compressor! Only a third is left for the generator. In steam plants the pump needs 1 to 2%: pressing water is easy, pressing air is hard.
+
+Efficiency alone: 30 to 40%; exhaust still 550 °C hot. So put a boiler behind it: combined cycle: 55 to 60%.
+
+It must be started by a motor: first air is needed. Then it is at full load in 10 to 15 minutes: good for the peak.
+
+Assam has much natural gas: Namrup, Lakwa (APGCL), Kathalguri (NEEPCO).
 
 ```remember
-**Steam Rankine, gas Brayton, petrol Otto.**
+Gas: **Brayton**. Steam: Rankine.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20271,13 +22121,31 @@ Brayton. The great trap is (A): steam.
 ', '**Answer: (C) 50–60 %.**
 
 ### The idea
-The hot exhaust still makes steam: fuel used twice.
+The exhaust of a gas turbine still has 550 °C. Too good to throw away. With it one makes steam for a second turbine: twice electricity from one fuel: **combined cycle**.
 
-### This question
-Option (C). The great trap is (B): one alone.
+### This question, step by step
+1. **50 to 60%**, option **(C)**.
+
+### Why not the others
+- **(B) 25 to 30%**: open gas turbine alone. This is the main trap.
+- **(A)** too low. **(D) 85 to 90%** only if the waste heat is used for heating too (**cogeneration**).
+
+By calculation: gas turbine 38%. Left: 62%. Steam part uses 33% of it: 20%. Together 58%.
+
+```formula
+$$\eta = \eta_G + (1 - \eta_G)\,\eta_S$$
+```
+
+Usually two thirds of the power come from the gas part, one third from the steam.
+
+Compare: coal 35 to 42%, nuclear 33%, diesel 40 to 45%, hydro 90%.
+
+Other advantages: built in 2 to 3 years, half the CO₂ of coal, little cooling water. Weak side: gas is dear in India: many plants stand still.
+
+In Assam: Lakwa has waste heat units, the Kathalguri plant (NEEPCO, 291 MW) is a combined cycle; Palatana in Tripura (726 MW) as well.
 
 ```remember
-**The best of all fuel plants.**
+Two turbines, one fuel: **50 to 60%**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20285,13 +22153,31 @@ Option (C). The great trap is (B): one alone.
 ', solution_md = '**Answer: (C) 50–60 %.**
 
 ### The idea
-The hot exhaust still makes steam: fuel used twice.
+The exhaust of a gas turbine still has 550 °C. Too good to throw away. With it one makes steam for a second turbine: twice electricity from one fuel: **combined cycle**.
 
-### This question
-Option (C). The great trap is (B): one alone.
+### This question, step by step
+1. **50 to 60%**, option **(C)**.
+
+### Why not the others
+- **(B) 25 to 30%**: open gas turbine alone. This is the main trap.
+- **(A)** too low. **(D) 85 to 90%** only if the waste heat is used for heating too (**cogeneration**).
+
+By calculation: gas turbine 38%. Left: 62%. Steam part uses 33% of it: 20%. Together 58%.
+
+```formula
+$$\eta = \eta_G + (1 - \eta_G)\,\eta_S$$
+```
+
+Usually two thirds of the power come from the gas part, one third from the steam.
+
+Compare: coal 35 to 42%, nuclear 33%, diesel 40 to 45%, hydro 90%.
+
+Other advantages: built in 2 to 3 years, half the CO₂ of coal, little cooling water. Weak side: gas is dear in India: many plants stand still.
+
+In Assam: Lakwa has waste heat units, the Kathalguri plant (NEEPCO, 291 MW) is a combined cycle; Palatana in Tripura (726 MW) as well.
 
 ```remember
-**The best of all fuel plants.**
+Two turbines, one fuel: **50 to 60%**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20321,13 +22207,32 @@ Option (C). The great trap is (B): one alone.
 ', '**Answer: (B) Standby and emergency supply.**
 
 ### The idea
-Starts in seconds, but the fuel is dear.
+A diesel set: small, stands anywhere, starts in seconds, but the fuel is dear: 15 to 20 rupees for a unit against 3 to 5 for coal.
 
-### This question
-Option (B). The great trap is (A).
+### This question, step by step
+1. So use it only when there is nothing else: **standby and emergency**, option **(B)**.
+
+### Why not the others
+- **(A)** base load in large grids: too dear. This is the main trap.
+- **(C)** in nuclear stations there **are** diesel sets for the cooling pumps, but "only" is wrong. **(D)** no.
+
+Where do you meet them? Hospitals, airports, towers for mobile phones, high buildings, ships, islands (Andaman), villages far from the grid.
+
+Fuel: about 0.25 to 0.3 litres per unit: 3.5 units per litre.
+
+| good | bad |
+|---|---|
+| starts in 10 s | dear fuel |
+| no cooling river needed | small: up to some MW |
+| 40% efficiency, also at part load | noise, smoke |
+| cheap to build | much maintenance |
+
+At Fukushima (2011) the diesel sets for the emergency cooling were flooded by the wave: that caused the disaster.
+
+Usually with an **AMF** panel (automatic mains failure): starts by itself when the mains fail. For computers a UPS bridges the 10 seconds.
 
 ```remember
-**Hospitals, telecom towers.**
+Diesel: **quick but dear**: standby.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20335,13 +22240,32 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) Standby and emergency supply.**
 
 ### The idea
-Starts in seconds, but the fuel is dear.
+A diesel set: small, stands anywhere, starts in seconds, but the fuel is dear: 15 to 20 rupees for a unit against 3 to 5 for coal.
 
-### This question
-Option (B). The great trap is (A).
+### This question, step by step
+1. So use it only when there is nothing else: **standby and emergency**, option **(B)**.
+
+### Why not the others
+- **(A)** base load in large grids: too dear. This is the main trap.
+- **(C)** in nuclear stations there **are** diesel sets for the cooling pumps, but "only" is wrong. **(D)** no.
+
+Where do you meet them? Hospitals, airports, towers for mobile phones, high buildings, ships, islands (Andaman), villages far from the grid.
+
+Fuel: about 0.25 to 0.3 litres per unit: 3.5 units per litre.
+
+| good | bad |
+|---|---|
+| starts in 10 s | dear fuel |
+| no cooling river needed | small: up to some MW |
+| 40% efficiency, also at part load | noise, smoke |
+| cheap to build | much maintenance |
+
+At Fukushima (2011) the diesel sets for the emergency cooling were flooded by the wave: that caused the disaster.
+
+Usually with an **AMF** panel (automatic mains failure): starts by itself when the mains fail. For computers a UPS bridges the 10 seconds.
 
 ```remember
-**Hospitals, telecom towers.**
+Diesel: **quick but dear**: standby.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20371,13 +22295,30 @@ Option (B). The great trap is (A).
 ', '**Answer: (C) Fertile material that is converted into fissile U-233.**
 
 ### The idea
-Thorium does not burn itself; with a neutron it turns into something that does.
+Two words that sound alike:
 
-### This question
-Option (C). The great trap is (A).
+- **fissile**: can be split by slow neutrons: burns: U-235, U-233, Pu-239
+- **fertile**: does not burn itself, but turns into fuel when it catches a neutron: U-238, **Th-232**
+
+### This question, step by step
+1. Thorium → U-233: **fertile**, option **(C)**.
+
+### Why not the others
+- **(A)**, **(B)**, **(D)** are other parts of the reactor. The main trap would be to call thorium itself a fuel: it cannot start a chain reaction alone.
+
+The two chains:
+
+- Th-232 + n → Th-233 → Pa-233 → **U-233**
+- U-238 + n → U-239 → Np-239 → **Pu-239**
+
+Like wet wood: it does not burn, but beside a fire it dries and becomes fuel. So one needs a fire first: plutonium or U-235.
+
+Why is it so important for India? About a quarter of the world''s thorium lies in our beach sands (monazite in Kerala, Tamil Nadu, Odisha), but only 1 to 2% of the uranium. That is the reason for the three-stage plan: the last stage lives on thorium.
+
+It would give power for some hundred years. But it takes time: first enough U-233 must be bred in stage 2.
 
 ```remember
-**Fertile: Th-232, U-238. Fissile: U-233, U-235, Pu-239.**
+Thorium: **fertile**, becomes U-233.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20385,13 +22326,30 @@ Option (C). The great trap is (A).
 ', solution_md = '**Answer: (C) Fertile material that is converted into fissile U-233.**
 
 ### The idea
-Thorium does not burn itself; with a neutron it turns into something that does.
+Two words that sound alike:
 
-### This question
-Option (C). The great trap is (A).
+- **fissile**: can be split by slow neutrons: burns: U-235, U-233, Pu-239
+- **fertile**: does not burn itself, but turns into fuel when it catches a neutron: U-238, **Th-232**
+
+### This question, step by step
+1. Thorium → U-233: **fertile**, option **(C)**.
+
+### Why not the others
+- **(A)**, **(B)**, **(D)** are other parts of the reactor. The main trap would be to call thorium itself a fuel: it cannot start a chain reaction alone.
+
+The two chains:
+
+- Th-232 + n → Th-233 → Pa-233 → **U-233**
+- U-238 + n → U-239 → Np-239 → **Pu-239**
+
+Like wet wood: it does not burn, but beside a fire it dries and becomes fuel. So one needs a fire first: plutonium or U-235.
+
+Why is it so important for India? About a quarter of the world''s thorium lies in our beach sands (monazite in Kerala, Tamil Nadu, Odisha), but only 1 to 2% of the uranium. That is the reason for the three-stage plan: the last stage lives on thorium.
+
+It would give power for some hundred years. But it takes time: first enough U-233 must be bred in stage 2.
 
 ```remember
-**Fertile: Th-232, U-238. Fissile: U-233, U-235, Pu-239.**
+Thorium: **fertile**, becomes U-233.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20421,13 +22379,42 @@ Option (C). The great trap is (A).
 ', '**Answer: (B) Low capital cost and quick starting.**
 
 ### The idea
-Like a taxi for rare trips: better than buying a dear car.
+The load never falls below a certain value, not even at 3 at night: the **base load**. On top comes the **peak** of some hours.
 
-### This question
-Option (B). The great trap is (A): base plant.
+| | base plant | peak plant |
+|---|---|---|
+| runs | all day | some hours |
+| must have | **cheap fuel** | **cheap to build**, quick start |
+| may have | high building cost | dear fuel |
+| examples | nuclear, coal, run-of-river | gas turbine, pumped storage, hydro with a lake |
+
+### This question, step by step
+1. Few hours a year: the building cost is spread over few units: it must be **low**. And the peak comes quickly: **quick start**. Option **(B)**.
+
+### Why not the others
+- **(A)** high building cost, low running cost: base plant. This is the main trap.
+- **(C)** slow: useless for a peak. **(D)** its load factor is low by nature: 5 to 20%.
+
+What fits?
+
+| plant | full load after |
+|---|---|
+| hydro with a lake | 1 to 3 min |
+| pumped storage | 2 to 3 min |
+| battery | less than 1 s |
+| gas turbine | 10 to 15 min |
+| diesel | 10 s to 1 min |
+| coal (cold) | 8 to 12 hours |
+| nuclear | days |
+
+A lifeguard is paid for standing ready, not for swimming all day.
+
+When is the peak in India? Traditionally 6 to 10 in the evening (lights, TV, cooking). With ACs a second one has grown in the afternoon in summer. In the afternoon solar helps, in the evening not: so storage is needed.
+
+In the load duration curve the peak plant fills the small hill at the left end.
 
 ```remember
-**Base: cheap to run. Peak: cheap to build.**
+Peak: **cheap to build, fast**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20435,13 +22422,42 @@ Option (B). The great trap is (A): base plant.
 ', solution_md = '**Answer: (B) Low capital cost and quick starting.**
 
 ### The idea
-Like a taxi for rare trips: better than buying a dear car.
+The load never falls below a certain value, not even at 3 at night: the **base load**. On top comes the **peak** of some hours.
 
-### This question
-Option (B). The great trap is (A): base plant.
+| | base plant | peak plant |
+|---|---|---|
+| runs | all day | some hours |
+| must have | **cheap fuel** | **cheap to build**, quick start |
+| may have | high building cost | dear fuel |
+| examples | nuclear, coal, run-of-river | gas turbine, pumped storage, hydro with a lake |
+
+### This question, step by step
+1. Few hours a year: the building cost is spread over few units: it must be **low**. And the peak comes quickly: **quick start**. Option **(B)**.
+
+### Why not the others
+- **(A)** high building cost, low running cost: base plant. This is the main trap.
+- **(C)** slow: useless for a peak. **(D)** its load factor is low by nature: 5 to 20%.
+
+What fits?
+
+| plant | full load after |
+|---|---|
+| hydro with a lake | 1 to 3 min |
+| pumped storage | 2 to 3 min |
+| battery | less than 1 s |
+| gas turbine | 10 to 15 min |
+| diesel | 10 s to 1 min |
+| coal (cold) | 8 to 12 hours |
+| nuclear | days |
+
+A lifeguard is paid for standing ready, not for swimming all day.
+
+When is the peak in India? Traditionally 6 to 10 in the evening (lights, TV, cooking). With ACs a second one has grown in the afternoon in summer. In the afternoon solar helps, in the evening not: so storage is needed.
+
+In the load duration curve the peak plant fills the small hill at the left end.
 
 ```remember
-**Base: cheap to run. Peak: cheap to build.**
+Peak: **cheap to build, fast**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20471,13 +22487,33 @@ Option (B). The great trap is (A): base plant.
 ', '**Answer: (C) Spinning reserve.**
 
 ### The idea
-It is turning along already: just open the steam valve.
+Reserve can be more or less awake:
 
-### This question
-Spinning. The great trap is (B): boiler warm, but not on the grid.
+| reserve | state | ready in |
+|---|---|---|
+| **spinning** | running, in step, not fully loaded | seconds |
+| hot | boiler hot, machine standing | under an hour |
+| cold | everything cold | many hours |
+
+### This question, step by step
+1. "Already running and synchronised": **spinning reserve**, option **(C)**.
+
+### Why not the others
+- **(B)** hot: this is the main trap: the boiler is hot, but the machine does not turn.
+- **(A)** cold. **(D)** firm: the power one can always promise.
+
+Example: five machines of 100 MW run at 80 MW each: 5 × 20 = 100 MW spinning reserve. If one machine fails (80 MW lost), the other four can take over: 4 × 20 = 80: just enough.
+
+A rule: at least as large as the largest unit that runs.
+
+How is it called up? By itself: the frequency falls, the governors open the valves.
+
+It costs: machines at 80% need more coal per unit, and dearer machines run too. The price of safety: like a driver who keeps some distance.
+
+Today batteries do this too: they are ready in a fraction of a second.
 
 ```remember
-**Cold: off. Hot: boiler warm. Spinning: on the grid.**
+Turning and in step: **spinning**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20485,13 +22521,33 @@ Spinning. The great trap is (B): boiler warm, but not on the grid.
 ', solution_md = '**Answer: (C) Spinning reserve.**
 
 ### The idea
-It is turning along already: just open the steam valve.
+Reserve can be more or less awake:
 
-### This question
-Spinning. The great trap is (B): boiler warm, but not on the grid.
+| reserve | state | ready in |
+|---|---|---|
+| **spinning** | running, in step, not fully loaded | seconds |
+| hot | boiler hot, machine standing | under an hour |
+| cold | everything cold | many hours |
+
+### This question, step by step
+1. "Already running and synchronised": **spinning reserve**, option **(C)**.
+
+### Why not the others
+- **(B)** hot: this is the main trap: the boiler is hot, but the machine does not turn.
+- **(A)** cold. **(D)** firm: the power one can always promise.
+
+Example: five machines of 100 MW run at 80 MW each: 5 × 20 = 100 MW spinning reserve. If one machine fails (80 MW lost), the other four can take over: 4 × 20 = 80: just enough.
+
+A rule: at least as large as the largest unit that runs.
+
+How is it called up? By itself: the frequency falls, the governors open the valves.
+
+It costs: machines at 80% need more coal per unit, and dearer machines run too. The price of safety: like a driver who keeps some distance.
+
+Today batteries do this too: they are ready in a fraction of a second.
 
 ```remember
-**Cold: off. Hot: boiler warm. Spinning: on the grid.**
+Turning and in step: **spinning**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20521,13 +22577,32 @@ Spinning. The great trap is (B): boiler warm, but not on the grid.
 ', '**Answer: (A) Low running (fuel) cost.**
 
 ### The idea
-It runs all day: each paisa per unit counts.
+The load never falls below a certain value, not even at 3 at night: the **base load**. On top comes the **peak** of some hours.
 
-### This question
-Option (A). The great trap is (C): peak plant.
+| | base plant | peak plant |
+|---|---|---|
+| runs | all day | some hours |
+| must have | **cheap fuel** | **cheap to build**, quick start |
+| may have | high building cost | dear fuel |
+| examples | nuclear, coal, run-of-river | gas turbine, pumped storage, hydro with a lake |
+
+### This question, step by step
+1. Runs 7000 to 8000 hours: each unit needs fuel: **low running cost** decides. Option **(A)**.
+
+### Why not the others
+- **(C)** low building cost: this is what a **peak** plant needs. This is the main trap: of course one likes it here too, but "most important" is the fuel.
+- **(B)** quick start: it hardly ever starts. **(D)** size: large ones are better.
+
+By numbers: plant A: 100 crore rupees more to build (about 12 crore a year), but 0.5 rupee less fuel per unit. With 100 MW at 80%: 700 million units a year: saves 35 crore. So it pays three times. With only 500 hours a year: 50 million units: saves 2.5 crore: does not pay.
+
+So the same question has two answers, depending on the hours. That is the whole idea of base and peak.
+
+Typical fuel cost per unit: nuclear 1 rupee, coal at the mine 1.5 to 2, coal far away 3 to 4, gas 6 to 10, diesel 20.
+
+"Merit order": the control room starts with the cheapest fuel and goes up until the demand is covered.
 
 ```remember
-**Many units carry the high building cost easily.**
+Base: **fuel** cost counts.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20535,13 +22610,32 @@ Option (A). The great trap is (C): peak plant.
 ', solution_md = '**Answer: (A) Low running (fuel) cost.**
 
 ### The idea
-It runs all day: each paisa per unit counts.
+The load never falls below a certain value, not even at 3 at night: the **base load**. On top comes the **peak** of some hours.
 
-### This question
-Option (A). The great trap is (C): peak plant.
+| | base plant | peak plant |
+|---|---|---|
+| runs | all day | some hours |
+| must have | **cheap fuel** | **cheap to build**, quick start |
+| may have | high building cost | dear fuel |
+| examples | nuclear, coal, run-of-river | gas turbine, pumped storage, hydro with a lake |
+
+### This question, step by step
+1. Runs 7000 to 8000 hours: each unit needs fuel: **low running cost** decides. Option **(A)**.
+
+### Why not the others
+- **(C)** low building cost: this is what a **peak** plant needs. This is the main trap: of course one likes it here too, but "most important" is the fuel.
+- **(B)** quick start: it hardly ever starts. **(D)** size: large ones are better.
+
+By numbers: plant A: 100 crore rupees more to build (about 12 crore a year), but 0.5 rupee less fuel per unit. With 100 MW at 80%: 700 million units a year: saves 35 crore. So it pays three times. With only 500 hours a year: 50 million units: saves 2.5 crore: does not pay.
+
+So the same question has two answers, depending on the hours. That is the whole idea of base and peak.
+
+Typical fuel cost per unit: nuclear 1 rupee, coal at the mine 1.5 to 2, coal far away 3 to 4, gas 6 to 10, diesel 20.
+
+"Merit order": the control room starts with the cheapest fuel and goes up until the demand is covered.
 
 ```remember
-**Many units carry the high building cost easily.**
+Base: **fuel** cost counts.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20571,13 +22665,35 @@ Option (A). The great trap is (C): peak plant.
 ', '**Answer: (C) 8 times.**
 
 ### The idea
-Twice the speed: twice as much air, and each kilogram with four times the energy.
+The wind pushes a "pipe" of air through the rotor. Energy ½mv². But with more speed also **more air** comes per second: so the speed counts three times:
 
-### This question
-$2\cdot4 = 8$. The great trap is (B): only the energy.
+```formula
+$$P = \tfrac12\rho\,A\,V^3,\qquad A = \frac{\pi D^2}{4}$$
+```
+
+### This question, step by step
+1. $2^3 = $ **8 times**, option **(C)**.
+
+### Why not the others
+- **(B) 4** takes only the square from ½mv². This is the main trap: the mass per second grows too.
+- **(A)** and **(D)** no.
+
+Two reasons: each kilogram brings 4 times the energy, and twice as many kilograms come.
+
+So the place decides everything: 6 m/s or 7 m/s: $1.167^3 = 1.59$: 59% more electricity for the same machine. That is why the towers are so high (120 m and more): above there is more wind.
+
+And the average speed misleads: half of the time 0, half 10 m/s gives $\dfrac{1000}{2} = 500$, steady 5 m/s only 125: four times less with the same average.
+
+Up to where? At about 12 m/s the machine reaches its rated power. Beyond that the blades are turned out of the wind (pitch): it stays constant. At 25 m/s it stops: storm.
+
+| speed | |
+|---|---|
+| 3 m/s | cut-in |
+| 12 m/s | rated |
+| 25 m/s | cut-out |
 
 ```remember
-**P ∝ V³.** So the windy place matters most.
+Wind power ∝ **V³**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20585,13 +22701,35 @@ $2\cdot4 = 8$. The great trap is (B): only the energy.
 ', solution_md = '**Answer: (C) 8 times.**
 
 ### The idea
-Twice the speed: twice as much air, and each kilogram with four times the energy.
+The wind pushes a "pipe" of air through the rotor. Energy ½mv². But with more speed also **more air** comes per second: so the speed counts three times:
 
-### This question
-$2\cdot4 = 8$. The great trap is (B): only the energy.
+```formula
+$$P = \tfrac12\rho\,A\,V^3,\qquad A = \frac{\pi D^2}{4}$$
+```
+
+### This question, step by step
+1. $2^3 = $ **8 times**, option **(C)**.
+
+### Why not the others
+- **(B) 4** takes only the square from ½mv². This is the main trap: the mass per second grows too.
+- **(A)** and **(D)** no.
+
+Two reasons: each kilogram brings 4 times the energy, and twice as many kilograms come.
+
+So the place decides everything: 6 m/s or 7 m/s: $1.167^3 = 1.59$: 59% more electricity for the same machine. That is why the towers are so high (120 m and more): above there is more wind.
+
+And the average speed misleads: half of the time 0, half 10 m/s gives $\dfrac{1000}{2} = 500$, steady 5 m/s only 125: four times less with the same average.
+
+Up to where? At about 12 m/s the machine reaches its rated power. Beyond that the blades are turned out of the wind (pitch): it stays constant. At 25 m/s it stops: storm.
+
+| speed | |
+|---|---|
+| 3 m/s | cut-in |
+| 12 m/s | rated |
+| 25 m/s | cut-out |
 
 ```remember
-**P ∝ V³.** So the windy place matters most.
+Wind power ∝ **V³**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20621,13 +22759,41 @@ $2\cdot4 = 8$. The great trap is (B): only the energy.
 ', '**Answer: (B) 4 times.**
 
 ### The idea
-The swept circle grows with D².
+The wind pushes a "pipe" of air through the rotor. Energy ½mv². But with more speed also **more air** comes per second: so the speed counts three times:
 
-### This question
-4. The great trap is (C): cube of the speed.
+```formula
+$$P = \tfrac12\rho\,A\,V^3,\qquad A = \frac{\pi D^2}{4}$$
+```
+
+### This question, step by step
+1. Area of a circle ∝ D².
+2. $2^2 = $ **4 times**, option **(B)**.
+
+### Why not the others
+- **(C) 8** belongs to the wind **speed**. This is the main trap.
+- **(A) 2** forgets the square. **(D)** no.
+
+That explains why the machines get larger and larger:
+
+| year | diameter | power |
+|---|---|---|
+| 1985 | 15 m | 50 kW |
+| 2000 | 70 m | 1.5 MW |
+| 2020 | 150 m | 4 MW |
+| at sea | 220 m | 14 MW |
+
+A blade of 80 m: longer than the wing of a jumbo jet.
+
+A 10% longer blade: 21% more energy. But the weight grows with the third power: at some size it is no longer worth it.
+
+If both are doubled: $4\times8 = 32$ times.
+
+Large ones turn slowly: the tip should run at about 80 m/s: with D = 150 m: 10 turns per minute. So one needs a gear box (1 : 100) or a generator with very many poles.
+
+Density: at 1500 m height about 14% less: proportional.
 
 ```remember
-**D², V³.**
+D → **square**, V → **cube**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20635,13 +22801,41 @@ The swept circle grows with D².
 ', solution_md = '**Answer: (B) 4 times.**
 
 ### The idea
-The swept circle grows with D².
+The wind pushes a "pipe" of air through the rotor. Energy ½mv². But with more speed also **more air** comes per second: so the speed counts three times:
 
-### This question
-4. The great trap is (C): cube of the speed.
+```formula
+$$P = \tfrac12\rho\,A\,V^3,\qquad A = \frac{\pi D^2}{4}$$
+```
+
+### This question, step by step
+1. Area of a circle ∝ D².
+2. $2^2 = $ **4 times**, option **(B)**.
+
+### Why not the others
+- **(C) 8** belongs to the wind **speed**. This is the main trap.
+- **(A) 2** forgets the square. **(D)** no.
+
+That explains why the machines get larger and larger:
+
+| year | diameter | power |
+|---|---|---|
+| 1985 | 15 m | 50 kW |
+| 2000 | 70 m | 1.5 MW |
+| 2020 | 150 m | 4 MW |
+| at sea | 220 m | 14 MW |
+
+A blade of 80 m: longer than the wing of a jumbo jet.
+
+A 10% longer blade: 21% more energy. But the weight grows with the third power: at some size it is no longer worth it.
+
+If both are doubled: $4\times8 = 32$ times.
+
+Large ones turn slowly: the tip should run at about 80 m/s: with D = 150 m: 10 turns per minute. So one needs a gear box (1 : 100) or a generator with very many poles.
+
+Density: at 1500 m height about 14% less: proportional.
 
 ```remember
-**D², V³.**
+D → **square**, V → **cube**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20671,13 +22865,35 @@ The swept circle grows with D².
 ', '**Answer: (C) 59.3 %.**
 
 ### The idea
-If all the energy were taken, the air would stand still behind the wheel and block it. So some must blow on.
+Could one take all the energy out of the wind? Then the air would stand still behind the rotor, and no new air could come. If one takes nothing, one gets nothing. The best lies between: the air should leave with a third of its speed.
 
-### This question
-$\tfrac{16}{27}$. The great trap is (B).
+```formula
+$$C_{p,max} = \frac{16}{27} = 0.593$$
+```
+
+### This question, step by step
+1. **59.3%**, option **(C)**.
+
+### Why not the others
+- **(B) 50** and **(A) 33**: what real machines reach (35 to 48%). This is the main trap: the **limit** is asked.
+- **(D)** impossible.
+
+Albert Betz found it in 1919. It holds for every shape, with any number of blades. It is a law of nature like Carnot''s.
+
+How does one use it? $P = C_p\cdot\frac12\rho AV^3$. Example: 30 kW in the wind: at most 17.8 kW, in reality with $C_p = 0.4$: 12 kW, after gears and generator 11.
+
+| machine | C_p |
+|---|---|
+| limit | 0.593 |
+| 3 blades, modern | 0.45 to 0.5 |
+| 2 blades | 0.42 |
+| old Dutch mill | 0.15 to 0.3 |
+| Savonius (half barrels) | 0.15 |
+
+$C_p$ depends on the tip speed ratio: with three blades it is best at about 7.
 
 ```remember
-**Betz: 16/27. Real: 35 to 45%.**
+Betz: 16/27 = **59.3%**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20685,13 +22901,35 @@ $\tfrac{16}{27}$. The great trap is (B).
 ', solution_md = '**Answer: (C) 59.3 %.**
 
 ### The idea
-If all the energy were taken, the air would stand still behind the wheel and block it. So some must blow on.
+Could one take all the energy out of the wind? Then the air would stand still behind the rotor, and no new air could come. If one takes nothing, one gets nothing. The best lies between: the air should leave with a third of its speed.
 
-### This question
-$\tfrac{16}{27}$. The great trap is (B).
+```formula
+$$C_{p,max} = \frac{16}{27} = 0.593$$
+```
+
+### This question, step by step
+1. **59.3%**, option **(C)**.
+
+### Why not the others
+- **(B) 50** and **(A) 33**: what real machines reach (35 to 48%). This is the main trap: the **limit** is asked.
+- **(D)** impossible.
+
+Albert Betz found it in 1919. It holds for every shape, with any number of blades. It is a law of nature like Carnot''s.
+
+How does one use it? $P = C_p\cdot\frac12\rho AV^3$. Example: 30 kW in the wind: at most 17.8 kW, in reality with $C_p = 0.4$: 12 kW, after gears and generator 11.
+
+| machine | C_p |
+|---|---|
+| limit | 0.593 |
+| 3 blades, modern | 0.45 to 0.5 |
+| 2 blades | 0.42 |
+| old Dutch mill | 0.15 to 0.3 |
+| Savonius (half barrels) | 0.15 |
+
+$C_p$ depends on the tip speed ratio: with three blades it is best at about 7.
 
 ```remember
-**Betz: 16/27. Real: 35 to 45%.**
+Betz: 16/27 = **59.3%**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20721,13 +22959,32 @@ $\tfrac{16}{27}$. The great trap is (B).
 ', '**Answer: (B) 30 kW.**
 
 ### The idea
-½ · density · area · speed cubed.
+The wind pushes a "pipe" of air through the rotor. Energy ½mv². But with more speed also **more air** comes per second: so the speed counts three times:
 
-### This question
-$0.6\cdot50\cdot1000$. The great trap is (C): no half.
+```formula
+$$P = \tfrac12\rho\,A\,V^3,\qquad A = \frac{\pi D^2}{4}$$
+```
+
+### This question, step by step
+1. $V^3 = 1000$.
+2. $\frac12\times1.2\times50\times1000 = 0.6\times50\,000 = 30\,000$ W = **30 kW**, option **(B)**.
+
+### Why not the others
+- **(C) 60** forgets the ½. This is the main trap.
+- **(A) 3** uses V². **(D)** power of ten.
+
+This is the power **in** the wind. A turbine gets at most 59.3%: 17.8 kW. In practice 40%: 12 kW. Read whether "power in the wind" or "output" is asked.
+
+A handy number: at 10 m/s each square metre carries 600 W. At 5 m/s only 75 W. At 12 m/s 1040 W. Sunlight: 1000 W per m²: about the same as a strong wind.
+
+50 m² is a small rotor: 8 m diameter. A large one with 150 m has 17 700 m²: at 10 m/s 10.6 MW in the wind, with 0.45: 4.8 MW.
+
+By steps for the exam: first the cube, then × density/2, then × area. Powers of ten: write $10^3$.
+
+If the density is not given: 1.225 kg/m³ (at sea level, 15 °C).
 
 ```remember
-**½ρAV³.**
+At 10 m/s: **600 W per m²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20735,13 +22992,32 @@ $0.6\cdot50\cdot1000$. The great trap is (C): no half.
 ', solution_md = '**Answer: (B) 30 kW.**
 
 ### The idea
-½ · density · area · speed cubed.
+The wind pushes a "pipe" of air through the rotor. Energy ½mv². But with more speed also **more air** comes per second: so the speed counts three times:
 
-### This question
-$0.6\cdot50\cdot1000$. The great trap is (C): no half.
+```formula
+$$P = \tfrac12\rho\,A\,V^3,\qquad A = \frac{\pi D^2}{4}$$
+```
+
+### This question, step by step
+1. $V^3 = 1000$.
+2. $\frac12\times1.2\times50\times1000 = 0.6\times50\,000 = 30\,000$ W = **30 kW**, option **(B)**.
+
+### Why not the others
+- **(C) 60** forgets the ½. This is the main trap.
+- **(A) 3** uses V². **(D)** power of ten.
+
+This is the power **in** the wind. A turbine gets at most 59.3%: 17.8 kW. In practice 40%: 12 kW. Read whether "power in the wind" or "output" is asked.
+
+A handy number: at 10 m/s each square metre carries 600 W. At 5 m/s only 75 W. At 12 m/s 1040 W. Sunlight: 1000 W per m²: about the same as a strong wind.
+
+50 m² is a small rotor: 8 m diameter. A large one with 150 m has 17 700 m²: at 10 m/s 10.6 MW in the wind, with 0.45: 4.8 MW.
+
+By steps for the exam: first the cube, then × density/2, then × area. Powers of ten: write $10^3$.
+
+If the density is not given: 1.225 kg/m³ (at sea level, 15 °C).
 
 ```remember
-**½ρAV³.**
+At 10 m/s: **600 W per m²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20771,13 +23047,39 @@ $0.6\cdot50\cdot1000$. The great trap is (C): no half.
 ', '**Answer: (B) 0.6 V.**
 
 ### The idea
-A solar cell is a silicon diode: so about a diode''s voltage.
+A silicon cell is a large diode that makes current from light. About **0.6 V**, whatever its size. The current grows with area and light.
 
-### This question
-0.6 V. The great trap is (C): a torch cell.
+- cells in **series**: voltages add, current as in one
+- cells **parallel**: currents add
+
+### This question, step by step
+1. Silicon: like the voltage of a silicon diode: **0.6 V**, option **(B)**.
+
+### Why not the others
+- **(D) 12 V**: a whole panel of 36 cells. This is the main trap.
+- **(C) 1.5 V**: a torch battery. **(A)** too small.
+
+So that something useful comes out, many are put in series:
+
+| cells | V_oc | for |
+|---|---|---|
+| 36 | 21 V | 12 V battery |
+| 60 | 37 V | roofs |
+| 72 | 45 V | power plants |
+
+Why does a "12 V" panel have 21 V? Under load it falls to 17 to 18, when hot even lower, and the battery needs 14.4.
+
+How does it depend on things?
+
+- light half: current half, voltage only 0.02 V less
+- 10 °C hotter: voltage 0.02 V less per cell: power about 4% less
+
+So a cold sunny day is best, not a hot one. On a roof in May the cells reach 65 °C: 16% less.
+
+The current: about 35 to 40 mA for each cm²: a cell of 16 × 16 cm: 9 to 10 A.
 
 ```remember
-**36 cells for a 12 V battery.**
+One silicon cell: **0.6 V**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20785,13 +23087,39 @@ A solar cell is a silicon diode: so about a diode''s voltage.
 ', solution_md = '**Answer: (B) 0.6 V.**
 
 ### The idea
-A solar cell is a silicon diode: so about a diode''s voltage.
+A silicon cell is a large diode that makes current from light. About **0.6 V**, whatever its size. The current grows with area and light.
 
-### This question
-0.6 V. The great trap is (C): a torch cell.
+- cells in **series**: voltages add, current as in one
+- cells **parallel**: currents add
+
+### This question, step by step
+1. Silicon: like the voltage of a silicon diode: **0.6 V**, option **(B)**.
+
+### Why not the others
+- **(D) 12 V**: a whole panel of 36 cells. This is the main trap.
+- **(C) 1.5 V**: a torch battery. **(A)** too small.
+
+So that something useful comes out, many are put in series:
+
+| cells | V_oc | for |
+|---|---|---|
+| 36 | 21 V | 12 V battery |
+| 60 | 37 V | roofs |
+| 72 | 45 V | power plants |
+
+Why does a "12 V" panel have 21 V? Under load it falls to 17 to 18, when hot even lower, and the battery needs 14.4.
+
+How does it depend on things?
+
+- light half: current half, voltage only 0.02 V less
+- 10 °C hotter: voltage 0.02 V less per cell: power about 4% less
+
+So a cold sunny day is best, not a hot one. On a roof in May the cells reach 65 °C: 16% less.
+
+The current: about 35 to 40 mA for each cm²: a cell of 16 × 16 cm: 9 to 10 A.
 
 ```remember
-**36 cells for a 12 V battery.**
+One silicon cell: **0.6 V**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20821,13 +23149,32 @@ A solar cell is a silicon diode: so about a diode''s voltage.
 ', '**Answer: (A) 30 V and 8 A.**
 
 ### The idea
-In series: volts add, the current is the same.
+A silicon cell is a large diode that makes current from light. About **0.6 V**, whatever its size. The current grows with area and light.
 
-### This question
-$60\cdot0.5$; 8. The great trap is (C): both added.
+- cells in **series**: voltages add, current as in one
+- cells **parallel**: currents add
+
+### This question, step by step
+1. Series: $60\times0.5 = 30$ V. The same current flows through all: 8 A.
+2. **30 V and 8 A**, option **(A)**.
+
+### Why not the others
+- **(B)** 0.5 V, 480 A: all parallel. This is the main trap.
+- **(C)** both multiplied: not possible: energy from nowhere.
+- **(D)** 60 V: number of cells.
+
+Like torch batteries: one behind the other: volts add.
+
+The power: with a fill factor of 0.75: $30\times8\times0.75 = 180$ W.
+
+What if **one** cell is in the shade? In series the weakest rules: like one closed tap in a long hose. The current of the whole panel falls. Worse: the good cells drive current backwards through the dark one: it gets hot: "hot spot". Remedy: a **bypass diode** across each group of 20 cells: the current goes round.
+
+And against current flowing back at night from the battery: **blocking diode** in series.
+
+For a plant of 1 MW: 20 to 28 panels in series (a string: up to 1000 or 1500 V), hundreds of strings in parallel.
 
 ```remember
-**Series V, parallel I.**
+Series: **V adds**, I stays.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20835,13 +23182,32 @@ $60\cdot0.5$; 8. The great trap is (C): both added.
 ', solution_md = '**Answer: (A) 30 V and 8 A.**
 
 ### The idea
-In series: volts add, the current is the same.
+A silicon cell is a large diode that makes current from light. About **0.6 V**, whatever its size. The current grows with area and light.
 
-### This question
-$60\cdot0.5$; 8. The great trap is (C): both added.
+- cells in **series**: voltages add, current as in one
+- cells **parallel**: currents add
+
+### This question, step by step
+1. Series: $60\times0.5 = 30$ V. The same current flows through all: 8 A.
+2. **30 V and 8 A**, option **(A)**.
+
+### Why not the others
+- **(B)** 0.5 V, 480 A: all parallel. This is the main trap.
+- **(C)** both multiplied: not possible: energy from nowhere.
+- **(D)** 60 V: number of cells.
+
+Like torch batteries: one behind the other: volts add.
+
+The power: with a fill factor of 0.75: $30\times8\times0.75 = 180$ W.
+
+What if **one** cell is in the shade? In series the weakest rules: like one closed tap in a long hose. The current of the whole panel falls. Worse: the good cells drive current backwards through the dark one: it gets hot: "hot spot". Remedy: a **bypass diode** across each group of 20 cells: the current goes round.
+
+And against current flowing back at night from the battery: **blocking diode** in series.
+
+For a plant of 1 MW: 20 to 28 panels in series (a string: up to 1000 or 1500 V), hundreds of strings in parallel.
 
 ```remember
-**Series V, parallel I.**
+Series: **V adds**, I stays.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20871,13 +23237,32 @@ $60\cdot0.5$; 8. The great trap is (C): both added.
 ', '**Answer: (C) 0.8.**
 
 ### The idea
-Real power against the full rectangle.
+The cell gives nothing at open circuit (I = 0) and nothing at short circuit (V = 0). In between there is a best point. How well the curve fills the rectangle $V_{oc}\times I_{sc}$ is told by the **fill factor**:
 
-### This question
-$\dfrac{80}{100}$. The great trap is (D): upside down.
+```formula
+$$FF = \frac{P_{max}}{V_{oc}I_{sc}}\quad(0.7\text{ to }0.8)$$
+```
+
+### This question, step by step
+1. $20\times5 = 100$ W.
+2. $\dfrac{80}{100} = $ **0.8**, option **(C)**.
+
+### Why not the others
+- **(D) 1.25** turned round. This is the main trap: a fill factor cannot be above 1.
+- **(A)** and **(B)** no.
+
+What is it good for? It tells the quality of a cell. A good silicon cell has 0.75 to 0.83. If it falls over the years: bad solder joints (series resistance) or leaks at the edges (parallel resistance).
+
+Where does the maximum lie? About at 0.8 to 0.85 of $V_{oc}$ and 0.93 of $I_{sc}$: here perhaps 17 V and 4.7 A = 80 W ✓.
+
+From the fill factor to the efficiency: at 1000 W/m² and 0.5 m²: $\eta = \dfrac{80}{500} = 16\%$.
+
+Do not mix up: fill factor compares with the rectangle of its own values, efficiency with the light that falls in.
+
+Which load gets the 80 W? $\dfrac{17}{4.7} = 3.6$ Ω. With another resistor less: therefore the MPPT.
 
 ```remember
-**Good cells: 0.7 to 0.8.**
+FF = **P_max ÷ (V_oc · I_sc)** < 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20885,13 +23270,32 @@ $\dfrac{80}{100}$. The great trap is (D): upside down.
 ', solution_md = '**Answer: (C) 0.8.**
 
 ### The idea
-Real power against the full rectangle.
+The cell gives nothing at open circuit (I = 0) and nothing at short circuit (V = 0). In between there is a best point. How well the curve fills the rectangle $V_{oc}\times I_{sc}$ is told by the **fill factor**:
 
-### This question
-$\dfrac{80}{100}$. The great trap is (D): upside down.
+```formula
+$$FF = \frac{P_{max}}{V_{oc}I_{sc}}\quad(0.7\text{ to }0.8)$$
+```
+
+### This question, step by step
+1. $20\times5 = 100$ W.
+2. $\dfrac{80}{100} = $ **0.8**, option **(C)**.
+
+### Why not the others
+- **(D) 1.25** turned round. This is the main trap: a fill factor cannot be above 1.
+- **(A)** and **(B)** no.
+
+What is it good for? It tells the quality of a cell. A good silicon cell has 0.75 to 0.83. If it falls over the years: bad solder joints (series resistance) or leaks at the edges (parallel resistance).
+
+Where does the maximum lie? About at 0.8 to 0.85 of $V_{oc}$ and 0.93 of $I_{sc}$: here perhaps 17 V and 4.7 A = 80 W ✓.
+
+From the fill factor to the efficiency: at 1000 W/m² and 0.5 m²: $\eta = \dfrac{80}{500} = 16\%$.
+
+Do not mix up: fill factor compares with the rectangle of its own values, efficiency with the light that falls in.
+
+Which load gets the 80 W? $\dfrac{17}{4.7} = 3.6$ Ω. With another resistor less: therefore the MPPT.
 
 ```remember
-**Good cells: 0.7 to 0.8.**
+FF = **P_max ÷ (V_oc · I_sc)** < 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20921,13 +23325,35 @@ $\dfrac{80}{100}$. The great trap is (D): upside down.
 ', '**Answer: (B) Keep the panel working at its maximum power point.**
 
 ### The idea
-As with the gears of a cycle: find the one that gives most.
+The cell gives nothing at open circuit (I = 0) and nothing at short circuit (V = 0). In between there is a best point. How well the curve fills the rectangle $V_{oc}\times I_{sc}$ is told by the **fill factor**:
 
-### This question
-Option (B). The great trap is (A): that turns the panel.
+```formula
+$$FF = \frac{P_{max}}{V_{oc}I_{sc}}\quad(0.7\text{ to }0.8)$$
+```
+
+The best point moves: with the light, with the temperature, with every cloud. A fixed load would mostly miss it.
+
+**MPPT**: **M**aximum **P**ower **P**oint **T**racking: an electronic gear box between panel and battery.
+
+### This question, step by step
+1. **Keeps the panel at its best point**, option **(B)**.
+
+### Why not the others
+- **(A)** turning the panel after the sun: also "tracking", but mechanical. This is the main trap.
+- **(C)** surge arrester. **(D)** charge controller and battery.
+
+How does it find the point? "Perturb and observe": change the voltage a little: more power? Go on in this direction. Less? Turn back. Like someone who walks in the fog to the top of a hill: always upwards.
+
+At the top: $\dfrac{dP}{dV} = 0$, or $\dfrac{dI}{dV} = -\dfrac IV$ ("incremental conductance").
+
+What does it do electrically? A dc-dc converter whose duty ratio D is adjusted: it makes the load look like the right resistance.
+
+Gain: 15 to 30% compared with a direct connection to a battery.
+
+A bicycle gear: the rider (panel) should always pedal at the best speed, uphill or downhill.
 
 ```remember
-**MPPT: electronics. Tracker: motor.**
+MPPT: electronic, finds the **top of the power curve**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20935,13 +23361,35 @@ Option (B). The great trap is (A): that turns the panel.
 ', solution_md = '**Answer: (B) Keep the panel working at its maximum power point.**
 
 ### The idea
-As with the gears of a cycle: find the one that gives most.
+The cell gives nothing at open circuit (I = 0) and nothing at short circuit (V = 0). In between there is a best point. How well the curve fills the rectangle $V_{oc}\times I_{sc}$ is told by the **fill factor**:
 
-### This question
-Option (B). The great trap is (A): that turns the panel.
+```formula
+$$FF = \frac{P_{max}}{V_{oc}I_{sc}}\quad(0.7\text{ to }0.8)$$
+```
+
+The best point moves: with the light, with the temperature, with every cloud. A fixed load would mostly miss it.
+
+**MPPT**: **M**aximum **P**ower **P**oint **T**racking: an electronic gear box between panel and battery.
+
+### This question, step by step
+1. **Keeps the panel at its best point**, option **(B)**.
+
+### Why not the others
+- **(A)** turning the panel after the sun: also "tracking", but mechanical. This is the main trap.
+- **(C)** surge arrester. **(D)** charge controller and battery.
+
+How does it find the point? "Perturb and observe": change the voltage a little: more power? Go on in this direction. Less? Turn back. Like someone who walks in the fog to the top of a hill: always upwards.
+
+At the top: $\dfrac{dP}{dV} = 0$, or $\dfrac{dI}{dV} = -\dfrac IV$ ("incremental conductance").
+
+What does it do electrically? A dc-dc converter whose duty ratio D is adjusted: it makes the load look like the right resistance.
+
+Gain: 15 to 30% compared with a direct connection to a battery.
+
+A bicycle gear: the rider (panel) should always pedal at the best speed, uphill or downhill.
 
 ```remember
-**MPPT: electronics. Tracker: motor.**
+MPPT: electronic, finds the **top of the power curve**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20971,13 +23419,33 @@ Option (B). The great trap is (A): that turns the panel.
 ', '**Answer: (C) Tidal.**
 
 ### The idea
-The moon keeps its timetable.
+What makes the tides? The pull of the moon (and the sun). Their ways are known for centuries.
 
-### This question
-Tidal. The great trap is (B): clouds.
+### This question, step by step
+1. **Tidal**, option **(C)**.
+
+### Why not the others
+- **(B)** solar: sunrise is known exactly, but not the clouds. This is the main trap.
+- **(A)** wind: good for some days ahead. **(D)** no.
+
+The timetable: high tide each 12 hours 25 minutes. So it comes 50 minutes later every day: exactly known, but not always when one needs it. At new and full moon higher (spring tide), at half moon lower (neap tide).
+
+How is it used? A dam across a bay: the water comes in at high tide, is held back, and flows out through turbines at low tide:
+
+```formula
+$$E = \tfrac12\rho gAR^2$$
+```
+
+(R: difference of the levels: again a square)
+
+At least 5 m are needed. La Rance (France, 240 MW, since 1966), Sihwa (Korea, 254 MW).
+
+India: Gulf of Khambhat (up to 11 m), Gulf of Kutch (8 m), Sundarbans (5 m): nothing built so far: too dear.
+
+Weak side: 4 breaks a day, salt water, mud.
 
 ```remember
-**Two highs a day.**
+Moon = **timetable**: tidal.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20985,13 +23453,33 @@ Tidal. The great trap is (B): clouds.
 ', solution_md = '**Answer: (C) Tidal.**
 
 ### The idea
-The moon keeps its timetable.
+What makes the tides? The pull of the moon (and the sun). Their ways are known for centuries.
 
-### This question
-Tidal. The great trap is (B): clouds.
+### This question, step by step
+1. **Tidal**, option **(C)**.
+
+### Why not the others
+- **(B)** solar: sunrise is known exactly, but not the clouds. This is the main trap.
+- **(A)** wind: good for some days ahead. **(D)** no.
+
+The timetable: high tide each 12 hours 25 minutes. So it comes 50 minutes later every day: exactly known, but not always when one needs it. At new and full moon higher (spring tide), at half moon lower (neap tide).
+
+How is it used? A dam across a bay: the water comes in at high tide, is held back, and flows out through turbines at low tide:
+
+```formula
+$$E = \tfrac12\rho gAR^2$$
+```
+
+(R: difference of the levels: again a square)
+
+At least 5 m are needed. La Rance (France, 240 MW, since 1966), Sihwa (Korea, 254 MW).
+
+India: Gulf of Khambhat (up to 11 m), Gulf of Kutch (8 m), Sundarbans (5 m): nothing built so far: too dear.
+
+Weak side: 4 breaks a day, salt water, mud.
 
 ```remember
-**Two highs a day.**
+Moon = **timetable**: tidal.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21021,13 +23509,42 @@ Tidal. The great trap is (B): clouds.
 ', '**Answer: (B) ₹1.8 crore.**
 
 ### The idea
-What it loses in value, spread evenly over its years.
+A machine loses its value over the years. **Depreciation** means: put aside some money each year, so that a new one can be bought at the end.
 
-### This question
-$\dfrac{54}{30}$. The great trap is (A): scrap value forgotten.
+**Straight line**: each year the same amount.
+
+```formula
+$$\frac{P - S}{n}$$
+```
+
+(P: price, S: scrap value, n: years)
+
+### This question, step by step
+1. $60 - 6 = 54$ crore.
+2. $\dfrac{54}{30} = $ **₹1.8 crore**, option **(B)**.
+
+### Why not the others
+- **(A) 2** forgets the scrap value. This is the main trap.
+- **(C) 2.2** adds it. **(D) 0.2** only the scrap.
+
+Value after 10 years: $60 - 18 = 42$ crore.
+
+The three methods:
+
+| method | each year |
+|---|---|
+| straight line | the same |
+| diminishing value | a fixed percentage of what is left: much at first |
+| sinking fund | the same, but less, as the fund earns interest |
+
+For the second: $x = 1 - \left(\dfrac SP\right)^{1/n} = 1 - 0.1^{1/30} = 7.4\%$.
+
+Why does it belong to the **fixed** cost? The machine gets old whether it runs or not.
+
+Together with interest at 10% (6 crore) the fixed part is about 8 crore a year. For 60 crore one gets some 8 to 10 MW of coal plant.
 
 ```remember
-**(Price − scrap) ÷ life.**
+**(price − scrap) ÷ years**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21035,13 +23552,42 @@ $\dfrac{54}{30}$. The great trap is (A): scrap value forgotten.
 ', solution_md = '**Answer: (B) ₹1.8 crore.**
 
 ### The idea
-What it loses in value, spread evenly over its years.
+A machine loses its value over the years. **Depreciation** means: put aside some money each year, so that a new one can be bought at the end.
 
-### This question
-$\dfrac{54}{30}$. The great trap is (A): scrap value forgotten.
+**Straight line**: each year the same amount.
+
+```formula
+$$\frac{P - S}{n}$$
+```
+
+(P: price, S: scrap value, n: years)
+
+### This question, step by step
+1. $60 - 6 = 54$ crore.
+2. $\dfrac{54}{30} = $ **₹1.8 crore**, option **(B)**.
+
+### Why not the others
+- **(A) 2** forgets the scrap value. This is the main trap.
+- **(C) 2.2** adds it. **(D) 0.2** only the scrap.
+
+Value after 10 years: $60 - 18 = 42$ crore.
+
+The three methods:
+
+| method | each year |
+|---|---|
+| straight line | the same |
+| diminishing value | a fixed percentage of what is left: much at first |
+| sinking fund | the same, but less, as the fund earns interest |
+
+For the second: $x = 1 - \left(\dfrac SP\right)^{1/n} = 1 - 0.1^{1/30} = 7.4\%$.
+
+Why does it belong to the **fixed** cost? The machine gets old whether it runs or not.
+
+Together with interest at 10% (6 crore) the fixed part is about 8 crore a year. For 60 crore one gets some 8 to 10 MW of coal plant.
 
 ```remember
-**(Price − scrap) ÷ life.**
+**(price − scrap) ÷ years**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21071,13 +23617,37 @@ $\dfrac{54}{30}$. The great trap is (A): scrap value forgotten.
 ', '**Answer: (B) ₹18 000.**
 
 ### The idea
-One part for the size, one for the units.
+| tariff | how |
+|---|---|
+| flat | one price per unit |
+| **block** | first 100 units cheap, the next dearer (or the other way) |
+| **two-part** | per kW of maximum demand + per unit |
+| power factor | punishes a poor cos φ, e.g. by kVA |
+| time of day | dear in the evening, cheap at night |
 
-### This question
-$6000+12\,000$. The great trap is (A): only the units.
+Two-part: one pays for "being ready" (kW) and for what one uses (kWh). As with a phone: basic fee and calls.
+
+### This question, step by step
+1. Demand: $300\times20 = 6000$.
+2. Energy: $4\times3000 = 12\,000$.
+3. **₹18 000**, option **(B)**.
+
+### Why not the others
+- **(A) 12 000** only the energy. **(C) 6000** only the demand. This is the main trap: half of the bill.
+- **(D) 13 200** no.
+
+Per unit: $\dfrac{18\,000}{3000} = 6$ rupees.
+
+Load factor: average $\dfrac{3000}{720} = 4.17$ kW: $\dfrac{4.17}{20} = 21\%$: poor. If the same 3000 units were used with a maximum of 10 kW: bill 15 000: 5 rupees per unit. So one can save 3000 rupees without using less: just not everything at once.
+
+In general: price per unit = $b + \dfrac{a}{LF\times720}$.
+
+Why is it fair? The company must keep machines, lines and transformers ready for 20 kW, even if they are used for only a few minutes.
+
+The meter remembers the highest average over 15 or 30 minutes. So a start of a motor for 5 s does not count much.
 
 ```remember
-**a·kW + b·kWh.**
+**kW part + kWh part**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21085,13 +23655,37 @@ $6000+12\,000$. The great trap is (A): only the units.
 ', solution_md = '**Answer: (B) ₹18 000.**
 
 ### The idea
-One part for the size, one for the units.
+| tariff | how |
+|---|---|
+| flat | one price per unit |
+| **block** | first 100 units cheap, the next dearer (or the other way) |
+| **two-part** | per kW of maximum demand + per unit |
+| power factor | punishes a poor cos φ, e.g. by kVA |
+| time of day | dear in the evening, cheap at night |
 
-### This question
-$6000+12\,000$. The great trap is (A): only the units.
+Two-part: one pays for "being ready" (kW) and for what one uses (kWh). As with a phone: basic fee and calls.
+
+### This question, step by step
+1. Demand: $300\times20 = 6000$.
+2. Energy: $4\times3000 = 12\,000$.
+3. **₹18 000**, option **(B)**.
+
+### Why not the others
+- **(A) 12 000** only the energy. **(C) 6000** only the demand. This is the main trap: half of the bill.
+- **(D) 13 200** no.
+
+Per unit: $\dfrac{18\,000}{3000} = 6$ rupees.
+
+Load factor: average $\dfrac{3000}{720} = 4.17$ kW: $\dfrac{4.17}{20} = 21\%$: poor. If the same 3000 units were used with a maximum of 10 kW: bill 15 000: 5 rupees per unit. So one can save 3000 rupees without using less: just not everything at once.
+
+In general: price per unit = $b + \dfrac{a}{LF\times720}$.
+
+Why is it fair? The company must keep machines, lines and transformers ready for 20 kW, even if they are used for only a few minutes.
+
+The meter remembers the highest average over 15 or 30 minutes. So a start of a motor for 5 s does not count much.
 
 ```remember
-**a·kW + b·kWh.**
+**kW part + kWh part**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21121,13 +23715,35 @@ $6000+12\,000$. The great trap is (A): only the units.
 ', '**Answer: (A) 120 kVA to 100 kVA.**
 
 ### The idea
-kVA = kW over power factor.
+The cables and the transformer feel the **kVA**, not the kW. So large customers pay by kVA.
 
-### This question
-$\dfrac{90}{0.75}$, $\dfrac{90}{0.9}$. The great trap is (B): multiplied.
+```formula
+$$\text{kVA} = \frac{\text{kW}}{\cos\varphi}$$
+```
+
+### This question, step by step
+1. $\dfrac{90}{0.75} = 120$.
+2. $\dfrac{90}{0.9} = 100$.
+3. **120 → 100 kVA**, option **(A)**.
+
+### Why not the others
+- **(B)** multiplies: 90 × 0.9 = 81. This is the main trap: kVA can never be smaller than kW.
+- **(C)** the second at cos φ = 1. **(D)** no.
+
+At 300 rupees per kVA and month: 20 × 300 = 6000 saved each month: 72 000 a year.
+
+What does it take? A capacitor: $Q = P(\tan\varphi_1 - \tan\varphi_2) = 90(0.882 - 0.484) = 35.8$ kVAr. Price about 500 rupees per kVAr: 18 000. It pays back in three months.
+
+Up to where? Not to 1: the last steps need much capacitor for little gain. The most economical value:
+
+```formula
+$$\cos\varphi_2 = \sqrt{1 - \left(\frac ba\right)^2}$$
+```
+
+(a: yearly charge per kVA, b: yearly cost per kVAr of the capacitor.) It does not depend on the old power factor.
 
 ```remember
-**kVA is never less than kW.**
+kVA = **kW ÷ cos φ**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21135,13 +23751,35 @@ $\dfrac{90}{0.75}$, $\dfrac{90}{0.9}$. The great trap is (B): multiplied.
 ', solution_md = '**Answer: (A) 120 kVA to 100 kVA.**
 
 ### The idea
-kVA = kW over power factor.
+The cables and the transformer feel the **kVA**, not the kW. So large customers pay by kVA.
 
-### This question
-$\dfrac{90}{0.75}$, $\dfrac{90}{0.9}$. The great trap is (B): multiplied.
+```formula
+$$\text{kVA} = \frac{\text{kW}}{\cos\varphi}$$
+```
+
+### This question, step by step
+1. $\dfrac{90}{0.75} = 120$.
+2. $\dfrac{90}{0.9} = 100$.
+3. **120 → 100 kVA**, option **(A)**.
+
+### Why not the others
+- **(B)** multiplies: 90 × 0.9 = 81. This is the main trap: kVA can never be smaller than kW.
+- **(C)** the second at cos φ = 1. **(D)** no.
+
+At 300 rupees per kVA and month: 20 × 300 = 6000 saved each month: 72 000 a year.
+
+What does it take? A capacitor: $Q = P(\tan\varphi_1 - \tan\varphi_2) = 90(0.882 - 0.484) = 35.8$ kVAr. Price about 500 rupees per kVAr: 18 000. It pays back in three months.
+
+Up to where? Not to 1: the last steps need much capacitor for little gain. The most economical value:
+
+```formula
+$$\cos\varphi_2 = \sqrt{1 - \left(\frac ba\right)^2}$$
+```
+
+(a: yearly charge per kVA, b: yearly cost per kVAr of the capacitor.) It does not depend on the old power factor.
 
 ```remember
-**kVA is never less than kW.**
+kVA = **kW ÷ cos φ**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21171,13 +23809,35 @@ $\dfrac{90}{0.75}$, $\dfrac{90}{0.9}$. The great trap is (B): multiplied.
 ', '**Answer: (C) ₹1.00.**
 
 ### The idea
-The same fixed cost shared by more units.
+The cost of electricity has two parts:
 
-### This question
-$1.5\cdot\dfrac{0.4}{0.6}$. The great trap is (A): turned round.
+- **fixed**: whether it runs or not: interest, depreciation, taxes, insurance, salaries
+- **running**: only when it runs: **fuel**, oil, water, a part of the repairs
+
+```formula
+$$\text{fixed cost per unit} = \frac{\text{yearly fixed cost}}{P_{max}\times LF\times8760}$$
+```
+
+### This question, step by step
+1. Fixed cost stays, units grow by $\dfrac{0.6}{0.4} = 1.5$.
+2. $\dfrac{1.50}{1.5} = $ **₹1.00**, option **(C)**.
+
+### Why not the others
+- **(A) 2.25** multiplies. This is the main trap: more units, **less** per unit.
+- **(B)** unchanged: this holds for the fuel part. **(D)** no.
+
+A hired bus costs 6000 rupees: 20 people: 300 each. 30 people: 200 each. The same bus!
+
+The total price: if fuel is 2.50 per unit: before 4.00, after 3.50. So the total falls only by an eighth: only the fixed part gets smaller.
+
+By formula: total per unit = $\dfrac{a}{LF} + b$, with a = 0.6: LF 0.4: 1.5; LF 1: 0.6: the least possible.
+
+That is why companies try to fill the valley: cheap night tariffs, pumps at night, storage. And why a good load factor customer gets a discount.
+
+In exams often: two load factors with two total prices are given: find a and b: two equations. Example: 4.00 at 0.4, 3.50 at 0.6.
 
 ```remember
-**Load factor up, unit price down.**
+Fixed cost per unit ∝ **1/LF**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21185,13 +23845,35 @@ $1.5\cdot\dfrac{0.4}{0.6}$. The great trap is (A): turned round.
 ', solution_md = '**Answer: (C) ₹1.00.**
 
 ### The idea
-The same fixed cost shared by more units.
+The cost of electricity has two parts:
 
-### This question
-$1.5\cdot\dfrac{0.4}{0.6}$. The great trap is (A): turned round.
+- **fixed**: whether it runs or not: interest, depreciation, taxes, insurance, salaries
+- **running**: only when it runs: **fuel**, oil, water, a part of the repairs
+
+```formula
+$$\text{fixed cost per unit} = \frac{\text{yearly fixed cost}}{P_{max}\times LF\times8760}$$
+```
+
+### This question, step by step
+1. Fixed cost stays, units grow by $\dfrac{0.6}{0.4} = 1.5$.
+2. $\dfrac{1.50}{1.5} = $ **₹1.00**, option **(C)**.
+
+### Why not the others
+- **(A) 2.25** multiplies. This is the main trap: more units, **less** per unit.
+- **(B)** unchanged: this holds for the fuel part. **(D)** no.
+
+A hired bus costs 6000 rupees: 20 people: 300 each. 30 people: 200 each. The same bus!
+
+The total price: if fuel is 2.50 per unit: before 4.00, after 3.50. So the total falls only by an eighth: only the fixed part gets smaller.
+
+By formula: total per unit = $\dfrac{a}{LF} + b$, with a = 0.6: LF 0.4: 1.5; LF 1: 0.6: the least possible.
+
+That is why companies try to fill the valley: cheap night tariffs, pumps at night, storage. And why a good load factor customer gets a discount.
+
+In exams often: two load factors with two total prices are given: find a and b: two equations. Example: 4.00 at 0.4, 3.50 at 0.6.
 
 ```remember
-**Load factor up, unit price down.**
+Fixed cost per unit ∝ **1/LF**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21221,13 +23903,39 @@ $1.5\cdot\dfrac{0.4}{0.6}$. The great trap is (A): turned round.
 ', '**Answer: (C) Cost of fuel.**
 
 ### The idea
-What stops when the plant stops?
+The cost of electricity has two parts:
 
-### This question
-Fuel. The great traps: the others run on even at standstill.
+- **fixed**: whether it runs or not: interest, depreciation, taxes, insurance, salaries
+- **running**: only when it runs: **fuel**, oil, water, a part of the repairs
+
+```formula
+$$\text{fixed cost per unit} = \frac{\text{yearly fixed cost}}{P_{max}\times LF\times8760}$$
+```
+
+Ask of each item: "Would it be zero if the station stood still for a month?"
+
+### This question, step by step
+1. Fuel: yes: **running** cost, option **(C)**.
+
+### Why not the others
+- **(A)** interest: the bank wants its money anyway. **(B)** depreciation: it gets old anyway. **(D)** insurance: due anyway. This is the main trap: "depreciation" sounds like wear by running.
+
+A car: loan, insurance, tax: fixed. Petrol: running. Service: partly.
+
+There is also a middle group: **semi-fixed**: depends on the size of the maximum demand: building and machines. So the three-part form: $a + b\cdot\text{kW} + c\cdot\text{kWh}$.
+
+| plant | fixed | running |
+|---|---|---|
+| nuclear | 85% | 15% |
+| hydro | 97% | 3% |
+| coal | 35 to 40% | 60 to 65% |
+| gas | 20% | 80% |
+| solar | 98% | 2% |
+
+For the question which machine is to give the next MW, only the running cost counts (economic dispatch). For the question whether to build, both.
 
 ```remember
-**Fixed: interest, depreciation, insurance, salaries.**
+Stands still, still to be paid: **fixed**. Fuel: running.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-062', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21235,13 +23943,39 @@ Fuel. The great traps: the others run on even at standstill.
 ', solution_md = '**Answer: (C) Cost of fuel.**
 
 ### The idea
-What stops when the plant stops?
+The cost of electricity has two parts:
 
-### This question
-Fuel. The great traps: the others run on even at standstill.
+- **fixed**: whether it runs or not: interest, depreciation, taxes, insurance, salaries
+- **running**: only when it runs: **fuel**, oil, water, a part of the repairs
+
+```formula
+$$\text{fixed cost per unit} = \frac{\text{yearly fixed cost}}{P_{max}\times LF\times8760}$$
+```
+
+Ask of each item: "Would it be zero if the station stood still for a month?"
+
+### This question, step by step
+1. Fuel: yes: **running** cost, option **(C)**.
+
+### Why not the others
+- **(A)** interest: the bank wants its money anyway. **(B)** depreciation: it gets old anyway. **(D)** insurance: due anyway. This is the main trap: "depreciation" sounds like wear by running.
+
+A car: loan, insurance, tax: fixed. Petrol: running. Service: partly.
+
+There is also a middle group: **semi-fixed**: depends on the size of the maximum demand: building and machines. So the three-part form: $a + b\cdot\text{kW} + c\cdot\text{kWh}$.
+
+| plant | fixed | running |
+|---|---|---|
+| nuclear | 85% | 15% |
+| hydro | 97% | 3% |
+| coal | 35 to 40% | 60 to 65% |
+| gas | 20% | 80% |
+| solar | 98% | 2% |
+
+For the question which machine is to give the next MW, only the running cost counts (economic dispatch). For the question whether to build, both.
 
 ```remember
-**Fixed: interest, depreciation, insurance, salaries.**
+Stands still, still to be paid: **fixed**. Fuel: running.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21271,13 +24005,35 @@ Fuel. The great traps: the others run on even at standstill.
 ', '**Answer: (B) Shift consumption away from peak hours and improve the load factor.**
 
 ### The idea
-Cheap at night, dear in the evening: people wash at night.
+| tariff | how |
+|---|---|
+| flat | one price per unit |
+| **block** | first 100 units cheap, the next dearer (or the other way) |
+| **two-part** | per kW of maximum demand + per unit |
+| power factor | punishes a poor cos φ, e.g. by kVA |
+| time of day | dear in the evening, cheap at night |
 
-### This question
-Option (B). The great trap is (C): kVA tariff.
+### This question, step by step
+1. Dear from 6 to 10 in the evening, cheap at night: people move washing, pumping, charging: **away from the peak**. Option **(B)**.
+
+### Why not the others
+- **(D)** only for the maximum demand: demand tariff. This is the main trap.
+- **(A)** connected load: stays. **(C)** power factor: kVA tariff.
+
+Everyone gains: the customer pays less, the company needs fewer peak plants (gas, diesel), and the load factor rises.
+
+Trains and flights do the same: cheaper at bad hours.
+
+Example: normal 7 rupees, evening +20%: 8.40, night or noon −20%: 5.60. An electric car with 30 units: 252 or 168 rupees.
+
+It needs a meter that knows the time: **smart meter**. India plans 250 million of them. New rule: ToD for large customers since April 2024, for all others (except farms) since April 2025; in solar hours the price should be at least 20% lower.
+
+So today the cheap time is moving from the night to **noon**, because of the sun.
+
+Names: ToD, ToU (time of use), off-peak tariff.
 
 ```remember
-**ToD flattens the curve.**
+Price by the **clock**: flattens the load curve.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-063', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21285,13 +24041,35 @@ Option (B). The great trap is (C): kVA tariff.
 ', solution_md = '**Answer: (B) Shift consumption away from peak hours and improve the load factor.**
 
 ### The idea
-Cheap at night, dear in the evening: people wash at night.
+| tariff | how |
+|---|---|
+| flat | one price per unit |
+| **block** | first 100 units cheap, the next dearer (or the other way) |
+| **two-part** | per kW of maximum demand + per unit |
+| power factor | punishes a poor cos φ, e.g. by kVA |
+| time of day | dear in the evening, cheap at night |
 
-### This question
-Option (B). The great trap is (C): kVA tariff.
+### This question, step by step
+1. Dear from 6 to 10 in the evening, cheap at night: people move washing, pumping, charging: **away from the peak**. Option **(B)**.
+
+### Why not the others
+- **(D)** only for the maximum demand: demand tariff. This is the main trap.
+- **(A)** connected load: stays. **(C)** power factor: kVA tariff.
+
+Everyone gains: the customer pays less, the company needs fewer peak plants (gas, diesel), and the load factor rises.
+
+Trains and flights do the same: cheaper at bad hours.
+
+Example: normal 7 rupees, evening +20%: 8.40, night or noon −20%: 5.60. An electric car with 30 units: 252 or 168 rupees.
+
+It needs a meter that knows the time: **smart meter**. India plans 250 million of them. New rule: ToD for large customers since April 2024, for all others (except farms) since April 2025; in solar hours the price should be at least 20% lower.
+
+So today the cheap time is moving from the night to **noon**, because of the sun.
+
+Names: ToD, ToU (time of use), off-peak tariff.
 
 ```remember
-**ToD flattens the curve.**
+Price by the **clock**: flattens the load curve.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21321,13 +24099,34 @@ Option (B). The great trap is (C): kVA tariff.
 ', '**Answer: (B) Block-rate tariff.**
 
 ### The idea
-Units in blocks, each with its price: like the usual home bill.
+| tariff | how |
+|---|---|
+| flat | one price per unit |
+| **block** | first 100 units cheap, the next dearer (or the other way) |
+| **two-part** | per kW of maximum demand + per unit |
+| power factor | punishes a poor cos φ, e.g. by kVA |
+| time of day | dear in the evening, cheap at night |
 
-### This question
-Block. The great trap is (C): fixed + units.
+### This question, step by step
+1. Units in steps, each step with its own price: **block rate**, option **(B)**.
+
+### Why not the others
+- **(C)** two-part: fixed amount per kW plus price per unit. This is the main trap: "two rates" is not "two parts".
+- **(A)** flat: one price for all units. **(D)** power factor: no.
+
+Example (as in most homes in India): 0 to 120 units: 5 rupees, 120 to 240: 6, above: 7. For 200 units: $120\times5 + 80\times6 = 1080$ rupees. Not $200\times6$! Only the units **above** the limit cost more. This is a favourite sum.
+
+Two directions:
+
+- rising blocks: who uses little pays little: helps the poor and saves energy: homes in India
+- falling blocks: who takes much gets it cheaper: was usual for factories, improves the load factor
+
+Weakness: it does not say anything about the maximum demand or the time.
+
+What a good tariff should do: bring back the cost, be fair, be simple, encourage a good load factor and power factor.
 
 ```remember
-**First 100 units, next 100 …**
+Steps by **units**: block rate.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-p-064', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21335,13 +24134,34 @@ Block. The great trap is (C): fixed + units.
 ', solution_md = '**Answer: (B) Block-rate tariff.**
 
 ### The idea
-Units in blocks, each with its price: like the usual home bill.
+| tariff | how |
+|---|---|
+| flat | one price per unit |
+| **block** | first 100 units cheap, the next dearer (or the other way) |
+| **two-part** | per kW of maximum demand + per unit |
+| power factor | punishes a poor cos φ, e.g. by kVA |
+| time of day | dear in the evening, cheap at night |
 
-### This question
-Block. The great trap is (C): fixed + units.
+### This question, step by step
+1. Units in steps, each step with its own price: **block rate**, option **(B)**.
+
+### Why not the others
+- **(C)** two-part: fixed amount per kW plus price per unit. This is the main trap: "two rates" is not "two parts".
+- **(A)** flat: one price for all units. **(D)** power factor: no.
+
+Example (as in most homes in India): 0 to 120 units: 5 rupees, 120 to 240: 6, above: 7. For 200 units: $120\times5 + 80\times6 = 1080$ rupees. Not $200\times6$! Only the units **above** the limit cost more. This is a favourite sum.
+
+Two directions:
+
+- rising blocks: who uses little pays little: helps the poor and saves energy: homes in India
+- falling blocks: who takes much gets it cheaper: was usual for factories, improves the load factor
+
+Weakness: it does not say anything about the maximum demand or the time.
+
+What a good tariff should do: bring back the cost, be fair, be simple, encourage a good load factor and power factor.
 
 ```remember
-**First 100 units, next 100 …**
+Steps by **units**: block rate.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21371,13 +24191,37 @@ Block. The great trap is (C): fixed + units.
 ', '**Answer: (A) Becomes one quarter.**
 
 ### The idea
-Loss falls with V²; the power sent is unchanged. So the percentage falls just as much.
+Power is voltage times current. The heat in the line comes only from the **current**: $I^2R$. So send the same power with more voltage and less current.
 
-### This question
-$\tfrac14$. The great trap is (B).
+```formula
+$$I = \frac{P}{\sqrt3\,V\cos\varphi},\qquad P_{loss} = 3I^2R \propto \frac{1}{V^2}$$
+```
+
+### This question, step by step
+1. V × 2: loss a quarter.
+2. The power sent is the same. So the percentage is a quarter too: option **(A)**.
+
+### Why not the others
+- **(B)** half: the main trap: only the current.
+- **(C)** and **(D)** no.
+
+Example: 200 kV: 8% loss. 400 kV: 2%.
+
+The other question behind it: "same **percentage** loss, how much more power?" At 400 kV: loss% ∝ $\dfrac{P}{V^2}$: so 4 times the power with the same percentage. Read which of the three is kept: power, loss in kW, or loss in percent.
+
+| kept | V × 2 gives |
+|---|---|
+| power | loss ¼, percent ¼ |
+| percent loss | power × 4 |
+| loss in kW | current the same: power × 2 |
+| current | power × 2, percent ½ |
+
+So "half" is right if the **current** stays. Here the power stays.
+
+That is why Powergrid builds 765 kV: one such line carries as much as 4 to 6 lines of 400 kV, and needs less land.
 
 ```remember
-**% loss ∝ P/V².**
+Percent loss ∝ **P/V²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21385,13 +24229,37 @@ $\tfrac14$. The great trap is (B).
 ', solution_md = '**Answer: (A) Becomes one quarter.**
 
 ### The idea
-Loss falls with V²; the power sent is unchanged. So the percentage falls just as much.
+Power is voltage times current. The heat in the line comes only from the **current**: $I^2R$. So send the same power with more voltage and less current.
 
-### This question
-$\tfrac14$. The great trap is (B).
+```formula
+$$I = \frac{P}{\sqrt3\,V\cos\varphi},\qquad P_{loss} = 3I^2R \propto \frac{1}{V^2}$$
+```
+
+### This question, step by step
+1. V × 2: loss a quarter.
+2. The power sent is the same. So the percentage is a quarter too: option **(A)**.
+
+### Why not the others
+- **(B)** half: the main trap: only the current.
+- **(C)** and **(D)** no.
+
+Example: 200 kV: 8% loss. 400 kV: 2%.
+
+The other question behind it: "same **percentage** loss, how much more power?" At 400 kV: loss% ∝ $\dfrac{P}{V^2}$: so 4 times the power with the same percentage. Read which of the three is kept: power, loss in kW, or loss in percent.
+
+| kept | V × 2 gives |
+|---|---|
+| power | loss ¼, percent ¼ |
+| percent loss | power × 4 |
+| loss in kW | current the same: power × 2 |
+| current | power × 2, percent ½ |
+
+So "half" is right if the **current** stays. Here the power stays.
+
+That is why Powergrid builds 765 kV: one such line carries as much as 4 to 6 lines of 400 kV, and needs less land.
 
 ```remember
-**% loss ∝ P/V².**
+Percent loss ∝ **P/V²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21421,13 +24289,40 @@ $\tfrac14$. The great trap is (B).
 ', '**Answer: (C) 400 kV.**
 
 ### The idea
-India''s ladder: 415 V, 11, 33, 66/132, 220, 400, 765 kV.
+The usual way of the electricity in India:
 
-### This question
-400. The great trap is (A): between the towns.
+| step | voltage |
+|---|---|
+| generator | 11 to 25 kV |
+| transmission | 220, 400, 765 kV |
+| sub-transmission | 66, 132 kV (33) |
+| primary distribution | 11 kV (33) |
+| secondary distribution | **415 V** three-phase, 230 V single-phase |
+
+### This question, step by step
+1. Extra-high (EHV): above 220/230 kV: **400 kV**, option **(C)**.
+
+### Why not the others
+- **(A) 33 kV** sub-transmission or distribution. This is the main trap: it feels "high" too.
+- **(B) 11 kV** primary distribution, **(D) 415 V** homes.
+
+The names:
+
+| name | range |
+|---|---|
+| LV | up to 1000 V |
+| MV/HV | 1 to 33 kV (old Indian rule: up to 33 kV is HV) |
+| EHV | above 33 kV by the Indian rules, in books 230 to 765 |
+| UHV | above 765 kV |
+
+In India: 66, 110, 132, 220, 400, 765 kV ac, and ±500, ±800 kV dc. A test line of 1200 kV stands in Bina (Madhya Pradesh): the highest ac voltage in the world.
+
+How to recognise a line from the car: count the discs of the insulator string: 11 kV: 1 disc, 33 kV: 3, 132 kV: 9 to 10, 220 kV: 13 to 15, 400 kV: 22 to 24. And 400 kV has two or four wires per phase.
+
+In Assam: AEGCL runs 132 and 220 kV and some 400 kV; the large 400 kV links and the ±800 kV line from Biswanath Chariali belong to Powergrid.
 
 ```remember
-**EHV: 220 and above. UHV: 765 and more.**
+EHV in India: **400, 765** kV.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-q-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21435,13 +24330,40 @@ India''s ladder: 415 V, 11, 33, 66/132, 220, 400, 765 kV.
 ', solution_md = '**Answer: (C) 400 kV.**
 
 ### The idea
-India''s ladder: 415 V, 11, 33, 66/132, 220, 400, 765 kV.
+The usual way of the electricity in India:
 
-### This question
-400. The great trap is (A): between the towns.
+| step | voltage |
+|---|---|
+| generator | 11 to 25 kV |
+| transmission | 220, 400, 765 kV |
+| sub-transmission | 66, 132 kV (33) |
+| primary distribution | 11 kV (33) |
+| secondary distribution | **415 V** three-phase, 230 V single-phase |
+
+### This question, step by step
+1. Extra-high (EHV): above 220/230 kV: **400 kV**, option **(C)**.
+
+### Why not the others
+- **(A) 33 kV** sub-transmission or distribution. This is the main trap: it feels "high" too.
+- **(B) 11 kV** primary distribution, **(D) 415 V** homes.
+
+The names:
+
+| name | range |
+|---|---|
+| LV | up to 1000 V |
+| MV/HV | 1 to 33 kV (old Indian rule: up to 33 kV is HV) |
+| EHV | above 33 kV by the Indian rules, in books 230 to 765 |
+| UHV | above 765 kV |
+
+In India: 66, 110, 132, 220, 400, 765 kV ac, and ±500, ±800 kV dc. A test line of 1200 kV stands in Bina (Madhya Pradesh): the highest ac voltage in the world.
+
+How to recognise a line from the car: count the discs of the insulator string: 11 kV: 1 disc, 33 kV: 3, 132 kV: 9 to 10, 220 kV: 13 to 15, 400 kV: 22 to 24. And 400 kV has two or four wires per phase.
+
+In Assam: AEGCL runs 132 and 220 kV and some 400 kV; the large 400 kV links and the ±800 kV line from Biswanath Chariali belong to Powergrid.
 
 ```remember
-**EHV: 220 and above. UHV: 765 and more.**
+EHV in India: **400, 765** kV.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-q-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21471,13 +24393,35 @@ India''s ladder: 415 V, 11, 33, 66/132, 220, 400, 765 kV.
 ', '**Answer: (B) Only a small frequency change, because many generators share the correction.**
 
 ### The idea
-A small push against a very heavy wheel.
+Many stations joined together by lines: the **grid**.
 
-### This question
-Option (B). The great trap is (C): very little is not nothing.
+- good: one helps the other, less reserve, cheap stations run first, steady frequency
+- bad: every machine feeds into a short circuit, a fault can spread
+
+If load disappears, there is too much power for a moment: all machines run a little faster: the frequency rises. How much? That depends on how much rotating mass there is.
+
+### This question, step by step
+1. 100 MW in a grid of 200 000 MW: a tiny part: **small change**, shared by many machines. Option **(B)**.
+
+### Why not the others
+- **(A)** large: in a small island net. This is the main trap.
+- **(C)** none at all: no: without a change the governors would not notice it.
+- **(D)** blackout: not from 100 MW.
+
+By numbers: a grid with a stiffness of 10 000 MW per Hz: $\Delta f = \dfrac{100}{10\,000} = 0.01$ Hz. A single station of 500 MW with 5% droop: $\dfrac{100}{500}\times2.5 = 0.5$ Hz.
+
+A small boat rocks when one person stands up, a ship does not.
+
+What happens step by step?
+
+- first second: energy goes into the rotating masses (inertia)
+- some seconds: governors close the valves a little (primary control)
+- minutes: central control brings the frequency exactly back to 50 (secondary, AGC)
+
+Solar plants have no rotating mass: with many of them the grid becomes "lighter": a topic of today.
 
 ```remember
-**Large grid: great inertia.**
+Large grid: **small** frequency change.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21485,13 +24429,35 @@ Option (B). The great trap is (C): very little is not nothing.
 ', solution_md = '**Answer: (B) Only a small frequency change, because many generators share the correction.**
 
 ### The idea
-A small push against a very heavy wheel.
+Many stations joined together by lines: the **grid**.
 
-### This question
-Option (B). The great trap is (C): very little is not nothing.
+- good: one helps the other, less reserve, cheap stations run first, steady frequency
+- bad: every machine feeds into a short circuit, a fault can spread
+
+If load disappears, there is too much power for a moment: all machines run a little faster: the frequency rises. How much? That depends on how much rotating mass there is.
+
+### This question, step by step
+1. 100 MW in a grid of 200 000 MW: a tiny part: **small change**, shared by many machines. Option **(B)**.
+
+### Why not the others
+- **(A)** large: in a small island net. This is the main trap.
+- **(C)** none at all: no: without a change the governors would not notice it.
+- **(D)** blackout: not from 100 MW.
+
+By numbers: a grid with a stiffness of 10 000 MW per Hz: $\Delta f = \dfrac{100}{10\,000} = 0.01$ Hz. A single station of 500 MW with 5% droop: $\dfrac{100}{500}\times2.5 = 0.5$ Hz.
+
+A small boat rocks when one person stands up, a ship does not.
+
+What happens step by step?
+
+- first second: energy goes into the rotating masses (inertia)
+- some seconds: governors close the valves a little (primary control)
+- minutes: central control brings the frequency exactly back to 50 (secondary, AGC)
+
+Solar plants have no rotating mass: with many of them the grid becomes "lighter": a topic of today.
 
 ```remember
-**Large grid: great inertia.**
+Large grid: **small** frequency change.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21521,13 +24487,37 @@ Option (B). The great trap is (C): very little is not nothing.
 ', '**Answer: (B) 1.25.**
 
 ### The idea
-Sum of the peaks over the common peak.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{20}{16}$. The great trap is (A).
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+### This question, step by step
+1. $6 + 10 + 4 = 20$ MW.
+2. $\dfrac{20}{16} = $ **1.25**, option **(B)**.
+
+### Why not the others
+- **(A) 0.8** turned round. This is the main trap.
+- **(C) 1.6** 16/10. **(D) 2.5** no.
+
+Why is it above 1 here? The factory has its peak at 11 in the morning, the shops at 6, the homes at 8 in the evening.
+
+At 11 perhaps: factory 10, shops 3, homes 3: 16 MW: the highest total.
+
+So different kinds of customers help each other. A town with only offices would have a poor diversity, and all machines would stand still at night. That is why companies like to have irrigation pumps at night, cold stores and electric cars that charge after midnight.
+
+If the load factor at the substation is 0.6: average 9.6 MW, 230 MWh a day.
+
+The transformer: 16 MW at cos φ 0.9: 17.8 MVA: next size 20 MVA. Without the thought of diversity: 25.
 
 ```remember
-**Homes in the evening, factory by day.**
+20 separately, 16 together: **1.25**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21535,13 +24525,37 @@ $\dfrac{20}{16}$. The great trap is (A).
 ', solution_md = '**Answer: (B) 1.25.**
 
 ### The idea
-Sum of the peaks over the common peak.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{20}{16}$. The great trap is (A).
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+### This question, step by step
+1. $6 + 10 + 4 = 20$ MW.
+2. $\dfrac{20}{16} = $ **1.25**, option **(B)**.
+
+### Why not the others
+- **(A) 0.8** turned round. This is the main trap.
+- **(C) 1.6** 16/10. **(D) 2.5** no.
+
+Why is it above 1 here? The factory has its peak at 11 in the morning, the shops at 6, the homes at 8 in the evening.
+
+At 11 perhaps: factory 10, shops 3, homes 3: 16 MW: the highest total.
+
+So different kinds of customers help each other. A town with only offices would have a poor diversity, and all machines would stand still at night. That is why companies like to have irrigation pumps at night, cold stores and electric cars that charge after midnight.
+
+If the load factor at the substation is 0.6: average 9.6 MW, 230 MWh a day.
+
+The transformer: 16 MW at cos φ 0.9: 17.8 MVA: next size 20 MVA. Without the thought of diversity: 25.
 
 ```remember
-**Homes in the evening, factory by day.**
+20 separately, 16 together: **1.25**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21571,13 +24585,40 @@ $\dfrac{20}{16}$. The great trap is (A).
 ', '**Answer: (A) 175 200 MWh and 0.4.**
 
 ### The idea
-Average 20 MW.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$20\cdot8760$; $\dfrac{20}{50}$. The great trap is (C): load factor given again.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+### This question, step by step
+1. Average: $0.5\times40 = 20$ MW.
+2. In a year: $20\times8760 = 175\,200$ MWh.
+3. Capacity factor: $\dfrac{20}{50} = 0.4$.
+4. Option **(A)**.
+
+### Why not the others
+- **(B)** 219 000 multiplies the 0.5 with the **capacity** (25 MW). This is the main trap: the load factor belongs to the maximum demand.
+- **(C)** takes the load factor again as capacity factor.
+- **(D)** 438 000 forgets the 0.5.
+
+Only one of the two values has to be calculated: 175 200 leaves (A) and (C). 0.4 leaves (A) and (D). Either way decide with the easier one.
+
+Test: CF = LF × UF $= 0.5\times0.8 = 0.4$ ✓.
+
+At 5 rupees per unit: $175.2\times10^6\times5 = 87.6$ crore rupees a year.
+
+With 0.6 instead of 0.5 the same station would sell 20% more units with the same fixed costs. That is why companies give cheaper night tariffs.
+
+A maximum of 40 with 50 installed: reserve 10 MW, 25% of the demand.
 
 ```remember
-**First the average, then all the rest.**
+First the **average**, then everything else.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21585,13 +24626,40 @@ $20\cdot8760$; $\dfrac{20}{50}$. The great trap is (C): load factor given again.
 ', solution_md = '**Answer: (A) 175 200 MWh and 0.4.**
 
 ### The idea
-Average 20 MW.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$20\cdot8760$; $\dfrac{20}{50}$. The great trap is (C): load factor given again.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+### This question, step by step
+1. Average: $0.5\times40 = 20$ MW.
+2. In a year: $20\times8760 = 175\,200$ MWh.
+3. Capacity factor: $\dfrac{20}{50} = 0.4$.
+4. Option **(A)**.
+
+### Why not the others
+- **(B)** 219 000 multiplies the 0.5 with the **capacity** (25 MW). This is the main trap: the load factor belongs to the maximum demand.
+- **(C)** takes the load factor again as capacity factor.
+- **(D)** 438 000 forgets the 0.5.
+
+Only one of the two values has to be calculated: 175 200 leaves (A) and (C). 0.4 leaves (A) and (D). Either way decide with the easier one.
+
+Test: CF = LF × UF $= 0.5\times0.8 = 0.4$ ✓.
+
+At 5 rupees per unit: $175.2\times10^6\times5 = 87.6$ crore rupees a year.
+
+With 0.6 instead of 0.5 the same station would sell 20% more units with the same fixed costs. That is why companies give cheaper night tariffs.
+
+A maximum of 40 with 50 installed: reserve 10 MW, 25% of the demand.
 
 ```remember
-**First the average, then all the rest.**
+First the **average**, then everything else.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21621,13 +24689,40 @@ $20\cdot8760$; $\dfrac{20}{50}$. The great trap is (C): load factor given again.
 ', '**Answer: (A) 0.75.**
 
 ### The idea
-How much of the plant is needed at the peak.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{90}{120}$. The great trap is (D): the reserve.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+### This question, step by step
+1. Highest demand ÷ capacity: $\dfrac{90}{120} = $ **0.75**, option **(A)**.
+
+### Why not the others
+- **(D) 30 MW** is the reserve. This is the main trap: a **factor** has no unit.
+- **(B) 1.33** turned round. **(C) 0.25** the unused part.
+
+It tells how much of the plant is needed at the worst moment of the year. 0.75 means: a quarter is always reserve.
+
+Compare the three with the same station, average 54 MW:
+
+| factor | value |
+|---|---|
+| load | 54/90 = 0.6 |
+| utilisation | 90/120 = 0.75 |
+| capacity | 54/120 = 0.45 |
+
+Should it be near to 1? Economically yes, for safety no. In a single small station 0.6 to 0.7, in a grid 0.8 to 0.85, because the neighbours help.
+
+Do not confuse with "coefficient of utilisation" in lighting: light that reaches the table ÷ light of the lamps. And "utilisation factor" of a transformer in rectifiers (TUF): dc power ÷ VA rating. Same words, three subjects.
 
 ```remember
-**UF = peak ÷ plant.**
+Utilisation: **maximum ÷ capacity**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-q-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21635,13 +24730,40 @@ $\dfrac{90}{120}$. The great trap is (D): the reserve.
 ', solution_md = '**Answer: (A) 0.75.**
 
 ### The idea
-How much of the plant is needed at the peak.
+Each factor compares two things. Learn what is on top and what is below:
 
-### This question
-$\dfrac{90}{120}$. The great trap is (D): the reserve.
+| factor | above | below | size |
+|---|---|---|---|
+| demand | maximum demand | connected load | ≤ 1 |
+| **load** | **average** | **maximum demand** | ≤ 1 |
+| diversity | sum of single maxima | maximum together | ≥ 1 |
+| capacity | average | plant capacity | ≤ 1 |
+| utilisation | maximum demand | plant capacity | ≤ 1 |
+| use | energy | capacity × hours **run** | ≤ 1 |
+
+### This question, step by step
+1. Highest demand ÷ capacity: $\dfrac{90}{120} = $ **0.75**, option **(A)**.
+
+### Why not the others
+- **(D) 30 MW** is the reserve. This is the main trap: a **factor** has no unit.
+- **(B) 1.33** turned round. **(C) 0.25** the unused part.
+
+It tells how much of the plant is needed at the worst moment of the year. 0.75 means: a quarter is always reserve.
+
+Compare the three with the same station, average 54 MW:
+
+| factor | value |
+|---|---|
+| load | 54/90 = 0.6 |
+| utilisation | 90/120 = 0.75 |
+| capacity | 54/120 = 0.45 |
+
+Should it be near to 1? Economically yes, for safety no. In a single small station 0.6 to 0.7, in a grid 0.8 to 0.85, because the neighbours help.
+
+Do not confuse with "coefficient of utilisation" in lighting: light that reaches the table ÷ light of the lamps. And "utilisation factor" of a transformer in rectifiers (TUF): dc power ÷ VA rating. Same words, three subjects.
 
 ```remember
-**UF = peak ÷ plant.**
+Utilisation: **maximum ÷ capacity**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-q-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21671,13 +24793,27 @@ $\dfrac{90}{120}$. The great trap is (D): the reserve.
 ', '**Answer: (B) Arranging the loads in descending order of magnitude.**
 
 ### The idea
-Sort the hours: the heaviest first. Then one sees for how long each load lasts.
+The load curve tells a story in time: morning low, evening high. For planning one asks something else: "for how many hours is the load at least 60 MW?" For that the time of day does not matter.
 
-### This question
-Option (B). The great trap is (C): energy curve.
+### This question, step by step
+1. So sort the hours: the largest first: **descending order**, option **(B)**.
+
+### Why not the others
+- **(C)** integral: gives the energy: another curve (mass curve, energy load curve). This is the main trap.
+- **(A)** and **(D)** no.
+
+An example with six blocks of 4 hours: 20, 20, 40, 60, 80, 40 MW. Sorted: 80, 60, 40, 40, 20, 20. Area in both: $260\times4 = 1040$ MWh ✓. Average 43.3, load factor 0.54.
+
+From it: at least 40 MW: 16 hours. At least 20: all day. So 20 MW base, the rest peak and middle.
+
+What is lost? The order. One can no longer see whether the peak comes suddenly. For that (how fast machines must start) one needs the load curve.
+
+For a whole year one sorts 8760 values: a smooth falling curve.
+
+It falls always, never rises: if a picture shows a rising piece, it is a load curve.
 
 ```remember
-**Shows base and peak load at a glance.**
+Same hours, **sorted from high to low**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21685,13 +24821,27 @@ Option (B). The great trap is (C): energy curve.
 ', solution_md = '**Answer: (B) Arranging the loads in descending order of magnitude.**
 
 ### The idea
-Sort the hours: the heaviest first. Then one sees for how long each load lasts.
+The load curve tells a story in time: morning low, evening high. For planning one asks something else: "for how many hours is the load at least 60 MW?" For that the time of day does not matter.
 
-### This question
-Option (B). The great trap is (C): energy curve.
+### This question, step by step
+1. So sort the hours: the largest first: **descending order**, option **(B)**.
+
+### Why not the others
+- **(C)** integral: gives the energy: another curve (mass curve, energy load curve). This is the main trap.
+- **(A)** and **(D)** no.
+
+An example with six blocks of 4 hours: 20, 20, 40, 60, 80, 40 MW. Sorted: 80, 60, 40, 40, 20, 20. Area in both: $260\times4 = 1040$ MWh ✓. Average 43.3, load factor 0.54.
+
+From it: at least 40 MW: 16 hours. At least 20: all day. So 20 MW base, the rest peak and middle.
+
+What is lost? The order. One can no longer see whether the peak comes suddenly. For that (how fast machines must start) one needs the load curve.
+
+For a whole year one sorts 8760 values: a smooth falling curve.
+
+It falls always, never rises: if a picture shows a rising piece, it is a load curve.
 
 ```remember
-**Shows base and peak load at a glance.**
+Same hours, **sorted from high to low**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21721,13 +24871,40 @@ Option (B). The great trap is (C): energy curve.
 ', '**Answer: (B) Heat the steam again after it has partly expanded in the turbine.**
 
 ### The idea
-The tired steam goes back to the boiler for new strength.
+A steam station: coal heats water, steam turns the turbine, the turbine turns the generator.
 
-### This question
-"**Re**": again. The great trap is (A): economiser.
+- **economiser**: warms the feed water with waste gas
+- boiler: makes steam
+- **superheater**: makes the steam hotter
+- turbine
+- **condenser**: turns the steam back into water
+- **air preheater**: warms the air for the fire with the last heat of the gas
+
+In the first (high-pressure) turbine the steam loses pressure and heat. If one let it go on like this, it would get wet at the end: drops eat the blades. So one sends it back to the boiler, heats it again, and lets it work in the next turbine.
+
+### This question, step by step
+1. **Heated again after partial expansion**, option **(B)**.
+
+### Why not the others
+- **(A)** feed water: economiser and feed heaters. **(C)** air: preheater. **(D)** coal: dried in the mill by hot air. This is the main trap: all four are "heating something".
+
+With numbers: 170 bar, 540 °C → HP turbine → 40 bar, 340 °C → reheater → 40 bar, **540 °C** → IP and LP turbine → condenser.
+
+Gain: 4 to 5% better efficiency, and steam at the end only 5 to 10% wet.
+
+Super- and reheater: the same work, another place:
+
+| | superheater | reheater |
+|---|---|---|
+| steam from | drum | HP turbine |
+| pressure | high | about a quarter |
+
+Is it worth it? Only above about 100 MW: long thick pipes to and fro. A second reheat only in the very largest.
+
+It is known as "reheat cycle". The "regenerative cycle" is something else: a bit of steam is taken out to warm the feed water.
 
 ```remember
-**HP turbine → reheater → IP turbine.**
+Reheater: **second heating**, between the turbines.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21735,13 +24912,40 @@ The tired steam goes back to the boiler for new strength.
 ', solution_md = '**Answer: (B) Heat the steam again after it has partly expanded in the turbine.**
 
 ### The idea
-The tired steam goes back to the boiler for new strength.
+A steam station: coal heats water, steam turns the turbine, the turbine turns the generator.
 
-### This question
-"**Re**": again. The great trap is (A): economiser.
+- **economiser**: warms the feed water with waste gas
+- boiler: makes steam
+- **superheater**: makes the steam hotter
+- turbine
+- **condenser**: turns the steam back into water
+- **air preheater**: warms the air for the fire with the last heat of the gas
+
+In the first (high-pressure) turbine the steam loses pressure and heat. If one let it go on like this, it would get wet at the end: drops eat the blades. So one sends it back to the boiler, heats it again, and lets it work in the next turbine.
+
+### This question, step by step
+1. **Heated again after partial expansion**, option **(B)**.
+
+### Why not the others
+- **(A)** feed water: economiser and feed heaters. **(C)** air: preheater. **(D)** coal: dried in the mill by hot air. This is the main trap: all four are "heating something".
+
+With numbers: 170 bar, 540 °C → HP turbine → 40 bar, 340 °C → reheater → 40 bar, **540 °C** → IP and LP turbine → condenser.
+
+Gain: 4 to 5% better efficiency, and steam at the end only 5 to 10% wet.
+
+Super- and reheater: the same work, another place:
+
+| | superheater | reheater |
+|---|---|---|
+| steam from | drum | HP turbine |
+| pressure | high | about a quarter |
+
+Is it worth it? Only above about 100 MW: long thick pipes to and fro. A second reheat only in the very largest.
+
+It is known as "reheat cycle". The "regenerative cycle" is something else: a bit of steam is taken out to warm the feed water.
 
 ```remember
-**HP turbine → reheater → IP turbine.**
+Reheater: **second heating**, between the turbines.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21771,13 +24975,43 @@ The tired steam goes back to the boiler for new strength.
 ', '**Answer: (C) 3440 kcal/kWh.**
 
 ### The idea
-How much heat for one unit? At 100% it would be 860.
+1 kWh = 3600 kJ = **860 kcal**. If the station had no loss, each unit would need 860 kcal of coal heat. With efficiency η it needs more:
 
-### This question
-$\dfrac{860}{0.25}$. The great trap is (A).
+```formula
+$$\text{heat per kWh} = \frac{860}{\eta},\qquad \text{coal} = \frac{\text{energy}\times860}{\eta\times CV}$$
+```
+
+**Heat rate**: how much heat one needs for one unit. Like litres per 100 km for a car: **small** is good.
+
+### This question, step by step
+1. $\dfrac{860}{0.25} = $ **3440 kcal/kWh**, option **(C)**.
+
+### Why not the others
+- **(A) 860** is for 100%. This is the main trap.
+- **(B) 2150** for 40%. **(D) 4000** for 21.5%.
+
+In the head: 25% = a quarter: 4 × 860.
+
+Turned round: a heat rate of 2450: $\eta = \dfrac{860}{2450} = 35\%$.
+
+| η | heat rate |
+|---|---|
+| 25% | 3440 |
+| 30% | 2867 |
+| 35% | 2457 |
+| 40% | 2150 |
+| 43% | 2000 |
+
+In kJ: $\dfrac{3600}{\eta}$: at 25%: 14 400 kJ/kWh.
+
+With the coal: at 4300 kcal/kg: $\dfrac{3440}{4300} = 0.8$ kg per unit ("specific coal consumption").
+
+The regulator in India fixes a normal heat rate for each station. If it needs more coal, it pays itself; if less, it earns.
+
+The **incremental** heat rate in economic dispatch is the extra heat for one more unit: the slope, not the average.
 
 ```remember
-**Heat rate = 860/η. Smaller is better.**
+Heat rate = **860/η**: the smaller the better.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21785,13 +25019,43 @@ $\dfrac{860}{0.25}$. The great trap is (A).
 ', solution_md = '**Answer: (C) 3440 kcal/kWh.**
 
 ### The idea
-How much heat for one unit? At 100% it would be 860.
+1 kWh = 3600 kJ = **860 kcal**. If the station had no loss, each unit would need 860 kcal of coal heat. With efficiency η it needs more:
 
-### This question
-$\dfrac{860}{0.25}$. The great trap is (A).
+```formula
+$$\text{heat per kWh} = \frac{860}{\eta},\qquad \text{coal} = \frac{\text{energy}\times860}{\eta\times CV}$$
+```
+
+**Heat rate**: how much heat one needs for one unit. Like litres per 100 km for a car: **small** is good.
+
+### This question, step by step
+1. $\dfrac{860}{0.25} = $ **3440 kcal/kWh**, option **(C)**.
+
+### Why not the others
+- **(A) 860** is for 100%. This is the main trap.
+- **(B) 2150** for 40%. **(D) 4000** for 21.5%.
+
+In the head: 25% = a quarter: 4 × 860.
+
+Turned round: a heat rate of 2450: $\eta = \dfrac{860}{2450} = 35\%$.
+
+| η | heat rate |
+|---|---|
+| 25% | 3440 |
+| 30% | 2867 |
+| 35% | 2457 |
+| 40% | 2150 |
+| 43% | 2000 |
+
+In kJ: $\dfrac{3600}{\eta}$: at 25%: 14 400 kJ/kWh.
+
+With the coal: at 4300 kcal/kg: $\dfrac{3440}{4300} = 0.8$ kg per unit ("specific coal consumption").
+
+The regulator in India fixes a normal heat rate for each station. If it needs more coal, it pays itself; if less, it earns.
+
+The **incremental** heat rate in economic dispatch is the extra heat for one more unit: the slope, not the average.
 
 ```remember
-**Heat rate = 860/η. Smaller is better.**
+Heat rate = **860/η**: the smaller the better.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21821,13 +25085,26 @@ $\dfrac{860}{0.25}$. The great trap is (A).
 ', '**Answer: (B) Above the critical pressure water turns into steam without a separate boiling stage.**
 
 ### The idea
-The drum separates bubbles from water. Without bubbles, no drum.
+What is a drum for? In an ordinary boiler a mixture of water and steam bubbles comes out of the pipes. In the drum the steam gathers at the top, the water goes down again.
 
-### This question
-Option (B). The great trap is (A).
+### This question, step by step
+1. Above 221 bar there are no bubbles: no mixture, nothing to separate. Option **(B)**.
+
+### Why not the others
+- **(A)** low pressure: just the opposite. **(C)** it needs a very strong pump. **(D)** fuel does not matter. The main trap is (C): the drum has nothing to do with the pump.
+
+Feed water goes in at one end of the pipes, steam comes out at the other: **once-through** (Benson boiler).
+
+Advantages: no thick heavy drum (100 tonnes and more, walls of 15 cm), which has to be warmed slowly: so it starts faster and follows the load better.
+
+Disadvantage: the drum was also a store and a place where dirt could settle and be blown off. Without it the water must be extremely clean: everything dissolved in it goes into the turbine.
+
+At start, below the critical pressure, a small separator is used.
+
+A picture: a kettle (drum) and a gas geyser that heats the water while it flows through (once-through).
 
 ```remember
-**Supercritical: once-through boiler.**
+No boiling, no mixture, **no drum**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21835,13 +25112,26 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) Above the critical pressure water turns into steam without a separate boiling stage.**
 
 ### The idea
-The drum separates bubbles from water. Without bubbles, no drum.
+What is a drum for? In an ordinary boiler a mixture of water and steam bubbles comes out of the pipes. In the drum the steam gathers at the top, the water goes down again.
 
-### This question
-Option (B). The great trap is (A).
+### This question, step by step
+1. Above 221 bar there are no bubbles: no mixture, nothing to separate. Option **(B)**.
+
+### Why not the others
+- **(A)** low pressure: just the opposite. **(C)** it needs a very strong pump. **(D)** fuel does not matter. The main trap is (C): the drum has nothing to do with the pump.
+
+Feed water goes in at one end of the pipes, steam comes out at the other: **once-through** (Benson boiler).
+
+Advantages: no thick heavy drum (100 tonnes and more, walls of 15 cm), which has to be warmed slowly: so it starts faster and follows the load better.
+
+Disadvantage: the drum was also a store and a place where dirt could settle and be blown off. Without it the water must be extremely clean: everything dissolved in it goes into the turbine.
+
+At start, below the critical pressure, a small separator is used.
+
+A picture: a kettle (drum) and a gas geyser that heats the water while it flows through (once-through).
 
 ```remember
-**Supercritical: once-through boiler.**
+No boiling, no mixture, **no drum**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21871,13 +25161,39 @@ Option (B). The great trap is (A).
 ', '**Answer: (B) Cool the water that has taken heat from the condenser.**
 
 ### The idea
-The water must lose its heat before it can be used again.
+A steam station: coal heats water, steam turns the turbine, the turbine turns the generator.
 
-### This question
-Option (B). The great trap is (A).
+- **economiser**: warms the feed water with waste gas
+- boiler: makes steam
+- **superheater**: makes the steam hotter
+- turbine
+- **condenser**: turns the steam back into water
+- **air preheater**: warms the air for the fire with the last heat of the gas
+
+The condenser needs very much cooling water. If there is no large river, one uses the same water again and again: it must be cooled each time.
+
+### This question, step by step
+1. The warm water from the **condenser** falls as rain inside the tower, air blows through, a part evaporates and takes the heat along. Option **(B)**.
+
+### Why not the others
+- **(A)** flue gases: their heat goes to the air preheater. This is the main trap: what comes out of the tower is **not smoke**, but clean steam and mist.
+- **(C)** alternator: hydrogen and water in closed loops. **(D)** no.
+
+About 2% of the water evaporates each round: for 500 MW 1500 m³ per hour have to be added.
+
+Two kinds:
+
+- **natural** draught: the huge hyperbolic concrete towers, 100 to 200 m: warm air rises by itself
+- **mechanical**: low, with fans: need power
+
+The shape like a waist: strong with thin walls (20 cm), and it guides the air.
+
+How cold can the water get? Not below the wet-bulb temperature: in damp Assam in July about 27 °C, in dry Rajasthan lower.
+
+The condenser: 42 °C in, 32 °C out of the tower.
 
 ```remember
-**The white cloud is water, not smoke.**
+Cooling tower: **condenser water**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-q-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21885,13 +25201,39 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) Cool the water that has taken heat from the condenser.**
 
 ### The idea
-The water must lose its heat before it can be used again.
+A steam station: coal heats water, steam turns the turbine, the turbine turns the generator.
 
-### This question
-Option (B). The great trap is (A).
+- **economiser**: warms the feed water with waste gas
+- boiler: makes steam
+- **superheater**: makes the steam hotter
+- turbine
+- **condenser**: turns the steam back into water
+- **air preheater**: warms the air for the fire with the last heat of the gas
+
+The condenser needs very much cooling water. If there is no large river, one uses the same water again and again: it must be cooled each time.
+
+### This question, step by step
+1. The warm water from the **condenser** falls as rain inside the tower, air blows through, a part evaporates and takes the heat along. Option **(B)**.
+
+### Why not the others
+- **(A)** flue gases: their heat goes to the air preheater. This is the main trap: what comes out of the tower is **not smoke**, but clean steam and mist.
+- **(C)** alternator: hydrogen and water in closed loops. **(D)** no.
+
+About 2% of the water evaporates each round: for 500 MW 1500 m³ per hour have to be added.
+
+Two kinds:
+
+- **natural** draught: the huge hyperbolic concrete towers, 100 to 200 m: warm air rises by itself
+- **mechanical**: low, with fans: need power
+
+The shape like a waist: strong with thin walls (20 cm), and it guides the air.
+
+How cold can the water get? Not below the wet-bulb temperature: in damp Assam in July about 27 °C, in dry Rajasthan lower.
+
+The condenser: 42 °C in, 32 °C out of the tower.
 
 ```remember
-**The white cloud is water, not smoke.**
+Cooling tower: **condenser water**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-q-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21921,13 +25263,35 @@ Option (B). The great trap is (A).
 ', '**Answer: (B) 25 m³/s.**
 
 ### The idea
-Turn P = 10 QHη round.
+Water falls: its weight times the height is the energy.
 
-### This question
-$\dfrac{10\,000}{400}$. The great trap: the power of ten.
+```formula
+$$P = \rho gQH\eta = 9.81\,Q\,H\,\eta\ \text{ kW}$$
+```
+
+(Q in m³/s, H in m)
+
+### This question, step by step
+1. $P = 10\,QH\eta$: $10\,000 = 10\times Q\times50\times0.8 = 400\,Q$.
+2. $Q = $ **25 m³/s**, option **(B)**.
+
+### Why not the others
+- **(D) 12.5** halves. **(A)** and **(C)** powers of ten: the main trap is MW instead of kW: 10 MW = 10 000 kW.
+
+If someone multiplies by 0.8 on the wrong side: 16 m³/s: less water in spite of losses: not possible.
+
+A rule of thumb: 1 m³/s × 100 m ≈ 0.8 to 0.9 MW. Here 50 m: 0.4 MW per m³/s: 25 for 10 MW ✓.
+
+What does it mean? 25 m³ per second: a room of 3 × 3 × 3 m each second. In a day 2.16 million m³.
+
+How large must a pond be for a peak of 4 hours? $25\times4\times3600 = 360\,000$ m³: e.g. 12 hectares, 3 m deep.
+
+With 500 m of head only 2.5 m³/s would be needed. That is why mountains are so valuable for hydro power: small pipes, small turbines.
+
+Turbine for 50 m: Francis (or Kaplan at its upper limit).
 
 ```remember
-**Work in kW with 10 (or 9.81).**
+$Q = \dfrac{P}{9.81\,H\,\eta}$, P in **kW**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21935,13 +25299,35 @@ $\dfrac{10\,000}{400}$. The great trap: the power of ten.
 ', solution_md = '**Answer: (B) 25 m³/s.**
 
 ### The idea
-Turn P = 10 QHη round.
+Water falls: its weight times the height is the energy.
 
-### This question
-$\dfrac{10\,000}{400}$. The great trap: the power of ten.
+```formula
+$$P = \rho gQH\eta = 9.81\,Q\,H\,\eta\ \text{ kW}$$
+```
+
+(Q in m³/s, H in m)
+
+### This question, step by step
+1. $P = 10\,QH\eta$: $10\,000 = 10\times Q\times50\times0.8 = 400\,Q$.
+2. $Q = $ **25 m³/s**, option **(B)**.
+
+### Why not the others
+- **(D) 12.5** halves. **(A)** and **(C)** powers of ten: the main trap is MW instead of kW: 10 MW = 10 000 kW.
+
+If someone multiplies by 0.8 on the wrong side: 16 m³/s: less water in spite of losses: not possible.
+
+A rule of thumb: 1 m³/s × 100 m ≈ 0.8 to 0.9 MW. Here 50 m: 0.4 MW per m³/s: 25 for 10 MW ✓.
+
+What does it mean? 25 m³ per second: a room of 3 × 3 × 3 m each second. In a day 2.16 million m³.
+
+How large must a pond be for a peak of 4 hours? $25\times4\times3600 = 360\,000$ m³: e.g. 12 hectares, 3 m deep.
+
+With 500 m of head only 2.5 m³/s would be needed. That is why mountains are so valuable for hydro power: small pipes, small turbines.
+
+Turbine for 50 m: Francis (or Kaplan at its upper limit).
 
 ```remember
-**Work in kW with 10 (or 9.81).**
+$Q = \dfrac{P}{9.81\,H\,\eta}$, P in **kW**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21971,13 +25357,33 @@ $\dfrac{10\,000}{400}$. The great trap: the power of ten.
 ', '**Answer: (A) The turbine gates are closed suddenly on a sudden fall of load.**
 
 ### The idea
-Moving water stopped at once: a blow.
+The way of the water: reservoir → **penstock** (pipe down) → turbine → **draft tube** → tail race. Beside it: **surge tank** (against pressure shocks), **spillway** (for floods).
 
-### This question
-Option (A). The great trap: slow changes do no harm.
+Moving water has energy like a train. If the end of the pipe is shut suddenly, it runs into the closed gate: the pressure jumps up and runs back through the pipe as a wave (at about 1000 m/s): **water hammer**.
+
+### This question, step by step
+1. Sudden closing after a fall of load: option **(A)**.
+
+### Why not the others
+- **(B)** slowly rising level: harmless. **(D)** steady flow: nothing changes. **(C)** no. The main trap: it is the **change** of speed that matters, not the speed.
+
+How large? For a very fast closing: $\Delta H = \dfrac{c\,v}{g}$: with 5 m/s: $\dfrac{1000\times5}{10} = 500$ m of extra head: 50 bar! With slow closing much less.
+
+"Fast" means: faster than the wave needs to go up and back: $t < \dfrac{2l}{c}$: at 1000 m: 2 s.
+
+It is the same as with a coil: switch off the current suddenly: voltage peak $L\dfrac{di}{dt}$. The surge tank is the capacitor beside it.
+
+Remedies:
+
+- surge tank
+- closing the gates slowly (but then the turbine speeds up)
+- relief valve
+- deflector at the Pelton wheel
+
+After an emergency stop the pipe knocks several times: the wave runs to and fro.
 
 ```remember
-**Against it: the surge tank.**
+**Sudden stop** of a long column of water.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21985,13 +25391,33 @@ Option (A). The great trap: slow changes do no harm.
 ', solution_md = '**Answer: (A) The turbine gates are closed suddenly on a sudden fall of load.**
 
 ### The idea
-Moving water stopped at once: a blow.
+The way of the water: reservoir → **penstock** (pipe down) → turbine → **draft tube** → tail race. Beside it: **surge tank** (against pressure shocks), **spillway** (for floods).
 
-### This question
-Option (A). The great trap: slow changes do no harm.
+Moving water has energy like a train. If the end of the pipe is shut suddenly, it runs into the closed gate: the pressure jumps up and runs back through the pipe as a wave (at about 1000 m/s): **water hammer**.
+
+### This question, step by step
+1. Sudden closing after a fall of load: option **(A)**.
+
+### Why not the others
+- **(B)** slowly rising level: harmless. **(D)** steady flow: nothing changes. **(C)** no. The main trap: it is the **change** of speed that matters, not the speed.
+
+How large? For a very fast closing: $\Delta H = \dfrac{c\,v}{g}$: with 5 m/s: $\dfrac{1000\times5}{10} = 500$ m of extra head: 50 bar! With slow closing much less.
+
+"Fast" means: faster than the wave needs to go up and back: $t < \dfrac{2l}{c}$: at 1000 m: 2 s.
+
+It is the same as with a coil: switch off the current suddenly: voltage peak $L\dfrac{di}{dt}$. The surge tank is the capacitor beside it.
+
+Remedies:
+
+- surge tank
+- closing the gates slowly (but then the turbine speeds up)
+- relief valve
+- deflector at the Pelton wheel
+
+After an emergency stop the pipe knocks several times: the wave runs to and fro.
 
 ```remember
-**Against it: the surge tank.**
+**Sudden stop** of a long column of water.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22021,13 +25447,36 @@ Option (A). The great trap: slow changes do no harm.
 ', '**Answer: (C) An axial-flow reaction turbine with adjustable runner blades for low heads.**
 
 ### The idea
-A propeller whose blades can turn: good also at part load.
+| turbine | head | water | kind | specific speed |
+|---|---|---|---|---|
+| **Pelton** | above 300 m | little | impulse: free jet | low |
+| **Francis** | 30 to 300 m | medium | reaction | medium |
+| **Kaplan** | below 30 m | much | reaction, like a ship''s screw | high |
 
-### This question
-Option (C). The great trap is (B): Francis.
+A Kaplan looks like a ship''s screw in a pipe. The water flows along the axis: **axial**. Special: its blades can be turned while it runs.
+
+### This question, step by step
+1. Axial, reaction, movable blades, low head: option **(C)**.
+
+### Why not the others
+- **(A)** Pelton. **(B)** Francis (radial/mixed). **(D)** no. The main trap is (B): also a reaction turbine.
+
+Why movable blades? Rivers bring sometimes more, sometimes less water. With turned blades the angle always fits: over 90% efficiency from 30 to 100% load.
+
+With **fixed** blades it is called a propeller turbine: cheaper, good only near full load.
+
+Viktor Kaplan, an Austrian, invented it about 1913.
+
+It works with 2 to 30 (up to 70) m and very much water. It turns slowly: 60 to 150 rpm: so its generator has many poles: at 100 rpm: 60.
+
+Danger: cavitation: therefore it often sits deep, below the lower water level.
+
+The **bulb** turbine: a Kaplan lying flat with the generator in a capsule in the water: for 2 to 15 m and tides.
+
+Specific speed: the highest of all: 300 to 1000.
 
 ```remember
-**Fixed blades: propeller. Turning: Kaplan.**
+Kaplan: **axial, movable blades, low head**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22035,13 +25484,36 @@ Option (C). The great trap is (B): Francis.
 ', solution_md = '**Answer: (C) An axial-flow reaction turbine with adjustable runner blades for low heads.**
 
 ### The idea
-A propeller whose blades can turn: good also at part load.
+| turbine | head | water | kind | specific speed |
+|---|---|---|---|---|
+| **Pelton** | above 300 m | little | impulse: free jet | low |
+| **Francis** | 30 to 300 m | medium | reaction | medium |
+| **Kaplan** | below 30 m | much | reaction, like a ship''s screw | high |
 
-### This question
-Option (C). The great trap is (B): Francis.
+A Kaplan looks like a ship''s screw in a pipe. The water flows along the axis: **axial**. Special: its blades can be turned while it runs.
+
+### This question, step by step
+1. Axial, reaction, movable blades, low head: option **(C)**.
+
+### Why not the others
+- **(A)** Pelton. **(B)** Francis (radial/mixed). **(D)** no. The main trap is (B): also a reaction turbine.
+
+Why movable blades? Rivers bring sometimes more, sometimes less water. With turned blades the angle always fits: over 90% efficiency from 30 to 100% load.
+
+With **fixed** blades it is called a propeller turbine: cheaper, good only near full load.
+
+Viktor Kaplan, an Austrian, invented it about 1913.
+
+It works with 2 to 30 (up to 70) m and very much water. It turns slowly: 60 to 150 rpm: so its generator has many poles: at 100 rpm: 60.
+
+Danger: cavitation: therefore it often sits deep, below the lower water level.
+
+The **bulb** turbine: a Kaplan lying flat with the generator in a capsule in the water: for 2 to 15 m and tides.
+
+Specific speed: the highest of all: 300 to 1000.
 
 ```remember
-**Fixed blades: propeller. Turning: Kaplan.**
+Kaplan: **axial, movable blades, low head**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22071,13 +25543,34 @@ Option (C). The great trap is (B): Francis.
 ', '**Answer: (B) Store water for a few hours or days and help meet the daily peak.**
 
 ### The idea
-A small pond: enough from noon till evening.
+Hydro plants by their store:
 
-### This question
-Option (B). The great trap is (A): reservoir plant.
+| kind | store |
+|---|---|
+| run-of-river, no pondage | none |
+| run-of-river **with pondage** | hours to days |
+| reservoir (storage) | months |
+| pumped storage | hours, filled by pumps |
+
+### This question, step by step
+1. Pondage: a small pond behind the weir: **hours or days**, for the daily peak. Option **(B)**.
+
+### Why not the others
+- **(A)** years: only the very largest dams. This is the main trap: pondage and storage are two words.
+- **(C)** pumps: pumped storage. **(D)** no.
+
+Example: the river brings 20 m³/s all day. At night one uses 10, stores 10. In the evening for some hours 40. So the plant can cover a peak of twice its average.
+
+It does not help against the dry season: in winter only the small flow is left.
+
+Without pondage: base load: use or lose. With pondage: base in the rainy season, peak in the dry season. With reservoir: any time.
+
+Advantage of small ponds: no flooded villages, little forest lost. Many plants in Arunachal and Himachal are of this kind.
+
+Below the plant the river then rises and falls every day: a problem for people and fish.
 
 ```remember
-**Pondage: days. Storage: seasons.**
+Pondage: **days**. Storage: seasons.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-q-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22085,13 +25578,34 @@ Option (B). The great trap is (A): reservoir plant.
 ', solution_md = '**Answer: (B) Store water for a few hours or days and help meet the daily peak.**
 
 ### The idea
-A small pond: enough from noon till evening.
+Hydro plants by their store:
 
-### This question
-Option (B). The great trap is (A): reservoir plant.
+| kind | store |
+|---|---|
+| run-of-river, no pondage | none |
+| run-of-river **with pondage** | hours to days |
+| reservoir (storage) | months |
+| pumped storage | hours, filled by pumps |
+
+### This question, step by step
+1. Pondage: a small pond behind the weir: **hours or days**, for the daily peak. Option **(B)**.
+
+### Why not the others
+- **(A)** years: only the very largest dams. This is the main trap: pondage and storage are two words.
+- **(C)** pumps: pumped storage. **(D)** no.
+
+Example: the river brings 20 m³/s all day. At night one uses 10, stores 10. In the evening for some hours 40. So the plant can cover a peak of twice its average.
+
+It does not help against the dry season: in winter only the small flow is left.
+
+Without pondage: base load: use or lose. With pondage: base in the rainy season, peak in the dry season. With reservoir: any time.
+
+Advantage of small ponds: no flooded villages, little forest lost. Many plants in Arunachal and Himachal are of this kind.
+
+Below the plant the river then rises and falls every day: a problem for people and fish.
 
 ```remember
-**Pondage: days. Storage: seasons.**
+Pondage: **days**. Storage: seasons.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-q-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22121,13 +25635,35 @@ Option (B). The great trap is (A): reservoir plant.
 ', '**Answer: (C) Graphite.**
 
 ### The idea
-Light atoms slow neutrons without swallowing them.
+Uranium atoms split, and each time 2 to 3 fast neutrons fly out. To split the next atom they must be slow. So a reactor has:
 
-### This question
-Graphite. The great traps: the other three swallow (control rods).
+- **moderator**: slows them (heavy water, graphite, water)
+- **control rods**: catch them (boron, cadmium, hafnium)
+- **coolant**: carries the heat away
+- **shield**: protects people
+
+### This question, step by step
+1. Moderator = light nuclei that do not swallow neutrons: carbon: **graphite**, option **(C)**.
+
+### Why not the others
+- **(A)** cadmium, **(B)** boron, **(D)** hafnium: swallow neutrons eagerly: control rods. This is the main trap: three of a kind: the fourth is the answer.
+
+| brakes (moderator) | swallows (control) |
+|---|---|
+| water, heavy water | boron |
+| graphite | cadmium |
+| beryllium | hafnium |
+
+How strongly do they swallow? Boron-10 about 3800, cadmium 2500, hafnium 100 "barn". Carbon 0.0034: a million times less.
+
+The first reactor of the world (Fermi, Chicago 1942) was a pile of graphite blocks with uranium between them. India''s early plants used heavy water; Chernobyl had graphite: when it burned, the disaster grew. There the water was only the coolant, and when it boiled away, the reaction grew instead of stopping: a mistake in the design.
+
+Control rods go in: power falls. Pulled out: it rises. In an emergency all fall in within 2 seconds: "scram".
+
+Pencil "lead" is graphite too: harmless carbon.
 
 ```remember
-**Moderators: water, heavy water, graphite.**
+Graphite **brakes**. Boron, cadmium, hafnium **swallow**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-q-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22135,13 +25671,35 @@ Graphite. The great traps: the other three swallow (control rods).
 ', solution_md = '**Answer: (C) Graphite.**
 
 ### The idea
-Light atoms slow neutrons without swallowing them.
+Uranium atoms split, and each time 2 to 3 fast neutrons fly out. To split the next atom they must be slow. So a reactor has:
 
-### This question
-Graphite. The great traps: the other three swallow (control rods).
+- **moderator**: slows them (heavy water, graphite, water)
+- **control rods**: catch them (boron, cadmium, hafnium)
+- **coolant**: carries the heat away
+- **shield**: protects people
+
+### This question, step by step
+1. Moderator = light nuclei that do not swallow neutrons: carbon: **graphite**, option **(C)**.
+
+### Why not the others
+- **(A)** cadmium, **(B)** boron, **(D)** hafnium: swallow neutrons eagerly: control rods. This is the main trap: three of a kind: the fourth is the answer.
+
+| brakes (moderator) | swallows (control) |
+|---|---|
+| water, heavy water | boron |
+| graphite | cadmium |
+| beryllium | hafnium |
+
+How strongly do they swallow? Boron-10 about 3800, cadmium 2500, hafnium 100 "barn". Carbon 0.0034: a million times less.
+
+The first reactor of the world (Fermi, Chicago 1942) was a pile of graphite blocks with uranium between them. India''s early plants used heavy water; Chernobyl had graphite: when it burned, the disaster grew. There the water was only the coolant, and when it boiled away, the reaction grew instead of stopping: a mistake in the design.
+
+Control rods go in: power falls. Pulled out: it rises. In an emergency all fall in within 2 seconds: "scram".
+
+Pencil "lead" is graphite too: harmless carbon.
 
 ```remember
-**Moderators: water, heavy water, graphite.**
+Graphite **brakes**. Boron, cadmium, hafnium **swallow**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-q-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22171,13 +25729,34 @@ Graphite. The great traps: the other three swallow (control rods).
 ', '**Answer: (B) High capital cost and low fuel cost, and cannot change output quickly.**
 
 ### The idea
-Dear to build, cheap to run: let it run all day.
+The load never falls below a certain value, not even at 3 at night: the **base load**. On top comes the **peak** of some hours.
 
-### This question
-Option (B). The great trap is (A): turned round.
+| | base plant | peak plant |
+|---|---|---|
+| runs | all day | some hours |
+| must have | **cheap fuel** | **cheap to build**, quick start |
+| may have | high building cost | dear fuel |
+| examples | nuclear, coal, run-of-river | gas turbine, pumped storage, hydro with a lake |
+
+### This question, step by step
+1. Nuclear: very dear to build, very cheap fuel, and does not like to change its power: **base load**. Option **(B)**.
+
+### Why not the others
+- **(A)** just reversed: that is a gas or diesel plant. This is the main trap.
+- **(C)** starting takes days. **(D)** units are 220 to 1600 MW.
+
+Why cheap fuel? One kg of natural uranium gives as much heat as 15 tonnes of coal or more. A plant of 1000 MW needs some lorries of fuel a year; a coal plant three trains a day.
+
+So: the money is spent before the first unit is made. Each hour without running is a loss. Hence: 80 to 90% capacity factor.
+
+Why slow? After a reduction the reactor is "poisoned" for hours by xenon, a gas that swallows neutrons. And quick changes of temperature strain the thick steel.
+
+A taxi compared with an own car: who drives every day buys (high fixed, low running cost). Who drives once a month takes a taxi (no fixed, high running cost): that is the peak plant.
+
+Nuclear share in India: about 3% of the electricity.
 
 ```remember
-**Base: nuclear, coal. Peak: hydro, gas.**
+Dear to build, cheap to run: **base**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-q-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22185,13 +25764,34 @@ Option (B). The great trap is (A): turned round.
 ', solution_md = '**Answer: (B) High capital cost and low fuel cost, and cannot change output quickly.**
 
 ### The idea
-Dear to build, cheap to run: let it run all day.
+The load never falls below a certain value, not even at 3 at night: the **base load**. On top comes the **peak** of some hours.
 
-### This question
-Option (B). The great trap is (A): turned round.
+| | base plant | peak plant |
+|---|---|---|
+| runs | all day | some hours |
+| must have | **cheap fuel** | **cheap to build**, quick start |
+| may have | high building cost | dear fuel |
+| examples | nuclear, coal, run-of-river | gas turbine, pumped storage, hydro with a lake |
+
+### This question, step by step
+1. Nuclear: very dear to build, very cheap fuel, and does not like to change its power: **base load**. Option **(B)**.
+
+### Why not the others
+- **(A)** just reversed: that is a gas or diesel plant. This is the main trap.
+- **(C)** starting takes days. **(D)** units are 220 to 1600 MW.
+
+Why cheap fuel? One kg of natural uranium gives as much heat as 15 tonnes of coal or more. A plant of 1000 MW needs some lorries of fuel a year; a coal plant three trains a day.
+
+So: the money is spent before the first unit is made. Each hour without running is a loss. Hence: 80 to 90% capacity factor.
+
+Why slow? After a reduction the reactor is "poisoned" for hours by xenon, a gas that swallows neutrons. And quick changes of temperature strain the thick steel.
+
+A taxi compared with an own car: who drives every day buys (high fixed, low running cost). Who drives once a month takes a taxi (no fixed, high running cost): that is the peak plant.
+
+Nuclear share in India: about 3% of the electricity.
 
 ```remember
-**Base: nuclear, coal. Peak: hydro, gas.**
+Dear to build, cheap to run: **base**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-q-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22221,13 +25821,32 @@ Option (B). The great trap is (A): turned round.
 ', '**Answer: (B) Starts quickly and has a low capital cost.**
 
 ### The idea
-For a few hours a day one does not build something dear.
+The load never falls below a certain value, not even at 3 at night: the **base load**. On top comes the **peak** of some hours.
 
-### This question
-Option (B). The great trap is (A): that is the combined cycle.
+| | base plant | peak plant |
+|---|---|---|
+| runs | all day | some hours |
+| must have | **cheap fuel** | **cheap to build**, quick start |
+| may have | high building cost | dear fuel |
+| examples | nuclear, coal, run-of-river | gas turbine, pumped storage, hydro with a lake |
+
+### This question, step by step
+1. Open-cycle gas turbine: on full load in 10 to 15 minutes, about half as dear to build as coal: **peak**. Option **(B)**.
+
+### Why not the others
+- **(A)** efficiency: only 30 to 35%. This is the main trap: people mix it up with the **combined** cycle (55 to 60%).
+- **(C)** gas is one of the dearest fuels. **(D)** it needs hardly any cooling water: another advantage.
+
+With numbers: runs 1000 hours a year. Fixed cost small: 1.5 rupees per unit. Fuel 8 rupees: 9.5. A coal plant for 1000 hours: fixed 8, fuel 2.5: 10.5. At 7000 hours: gas 8.2, coal 3.6. So for few hours gas is cheaper, for many coal.
+
+The point where both are equal is asked in exams: "above how many hours does the dearer plant pay?" Put both total costs equal.
+
+It can also start without any help from the grid (with a small diesel): **black start**: after a total breakdown such machines wake up the others.
+
+Its cycle: Brayton.
 
 ```remember
-**Peak plant: cheap to build, quick to start.**
+Few hours: **cheap to build** counts, not the fuel.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22235,13 +25854,32 @@ Option (B). The great trap is (A): that is the combined cycle.
 ', solution_md = '**Answer: (B) Starts quickly and has a low capital cost.**
 
 ### The idea
-For a few hours a day one does not build something dear.
+The load never falls below a certain value, not even at 3 at night: the **base load**. On top comes the **peak** of some hours.
 
-### This question
-Option (B). The great trap is (A): that is the combined cycle.
+| | base plant | peak plant |
+|---|---|---|
+| runs | all day | some hours |
+| must have | **cheap fuel** | **cheap to build**, quick start |
+| may have | high building cost | dear fuel |
+| examples | nuclear, coal, run-of-river | gas turbine, pumped storage, hydro with a lake |
+
+### This question, step by step
+1. Open-cycle gas turbine: on full load in 10 to 15 minutes, about half as dear to build as coal: **peak**. Option **(B)**.
+
+### Why not the others
+- **(A)** efficiency: only 30 to 35%. This is the main trap: people mix it up with the **combined** cycle (55 to 60%).
+- **(C)** gas is one of the dearest fuels. **(D)** it needs hardly any cooling water: another advantage.
+
+With numbers: runs 1000 hours a year. Fixed cost small: 1.5 rupees per unit. Fuel 8 rupees: 9.5. A coal plant for 1000 hours: fixed 8, fuel 2.5: 10.5. At 7000 hours: gas 8.2, coal 3.6. So for few hours gas is cheaper, for many coal.
+
+The point where both are equal is asked in exams: "above how many hours does the dearer plant pay?" Put both total costs equal.
+
+It can also start without any help from the grid (with a small diesel): **black start**: after a total breakdown such machines wake up the others.
+
+Its cycle: Brayton.
 
 ```remember
-**Peak plant: cheap to build, quick to start.**
+Few hours: **cheap to build** counts, not the fuel.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22271,13 +25909,42 @@ Option (B). The great trap is (A): that is the combined cycle.
 ', '**Answer: (C) Pumped storage — peak load.**
 
 ### The idea
-What can be kept for the evening is for peaks.
+The load never falls below a certain value, not even at 3 at night: the **base load**. On top comes the **peak** of some hours.
 
-### This question
-Option (C). The great trap is (B): gas turbine is a peak plant.
+| | base plant | peak plant |
+|---|---|---|
+| runs | all day | some hours |
+| must have | **cheap fuel** | **cheap to build**, quick start |
+| may have | high building cost | dear fuel |
+| examples | nuclear, coal, run-of-river | gas turbine, pumped storage, hydro with a lake |
+
+### This question, step by step
+1. Go through: run-of-river: use it or lose it: base. Gas turbine: peak. Pumped storage: **peak ✓**. Nuclear: base.
+2. Option **(C)**.
+
+### Why not the others
+- **(A)** is the main trap: "hydro = peak" is only true with a store.
+- **(B)** and **(D)** just exchanged.
+
+Why run-of-river as base? The water comes all day and cannot be kept. It costs nothing. So let it run always.
+
+The full list:
+
+| base | peak |
+|---|---|
+| nuclear | pumped storage |
+| coal | reservoir hydro |
+| run-of-river | gas turbine (open) |
+| combined cycle (also middle) | diesel, battery |
+
+And solar, wind? Neither: they give when nature wants: "must run": the others have to adjust.
+
+A reservoir plant can do both: in the monsoon, when the lake is full, base; in winter peak.
+
+In matching questions begin with the pair you are sure of: nuclear is always base.
 
 ```remember
-**River and atom run all the time: base.**
+Can it **wait**? Then peak. If not: base.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22285,13 +25952,42 @@ Option (C). The great trap is (B): gas turbine is a peak plant.
 ', solution_md = '**Answer: (C) Pumped storage — peak load.**
 
 ### The idea
-What can be kept for the evening is for peaks.
+The load never falls below a certain value, not even at 3 at night: the **base load**. On top comes the **peak** of some hours.
 
-### This question
-Option (C). The great trap is (B): gas turbine is a peak plant.
+| | base plant | peak plant |
+|---|---|---|
+| runs | all day | some hours |
+| must have | **cheap fuel** | **cheap to build**, quick start |
+| may have | high building cost | dear fuel |
+| examples | nuclear, coal, run-of-river | gas turbine, pumped storage, hydro with a lake |
+
+### This question, step by step
+1. Go through: run-of-river: use it or lose it: base. Gas turbine: peak. Pumped storage: **peak ✓**. Nuclear: base.
+2. Option **(C)**.
+
+### Why not the others
+- **(A)** is the main trap: "hydro = peak" is only true with a store.
+- **(B)** and **(D)** just exchanged.
+
+Why run-of-river as base? The water comes all day and cannot be kept. It costs nothing. So let it run always.
+
+The full list:
+
+| base | peak |
+|---|---|
+| nuclear | pumped storage |
+| coal | reservoir hydro |
+| run-of-river | gas turbine (open) |
+| combined cycle (also middle) | diesel, battery |
+
+And solar, wind? Neither: they give when nature wants: "must run": the others have to adjust.
+
+A reservoir plant can do both: in the monsoon, when the lake is full, base; in winter peak.
+
+In matching questions begin with the pair you are sure of: nuclear is always base.
 
 ```remember
-**River and atom run all the time: base.**
+Can it **wait**? Then peak. If not: base.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22321,13 +26017,31 @@ Option (C). The great trap is (B): gas turbine is a peak plant.
 ', '**Answer: (C) 33 %.**
 
 ### The idea
-Cube.
+The wind pushes a "pipe" of air through the rotor. Energy ½mv². But with more speed also **more air** comes per second: so the speed counts three times:
 
-### This question
-$1.1^3 = 1.331$. The great trap is (B): square.
+```formula
+$$P = \tfrac12\rho\,A\,V^3,\qquad A = \frac{\pi D^2}{4}$$
+```
+
+### This question, step by step
+1. $1.1^3 = 1.331$: **33% more**, option **(C)**.
+
+### Why not the others
+- **(B) 21%** is the square: for the diameter. This is the main trap.
+- **(A) 10%** no power at all. **(D)** no.
+
+For small changes: 3 times the percentage: 3 × 10 = 30, a bit more: 33 ✓. 5% more wind: 15.8%. 20%: 73%.
+
+And 10% less: $0.9^3 = 0.729$: 27% less.
+
+What does it mean for the builder? If he measures the wind 5% too high, he will earn 15% less than planned: enough to ruin the project. So one measures for at least a year at the place, at the height of the hub.
+
+With height the wind grows: $V \propto h^{1/7}$: from 50 to 100 m: $2^{0.143} = 1.104$: 10% faster: 33% more power: just this question! So a tower twice as high brings a third more electricity.
+
+Above the rated speed it no longer holds: the machine limits itself.
 
 ```remember
-**Small rise: three times the percent.**
+Cube: 10% → **33%**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22335,13 +26049,31 @@ $1.1^3 = 1.331$. The great trap is (B): square.
 ', solution_md = '**Answer: (C) 33 %.**
 
 ### The idea
-Cube.
+The wind pushes a "pipe" of air through the rotor. Energy ½mv². But with more speed also **more air** comes per second: so the speed counts three times:
 
-### This question
-$1.1^3 = 1.331$. The great trap is (B): square.
+```formula
+$$P = \tfrac12\rho\,A\,V^3,\qquad A = \frac{\pi D^2}{4}$$
+```
+
+### This question, step by step
+1. $1.1^3 = 1.331$: **33% more**, option **(C)**.
+
+### Why not the others
+- **(B) 21%** is the square: for the diameter. This is the main trap.
+- **(A) 10%** no power at all. **(D)** no.
+
+For small changes: 3 times the percentage: 3 × 10 = 30, a bit more: 33 ✓. 5% more wind: 15.8%. 20%: 73%.
+
+And 10% less: $0.9^3 = 0.729$: 27% less.
+
+What does it mean for the builder? If he measures the wind 5% too high, he will earn 15% less than planned: enough to ruin the project. So one measures for at least a year at the place, at the height of the hub.
+
+With height the wind grows: $V \propto h^{1/7}$: from 50 to 100 m: $2^{0.143} = 1.104$: 10% faster: 33% more power: just this question! So a tower twice as high brings a third more electricity.
+
+Above the rated speed it no longer holds: the machine limits itself.
 
 ```remember
-**Small rise: three times the percent.**
+Cube: 10% → **33%**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22371,13 +26103,39 @@ $1.1^3 = 1.331$. The great trap is (B): square.
 ', '**Answer: (B) Speed of the blade tip to the wind speed.**
 
 ### The idea
-How much faster than the wind does the tip run?
+The tips of the blades run much faster than the wind that drives them: how much faster is the **tip speed ratio**:
 
-### This question
-Option (B). The great trap is (A): rpm has another unit.
+```formula
+$$\lambda = \frac{\omega R}{V}$$
+```
+
+### This question, step by step
+1. **Tip speed ÷ wind speed**, option **(B)**.
+
+### Why not the others
+- **(A)** turned round and with rpm: units do not fit. This is the main trap.
+- **(C)** and **(D)** no.
+
+Example: R = 40 m, 15 rpm: $\omega = 1.57$ rad/s: tip 63 m/s. Wind 9 m/s: λ = 7.
+
+Why is it important? Too slow: the wind slips through between the blades. Too fast: the blades act like a wall and disturb each other''s air. In between there is a best value:
+
+| rotor | best λ |
+|---|---|
+| Savonius | 1 |
+| farm pump with many blades | 1 to 2 |
+| Dutch mill | 2 to 3 |
+| three blades | 6 to 8 |
+| two blades | 9 to 10 |
+
+Fewer blades must run faster.
+
+If the wind changes, the speed should change with it, so that λ stays: therefore modern machines have a variable speed with electronics (DFIG, full converter).
+
+Limit: 80 to 90 m/s at the tip: else too loud.
 
 ```remember
-**ωR/V, about 6 to 8 for three blades.**
+λ = **ωR/V**, about 7.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22385,13 +26143,39 @@ Option (B). The great trap is (A): rpm has another unit.
 ', solution_md = '**Answer: (B) Speed of the blade tip to the wind speed.**
 
 ### The idea
-How much faster than the wind does the tip run?
+The tips of the blades run much faster than the wind that drives them: how much faster is the **tip speed ratio**:
 
-### This question
-Option (B). The great trap is (A): rpm has another unit.
+```formula
+$$\lambda = \frac{\omega R}{V}$$
+```
+
+### This question, step by step
+1. **Tip speed ÷ wind speed**, option **(B)**.
+
+### Why not the others
+- **(A)** turned round and with rpm: units do not fit. This is the main trap.
+- **(C)** and **(D)** no.
+
+Example: R = 40 m, 15 rpm: $\omega = 1.57$ rad/s: tip 63 m/s. Wind 9 m/s: λ = 7.
+
+Why is it important? Too slow: the wind slips through between the blades. Too fast: the blades act like a wall and disturb each other''s air. In between there is a best value:
+
+| rotor | best λ |
+|---|---|
+| Savonius | 1 |
+| farm pump with many blades | 1 to 2 |
+| Dutch mill | 2 to 3 |
+| three blades | 6 to 8 |
+| two blades | 9 to 10 |
+
+Fewer blades must run faster.
+
+If the wind changes, the speed should change with it, so that λ stays: therefore modern machines have a variable speed with electronics (DFIG, full converter).
+
+Limit: 80 to 90 m/s at the tip: else too loud.
 
 ```remember
-**ωR/V, about 6 to 8 for three blades.**
+λ = **ωR/V**, about 7.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22421,13 +26205,34 @@ Option (B). The great trap is (A): rpm has another unit.
 ', '**Answer: (A) 64.8 W.**
 
 ### The idea
-Volts of all cells, current of one, times fill factor.
+The cell gives nothing at open circuit (I = 0) and nothing at short circuit (V = 0). In between there is a best point. How well the curve fills the rectangle $V_{oc}\times I_{sc}$ is told by the **fill factor**:
 
-### This question
-$21.6\cdot4\cdot0.75$. The great trap is (B): fill factor forgotten.
+```formula
+$$FF = \frac{P_{max}}{V_{oc}I_{sc}}\quad(0.7\text{ to }0.8)$$
+```
+
+### This question, step by step
+1. Series: $36\times0.6 = 21.6$ V. Current 4 A.
+2. $21.6\times4 = 86.4$ W.
+3. × 0.75 = **64.8 W**, option **(A)**.
+
+### Why not the others
+- **(B) 86.4** forgets the fill factor. This is the main trap.
+- **(D) 1.8** only one cell: $0.6\times4\times0.75$. Test: × 36 = 64.8 ✓.
+- **(C) 43.2** half.
+
+The way over a single cell is just as good: power adds in any case, in series or in parallel.
+
+This is the usual small panel for a 12 V battery (36 cells).
+
+How much in a day? In Assam about 4 to 4.5 "full sun hours": $65\times4.2 = 270$ Wh: for three LED lamps of 9 W for 6 hours and a small fan.
+
+When hot (60 °C): about 14% less: 56 W. After losses in battery and cables perhaps 200 Wh remain.
+
+How many for 3 kW on a roof? 46 of these, or 6 modern ones of 550 W.
 
 ```remember
-**P = FF · Voc · Isc.**
+$n\,V_{oc}\times I_{sc}\times FF$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22435,13 +26240,34 @@ $21.6\cdot4\cdot0.75$. The great trap is (B): fill factor forgotten.
 ', solution_md = '**Answer: (A) 64.8 W.**
 
 ### The idea
-Volts of all cells, current of one, times fill factor.
+The cell gives nothing at open circuit (I = 0) and nothing at short circuit (V = 0). In between there is a best point. How well the curve fills the rectangle $V_{oc}\times I_{sc}$ is told by the **fill factor**:
 
-### This question
-$21.6\cdot4\cdot0.75$. The great trap is (B): fill factor forgotten.
+```formula
+$$FF = \frac{P_{max}}{V_{oc}I_{sc}}\quad(0.7\text{ to }0.8)$$
+```
+
+### This question, step by step
+1. Series: $36\times0.6 = 21.6$ V. Current 4 A.
+2. $21.6\times4 = 86.4$ W.
+3. × 0.75 = **64.8 W**, option **(A)**.
+
+### Why not the others
+- **(B) 86.4** forgets the fill factor. This is the main trap.
+- **(D) 1.8** only one cell: $0.6\times4\times0.75$. Test: × 36 = 64.8 ✓.
+- **(C) 43.2** half.
+
+The way over a single cell is just as good: power adds in any case, in series or in parallel.
+
+This is the usual small panel for a 12 V battery (36 cells).
+
+How much in a day? In Assam about 4 to 4.5 "full sun hours": $65\times4.2 = 270$ Wh: for three LED lamps of 9 W for 6 hours and a small fan.
+
+When hot (60 °C): about 14% less: 56 W. After losses in battery and cables perhaps 200 Wh remain.
+
+How many for 3 kW on a roof? 46 of these, or 6 modern ones of 550 W.
 
 ```remember
-**P = FF · Voc · Isc.**
+$n\,V_{oc}\times I_{sc}\times FF$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22471,13 +26297,35 @@ $21.6\cdot4\cdot0.75$. The great trap is (B): fill factor forgotten.
 ', '**Answer: (B) Output current.**
 
 ### The idea
-Side by side: the streams join.
+A silicon cell is a large diode that makes current from light. About **0.6 V**, whatever its size. The current grows with area and light.
 
-### This question
-Current. The great trap is (A): series.
+- cells in **series**: voltages add, current as in one
+- cells **parallel**: currents add
+
+### This question, step by step
+1. Side by side: each adds its current: **output current**, option **(B)**.
+
+### Why not the others
+- **(A)** voltage: series. This is the main trap.
+- **(C)** and **(D)**: properties of a cell: not changed by the connection.
+
+Like water pumps: side by side: more water, the same pressure. One behind the other: more pressure, the same water.
+
+In both cases the power is the sum. So why series and not parallel? Large currents need thick cables: 100 cells parallel: 0.6 V and 900 A: impossible. Series: 60 V and 9 A: easy.
+
+And why parallel at all? The voltage must not exceed the limit of the inverter (600 to 1500 V). Then further strings are put beside.
+
+Shade: in series one dark cell brakes all; in parallel only its own share is lost.
+
+| | series | parallel |
+|---|---|---|
+| V | adds | equal |
+| I | equal | adds |
+| weak cell | brakes all | only itself |
+| protection | bypass diode | blocking diode, fuse |
 
 ```remember
-**Parallel: amperes.**
+Parallel: **I adds**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps1-q-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22485,13 +26333,35 @@ Current. The great trap is (A): series.
 ', solution_md = '**Answer: (B) Output current.**
 
 ### The idea
-Side by side: the streams join.
+A silicon cell is a large diode that makes current from light. About **0.6 V**, whatever its size. The current grows with area and light.
 
-### This question
-Current. The great trap is (A): series.
+- cells in **series**: voltages add, current as in one
+- cells **parallel**: currents add
+
+### This question, step by step
+1. Side by side: each adds its current: **output current**, option **(B)**.
+
+### Why not the others
+- **(A)** voltage: series. This is the main trap.
+- **(C)** and **(D)**: properties of a cell: not changed by the connection.
+
+Like water pumps: side by side: more water, the same pressure. One behind the other: more pressure, the same water.
+
+In both cases the power is the sum. So why series and not parallel? Large currents need thick cables: 100 cells parallel: 0.6 V and 900 A: impossible. Series: 60 V and 9 A: easy.
+
+And why parallel at all? The voltage must not exceed the limit of the inverter (600 to 1500 V). Then further strings are put beside.
+
+Shade: in series one dark cell brakes all; in parallel only its own share is lost.
+
+| | series | parallel |
+|---|---|---|
+| V | adds | equal |
+| I | equal | adds |
+| weak cell | brakes all | only itself |
+| protection | bypass diode | blocking diode, fuse |
 
 ```remember
-**Parallel: amperes.**
+Parallel: **I adds**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps1-q-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22521,13 +26391,36 @@ Current. The great trap is (A): series.
 ', '**Answer: (C) ₹2.00.**
 
 ### The idea
-Fixed cost over all units of the year.
+The cost of electricity has two parts:
 
-### This question
-25 MW · 8760 h = 21.9 crore units; $\dfrac{43.8}{21.9} = 2$. The great trap is (B): load factor forgotten.
+- **fixed**: whether it runs or not: interest, depreciation, taxes, insurance, salaries
+- **running**: only when it runs: **fuel**, oil, water, a part of the repairs
+
+```formula
+$$\text{fixed cost per unit} = \frac{\text{yearly fixed cost}}{P_{max}\times LF\times8760}$$
+```
+
+### This question, step by step
+1. Average: $50\times0.5 = 25$ MW = 25 000 kW.
+2. In a year: $25\,000\times8760 = 219\times10^6$ units.
+3. $\dfrac{438\times10^6}{219\times10^6} = $ **₹2.00**, option **(C)**.
+
+### Why not the others
+- **(B) 1.00** forgets the load factor. This is the main trap.
+- **(D) 4.00** and **(A)** slips.
+
+1 crore = $10^7$: 43.8 crore = $438\times10^6$ ✓. Write it down at once: here most slips happen.
+
+The numbers 43.8 and 21.9 come from 8760: the examiner has chosen them so that they cancel.
+
+At a load factor of 0.8: 1.25 rupees. At 0.25: 4 rupees.
+
+With fuel of 2.50: total 4.50 at LF 0.5.
+
+What are 43.8 crore for 50 MW? 8760 rupees per kW and year = 730 per kW and month. So exactly 1 rupee per kW and hour: with LF = 1 one unit would cost 1 rupee of fixed cost, with 0.5 two. A nice way to see it without any sum.
 
 ```remember
-**Average × 8760.**
+Fixed charge ÷ **(P · LF · 8760)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22535,13 +26428,36 @@ Fixed cost over all units of the year.
 ', solution_md = '**Answer: (C) ₹2.00.**
 
 ### The idea
-Fixed cost over all units of the year.
+The cost of electricity has two parts:
 
-### This question
-25 MW · 8760 h = 21.9 crore units; $\dfrac{43.8}{21.9} = 2$. The great trap is (B): load factor forgotten.
+- **fixed**: whether it runs or not: interest, depreciation, taxes, insurance, salaries
+- **running**: only when it runs: **fuel**, oil, water, a part of the repairs
+
+```formula
+$$\text{fixed cost per unit} = \frac{\text{yearly fixed cost}}{P_{max}\times LF\times8760}$$
+```
+
+### This question, step by step
+1. Average: $50\times0.5 = 25$ MW = 25 000 kW.
+2. In a year: $25\,000\times8760 = 219\times10^6$ units.
+3. $\dfrac{438\times10^6}{219\times10^6} = $ **₹2.00**, option **(C)**.
+
+### Why not the others
+- **(B) 1.00** forgets the load factor. This is the main trap.
+- **(D) 4.00** and **(A)** slips.
+
+1 crore = $10^7$: 43.8 crore = $438\times10^6$ ✓. Write it down at once: here most slips happen.
+
+The numbers 43.8 and 21.9 come from 8760: the examiner has chosen them so that they cancel.
+
+At a load factor of 0.8: 1.25 rupees. At 0.25: 4 rupees.
+
+With fuel of 2.50: total 4.50 at LF 0.5.
+
+What are 43.8 crore for 50 MW? 8760 rupees per kW and year = 730 per kW and month. So exactly 1 rupee per kW and hour: with LF = 1 one unit would cost 1 rupee of fixed cost, with 0.5 two. A nice way to see it without any sum.
 
 ```remember
-**Average × 8760.**
+Fixed charge ÷ **(P · LF · 8760)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22571,13 +26487,38 @@ Fixed cost over all units of the year.
 ', '**Answer: (B) Improve their power factor.**
 
 ### The idea
-Lower kVA for the same work: a smaller bill.
+| tariff | how |
+|---|---|
+| flat | one price per unit |
+| **block** | first 100 units cheap, the next dearer (or the other way) |
+| **two-part** | per kW of maximum demand + per unit |
+| power factor | punishes a poor cos φ, e.g. by kVA |
+| time of day | dear in the evening, cheap at night |
 
-### This question
-Option (B). The great trap is (A): the units stay.
+### This question, step by step
+1. kVA = kW ÷ cos φ. A poor power factor makes the kVA large: the bill grows. So the customer puts in capacitors: **better power factor**. Option **(B)**.
+
+### Why not the others
+- **(A)** energy: the price per kWh does this. This is the main trap.
+- **(C)** and **(D)** would raise the bill.
+
+Why does the company want it? For the same kW a smaller current flows: less loss in the lines (∝ $\dfrac{1}{\cos^2\varphi}$), more room in transformers, better voltage.
+
+Ways to do it in a tariff:
+
+- demand by kVA (as here)
+- a penalty below 0.9, a bonus above 0.95
+- charge kVAh instead of kWh
+- charge kVArh separately
+
+Example: 80 kW at 0.8: 100 kVA. At 0.95: 84 kVA: 16% less demand charge.
+
+Homes do not have it: their meters only measure kWh, and their share is small.
+
+Too much capacitor (leading) is also bad: at night the voltage rises. So modern meters count leading as well, and capacitors are switched in steps by a controller (APFC panel).
 
 ```remember
-**So factories buy capacitors.**
+Pay by **kVA** → improve cos φ.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22585,13 +26526,38 @@ Option (B). The great trap is (A): the units stay.
 ', solution_md = '**Answer: (B) Improve their power factor.**
 
 ### The idea
-Lower kVA for the same work: a smaller bill.
+| tariff | how |
+|---|---|
+| flat | one price per unit |
+| **block** | first 100 units cheap, the next dearer (or the other way) |
+| **two-part** | per kW of maximum demand + per unit |
+| power factor | punishes a poor cos φ, e.g. by kVA |
+| time of day | dear in the evening, cheap at night |
 
-### This question
-Option (B). The great trap is (A): the units stay.
+### This question, step by step
+1. kVA = kW ÷ cos φ. A poor power factor makes the kVA large: the bill grows. So the customer puts in capacitors: **better power factor**. Option **(B)**.
+
+### Why not the others
+- **(A)** energy: the price per kWh does this. This is the main trap.
+- **(C)** and **(D)** would raise the bill.
+
+Why does the company want it? For the same kW a smaller current flows: less loss in the lines (∝ $\dfrac{1}{\cos^2\varphi}$), more room in transformers, better voltage.
+
+Ways to do it in a tariff:
+
+- demand by kVA (as here)
+- a penalty below 0.9, a bonus above 0.95
+- charge kVAh instead of kWh
+- charge kVArh separately
+
+Example: 80 kW at 0.8: 100 kVA. At 0.95: 84 kVA: 16% less demand charge.
+
+Homes do not have it: their meters only measure kWh, and their share is small.
+
+Too much capacitor (leading) is also bad: at night the voltage rises. So modern meters count leading as well, and capacitors are switched in steps by a controller (APFC panel).
 
 ```remember
-**So factories buy capacitors.**
+Pay by **kVA** → improve cos φ.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22621,13 +26587,36 @@ Option (B). The great trap is (A): the units stay.
 ', '**Answer: (B) A smaller yearly amount, because the fund earns compound interest.**
 
 ### The idea
-The bank helps saving.
+Both methods must bring the same sum at the end. Difference: what happens with the money in between.
 
-### This question
-Option (B). The great trap is (A).
+- straight line: lies in a box
+- **sinking fund**: lies in the bank and earns compound interest
+
+### This question, step by step
+1. The bank adds something: so one has to put in **less** each year. Option **(B)**.
+
+### Why not the others
+- **(A)** more: just the opposite. This is the main trap.
+- **(C)** the same: only at 0% interest. **(D)** no.
+
+```formula
+$$q = (P - S)\,\frac{r}{(1 + r)^n - 1}$$
+```
+
+Example: 54 crore in 30 years: straight line 1.8 crore a year. At 8%: $\dfrac{0.08}{1.08^{30} - 1} = \dfrac{0.08}{9.06} = 0.00883$: 0.48 crore. Hardly more than a quarter!
+
+Interest on interest over 30 years does most of the work: like a savings plan (SIP) begun early.
+
+Then the value of the plant on paper: falls slowly at first, quickly later: the opposite of the diminishing value method.
+
+| method | early years |
+|---|---|
+| diminishing value | much |
+| straight line | medium |
+| sinking fund | little |
 
 ```remember
-**Sinking fund: interest pays a part.**
+Fund earns interest: **smaller** yearly amount.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps1-q-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22635,13 +26624,36 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) A smaller yearly amount, because the fund earns compound interest.**
 
 ### The idea
-The bank helps saving.
+Both methods must bring the same sum at the end. Difference: what happens with the money in between.
 
-### This question
-Option (B). The great trap is (A).
+- straight line: lies in a box
+- **sinking fund**: lies in the bank and earns compound interest
+
+### This question, step by step
+1. The bank adds something: so one has to put in **less** each year. Option **(B)**.
+
+### Why not the others
+- **(A)** more: just the opposite. This is the main trap.
+- **(C)** the same: only at 0% interest. **(D)** no.
+
+```formula
+$$q = (P - S)\,\frac{r}{(1 + r)^n - 1}$$
+```
+
+Example: 54 crore in 30 years: straight line 1.8 crore a year. At 8%: $\dfrac{0.08}{1.08^{30} - 1} = \dfrac{0.08}{9.06} = 0.00883$: 0.48 crore. Hardly more than a quarter!
+
+Interest on interest over 30 years does most of the work: like a savings plan (SIP) begun early.
+
+Then the value of the plant on paper: falls slowly at first, quickly later: the opposite of the diminishing value method.
+
+| method | early years |
+|---|---|
+| diminishing value | much |
+| straight line | medium |
+| sinking fund | little |
 
 ```remember
-**Sinking fund: interest pays a part.**
+Fund earns interest: **smaller** yearly amount.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps1-q-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24954,32 +28966,74 @@ Lightning → **impulse** 1.2/50 µs. Rain → 50 Hz **wet**. Dry → 50 Hz dry.
 ', '**Answer: (B) Outer conductors are made up of aluminium.**
 
 ### The idea
-ACSR: aluminium outside carries the current, steel inside carries the weight.
+**ACSR**: Aluminium Conductor, Steel Reinforced. Inside a few steel wires carry the weight, outside aluminium wires carry the current.
 
-### This question
-Option (B). The great trap is (C): turned round.
+### This question, step by step
+1. Outside aluminium, inside steel: option **(B)**.
 
-```remember
-**Current likes the outside anyway (skin effect).**
-```
+### Why not the others
+- **(C)** inside aluminium: exchanged. This is the main trap.
+- **(A)** all aluminium: that is **AAC**. **(D)** none: no.
+
+Why this way round? Alternating current prefers the outside (skin effect): there the good conductor should be. And the steel in the middle is protected from rain.
+
+Why steel at all? Aluminium alone is soft: long spans would need many towers. Steel is 6 to 7 times stronger.
+
+"54/7" means: 54 aluminium wires, 7 steel wires. Names of animals: Moose, Zebra, Panther, Dog. Moose: 400 kV: 54/7, 3.53 mm each, 31.8 mm in total.
+
+The steel is galvanised, so that the two metals do not eat each other.
+
+| name | made of | use |
+|---|---|---|
+| AAC | aluminium | short spans, towns |
+| AAAC | aluminium alloy | near the sea |
+| ACSR | + steel | long lines |
+| HTLS | special | hot, double current |
+
+For the resistance only the aluminium is counted.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q31, word for word.
+
+```remember
+Steel **inside** carries, aluminium **outside** conducts.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is correct about ACSR conductors?'), stem_md = 'Which of the following is correct about ACSR conductors?
 ', solution_md = '**Answer: (B) Outer conductors are made up of aluminium.**
 
 ### The idea
-ACSR: aluminium outside carries the current, steel inside carries the weight.
+**ACSR**: Aluminium Conductor, Steel Reinforced. Inside a few steel wires carry the weight, outside aluminium wires carry the current.
 
-### This question
-Option (B). The great trap is (C): turned round.
+### This question, step by step
+1. Outside aluminium, inside steel: option **(B)**.
 
-```remember
-**Current likes the outside anyway (skin effect).**
-```
+### Why not the others
+- **(C)** inside aluminium: exchanged. This is the main trap.
+- **(A)** all aluminium: that is **AAC**. **(D)** none: no.
+
+Why this way round? Alternating current prefers the outside (skin effect): there the good conductor should be. And the steel in the middle is protected from rain.
+
+Why steel at all? Aluminium alone is soft: long spans would need many towers. Steel is 6 to 7 times stronger.
+
+"54/7" means: 54 aluminium wires, 7 steel wires. Names of animals: Moose, Zebra, Panther, Dog. Moose: 400 kV: 54/7, 3.53 mm each, 31.8 mm in total.
+
+The steel is galvanised, so that the two metals do not eat each other.
+
+| name | made of | use |
+|---|---|---|
+| AAC | aluminium | short spans, towns |
+| AAAC | aluminium alloy | near the sea |
+| ACSR | + steel | long lines |
+| HTLS | special | hot, double current |
+
+For the resistance only the aluminium is counted.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q31, word for word.
+
+```remember
+Steel **inside** carries, aluminium **outside** conducts.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -25008,32 +29062,64 @@ Option (B). The great trap is (C): turned round.
 ', '**Answer: (C) for a given cross-section, the radius of the conductor is increased.**
 
 ### The idea
-A thick smooth conductor has a gentler field at its skin: the air does not break down.
+Corona: the air next to the wire breaks down if the field at its surface is too strong. A thin wire has a strong field (like a needle), a thick one a weak field.
 
-### This question
-Option (C). The great trap is (A): the same metal, the same density.
-
-```remember
-**Thicker or bundled: less corona.**
+```formula
+$$E = \frac{V}{r\ln(D/r)}$$
 ```
 
+### This question, step by step
+1. Hollow: the same metal, but a larger **radius**: smaller field: less corona. Option **(C)**.
+
+### Why not the others
+- **(A)** current density: same area, same current: unchanged. This is the main trap.
+- **(B)** eddy currents and **(D)** ventilation: have nothing to do with corona. Corona depends on **voltage**, not on current.
+
+Example: radius 1 cm → 1.5 cm at 100 kV, D = 5 m: before: $\dfrac{100}{6.2} = 16$ kV/cm. After: $\dfrac{100}{1.5\times5.8} = 11.5$.
+
+Hollow wires were used for some 220 kV lines. They are hard to make and to join. Today one takes **bundles**: 2, 4, 6 wires at a distance of 45 cm: they act together like one very thick wire. That also lowers the inductance.
+
+In substations: bus bars of aluminium tubes: for the same reason, and they are stiff.
+
+The steel core of ACSR does this too: it makes the wire thicker.
+
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q61, word for word.
+
+```remember
+Corona: **thicker** helps.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Corona loss can be reduced by the use of hollow conductor because'), stem_md = 'Corona loss can be reduced by the use of hollow conductor because
 ', solution_md = '**Answer: (C) for a given cross-section, the radius of the conductor is increased.**
 
 ### The idea
-A thick smooth conductor has a gentler field at its skin: the air does not break down.
+Corona: the air next to the wire breaks down if the field at its surface is too strong. A thin wire has a strong field (like a needle), a thick one a weak field.
 
-### This question
-Option (C). The great trap is (A): the same metal, the same density.
-
-```remember
-**Thicker or bundled: less corona.**
+```formula
+$$E = \frac{V}{r\ln(D/r)}$$
 ```
 
+### This question, step by step
+1. Hollow: the same metal, but a larger **radius**: smaller field: less corona. Option **(C)**.
+
+### Why not the others
+- **(A)** current density: same area, same current: unchanged. This is the main trap.
+- **(B)** eddy currents and **(D)** ventilation: have nothing to do with corona. Corona depends on **voltage**, not on current.
+
+Example: radius 1 cm → 1.5 cm at 100 kV, D = 5 m: before: $\dfrac{100}{6.2} = 16$ kV/cm. After: $\dfrac{100}{1.5\times5.8} = 11.5$.
+
+Hollow wires were used for some 220 kV lines. They are hard to make and to join. Today one takes **bundles**: 2, 4, 6 wires at a distance of 45 cm: they act together like one very thick wire. That also lowers the inductance.
+
+In substations: bus bars of aluminium tubes: for the same reason, and they are stiff.
+
+The steel core of ACSR does this too: it makes the wire thicker.
+
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q61, word for word.
+
+```remember
+Corona: **thicker** helps.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -25062,13 +29148,30 @@ Option (C). The great trap is (A): the same metal, the same density.
 ', '**Answer: (B) 19.**
 
 ### The idea
-Round one wire fit six, round those twelve, then eighteen.
+Wires of equal thickness, laid in rings: 1 in the middle, 6 round it, then 12, 18, 24 … each ring has 6 more.
 
-### This question
-$1+6+12$. The great trap is (C): the centre not counted as a layer.
+### This question, step by step
+1. Three layers: $1 + 6 + 12 = $ **19**, option **(B)**.
+
+### Why not the others
+- **(C) 37** has one more ring: if the middle one is **not** counted as a layer. This is the main trap: here the question says it is counted.
+- **(A) 7** two layers. **(D) 9** 3 × 3.
+
+Two formulas:
+
+- middle counted (n layers): $3n^2 - 3n + 1$
+- middle not counted (x rings): $3x^2 + 3x + 1$
+
+With n = 3 or x = 2: both 19 ✓. Adding is safer than remembering.
+
+Series to know: 1, 7, 19, 37, 61, 91.
+
+Total diameter: $(2n - 1)d = 5d$. With d = 3 mm: 15 mm. Between the rings one gains 2d each.
+
+Why strands and not one thick wire? It bends easily, does not break by shaking, and is easier to make. Each ring is twisted in the opposite direction to the one below, so that it does not open. As the outer wires run in a spiral, they are 1 to 2% longer: resistance a bit higher.
 
 ```remember
-**7, 19, 37.**
+1, +6, +12, +18: **7, 19, 37, 61**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25076,13 +29179,30 @@ $1+6+12$. The great trap is (C): the centre not counted as a layer.
 ', solution_md = '**Answer: (B) 19.**
 
 ### The idea
-Round one wire fit six, round those twelve, then eighteen.
+Wires of equal thickness, laid in rings: 1 in the middle, 6 round it, then 12, 18, 24 … each ring has 6 more.
 
-### This question
-$1+6+12$. The great trap is (C): the centre not counted as a layer.
+### This question, step by step
+1. Three layers: $1 + 6 + 12 = $ **19**, option **(B)**.
+
+### Why not the others
+- **(C) 37** has one more ring: if the middle one is **not** counted as a layer. This is the main trap: here the question says it is counted.
+- **(A) 7** two layers. **(D) 9** 3 × 3.
+
+Two formulas:
+
+- middle counted (n layers): $3n^2 - 3n + 1$
+- middle not counted (x rings): $3x^2 + 3x + 1$
+
+With n = 3 or x = 2: both 19 ✓. Adding is safer than remembering.
+
+Series to know: 1, 7, 19, 37, 61, 91.
+
+Total diameter: $(2n - 1)d = 5d$. With d = 3 mm: 15 mm. Between the rings one gains 2d each.
+
+Why strands and not one thick wire? It bends easily, does not break by shaking, and is easier to make. Each ring is twisted in the opposite direction to the one below, so that it does not open. As the outer wires run in a spiral, they are 1 to 2% longer: resistance a bit higher.
 
 ```remember
-**7, 19, 37.**
+1, +6, +12, +18: **7, 19, 37, 61**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25112,13 +29232,30 @@ $1+6+12$. The great trap is (C): the centre not counted as a layer.
 ', '**Answer: (D) steel lattice towers.**
 
 ### The idea
-High, heavy, long spans: only steel frames.
+The higher the voltage, the higher the wires must hang, the longer the insulators and the spans: only steel towers can carry that.
 
-### This question
-Option (D). The great trap is (B): 11 and 33 kV.
+### This question, step by step
+1. 220 and 400 kV: **steel lattice towers**, option **(D)**.
+
+### Why not the others
+- **(A)** wood: low voltage, up to 11 (22) kV, rots. **(B)** RCC: 11 and 33 kV, heavy. **(C)** steel tube: towns, up to 33 kV.
+- The main trap: today "monopoles" (thick tapered steel tubes) also carry 220 kV in cities, but "generally" it is lattice.
+
+| support | voltage | span |
+|---|---|---|
+| wood | up to 11 kV | 50 m |
+| steel tube | up to 33 kV | 50 to 80 m |
+| RCC, PSCC | up to 33 kV | 80 to 150 m |
+| lattice tower | 66 kV and more | 200 to 400 m |
+
+Ground clearance: 11 and 33 kV: 6.1 m across a street, 220 kV: about 7, 400 kV: 8.8 m.
+
+Towers are not all equal: **suspension** (tangent) towers in the straight line, **strain** (tension) towers at bends and each few kilometres, dead-end towers at the substation, very high ones at rivers.
+
+A lattice of thin angles: little steel, little wind load, can be carried in pieces into the hills.
 
 ```remember
-**Pole: distribution. Tower: transmission.**
+EHV: **lattice** towers.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25126,13 +29263,30 @@ Option (D). The great trap is (B): 11 and 33 kV.
 ', solution_md = '**Answer: (D) steel lattice towers.**
 
 ### The idea
-High, heavy, long spans: only steel frames.
+The higher the voltage, the higher the wires must hang, the longer the insulators and the spans: only steel towers can carry that.
 
-### This question
-Option (D). The great trap is (B): 11 and 33 kV.
+### This question, step by step
+1. 220 and 400 kV: **steel lattice towers**, option **(D)**.
+
+### Why not the others
+- **(A)** wood: low voltage, up to 11 (22) kV, rots. **(B)** RCC: 11 and 33 kV, heavy. **(C)** steel tube: towns, up to 33 kV.
+- The main trap: today "monopoles" (thick tapered steel tubes) also carry 220 kV in cities, but "generally" it is lattice.
+
+| support | voltage | span |
+|---|---|---|
+| wood | up to 11 kV | 50 m |
+| steel tube | up to 33 kV | 50 to 80 m |
+| RCC, PSCC | up to 33 kV | 80 to 150 m |
+| lattice tower | 66 kV and more | 200 to 400 m |
+
+Ground clearance: 11 and 33 kV: 6.1 m across a street, 220 kV: about 7, 400 kV: 8.8 m.
+
+Towers are not all equal: **suspension** (tangent) towers in the straight line, **strain** (tension) towers at bends and each few kilometres, dead-end towers at the substation, very high ones at rivers.
+
+A lattice of thin angles: little steel, little wind load, can be carried in pieces into the hills.
 
 ```remember
-**Pole: distribution. Tower: transmission.**
+EHV: **lattice** towers.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25162,13 +29316,34 @@ Option (D). The great trap is (B): 11 and 33 kV.
 ', '**Answer: (B) reduce wind-induced (aeolian) vibration.**
 
 ### The idea
-A gentle wind makes the wire hum and tires it. Two small weights on a wire swallow the shaking.
+A gentle steady wind (3 to 25 km/h) makes little eddies behind the wire: now above, now below. The wire begins to shake: some millimetres, 10 to 50 times a second. After years it breaks at the clamp from fatigue.
 
-### This question
-Option (B). The great trap is (D): guard ring.
+### This question, step by step
+1. **Stockbridge damper**: a short piece of steel rope with two weights, like a dumb-bell, near the clamp: it shakes instead and turns the energy into heat. Option **(B)**.
+
+### Why not the others
+- **(A)** corona: bundles. **(C)** sag: tension. **(D)** string efficiency: guard ring. The main trap: all four are things that hang on a line.
+
+You can see them: two small weights under the wire, 1 to 2 m from each tower.
+
+It works like the shock absorber of a car.
+
+Three kinds of motion:
+
+| | size | speed | cause |
+|---|---|---|---|
+| aeolian | mm to cm | 10 to 50 Hz | gentle wind |
+| **galloping** | metres | 0.1 to 1 Hz | ice on the wire + strong wind |
+| wake | dm | 1 to 3 Hz | bundles |
+
+Against galloping other things help (spacers between phases).
+
+Named after G. H. Stockbridge, an American, 1920s.
+
+Other parts on the wire: spacers (in bundles), orange balls (for aeroplanes).
 
 ```remember
-**The small "dumb-bells" near the tower.**
+Small weights near the clamp: against **vibration**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25176,13 +29351,34 @@ Option (B). The great trap is (D): guard ring.
 ', solution_md = '**Answer: (B) reduce wind-induced (aeolian) vibration.**
 
 ### The idea
-A gentle wind makes the wire hum and tires it. Two small weights on a wire swallow the shaking.
+A gentle steady wind (3 to 25 km/h) makes little eddies behind the wire: now above, now below. The wire begins to shake: some millimetres, 10 to 50 times a second. After years it breaks at the clamp from fatigue.
 
-### This question
-Option (B). The great trap is (D): guard ring.
+### This question, step by step
+1. **Stockbridge damper**: a short piece of steel rope with two weights, like a dumb-bell, near the clamp: it shakes instead and turns the energy into heat. Option **(B)**.
+
+### Why not the others
+- **(A)** corona: bundles. **(C)** sag: tension. **(D)** string efficiency: guard ring. The main trap: all four are things that hang on a line.
+
+You can see them: two small weights under the wire, 1 to 2 m from each tower.
+
+It works like the shock absorber of a car.
+
+Three kinds of motion:
+
+| | size | speed | cause |
+|---|---|---|---|
+| aeolian | mm to cm | 10 to 50 Hz | gentle wind |
+| **galloping** | metres | 0.1 to 1 Hz | ice on the wire + strong wind |
+| wake | dm | 1 to 3 Hz | bundles |
+
+Against galloping other things help (spacers between phases).
+
+Named after G. H. Stockbridge, an American, 1920s.
+
+Other parts on the wire: spacers (in bundles), orange balls (for aeroplanes).
 
 ```remember
-**The small "dumb-bells" near the tower.**
+Small weights near the clamp: against **vibration**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25212,13 +29408,33 @@ Option (B). The great trap is (D): guard ring.
 ', '**Answer: (B) 2 m.**
 
 ### The idea
-Heavy and long: hangs more. Pulled tight: less.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-$\dfrac{0.6\cdot40000}{12000}$. The great trap is (C): 4 in place of 8.
+```formula
+$$S = \frac{w\,l^2}{8T}$$
+```
+
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+### This question, step by step
+1. $l^2 = 40\,000$, times 0.6 = 24 000.
+2. $8T = 12\,000$.
+3. $\dfrac{24\,000}{12\,000} = $ **2 m**, option **(B)**.
+
+### Why not the others
+- **(D) 8** writes $\dfrac{wl^2}{2T}$: right if l is **half** the span. This is the main trap: with half the span: $\dfrac{w(l/2)^2}{2T}$ = the same 2 m.
+- **(A)** and **(C)** slips.
+
+Units: w in kg/m and T in kg: fits. If w is in N/m, T must be in N.
+
+The length of the wire: $200 + \dfrac{8\times4}{600} = 200.05$ m: only 5 cm more than the span! So a tiny lengthening gives much sag. When the wire warms by 40 °C it grows by 15 cm: the sag goes to about 3.9 m (without counting the elastic part).
+
+How high must the tower be? Clearance 6 m + sag 2 m + insulators: about 9 m.
+
+If the breaking load is 3000 and the safety factor 2: T = 1500 ✓: in most tasks T is given in this way.
 
 ```remember
-**S = wl²/8T.**
+**wl²/8T**, l = full span.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25226,13 +29442,33 @@ $\dfrac{0.6\cdot40000}{12000}$. The great trap is (C): 4 in place of 8.
 ', solution_md = '**Answer: (B) 2 m.**
 
 ### The idea
-Heavy and long: hangs more. Pulled tight: less.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-$\dfrac{0.6\cdot40000}{12000}$. The great trap is (C): 4 in place of 8.
+```formula
+$$S = \frac{w\,l^2}{8T}$$
+```
+
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+### This question, step by step
+1. $l^2 = 40\,000$, times 0.6 = 24 000.
+2. $8T = 12\,000$.
+3. $\dfrac{24\,000}{12\,000} = $ **2 m**, option **(B)**.
+
+### Why not the others
+- **(D) 8** writes $\dfrac{wl^2}{2T}$: right if l is **half** the span. This is the main trap: with half the span: $\dfrac{w(l/2)^2}{2T}$ = the same 2 m.
+- **(A)** and **(C)** slips.
+
+Units: w in kg/m and T in kg: fits. If w is in N/m, T must be in N.
+
+The length of the wire: $200 + \dfrac{8\times4}{600} = 200.05$ m: only 5 cm more than the span! So a tiny lengthening gives much sag. When the wire warms by 40 °C it grows by 15 cm: the sag goes to about 3.9 m (without counting the elastic part).
+
+How high must the tower be? Clearance 6 m + sag 2 m + insulators: about 9 m.
+
+If the breaking load is 3000 and the safety factor 2: T = 1500 ✓: in most tasks T is given in this way.
 
 ```remember
-**S = wl²/8T.**
+**wl²/8T**, l = full span.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25262,32 +29498,88 @@ $\dfrac{0.6\cdot40000}{12000}$. The great trap is (C): 4 in place of 8.
 ', '**Answer: (C) 4 times.**
 
 ### The idea
-Sag goes with the square of the span.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-4. The great trap is (B).
-
-```remember
-**l².**
+```formula
+$$S = \frac{w\,l^2}{8T}$$
 ```
 
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+### This question, step by step
+1. Span squared: $2^2 = $ **4 times**, option **(C)**.
+
+### Why not the others
+- **(B) 2** the main trap: forgets the square.
+- **(A)** and **(D)** no.
+
+Why the square? Twice the length: twice the weight. And this weight has twice the lever arm. $2\times2$.
+
+With numbers: 200 m: 2 m. 400 m: 8 m. To hold it at 2 m, one would have to pull four times as strongly: it would break.
+
+So for each line there is a best span: long: few towers, but higher ones. Short: many low ones. At 220 kV about 350 m.
+
+All others in one table:
+
+| change | sag |
+|---|---|
+| span × 2 | × 4 |
+| weight × 2 | × 2 |
+| tension × 2 | × ½ |
+| ice or wind | more |
+| hotter | more |
+
+At river crossings (Brahmaputra: a kilometre and more) very high towers and special strong conductors are used.
+
 **Asked before (APSC):** APSC Range Forest Officer 2025 Q55, word for word.
+
+```remember
+Sag ∝ **span²**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the span length is doubled with no change in other factors, the sag of the line will become'), stem_md = 'If the span length is doubled with no change in other factors, the sag of the line will become
 ', solution_md = '**Answer: (C) 4 times.**
 
 ### The idea
-Sag goes with the square of the span.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-4. The great trap is (B).
-
-```remember
-**l².**
+```formula
+$$S = \frac{w\,l^2}{8T}$$
 ```
 
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+### This question, step by step
+1. Span squared: $2^2 = $ **4 times**, option **(C)**.
+
+### Why not the others
+- **(B) 2** the main trap: forgets the square.
+- **(A)** and **(D)** no.
+
+Why the square? Twice the length: twice the weight. And this weight has twice the lever arm. $2\times2$.
+
+With numbers: 200 m: 2 m. 400 m: 8 m. To hold it at 2 m, one would have to pull four times as strongly: it would break.
+
+So for each line there is a best span: long: few towers, but higher ones. Short: many low ones. At 220 kV about 350 m.
+
+All others in one table:
+
+| change | sag |
+|---|---|
+| span × 2 | × 4 |
+| weight × 2 | × 2 |
+| tension × 2 | × ½ |
+| ice or wind | more |
+| hotter | more |
+
+At river crossings (Brahmaputra: a kilometre and more) very high towers and special strong conductors are used.
+
 **Asked before (APSC):** APSC Range Forest Officer 2025 Q55, word for word.
+
+```remember
+Sag ∝ **span²**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -25316,32 +29608,76 @@ Sag goes with the square of the span.
 ', '**Answer: (A) ground clearance of the conductor.**
 
 ### The idea
-Where it hangs lowest, a truck must still pass under.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-Option (A). The great trap is (C): tension, not sag, tells the stress.
-
-```remember
-**Largest sag → tower height.**
+```formula
+$$S = \frac{w\,l^2}{8T}$$
 ```
 
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+A line must never come too near to people, lorries or trees. The most dangerous point is the lowest one, on the hottest day.
+
+### This question, step by step
+1. Height of the tower = clearance + **maximum sag** + insulator: so it decides the **ground clearance**. Option **(A)**.
+
+### Why not the others
+- **(C)** maximum stress: comes from the **minimum** sag (winter, tight). This is the main trap.
+- **(B)** span: is chosen first. **(D)** no.
+
+When is it largest? In summer at noon with full current (hot wire, 75 °C), or with ice in cold countries.
+
+And the minimum sag? In winter at night: the wire is tight: there one checks the pull against the breaking load.
+
+Clearances by the Indian rules: 11 kV across a street 6.1 m, 220 kV about 7.0, 400 kV 8.8 m. Rule: 5.2 m + 0.3 m for each 33 kV above 33 kV.
+
+A sagging line that touched trees started the great blackout of 14 August 2003 in America: 50 million people.
+
+The workers use a **stringing chart**: for each temperature the right sag.
+
 **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q96, word for word.
+
+```remember
+Maximum sag → **clearance**. Minimum sag → tension.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The knowledge of maximum sag is essential in determining the'), stem_md = 'The knowledge of maximum sag is essential in determining the
 ', solution_md = '**Answer: (A) ground clearance of the conductor.**
 
 ### The idea
-Where it hangs lowest, a truck must still pass under.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-Option (A). The great trap is (C): tension, not sag, tells the stress.
-
-```remember
-**Largest sag → tower height.**
+```formula
+$$S = \frac{w\,l^2}{8T}$$
 ```
 
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+A line must never come too near to people, lorries or trees. The most dangerous point is the lowest one, on the hottest day.
+
+### This question, step by step
+1. Height of the tower = clearance + **maximum sag** + insulator: so it decides the **ground clearance**. Option **(A)**.
+
+### Why not the others
+- **(C)** maximum stress: comes from the **minimum** sag (winter, tight). This is the main trap.
+- **(B)** span: is chosen first. **(D)** no.
+
+When is it largest? In summer at noon with full current (hot wire, 75 °C), or with ice in cold countries.
+
+And the minimum sag? In winter at night: the wire is tight: there one checks the pull against the breaking load.
+
+Clearances by the Indian rules: 11 kV across a street 6.1 m, 220 kV about 7.0, 400 kV 8.8 m. Rule: 5.2 m + 0.3 m for each 33 kV above 33 kV.
+
+A sagging line that touched trees started the great blackout of 14 August 2003 in America: 50 million people.
+
+The workers use a **stringing chart**: for each temperature the right sag.
+
 **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q96, word for word.
+
+```remember
+Maximum sag → **clearance**. Minimum sag → tension.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -25370,13 +29706,35 @@ Option (A). The great trap is (C): tension, not sag, tells the stress.
 ', '**Answer: (A) increases in summer and decreases in winter.**
 
 ### The idea
-Warm metal gets longer.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-Option (A). The great trap is (B).
+```formula
+$$S = \frac{w\,l^2}{8T}$$
+```
+
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+Metal gets longer when warm. The span stays the same: so the wire hangs lower.
+
+### This question, step by step
+1. **Summer more, winter less**, option **(A)**.
+
+### Why not the others
+- **(B)** the reverse. This is the main trap for those who think of the tension: that is **higher** in winter.
+- **(C)** and **(D)** no.
+
+By numbers: ACSR: 19 millionths per °C. 300 m, from 10 to 60 °C: $300\times19\times10^{-6}\times50 = 0.285$ m longer. A sag of 5 m (extra length $\dfrac{8\times25}{900} = 0.22$ m) becomes: extra 0.51 m: sag $\sqrt{\dfrac{3\times300\times0.51}{8}} = 7.6$ m. So 28 cm more wire: 2.6 m more sag!
+
+That is why one must not pull it tight in summer: in winter it would break.
+
+The current heats too: a heavily loaded line hangs lower. So the thermal limit of a line is often really a sag limit.
+
+With ice the sag may be largest in winter: in Kashmir, not in Assam.
+
+New conductors with a core of carbon fibre hardly get longer: one can send twice the current.
 
 ```remember
-**Summer: sag. Winter: tension.**
+Warm = longer = **more sag, less pull**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25384,13 +29742,35 @@ Option (A). The great trap is (B).
 ', solution_md = '**Answer: (A) increases in summer and decreases in winter.**
 
 ### The idea
-Warm metal gets longer.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-Option (A). The great trap is (B).
+```formula
+$$S = \frac{w\,l^2}{8T}$$
+```
+
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+Metal gets longer when warm. The span stays the same: so the wire hangs lower.
+
+### This question, step by step
+1. **Summer more, winter less**, option **(A)**.
+
+### Why not the others
+- **(B)** the reverse. This is the main trap for those who think of the tension: that is **higher** in winter.
+- **(C)** and **(D)** no.
+
+By numbers: ACSR: 19 millionths per °C. 300 m, from 10 to 60 °C: $300\times19\times10^{-6}\times50 = 0.285$ m longer. A sag of 5 m (extra length $\dfrac{8\times25}{900} = 0.22$ m) becomes: extra 0.51 m: sag $\sqrt{\dfrac{3\times300\times0.51}{8}} = 7.6$ m. So 28 cm more wire: 2.6 m more sag!
+
+That is why one must not pull it tight in summer: in winter it would break.
+
+The current heats too: a heavily loaded line hangs lower. So the thermal limit of a line is often really a sag limit.
+
+With ice the sag may be largest in winter: in Kashmir, not in Assam.
+
+New conductors with a core of carbon fibre hardly get longer: one can send twice the current.
 
 ```remember
-**Summer: sag. Winter: tension.**
+Warm = longer = **more sag, less pull**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25420,13 +29800,44 @@ Option (A). The great trap is (B).
 ', '**Answer: (A) 200.05 m.**
 
 ### The idea
-The curve is only a tiny bit longer than the straight line.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-$\dfrac{8\cdot4}{600} = 0.053$. The great trap is (C): the sag added.
+```formula
+$$S = \frac{w\,l^2}{8T}$$
+```
+
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+The wire is a bit longer than the straight way:
+
+```formula
+$$L = l + \frac{8S^2}{3l}$$
+```
+
+### This question, step by step
+1. $\dfrac{8\times4}{3\times200} = \dfrac{32}{600} = 0.053$ m.
+2. $L = $ **200.05 m**, option **(A)**.
+
+### Why not the others
+- **(C) 202** adds the sag. **(D) 204** twice. This is the main trap: the sag is across, not along.
+- **(B)** power of ten.
+
+Only 5 cm for a sag of 2 m! Turned round: 5 cm more wire already makes 2 m. So a small error in length gives a large one in sag. That is why the workers measure the sag, not the length.
+
+You can test it with a string between two chairs: let it be 1% longer: it hangs down by 6% of the span.
+
+By geometry: half of the way is roughly a slope of 100 m along and 2 m down: $\sqrt{100^2 + 2^2} = 100.02$: twice: 200.04: nearly right ✓.
+
+When does one need the length? To calculate what heat does: new length = L(1 + αΔt), then back to the new sag:
+
+```formula
+$$S = \sqrt{\frac{3l(L - l)}{8}}$$
+```
+
+For ordering: for the wire of a whole line one takes 1 to 2% more: sag, joints, waste.
 
 ```remember
-**L = l + 8S²/3l.**
+Extra length: **8S²/3l**: centimetres.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25434,13 +29845,44 @@ $\dfrac{8\cdot4}{600} = 0.053$. The great trap is (C): the sag added.
 ', solution_md = '**Answer: (A) 200.05 m.**
 
 ### The idea
-The curve is only a tiny bit longer than the straight line.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-$\dfrac{8\cdot4}{600} = 0.053$. The great trap is (C): the sag added.
+```formula
+$$S = \frac{w\,l^2}{8T}$$
+```
+
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+The wire is a bit longer than the straight way:
+
+```formula
+$$L = l + \frac{8S^2}{3l}$$
+```
+
+### This question, step by step
+1. $\dfrac{8\times4}{3\times200} = \dfrac{32}{600} = 0.053$ m.
+2. $L = $ **200.05 m**, option **(A)**.
+
+### Why not the others
+- **(C) 202** adds the sag. **(D) 204** twice. This is the main trap: the sag is across, not along.
+- **(B)** power of ten.
+
+Only 5 cm for a sag of 2 m! Turned round: 5 cm more wire already makes 2 m. So a small error in length gives a large one in sag. That is why the workers measure the sag, not the length.
+
+You can test it with a string between two chairs: let it be 1% longer: it hangs down by 6% of the span.
+
+By geometry: half of the way is roughly a slope of 100 m along and 2 m down: $\sqrt{100^2 + 2^2} = 100.02$: twice: 200.04: nearly right ✓.
+
+When does one need the length? To calculate what heat does: new length = L(1 + αΔt), then back to the new sag:
+
+```formula
+$$S = \sqrt{\frac{3l(L - l)}{8}}$$
+```
+
+For ordering: for the wire of a whole line one takes 1 to 2% more: sag, joints, waste.
 
 ```remember
-**L = l + 8S²/3l.**
+Extra length: **8S²/3l**: centimetres.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25470,13 +29912,39 @@ $\dfrac{8\cdot4}{600} = 0.053$. The great trap is (C): the sag added.
 ', '**Answer: (C) nearer the lower support.**
 
 ### The idea
-The deepest point moves towards the lower end.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-Option (C). The great trap is (B); (D) says "always".
+```formula
+$$S = \frac{w\,l^2}{8T}$$
+```
+
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+If one support is higher, the wire comes down a long way from the high one and goes up only a short way to the low one.
+
+### This question, step by step
+1. So the lowest point is nearer to the **lower** support: option **(C)**.
+
+### Why not the others
+- **(B)** nearer the higher: the main trap. Imagine a rope held by a child and a tall man: it touches the ground near the child.
+- **(A)** middle: only at equal heights. **(D)** "always at": no.
+
+```formula
+$$x_1 = \frac l2 - \frac{Th}{wl}\quad\text{(from the lower support)}$$
+```
+
+Example: l = 300, T = 1500, w = 0.75, h = 10: $150 - \dfrac{15\,000}{225} = 150 - 66.7 = 83$ m.
+
+If $x_1$ gets **negative**: there is no lowest point between the towers: the wire goes uphill all the way. Then at the lower tower the wire pulls **upwards**: it lifts the insulators: dangerous. One adds weights or uses strain insulators.
+
+Where does it matter? In hills like Dima Hasao, and at river crossings.
+
+The two sags: $S_1 = \dfrac{wx_1^2}{2T}$ and $S_2 = \dfrac{wx_2^2}{2T}$. The difference is h ✓: a good test.
+
+The clearance is checked at the lowest point, but in hills also where the ground is high.
 
 ```remember
-**On a steep hill it may lie outside the span.**
+Lowest point: near the **lower** tower.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25484,13 +29952,39 @@ Option (C). The great trap is (B); (D) says "always".
 ', solution_md = '**Answer: (C) nearer the lower support.**
 
 ### The idea
-The deepest point moves towards the lower end.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-Option (C). The great trap is (B); (D) says "always".
+```formula
+$$S = \frac{w\,l^2}{8T}$$
+```
+
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+If one support is higher, the wire comes down a long way from the high one and goes up only a short way to the low one.
+
+### This question, step by step
+1. So the lowest point is nearer to the **lower** support: option **(C)**.
+
+### Why not the others
+- **(B)** nearer the higher: the main trap. Imagine a rope held by a child and a tall man: it touches the ground near the child.
+- **(A)** middle: only at equal heights. **(D)** "always at": no.
+
+```formula
+$$x_1 = \frac l2 - \frac{Th}{wl}\quad\text{(from the lower support)}$$
+```
+
+Example: l = 300, T = 1500, w = 0.75, h = 10: $150 - \dfrac{15\,000}{225} = 150 - 66.7 = 83$ m.
+
+If $x_1$ gets **negative**: there is no lowest point between the towers: the wire goes uphill all the way. Then at the lower tower the wire pulls **upwards**: it lifts the insulators: dangerous. One adds weights or uses strain insulators.
+
+Where does it matter? In hills like Dima Hasao, and at river crossings.
+
+The two sags: $S_1 = \dfrac{wx_1^2}{2T}$ and $S_2 = \dfrac{wx_2^2}{2T}$. The difference is h ✓: a good test.
+
+The clearance is checked at the lowest point, but in hills also where the ground is high.
 
 ```remember
-**On a steep hill it may lie outside the span.**
+Lowest point: near the **lower** tower.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25520,13 +30014,33 @@ Option (C). The great trap is (B); (D) says "always".
 ', '**Answer: (B) 4 m.**
 
 ### The idea
-Wind pushes the wire sideways: it hangs slanting. How deep is it straight down?
+Weight pulls down, wind pushes sideways. Together they pull at a slant. The wire hangs in this slanting plane: like a swing in the wind.
 
-### This question
-Weight 0.8 of 1: 0.8 · 5. The great trap is (A): the sideways part.
+```formula
+$$w_t = \sqrt{w^2 + w_w^2},\qquad \cos\theta = \frac{w}{w_t}$$
+```
+
+### This question, step by step
+1. $w_t = \sqrt{0.64 + 0.36} = 1$ kg/m.
+2. $\cos\theta = 0.8$.
+3. Vertical: $5\times0.8 = $ **4 m**, option **(B)**.
+
+### Why not the others
+- **(A) 3** is the sideways part: $5\times0.6$. This is the main trap.
+- **(C) 5** the slant sag. **(D) 6.25** divides.
+
+3-4-5 again ✓.
+
+Interesting: the vertical sag is the same as without wind: without: $\dfrac{0.8\,l^2}{8T}$; with: $\dfrac{1\cdot l^2}{8T}\times0.8$: equal (if T is the same).
+
+So what is the wind important for? The pull rises, and the wire swings out sideways by 3 m: it must not come near to the tower, the neighbour wire or a tree: that decides the length of the cross-arm.
+
+With ice: it adds to the weight: $w + w_i$ downwards.
+
+Wind force = pressure × diameter: e.g. 40 kg/m² × 0.02 m = 0.8 kg/m. With ice the diameter grows on both sides: d + 2t: forgotten by many.
 
 ```remember
-**3-4-5 again.**
+Vertical = slant **× cos θ**, cos θ = w/w_t.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25534,13 +30048,33 @@ Weight 0.8 of 1: 0.8 · 5. The great trap is (A): the sideways part.
 ', solution_md = '**Answer: (B) 4 m.**
 
 ### The idea
-Wind pushes the wire sideways: it hangs slanting. How deep is it straight down?
+Weight pulls down, wind pushes sideways. Together they pull at a slant. The wire hangs in this slanting plane: like a swing in the wind.
 
-### This question
-Weight 0.8 of 1: 0.8 · 5. The great trap is (A): the sideways part.
+```formula
+$$w_t = \sqrt{w^2 + w_w^2},\qquad \cos\theta = \frac{w}{w_t}$$
+```
+
+### This question, step by step
+1. $w_t = \sqrt{0.64 + 0.36} = 1$ kg/m.
+2. $\cos\theta = 0.8$.
+3. Vertical: $5\times0.8 = $ **4 m**, option **(B)**.
+
+### Why not the others
+- **(A) 3** is the sideways part: $5\times0.6$. This is the main trap.
+- **(C) 5** the slant sag. **(D) 6.25** divides.
+
+3-4-5 again ✓.
+
+Interesting: the vertical sag is the same as without wind: without: $\dfrac{0.8\,l^2}{8T}$; with: $\dfrac{1\cdot l^2}{8T}\times0.8$: equal (if T is the same).
+
+So what is the wind important for? The pull rises, and the wire swings out sideways by 3 m: it must not come near to the tower, the neighbour wire or a tree: that decides the length of the cross-arm.
+
+With ice: it adds to the weight: $w + w_i$ downwards.
+
+Wind force = pressure × diameter: e.g. 40 kg/m² × 0.02 m = 0.8 kg/m. With ice the diameter grows on both sides: d + 2t: forgotten by many.
 
 ```remember
-**3-4-5 again.**
+Vertical = slant **× cos θ**, cos θ = w/w_t.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25570,13 +30104,39 @@ Weight 0.8 of 1: 0.8 · 5. The great trap is (A): the sideways part.
 ', '**Answer: (C) 33 kV.**
 
 ### The idea
-Higher voltage: the pin type gets huge and heavy. From there on hang discs in a string.
+| insulator | where |
+|---|---|
+| **pin** | up to 33 kV, straight line |
+| **suspension** (discs) | above 33 kV, hanging, about 11 kV per disc |
+| **strain** | at bends, ends, rivers: discs lying in the line of the pull |
+| **shackle** | low voltage |
+| **post** | substations, under bus bars |
+| stay (egg) | in the stay wire of a pole |
 
-### This question
-33 kV. The great trap is (B).
+### This question, step by step
+1. A pin insulator is one piece. For more voltage it must be larger in every direction: above **33 kV** too heavy and too dear. Option **(C)**.
+
+### Why not the others
+- **(B) 11 kV**: here they are used most, but it is not the limit. This is the main trap.
+- **(D) 132 kV** would be as large as a person. **(A)** no.
+
+Why are discs better above?
+
+- more voltage: just add one more disc
+- if one breaks, only this one is changed
+- the string swings: no bending of the wire
+- the wire hangs **below** the cross-arm: some protection against lightning
+
+The price: higher towers, since the string hangs down (132 kV: 1.5 m, 400 kV: over 3 m).
+
+How does a pin insulator hold the wire? In a groove on top, bound with soft wire. It is screwed onto a steel pin with a lead thread between.
+
+Where do you see them? On each 11 kV pole along the road: three brown caps.
+
+For 33 kV one has a pin type with 2 or 3 pieces cemented together.
 
 ```remember
-**Pin to 33, above: string.**
+Pin: **up to 33 kV**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25584,13 +30144,39 @@ Higher voltage: the pin type gets huge and heavy. From there on hang discs in a 
 ', solution_md = '**Answer: (C) 33 kV.**
 
 ### The idea
-Higher voltage: the pin type gets huge and heavy. From there on hang discs in a string.
+| insulator | where |
+|---|---|
+| **pin** | up to 33 kV, straight line |
+| **suspension** (discs) | above 33 kV, hanging, about 11 kV per disc |
+| **strain** | at bends, ends, rivers: discs lying in the line of the pull |
+| **shackle** | low voltage |
+| **post** | substations, under bus bars |
+| stay (egg) | in the stay wire of a pole |
 
-### This question
-33 kV. The great trap is (B).
+### This question, step by step
+1. A pin insulator is one piece. For more voltage it must be larger in every direction: above **33 kV** too heavy and too dear. Option **(C)**.
+
+### Why not the others
+- **(B) 11 kV**: here they are used most, but it is not the limit. This is the main trap.
+- **(D) 132 kV** would be as large as a person. **(A)** no.
+
+Why are discs better above?
+
+- more voltage: just add one more disc
+- if one breaks, only this one is changed
+- the string swings: no bending of the wire
+- the wire hangs **below** the cross-arm: some protection against lightning
+
+The price: higher towers, since the string hangs down (132 kV: 1.5 m, 400 kV: over 3 m).
+
+How does a pin insulator hold the wire? In a groove on top, bound with soft wire. It is screwed onto a steel pin with a lead thread between.
+
+Where do you see them? On each 11 kV pole along the road: three brown caps.
+
+For 33 kV one has a pin type with 2 or 3 pieces cemented together.
 
 ```remember
-**Pin to 33, above: string.**
+Pin: **up to 33 kV**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25620,13 +30206,47 @@ Higher voltage: the pin type gets huge and heavy. From there on hang discs in a 
 ', '**Answer: (B) 7 to 9.**
 
 ### The idea
-A string stands between line and earth: phase voltage.
+| insulator | where |
+|---|---|
+| **pin** | up to 33 kV, straight line |
+| **suspension** (discs) | above 33 kV, hanging, about 11 kV per disc |
+| **strain** | at bends, ends, rivers: discs lying in the line of the pull |
+| **shackle** | low voltage |
+| **post** | substations, under bus bars |
+| stay (egg) | in the stay wire of a pole |
 
-### This question
-$\dfrac{76}{11}\approx 7$ and a few more. The great trap is (C): 132/11.
+The string hangs between the wire and the earthed tower. So it feels the **phase** voltage, not the line voltage.
+
+### This question, step by step
+1. $\dfrac{132}{\sqrt3} = 76$ kV.
+2. $\dfrac{76}{11} \approx 7$, with some reserve 8 to 9.
+3. **7 to 9**, option **(B)**.
+
+### Why not the others
+- **(C) 12** divides 132 by 11. This is the main trap.
+- **(A) 3** for 33 kV. **(D) 20** no.
+
+In practice:
+
+| line | discs |
+|---|---|
+| 11 kV | 1 |
+| 33 kV | 3 |
+| 66 kV | 5 |
+| 132 kV | 9 |
+| 220 kV | 13 to 14 |
+| 400 kV | 22 to 24 |
+
+So you can read the voltage of a line from the road.
+
+Why more than the sum says? The discs do not share equally (string efficiency), there are over-voltages by switching and lightning, dirt and rain weaken them. And one may be broken.
+
+At bends (strain strings) one or two more, because they carry the full pull and are harder to change.
+
+Near the sea or cement works more creepage: special "fog" discs or silicone insulators.
 
 ```remember
-**132: 9, 220: 14, 400: 23.**
+Discs ≈ **phase voltage/11**, plus one or two.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25634,13 +30254,47 @@ $\dfrac{76}{11}\approx 7$ and a few more. The great trap is (C): 132/11.
 ', solution_md = '**Answer: (B) 7 to 9.**
 
 ### The idea
-A string stands between line and earth: phase voltage.
+| insulator | where |
+|---|---|
+| **pin** | up to 33 kV, straight line |
+| **suspension** (discs) | above 33 kV, hanging, about 11 kV per disc |
+| **strain** | at bends, ends, rivers: discs lying in the line of the pull |
+| **shackle** | low voltage |
+| **post** | substations, under bus bars |
+| stay (egg) | in the stay wire of a pole |
 
-### This question
-$\dfrac{76}{11}\approx 7$ and a few more. The great trap is (C): 132/11.
+The string hangs between the wire and the earthed tower. So it feels the **phase** voltage, not the line voltage.
+
+### This question, step by step
+1. $\dfrac{132}{\sqrt3} = 76$ kV.
+2. $\dfrac{76}{11} \approx 7$, with some reserve 8 to 9.
+3. **7 to 9**, option **(B)**.
+
+### Why not the others
+- **(C) 12** divides 132 by 11. This is the main trap.
+- **(A) 3** for 33 kV. **(D) 20** no.
+
+In practice:
+
+| line | discs |
+|---|---|
+| 11 kV | 1 |
+| 33 kV | 3 |
+| 66 kV | 5 |
+| 132 kV | 9 |
+| 220 kV | 13 to 14 |
+| 400 kV | 22 to 24 |
+
+So you can read the voltage of a line from the road.
+
+Why more than the sum says? The discs do not share equally (string efficiency), there are over-voltages by switching and lightning, dirt and rain weaken them. And one may be broken.
+
+At bends (strain strings) one or two more, because they carry the full pull and are harder to change.
+
+Near the sea or cement works more creepage: special "fog" discs or silicone insulators.
 
 ```remember
-**132: 9, 220: 14, 400: 23.**
+Discs ≈ **phase voltage/11**, plus one or two.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25670,13 +30324,32 @@ $\dfrac{76}{11}\approx 7$ and a few more. The great trap is (C): 132/11.
 ', '**Answer: (C) high (much more than 1).**
 
 ### The idea
-If it must fail, then outside through the air: nothing broken. A hole through the body means a new insulator.
+An insulator can fail in two ways:
 
-### This question
-Option (C). The great trap is (B).
+- **flashover**: the arc jumps round it **through the air**. Afterwards the breaker closes again: no harm.
+- **puncture**: the arc goes **through the body**: the insulator is dead for ever, and one does not even see it from below.
+
+### This question, step by step
+1. So the first should always happen before the second: puncture voltage much **higher**: ratio high, option **(C)**.
+
+### Why not the others
+- **(A)** below 1: it would puncture first. This is the main trap if one mixes up which is on top.
+- **(B)** and **(D)** no.
+
+Usual: about **10** for line insulators (called safety factor of the insulator).
+
+A disc of 254 mm: dry flashover 80 kV, wet 50 kV, puncture 110 to 140 kV (at 50 Hz in oil).
+
+Why "wet"? Rain makes the surface conducting: flashover comes much earlier. So both are tested.
+
+An idea behind it: let the harmless thing happen first. In the same spirit a fuse is the weakest place of a circuit.
+
+To make sure that the arc does not even touch the porcelain, one adds arcing horns: two metal rods, between which it burns.
+
+Glass discs have an advantage: a damaged one bursts into crumbs: seen from the ground.
 
 ```remember
-**Safety factor, about 10 for pin type.**
+Better **around** than through: puncture ≫ flashover.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25684,13 +30357,32 @@ Option (C). The great trap is (B).
 ', solution_md = '**Answer: (C) high (much more than 1).**
 
 ### The idea
-If it must fail, then outside through the air: nothing broken. A hole through the body means a new insulator.
+An insulator can fail in two ways:
 
-### This question
-Option (C). The great trap is (B).
+- **flashover**: the arc jumps round it **through the air**. Afterwards the breaker closes again: no harm.
+- **puncture**: the arc goes **through the body**: the insulator is dead for ever, and one does not even see it from below.
+
+### This question, step by step
+1. So the first should always happen before the second: puncture voltage much **higher**: ratio high, option **(C)**.
+
+### Why not the others
+- **(A)** below 1: it would puncture first. This is the main trap if one mixes up which is on top.
+- **(B)** and **(D)** no.
+
+Usual: about **10** for line insulators (called safety factor of the insulator).
+
+A disc of 254 mm: dry flashover 80 kV, wet 50 kV, puncture 110 to 140 kV (at 50 Hz in oil).
+
+Why "wet"? Rain makes the surface conducting: flashover comes much earlier. So both are tested.
+
+An idea behind it: let the harmless thing happen first. In the same spirit a fuse is the weakest place of a circuit.
+
+To make sure that the arc does not even touch the porcelain, one adds arcing horns: two metal rods, between which it burns.
+
+Glass discs have an advantage: a damaged one bursts into crumbs: seen from the ground.
 
 ```remember
-**Safety factor, about 10 for pin type.**
+Better **around** than through: puncture ≫ flashover.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25720,32 +30412,74 @@ Option (C). The great trap is (B).
 ', '**Answer: (B) negative.**
 
 ### The idea
-Heat shakes a few electrons free: it insulates less.
+In an insulator nearly all electrons are tied to their atoms. Heat shakes some of them loose: more carriers: it conducts a little better: resistance falls.
 
-### This question
-Negative. The great trap is (C): metals.
+In a metal there are always enough free electrons: heat only disturbs them: resistance rises.
 
-```remember
-**Metal +, insulator and semiconductor −.**
-```
+### This question, step by step
+1. Insulator: hotter → less resistance: **negative**, option **(B)**.
+
+### Why not the others
+- **(C)** positive: metals. This is the main trap.
+- **(A)** zero: about true for manganin and constantan. **(D)** no.
+
+| material | coefficient |
+|---|---|
+| copper, aluminium | +0.004 per °C |
+| manganin, constantan | nearly 0 |
+| carbon | − |
+| silicon, germanium | − (strong) |
+| insulators | − (very strong) |
+| salt water | − |
+
+How strong? For cable paper the resistance halves with each 7 to 10 °C! So a cable that measured 400 MΩ in winter may show 50 in summer: no fault. That is why the megger value is always given together with the temperature.
+
+A danger: hot → conducts better → more loss → hotter: **thermal runaway**: this is how old cables and capacitors die.
+
+It is used in thermistors (NTC): for measuring temperature and for soft starting.
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q15.
+
+```remember
+Metals **+**, insulators and semiconductors **−**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Insulator has temperature coefficient of resistance.'), stem_md = 'Insulator has ______ temperature coefficient of resistance.
 ', solution_md = '**Answer: (B) negative.**
 
 ### The idea
-Heat shakes a few electrons free: it insulates less.
+In an insulator nearly all electrons are tied to their atoms. Heat shakes some of them loose: more carriers: it conducts a little better: resistance falls.
 
-### This question
-Negative. The great trap is (C): metals.
+In a metal there are always enough free electrons: heat only disturbs them: resistance rises.
 
-```remember
-**Metal +, insulator and semiconductor −.**
-```
+### This question, step by step
+1. Insulator: hotter → less resistance: **negative**, option **(B)**.
+
+### Why not the others
+- **(C)** positive: metals. This is the main trap.
+- **(A)** zero: about true for manganin and constantan. **(D)** no.
+
+| material | coefficient |
+|---|---|
+| copper, aluminium | +0.004 per °C |
+| manganin, constantan | nearly 0 |
+| carbon | − |
+| silicon, germanium | − (strong) |
+| insulators | − (very strong) |
+| salt water | − |
+
+How strong? For cable paper the resistance halves with each 7 to 10 °C! So a cable that measured 400 MΩ in winter may show 50 in summer: no fault. That is why the megger value is always given together with the temperature.
+
+A danger: hot → conducts better → more loss → hotter: **thermal runaway**: this is how old cables and capacitors die.
+
+It is used in thermistors (NTC): for measuring temperature and for soft starting.
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q15.
+
+```remember
+Metals **+**, insulators and semiconductors **−**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -25774,13 +30508,31 @@ Negative. The great trap is (C): metals.
 ', '**Answer: (B) porcelain.**
 
 ### The idea
-Hard, smooth, rain washes it, sun does not harm it.
+What must a line insulator be able to do? Stand high voltage, carry tonnes, and live 40 years in rain, sun and dirt.
 
-### This question
-Porcelain. The great trap is (C): for indoor wires.
+### This question, step by step
+1. Glazed **porcelain**, option **(B)**.
+
+### Why not the others
+- **(A)** mica: excellent, but in thin sheets: for heating elements, commutators. This is the main trap: the best insulator is not the best for this job.
+- **(C)** PVC: wires in houses; becomes brittle in the sun. **(D)** rubber: rots by ozone and light.
+
+Porcelain = kaolin + feldspar + quartz, burnt at 1300 °C. Strong when **pressed** (about 7000 kg/cm²), weak when pulled (500). So a disc is built in such a way that the pull of the wire presses the porcelain between cap and pin.
+
+The glaze: smooth: dirt is washed off, no water gets in.
+
+| | good | bad |
+|---|---|---|
+| porcelain | proven, cheap | heavy, hidden cracks |
+| toughened glass | breaks visibly, stronger | target for stone throwers |
+| **silicone rubber** (polymer) | light, repels water | younger, birds, ageing |
+
+Today new lines in dirty regions use polymer: a single long rod.
+
+Its strength: about 60 kV per cm of thickness.
 
 ```remember
-**Also glass (one sees the damage) and polymer.**
+Line insulator: **porcelain**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25788,13 +30540,31 @@ Porcelain. The great trap is (C): for indoor wires.
 ', solution_md = '**Answer: (B) porcelain.**
 
 ### The idea
-Hard, smooth, rain washes it, sun does not harm it.
+What must a line insulator be able to do? Stand high voltage, carry tonnes, and live 40 years in rain, sun and dirt.
 
-### This question
-Porcelain. The great trap is (C): for indoor wires.
+### This question, step by step
+1. Glazed **porcelain**, option **(B)**.
+
+### Why not the others
+- **(A)** mica: excellent, but in thin sheets: for heating elements, commutators. This is the main trap: the best insulator is not the best for this job.
+- **(C)** PVC: wires in houses; becomes brittle in the sun. **(D)** rubber: rots by ozone and light.
+
+Porcelain = kaolin + feldspar + quartz, burnt at 1300 °C. Strong when **pressed** (about 7000 kg/cm²), weak when pulled (500). So a disc is built in such a way that the pull of the wire presses the porcelain between cap and pin.
+
+The glaze: smooth: dirt is washed off, no water gets in.
+
+| | good | bad |
+|---|---|---|
+| porcelain | proven, cheap | heavy, hidden cracks |
+| toughened glass | breaks visibly, stronger | target for stone throwers |
+| **silicone rubber** (polymer) | light, repels water | younger, birds, ageing |
+
+Today new lines in dirty regions use polymer: a single long rod.
+
+Its strength: about 60 kV per cm of thickness.
 
 ```remember
-**Also glass (one sees the damage) and polymer.**
+Line insulator: **porcelain**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25824,13 +30594,38 @@ Porcelain. The great trap is (C): for indoor wires.
 ', '**Answer: (B) nearest to the line conductor.**
 
 ### The idea
-It carries the current for itself and for all the stray paths to the tower above it. More current, more voltage.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-Option (B). The great trap is (D).
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+### This question, step by step
+1. The disc nearest the **line wire**, option **(B)**.
+
+### Why not the others
+- **(A)** near the cross-arm: it has the **least**. This is the main trap.
+- **(D)** equal: only if there were no shunt capacitance (or with dc!).
+- **(C)** no.
+
+A picture: water comes from below through a chain of pipes, and at each joint a bit leaks out to the side. The first pipe has to carry everything, the last only the rest.
+
+With m = 0.1 and three discs, as shares of the total: 29%, 32%, 38%.
+
+So the disc at the wire is the first to flash over; then the others get more and follow one after the other: the whole string breaks down. A 10-disc string may stand less than 10 times one disc.
+
+With dc: no capacitor currents: the leakage resistances decide: nearly equal: string efficiency 100%.
+
+And in rain? The wet surfaces conduct: the sharing gets more equal: efficiency rises a bit. But the flashover voltage falls.
+
+What helps? Longer cross-arm, larger disc below, guard ring.
 
 ```remember
-**Bottom disc works hardest.**
+Most volts at the **wire end**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25838,13 +30633,38 @@ Option (B). The great trap is (D).
 ', solution_md = '**Answer: (B) nearest to the line conductor.**
 
 ### The idea
-It carries the current for itself and for all the stray paths to the tower above it. More current, more voltage.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-Option (B). The great trap is (D).
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+### This question, step by step
+1. The disc nearest the **line wire**, option **(B)**.
+
+### Why not the others
+- **(A)** near the cross-arm: it has the **least**. This is the main trap.
+- **(D)** equal: only if there were no shunt capacitance (or with dc!).
+- **(C)** no.
+
+A picture: water comes from below through a chain of pipes, and at each joint a bit leaks out to the side. The first pipe has to carry everything, the last only the rest.
+
+With m = 0.1 and three discs, as shares of the total: 29%, 32%, 38%.
+
+So the disc at the wire is the first to flash over; then the others get more and follow one after the other: the whole string breaks down. A 10-disc string may stand less than 10 times one disc.
+
+With dc: no capacitor currents: the leakage resistances decide: nearly equal: string efficiency 100%.
+
+And in rain? The wet surfaces conduct: the sharing gets more equal: efficiency rises a bit. But the flashover voltage falls.
+
+What helps? Longer cross-arm, larger disc below, guard ring.
 
 ```remember
-**Bottom disc works hardest.**
+Most volts at the **wire end**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25874,13 +30694,40 @@ Option (B). The great trap is (D).
 ', '**Answer: (C) 1.31.**
 
 ### The idea
-Each disc carries the current of the one above plus the stray current.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-$1+3m+m^2$. The great trap is (B): $(1+m)^2$.
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+### This question, step by step
+1. $1 + 3\times0.1 + 0.01 = $ **1.31**, option **(C)**.
+
+### Why not the others
+- **(B) 1.21** takes $(1 + m)^2$. This is the main trap: not each disc gets the same percentage more.
+- **(A) 1.1** the second disc. **(D) 1.3** forgets $m^2$.
+
+Step by step, without the formula (currents, with C = 1, V₁ = 1):
+
+- disc 1: 1. At the first joint 0.1 × 1 flows to the tower.
+- disc 2: $1 + 0.1 = 1.1$
+- voltage of the second joint to the tower: $1 + 1.1 = 2.1$: current $0.21$
+- disc 3: $1.1 + 0.21 = $ **1.31** ✓
+
+This way always works, also for four discs: $1.31 + 0.1\times3.41 = 1.651$.
+
+The point: the second shunt capacitor sees the voltage of **two** discs, not of one.
+
+Total: 3.41. Efficiency: $\dfrac{3.41}{3\times1.31} = 87\%$.
+
+If in a task the voltages are given (8, 9.2, …), find m from the first two: $m = \dfrac{V_2}{V_1} - 1$.
 
 ```remember
-**1, 1 + m, 1 + 3m + m².**
+**1, 1 + m, 1 + 3m + m²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25888,13 +30735,40 @@ $1+3m+m^2$. The great trap is (B): $(1+m)^2$.
 ', solution_md = '**Answer: (C) 1.31.**
 
 ### The idea
-Each disc carries the current of the one above plus the stray current.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-$1+3m+m^2$. The great trap is (B): $(1+m)^2$.
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+### This question, step by step
+1. $1 + 3\times0.1 + 0.01 = $ **1.31**, option **(C)**.
+
+### Why not the others
+- **(B) 1.21** takes $(1 + m)^2$. This is the main trap: not each disc gets the same percentage more.
+- **(A) 1.1** the second disc. **(D) 1.3** forgets $m^2$.
+
+Step by step, without the formula (currents, with C = 1, V₁ = 1):
+
+- disc 1: 1. At the first joint 0.1 × 1 flows to the tower.
+- disc 2: $1 + 0.1 = 1.1$
+- voltage of the second joint to the tower: $1 + 1.1 = 2.1$: current $0.21$
+- disc 3: $1.1 + 0.21 = $ **1.31** ✓
+
+This way always works, also for four discs: $1.31 + 0.1\times3.41 = 1.651$.
+
+The point: the second shunt capacitor sees the voltage of **two** discs, not of one.
+
+Total: 3.41. Efficiency: $\dfrac{3.41}{3\times1.31} = 87\%$.
+
+If in a task the voltages are given (8, 9.2, …), find m from the first two: $m = \dfrac{V_2}{V_1} - 1$.
 
 ```remember
-**1, 1 + m, 1 + 3m + m².**
+**1, 1 + m, 1 + 3m + m²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25924,13 +30798,37 @@ $1+3m+m^2$. The great trap is (B): $(1+m)^2$.
 ', '**Answer: (B) 87%.**
 
 ### The idea
-What the string bears against what it would if all were equal.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-$\dfrac{1+1.1+1.31}{3\cdot1.31} = \dfrac{3.41}{3.93}$. The great trap is (D).
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+### This question, step by step
+1. Discs: 1, 1.1, 1.31. Sum 3.41.
+2. If all had as much as the last one: $3\times1.31 = 3.93$.
+3. $\dfrac{3.41}{3.93} = $ **87%**, option **(B)**.
+
+### Why not the others
+- **(A) 76%** is $\dfrac{1}{1.31}$: first divided by last. This is the main trap.
+- **(D) 100%** without shunt capacitance. **(C)** no.
+
+What does it mean? If each disc stands 11 kV, three should stand 33. But when the last one is at 11, the others have only 8.4 and 9.2: total 28.6 kV. So 13% of the material is not used.
+
+So the line voltage with these three discs: $28.6\times\sqrt3 = 49.6$ kV at the most.
+
+Without a formula in an exam: always the same four steps: V₁ = 1, V₂, V₃, sum. It takes one minute.
+
+With m = 0.2: 1, 1.2, 1.64: $\dfrac{3.84}{4.92} = 78\%$. With m = 0.05: 93%.
+
+More discs: worse: four with m = 0.1: $\dfrac{5.06}{4\times1.65} = 77\%$.
 
 ```remember
-**Total ÷ (n · largest).**
+Sum ÷ (**n × last**).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25938,13 +30836,37 @@ $\dfrac{1+1.1+1.31}{3\cdot1.31} = \dfrac{3.41}{3.93}$. The great trap is (D).
 ', solution_md = '**Answer: (B) 87%.**
 
 ### The idea
-What the string bears against what it would if all were equal.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-$\dfrac{1+1.1+1.31}{3\cdot1.31} = \dfrac{3.41}{3.93}$. The great trap is (D).
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+### This question, step by step
+1. Discs: 1, 1.1, 1.31. Sum 3.41.
+2. If all had as much as the last one: $3\times1.31 = 3.93$.
+3. $\dfrac{3.41}{3.93} = $ **87%**, option **(B)**.
+
+### Why not the others
+- **(A) 76%** is $\dfrac{1}{1.31}$: first divided by last. This is the main trap.
+- **(D) 100%** without shunt capacitance. **(C)** no.
+
+What does it mean? If each disc stands 11 kV, three should stand 33. But when the last one is at 11, the others have only 8.4 and 9.2: total 28.6 kV. So 13% of the material is not used.
+
+So the line voltage with these three discs: $28.6\times\sqrt3 = 49.6$ kV at the most.
+
+Without a formula in an exam: always the same four steps: V₁ = 1, V₂, V₃, sum. It takes one minute.
+
+With m = 0.2: 1, 1.2, 1.64: $\dfrac{3.84}{4.92} = 78\%$. With m = 0.05: 93%.
+
+More discs: worse: four with m = 0.1: $\dfrac{5.06}{4\times1.65} = 77\%$.
 
 ```remember
-**Total ÷ (n · largest).**
+Sum ÷ (**n × last**).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25974,13 +30896,41 @@ $\dfrac{1+1.1+1.31}{3\cdot1.31} = \dfrac{3.41}{3.93}$. The great trap is (D).
 ', '**Answer: (B) make the voltage distribution across the discs more uniform.**
 
 ### The idea
-The ring at line voltage feeds the stray currents from the other side.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-Option (B). The great trap is (C): just what harms.
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+The guard ring is a metal ring round the lowest disc, joined to the line wire. From it small capacitors lead to the joints of the discs: they bring current **to** the joints, just as much as flows away to the tower. So the discs no longer have to carry it.
+
+### This question, step by step
+1. **Voltage gets more equal**, option **(B)**.
+
+### Why not the others
+- **(C)** shunt capacitance to the tower: it does not raise it, it makes up for it. This is the main trap.
+- **(A)** and **(D)** no.
+
+Its other name: **static shielding**.
+
+A second use: together with a horn above it leads the arc past the discs: they are not burnt. And it smooths the field at the clamp: no corona there. So for 220 kV and above it is standard.
+
+The three methods:
+
+| method | idea |
+|---|---|
+| longer cross-arm | smaller m |
+| grading of capacitance | larger disc near the wire |
+| guard ring | supplies the lost current |
+
+Perfect sharing is possible in theory, if the capacitance to the ring at joint x is $\dfrac{x\,C_{sh}}{n - x}$: it would have to differ for each joint. In practice one gets nearer to it, not fully.
 
 ```remember
-**Also: keeps an arc away from the discs.**
+Ring at the wire: **feeds** the shunt currents.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25988,13 +30938,41 @@ Option (B). The great trap is (C): just what harms.
 ', solution_md = '**Answer: (B) make the voltage distribution across the discs more uniform.**
 
 ### The idea
-The ring at line voltage feeds the stray currents from the other side.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-Option (B). The great trap is (C): just what harms.
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+The guard ring is a metal ring round the lowest disc, joined to the line wire. From it small capacitors lead to the joints of the discs: they bring current **to** the joints, just as much as flows away to the tower. So the discs no longer have to carry it.
+
+### This question, step by step
+1. **Voltage gets more equal**, option **(B)**.
+
+### Why not the others
+- **(C)** shunt capacitance to the tower: it does not raise it, it makes up for it. This is the main trap.
+- **(A)** and **(D)** no.
+
+Its other name: **static shielding**.
+
+A second use: together with a horn above it leads the arc past the discs: they are not burnt. And it smooths the field at the clamp: no corona there. So for 220 kV and above it is standard.
+
+The three methods:
+
+| method | idea |
+|---|---|
+| longer cross-arm | smaller m |
+| grading of capacitance | larger disc near the wire |
+| guard ring | supplies the lost current |
+
+Perfect sharing is possible in theory, if the capacitance to the ring at joint x is $\dfrac{x\,C_{sh}}{n - x}$: it would have to differ for each joint. In practice one gets nearer to it, not fully.
 
 ```remember
-**Also: keeps an arc away from the discs.**
+Ring at the wire: **feeds** the shunt currents.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26024,13 +31002,42 @@ Option (B). The great trap is (C): just what harms.
 ', '**Answer: (B) next to the line conductor.**
 
 ### The idea
-More capacitance: less voltage for the same current. So put it where the current is largest.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-Option (B). The great trap is (A).
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+The disc near the wire carries the largest current. $V = \dfrac{I}{\omega C}$: to keep V small although I is large, C must be large.
+
+### This question, step by step
+1. Largest capacitance **next to the line wire**, option **(B)**.
+
+### Why not the others
+- **(A)** near the arm: would make it even worse. This is the main trap.
+- **(C)** and **(D)** no.
+
+With numbers: m = 0.1, all discs should have the voltage 1 (C of the top disc = 1):
+
+- disc 2: $1 + 0.1 = 1.1$
+- disc 3: $1.1 + 0.1\times2 = 1.3$
+
+So capacitances 1 : 1.1 : 1.3: then the efficiency is 100%.
+
+In general: $C_{n+1} = C_n + n\,m\,C$.
+
+Why is it hardly ever done? One would need many different discs in stock, and a worker must not mix them up. Only a compromise: standard discs, and one or two larger ones at the wire.
+
+The same idea in cables is called capacitance grading: the best permittivity next to the core, where the field is strongest. There also: more C where it is stressed most.
+
+A bigger bucket where most water comes.
 
 ```remember
-**Largest C at the bottom.**
+Largest C where the **current** is largest: at the wire.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26038,13 +31045,42 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) next to the line conductor.**
 
 ### The idea
-More capacitance: less voltage for the same current. So put it where the current is largest.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-Option (B). The great trap is (A).
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+The disc near the wire carries the largest current. $V = \dfrac{I}{\omega C}$: to keep V small although I is large, C must be large.
+
+### This question, step by step
+1. Largest capacitance **next to the line wire**, option **(B)**.
+
+### Why not the others
+- **(A)** near the arm: would make it even worse. This is the main trap.
+- **(C)** and **(D)** no.
+
+With numbers: m = 0.1, all discs should have the voltage 1 (C of the top disc = 1):
+
+- disc 2: $1 + 0.1 = 1.1$
+- disc 3: $1.1 + 0.1\times2 = 1.3$
+
+So capacitances 1 : 1.1 : 1.3: then the efficiency is 100%.
+
+In general: $C_{n+1} = C_n + n\,m\,C$.
+
+Why is it hardly ever done? One would need many different discs in stock, and a worker must not mix them up. Only a compromise: standard discs, and one or two larger ones at the wire.
+
+The same idea in cables is called capacitance grading: the best permittivity next to the core, where the field is strongest. There also: more C where it is stressed most.
+
+A bigger bucket where most water comes.
 
 ```remember
-**Largest C at the bottom.**
+Largest C where the **current** is largest: at the wire.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26074,13 +31110,39 @@ Option (B). The great trap is (A).
 ', '**Answer: (B) a faint violet glow with a hissing sound and smell of ozone.**
 
 ### The idea
-The air close to the wire breaks down, but only there.
+If the field at the surface of a wire is stronger than the air can stand (30 kV/cm peak), the air there breaks down: a violet glow, a hiss, a smell of ozone: **corona**. It costs energy, disturbs radio and eats the wire.
 
-### This question
-Option (B). The great trap is (C): a flashover.
+```formula
+$$V_d = 21.1\,m_0\,\delta\,r\,\ln\frac Dr\ \text{ kV per phase (rms)}$$
+```
+
+### This question, step by step
+1. Violet glow, hissing, **ozone**: option **(B)**.
+
+### Why not the others
+- **(C)** sparks between the wires: that is a full breakdown. Corona is only a partial one, close to the wire. This is the main trap.
+- **(A)** red, silent: no. **(D)** heat of the wire: I²R.
+
+You can observe it: in damp weather near a 400 kV line: it crackles. In the dark, with fog, one sees a weak bluish light at rough places.
+
+Why violet? Nitrogen of the air glows in this colour.
+
+Ozone (O₃) with nitrogen and water makes nitric acid: it slowly eats the metal.
+
+The steps when the voltage rises:
+
+- $V_d$: hiss, ozone, loss begins: disruptive
+- $V_v$: glow visible: visual
+- much higher: spark over
+
+At dc the plus wire glows evenly, the minus wire in spots.
+
+Smooth wire: even glow. Rough: brushes at the sharp points. So scratches from dragging over stones must be avoided.
+
+Is it useful somewhere? Yes: ozone makers for water, copying machines, electrostatic precipitators in power stations: these need corona.
 
 ```remember
-**Violet, hiss, ozone. Worst in rain.**
+**Violet, hiss, ozone**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26088,13 +31150,39 @@ Option (B). The great trap is (C): a flashover.
 ', solution_md = '**Answer: (B) a faint violet glow with a hissing sound and smell of ozone.**
 
 ### The idea
-The air close to the wire breaks down, but only there.
+If the field at the surface of a wire is stronger than the air can stand (30 kV/cm peak), the air there breaks down: a violet glow, a hiss, a smell of ozone: **corona**. It costs energy, disturbs radio and eats the wire.
 
-### This question
-Option (B). The great trap is (C): a flashover.
+```formula
+$$V_d = 21.1\,m_0\,\delta\,r\,\ln\frac Dr\ \text{ kV per phase (rms)}$$
+```
+
+### This question, step by step
+1. Violet glow, hissing, **ozone**: option **(B)**.
+
+### Why not the others
+- **(C)** sparks between the wires: that is a full breakdown. Corona is only a partial one, close to the wire. This is the main trap.
+- **(A)** red, silent: no. **(D)** heat of the wire: I²R.
+
+You can observe it: in damp weather near a 400 kV line: it crackles. In the dark, with fog, one sees a weak bluish light at rough places.
+
+Why violet? Nitrogen of the air glows in this colour.
+
+Ozone (O₃) with nitrogen and water makes nitric acid: it slowly eats the metal.
+
+The steps when the voltage rises:
+
+- $V_d$: hiss, ozone, loss begins: disruptive
+- $V_v$: glow visible: visual
+- much higher: spark over
+
+At dc the plus wire glows evenly, the minus wire in spots.
+
+Smooth wire: even glow. Rough: brushes at the sharp points. So scratches from dragging over stones must be avoided.
+
+Is it useful somewhere? Yes: ozone makers for water, copying machines, electrostatic precipitators in power stations: these need corona.
 
 ```remember
-**Violet, hiss, ozone. Worst in rain.**
+**Violet, hiss, ozone**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26124,13 +31212,32 @@ Option (B). The great trap is (C): a flashover.
 ', '**Answer: (B) 21.1 kV/cm.**
 
 ### The idea
-30 as peak, as rms divided by √2.
+Air breaks down at 30 kV per cm. This is the **peak** value: what counts is the highest moment of the wave. Line voltages are given as rms values.
 
-### This question
-21.1. The great trap is (C): the peak.
+### This question, step by step
+1. $\dfrac{30}{\sqrt2} = $ **21.1 kV/cm**, option **(B)**.
+
+### Why not the others
+- **(C) 30** the peak. This is the main trap: "rms" stands in the question.
+- **(A) 3** is right per **millimetre** (or 3 MV per metre). **(D)** oil: 100 and more.
+
+For normal air: 25 °C, 76 cm of mercury. Thinner or warmer air: less, by the factor δ.
+
+What can you do with it? Judge a spark: a crack of 1 mm: 3000 V. When you pull a sweater over your head and it crackles 1 cm: up to 30 000 V (harmless, since hardly any charge).
+
+A safe distance to 11 kV? By this only 3 to 5 mm? No! At points the field is much stronger, and there are over-voltages: the rules demand 2.6 m and more for people.
+
+| material | kV/cm (peak) |
+|---|---|
+| air | 30 |
+| SF₆ at 1 bar | 89 |
+| oil | 100 to 300 |
+| porcelain | 60 to 100 |
+| paper in oil | 500 |
+| mica | 500 to 2000 |
 
 ```remember
-**30 peak, 21.1 rms.**
+Air: **30 peak, 21.1 rms** kV/cm.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26138,13 +31245,32 @@ Option (B). The great trap is (C): a flashover.
 ', solution_md = '**Answer: (B) 21.1 kV/cm.**
 
 ### The idea
-30 as peak, as rms divided by √2.
+Air breaks down at 30 kV per cm. This is the **peak** value: what counts is the highest moment of the wave. Line voltages are given as rms values.
 
-### This question
-21.1. The great trap is (C): the peak.
+### This question, step by step
+1. $\dfrac{30}{\sqrt2} = $ **21.1 kV/cm**, option **(B)**.
+
+### Why not the others
+- **(C) 30** the peak. This is the main trap: "rms" stands in the question.
+- **(A) 3** is right per **millimetre** (or 3 MV per metre). **(D)** oil: 100 and more.
+
+For normal air: 25 °C, 76 cm of mercury. Thinner or warmer air: less, by the factor δ.
+
+What can you do with it? Judge a spark: a crack of 1 mm: 3000 V. When you pull a sweater over your head and it crackles 1 cm: up to 30 000 V (harmless, since hardly any charge).
+
+A safe distance to 11 kV? By this only 3 to 5 mm? No! At points the field is much stronger, and there are over-voltages: the rules demand 2.6 m and more for people.
+
+| material | kV/cm (peak) |
+|---|---|
+| air | 30 |
+| SF₆ at 1 bar | 89 |
+| oil | 100 to 300 |
+| porcelain | 60 to 100 |
+| paper in oil | 500 |
+| mica | 500 to 2000 |
 
 ```remember
-**30 peak, 21.1 rms.**
+Air: **30 peak, 21.1 rms** kV/cm.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26174,32 +31300,74 @@ Option (B). The great trap is (C): a flashover.
 ', '**Answer: (C) 0.667 kW/phase/km.**
 
 ### The idea
-Peek''s formula has not f, but f + 25.
+Peek''s formula for the loss:
 
-### This question
-$\dfrac{50}{75}$. The great trap is (B): halved like f.
-
-```remember
-**(f + 25).**
+```formula
+$$P = \frac{241\times10^{-5}}{\delta}\,(f + 25)\sqrt{\frac rD}\,(V - V_d)^2\ \text{ kW/km/phase}$$
 ```
 
+Only f changes. But it stands there as **f + 25**, not alone.
+
+### This question, step by step
+1. $\dfrac{25 + 25}{50 + 25} = \dfrac{50}{75} = \dfrac23$.
+2. $1\times\dfrac23 = $ **0.667 kW**, option **(C)**.
+
+### Why not the others
+- **(B) 0.5** takes it proportional to f. This is the main trap.
+- **(A)** unchanged. **(D)** no.
+
+At 60 Hz: $\dfrac{85}{75} = 1.13$.
+
+What does the 25 say? With f = 0, dc, there would still be a third of the loss: and indeed corona exists on dc lines, only less. (The formula itself was made for ac.)
+
+Where from? F. W. Peek measured it about 1911 in America: the formula is found by trying, not derived.
+
+It is good if V is clearly above $V_d$ (ratio more than 1.8). Near the limit one uses Peterson''s formula: there the loss goes with $f\,V^2$: then half the frequency would give half.
+
+In bad weather $V_d$ is only 80% of its value: the loss may be ten times higher.
+
 **Asked before (APSC):** APSC JE (PHE) 2025 Q42, word for word.
+
+```remember
+Peek: **(f + 25)**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The corona loss on a particular system at 50 Hz is 1 kW/phase/km. The corona loss on the same system with supply frequency 25 Hz will be'), stem_md = 'The corona loss on a particular system at 50 Hz is 1 kW/phase/km. The corona loss on the same system with supply frequency 25 Hz will be
 ', solution_md = '**Answer: (C) 0.667 kW/phase/km.**
 
 ### The idea
-Peek''s formula has not f, but f + 25.
+Peek''s formula for the loss:
 
-### This question
-$\dfrac{50}{75}$. The great trap is (B): halved like f.
-
-```remember
-**(f + 25).**
+```formula
+$$P = \frac{241\times10^{-5}}{\delta}\,(f + 25)\sqrt{\frac rD}\,(V - V_d)^2\ \text{ kW/km/phase}$$
 ```
 
+Only f changes. But it stands there as **f + 25**, not alone.
+
+### This question, step by step
+1. $\dfrac{25 + 25}{50 + 25} = \dfrac{50}{75} = \dfrac23$.
+2. $1\times\dfrac23 = $ **0.667 kW**, option **(C)**.
+
+### Why not the others
+- **(B) 0.5** takes it proportional to f. This is the main trap.
+- **(A)** unchanged. **(D)** no.
+
+At 60 Hz: $\dfrac{85}{75} = 1.13$.
+
+What does the 25 say? With f = 0, dc, there would still be a third of the loss: and indeed corona exists on dc lines, only less. (The formula itself was made for ac.)
+
+Where from? F. W. Peek measured it about 1911 in America: the formula is found by trying, not derived.
+
+It is good if V is clearly above $V_d$ (ratio more than 1.8). Near the limit one uses Peterson''s formula: there the loss goes with $f\,V^2$: then half the frequency would give half.
+
+In bad weather $V_d$ is only 80% of its value: the loss may be ten times higher.
+
 **Asked before (APSC):** APSC JE (PHE) 2025 Q42, word for word.
+
+```remember
+Peek: **(f + 25)**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26228,13 +31396,40 @@ $\dfrac{50}{75}$. The great trap is (B): halved like f.
 ', '**Answer: (C) the air density decreases (as in hilly areas).**
 
 ### The idea
-In thin air electrons get a longer run-up and break the air more easily.
+If the field at the surface of a wire is stronger than the air can stand (30 kV/cm peak), the air there breaks down: a violet glow, a hiss, a smell of ozone: **corona**. It costs energy, disturbs radio and eats the wire.
 
-### This question
-Option (C). The great trap is (D): corona asks for the voltage, not the current.
+```formula
+$$V_d = 21.1\,m_0\,\delta\,r\,\ln\frac Dr\ \text{ kV per phase (rms)}$$
+```
+
+Thin air: the electrons can run farther before they hit something: they get faster and knock others loose. So it breaks down sooner.
+
+### This question, step by step
+1. Less density → $V_d$ falls → **more corona**, option **(C)**.
+
+### Why not the others
+- **(A)** thicker wire: less. **(B)** more distance: less.
+- **(D)** more current: does not matter: corona comes from the **voltage**. This is the main trap. (A hot wire even keeps dew and snow away: slightly less.)
+
+How much? At 2000 m the pressure is 60 cm instead of 76: δ = 0.8 (at 20 °C about): $V_d$ 20% lower. That is why lines in Ladakh or Sikkim are built with thicker wires or bundles.
+
+What makes corona larger?
+
+- rain, fog, snow, dust
+- heights
+- rough, old, dirty wire
+- higher voltage or frequency
+
+What makes it smaller?
+
+- thick, hollow, bundled wires
+- larger distance (only a little: ln)
+- smooth surface
+
+On a rainy night the loss of a 400 kV line may go from 2 to 50 kW per km.
 
 ```remember
-**Hills, rain, rough wire: more corona.**
+Thin air: **earlier** corona.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26242,13 +31437,40 @@ Option (C). The great trap is (D): corona asks for the voltage, not the current.
 ', solution_md = '**Answer: (C) the air density decreases (as in hilly areas).**
 
 ### The idea
-In thin air electrons get a longer run-up and break the air more easily.
+If the field at the surface of a wire is stronger than the air can stand (30 kV/cm peak), the air there breaks down: a violet glow, a hiss, a smell of ozone: **corona**. It costs energy, disturbs radio and eats the wire.
 
-### This question
-Option (C). The great trap is (D): corona asks for the voltage, not the current.
+```formula
+$$V_d = 21.1\,m_0\,\delta\,r\,\ln\frac Dr\ \text{ kV per phase (rms)}$$
+```
+
+Thin air: the electrons can run farther before they hit something: they get faster and knock others loose. So it breaks down sooner.
+
+### This question, step by step
+1. Less density → $V_d$ falls → **more corona**, option **(C)**.
+
+### Why not the others
+- **(A)** thicker wire: less. **(B)** more distance: less.
+- **(D)** more current: does not matter: corona comes from the **voltage**. This is the main trap. (A hot wire even keeps dew and snow away: slightly less.)
+
+How much? At 2000 m the pressure is 60 cm instead of 76: δ = 0.8 (at 20 °C about): $V_d$ 20% lower. That is why lines in Ladakh or Sikkim are built with thicker wires or bundles.
+
+What makes corona larger?
+
+- rain, fog, snow, dust
+- heights
+- rough, old, dirty wire
+- higher voltage or frequency
+
+What makes it smaller?
+
+- thick, hollow, bundled wires
+- larger distance (only a little: ln)
+- smooth surface
+
+On a rainy night the loss of a 400 kV line may go from 2 to 50 kW per km.
 
 ```remember
-**Hills, rain, rough wire: more corona.**
+Thin air: **earlier** corona.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26282,16 +31504,35 @@ Option (C). The great trap is (D): corona asks for the voltage, not the current.
 ', '**Answer: (D) 1 and 3 only.**
 
 ### The idea
-A bundle acts like one very thick conductor: gentle field, less L, more C.
+If the field at the surface of a wire is stronger than the air can stand (30 kV/cm peak), the air there breaks down: a violet glow, a hiss, a smell of ozone: **corona**. It costs energy, disturbs radio and eats the wire.
 
-### This question
-Statement 2 has it upside down. The great trap is (B).
-
-```remember
-**Thicker: L down, C up.**
+```formula
+$$V_d = 21.1\,m_0\,\delta\,r\,\ln\frac Dr\ \text{ kV per phase (rms)}$$
 ```
 
+A **bundle**: 2, 4 or 6 wires per phase, 45 cm apart. From outside they look like one very thick wire.
+
+### This question, step by step
+1. Statement 1: thick → smaller field → less corona ✓.
+2. Statement 2: thick → $L = 2\times10^{-7}\ln\dfrac{D}{GMR}$: GMR larger: L **smaller**; C larger. The statement says the opposite ✗.
+3. Statement 3: corona currents come in pulses: radio noise ✓.
+4. **1 and 3**, option **(D)**.
+
+### Why not the others
+- **(B)** 1 and 2: the main trap: "increase" and "reduce" are exchanged in the statement. Read each verb.
+- **(A)** forgets 3. **(C)** no.
+
+What does a bundle of two bring at 400 kV? L down by about 25%, C up by 25 to 30%: surge impedance from 400 to 280 Ω: the line can carry 40% more (natural load).
+
+The price: more wind and ice load, spacers, more charging current: at night the voltage rises more (Ferranti).
+
+Number of wires: 400 kV: 2 (new ones 4), 765 kV: 4 to 6, 1200 kV: 8.
+
 **Asked before (APSC):** APSC JE (PHE) 2025 Q40, word for word.
+
+```remember
+Bundle: corona ↓, **L ↓, C ↑**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following is/are correct? 1. Bundle conductors reduce the corona loss. 2. Bundle conductors increase the inductance and reduce the capacitance....'), stem_md = 'Which of the following is/are correct?
@@ -26302,16 +31543,35 @@ Statement 2 has it upside down. The great trap is (B).
 ', solution_md = '**Answer: (D) 1 and 3 only.**
 
 ### The idea
-A bundle acts like one very thick conductor: gentle field, less L, more C.
+If the field at the surface of a wire is stronger than the air can stand (30 kV/cm peak), the air there breaks down: a violet glow, a hiss, a smell of ozone: **corona**. It costs energy, disturbs radio and eats the wire.
 
-### This question
-Statement 2 has it upside down. The great trap is (B).
-
-```remember
-**Thicker: L down, C up.**
+```formula
+$$V_d = 21.1\,m_0\,\delta\,r\,\ln\frac Dr\ \text{ kV per phase (rms)}$$
 ```
 
+A **bundle**: 2, 4 or 6 wires per phase, 45 cm apart. From outside they look like one very thick wire.
+
+### This question, step by step
+1. Statement 1: thick → smaller field → less corona ✓.
+2. Statement 2: thick → $L = 2\times10^{-7}\ln\dfrac{D}{GMR}$: GMR larger: L **smaller**; C larger. The statement says the opposite ✗.
+3. Statement 3: corona currents come in pulses: radio noise ✓.
+4. **1 and 3**, option **(D)**.
+
+### Why not the others
+- **(B)** 1 and 2: the main trap: "increase" and "reduce" are exchanged in the statement. Read each verb.
+- **(A)** forgets 3. **(C)** no.
+
+What does a bundle of two bring at 400 kV? L down by about 25%, C up by 25 to 30%: surge impedance from 400 to 280 Ω: the line can carry 40% more (natural load).
+
+The price: more wind and ice load, spacers, more charging current: at night the voltage rises more (Ferranti).
+
+Number of wires: 400 kV: 2 (new ones 4), 765 kV: 4 to 6, 1200 kV: 8.
+
 **Asked before (APSC):** APSC JE (PHE) 2025 Q40, word for word.
+
+```remember
+Bundle: corona ↓, **L ↓, C ↑**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -26340,13 +31600,31 @@ Statement 2 has it upside down. The great trap is (B).
 ', '**Answer: (B) 97 kV.**
 
 ### The idea
-Voltage at which the air at the wire gives way: 21.1 · r · ln(d/r).
+If the field at the surface of a wire is stronger than the air can stand (30 kV/cm peak), the air there breaks down: a violet glow, a hiss, a smell of ozone: **corona**. It costs energy, disturbs radio and eats the wire.
 
-### This question
-$21.1\cdot4.6$. The great trap is (C): times √3, line to line.
+```formula
+$$V_d = 21.1\,m_0\,\delta\,r\,\ln\frac Dr\ \text{ kV per phase (rms)}$$
+```
+
+### This question, step by step
+1. All factors 1. $21.1\times1\times4.6 = $ **97 kV**, option **(B)**.
+
+### Why not the others
+- **(C) 168** is the line value: $97\sqrt3$. This is the main trap: "per phase" is asked.
+- **(A) 21** forgets the ln. **(D) 460** no.
+
+What does it mean? A line up to 168 kV (line to line) with this wire of 2 cm diameter has no corona in good weather. So for 132 kV it is fine, for 220 kV not: there one would need about 1.4 cm of radius.
+
+With a real wire: roughness $m_0 = 0.85$: 82 kV. In rain × 0.8: 66 kV: 114 kV line: so in bad weather even at 132 kV.
+
+If log₁₀ is given: ln x = 2.303 log x: ln 100 = 4.6 ✓. And r in **cm**, as 21.1 is per cm.
+
+What if r is doubled? $21.1\times2\times\ln50 = 165$ kV: nearly twice. What if D is doubled? $21.1\times\ln200 = 112$: only 15% more. So the radius is what counts.
+
+In GATE: "find D so that $V_d$ = …": turn round: $\ln\dfrac Dr = \dfrac{V_d}{21.1r}$, then e to this power.
 
 ```remember
-**V = g₀ · r · ln(d/r), per phase.**
+**21.1 · r · ln(D/r)** per phase.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26354,13 +31632,31 @@ $21.1\cdot4.6$. The great trap is (C): times √3, line to line.
 ', solution_md = '**Answer: (B) 97 kV.**
 
 ### The idea
-Voltage at which the air at the wire gives way: 21.1 · r · ln(d/r).
+If the field at the surface of a wire is stronger than the air can stand (30 kV/cm peak), the air there breaks down: a violet glow, a hiss, a smell of ozone: **corona**. It costs energy, disturbs radio and eats the wire.
 
-### This question
-$21.1\cdot4.6$. The great trap is (C): times √3, line to line.
+```formula
+$$V_d = 21.1\,m_0\,\delta\,r\,\ln\frac Dr\ \text{ kV per phase (rms)}$$
+```
+
+### This question, step by step
+1. All factors 1. $21.1\times1\times4.6 = $ **97 kV**, option **(B)**.
+
+### Why not the others
+- **(C) 168** is the line value: $97\sqrt3$. This is the main trap: "per phase" is asked.
+- **(A) 21** forgets the ln. **(D) 460** no.
+
+What does it mean? A line up to 168 kV (line to line) with this wire of 2 cm diameter has no corona in good weather. So for 132 kV it is fine, for 220 kV not: there one would need about 1.4 cm of radius.
+
+With a real wire: roughness $m_0 = 0.85$: 82 kV. In rain × 0.8: 66 kV: 114 kV line: so in bad weather even at 132 kV.
+
+If log₁₀ is given: ln x = 2.303 log x: ln 100 = 4.6 ✓. And r in **cm**, as 21.1 is per cm.
+
+What if r is doubled? $21.1\times2\times\ln50 = 165$ kV: nearly twice. What if D is doubled? $21.1\times\ln200 = 112$: only 15% more. So the radius is what counts.
+
+In GATE: "find D so that $V_d$ = …": turn round: $\ln\dfrac Dr = \dfrac{V_d}{21.1r}$, then e to this power.
 
 ```remember
-**V = g₀ · r · ln(d/r), per phase.**
+**21.1 · r · ln(D/r)** per phase.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26390,13 +31686,29 @@ $21.1\cdot4.6$. The great trap is (C): times √3, line to line.
 ', '**Answer: (B) protect the line conductors from direct lightning strokes.**
 
 ### The idea
-An umbrella over the lines.
+Lightning strikes the highest thing. So one puts a wire above the others that is connected with each tower and with the earth: it takes the stroke and leads it down.
 
-### This question
-Option (B). The great trap is (A).
+### This question, step by step
+1. **Protects the line wires from direct strokes**, option **(B)**.
+
+### Why not the others
+- **(A)** neutral: transmission lines have no neutral wire. This is the main trap: "earth wire" sounds like neutral.
+- **(C)** corona no. **(D)** it is not for strength.
+
+What does it protect? Everything within about 30° on both sides below it (for EHV 20° and less). That is why wide towers have two.
+
+Important: the tower must have a good earth: below 10 Ω. Else the stroke (e.g. 50 kA) raises the tower itself: $50\times20 = 1000$ kV: then it jumps from the tower **to** the line wire: "back flashover".
+
+Further uses:
+
+- reduces the voltage that a near stroke induces
+- carries a part of the current at earth faults
+- contains glass fibres today (**OPGW**): the internet of the electricity companies
+
+In substations: arresters at the transformer: since waves can still come along the line. Both together.
 
 ```remember
-**On top, earthed at each tower.**
+Topmost wire: **umbrella against lightning**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26404,13 +31716,29 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) protect the line conductors from direct lightning strokes.**
 
 ### The idea
-An umbrella over the lines.
+Lightning strikes the highest thing. So one puts a wire above the others that is connected with each tower and with the earth: it takes the stroke and leads it down.
 
-### This question
-Option (B). The great trap is (A).
+### This question, step by step
+1. **Protects the line wires from direct strokes**, option **(B)**.
+
+### Why not the others
+- **(A)** neutral: transmission lines have no neutral wire. This is the main trap: "earth wire" sounds like neutral.
+- **(C)** corona no. **(D)** it is not for strength.
+
+What does it protect? Everything within about 30° on both sides below it (for EHV 20° and less). That is why wide towers have two.
+
+Important: the tower must have a good earth: below 10 Ω. Else the stroke (e.g. 50 kA) raises the tower itself: $50\times20 = 1000$ kV: then it jumps from the tower **to** the line wire: "back flashover".
+
+Further uses:
+
+- reduces the voltage that a near stroke induces
+- carries a part of the current at earth faults
+- contains glass fibres today (**OPGW**): the internet of the electricity companies
+
+In substations: arresters at the transformer: since waves can still come along the line. Both together.
 
 ```remember
-**On top, earthed at each tower.**
+Topmost wire: **umbrella against lightning**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26440,13 +31768,31 @@ Option (B). The great trap is (A).
 ', '**Answer: (B) larger in diameter and lighter.**
 
 ### The idea
-Aluminium conducts less, so it must be thicker; but it weighs only a third.
+| | copper | aluminium |
+|---|---|---|
+| conductivity | 100% | 61% |
+| density | 8.9 | 2.7 |
+| price | high | low |
 
-### This question
-Option (B). The great trap is (D).
+### This question, step by step
+1. Same resistance: aluminium needs $\dfrac{1}{0.61} = 1.64$ times the area: **thicker** ($\sqrt{1.64} = 1.28$ in diameter).
+2. Weight: $1.64\times\dfrac{2.7}{8.9} = 0.5$: **half as heavy**.
+3. Option **(B)**.
+
+### Why not the others
+- **(D)** thicker and heavier: the main trap: one forgets the density.
+- **(A)** and **(C)** no.
+
+So why aluminium for overhead lines? Half the weight, about a quarter of the price or less, and the larger diameter is even an advantage: less corona.
+
+Its weak sides: only half as strong (hence steel core), more sag, larger area for the wind, bad joints: on air a hard oxide skin forms that does not conduct: special clamps are needed. In houses loose aluminium joints have caused many fires: therefore copper there.
+
+Where is copper used? Windings, bus bars, house wiring, earth electrodes: where room is short.
+
+Silver would be the best (106%).
 
 ```remember
-**1.6 times the area, half the weight.** And thicker helps against corona.
+Al: 1.28 × thicker, **½ × the weight**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26454,13 +31800,31 @@ Option (B). The great trap is (D).
 ', solution_md = '**Answer: (B) larger in diameter and lighter.**
 
 ### The idea
-Aluminium conducts less, so it must be thicker; but it weighs only a third.
+| | copper | aluminium |
+|---|---|---|
+| conductivity | 100% | 61% |
+| density | 8.9 | 2.7 |
+| price | high | low |
 
-### This question
-Option (B). The great trap is (D).
+### This question, step by step
+1. Same resistance: aluminium needs $\dfrac{1}{0.61} = 1.64$ times the area: **thicker** ($\sqrt{1.64} = 1.28$ in diameter).
+2. Weight: $1.64\times\dfrac{2.7}{8.9} = 0.5$: **half as heavy**.
+3. Option **(B)**.
+
+### Why not the others
+- **(D)** thicker and heavier: the main trap: one forgets the density.
+- **(A)** and **(C)** no.
+
+So why aluminium for overhead lines? Half the weight, about a quarter of the price or less, and the larger diameter is even an advantage: less corona.
+
+Its weak sides: only half as strong (hence steel core), more sag, larger area for the wind, bad joints: on air a hard oxide skin forms that does not conduct: special clamps are needed. In houses loose aluminium joints have caused many fires: therefore copper there.
+
+Where is copper used? Windings, bus bars, house wiring, earth electrodes: where room is short.
+
+Silver would be the best (106%).
 
 ```remember
-**1.6 times the area, half the weight.** And thicker helps against corona.
+Al: 1.28 × thicker, **½ × the weight**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26490,13 +31854,38 @@ Option (B). The great trap is (D).
 ', '**Answer: (B) half.**
 
 ### The idea
-Pull twice as hard, hangs half as deep.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-Half. The great trap is (C).
+```formula
+$$S = \frac{w\,l^2}{8T}$$
+```
+
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+### This question, step by step
+1. T is below: twice the pull: **half** the sag. Option **(B)**.
+
+### Why not the others
+- **(A)** double: weight. **(D)** four times: span. This is the main trap: three quantities, three different laws.
+- **(C)** no.
+
+Pull a clothes line tighter: it hangs less.
+
+Why not pull it completely straight? For S → 0 the pull would be endless. And the wire breaks at its limit.
+
+How tight is allowed? By Indian rules the safety factor is 2 under the worst conditions (cold and wind), and without wind at 32 °C about 4.5 at first.
+
+So one always looks for a compromise:
+
+- tight: low towers, but danger of breaking, more vibration
+- loose: safe, but high towers
+
+GATE example: sag 4 m at T = 1000. Which T for 2.5 m? $1000\times\dfrac{4}{2.5} = 1600$.
+
+What happens when the wire warms up? It gets longer, the sag grows, and with it T **falls** by itself: S × T stays the same (for equal weight and span) ✓.
 
 ```remember
-**S ∝ 1/T.**
+**S ∝ 1/T**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26504,13 +31893,38 @@ Half. The great trap is (C).
 ', solution_md = '**Answer: (B) half.**
 
 ### The idea
-Pull twice as hard, hangs half as deep.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-Half. The great trap is (C).
+```formula
+$$S = \frac{w\,l^2}{8T}$$
+```
+
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+### This question, step by step
+1. T is below: twice the pull: **half** the sag. Option **(B)**.
+
+### Why not the others
+- **(A)** double: weight. **(D)** four times: span. This is the main trap: three quantities, three different laws.
+- **(C)** no.
+
+Pull a clothes line tighter: it hangs less.
+
+Why not pull it completely straight? For S → 0 the pull would be endless. And the wire breaks at its limit.
+
+How tight is allowed? By Indian rules the safety factor is 2 under the worst conditions (cold and wind), and without wind at 32 °C about 4.5 at first.
+
+So one always looks for a compromise:
+
+- tight: low towers, but danger of breaking, more vibration
+- loose: safe, but high towers
+
+GATE example: sag 4 m at T = 1000. Which T for 2.5 m? $1000\times\dfrac{4}{2.5} = 1600$.
+
+What happens when the wire warms up? It gets longer, the sag grows, and with it T **falls** by itself: S × T stays the same (for equal weight and span) ✓.
 
 ```remember
-**S ∝ 1/T.**
+**S ∝ 1/T**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26540,13 +31954,38 @@ Half. The great trap is (C).
 ', '**Answer: (B) 105 m.**
 
 ### The idea
-From the middle (150) shift towards the lower support by Th/wl.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-$\dfrac{2250\cdot6}{300} = 45$; $150-45$. The great trap is (C): from the higher one.
+```formula
+$$S = \frac{w\,l^2}{8T}$$
+```
+
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+At different heights the lowest point moves towards the lower tower by $\dfrac{Th}{wl}$.
+
+### This question, step by step
+1. $\dfrac{2250\times6}{1\times300} = 45$ m.
+2. $150 - 45 = $ **105 m**, option **(B)**.
+
+### Why not the others
+- **(C) 195** is the distance to the **higher** tower. This is the main trap. $105 + 195 = 300$ ✓.
+- **(A) 150** at equal heights. **(D) 45** only the shift.
+
+Test with the sags:
+
+- lower: $\dfrac{105^2}{2\times2250} = \dfrac{11\,025}{4500} = 2.45$ m
+- higher: $\dfrac{195^2}{4500} = \dfrac{38\,025}{4500} = 8.45$ m
+- difference: 6.0 ✓
+
+This test takes 20 seconds and shows each slip.
+
+Where does the formula come from? $\dfrac{w}{2T}(x_2^2 - x_1^2) = h$, and $x_2^2 - x_1^2 = (x_2 + x_1)(x_2 - x_1) = l(x_2 - x_1)$. So $x_2 - x_1 = \dfrac{2Th}{wl} = 90$. Sum 300, difference 90: 195 and 105 ✓. If you forget the formula, this gives it back.
+
+The clearance in the middle of the span: often asked next: sag from the lowest point to the middle: $\dfrac{45^2}{4500} = 0.45$ m.
 
 ```remember
-**Lower: minus. Higher: plus.**
+Sum l, difference **2Th/wl**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26554,13 +31993,38 @@ $\dfrac{2250\cdot6}{300} = 45$; $150-45$. The great trap is (C): from the higher
 ', solution_md = '**Answer: (B) 105 m.**
 
 ### The idea
-From the middle (150) shift towards the lower support by Th/wl.
+A wire between two towers always hangs down: that is the **sag**. Without sag the pull would be endless.
 
-### This question
-$\dfrac{2250\cdot6}{300} = 45$; $150-45$. The great trap is (C): from the higher one.
+```formula
+$$S = \frac{w\,l^2}{8T}$$
+```
+
+w: weight per metre, l: span, T: pull. Longer or heavier: more. Tighter: less.
+
+At different heights the lowest point moves towards the lower tower by $\dfrac{Th}{wl}$.
+
+### This question, step by step
+1. $\dfrac{2250\times6}{1\times300} = 45$ m.
+2. $150 - 45 = $ **105 m**, option **(B)**.
+
+### Why not the others
+- **(C) 195** is the distance to the **higher** tower. This is the main trap. $105 + 195 = 300$ ✓.
+- **(A) 150** at equal heights. **(D) 45** only the shift.
+
+Test with the sags:
+
+- lower: $\dfrac{105^2}{2\times2250} = \dfrac{11\,025}{4500} = 2.45$ m
+- higher: $\dfrac{195^2}{4500} = \dfrac{38\,025}{4500} = 8.45$ m
+- difference: 6.0 ✓
+
+This test takes 20 seconds and shows each slip.
+
+Where does the formula come from? $\dfrac{w}{2T}(x_2^2 - x_1^2) = h$, and $x_2^2 - x_1^2 = (x_2 + x_1)(x_2 - x_1) = l(x_2 - x_1)$. So $x_2 - x_1 = \dfrac{2Th}{wl} = 90$. Sum 300, difference 90: 195 and 105 ✓. If you forget the formula, this gives it back.
+
+The clearance in the middle of the span: often asked next: sag from the lowest point to the middle: $\dfrac{45^2}{4500} = 0.45$ m.
 
 ```remember
-**Lower: minus. Higher: plus.**
+Sum l, difference **2Th/wl**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26590,13 +32054,40 @@ $\dfrac{2250\cdot6}{300} = 45$; $150-45$. The great trap is (C): from the higher
 ', '**Answer: (C) 2000 kg.**
 
 ### The idea
-Safety 2: use only half of what it could bear.
+A wire must never be used up to its breaking strength. Wind, cold, age and small faults need a reserve: the **safety factor**.
 
-### This question
-2000. The great trap is (A).
+```formula
+$$T = \frac{\text{breaking strength}}{\text{safety factor}}$$
+```
+
+### This question, step by step
+1. $\dfrac{4000}{2} = $ **2000 kg**, option **(C)**.
+
+### Why not the others
+- **(B) 4000** forgets the factor. This is the main trap: then the sag comes out half as large as it is.
+- **(A) 8000** multiplies: the wire would be broken. **(D)** factor 4.
+
+If the strength is given per area: 4200 kg/cm² and 1.2 cm²: 5040 kg. ÷ 5: 1008 kg. So first × area.
+
+The higher the factor, the looser the wire, the larger the sag. With 3: 1333 kg: sag 1.5 times.
+
+Typical values:
+
+| | factor |
+|---|---|
+| line wire | 2 |
+| steel tower | 1.5 to 2 |
+| concrete pole | 2 to 2.5 |
+| wooden pole | 3.5 |
+| crane rope | 5 to 6 |
+| lift rope | 12 |
+
+Where people are in danger or the material is not uniform (wood), the factor is higher.
+
+In most sag tasks this is step 1; many forget it because the breaking strength looks like the T of the formula.
 
 ```remember
-**T = strength ÷ safety.**
+T = strength **÷ safety factor**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26604,13 +32095,40 @@ Safety 2: use only half of what it could bear.
 ', solution_md = '**Answer: (C) 2000 kg.**
 
 ### The idea
-Safety 2: use only half of what it could bear.
+A wire must never be used up to its breaking strength. Wind, cold, age and small faults need a reserve: the **safety factor**.
 
-### This question
-2000. The great trap is (A).
+```formula
+$$T = \frac{\text{breaking strength}}{\text{safety factor}}$$
+```
+
+### This question, step by step
+1. $\dfrac{4000}{2} = $ **2000 kg**, option **(C)**.
+
+### Why not the others
+- **(B) 4000** forgets the factor. This is the main trap: then the sag comes out half as large as it is.
+- **(A) 8000** multiplies: the wire would be broken. **(D)** factor 4.
+
+If the strength is given per area: 4200 kg/cm² and 1.2 cm²: 5040 kg. ÷ 5: 1008 kg. So first × area.
+
+The higher the factor, the looser the wire, the larger the sag. With 3: 1333 kg: sag 1.5 times.
+
+Typical values:
+
+| | factor |
+|---|---|
+| line wire | 2 |
+| steel tower | 1.5 to 2 |
+| concrete pole | 2 to 2.5 |
+| wooden pole | 3.5 |
+| crane rope | 5 to 6 |
+| lift rope | 12 |
+
+Where people are in danger or the material is not uniform (wood), the factor is higher.
+
+In most sag tasks this is step 1; many forget it because the breaking strength looks like the T of the formula.
 
 ```remember
-**T = strength ÷ safety.**
+T = strength **÷ safety factor**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26640,13 +32158,36 @@ Safety 2: use only half of what it could bear.
 ', '**Answer: (B) low-voltage distribution lines.**
 
 ### The idea
-The small spool on the pole in the street.
+| insulator | where |
+|---|---|
+| **pin** | up to 33 kV, straight line |
+| **suspension** (discs) | above 33 kV, hanging, about 11 kV per disc |
+| **strain** | at bends, ends, rivers: discs lying in the line of the pull |
+| **shackle** | low voltage |
+| **post** | substations, under bus bars |
+| stay (egg) | in the stay wire of a pole |
 
-### This question
-Option (B). The great trap is (C): strain strings.
+A shackle (spool) insulator looks like a small bobbin with a groove round it. It is bolted to the pole; the wire lies in the groove.
+
+### This question, step by step
+1. **Low voltage** lines (415 V), option **(B)**.
+
+### Why not the others
+- **(A)** and **(C)**: 220 and 400 kV: strings of discs, for rivers strain strings. This is the main trap: shackle insulators were once also called strain insulators for low voltage.
+- **(D)** bus bars: post insulators.
+
+Look at the poles in your street: four or five wires one below the other, each at a small white or brown spool: that is it.
+
+Two ways to mount: upright or lying: so also for bends and ends.
+
+If a wire breaks loose from the insulator, it falls onto the bracket of the pole, which is earthed: the fuse melts: safer than hanging free.
+
+Today they become rare: bare low-voltage wires are replaced by **AB cable** (aerial bunched: insulated wires twisted together): no stealing, no short circuits by branches.
+
+The pin type can also be used at low voltage, but only in the straight line.
 
 ```remember
-**Shackle: LV, at bends and ends.**
+Spool at the 415 V pole: **shackle**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26654,13 +32195,36 @@ Option (B). The great trap is (C): strain strings.
 ', solution_md = '**Answer: (B) low-voltage distribution lines.**
 
 ### The idea
-The small spool on the pole in the street.
+| insulator | where |
+|---|---|
+| **pin** | up to 33 kV, straight line |
+| **suspension** (discs) | above 33 kV, hanging, about 11 kV per disc |
+| **strain** | at bends, ends, rivers: discs lying in the line of the pull |
+| **shackle** | low voltage |
+| **post** | substations, under bus bars |
+| stay (egg) | in the stay wire of a pole |
 
-### This question
-Option (B). The great trap is (C): strain strings.
+A shackle (spool) insulator looks like a small bobbin with a groove round it. It is bolted to the pole; the wire lies in the groove.
+
+### This question, step by step
+1. **Low voltage** lines (415 V), option **(B)**.
+
+### Why not the others
+- **(A)** and **(C)**: 220 and 400 kV: strings of discs, for rivers strain strings. This is the main trap: shackle insulators were once also called strain insulators for low voltage.
+- **(D)** bus bars: post insulators.
+
+Look at the poles in your street: four or five wires one below the other, each at a small white or brown spool: that is it.
+
+Two ways to mount: upright or lying: so also for bends and ends.
+
+If a wire breaks loose from the insulator, it falls onto the bracket of the pole, which is earthed: the fuse melts: safer than hanging free.
+
+Today they become rare: bare low-voltage wires are replaced by **AB cable** (aerial bunched: insulated wires twisted together): no stealing, no short circuits by branches.
+
+The pin type can also be used at low voltage, but only in the straight line.
 
 ```remember
-**Shackle: LV, at bends and ends.**
+Spool at the 415 V pole: **shackle**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26690,13 +32254,28 @@ Option (B). The great trap is (C): strain strings.
 ', '**Answer: (B) increase the creepage (leakage) distance along the surface.**
 
 ### The idea
-Up and down along the folds is a long way; and under each fold it stays dry.
+In rain and dust a thin conducting film forms on the insulator. A small current creeps along the surface. The longer its way, the smaller it is.
 
-### This question
-Option (B). The great trap is (C).
+### This question, step by step
+1. The folds (sheds, petticoats) make the way along the surface longer without making the insulator taller: **more creepage distance**, option **(B)**.
+2. And below each shed a part stays dry in the rain, as under an umbrella.
+
+### Why not the others
+- **(A)** weight: more. **(C)** capacitance: hardly changes. **(D)** puncture: no. The main trap: puncture strength depends on the thickness inside, not on the outside.
+
+How long must it be? In clean air 16 mm for each kV (line voltage), medium 20, dirty 25, very dirty (sea, cement) 31.
+
+Example 220 kV (highest 245 kV) in a medium region: $245\times20 = 4900$ mm. A disc has about 300 mm: 16 to 17 discs.
+
+Two distances:
+
+- creepage: along the surface: dirt
+- clearance: straight through the air: over-voltage
+
+Most flashovers happen not in heavy rain (that washes) but in **fog and dew** in the early morning after a dry time: dirt + moisture. In northern India many lines trip in January for this reason. Remedy: washing, silicone.
 
 ```remember
-**Dirty air: longer creepage.**
+Folds: a **longer way** along the surface.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26704,13 +32283,28 @@ Option (B). The great trap is (C).
 ', solution_md = '**Answer: (B) increase the creepage (leakage) distance along the surface.**
 
 ### The idea
-Up and down along the folds is a long way; and under each fold it stays dry.
+In rain and dust a thin conducting film forms on the insulator. A small current creeps along the surface. The longer its way, the smaller it is.
 
-### This question
-Option (B). The great trap is (C).
+### This question, step by step
+1. The folds (sheds, petticoats) make the way along the surface longer without making the insulator taller: **more creepage distance**, option **(B)**.
+2. And below each shed a part stays dry in the rain, as under an umbrella.
+
+### Why not the others
+- **(A)** weight: more. **(C)** capacitance: hardly changes. **(D)** puncture: no. The main trap: puncture strength depends on the thickness inside, not on the outside.
+
+How long must it be? In clean air 16 mm for each kV (line voltage), medium 20, dirty 25, very dirty (sea, cement) 31.
+
+Example 220 kV (highest 245 kV) in a medium region: $245\times20 = 4900$ mm. A disc has about 300 mm: 16 to 17 discs.
+
+Two distances:
+
+- creepage: along the surface: dirt
+- clearance: straight through the air: over-voltage
+
+Most flashovers happen not in heavy rain (that washes) but in **fog and dew** in the early morning after a dry time: dirt + moisture. In northern India many lines trip in January for this reason. Remedy: washing, silicone.
 
 ```remember
-**Dirty air: longer creepage.**
+Folds: a **longer way** along the surface.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26740,13 +32334,38 @@ Option (B). The great trap is (C).
 ', '**Answer: (B) 18 kV.**
 
 ### The idea
-The lower disc has a quarter more.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-$8+10$. The great trap is (A): equal.
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+### This question, step by step
+1. $V_2 = 8\times1.25 = 10$ kV.
+2. Together: $8 + 10 = $ **18 kV**, option **(B)**.
+
+### Why not the others
+- **(A) 16** both equal. This is the main trap.
+- **(C) 10** only the lower disc. **(D) 20** twice the lower one.
+
+Efficiency: $\dfrac{18}{2\times10} = 90\%$.
+
+The line voltage: $18\sqrt3 = 31$ kV.
+
+What if the 8 kV were at the **lower** disc? Then the upper: $\dfrac{8}{1.25} = 6.4$: total 14.4. So read which disc is meant: "nearest the cross-arm" = top = $V_1$.
+
+Turned round (common in APSC and GATE): a disc stands at most 11 kV: which voltage may the string have? The lower one is the first to reach it: $V_2 = 11$, $V_1 = 8.8$: 19.8 kV.
+
+m = 0.25 is rather large: small discs near to the tower. Usual are 0.05 to 0.2.
+
+From measured values: $\dfrac{10}{8} = 1.25$: m = 0.25: so one finds m by measuring two voltages (with a sphere gap).
 
 ```remember
-**V₂ = V₁(1 + m).**
+Top disc first, then **× (1 + m)**, then add.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps2-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26754,13 +32373,38 @@ $8+10$. The great trap is (A): equal.
 ', solution_md = '**Answer: (B) 18 kV.**
 
 ### The idea
-The lower disc has a quarter more.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-$8+10$. The great trap is (A): equal.
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+### This question, step by step
+1. $V_2 = 8\times1.25 = 10$ kV.
+2. Together: $8 + 10 = $ **18 kV**, option **(B)**.
+
+### Why not the others
+- **(A) 16** both equal. This is the main trap.
+- **(C) 10** only the lower disc. **(D) 20** twice the lower one.
+
+Efficiency: $\dfrac{18}{2\times10} = 90\%$.
+
+The line voltage: $18\sqrt3 = 31$ kV.
+
+What if the 8 kV were at the **lower** disc? Then the upper: $\dfrac{8}{1.25} = 6.4$: total 14.4. So read which disc is meant: "nearest the cross-arm" = top = $V_1$.
+
+Turned round (common in APSC and GATE): a disc stands at most 11 kV: which voltage may the string have? The lower one is the first to reach it: $V_2 = 11$, $V_1 = 8.8$: 19.8 kV.
+
+m = 0.25 is rather large: small discs near to the tower. Usual are 0.05 to 0.2.
+
+From measured values: $\dfrac{10}{8} = 1.25$: m = 0.25: so one finds m by measuring two voltages (with a sphere gap).
 
 ```remember
-**V₂ = V₁(1 + m).**
+Top disc first, then **× (1 + m)**, then add.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps2-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26790,13 +32434,43 @@ $8+10$. The great trap is (A): equal.
 ', '**Answer: (B) decreases with the number of discs.**
 
 ### The idea
-The longer the string, the more stray paths, the more unequal.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-Option (B). The great trap is (A): the total voltage does rise.
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+Each further disc brings one more joint, and with it one more leak to the tower. The lowest disc has to carry them all. So the difference between top and bottom grows.
+
+### This question, step by step
+1. More discs: **lower** efficiency, option **(B)**.
+
+### Why not the others
+- **(A)** higher: the main trap: the string as a whole does stand more voltage, but not in proportion.
+- **(C)** and **(D)** no.
+
+With m = 0.1:
+
+| discs | total | last | efficiency |
+|---|---|---|---|
+| 1 | 1 | 1 | 100% |
+| 2 | 2.1 | 1.1 | 95% |
+| 3 | 3.41 | 1.31 | 87% |
+| 4 | 5.06 | 1.65 | 77% |
+| 5 | 7.2 | 2.16 | 67% |
+
+So the voltage that the string can stand (last disc = 11 kV): 11, 21, 28.6, 33.7, 36.7 kV: each new disc brings less: the fifth only 3 kV.
+
+If this went on, 24 discs for 400 kV would be senseless. In reality long strings have a guard ring and bundles, and m is smaller: there each disc brings its share.
+
+So a shorter string has the better efficiency: but of course not the greater strength.
 
 ```remember
-**Long string: low efficiency.**
+More discs, more leaks: efficiency **falls**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26804,13 +32478,43 @@ Option (B). The great trap is (A): the total voltage does rise.
 ', solution_md = '**Answer: (B) decreases with the number of discs.**
 
 ### The idea
-The longer the string, the more stray paths, the more unequal.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-Option (B). The great trap is (A): the total voltage does rise.
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+Each further disc brings one more joint, and with it one more leak to the tower. The lowest disc has to carry them all. So the difference between top and bottom grows.
+
+### This question, step by step
+1. More discs: **lower** efficiency, option **(B)**.
+
+### Why not the others
+- **(A)** higher: the main trap: the string as a whole does stand more voltage, but not in proportion.
+- **(C)** and **(D)** no.
+
+With m = 0.1:
+
+| discs | total | last | efficiency |
+|---|---|---|---|
+| 1 | 1 | 1 | 100% |
+| 2 | 2.1 | 1.1 | 95% |
+| 3 | 3.41 | 1.31 | 87% |
+| 4 | 5.06 | 1.65 | 77% |
+| 5 | 7.2 | 2.16 | 67% |
+
+So the voltage that the string can stand (last disc = 11 kV): 11, 21, 28.6, 33.7, 36.7 kV: each new disc brings less: the fifth only 3 kV.
+
+If this went on, 24 discs for 400 kV would be senseless. In reality long strings have a guard ring and bundles, and m is smaller: there each disc brings its share.
+
+So a shorter string has the better efficiency: but of course not the greater strength.
 
 ```remember
-**Long string: low efficiency.**
+More discs, more leaks: efficiency **falls**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26840,13 +32544,43 @@ Option (B). The great trap is (A): the total voltage does rise.
 ', '**Answer: (B) using longer cross-arms.**
 
 ### The idea
-Farther from the tower: fewer stray paths.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-Option (B). The great trap is (C): at the wrong end.
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+The trouble comes from the capacitance to the tower. A capacitor gets smaller with distance. So move the string away from the tower.
+
+### This question, step by step
+1. **Longer cross-arm**: smaller m, option **(B)**.
+
+### Why not the others
+- **(A)** shorter and **(D)** more shunt capacitance: both make it worse: same thing said twice. This is the main trap.
+- **(C)** largest disc at the arm: wrong end.
+
+How much? From m = 0.2 to 0.1: three discs: 78% → 87%.
+
+The limit: m of about 0.1. A longer arm costs steel, weight and a wider strip of land. So not without end.
+
+The best result comes from all three methods together.
+
+Compare what each one attacks:
+
+- arm: makes the leak smaller
+- larger disc: makes the most loaded one stronger
+- ring: gives back what leaks
+
+In questions "which one does **not** improve it?" the usual wrong ones: larger shunt capacitance, more discs, disc with the largest C above.
+
+String efficiency as such does not cost energy: it is no efficiency like that of a motor. It only tells how well the insulators are used.
 
 ```remember
-**Longer arm, grading, guard ring.**
+Longer arm → **m smaller** → more equal.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26854,13 +32588,43 @@ Option (B). The great trap is (C): at the wrong end.
 ', solution_md = '**Answer: (B) using longer cross-arms.**
 
 ### The idea
-Farther from the tower: fewer stray paths.
+Each disc is a small capacitor. And each metal joint between two discs has another small capacitor to the tower (**shunt**, ratio m). These shunt capacitors also need current. It all comes from the line end. So the disc **nearest the line** carries the most current: it gets the most voltage.
 
-### This question
-Option (B). The great trap is (C): at the wrong end.
+```formula
+$$V_2 = V_1(1 + m),\qquad V_3 = V_1(1 + 3m + m^2)$$
+```
+
+```formula
+$$\text{string efficiency} = \frac{\text{voltage of the whole string}}{n\times\text{voltage of the disc nearest the line}}$$
+```
+
+The trouble comes from the capacitance to the tower. A capacitor gets smaller with distance. So move the string away from the tower.
+
+### This question, step by step
+1. **Longer cross-arm**: smaller m, option **(B)**.
+
+### Why not the others
+- **(A)** shorter and **(D)** more shunt capacitance: both make it worse: same thing said twice. This is the main trap.
+- **(C)** largest disc at the arm: wrong end.
+
+How much? From m = 0.2 to 0.1: three discs: 78% → 87%.
+
+The limit: m of about 0.1. A longer arm costs steel, weight and a wider strip of land. So not without end.
+
+The best result comes from all three methods together.
+
+Compare what each one attacks:
+
+- arm: makes the leak smaller
+- larger disc: makes the most loaded one stronger
+- ring: gives back what leaks
+
+In questions "which one does **not** improve it?" the usual wrong ones: larger shunt capacitance, more discs, disc with the largest C above.
+
+String efficiency as such does not cost energy: it is no efficiency like that of a motor. It only tells how well the insulators are used.
 
 ```remember
-**Longer arm, grading, guard ring.**
+Longer arm → **m smaller** → more equal.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26890,13 +32654,40 @@ Option (B). The great trap is (C): at the wrong end.
 ', '**Answer: (B) reduces the effect of lightning and switching surges.**
 
 ### The idea
-A surge spends its strength in the glow.
+If the field at the surface of a wire is stronger than the air can stand (30 kV/cm peak), the air there breaks down: a violet glow, a hiss, a smell of ozone: **corona**. It costs energy, disturbs radio and eats the wire.
 
-### This question
-Option (B). The great trap is (D): it is itself a loss.
+```formula
+$$V_d = 21.1\,m_0\,\delta\,r\,\ln\frac Dr\ \text{ kV per phase (rms)}$$
+```
+
+Corona is mostly a nuisance. But two things are good:
+
+- a high surge (lightning, switching) makes strong corona on its way: this eats its energy: the peak gets lower
+- the glowing air conducts: the wire seems thicker: the field at its surface falls: it limits itself
+
+### This question, step by step
+1. **Weakens surges**, option **(B)**.
+
+### Why not the others
+- **(D)** reduces losses: just the opposite. **(C)** radio noise: gets more. **(A)** power factor: no.
+- The main trap: the question asks for the one good side; the others are its bad sides turned round.
+
+It acts like a safety valve: normally closed, it opens at too high a pressure.
+
+By numbers: a surge of 2000 kV may be down to 1200 after some kilometres.
+
+The bad sides:
+
+- loss (above all in rain)
+- radio and TV noise
+- ozone and acid eat the wire
+- third harmonics in the current: disturb telephone lines
+- noise
+
+So the designer chooses the wire in such a way that in fair weather there is **no** corona at normal voltage, but a surge finds it. That is the art: $V_d$ just 10 to 20% above the working voltage.
 
 ```remember
-**Corona: a natural safety valve.**
+Its one good deed: **damps surges**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26904,13 +32695,40 @@ Option (B). The great trap is (D): it is itself a loss.
 ', solution_md = '**Answer: (B) reduces the effect of lightning and switching surges.**
 
 ### The idea
-A surge spends its strength in the glow.
+If the field at the surface of a wire is stronger than the air can stand (30 kV/cm peak), the air there breaks down: a violet glow, a hiss, a smell of ozone: **corona**. It costs energy, disturbs radio and eats the wire.
 
-### This question
-Option (B). The great trap is (D): it is itself a loss.
+```formula
+$$V_d = 21.1\,m_0\,\delta\,r\,\ln\frac Dr\ \text{ kV per phase (rms)}$$
+```
+
+Corona is mostly a nuisance. But two things are good:
+
+- a high surge (lightning, switching) makes strong corona on its way: this eats its energy: the peak gets lower
+- the glowing air conducts: the wire seems thicker: the field at its surface falls: it limits itself
+
+### This question, step by step
+1. **Weakens surges**, option **(B)**.
+
+### Why not the others
+- **(D)** reduces losses: just the opposite. **(C)** radio noise: gets more. **(A)** power factor: no.
+- The main trap: the question asks for the one good side; the others are its bad sides turned round.
+
+It acts like a safety valve: normally closed, it opens at too high a pressure.
+
+By numbers: a surge of 2000 kV may be down to 1200 after some kilometres.
+
+The bad sides:
+
+- loss (above all in rain)
+- radio and TV noise
+- ozone and acid eat the wire
+- third harmonics in the current: disturb telephone lines
+- noise
+
+So the designer chooses the wire in such a way that in fair weather there is **no** corona at normal voltage, but a surge finds it. That is the art: $V_d$ just 10 to 20% above the working voltage.
 
 ```remember
-**Corona: a natural safety valve.**
+Its one good deed: **damps surges**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26940,13 +32758,35 @@ Option (B). The great trap is (D): it is itself a loss.
 ', '**Answer: (A) $\dfrac{3.92\,b}{273 + t}$.**
 
 ### The idea
-More pressure: denser. Warmer: thinner. So b on top, T below.
+How dense is the air? Gas law: density ∝ pressure ÷ absolute temperature. So b above, 273 + t below.
 
-### This question
-Option (A). The great trap is (C): exchanged.
+```formula
+$$\delta = \frac{3.92\,b}{273 + t}$$
+```
+
+(b in **cm** of mercury)
+
+### This question, step by step
+1. Test: 76 cm, 25 °C: $\dfrac{3.92\times76}{298} = \dfrac{297.9}{298} = 1$ ✓. Option **(A)**.
+
+### Why not the others
+- **(B)** turned round: warmer air would be denser. This is the main trap.
+- **(C)** exchanges b and t. **(D)** multiplies.
+
+If you forget the 3.92: choose it so that δ = 1 at 76 cm and 25 °C: $\dfrac{298}{76} = 3.92$ ✓.
+
+If the pressure is in mm: 0.392. In millibar: 0.294. Watch the unit.
+
+Example: 70 cm, 35 °C: $\dfrac{274.4}{308} = 0.89$: corona begins at 89%.
+
+Per 1000 m of height: about 8 cm less mercury: 10% less density.
+
+The same δ is used at other places: flashover voltage of insulators, sphere gaps in the laboratory: measured values are brought to standard air with it. Also power of wind: ∝ density.
+
+Humid air: not in the formula: there is another correction for it.
 
 ```remember
-**76 cm, 25 °C: δ = 1.**
+**3.92 b/(273 + t)**: normal air = 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26954,13 +32794,35 @@ Option (A). The great trap is (C): exchanged.
 ', solution_md = '**Answer: (A) $\dfrac{3.92\,b}{273 + t}$.**
 
 ### The idea
-More pressure: denser. Warmer: thinner. So b on top, T below.
+How dense is the air? Gas law: density ∝ pressure ÷ absolute temperature. So b above, 273 + t below.
 
-### This question
-Option (A). The great trap is (C): exchanged.
+```formula
+$$\delta = \frac{3.92\,b}{273 + t}$$
+```
+
+(b in **cm** of mercury)
+
+### This question, step by step
+1. Test: 76 cm, 25 °C: $\dfrac{3.92\times76}{298} = \dfrac{297.9}{298} = 1$ ✓. Option **(A)**.
+
+### Why not the others
+- **(B)** turned round: warmer air would be denser. This is the main trap.
+- **(C)** exchanges b and t. **(D)** multiplies.
+
+If you forget the 3.92: choose it so that δ = 1 at 76 cm and 25 °C: $\dfrac{298}{76} = 3.92$ ✓.
+
+If the pressure is in mm: 0.392. In millibar: 0.294. Watch the unit.
+
+Example: 70 cm, 35 °C: $\dfrac{274.4}{308} = 0.89$: corona begins at 89%.
+
+Per 1000 m of height: about 8 cm less mercury: 10% less density.
+
+The same δ is used at other places: flashover voltage of insulators, sphere gaps in the laboratory: measured values are brought to standard air with it. Also power of wind: ∝ density.
+
+Humid air: not in the formula: there is another correction for it.
 
 ```remember
-**76 cm, 25 °C: δ = 1.**
+**3.92 b/(273 + t)**: normal air = 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26990,13 +32852,37 @@ Option (A). The great trap is (C): exchanged.
 ', '**Answer: (C) higher than the critical disruptive voltage.**
 
 ### The idea
-First it begins, then one sees it.
+If the field at the surface of a wire is stronger than the air can stand (30 kV/cm peak), the air there breaks down: a violet glow, a hiss, a smell of ozone: **corona**. It costs energy, disturbs radio and eats the wire.
 
-### This question
-Option (C). The great trap is (A).
+```formula
+$$V_d = 21.1\,m_0\,\delta\,r\,\ln\frac Dr\ \text{ kV per phase (rms)}$$
+```
+
+Disruptive: the first electrons are torn loose right at the surface. But to **see** light, a thicker layer of air must glow: the field must be strong enough also a bit away from the wire. This needs more voltage.
+
+```formula
+$$V_v = 21.1\,m_v\,\delta\,r\left(1 + \frac{0.3}{\sqrt{\delta r}}\right)\ln\frac Dr$$
+```
+
+### This question, step by step
+1. The bracket is larger than 1: **higher**, option **(C)**.
+
+### Why not the others
+- **(A)** lower: the main trap.
+- **(B)** and **(D)** no.
+
+How much higher? For r = 1 cm: 1.3 times. For r = 0.5: 1.42. For thick wires less.
+
+Example: $V_d = 97$ kV: visible from about 126.
+
+The order: first the hiss and the loss, then the light.
+
+So a line can have corona loss although nothing can be seen. That is why one measures with special cameras for ultraviolet light: they show it even by day: weak insulators and loose clamps are found that way.
+
+Roughness: $m_0$: 1 smooth, 0.92 to 0.98 weathered, 0.80 to 0.87 stranded. $m_v$: 0.7 to 0.75 for spots, 0.8 for the whole wire.
 
 ```remember
-**Start, then glow.**
+First **hear**, then see: V_v > V_d.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -27004,13 +32890,37 @@ Option (C). The great trap is (A).
 ', solution_md = '**Answer: (C) higher than the critical disruptive voltage.**
 
 ### The idea
-First it begins, then one sees it.
+If the field at the surface of a wire is stronger than the air can stand (30 kV/cm peak), the air there breaks down: a violet glow, a hiss, a smell of ozone: **corona**. It costs energy, disturbs radio and eats the wire.
 
-### This question
-Option (C). The great trap is (A).
+```formula
+$$V_d = 21.1\,m_0\,\delta\,r\,\ln\frac Dr\ \text{ kV per phase (rms)}$$
+```
+
+Disruptive: the first electrons are torn loose right at the surface. But to **see** light, a thicker layer of air must glow: the field must be strong enough also a bit away from the wire. This needs more voltage.
+
+```formula
+$$V_v = 21.1\,m_v\,\delta\,r\left(1 + \frac{0.3}{\sqrt{\delta r}}\right)\ln\frac Dr$$
+```
+
+### This question, step by step
+1. The bracket is larger than 1: **higher**, option **(C)**.
+
+### Why not the others
+- **(A)** lower: the main trap.
+- **(B)** and **(D)** no.
+
+How much higher? For r = 1 cm: 1.3 times. For r = 0.5: 1.42. For thick wires less.
+
+Example: $V_d = 97$ kV: visible from about 126.
+
+The order: first the hiss and the loss, then the light.
+
+So a line can have corona loss although nothing can be seen. That is why one measures with special cameras for ultraviolet light: they show it even by day: weak insulators and loose clamps are found that way.
+
+Roughness: $m_0$: 1 smooth, 0.92 to 0.98 weathered, 0.80 to 0.87 stranded. $m_v$: 0.7 to 0.75 for spots, 0.8 for the whole wire.
 
 ```remember
-**Start, then glow.**
+First **hear**, then see: V_v > V_d.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -27040,13 +32950,37 @@ Option (C). The great trap is (A).
 ', '**Answer: (B) $(V - V_d)^2$.**
 
 ### The idea
-Only what is above the limit counts, and squared.
+Peek''s formula for the loss:
 
-### This question
-Option (B). The great trap is (C).
+```formula
+$$P = \frac{241\times10^{-5}}{\delta}\,(f + 25)\sqrt{\frac rD}\,(V - V_d)^2\ \text{ kW/km/phase}$$
+```
+
+### This question, step by step
+1. **$(V - V_d)^2$**, option **(B)**.
+
+### Why not the others
+- **(C) V²** is the main trap: only the part **above** the threshold counts.
+- **(A)** without the square. **(D)** no.
+
+Below $V_d$: no loss at all. Above it grows fast.
+
+Example: $V_d$ = 100 kV per phase.
+
+| V | (V − V_d)² | loss |
+|---|---|---|
+| 105 | 25 | 1 |
+| 110 | 100 | 4 |
+| 120 | 400 | 16 |
+
+So 9% more voltage (110 → 120) makes four times the loss. Therefore the voltage of EHV lines is held within +5%.
+
+The usual task: loss at two voltages given, find $V_d$: take the root: $\dfrac{V_1 - V_d}{V_2 - V_d} = \sqrt{\dfrac{P_1}{P_2}}$. Example: 53 kW at 106 kV, 98 kW at 110.9: root 0.735: $V_d = \dfrac{106 - 0.735\times110.9}{0.265} = 92$ kV. All per phase! If line values are given, first ÷ √3.
+
+In rain $V_d$ falls to 80%: at 110: $(110 - 80)^2 = 900$: nine times as much.
 
 ```remember
-**Below V_d: no loss (in fair weather).**
+Only what is **above V_d**, squared.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps2-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -27054,13 +32988,37 @@ Option (B). The great trap is (C).
 ', solution_md = '**Answer: (B) $(V - V_d)^2$.**
 
 ### The idea
-Only what is above the limit counts, and squared.
+Peek''s formula for the loss:
 
-### This question
-Option (B). The great trap is (C).
+```formula
+$$P = \frac{241\times10^{-5}}{\delta}\,(f + 25)\sqrt{\frac rD}\,(V - V_d)^2\ \text{ kW/km/phase}$$
+```
+
+### This question, step by step
+1. **$(V - V_d)^2$**, option **(B)**.
+
+### Why not the others
+- **(C) V²** is the main trap: only the part **above** the threshold counts.
+- **(A)** without the square. **(D)** no.
+
+Below $V_d$: no loss at all. Above it grows fast.
+
+Example: $V_d$ = 100 kV per phase.
+
+| V | (V − V_d)² | loss |
+|---|---|---|
+| 105 | 25 | 1 |
+| 110 | 100 | 4 |
+| 120 | 400 | 16 |
+
+So 9% more voltage (110 → 120) makes four times the loss. Therefore the voltage of EHV lines is held within +5%.
+
+The usual task: loss at two voltages given, find $V_d$: take the root: $\dfrac{V_1 - V_d}{V_2 - V_d} = \sqrt{\dfrac{P_1}{P_2}}$. Example: 53 kW at 106 kV, 98 kW at 110.9: root 0.735: $V_d = \dfrac{106 - 0.735\times110.9}{0.265} = 92$ kV. All per phase! If line values are given, first ÷ √3.
+
+In rain $V_d$ falls to 80%: at 110: $(110 - 80)^2 = 900$: nine times as much.
 
 ```remember
-**Below V_d: no loss (in fair weather).**
+Only what is **above V_d**, squared.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps2-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28828,32 +34786,70 @@ Insulation resistance: length ×4 → resistance **÷4**. Only the copper adds u
 ', '**Answer: (A) the pressure of oil or gas will avoid the formation of voids.**
 
 ### The idea
-The cable warms and cools, and small bubbles form in the paper. In them the field is strongest and the air weakest: they spark and eat the paper. Pressure keeps them filled.
+| voltage | cable |
+|---|---|
+| up to 1 kV | PVC |
+| up to **11 kV** | belted (three cores, one belt) |
+| 22 to 66 kV | **screened** (H, SL) |
+| above 66 kV | pressure: **oil or gas filled**; today XLPE |
 
-### This question
-Option (A). The great trap is (C): the result, not the reason.
+Paper soaked with oil: when the cable gets warm, everything expands; when it cools down, small holes stay: **voids**. In such a hole there is thin gas. The field there is stronger than in the paper around (small ε), and gas is weaker: it sparks. Day after day this eats the paper, until it breaks down.
 
-```remember
-**The enemy in the cable: the bubble.**
-```
+### This question, step by step
+1. Under pressure the oil or gas fills each hole at once: **no voids**. Option **(A)**.
+
+### Why not the others
+- **(C)** "withstand high voltage": this is the result, not the reason. This is the main trap.
+- **(D)** oil is an insulator, but the pressure is needed for the holes. **(B)** strength: armour.
+
+How strong? In a void with ε = 1 inside paper with ε = 3.5 the field is 3.5 times as high.
+
+Kinds: oil-filled (a channel in the core, tanks along the way, 3 to 5 bar), gas pressure (nitrogen or SF₆, 14 bar).
+
+Compare a tyre: soft with little air, firm under pressure.
+
+The limits: paper without pressure 66 kV, with pressure 400 kV and more. Today **XLPE** up to 500 kV without any oil: easier to lay, no leaking. There too one takes great care that no void arises in making.
 
 **Asked before (APSC):** APSC UTO (Electrical) 2025 Q77, word for word.
+
+```remember
+Pressure → **no voids** → no sparking inside.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The extra high-tension cables are usually filled with thin oil under pressure or gas filled because'), stem_md = 'The extra high-tension cables are usually filled with thin oil under pressure or gas filled because
 ', solution_md = '**Answer: (A) the pressure of oil or gas will avoid the formation of voids.**
 
 ### The idea
-The cable warms and cools, and small bubbles form in the paper. In them the field is strongest and the air weakest: they spark and eat the paper. Pressure keeps them filled.
+| voltage | cable |
+|---|---|
+| up to 1 kV | PVC |
+| up to **11 kV** | belted (three cores, one belt) |
+| 22 to 66 kV | **screened** (H, SL) |
+| above 66 kV | pressure: **oil or gas filled**; today XLPE |
 
-### This question
-Option (A). The great trap is (C): the result, not the reason.
+Paper soaked with oil: when the cable gets warm, everything expands; when it cools down, small holes stay: **voids**. In such a hole there is thin gas. The field there is stronger than in the paper around (small ε), and gas is weaker: it sparks. Day after day this eats the paper, until it breaks down.
 
-```remember
-**The enemy in the cable: the bubble.**
-```
+### This question, step by step
+1. Under pressure the oil or gas fills each hole at once: **no voids**. Option **(A)**.
+
+### Why not the others
+- **(C)** "withstand high voltage": this is the result, not the reason. This is the main trap.
+- **(D)** oil is an insulator, but the pressure is needed for the holes. **(B)** strength: armour.
+
+How strong? In a void with ε = 1 inside paper with ε = 3.5 the field is 3.5 times as high.
+
+Kinds: oil-filled (a channel in the core, tanks along the way, 3 to 5 bar), gas pressure (nitrogen or SF₆, 14 bar).
+
+Compare a tyre: soft with little air, firm under pressure.
+
+The limits: paper without pressure 66 kV, with pressure 400 kV and more. Today **XLPE** up to 500 kV without any oil: easier to lay, no leaking. There too one takes great care that no void arises in making.
 
 **Asked before (APSC):** APSC UTO (Electrical) 2025 Q77, word for word.
+
+```remember
+Pressure → **no voids** → no sparking inside.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -28882,13 +34878,34 @@ Option (A). The great trap is (C): the result, not the reason.
 ', '**Answer: (B) keep moisture and gases out of the insulation.**
 
 ### The idea
-A raincoat for the paper.
+From inside to outside an underground cable has:
 
-### This question
-Option (B). The great trap is (A): the steel armour.
+| layer | job |
+|---|---|
+| **conductor** | carries the current |
+| **insulation** (paper, PVC, XLPE) | holds the voltage |
+| **metal sheath** (lead, aluminium) | keeps water and gas out |
+| **bedding** | soft layer between sheath and armour |
+| **armour** (steel wire or tape) | against spades and stones |
+| **serving** | keeps the armour from rusting |
+
+### This question, step by step
+1. Paper is like a sponge: a little water, and it is no insulator any more. So a tube of metal round it without a gap: **against moisture**. Option **(B)**.
+
+### Why not the others
+- **(A)** strength: armour. This is the main trap: metal sounds strong; but lead is so soft that one can scratch it with a nail.
+- **(C)** return current: no (it only carries fault currents). **(D)** no.
+
+Why lead? It can be pressed on at a low temperature, bends easily, does not rust. Disadvantage: heavy, and cracks when shaken for a long time (bridges, railways): then with a bit of antimony or tin.
+
+Aluminium: lighter, stronger, cheaper: but needs good protection against rust.
+
+Plastic cables (PVC, XLPE) up to 33 kV need no lead sheath: the material itself takes hardly any water. But XLPE under water for years grows fine tree-like cracks ("water trees"): so for high voltage they get a metal tape as well.
+
+The sheath is earthed: it holds the field inside. In single-core cables a voltage is induced in it, by the current in the core.
 
 ```remember
-**Sheath: water. Armour: spade.**
+Sheath: **raincoat**. Armour: helmet.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28896,13 +34913,34 @@ Option (B). The great trap is (A): the steel armour.
 ', solution_md = '**Answer: (B) keep moisture and gases out of the insulation.**
 
 ### The idea
-A raincoat for the paper.
+From inside to outside an underground cable has:
 
-### This question
-Option (B). The great trap is (A): the steel armour.
+| layer | job |
+|---|---|
+| **conductor** | carries the current |
+| **insulation** (paper, PVC, XLPE) | holds the voltage |
+| **metal sheath** (lead, aluminium) | keeps water and gas out |
+| **bedding** | soft layer between sheath and armour |
+| **armour** (steel wire or tape) | against spades and stones |
+| **serving** | keeps the armour from rusting |
+
+### This question, step by step
+1. Paper is like a sponge: a little water, and it is no insulator any more. So a tube of metal round it without a gap: **against moisture**. Option **(B)**.
+
+### Why not the others
+- **(A)** strength: armour. This is the main trap: metal sounds strong; but lead is so soft that one can scratch it with a nail.
+- **(C)** return current: no (it only carries fault currents). **(D)** no.
+
+Why lead? It can be pressed on at a low temperature, bends easily, does not rust. Disadvantage: heavy, and cracks when shaken for a long time (bridges, railways): then with a bit of antimony or tin.
+
+Aluminium: lighter, stronger, cheaper: but needs good protection against rust.
+
+Plastic cables (PVC, XLPE) up to 33 kV need no lead sheath: the material itself takes hardly any water. But XLPE under water for years grows fine tree-like cracks ("water trees"): so for high voltage they get a metal tape as well.
+
+The sheath is earthed: it holds the field inside. In single-core cables a voltage is induced in it, by the current in the core.
 
 ```remember
-**Sheath: water. Armour: spade.**
+Sheath: **raincoat**. Armour: helmet.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28932,13 +34970,39 @@ Option (B). The great trap is (A): the steel armour.
 ', '**Answer: (A) protect the cable from mechanical injury.**
 
 ### The idea
-Steel wires against stones and spades.
+From inside to outside an underground cable has:
 
-### This question
-Option (A). The great trap is (D): the sheath.
+| layer | job |
+|---|---|
+| **conductor** | carries the current |
+| **insulation** (paper, PVC, XLPE) | holds the voltage |
+| **metal sheath** (lead, aluminium) | keeps water and gas out |
+| **bedding** | soft layer between sheath and armour |
+| **armour** (steel wire or tape) | against spades and stones |
+| **serving** | keeps the armour from rusting |
+
+### This question, step by step
+1. Steel wires or tapes: against spades, stones, pulling when it is laid: **mechanical injury**, option **(A)**.
+
+### Why not the others
+- **(D)** moisture: the sheath. This is the main trap.
+- **(B)** insulation and **(C)** dielectric loss: other layers.
+
+Two kinds:
+
+- **tape** armour: against pressure: cable lying in the ground
+- **wire** armour: also takes **pull**: steep hills, shafts, sea
+
+A catch: for a **single-core** ac cable no steel armour! The alternating field of the core would magnetise the steel: hysteresis and eddy currents: hot. In a three-core cable the three currents add up to zero, and outside there is hardly any field. If a single core must have armour: aluminium or bronze.
+
+Under the armour lies the bedding (jute, tape), so that it does not cut the sheath. Above it the serving against rust.
+
+Names of cables tell it: 3½C × 95 mm², XLPE, **armoured**: A2XFY: A aluminium, 2X XLPE, F flat strip armour, Y PVC cover.
+
+In a building in pipes one can do without armour.
 
 ```remember
-**From inside: core, insulation, sheath, bedding, armour, serving.**
+Armour: **against the spade**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28946,13 +35010,39 @@ Option (A). The great trap is (D): the sheath.
 ', solution_md = '**Answer: (A) protect the cable from mechanical injury.**
 
 ### The idea
-Steel wires against stones and spades.
+From inside to outside an underground cable has:
 
-### This question
-Option (A). The great trap is (D): the sheath.
+| layer | job |
+|---|---|
+| **conductor** | carries the current |
+| **insulation** (paper, PVC, XLPE) | holds the voltage |
+| **metal sheath** (lead, aluminium) | keeps water and gas out |
+| **bedding** | soft layer between sheath and armour |
+| **armour** (steel wire or tape) | against spades and stones |
+| **serving** | keeps the armour from rusting |
+
+### This question, step by step
+1. Steel wires or tapes: against spades, stones, pulling when it is laid: **mechanical injury**, option **(A)**.
+
+### Why not the others
+- **(D)** moisture: the sheath. This is the main trap.
+- **(B)** insulation and **(C)** dielectric loss: other layers.
+
+Two kinds:
+
+- **tape** armour: against pressure: cable lying in the ground
+- **wire** armour: also takes **pull**: steep hills, shafts, sea
+
+A catch: for a **single-core** ac cable no steel armour! The alternating field of the core would magnetise the steel: hysteresis and eddy currents: hot. In a three-core cable the three currents add up to zero, and outside there is hardly any field. If a single core must have armour: aluminium or bronze.
+
+Under the armour lies the bedding (jute, tape), so that it does not cut the sheath. Above it the serving against rust.
+
+Names of cables tell it: 3½C × 95 mm², XLPE, **armoured**: A2XFY: A aluminium, 2X XLPE, F flat strip armour, Y PVC cover.
+
+In a building in pipes one can do without armour.
 
 ```remember
-**From inside: core, insulation, sheath, bedding, armour, serving.**
+Armour: **against the spade**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28982,13 +35072,36 @@ Option (A). The great trap is (D): the sheath.
 ', '**Answer: (B) 11 kV.**
 
 ### The idea
-In a belted cable the field also runs **along** the paper layers, where it is weak.
+| voltage | cable |
+|---|---|
+| up to 1 kV | PVC |
+| up to **11 kV** | belted (three cores, one belt) |
+| 22 to 66 kV | **screened** (H, SL) |
+| above 66 kV | pressure: **oil or gas filled**; today XLPE |
 
-### This question
-11 kV. The great trap is (C): screened ones.
+In a belted cable each core has its own paper, then all three together get one more layer: the **belt**. The field does not go straight from each core outwards: it also runs along the layers of paper (**tangential**). Along the layers paper is ten times weaker than across.
+
+### This question, step by step
+1. So only up to about **11 kV** (at the most 22). Option **(B)**.
+
+### Why not the others
+- **(C) 66**: screened cables. This is the main trap: one step further in the table.
+- **(A)** too low. **(D)** pressure cables.
+
+What else is weak? The gaps between the three round cores are filled with jute: voids: there it starts to spark.
+
+The way out was found by M. Höchstädter in 1920 (**H** cable): a thin layer of metal round each core, joined to earth. Then each core has its own radial field: no tangential stress. Up to 66 kV.
+
+| | belted | H type | SL type |
+|---|---|---|---|
+| field | mixed | radial | radial |
+| own screen per core | no | yes | yes, a lead sheath each |
+| up to | 11 (22) kV | 66 kV | 66 kV |
+
+A picture: wood is easily split along the fibre, hardly across it.
 
 ```remember
-**Belted 11, screened 33 to 66, pressure above.**
+Belted: **11 kV**, because of the tangential stress.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28996,13 +35109,36 @@ In a belted cable the field also runs **along** the paper layers, where it is we
 ', solution_md = '**Answer: (B) 11 kV.**
 
 ### The idea
-In a belted cable the field also runs **along** the paper layers, where it is weak.
+| voltage | cable |
+|---|---|
+| up to 1 kV | PVC |
+| up to **11 kV** | belted (three cores, one belt) |
+| 22 to 66 kV | **screened** (H, SL) |
+| above 66 kV | pressure: **oil or gas filled**; today XLPE |
 
-### This question
-11 kV. The great trap is (C): screened ones.
+In a belted cable each core has its own paper, then all three together get one more layer: the **belt**. The field does not go straight from each core outwards: it also runs along the layers of paper (**tangential**). Along the layers paper is ten times weaker than across.
+
+### This question, step by step
+1. So only up to about **11 kV** (at the most 22). Option **(B)**.
+
+### Why not the others
+- **(C) 66**: screened cables. This is the main trap: one step further in the table.
+- **(A)** too low. **(D)** pressure cables.
+
+What else is weak? The gaps between the three round cores are filled with jute: voids: there it starts to spark.
+
+The way out was found by M. Höchstädter in 1920 (**H** cable): a thin layer of metal round each core, joined to earth. Then each core has its own radial field: no tangential stress. Up to 66 kV.
+
+| | belted | H type | SL type |
+|---|---|---|---|
+| field | mixed | radial | radial |
+| own screen per core | no | yes | yes, a lead sheath each |
+| up to | 11 (22) kV | 66 kV | 66 kV |
+
+A picture: wood is easily split along the fibre, hardly across it.
 
 ```remember
-**Belted 11, screened 33 to 66, pressure above.**
+Belted: **11 kV**, because of the tangential stress.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29032,13 +35168,36 @@ In a belted cable the field also runs **along** the paper layers, where it is we
 ', '**Answer: (A) purely radial.**
 
 ### The idea
-Each core has its own earthed coat: the field goes straight outward.
+| voltage | cable |
+|---|---|
+| up to 1 kV | PVC |
+| up to **11 kV** | belted (three cores, one belt) |
+| 22 to 66 kV | **screened** (H, SL) |
+| above 66 kV | pressure: **oil or gas filled**; today XLPE |
 
-### This question
-Radial. The great trap is (D): belted.
+Each core is wrapped in a thin metal foil that is earthed. The field starts at the core and ends at this foil, which is equally far away on all sides.
+
+### This question, step by step
+1. Like the spokes of a wheel: **purely radial**, option **(A)**.
+
+### Why not the others
+- **(D)** partly tangential: belted cable. This is the main trap: it is the fault that the screen cures.
+- **(B)** and **(C)** no.
+
+Why is radial good? Paper is wound in layers round the core. Across the layers it stands about 10 times more than along them. A radial field goes straight across.
+
+More advantages of the H type:
+
+- the foil has fine holes, so that the oil gets in everywhere: no voids
+- metal carries the heat away: more current
+- a fault goes to earth, not from phase to phase: smaller and easier to find
+
+The capacitance is then simple: each core is a single-core cable of its own: $C_c = 0$: $C_N = C_s$.
+
+XLPE cables of 11 kV and above are always made so: core, thin semiconducting layer, XLPE, semiconducting layer, copper tape. The semiconducting layers smooth the surface of the strands.
 
 ```remember
-**H for Hochstadter.**
+Own earthed screen: field like **spokes**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29046,13 +35205,36 @@ Radial. The great trap is (D): belted.
 ', solution_md = '**Answer: (A) purely radial.**
 
 ### The idea
-Each core has its own earthed coat: the field goes straight outward.
+| voltage | cable |
+|---|---|
+| up to 1 kV | PVC |
+| up to **11 kV** | belted (three cores, one belt) |
+| 22 to 66 kV | **screened** (H, SL) |
+| above 66 kV | pressure: **oil or gas filled**; today XLPE |
 
-### This question
-Radial. The great trap is (D): belted.
+Each core is wrapped in a thin metal foil that is earthed. The field starts at the core and ends at this foil, which is equally far away on all sides.
+
+### This question, step by step
+1. Like the spokes of a wheel: **purely radial**, option **(A)**.
+
+### Why not the others
+- **(D)** partly tangential: belted cable. This is the main trap: it is the fault that the screen cures.
+- **(B)** and **(C)** no.
+
+Why is radial good? Paper is wound in layers round the core. Across the layers it stands about 10 times more than along them. A radial field goes straight across.
+
+More advantages of the H type:
+
+- the foil has fine holes, so that the oil gets in everywhere: no voids
+- metal carries the heat away: more current
+- a fault goes to earth, not from phase to phase: smaller and easier to find
+
+The capacitance is then simple: each core is a single-core cable of its own: $C_c = 0$: $C_N = C_s$.
+
+XLPE cables of 11 kV and above are always made so: core, thin semiconducting layer, XLPE, semiconducting layer, copper tape. The semiconducting layers smooth the surface of the strands.
 
 ```remember
-**H for Hochstadter.**
+Own earthed screen: field like **spokes**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29082,13 +35264,39 @@ Radial. The great trap is (D): belted.
 ', '**Answer: (B) higher capacitance and lower inductance.**
 
 ### The idea
-Close together: much capacitance, little loop.
+Compare the distances:
 
-### This question
-Option (B). The great trap is (A): turned round.
+| | overhead | cable |
+|---|---|---|
+| between wires | metres | centimetres |
+| between them | air, ε = 1 | insulation, ε = 2.3 to 4 |
+
+```formula
+$$C \propto \frac{\varepsilon_r}{\ln(D/r)},\qquad L \propto \ln\frac Dr$$
+```
+
+### This question, step by step
+1. D small: C **large**, L **small**: option **(B)**.
+
+### Why not the others
+- **(A)** just reversed. This is the main trap.
+- **(C)** both high: not possible: D works in opposite ways. **(D)** no.
+
+By numbers per km: overhead 220 kV: L = 1.3 mH, C = 9 nF. Cable: L = 0.4 mH, C = 200 nF: twenty times more.
+
+What follows?
+
+- large charging current: at 220 kV about 8 A per km: after 40 to 80 km the cable is full with it alone: therefore long sea cables use **dc**
+- voltage rises at no load: shunt reactors are needed
+- surge impedance $\sqrt{L/C}$: 40 Ω instead of 400
+- waves run slower: half the speed of light
+
+The natural load is ten times higher than that of a line, but heat allows only a part: so a cable always works below it and **makes** reactive power.
+
+Cost: 5 to 10 times an overhead line.
 
 ```remember
-**So long AC cables drown in charging current.**
+Near together: **C large, L small**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29096,13 +35304,39 @@ Option (B). The great trap is (A): turned round.
 ', solution_md = '**Answer: (B) higher capacitance and lower inductance.**
 
 ### The idea
-Close together: much capacitance, little loop.
+Compare the distances:
 
-### This question
-Option (B). The great trap is (A): turned round.
+| | overhead | cable |
+|---|---|---|
+| between wires | metres | centimetres |
+| between them | air, ε = 1 | insulation, ε = 2.3 to 4 |
+
+```formula
+$$C \propto \frac{\varepsilon_r}{\ln(D/r)},\qquad L \propto \ln\frac Dr$$
+```
+
+### This question, step by step
+1. D small: C **large**, L **small**: option **(B)**.
+
+### Why not the others
+- **(A)** just reversed. This is the main trap.
+- **(C)** both high: not possible: D works in opposite ways. **(D)** no.
+
+By numbers per km: overhead 220 kV: L = 1.3 mH, C = 9 nF. Cable: L = 0.4 mH, C = 200 nF: twenty times more.
+
+What follows?
+
+- large charging current: at 220 kV about 8 A per km: after 40 to 80 km the cable is full with it alone: therefore long sea cables use **dc**
+- voltage rises at no load: shunt reactors are needed
+- surge impedance $\sqrt{L/C}$: 40 Ω instead of 400
+- waves run slower: half the speed of light
+
+The natural load is ten times higher than that of a line, but heat allows only a part: so a cable always works below it and **makes** reactive power.
+
+Cost: 5 to 10 times an overhead line.
 
 ```remember
-**So long AC cables drown in charging current.**
+Near together: **C large, L small**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29132,32 +35366,78 @@ Option (B). The great trap is (A): turned round.
 ', '**Answer: (B) 2·5 MΩ.**
 
 ### The idea
-More length: more places to leak, side by side.
+The leakage current flows from the core **outwards** to the sheath, not along the cable. The longer the cable, the more ways out: the smaller the insulation resistance.
 
-### This question
-A quarter. The great trap is (A): as with the conductor.
-
-```remember
-**R_ins ∝ 1/l.**
+```formula
+$$R = \frac{\rho}{2\pi l}\ln\frac Rr$$
 ```
 
+### This question, step by step
+1. 8 m is 4 times 2 m. Four pieces side by side for the leakage current: parallel.
+2. $\dfrac{10}{4} = $ **2.5 MΩ**, option **(B)**.
+
+### Why not the others
+- **(A) 40** multiplies, as with a wire. This is the main trap: but here the current runs across, not along.
+- **(C)** and **(D)** no.
+
+A garden hose with fine pores: twice as long, twice as much water seeps out.
+
+R × l is constant: $10\times2 = 20 = 2.5\times8$ ✓. So values are given as "MΩ · km". In the test book: 400 MΩ·km: a cable of 5 km may have 80 MΩ, and is still good. Without the length the value says nothing.
+
+Two resistances of the same cable:
+
+| | conductor | insulation |
+|---|---|---|
+| size | below 1 Ω | MΩ |
+| with length | ∝ l | ∝ 1/l |
+| with temperature | up | down |
+
+The **capacitance** grows with the length. So R × C does not depend on the length: it equals $\rho\varepsilon$: a property of the material only: the time in which a charged cable discharges by itself.
+
 **Asked before (APSC):** APSC Range Forest Officer 2025 Q54, word for word.
+
+```remember
+Insulation: **l × 4 → R ÷ 4**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of'), stem_md = 'If the insulation resistance of 2 m long sample of a cable is 10 MΩ, then an 8 m long sample of the same will have an insulation resistance of
 ', solution_md = '**Answer: (B) 2·5 MΩ.**
 
 ### The idea
-More length: more places to leak, side by side.
+The leakage current flows from the core **outwards** to the sheath, not along the cable. The longer the cable, the more ways out: the smaller the insulation resistance.
 
-### This question
-A quarter. The great trap is (A): as with the conductor.
-
-```remember
-**R_ins ∝ 1/l.**
+```formula
+$$R = \frac{\rho}{2\pi l}\ln\frac Rr$$
 ```
 
+### This question, step by step
+1. 8 m is 4 times 2 m. Four pieces side by side for the leakage current: parallel.
+2. $\dfrac{10}{4} = $ **2.5 MΩ**, option **(B)**.
+
+### Why not the others
+- **(A) 40** multiplies, as with a wire. This is the main trap: but here the current runs across, not along.
+- **(C)** and **(D)** no.
+
+A garden hose with fine pores: twice as long, twice as much water seeps out.
+
+R × l is constant: $10\times2 = 20 = 2.5\times8$ ✓. So values are given as "MΩ · km". In the test book: 400 MΩ·km: a cable of 5 km may have 80 MΩ, and is still good. Without the length the value says nothing.
+
+Two resistances of the same cable:
+
+| | conductor | insulation |
+|---|---|---|
+| size | below 1 Ω | MΩ |
+| with length | ∝ l | ∝ 1/l |
+| with temperature | up | down |
+
+The **capacitance** grows with the length. So R × C does not depend on the length: it equals $\rho\varepsilon$: a property of the material only: the time in which a charged cable discharges by itself.
+
 **Asked before (APSC):** APSC Range Forest Officer 2025 Q54, word for word.
+
+```remember
+Insulation: **l × 4 → R ÷ 4**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29186,32 +35466,68 @@ A quarter. The great trap is (A): as with the conductor.
 ', '**Answer: (A) 234 MΩ.**
 
 ### The idea
-The leak goes from the core outward through a ring: that gives a logarithm.
+The leakage current flows from the core **outwards** to the sheath, not along the cable. The longer the cable, the more ways out: the smaller the insulation resistance.
 
-### This question
-r = 0.5, R = 0.9. $\dfrac{5\cdot10^{12}}{2\pi\cdot2000}\cdot0.588 = 234$ M. The great trap: diameter plus thickness (1.4).
-
-```remember
-**R = r + thickness.**
+```formula
+$$R = \frac{\rho}{2\pi l}\ln\frac Rr$$
 ```
 
+### This question, step by step
+1. r = 0.5 cm, R = 0.5 + 0.4 = 0.9 cm: $\dfrac Rr = 1.8$, ln = 0.588.
+2. $2\pi l = 6.283\times2000 = 12\,566$ m.
+3. $\dfrac{5\times10^{12}\times0.588}{12\,566} = 2.34\times10^8 = $ **234 MΩ**, option **(A)**.
+
+### Why not the others
+- **(B) 117** halves: diameter and radius mixed. **(C) 468** doubles. This is the main trap: 1 cm is the **diameter**, but 0.4 cm is added once to the radius.
+- **(D)** no.
+
+The examiner helps: he gives ln 1.8. If your ratio is not 1.8, you have made a slip. (With 1.4 or 2.6 one has mixed up something.)
+
+The units of R and r cancel: cm are allowed. But l must be in metres, since ρ is in Ω·m.
+
+In the head: $5\times0.588 = 2.94$. $\dfrac{2.94}{12.57} = 0.234$ ✓.
+
+What current leaks at 11 kV? $\dfrac{11\,000}{234\times10^6} = 47$ µA: half a watt. Nothing, compared with the charging current of some ampere.
+
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q79, word for word.
+
+```remember
+R = r **+ thickness**; then ρ/(2πl) · ln.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0·4 cm. If the specific resistance of insulation is $5 \times 10^{12}$ Ω-m,...'), stem_md = 'A single-core cable has a conductor diameter of 1 cm and insulation thickness of 0·4 cm. If the specific resistance of insulation is $5 \times 10^{12}$ Ω-m, then the insulation resistance of 2 km cable will be (take $\log_e 1·8 = 0·588$)
 ', solution_md = '**Answer: (A) 234 MΩ.**
 
 ### The idea
-The leak goes from the core outward through a ring: that gives a logarithm.
+The leakage current flows from the core **outwards** to the sheath, not along the cable. The longer the cable, the more ways out: the smaller the insulation resistance.
 
-### This question
-r = 0.5, R = 0.9. $\dfrac{5\cdot10^{12}}{2\pi\cdot2000}\cdot0.588 = 234$ M. The great trap: diameter plus thickness (1.4).
-
-```remember
-**R = r + thickness.**
+```formula
+$$R = \frac{\rho}{2\pi l}\ln\frac Rr$$
 ```
 
+### This question, step by step
+1. r = 0.5 cm, R = 0.5 + 0.4 = 0.9 cm: $\dfrac Rr = 1.8$, ln = 0.588.
+2. $2\pi l = 6.283\times2000 = 12\,566$ m.
+3. $\dfrac{5\times10^{12}\times0.588}{12\,566} = 2.34\times10^8 = $ **234 MΩ**, option **(A)**.
+
+### Why not the others
+- **(B) 117** halves: diameter and radius mixed. **(C) 468** doubles. This is the main trap: 1 cm is the **diameter**, but 0.4 cm is added once to the radius.
+- **(D)** no.
+
+The examiner helps: he gives ln 1.8. If your ratio is not 1.8, you have made a slip. (With 1.4 or 2.6 one has mixed up something.)
+
+The units of R and r cancel: cm are allowed. But l must be in metres, since ρ is in Ω·m.
+
+In the head: $5\times0.588 = 2.94$. $\dfrac{2.94}{12.57} = 0.234$ ✓.
+
+What current leaks at 11 kV? $\dfrac{11\,000}{234\times10^6} = 47$ µA: half a watt. Nothing, compared with the charging current of some ampere.
+
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q79, word for word.
+
+```remember
+R = r **+ thickness**; then ρ/(2πl) · ln.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29240,13 +35556,40 @@ r = 0.5, R = 0.9. $\dfrac{5\cdot10^{12}}{2\pi\cdot2000}\cdot0.588 = 234$ M. The 
 ', '**Answer: (A) increases.**
 
 ### The idea
-A longer way out for the leak.
+The leakage current flows from the core **outwards** to the sheath, not along the cable. The longer the cable, the more ways out: the smaller the insulation resistance.
 
-### This question
-Option (A). The great trap is (B): that is for more **length**.
+```formula
+$$R = \frac{\rho}{2\pi l}\ln\frac Rr$$
+```
+
+### This question, step by step
+1. Thicker wall: longer way for the leakage: **increases**, option **(A)**.
+
+### Why not the others
+- **(B)** decreases: would hold for the **length**. This is the main trap.
+- **(C)** and **(D)** no.
+
+But how much? Not in proportion, only with the logarithm:
+
+| thickness (core r = 1 cm) | R/r | ln |
+|---|---|---|
+| 1 cm | 2 | 0.69 |
+| 2 cm | 3 | 1.10 |
+| 3 cm | 4 | 1.39 |
+| 7 cm | 8 | 2.08 |
+
+So double the thickness gives only 1.6 times. The outer layers are wide: many ways side by side: they add little.
+
+The same holds for the stress at the core: thicker insulation lowers it only slowly. And for the capacitance: it falls slowly.
+
+So one cannot help oneself endlessly with thickness: at the same time the cable gets stiff, dear and keeps the heat inside: it can carry less current. Therefore better materials (XLPE) instead of thicker ones.
+
+11 kV XLPE: 3.6 mm. 33 kV: 8.8 mm. 220 kV: 27 mm.
+
+A flat plate would be different: there R ∝ thickness.
 
 ```remember
-**Thicker up, longer down.**
+Thicker: more, but only as **ln**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29254,13 +35597,40 @@ Option (A). The great trap is (B): that is for more **length**.
 ', solution_md = '**Answer: (A) increases.**
 
 ### The idea
-A longer way out for the leak.
+The leakage current flows from the core **outwards** to the sheath, not along the cable. The longer the cable, the more ways out: the smaller the insulation resistance.
 
-### This question
-Option (A). The great trap is (B): that is for more **length**.
+```formula
+$$R = \frac{\rho}{2\pi l}\ln\frac Rr$$
+```
+
+### This question, step by step
+1. Thicker wall: longer way for the leakage: **increases**, option **(A)**.
+
+### Why not the others
+- **(B)** decreases: would hold for the **length**. This is the main trap.
+- **(C)** and **(D)** no.
+
+But how much? Not in proportion, only with the logarithm:
+
+| thickness (core r = 1 cm) | R/r | ln |
+|---|---|---|
+| 1 cm | 2 | 0.69 |
+| 2 cm | 3 | 1.10 |
+| 3 cm | 4 | 1.39 |
+| 7 cm | 8 | 2.08 |
+
+So double the thickness gives only 1.6 times. The outer layers are wide: many ways side by side: they add little.
+
+The same holds for the stress at the core: thicker insulation lowers it only slowly. And for the capacitance: it falls slowly.
+
+So one cannot help oneself endlessly with thickness: at the same time the cable gets stiff, dear and keeps the heat inside: it can carry less current. Therefore better materials (XLPE) instead of thicker ones.
+
+11 kV XLPE: 3.6 mm. 33 kV: 8.8 mm. 220 kV: 27 mm.
+
+A flat plate would be different: there R ∝ thickness.
 
 ```remember
-**Thicker up, longer down.**
+Thicker: more, but only as **ln**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29290,13 +35660,31 @@ Option (A). The great trap is (B): that is for more **length**.
 ', '**Answer: (B) megger.**
 
 ### The idea
-Megaohms need a high voltage to drive any current at all.
+Millions of ohms: an ordinary multimeter with its 9 V battery drives only millionths of an ampere through: nothing to see. One needs a high voltage: the **megger** makes 500 to 5000 V by itself (crank or battery).
 
-### This question
-Megger. The great trap is (C): for very small ohms.
+### This question, step by step
+1. **Megger**, option **(B)**.
+
+### Why not the others
+- **(C)** Kelvin double bridge: below 1 Ω. **(A)** Wheatstone: 1 Ω to 100 kΩ. This is the main trap: also "resistance".
+- **(D)** potentiometer: voltages.
+
+| resistance | instrument |
+|---|---|
+| below 1 Ω | Kelvin bridge |
+| 1 Ω to 0.1 MΩ | Wheatstone |
+| above 0.1 MΩ | **megger**, loss of charge |
+
+Which voltage? House wiring: 500 V dc, at least 1 MΩ (in practice 0.5 as the lowest). 11 kV cable: 2500 or 5000 V.
+
+How is it done? Switch off, **discharge**, separate both ends. Between core and sheath for one minute. The value climbs slowly: the cable is charged like a capacitor. The ratio of 10 min to 1 min (polarisation index) should be above 2: dry.
+
+Afterwards discharge again: a long cable keeps its charge for minutes: deadly.
+
+The guard terminal keeps the current that creeps over the dirty surface away from the measurement.
 
 ```remember
-**Megger = megohm meter.**
+MΩ: **megger**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29304,13 +35692,31 @@ Megger. The great trap is (C): for very small ohms.
 ', solution_md = '**Answer: (B) megger.**
 
 ### The idea
-Megaohms need a high voltage to drive any current at all.
+Millions of ohms: an ordinary multimeter with its 9 V battery drives only millionths of an ampere through: nothing to see. One needs a high voltage: the **megger** makes 500 to 5000 V by itself (crank or battery).
 
-### This question
-Megger. The great trap is (C): for very small ohms.
+### This question, step by step
+1. **Megger**, option **(B)**.
+
+### Why not the others
+- **(C)** Kelvin double bridge: below 1 Ω. **(A)** Wheatstone: 1 Ω to 100 kΩ. This is the main trap: also "resistance".
+- **(D)** potentiometer: voltages.
+
+| resistance | instrument |
+|---|---|
+| below 1 Ω | Kelvin bridge |
+| 1 Ω to 0.1 MΩ | Wheatstone |
+| above 0.1 MΩ | **megger**, loss of charge |
+
+Which voltage? House wiring: 500 V dc, at least 1 MΩ (in practice 0.5 as the lowest). 11 kV cable: 2500 or 5000 V.
+
+How is it done? Switch off, **discharge**, separate both ends. Between core and sheath for one minute. The value climbs slowly: the cable is charged like a capacitor. The ratio of 10 min to 1 min (polarisation index) should be above 2: dry.
+
+Afterwards discharge again: a long cable keeps its charge for minutes: deadly.
+
+The guard terminal keeps the current that creeps over the dirty surface away from the measurement.
 
 ```remember
-**Megger = megohm meter.**
+MΩ: **megger**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29340,13 +35746,31 @@ Megger. The great trap is (C): for very small ohms.
 ', '**Answer: (B) is doubled.**
 
 ### The idea
-Twice the area of the plates.
+A cable is a rolled-up capacitor: core = one plate, sheath = the other. Longer: larger plates.
 
-### This question
-Double. The great trap is (A): insulation resistance.
+```formula
+$$C = \frac{2\pi\varepsilon_0\varepsilon_r\,l}{\ln(R/r)}$$
+```
+
+### This question, step by step
+1. C ∝ l: **doubled**, option **(B)**.
+
+### Why not the others
+- **(A)** halved: this is the insulation resistance. This is the main trap.
+- **(C)** and **(D)** no.
+
+The charging current doubles too, and with it the reactive power: at 33 kV about 1 A per km, at 220 kV 8 A.
+
+So there is a **critical length**: where the charging current alone is as large as the current the cable may carry. Example: 400 A allowed, 8 A per km: 50 km: then nothing is left for the load. With reactors in between one gets farther; or with dc: no charging current at all.
+
+A handy form: $C = \dfrac{0.0556\,\varepsilon_r}{\ln(R/r)}$ µF per km. For ε = 2.3 (XLPE), ratio 2: 0.18 µF/km.
+
+With log₁₀: $\dfrac{0.0241\,\varepsilon_r}{\log(R/r)}$.
+
+Energy in 10 km at 33 kV (19 kV peak 27): $\frac12\times1.8\times10^{-6}\times(27\,000)^2 = 656$ J: more than a heart defibrillator: discharge before touching!
 
 ```remember
-**C ∝ l, R_ins ∝ 1/l.**
+C ∝ **length**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29354,13 +35778,31 @@ Double. The great trap is (A): insulation resistance.
 ', solution_md = '**Answer: (B) is doubled.**
 
 ### The idea
-Twice the area of the plates.
+A cable is a rolled-up capacitor: core = one plate, sheath = the other. Longer: larger plates.
 
-### This question
-Double. The great trap is (A): insulation resistance.
+```formula
+$$C = \frac{2\pi\varepsilon_0\varepsilon_r\,l}{\ln(R/r)}$$
+```
+
+### This question, step by step
+1. C ∝ l: **doubled**, option **(B)**.
+
+### Why not the others
+- **(A)** halved: this is the insulation resistance. This is the main trap.
+- **(C)** and **(D)** no.
+
+The charging current doubles too, and with it the reactive power: at 33 kV about 1 A per km, at 220 kV 8 A.
+
+So there is a **critical length**: where the charging current alone is as large as the current the cable may carry. Example: 400 A allowed, 8 A per km: 50 km: then nothing is left for the load. With reactors in between one gets farther; or with dc: no charging current at all.
+
+A handy form: $C = \dfrac{0.0556\,\varepsilon_r}{\ln(R/r)}$ µF per km. For ε = 2.3 (XLPE), ratio 2: 0.18 µF/km.
+
+With log₁₀: $\dfrac{0.0241\,\varepsilon_r}{\log(R/r)}$.
+
+Energy in 10 km at 33 kV (19 kV peak 27): $\frac12\times1.8\times10^{-6}\times(27\,000)^2 = 656$ J: more than a heart defibrillator: discharge before touching!
 
 ```remember
-**C ∝ l, R_ins ∝ 1/l.**
+C ∝ **length**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29390,13 +35832,35 @@ Double. The great trap is (A): insulation resistance.
 ', '**Answer: (A) at the surface of the conductor.**
 
 ### The idea
-There all the lines are closest together.
+The field starts at the thin core and spreads out to the wide sheath. At the core all lines are crowded: there it is strongest.
 
-### This question
-Option (A). The great trap is (B): the smallest.
+```formula
+$$g = \frac{V}{x\ln(R/r)},\quad g_{max} = \frac{V}{r\ln(R/r)}\ \text{(core)},\quad g_{min} = \frac{V}{R\ln(R/r)}\ \text{(sheath)}$$
+```
+
+### This question, step by step
+1. x smallest: at the **surface of the conductor**, option **(A)**.
+
+### Why not the others
+- **(B)** at the sheath: smallest. This is the main trap.
+- **(D)** uniform: only between flat plates. **(C)** no.
+
+Like light round a lamp: near it bright, far away weak. Here it falls with 1/x.
+
+By numbers: r = 1, R = 3 cm, 33 kV: core: $\dfrac{33}{1.1} = 30$ kV/cm. Sheath: 10. Three times less. So the outer insulation is hardly used: a waste. That is why one thinks about grading.
+
+A breakdown therefore starts at the core. Sharp edges of single strands make it worse: a smooth semiconducting layer over the strands helps.
+
+How can one lower it?
+
+- thicker core (or a hollow one, or an aluminium instead of a copper one)
+- thicker insulation (helps little)
+- grading
+
+Hot cable: the resistance of the insulation falls near the warm core: with **dc** the stress then moves outwards: at full load it can be largest at the sheath! With ac the capacitance decides: always at the core.
 
 ```remember
-**g ∝ 1/x.**
+Strongest where it is **narrow**: at the core.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29404,13 +35868,35 @@ Option (A). The great trap is (B): the smallest.
 ', solution_md = '**Answer: (A) at the surface of the conductor.**
 
 ### The idea
-There all the lines are closest together.
+The field starts at the thin core and spreads out to the wide sheath. At the core all lines are crowded: there it is strongest.
 
-### This question
-Option (A). The great trap is (B): the smallest.
+```formula
+$$g = \frac{V}{x\ln(R/r)},\quad g_{max} = \frac{V}{r\ln(R/r)}\ \text{(core)},\quad g_{min} = \frac{V}{R\ln(R/r)}\ \text{(sheath)}$$
+```
+
+### This question, step by step
+1. x smallest: at the **surface of the conductor**, option **(A)**.
+
+### Why not the others
+- **(B)** at the sheath: smallest. This is the main trap.
+- **(D)** uniform: only between flat plates. **(C)** no.
+
+Like light round a lamp: near it bright, far away weak. Here it falls with 1/x.
+
+By numbers: r = 1, R = 3 cm, 33 kV: core: $\dfrac{33}{1.1} = 30$ kV/cm. Sheath: 10. Three times less. So the outer insulation is hardly used: a waste. That is why one thinks about grading.
+
+A breakdown therefore starts at the core. Sharp edges of single strands make it worse: a smooth semiconducting layer over the strands helps.
+
+How can one lower it?
+
+- thicker core (or a hollow one, or an aluminium instead of a copper one)
+- thicker insulation (helps little)
+- grading
+
+Hot cable: the resistance of the insulation falls near the warm core: with **dc** the stress then moves outwards: at full load it can be largest at the sheath! With ac the capacitance decides: always at the core.
 
 ```remember
-**g ∝ 1/x.**
+Strongest where it is **narrow**: at the core.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29440,13 +35926,40 @@ Option (A). The great trap is (B): the smallest.
 ', '**Answer: (B) 33 kV/cm.**
 
 ### The idea
-V over r · ln(R/r).
+The field starts at the thin core and spreads out to the wide sheath. At the core all lines are crowded: there it is strongest.
 
-### This question
-ln e = 1: 33. The great trap is (A): at the sheath.
+```formula
+$$g = \frac{V}{x\ln(R/r)},\quad g_{max} = \frac{V}{r\ln(R/r)}\ \text{(core)},\quad g_{min} = \frac{V}{R\ln(R/r)}\ \text{(sheath)}$$
+```
+
+### This question, step by step
+1. $\ln\dfrac{2.718}{1} = 1$.
+2. $g_{max} = \dfrac{33}{1\times1} = $ **33 kV/cm**, option **(B)**.
+
+### Why not the others
+- **(A) 12.1** at the sheath: $\dfrac{33}{2.718}$. This is the main trap.
+- **(C) 89.7** multiplies. **(D) 16.5** halves.
+
+R/r = e is no accident: it is the most economical size: for a given voltage and a given outer size the stress is the smallest possible. Then simply $g_{max} = \dfrac Vr$.
+
+Test of the neighbours, R = 2.718 fixed:
+
+| r | r·ln(R/r) | g |
+|---|---|---|
+| 0.7 | 0.950 | 34.7 |
+| **1.0** | 1.000 | **33.0** |
+| 1.4 | 0.929 | 35.5 |
+
+Smaller or thicker core: both times worse ✓. Thin: the field is crowded. Thick: too little room for the insulation.
+
+As the curve is flat, a ratio between 2 and 3.5 is nearly as good.
+
+Is 33 kV the rms value? Then the peak is 46.7 kV/cm. Paper stands 200 and more, but one works with 40 to 50 because of ageing.
+
+If 33 kV is the line voltage of three phases: first ÷ √3: 19 kV/cm. Here "core to sheath" is stated.
 
 ```remember
-**R = e·r: g = V/r.**
+R/r = e: **g_max = V/r**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29454,13 +35967,40 @@ ln e = 1: 33. The great trap is (A): at the sheath.
 ', solution_md = '**Answer: (B) 33 kV/cm.**
 
 ### The idea
-V over r · ln(R/r).
+The field starts at the thin core and spreads out to the wide sheath. At the core all lines are crowded: there it is strongest.
 
-### This question
-ln e = 1: 33. The great trap is (A): at the sheath.
+```formula
+$$g = \frac{V}{x\ln(R/r)},\quad g_{max} = \frac{V}{r\ln(R/r)}\ \text{(core)},\quad g_{min} = \frac{V}{R\ln(R/r)}\ \text{(sheath)}$$
+```
+
+### This question, step by step
+1. $\ln\dfrac{2.718}{1} = 1$.
+2. $g_{max} = \dfrac{33}{1\times1} = $ **33 kV/cm**, option **(B)**.
+
+### Why not the others
+- **(A) 12.1** at the sheath: $\dfrac{33}{2.718}$. This is the main trap.
+- **(C) 89.7** multiplies. **(D) 16.5** halves.
+
+R/r = e is no accident: it is the most economical size: for a given voltage and a given outer size the stress is the smallest possible. Then simply $g_{max} = \dfrac Vr$.
+
+Test of the neighbours, R = 2.718 fixed:
+
+| r | r·ln(R/r) | g |
+|---|---|---|
+| 0.7 | 0.950 | 34.7 |
+| **1.0** | 1.000 | **33.0** |
+| 1.4 | 0.929 | 35.5 |
+
+Smaller or thicker core: both times worse ✓. Thin: the field is crowded. Thick: too little room for the insulation.
+
+As the curve is flat, a ratio between 2 and 3.5 is nearly as good.
+
+Is 33 kV the rms value? Then the peak is 46.7 kV/cm. Paper stands 200 and more, but one works with 40 to 50 because of ageing.
+
+If 33 kV is the line voltage of three phases: first ÷ √3: 19 kV/cm. Here "core to sheath" is stated.
 
 ```remember
-**R = e·r: g = V/r.**
+R/r = e: **g_max = V/r**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29490,13 +36030,35 @@ ln e = 1: 33. The great trap is (A): at the sheath.
 ', '**Answer: (C) $e$ (= 2.718).**
 
 ### The idea
-Thin core: sharp field. Thick core: little insulation left. In between lies the best.
+The field starts at the thin core and spreads out to the wide sheath. At the core all lines are crowded: there it is strongest.
 
-### This question
-e. The great trap is (B).
+```formula
+$$g = \frac{V}{x\ln(R/r)},\quad g_{max} = \frac{V}{r\ln(R/r)}\ \text{(core)},\quad g_{min} = \frac{V}{R\ln(R/r)}\ \text{(sheath)}$$
+```
+
+The outer size R is given (money, trench). How thick should the core be? Thin: field crowded. Thick: little insulation. In between lies the best: smallest $g_{max}$.
+
+### This question, step by step
+1. $g_{max} = \dfrac{V}{r\ln(R/r)}$ is smallest when $r\ln\dfrac Rr$ is largest.
+2. Derivative: $\ln\dfrac Rr - 1 = 0$: $\dfrac Rr = $ **e = 2.718**, option **(C)**.
+
+### Why not the others
+- **(B) 2** near it, but no. **(A)** 1: no insulation. **(D)** √3: no. The main trap: guessing 2.
+
+Then $g_{max} = \dfrac Vr$, and $r = \dfrac{V}{g_{max}}$: core diameter $d = \dfrac{2V}{g_{max}}$.
+
+In practice: for low voltage the core comes out much too thin for the current: so there the current decides, not this rule. For high voltage the core comes out thicker than the current needs: then one takes
+
+- aluminium instead of copper
+- a hollow core (with oil inside)
+- copper wires round a lead tube
+
+Example: 132 kV: V phase 76 kV rms = 108 peak, 60 kV/cm: r = 1.8 cm: 10 cm² of copper: far more than needed.
+
+e appears because of the ln: the same as with "1/e" in many best-choice problems.
 
 ```remember
-**R/r = e.**
+Best cable: **R = e · r**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29504,13 +36066,35 @@ e. The great trap is (B).
 ', solution_md = '**Answer: (C) $e$ (= 2.718).**
 
 ### The idea
-Thin core: sharp field. Thick core: little insulation left. In between lies the best.
+The field starts at the thin core and spreads out to the wide sheath. At the core all lines are crowded: there it is strongest.
 
-### This question
-e. The great trap is (B).
+```formula
+$$g = \frac{V}{x\ln(R/r)},\quad g_{max} = \frac{V}{r\ln(R/r)}\ \text{(core)},\quad g_{min} = \frac{V}{R\ln(R/r)}\ \text{(sheath)}$$
+```
+
+The outer size R is given (money, trench). How thick should the core be? Thin: field crowded. Thick: little insulation. In between lies the best: smallest $g_{max}$.
+
+### This question, step by step
+1. $g_{max} = \dfrac{V}{r\ln(R/r)}$ is smallest when $r\ln\dfrac Rr$ is largest.
+2. Derivative: $\ln\dfrac Rr - 1 = 0$: $\dfrac Rr = $ **e = 2.718**, option **(C)**.
+
+### Why not the others
+- **(B) 2** near it, but no. **(A)** 1: no insulation. **(D)** √3: no. The main trap: guessing 2.
+
+Then $g_{max} = \dfrac Vr$, and $r = \dfrac{V}{g_{max}}$: core diameter $d = \dfrac{2V}{g_{max}}$.
+
+In practice: for low voltage the core comes out much too thin for the current: so there the current decides, not this rule. For high voltage the core comes out thicker than the current needs: then one takes
+
+- aluminium instead of copper
+- a hollow core (with oil inside)
+- copper wires round a lead tube
+
+Example: 132 kV: V phase 76 kV rms = 108 peak, 60 kV/cm: r = 1.8 cm: 10 cm² of copper: far more than needed.
+
+e appears because of the ln: the same as with "1/e" in many best-choice problems.
 
 ```remember
-**R/r = e.**
+Best cable: **R = e · r**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29540,13 +36124,33 @@ e. The great trap is (B).
 ', '**Answer: (C) 30 kV/cm.**
 
 ### The idea
-Three times as near, three times as strong.
+The field starts at the thin core and spreads out to the wide sheath. At the core all lines are crowded: there it is strongest.
 
-### This question
-30. The great trap is (D): squared.
+```formula
+$$g = \frac{V}{x\ln(R/r)},\quad g_{max} = \frac{V}{r\ln(R/r)}\ \text{(core)},\quad g_{min} = \frac{V}{R\ln(R/r)}\ \text{(sheath)}$$
+```
+
+g ∝ 1/x: three times as far away, a third of the stress.
+
+### This question, step by step
+1. $g_{max} = 10\times3 = $ **30 kV/cm**, option **(C)**.
+
+### Why not the others
+- **(A) 3.3** divides: the maximum would be smaller than the minimum. This is the main trap.
+- **(D) 90** squares: that would be for a sphere (1/x²). **(B)** no.
+
+g × x is the same everywhere: at the core $30\times1$, at the sheath $10\times3$, in the middle (x = 2) $15\times2$ ✓.
+
+The voltage, if r = 1 cm: $g_{max}\,r\ln3 = 30\times1.0986 = 33$ kV.
+
+And the **average** stress: $\dfrac{33}{3 - 1} = 16.5$ kV/cm: not the mean of 10 and 30.
+
+So the material at the core works 3 times as hard as that at the sheath. With grading one could bring it to 20 or so.
+
+GATE turns it round: "$g_{max}$ = 40, $g_{min}$ = 10, core diameter 2 cm: thickness of the insulation?" $\dfrac Rr = 4$: R = 4: thickness 3 cm. And the voltage: $40\times1\times1.386 = 55$ kV.
 
 ```remember
-**g_max/g_min = R/r.**
+$\dfrac{g_{max}}{g_{min}} = \dfrac Rr$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29554,13 +36158,33 @@ Three times as near, three times as strong.
 ', solution_md = '**Answer: (C) 30 kV/cm.**
 
 ### The idea
-Three times as near, three times as strong.
+The field starts at the thin core and spreads out to the wide sheath. At the core all lines are crowded: there it is strongest.
 
-### This question
-30. The great trap is (D): squared.
+```formula
+$$g = \frac{V}{x\ln(R/r)},\quad g_{max} = \frac{V}{r\ln(R/r)}\ \text{(core)},\quad g_{min} = \frac{V}{R\ln(R/r)}\ \text{(sheath)}$$
+```
+
+g ∝ 1/x: three times as far away, a third of the stress.
+
+### This question, step by step
+1. $g_{max} = 10\times3 = $ **30 kV/cm**, option **(C)**.
+
+### Why not the others
+- **(A) 3.3** divides: the maximum would be smaller than the minimum. This is the main trap.
+- **(D) 90** squares: that would be for a sphere (1/x²). **(B)** no.
+
+g × x is the same everywhere: at the core $30\times1$, at the sheath $10\times3$, in the middle (x = 2) $15\times2$ ✓.
+
+The voltage, if r = 1 cm: $g_{max}\,r\ln3 = 30\times1.0986 = 33$ kV.
+
+And the **average** stress: $\dfrac{33}{3 - 1} = 16.5$ kV/cm: not the mean of 10 and 30.
+
+So the material at the core works 3 times as hard as that at the sheath. With grading one could bring it to 20 or so.
+
+GATE turns it round: "$g_{max}$ = 40, $g_{min}$ = 10, core diameter 2 cm: thickness of the insulation?" $\dfrac Rr = 4$: R = 4: thickness 3 cm. And the voltage: $40\times1\times1.386 = 55$ kV.
 
 ```remember
-**g_max/g_min = R/r.**
+$\dfrac{g_{max}}{g_{min}} = \dfrac Rr$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29590,13 +36214,30 @@ Three times as near, three times as strong.
 ', '**Answer: (B) make the dielectric stress more uniform.**
 
 ### The idea
-The inner layers slave, the outer ones idle: share the work better.
+**Grading**: make the stress more equal, so that the outer insulation also does its share.
 
-### This question
-Option (B). The great trap is (D).
+- **capacitance** grading: several materials, the one with the highest ε next to the core
+- **intersheath** grading: one material, with thin metal tubes in between, held at fixed voltages
+
+Without it the insulation near the core works at its limit, while the outer part is nearly idle. Like a team in which one carries everything.
+
+### This question, step by step
+1. **Stress more uniform**, option **(B)**.
+
+### Why not the others
+- **(D)** more capacitance: may happen, but is no aim. This is the main trap because of the name "capacitance grading".
+- **(A)** and **(C)** no.
+
+What does one gain? For the same size a higher voltage, or for the same voltage a thinner cable.
+
+Example: core r = 1, R = 3 cm, limit 40 kV/cm. Without grading: $40\times1\times1.1 = 44$ kV. With two materials (ε 5 and 3, border at 1.67 cm): $40(\ln1.67 + 1.67\ln1.8) = 40(0.51 + 0.98) = 60$ kV: 36% more.
+
+Perfectly uniform stress would need an ε that falls with 1/x: impossible to make; two or three steps come near.
+
+Is it done today? Hardly: XLPE is so good (allowed over 100 kV/cm) that one material is enough. But it is asked in exams, and in bushings of transformers it is alive: thin metal foils in the paper: the same idea as the intersheath.
 
 ```remember
-**Grading: equal work for all layers.**
+Grading = **sharing the stress**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29604,13 +36245,30 @@ Option (B). The great trap is (D).
 ', solution_md = '**Answer: (B) make the dielectric stress more uniform.**
 
 ### The idea
-The inner layers slave, the outer ones idle: share the work better.
+**Grading**: make the stress more equal, so that the outer insulation also does its share.
 
-### This question
-Option (B). The great trap is (D).
+- **capacitance** grading: several materials, the one with the highest ε next to the core
+- **intersheath** grading: one material, with thin metal tubes in between, held at fixed voltages
+
+Without it the insulation near the core works at its limit, while the outer part is nearly idle. Like a team in which one carries everything.
+
+### This question, step by step
+1. **Stress more uniform**, option **(B)**.
+
+### Why not the others
+- **(D)** more capacitance: may happen, but is no aim. This is the main trap because of the name "capacitance grading".
+- **(A)** and **(C)** no.
+
+What does one gain? For the same size a higher voltage, or for the same voltage a thinner cable.
+
+Example: core r = 1, R = 3 cm, limit 40 kV/cm. Without grading: $40\times1\times1.1 = 44$ kV. With two materials (ε 5 and 3, border at 1.67 cm): $40(\ln1.67 + 1.67\ln1.8) = 40(0.51 + 0.98) = 60$ kV: 36% more.
+
+Perfectly uniform stress would need an ε that falls with 1/x: impossible to make; two or three steps come near.
+
+Is it done today? Hardly: XLPE is so good (allowed over 100 kV/cm) that one material is enough. But it is asked in exams, and in bushings of transformers it is alive: thin metal foils in the paper: the same idea as the intersheath.
 
 ```remember
-**Grading: equal work for all layers.**
+Grading = **sharing the stress**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29640,13 +36298,40 @@ Option (B). The great trap is (D).
 ', '**Answer: (A) next to the conductor.**
 
 ### The idea
-High ε weakens the field: use it where the field is strongest.
+**Grading**: make the stress more equal, so that the outer insulation also does its share.
 
-### This question
-Option (A). The great trap is (B).
+- **capacitance** grading: several materials, the one with the highest ε next to the core
+- **intersheath** grading: one material, with thin metal tubes in between, held at fixed voltages
+
+```formula
+$$g = \frac{q}{2\pi\varepsilon_0\varepsilon_r\,x}$$
+```
+
+At the core x is small: g would be large. To balance it, ε_r must be large there.
+
+### This question, step by step
+1. Highest permittivity **next to the conductor**, option **(A)**.
+
+### Why not the others
+- **(B)** next to the sheath: the outer part would get even less. This is the main trap.
+- **(C)** and **(D)** no.
+
+A material with a high ε "gives way" to the field, like soft rubber under pressure: it takes little stress and leaves it to the others.
+
+So $\varepsilon_1 > \varepsilon_2 > \varepsilon_3$ from inside to outside. For equal maximum stress in all layers: $\varepsilon_1r = \varepsilon_2r_1 = \varepsilon_3r_2$.
+
+Example: ε = 5, 4, 3 and r = 1 cm: borders at $r_1 = 1.25$, $r_2 = 1.67$ cm.
+
+If the materials differ in strength: $\varepsilon_1g_1r = \varepsilon_2g_2r_1$: the strongest inside.
+
+The same rule explains why an air bubble is dangerous: ε = 1: takes the most stress and stands the least.
+
+Compare string insulators: there also the largest C stands where the stress is highest (at the wire).
+
+Weak side: there are not many good materials with different ε, and they age differently.
 
 ```remember
-**ε · x equal.**
+Large ε where **x is small**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29654,13 +36339,40 @@ Option (A). The great trap is (B).
 ', solution_md = '**Answer: (A) next to the conductor.**
 
 ### The idea
-High ε weakens the field: use it where the field is strongest.
+**Grading**: make the stress more equal, so that the outer insulation also does its share.
 
-### This question
-Option (A). The great trap is (B).
+- **capacitance** grading: several materials, the one with the highest ε next to the core
+- **intersheath** grading: one material, with thin metal tubes in between, held at fixed voltages
+
+```formula
+$$g = \frac{q}{2\pi\varepsilon_0\varepsilon_r\,x}$$
+```
+
+At the core x is small: g would be large. To balance it, ε_r must be large there.
+
+### This question, step by step
+1. Highest permittivity **next to the conductor**, option **(A)**.
+
+### Why not the others
+- **(B)** next to the sheath: the outer part would get even less. This is the main trap.
+- **(C)** and **(D)** no.
+
+A material with a high ε "gives way" to the field, like soft rubber under pressure: it takes little stress and leaves it to the others.
+
+So $\varepsilon_1 > \varepsilon_2 > \varepsilon_3$ from inside to outside. For equal maximum stress in all layers: $\varepsilon_1r = \varepsilon_2r_1 = \varepsilon_3r_2$.
+
+Example: ε = 5, 4, 3 and r = 1 cm: borders at $r_1 = 1.25$, $r_2 = 1.67$ cm.
+
+If the materials differ in strength: $\varepsilon_1g_1r = \varepsilon_2g_2r_1$: the strongest inside.
+
+The same rule explains why an air bubble is dangerous: ε = 1: takes the most stress and stands the least.
+
+Compare string insulators: there also the largest C stands where the stress is highest (at the wire).
+
+Weak side: there are not many good materials with different ε, and they age differently.
 
 ```remember
-**ε · x equal.**
+Large ε where **x is small**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29690,13 +36402,32 @@ Option (A). The great trap is (B).
 ', '**Answer: (B) metallic intersheaths held at suitable intermediate potentials are placed in the insulation.**
 
 ### The idea
-Steps in a staircase: each with its fixed voltage.
+**Grading**: make the stress more equal, so that the outer insulation also does its share.
 
-### This question
-Option (B). The great trap is (A): the other kind.
+- **capacitance** grading: several materials, the one with the highest ε next to the core
+- **intersheath** grading: one material, with thin metal tubes in between, held at fixed voltages
+
+One material, but divided by thin metal tubes. Each tube is held at a fixed voltage, for example from taps of a transformer. So each layer gets just the part of the voltage that it should have.
+
+### This question, step by step
+1. **Metal intersheaths at intermediate voltages**, option **(B)**.
+
+### Why not the others
+- **(A)** different permittivity: capacitance grading. This is the main trap.
+- **(C)** and **(D)** no.
+
+Like a tall waterfall that is divided by a basin into two small ones.
+
+Example: core r = 1, sheath R = 4, tube at 2 cm, limit 40 kV/cm: inner: $40\times1\times0.693 = 27.7$ kV. Outer: $40\times2\times0.693 = 55.5$. Together 83 kV instead of $40\times1.386 = 55$ kV: 50% more.
+
+The best place for one tube: in geometric steps: $\dfrac{r_1}{r} = \dfrac{R}{r_1}$ gives here 2: the outer layer then carries twice the voltage of the inner one.
+
+Why is it hardly ever built? The tubes are thin and break when the cable is bent; they carry charging current and get warm; the voltages must be supplied over the whole length.
+
+In transformer bushings the same is done with foils that are **not** connected: they find their voltage by their capacitance.
 
 ```remember
-**Inter-sheath: metal between.**
+Metal tubes: **intersheath**. Different ε: capacitance.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29704,13 +36435,32 @@ Option (B). The great trap is (A): the other kind.
 ', solution_md = '**Answer: (B) metallic intersheaths held at suitable intermediate potentials are placed in the insulation.**
 
 ### The idea
-Steps in a staircase: each with its fixed voltage.
+**Grading**: make the stress more equal, so that the outer insulation also does its share.
 
-### This question
-Option (B). The great trap is (A): the other kind.
+- **capacitance** grading: several materials, the one with the highest ε next to the core
+- **intersheath** grading: one material, with thin metal tubes in between, held at fixed voltages
+
+One material, but divided by thin metal tubes. Each tube is held at a fixed voltage, for example from taps of a transformer. So each layer gets just the part of the voltage that it should have.
+
+### This question, step by step
+1. **Metal intersheaths at intermediate voltages**, option **(B)**.
+
+### Why not the others
+- **(A)** different permittivity: capacitance grading. This is the main trap.
+- **(C)** and **(D)** no.
+
+Like a tall waterfall that is divided by a basin into two small ones.
+
+Example: core r = 1, sheath R = 4, tube at 2 cm, limit 40 kV/cm: inner: $40\times1\times0.693 = 27.7$ kV. Outer: $40\times2\times0.693 = 55.5$. Together 83 kV instead of $40\times1.386 = 55$ kV: 50% more.
+
+The best place for one tube: in geometric steps: $\dfrac{r_1}{r} = \dfrac{R}{r_1}$ gives here 2: the outer layer then carries twice the voltage of the inner one.
+
+Why is it hardly ever built? The tubes are thin and break when the cable is bent; they carry charging current and get warm; the voltages must be supplied over the whole length.
+
+In transformer bushings the same is done with foils that are **not** connected: they find their voltage by their capacitance.
 
 ```remember
-**Inter-sheath: metal between.**
+Metal tubes: **intersheath**. Different ε: capacitance.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29740,13 +36490,37 @@ Option (B). The great trap is (A): the other kind.
 ', '**Answer: (B) 1.5 cm.**
 
 ### The idea
-ε times radius must be equal for both.
+**Grading**: make the stress more equal, so that the outer insulation also does its share.
 
-### This question
-$\dfrac{6}{4}$. The great trap is (A): upside down.
+- **capacitance** grading: several materials, the one with the highest ε next to the core
+- **intersheath** grading: one material, with thin metal tubes in between, held at fixed voltages
+
+In each layer the stress is highest at its inner edge: at r for the first, at $r_1$ for the second. Both should be equal: $\varepsilon_1r = \varepsilon_2r_1$.
+
+### This question, step by step
+1. $6\times1 = 4\,r_1$.
+2. $r_1 = $ **1.5 cm**, option **(B)**.
+
+### Why not the others
+- **(A) 0.67** turned round: would lie inside the core. This is the main trap: $r_1$ must be larger than r.
+- **(C) 2.4** and **(D) 4** no.
+
+So: inner layer from 1 to 1.5 cm, outer from 1.5 cm to the sheath.
+
+Let the sheath be at 3 cm and the limit 40 kV/cm:
+
+```formula
+$$V = g\left(r\ln\frac{r_1}{r} + r_1\ln\frac{R}{r_1}\right) = 40(0.405 + 1.04) = 57.8\text{ kV}$$
+```
+
+Without grading: $40\times1\times\ln3 = 44$ kV. Gain: 31%.
+
+The stress runs like a saw: 40 at the core, falls to 26.7 at 1.5 cm, **jumps** back to 40, falls to 20 at the sheath. Why does it jump? At the border D stays the same, so E changes in the ratio of the ε: $26.7\times\dfrac64 = 40$ ✓.
+
+With three layers the saw has three teeth: even better.
 
 ```remember
-**ε₁r = ε₂r₁.**
+**ε₁ r = ε₂ r₁**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29754,13 +36528,37 @@ $\dfrac{6}{4}$. The great trap is (A): upside down.
 ', solution_md = '**Answer: (B) 1.5 cm.**
 
 ### The idea
-ε times radius must be equal for both.
+**Grading**: make the stress more equal, so that the outer insulation also does its share.
 
-### This question
-$\dfrac{6}{4}$. The great trap is (A): upside down.
+- **capacitance** grading: several materials, the one with the highest ε next to the core
+- **intersheath** grading: one material, with thin metal tubes in between, held at fixed voltages
+
+In each layer the stress is highest at its inner edge: at r for the first, at $r_1$ for the second. Both should be equal: $\varepsilon_1r = \varepsilon_2r_1$.
+
+### This question, step by step
+1. $6\times1 = 4\,r_1$.
+2. $r_1 = $ **1.5 cm**, option **(B)**.
+
+### Why not the others
+- **(A) 0.67** turned round: would lie inside the core. This is the main trap: $r_1$ must be larger than r.
+- **(C) 2.4** and **(D) 4** no.
+
+So: inner layer from 1 to 1.5 cm, outer from 1.5 cm to the sheath.
+
+Let the sheath be at 3 cm and the limit 40 kV/cm:
+
+```formula
+$$V = g\left(r\ln\frac{r_1}{r} + r_1\ln\frac{R}{r_1}\right) = 40(0.405 + 1.04) = 57.8\text{ kV}$$
+```
+
+Without grading: $40\times1\times\ln3 = 44$ kV. Gain: 31%.
+
+The stress runs like a saw: 40 at the core, falls to 26.7 at 1.5 cm, **jumps** back to 40, falls to 20 at the sheath. Why does it jump? At the border D stays the same, so E changes in the ratio of the ε: $26.7\times\dfrac64 = 40$ ✓.
+
+With three layers the saw has three teeth: even better.
 
 ```remember
-**ε₁r = ε₂r₁.**
+**ε₁ r = ε₂ r₁**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29790,13 +36588,32 @@ $\dfrac{6}{4}$. The great trap is (A): upside down.
 ', '**Answer: (C) $C_s + 3C_c$.**
 
 ### The idea
-The three between the cores form a delta; as a star each is worth three times.
+Three cores in one sheath: each core has a capacitance to the sheath ($C_s$) and to each of the other two ($C_c$). The three $C_c$ form a delta. As a star each becomes $3C_c$.
 
-### This question
-Option (C). The great trap is (B): that is measured from one core to all others together.
+```formula
+$$C_N = C_s + 3C_c$$
+```
+
+### This question, step by step
+1. Delta of $C_c$ → star: for capacitors × 3 (for resistors ÷ 3, because $X \propto 1/C$).
+2. Parallel to $C_s$: **$C_s + 3C_c$**, option **(C)**.
+
+### Why not the others
+- **(B)** $C_s + 2C_c$: a core sees **two** neighbours. This is the main trap. This is the value that one **measures** with the other two cores joined to the sheath: then both neighbours are at zero. In running three-phase operation they are not: they carry opposite voltages: so more current flows: 3 instead of 2.
+- **(D)** exchanged. **(A)** no.
+
+Proof with currents: into $C_c$ to the two neighbours: $j\omega C_c[(V_1 - V_2) + (V_1 - V_3)] = j\omega C_c(2V_1 - V_2 - V_3)$. As $V_2 + V_3 = -V_1$: $= 3j\omega C_cV_1$ ✓.
+
+The usual tests:
+
+- A: three cores together to the sheath: $3C_s$
+- B: one core to (two others + sheath): $C_s + 2C_c$
+- C: between two cores, third free: $\dfrac{C_s + 3C_c}{2} = \dfrac{C_N}{2}$: the quickest: just double it.
+
+In screened cables: $C_c = 0$.
 
 ```remember
-**Δ → Y for C: times 3.**
+In operation **3 C_c**, in the test 2 C_c.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29804,13 +36621,32 @@ Option (C). The great trap is (B): that is measured from one core to all others 
 ', solution_md = '**Answer: (C) $C_s + 3C_c$.**
 
 ### The idea
-The three between the cores form a delta; as a star each is worth three times.
+Three cores in one sheath: each core has a capacitance to the sheath ($C_s$) and to each of the other two ($C_c$). The three $C_c$ form a delta. As a star each becomes $3C_c$.
 
-### This question
-Option (C). The great trap is (B): that is measured from one core to all others together.
+```formula
+$$C_N = C_s + 3C_c$$
+```
+
+### This question, step by step
+1. Delta of $C_c$ → star: for capacitors × 3 (for resistors ÷ 3, because $X \propto 1/C$).
+2. Parallel to $C_s$: **$C_s + 3C_c$**, option **(C)**.
+
+### Why not the others
+- **(B)** $C_s + 2C_c$: a core sees **two** neighbours. This is the main trap. This is the value that one **measures** with the other two cores joined to the sheath: then both neighbours are at zero. In running three-phase operation they are not: they carry opposite voltages: so more current flows: 3 instead of 2.
+- **(D)** exchanged. **(A)** no.
+
+Proof with currents: into $C_c$ to the two neighbours: $j\omega C_c[(V_1 - V_2) + (V_1 - V_3)] = j\omega C_c(2V_1 - V_2 - V_3)$. As $V_2 + V_3 = -V_1$: $= 3j\omega C_cV_1$ ✓.
+
+The usual tests:
+
+- A: three cores together to the sheath: $3C_s$
+- B: one core to (two others + sheath): $C_s + 2C_c$
+- C: between two cores, third free: $\dfrac{C_s + 3C_c}{2} = \dfrac{C_N}{2}$: the quickest: just double it.
+
+In screened cables: $C_c = 0$.
 
 ```remember
-**Δ → Y for C: times 3.**
+In operation **3 C_c**, in the test 2 C_c.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29840,13 +36676,33 @@ Option (C). The great trap is (B): that is measured from one core to all others 
 ', '**Answer: (A) 0.5 μF.**
 
 ### The idea
-All cores at one voltage: nothing between them. Three equal ones to the sheath, side by side.
+Three cores in one sheath: each core has a capacitance to the sheath ($C_s$) and to each of the other two ($C_c$). The three $C_c$ form a delta. As a star each becomes $3C_c$.
 
-### This question
-A third. The great trap is (B).
+```formula
+$$C_N = C_s + 3C_c$$
+```
+
+All three cores joined: between them there is no voltage: the $C_c$ do nothing. Left: three $C_s$ side by side.
+
+### This question, step by step
+1. $3C_s = 1.5$: $C_s = $ **0.5 µF**, option **(A)**.
+
+### Why not the others
+- **(C) 4.5** multiplies. This is the main trap.
+- **(B) 1.5** forgets the three. **(D)** halves.
+
+This is the first of two measurements. The second: one core against the two others joined to the sheath: say 0.8 µF: $C_s + 2C_c = 0.8$: $C_c = 0.15$. Then $C_N = 0.5 + 0.45 = 0.95$ µF.
+
+At 11 kV, 50 Hz: per phase: $I = 314\times0.95\times10^{-6}\times6351 = 1.9$ A. Reactive power: $\sqrt3\times11\times1.9 = 36$ kVAr.
+
+How does one measure it? With a bridge or simply: ac voltage and an ammeter: $C = \dfrac{I}{\omega V}$.
+
+With a screened cable the same test gives at once the whole truth: $C_N = \dfrac{1.5}{3}$.
+
+The order of size: 0.2 to 0.5 µF per km for belted 11 kV cables. So this one is 1 to 2 km long.
 
 ```remember
-**Bunched: 3Cs.**
+Bunched: **3 C_s**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29854,13 +36710,33 @@ A third. The great trap is (B).
 ', solution_md = '**Answer: (A) 0.5 μF.**
 
 ### The idea
-All cores at one voltage: nothing between them. Three equal ones to the sheath, side by side.
+Three cores in one sheath: each core has a capacitance to the sheath ($C_s$) and to each of the other two ($C_c$). The three $C_c$ form a delta. As a star each becomes $3C_c$.
 
-### This question
-A third. The great trap is (B).
+```formula
+$$C_N = C_s + 3C_c$$
+```
+
+All three cores joined: between them there is no voltage: the $C_c$ do nothing. Left: three $C_s$ side by side.
+
+### This question, step by step
+1. $3C_s = 1.5$: $C_s = $ **0.5 µF**, option **(A)**.
+
+### Why not the others
+- **(C) 4.5** multiplies. This is the main trap.
+- **(B) 1.5** forgets the three. **(D)** halves.
+
+This is the first of two measurements. The second: one core against the two others joined to the sheath: say 0.8 µF: $C_s + 2C_c = 0.8$: $C_c = 0.15$. Then $C_N = 0.5 + 0.45 = 0.95$ µF.
+
+At 11 kV, 50 Hz: per phase: $I = 314\times0.95\times10^{-6}\times6351 = 1.9$ A. Reactive power: $\sqrt3\times11\times1.9 = 36$ kVAr.
+
+How does one measure it? With a bridge or simply: ac voltage and an ammeter: $C = \dfrac{I}{\omega V}$.
+
+With a screened cable the same test gives at once the whole truth: $C_N = \dfrac{1.5}{3}$.
+
+The order of size: 0.2 to 0.5 µF per km for belted 11 kV cables. So this one is 1 to 2 km long.
 
 ```remember
-**Bunched: 3Cs.**
+Bunched: **3 C_s**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29890,13 +36766,33 @@ A third. The great trap is (B).
 ', '**Answer: (C) 3.6 A.**
 
 ### The idea
-ω · C per phase · phase voltage.
+Three cores in one sheath: each core has a capacitance to the sheath ($C_s$) and to each of the other two ($C_c$). The three $C_c$ form a delta. As a star each becomes $3C_c$.
 
-### This question
-C = 0.6 µF; $314\cdot0.6\,\mu\cdot19050 = 3.6$. The great trap is (D): line voltage.
+```formula
+$$C_N = C_s + 3C_c$$
+```
+
+### This question, step by step
+1. $C_N = 0.3 + 3\times0.1 = 0.6$ µF.
+2. Phase voltage: $\dfrac{33\,000}{\sqrt3} = 19\,053$ V.
+3. $I = 314.16\times0.6\times10^{-6}\times19\,053 = $ **3.6 A**, option **(C)**.
+
+### Why not the others
+- **(D) 6.2** takes the line voltage. This is the main trap.
+- **(A) 1.8** only $C_s$. **(B) 2.4** $C_s + C_c$. With $2C_c$: 3.0.
+
+In the head: 314 × 0.6 = 188; × 19 = 3580 → 3.58 ✓ (µ and kV give mA: ÷ 1000).
+
+The reactive power: $\sqrt3\times33\times3.59 = 205$ kVAr: the cable works as a capacitor bank: it even helps the power factor of the load.
+
+At no load: this current flows day and night through the conductor and warms it: small, but it takes room from the load current: added at 90°: $\sqrt{I_{load}^2 + 3.6^2}$: hardly noticeable at 200 A.
+
+For testing the cable with ac one needs a source of 205 kVA! Therefore one tests with dc or at very low frequency (0.1 Hz): 500 times less.
+
+At 132 kV and 30 km it would be hundreds of ampere.
 
 ```remember
-**Phase voltage!**
+$\omega\,(C_s + 3C_c)\,V_{\mathbf{phase}}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29904,13 +36800,33 @@ C = 0.6 µF; $314\cdot0.6\,\mu\cdot19050 = 3.6$. The great trap is (D): line vol
 ', solution_md = '**Answer: (C) 3.6 A.**
 
 ### The idea
-ω · C per phase · phase voltage.
+Three cores in one sheath: each core has a capacitance to the sheath ($C_s$) and to each of the other two ($C_c$). The three $C_c$ form a delta. As a star each becomes $3C_c$.
 
-### This question
-C = 0.6 µF; $314\cdot0.6\,\mu\cdot19050 = 3.6$. The great trap is (D): line voltage.
+```formula
+$$C_N = C_s + 3C_c$$
+```
+
+### This question, step by step
+1. $C_N = 0.3 + 3\times0.1 = 0.6$ µF.
+2. Phase voltage: $\dfrac{33\,000}{\sqrt3} = 19\,053$ V.
+3. $I = 314.16\times0.6\times10^{-6}\times19\,053 = $ **3.6 A**, option **(C)**.
+
+### Why not the others
+- **(D) 6.2** takes the line voltage. This is the main trap.
+- **(A) 1.8** only $C_s$. **(B) 2.4** $C_s + C_c$. With $2C_c$: 3.0.
+
+In the head: 314 × 0.6 = 188; × 19 = 3580 → 3.58 ✓ (µ and kV give mA: ÷ 1000).
+
+The reactive power: $\sqrt3\times33\times3.59 = 205$ kVAr: the cable works as a capacitor bank: it even helps the power factor of the load.
+
+At no load: this current flows day and night through the conductor and warms it: small, but it takes room from the load current: added at 90°: $\sqrt{I_{load}^2 + 3.6^2}$: hardly noticeable at 200 A.
+
+For testing the cable with ac one needs a source of 205 kVA! Therefore one tests with dc or at very low frequency (0.1 Hz): 500 times less.
+
+At 132 kV and 30 km it would be hundreds of ampere.
 
 ```remember
-**Phase voltage!**
+$\omega\,(C_s + 3C_c)\,V_{\mathbf{phase}}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29940,13 +36856,39 @@ C = 0.6 µF; $314\cdot0.6\,\mu\cdot19050 = 3.6$. The great trap is (D): line vol
 ', '**Answer: (B) angle by which the current falls short of leading the voltage by 90°.**
 
 ### The idea
-A perfect capacitor leads by exactly 90°. What is missing shows the leak.
+A real insulation is a capacitor with a small leak. The current is not quite 90° ahead of the voltage: a small angle **δ** is missing. The loss:
 
-### This question
-Option (B). The great trap is (A): that is 90° − δ.
+```formula
+$$P = \omega CV^2\tan\delta$$
+```
+
+### This question, step by step
+1. Ideal capacitor: current 90° ahead. Real: a bit less, e.g. 89.8°. The missing 0.2° is **δ**. Option **(B)**.
+
+### Why not the others
+- **(A)** angle between V and I: this is φ = 90° − δ. This is the main trap.
+- **(C)** no such thing. **(D)** the load has nothing to do with it.
+
+As φ is so near to 90°: $\cos\varphi = \sin\delta \approx \tan\delta \approx \delta$ (in radians). So power factor of the insulation = loss factor.
+
+Typical tan δ:
+
+| material | tan δ |
+|---|---|
+| XLPE | 0.0005 |
+| oil paper | 0.003 |
+| PVC | 0.05 to 0.1 |
+
+So PVC loses a hundred times more: that is why it is not used above 11 kV.
+
+It is measured with the **Schering bridge**: at balance $\tan\delta = \omega C_4R_4$.
+
+And it is an excellent doctor: if tan δ grows over the years, the insulation gets wet or old. If it rises with the voltage, there are voids that begin to spark ("tip-up"). So one can judge a cable or bushing without destroying it.
+
+As a circuit: C with a large R parallel: $\tan\delta = \dfrac{1}{\omega CR}$.
 
 ```remember
-**δ small: good insulation.**
+δ = what is **missing to 90°**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29954,13 +36896,39 @@ Option (B). The great trap is (A): that is 90° − δ.
 ', solution_md = '**Answer: (B) angle by which the current falls short of leading the voltage by 90°.**
 
 ### The idea
-A perfect capacitor leads by exactly 90°. What is missing shows the leak.
+A real insulation is a capacitor with a small leak. The current is not quite 90° ahead of the voltage: a small angle **δ** is missing. The loss:
 
-### This question
-Option (B). The great trap is (A): that is 90° − δ.
+```formula
+$$P = \omega CV^2\tan\delta$$
+```
+
+### This question, step by step
+1. Ideal capacitor: current 90° ahead. Real: a bit less, e.g. 89.8°. The missing 0.2° is **δ**. Option **(B)**.
+
+### Why not the others
+- **(A)** angle between V and I: this is φ = 90° − δ. This is the main trap.
+- **(C)** no such thing. **(D)** the load has nothing to do with it.
+
+As φ is so near to 90°: $\cos\varphi = \sin\delta \approx \tan\delta \approx \delta$ (in radians). So power factor of the insulation = loss factor.
+
+Typical tan δ:
+
+| material | tan δ |
+|---|---|
+| XLPE | 0.0005 |
+| oil paper | 0.003 |
+| PVC | 0.05 to 0.1 |
+
+So PVC loses a hundred times more: that is why it is not used above 11 kV.
+
+It is measured with the **Schering bridge**: at balance $\tan\delta = \omega C_4R_4$.
+
+And it is an excellent doctor: if tan δ grows over the years, the insulation gets wet or old. If it rises with the voltage, there are voids that begin to spark ("tip-up"). So one can judge a cable or bushing without destroying it.
+
+As a circuit: C with a large R parallel: $\tan\delta = \dfrac{1}{\omega CR}$.
 
 ```remember
-**δ small: good insulation.**
+δ = what is **missing to 90°**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29990,13 +36958,41 @@ Option (B). The great trap is (A): that is 90° − δ.
 ', '**Answer: (C) four times.**
 
 ### The idea
-More volts push more current: V².
+A real insulation is a capacitor with a small leak. The current is not quite 90° ahead of the voltage: a small angle **δ** is missing. The loss:
 
-### This question
-4. The great trap is (B).
+```formula
+$$P = \omega CV^2\tan\delta$$
+```
+
+### This question, step by step
+1. P ∝ V²: $2^2 = $ **four times**, option **(C)**.
+
+### Why not the others
+- **(B)** double: the main trap: forgets the square.
+- **(A)** and **(D)** no.
+
+It is like a resistor: twice the voltage, twice the current.
+
+So the loss in the insulation is nothing at 11 kV and serious at 220:
+
+| | loss per km and phase (C = 0.2 µF) |
+|---|---|
+| 11 kV, paper 0.003 | 8 W |
+| 220 kV, paper 0.003 | 3000 W |
+| 220 kV, XLPE 0.0005 | 500 W |
+
+And it is there day and night, also without load: like the core loss of a transformer. It warms the cable: so less is left for the current.
+
+Therefore above 66 kV a small tan δ is more important than anything else.
+
+The danger: hot → tan δ rises → more loss → hotter: thermal breakdown.
+
+With dc: no such loss (only the tiny leakage). One more reason for dc sea cables.
+
+Copper loss ∝ I², sheath loss ∝ I², dielectric loss ∝ V²: these three heat a cable.
 
 ```remember
-**ωCV² tan δ.**
+Dielectric loss ∝ **V²**, like iron loss.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30004,13 +37000,41 @@ More volts push more current: V².
 ', solution_md = '**Answer: (C) four times.**
 
 ### The idea
-More volts push more current: V².
+A real insulation is a capacitor with a small leak. The current is not quite 90° ahead of the voltage: a small angle **δ** is missing. The loss:
 
-### This question
-4. The great trap is (B).
+```formula
+$$P = \omega CV^2\tan\delta$$
+```
+
+### This question, step by step
+1. P ∝ V²: $2^2 = $ **four times**, option **(C)**.
+
+### Why not the others
+- **(B)** double: the main trap: forgets the square.
+- **(A)** and **(D)** no.
+
+It is like a resistor: twice the voltage, twice the current.
+
+So the loss in the insulation is nothing at 11 kV and serious at 220:
+
+| | loss per km and phase (C = 0.2 µF) |
+|---|---|
+| 11 kV, paper 0.003 | 8 W |
+| 220 kV, paper 0.003 | 3000 W |
+| 220 kV, XLPE 0.0005 | 500 W |
+
+And it is there day and night, also without load: like the core loss of a transformer. It warms the cable: so less is left for the current.
+
+Therefore above 66 kV a small tan δ is more important than anything else.
+
+The danger: hot → tan δ rises → more loss → hotter: thermal breakdown.
+
+With dc: no such loss (only the tiny leakage). One more reason for dc sea cables.
+
+Copper loss ∝ I², sheath loss ∝ I², dielectric loss ∝ V²: these three heat a cable.
 
 ```remember
-**ωCV² tan δ.**
+Dielectric loss ∝ **V²**, like iron loss.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30040,13 +37064,32 @@ More volts push more current: V².
 ', '**Answer: (B) 31.4 W.**
 
 ### The idea
-ωCV² is the reactive power; tan δ says which part turns into heat.
+A real insulation is a capacitor with a small leak. The current is not quite 90° ahead of the voltage: a small angle **δ** is missing. The loss:
 
-### This question
-$314\cdot0.5\cdot10^{-6}\cdot10^8 = 15.7$ kvar; times 0.002. The great trap is (D): power of ten.
+```formula
+$$P = \omega CV^2\tan\delta$$
+```
+
+### This question, step by step
+1. $\omega C = 314.16\times0.5\times10^{-6} = 157\times10^{-6}$.
+2. $\times V^2 = 10^8$: 15 700 VAr.
+3. $\times0.002 = $ **31.4 W**, option **(B)**.
+
+### Why not the others
+- **(D) 314** and **(A) 3.1** powers of ten. **(C) 157** no. The main trap: $V^2 = (10^4)^2 = 10^8$: write it down.
+
+A good way to think: first the reactive power (15.7 kVAr), then a small share of it is lost: 0.2%.
+
+The current: $\dfrac{15\,700}{10\,000} = 1.57$ A. With a power factor of 0.002: $10\,000\times1.57\times0.002 = 31.4$ ✓.
+
+For three phases: 94 W. In a year: 825 kWh: at 6 rupees 5000 rupees, without a single customer.
+
+Equivalent parallel resistance: $\dfrac{V^2}{P} = \dfrac{10^8}{31.4} = 3.2$ MΩ. With dc one would measure much more (hundreds of MΩ): so the loss at ac is not simply leakage: the molecules turn to and fro 50 times a second and rub.
+
+If the voltage is given line to line: first ÷ √3 for each phase. Here "core to sheath".
 
 ```remember
-**Even at no load it is lost, day and night.**
+VAr first, then **× tan δ**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30054,13 +37097,32 @@ $314\cdot0.5\cdot10^{-6}\cdot10^8 = 15.7$ kvar; times 0.002. The great trap is (
 ', solution_md = '**Answer: (B) 31.4 W.**
 
 ### The idea
-ωCV² is the reactive power; tan δ says which part turns into heat.
+A real insulation is a capacitor with a small leak. The current is not quite 90° ahead of the voltage: a small angle **δ** is missing. The loss:
 
-### This question
-$314\cdot0.5\cdot10^{-6}\cdot10^8 = 15.7$ kvar; times 0.002. The great trap is (D): power of ten.
+```formula
+$$P = \omega CV^2\tan\delta$$
+```
+
+### This question, step by step
+1. $\omega C = 314.16\times0.5\times10^{-6} = 157\times10^{-6}$.
+2. $\times V^2 = 10^8$: 15 700 VAr.
+3. $\times0.002 = $ **31.4 W**, option **(B)**.
+
+### Why not the others
+- **(D) 314** and **(A) 3.1** powers of ten. **(C) 157** no. The main trap: $V^2 = (10^4)^2 = 10^8$: write it down.
+
+A good way to think: first the reactive power (15.7 kVAr), then a small share of it is lost: 0.2%.
+
+The current: $\dfrac{15\,700}{10\,000} = 1.57$ A. With a power factor of 0.002: $10\,000\times1.57\times0.002 = 31.4$ ✓.
+
+For three phases: 94 W. In a year: 825 kWh: at 6 rupees 5000 rupees, without a single customer.
+
+Equivalent parallel resistance: $\dfrac{V^2}{P} = \dfrac{10^8}{31.4} = 3.2$ MΩ. With dc one would measure much more (hundreds of MΩ): so the loss at ac is not simply leakage: the molecules turn to and fro 50 times a second and rub.
+
+If the voltage is given line to line: first ÷ √3 for each phase. Here "core to sheath".
 
 ```remember
-**Even at no load it is lost, day and night.**
+VAr first, then **× tan δ**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30090,13 +37152,27 @@ $314\cdot0.5\cdot10^{-6}\cdot10^8 = 15.7$ kvar; times 0.002. The great trap is (
 ', '**Answer: (B) cross-bonding of the sheaths.**
 
 ### The idea
-Change the sheaths over at each third: the three voltages cancel, so no current.
+Single-core cables: the current in the core makes a changing field; the metal sheath round it is like the secondary of a transformer: a voltage is induced. If the sheath is earthed at **both** ends, the ring is closed: a large current flows: loss, heat: the cable can carry up to 40% less.
 
-### This question
-Option (B). The great trap is (A): that makes the ring for the current.
+### This question, step by step
+1. **Cross-bonding**: divide the route into three equal parts. After each part the sheaths change places: R-Y-B. Then in each sheath path the voltages of all three phases are added: 120° apart: sum zero: no current. Option **(B)**.
+
+### Why not the others
+- **(A)** earthing at both ends without bonding: just this makes the current. This is the main trap.
+- **(C)** and **(D)** do not touch the cause.
+
+It is the same idea as transposing overhead lines.
+
+Other ways:
+
+- earth at **one** end only: no current, but a voltage at the free end (must stay below about 65 V, today up to 150): for short routes up to 500 m
+- three-core cable: the fields cancel outside anyway
+- lay the three cables close together (trefoil): smaller voltage
+
+Two kinds of sheath loss: circulating currents (here) and eddy currents inside each sheath (small).
 
 ```remember
-**Cross-bond: like transposing.**
+Sheaths **change places**: sum zero.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30104,13 +37180,27 @@ Option (B). The great trap is (A): that makes the ring for the current.
 ', solution_md = '**Answer: (B) cross-bonding of the sheaths.**
 
 ### The idea
-Change the sheaths over at each third: the three voltages cancel, so no current.
+Single-core cables: the current in the core makes a changing field; the metal sheath round it is like the secondary of a transformer: a voltage is induced. If the sheath is earthed at **both** ends, the ring is closed: a large current flows: loss, heat: the cable can carry up to 40% less.
 
-### This question
-Option (B). The great trap is (A): that makes the ring for the current.
+### This question, step by step
+1. **Cross-bonding**: divide the route into three equal parts. After each part the sheaths change places: R-Y-B. Then in each sheath path the voltages of all three phases are added: 120° apart: sum zero: no current. Option **(B)**.
+
+### Why not the others
+- **(A)** earthing at both ends without bonding: just this makes the current. This is the main trap.
+- **(C)** and **(D)** do not touch the cause.
+
+It is the same idea as transposing overhead lines.
+
+Other ways:
+
+- earth at **one** end only: no current, but a voltage at the free end (must stay below about 65 V, today up to 150): for short routes up to 500 m
+- three-core cable: the fields cancel outside anyway
+- lay the three cables close together (trefoil): smaller voltage
+
+Two kinds of sheath loss: circulating currents (here) and eddy currents inside each sheath (small).
 
 ```remember
-**Cross-bond: like transposing.**
+Sheaths **change places**: sum zero.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30140,13 +37230,35 @@ Option (B). The great trap is (A): that makes the ring for the current.
 ', '**Answer: (A) several cables are laid close together in the same trench.**
 
 ### The idea
-They warm each other like people in a crowded bus.
+A cable has no wind to cool it. Its heat must creep through insulation, sheath and soil. The current that keeps the core at its limit (PVC 70 °C, XLPE 90 °C) is the rating.
 
-### This question
-Option (A). The great trap: the other three help cooling.
+### This question, step by step
+1. Several cables near together: each warms the soil of the other: heat cannot get away: **less current**, option **(A)**.
+
+### Why not the others
+- **(B)** cool, moist soil: conducts heat well: more. **(C)** shallow, cool: more. **(D)** thicker core: more. The main trap: three things that help, one that harms.
+
+How much less?
+
+| cables side by side | factor |
+|---|---|
+| 1 | 1.0 |
+| 2 | 0.8 |
+| 3 | 0.7 |
+| 6 | 0.55 |
+
+Other factors: soil at 40 instead of 30 °C: 0.9; dry sand: 0.75; in a pipe: 0.8. All are multiplied.
+
+Example: table value 300 A, three cables, warm soil: $300\times0.7\times0.9 = 189$ A.
+
+A thing that surprises: moist soil dries out near a hot cable; dry soil conducts badly: hotter still: so one fills the trench with special sand.
+
+People under one blanket get warmer than each alone.
+
+At the same loss: $I = \sqrt{\dfrac{\Delta T}{n\,R\,S_{th}}}$: thermal Ohm''s law.
 
 ```remember
-**Heat is the limit.**
+Rating = **heat** limit: neighbours warm each other.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30154,13 +37266,35 @@ Option (A). The great trap: the other three help cooling.
 ', solution_md = '**Answer: (A) several cables are laid close together in the same trench.**
 
 ### The idea
-They warm each other like people in a crowded bus.
+A cable has no wind to cool it. Its heat must creep through insulation, sheath and soil. The current that keeps the core at its limit (PVC 70 °C, XLPE 90 °C) is the rating.
 
-### This question
-Option (A). The great trap: the other three help cooling.
+### This question, step by step
+1. Several cables near together: each warms the soil of the other: heat cannot get away: **less current**, option **(A)**.
+
+### Why not the others
+- **(B)** cool, moist soil: conducts heat well: more. **(C)** shallow, cool: more. **(D)** thicker core: more. The main trap: three things that help, one that harms.
+
+How much less?
+
+| cables side by side | factor |
+|---|---|
+| 1 | 1.0 |
+| 2 | 0.8 |
+| 3 | 0.7 |
+| 6 | 0.55 |
+
+Other factors: soil at 40 instead of 30 °C: 0.9; dry sand: 0.75; in a pipe: 0.8. All are multiplied.
+
+Example: table value 300 A, three cables, warm soil: $300\times0.7\times0.9 = 189$ A.
+
+A thing that surprises: moist soil dries out near a hot cable; dry soil conducts badly: hotter still: so one fills the trench with special sand.
+
+People under one blanket get warmer than each alone.
+
+At the same loss: $I = \sqrt{\dfrac{\Delta T}{n\,R\,S_{th}}}$: thermal Ohm''s law.
 
 ```remember
-**Heat is the limit.**
+Rating = **heat** limit: neighbours warm each other.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30190,13 +37324,43 @@ Option (A). The great trap: the other three help cooling.
 ', '**Answer: (C) the metallic sheath and the armouring.**
 
 ### The idea
-A soft bed, so that the steel does not press into the lead.
+From inside to outside an underground cable has:
 
-### This question
-Option (C). The great trap is (D): outside comes the serving.
+| layer | job |
+|---|---|
+| **conductor** | carries the current |
+| **insulation** (paper, PVC, XLPE) | holds the voltage |
+| **metal sheath** (lead, aluminium) | keeps water and gas out |
+| **bedding** | soft layer between sheath and armour |
+| **armour** (steel wire or tape) | against spades and stones |
+| **serving** | keeps the armour from rusting |
+
+A bed is soft: it lies **under** something hard. The armour of steel would cut the soft lead: so one puts jute or tape between them.
+
+### This question, step by step
+1. Between **metal sheath and armour**, option **(C)**.
+
+### Why not the others
+- **(D)** outside: that is the **serving**: above the armour. This is the main trap: both are of jute.
+- **(A)** and **(B)** no.
+
+The order as a sentence: "**C**an **I** **S**ee **B**ig **A**nimals **S**leeping": conductor, insulation, sheath, bedding, armour, serving.
+
+What does each fear?
+
+- insulation fears water → sheath
+- sheath fears the steel and rust → bedding
+- cable fears the spade → armour
+- armour fears rust → serving
+
+In plastic cables: inner sheath of PVC = bedding, outer PVC = serving. The outer one is often marked with the voltage and the metres.
+
+It is tested by looking at a short piece that is cut in steps: a common question in a viva.
+
+If the outer cover is damaged during laying, water reaches the steel, and after some years the sheath: so after laying one tests the outer cover with 5 to 10 kV dc.
 
 ```remember
-**Bedding under, serving over the armour.**
+Bedding: **under the armour**. Serving: above.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30204,13 +37368,43 @@ Option (C). The great trap is (D): outside comes the serving.
 ', solution_md = '**Answer: (C) the metallic sheath and the armouring.**
 
 ### The idea
-A soft bed, so that the steel does not press into the lead.
+From inside to outside an underground cable has:
 
-### This question
-Option (C). The great trap is (D): outside comes the serving.
+| layer | job |
+|---|---|
+| **conductor** | carries the current |
+| **insulation** (paper, PVC, XLPE) | holds the voltage |
+| **metal sheath** (lead, aluminium) | keeps water and gas out |
+| **bedding** | soft layer between sheath and armour |
+| **armour** (steel wire or tape) | against spades and stones |
+| **serving** | keeps the armour from rusting |
+
+A bed is soft: it lies **under** something hard. The armour of steel would cut the soft lead: so one puts jute or tape between them.
+
+### This question, step by step
+1. Between **metal sheath and armour**, option **(C)**.
+
+### Why not the others
+- **(D)** outside: that is the **serving**: above the armour. This is the main trap: both are of jute.
+- **(A)** and **(B)** no.
+
+The order as a sentence: "**C**an **I** **S**ee **B**ig **A**nimals **S**leeping": conductor, insulation, sheath, bedding, armour, serving.
+
+What does each fear?
+
+- insulation fears water → sheath
+- sheath fears the steel and rust → bedding
+- cable fears the spade → armour
+- armour fears rust → serving
+
+In plastic cables: inner sheath of PVC = bedding, outer PVC = serving. The outer one is often marked with the voltage and the metres.
+
+It is tested by looking at a short piece that is cut in steps: a common question in a viva.
+
+If the outer cover is damaged during laying, water reaches the steel, and after some years the sheath: so after laying one tests the outer cover with 5 to 10 kV dc.
 
 ```remember
-**Bedding under, serving over the armour.**
+Bedding: **under the armour**. Serving: above.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30240,13 +37434,41 @@ Option (C). The great trap is (D): outside comes the serving.
 ', '**Answer: (D) above 66 kV.**
 
 ### The idea
-There the bubbles become dangerous.
+| voltage | cable |
+|---|---|
+| up to 1 kV | PVC |
+| up to **11 kV** | belted (three cores, one belt) |
+| 22 to 66 kV | **screened** (H, SL) |
+| above 66 kV | pressure: **oil or gas filled**; today XLPE |
 
-### This question
-Option (D). The great trap is (C).
+### This question, step by step
+1. Solid paper cables are good up to 66 kV. Beyond that voids are deadly: pressure is needed: **above 66 kV**, option **(D)**.
+
+### Why not the others
+- **(C)** 11 to 33: screened cable is enough. This is the main trap.
+- **(A)** and **(B)** no: far too dear.
+
+What does pressure bring?
+
+- no voids: twice to three times the stress allowed: 15 kV/mm instead of 5
+- thinner insulation: smaller cable, better cooling
+- the oil can also be pumped round: cooling
+
+What does it cost? Oil tanks along the way, sealed joints, watch on the pressure. A leak is dirt in the soil and a fault.
+
+The types:
+
+| | how |
+|---|---|
+| oil filled, single core | channel in the middle of the core |
+| oil filled, three core | channels in the gaps |
+| pressure pipe | cables in a steel pipe with oil or gas at 14 bar |
+| SF₆ tube (GIL) | bus bar in gas, short distances |
+
+Today XLPE has replaced nearly all of them in new plants: in India at 132, 220 and 400 kV in cities (Delhi, Mumbai). Old oil cables still work.
 
 ```remember
-**Pressure cables: 66 kV and up.**
+Pressure cables: **EHV**, above 66 kV.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30254,13 +37476,41 @@ Option (D). The great trap is (C).
 ', solution_md = '**Answer: (D) above 66 kV.**
 
 ### The idea
-There the bubbles become dangerous.
+| voltage | cable |
+|---|---|
+| up to 1 kV | PVC |
+| up to **11 kV** | belted (three cores, one belt) |
+| 22 to 66 kV | **screened** (H, SL) |
+| above 66 kV | pressure: **oil or gas filled**; today XLPE |
 
-### This question
-Option (D). The great trap is (C).
+### This question, step by step
+1. Solid paper cables are good up to 66 kV. Beyond that voids are deadly: pressure is needed: **above 66 kV**, option **(D)**.
+
+### Why not the others
+- **(C)** 11 to 33: screened cable is enough. This is the main trap.
+- **(A)** and **(B)** no: far too dear.
+
+What does pressure bring?
+
+- no voids: twice to three times the stress allowed: 15 kV/mm instead of 5
+- thinner insulation: smaller cable, better cooling
+- the oil can also be pumped round: cooling
+
+What does it cost? Oil tanks along the way, sealed joints, watch on the pressure. A leak is dirt in the soil and a fault.
+
+The types:
+
+| | how |
+|---|---|
+| oil filled, single core | channel in the middle of the core |
+| oil filled, three core | channels in the gaps |
+| pressure pipe | cables in a steel pipe with oil or gas at 14 bar |
+| SF₆ tube (GIL) | bus bar in gas, short distances |
+
+Today XLPE has replaced nearly all of them in new plants: in India at 132, 220 and 400 kV in cities (Delhi, Mumbai). Old oil cables still work.
 
 ```remember
-**Pressure cables: 66 kV and up.**
+Pressure cables: **EHV**, above 66 kV.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30290,13 +37540,34 @@ Option (D). The great trap is (C).
 ', '**Answer: (B) 35.8 MΩ.**
 
 ### The idea
-ρ/2πl times ln(R/r).
+The leakage current flows from the core **outwards** to the sheath, not along the cable. The longer the cable, the more ways out: the smaller the insulation resistance.
 
-### This question
-$\dfrac{1.3\cdot10^{12}}{25133}\cdot0.693 = 35.8$ M. The great trap is (C): 2 lost.
+```formula
+$$R = \frac{\rho}{2\pi l}\ln\frac Rr$$
+```
+
+### This question, step by step
+1. $\dfrac Rr = \dfrac{3}{1.5} = 2$: ln 2 = 0.693.
+2. $2\pi l = 6.283\times4000 = 25\,133$ m.
+3. $\dfrac{1.3\times10^{12}\times0.693}{25\,133} = 3.58\times10^7 = $ **35.8 MΩ**, option **(B)**.
+
+### Why not the others
+- **(A) 17.9** half, **(C) 71.7** double, **(D) 143** four times: slips with diameter and radius or 2π. This is the main trap. The ratio of the diameters is the same as that of the radii: no need to halve.
+
+The 6.6 kV are not needed here: a surplus figure (for the stress in the next part).
+
+In the head: $1.3\times0.693 = 0.9$. $\dfrac{0.9}{2.51} = 0.358$ ✓.
+
+Per km: 143 MΩ: that is option (D)! So who forgets the 4 km lands there.
+
+The leak at 6.6 kV: 0.18 mA: about 1 W.
+
+The data are from GATE EE 1999 Q12 (a descriptive question there).
+
+Then the capacitance with ε = 3.5: $\dfrac{2\pi\times8.854\times10^{-12}\times3.5\times4000}{0.693} = 1.12$ µF. Charging current: $314\times1.12\times10^{-6}\times6600 = 2.3$ A: 13 000 times the leakage current.
 
 ```remember
-**The ratio is the same for diameters.**
+Ratio of diameters = ratio of radii: here **2**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30304,13 +37575,34 @@ $\dfrac{1.3\cdot10^{12}}{25133}\cdot0.693 = 35.8$ M. The great trap is (C): 2 lo
 ', solution_md = '**Answer: (B) 35.8 MΩ.**
 
 ### The idea
-ρ/2πl times ln(R/r).
+The leakage current flows from the core **outwards** to the sheath, not along the cable. The longer the cable, the more ways out: the smaller the insulation resistance.
 
-### This question
-$\dfrac{1.3\cdot10^{12}}{25133}\cdot0.693 = 35.8$ M. The great trap is (C): 2 lost.
+```formula
+$$R = \frac{\rho}{2\pi l}\ln\frac Rr$$
+```
+
+### This question, step by step
+1. $\dfrac Rr = \dfrac{3}{1.5} = 2$: ln 2 = 0.693.
+2. $2\pi l = 6.283\times4000 = 25\,133$ m.
+3. $\dfrac{1.3\times10^{12}\times0.693}{25\,133} = 3.58\times10^7 = $ **35.8 MΩ**, option **(B)**.
+
+### Why not the others
+- **(A) 17.9** half, **(C) 71.7** double, **(D) 143** four times: slips with diameter and radius or 2π. This is the main trap. The ratio of the diameters is the same as that of the radii: no need to halve.
+
+The 6.6 kV are not needed here: a surplus figure (for the stress in the next part).
+
+In the head: $1.3\times0.693 = 0.9$. $\dfrac{0.9}{2.51} = 0.358$ ✓.
+
+Per km: 143 MΩ: that is option (D)! So who forgets the 4 km lands there.
+
+The leak at 6.6 kV: 0.18 mA: about 1 W.
+
+The data are from GATE EE 1999 Q12 (a descriptive question there).
+
+Then the capacitance with ε = 3.5: $\dfrac{2\pi\times8.854\times10^{-12}\times3.5\times4000}{0.693} = 1.12$ µF. Charging current: $314\times1.12\times10^{-6}\times6600 = 2.3$ A: 13 000 times the leakage current.
 
 ```remember
-**The ratio is the same for diameters.**
+Ratio of diameters = ratio of radii: here **2**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30340,13 +37632,38 @@ $\dfrac{1.3\cdot10^{12}}{25133}\cdot0.693 = 35.8$ M. The great trap is (C): 2 lo
 ', '**Answer: (C) 200 MΩ.**
 
 ### The idea
-End to end for the current, side by side for the leak.
+The leakage current flows from the core **outwards** to the sheath, not along the cable. The longer the cable, the more ways out: the smaller the insulation resistance.
 
-### This question
-Half. The great trap is (A).
+```formula
+$$R = \frac{\rho}{2\pi l}\ln\frac Rr$$
+```
+
+End to end: the cores are joined, the sheaths are joined. The leakage current can now flow from core to sheath in the first **or** in the second cable: two ways: parallel.
+
+### This question, step by step
+1. $\dfrac{400}{2} = $ **200 MΩ**, option **(C)**.
+
+### Why not the others
+- **(A) 800** adds. This is the main trap: "end to end" sounds like series. For the **conductor** resistance it is series: that doubles.
+- **(D) 100** a quarter. **(B)** no.
+
+Unequal ones: 400 and 100: $\dfrac{400\times100}{500} = 80$ MΩ: smaller than the smaller one. So one bad piece spoils the whole route. That is why one tests each drum before joining.
+
+What else happens?
+
+| | one | two joined |
+|---|---|---|
+| conductor R | R | 2R |
+| inductance | L | 2L |
+| insulation R | 400 | 200 |
+| capacitance | C | 2C |
+
+Series things (along) double. Shunt things (across): conductances double: resistance halves.
+
+And what if both cables run **side by side** (parallel)? Insulation: again 200! From the core to the sheath it makes no difference how they lie.
 
 ```remember
-**Longer cable: parallel leaks.**
+Leakage ways add: insulation **in parallel**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30354,13 +37671,38 @@ Half. The great trap is (A).
 ', solution_md = '**Answer: (C) 200 MΩ.**
 
 ### The idea
-End to end for the current, side by side for the leak.
+The leakage current flows from the core **outwards** to the sheath, not along the cable. The longer the cable, the more ways out: the smaller the insulation resistance.
 
-### This question
-Half. The great trap is (A).
+```formula
+$$R = \frac{\rho}{2\pi l}\ln\frac Rr$$
+```
+
+End to end: the cores are joined, the sheaths are joined. The leakage current can now flow from core to sheath in the first **or** in the second cable: two ways: parallel.
+
+### This question, step by step
+1. $\dfrac{400}{2} = $ **200 MΩ**, option **(C)**.
+
+### Why not the others
+- **(A) 800** adds. This is the main trap: "end to end" sounds like series. For the **conductor** resistance it is series: that doubles.
+- **(D) 100** a quarter. **(B)** no.
+
+Unequal ones: 400 and 100: $\dfrac{400\times100}{500} = 80$ MΩ: smaller than the smaller one. So one bad piece spoils the whole route. That is why one tests each drum before joining.
+
+What else happens?
+
+| | one | two joined |
+|---|---|---|
+| conductor R | R | 2R |
+| inductance | L | 2L |
+| insulation R | 400 | 200 |
+| capacitance | C | 2C |
+
+Series things (along) double. Shunt things (across): conductances double: resistance halves.
+
+And what if both cables run **side by side** (parallel)? Insulation: again 200! From the core to the sheath it makes no difference how they lie.
 
 ```remember
-**Longer cable: parallel leaks.**
+Leakage ways add: insulation **in parallel**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30390,13 +37732,33 @@ Half. The great trap is (A).
 ', '**Answer: (C) 12.7 kV/cm.**
 
 ### The idea
-Use the **radius**: 0.75 cm.
+The field starts at the thin core and spreads out to the wide sheath. At the core all lines are crowded: there it is strongest.
 
-### This question
-$\dfrac{6.6}{0.75\cdot0.693}$. The great trap is (A): stress at the sheath (or the diameter used).
+```formula
+$$g = \frac{V}{x\ln(R/r)},\quad g_{max} = \frac{V}{r\ln(R/r)}\ \text{(core)},\quad g_{min} = \frac{V}{R\ln(R/r)}\ \text{(sheath)}$$
+```
+
+### This question, step by step
+1. r = 0.75 cm, R/r = 2.
+2. $0.75\times0.693 = 0.52$.
+3. $\dfrac{6.6}{0.52} = $ **12.7 kV/cm**, option **(C)**.
+
+### Why not the others
+- **(A) 6.3** takes the diameter 1.5 for r. It is also the stress at the sheath. This is the main trap.
+- **(D) 25.4** doubles. **(B)** no.
+
+With diameters in the formula: $g_{max} = \dfrac{2V}{d\ln(D/d)}$: $\dfrac{13.2}{1.5\times0.693} = 12.7$ ✓.
+
+All options are related by a factor of 2: so only the care with r and d decides. Underline "diameter" in the question.
+
+Is it dangerous? Paper: allowed about 40 kV/cm: by far enough reserve. For 6.6 kV the thickness is chosen by mechanical strength.
+
+As the peak: $12.7\sqrt2 = 18$ kV/cm.
+
+If this cable were part of a three-phase system of 6.6 kV with an earthed star point, the voltage core to sheath would be only 3.8 kV: 7.3 kV/cm. The question takes 6.6 as given between core and sheath. In an unearthed system during an earth fault it really becomes 6.6.
 
 ```remember
-**2V/(d·ln(D/d)).**
+Take the **radius** for r.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30404,13 +37766,33 @@ $\dfrac{6.6}{0.75\cdot0.693}$. The great trap is (A): stress at the sheath (or t
 ', solution_md = '**Answer: (C) 12.7 kV/cm.**
 
 ### The idea
-Use the **radius**: 0.75 cm.
+The field starts at the thin core and spreads out to the wide sheath. At the core all lines are crowded: there it is strongest.
 
-### This question
-$\dfrac{6.6}{0.75\cdot0.693}$. The great trap is (A): stress at the sheath (or the diameter used).
+```formula
+$$g = \frac{V}{x\ln(R/r)},\quad g_{max} = \frac{V}{r\ln(R/r)}\ \text{(core)},\quad g_{min} = \frac{V}{R\ln(R/r)}\ \text{(sheath)}$$
+```
+
+### This question, step by step
+1. r = 0.75 cm, R/r = 2.
+2. $0.75\times0.693 = 0.52$.
+3. $\dfrac{6.6}{0.52} = $ **12.7 kV/cm**, option **(C)**.
+
+### Why not the others
+- **(A) 6.3** takes the diameter 1.5 for r. It is also the stress at the sheath. This is the main trap.
+- **(D) 25.4** doubles. **(B)** no.
+
+With diameters in the formula: $g_{max} = \dfrac{2V}{d\ln(D/d)}$: $\dfrac{13.2}{1.5\times0.693} = 12.7$ ✓.
+
+All options are related by a factor of 2: so only the care with r and d decides. Underline "diameter" in the question.
+
+Is it dangerous? Paper: allowed about 40 kV/cm: by far enough reserve. For 6.6 kV the thickness is chosen by mechanical strength.
+
+As the peak: $12.7\sqrt2 = 18$ kV/cm.
+
+If this cable were part of a three-phase system of 6.6 kV with an earthed star point, the voltage core to sheath would be only 3.8 kV: 7.3 kV/cm. The question takes 6.6 as given between core and sheath. In an unearthed system during an earth fault it really becomes 6.6.
 
 ```remember
-**2V/(d·ln(D/d)).**
+Take the **radius** for r.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30440,13 +37822,36 @@ $\dfrac{6.6}{0.75\cdot0.693}$. The great trap is (A): stress at the sheath (or t
 ', '**Answer: (B) 3 cm.**
 
 ### The idea
-At the best size g = V/r.
+The field starts at the thin core and spreads out to the wide sheath. At the core all lines are crowded: there it is strongest.
 
-### This question
-$r = \dfrac{60}{40} = 1.5$; diameter 3. The great trap is (A): the radius.
+```formula
+$$g = \frac{V}{x\ln(R/r)},\quad g_{max} = \frac{V}{r\ln(R/r)}\ \text{(core)},\quad g_{min} = \frac{V}{R\ln(R/r)}\ \text{(sheath)}$$
+```
+
+Most economical: R/r = e, then $g_{max} = \dfrac Vr$.
+
+### This question, step by step
+1. $r = \dfrac{60}{40} = 1.5$ cm.
+2. **Diameter** 3 cm, option **(B)**.
+
+### Why not the others
+- **(A) 1.5** the radius. This is the main trap: "diameter" is asked.
+- **(D) 8.2** the inner diameter of the sheath: $3\times2.718$. **(C) 4.1** its radius.
+
+So all four numbers are true sizes of this cable: read which one is asked.
+
+Insulation: $4.08 - 1.5 = 2.6$ cm.
+
+"Same kind of values": both rms or both peak. If 60 kV is rms and the 40 kV/cm are a peak value: V = 84.9 kV: r = 2.12, d = 4.24 cm. This is a second trap in other papers.
+
+And if 60 kV is the line voltage of three phases: ÷ √3 first: r = 0.87 cm.
+
+So before calculating: three questions about V: line or phase? rms or peak? core to sheath?
+
+3 cm of copper: 7 cm²: would carry over 1000 A. If one needs only 300 A: aluminium or hollow.
 
 ```remember
-**d = 2V/g.**
+$d = \dfrac{2V}{g_{max}}$, $D = e\,d$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30454,13 +37859,36 @@ $r = \dfrac{60}{40} = 1.5$; diameter 3. The great trap is (A): the radius.
 ', solution_md = '**Answer: (B) 3 cm.**
 
 ### The idea
-At the best size g = V/r.
+The field starts at the thin core and spreads out to the wide sheath. At the core all lines are crowded: there it is strongest.
 
-### This question
-$r = \dfrac{60}{40} = 1.5$; diameter 3. The great trap is (A): the radius.
+```formula
+$$g = \frac{V}{x\ln(R/r)},\quad g_{max} = \frac{V}{r\ln(R/r)}\ \text{(core)},\quad g_{min} = \frac{V}{R\ln(R/r)}\ \text{(sheath)}$$
+```
+
+Most economical: R/r = e, then $g_{max} = \dfrac Vr$.
+
+### This question, step by step
+1. $r = \dfrac{60}{40} = 1.5$ cm.
+2. **Diameter** 3 cm, option **(B)**.
+
+### Why not the others
+- **(A) 1.5** the radius. This is the main trap: "diameter" is asked.
+- **(D) 8.2** the inner diameter of the sheath: $3\times2.718$. **(C) 4.1** its radius.
+
+So all four numbers are true sizes of this cable: read which one is asked.
+
+Insulation: $4.08 - 1.5 = 2.6$ cm.
+
+"Same kind of values": both rms or both peak. If 60 kV is rms and the 40 kV/cm are a peak value: V = 84.9 kV: r = 2.12, d = 4.24 cm. This is a second trap in other papers.
+
+And if 60 kV is the line voltage of three phases: ÷ √3 first: r = 0.87 cm.
+
+So before calculating: three questions about V: line or phase? rms or peak? core to sheath?
+
+3 cm of copper: 7 cm²: would carry over 1000 A. If one needs only 300 A: aluminium or hollow.
 
 ```remember
-**d = 2V/g.**
+$d = \dfrac{2V}{g_{max}}$, $D = e\,d$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30490,13 +37918,33 @@ $r = \dfrac{60}{40} = 1.5$; diameter 3. The great trap is (A): the radius.
 ', '**Answer: (C) 20 kV/cm.**
 
 ### The idea
-Twice as far: half.
+The field starts at the thin core and spreads out to the wide sheath. At the core all lines are crowded: there it is strongest.
 
-### This question
-20. The great trap is (D): squared.
+```formula
+$$g = \frac{V}{x\ln(R/r)},\quad g_{max} = \frac{V}{r\ln(R/r)}\ \text{(core)},\quad g_{min} = \frac{V}{R\ln(R/r)}\ \text{(sheath)}$$
+```
+
+### This question, step by step
+1. Twice as far from the middle: half the stress: $\dfrac{40}{2} = $ **20 kV/cm**, option **(C)**.
+
+### Why not the others
+- **(A) 80** multiplies: the sheath would have more. This is the main trap.
+- **(D) 10** squares (sphere). **(B)** the same: flat plates.
+
+Why 1/x? The same number of field lines passes through each cylinder round the core. Its surface is $2\pi x l$: twice the radius, twice the area: half as dense.
+
+In general: circumference for cylinders (1/x), surface for spheres (1/x²), nothing for plates.
+
+In the middle (x = 1.5 r): 26.7 kV/cm.
+
+With r = 1 cm: voltage $40\times1\times0.693 = 27.7$ kV.
+
+Could one use a weaker, cheaper material outside? Yes: where only 20 to 27 kV/cm are left, a material for 30 is enough. That is grading by strength: together with a suitable ε. In old cables: rubber of better quality inside, poorer outside.
+
+When does one see such a question? Mostly as part 2: first $g_{max}$ from the voltage, then the sheath. No need for a second formula: just divide by R/r.
 
 ```remember
-**1/x, not 1/x².**
+Twice the radius: **half** the stress.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30504,13 +37952,33 @@ Twice as far: half.
 ', solution_md = '**Answer: (C) 20 kV/cm.**
 
 ### The idea
-Twice as far: half.
+The field starts at the thin core and spreads out to the wide sheath. At the core all lines are crowded: there it is strongest.
 
-### This question
-20. The great trap is (D): squared.
+```formula
+$$g = \frac{V}{x\ln(R/r)},\quad g_{max} = \frac{V}{r\ln(R/r)}\ \text{(core)},\quad g_{min} = \frac{V}{R\ln(R/r)}\ \text{(sheath)}$$
+```
+
+### This question, step by step
+1. Twice as far from the middle: half the stress: $\dfrac{40}{2} = $ **20 kV/cm**, option **(C)**.
+
+### Why not the others
+- **(A) 80** multiplies: the sheath would have more. This is the main trap.
+- **(D) 10** squares (sphere). **(B)** the same: flat plates.
+
+Why 1/x? The same number of field lines passes through each cylinder round the core. Its surface is $2\pi x l$: twice the radius, twice the area: half as dense.
+
+In general: circumference for cylinders (1/x), surface for spheres (1/x²), nothing for plates.
+
+In the middle (x = 1.5 r): 26.7 kV/cm.
+
+With r = 1 cm: voltage $40\times1\times0.693 = 27.7$ kV.
+
+Could one use a weaker, cheaper material outside? Yes: where only 20 to 27 kV/cm are left, a material for 30 is enough. That is grading by strength: together with a suitable ε. In old cables: rubber of better quality inside, poorer outside.
+
+When does one see such a question? Mostly as part 2: first $g_{max}$ from the voltage, then the sheath. No need for a second formula: just divide by R/r.
 
 ```remember
-**1/x, not 1/x².**
+Twice the radius: **half** the stress.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30540,13 +38008,36 @@ Twice as far: half.
 ', '**Answer: (B) the intersheaths carry charging currents, can be damaged while laying, and need fixed potentials.**
 
 ### The idea
-Good on paper, trouble in the trench.
+**Grading**: make the stress more equal, so that the outer insulation also does its share.
 
-### This question
-Option (B). The great trap is (C): the other kind of grading.
+- **capacitance** grading: several materials, the one with the highest ε next to the core
+- **intersheath** grading: one material, with thin metal tubes in between, held at fixed voltages
+
+### This question, step by step
+1. Go through the troubles: the tubes carry the charging current (heat), they are thin and are easily damaged when the cable is laid, and one needs a source for each fixed voltage: option **(B)**.
+
+### Why not the others
+- **(C)** several materials: capacitance grading: here only one is needed. This is the main trap.
+- **(A)** the stress falls, else one would not do it. **(D)** no.
+
+A good exam habit: the option with the most exact and most practical details is often right, but test it: each of the three points makes sense.
+
+Compare both:
+
+| | capacitance | intersheath |
+|---|---|---|
+| materials | several | one |
+| extra metal | no | yes |
+| fixed voltages | no | yes |
+| trouble | few good materials, unequal ageing | damage, charging current, sources |
+| used today | hardly | hardly |
+
+Another danger: if the supply of a tube fails, the voltages in the cable are shared wrongly: one layer is overloaded and breaks down.
+
+What replaced both? Pressure cables, then XLPE: better material instead of better arrangement.
 
 ```remember
-**Both gradings are rare in practice.**
+Intersheath: good on paper, **troublesome in the trench**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30554,13 +38045,36 @@ Option (B). The great trap is (C): the other kind of grading.
 ', solution_md = '**Answer: (B) the intersheaths carry charging currents, can be damaged while laying, and need fixed potentials.**
 
 ### The idea
-Good on paper, trouble in the trench.
+**Grading**: make the stress more equal, so that the outer insulation also does its share.
 
-### This question
-Option (B). The great trap is (C): the other kind of grading.
+- **capacitance** grading: several materials, the one with the highest ε next to the core
+- **intersheath** grading: one material, with thin metal tubes in between, held at fixed voltages
+
+### This question, step by step
+1. Go through the troubles: the tubes carry the charging current (heat), they are thin and are easily damaged when the cable is laid, and one needs a source for each fixed voltage: option **(B)**.
+
+### Why not the others
+- **(C)** several materials: capacitance grading: here only one is needed. This is the main trap.
+- **(A)** the stress falls, else one would not do it. **(D)** no.
+
+A good exam habit: the option with the most exact and most practical details is often right, but test it: each of the three points makes sense.
+
+Compare both:
+
+| | capacitance | intersheath |
+|---|---|---|
+| materials | several | one |
+| extra metal | no | yes |
+| fixed voltages | no | yes |
+| trouble | few good materials, unequal ageing | damage, charging current, sources |
+| used today | hardly | hardly |
+
+Another danger: if the supply of a tube fails, the voltages in the cable are shared wrongly: one layer is overloaded and breaks down.
+
+What replaced both? Pressure cables, then XLPE: better material instead of better arrangement.
 
 ```remember
-**Both gradings are rare in practice.**
+Intersheath: good on paper, **troublesome in the trench**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30590,13 +38104,33 @@ Option (B). The great trap is (C): the other kind of grading.
 ', '**Answer: (C) 0.85 μF.**
 
 ### The idea
-First Cs, then Cc.
+Three cores in one sheath: each core has a capacitance to the sheath ($C_s$) and to each of the other two ($C_c$). The three $C_c$ form a delta. As a star each becomes $3C_c$.
 
-### This question
-$C_s = 0.4$. Second test: $C_s+2C_c = 0.7$, so $C_c = 0.15$. $0.4+0.45 = 0.85$. The great trap is (A): Cc once.
+```formula
+$$C_N = C_s + 3C_c$$
+```
+
+### This question, step by step
+1. Bunched: $3C_s = 1.2$: $C_s = 0.4$.
+2. One core to the rest: $C_s + 2C_c = 0.7$: $C_c = 0.15$.
+3. $C_N = 0.4 + 0.45 = $ **0.85 µF**, option **(C)**.
+
+### Why not the others
+- **(B) 0.7** takes the second measurement as the answer: there it is only $2C_c$. This is the main trap.
+- **(A) 0.55** $C_s + C_c$. **(D)** no.
+
+As one formula: $C_N = \dfrac{9C_2 - C_1}{6}$ (with $C_1$ = bunched, $C_2$ = second): $\dfrac{6.3 - 1.2}{6} = 0.85$ ✓. But the three small steps are safer.
+
+What would the third kind of measurement show (between two cores, the third free)? $\dfrac{0.85}{2} = 0.425$ µF.
+
+With the third core joined to the sheath: between two cores: $C_c + \dfrac{C_s + C_c}{2} = 0.15 + 0.275 = 0.425$: the same! (Because of symmetry the third core sits at the middle voltage anyway.)
+
+Charging current at 11 kV: $314\times0.85\times10^{-6}\times6351 = 1.7$ A.
+
+Always make a sketch: three dots, a ring round them, and draw the capacitors.
 
 ```remember
-**No formula needed: just the two tests.**
+Bunched → C_s. Second → C_c. Then **C_s + 3C_c**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ps3-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30604,13 +38138,33 @@ $C_s = 0.4$. Second test: $C_s+2C_c = 0.7$, so $C_c = 0.15$. $0.4+0.45 = 0.85$. 
 ', solution_md = '**Answer: (C) 0.85 μF.**
 
 ### The idea
-First Cs, then Cc.
+Three cores in one sheath: each core has a capacitance to the sheath ($C_s$) and to each of the other two ($C_c$). The three $C_c$ form a delta. As a star each becomes $3C_c$.
 
-### This question
-$C_s = 0.4$. Second test: $C_s+2C_c = 0.7$, so $C_c = 0.15$. $0.4+0.45 = 0.85$. The great trap is (A): Cc once.
+```formula
+$$C_N = C_s + 3C_c$$
+```
+
+### This question, step by step
+1. Bunched: $3C_s = 1.2$: $C_s = 0.4$.
+2. One core to the rest: $C_s + 2C_c = 0.7$: $C_c = 0.15$.
+3. $C_N = 0.4 + 0.45 = $ **0.85 µF**, option **(C)**.
+
+### Why not the others
+- **(B) 0.7** takes the second measurement as the answer: there it is only $2C_c$. This is the main trap.
+- **(A) 0.55** $C_s + C_c$. **(D)** no.
+
+As one formula: $C_N = \dfrac{9C_2 - C_1}{6}$ (with $C_1$ = bunched, $C_2$ = second): $\dfrac{6.3 - 1.2}{6} = 0.85$ ✓. But the three small steps are safer.
+
+What would the third kind of measurement show (between two cores, the third free)? $\dfrac{0.85}{2} = 0.425$ µF.
+
+With the third core joined to the sheath: between two cores: $C_c + \dfrac{C_s + C_c}{2} = 0.15 + 0.275 = 0.425$: the same! (Because of symmetry the third core sits at the middle voltage anyway.)
+
+Charging current at 11 kV: $314\times0.85\times10^{-6}\times6351 = 1.7$ A.
+
+Always make a sketch: three dots, a ring round them, and draw the capacitors.
 
 ```remember
-**No formula needed: just the two tests.**
+Bunched → C_s. Second → C_c. Then **C_s + 3C_c**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ps3-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30640,13 +38194,42 @@ $C_s = 0.4$. Second test: $C_s+2C_c = 0.7$, so $C_c = 0.15$. $0.4+0.45 = 0.85$. 
 ', '**Answer: (B) a very small $\tan\delta$ (dissipation factor).**
 
 ### The idea
-Small angle, small heat.
+A real insulation is a capacitor with a small leak. The current is not quite 90° ahead of the voltage: a small angle **δ** is missing. The loss:
 
-### This question
-Option (B). The great trap is (C).
+```formula
+$$P = \omega CV^2\tan\delta$$
+```
+
+### This question, step by step
+1. Little loss = small tan δ: **very small**, option **(B)**.
+
+### Why not the others
+- **(A)** large tan δ and **(C)** large loss angle: the same thing twice: both wrong. This is a useful trick: two options with the same meaning fall together.
+- **(D)** low strength: no.
+
+What should a good insulation have?
+
+- high resistance: MΩ
+- high dielectric strength: kV per mm
+- **small tan δ**
+- small ε: less charging current
+- takes no water
+- stands heat, does not burn, does not age
+- bends, cheap
+
+No material has everything:
+
+| | strength kV/mm | tan δ | heat | |
+|---|---|---|---|---|
+| PVC | 15 to 20 | 0.05 | 70 °C | cheap, burns with acid smoke |
+| **XLPE** | 20 to 30 | 0.0005 | 90 °C | the best today |
+| oil paper | 20 to 40 | 0.003 | 65 to 80 | fears water |
+| rubber (EPR) | 20 | 0.004 | 90 | very flexible |
+
+XLPE = polyethylene whose long molecules are joined crosswise, so that it does not melt when hot: at short circuit up to 250 °C.
 
 ```remember
-**XLPE: about 0.0005.**
+Good insulation: **small δ**, hardly warm.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30654,13 +38237,42 @@ Option (B). The great trap is (C).
 ', solution_md = '**Answer: (B) a very small $\tan\delta$ (dissipation factor).**
 
 ### The idea
-Small angle, small heat.
+A real insulation is a capacitor with a small leak. The current is not quite 90° ahead of the voltage: a small angle **δ** is missing. The loss:
 
-### This question
-Option (B). The great trap is (C).
+```formula
+$$P = \omega CV^2\tan\delta$$
+```
+
+### This question, step by step
+1. Little loss = small tan δ: **very small**, option **(B)**.
+
+### Why not the others
+- **(A)** large tan δ and **(C)** large loss angle: the same thing twice: both wrong. This is a useful trick: two options with the same meaning fall together.
+- **(D)** low strength: no.
+
+What should a good insulation have?
+
+- high resistance: MΩ
+- high dielectric strength: kV per mm
+- **small tan δ**
+- small ε: less charging current
+- takes no water
+- stands heat, does not burn, does not age
+- bends, cheap
+
+No material has everything:
+
+| | strength kV/mm | tan δ | heat | |
+|---|---|---|---|---|
+| PVC | 15 to 20 | 0.05 | 70 °C | cheap, burns with acid smoke |
+| **XLPE** | 20 to 30 | 0.0005 | 90 °C | the best today |
+| oil paper | 20 to 40 | 0.003 | 65 to 80 | fears water |
+| rubber (EPR) | 20 | 0.004 | 90 | very flexible |
+
+XLPE = polyethylene whose long molecules are joined crosswise, so that it does not melt when hot: at short circuit up to 250 °C.
 
 ```remember
-**XLPE: about 0.0005.**
+Good insulation: **small δ**, hardly warm.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30690,13 +38302,28 @@ Option (B). The great trap is (C).
 ', '**Answer: (B) 2.5 V.**
 
 ### The idea
-Longer: more. Less current: less.
+Voltage drop = I × R, and R grows with the length. So the drop follows both: twice the length: twice; half the current: half.
 
-### This question
-$1\cdot5\cdot\tfrac12$. The great trap is (C): the current forgotten.
+### This question, step by step
+1. Length: 50 m is 5 times 10 m: 5 V at 16 A.
+2. Current half: **2.5 V**, option **(B)**.
+
+### Why not the others
+- **(C) 5** forgets the smaller current. This is the main trap.
+- **(D) 10** wrong direction. **(A) 1.25** halves once too often.
+
+By the value per metre and ampere: $\dfrac{1\text{ V}}{10\text{ m}\times16\text{ A}} = 6.25$ mV. × 50 × 8 = 2.5 V ✓. Cable tables give just this number: "mV per A per m".
+
+Is it allowed? Limit in houses: 3% of 240 V = 7.2 V for the whole way from the meter. 2.5 V is 1%: fine. At 16 A and 100 m: 10 V: too much: a thicker cable is needed.
+
+So a cable is chosen by two tests: does it get too hot (current)? Is the drop small enough (length)? For short ways the first decides, for long ways the second.
+
+Loss: $2.5\times8 = 20$ W.
+
+The table value contains the way there **and back**. If only R of one wire is given: × 2 for a single phase.
 
 ```remember
-**Drop ∝ I · l.**
+Drop ∝ **length × current**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ps3-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30704,13 +38331,28 @@ $1\cdot5\cdot\tfrac12$. The great trap is (C): the current forgotten.
 ', solution_md = '**Answer: (B) 2.5 V.**
 
 ### The idea
-Longer: more. Less current: less.
+Voltage drop = I × R, and R grows with the length. So the drop follows both: twice the length: twice; half the current: half.
 
-### This question
-$1\cdot5\cdot\tfrac12$. The great trap is (C): the current forgotten.
+### This question, step by step
+1. Length: 50 m is 5 times 10 m: 5 V at 16 A.
+2. Current half: **2.5 V**, option **(B)**.
+
+### Why not the others
+- **(C) 5** forgets the smaller current. This is the main trap.
+- **(D) 10** wrong direction. **(A) 1.25** halves once too often.
+
+By the value per metre and ampere: $\dfrac{1\text{ V}}{10\text{ m}\times16\text{ A}} = 6.25$ mV. × 50 × 8 = 2.5 V ✓. Cable tables give just this number: "mV per A per m".
+
+Is it allowed? Limit in houses: 3% of 240 V = 7.2 V for the whole way from the meter. 2.5 V is 1%: fine. At 16 A and 100 m: 10 V: too much: a thicker cable is needed.
+
+So a cable is chosen by two tests: does it get too hot (current)? Is the drop small enough (length)? For short ways the first decides, for long ways the second.
+
+Loss: $2.5\times8 = 20$ W.
+
+The table value contains the way there **and back**. If only R of one wire is given: × 2 for a single phase.
 
 ```remember
-**Drop ∝ I · l.**
+Drop ∝ **length × current**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ps3-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
