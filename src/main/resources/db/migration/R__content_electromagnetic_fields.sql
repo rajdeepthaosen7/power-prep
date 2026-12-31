@@ -4155,40 +4155,70 @@ $\nabla\cdot\dfrac{\hat r}{r^2} = 4\pi\,\delta(\vec r)$: nothing anywhere, every
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Let $\boldsymbol aR$ be the unit radial vector in the spherical co-ordinate system. For which of the following value(s) of $n$, the divergence of the radial...', 'Let $\boldsymbol a_R$ be the unit radial vector in the spherical co-ordinate system. For which of the following value(s) of $n$, the divergence of the radial vector field $\boldsymbol f(R) = \dfrac{1}{R^n}\boldsymbol a_R$ is independent of $R$?
-', '**Answer: (B, D) −1 and 2.**
+', '**Answer: (B), (D).**
 
 ### The idea
-In a sphere: $\nabla\cdot\vec f = \dfrac{1}{R^2}\dfrac{d}{dR}(R^2f)$.
+Put a small test into a field that you imagine as flowing water.
+
+- **Divergence** ($\nabla\cdot$): does more water come out of a small box than goes in? Then there is a source inside. It measures **spreading**.
+- **Curl** ($\nabla\times$): does a tiny paddle wheel turn? It measures **turning**.
+
+For a field that points straight outward from a centre there is a special form. The area of a sphere grows with $R^2$, so what counts is $R^2f_R$, the total flow through the sphere:
+
+```formula
+$$\nabla\cdot\vec f = \frac{1}{R^2}\frac{d(R^2f_R)}{dR}$$
+```
 
 ### This question, step by step
-1. $\dfrac{1}{R^2}\dfrac{d}{dR}R^{2-n} = (2-n)R^{-n-1}$
-2. No $R$ left if $-n-1 = 0$: $n = -1$ (value 3)
-3. Or if the front is zero: $n = 2$ (value 0). Options **(B)** and **(D)**.
+1. $f_R = \dfrac{1}{R^n} = R^{-n}$, so $R^2f_R = R^{2-n}$.
+2. Differentiate: $(2 - n)R^{1-n}$.
+3. Divide by $R^2$: $\nabla\cdot\vec f = (2 - n)R^{-n-1}$.
+4. When is this free of $R$? First way: the power is zero, $-n - 1 = 0$, so $n = -1$. Then the divergence is 3 everywhere.
+5. Second way: the factor is zero, $2 - n = 0$, so $n = 2$. Then the divergence is 0 everywhere.
+6. The answer is **−1 and 2**, options **(B)** and **(D)**.
 
 ### Why not the others
-Forgetting one of the two is the great trap. **(A)**, **(C)**: $R$ stays.
+- **(A) −2** gives $4R$, **(C) 1** gives $1/R^2$. Both depend on $R$.
+- The main trap is to stop after $n = -1$. A result of **zero** is also "independent of $R$".
+
+The second case is well known: $1/R^2$ is the field of a **point charge**. In empty space around it there is no source, so the divergence is 0 ✓.
 
 ```remember
-**n = 2: Coulomb field: no source outside the charge. n = −1: $f = R$: even source everywhere** (evenly charged ball, inside).
+$1/R^2$ is the only outward field with divergence 0. That is why Coulomb''s law has just this power.
 ```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-51', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Let $\boldsymbol aR$ be the unit radial vector in the spherical co-ordinate system. For which of the following value(s) of $n$, the divergence of the radial...'), stem_md = 'Let $\boldsymbol a_R$ be the unit radial vector in the spherical co-ordinate system. For which of the following value(s) of $n$, the divergence of the radial vector field $\boldsymbol f(R) = \dfrac{1}{R^n}\boldsymbol a_R$ is independent of $R$?
-', solution_md = '**Answer: (B, D) −1 and 2.**
+', solution_md = '**Answer: (B), (D).**
 
 ### The idea
-In a sphere: $\nabla\cdot\vec f = \dfrac{1}{R^2}\dfrac{d}{dR}(R^2f)$.
+Put a small test into a field that you imagine as flowing water.
+
+- **Divergence** ($\nabla\cdot$): does more water come out of a small box than goes in? Then there is a source inside. It measures **spreading**.
+- **Curl** ($\nabla\times$): does a tiny paddle wheel turn? It measures **turning**.
+
+For a field that points straight outward from a centre there is a special form. The area of a sphere grows with $R^2$, so what counts is $R^2f_R$, the total flow through the sphere:
+
+```formula
+$$\nabla\cdot\vec f = \frac{1}{R^2}\frac{d(R^2f_R)}{dR}$$
+```
 
 ### This question, step by step
-1. $\dfrac{1}{R^2}\dfrac{d}{dR}R^{2-n} = (2-n)R^{-n-1}$
-2. No $R$ left if $-n-1 = 0$: $n = -1$ (value 3)
-3. Or if the front is zero: $n = 2$ (value 0). Options **(B)** and **(D)**.
+1. $f_R = \dfrac{1}{R^n} = R^{-n}$, so $R^2f_R = R^{2-n}$.
+2. Differentiate: $(2 - n)R^{1-n}$.
+3. Divide by $R^2$: $\nabla\cdot\vec f = (2 - n)R^{-n-1}$.
+4. When is this free of $R$? First way: the power is zero, $-n - 1 = 0$, so $n = -1$. Then the divergence is 3 everywhere.
+5. Second way: the factor is zero, $2 - n = 0$, so $n = 2$. Then the divergence is 0 everywhere.
+6. The answer is **−1 and 2**, options **(B)** and **(D)**.
 
 ### Why not the others
-Forgetting one of the two is the great trap. **(A)**, **(C)**: $R$ stays.
+- **(A) −2** gives $4R$, **(C) 1** gives $1/R^2$. Both depend on $R$.
+- The main trap is to stop after $n = -1$. A result of **zero** is also "independent of $R$".
+
+The second case is well known: $1/R^2$ is the field of a **point charge**. In empty space around it there is no source, so the divergence is 0 ✓.
 
 ```remember
-**n = 2: Coulomb field: no source outside the charge. n = −1: $f = R$: even source everywhere** (evenly charged ball, inside).
+$1/R^2$ is the only outward field with divergence 0. That is why Coulomb''s law has just this power.
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4445,17 +4475,30 @@ $\vec F_Q+2\vec F+3\vec F = 0\Rightarrow\vec F_Q = -5\vec F$. Option **(D)**.
 ', '**Answer: (D) electron and neutron.**
 
 ### The idea
-Electron and proton pull each other with the **same** force. But the electron is 1836 times lighter: it rushes off, the proton hardly moves. The neutron feels nothing and waits in the middle.
+Two questions decide this puzzle: who feels a force, and who moves easily?
 
-### This question
-The electron reaches the middle first: option **(D)**.
+- **Force**: the electric force acts only on charges. The electron (−) and the proton (+) attract each other, and by Newton both feel a force of the **same size**. The neutron has no charge, so it feels nothing and stays where it is.
+- **Motion**: the same push moves a light thing much faster than a heavy one.
+
+```formula
+$$a = \frac{F}{m}$$
+```
+
+A proton is about **1836 times** heavier than an electron. It is like a football and a loaded truck pulled together by one rope. The football flies, and the truck hardly moves.
+
+### This question, step by step
+1. The neutron stays at the centre.
+2. The electron gets an acceleration 1836 times larger than the proton.
+3. Both have the same distance to the neutron. The electron covers it long before the proton has moved.
+4. So **electron and neutron** collide first, option **(D)**.
 
 ### Why not the others
-- **(B)** *same force, so they meet in the middle*: the great trap: same force is not same acceleration.
-- **(C)** the lazy one. **(A)** no.
+- **(B) all together** is the main trap: "equal forces, equal distances, so equal times". The masses are forgotten.
+- **(C) proton and neutron** has light and heavy mixed up.
+- **(A) never** would be right without any force.
 
 ```remember
-**a = F ÷ m.** They would meet very near the proton''s place.
+Equal force does **not** mean equal motion. The lighter one runs.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017_1-5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4463,17 +4506,30 @@ The electron reaches the middle first: option **(D)**.
 ', solution_md = '**Answer: (D) electron and neutron.**
 
 ### The idea
-Electron and proton pull each other with the **same** force. But the electron is 1836 times lighter: it rushes off, the proton hardly moves. The neutron feels nothing and waits in the middle.
+Two questions decide this puzzle: who feels a force, and who moves easily?
 
-### This question
-The electron reaches the middle first: option **(D)**.
+- **Force**: the electric force acts only on charges. The electron (−) and the proton (+) attract each other, and by Newton both feel a force of the **same size**. The neutron has no charge, so it feels nothing and stays where it is.
+- **Motion**: the same push moves a light thing much faster than a heavy one.
+
+```formula
+$$a = \frac{F}{m}$$
+```
+
+A proton is about **1836 times** heavier than an electron. It is like a football and a loaded truck pulled together by one rope. The football flies, and the truck hardly moves.
+
+### This question, step by step
+1. The neutron stays at the centre.
+2. The electron gets an acceleration 1836 times larger than the proton.
+3. Both have the same distance to the neutron. The electron covers it long before the proton has moved.
+4. So **electron and neutron** collide first, option **(D)**.
 
 ### Why not the others
-- **(B)** *same force, so they meet in the middle*: the great trap: same force is not same acceleration.
-- **(C)** the lazy one. **(A)** no.
+- **(B) all together** is the main trap: "equal forces, equal distances, so equal times". The masses are forgotten.
+- **(C) proton and neutron** has light and heavy mixed up.
+- **(A) never** would be right without any force.
 
 ```remember
-**a = F ÷ m.** They would meet very near the proton''s place.
+Equal force does **not** mean equal motion. The lighter one runs.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017_1-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4503,18 +4559,25 @@ The electron reaches the middle first: option **(D)**.
 ', '**Answer: (A) $\dfrac{10^{-6}}{20\sqrt5\,\pi\varepsilon_0}(2i - k)$.**
 
 ### The idea
-Vector from the charge **to** the point. And since $\vec R$ is written in full, the cube stands below.
+Every charge sets up an electric field around it. The field at a point is the force that one coulomb would feel there. It points **away** from a positive charge and **towards** a negative one, and it falls with the square of the distance:
+
+```formula
+$$\vec E = \frac{Q}{4\pi\varepsilon_0R^2}\,\hat a_R = \frac{Q\,\vec R}{4\pi\varepsilon_0R^3}$$
+```
+$\vec R$ goes **from the charge to the point**. In the second form the arrow $\vec R$ has the length $R$ itself, so we divide by $R^3$.
 
 ### This question, step by step
-1. $\vec R = (1,1,0)-(-1,1,1) = 2i-k$, $R = \sqrt5$
-2. $\dfrac{Q\vec R}{4\pi\varepsilon_0(\sqrt5)^3}$, $4\cdot5\sqrt5 = 20\sqrt5$. Option **(A)**.
+1. The arrow from the charge $(-1, 1, 1)$ to the point $(1, 1, 0)$: subtract **point minus charge**. $\vec R = (1 + 1)\,i + (1 - 1)\,j + (0 - 1)\,k = 2i - k$.
+2. Its length: $R = \sqrt{4 + 0 + 1} = \sqrt5$.
+3. $R^3 = 5\sqrt5$.
+4. Put in: $\vec E = \dfrac{10^{-6}(2i - k)}{4\pi\varepsilon_0\times5\sqrt5} = \dfrac{10^{-6}}{20\sqrt5\,\pi\varepsilon_0}(2i - k)$, option **(A)**.
 
 ### Why not the others
-- **(B)** $R^2$ with the full vector. The great trap.
-- **(C)**, **(D)** turned round: from point to charge.
+- **(B)** has no $\sqrt5$. It divides the arrow $\vec R$ only by $R^2 = 5$. But $\vec R$ is not a unit vector, so one more $R$ is needed. This is the main trap.
+- **(C)** and **(D)** have a minus. That would be the field of a negative charge, or the arrow taken from the point to the charge. A positive charge pushes **away**: from $x = -1$ towards $x = +1$, so plus $2i$ ✓.
 
 ```remember
-$\dfrac{\hat r}{R^2} = \dfrac{\vec R}{R^3}$. **Point minus charge.**
+Full arrow $\vec R$ on top: divide by $R^3$. Unit arrow on top: divide by $R^2$. Always **point − charge**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2001-2-1', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4522,18 +4585,25 @@ $\dfrac{\hat r}{R^2} = \dfrac{\vec R}{R^3}$. **Point minus charge.**
 ', solution_md = '**Answer: (A) $\dfrac{10^{-6}}{20\sqrt5\,\pi\varepsilon_0}(2i - k)$.**
 
 ### The idea
-Vector from the charge **to** the point. And since $\vec R$ is written in full, the cube stands below.
+Every charge sets up an electric field around it. The field at a point is the force that one coulomb would feel there. It points **away** from a positive charge and **towards** a negative one, and it falls with the square of the distance:
+
+```formula
+$$\vec E = \frac{Q}{4\pi\varepsilon_0R^2}\,\hat a_R = \frac{Q\,\vec R}{4\pi\varepsilon_0R^3}$$
+```
+$\vec R$ goes **from the charge to the point**. In the second form the arrow $\vec R$ has the length $R$ itself, so we divide by $R^3$.
 
 ### This question, step by step
-1. $\vec R = (1,1,0)-(-1,1,1) = 2i-k$, $R = \sqrt5$
-2. $\dfrac{Q\vec R}{4\pi\varepsilon_0(\sqrt5)^3}$, $4\cdot5\sqrt5 = 20\sqrt5$. Option **(A)**.
+1. The arrow from the charge $(-1, 1, 1)$ to the point $(1, 1, 0)$: subtract **point minus charge**. $\vec R = (1 + 1)\,i + (1 - 1)\,j + (0 - 1)\,k = 2i - k$.
+2. Its length: $R = \sqrt{4 + 0 + 1} = \sqrt5$.
+3. $R^3 = 5\sqrt5$.
+4. Put in: $\vec E = \dfrac{10^{-6}(2i - k)}{4\pi\varepsilon_0\times5\sqrt5} = \dfrac{10^{-6}}{20\sqrt5\,\pi\varepsilon_0}(2i - k)$, option **(A)**.
 
 ### Why not the others
-- **(B)** $R^2$ with the full vector. The great trap.
-- **(C)**, **(D)** turned round: from point to charge.
+- **(B)** has no $\sqrt5$. It divides the arrow $\vec R$ only by $R^2 = 5$. But $\vec R$ is not a unit vector, so one more $R$ is needed. This is the main trap.
+- **(C)** and **(D)** have a minus. That would be the field of a negative charge, or the arrow taken from the point to the charge. A positive charge pushes **away**: from $x = -1$ towards $x = +1$, so plus $2i$ ✓.
 
 ```remember
-$\dfrac{\hat r}{R^2} = \dfrac{\vec R}{R^3}$. **Point minus charge.**
+Full arrow $\vec R$ on top: divide by $R^3$. Unit arrow on top: divide by $R^2$. Always **point − charge**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2001-2-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -4625,19 +4695,31 @@ $\dfrac{9\times10^9\times10^{-9}}{0.05^2} = \dfrac{9}{0.0025} = 3600$ V/m. Optio
 ', '**Answer: (B) −1.6.**
 
 ### The idea
-Two equal charges left and right: sideways they cancel, upwards they add. The third below must pull down just as strongly: so minus.
+Every charge sets up an electric field around it. The field at a point is the force that one coulomb would feel there. It points **away** from a positive charge and **towards** a negative one, and it falls with the square of the distance:
+
+```formula
+$$\vec E = \frac{Q}{4\pi\varepsilon_0R^2}\,\hat a_R = \frac{Q\,\vec R}{4\pi\varepsilon_0R^3}$$
+```
+$\vec R$ goes **from the charge to the point**. In the second form the arrow $\vec R$ has the length $R$ itself, so we divide by $R^3$.
+
+Fields of several charges add as arrows. We add them part by part, first sideways, then up and down.
 
 ### This question, step by step
-1. Distance²: $1+0.25 = 1.25$
-2. Upwards: $2\cdot\dfrac{0.5}{1.25^{1.5}} = 0.716$
-3. Third at distance 1.5: $\dfrac{\alpha}{2.25} = -0.716$: $\alpha = -1.61$. Option **(B)**.
+The point $P$ is $(0, 0.5, 0)$, on the $y$-axis.
+
+1. The two charges $Q$ at $(\pm1, 0, 0)$ lie left and right of the axis. Their sideways parts cancel. Their upward parts add.
+2. The distance to each: $R^2 = 1^2 + 0.5^2 = 1.25$. $R = 1.118$, so $R^3 = 1.25\times1.118 = 1.4$.
+3. The upward part of one: $\dfrac{kQ\times0.5}{R^3}$. Of both: $\dfrac{kQ}{1.4} = 0.716\,kQ$.
+4. The third charge at $(0, -1, 0)$ is straight below, at a distance of 1.5. Its upward field: $\dfrac{k\alpha Q}{1.5^2} = 0.444\,k\alpha Q$.
+5. The sum must be zero: $0.716 + 0.444\alpha = 0$, so $\alpha = $ **−1.6**, option **(B)**.
 
 ### Why not the others
-- **(C) +1.6** sign. The great trap.
-- **(A) −0.7** forgets the 2.25. **(D)** no.
+- **(C) +1.6** cannot be. All three would push upward. The third must **pull**, so it is negative. This throws out (C) at once.
+- **(D) −2.8** and other large values come from adding the full fields of the two charges, not only their upward parts. This is the main trap: always split into parts first.
+- **(A) −0.7** is minus the number of step 3, before dividing by 0.444.
 
 ```remember
-**Upward share = height ÷ distance.** So distance to the power 3 below.
+Symmetry first: sideways parts cancel. Then only **one** equation is left.
 ```
 ', 'READY', 'NAT', -1.62, -1.59, 3, 'UNVERIFIED', 'gate-2024-51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -4645,19 +4727,31 @@ Two equal charges left and right: sideways they cancel, upwards they add. The th
 ', solution_md = '**Answer: (B) −1.6.**
 
 ### The idea
-Two equal charges left and right: sideways they cancel, upwards they add. The third below must pull down just as strongly: so minus.
+Every charge sets up an electric field around it. The field at a point is the force that one coulomb would feel there. It points **away** from a positive charge and **towards** a negative one, and it falls with the square of the distance:
+
+```formula
+$$\vec E = \frac{Q}{4\pi\varepsilon_0R^2}\,\hat a_R = \frac{Q\,\vec R}{4\pi\varepsilon_0R^3}$$
+```
+$\vec R$ goes **from the charge to the point**. In the second form the arrow $\vec R$ has the length $R$ itself, so we divide by $R^3$.
+
+Fields of several charges add as arrows. We add them part by part, first sideways, then up and down.
 
 ### This question, step by step
-1. Distance²: $1+0.25 = 1.25$
-2. Upwards: $2\cdot\dfrac{0.5}{1.25^{1.5}} = 0.716$
-3. Third at distance 1.5: $\dfrac{\alpha}{2.25} = -0.716$: $\alpha = -1.61$. Option **(B)**.
+The point $P$ is $(0, 0.5, 0)$, on the $y$-axis.
+
+1. The two charges $Q$ at $(\pm1, 0, 0)$ lie left and right of the axis. Their sideways parts cancel. Their upward parts add.
+2. The distance to each: $R^2 = 1^2 + 0.5^2 = 1.25$. $R = 1.118$, so $R^3 = 1.25\times1.118 = 1.4$.
+3. The upward part of one: $\dfrac{kQ\times0.5}{R^3}$. Of both: $\dfrac{kQ}{1.4} = 0.716\,kQ$.
+4. The third charge at $(0, -1, 0)$ is straight below, at a distance of 1.5. Its upward field: $\dfrac{k\alpha Q}{1.5^2} = 0.444\,k\alpha Q$.
+5. The sum must be zero: $0.716 + 0.444\alpha = 0$, so $\alpha = $ **−1.6**, option **(B)**.
 
 ### Why not the others
-- **(C) +1.6** sign. The great trap.
-- **(A) −0.7** forgets the 2.25. **(D)** no.
+- **(C) +1.6** cannot be. All three would push upward. The third must **pull**, so it is negative. This throws out (C) at once.
+- **(D) −2.8** and other large values come from adding the full fields of the two charges, not only their upward parts. This is the main trap: always split into parts first.
+- **(A) −0.7** is minus the number of step 3, before dividing by 0.444.
 
 ```remember
-**Upward share = height ÷ distance.** So distance to the power 3 below.
+Symmetry first: sideways parts cancel. Then only **one** equation is left.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = -1.62, nat_max = -1.59, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2024-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5400,16 +5494,33 @@ $\varepsilon = \varepsilon_0\varepsilon_r$, **always as a pair.** Like $B = \mu_
 ', '**Answer: (C) 15.0 μC.**
 
 ### The idea
-A charge sends its lines evenly in all directions. An endless plane above it catches all that go up: just **half**. How far away it is does not matter.
+Imagine that every charge sends out field lines, like water from a tap. **Gauss''s law** counts them: whatever comes out through a closed surface must have started from the charge inside.
 
-### This question
-$\dfrac{10+20}{2} = 15\ \mu$C. Option **(C)**.
+```formula
+$$\oint \vec D\cdot d\vec S = Q_{inside} \qquad \vec D = \varepsilon_0\varepsilon_r\vec E$$
+```
+
+Charge outside the surface does not count. Its lines go in on one side and come out on the other.
+
+A single charge sends its lines equally in all directions. Put a flat sheet through the charge: half of the lines go up, half go down.
+
+### This question, step by step
+1. Both charges lie in the plane $z = 0$.
+2. From each one, half of the flux goes upward.
+3. The plane $z = 20$ is parallel to $z = 0$ and **infinitely large**. Every line that goes upward must cut it somewhere, the slanting ones far away.
+4. The flux: $\frac12\times10 + \frac12\times20 = $ **15 µC**, option **(C)**.
+
+The height 20 does not matter, nor do the places $(1, 1)$ and $(-1, -1)$.
 
 ### Why not the others
-**(D)**, **(A)**, **(B)** try to use the 20 or the places. The great trap: the coordinates are there only to confuse. (30 would be all.)
+- The number **30 µC** (all the charge) is not offered. It would be the flux through a **closed** surface around both. This is the usual slip.
+- **(D) 22.5** is three quarters of 30, and **(A) 7.5** is one quarter.
+- **(B) 13.5** belongs to a sheet of limited size, which lets some lines pass by.
+
+(In the SI system the flux of $\vec D$ is measured in coulombs. So 10 µC of charge give 10 µC of flux.)
 
 ```remember
-**Endless plane: half the flux of each charge.** Closed surface: all. Cube face with the charge in the middle: a sixth.
+Infinite plane beside a charge: **half** of its flux, at any distance.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-27', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -5417,16 +5528,33 @@ $\dfrac{10+20}{2} = 15\ \mu$C. Option **(C)**.
 ', solution_md = '**Answer: (C) 15.0 μC.**
 
 ### The idea
-A charge sends its lines evenly in all directions. An endless plane above it catches all that go up: just **half**. How far away it is does not matter.
+Imagine that every charge sends out field lines, like water from a tap. **Gauss''s law** counts them: whatever comes out through a closed surface must have started from the charge inside.
 
-### This question
-$\dfrac{10+20}{2} = 15\ \mu$C. Option **(C)**.
+```formula
+$$\oint \vec D\cdot d\vec S = Q_{inside} \qquad \vec D = \varepsilon_0\varepsilon_r\vec E$$
+```
+
+Charge outside the surface does not count. Its lines go in on one side and come out on the other.
+
+A single charge sends its lines equally in all directions. Put a flat sheet through the charge: half of the lines go up, half go down.
+
+### This question, step by step
+1. Both charges lie in the plane $z = 0$.
+2. From each one, half of the flux goes upward.
+3. The plane $z = 20$ is parallel to $z = 0$ and **infinitely large**. Every line that goes upward must cut it somewhere, the slanting ones far away.
+4. The flux: $\frac12\times10 + \frac12\times20 = $ **15 µC**, option **(C)**.
+
+The height 20 does not matter, nor do the places $(1, 1)$ and $(-1, -1)$.
 
 ### Why not the others
-**(D)**, **(A)**, **(B)** try to use the 20 or the places. The great trap: the coordinates are there only to confuse. (30 would be all.)
+- The number **30 µC** (all the charge) is not offered. It would be the flux through a **closed** surface around both. This is the usual slip.
+- **(D) 22.5** is three quarters of 30, and **(A) 7.5** is one quarter.
+- **(B) 13.5** belongs to a sheet of limited size, which lets some lines pass by.
+
+(In the SI system the flux of $\vec D$ is measured in coulombs. So 10 µC of charge give 10 µC of flux.)
 
 ```remember
-**Endless plane: half the flux of each charge.** Closed surface: all. Cube face with the charge in the middle: a sixth.
+Infinite plane beside a charge: **half** of its flux, at any distance.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -5522,19 +5650,35 @@ where $\mathbf a_r, \mathbf a_\varphi, \mathbf a_z$ are unit vectors along r, $\
 ', '**Answer: (D) $9\varepsilon_0$.**
 
 ### The idea
-Charge density = divergence of $D$. In cylinder coordinates only the $r$ part does something here: $\dfrac1r\dfrac{d}{dr}(rE_r)$.
+Imagine that every charge sends out field lines, like water from a tap. **Gauss''s law** counts them: whatever comes out through a closed surface must have started from the charge inside.
+
+```formula
+$$\oint \vec D\cdot d\vec S = Q_{inside} \qquad \vec D = \varepsilon_0\varepsilon_r\vec E$$
+```
+
+Charge outside the surface does not count. Its lines go in on one side and come out on the other.
+
+Now take a very small box instead of a large surface. The flux coming out per volume is the **divergence**, and it equals the charge per volume:
+
+```formula
+$$\rho_v = \nabla\cdot\vec D = \varepsilon_0\varepsilon_r\,\nabla\cdot\vec E$$
+```
+
+In cylindrical coordinates the walls of the box grow with $r$. So for the radial part we take $rE_r$ first: $\dfrac1r\dfrac{\partial(rE_r)}{\partial r}$.
 
 ### This question, step by step
-1. $\dfrac1r\dfrac{d}{dr}(2r^2) = 4$
-2. The φ part does not depend on φ, the z part not on z: 0
-3. $4\times2.25 = 9$. Option **(D)**.
+1. Radial part: $rE_r = r\times2r = 2r^2$. Its derivative is $4r$. Divided by $r$: **4**.
+2. Part around the axis: $\dfrac1r\dfrac{\partial}{\partial\varphi}\left(\dfrac3r\right) = 0$, because $\varphi$ does not occur.
+3. Part along the axis: $\dfrac{\partial\,6}{\partial z} = 0$.
+4. $\nabla\cdot\vec E = 4$.
+5. $\rho_v = 2.25\times4\,\varepsilon_0 = $ **$9\varepsilon_0$**, option **(D)**.
 
 ### Why not the others
-- **(B) 4** forgets $\varepsilon_r$. The great trap.
-- 4.5 (simply differentiating $2r$) not offered. **(A)**, **(C)** no.
+- **(B) $4\varepsilon_0$** forgets the dielectric. This is the main trap. The free charge belongs to $\vec D$, not to $\vec E$.
+- **(A)** and **(C)** come from $2 + \dots$: whoever differentiates only $2r$ gets 2 and $4.5\varepsilon_0$, which is not offered.
 
 ```remember
-**In a cylinder: first × r, then differentiate, then ÷ r.**
+Cylinder: first multiply by $r$, then differentiate, then divide by $r$. And do not forget $\varepsilon_r$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2020-33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -5546,19 +5690,35 @@ where $\mathbf a_r, \mathbf a_\varphi, \mathbf a_z$ are unit vectors along r, $\
 ', solution_md = '**Answer: (D) $9\varepsilon_0$.**
 
 ### The idea
-Charge density = divergence of $D$. In cylinder coordinates only the $r$ part does something here: $\dfrac1r\dfrac{d}{dr}(rE_r)$.
+Imagine that every charge sends out field lines, like water from a tap. **Gauss''s law** counts them: whatever comes out through a closed surface must have started from the charge inside.
+
+```formula
+$$\oint \vec D\cdot d\vec S = Q_{inside} \qquad \vec D = \varepsilon_0\varepsilon_r\vec E$$
+```
+
+Charge outside the surface does not count. Its lines go in on one side and come out on the other.
+
+Now take a very small box instead of a large surface. The flux coming out per volume is the **divergence**, and it equals the charge per volume:
+
+```formula
+$$\rho_v = \nabla\cdot\vec D = \varepsilon_0\varepsilon_r\,\nabla\cdot\vec E$$
+```
+
+In cylindrical coordinates the walls of the box grow with $r$. So for the radial part we take $rE_r$ first: $\dfrac1r\dfrac{\partial(rE_r)}{\partial r}$.
 
 ### This question, step by step
-1. $\dfrac1r\dfrac{d}{dr}(2r^2) = 4$
-2. The φ part does not depend on φ, the z part not on z: 0
-3. $4\times2.25 = 9$. Option **(D)**.
+1. Radial part: $rE_r = r\times2r = 2r^2$. Its derivative is $4r$. Divided by $r$: **4**.
+2. Part around the axis: $\dfrac1r\dfrac{\partial}{\partial\varphi}\left(\dfrac3r\right) = 0$, because $\varphi$ does not occur.
+3. Part along the axis: $\dfrac{\partial\,6}{\partial z} = 0$.
+4. $\nabla\cdot\vec E = 4$.
+5. $\rho_v = 2.25\times4\,\varepsilon_0 = $ **$9\varepsilon_0$**, option **(D)**.
 
 ### Why not the others
-- **(B) 4** forgets $\varepsilon_r$. The great trap.
-- 4.5 (simply differentiating $2r$) not offered. **(A)**, **(C)** no.
+- **(B) $4\varepsilon_0$** forgets the dielectric. This is the main trap. The free charge belongs to $\vec D$, not to $\vec E$.
+- **(A)** and **(C)** come from $2 + \dots$: whoever differentiates only $2r$ gets 2 and $4.5\varepsilon_0$, which is not offered.
 
 ```remember
-**In a cylinder: first × r, then differentiate, then ÷ r.**
+Cylinder: first multiply by $r$, then differentiate, then divide by $r$. And do not forget $\varepsilon_r$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2020-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6205,17 +6365,24 @@ Flux depends only on the charge inside. If $R$ appears in the answer, be suspici
 ', '**Answer: (A) A.**
 
 ### The idea
-Charge crowds at points: there the field is largest. But C looks at the neighbour, which has the **same** potential: between equals there is nearly no field.
+Charges of the same sign push each other away. On a piece of metal they move until they are as far apart as possible. So they crowd at the **tips**, where the surface bends strongly. Many charges on a small area mean a strong field. That is why a lightning rod is pointed, and why sharp edges on a high-voltage line glow at night (corona).
 
-### This question
-A: a point, looking into the open. Option **(A)**.
+A second fact: inside a metal the field is always **zero**. Otherwise the free electrons would still be moving.
+
+And a third: a strong field needs a voltage difference. Between two points at the same potential there is hardly any reason for a field.
+
+### This question, step by step
+1. **D** is inside the metal: field 0.
+2. **B** is on the long flat side: weakly bent, weak field.
+3. **A** and **C** are both sharp tips.
+4. C looks at the other electrode, which has the **same potential**. The charges of the two electrodes push each other away from this gap. Few charges are left at C, so the field is weak.
+5. A looks into open space. The charges gather there: the strongest field, option **(A)**.
 
 ### Why not the others
-- **(C)** also a point: the great trap: just the gap seems dangerous. With opposite potentials it would be right.
-- **(B)** flat. **(D)** inside: 0.
+**(C)** is the main trap: "the smallest gap has the strongest field". That is right for electrodes at **different** potentials. Here they are at the same one. Read that word twice.
 
 ```remember
-**Points spark. But between equal potentials it is calm.** So bundled conductors have less corona.
+Strong field at **sharp tips that look outward**. Same potential on both sides: a quiet gap.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-q25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6225,17 +6392,24 @@ A: a point, looking into the open. Option **(A)**.
 ', solution_md = '**Answer: (A) A.**
 
 ### The idea
-Charge crowds at points: there the field is largest. But C looks at the neighbour, which has the **same** potential: between equals there is nearly no field.
+Charges of the same sign push each other away. On a piece of metal they move until they are as far apart as possible. So they crowd at the **tips**, where the surface bends strongly. Many charges on a small area mean a strong field. That is why a lightning rod is pointed, and why sharp edges on a high-voltage line glow at night (corona).
 
-### This question
-A: a point, looking into the open. Option **(A)**.
+A second fact: inside a metal the field is always **zero**. Otherwise the free electrons would still be moving.
+
+And a third: a strong field needs a voltage difference. Between two points at the same potential there is hardly any reason for a field.
+
+### This question, step by step
+1. **D** is inside the metal: field 0.
+2. **B** is on the long flat side: weakly bent, weak field.
+3. **A** and **C** are both sharp tips.
+4. C looks at the other electrode, which has the **same potential**. The charges of the two electrodes push each other away from this gap. Few charges are left at C, so the field is weak.
+5. A looks into open space. The charges gather there: the strongest field, option **(A)**.
 
 ### Why not the others
-- **(C)** also a point: the great trap: just the gap seems dangerous. With opposite potentials it would be right.
-- **(B)** flat. **(D)** inside: 0.
+**(C)** is the main trap: "the smallest gap has the strongest field". That is right for electrodes at **different** potentials. Here they are at the same one. Read that word twice.
 
 ```remember
-**Points spark. But between equal potentials it is calm.** So bundled conductors have less corona.
+Strong field at **sharp tips that look outward**. Same potential on both sides: a quiet gap.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-q25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6538,17 +6712,32 @@ $\dfrac{9}{0.1}-\dfrac9{0.2} = 90-45 = 45$ V. Option **(B)**.
 ', '**Answer: (B) −225 V.**
 
 ### The idea
-Potential asks only for the distance, not the direction. $V_{PQ}$ means: P minus Q. P is farther off, so lower: minus.
+The **potential** $V$ is the work needed to bring one coulomb to a point from far away. Think of a hill: near a positive charge it is high, far away it is flat. For a point charge:
 
-### This question
-$\dfrac{9}{0.04}-\dfrac{9}{0.02} = 225-450 = -225$ V. Option **(B)**.
+```formula
+$$V = \frac{Q}{4\pi\varepsilon r}$$
+```
+$r$ is the distance. Only the **distance** counts, not the direction. And it is $1/r$, not $1/r^2$ as for the field.
+
+$V_{PQ}$ means the potential of P **minus** the potential of Q: $V_{PQ} = V_P - V_Q$. The order of the letters gives the sign.
+
+### This question, step by step
+1. The constant: $\dfrac{1}{4\pi\varepsilon} = 9\times10^9$. With $Q = 10^{-9}$ C: $9\times10^9\times10^{-9} = 9$ V·m.
+2. P is at 40 mm = 0.04 m: $V_P = 9/0.04 = 225$ V.
+3. Q is at 20 mm = 0.02 m: $V_Q = 9/0.02 = 450$ V.
+4. $V_{PQ} = 225 - 450 = $ **−225 V**, option **(B)**.
+
+It makes sense: P is farther from the positive charge, so it is lower on the hill.
 
 ### Why not the others
-- **(A) 0.22 kV** the same without the sign. The great trap: the order of the letters.
-- **(C)** a zero too many. **(D)** no.
+- **(A) 0.22 kV** has the right size but the wrong sign. It is $V_{QP}$. This is the main trap.
+- **(C) −2.24 kV** has a slip in the decimal point.
+- **(D) 15 V** fits nothing here.
+
+The two points lie in different directions from the charge. This does not matter at all, because potential has no direction.
 
 ```remember
-$V_{PQ} = V_P-V_Q$. **1 nC: 9/r volt.** The angle between P and Q is only drawn to confuse.
+$V_{PQ} = V_P - V_Q$. Closer to a plus charge = **higher** potential.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2003-38', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6558,17 +6747,32 @@ $V_{PQ} = V_P-V_Q$. **1 nC: 9/r volt.** The angle between P and Q is only drawn 
 ', solution_md = '**Answer: (B) −225 V.**
 
 ### The idea
-Potential asks only for the distance, not the direction. $V_{PQ}$ means: P minus Q. P is farther off, so lower: minus.
+The **potential** $V$ is the work needed to bring one coulomb to a point from far away. Think of a hill: near a positive charge it is high, far away it is flat. For a point charge:
 
-### This question
-$\dfrac{9}{0.04}-\dfrac{9}{0.02} = 225-450 = -225$ V. Option **(B)**.
+```formula
+$$V = \frac{Q}{4\pi\varepsilon r}$$
+```
+$r$ is the distance. Only the **distance** counts, not the direction. And it is $1/r$, not $1/r^2$ as for the field.
+
+$V_{PQ}$ means the potential of P **minus** the potential of Q: $V_{PQ} = V_P - V_Q$. The order of the letters gives the sign.
+
+### This question, step by step
+1. The constant: $\dfrac{1}{4\pi\varepsilon} = 9\times10^9$. With $Q = 10^{-9}$ C: $9\times10^9\times10^{-9} = 9$ V·m.
+2. P is at 40 mm = 0.04 m: $V_P = 9/0.04 = 225$ V.
+3. Q is at 20 mm = 0.02 m: $V_Q = 9/0.02 = 450$ V.
+4. $V_{PQ} = 225 - 450 = $ **−225 V**, option **(B)**.
+
+It makes sense: P is farther from the positive charge, so it is lower on the hill.
 
 ### Why not the others
-- **(A) 0.22 kV** the same without the sign. The great trap: the order of the letters.
-- **(C)** a zero too many. **(D)** no.
+- **(A) 0.22 kV** has the right size but the wrong sign. It is $V_{QP}$. This is the main trap.
+- **(C) −2.24 kV** has a slip in the decimal point.
+- **(D) 15 V** fits nothing here.
+
+The two points lie in different directions from the charge. This does not matter at all, because potential has no direction.
 
 ```remember
-$V_{PQ} = V_P-V_Q$. **1 nC: 9/r volt.** The angle between P and Q is only drawn to confuse.
+$V_{PQ} = V_P - V_Q$. Closer to a plus charge = **higher** potential.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2003-38', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -6851,17 +7055,34 @@ The work done during the process is ________ µJ (Round off to two decimal place
 ', '**Answer: (B) 0.40.**
 
 ### The idea
-From outside an evenly charged ball works like a single charge in its middle. And both points lie outside: distances 5 m and 4 m.
+The **potential** $V$ is the work needed to bring one coulomb to a point from far away. Think of a hill: near a positive charge it is high, far away it is flat. For a point charge:
+
+```formula
+$$V = \frac{Q}{4\pi\varepsilon r}$$
+```
+$r$ is the distance. Only the **distance** counts, not the direction. And it is $1/r$, not $1/r^2$ as for the field.
+
+A round cloud of charge acts from outside as if all its charge sat at the **centre**. This follows from Gauss''s law. And the work to move a charge depends only on the start and the end, not on the way:
+
+```formula
+$$W = q\,(V_{end} - V_{start})$$
+```
 
 ### This question, step by step
-1. $Q = \dfrac3\pi10^{-6}\cdot\dfrac43\pi\cdot8 = 32\ \mu$C
-2. $W = \dfrac{qQ}{4\pi\varepsilon_0}\left(\dfrac14-\dfrac15\right) = \dfrac{32}{4}\cdot0.05 = 0.4\ \mu$J (π and ε₀ cancel). Option **(B)**.
+1. Total charge: $Q = \rho\times\frac43\pi R^3 = \dfrac3\pi\times10^{-6}\times\dfrac43\pi\times8 = 32\times10^{-6}$ C. The $\pi$ and the 3 cancel.
+2. Start: distance $\sqrt{9 + 0 + 16} = 5$ m. End: 4 m. Both are outside the sphere of 2 m ✓.
+3. $q = \pi\varepsilon_0$, because $8.854\times10^{-12}$ is just $\varepsilon_0$. So $\dfrac{qQ}{4\pi\varepsilon_0} = \dfrac{\pi\varepsilon_0\times32\times10^{-6}}{4\pi\varepsilon_0} = 8\times10^{-6}$.
+4. $\dfrac14 - \dfrac15 = 0.05$.
+5. $W = 8\times10^{-6}\times0.05 = 0.4\times10^{-6}$ J = **0.40 µJ**, option **(B)**.
 
 ### Why not the others
-**(C)**, **(A)** a factor 2. The trap: 3-4-5: the start distance is 5, not 7.
+- **(C) 0.80** and **(A) 0.20** are slips by a factor of 2.
+- **(D) 1.60** forgets the 4 in $4\pi\varepsilon_0$: $32\times0.05$. This is the main trap.
+
+The charge moves closer to a charge of the same sign. So work must be **put in**, and the result is positive ✓.
 
 ```remember
-**First Q, then only 1/r differences.** The strange small charge is chosen so that ε₀ cancels.
+Strange numbers such as $3/\pi$ and $\pi\times8.854\times10^{-12}$ are a hint: **they will cancel**. Do not multiply them out early.
 ```
 ', 'READY', 'NAT', 0.39, 0.41, 3, 'UNVERIFIED', 'gate-2026-63', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -6871,17 +7092,34 @@ The work done during the process is ________ µJ (Round off to two decimal place
 ', solution_md = '**Answer: (B) 0.40.**
 
 ### The idea
-From outside an evenly charged ball works like a single charge in its middle. And both points lie outside: distances 5 m and 4 m.
+The **potential** $V$ is the work needed to bring one coulomb to a point from far away. Think of a hill: near a positive charge it is high, far away it is flat. For a point charge:
+
+```formula
+$$V = \frac{Q}{4\pi\varepsilon r}$$
+```
+$r$ is the distance. Only the **distance** counts, not the direction. And it is $1/r$, not $1/r^2$ as for the field.
+
+A round cloud of charge acts from outside as if all its charge sat at the **centre**. This follows from Gauss''s law. And the work to move a charge depends only on the start and the end, not on the way:
+
+```formula
+$$W = q\,(V_{end} - V_{start})$$
+```
 
 ### This question, step by step
-1. $Q = \dfrac3\pi10^{-6}\cdot\dfrac43\pi\cdot8 = 32\ \mu$C
-2. $W = \dfrac{qQ}{4\pi\varepsilon_0}\left(\dfrac14-\dfrac15\right) = \dfrac{32}{4}\cdot0.05 = 0.4\ \mu$J (π and ε₀ cancel). Option **(B)**.
+1. Total charge: $Q = \rho\times\frac43\pi R^3 = \dfrac3\pi\times10^{-6}\times\dfrac43\pi\times8 = 32\times10^{-6}$ C. The $\pi$ and the 3 cancel.
+2. Start: distance $\sqrt{9 + 0 + 16} = 5$ m. End: 4 m. Both are outside the sphere of 2 m ✓.
+3. $q = \pi\varepsilon_0$, because $8.854\times10^{-12}$ is just $\varepsilon_0$. So $\dfrac{qQ}{4\pi\varepsilon_0} = \dfrac{\pi\varepsilon_0\times32\times10^{-6}}{4\pi\varepsilon_0} = 8\times10^{-6}$.
+4. $\dfrac14 - \dfrac15 = 0.05$.
+5. $W = 8\times10^{-6}\times0.05 = 0.4\times10^{-6}$ J = **0.40 µJ**, option **(B)**.
 
 ### Why not the others
-**(C)**, **(A)** a factor 2. The trap: 3-4-5: the start distance is 5, not 7.
+- **(C) 0.80** and **(A) 0.20** are slips by a factor of 2.
+- **(D) 1.60** forgets the 4 in $4\pi\varepsilon_0$: $32\times0.05$. This is the main trap.
+
+The charge moves closer to a charge of the same sign. So work must be **put in**, and the result is positive ✓.
 
 ```remember
-**First Q, then only 1/r differences.** The strange small charge is chosen so that ε₀ cancels.
+Strange numbers such as $3/\pi$ and $\pi\times8.854\times10^{-12}$ are a hint: **they will cancel**. Do not multiply them out early.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.39, nat_max = 0.41, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2026-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -10129,18 +10367,29 @@ Metal plate = **mirror**: same distance behind, opposite sign. The two fields he
 ', '**Answer: (D) 10.**
 
 ### The idea
-A quarter of the cake is exchanged. All pieces go from the inner to the outer conductor: parallel. So the capacitances simply add by share.
+Cut a round cake into sectors. Every sector reaches from the inner to the outer edge. In the same way each **sector** of this cable touches both the inner and the outer conductor. So all sectors have the same voltage: they are in **parallel**, and their capacitances add.
+
+```formula
+$$C \propto (\text{share}_1)\,\varepsilon_{r1} + (\text{share}_2)\,\varepsilon_{r2}$$
+```
 
 ### This question, step by step
-1. Before: 2. After: $\tfrac34\cdot2+\tfrac14x = 4$
-2. $\tfrac14x = 2.5$: $x = 10$. Option **(D)**.
+1. At first everything has $\varepsilon_r = 2$. So $C$ is proportional to 2.
+2. Afterwards: $\frac34\times2 + \frac14\times\varepsilon_{r2}$.
+3. This must be doubled: $1.5 + \dfrac{\varepsilon_{r2}}{4} = 4$.
+4. $\varepsilon_{r2} = 4\times2.5 = $ **10**, option **(D)**.
+
+### Check
+Average: $\frac{3\times2 + 10}{4} = 4$ ✓.
 
 ### Why not the others
-- **(C) 8** $= 4\times2$: forgets that a quarter of the old 2 is lost. The great trap.
-- **(A)**, **(B)** no.
+- **(A) 4** thinks "double capacitance, double permittivity". This is the main trap. That would be right if **all** of the dielectric were replaced. Here one quarter has to do the whole work.
+- **(B) 6** and **(C) 8** give 3 and 3.5 instead of 4.
+
+If the new material were a **ring** around the inner conductor, it would be series, and the calculation quite different.
 
 ```remember
-**Sector = parallel. Ring in ring = series.**
+Sector (piece of cake): **parallel**. Ring (layer of an onion): **series**.
 ```
 ', 'READY', 'NAT', 10, 10, 1, 'UNVERIFIED', 'gate-2019-20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -10148,18 +10397,29 @@ A quarter of the cake is exchanged. All pieces go from the inner to the outer co
 ', solution_md = '**Answer: (D) 10.**
 
 ### The idea
-A quarter of the cake is exchanged. All pieces go from the inner to the outer conductor: parallel. So the capacitances simply add by share.
+Cut a round cake into sectors. Every sector reaches from the inner to the outer edge. In the same way each **sector** of this cable touches both the inner and the outer conductor. So all sectors have the same voltage: they are in **parallel**, and their capacitances add.
+
+```formula
+$$C \propto (\text{share}_1)\,\varepsilon_{r1} + (\text{share}_2)\,\varepsilon_{r2}$$
+```
 
 ### This question, step by step
-1. Before: 2. After: $\tfrac34\cdot2+\tfrac14x = 4$
-2. $\tfrac14x = 2.5$: $x = 10$. Option **(D)**.
+1. At first everything has $\varepsilon_r = 2$. So $C$ is proportional to 2.
+2. Afterwards: $\frac34\times2 + \frac14\times\varepsilon_{r2}$.
+3. This must be doubled: $1.5 + \dfrac{\varepsilon_{r2}}{4} = 4$.
+4. $\varepsilon_{r2} = 4\times2.5 = $ **10**, option **(D)**.
+
+### Check
+Average: $\frac{3\times2 + 10}{4} = 4$ ✓.
 
 ### Why not the others
-- **(C) 8** $= 4\times2$: forgets that a quarter of the old 2 is lost. The great trap.
-- **(A)**, **(B)** no.
+- **(A) 4** thinks "double capacitance, double permittivity". This is the main trap. That would be right if **all** of the dielectric were replaced. Here one quarter has to do the whole work.
+- **(B) 6** and **(C) 8** give 3 and 3.5 instead of 4.
+
+If the new material were a **ring** around the inner conductor, it would be series, and the calculation quite different.
 
 ```remember
-**Sector = parallel. Ring in ring = series.**
+Sector (piece of cake): **parallel**. Ring (layer of an onion): **series**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 10, nat_max = 10, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -10189,19 +10449,30 @@ A quarter of the cake is exchanged. All pieces go from the inner to the outer co
 ', '**Answer: (C) 3 : 2.**
 
 ### The idea
-Three layers in a row: $D$ is the same. So the material with the larger field has the smaller ε.
+Three layers lie one above the other. The flux passes through all of them, and no free charge sits in between. So the flux density $D$ is the same in every layer:
+
+```formula
+$$\varepsilon_1E_1 = \varepsilon_2E_2 \qquad E = \frac{\text{voltage of the layer}}{\text{its thickness}}$$
+```
+
+So a material with a small ε has a strong field, and the other way round.
 
 ### This question, step by step
-1. Outer layers 2 V each, middle $10-4 = 6$ V
-2. Fields: $\dfrac{2}{d/4} = \dfrac8d$; $\dfrac{6}{d/2} = \dfrac{12}d$
-3. $\varepsilon_1:\varepsilon_2 = 12:8 = 3:2$. Option **(C)**.
+1. The outer layers are equal, 2 V each. The middle one has the rest: $10 - 2 - 2 = 6$ V.
+2. $E_1 = \dfrac{2}{d/4} = \dfrac8d$.
+3. $E_2 = \dfrac{6}{d/2} = \dfrac{12}{d}$.
+4. $\dfrac{\varepsilon_1}{\varepsilon_2} = \dfrac{E_2}{E_1} = \dfrac{12}{8} = $ **3 : 2**, option **(C)**.
+
+### Check
+The middle layer has the stronger field, so it must have the smaller ε ✓.
 
 ### Why not the others
-- **(B)** turned round. The great trap.
-- **(A)**, **(D)** compare thickness only.
+- **(B) 2 : 3** is $E_1 : E_2$, the ratio upside down. This is the main trap.
+- **(D) 4 : 1** makes two slips: it gives the middle layer 8 V, because only one outer layer was subtracted, and it forgets that the layers have different thickness.
+- **(A) 1 : 4** is this, turned over.
 
 ```remember
-**ε₁E₁ = ε₂E₂:** crosswise. First volts, then volts per length.
+Layers one above the other: **D equal**. Weak material (small ε), strong field.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s2-8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -10209,19 +10480,30 @@ Three layers in a row: $D$ is the same. So the material with the larger field ha
 ', solution_md = '**Answer: (C) 3 : 2.**
 
 ### The idea
-Three layers in a row: $D$ is the same. So the material with the larger field has the smaller ε.
+Three layers lie one above the other. The flux passes through all of them, and no free charge sits in between. So the flux density $D$ is the same in every layer:
+
+```formula
+$$\varepsilon_1E_1 = \varepsilon_2E_2 \qquad E = \frac{\text{voltage of the layer}}{\text{its thickness}}$$
+```
+
+So a material with a small ε has a strong field, and the other way round.
 
 ### This question, step by step
-1. Outer layers 2 V each, middle $10-4 = 6$ V
-2. Fields: $\dfrac{2}{d/4} = \dfrac8d$; $\dfrac{6}{d/2} = \dfrac{12}d$
-3. $\varepsilon_1:\varepsilon_2 = 12:8 = 3:2$. Option **(C)**.
+1. The outer layers are equal, 2 V each. The middle one has the rest: $10 - 2 - 2 = 6$ V.
+2. $E_1 = \dfrac{2}{d/4} = \dfrac8d$.
+3. $E_2 = \dfrac{6}{d/2} = \dfrac{12}{d}$.
+4. $\dfrac{\varepsilon_1}{\varepsilon_2} = \dfrac{E_2}{E_1} = \dfrac{12}{8} = $ **3 : 2**, option **(C)**.
+
+### Check
+The middle layer has the stronger field, so it must have the smaller ε ✓.
 
 ### Why not the others
-- **(B)** turned round. The great trap.
-- **(A)**, **(D)** compare thickness only.
+- **(B) 2 : 3** is $E_1 : E_2$, the ratio upside down. This is the main trap.
+- **(D) 4 : 1** makes two slips: it gives the middle layer 8 V, because only one outer layer was subtracted, and it forgets that the layers have different thickness.
+- **(A) 1 : 4** is this, turned over.
 
 ```remember
-**ε₁E₁ = ε₂E₂:** crosswise. First volts, then volts per length.
+Layers one above the other: **D equal**. Weak material (small ε), strong field.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -10357,17 +10639,30 @@ other half stays air.)
 ', '**Answer: (A) $\dfrac{C_0}{2}(1 + \epsilon_r)$.**
 
 ### The idea
-The slab stands beside the air, both from plate to plate: two capacitors in **parallel**, each with half the area.
+A capacitor stores charge: $C = \dfrac{\varepsilon A}{d}$. Large plates and a small gap store more. If there are two materials in the gap, first look at **how they lie**:
 
-### This question
-$\dfrac{C_0}2+\dfrac{\epsilon_rC_0}2$. Option **(A)**.
+- **one above the other** (the field passes through one, then the other): in **series**.
+- **side by side** (both touch both plates): in **parallel**, $C = C_1 + C_2$.
+
+In the figure each half touches **both** plates. So the halves lie side by side: parallel. Each half has only half of the area, so without a dielectric it would have half of $C_0$.
+
+### This question, step by step
+1. Air half: $C_1 = \dfrac{C_0}{2}$.
+2. Dielectric half: ε times as much, $C_2 = \dfrac{\epsilon_rC_0}{2}$.
+3. Parallel, so add: $C = \dfrac{C_0}{2}(1 + \epsilon_r)$, option **(A)**.
+
+### Check
+Put $\epsilon_r = 1$, so there is air everywhere. The formula must give $C_0$: $\frac{C_0}{2}\times2 = C_0$ ✓. Such a test with an easy value kills wrong options quickly.
 
 ### Why not the others
-- **(D)** forgets the half. **(C)** forgets the air.
-- **(B)** adds farad and a bare number: impossible.
+- **(D)** $C_0(1 + \epsilon_r)$ gives $2C_0$ in this test. It forgets that each half has only half of the area. This is the main trap.
+- **(C)** gives $C_0/2$: the air half was forgotten.
+- **(B)** adds a plain number to a capacitance. The units do not fit, so it can never be right.
+
+If the slab filled half of the **gap** instead (one above the other), it would be series: $C = \dfrac{2\epsilon_rC_0}{1 + \epsilon_r}$.
 
 ```remember
-**Test ε_r = 1: must give C₀.** (A) ✓, (D) 2C₀, (C) half. Works in seconds.
+Side by side: **average** of the permittivities. Test every formula with $\epsilon_r = 1$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s1-7', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -10382,17 +10677,30 @@ other half stays air.)
 ', solution_md = '**Answer: (A) $\dfrac{C_0}{2}(1 + \epsilon_r)$.**
 
 ### The idea
-The slab stands beside the air, both from plate to plate: two capacitors in **parallel**, each with half the area.
+A capacitor stores charge: $C = \dfrac{\varepsilon A}{d}$. Large plates and a small gap store more. If there are two materials in the gap, first look at **how they lie**:
 
-### This question
-$\dfrac{C_0}2+\dfrac{\epsilon_rC_0}2$. Option **(A)**.
+- **one above the other** (the field passes through one, then the other): in **series**.
+- **side by side** (both touch both plates): in **parallel**, $C = C_1 + C_2$.
+
+In the figure each half touches **both** plates. So the halves lie side by side: parallel. Each half has only half of the area, so without a dielectric it would have half of $C_0$.
+
+### This question, step by step
+1. Air half: $C_1 = \dfrac{C_0}{2}$.
+2. Dielectric half: ε times as much, $C_2 = \dfrac{\epsilon_rC_0}{2}$.
+3. Parallel, so add: $C = \dfrac{C_0}{2}(1 + \epsilon_r)$, option **(A)**.
+
+### Check
+Put $\epsilon_r = 1$, so there is air everywhere. The formula must give $C_0$: $\frac{C_0}{2}\times2 = C_0$ ✓. Such a test with an easy value kills wrong options quickly.
 
 ### Why not the others
-- **(D)** forgets the half. **(C)** forgets the air.
-- **(B)** adds farad and a bare number: impossible.
+- **(D)** $C_0(1 + \epsilon_r)$ gives $2C_0$ in this test. It forgets that each half has only half of the area. This is the main trap.
+- **(C)** gives $C_0/2$: the air half was forgotten.
+- **(B)** adds a plain number to a capacitance. The units do not fit, so it can never be right.
+
+If the slab filled half of the **gap** instead (one above the other), it would be series: $C = \dfrac{2\epsilon_rC_0}{1 + \epsilon_r}$.
 
 ```remember
-**Test ε_r = 1: must give C₀.** (A) ✓, (D) 2C₀, (C) half. Works in seconds.
+Side by side: **average** of the permittivities. Test every formula with $\epsilon_r = 1$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

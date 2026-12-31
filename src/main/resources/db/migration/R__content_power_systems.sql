@@ -16029,17 +16029,29 @@ $N$ plain, $\sqrt P$, $H^{5/4}$: option **(C)**.
 ', '**Answer: (C) Boron.**
 
 ### The idea
-Each split throws out neutrons that split more. To hold it back one must **swallow** neutrons. Boron does that greedily: control rods.
+When a uranium nucleus splits, it sends out two or three neutrons. Each can split another nucleus. If all did so, the number would grow without limit: that is a bomb. In a reactor we want exactly **one** of them to go on. The rest must be caught.
 
-### This question
-Option **(C)**.
+For this we need a material that swallows neutrons greedily. **Boron** does. It is made into **control rods**. Push them in: more neutrons are caught, less power. Pull them out: more power. Fully in: the reactor stops.
+
+### This question, step by step
+Each part of a reactor has one job:
+
+| Job | Material |
+|---|---|
+| fuel | uranium-235, plutonium |
+| **moderator**: slow the neutrons down | heavy water, graphite, beryllium |
+| **control rods**: catch neutrons | **boron**, cadmium, hafnium |
+| coolant: carry the heat away | water, heavy water, liquid sodium |
+
+"Controlling the chain reaction" is the job of the rods: **boron**, option **(C)**.
 
 ### Why not the others
-- **(B) Heavy water** slows neutrons down, does not swallow: moderator. The great trap.
-- **(D)** reflects, **(A)** fuel to be.
+- **(B) heavy water** is the main trap. It **slows** neutrons, and by that it even **helps** the reaction. It hardly catches any.
+- **(D) beryllium** is a moderator and a reflector: it sends neutrons back.
+- **(A) thorium** is a raw material for fuel. India has much of it.
 
 ```remember
-**Absorb: boron, cadmium. Slow down: graphite, heavy water.**
+Moderator **slows**. Control rod **swallows**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1996-boron', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -16047,17 +16059,29 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) Boron.**
 
 ### The idea
-Each split throws out neutrons that split more. To hold it back one must **swallow** neutrons. Boron does that greedily: control rods.
+When a uranium nucleus splits, it sends out two or three neutrons. Each can split another nucleus. If all did so, the number would grow without limit: that is a bomb. In a reactor we want exactly **one** of them to go on. The rest must be caught.
 
-### This question
-Option **(C)**.
+For this we need a material that swallows neutrons greedily. **Boron** does. It is made into **control rods**. Push them in: more neutrons are caught, less power. Pull them out: more power. Fully in: the reactor stops.
+
+### This question, step by step
+Each part of a reactor has one job:
+
+| Job | Material |
+|---|---|
+| fuel | uranium-235, plutonium |
+| **moderator**: slow the neutrons down | heavy water, graphite, beryllium |
+| **control rods**: catch neutrons | **boron**, cadmium, hafnium |
+| coolant: carry the heat away | water, heavy water, liquid sodium |
+
+"Controlling the chain reaction" is the job of the rods: **boron**, option **(C)**.
 
 ### Why not the others
-- **(B) Heavy water** slows neutrons down, does not swallow: moderator. The great trap.
-- **(D)** reflects, **(A)** fuel to be.
+- **(B) heavy water** is the main trap. It **slows** neutrons, and by that it even **helps** the reaction. It hardly catches any.
+- **(D) beryllium** is a moderator and a reflector: it sends neutrons back.
+- **(A) thorium** is a raw material for fuel. India has much of it.
 
 ```remember
-**Absorb: boron, cadmium. Slow down: graphite, heavy water.**
+Moderator **slows**. Control rod **swallows**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1996-boron', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -22842,19 +22866,30 @@ The 22 kV are not needed.
 ', '**Answer: (B) $e_1 = 3.46$ kV, $e_2 = 2.89$ kV.**
 
 ### The idea
-Over the string lies the **phase** voltage. The disc next to the conductor carries also the current that leaks off to the tower, so it gets more.
+A string of insulators looks like capacitors in series. If they were alone, each would take half of the voltage. But the metal link between the discs also has a small capacitance $C$ to the tower. Some charging current leaks away there. This current has passed the lower disc, but not the upper one. So the **lower disc, next to the line**, carries more current and gets more voltage.
+
+```formula
+$$e_1 = e_2\,(1 + m) \qquad m = \frac{\text{shunt capacitance}}{\text{self capacitance}}$$
+```
 
 ### This question, step by step
-1. $\dfrac{11}{\sqrt3} = 6.35$ kV
-2. $e_1 = e_2\left(1+\dfrac15\right)$
-3. $2.2e_2 = 6.35$: 2.89 and 3.46. Option **(B)**.
+1. $m = C/5C = 0.2$, so $e_1 = 1.2\,e_2$.
+2. The string hangs between line and earth. So it has the **phase** voltage: $11/\sqrt3 = 6.35$ kV.
+3. $e_2 + 1.2\,e_2 = 2.2\,e_2 = 6.35$, so $e_2 = $ **2.89 kV**.
+4. $e_1 = 1.2\times2.89 = $ **3.46 kV**. Option **(B)**.
+
+### Check
+$3.46 + 2.89 = 6.35$ ✓.
 
 ### Why not the others
-- **(C)**, **(D)** with 11 kV or more. The great trap.
-- **(A)** ratio 1.43: wrong.
+- **(D) 5.5 and 5.5** makes two mistakes: line voltage, and equal sharing.
+- **(C)** shares unequally, but its sum is about 10 kV, not 6.35.
+- **(A)** has the right sum, 6.35. But the ratio is 1.43, which would need $m = 0.43$. This is the closest trap.
+
+Without a calculator: the sum leaves (A) and (B), the ratio 1.2 leaves (B).
 
 ```remember
-**Lowest disc: most stress.** Hence the grading ring.
+String = **phase** voltage. The disc next to the **line** suffers most.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-42', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -22864,19 +22899,30 @@ Over the string lies the **phase** voltage. The disc next to the conductor carri
 ', solution_md = '**Answer: (B) $e_1 = 3.46$ kV, $e_2 = 2.89$ kV.**
 
 ### The idea
-Over the string lies the **phase** voltage. The disc next to the conductor carries also the current that leaks off to the tower, so it gets more.
+A string of insulators looks like capacitors in series. If they were alone, each would take half of the voltage. But the metal link between the discs also has a small capacitance $C$ to the tower. Some charging current leaks away there. This current has passed the lower disc, but not the upper one. So the **lower disc, next to the line**, carries more current and gets more voltage.
+
+```formula
+$$e_1 = e_2\,(1 + m) \qquad m = \frac{\text{shunt capacitance}}{\text{self capacitance}}$$
+```
 
 ### This question, step by step
-1. $\dfrac{11}{\sqrt3} = 6.35$ kV
-2. $e_1 = e_2\left(1+\dfrac15\right)$
-3. $2.2e_2 = 6.35$: 2.89 and 3.46. Option **(B)**.
+1. $m = C/5C = 0.2$, so $e_1 = 1.2\,e_2$.
+2. The string hangs between line and earth. So it has the **phase** voltage: $11/\sqrt3 = 6.35$ kV.
+3. $e_2 + 1.2\,e_2 = 2.2\,e_2 = 6.35$, so $e_2 = $ **2.89 kV**.
+4. $e_1 = 1.2\times2.89 = $ **3.46 kV**. Option **(B)**.
+
+### Check
+$3.46 + 2.89 = 6.35$ ✓.
 
 ### Why not the others
-- **(C)**, **(D)** with 11 kV or more. The great trap.
-- **(A)** ratio 1.43: wrong.
+- **(D) 5.5 and 5.5** makes two mistakes: line voltage, and equal sharing.
+- **(C)** shares unequally, but its sum is about 10 kV, not 6.35.
+- **(A)** has the right sum, 6.35. But the ratio is 1.43, which would need $m = 0.43$. This is the closest trap.
+
+Without a calculator: the sum leaves (A) and (B), the ratio 1.2 leaves (B).
 
 ```remember
-**Lowest disc: most stress.** Hence the grading ring.
+String = **phase** voltage. The disc next to the **line** suffers most.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27326,17 +27372,30 @@ Insulation resistance $\times$ length = constant. So always give it as MΩ·km. 
 ', '**Answer: (B) 300.**
 
 ### The idea
-Longer cable: more way for the current **along** it: conductor resistance adds. But also more surface for the leak: insulation resistances lie **parallel**.
+A cable has two resistances, and they behave in opposite ways when the cable gets longer.
 
-### This question
-0.7 + 0.5 = 1.2 Ω; $\dfrac{600\cdot900}{1500} = 360$ MΩ; $\dfrac{360}{1.2} = 300$. Option **(B)**.
+- **Conductor**: the current runs **along** the wire. A longer wire has more resistance. Two cables one after another: **add**.
+- **Insulation**: the leakage current runs **outwards**, from the core through the insulation to the sheath. A longer cable gives it more places to leak. So the resistance gets **smaller**. Two cables: **in parallel**.
+
+```formula
+$$R_{cond} = R_1 + R_2 \qquad R_{ins} = \frac{R_aR_b}{R_a + R_b}$$
+```
+
+### This question, step by step
+1. Conductor: $0.7 + 0.5 = 1.2$ Ω.
+2. Insulation: $\dfrac{600\times900}{1500} = 360$ MΩ.
+3. Ratio: $\dfrac{360\times10^6}{1.2} = 300\times10^6$. The answer is **300**, option **(B)**.
+
+### Check
+The total insulation must be smaller than the smaller one: $360 < 600$ ✓.
 
 ### Why not the others
-- **(A) 1250** adds the insulation too. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 1250** adds the insulation resistances: $1500/1.2$. This is the main trap, because the question says "in **series**". The cores are in series. The leakage paths are not.
+- **(D) 500** is $600/1.2$: the second cable was forgotten.
+- **(C) 1200** has no correct way behind it.
 
 ```remember
-**Double the length: conductor R doubles, insulation R halves.**
+Longer cable: more conductor ohms, **fewer** insulation ohms.
 ```
 ', 'READY', 'NAT', 299, 301, 2, 'UNVERIFIED', 'gate-2021-15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27344,17 +27403,30 @@ Longer cable: more way for the current **along** it: conductor resistance adds. 
 ', solution_md = '**Answer: (B) 300.**
 
 ### The idea
-Longer cable: more way for the current **along** it: conductor resistance adds. But also more surface for the leak: insulation resistances lie **parallel**.
+A cable has two resistances, and they behave in opposite ways when the cable gets longer.
 
-### This question
-0.7 + 0.5 = 1.2 Ω; $\dfrac{600\cdot900}{1500} = 360$ MΩ; $\dfrac{360}{1.2} = 300$. Option **(B)**.
+- **Conductor**: the current runs **along** the wire. A longer wire has more resistance. Two cables one after another: **add**.
+- **Insulation**: the leakage current runs **outwards**, from the core through the insulation to the sheath. A longer cable gives it more places to leak. So the resistance gets **smaller**. Two cables: **in parallel**.
+
+```formula
+$$R_{cond} = R_1 + R_2 \qquad R_{ins} = \frac{R_aR_b}{R_a + R_b}$$
+```
+
+### This question, step by step
+1. Conductor: $0.7 + 0.5 = 1.2$ Ω.
+2. Insulation: $\dfrac{600\times900}{1500} = 360$ MΩ.
+3. Ratio: $\dfrac{360\times10^6}{1.2} = 300\times10^6$. The answer is **300**, option **(B)**.
+
+### Check
+The total insulation must be smaller than the smaller one: $360 < 600$ ✓.
 
 ### Why not the others
-- **(A) 1250** adds the insulation too. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 1250** adds the insulation resistances: $1500/1.2$. This is the main trap, because the question says "in **series**". The cores are in series. The leakage paths are not.
+- **(D) 500** is $600/1.2$: the second cable was forgotten.
+- **(C) 1200** has no correct way behind it.
 
 ```remember
-**Double the length: conductor R doubles, insulation R halves.**
+Longer cable: more conductor ohms, **fewer** insulation ohms.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 299, nat_max = 301, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2021-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27386,16 +27458,24 @@ Longer cable: more way for the current **along** it: conductor resistance adds. 
 ', '**Answer: (A) 8 V.**
 
 ### The idea
-50 kΩ beside 4 MΩ: practically only the 50 kΩ is left. With the 6 MΩ of the other cable it forms a divider.
+A voltmeter is itself a resistor. When you connect it, it changes the circuit. If its resistance is much larger than the rest, nobody notices. Here it is the other way round: 50 kΩ against millions of ohms. So the meter pulls the voltage down, and it reads far less than what was there before.
 
-### This question
-$1000\cdot\dfrac{49.4}{6049} = 8.2$ V. Option **(A)**.
+### This question, step by step
+1. Without the meter: 4 MΩ and 6 MΩ in series share the 1000 V. The positive core would have $1000\times\frac{4}{10} = 400$ V to earth.
+2. With the meter, 50 kΩ lies in parallel with 4 MΩ: $\dfrac{4000\times50}{4050} = 49.4$ kΩ.
+3. This is in series with 6000 kΩ. Voltage divider: $1000\times\dfrac{49.4}{6049.4} = 8.2$ V.
+4. The meter reads about **8 V**, option **(A)**.
+
+### Check
+Without a calculator: $1000\times\dfrac{50}{6000} \approx 8.3$ V ✓.
 
 ### Why not the others
-400 V (the undisturbed divider) would be the great trap: the meter itself pulls the voltage down. **(B)**, **(C)**, **(D)** no.
+- **(B) 16 V**, **(C) 24 V** and **(D) 40 V** come from no correct divider here. The real trap is the 400 V of the circuit without the meter. It is not even offered.
+
+Is such a reading useless? No. From two readings, one from each core to earth, one can calculate both insulation resistances while the supply is on.
 
 ```remember
-**A weak meter ruins a high-ohm measurement.** Always put its own resistance beside.
+First put the **meter** in parallel, then divide the voltage.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2005-67', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27405,16 +27485,24 @@ $1000\cdot\dfrac{49.4}{6049} = 8.2$ V. Option **(A)**.
 ', solution_md = '**Answer: (A) 8 V.**
 
 ### The idea
-50 kΩ beside 4 MΩ: practically only the 50 kΩ is left. With the 6 MΩ of the other cable it forms a divider.
+A voltmeter is itself a resistor. When you connect it, it changes the circuit. If its resistance is much larger than the rest, nobody notices. Here it is the other way round: 50 kΩ against millions of ohms. So the meter pulls the voltage down, and it reads far less than what was there before.
 
-### This question
-$1000\cdot\dfrac{49.4}{6049} = 8.2$ V. Option **(A)**.
+### This question, step by step
+1. Without the meter: 4 MΩ and 6 MΩ in series share the 1000 V. The positive core would have $1000\times\frac{4}{10} = 400$ V to earth.
+2. With the meter, 50 kΩ lies in parallel with 4 MΩ: $\dfrac{4000\times50}{4050} = 49.4$ kΩ.
+3. This is in series with 6000 kΩ. Voltage divider: $1000\times\dfrac{49.4}{6049.4} = 8.2$ V.
+4. The meter reads about **8 V**, option **(A)**.
+
+### Check
+Without a calculator: $1000\times\dfrac{50}{6000} \approx 8.3$ V ✓.
 
 ### Why not the others
-400 V (the undisturbed divider) would be the great trap: the meter itself pulls the voltage down. **(B)**, **(C)**, **(D)** no.
+- **(B) 16 V**, **(C) 24 V** and **(D) 40 V** come from no correct divider here. The real trap is the 400 V of the circuit without the meter. It is not even offered.
+
+Is such a reading useless? No. From two readings, one from each core to earth, one can calculate both insulation resistances while the supply is on.
 
 ```remember
-**A weak meter ruins a high-ohm measurement.** Always put its own resistance beside.
+First put the **meter** in parallel, then divide the voltage.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2005-67', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27714,18 +27802,27 @@ $\dfrac{160}{60} = 2.66$ cm for the core, 2.66e for the sheath. Option **(A)**.
 ', '**Answer: (A) 2.0 A.**
 
 ### The idea
-Capacitances between the cores form a delta. As a star each counts **three** times. Then add the one to the sheath.
+A cable is a long capacitor, so it takes a **charging current** even with no load. In a three-core cable there are two kinds of capacitance: each core to the sheath, and each core to the other cores. To work with one phase only, we need one value, from a core to neutral.
+
+The capacitors between the cores form a delta. A delta of $C$ is the same as a star of **3C**. The sheath is at neutral, so its capacitance simply lies in parallel:
+
+```formula
+$$C_N = C_{sheath} + 3\,C_{core-core} \qquad I_c = \omega\,C_N\,V_{ph}$$
+```
 
 ### This question, step by step
-1. $C_N = 0.4+3\cdot0.2 = 1\ \mu$F
-2. $314\cdot10^{-6}\cdot6351 = 2.0$ A. Option **(A)**.
+1. $C_N = 0.4 + 3\times0.2 = 1.0$ µF.
+2. $V_{ph} = 11000/\sqrt3 = 6351$ V.
+3. $I_c = 314\times10^{-6}\times6351 = $ **2.0 A**, option **(A)**.
 
 ### Why not the others
-- **(D) 3.5** with 11 kV. The great trap.
-- **(B)**, **(C)** no.
+- **(D) 3.5 A** uses the line voltage: $314\times10^{-6}\times11000$. This is the main trap. $C_N$ goes to **neutral**, so the phase voltage belongs to it.
+- **(B) 2.4 A** and **(C) 2.7 A** come from other mixtures of the two capacitances.
+
+Why a factor 3? For resistors, delta to star divides by 3. A capacitor works the other way round, since its "ohms" are $1/\omega C$. So it is multiplied by 3.
 
 ```remember
-$C_N = C_s+3C_c$. **Capacitor delta → star: × 3 (resistors: ÷ 3).**
+Core to core counts **three times**, core to sheath **once**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-43', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27735,18 +27832,27 @@ $C_N = C_s+3C_c$. **Capacitor delta → star: × 3 (resistors: ÷ 3).**
 ', solution_md = '**Answer: (A) 2.0 A.**
 
 ### The idea
-Capacitances between the cores form a delta. As a star each counts **three** times. Then add the one to the sheath.
+A cable is a long capacitor, so it takes a **charging current** even with no load. In a three-core cable there are two kinds of capacitance: each core to the sheath, and each core to the other cores. To work with one phase only, we need one value, from a core to neutral.
+
+The capacitors between the cores form a delta. A delta of $C$ is the same as a star of **3C**. The sheath is at neutral, so its capacitance simply lies in parallel:
+
+```formula
+$$C_N = C_{sheath} + 3\,C_{core-core} \qquad I_c = \omega\,C_N\,V_{ph}$$
+```
 
 ### This question, step by step
-1. $C_N = 0.4+3\cdot0.2 = 1\ \mu$F
-2. $314\cdot10^{-6}\cdot6351 = 2.0$ A. Option **(A)**.
+1. $C_N = 0.4 + 3\times0.2 = 1.0$ µF.
+2. $V_{ph} = 11000/\sqrt3 = 6351$ V.
+3. $I_c = 314\times10^{-6}\times6351 = $ **2.0 A**, option **(A)**.
 
 ### Why not the others
-- **(D) 3.5** with 11 kV. The great trap.
-- **(B)**, **(C)** no.
+- **(D) 3.5 A** uses the line voltage: $314\times10^{-6}\times11000$. This is the main trap. $C_N$ goes to **neutral**, so the phase voltage belongs to it.
+- **(B) 2.4 A** and **(C) 2.7 A** come from other mixtures of the two capacitances.
+
+Why a factor 3? For resistors, delta to star divides by 3. A capacitor works the other way round, since its "ohms" are $1/\omega C$. So it is multiplied by 3.
 
 ```remember
-$C_N = C_s+3C_c$. **Capacitor delta → star: × 3 (resistors: ÷ 3).**
+Core to core counts **three times**, core to sheath **once**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27875,16 +27981,29 @@ $V\cdot\omega CV\cdot\tan\delta$: option **(C)**.
 ', '**Answer: (B) 31.7.**
 
 ### The idea
-The insulation lies between core and earthed sheath: so the **phase** voltage.
+The insulation of a cable is not perfect. The ac voltage turns its molecules back and forth 50 times a second, and this makes a little heat, like rubbing hands. An ideal capacitor takes a current exactly 90° ahead of the voltage and loses nothing. A real one falls short of 90° by a small angle δ, the **loss angle**. So a small part of the current is in phase and makes heat.
 
-### This question
-$314\cdot125\cdot10^{-9}\cdot63\,500^2\cdot2\cdot10^{-4} = 31.7$ W/km. Option **(B)**.
+```formula
+$$P = \omega\,C\,V_{ph}^2\,\tan\delta$$
+```
+
+$\omega CV$ is the charging current, times $V$ gives the reactive power, and $\tan\delta$ is the share that is lost.
+
+### This question, step by step
+1. A single-core cable lies between line and earth: $V_{ph} = 110/\sqrt3 = 63.5$ kV.
+2. $V_{ph}^2 = 110^2/3 = 4033$ kV² $= 4.03\times10^9$.
+3. $\omega C = 314.16\times125\times10^{-9} = 3.93\times10^{-5}$ S per km.
+4. Reactive power: $3.93\times10^{-5}\times4.03\times10^9 = 158$ kVAr per km.
+5. $P = 158\,000\times2\times10^{-4} = $ **31.7 W/km**, option **(B)**.
 
 ### Why not the others
-95 W with 110 kV would be the great trap. **(A)**, **(C)**, **(D)** no.
+- With the **line** voltage one gets 95 W/km, three times as much. This is the usual slip. Here it is not offered, but **(D) 189** is about twice this value.
+- **(A) 5.0** and **(C) 37.8** fit no correct formula.
+
+This loss is there even without any load, day and night.
 
 ```remember
-**Single core: line voltage ÷ √3.** Three cores: three times the loss.
+Dielectric loss = charging VA × **tan δ**. Voltage: **phase**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2004-52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27892,16 +28011,29 @@ $314\cdot125\cdot10^{-9}\cdot63\,500^2\cdot2\cdot10^{-4} = 31.7$ W/km. Option **
 ', solution_md = '**Answer: (B) 31.7.**
 
 ### The idea
-The insulation lies between core and earthed sheath: so the **phase** voltage.
+The insulation of a cable is not perfect. The ac voltage turns its molecules back and forth 50 times a second, and this makes a little heat, like rubbing hands. An ideal capacitor takes a current exactly 90° ahead of the voltage and loses nothing. A real one falls short of 90° by a small angle δ, the **loss angle**. So a small part of the current is in phase and makes heat.
 
-### This question
-$314\cdot125\cdot10^{-9}\cdot63\,500^2\cdot2\cdot10^{-4} = 31.7$ W/km. Option **(B)**.
+```formula
+$$P = \omega\,C\,V_{ph}^2\,\tan\delta$$
+```
+
+$\omega CV$ is the charging current, times $V$ gives the reactive power, and $\tan\delta$ is the share that is lost.
+
+### This question, step by step
+1. A single-core cable lies between line and earth: $V_{ph} = 110/\sqrt3 = 63.5$ kV.
+2. $V_{ph}^2 = 110^2/3 = 4033$ kV² $= 4.03\times10^9$.
+3. $\omega C = 314.16\times125\times10^{-9} = 3.93\times10^{-5}$ S per km.
+4. Reactive power: $3.93\times10^{-5}\times4.03\times10^9 = 158$ kVAr per km.
+5. $P = 158\,000\times2\times10^{-4} = $ **31.7 W/km**, option **(B)**.
 
 ### Why not the others
-95 W with 110 kV would be the great trap. **(A)**, **(C)**, **(D)** no.
+- With the **line** voltage one gets 95 W/km, three times as much. This is the usual slip. Here it is not offered, but **(D) 189** is about twice this value.
+- **(A) 5.0** and **(C) 37.8** fit no correct formula.
+
+This loss is there even without any load, day and night.
 
 ```remember
-**Single core: line voltage ÷ √3.** Three cores: three times the loss.
+Dielectric loss = charging VA × **tan δ**. Voltage: **phase**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2004-52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -31339,22 +31471,27 @@ that should be opened is
 ', '**Answer: (C) $b_3$.**
 
 ### The idea
-Open one branch, and the ring becomes a tree. Loss = current² × resistance, added up. Big currents should flow through small resistances.
+A **radial** system is like a tree: from the source there is only one way to each load. A ring has two ways. If we open one branch of the ring, it becomes a tree. Which branch? The one that leaves the smallest loss.
 
-### This question
-(in $I^2r$)
-1. Open $b_1$: $9\cdot1+4\cdot4+1\cdot2 = 27$
-2. Open $b_2$: $9\cdot4+4\cdot2+1\cdot4 = 48$
-3. Open $b_3$: $1\cdot4+4\cdot1+1\cdot4 = 12$
-4. Open $b_4$: $4\cdot4+1\cdot2+1\cdot1 = 19$
+Each branch loses $I^2R$. The square is important: twice the current gives **four** times the loss. So large currents should run through small resistances, and the load should be shared well.
 
-Least: $b_3$: option **(C)**.
+### This question, step by step
+Work in units of $I^2r$. The branches count 4, 1, 2 and 4.
+
+1. **Open b1**: everything goes over the right side. $b_2$ carries 3, $b_4$ carries 2, $b_3$ carries 1. Loss: $9\times1 + 4\times4 + 1\times2 = 27$.
+2. **Open b2**: everything goes over the left side. $b_1$ carries 3, $b_3$ carries 2, $b_4$ carries 1. Loss: $9\times4 + 4\times2 + 1\times4 = 48$.
+3. **Open b3**: $b_1$ carries 1, $b_2$ carries 2, $b_4$ carries 1. Loss: $1\times4 + 4\times1 + 1\times4 = $ **12**.
+4. **Open b4**: $b_1$ carries 2, $b_3$ carries 1, $b_2$ carries 1. Loss: $4\times4 + 1\times2 + 1\times1 = 19$.
+5. The smallest is 12: open **b3**, option **(C)**.
 
 ### Why not the others
-**(D)** or **(A)** (open the branch with the most resistance): the great trap.
+- **(D) b4** is the main trap: "open the branch with the largest impedance". But then the bottom load must go through $b_1$, which is just as bad, and there the current becomes 2.
+- **(A)** and **(B)** send all three loads through one branch at the source. That is always poor.
+
+Without all four sums: the bottom load should go over the cheap $b_2$. So the link to the left, $b_3$, is opened.
 
 ```remember
-**Open where, in the closed ring, the least current would flow.**
+Do not open a branch at the **source**. Compare the sums of $I^2R$ of the rest.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2024-19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -31367,22 +31504,27 @@ that should be opened is
 ', solution_md = '**Answer: (C) $b_3$.**
 
 ### The idea
-Open one branch, and the ring becomes a tree. Loss = current² × resistance, added up. Big currents should flow through small resistances.
+A **radial** system is like a tree: from the source there is only one way to each load. A ring has two ways. If we open one branch of the ring, it becomes a tree. Which branch? The one that leaves the smallest loss.
 
-### This question
-(in $I^2r$)
-1. Open $b_1$: $9\cdot1+4\cdot4+1\cdot2 = 27$
-2. Open $b_2$: $9\cdot4+4\cdot2+1\cdot4 = 48$
-3. Open $b_3$: $1\cdot4+4\cdot1+1\cdot4 = 12$
-4. Open $b_4$: $4\cdot4+1\cdot2+1\cdot1 = 19$
+Each branch loses $I^2R$. The square is important: twice the current gives **four** times the loss. So large currents should run through small resistances, and the load should be shared well.
 
-Least: $b_3$: option **(C)**.
+### This question, step by step
+Work in units of $I^2r$. The branches count 4, 1, 2 and 4.
+
+1. **Open b1**: everything goes over the right side. $b_2$ carries 3, $b_4$ carries 2, $b_3$ carries 1. Loss: $9\times1 + 4\times4 + 1\times2 = 27$.
+2. **Open b2**: everything goes over the left side. $b_1$ carries 3, $b_3$ carries 2, $b_4$ carries 1. Loss: $9\times4 + 4\times2 + 1\times4 = 48$.
+3. **Open b3**: $b_1$ carries 1, $b_2$ carries 2, $b_4$ carries 1. Loss: $1\times4 + 4\times1 + 1\times4 = $ **12**.
+4. **Open b4**: $b_1$ carries 2, $b_3$ carries 1, $b_2$ carries 1. Loss: $4\times4 + 1\times2 + 1\times1 = 19$.
+5. The smallest is 12: open **b3**, option **(C)**.
 
 ### Why not the others
-**(D)** or **(A)** (open the branch with the most resistance): the great trap.
+- **(D) b4** is the main trap: "open the branch with the largest impedance". But then the bottom load must go through $b_1$, which is just as bad, and there the current becomes 2.
+- **(A)** and **(B)** send all three loads through one branch at the source. That is always poor.
+
+Without all four sums: the bottom load should go over the cheap $b_2$. So the link to the left, $b_3$, is opened.
 
 ```remember
-**Open where, in the closed ring, the least current would flow.**
+Do not open a branch at the **source**. Compare the sums of $I^2R$ of the rest.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

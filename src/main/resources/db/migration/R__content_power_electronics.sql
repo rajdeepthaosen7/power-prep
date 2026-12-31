@@ -13639,17 +13639,25 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 ', '**Answer: (B) Triac and MOSFET.**
 
 ### The idea
-Thyristor and GTO: current only from anode to cathode. The arrows run the other way: no. A triac takes both. A MOSFET''s channel, once open, is just a resistor: both ways too.
+The arrows in the picture do not all point the usual way. So read the terminals, not the shape of the symbol. Which device can carry current in the direction **shown**?
 
-### This question
-Option **(B)**.
+- **Thyristor** and **GTO**: only from anode A to cathode K. They are four-layer devices that work in one direction.
+- **Triac**: two thyristors built together, one for each direction. It conducts both ways when it is gated.
+- **MOSFET**: when the gate has its voltage, a **channel** forms between drain and source. A channel is just a resistance. It carries current equally well in both directions.
+
+### This question, step by step
+1. Thyristor: the arrow enters at K and leaves at A. Backwards ✗.
+2. Triac: enters at MT2, leaves at MT1. Possible ✓.
+3. GTO: enters at K, leaves at A. Backwards ✗.
+4. MOSFET: enters at the source, leaves at the drain. Possible through the channel ✓ (and the body diode would carry it as well).
+5. **Triac and MOSFET**, option **(B)**.
 
 ### Why not the others
-- **(A)** forgets the MOSFET. The great trap.
-- **(C)**, **(D)** one-way devices.
+- **(A) Triac only** is the main trap. Many learn that the MOSFET conducts from drain to source, and forget the channel. In modern converters this backward current is used on purpose: *synchronous rectification*.
+- **(C)** and **(D)** contain a device that is driven backwards.
 
 ```remember
-**Synchronous rectifier: a MOSFET used backwards on purpose.**
+MOSFET on = a small **resistance**, both ways. IGBT, thyristor, GTO: one way only.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2018-4', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13659,17 +13667,25 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) Triac and MOSFET.**
 
 ### The idea
-Thyristor and GTO: current only from anode to cathode. The arrows run the other way: no. A triac takes both. A MOSFET''s channel, once open, is just a resistor: both ways too.
+The arrows in the picture do not all point the usual way. So read the terminals, not the shape of the symbol. Which device can carry current in the direction **shown**?
 
-### This question
-Option **(B)**.
+- **Thyristor** and **GTO**: only from anode A to cathode K. They are four-layer devices that work in one direction.
+- **Triac**: two thyristors built together, one for each direction. It conducts both ways when it is gated.
+- **MOSFET**: when the gate has its voltage, a **channel** forms between drain and source. A channel is just a resistance. It carries current equally well in both directions.
+
+### This question, step by step
+1. Thyristor: the arrow enters at K and leaves at A. Backwards ✗.
+2. Triac: enters at MT2, leaves at MT1. Possible ✓.
+3. GTO: enters at K, leaves at A. Backwards ✗.
+4. MOSFET: enters at the source, leaves at the drain. Possible through the channel ✓ (and the body diode would carry it as well).
+5. **Triac and MOSFET**, option **(B)**.
 
 ### Why not the others
-- **(A)** forgets the MOSFET. The great trap.
-- **(C)**, **(D)** one-way devices.
+- **(A) Triac only** is the main trap. Many learn that the MOSFET conducts from drain to source, and forget the channel. In modern converters this backward current is used on purpose: *synchronous rectification*.
+- **(C)** and **(D)** contain a device that is driven backwards.
 
 ```remember
-**Synchronous rectifier: a MOSFET used backwards on purpose.**
+MOSFET on = a small **resistance**, both ways. IGBT, thyristor, GTO: one way only.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13757,16 +13773,32 @@ Option **(B)**.
 ', '**Answer: (C) (ii) and (iii).**
 
 ### The idea
-A diode lying **across** the switch conducts as soon as the voltage turns round: no blocking. A diode **in line** blocks it.
+To judge a power switch, ask four questions. When it is **off**: does it hold back a forward voltage? A reverse voltage? When it is **on**: does it carry a forward current? A reverse current?
 
-### This question
-(i), (iv): diode across: no. (ii): in line: yes. (iii) thyristor: blocks both by itself. Option **(C)**.
+- A **diode** carries only forward and blocks only reverse. It is a one-way valve.
+- A **transistor** (BJT, IGBT, MOSFET) blocks forward and carries forward. It cannot stand a large reverse voltage.
+- A **thyristor** blocks both ways and carries forward.
+
+Now combine. A diode in **series** adds the blocking of reverse voltage. A diode in **anti-parallel** (beside the switch, pointing the other way) adds a road for reverse current, so reverse voltage can no longer be blocked.
+
+### This question, step by step
+The question asks: which one blocks voltages of **both** polarities when it is off?
+
+1. **(i)** IGBT with a diode beside it. A reverse voltage drives current through the diode. It does not block ✗.
+2. **(ii)** IGBT with a diode in series. Forward: the IGBT blocks. Reverse: the diode blocks ✓.
+3. **(iii)** Thyristor. It has three junctions, and in each direction at least one of them blocks ✓.
+4. **(iv)** Thyristor with a diode beside it. The diode conducts for a reverse voltage ✗.
+5. **(ii) and (iii)**, option **(C)**.
 
 ### Why not the others
-**(B)** takes (iv) along because it is a thyristor. The great trap. **(A)**, **(D)** no.
+- **(B)** includes (iv). A thyristor blocks both ways, so one says yes too quickly. The diode beside it spoils this. This is the main trap.
+- **(A)** includes (i), with the same mistake.
+- **(D)** names just the two that do not work.
+
+The rule is easy to see: any diode **beside** the switch is an open door for one direction, and no control can close it.
 
 ```remember
-**Across: gives the reverse voltage free way.**
+An anti-parallel diode anywhere: **no** reverse blocking.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2014-s1-q25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13776,16 +13808,32 @@ A diode lying **across** the switch conducts as soon as the voltage turns round:
 ', solution_md = '**Answer: (C) (ii) and (iii).**
 
 ### The idea
-A diode lying **across** the switch conducts as soon as the voltage turns round: no blocking. A diode **in line** blocks it.
+To judge a power switch, ask four questions. When it is **off**: does it hold back a forward voltage? A reverse voltage? When it is **on**: does it carry a forward current? A reverse current?
 
-### This question
-(i), (iv): diode across: no. (ii): in line: yes. (iii) thyristor: blocks both by itself. Option **(C)**.
+- A **diode** carries only forward and blocks only reverse. It is a one-way valve.
+- A **transistor** (BJT, IGBT, MOSFET) blocks forward and carries forward. It cannot stand a large reverse voltage.
+- A **thyristor** blocks both ways and carries forward.
+
+Now combine. A diode in **series** adds the blocking of reverse voltage. A diode in **anti-parallel** (beside the switch, pointing the other way) adds a road for reverse current, so reverse voltage can no longer be blocked.
+
+### This question, step by step
+The question asks: which one blocks voltages of **both** polarities when it is off?
+
+1. **(i)** IGBT with a diode beside it. A reverse voltage drives current through the diode. It does not block ✗.
+2. **(ii)** IGBT with a diode in series. Forward: the IGBT blocks. Reverse: the diode blocks ✓.
+3. **(iii)** Thyristor. It has three junctions, and in each direction at least one of them blocks ✓.
+4. **(iv)** Thyristor with a diode beside it. The diode conducts for a reverse voltage ✗.
+5. **(ii) and (iii)**, option **(C)**.
 
 ### Why not the others
-**(B)** takes (iv) along because it is a thyristor. The great trap. **(A)**, **(D)** no.
+- **(B)** includes (iv). A thyristor blocks both ways, so one says yes too quickly. The diode beside it spoils this. This is the main trap.
+- **(A)** includes (i), with the same mistake.
+- **(D)** names just the two that do not work.
+
+The rule is easy to see: any diode **beside** the switch is an open door for one direction, and no control can close it.
 
 ```remember
-**Across: gives the reverse voltage free way.**
+An anti-parallel diode anywhere: **no** reverse blocking.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-q25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -13880,20 +13928,35 @@ A diode lying **across** the switch conducts as soon as the voltage turns round:
 ![A power transistor (BJT) in series with a diode, between the two terminals, with V across them and I through them](fig:q-gate2010-24)
 
 *(The four options are I-V sketches; the thick lines show where the switch can operate.)*
-', '**Answer: (C) the whole voltage axis and the positive current axis.**
+', '**Answer: (C).**
 
 ### The idea
-Transistor and diode in a row: current only one way. Off: the transistor holds plus, the diode holds minus.
+To judge a power switch, ask four questions. When it is **off**: does it hold back a forward voltage? A reverse voltage? When it is **on**: does it carry a forward current? A reverse current?
 
-### This question
-Option **(C)**.
+- A **diode** carries only forward and blocks only reverse. It is a one-way valve.
+- A **transistor** (BJT, IGBT, MOSFET) blocks forward and carries forward. It cannot stand a large reverse voltage.
+- A **thyristor** blocks both ways and carries forward.
+
+Now combine. A diode in **series** adds the blocking of reverse voltage. A diode in **anti-parallel** (beside the switch, pointing the other way) adds a road for reverse current, so reverse voltage can no longer be blocked.
+
+A picture of the switch: along the **current axis** the voltage is zero, the switch is on. Along the **voltage axis** the current is zero, the switch is off. The thick lines show what the device can do.
+
+### This question, step by step
+Here a transistor and a diode are in series, both pointing the same way.
+
+1. **On**: the current must pass both. The diode lets it through in only one direction. So only the **positive half of the current axis** is possible.
+2. **Off, forward voltage**: the transistor blocks it. So the positive half of the voltage axis.
+3. **Off, reverse voltage**: the transistor alone would break down, but the diode blocks. So the negative half, too.
+4. Together: the whole voltage axis and the positive current axis, option **(C)**.
 
 ### Why not the others
-- **(D)** diode in **parallel**. The great trap.
-- **(A)**, **(B)** current backwards: the diode forbids it.
+- **(D)** has the whole **current** axis and only half of the voltage axis. That is a transistor with a diode **beside** it (anti-parallel). This is the main trap: series and parallel are exchanged.
+- **(A)** is a switch that is always on. **(B)** would carry only a negative current.
+
+This pair is used in **current source inverters**.
 
 ```remember
-**Series diode: a home-made thyristor that one can also switch off.**
+Diode in **series**: blocks both ways. Diode in **anti-parallel**: carries both ways.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -13902,20 +13965,35 @@ Option **(C)**.
 ![A power transistor (BJT) in series with a diode, between the two terminals, with V across them and I through them](fig:q-gate2010-24)
 
 *(The four options are I-V sketches; the thick lines show where the switch can operate.)*
-', solution_md = '**Answer: (C) the whole voltage axis and the positive current axis.**
+', solution_md = '**Answer: (C).**
 
 ### The idea
-Transistor and diode in a row: current only one way. Off: the transistor holds plus, the diode holds minus.
+To judge a power switch, ask four questions. When it is **off**: does it hold back a forward voltage? A reverse voltage? When it is **on**: does it carry a forward current? A reverse current?
 
-### This question
-Option **(C)**.
+- A **diode** carries only forward and blocks only reverse. It is a one-way valve.
+- A **transistor** (BJT, IGBT, MOSFET) blocks forward and carries forward. It cannot stand a large reverse voltage.
+- A **thyristor** blocks both ways and carries forward.
+
+Now combine. A diode in **series** adds the blocking of reverse voltage. A diode in **anti-parallel** (beside the switch, pointing the other way) adds a road for reverse current, so reverse voltage can no longer be blocked.
+
+A picture of the switch: along the **current axis** the voltage is zero, the switch is on. Along the **voltage axis** the current is zero, the switch is off. The thick lines show what the device can do.
+
+### This question, step by step
+Here a transistor and a diode are in series, both pointing the same way.
+
+1. **On**: the current must pass both. The diode lets it through in only one direction. So only the **positive half of the current axis** is possible.
+2. **Off, forward voltage**: the transistor blocks it. So the positive half of the voltage axis.
+3. **Off, reverse voltage**: the transistor alone would break down, but the diode blocks. So the negative half, too.
+4. Together: the whole voltage axis and the positive current axis, option **(C)**.
 
 ### Why not the others
-- **(D)** diode in **parallel**. The great trap.
-- **(A)**, **(B)** current backwards: the diode forbids it.
+- **(D)** has the whole **current** axis and only half of the voltage axis. That is a transistor with a diode **beside** it (anti-parallel). This is the main trap: series and parallel are exchanged.
+- **(A)** is a switch that is always on. **(B)** would carry only a negative current.
+
+This pair is used in **current source inverters**.
 
 ```remember
-**Series diode: a home-made thyristor that one can also switch off.**
+Diode in **series**: blocks both ways. Diode in **anti-parallel**: carries both ways.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -14005,40 +14083,64 @@ Option **(C)**.
     VALUES (subj, tid, 'THEORY', 'A three-phase current source inverter used for the speed control of an induction motor is to be realized using MOSFET switches as shown below. Switches $S1$...', 'A three-phase current source inverter used for the speed control of an induction motor is to be realized using MOSFET switches as shown below. Switches $S_1$ to $S_6$ are identical switches. The proper configuration for realizing switches $S_1$ to $S_6$ is
 
 ![Current source inverter: the dc link current I_d through an inductor feeds three legs, S1 over S4, S3 over S6 and S5 over S2; each switch carries the dc link current from terminal A to terminal B; three capacitors across the lines feed the induction motor](fig:q-gate2011-13)
-', '**Answer: (A) a diode in series, pointing from A to B, with the MOSFET.**
+', '**Answer: (A).**
 
 ### The idea
-In a current source inverter the current always flows one way, but the voltage across the switch can take **both** signs. A MOSFET cannot hold reverse voltage: its body diode conducts.
+To judge a power switch, ask four questions. When it is **off**: does it hold back a forward voltage? A reverse voltage? When it is **on**: does it carry a forward current? A reverse current?
 
-### This question
-A series diode helps, in the direction of the current. Option **(A)**.
+- A **diode** carries only forward and blocks only reverse. It is a one-way valve.
+- A **transistor** (BJT, IGBT, MOSFET) blocks forward and carries forward. It cannot stand a large reverse voltage.
+- A **thyristor** blocks both ways and carries forward.
+
+Now combine. A diode in **series** adds the blocking of reverse voltage. A diode in **anti-parallel** (beside the switch, pointing the other way) adds a road for reverse current, so reverse voltage can no longer be blocked.
+
+What does a **current source inverter** ask of its switches? A large coil keeps the dc current constant. This current always flows in the same direction, so each switch carries current only **one way**. But the voltage across a switch that is off is the ac voltage of the motor lines. It is sometimes positive and sometimes negative. So the switch must block **both ways**.
+
+### This question, step by step
+1. Needed: one direction of current, both directions of voltage.
+2. A MOSFET always has a **body diode** inside, which cannot be removed. It conducts backwards, from source to drain. So a MOSFET alone can never block a reverse voltage.
+3. The remedy: a diode in **series**, pointing in the direction of the current, from A to B. It blocks when the voltage turns round.
+4. Only option **(A)** has this diode the right way.
 
 ### Why not the others
-- **(C)** right for a **voltage** source inverter. The great trap.
-- **(B)** the diode blocks the current. **(D)** no.
+- **(B)** has the series diode pointing from B to A. It blocks the forward current, so nothing works.
+- **(C)** a MOSFET alone is right for a **voltage** source inverter. There the current must flow both ways and the voltage has only one direction. This is the main trap.
+- **(D)** has an extra diode from A to B beside the MOSFET. It would conduct all the time and could never be switched off.
 
 ```remember
-**CSI: series diode. VSI: parallel diode.**
+Voltage source: diode **beside** the switch. Current source: diode **in series**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-13', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A three-phase current source inverter used for the speed control of an induction motor is to be realized using MOSFET switches as shown below. Switches $S1$...'), stem_md = 'A three-phase current source inverter used for the speed control of an induction motor is to be realized using MOSFET switches as shown below. Switches $S_1$ to $S_6$ are identical switches. The proper configuration for realizing switches $S_1$ to $S_6$ is
 
 ![Current source inverter: the dc link current I_d through an inductor feeds three legs, S1 over S4, S3 over S6 and S5 over S2; each switch carries the dc link current from terminal A to terminal B; three capacitors across the lines feed the induction motor](fig:q-gate2011-13)
-', solution_md = '**Answer: (A) a diode in series, pointing from A to B, with the MOSFET.**
+', solution_md = '**Answer: (A).**
 
 ### The idea
-In a current source inverter the current always flows one way, but the voltage across the switch can take **both** signs. A MOSFET cannot hold reverse voltage: its body diode conducts.
+To judge a power switch, ask four questions. When it is **off**: does it hold back a forward voltage? A reverse voltage? When it is **on**: does it carry a forward current? A reverse current?
 
-### This question
-A series diode helps, in the direction of the current. Option **(A)**.
+- A **diode** carries only forward and blocks only reverse. It is a one-way valve.
+- A **transistor** (BJT, IGBT, MOSFET) blocks forward and carries forward. It cannot stand a large reverse voltage.
+- A **thyristor** blocks both ways and carries forward.
+
+Now combine. A diode in **series** adds the blocking of reverse voltage. A diode in **anti-parallel** (beside the switch, pointing the other way) adds a road for reverse current, so reverse voltage can no longer be blocked.
+
+What does a **current source inverter** ask of its switches? A large coil keeps the dc current constant. This current always flows in the same direction, so each switch carries current only **one way**. But the voltage across a switch that is off is the ac voltage of the motor lines. It is sometimes positive and sometimes negative. So the switch must block **both ways**.
+
+### This question, step by step
+1. Needed: one direction of current, both directions of voltage.
+2. A MOSFET always has a **body diode** inside, which cannot be removed. It conducts backwards, from source to drain. So a MOSFET alone can never block a reverse voltage.
+3. The remedy: a diode in **series**, pointing in the direction of the current, from A to B. It blocks when the voltage turns round.
+4. Only option **(A)** has this diode the right way.
 
 ### Why not the others
-- **(C)** right for a **voltage** source inverter. The great trap.
-- **(B)** the diode blocks the current. **(D)** no.
+- **(B)** has the series diode pointing from B to A. It blocks the forward current, so nothing works.
+- **(C)** a MOSFET alone is right for a **voltage** source inverter. There the current must flow both ways and the voltage has only one direction. This is the main trap.
+- **(D)** has an extra diode from A to B beside the MOSFET. It would conduct all the time and could never be switched off.
 
 ```remember
-**CSI: series diode. VSI: parallel diode.**
+Voltage source: diode **beside** the switch. Current source: diode **in series**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -14695,16 +14797,30 @@ Speed: **MOSFET > IGBT > BJT > GTO > SCR**. Power: exactly the other way round.
 ', '**Answer: (C) 18.6 W.**
 
 ### The idea
-Think of the diode as a small battery (1 V) and a small resistor in a row.
+A real diode is not a perfect wire. To push current through it, about 1 V is needed at once. Then the voltage rises a little more with the current, as in a resistor. So we replace it by a small battery $V_0$ and a resistance $r$ in series:
 
-### This question
-$r = \dfrac{0.8}{50} = 0.016\ \Omega$; $1\cdot15+225\cdot0.016 = 18.6$ W. Option **(C)**.
+```formula
+$$v = V_0 + r\,i \qquad P = V_0I + r\,I^2$$
+```
+
+### This question, step by step
+1. The line starts at $V_0 = 1.0$ V.
+2. It climbs by $1.8 - 1.0 = 0.8$ V for 50 A: $r = 0.8/50 = 0.016$ Ω.
+3. The battery part: $1.0\times15 = 15$ W.
+4. The resistance part: $15^2\times0.016 = 225\times0.016 = 3.6$ W.
+5. Together: **18.6 W**, option **(C)**.
+
+### Check
+At 15 A the voltage is $1.0 + 0.24 = 1.24$ V, and $1.24\times15 = 18.6$ W ✓.
 
 ### Why not the others
-15 W (forgets the resistor) would be the trap. **(A)**, **(B)**, **(D)** no.
+- 27 W, that is $1.8\times15$, would be the usual slip: the voltage at **50 A** used for 15 A. It is not offered.
+- **(A)**, **(B)** and **(D)** come from a wrong $r$. For example, $1.8/50 = 0.036$ gives $15 + 8.1 = 23.1$ W, which is **(D)**: the 1.0 V was not subtracted. This is the main trap.
+
+If the current is not constant, use the **average** current for $V_0$ and the **rms** current for $r$.
 
 ```remember
-**P = V₀ · mean current + r · rms².**
+Slope of the line: **difference** of volts divided by difference of amperes.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-27', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14714,16 +14830,30 @@ $r = \dfrac{0.8}{50} = 0.016\ \Omega$; $1\cdot15+225\cdot0.016 = 18.6$ W. Option
 ', solution_md = '**Answer: (C) 18.6 W.**
 
 ### The idea
-Think of the diode as a small battery (1 V) and a small resistor in a row.
+A real diode is not a perfect wire. To push current through it, about 1 V is needed at once. Then the voltage rises a little more with the current, as in a resistor. So we replace it by a small battery $V_0$ and a resistance $r$ in series:
 
-### This question
-$r = \dfrac{0.8}{50} = 0.016\ \Omega$; $1\cdot15+225\cdot0.016 = 18.6$ W. Option **(C)**.
+```formula
+$$v = V_0 + r\,i \qquad P = V_0I + r\,I^2$$
+```
+
+### This question, step by step
+1. The line starts at $V_0 = 1.0$ V.
+2. It climbs by $1.8 - 1.0 = 0.8$ V for 50 A: $r = 0.8/50 = 0.016$ Ω.
+3. The battery part: $1.0\times15 = 15$ W.
+4. The resistance part: $15^2\times0.016 = 225\times0.016 = 3.6$ W.
+5. Together: **18.6 W**, option **(C)**.
+
+### Check
+At 15 A the voltage is $1.0 + 0.24 = 1.24$ V, and $1.24\times15 = 18.6$ W ✓.
 
 ### Why not the others
-15 W (forgets the resistor) would be the trap. **(A)**, **(B)**, **(D)** no.
+- 27 W, that is $1.8\times15$, would be the usual slip: the voltage at **50 A** used for 15 A. It is not offered.
+- **(A)**, **(B)** and **(D)** come from a wrong $r$. For example, $1.8/50 = 0.036$ gives $15 + 8.1 = 23.1$ W, which is **(D)**: the 1.0 V was not subtracted. This is the main trap.
+
+If the current is not constant, use the **average** current for $V_0$ and the **rms** current for $r$.
 
 ```remember
-**P = V₀ · mean current + r · rms².**
+Slope of the line: **difference** of volts divided by difference of amperes.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -14824,16 +14954,24 @@ Option **(C)**.
 ', '**Answer: (B) turn-off power loss decreases but turn-off time increases.**
 
 ### The idea
-The diode lets only about 1 V reverse stand across the thyristor. Little voltage: little loss. But also a weak broom: the carriers are swept out slowly.
+To switch a thyristor off, its current must become zero, and then it needs a little rest. During this time the leftover charge carriers inside must disappear. This is the **turn-off time**. A strong reverse voltage pulls them out quickly.
 
-### This question
-Option **(B)**.
+Now put a diode beside it, pointing the other way. As soon as the voltage turns round, the diode conducts. A conducting diode has only about 1 V. So the thyristor gets a reverse voltage of only **1 V** instead of some hundred volts.
+
+### This question, step by step
+1. Small reverse voltage × small reverse current: hardly any power. The turn-off **loss decreases**.
+2. But a pull of only 1 V removes the carriers slowly. They must mostly disappear by themselves. The turn-off **time increases**.
+3. Option **(B)**.
 
 ### Why not the others
-**(A)** both better: one would like it. The great trap. **(C)**, **(D)** no.
+- **(A) both decrease** is the main trap: "the diode helps, so everything gets better". Nothing is free here. A gentle pull takes longer.
+- **(C)** describes a large reverse voltage: fast, but with much loss.
+- **(D)** has no reason for a larger loss.
+
+In practice such a pair is used in inverters. There one must wait longer before the voltage may come back.
 
 ```remember
-**Large reverse voltage = fast turn-off.**
+Diode beside the thyristor: only 1 V reverse. **Less loss, more time.**
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1997-1-10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14841,16 +14979,24 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) turn-off power loss decreases but turn-off time increases.**
 
 ### The idea
-The diode lets only about 1 V reverse stand across the thyristor. Little voltage: little loss. But also a weak broom: the carriers are swept out slowly.
+To switch a thyristor off, its current must become zero, and then it needs a little rest. During this time the leftover charge carriers inside must disappear. This is the **turn-off time**. A strong reverse voltage pulls them out quickly.
 
-### This question
-Option **(B)**.
+Now put a diode beside it, pointing the other way. As soon as the voltage turns round, the diode conducts. A conducting diode has only about 1 V. So the thyristor gets a reverse voltage of only **1 V** instead of some hundred volts.
+
+### This question, step by step
+1. Small reverse voltage × small reverse current: hardly any power. The turn-off **loss decreases**.
+2. But a pull of only 1 V removes the carriers slowly. They must mostly disappear by themselves. The turn-off **time increases**.
+3. Option **(B)**.
 
 ### Why not the others
-**(A)** both better: one would like it. The great trap. **(C)**, **(D)** no.
+- **(A) both decrease** is the main trap: "the diode helps, so everything gets better". Nothing is free here. A gentle pull takes longer.
+- **(C)** describes a large reverse voltage: fast, but with much loss.
+- **(D)** has no reason for a larger loss.
+
+In practice such a pair is used in inverters. There one must wait longer before the voltage may come back.
 
 ```remember
-**Large reverse voltage = fast turn-off.**
+Diode beside the thyristor: only 1 V reverse. **Less loss, more time.**
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1997-1-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -14884,17 +15030,34 @@ Option **(B)**.
 ', '**Answer: (B) 170.**
 
 ### The idea
-First ask: who carries it? The current comes in at the **emitter**: the IGBT cannot do that. The diode beside it can.
+Before any formula, ask: **through which device does the current flow?** The module holds an IGBT and a diode beside it, pointing in opposite directions.
 
-### This question
-$0.7\cdot100+100^2\cdot0.01 = 70+100 = 170$ W. Option **(B)**.
+- An IGBT carries current only from collector to emitter.
+- The diode carries it from emitter to collector.
+
+For a device whose curve starts at $V_0$ and then climbs in a straight line, the loss is
+
+```formula
+$$P = V_0I + r\,I^2$$
+```
+
+### This question, step by step
+1. In the figure the 100 A enter at the emitter and leave at the collector. That is backwards for the IGBT. So only the **diode** conducts.
+2. From its curve: $V_0 = 0.7$ V, $r = 0.01$ Ω.
+3. $V_0I = 0.7\times100 = 70$ W.
+4. $r\,I^2 = 0.01\times100^2 = 100$ W.
+5. Together **170 W**, option **(B)**.
+
+### Check
+The diode voltage at 100 A is $0.7 + 1.0 = 1.7$ V, times 100 A = 170 W ✓.
 
 ### Why not the others
-- **(C) 300** the IGBT. The great trap.
-- **(A)** forgets the slope. **(D)** both.
+- **(C) 300** uses the IGBT: $1\times100 + 0.02\times100^2$. This is the main trap. Its data are given only to tempt you.
+- **(D) 470** adds both devices.
+- **(A) 70** forgets the resistance.
 
 ```remember
-**First the direction, then the device, then the sum.**
+First the **direction** of the arrow, then the device, then the numbers.
 ```
 ', 'READY', 'NAT', 169, 171, 2, 'OFFICIAL_KEY', 'gate2016-s1-q23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14906,17 +15069,34 @@ $0.7\cdot100+100^2\cdot0.01 = 70+100 = 170$ W. Option **(B)**.
 ', solution_md = '**Answer: (B) 170.**
 
 ### The idea
-First ask: who carries it? The current comes in at the **emitter**: the IGBT cannot do that. The diode beside it can.
+Before any formula, ask: **through which device does the current flow?** The module holds an IGBT and a diode beside it, pointing in opposite directions.
 
-### This question
-$0.7\cdot100+100^2\cdot0.01 = 70+100 = 170$ W. Option **(B)**.
+- An IGBT carries current only from collector to emitter.
+- The diode carries it from emitter to collector.
+
+For a device whose curve starts at $V_0$ and then climbs in a straight line, the loss is
+
+```formula
+$$P = V_0I + r\,I^2$$
+```
+
+### This question, step by step
+1. In the figure the 100 A enter at the emitter and leave at the collector. That is backwards for the IGBT. So only the **diode** conducts.
+2. From its curve: $V_0 = 0.7$ V, $r = 0.01$ Ω.
+3. $V_0I = 0.7\times100 = 70$ W.
+4. $r\,I^2 = 0.01\times100^2 = 100$ W.
+5. Together **170 W**, option **(B)**.
+
+### Check
+The diode voltage at 100 A is $0.7 + 1.0 = 1.7$ V, times 100 A = 170 W ✓.
 
 ### Why not the others
-- **(C) 300** the IGBT. The great trap.
-- **(A)** forgets the slope. **(D)** both.
+- **(C) 300** uses the IGBT: $1\times100 + 0.02\times100^2$. This is the main trap. Its data are given only to tempt you.
+- **(D) 470** adds both devices.
+- **(A) 70** forgets the resistance.
 
 ```remember
-**First the direction, then the device, then the sum.**
+First the **direction** of the arrow, then the device, then the numbers.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 169, nat_max = 171, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -14977,19 +15157,26 @@ $0.7\cdot100+100^2\cdot0.01 = 70+100 = 170$ W. Option **(B)**.
 ', '**Answer: (C) 75.**
 
 ### The idea
-Energy = voltage × current × time, piece by piece. On a slope take the mean.
+While a switch turns on, it has voltage and current at the same time. The energy lost is the area under $v\times i$. In each piece here one of the two is constant and the other changes in a straight line. Then only the **average** of the changing one is needed.
+
+```formula
+$$W = V\times I\times t\quad\text{(with the average of the one that changes)}$$
+```
 
 ### This question, step by step
-1. $600\cdot75\cdot1\ \mu$s = 45 mJ
-2. $300\cdot100\cdot1\ \mu$s = 30 mJ
-3. 75. Option **(C)**.
+1. **T1**: the voltage stays at 600 V. The current climbs from 0 to 150 A, average 75 A. $600\times75\times1\ \text{µs} = 45$ mJ.
+2. **T2**: the current is 100 A. The voltage falls from 600 V to 0, average 300 V. $300\times100\times1\ \text{µs} = 30$ mJ.
+3. Together: **75 mJ**, option **(C)**.
+
+Units: watt × microsecond = microjoule. $45000$ µJ $= 45$ mJ ✓.
 
 ### Why not the others
-- **(B) 60** forgets the overshoot to 150 A. The great trap.
-- **(A)** only the first part. **(D)** 150 A in both.
+- **(B) 60** takes 100 A as the end of the climb. But the figure shows 150 A, with an overshoot of 50 A. This is the main trap. The extra 50 A come from the **reverse recovery** of the diode, which is just switching off.
+- **(A) 45** is only the first piece.
+- **(D) 90** takes 150 A in both pieces.
 
 ```remember
-**The 50 A more are the diode''s recovery: it costs the switch 15 mJ.**
+Piece by piece: constant value × **average** of the other × time.
 ```
 ', 'READY', 'NAT', 74, 76, 2, 'OFFICIAL_KEY', 'gate2016-s1-q45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14999,19 +15186,26 @@ Energy = voltage × current × time, piece by piece. On a slope take the mean.
 ', solution_md = '**Answer: (C) 75.**
 
 ### The idea
-Energy = voltage × current × time, piece by piece. On a slope take the mean.
+While a switch turns on, it has voltage and current at the same time. The energy lost is the area under $v\times i$. In each piece here one of the two is constant and the other changes in a straight line. Then only the **average** of the changing one is needed.
+
+```formula
+$$W = V\times I\times t\quad\text{(with the average of the one that changes)}$$
+```
 
 ### This question, step by step
-1. $600\cdot75\cdot1\ \mu$s = 45 mJ
-2. $300\cdot100\cdot1\ \mu$s = 30 mJ
-3. 75. Option **(C)**.
+1. **T1**: the voltage stays at 600 V. The current climbs from 0 to 150 A, average 75 A. $600\times75\times1\ \text{µs} = 45$ mJ.
+2. **T2**: the current is 100 A. The voltage falls from 600 V to 0, average 300 V. $300\times100\times1\ \text{µs} = 30$ mJ.
+3. Together: **75 mJ**, option **(C)**.
+
+Units: watt × microsecond = microjoule. $45000$ µJ $= 45$ mJ ✓.
 
 ### Why not the others
-- **(B) 60** forgets the overshoot to 150 A. The great trap.
-- **(A)** only the first part. **(D)** 150 A in both.
+- **(B) 60** takes 100 A as the end of the climb. But the figure shows 150 A, with an overshoot of 50 A. This is the main trap. The extra 50 A come from the **reverse recovery** of the diode, which is just switching off.
+- **(A) 45** is only the first piece.
+- **(D) 90** takes 150 A in both pieces.
 
 ```remember
-**The 50 A more are the diode''s recovery: it costs the switch 15 mJ.**
+Piece by piece: constant value × **average** of the other × time.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 74, nat_max = 76, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-q45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15183,17 +15377,26 @@ A resistor gets warmer → its resistance rises → its current falls. So MOSFET
 ', '**Answer: (C) 7.5 W.**
 
 ### The idea
-Heat in a resistor goes with the **square** of the current. 10 A for half of the time.
+A MOSFET that is on behaves like a small resistor. A resistor turns current into heat with $i^2R$. If the current changes, we must average the **square** of the current. That is just what the rms value does:
 
-### This question
-$100\cdot\tfrac12\cdot0.15 = 7.5$ W. Option **(C)**.
+```formula
+$$P = I_{rms}^2\,R_{DS(on)}$$
+```
+
+### This question, step by step
+1. The current is 10 A for half of the period and 0 for the other half.
+2. While it flows: $10^2\times0.15 = 15$ W.
+3. It flows only half of the time. The average: $15\times\frac12 = $ **7.5 W**, option **(C)**.
+
+With rms: $I_{rms} = \dfrac{10}{\sqrt2} = 7.07$ A, $I_{rms}^2 = 50$, and $50\times0.15 = 7.5$ W ✓.
 
 ### Why not the others
-- **(D) 3.8** squares the mean (5 A). The great trap.
-- **(B)** all the time. **(A)** with 15 A.
+- **(D) 3.8 W** uses the average current, 5 A: $25\times0.15 = 3.75$. This is the main trap. For a **resistance** always use the rms value.
+- **(B) 15 W** forgets the pause.
+- **(A) 33.8 W** uses the rating of 15 A: $225\times0.15$. The rating is only the limit, not the current that flows.
 
 ```remember
-**First square, then average.**
+Resistance (MOSFET): **rms** current. Constant drop (diode, thyristor): **average** current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2004-85', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15203,17 +15406,26 @@ $100\cdot\tfrac12\cdot0.15 = 7.5$ W. Option **(C)**.
 ', solution_md = '**Answer: (C) 7.5 W.**
 
 ### The idea
-Heat in a resistor goes with the **square** of the current. 10 A for half of the time.
+A MOSFET that is on behaves like a small resistor. A resistor turns current into heat with $i^2R$. If the current changes, we must average the **square** of the current. That is just what the rms value does:
 
-### This question
-$100\cdot\tfrac12\cdot0.15 = 7.5$ W. Option **(C)**.
+```formula
+$$P = I_{rms}^2\,R_{DS(on)}$$
+```
+
+### This question, step by step
+1. The current is 10 A for half of the period and 0 for the other half.
+2. While it flows: $10^2\times0.15 = 15$ W.
+3. It flows only half of the time. The average: $15\times\frac12 = $ **7.5 W**, option **(C)**.
+
+With rms: $I_{rms} = \dfrac{10}{\sqrt2} = 7.07$ A, $I_{rms}^2 = 50$, and $50\times0.15 = 7.5$ W ✓.
 
 ### Why not the others
-- **(D) 3.8** squares the mean (5 A). The great trap.
-- **(B)** all the time. **(A)** with 15 A.
+- **(D) 3.8 W** uses the average current, 5 A: $25\times0.15 = 3.75$. This is the main trap. For a **resistance** always use the rms value.
+- **(B) 15 W** forgets the pause.
+- **(A) 33.8 W** uses the rating of 15 A: $225\times0.15$. The rating is only the limit, not the current that flows.
 
 ```remember
-**First square, then average.**
+Resistance (MOSFET): **rms** current. Constant drop (diode, thyristor): **average** current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2004-85', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -15831,24 +16043,34 @@ Option **(C)**.
 Figure (i): the switch between P and Q is OFF with $+V$ at P and $-$ at Q. Figure (ii): the switch is ON and current $I$ flows either way between P and Q.
 
 ![Four options between P (top) and Q (bottom); in each an IGBT conducts from P to Q and has a diode across it that conducts from Q to P. (A) nothing more. (B) a diode in series that conducts from Q to P. (C) a diode in series that conducts from P to Q. (D) as (C), plus a diode across the whole pair that conducts from Q to P.](fig:q-gate2023-26)
-', '**Answer: (A, D).**
+', '**Answer: (A), (D).**
 
 ### The idea
-Wanted: current both ways, blocking only +V. So reverse voltage need not be held.
+To judge a power switch, ask four questions. When it is **off**: does it hold back a forward voltage? A reverse voltage? When it is **on**: does it carry a forward current? A reverse current?
 
-### This question
-1. (A) IGBT forward, its diode backward ✓
-2. (B) the series diode stops the forward current ✗
-3. (C) the series diode stops the backward current ✗
-4. (D) like C, but the big outer diode takes the backward current ✓
+- A **diode** carries only forward and blocks only reverse. It is a one-way valve.
+- A **transistor** (BJT, IGBT, MOSFET) blocks forward and carries forward. It cannot stand a large reverse voltage.
+- A **thyristor** blocks both ways and carries forward.
 
-So **(A)** and **(D)**.
+Now combine. A diode in **series** adds the blocking of reverse voltage. A diode in **anti-parallel** (beside the switch, pointing the other way) adds a road for reverse current, so reverse voltage can no longer be blocked.
+
+The task: block only a **positive** voltage (P plus, Q minus), and carry current in **both** directions.
+
+### This question, step by step
+Test each arrangement for the three needs: current P → Q, current Q → P, and blocking of $+V$.
+
+1. **(A)** IGBT with a diode beside it. P → Q through the IGBT ✓. Q → P through the diode ✓. $+V$ is held by the IGBT ✓. **Works.**
+2. **(B)** The series diode lets current through only from Q to P. P → Q is impossible ✗.
+3. **(C)** The series diode lets current through only from P to Q. Q → P is impossible ✗.
+4. **(D)** As (C), with one more diode around the whole pair. P → Q through IGBT and series diode ✓. Q → P through the outer diode ✓. $+V$ is held by the IGBT, and the outer diode points against it ✓. **Works.**
+
+The answer is **(A) and (D)**.
 
 ### Why not the others
-**(C)** the trap: conducts forward only.
+The main trap is to stop at (A), the well-known one. In a multiple-select question every arrangement must be tested. (D) looks clumsy, but it does all that is asked. It is used when the inner diode of the switch is slow, and the current should go through a better, outer one.
 
 ```remember
-**Follow each current with your finger: is there a way?**
+Follow the current with your finger, **once in each direction**.
 ```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2023-26', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -15857,24 +16079,34 @@ So **(A)** and **(D)**.
 Figure (i): the switch between P and Q is OFF with $+V$ at P and $-$ at Q. Figure (ii): the switch is ON and current $I$ flows either way between P and Q.
 
 ![Four options between P (top) and Q (bottom); in each an IGBT conducts from P to Q and has a diode across it that conducts from Q to P. (A) nothing more. (B) a diode in series that conducts from Q to P. (C) a diode in series that conducts from P to Q. (D) as (C), plus a diode across the whole pair that conducts from Q to P.](fig:q-gate2023-26)
-', solution_md = '**Answer: (A, D).**
+', solution_md = '**Answer: (A), (D).**
 
 ### The idea
-Wanted: current both ways, blocking only +V. So reverse voltage need not be held.
+To judge a power switch, ask four questions. When it is **off**: does it hold back a forward voltage? A reverse voltage? When it is **on**: does it carry a forward current? A reverse current?
 
-### This question
-1. (A) IGBT forward, its diode backward ✓
-2. (B) the series diode stops the forward current ✗
-3. (C) the series diode stops the backward current ✗
-4. (D) like C, but the big outer diode takes the backward current ✓
+- A **diode** carries only forward and blocks only reverse. It is a one-way valve.
+- A **transistor** (BJT, IGBT, MOSFET) blocks forward and carries forward. It cannot stand a large reverse voltage.
+- A **thyristor** blocks both ways and carries forward.
 
-So **(A)** and **(D)**.
+Now combine. A diode in **series** adds the blocking of reverse voltage. A diode in **anti-parallel** (beside the switch, pointing the other way) adds a road for reverse current, so reverse voltage can no longer be blocked.
+
+The task: block only a **positive** voltage (P plus, Q minus), and carry current in **both** directions.
+
+### This question, step by step
+Test each arrangement for the three needs: current P → Q, current Q → P, and blocking of $+V$.
+
+1. **(A)** IGBT with a diode beside it. P → Q through the IGBT ✓. Q → P through the diode ✓. $+V$ is held by the IGBT ✓. **Works.**
+2. **(B)** The series diode lets current through only from Q to P. P → Q is impossible ✗.
+3. **(C)** The series diode lets current through only from P to Q. Q → P is impossible ✗.
+4. **(D)** As (C), with one more diode around the whole pair. P → Q through IGBT and series diode ✓. Q → P through the outer diode ✓. $+V$ is held by the IGBT, and the outer diode points against it ✓. **Works.**
+
+The answer is **(A) and (D)**.
 
 ### Why not the others
-**(C)** the trap: conducts forward only.
+The main trap is to stop at (A), the well-known one. In a multiple-select question every arrangement must be tested. (D) looks clumsy, but it does all that is asked. It is used when the inner diode of the switch is slow, and the current should go through a better, outer one.
 
 ```remember
-**Follow each current with your finger: is there a way?**
+Follow the current with your finger, **once in each direction**.
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -16149,20 +16381,25 @@ Option **(A)**.
 ![An unknown element between terminals a and b in series with Vs and a 10 kilo-ohm resistor. Vs is 0, then +10 V from 100 ms to 200 ms, then -10 V from 200 ms to 300 ms, then 0. The current is 0, then 1 mA from 100 ms to 200 ms; at 200 ms it jumps to about -1.2 mA and dies away to zero within a few milliseconds.](fig:q-gate2009-3)
 
 The element connected between a and b could be
-', '**Answer: (A) a diode with its anode at a.**
+', '**Answer: (A) a diode with its anode at a and cathode at b (it conducts from a to b).**
 
 ### The idea
-Steady 1 mA at +10 V: it conducts. At −10 V only a short kick backwards, then nothing: that is a diode sweeping out its charge.
+A conducting diode is full of charge carriers. When the voltage turns round, it cannot block at once. First the carriers must be swept out. For a few microseconds a current flows **backwards**, like a door that swings back through a moving crowd before it closes. This is the **reverse recovery**.
 
-### This question
-Conducts from a to b: option **(A)**.
+The current graph is like a fingerprint. Compare it with what each element would do.
+
+### This question, step by step
+1. From 100 to 200 ms the source gives +10 V. The current is a steady 1 mA $= \dfrac{10\ \text{V}}{10\ \text{kΩ}}$. So the element conducts from a to b, with almost no voltage of its own.
+2. From 200 ms on the source gives −10 V. For a moment the current is negative, about −1.2 mA. Then it dies away to zero, and it **stays** zero although −10 V are still there. So the element blocks.
+3. Conducting forward, blocking backward, with a short negative spike in between: a **diode** from a to b with its reverse recovery. Option **(A)**.
 
 ### Why not the others
-- **(B) Capacitor**: would give a spike at +10 V too, no steady current. The great trap.
-- **(C)** would conduct at −10 V. **(D)** no.
+- **(B) a capacitor** is the main trap, because of the spike. But a capacitor would also let the current die away in the first half, when +10 V are applied. Here the 1 mA stays constant.
+- **(C)** a diode the other way round would block the +10 V and conduct the −10 V.
+- **(D)** a transistor needs a base signal, and nothing is said about one.
 
 ```remember
-**The kick backwards = reverse recovery.**
+Steady forward current, then a **short backward spike**, then nothing: diode with reverse recovery.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-3', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -16171,20 +16408,25 @@ Conducts from a to b: option **(A)**.
 ![An unknown element between terminals a and b in series with Vs and a 10 kilo-ohm resistor. Vs is 0, then +10 V from 100 ms to 200 ms, then -10 V from 200 ms to 300 ms, then 0. The current is 0, then 1 mA from 100 ms to 200 ms; at 200 ms it jumps to about -1.2 mA and dies away to zero within a few milliseconds.](fig:q-gate2009-3)
 
 The element connected between a and b could be
-', solution_md = '**Answer: (A) a diode with its anode at a.**
+', solution_md = '**Answer: (A) a diode with its anode at a and cathode at b (it conducts from a to b).**
 
 ### The idea
-Steady 1 mA at +10 V: it conducts. At −10 V only a short kick backwards, then nothing: that is a diode sweeping out its charge.
+A conducting diode is full of charge carriers. When the voltage turns round, it cannot block at once. First the carriers must be swept out. For a few microseconds a current flows **backwards**, like a door that swings back through a moving crowd before it closes. This is the **reverse recovery**.
 
-### This question
-Conducts from a to b: option **(A)**.
+The current graph is like a fingerprint. Compare it with what each element would do.
+
+### This question, step by step
+1. From 100 to 200 ms the source gives +10 V. The current is a steady 1 mA $= \dfrac{10\ \text{V}}{10\ \text{kΩ}}$. So the element conducts from a to b, with almost no voltage of its own.
+2. From 200 ms on the source gives −10 V. For a moment the current is negative, about −1.2 mA. Then it dies away to zero, and it **stays** zero although −10 V are still there. So the element blocks.
+3. Conducting forward, blocking backward, with a short negative spike in between: a **diode** from a to b with its reverse recovery. Option **(A)**.
 
 ### Why not the others
-- **(B) Capacitor**: would give a spike at +10 V too, no steady current. The great trap.
-- **(C)** would conduct at −10 V. **(D)** no.
+- **(B) a capacitor** is the main trap, because of the spike. But a capacitor would also let the current die away in the first half, when +10 V are applied. Here the 1 mA stays constant.
+- **(C)** a diode the other way round would block the +10 V and conduct the −10 V.
+- **(D)** a transistor needs a base signal, and nothing is said about one.
 
 ```remember
-**The kick backwards = reverse recovery.**
+Steady forward current, then a **short backward spike**, then nothing: diode with reverse recovery.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -16257,17 +16499,30 @@ Conducts from a to b: option **(A)**.
 ', '**Answer: (C) 3.**
 
 ### The idea
-The load current is held steady by its coil. Switch and diode share it. If the diode''s current goes **negative**, the switch must carry that on top.
+A conducting diode is full of charge carriers. When the voltage turns round, it cannot block at once. First the carriers must be swept out. For a few microseconds a current flows **backwards**, like a door that swings back through a moving crowd before it closes. This is the **reverse recovery**.
 
-### This question
-Most negative at point 3: option **(C)**.
+In this circuit the load coil keeps its current $I$ steady. While the IGBT is off, this current runs through the diode. When the IGBT turns on, it takes the current over. At every moment both together must give the load current:
+
+```formula
+$$i_{IGBT} + i_D = I \quad\Rightarrow\quad i_{IGBT} = I - i_D$$
+```
+
+### This question, step by step
+1. Point 1: $i_D = I$, so the IGBT carries 0.
+2. Point 2: $i_D = 0$, so the IGBT carries $I$.
+3. Point 3: $i_D$ is at its most **negative** value, $-I_{RR}$. The IGBT carries $I - (-I_{RR}) = I + I_{RR}$. This is the largest value.
+4. Point 4: $i_D = 0$ again, and the IGBT carries $I$.
+5. The highest stress is at point **3**, option **(C)**.
 
 ### Why not the others
-- **(B)** diode at zero: switch carries just the load. The great trap.
-- **(D)**, **(A)** no.
+- **(B) 2** is the main trap: "the IGBT has taken over the whole load current". That is true, but it does not stop there. The backward current of the diode flows through the IGBT on top.
+- **(A) 1** is where the **diode** has its full current.
+- **(D) 4** is when all is over.
+
+That is why fast diodes with a small recovery current are chosen: they protect the **switch**.
 
 ```remember
-**A diode''s poor recovery hurts the transistor.** So fast diodes there.
+Slow diode, suffering transistor: $I + I_{RR}$ at the **negative peak** of the diode current.
 ```
 ', 'READY', 'NAT', 3, 3, 2, 'OFFICIAL_KEY', 'gate-2020-20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -16277,17 +16532,30 @@ Most negative at point 3: option **(C)**.
 ', solution_md = '**Answer: (C) 3.**
 
 ### The idea
-The load current is held steady by its coil. Switch and diode share it. If the diode''s current goes **negative**, the switch must carry that on top.
+A conducting diode is full of charge carriers. When the voltage turns round, it cannot block at once. First the carriers must be swept out. For a few microseconds a current flows **backwards**, like a door that swings back through a moving crowd before it closes. This is the **reverse recovery**.
 
-### This question
-Most negative at point 3: option **(C)**.
+In this circuit the load coil keeps its current $I$ steady. While the IGBT is off, this current runs through the diode. When the IGBT turns on, it takes the current over. At every moment both together must give the load current:
+
+```formula
+$$i_{IGBT} + i_D = I \quad\Rightarrow\quad i_{IGBT} = I - i_D$$
+```
+
+### This question, step by step
+1. Point 1: $i_D = I$, so the IGBT carries 0.
+2. Point 2: $i_D = 0$, so the IGBT carries $I$.
+3. Point 3: $i_D$ is at its most **negative** value, $-I_{RR}$. The IGBT carries $I - (-I_{RR}) = I + I_{RR}$. This is the largest value.
+4. Point 4: $i_D = 0$ again, and the IGBT carries $I$.
+5. The highest stress is at point **3**, option **(C)**.
 
 ### Why not the others
-- **(B)** diode at zero: switch carries just the load. The great trap.
-- **(D)**, **(A)** no.
+- **(B) 2** is the main trap: "the IGBT has taken over the whole load current". That is true, but it does not stop there. The backward current of the diode flows through the IGBT on top.
+- **(A) 1** is where the **diode** has its full current.
+- **(D) 4** is when all is over.
+
+That is why fast diodes with a small recovery current are chosen: they protect the **switch**.
 
 ```remember
-**A diode''s poor recovery hurts the transistor.** So fast diodes there.
+Slow diode, suffering transistor: $I + I_{RR}$ at the **negative peak** of the diode current.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3, nat_max = 3, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -16367,17 +16635,31 @@ Most negative at point 3: option **(C)**.
 ', '**Answer: (B) Fig. B.**
 
 ### The idea
-On: the channel is a resistor: current both ways. Off: blocks plus; at minus the body diode conducts.
+To judge a power switch, ask four questions. When it is **off**: does it hold back a forward voltage? A reverse voltage? When it is **on**: does it carry a forward current? A reverse current?
 
-### This question
-+I, −I, +V: figure B. Option **(B)**.
+- A **diode** carries only forward and blocks only reverse. It is a one-way valve.
+- A **transistor** (BJT, IGBT, MOSFET) blocks forward and carries forward. It cannot stand a large reverse voltage.
+- A **thyristor** blocks both ways and carries forward.
+
+Now combine. A diode in **series** adds the blocking of reverse voltage. A diode in **anti-parallel** (beside the switch, pointing the other way) adds a road for reverse current, so reverse voltage can no longer be blocked.
+
+The MOSFET has a diode **built in**, its body diode. It lies beside the switch and points from source to drain. So a MOSFET is a switch with an anti-parallel diode.
+
+In the figures a cross on the current axis means "can conduct", with zero voltage. A cross on the voltage axis means "can block", with zero current.
+
+### This question, step by step
+1. **On**: the current flows from drain to source through the channel, and in the other direction through the channel or the body diode. So crosses at $+I_S$ **and** $-I_S$.
+2. **Off, $V_{DS}$ positive**: the MOSFET blocks. A cross at $+V_{DS}$.
+3. **Off, $V_{DS}$ negative**: the body diode conducts. It cannot block. No cross.
+4. Three crosses: $+I_S$, $-I_S$, $+V_{DS}$. This is **Fig. B**, option **(B)**.
 
 ### Why not the others
-- **(A)** current one way, blocks both: a thyristor. The great trap.
-- **(C)** wrong polarity. **(D)** never on.
+- **Fig. A** blocks both ways and carries only one way. That is a transistor with a diode in **series**. This is the main trap.
+- **Fig. C** blocks the wrong polarity.
+- **Fig. D** can never conduct.
 
 ```remember
-**The body diode: gives reverse current, takes reverse blocking.**
+MOSFET: carries **both** ways, blocks only **forward**. The body diode is always there.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2003-28', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -16387,17 +16669,31 @@ On: the channel is a resistor: current both ways. Off: blocks plus; at minus the
 ', solution_md = '**Answer: (B) Fig. B.**
 
 ### The idea
-On: the channel is a resistor: current both ways. Off: blocks plus; at minus the body diode conducts.
+To judge a power switch, ask four questions. When it is **off**: does it hold back a forward voltage? A reverse voltage? When it is **on**: does it carry a forward current? A reverse current?
 
-### This question
-+I, −I, +V: figure B. Option **(B)**.
+- A **diode** carries only forward and blocks only reverse. It is a one-way valve.
+- A **transistor** (BJT, IGBT, MOSFET) blocks forward and carries forward. It cannot stand a large reverse voltage.
+- A **thyristor** blocks both ways and carries forward.
+
+Now combine. A diode in **series** adds the blocking of reverse voltage. A diode in **anti-parallel** (beside the switch, pointing the other way) adds a road for reverse current, so reverse voltage can no longer be blocked.
+
+The MOSFET has a diode **built in**, its body diode. It lies beside the switch and points from source to drain. So a MOSFET is a switch with an anti-parallel diode.
+
+In the figures a cross on the current axis means "can conduct", with zero voltage. A cross on the voltage axis means "can block", with zero current.
+
+### This question, step by step
+1. **On**: the current flows from drain to source through the channel, and in the other direction through the channel or the body diode. So crosses at $+I_S$ **and** $-I_S$.
+2. **Off, $V_{DS}$ positive**: the MOSFET blocks. A cross at $+V_{DS}$.
+3. **Off, $V_{DS}$ negative**: the body diode conducts. It cannot block. No cross.
+4. Three crosses: $+I_S$, $-I_S$, $+V_{DS}$. This is **Fig. B**, option **(B)**.
 
 ### Why not the others
-- **(A)** current one way, blocks both: a thyristor. The great trap.
-- **(C)** wrong polarity. **(D)** never on.
+- **Fig. A** blocks both ways and carries only one way. That is a transistor with a diode in **series**. This is the main trap.
+- **Fig. C** blocks the wrong polarity.
+- **Fig. D** can never conduct.
 
 ```remember
-**The body diode: gives reverse current, takes reverse blocking.**
+MOSFET: carries **both** ways, blocks only **forward**. The body diode is always there.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2003-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -16484,16 +16780,30 @@ Based on the $v_{ds}$ waveforms shown in Figure (b), which one of the following 
 ', '**Answer: (B) $R_1 > R_3 > R_2$.**
 
 ### The idea
-The switch opens, the coil''s current must go on, now through $R_f$. The drop $IR_f$ adds to the supply: that is the overshoot. Large R: high peak, but soon over.
+A coil does not let its current stop suddenly. When the MOSFET switches off, the coil current looks for another way. It finds the branch with $R_f$ and the diode D beside the coil. There it runs in circles and dies away.
 
-### This question
-Peaks: $R_1$ highest, then $R_3$, then $R_2$. Option **(B)**.
+What voltage does the MOSFET see? The supply, plus the voltage that the current makes on $R_f$ and the diode:
+
+```formula
+$$v_{ds} = V_{DC} + V_D + I\,R_f \qquad \text{decay with } \tau = \frac{L}{R_f}$$
+```
+
+So a **large** $R_f$ has two effects: a higher peak, and a faster end.
+
+### This question, step by step
+1. The peak of the curve grows with $R_f$.
+2. From the figure: the highest peak belongs to $R_1$, the next to $R_3$, the lowest to $R_2$.
+3. So $R_1 > R_3 > R_2$, option **(B)**.
+4. Check with the speed: $R_1$ dies away fastest and $R_2$ slowest ✓.
 
 ### Why not the others
-**(A)** just by the numbers. **(C)**, **(D)** turned round: *big resistor damps*: the great trap: it makes it shorter, not lower.
+- **(D)** has the order reversed. It would be right if a large resistor "damped" the voltage. This is the main trap. Here the resistor **makes** the voltage.
+- **(A)** and **(C)** go by the numbers 1, 2, 3 and not by the picture.
+
+It is a compromise in every design: a quick end needs a larger $R_f$, but then the MOSFET must stand more voltage.
 
 ```remember
-**Peak: I·R. Duration: L/R.** One cannot have both small.
+Overshoot $= I\,R_f$. Large $R_f$: **high and short**. Small $R_f$: low and long.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2026-28', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -16505,16 +16815,30 @@ Based on the $v_{ds}$ waveforms shown in Figure (b), which one of the following 
 ', solution_md = '**Answer: (B) $R_1 > R_3 > R_2$.**
 
 ### The idea
-The switch opens, the coil''s current must go on, now through $R_f$. The drop $IR_f$ adds to the supply: that is the overshoot. Large R: high peak, but soon over.
+A coil does not let its current stop suddenly. When the MOSFET switches off, the coil current looks for another way. It finds the branch with $R_f$ and the diode D beside the coil. There it runs in circles and dies away.
 
-### This question
-Peaks: $R_1$ highest, then $R_3$, then $R_2$. Option **(B)**.
+What voltage does the MOSFET see? The supply, plus the voltage that the current makes on $R_f$ and the diode:
+
+```formula
+$$v_{ds} = V_{DC} + V_D + I\,R_f \qquad \text{decay with } \tau = \frac{L}{R_f}$$
+```
+
+So a **large** $R_f$ has two effects: a higher peak, and a faster end.
+
+### This question, step by step
+1. The peak of the curve grows with $R_f$.
+2. From the figure: the highest peak belongs to $R_1$, the next to $R_3$, the lowest to $R_2$.
+3. So $R_1 > R_3 > R_2$, option **(B)**.
+4. Check with the speed: $R_1$ dies away fastest and $R_2$ slowest ✓.
 
 ### Why not the others
-**(A)** just by the numbers. **(C)**, **(D)** turned round: *big resistor damps*: the great trap: it makes it shorter, not lower.
+- **(D)** has the order reversed. It would be right if a large resistor "damped" the voltage. This is the main trap. Here the resistor **makes** the voltage.
+- **(A)** and **(C)** go by the numbers 1, 2, 3 and not by the picture.
+
+It is a compromise in every design: a quick end needs a larger $R_f$, but then the MOSFET must stand more voltage.
 
 ```remember
-**Peak: I·R. Duration: L/R.** One cannot have both small.
+Overshoot $= I\,R_f$. Large $R_f$: **high and short**. Small $R_f$: low and long.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -17106,16 +17430,26 @@ The 20 A rating does not matter. Both currents are only in milliamperes and grow
 ', '**Answer: (D) J1, J2 and J3 are all forward biased.**
 
 ### The idea
-When it conducts, the whole crystal is flooded with carriers: the middle junction no longer blocks. All three are like conducting diodes; together only about 1 V.
+A thyristor is a sandwich of four layers, P-N-P-N, with three junctions between them. From the anode (P) down to the cathode (N): the junction next to the anode, the one in the middle (J2), and the one next to the cathode.
 
-### This question
-Option **(D)**.
+- **Off, with forward voltage**: the two outer junctions are forward biased. The middle one, J2, is reverse biased and holds the whole voltage.
+- **On**: the gate has started an avalanche of carriers. They flood the middle layers. J2 is full of carriers, and its voltage turns round: it becomes forward biased as well.
+
+### This question, step by step
+1. The question says: **turned on and conducting**.
+2. The outer junctions are forward biased, as before.
+3. The flooded middle junction J2 is now forward biased, too.
+4. **All three** are forward biased, option **(D)**.
+
+### Check
+The voltage of a conducting thyristor is small, about 1 to 1.5 V. With a reverse biased junction in the path it could not be so small ✓.
 
 ### Why not the others
-**(B)** the state **before** firing: J2 blocks. The great trap. **(A)**, **(C)** no.
+- **(B)** J2 reverse biased is the state **before** the gate pulse, called forward blocking. This is the main trap.
+- **(A)** and **(C)** have an outer junction reverse biased. That happens only when the anode is negative.
 
 ```remember
-**Forward blocking: J2 holds. Reverse: J1 and J3 hold. On: all open.**
+Forward blocking: only the **middle** one blocks. Conducting: **none** blocks.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-27', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17125,16 +17459,26 @@ Option **(D)**.
 ', solution_md = '**Answer: (D) J1, J2 and J3 are all forward biased.**
 
 ### The idea
-When it conducts, the whole crystal is flooded with carriers: the middle junction no longer blocks. All three are like conducting diodes; together only about 1 V.
+A thyristor is a sandwich of four layers, P-N-P-N, with three junctions between them. From the anode (P) down to the cathode (N): the junction next to the anode, the one in the middle (J2), and the one next to the cathode.
 
-### This question
-Option **(D)**.
+- **Off, with forward voltage**: the two outer junctions are forward biased. The middle one, J2, is reverse biased and holds the whole voltage.
+- **On**: the gate has started an avalanche of carriers. They flood the middle layers. J2 is full of carriers, and its voltage turns round: it becomes forward biased as well.
+
+### This question, step by step
+1. The question says: **turned on and conducting**.
+2. The outer junctions are forward biased, as before.
+3. The flooded middle junction J2 is now forward biased, too.
+4. **All three** are forward biased, option **(D)**.
+
+### Check
+The voltage of a conducting thyristor is small, about 1 to 1.5 V. With a reverse biased junction in the path it could not be so small ✓.
 
 ### Why not the others
-**(B)** the state **before** firing: J2 blocks. The great trap. **(A)**, **(C)** no.
+- **(B)** J2 reverse biased is the state **before** the gate pulse, called forward blocking. This is the main trap.
+- **(A)** and **(C)** have an outer junction reverse biased. That happens only when the anode is negative.
 
 ```remember
-**Forward blocking: J2 holds. Reverse: J1 and J3 hold. On: all open.**
+Forward blocking: only the **middle** one blocks. Conducting: **none** blocks.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -17519,18 +17863,32 @@ $$i = \frac VL\,t\ \Rightarrow\ t = \frac{L\,I_L}{V}$$
 ', '**Answer: (C) 6060.**
 
 ### The idea
-After 50 µs the coil branch has only climbed part of the way. The resistor beside it must supply what is missing to 40 mA.
+A gate pulse opens a thyristor, but the thyristor does not stay on by itself at once. First its main current must grow to a certain value, the **latching current** $I_L$. If the gate pulse ends before that, it falls back into the off state. It is like starting an engine: you must hold the starter until the engine runs by itself.
+
+With a coil in the circuit the current grows slowly. So the pulse must be long enough.
+
+Here the main current flows through two parallel branches. The coil branch starts from zero and grows slowly. The plain resistor $R$ carries its current **at once**. So $R$ is a helper: it adds the missing current until the pulse ends.
+
+```formula
+$$i_{coil} = \frac{V}{R_1}\left(1 - e^{-t/\tau}\right) \qquad \tau = \frac{L}{R_1}$$
+```
 
 ### This question, step by step
-1. Coil branch: $0.2(1-e^{-50/400}) = 23.5$ mA
-2. Missing 16.5 mA: $\dfrac{100}{0.0165} = 6060\ \Omega$. Option **(C)**.
+1. Coil branch: $\tau = 0.2/500 = 400$ µs. The final current would be $100/500 = 200$ mA.
+2. After the pulse of 50 µs: $t/\tau = 0.125$, and $1 - e^{-0.125} = 0.1175$.
+3. $i_{coil} = 200\times0.1175 = 23.5$ mA.
+4. Needed: 40 mA. So $R$ must give $40 - 23.5 = 16.5$ mA.
+5. $R = \dfrac{100}{0.0165} = $ **6060 Ω**, option **(C)**. A larger $R$ would give too little.
 
 ### Why not the others
-- **(A) 2500** as if the resistor alone gave 40 mA. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 2500** lets $R$ carry the whole 40 mA. It forgets the coil branch. This is the main trap.
+- **(D) 10000** adds only 10 mA, together 33.5 mA: not enough.
+- **(B) 4000** gives 25 mA. It would fire, but it is not the **maximum**.
+
+Without a calculator: for small $x$, $1 - e^{-x} \approx x - \frac{x^2}{2} = 0.125 - 0.0078 = 0.117$ ✓.
 
 ```remember
-**A resistor beside a coil load helps the thyristor to latch.**
+At the **end of the pulse** the total current must reach the latching current.
 ```
 ', 'READY', 'NAT', 6055, 6065, 3, 'OFFICIAL_KEY', 'gate-2014-s2-q55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17540,18 +17898,32 @@ After 50 µs the coil branch has only climbed part of the way. The resistor besi
 ', solution_md = '**Answer: (C) 6060.**
 
 ### The idea
-After 50 µs the coil branch has only climbed part of the way. The resistor beside it must supply what is missing to 40 mA.
+A gate pulse opens a thyristor, but the thyristor does not stay on by itself at once. First its main current must grow to a certain value, the **latching current** $I_L$. If the gate pulse ends before that, it falls back into the off state. It is like starting an engine: you must hold the starter until the engine runs by itself.
+
+With a coil in the circuit the current grows slowly. So the pulse must be long enough.
+
+Here the main current flows through two parallel branches. The coil branch starts from zero and grows slowly. The plain resistor $R$ carries its current **at once**. So $R$ is a helper: it adds the missing current until the pulse ends.
+
+```formula
+$$i_{coil} = \frac{V}{R_1}\left(1 - e^{-t/\tau}\right) \qquad \tau = \frac{L}{R_1}$$
+```
 
 ### This question, step by step
-1. Coil branch: $0.2(1-e^{-50/400}) = 23.5$ mA
-2. Missing 16.5 mA: $\dfrac{100}{0.0165} = 6060\ \Omega$. Option **(C)**.
+1. Coil branch: $\tau = 0.2/500 = 400$ µs. The final current would be $100/500 = 200$ mA.
+2. After the pulse of 50 µs: $t/\tau = 0.125$, and $1 - e^{-0.125} = 0.1175$.
+3. $i_{coil} = 200\times0.1175 = 23.5$ mA.
+4. Needed: 40 mA. So $R$ must give $40 - 23.5 = 16.5$ mA.
+5. $R = \dfrac{100}{0.0165} = $ **6060 Ω**, option **(C)**. A larger $R$ would give too little.
 
 ### Why not the others
-- **(A) 2500** as if the resistor alone gave 40 mA. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 2500** lets $R$ carry the whole 40 mA. It forgets the coil branch. This is the main trap.
+- **(D) 10000** adds only 10 mA, together 33.5 mA: not enough.
+- **(B) 4000** gives 25 mA. It would fire, but it is not the **maximum**.
+
+Without a calculator: for small $x$, $1 - e^{-x} \approx x - \frac{x^2}{2} = 0.125 - 0.0078 = 0.117$ ✓.
 
 ```remember
-**A resistor beside a coil load helps the thyristor to latch.**
+At the **end of the pulse** the total current must reach the latching current.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 6055, nat_max = 6065, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-q55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -17613,16 +17985,31 @@ The resistance R should be
 ', '**Answer: (C) 47 Ω.**
 
 ### The idea
-From 10 V take off three drops: transistor, diode, gate. The rest over R must give 100 to 150 mA.
+The gate of an SCR must get enough current to fire (at least $I_{Gmin}$), but not so much that it burns (at most $I_{Gmax}$). The resistor $R$ sets the current. Before we use Ohm''s law, we must take away all the small voltages that are lost on the way.
 
-### This question
-7 V: $\dfrac{7}{0.15} = 47\ \Omega$ to $\dfrac{7}{0.1} = 70\ \Omega$. Option **(C)**.
+```formula
+$$R = \frac{V_{supply} - \text{drops}}{I_G}$$
+```
+
+### This question, step by step
+1. The transformer is 1 : 1, so the 10 V appear on both sides.
+2. Drops on the way: transistor 1 V, diode 1 V, gate-cathode 1 V. Together 3 V.
+3. Left for $R$: $10 - 3 = 7$ V.
+4. For the largest allowed current: $7/0.150 = 46.7$ Ω. For the smallest: $7/0.100 = 70$ Ω. So $R$ must lie between 46.7 and 70 Ω.
+5. Only **47 Ω** fits, option **(C)**.
+
+### Check
+$7/47 = 149$ mA, between 100 and 150 ✓.
 
 ### Why not the others
-**(B)** 15 mA: too little. **(D)** 1.5 A: burns the gate. The trap is only the power of ten.
+- **(B) 470 Ω** gives 15 mA: the SCR does not fire. This is the main trap, a slip in the decimal point.
+- **(D) 4.7 Ω** gives 1.5 A: the gate burns.
+- **(A) 4.7 kΩ** gives only 1.5 mA.
+
+$I_L$ and $I_H$ (latching and holding current) belong to the **main** current. They are not needed here.
 
 ```remember
-**Gate current between minimum and maximum.**
+First subtract all the 1 V drops, then divide. Check **both** limits.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-74', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17634,16 +18021,31 @@ The resistance R should be
 ', solution_md = '**Answer: (C) 47 Ω.**
 
 ### The idea
-From 10 V take off three drops: transistor, diode, gate. The rest over R must give 100 to 150 mA.
+The gate of an SCR must get enough current to fire (at least $I_{Gmin}$), but not so much that it burns (at most $I_{Gmax}$). The resistor $R$ sets the current. Before we use Ohm''s law, we must take away all the small voltages that are lost on the way.
 
-### This question
-7 V: $\dfrac{7}{0.15} = 47\ \Omega$ to $\dfrac{7}{0.1} = 70\ \Omega$. Option **(C)**.
+```formula
+$$R = \frac{V_{supply} - \text{drops}}{I_G}$$
+```
+
+### This question, step by step
+1. The transformer is 1 : 1, so the 10 V appear on both sides.
+2. Drops on the way: transistor 1 V, diode 1 V, gate-cathode 1 V. Together 3 V.
+3. Left for $R$: $10 - 3 = 7$ V.
+4. For the largest allowed current: $7/0.150 = 46.7$ Ω. For the smallest: $7/0.100 = 70$ Ω. So $R$ must lie between 46.7 and 70 Ω.
+5. Only **47 Ω** fits, option **(C)**.
+
+### Check
+$7/47 = 149$ mA, between 100 and 150 ✓.
 
 ### Why not the others
-**(B)** 15 mA: too little. **(D)** 1.5 A: burns the gate. The trap is only the power of ten.
+- **(B) 470 Ω** gives 15 mA: the SCR does not fire. This is the main trap, a slip in the decimal point.
+- **(D) 4.7 Ω** gives 1.5 A: the gate burns.
+- **(A) 4.7 kΩ** gives only 1.5 mA.
+
+$I_L$ and $I_H$ (latching and holding current) belong to the **main** current. They are not needed here.
 
 ```remember
-**Gate current between minimum and maximum.**
+First subtract all the 1 V drops, then divide. Check **both** limits.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-74', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -17758,17 +18160,33 @@ The minimum approximate volt-second rating of the pulse transformer suitable for
 ', '**Answer: (A) 2000 μV-s.**
 
 ### The idea
-The transformer must hold the pulse until the thyristor has latched. Volts × time = what its iron must bear.
+A gate pulse opens a thyristor, but the thyristor does not stay on by itself at once. First its main current must grow to a certain value, the **latching current** $I_L$. If the gate pulse ends before that, it falls back into the off state. It is like starting an engine: you must hold the starter until the engine runs by itself.
+
+With a coil in the circuit the current grows slowly. So the pulse must be long enough.
+
+A pulse transformer can carry a pulse only for a limited time. The voltage builds up flux in its core, and when the core is full (saturated), the pulse breaks down. The limit is the product of volts and seconds.
+
+```formula
+$$t = \frac{L\,I_L}{V} \qquad \text{volt-seconds} = V_{pulse}\times t$$
+```
+
+The first formula comes from $V = L\dfrac{di}{dt}$: with a constant voltage the current grows in a straight line.
 
 ### This question, step by step
-1. $t = \dfrac{0.15\cdot0.25}{200} = 187.5\ \mu$s
-2. $10\cdot187.5 = 1875$: next above: 2000. Option **(A)**.
+1. The main current must reach $I_L = 250$ mA. The supply is 200 V and the coil 150 mH.
+2. $t = \dfrac{0.15\times0.25}{200} = 187.5$ µs.
+3. The pulse on the transformer is about $10 - 1 = 9$ V.
+4. $9\times187.5 \approx 1700$ µV·s.
+5. Take the next rating above it: **2000 µV·s**, option **(A)**.
 
 ### Why not the others
-The rest are ten and more times too small: the iron would saturate and the pulse die.
+- **(B) 200** is about the **time** in microseconds. The multiplication with the voltage was forgotten. This is the main trap.
+- **(C)** and **(D)** are far too small. The pulse would end long before the current has latched.
+
+"Minimum rating" means: the smallest one that is still **enough**. So round up, never down.
 
 ```remember
-**Volt-seconds = flux.** That fixes a pulse transformer''s size.
+Pulse long enough for **latching**, transformer strong enough for the **pulse**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2007-75', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17780,17 +18198,33 @@ The minimum approximate volt-second rating of the pulse transformer suitable for
 ', solution_md = '**Answer: (A) 2000 μV-s.**
 
 ### The idea
-The transformer must hold the pulse until the thyristor has latched. Volts × time = what its iron must bear.
+A gate pulse opens a thyristor, but the thyristor does not stay on by itself at once. First its main current must grow to a certain value, the **latching current** $I_L$. If the gate pulse ends before that, it falls back into the off state. It is like starting an engine: you must hold the starter until the engine runs by itself.
+
+With a coil in the circuit the current grows slowly. So the pulse must be long enough.
+
+A pulse transformer can carry a pulse only for a limited time. The voltage builds up flux in its core, and when the core is full (saturated), the pulse breaks down. The limit is the product of volts and seconds.
+
+```formula
+$$t = \frac{L\,I_L}{V} \qquad \text{volt-seconds} = V_{pulse}\times t$$
+```
+
+The first formula comes from $V = L\dfrac{di}{dt}$: with a constant voltage the current grows in a straight line.
 
 ### This question, step by step
-1. $t = \dfrac{0.15\cdot0.25}{200} = 187.5\ \mu$s
-2. $10\cdot187.5 = 1875$: next above: 2000. Option **(A)**.
+1. The main current must reach $I_L = 250$ mA. The supply is 200 V and the coil 150 mH.
+2. $t = \dfrac{0.15\times0.25}{200} = 187.5$ µs.
+3. The pulse on the transformer is about $10 - 1 = 9$ V.
+4. $9\times187.5 \approx 1700$ µV·s.
+5. Take the next rating above it: **2000 µV·s**, option **(A)**.
 
 ### Why not the others
-The rest are ten and more times too small: the iron would saturate and the pulse die.
+- **(B) 200** is about the **time** in microseconds. The multiplication with the voltage was forgotten. This is the main trap.
+- **(C)** and **(D)** are far too small. The pulse would end long before the current has latched.
+
+"Minimum rating" means: the smallest one that is still **enough**. So round up, never down.
 
 ```remember
-**Volt-seconds = flux.** That fixes a pulse transformer''s size.
+Pulse long enough for **latching**, transformer strong enough for the **pulse**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2007-75', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -17903,17 +18337,31 @@ The rest are ten and more times too small: the iron would saturate and the pulse
 ', '**Answer: (D) 800 Ω.**
 
 ### The idea
-It must work even on the worst day: when the supply is lowest.
+"Reliably under **all** conditions" means: design for the worst case. The gate needs at least 10 mA. The current through $R$ is smallest when the supply is lowest. If the thyristor fires then, it fires always.
 
-### This question
-$12-4 = 8$ V; $\dfrac{8}{0.01} = 800\ \Omega$. Option **(D)**.
+```formula
+$$R \le \frac{V_{b,min}}{I_G}$$
+```
+
+### This question, step by step
+1. The supply is 12 ± 4 V, so it moves between 8 V and 16 V.
+2. Worst case: 8 V.
+3. $R = \dfrac{8}{0.010} = $ **800 Ω**, option **(D)**.
+
+(The small gate-cathode voltage is neglected, as nothing is said about it.)
+
+### Check
+At 16 V the current is $16/800 = 20$ mA. More than needed, but it fires ✓.
 
 ### Why not the others
-- **(C) 1200** with 12 V. **(B) 1600** with 16 V. The great traps: at 8 V too little current.
-- **(A)** no.
+- **(C) 1200 Ω** uses the average 12 V. At 8 V only 6.7 mA would flow, not enough. This is the main trap.
+- **(B) 1600 Ω** uses the highest value, 16 V. At 8 V only 5 mA would flow.
+- **(A) 10000 Ω** would give about 1 mA.
+
+The same thinking is used in protection: a relay must also operate for the **smallest** fault current.
 
 ```remember
-***Under all conditions* = calculate with the worst.**
+"Under all conditions": put in the **worst** value. For a minimum current: the lowest voltage.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2004-29', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17923,17 +18371,31 @@ $12-4 = 8$ V; $\dfrac{8}{0.01} = 800\ \Omega$. Option **(D)**.
 ', solution_md = '**Answer: (D) 800 Ω.**
 
 ### The idea
-It must work even on the worst day: when the supply is lowest.
+"Reliably under **all** conditions" means: design for the worst case. The gate needs at least 10 mA. The current through $R$ is smallest when the supply is lowest. If the thyristor fires then, it fires always.
 
-### This question
-$12-4 = 8$ V; $\dfrac{8}{0.01} = 800\ \Omega$. Option **(D)**.
+```formula
+$$R \le \frac{V_{b,min}}{I_G}$$
+```
+
+### This question, step by step
+1. The supply is 12 ± 4 V, so it moves between 8 V and 16 V.
+2. Worst case: 8 V.
+3. $R = \dfrac{8}{0.010} = $ **800 Ω**, option **(D)**.
+
+(The small gate-cathode voltage is neglected, as nothing is said about it.)
+
+### Check
+At 16 V the current is $16/800 = 20$ mA. More than needed, but it fires ✓.
 
 ### Why not the others
-- **(C) 1200** with 12 V. **(B) 1600** with 16 V. The great traps: at 8 V too little current.
-- **(A)** no.
+- **(C) 1200 Ω** uses the average 12 V. At 8 V only 6.7 mA would flow, not enough. This is the main trap.
+- **(B) 1600 Ω** uses the highest value, 16 V. At 8 V only 5 mA would flow.
+- **(A) 10000 Ω** would give about 1 mA.
+
+The same thinking is used in protection: a relay must also operate for the **smallest** fault current.
 
 ```remember
-***Under all conditions* = calculate with the worst.**
+"Under all conditions": put in the **worst** value. For a minimum current: the lowest voltage.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2004-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18623,17 +19085,27 @@ Current decides, not voltage, not gate. Natural (line) commutation: rectifiers, 
 ', '**Answer: (C) 100 μs.**
 
 ### The idea
-Coil and capacitor swing: the current makes one half wave and then wants to turn back. The thyristor forbids it: off.
+When the thyristor closes, the battery, the coil and the capacitor form one ring. The current swings like a pendulum. It rises, falls, and wants to turn round. But the thyristor lets current through in only **one** direction. So it stops after the first half swing.
 
-### This question
-$\pi\sqrt{LC} = \pi\cdot\dfrac{100}{\pi} = 100\ \mu$s. Option **(C)**.
+```formula
+$$\omega = \frac{1}{\sqrt{LC}} \qquad t_{on} = \frac{\pi}{\omega} = \pi\sqrt{LC}$$
+```
+
+A full swing takes $2\pi\sqrt{LC}$, a half swing takes $\pi\sqrt{LC}$.
+
+### This question, step by step
+1. $L = C = \dfrac{100}{\pi}\times10^{-6}$. So $\sqrt{LC} = \dfrac{100}{\pi}\times10^{-6}$. No root to calculate!
+2. $t_{on} = \pi\times\dfrac{100}{\pi}$ µs $= $ **100 µs**, option **(C)**.
 
 ### Why not the others
-- **(D)** a whole swing. The great trap.
-- **(A)** the gate pulse. **(B)** a quarter.
+- **(A) 10 µs** is the length of the gate pulse. The gate only **starts** the thyristor. After that it stays on by itself, until its current becomes zero. This is the main trap.
+- **(D) 200 µs** is the full swing. The second half would need a backward current.
+- **(B) 50 µs** is the time to the top of the current.
+
+The 15 V do not matter for the time. They only decide how high the current is. The capacitor ends up with twice the supply, 30 V.
 
 ```remember
-**Half wave = π√(LC).** The capacitor ends at double voltage.
+Series $L$ and $C$ with a thyristor: it switches **itself** off after $\pi\sqrt{LC}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2013-44', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18643,17 +19115,27 @@ $\pi\sqrt{LC} = \pi\cdot\dfrac{100}{\pi} = 100\ \mu$s. Option **(C)**.
 ', solution_md = '**Answer: (C) 100 μs.**
 
 ### The idea
-Coil and capacitor swing: the current makes one half wave and then wants to turn back. The thyristor forbids it: off.
+When the thyristor closes, the battery, the coil and the capacitor form one ring. The current swings like a pendulum. It rises, falls, and wants to turn round. But the thyristor lets current through in only **one** direction. So it stops after the first half swing.
 
-### This question
-$\pi\sqrt{LC} = \pi\cdot\dfrac{100}{\pi} = 100\ \mu$s. Option **(C)**.
+```formula
+$$\omega = \frac{1}{\sqrt{LC}} \qquad t_{on} = \frac{\pi}{\omega} = \pi\sqrt{LC}$$
+```
+
+A full swing takes $2\pi\sqrt{LC}$, a half swing takes $\pi\sqrt{LC}$.
+
+### This question, step by step
+1. $L = C = \dfrac{100}{\pi}\times10^{-6}$. So $\sqrt{LC} = \dfrac{100}{\pi}\times10^{-6}$. No root to calculate!
+2. $t_{on} = \pi\times\dfrac{100}{\pi}$ µs $= $ **100 µs**, option **(C)**.
 
 ### Why not the others
-- **(D)** a whole swing. The great trap.
-- **(A)** the gate pulse. **(B)** a quarter.
+- **(A) 10 µs** is the length of the gate pulse. The gate only **starts** the thyristor. After that it stays on by itself, until its current becomes zero. This is the main trap.
+- **(D) 200 µs** is the full swing. The second half would need a backward current.
+- **(B) 50 µs** is the time to the top of the current.
+
+The 15 V do not matter for the time. They only decide how high the current is. The capacitor ends up with twice the supply, 30 V.
 
 ```remember
-**Half wave = π√(LC).** The capacitor ends at double voltage.
+Series $L$ and $C$ with a thyristor: it switches **itself** off after $\pi\sqrt{LC}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2013-44', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18711,17 +19193,26 @@ $\pi\sqrt{LC} = \pi\cdot\dfrac{100}{\pi} = 100\ \mu$s. Option **(C)**.
 ', '**Answer: (A) 100.**
 
 ### The idea
-Side by side: same voltage. The one with more resistance gets less.
+Two thyristors work side by side to carry a large current. They lie in **parallel**, so both branches have the same voltage from end to end. Each branch has a thyristor with a drop of about 1 V, the same for both, and a small resistor. If the total voltages are equal and the thyristor drops are equal, then the voltages on the resistors must be equal too:
 
-### This question
-$120\cdot0.05 = 6$ V; $\dfrac{6}{0.06} = 100$ A. Option **(A)**.
+```formula
+$$I_xR_x = I_yR_y$$
+```
+
+### This question, step by step
+1. Branch y: $120\times0.05 = 6$ V.
+2. Branch x has the same 6 V on 0.06 Ω.
+3. $I_x = 6/0.06 = $ **100 A**, option **(A)**.
 
 ### Why not the others
-- **(C) 144** the wrong way round. The great trap.
-- **(D)** the sum nearly. **(B)** no.
+- **(C) 144** is $120\times0.06/0.05$: the ratio upside down. This is the main trap. The **larger** resistance gets the **smaller** current.
+- **(B) 120** would need equal resistances.
+- **(D) 220** is the sum of both currents, the load current.
+
+Why are such resistors used at all? No two thyristors are exactly alike. Without the resistors the one with the smaller drop would take most of the current and burn. The resistors force them to share fairly.
 
 ```remember
-**Small series resistors force thyristors to share.**
+Parallel branches: same voltage. **More ohms, fewer amperes.**
 ```
 ', 'READY', 'NAT', 99, 101, 1, 'UNVERIFIED', 'gate-1995-2-25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18731,17 +19222,26 @@ $120\cdot0.05 = 6$ V; $\dfrac{6}{0.06} = 100$ A. Option **(A)**.
 ', solution_md = '**Answer: (A) 100.**
 
 ### The idea
-Side by side: same voltage. The one with more resistance gets less.
+Two thyristors work side by side to carry a large current. They lie in **parallel**, so both branches have the same voltage from end to end. Each branch has a thyristor with a drop of about 1 V, the same for both, and a small resistor. If the total voltages are equal and the thyristor drops are equal, then the voltages on the resistors must be equal too:
 
-### This question
-$120\cdot0.05 = 6$ V; $\dfrac{6}{0.06} = 100$ A. Option **(A)**.
+```formula
+$$I_xR_x = I_yR_y$$
+```
+
+### This question, step by step
+1. Branch y: $120\times0.05 = 6$ V.
+2. Branch x has the same 6 V on 0.06 Ω.
+3. $I_x = 6/0.06 = $ **100 A**, option **(A)**.
 
 ### Why not the others
-- **(C) 144** the wrong way round. The great trap.
-- **(D)** the sum nearly. **(B)** no.
+- **(C) 144** is $120\times0.06/0.05$: the ratio upside down. This is the main trap. The **larger** resistance gets the **smaller** current.
+- **(B) 120** would need equal resistances.
+- **(D) 220** is the sum of both currents, the load current.
+
+Why are such resistors used at all? No two thyristors are exactly alike. Without the resistors the one with the smaller drop would take most of the current and burn. The resistors force them to share fairly.
 
 ```remember
-**Small series resistors force thyristors to share.**
+Parallel branches: same voltage. **More ohms, fewer amperes.**
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 99, nat_max = 101, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1995-2-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -19131,17 +19631,28 @@ Why is $I_L$ bigger? Just after the gate pulse, only a small area near the gate 
 ', '**Answer: (A) a-S, b-U, c-Q, d-T.**
 
 ### The idea
-**Interpole:** helps the DC machine turn the current round. **V-curves:** synchronous motor, current over field. **Freewheeling diode:** lets a coil''s current run on. **Overlap:** the source''s coil lets no current jump, so two devices conduct together.
+Four words from machines and power electronics. Each belongs to something that you can picture:
 
-### This question
-Option **(A)**.
+- **Commutation** in a dc machine: the current of a coil must turn round while the brush passes. A small extra pole, the **interpole**, helps to turn it. Without it there are sparks.
+- **V-curves**: plot the armature current of a **synchronous motor** against its field current. It falls, reaches a minimum at unity power factor, and rises again. The curve looks like a V.
+- **Free wheeling diode**: the current of a **coil** cannot stop suddenly. When the supply no longer drives it, the diode gives it a closed path.
+- **Overlap**: a real supply has **inductance**. So the current cannot jump from one thyristor to the next. For a short time both conduct.
+
+### This question, step by step
+1. a: interpole, S.
+2. b: synchronous motor, U.
+3. c: inductive load, Q.
+4. d: source inductance, T.
+5. Option **(A)**.
 
 ### Why not the others
-- **(B)**, **(D)** commutation by capacitor: true for thyristors, but it is no *load*. The trap.
-- **(C)** no.
+- **(B)** and **(D)** begin with a-R, a capacitor. A capacitor does commutate a thyristor, so this is the main trap. But (B) then gives the free wheeling diode to a resistive load, where it has nothing to do. (D) gives the V-curves to an interpole.
+- **(C)** gives the overlap to a synchronous motor.
+
+(The paper asked only for the pairs. The four choices are ours.)
 
 ```remember
-**Overlap ↔ source inductance.** (The four choices are ours.)
+In a matching question, begin with the **surest** pair: V-curves, synchronous motor.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate-1994-3-5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -19160,17 +19671,28 @@ Option **(A)**.
 ', solution_md = '**Answer: (A) a-S, b-U, c-Q, d-T.**
 
 ### The idea
-**Interpole:** helps the DC machine turn the current round. **V-curves:** synchronous motor, current over field. **Freewheeling diode:** lets a coil''s current run on. **Overlap:** the source''s coil lets no current jump, so two devices conduct together.
+Four words from machines and power electronics. Each belongs to something that you can picture:
 
-### This question
-Option **(A)**.
+- **Commutation** in a dc machine: the current of a coil must turn round while the brush passes. A small extra pole, the **interpole**, helps to turn it. Without it there are sparks.
+- **V-curves**: plot the armature current of a **synchronous motor** against its field current. It falls, reaches a minimum at unity power factor, and rises again. The curve looks like a V.
+- **Free wheeling diode**: the current of a **coil** cannot stop suddenly. When the supply no longer drives it, the diode gives it a closed path.
+- **Overlap**: a real supply has **inductance**. So the current cannot jump from one thyristor to the next. For a short time both conduct.
+
+### This question, step by step
+1. a: interpole, S.
+2. b: synchronous motor, U.
+3. c: inductive load, Q.
+4. d: source inductance, T.
+5. Option **(A)**.
 
 ### Why not the others
-- **(B)**, **(D)** commutation by capacitor: true for thyristors, but it is no *load*. The trap.
-- **(C)** no.
+- **(B)** and **(D)** begin with a-R, a capacitor. A capacitor does commutate a thyristor, so this is the main trap. But (B) then gives the free wheeling diode to a resistive load, where it has nothing to do. (D) gives the V-curves to an interpole.
+- **(C)** gives the overlap to a synchronous motor.
+
+(The paper asked only for the pairs. The four choices are ours.)
 
 ```remember
-**Overlap ↔ source inductance.** (The four choices are ours.)
+In a matching question, begin with the **surest** pair: V-curves, synchronous motor.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate-1994-3-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
