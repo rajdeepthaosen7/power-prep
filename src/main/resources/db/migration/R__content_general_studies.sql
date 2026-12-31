@@ -20100,15 +20100,55 @@ He asks four questions. Take a man who has lost a contract.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The first scientific definition and model of emotional intelligence was given in 1990 by', 'The first scientific definition and model of emotional intelligence was given in 1990 by
-', '**Idea:** **Salovey and Mayer (1990)** defined EI scientifically. Goleman made it popular in **1995**.
+', '**Answer: (B) Peter Salovey and John Mayer.**
 
-**Trap:** Goleman is the famous name, but he came after them.
+### The idea, as a story
+For eighty years everybody measured IQ. But at reunions people noticed: the first boy of the class was sometimes unhappy and quarrelled with everyone, and a boy from the middle led a big company. IQ explained only part of life.
+
+In **1990** two psychologists, **Peter Salovey** (Yale) and **John Mayer**, wrote a paper with the title *Emotional Intelligence*. They said: understanding feelings is an ability, and we can define it and measure it like other abilities.
+
+Few people outside universities read it. In **1995** a journalist, **Daniel Goleman**, wrote a book for everybody. It sold millions of copies.
+
+### This question
+*First **scientific** definition, **1990*** → **Salovey and Mayer**. Option **(B)**.
+
+### Why not the others
+- **(A) Goleman** is the main trap: the most famous name. He carried the idea to the public, five years later.
+- **(C) Bar-On** coined *EQ* in the 1980s and made a test (EQ-i, 1997).
+- **(D) Gardner** gave *multiple intelligences* in 1983: he opened the door, by saying that there is more than one intelligence.
+
+### The chain
+Thorndike 1920 (social intelligence) → Gardner 1983 → **Salovey and Mayer 1990** → Goleman 1995.
+
+```remember
+**S&M = scientists, 1990. Goleman = book, 1995.** *Scientific* or *first model* → (B). *Made popular* → Goleman.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The first scientific definition and model of emotional intelligence was given in 1990 by'), stem_md = 'The first scientific definition and model of emotional intelligence was given in 1990 by
-', solution_md = '**Idea:** **Salovey and Mayer (1990)** defined EI scientifically. Goleman made it popular in **1995**.
+', solution_md = '**Answer: (B) Peter Salovey and John Mayer.**
 
-**Trap:** Goleman is the famous name, but he came after them.
+### The idea, as a story
+For eighty years everybody measured IQ. But at reunions people noticed: the first boy of the class was sometimes unhappy and quarrelled with everyone, and a boy from the middle led a big company. IQ explained only part of life.
+
+In **1990** two psychologists, **Peter Salovey** (Yale) and **John Mayer**, wrote a paper with the title *Emotional Intelligence*. They said: understanding feelings is an ability, and we can define it and measure it like other abilities.
+
+Few people outside universities read it. In **1995** a journalist, **Daniel Goleman**, wrote a book for everybody. It sold millions of copies.
+
+### This question
+*First **scientific** definition, **1990*** → **Salovey and Mayer**. Option **(B)**.
+
+### Why not the others
+- **(A) Goleman** is the main trap: the most famous name. He carried the idea to the public, five years later.
+- **(C) Bar-On** coined *EQ* in the 1980s and made a test (EQ-i, 1997).
+- **(D) Gardner** gave *multiple intelligences* in 1983: he opened the door, by saying that there is more than one intelligence.
+
+### The chain
+Thorndike 1920 (social intelligence) → Gardner 1983 → **Salovey and Mayer 1990** → Goleman 1995.
+
+```remember
+**S&M = scientists, 1990. Goleman = book, 1995.** *Scientific* or *first model* → (B). *Made popular* → Goleman.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20134,11 +20174,61 @@ He asks four questions. Take a man who has lost a contract.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The term EQ (emotional quotient) was coined by', 'The term EQ (emotional quotient) was coined by
-', '**Idea:** **Reuven Bar-On** coined EQ (1988) and built the EQ-i test.
+', '**Answer: (A) Reuven Bar-On.**
+
+### The idea, as a story
+**IQ** is short and strong; everybody knows it. **Reuven Bar-On**, an Israeli psychologist, was looking for a short word for the other side of a person: how well does he deal with himself and others? He took the same pattern: **E**motional **Q**uotient, **EQ**. He used it in his doctoral work in the 1980s (1988 is the year usually given). Later he made the test for it: the **EQ-i** (*i* = inventory, a list of questions about yourself), published in 1997.
+
+### This question
+Who **coined** EQ → **Reuven Bar-On**. Option **(A)**.
+
+### Why not the others
+- **(B) Goleman** made EI famous, and magazines then wrote "EQ" everywhere. So most people believe that it is his word. The main trap.
+- **(C) Thorndike** gave *social intelligence* in 1920, much too early.
+- **(D) K. V. Petrides** gave the *trait* view of EI and the TEIQue test, after 2000.
+
+### Who and which test?
+| Person | Test | Kind |
+|---|---|---|
+| Mayer, Salovey, Caruso | MSCEIT | ability: right and wrong answers |
+| **Bar-On** | **EQ-i** | self-report |
+| Petrides | TEIQue | self-report, trait |
+| Goleman, Boyatzis | ECI / ESCI | others rate you (360°) |
+
+A picture for memory: a **bar on** which stands EQ.
+
+```remember
+**Bar-On → EQ → EQ-i.** The test carries the letters of his word.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The term EQ (emotional quotient) was coined by'), stem_md = 'The term EQ (emotional quotient) was coined by
-', solution_md = '**Idea:** **Reuven Bar-On** coined EQ (1988) and built the EQ-i test.
+', solution_md = '**Answer: (A) Reuven Bar-On.**
+
+### The idea, as a story
+**IQ** is short and strong; everybody knows it. **Reuven Bar-On**, an Israeli psychologist, was looking for a short word for the other side of a person: how well does he deal with himself and others? He took the same pattern: **E**motional **Q**uotient, **EQ**. He used it in his doctoral work in the 1980s (1988 is the year usually given). Later he made the test for it: the **EQ-i** (*i* = inventory, a list of questions about yourself), published in 1997.
+
+### This question
+Who **coined** EQ → **Reuven Bar-On**. Option **(A)**.
+
+### Why not the others
+- **(B) Goleman** made EI famous, and magazines then wrote "EQ" everywhere. So most people believe that it is his word. The main trap.
+- **(C) Thorndike** gave *social intelligence* in 1920, much too early.
+- **(D) K. V. Petrides** gave the *trait* view of EI and the TEIQue test, after 2000.
+
+### Who and which test?
+| Person | Test | Kind |
+|---|---|---|
+| Mayer, Salovey, Caruso | MSCEIT | ability: right and wrong answers |
+| **Bar-On** | **EQ-i** | self-report |
+| Petrides | TEIQue | self-report, trait |
+| Goleman, Boyatzis | ECI / ESCI | others rate you (360°) |
+
+A picture for memory: a **bar on** which stands EQ.
+
+```remember
+**Bar-On → EQ → EQ-i.** The test carries the letters of his word.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20164,15 +20254,65 @@ He asks four questions. Take a man who has lost a contract.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Edward Thorndike''s 1920 idea that is an early root of emotional intelligence is', 'Edward Thorndike''s 1920 idea that is an early root of emotional intelligence is
-', '**Idea:** Thorndike described **social intelligence**: the ability to understand and manage people.
+', '**Answer: (B) social intelligence.**
 
-**Also remember:** Multiple intelligences = Gardner (1983); g = Spearman.
+### The idea, as a story
+In 1920 **Edward Thorndike** was looking at people at work. He saw that the best mechanic in a factory could fail as a foreman: he understood machines, but not **men**. So he said there are three kinds of intelligence:
+
+1. **abstract**: with ideas and words
+2. **mechanical**: with things
+3. **social**: with people: *"to understand and manage men and women, and to act wisely in human relations"*
+
+The third was the seed. Seventy years later it grew into emotional intelligence.
+
+### This question
+Thorndike, 1920 → **social intelligence**. Option **(B)**.
+
+### Why not the others
+- **(A) multiple intelligences** = Howard Gardner, 1983. The main trap: Thorndike also named several kinds.
+- **(C) fluid intelligence** = Raymond Cattell: solving new problems.
+- **(D) general intelligence (g)** = Charles Spearman, 1904: one power behind everything. Thorndike was **against** this idea.
+
+### What was missing in it?
+Thorndike''s idea looked at **other** people. It said nothing about your **own** feelings. And no one could measure it well. The 1990 model filled both gaps.
+
+### Another Thorndike fact
+He is also the man with the cat in the puzzle box: *trial and error* learning, and the *law of effect*.
+
+```remember
+The mechanic who fails as foreman → **Thorndike 1920: social intelligence**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Edward Thorndike''s 1920 idea that is an early root of emotional intelligence is'), stem_md = 'Edward Thorndike''s 1920 idea that is an early root of emotional intelligence is
-', solution_md = '**Idea:** Thorndike described **social intelligence**: the ability to understand and manage people.
+', solution_md = '**Answer: (B) social intelligence.**
 
-**Also remember:** Multiple intelligences = Gardner (1983); g = Spearman.
+### The idea, as a story
+In 1920 **Edward Thorndike** was looking at people at work. He saw that the best mechanic in a factory could fail as a foreman: he understood machines, but not **men**. So he said there are three kinds of intelligence:
+
+1. **abstract**: with ideas and words
+2. **mechanical**: with things
+3. **social**: with people: *"to understand and manage men and women, and to act wisely in human relations"*
+
+The third was the seed. Seventy years later it grew into emotional intelligence.
+
+### This question
+Thorndike, 1920 → **social intelligence**. Option **(B)**.
+
+### Why not the others
+- **(A) multiple intelligences** = Howard Gardner, 1983. The main trap: Thorndike also named several kinds.
+- **(C) fluid intelligence** = Raymond Cattell: solving new problems.
+- **(D) general intelligence (g)** = Charles Spearman, 1904: one power behind everything. Thorndike was **against** this idea.
+
+### What was missing in it?
+Thorndike''s idea looked at **other** people. It said nothing about your **own** feelings. And no one could measure it well. The 1990 model filled both gaps.
+
+### Another Thorndike fact
+He is also the man with the cat in the puzzle box: *trial and error* learning, and the *law of effect*.
+
+```remember
+The mechanic who fails as foreman → **Thorndike 1920: social intelligence**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20198,11 +20338,67 @@ He asks four questions. Take a man who has lost a contract.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which branch is the highest (most advanced) in Mayer and Salovey''s four-branch ability model?', 'Which branch is the highest (most advanced) in Mayer and Salovey''s four-branch ability model?
-', '**Idea:** **Managing emotions** is the top branch, because it needs perceiving, using and understanding beneath it.
+', '**Answer: (D) Managing emotions.**
+
+### The idea, as a story
+Your friend comes from an interview and sits down without a word. What do you do?
+
+1. You **see** that he is sad: *perceiving*.
+2. You let the mood guide your thinking: now is no time for jokes: *using*.
+3. You **understand** why: he had hoped for months; hope turned into disappointment: *understanding*.
+4. You **help** him to calm down and make a plan: *managing*.
+
+You can''t do the 4th without the first three. It''s a staircase, and the last step is the highest.
+
+### This question
+The most advanced branch → **managing emotions**. Option **(D)**.
+
+### Why not the others
+- **(A) Perceiving** is the **lowest** step: even a small child sees that mother is angry.
+- **(B) Using** is the second.
+- **(C) Understanding** is the third. The main trap, because it sounds deep. But you can understand anger perfectly and still shout.
+
+### Keep the order
+**P, U, U, M**: **P**erceive, **U**se, **U**nderstand, **M**anage. Say: *"**P**lease **U**se **U**r **M**ind."*
+
+### And the test?
+The MSCEIT measures the four in the same order. The first two together are called the *experiential* area (feeling it), the last two the *strategic* area (thinking about it).
+
+```remember
+See → use → understand → **manage**. The top step needs all the others.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which branch is the highest (most advanced) in Mayer and Salovey''s four-branch ability model?'), stem_md = 'Which branch is the highest (most advanced) in Mayer and Salovey''s four-branch ability model?
-', solution_md = '**Idea:** **Managing emotions** is the top branch, because it needs perceiving, using and understanding beneath it.
+', solution_md = '**Answer: (D) Managing emotions.**
+
+### The idea, as a story
+Your friend comes from an interview and sits down without a word. What do you do?
+
+1. You **see** that he is sad: *perceiving*.
+2. You let the mood guide your thinking: now is no time for jokes: *using*.
+3. You **understand** why: he had hoped for months; hope turned into disappointment: *understanding*.
+4. You **help** him to calm down and make a plan: *managing*.
+
+You can''t do the 4th without the first three. It''s a staircase, and the last step is the highest.
+
+### This question
+The most advanced branch → **managing emotions**. Option **(D)**.
+
+### Why not the others
+- **(A) Perceiving** is the **lowest** step: even a small child sees that mother is angry.
+- **(B) Using** is the second.
+- **(C) Understanding** is the third. The main trap, because it sounds deep. But you can understand anger perfectly and still shout.
+
+### Keep the order
+**P, U, U, M**: **P**erceive, **U**se, **U**nderstand, **M**anage. Say: *"**P**lease **U**se **U**r **M**ind."*
+
+### And the test?
+The MSCEIT measures the four in the same order. The first two together are called the *experiential* area (feeling it), the last two the *strategic* area (thinking about it).
+
+```remember
+See → use → understand → **manage**. The top step needs all the others.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20228,11 +20424,53 @@ He asks four questions. Take a man who has lost a contract.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the MSCEIT, comparing a test-taker''s answers with those of a large worldwide sample is called', 'In the MSCEIT, comparing a test-taker''s answers with those of a large worldwide sample is called
-', '**Idea:** **Consensus scoring** marks an answer correct to the extent that most people gave it. Expert scoring compares with emotion researchers.
+', '**Answer: (B) consensus scoring.**
+
+### The idea, as a story
+In a maths test the key is clear: 7 × 8 = 56. But what is the "right" answer to: *How much sadness is in this face?* Nobody has a key for that. The makers of the MSCEIT found two ways out:
+
+- **Ask the crowd.** If 70% of thousands of people say "much sadness", this answer gets 0.70 points. This is *consensus* scoring. *Con-sensus* = feeling together.
+- **Ask the experts.** A group of 21 emotion researchers answers, and you are compared with them. This is *expert* scoring.
+
+### This question
+*compared with a **large worldwide sample*** → the crowd → **consensus scoring**. Option **(B)**.
+
+### Why not the others
+- **(A) expert scoring** is the brother: a small group of researchers. The main trap.
+- **(C) self-report** = you mark yourself, as in the EQ-i.
+- **(D) 360-degree** = boss, colleagues and juniors rate you, as in the ESCI.
+
+### The weak point
+Can the crowd be wrong? If a person reads faces **better** than most people, he gives a rare answer, and loses points. So critics say: consensus scoring rewards being **like everybody**, not being good. (In practice the two ways give very similar results.)
+
+```remember
+Crowd = **consensus**. 21 researchers = **expert**. Yourself = self-report. All around you = 360°.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the MSCEIT, comparing a test-taker''s answers with those of a large worldwide sample is called'), stem_md = 'In the MSCEIT, comparing a test-taker''s answers with those of a large worldwide sample is called
-', solution_md = '**Idea:** **Consensus scoring** marks an answer correct to the extent that most people gave it. Expert scoring compares with emotion researchers.
+', solution_md = '**Answer: (B) consensus scoring.**
+
+### The idea, as a story
+In a maths test the key is clear: 7 × 8 = 56. But what is the "right" answer to: *How much sadness is in this face?* Nobody has a key for that. The makers of the MSCEIT found two ways out:
+
+- **Ask the crowd.** If 70% of thousands of people say "much sadness", this answer gets 0.70 points. This is *consensus* scoring. *Con-sensus* = feeling together.
+- **Ask the experts.** A group of 21 emotion researchers answers, and you are compared with them. This is *expert* scoring.
+
+### This question
+*compared with a **large worldwide sample*** → the crowd → **consensus scoring**. Option **(B)**.
+
+### Why not the others
+- **(A) expert scoring** is the brother: a small group of researchers. The main trap.
+- **(C) self-report** = you mark yourself, as in the EQ-i.
+- **(D) 360-degree** = boss, colleagues and juniors rate you, as in the ESCI.
+
+### The weak point
+Can the crowd be wrong? If a person reads faces **better** than most people, he gives a rare answer, and loses points. So critics say: consensus scoring rewards being **like everybody**, not being good. (In practice the two ways give very similar results.)
+
+```remember
+Crowd = **consensus**. 21 researchers = **expert**. Yourself = self-report. All around you = 360°.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20258,15 +20496,75 @@ He asks four questions. Take a man who has lost a contract.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'How many branches does the Mayer–Salovey ability model of EI have?', 'How many branches does the Mayer–Salovey ability model of EI have?
-', '**Idea:** Four branches: **perceiving, using, understanding, managing** emotions.
+', '**Answer: (B) Four.**
 
-**Trap:** Five = Goleman''s components or Bar-On''s composites; fifteen = TEIQue facets or EQ-i subscales.
+### The idea
+A child learns to live with feelings in four steps. First it **sees** a face. Then a mood **helps** it (when happy, it plays with new ideas). Then it **understands** ("she is angry because I broke the cup"). At last it can **calm** itself. Mayer and Salovey (final form 1997) made these the four branches of their model.
+
+### This question, step by step
+1. Perceiving
+2. Using
+3. Understanding
+4. Managing
+
+**Four**. Option **(B)**.
+
+### Why not the others
+The other numbers aren''t random. Each belongs to another model:
+
+| Number | What |
+|---|---|
+| **4** | Mayer-Salovey branches |
+| **5** (C) | Goleman''s 1995 parts: self-awareness, self-regulation, motivation, empathy, social skills |
+| **5** | Bar-On''s composite scales |
+| **15** (D) | Bar-On''s subscales, also Petrides'' facets |
+
+- **(A) Three** belongs to nobody here (Sternberg''s *triarchic* theory of intelligence has three).
+
+The main trap is **five**, because Goleman''s list is the best known. Later Goleman himself cut his list to **four** groups: self-awareness, self-management, social awareness, relationship management. So "four" can be asked about him as well. Read the name.
+
+### A hook
+**M**ayer and **S**alovey were **2** people, 2 × 2 = **4** branches.
+
+```remember
+Mayer-Salovey = **4** (perceive, use, understand, manage). Goleman 1995 = **5**. Bar-On = **5 × 3 = 15**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'How many branches does the Mayer–Salovey ability model of EI have?'), stem_md = 'How many branches does the Mayer–Salovey ability model of EI have?
-', solution_md = '**Idea:** Four branches: **perceiving, using, understanding, managing** emotions.
+', solution_md = '**Answer: (B) Four.**
 
-**Trap:** Five = Goleman''s components or Bar-On''s composites; fifteen = TEIQue facets or EQ-i subscales.
+### The idea
+A child learns to live with feelings in four steps. First it **sees** a face. Then a mood **helps** it (when happy, it plays with new ideas). Then it **understands** ("she is angry because I broke the cup"). At last it can **calm** itself. Mayer and Salovey (final form 1997) made these the four branches of their model.
+
+### This question, step by step
+1. Perceiving
+2. Using
+3. Understanding
+4. Managing
+
+**Four**. Option **(B)**.
+
+### Why not the others
+The other numbers aren''t random. Each belongs to another model:
+
+| Number | What |
+|---|---|
+| **4** | Mayer-Salovey branches |
+| **5** (C) | Goleman''s 1995 parts: self-awareness, self-regulation, motivation, empathy, social skills |
+| **5** | Bar-On''s composite scales |
+| **15** (D) | Bar-On''s subscales, also Petrides'' facets |
+
+- **(A) Three** belongs to nobody here (Sternberg''s *triarchic* theory of intelligence has three).
+
+The main trap is **five**, because Goleman''s list is the best known. Later Goleman himself cut his list to **four** groups: self-awareness, self-management, social awareness, relationship management. So "four" can be asked about him as well. Read the name.
+
+### A hook
+**M**ayer and **S**alovey were **2** people, 2 × 2 = **4** branches.
+
+```remember
+Mayer-Salovey = **4** (perceive, use, understand, manage). Goleman 1995 = **5**. Bar-On = **5 × 3 = 15**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20292,11 +20590,67 @@ He asks four questions. Take a man who has lost a contract.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Noticing that a colleague''s smile is forced belongs to which branch of the ability model?', 'Noticing that a colleague''s smile is forced belongs to which branch of the ability model?
-', '**Idea:** Reading an emotion in a face is **perceiving** emotions, the base branch.
+', '**Answer: (A) Perceiving emotions.**
+
+### The idea, as a story
+Your colleague says "Congratulations on your promotion!" The mouth smiles, but the **eyes** don''t. A real smile makes small wrinkles beside the eyes; a forced one moves only the mouth. (The French doctor Duchenne described this more than 150 years ago; a true smile is still called a *Duchenne smile*.)
+
+You noticed it in half a second. You haven''t thought about the reason yet, you haven''t done anything. You only **saw**.
+
+### This question
+To read a feeling from a face or voice → **perceiving emotions**. Option **(A)**.
+
+### Why not the others
+- **(C) Understanding** would be the next question: *Why? He wanted that post himself.* This is the main trap. In the sentence stands only *noticing*.
+- **(D) Managing** would be: you invite him for tea and talk to him.
+- **(B) Using** would be: you feel the tension and decide to delay the difficult topic.
+
+### One scene, four branches
+| What you do | Branch |
+|---|---|
+| **notice** the forced smile | perceiving |
+| let the mood guide your plan | using |
+| find out **why** | understanding |
+| do something to make it better | managing |
+
+### Verbs to look for
+*notice, recognise, identify, read* → perceiving. *explain, predict, name the cause* → understanding. *calm, control, help* → managing.
+
+```remember
+*Notice* a face, a voice, a picture → **perceiving**, the first step.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Noticing that a colleague''s smile is forced belongs to which branch of the ability model?'), stem_md = 'Noticing that a colleague''s smile is forced belongs to which branch of the ability model?
-', solution_md = '**Idea:** Reading an emotion in a face is **perceiving** emotions, the base branch.
+', solution_md = '**Answer: (A) Perceiving emotions.**
+
+### The idea, as a story
+Your colleague says "Congratulations on your promotion!" The mouth smiles, but the **eyes** don''t. A real smile makes small wrinkles beside the eyes; a forced one moves only the mouth. (The French doctor Duchenne described this more than 150 years ago; a true smile is still called a *Duchenne smile*.)
+
+You noticed it in half a second. You haven''t thought about the reason yet, you haven''t done anything. You only **saw**.
+
+### This question
+To read a feeling from a face or voice → **perceiving emotions**. Option **(A)**.
+
+### Why not the others
+- **(C) Understanding** would be the next question: *Why? He wanted that post himself.* This is the main trap. In the sentence stands only *noticing*.
+- **(D) Managing** would be: you invite him for tea and talk to him.
+- **(B) Using** would be: you feel the tension and decide to delay the difficult topic.
+
+### One scene, four branches
+| What you do | Branch |
+|---|---|
+| **notice** the forced smile | perceiving |
+| let the mood guide your plan | using |
+| find out **why** | understanding |
+| do something to make it better | managing |
+
+### Verbs to look for
+*notice, recognise, identify, read* → perceiving. *explain, predict, name the cause* → understanding. *calm, control, help* → managing.
+
+```remember
+*Notice* a face, a voice, a picture → **perceiving**, the first step.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21076,11 +21430,61 @@ Goleman''s four domains → **ESCI**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A test that predicts job performance even after IQ and personality are taken into account is said to have', 'A test that predicts job performance even after IQ and personality are taken into account is said to have
-', '**Idea:** **Incremental validity** = predicting something **extra**, beyond what other tests already predict. Critics say EI''s incremental validity is small.
+', '**Answer: (B) incremental validity.**
+
+### The idea, as a story
+A company already gives two tests: IQ and personality. Together they predict quite well who will be a good worker. Now a seller comes: "Buy my EI test as well!" The manager asks the right question: "Does it tell me anything **new**? Or only what I already know from the other two?"
+
+If the EI test adds something **on top**, it has *incremental validity*. *Increment* = the extra piece, like the yearly increment on your salary.
+
+### This question
+*even **after** IQ and personality are taken into account* → the extra piece → **incremental validity**. Option **(B)**.
+
+### Why not the others
+- **(D) face validity** = the test **looks** right to the eye. No proof.
+- **(A) internal consistency** = the questions of one test agree with each other.
+- **(C) test-retest reliability** = the same person gets about the same score next month.
+
+(A) and (C) are about being **steady** (reliability), not about being right (validity).
+
+### What did the studies find?
+EI adds something, but usually not much; more in jobs that deal with people, such as sales or nursing. This is one of the main points of the critics.
+
+### Kinds of validity
+*content* (covers the topic), *construct* (measures the thing it says), *predictive* (tells the future), *incremental* (tells **more** than the others).
+
+```remember
+**Increment = extra.** Extra prediction beyond IQ and personality → **incremental validity**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A test that predicts job performance even after IQ and personality are taken into account is said to have'), stem_md = 'A test that predicts job performance even after IQ and personality are taken into account is said to have
-', solution_md = '**Idea:** **Incremental validity** = predicting something **extra**, beyond what other tests already predict. Critics say EI''s incremental validity is small.
+', solution_md = '**Answer: (B) incremental validity.**
+
+### The idea, as a story
+A company already gives two tests: IQ and personality. Together they predict quite well who will be a good worker. Now a seller comes: "Buy my EI test as well!" The manager asks the right question: "Does it tell me anything **new**? Or only what I already know from the other two?"
+
+If the EI test adds something **on top**, it has *incremental validity*. *Increment* = the extra piece, like the yearly increment on your salary.
+
+### This question
+*even **after** IQ and personality are taken into account* → the extra piece → **incremental validity**. Option **(B)**.
+
+### Why not the others
+- **(D) face validity** = the test **looks** right to the eye. No proof.
+- **(A) internal consistency** = the questions of one test agree with each other.
+- **(C) test-retest reliability** = the same person gets about the same score next month.
+
+(A) and (C) are about being **steady** (reliability), not about being right (validity).
+
+### What did the studies find?
+EI adds something, but usually not much; more in jobs that deal with people, such as sales or nursing. This is one of the main points of the critics.
+
+### Kinds of validity
+*content* (covers the topic), *construct* (measures the thing it says), *predictive* (tells the future), *incremental* (tells **more** than the others).
+
+```remember
+**Increment = extra.** Extra prediction beyond IQ and personality → **incremental validity**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21106,11 +21510,67 @@ Goleman''s four domains → **ESCI**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A test cannot be valid unless it is', 'A test cannot be valid unless it is
-', '**Idea:** Reliability is **necessary but not sufficient** for validity: if scores jump around randomly, they cannot measure the true thing.
+', '**Answer: (A) reliable.**
+
+### The idea, as a story
+Take a bathroom scale. You step on it three times within a minute: 60, 74, 51 kg. Can one of these be your true weight? You can''t trust it. Such a scale isn''t **reliable** (steady), so it can''t be **valid** (right).
+
+Now another scale: 65, 65, 65. Very steady! But your true weight is 60. It is reliable and still **not** valid: it''s always 5 kg wrong.
+
+### This question
+Without steadiness no truth → a valid test must be **reliable**. Option **(A)**.
+
+### Why not the others
+- **(B) projective**: tests with inkblots and pictures. A test can be valid without being so.
+- **(C) self-report**: only one way of asking.
+- **(D) standardised by consensus**: the way of the MSCEIT, not a general need.
+
+### Both in one table
+| | Valid | Not valid |
+|---|---|---|
+| **Reliable** | 60, 60, 60 ✓ | 65, 65, 65 |
+| **Not reliable** | impossible | 60, 74, 51 |
+
+So: reliability is **necessary**, but **not sufficient**. This sentence is often a question by itself.
+
+### You know it from the laboratory
+*Precision* = the readings lie close together (reliable). *Accuracy* = they lie near the true value (valid). An ammeter with a zero error is precise and not accurate.
+
+```remember
+Valid → surely reliable. Reliable → **not** surely valid. (Precision and accuracy again!)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A test cannot be valid unless it is'), stem_md = 'A test cannot be valid unless it is
-', solution_md = '**Idea:** Reliability is **necessary but not sufficient** for validity: if scores jump around randomly, they cannot measure the true thing.
+', solution_md = '**Answer: (A) reliable.**
+
+### The idea, as a story
+Take a bathroom scale. You step on it three times within a minute: 60, 74, 51 kg. Can one of these be your true weight? You can''t trust it. Such a scale isn''t **reliable** (steady), so it can''t be **valid** (right).
+
+Now another scale: 65, 65, 65. Very steady! But your true weight is 60. It is reliable and still **not** valid: it''s always 5 kg wrong.
+
+### This question
+Without steadiness no truth → a valid test must be **reliable**. Option **(A)**.
+
+### Why not the others
+- **(B) projective**: tests with inkblots and pictures. A test can be valid without being so.
+- **(C) self-report**: only one way of asking.
+- **(D) standardised by consensus**: the way of the MSCEIT, not a general need.
+
+### Both in one table
+| | Valid | Not valid |
+|---|---|---|
+| **Reliable** | 60, 60, 60 ✓ | 65, 65, 65 |
+| **Not reliable** | impossible | 60, 74, 51 |
+
+So: reliability is **necessary**, but **not sufficient**. This sentence is often a question by itself.
+
+### You know it from the laboratory
+*Precision* = the readings lie close together (reliable). *Accuracy* = they lie near the true value (valid). An ammeter with a zero error is precise and not accurate.
+
+```remember
+Valid → surely reliable. Reliable → **not** surely valid. (Precision and accuracy again!)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21136,11 +21596,63 @@ Goleman''s four domains → **ESCI**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Job applicants rate themselves very high on an EI self-report test. The main problem this shows is', 'Job applicants rate themselves very high on an EI self-report test. The main problem this shows is
-', '**Idea:** Self-reports can be **faked**: people answer in the way that looks good, especially when a job depends on it.
+', '**Answer: (B) social desirability bias (faking).**
+
+### The idea, as a story
+"Do you stay calm under pressure? Mark 1 to 5." You are applying for a job with a good salary. What will you mark? 5, of course. "Do you understand others'' feelings?" 5. So do all the other 200 applicants. The company now has 200 angels and doesn''t know whom to take.
+
+We answer in the way that people **like** (that is *socially desirable*), not in the way we are.
+
+### This question
+Very high marks for oneself when a job is at stake → **social desirability bias (faking)**. Option **(B)**.
+
+### Why not the others
+- **(A) consensus scoring** is the crowd method of the MSCEIT.
+- **(C) low inter-rater reliability** = two **judges** give different marks. Here nobody judges but the person himself.
+- **(D) the amygdala hijack** = sudden anger that shuts off thinking. It''s from another chapter.
+
+### Two causes
+- *Faking*: he knows that it isn''t true.
+- *Self-deception*: he honestly believes that he is calm. Ask his wife!
+
+### What can one do?
+- ask others too: **360-degree** rating
+- use an **ability** test (MSCEIT): there you can''t pretend to know the answer
+- put in control questions: *"I have never told a lie."* Who says yes, is a suspect.
+
+```remember
+Self-report + a prize = **faking** (social desirability). An ability test can''t be faked **up**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Job applicants rate themselves very high on an EI self-report test. The main problem this shows is'), stem_md = 'Job applicants rate themselves very high on an EI self-report test. The main problem this shows is
-', solution_md = '**Idea:** Self-reports can be **faked**: people answer in the way that looks good, especially when a job depends on it.
+', solution_md = '**Answer: (B) social desirability bias (faking).**
+
+### The idea, as a story
+"Do you stay calm under pressure? Mark 1 to 5." You are applying for a job with a good salary. What will you mark? 5, of course. "Do you understand others'' feelings?" 5. So do all the other 200 applicants. The company now has 200 angels and doesn''t know whom to take.
+
+We answer in the way that people **like** (that is *socially desirable*), not in the way we are.
+
+### This question
+Very high marks for oneself when a job is at stake → **social desirability bias (faking)**. Option **(B)**.
+
+### Why not the others
+- **(A) consensus scoring** is the crowd method of the MSCEIT.
+- **(C) low inter-rater reliability** = two **judges** give different marks. Here nobody judges but the person himself.
+- **(D) the amygdala hijack** = sudden anger that shuts off thinking. It''s from another chapter.
+
+### Two causes
+- *Faking*: he knows that it isn''t true.
+- *Self-deception*: he honestly believes that he is calm. Ask his wife!
+
+### What can one do?
+- ask others too: **360-degree** rating
+- use an **ability** test (MSCEIT): there you can''t pretend to know the answer
+- put in control questions: *"I have never told a lie."* Who says yes, is a suspect.
+
+```remember
+Self-report + a prize = **faking** (social desirability). An ability test can''t be faked **up**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21166,11 +21678,63 @@ Goleman''s four domains → **ESCI**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which criticism is made of the ability (MSCEIT) approach to measuring EI?', 'Which criticism is made of the ability (MSCEIT) approach to measuring EI?
-', '**Idea:** Knowing the best way to handle a situation is not the same as **doing** it under stress; consensus scoring may also reward conformity.
+', '**Answer: (B) It measures emotional knowledge rather than actual behaviour.**
+
+### The idea, as a story
+A man writes a perfect answer: "When a customer shouts, listen first, stay calm, then offer help." Full marks! Next day a customer shouts, and he shouts back. He **knew** it. He didn''t **do** it.
+
+It''s like a written test about swimming. You can know every stroke and still go down in the Brahmaputra.
+
+### This question
+The MSCEIT asks for the best answer on paper → **it measures emotional knowledge rather than actual behaviour**. Option **(B)**.
+
+### Why not the others
+- **(A) It can easily be faked**: this is the weak point of the **other** kind, self-report. The main trap. In an ability test you can''t pretend to know.
+- **(C) It has no right or wrong answers**: again true of self-reports. The MSCEIT does have better and worse answers (by crowd or experts).
+- **(D) It uses inkblots**: that''s the Rorschach test.
+
+### Put the two side by side
+| | Ability test (MSCEIT) | Self-report (EQ-i) |
+|---|---|---|
+| shows | what I **can** or know | how I **see** myself |
+| can be faked? | hardly | easily |
+| main weakness | knowledge ≠ action; who decides the right answer? | self-praise; close to personality |
+
+The exam mixes these two columns again and again.
+
+```remember
+Ability test: **knows, but does he do it?** Self-report: **says, but is it true?**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which criticism is made of the ability (MSCEIT) approach to measuring EI?'), stem_md = 'Which criticism is made of the ability (MSCEIT) approach to measuring EI?
-', solution_md = '**Idea:** Knowing the best way to handle a situation is not the same as **doing** it under stress; consensus scoring may also reward conformity.
+', solution_md = '**Answer: (B) It measures emotional knowledge rather than actual behaviour.**
+
+### The idea, as a story
+A man writes a perfect answer: "When a customer shouts, listen first, stay calm, then offer help." Full marks! Next day a customer shouts, and he shouts back. He **knew** it. He didn''t **do** it.
+
+It''s like a written test about swimming. You can know every stroke and still go down in the Brahmaputra.
+
+### This question
+The MSCEIT asks for the best answer on paper → **it measures emotional knowledge rather than actual behaviour**. Option **(B)**.
+
+### Why not the others
+- **(A) It can easily be faked**: this is the weak point of the **other** kind, self-report. The main trap. In an ability test you can''t pretend to know.
+- **(C) It has no right or wrong answers**: again true of self-reports. The MSCEIT does have better and worse answers (by crowd or experts).
+- **(D) It uses inkblots**: that''s the Rorschach test.
+
+### Put the two side by side
+| | Ability test (MSCEIT) | Self-report (EQ-i) |
+|---|---|---|
+| shows | what I **can** or know | how I **see** myself |
+| can be faked? | hardly | easily |
+| main weakness | knowledge ≠ action; who decides the right answer? | self-praise; close to personality |
+
+The exam mixes these two columns again and again.
+
+```remember
+Ability test: **knows, but does he do it?** Self-report: **says, but is it true?**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21196,11 +21760,57 @@ Goleman''s four domains → **ESCI**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Edwin Locke (2005) criticised emotional intelligence mainly on the ground that', 'Edwin Locke (2005) criticised emotional intelligence mainly on the ground that
-', '**Idea:** Locke argued EI is an **invalid concept as an intelligence**: handling emotions is a skill applied to one area of life.
+', '**Answer: (B) it is a skill, not a separate intelligence.**
+
+### The idea, as a story
+**Edwin Locke** is famous for *goal-setting theory* (clear, hard goals make people work better). In 2005 he wrote an article with a hard title: *Why emotional intelligence is an invalid concept*.
+
+His thought: intelligence is the power to form ideas and to reason. If I use this power on numbers, we don''t say I have a "number intelligence of its own". If I use it on feelings, it is still the **same** intelligence, used in **one more field**. So "handling feelings" is a **skill**, like driving.
+
+He also said that Goleman''s list is so wide that it holds nearly everything good in a man. A word that means everything means nothing.
+
+### This question
+→ **it is a skill, not a separate intelligence**. Option **(B)**.
+
+### Why not the others
+- **(C) it is the same as IQ** is the nearest trap. Locke doesn''t say that the two are the same; he says EI isn''t a **second** intelligence.
+- **(A) it cannot be learned**: a skill can be learnt very well.
+- **(D) measured only by projective tests**: not true; no EI test uses inkblots.
+
+### Other critics
+- **Hans Eysenck**: Goleman calls almost any behaviour "intelligence".
+- **Landy**: the studies are hard to check.
+
+```remember
+**Locke locks the door**: EI is a **skill**, not an intelligence.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsei-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Edwin Locke (2005) criticised emotional intelligence mainly on the ground that'), stem_md = 'Edwin Locke (2005) criticised emotional intelligence mainly on the ground that
-', solution_md = '**Idea:** Locke argued EI is an **invalid concept as an intelligence**: handling emotions is a skill applied to one area of life.
+', solution_md = '**Answer: (B) it is a skill, not a separate intelligence.**
+
+### The idea, as a story
+**Edwin Locke** is famous for *goal-setting theory* (clear, hard goals make people work better). In 2005 he wrote an article with a hard title: *Why emotional intelligence is an invalid concept*.
+
+His thought: intelligence is the power to form ideas and to reason. If I use this power on numbers, we don''t say I have a "number intelligence of its own". If I use it on feelings, it is still the **same** intelligence, used in **one more field**. So "handling feelings" is a **skill**, like driving.
+
+He also said that Goleman''s list is so wide that it holds nearly everything good in a man. A word that means everything means nothing.
+
+### This question
+→ **it is a skill, not a separate intelligence**. Option **(B)**.
+
+### Why not the others
+- **(C) it is the same as IQ** is the nearest trap. Locke doesn''t say that the two are the same; he says EI isn''t a **second** intelligence.
+- **(A) it cannot be learned**: a skill can be learnt very well.
+- **(D) measured only by projective tests**: not true; no EI test uses inkblots.
+
+### Other critics
+- **Hans Eysenck**: Goleman calls almost any behaviour "intelligence".
+- **Landy**: the studies are hard to check.
+
+```remember
+**Locke locks the door**: EI is a **skill**, not an intelligence.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsei-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21226,15 +21836,61 @@ Goleman''s four domains → **ESCI**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A trait in which a person finds it hard to identify and describe their own feelings is', 'A trait in which a person finds it hard to identify and describe their own feelings is
-', '**Idea:** **Alexithymia** means "no words for emotion". It lowers self-report EI scores almost by definition.
+', '**Answer: (A) alexithymia.**
 
-**Trap:** Echolalia = repeating others'' words (an autism sign).
+### The idea, as a story
+A man''s father has died. A friend asks, "How do you feel?" He says: "I have a stomach ache." He isn''t hiding anything. He really doesn''t find the **word** for what is going on in him. He feels it only in the body.
+
+Greek: *a* = without, *lexis* = word, *thymos* = feeling → **a-lexi-thymia**: *no words for feelings*. The psychiatrist Peter Sifneos made the word in the early 1970s.
+
+### This question
+Hard to identify and describe one''s own feelings → **alexithymia**. Option **(A)**.
+
+### Why not the others
+- **(B) echolalia** = repeating what others say, like an **echo** (sometimes seen in autism). The main trap, because it is also a rare Greek word.
+- **(C) empathy** = feeling what **others** feel.
+- **(D) resilience** = getting up again after a hard blow.
+
+### Take it apart, and you never forget it
+- *lexis*: *lexicon, dys**lexia*** (difficulty with words)
+- *thymos*: *dys**thymia*** (long low mood)
+- *a-*: *anarchy, atheist*
+
+### Is it an illness?
+No, it''s a trait; about one person in ten has it to some degree. It is close to the opposite of the very first step of EI: who can''t name his own feeling, can hardly manage it. "Name it to tame it" doesn''t work here.
+
+```remember
+**a + lexi + thymia = no words for feelings.** *Echo-lalia* = echo.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A trait in which a person finds it hard to identify and describe their own feelings is'), stem_md = 'A trait in which a person finds it hard to identify and describe their own feelings is
-', solution_md = '**Idea:** **Alexithymia** means "no words for emotion". It lowers self-report EI scores almost by definition.
+', solution_md = '**Answer: (A) alexithymia.**
 
-**Trap:** Echolalia = repeating others'' words (an autism sign).
+### The idea, as a story
+A man''s father has died. A friend asks, "How do you feel?" He says: "I have a stomach ache." He isn''t hiding anything. He really doesn''t find the **word** for what is going on in him. He feels it only in the body.
+
+Greek: *a* = without, *lexis* = word, *thymos* = feeling → **a-lexi-thymia**: *no words for feelings*. The psychiatrist Peter Sifneos made the word in the early 1970s.
+
+### This question
+Hard to identify and describe one''s own feelings → **alexithymia**. Option **(A)**.
+
+### Why not the others
+- **(B) echolalia** = repeating what others say, like an **echo** (sometimes seen in autism). The main trap, because it is also a rare Greek word.
+- **(C) empathy** = feeling what **others** feel.
+- **(D) resilience** = getting up again after a hard blow.
+
+### Take it apart, and you never forget it
+- *lexis*: *lexicon, dys**lexia*** (difficulty with words)
+- *thymos*: *dys**thymia*** (long low mood)
+- *a-*: *anarchy, atheist*
+
+### Is it an illness?
+No, it''s a trait; about one person in ten has it to some degree. It is close to the opposite of the very first step of EI: who can''t name his own feeling, can hardly manage it. "Name it to tame it" doesn''t work here.
+
+```remember
+**a + lexi + thymia = no words for feelings.** *Echo-lalia* = echo.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21260,11 +21916,75 @@ Goleman''s four domains → **ESCI**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A 10-year-old child has a mental age of 12. By the ratio formula, the child''s IQ is', 'A 10-year-old child has a mental age of 12. By the ratio formula, the child''s IQ is
-', '**Idea:** IQ = mental age ÷ chronological age × 100 = 12 ÷ 10 × 100 = **120**.
+', '**Answer: (C) 120.**
+
+### The idea
+**Mental age** tells how old the child''s **mind** is: if a child solves the problems that an average 12-year-old solves, its mental age is 12. (Alfred Binet''s idea, Paris 1905: he wanted to find children who needed help.)
+
+But 2 years ahead means much at the age of 4 and little at 14. So William **Stern** (1912) took the **ratio**, and Lewis **Terman** multiplied it by 100, to be free of decimals.
+
+```formula
+$$IQ = \frac{\text{mental age}}{\text{real age}}\times 100$$
+```
+
+### This question, step by step
+1. Mental age 12, real age 10.
+2. $\dfrac{12}{10} = 1.2$
+3. $1.2\times100 = 120$. Option **(C)**.
+
+### Why not the others
+- **(A) 83** = 10 ÷ 12 × 100: turned over. The main trap.
+- **(B) 100** = mind and age are the same: average.
+- **(D) 122** = 100 + 12 + 10: just adding.
+
+A quick check: the child is **ahead**, so the answer must be over 100.
+
+### Asked the other way
+- IQ 120, real age 15: mental age = 1.2 × 15 = **18**.
+- IQ 80, mental age 8: real age = 8 ÷ 0.8 = **10**.
+
+### The limit of this formula
+A man of 60 with the mind of a 30-year-old would get 50. Nonsense! The mind stops growing at about 16 to 18. So today IQ is found by comparing with people of the **same age**: average 100, spread 15 (Wechsler).
+
+```remember
+**M**ind over **a**ge: $\frac{MA}{CA}\times100$. Ahead of age → over 100.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A 10-year-old child has a mental age of 12. By the ratio formula, the child''s IQ is'), stem_md = 'A 10-year-old child has a mental age of 12. By the ratio formula, the child''s IQ is
-', solution_md = '**Idea:** IQ = mental age ÷ chronological age × 100 = 12 ÷ 10 × 100 = **120**.
+', solution_md = '**Answer: (C) 120.**
+
+### The idea
+**Mental age** tells how old the child''s **mind** is: if a child solves the problems that an average 12-year-old solves, its mental age is 12. (Alfred Binet''s idea, Paris 1905: he wanted to find children who needed help.)
+
+But 2 years ahead means much at the age of 4 and little at 14. So William **Stern** (1912) took the **ratio**, and Lewis **Terman** multiplied it by 100, to be free of decimals.
+
+```formula
+$$IQ = \frac{\text{mental age}}{\text{real age}}\times 100$$
+```
+
+### This question, step by step
+1. Mental age 12, real age 10.
+2. $\dfrac{12}{10} = 1.2$
+3. $1.2\times100 = 120$. Option **(C)**.
+
+### Why not the others
+- **(A) 83** = 10 ÷ 12 × 100: turned over. The main trap.
+- **(B) 100** = mind and age are the same: average.
+- **(D) 122** = 100 + 12 + 10: just adding.
+
+A quick check: the child is **ahead**, so the answer must be over 100.
+
+### Asked the other way
+- IQ 120, real age 15: mental age = 1.2 × 15 = **18**.
+- IQ 80, mental age 8: real age = 8 ÷ 0.8 = **10**.
+
+### The limit of this formula
+A man of 60 with the mind of a 30-year-old would get 50. Nonsense! The mind stops growing at about 16 to 18. So today IQ is found by comparing with people of the **same age**: average 100, spread 15 (Wechsler).
+
+```remember
+**M**ind over **a**ge: $\frac{MA}{CA}\times100$. Ahead of age → over 100.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21290,11 +22010,71 @@ Goleman''s four domains → **ESCI**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which kind of intelligence tends to keep rising into later life?', 'Which kind of intelligence tends to keep rising into later life?
-', '**Idea:** **Crystallised** intelligence (knowledge and skills) keeps growing; **fluid** intelligence (new problem solving) slowly falls after the 20s (Cattell).
+', '**Answer: (B) Crystallised intelligence.**
+
+### The idea, as a story
+A grandson and his grandfather sit before a new phone. The boy finds the hidden settings in one minute. Then the crossword: *a river in seven letters*. Now the grandfather wins.
+
+**Raymond Cattell** gave names to the two powers:
+
+- **Fluid**: like water, it takes the form of any **new** problem. Quick thinking without knowledge. Highest in the twenties, then slowly less.
+- **Crystallised**: like salt that settles on the ground year after year: **words, facts, experience**. It grows up to old age.
+
+### This question
+Keeps rising → **crystallised intelligence**. Option **(B)**.
+
+### Why not the others
+- **(A) Fluid** is the brother that **falls**. The main trap, if you mix the two words. *Fluid flows away; crystals grow.*
+- **(C) Bodily-kinesthetic** (Gardner): dancers and players are at their best when young.
+- **(D) g** (Spearman): the general power isn''t said to rise with age.
+
+### Which one do you use now?
+| Task | Kind |
+|---|---|
+| number series, new puzzle | fluid |
+| vocabulary, laws of machines | crystallised |
+| a GATE problem | both |
+
+### And EI?
+Studies show that EI tends to rise with age as well, at least up to the fifties. Experience with people settles in us like crystals.
+
+```remember
+**Crystals grow, fluids flow away.** Knowledge and words = crystallised.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which kind of intelligence tends to keep rising into later life?'), stem_md = 'Which kind of intelligence tends to keep rising into later life?
-', solution_md = '**Idea:** **Crystallised** intelligence (knowledge and skills) keeps growing; **fluid** intelligence (new problem solving) slowly falls after the 20s (Cattell).
+', solution_md = '**Answer: (B) Crystallised intelligence.**
+
+### The idea, as a story
+A grandson and his grandfather sit before a new phone. The boy finds the hidden settings in one minute. Then the crossword: *a river in seven letters*. Now the grandfather wins.
+
+**Raymond Cattell** gave names to the two powers:
+
+- **Fluid**: like water, it takes the form of any **new** problem. Quick thinking without knowledge. Highest in the twenties, then slowly less.
+- **Crystallised**: like salt that settles on the ground year after year: **words, facts, experience**. It grows up to old age.
+
+### This question
+Keeps rising → **crystallised intelligence**. Option **(B)**.
+
+### Why not the others
+- **(A) Fluid** is the brother that **falls**. The main trap, if you mix the two words. *Fluid flows away; crystals grow.*
+- **(C) Bodily-kinesthetic** (Gardner): dancers and players are at their best when young.
+- **(D) g** (Spearman): the general power isn''t said to rise with age.
+
+### Which one do you use now?
+| Task | Kind |
+|---|---|
+| number series, new puzzle | fluid |
+| vocabulary, laws of machines | crystallised |
+| a GATE problem | both |
+
+### And EI?
+Studies show that EI tends to rise with age as well, at least up to the fifties. Experience with people settles in us like crystals.
+
+```remember
+**Crystals grow, fluids flow away.** Knowledge and words = crystallised.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21320,15 +22100,71 @@ Goleman''s four domains → **ESCI**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The two-factor theory of intelligence, with a general factor g, was given by', 'The two-factor theory of intelligence, with a general factor g, was given by
-', '**Idea:** **Spearman** (1904): one general factor g plus specific factors s.
+', '**Answer: (A) Charles Spearman.**
 
-**Also remember:** Thurstone: seven primary abilities; Sternberg: triarchic theory; Gardner: multiple intelligences.
+### The idea, as a story
+In 1904 **Charles Spearman** in England looked at school marks. He saw a strange thing: who was good in French was usually good in maths and in music too. The marks went **together**. Why? He thought: behind all of them stands **one** common power, like one generator that feeds many bulbs. He called it **g** (general).
+
+But the bulbs aren''t equally bright. So each subject also has its **own** small power: **s** (specific). Two kinds: g and s → *two-factor theory*.
+
+### This question
+Two factors, g → **Charles Spearman**. Option **(A)**.
+
+### Why not the others
+The others came later and **cut** the one power into pieces:
+
+- **(B) Louis Thurstone** (1938): no g, but **seven** primary abilities.
+- **(D) Howard Gardner** (1983): **eight** separate intelligences.
+- **(C) Robert Sternberg** (1985): **three**: analytical, creative, practical (*tri-archic*).
+
+### See the story in numbers
+| Who | How many |
+|---|---|
+| **Spearman** | 1 general (+ specific ones) |
+| Sternberg | 3 |
+| Thurstone | 7 |
+| Gardner | 8 (at first 7) |
+| Guilford | 120 and more |
+
+To find g, Spearman invented a method that engineers and data people still use: **factor analysis**.
+
+```remember
+**S**pearman''s **sp**ear has one point: **g**. *Tri*-archic = Sternberg, *multiple* = Gardner.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The two-factor theory of intelligence, with a general factor g, was given by'), stem_md = 'The two-factor theory of intelligence, with a general factor g, was given by
-', solution_md = '**Idea:** **Spearman** (1904): one general factor g plus specific factors s.
+', solution_md = '**Answer: (A) Charles Spearman.**
 
-**Also remember:** Thurstone: seven primary abilities; Sternberg: triarchic theory; Gardner: multiple intelligences.
+### The idea, as a story
+In 1904 **Charles Spearman** in England looked at school marks. He saw a strange thing: who was good in French was usually good in maths and in music too. The marks went **together**. Why? He thought: behind all of them stands **one** common power, like one generator that feeds many bulbs. He called it **g** (general).
+
+But the bulbs aren''t equally bright. So each subject also has its **own** small power: **s** (specific). Two kinds: g and s → *two-factor theory*.
+
+### This question
+Two factors, g → **Charles Spearman**. Option **(A)**.
+
+### Why not the others
+The others came later and **cut** the one power into pieces:
+
+- **(B) Louis Thurstone** (1938): no g, but **seven** primary abilities.
+- **(D) Howard Gardner** (1983): **eight** separate intelligences.
+- **(C) Robert Sternberg** (1985): **three**: analytical, creative, practical (*tri-archic*).
+
+### See the story in numbers
+| Who | How many |
+|---|---|
+| **Spearman** | 1 general (+ specific ones) |
+| Sternberg | 3 |
+| Thurstone | 7 |
+| Gardner | 8 (at first 7) |
+| Guilford | 120 and more |
+
+To find g, Spearman invented a method that engineers and data people still use: **factor analysis**.
+
+```remember
+**S**pearman''s **sp**ear has one point: **g**. *Tri*-archic = Sternberg, *multiple* = Gardner.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21354,11 +22190,67 @@ Goleman''s four domains → **ESCI**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In Gardner''s theory, the intelligences most closely linked to emotional intelligence are', 'In Gardner''s theory, the intelligences most closely linked to emotional intelligence are
-', '**Idea:** **Interpersonal** (understanding others) and **intrapersonal** (understanding yourself) are the roots of EI.
+', '**Answer: (B) interpersonal and intrapersonal.**
+
+### The idea, as a story
+**Howard Gardner** (1983) asked: is a great dancer not intelligent? A sailor who reads the stars? A mother who feels each child''s mood? The IQ test sees none of them. So he said: there are several intelligences, each of its own.
+
+Two of them look at **people**:
+
+- **inter**personal: **between** persons: understanding **others** (teacher, leader, salesman)
+- **intra**personal: **inside** the person: understanding **yourself** (thinker, monk)
+
+Put both together, and you have the two halves of emotional intelligence: *others* and *self*.
+
+### This question
+→ **interpersonal and intrapersonal**. Option **(B)**.
+
+### Why not the others
+- **(A) linguistic and logical-mathematical**: exactly what IQ tests and schools measure.
+- **(C) spatial and musical**: the architect and the singer.
+- **(D) naturalist and bodily-kinesthetic**: the farmer and the sportsman.
+
+### Inter or intra?
+You know both from networks: *inter**net*** = **between** networks, *intra**net*** = **inside** one office. *Inter-state bus* goes from Assam to Bengal; *intra-state* stays inside Assam.
+
+### The bridge to EI
+Goleman''s *self-awareness, self-regulation* = intrapersonal. His *empathy, social skills* = interpersonal.
+
+```remember
+**Inter = between (others), intra = inside (self).** Both together = the root of EI.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In Gardner''s theory, the intelligences most closely linked to emotional intelligence are'), stem_md = 'In Gardner''s theory, the intelligences most closely linked to emotional intelligence are
-', solution_md = '**Idea:** **Interpersonal** (understanding others) and **intrapersonal** (understanding yourself) are the roots of EI.
+', solution_md = '**Answer: (B) interpersonal and intrapersonal.**
+
+### The idea, as a story
+**Howard Gardner** (1983) asked: is a great dancer not intelligent? A sailor who reads the stars? A mother who feels each child''s mood? The IQ test sees none of them. So he said: there are several intelligences, each of its own.
+
+Two of them look at **people**:
+
+- **inter**personal: **between** persons: understanding **others** (teacher, leader, salesman)
+- **intra**personal: **inside** the person: understanding **yourself** (thinker, monk)
+
+Put both together, and you have the two halves of emotional intelligence: *others* and *self*.
+
+### This question
+→ **interpersonal and intrapersonal**. Option **(B)**.
+
+### Why not the others
+- **(A) linguistic and logical-mathematical**: exactly what IQ tests and schools measure.
+- **(C) spatial and musical**: the architect and the singer.
+- **(D) naturalist and bodily-kinesthetic**: the farmer and the sportsman.
+
+### Inter or intra?
+You know both from networks: *inter**net*** = **between** networks, *intra**net*** = **inside** one office. *Inter-state bus* goes from Assam to Bengal; *intra-state* stays inside Assam.
+
+### The bridge to EI
+Goleman''s *self-awareness, self-regulation* = intrapersonal. His *empathy, social skills* = interpersonal.
+
+```remember
+**Inter = between (others), intra = inside (self).** Both together = the root of EI.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21384,11 +22276,73 @@ Goleman''s four domains → **ESCI**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A person who is anxious, moody and easily upset scores high on which Big Five trait?', 'A person who is anxious, moody and easily upset scores high on which Big Five trait?
-', '**Idea:** **Neuroticism** = tendency to anxiety and moodiness. Its opposite is emotional stability.
+', '**Answer: (D) Neuroticism.**
+
+### The idea, as a story
+Psychologists took thousands of words for character, such as *shy, lazy, kind*, and sorted them. They fell into **five** heaps: the *Big Five*. Remember **OCEAN**:
+
+- **O**penness: loves new ideas
+- **C**onscientiousness: careful, on time
+- **E**xtraversion: loves company
+- **A**greeableness: kind, helpful
+- **N**euroticism: worries, moody
+
+Imagine a small boat on this ocean. With high **N**, every wave shakes it.
+
+### This question
+*anxious, moody, easily upset* → **neuroticism**. Option **(D)**.
+
+### Why not the others
+- **(A) Openness**: curious, artistic. No link with worry.
+- **(B) Conscientiousness**: works by plan. Some careful people do worry, so it is the nearest trap; but *moody* doesn''t fit.
+- **(C) Agreeableness**: friendly.
+
+### Take care of the direction
+High N = **un**stable. The opposite end is called **emotional stability**. Some tests turn the scale round and write *S* in place of *N*.
+
+### Link with EI
+People high in EI usually score **low** on neuroticism. In self-report tests this link is so strong that critics ask: "Are you measuring EI, or only the old Big Five?" That is just the question of *incremental validity*.
+
+Which trait predicts good **work** best? Conscientiousness.
+
+```remember
+**OCEAN**: O new, C careful, E company, A kind, **N nervous**. **N**euroticism = **n**ervous.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A person who is anxious, moody and easily upset scores high on which Big Five trait?'), stem_md = 'A person who is anxious, moody and easily upset scores high on which Big Five trait?
-', solution_md = '**Idea:** **Neuroticism** = tendency to anxiety and moodiness. Its opposite is emotional stability.
+', solution_md = '**Answer: (D) Neuroticism.**
+
+### The idea, as a story
+Psychologists took thousands of words for character, such as *shy, lazy, kind*, and sorted them. They fell into **five** heaps: the *Big Five*. Remember **OCEAN**:
+
+- **O**penness: loves new ideas
+- **C**onscientiousness: careful, on time
+- **E**xtraversion: loves company
+- **A**greeableness: kind, helpful
+- **N**euroticism: worries, moody
+
+Imagine a small boat on this ocean. With high **N**, every wave shakes it.
+
+### This question
+*anxious, moody, easily upset* → **neuroticism**. Option **(D)**.
+
+### Why not the others
+- **(A) Openness**: curious, artistic. No link with worry.
+- **(B) Conscientiousness**: works by plan. Some careful people do worry, so it is the nearest trap; but *moody* doesn''t fit.
+- **(C) Agreeableness**: friendly.
+
+### Take care of the direction
+High N = **un**stable. The opposite end is called **emotional stability**. Some tests turn the scale round and write *S* in place of *N*.
+
+### Link with EI
+People high in EI usually score **low** on neuroticism. In self-report tests this link is so strong that critics ask: "Are you measuring EI, or only the old Big Five?" That is just the question of *incremental validity*.
+
+Which trait predicts good **work** best? Conscientiousness.
+
+```remember
+**OCEAN**: O new, C careful, E company, A kind, **N nervous**. **N**euroticism = **n**ervous.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21414,11 +22368,57 @@ Goleman''s four domains → **ESCI**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Rorschach inkblot test and the Thematic Apperception Test are examples of', 'The Rorschach inkblot test and the Thematic Apperception Test are examples of
-', '**Idea:** Both are **projective tests**: ambiguous pictures bring out hidden motives. They are not used to measure EI.
+', '**Answer: (B) projective tests.**
+
+### The idea, as a story
+Look at a cloud. One child sees a horse, another sees a monster. The cloud is the same; the difference comes from **inside** the child. It throws its own thoughts onto the cloud, as a *projector* throws a film on the wall.
+
+Hermann **Rorschach** (Switzerland, 1921) used **inkblots**: ten cards. "What might this be?" Henry **Murray** and Christiana Morgan (USA, 1935) used **pictures** of people: "Tell me a story." This is the *Thematic Apperception Test*, TAT.
+
+### This question
+Unclear pictures bring out what''s hidden → **projective tests**. Option **(B)**.
+
+### Why not the others
+- **(A) self-report inventories**: you tick sentences about yourself. There you know what is asked; in a projective test you don''t. That''s just its aim.
+- **(C) ability tests of EI**: the MSCEIT also shows faces and pictures! The main trap. But there one answer is **better**; here no answer is wrong.
+- **(D) 360-degree ratings**: others judge you.
+
+### Strong and weak
+Strong: hard to fake. Weak: two experts may read the same answer in two ways, so the **reliability** is low.
+
+### Other projective tests
+*sentence completion* ("My father ..."), *word association* (Jung), *draw a person*. In the SSB interview for the army, the TAT is still used.
+
+```remember
+Unclear picture + free answer = **projective**. **R**orschach = ink, **T**AT = **t**ell a story.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Rorschach inkblot test and the Thematic Apperception Test are examples of'), stem_md = 'The Rorschach inkblot test and the Thematic Apperception Test are examples of
-', solution_md = '**Idea:** Both are **projective tests**: ambiguous pictures bring out hidden motives. They are not used to measure EI.
+', solution_md = '**Answer: (B) projective tests.**
+
+### The idea, as a story
+Look at a cloud. One child sees a horse, another sees a monster. The cloud is the same; the difference comes from **inside** the child. It throws its own thoughts onto the cloud, as a *projector* throws a film on the wall.
+
+Hermann **Rorschach** (Switzerland, 1921) used **inkblots**: ten cards. "What might this be?" Henry **Murray** and Christiana Morgan (USA, 1935) used **pictures** of people: "Tell me a story." This is the *Thematic Apperception Test*, TAT.
+
+### This question
+Unclear pictures bring out what''s hidden → **projective tests**. Option **(B)**.
+
+### Why not the others
+- **(A) self-report inventories**: you tick sentences about yourself. There you know what is asked; in a projective test you don''t. That''s just its aim.
+- **(C) ability tests of EI**: the MSCEIT also shows faces and pictures! The main trap. But there one answer is **better**; here no answer is wrong.
+- **(D) 360-degree ratings**: others judge you.
+
+### Strong and weak
+Strong: hard to fake. Weak: two experts may read the same answer in two ways, so the **reliability** is low.
+
+### Other projective tests
+*sentence completion* ("My father ..."), *word association* (Jung), *draw a person*. In the SSB interview for the army, the TAT is still used.
+
+```remember
+Unclear picture + free answer = **projective**. **R**orschach = ink, **T**AT = **t**ell a story.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22002,11 +23002,71 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'According to John Gottman, the strongest single predictor of divorce among the "Four Horsemen" is', 'According to John Gottman, the strongest single predictor of divorce among the "Four Horsemen" is
-', '**Idea:** Gottman found **contempt** (mocking, eye-rolling, acting superior) the strongest predictor.
+', '**Answer: (B) contempt.**
+
+### The idea, as a story
+**John Gottman** had a flat near his university in Seattle, with cameras. Couples came and talked about a quarrel. After watching for a few minutes he could say, quite well, who would be divorced some years later. He looked for four signs and named them after the *Four Horsemen* who announce the end of the world in the Bible:
+
+1. **Criticism**: "You **always** forget! What sort of person are you?"
+2. **Defensiveness**: "It''s not my fault, it''s yours."
+3. **Contempt**: eyes rolled, a mocking laugh: "You? Repair a fan?"
+4. **Stonewalling**: silence, turned away.
+
+The third is poison. It says: *I stand above you.*
+
+### This question
+Strongest sign of divorce → **contempt**. Option **(B)**.
+
+### Why not the others
+- **(A) Criticism** attacks the character, but still takes the other seriously. It usually comes first, not worst. The main trap.
+- **(C) Defensiveness** keeps the quarrel going.
+- **(D) Stonewalling** usually comes last, when one is flooded.
+
+### The medicine for each
+| Horseman | Antidote |
+|---|---|
+| criticism | soft start with "I feel ..." |
+| defensiveness | take your part of the blame |
+| **contempt** | show respect and thanks daily |
+| stonewalling | a break of 20 minutes, then come back |
+
+```remember
+**Contempt** = looking **down** on the partner = the deadliest horseman.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'According to John Gottman, the strongest single predictor of divorce among the "Four Horsemen" is'), stem_md = 'According to John Gottman, the strongest single predictor of divorce among the "Four Horsemen" is
-', solution_md = '**Idea:** Gottman found **contempt** (mocking, eye-rolling, acting superior) the strongest predictor.
+', solution_md = '**Answer: (B) contempt.**
+
+### The idea, as a story
+**John Gottman** had a flat near his university in Seattle, with cameras. Couples came and talked about a quarrel. After watching for a few minutes he could say, quite well, who would be divorced some years later. He looked for four signs and named them after the *Four Horsemen* who announce the end of the world in the Bible:
+
+1. **Criticism**: "You **always** forget! What sort of person are you?"
+2. **Defensiveness**: "It''s not my fault, it''s yours."
+3. **Contempt**: eyes rolled, a mocking laugh: "You? Repair a fan?"
+4. **Stonewalling**: silence, turned away.
+
+The third is poison. It says: *I stand above you.*
+
+### This question
+Strongest sign of divorce → **contempt**. Option **(B)**.
+
+### Why not the others
+- **(A) Criticism** attacks the character, but still takes the other seriously. It usually comes first, not worst. The main trap.
+- **(C) Defensiveness** keeps the quarrel going.
+- **(D) Stonewalling** usually comes last, when one is flooded.
+
+### The medicine for each
+| Horseman | Antidote |
+|---|---|
+| criticism | soft start with "I feel ..." |
+| defensiveness | take your part of the blame |
+| **contempt** | show respect and thanks daily |
+| stonewalling | a break of 20 minutes, then come back |
+
+```remember
+**Contempt** = looking **down** on the partner = the deadliest horseman.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22032,11 +23092,63 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Going silent and walking away during an argument is what Gottman calls', 'Going silent and walking away during an argument is what Gottman calls
-', '**Idea:** **Stonewalling** = shutting down. The antidote is a short break to calm down, then returning to the talk.
+', '**Answer: (A) stonewalling.**
+
+### The idea, as a story
+She talks and talks; he looks at the wall, says nothing, stands up and goes out. She is speaking to a **stone wall**. The word is exactly this picture.
+
+Why does he do it? Gottman measured the pulse: often it was over 100 beats a minute. The man is *flooded*: his body is in an alarm, and he shuts the gates. From outside it looks cold; inside there''s a storm.
+
+### This question
+Going silent and walking away → **stonewalling**. Option **(A)**.
+
+### Why not the others
+- **(B) Defensiveness** = he answers back: "Not me, you!" There he still **speaks**. The main trap.
+- **(C) Criticism** = attack on the person.
+- **(D) Reframing** is a good thing: seeing the matter in a new light. *He isn''t against me, he is only tired.* It isn''t one of the four horsemen.
+
+### Break or wall?
+Going out of the room isn''t always bad. It depends on one sentence:
+
+- *Without a word* → a wall.
+- *"I''m too angry now. Give me 20 minutes, then we talk."* → a **break**, and this is just the medicine for stonewalling. The body needs about that time to calm down.
+
+### At work too
+No answer to three mails, silence in the meeting: also stonewalling. In politics: *The minister stonewalled all questions.*
+
+```remember
+Silence like a **stone wall** = stonewalling. Medicine: an **announced** break, then come back.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Going silent and walking away during an argument is what Gottman calls'), stem_md = 'Going silent and walking away during an argument is what Gottman calls
-', solution_md = '**Idea:** **Stonewalling** = shutting down. The antidote is a short break to calm down, then returning to the talk.
+', solution_md = '**Answer: (A) stonewalling.**
+
+### The idea, as a story
+She talks and talks; he looks at the wall, says nothing, stands up and goes out. She is speaking to a **stone wall**. The word is exactly this picture.
+
+Why does he do it? Gottman measured the pulse: often it was over 100 beats a minute. The man is *flooded*: his body is in an alarm, and he shuts the gates. From outside it looks cold; inside there''s a storm.
+
+### This question
+Going silent and walking away → **stonewalling**. Option **(A)**.
+
+### Why not the others
+- **(B) Defensiveness** = he answers back: "Not me, you!" There he still **speaks**. The main trap.
+- **(C) Criticism** = attack on the person.
+- **(D) Reframing** is a good thing: seeing the matter in a new light. *He isn''t against me, he is only tired.* It isn''t one of the four horsemen.
+
+### Break or wall?
+Going out of the room isn''t always bad. It depends on one sentence:
+
+- *Without a word* → a wall.
+- *"I''m too angry now. Give me 20 minutes, then we talk."* → a **break**, and this is just the medicine for stonewalling. The body needs about that time to calm down.
+
+### At work too
+No answer to three mails, silence in the meeting: also stonewalling. In politics: *The minister stonewalled all questions.*
+
+```remember
+Silence like a **stone wall** = stonewalling. Medicine: an **announced** break, then come back.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22062,11 +23174,73 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the Johari window, what others know about you but you do not know yourself is the', 'In the Johari window, what others know about you but you do not know yourself is the
-', '**Idea:** The **blind** area shrinks when you ask for and accept **feedback**.
+', '**Answer: (C) blind area.**
+
+### The idea, as a story
+In 1955 two men, **Jo**seph Luft and **Har**r**i**ngton Ingham, drew a window with four panes and gave it their first names: *Jo-Hari*.
+
+You have spinach between your teeth. All at the table see it; only you don''t. This pane is the **blind** area. Perhaps you interrupt people, or speak too loud: everybody knows, and no one tells you.
+
+### This question
+Others know, I don''t → **blind area**. Option **(C)**.
+
+### Why not the others
+| | I know | I don''t know |
+|---|---|---|
+| **Others know** | open (A) | **blind (C)** |
+| **Others don''t know** | hidden (B) | unknown (D) |
+
+- **(B) hidden** is the exact reverse: I know, others don''t: my secret fear. The main trap.
+- **(A) open**: both know: my name, my job.
+- **(D) unknown**: nobody knows: how would I act in an earthquake?
+
+### Ask: "Who is blind?"
+**I** am blind. So the name tells whose eyes are closed.
+
+### How does one make the open window bigger?
+- **blind → open**: others give **feedback**, and I listen.
+- **hidden → open**: I tell something about myself (*self-disclosure*).
+
+A team works best when the open pane is large. This is why good offices use 360-degree feedback.
+
+```remember
+**Blind** = I can''t see it, others can. Cure: **feedback**. **Hidden** = I hide it. Cure: **telling**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the Johari window, what others know about you but you do not know yourself is the'), stem_md = 'In the Johari window, what others know about you but you do not know yourself is the
-', solution_md = '**Idea:** The **blind** area shrinks when you ask for and accept **feedback**.
+', solution_md = '**Answer: (C) blind area.**
+
+### The idea, as a story
+In 1955 two men, **Jo**seph Luft and **Har**r**i**ngton Ingham, drew a window with four panes and gave it their first names: *Jo-Hari*.
+
+You have spinach between your teeth. All at the table see it; only you don''t. This pane is the **blind** area. Perhaps you interrupt people, or speak too loud: everybody knows, and no one tells you.
+
+### This question
+Others know, I don''t → **blind area**. Option **(C)**.
+
+### Why not the others
+| | I know | I don''t know |
+|---|---|---|
+| **Others know** | open (A) | **blind (C)** |
+| **Others don''t know** | hidden (B) | unknown (D) |
+
+- **(B) hidden** is the exact reverse: I know, others don''t: my secret fear. The main trap.
+- **(A) open**: both know: my name, my job.
+- **(D) unknown**: nobody knows: how would I act in an earthquake?
+
+### Ask: "Who is blind?"
+**I** am blind. So the name tells whose eyes are closed.
+
+### How does one make the open window bigger?
+- **blind → open**: others give **feedback**, and I listen.
+- **hidden → open**: I tell something about myself (*self-disclosure*).
+
+A team works best when the open pane is large. This is why good offices use 360-degree feedback.
+
+```remember
+**Blind** = I can''t see it, others can. Cure: **feedback**. **Hidden** = I hide it. Cure: **telling**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22092,11 +23266,77 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '"I feel worried when you come home late without calling." This is an example of', '"I feel worried when you come home late without calling." This is an example of
-', '**Idea:** An **"I" statement** names your feeling and the behaviour without attacking the person: assertive, not aggressive.
+', '**Answer: (C) an assertive "I" statement.**
+
+### The idea, as a story
+It''s 11 at night. The door opens. Three mothers, three sentences:
+
+1. *"You are impossible! You think only of yourself!"* → **aggressive**: attacks the person.
+2. Silence, a sigh, banging of plates → **passive** (with some hidden anger).
+3. *"I feel worried when you come home late without calling."* → **assertive**: she tells her feeling, names the act, and hurts no one.
+
+To the third one can answer: "Sorry, my phone was dead." To the first one can only shout back.
+
+### This question
+→ **an assertive "I" statement**. Option **(C)**.
+
+### Why not the others
+- **(A) aggressive** begins with *You*: *You always, you never*.
+- **(B) passive** doesn''t say what it feels. "It''s all right" with a sad face.
+- **(D) stonewalling** says nothing at all.
+
+The main trap: many think that anyone who **complains** is aggressive. The difference isn''t *if* you say it, but *how*.
+
+### The recipe
+
+```formula
+**I feel** (feeling) + **when** (what happened) + **because** (why) + **I would like** (wish)
+```
+
+*I feel stressed when reports come late, because I must stay till nine. I would like to have them by five.*
+
+A false "I": *"I feel that you are lazy."* That''s a "you" sentence in a coat.
+
+```remember
+**I feel ... when ...** = assertive. **You always ...** = aggressive. Silence = passive.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '"I feel worried when you come home late without calling." This is an example of'), stem_md = '"I feel worried when you come home late without calling." This is an example of
-', solution_md = '**Idea:** An **"I" statement** names your feeling and the behaviour without attacking the person: assertive, not aggressive.
+', solution_md = '**Answer: (C) an assertive "I" statement.**
+
+### The idea, as a story
+It''s 11 at night. The door opens. Three mothers, three sentences:
+
+1. *"You are impossible! You think only of yourself!"* → **aggressive**: attacks the person.
+2. Silence, a sigh, banging of plates → **passive** (with some hidden anger).
+3. *"I feel worried when you come home late without calling."* → **assertive**: she tells her feeling, names the act, and hurts no one.
+
+To the third one can answer: "Sorry, my phone was dead." To the first one can only shout back.
+
+### This question
+→ **an assertive "I" statement**. Option **(C)**.
+
+### Why not the others
+- **(A) aggressive** begins with *You*: *You always, you never*.
+- **(B) passive** doesn''t say what it feels. "It''s all right" with a sad face.
+- **(D) stonewalling** says nothing at all.
+
+The main trap: many think that anyone who **complains** is aggressive. The difference isn''t *if* you say it, but *how*.
+
+### The recipe
+
+```formula
+**I feel** (feeling) + **when** (what happened) + **because** (why) + **I would like** (wish)
+```
+
+*I feel stressed when reports come late, because I must stay till nine. I would like to have them by five.*
+
+A false "I": *"I feel that you are lazy."* That''s a "you" sentence in a coat.
+
+```remember
+**I feel ... when ...** = assertive. **You always ...** = aggressive. Silence = passive.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22122,11 +23362,71 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Feeling pity for someone from your own position, rather than understanding their feelings from their side, is', 'Feeling pity for someone from your own position, rather than understanding their feelings from their side, is
-', '**Idea:** **Sympathy** = feeling **for** someone; **empathy** = feeling **with** them, from their point of view.
+', '**Answer: (B) sympathy.**
+
+### The idea, as a story
+A man has fallen into a deep pit. Two people come by.
+
+- The first looks down from the edge: "Oh, you poor man! That is bad." This is **sympathy**: feeling **for** him, from above.
+- The second climbs down the ladder, sits beside him: "I know how dark it is here. You aren''t alone." This is **empathy**: feeling **with** him, from his side.
+
+(The researcher Brené Brown made this picture famous.)
+
+### This question
+*pity **from your own position*** → from the edge → **sympathy**. Option **(B)**.
+
+### Why not the others
+- **(A) empathy** is the main trap. The question itself gives the difference: *rather than understanding their feelings from their side*. So empathy is what it is **not**.
+- **(C) compassion fatigue** = nurses and social workers feel so much with others that they are burnt out.
+- **(D) projection** = I see my own feeling in others: I''m angry and say, "Why are **you** so angry?"
+
+### The Greek words
+*sym* = together with, *em* = **in**, *pathos* = feeling. *Em-pathy*: I''m **in** your feeling.
+
+### Three kinds of empathy
+- *cognitive*: I **understand** what you think
+- *emotional*: I **feel** it too
+- *compassionate*: I also **help**
+
+Sympathy isn''t bad: a card at a funeral is kind. But for EI, empathy is the word.
+
+```remember
+**S**ympathy = from the **s**ide. **E**mpathy = **e**nter the pit.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Feeling pity for someone from your own position, rather than understanding their feelings from their side, is'), stem_md = 'Feeling pity for someone from your own position, rather than understanding their feelings from their side, is
-', solution_md = '**Idea:** **Sympathy** = feeling **for** someone; **empathy** = feeling **with** them, from their point of view.
+', solution_md = '**Answer: (B) sympathy.**
+
+### The idea, as a story
+A man has fallen into a deep pit. Two people come by.
+
+- The first looks down from the edge: "Oh, you poor man! That is bad." This is **sympathy**: feeling **for** him, from above.
+- The second climbs down the ladder, sits beside him: "I know how dark it is here. You aren''t alone." This is **empathy**: feeling **with** him, from his side.
+
+(The researcher Brené Brown made this picture famous.)
+
+### This question
+*pity **from your own position*** → from the edge → **sympathy**. Option **(B)**.
+
+### Why not the others
+- **(A) empathy** is the main trap. The question itself gives the difference: *rather than understanding their feelings from their side*. So empathy is what it is **not**.
+- **(C) compassion fatigue** = nurses and social workers feel so much with others that they are burnt out.
+- **(D) projection** = I see my own feeling in others: I''m angry and say, "Why are **you** so angry?"
+
+### The Greek words
+*sym* = together with, *em* = **in**, *pathos* = feeling. *Em-pathy*: I''m **in** your feeling.
+
+### Three kinds of empathy
+- *cognitive*: I **understand** what you think
+- *emotional*: I **feel** it too
+- *compassionate*: I also **help**
+
+Sympathy isn''t bad: a card at a funeral is kind. But for EI, empathy is the word.
+
+```remember
+**S**ympathy = from the **s**ide. **E**mpathy = **e**nter the pit.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22152,15 +23452,65 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The concept of "emotional labour" was introduced by', 'The concept of "emotional labour" was introduced by
-', '**Idea:** **Arlie Hochschild** (*The Managed Heart*, 1983): managing feelings as part of the job.
+', '**Answer: (A) Arlie Hochschild.**
 
-**Also remember:** Maslach = burnout; Paulhus = Dark Triad; Boyatzis = ESCI and intentional change.
+### The idea, as a story
+A worker in a factory sells the strength of his arms. What does an air hostess sell? Also her **smile**. A passenger is rude, her feet hurt, and still she must look happy: the smile is part of the job.
+
+The sociologist **Arlie Hochschild** sat with flight attendants in their training: "Smile! Really smile!" In 1983 she wrote *The Managed Heart* and gave this hidden work a name: **emotional labour**. It''s work, it makes tired, and nobody pays for it extra.
+
+### This question
+→ **Arlie Hochschild**. Option **(A)**.
+
+### Why not the others
+- **(B) Christina Maslach** = **burnout** and its test (MBI). The main trap: the two topics lie side by side, because too much emotional labour leads to burnout.
+- **(C) Richard Boyatzis** = Goleman''s partner: competencies, *intentional change*.
+- **(D) Delroy Paulhus** = the *Dark Triad*.
+
+### A hook for the names
+- Hoch-**sch-ild**: think *smile for the **child**-ish passenger*
+- **Maslach**: *Ma''s slack*: mother has no strength left → burnout
+- **Paul-hus**: dark house → Dark Triad
+
+### Two ways of doing this work
+*Surface acting* (only the face) and *deep acting* (really changing the feeling). Those are her words too.
+
+Who does emotional labour? Nurses, teachers, bank clerks, call centres, and the man at the power complaint counter.
+
+```remember
+**Hochschild: The Managed Heart (1983)** → the smile as work = emotional labour.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The concept of "emotional labour" was introduced by'), stem_md = 'The concept of "emotional labour" was introduced by
-', solution_md = '**Idea:** **Arlie Hochschild** (*The Managed Heart*, 1983): managing feelings as part of the job.
+', solution_md = '**Answer: (A) Arlie Hochschild.**
 
-**Also remember:** Maslach = burnout; Paulhus = Dark Triad; Boyatzis = ESCI and intentional change.
+### The idea, as a story
+A worker in a factory sells the strength of his arms. What does an air hostess sell? Also her **smile**. A passenger is rude, her feet hurt, and still she must look happy: the smile is part of the job.
+
+The sociologist **Arlie Hochschild** sat with flight attendants in their training: "Smile! Really smile!" In 1983 she wrote *The Managed Heart* and gave this hidden work a name: **emotional labour**. It''s work, it makes tired, and nobody pays for it extra.
+
+### This question
+→ **Arlie Hochschild**. Option **(A)**.
+
+### Why not the others
+- **(B) Christina Maslach** = **burnout** and its test (MBI). The main trap: the two topics lie side by side, because too much emotional labour leads to burnout.
+- **(C) Richard Boyatzis** = Goleman''s partner: competencies, *intentional change*.
+- **(D) Delroy Paulhus** = the *Dark Triad*.
+
+### A hook for the names
+- Hoch-**sch-ild**: think *smile for the **child**-ish passenger*
+- **Maslach**: *Ma''s slack*: mother has no strength left → burnout
+- **Paul-hus**: dark house → Dark Triad
+
+### Two ways of doing this work
+*Surface acting* (only the face) and *deep acting* (really changing the feeling). Those are her words too.
+
+Who does emotional labour? Nurses, teachers, bank clerks, call centres, and the man at the power complaint counter.
+
+```remember
+**Hochschild: The Managed Heart (1983)** → the smile as work = emotional labour.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22186,11 +23536,63 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An employee who forces a smile at an angry customer while feeling irritated inside is doing', 'An employee who forces a smile at an angry customer while feeling irritated inside is doing
-', '**Idea:** **Surface acting** = faking the expected emotion. It leads to stress and burnout more than **deep acting**.
+', '**Answer: (B) surface acting.**
+
+### The idea, as a story
+A customer shouts because his bill is wrong. Two clerks:
+
+- **Clerk 1** puts on a smile like a mask. Inside he boils. The face says one thing, the heart another. → **surface acting**
+- **Clerk 2** thinks: "Perhaps he had to pay for medicine this month." His anger goes down, and now the friendly face is **real**. → **deep acting**
+
+In the evening clerk 1 is worn out: he fought against himself for eight hours. Clerk 2 is only tired.
+
+### This question
+*forces a smile while feeling **irritated inside*** → only the surface is changed → **surface acting**. Option **(B)**.
+
+### Why not the others
+- **(A) deep acting** changes the **feeling**, then the face follows. The main trap: remember that *deep* means down to the heart.
+- **(C) reframing** = seeing the matter in a new light. This is what clerk 2 did: the **tool** of deep acting.
+- **(D) stonewalling** = silence and turning away.
+
+### The gap has a name
+The distance between the felt and the shown emotion is called **emotional dissonance**. The larger it is, and the longer it lasts, the nearer is burnout.
+
+### On the theatre stage
+Surface acting = the actor paints tears. Deep acting = he thinks of his dead father, and real tears come.
+
+```remember
+Mask over anger = **surface**. Changing the feeling itself = **deep**. Surface acting burns you out.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An employee who forces a smile at an angry customer while feeling irritated inside is doing'), stem_md = 'An employee who forces a smile at an angry customer while feeling irritated inside is doing
-', solution_md = '**Idea:** **Surface acting** = faking the expected emotion. It leads to stress and burnout more than **deep acting**.
+', solution_md = '**Answer: (B) surface acting.**
+
+### The idea, as a story
+A customer shouts because his bill is wrong. Two clerks:
+
+- **Clerk 1** puts on a smile like a mask. Inside he boils. The face says one thing, the heart another. → **surface acting**
+- **Clerk 2** thinks: "Perhaps he had to pay for medicine this month." His anger goes down, and now the friendly face is **real**. → **deep acting**
+
+In the evening clerk 1 is worn out: he fought against himself for eight hours. Clerk 2 is only tired.
+
+### This question
+*forces a smile while feeling **irritated inside*** → only the surface is changed → **surface acting**. Option **(B)**.
+
+### Why not the others
+- **(A) deep acting** changes the **feeling**, then the face follows. The main trap: remember that *deep* means down to the heart.
+- **(C) reframing** = seeing the matter in a new light. This is what clerk 2 did: the **tool** of deep acting.
+- **(D) stonewalling** = silence and turning away.
+
+### The gap has a name
+The distance between the felt and the shown emotion is called **emotional dissonance**. The larger it is, and the longer it lasts, the nearer is burnout.
+
+### On the theatre stage
+Surface acting = the actor paints tears. Deep acting = he thinks of his dead father, and real tears come.
+
+```remember
+Mask over anger = **surface**. Changing the feeling itself = **deep**. Surface acting burns you out.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22216,11 +23618,69 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of Goleman''s leadership styles is summed up as "People come first"?', 'Which of Goleman''s leadership styles is summed up as "People come first"?
-', '**Idea:** **Affiliative** leaders build harmony and heal rifts.
+', '**Answer: (C) Affiliative.**
+
+### The idea, as a story
+Goleman (2000) studied thousands of managers and found six styles. Like a golfer who has six clubs in the bag, a good leader takes the right one for each shot. Each has a one-line motto:
+
+| Style | Motto |
+|---|---|
+| Visionary (authoritative) | "Come with me" |
+| Coaching | "Try this" |
+| **Affiliative** | **"People come first"** |
+| Democratic | "What do you think?" |
+| Pacesetting | "Do as I do, now" |
+| Commanding (coercive) | "Do what I tell you" |
+
+*Affiliative* comes from *filius*, **son**: he treats the team like a family. (*An affiliated college* is adopted by a university.)
+
+### This question
+"People come first" → **affiliative**. Option **(C)**.
+
+### Why not the others
+- **(A) Pacesetting**: he runs in front and expects all to keep up. Work comes first.
+- **(B) Commanding**: orders.
+- **(D) Visionary**: shows the goal. The nearest trap, because it is the best style overall. But its motto is about the **way**, not about people.
+
+### When is it good?
+After a quarrel, a loss, a hard year: when trust must heal. When is it bad? If it''s the only style: poor work is never corrected, for the boss wants to be loved.
+
+```remember
+**Affiliative** = family (*filius*) = people first. Best mixed with *visionary*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of Goleman''s leadership styles is summed up as "People come first"?'), stem_md = 'Which of Goleman''s leadership styles is summed up as "People come first"?
-', solution_md = '**Idea:** **Affiliative** leaders build harmony and heal rifts.
+', solution_md = '**Answer: (C) Affiliative.**
+
+### The idea, as a story
+Goleman (2000) studied thousands of managers and found six styles. Like a golfer who has six clubs in the bag, a good leader takes the right one for each shot. Each has a one-line motto:
+
+| Style | Motto |
+|---|---|
+| Visionary (authoritative) | "Come with me" |
+| Coaching | "Try this" |
+| **Affiliative** | **"People come first"** |
+| Democratic | "What do you think?" |
+| Pacesetting | "Do as I do, now" |
+| Commanding (coercive) | "Do what I tell you" |
+
+*Affiliative* comes from *filius*, **son**: he treats the team like a family. (*An affiliated college* is adopted by a university.)
+
+### This question
+"People come first" → **affiliative**. Option **(C)**.
+
+### Why not the others
+- **(A) Pacesetting**: he runs in front and expects all to keep up. Work comes first.
+- **(B) Commanding**: orders.
+- **(D) Visionary**: shows the goal. The nearest trap, because it is the best style overall. But its motto is about the **way**, not about people.
+
+### When is it good?
+After a quarrel, a loss, a hard year: when trust must heal. When is it bad? If it''s the only style: poor work is never corrected, for the boss wants to be loved.
+
+```remember
+**Affiliative** = family (*filius*) = people first. Best mixed with *visionary*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22246,11 +23706,63 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which leadership style is most useful in a real crisis but harmful if used every day?', 'Which leadership style is most useful in a real crisis but harmful if used every day?
-', '**Idea:** **Commanding** ("Do what I tell you") gives quick direction in a crisis but damages morale if overused.
+', '**Answer: (C) Commanding.**
+
+### The idea, as a story
+Fire in the substation! Is this the time to ask "What do you all think?" No. One voice: "You, open the breaker. You, call the fire service. All others out!" Everybody is glad that somebody commands.
+
+Next Monday, no fire. The same boss, the same voice: "You, write that. You, don''t ask!" After a month the best people look for another job.
+
+### This question
+Good in a crisis, harmful every day → **commanding** ("Do what I tell you"). Option **(C)**.
+
+### Why not the others
+- **(B) Democratic** is too slow in a crisis. It''s good when there is time and people know the matter.
+- **(A) Coaching** looks at the future of one person; during a fire nobody is coached.
+- **(D) Affiliative** heals **after** the crisis.
+
+### Which styles spoil the mood?
+Goleman found that four make the climate better (visionary, coaching, affiliative, democratic), and two make it worse when used too much: **commanding** and **pacesetting**. This pair is asked too.
+
+### Commanding needs EI as well
+Without *self-control* it turns into mere shouting. A good commander is loud, not angry.
+
+### Words
+Goleman''s first name for it was *coercive*. *Coerce* = force. If you see *coercive style*, it is the same thing.
+
+```remember
+Fire → **commanding**. Every day → poison. Bad pair when overused: **commanding, pacesetting**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which leadership style is most useful in a real crisis but harmful if used every day?'), stem_md = 'Which leadership style is most useful in a real crisis but harmful if used every day?
-', solution_md = '**Idea:** **Commanding** ("Do what I tell you") gives quick direction in a crisis but damages morale if overused.
+', solution_md = '**Answer: (C) Commanding.**
+
+### The idea, as a story
+Fire in the substation! Is this the time to ask "What do you all think?" No. One voice: "You, open the breaker. You, call the fire service. All others out!" Everybody is glad that somebody commands.
+
+Next Monday, no fire. The same boss, the same voice: "You, write that. You, don''t ask!" After a month the best people look for another job.
+
+### This question
+Good in a crisis, harmful every day → **commanding** ("Do what I tell you"). Option **(C)**.
+
+### Why not the others
+- **(B) Democratic** is too slow in a crisis. It''s good when there is time and people know the matter.
+- **(A) Coaching** looks at the future of one person; during a fire nobody is coached.
+- **(D) Affiliative** heals **after** the crisis.
+
+### Which styles spoil the mood?
+Goleman found that four make the climate better (visionary, coaching, affiliative, democratic), and two make it worse when used too much: **commanding** and **pacesetting**. This pair is asked too.
+
+### Commanding needs EI as well
+Without *self-control* it turns into mere shouting. A good commander is loud, not angry.
+
+### Words
+Goleman''s first name for it was *coercive*. *Coerce* = force. If you see *coercive style*, it is the same thing.
+
+```remember
+Fire → **commanding**. Every day → poison. Bad pair when overused: **commanding, pacesetting**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22276,11 +23788,63 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The three signs of burnout described by Christina Maslach are', 'The three signs of burnout described by Christina Maslach are
-', '**Idea:** Burnout = **emotional exhaustion**, **depersonalisation** (cynicism) and **reduced personal accomplishment**.
+', '**Answer: (B) emotional exhaustion, depersonalisation, reduced accomplishment.**
+
+### The idea, as a story
+A young nurse begins full of love. After three years of night shifts:
+
+1. In the morning she has no strength even before work begins → **emotional exhaustion**. The battery is empty.
+2. She speaks of "the kidney in bed 4", no longer of Mrs Das → **depersonalisation** (cynicism). She protects herself: people turn into things.
+3. She thinks, "Nothing I do helps" → **reduced personal accomplishment**.
+
+**Christina Maslach** heard this again and again in her talks with nurses and made the test for it: the *Maslach Burnout Inventory* (MBI, 1981).
+
+### This question
+→ Option **(B)**.
+
+### Why not the others
+- **(A) alarm, resistance, exhaustion** is the main trap: also three, and also with *exhaustion*! These are the stages of **stress** by **Hans Selye** (*General Adaptation Syndrome*).
+- **(C) criticism, contempt, stonewalling**: three of Gottman''s four horsemen.
+- **(D) control, ownership, reach**: parts of the *adversity quotient* (CORE: control, ownership, reach, endurance; Paul Stoltz).
+
+So each wrong option is a real list of someone else.
+
+### Stress or burnout?
+Stress: **too much**: too much pressure, still fighting. Burnout: **not enough** left: no strength, no hope. A holiday helps against stress; against burnout the work itself must change.
+
+```remember
+Empty battery → cold to people → "I''m useless": **Maslach**. Alarm-resistance-exhaustion = **Selye**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The three signs of burnout described by Christina Maslach are'), stem_md = 'The three signs of burnout described by Christina Maslach are
-', solution_md = '**Idea:** Burnout = **emotional exhaustion**, **depersonalisation** (cynicism) and **reduced personal accomplishment**.
+', solution_md = '**Answer: (B) emotional exhaustion, depersonalisation, reduced accomplishment.**
+
+### The idea, as a story
+A young nurse begins full of love. After three years of night shifts:
+
+1. In the morning she has no strength even before work begins → **emotional exhaustion**. The battery is empty.
+2. She speaks of "the kidney in bed 4", no longer of Mrs Das → **depersonalisation** (cynicism). She protects herself: people turn into things.
+3. She thinks, "Nothing I do helps" → **reduced personal accomplishment**.
+
+**Christina Maslach** heard this again and again in her talks with nurses and made the test for it: the *Maslach Burnout Inventory* (MBI, 1981).
+
+### This question
+→ Option **(B)**.
+
+### Why not the others
+- **(A) alarm, resistance, exhaustion** is the main trap: also three, and also with *exhaustion*! These are the stages of **stress** by **Hans Selye** (*General Adaptation Syndrome*).
+- **(C) criticism, contempt, stonewalling**: three of Gottman''s four horsemen.
+- **(D) control, ownership, reach**: parts of the *adversity quotient* (CORE: control, ownership, reach, endurance; Paul Stoltz).
+
+So each wrong option is a real list of someone else.
+
+### Stress or burnout?
+Stress: **too much**: too much pressure, still fighting. Burnout: **not enough** left: no strength, no hope. A holiday helps against stress; against burnout the work itself must change.
+
+```remember
+Empty battery → cold to people → "I''m useless": **Maslach**. Alarm-resistance-exhaustion = **Selye**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22306,11 +23870,63 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Adding everyday sadism to the Dark Triad gives the', 'Adding everyday sadism to the Dark Triad gives the
-', '**Idea:** Narcissism + Machiavellianism + psychopathy + sadism = **Dark Tetrad**.
+', '**Answer: (A) Dark Tetrad.**
+
+### The idea, as a story
+In 2002 **Paulhus and Williams** described three characters whom you don''t want as a boss:
+
+- **Narcissism**: "Look how great I am!" (Narcissus fell in love with his own face in the water.)
+- **Machiavellianism**: cold plans; people are chess pieces. (Machiavelli wrote *The Prince*.)
+- **Psychopathy**: no pity, no fear, quick acts.
+
+Together: *Dark **Tri**ad*. *Tri* = 3. Later researchers added a fourth: **everyday sadism**: he **enjoys** it when others suffer, such as online trolls. 3 + 1 = 4: *Dark **Tetr**ad*.
+
+### This question
+Triad + sadism → **Dark Tetrad**. Option **(A)**.
+
+### Why not the others
+- **(B) Big Five** = OCEAN, normal character.
+- **(C) Four Horsemen** = Gottman''s four signs in a marriage. Also four and also dark: the nearest trap.
+- **(D) Johari window** = four panes. Again four!
+
+So "four" alone isn''t enough. The number **words** help: *tri* 3, *tetra* 4, *penta* 5. *Tetrahedron, tetrode* (a valve with four electrodes, after the triode): you know it from electronics.
+
+### Link with EI
+A Machiavellian may read feelings very well, and uses it to deceive. This is the *dark side of EI*: the skill is neutral, like a knife.
+
+```remember
+**Tri**ad 3 + sadism = **Tetr**ad 4. (Triode, tetrode!)
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Adding everyday sadism to the Dark Triad gives the'), stem_md = 'Adding everyday sadism to the Dark Triad gives the
-', solution_md = '**Idea:** Narcissism + Machiavellianism + psychopathy + sadism = **Dark Tetrad**.
+', solution_md = '**Answer: (A) Dark Tetrad.**
+
+### The idea, as a story
+In 2002 **Paulhus and Williams** described three characters whom you don''t want as a boss:
+
+- **Narcissism**: "Look how great I am!" (Narcissus fell in love with his own face in the water.)
+- **Machiavellianism**: cold plans; people are chess pieces. (Machiavelli wrote *The Prince*.)
+- **Psychopathy**: no pity, no fear, quick acts.
+
+Together: *Dark **Tri**ad*. *Tri* = 3. Later researchers added a fourth: **everyday sadism**: he **enjoys** it when others suffer, such as online trolls. 3 + 1 = 4: *Dark **Tetr**ad*.
+
+### This question
+Triad + sadism → **Dark Tetrad**. Option **(A)**.
+
+### Why not the others
+- **(B) Big Five** = OCEAN, normal character.
+- **(C) Four Horsemen** = Gottman''s four signs in a marriage. Also four and also dark: the nearest trap.
+- **(D) Johari window** = four panes. Again four!
+
+So "four" alone isn''t enough. The number **words** help: *tri* 3, *tetra* 4, *penta* 5. *Tetrahedron, tetrode* (a valve with four electrodes, after the triode): you know it from electronics.
+
+### Link with EI
+A Machiavellian may read feelings very well, and uses it to deceive. This is the *dark side of EI*: the skill is neutral, like a knife.
+
+```remember
+**Tri**ad 3 + sadism = **Tetr**ad 4. (Triode, tetrode!)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22336,11 +23952,77 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the Thomas–Kilmann model, the conflict style that is high on both your own goals and the other person''s goals is', 'In the Thomas–Kilmann model, the conflict style that is high on both your own goals and the other person''s goals is
-', '**Idea:** **Collaborating** looks for a solution that fully meets both sides'' needs; it needs the most EI.
+', '**Answer: (D) collaborating.**
+
+### The idea, as a story
+Two sisters fight for one orange. The famous story of negotiation:
+
+- They cut it in two. Fair, isn''t it? → **compromise**: each gets half.
+- But then someone **asks**: "What do you need it for?" One wants the **juice**, the other only the **peel** for a cake! Now each can have 100% → **collaboration**.
+
+### This question
+High on my goals **and** high on yours → **collaborating**. Option **(D)**.
+
+### Why not the others
+Thomas and Kilmann (1974) drew two axes: *assertive* (my goals) and *cooperative* (your goals):
+
+| | Your goals low | Your goals high |
+|---|---|---|
+| **My goals high** | competing (A) | **collaborating (D)** |
+| **My goals low** | avoiding (B) | accommodating |
+
+- **(C) compromising** sits in the **middle**: medium, medium. The main trap: it sounds fair, but both lose something.
+
+### No style is always best
+- *competing*: emergency, safety rules
+- *avoiding*: a trifle, or tempers are hot
+- *accommodating*: you''re wrong, or peace matters more
+- *compromising*: little time, equal strength
+- *collaborating*: important matter, time and trust are there
+
+### In numbers
+Compromise = 50 + 50. Collaboration = 100 + 100. Competing = 100 + 0.
+
+```remember
+One wants juice, one wants peel: **collaborating = win-win**. Half the orange = compromise.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the Thomas–Kilmann model, the conflict style that is high on both your own goals and the other person''s goals is'), stem_md = 'In the Thomas–Kilmann model, the conflict style that is high on both your own goals and the other person''s goals is
-', solution_md = '**Idea:** **Collaborating** looks for a solution that fully meets both sides'' needs; it needs the most EI.
+', solution_md = '**Answer: (D) collaborating.**
+
+### The idea, as a story
+Two sisters fight for one orange. The famous story of negotiation:
+
+- They cut it in two. Fair, isn''t it? → **compromise**: each gets half.
+- But then someone **asks**: "What do you need it for?" One wants the **juice**, the other only the **peel** for a cake! Now each can have 100% → **collaboration**.
+
+### This question
+High on my goals **and** high on yours → **collaborating**. Option **(D)**.
+
+### Why not the others
+Thomas and Kilmann (1974) drew two axes: *assertive* (my goals) and *cooperative* (your goals):
+
+| | Your goals low | Your goals high |
+|---|---|---|
+| **My goals high** | competing (A) | **collaborating (D)** |
+| **My goals low** | avoiding (B) | accommodating |
+
+- **(C) compromising** sits in the **middle**: medium, medium. The main trap: it sounds fair, but both lose something.
+
+### No style is always best
+- *competing*: emergency, safety rules
+- *avoiding*: a trifle, or tempers are hot
+- *accommodating*: you''re wrong, or peace matters more
+- *compromising*: little time, equal strength
+- *collaborating*: important matter, time and trust are there
+
+### In numbers
+Compromise = 50 + 50. Collaboration = 100 + 100. Competing = 100 + 0.
+
+```remember
+One wants juice, one wants peel: **collaborating = win-win**. Half the orange = compromise.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22366,11 +24048,55 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The brain''s ability to change its connections with practice, which explains why EI can be improved, is called', 'The brain''s ability to change its connections with practice, which explains why EI can be improved, is called
-', '**Idea:** **Neuroplasticity**: repeated practice strengthens new pathways, such as pausing before reacting.
+', '**Answer: (B) neuroplasticity.**
+
+### The idea, as a story
+Walk across a field of grass once: no trace. Walk there every day for a month: a **path**. Leave it for a year: the grass comes back.
+
+The brain is such a field. Nerve cells that work together often join more firmly: *"Cells that fire together, wire together"* (the idea of Donald **Hebb**, 1949). In London, taxi drivers who learnt 25,000 streets by heart had a larger part of the *hippocampus*, the brain''s map room.
+
+So: he who practises to breathe three times before answering, builds a path. After some months the calm answer comes by itself.
+
+### This question
+The brain changes with practice → **neuroplasticity**. *Neuro* = nerve, *plastic* = can be formed, like clay. Option **(B)**.
+
+### Why not the others
+- **(A) homeostasis** = the body keeps things **constant**: temperature 37 °C, sugar. It''s the opposite thought: *no change*. The main trap.
+- **(C) dissociation** = the mind steps away from a shock.
+- **(D) catharsis** = letting feelings out, as when one cries in a film.
+
+### Why it matters for EI
+IQ changes little after youth. EI can be **trained** at any age, for the path between the *thinking brain* (prefrontal cortex) and the *alarm* (amygdala) grows with use. But slowly: weeks and months, not one lecture.
+
+```remember
+**Plastic = can be shaped.** Every day over the grass = a path. **Neuroplasticity**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The brain''s ability to change its connections with practice, which explains why EI can be improved, is called'), stem_md = 'The brain''s ability to change its connections with practice, which explains why EI can be improved, is called
-', solution_md = '**Idea:** **Neuroplasticity**: repeated practice strengthens new pathways, such as pausing before reacting.
+', solution_md = '**Answer: (B) neuroplasticity.**
+
+### The idea, as a story
+Walk across a field of grass once: no trace. Walk there every day for a month: a **path**. Leave it for a year: the grass comes back.
+
+The brain is such a field. Nerve cells that work together often join more firmly: *"Cells that fire together, wire together"* (the idea of Donald **Hebb**, 1949). In London, taxi drivers who learnt 25,000 streets by heart had a larger part of the *hippocampus*, the brain''s map room.
+
+So: he who practises to breathe three times before answering, builds a path. After some months the calm answer comes by itself.
+
+### This question
+The brain changes with practice → **neuroplasticity**. *Neuro* = nerve, *plastic* = can be formed, like clay. Option **(B)**.
+
+### Why not the others
+- **(A) homeostasis** = the body keeps things **constant**: temperature 37 °C, sugar. It''s the opposite thought: *no change*. The main trap.
+- **(C) dissociation** = the mind steps away from a shock.
+- **(D) catharsis** = letting feelings out, as when one cries in a film.
+
+### Why it matters for EI
+IQ changes little after youth. EI can be **trained** at any age, for the path between the *thinking brain* (prefrontal cortex) and the *alarm* (amygdala) grows with use. But slowly: weeks and months, not one lecture.
+
+```remember
+**Plastic = can be shaped.** Every day over the grass = a path. **Neuroplasticity**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22396,11 +24122,63 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Goleman''s first step for building emotional intelligence at work is', 'Goleman''s first step for building emotional intelligence at work is
-', '**Idea:** Goleman: **assessment** first, then choose one skill, then practise it with feedback over months.
+', '**Answer: (B) assessment, ideally by 360-degree feedback.**
+
+### The idea, as a story
+A doctor who gives medicine before he has examined you is a bad doctor. Goleman says the same about training: first find out **where the person stands**.
+
+But whom do you ask? The person himself? He says: "I listen very well." His team laughs. So ask **all around**: boss above, colleagues beside, juniors below, and himself. That''s a full circle: **360 degrees**.
+
+### This question
+First step → **assessment, ideally by 360-degree feedback**. Option **(B)**.
+
+### Why not the others
+- **(A) a one-day lecture** is what most companies do. It teaches the thinking brain; habits sit deeper and need months. The main trap, because it is so common.
+- **(C) hiring a new team**: then nobody has learnt anything.
+- **(D) a personality test** tells what you **are** like; feedback tells how you **act** on others.
+
+### The steps
+1. **Assess**: where am I? (360°)
+2. **Choose one** skill, such as listening. Not ten.
+3. **Practise** in daily work, again and again.
+4. **Feedback** and support from someone you trust.
+5. Go on for **months**.
+
+You prepare for GATE in the same way: a mock first, then the weak chapter, practice, analysis, again.
+
+```remember
+No medicine before the **check-up**. 360° = boss, colleagues, juniors, self.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Goleman''s first step for building emotional intelligence at work is'), stem_md = 'Goleman''s first step for building emotional intelligence at work is
-', solution_md = '**Idea:** Goleman: **assessment** first, then choose one skill, then practise it with feedback over months.
+', solution_md = '**Answer: (B) assessment, ideally by 360-degree feedback.**
+
+### The idea, as a story
+A doctor who gives medicine before he has examined you is a bad doctor. Goleman says the same about training: first find out **where the person stands**.
+
+But whom do you ask? The person himself? He says: "I listen very well." His team laughs. So ask **all around**: boss above, colleagues beside, juniors below, and himself. That''s a full circle: **360 degrees**.
+
+### This question
+First step → **assessment, ideally by 360-degree feedback**. Option **(B)**.
+
+### Why not the others
+- **(A) a one-day lecture** is what most companies do. It teaches the thinking brain; habits sit deeper and need months. The main trap, because it is so common.
+- **(C) hiring a new team**: then nobody has learnt anything.
+- **(D) a personality test** tells what you **are** like; feedback tells how you **act** on others.
+
+### The steps
+1. **Assess**: where am I? (360°)
+2. **Choose one** skill, such as listening. Not ten.
+3. **Practise** in daily work, again and again.
+4. **Feedback** and support from someone you trust.
+5. Go on for **months**.
+
+You prepare for GATE in the same way: a mock first, then the weak chapter, practice, analysis, again.
+
+```remember
+No medicine before the **check-up**. 360° = boss, colleagues, juniors, self.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22426,11 +24204,57 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Walter Mischel''s marshmallow test studied children''s ability to', 'Walter Mischel''s marshmallow test studied children''s ability to
-', '**Idea:** The **marshmallow test** studied **delay of gratification** (impulse control), which Goleman linked to EI.
+', '**Answer: (B) delay gratification.**
+
+### The idea, as a story
+Stanford, around 1970. A child of four sits at a table. On it: **one** marshmallow. The man says: "You may eat it now. But if you wait until I''m back, you get **two**." He goes out for 15 minutes.
+
+Some eat at once. Others cover their eyes, sing, turn the chair round. **Walter Mischel** watched through a glass. The waiting children weren''t stronger: they knew **tricks** to look away.
+
+### This question
+To wait now for more later → **delay gratification**. *Gratification* = getting what you wish. Option **(B)**.
+
+### Why not the others
+- **(A) recognise faces**, **(C) solve puzzles quickly**, **(D) remember words** are other tests of small children. Here nothing had to be solved; the child had only to **wait**.
+
+### What became of them?
+The first studies said: those who waited had better school marks and fewer problems years later. Goleman made this famous in his book as proof for impulse control. A larger study in **2018** found the link much weaker, once the family''s money and home are counted. A child who has often been disappointed by grown-ups is wise to eat at once!
+
+So: the test is a classic, but be careful with big claims.
+
+### Use the trick yourself
+Phone in another room = marshmallow under a cloth. Not stronger will, but less sight.
+
+```remember
+One now or **two later** → **delay of gratification**: Walter **Mischel**, marsh**m**allow.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Walter Mischel''s marshmallow test studied children''s ability to'), stem_md = 'Walter Mischel''s marshmallow test studied children''s ability to
-', solution_md = '**Idea:** The **marshmallow test** studied **delay of gratification** (impulse control), which Goleman linked to EI.
+', solution_md = '**Answer: (B) delay gratification.**
+
+### The idea, as a story
+Stanford, around 1970. A child of four sits at a table. On it: **one** marshmallow. The man says: "You may eat it now. But if you wait until I''m back, you get **two**." He goes out for 15 minutes.
+
+Some eat at once. Others cover their eyes, sing, turn the chair round. **Walter Mischel** watched through a glass. The waiting children weren''t stronger: they knew **tricks** to look away.
+
+### This question
+To wait now for more later → **delay gratification**. *Gratification* = getting what you wish. Option **(B)**.
+
+### Why not the others
+- **(A) recognise faces**, **(C) solve puzzles quickly**, **(D) remember words** are other tests of small children. Here nothing had to be solved; the child had only to **wait**.
+
+### What became of them?
+The first studies said: those who waited had better school marks and fewer problems years later. Goleman made this famous in his book as proof for impulse control. A larger study in **2018** found the link much weaker, once the family''s money and home are counted. A child who has often been disappointed by grown-ups is wise to eat at once!
+
+So: the test is a classic, but be careful with big claims.
+
+### Use the trick yourself
+Phone in another room = marshmallow under a cloth. Not stronger will, but less sight.
+
+```remember
+One now or **two later** → **delay of gratification**: Walter **Mischel**, marsh**m**allow.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22456,11 +24280,61 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '"Name it to tame it" refers to which way of calming a strong emotion?', '"Name it to tame it" refers to which way of calming a strong emotion?
-', '**Idea:** **Affect labelling**: naming a feeling precisely calms the amygdala.
+', '**Answer: (B) Putting the feeling into words (affect labelling).**
+
+### The idea, as a story
+Something stirs behind the curtain at night: terrible! You put on the light: the cat. What has a name frightens less.
+
+It''s the same with a feeling. "I feel bad" is a shadow. "I''m **ashamed**, because I forgot his name" is a cat. In brain scans (Matthew **Lieberman**, 2007) people looked at angry faces. When they put the feeling into a **word**, the alarm centre, the *amygdala*, became quieter, and the thinking part in front woke up.
+
+The rhyme *"Name it to tame it"* comes from the psychiatrist **Dan Siegel**.
+
+### This question
+To name = to put into words → **affect labelling** (*affect* = feeling, *label* = name tag). Option **(B)**.
+
+### Why not the others
+- **(A) Ignoring the feeling**: suppressed, it goes on working inside; pulse and blood pressure stay high.
+- **(C) Venting anger loudly**: the main trap, for many believe that "letting off steam" helps. Studies show the reverse: anger is practised and grows.
+- **(D) Changing the subject**: helps for a short while only.
+
+### The finer the word, the better
+Not only *angry*: *annoyed? disappointed? humiliated? jealous?* This skill is called **emotional granularity**. Each word asks for another step.
+
+### Try it
+Before a test: "I''m nervous, because this matters to me." Say it, breathe out, begin.
+
+```remember
+A shadow with a name is only a cat: **name it to tame it = affect labelling**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '"Name it to tame it" refers to which way of calming a strong emotion?'), stem_md = '"Name it to tame it" refers to which way of calming a strong emotion?
-', solution_md = '**Idea:** **Affect labelling**: naming a feeling precisely calms the amygdala.
+', solution_md = '**Answer: (B) Putting the feeling into words (affect labelling).**
+
+### The idea, as a story
+Something stirs behind the curtain at night: terrible! You put on the light: the cat. What has a name frightens less.
+
+It''s the same with a feeling. "I feel bad" is a shadow. "I''m **ashamed**, because I forgot his name" is a cat. In brain scans (Matthew **Lieberman**, 2007) people looked at angry faces. When they put the feeling into a **word**, the alarm centre, the *amygdala*, became quieter, and the thinking part in front woke up.
+
+The rhyme *"Name it to tame it"* comes from the psychiatrist **Dan Siegel**.
+
+### This question
+To name = to put into words → **affect labelling** (*affect* = feeling, *label* = name tag). Option **(B)**.
+
+### Why not the others
+- **(A) Ignoring the feeling**: suppressed, it goes on working inside; pulse and blood pressure stay high.
+- **(C) Venting anger loudly**: the main trap, for many believe that "letting off steam" helps. Studies show the reverse: anger is practised and grows.
+- **(D) Changing the subject**: helps for a short while only.
+
+### The finer the word, the better
+Not only *angry*: *annoyed? disappointed? humiliated? jealous?* This skill is called **emotional granularity**. Each word asks for another step.
+
+### Try it
+Before a test: "I''m nervous, because this matters to me." Say it, breathe out, begin.
+
+```remember
+A shadow with a name is only a cat: **name it to tame it = affect labelling**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22486,15 +24360,65 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The state of complete absorption in a task, which Goleman called EI at its best, was described by', 'The state of complete absorption in a task, which Goleman called EI at its best, was described by
-', '**Idea:** **Csikszentmihalyi** described **flow**: full absorption when challenge matches skill.
+', '**Answer: (A) Mihaly Csikszentmihalyi.**
 
-**Also remember:** Kabat-Zinn = mindfulness (MBSR); Beck = CBT; Ekman = basic emotions.
+### The idea, as a story
+You''re at a circuit problem, and it''s just hard enough. You look up: two hours have gone, the tea is cold. You didn''t notice hunger, noise or time. The Hungarian-American psychologist **Mihaly Csikszentmihalyi** asked climbers, surgeons and chess players about such hours. Many said: "It was like being carried by a river." So he called it **flow** (book: 1990).
+
+### This question
+Complete absorption → flow → **Csikszentmihalyi**. Option **(A)**.
+
+### Why not the others
+- **(B) Jon Kabat-Zinn** = **mindfulness** (MBSR). The nearest trap: also full attention. But in mindfulness you **watch** yourself; in flow you **forget** yourself.
+- **(C) Aaron Beck** = **cognitive therapy** (CBT): changing wrong thoughts.
+- **(D) Paul Ekman** = six **basic emotions** in the face, the same all over the world.
+
+### When does it come?
+| Task | Skill | You feel |
+|---|---|---|
+| too hard | low | fear |
+| too easy | high | boredom |
+| **just hard enough** | **matching** | **flow** |
+
+You also need a clear goal and quick feedback. This is why good practice questions go from easy to hard, with the solution at once.
+
+### The name
+Say: *chick-sent-me-high*. *"The **chick sent me high**"*: like being lifted up in flow.
+
+```remember
+*Chick-sent-me-high* → **flow**: challenge = skill, time disappears.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-062', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The state of complete absorption in a task, which Goleman called EI at its best, was described by'), stem_md = 'The state of complete absorption in a task, which Goleman called EI at its best, was described by
-', solution_md = '**Idea:** **Csikszentmihalyi** described **flow**: full absorption when challenge matches skill.
+', solution_md = '**Answer: (A) Mihaly Csikszentmihalyi.**
 
-**Also remember:** Kabat-Zinn = mindfulness (MBSR); Beck = CBT; Ekman = basic emotions.
+### The idea, as a story
+You''re at a circuit problem, and it''s just hard enough. You look up: two hours have gone, the tea is cold. You didn''t notice hunger, noise or time. The Hungarian-American psychologist **Mihaly Csikszentmihalyi** asked climbers, surgeons and chess players about such hours. Many said: "It was like being carried by a river." So he called it **flow** (book: 1990).
+
+### This question
+Complete absorption → flow → **Csikszentmihalyi**. Option **(A)**.
+
+### Why not the others
+- **(B) Jon Kabat-Zinn** = **mindfulness** (MBSR). The nearest trap: also full attention. But in mindfulness you **watch** yourself; in flow you **forget** yourself.
+- **(C) Aaron Beck** = **cognitive therapy** (CBT): changing wrong thoughts.
+- **(D) Paul Ekman** = six **basic emotions** in the face, the same all over the world.
+
+### When does it come?
+| Task | Skill | You feel |
+|---|---|---|
+| too hard | low | fear |
+| too easy | high | boredom |
+| **just hard enough** | **matching** | **flow** |
+
+You also need a clear goal and quick feedback. This is why good practice questions go from easy to hard, with the solution at once.
+
+### The name
+Say: *chick-sent-me-high*. *"The **chick sent me high**"*: like being lifted up in flow.
+
+```remember
+*Chick-sent-me-high* → **flow**: challenge = skill, time disappears.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22520,11 +24444,75 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which is NOT one of CASEL''s five social and emotional learning competencies?', 'Which is NOT one of CASEL''s five social and emotional learning competencies?
-', '**Idea:** CASEL''s five: self-awareness, self-management, social awareness, relationship skills, **responsible decision-making**. Logical reasoning is not one.
+', '**Answer: (D) Logical reasoning.**
+
+### The idea, as a story
+Schools teach sums and spelling. Who teaches a child what to do with anger in the break? In 1994 some people in the USA, Goleman among them, founded **CASEL** to bring this into schools: *social and emotional learning*, SEL. They named five skills. Draw a child on a playground:
+
+1. It knows what it feels → **self-awareness**
+2. It can calm down → **self-management**
+3. It sees that another child is sad → **social awareness**
+4. It can play and share → **relationship skills**
+5. It thinks before it throws the stone → **responsible decision-making**
+
+### This question
+**NOT** one of the five → **Logical reasoning**. Option **(D)**.
+
+### Why not the others
+**(A), (B), (C)** are on the list. The main trap is **(B) Responsible decision-making**: it doesn''t sound emotional at all, so many think that it''s the stranger. But it is just what CASEL **added** to Goleman''s four.
+
+### Compare
+| Goleman (later form) | CASEL |
+|---|---|
+| self-awareness | self-awareness |
+| self-management | self-management |
+| social awareness | social awareness |
+| relationship management | relationship skills |
+| | **+ responsible decision-making** |
+
+So: learn Goleman''s four, add one, and you have CASEL.
+
+Logical reasoning belongs to IQ. It is taught in schools anyway.
+
+```remember
+**CASEL = Goleman''s 4 + responsible decisions.** Read the word **NOT** first.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsei-p-063', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which is NOT one of CASEL''s five social and emotional learning competencies?'), stem_md = 'Which is NOT one of CASEL''s five social and emotional learning competencies?
-', solution_md = '**Idea:** CASEL''s five: self-awareness, self-management, social awareness, relationship skills, **responsible decision-making**. Logical reasoning is not one.
+', solution_md = '**Answer: (D) Logical reasoning.**
+
+### The idea, as a story
+Schools teach sums and spelling. Who teaches a child what to do with anger in the break? In 1994 some people in the USA, Goleman among them, founded **CASEL** to bring this into schools: *social and emotional learning*, SEL. They named five skills. Draw a child on a playground:
+
+1. It knows what it feels → **self-awareness**
+2. It can calm down → **self-management**
+3. It sees that another child is sad → **social awareness**
+4. It can play and share → **relationship skills**
+5. It thinks before it throws the stone → **responsible decision-making**
+
+### This question
+**NOT** one of the five → **Logical reasoning**. Option **(D)**.
+
+### Why not the others
+**(A), (B), (C)** are on the list. The main trap is **(B) Responsible decision-making**: it doesn''t sound emotional at all, so many think that it''s the stranger. But it is just what CASEL **added** to Goleman''s four.
+
+### Compare
+| Goleman (later form) | CASEL |
+|---|---|
+| self-awareness | self-awareness |
+| self-management | self-management |
+| social awareness | social awareness |
+| relationship management | relationship skills |
+| | **+ responsible decision-making** |
+
+So: learn Goleman''s four, add one, and you have CASEL.
+
+Logical reasoning belongs to IQ. It is taught in schools anyway.
+
+```remember
+**CASEL = Goleman''s 4 + responsible decisions.** Read the word **NOT** first.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsei-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -22550,11 +24538,69 @@ Autism, DSM-5: **3 levels** = support, substantial, very substantial. More numbe
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In Boyatzis''s intentional change theory, the first discovery is the', 'In Boyatzis''s intentional change theory, the first discovery is the
-', '**Idea:** Change starts with the **ideal self**: a positive vision of who you want to be. Then the real self, a learning agenda, practice, and supportive relationships.
+', '**Answer: (B) ideal self.**
+
+### The idea, as a story
+Two people want to become calmer. One says: "My boss told me I''m too loud. I must stop it." He begins with the **fault**, loses heart after two weeks. The other says: "I want to be the father to whom my son comes when he has a problem." He begins with a **dream**. When it gets hard, the dream pulls him on.
+
+**Richard Boyatzis** saw this in long studies: lasting change begins not with what is wrong, but with whom you **want to be**.
+
+### This question
+First discovery → the **ideal self**. Option **(B)**.
+
+### Why not the others
+- **(A) real self** = who I am today. It''s the **second** step. The main trap, for in most office training one begins with the faults.
+- **(C) learning agenda** = the plan, third.
+- **(D) feedback loop** isn''t one of the five; feedback helps in step two.
+
+### The five discoveries
+1. **Ideal self**: who do I want to be?
+2. **Real self**: who am I? Where is the gap?
+3. **Learning agenda**: my plan to close it
+4. **Practice**: try the new way, again and again
+5. **Relationships** that support me (in some books placed in the centre)
+
+*Dream → mirror → plan → practice → friends.*
+
+### Engineers know it
+Set point first, then measure the actual value, then work on the **error**. Without a set point no controller works.
+
+```remember
+First the **dream** (ideal self), then the mirror (real self), then the plan.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsei-p-064', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In Boyatzis''s intentional change theory, the first discovery is the'), stem_md = 'In Boyatzis''s intentional change theory, the first discovery is the
-', solution_md = '**Idea:** Change starts with the **ideal self**: a positive vision of who you want to be. Then the real self, a learning agenda, practice, and supportive relationships.
+', solution_md = '**Answer: (B) ideal self.**
+
+### The idea, as a story
+Two people want to become calmer. One says: "My boss told me I''m too loud. I must stop it." He begins with the **fault**, loses heart after two weeks. The other says: "I want to be the father to whom my son comes when he has a problem." He begins with a **dream**. When it gets hard, the dream pulls him on.
+
+**Richard Boyatzis** saw this in long studies: lasting change begins not with what is wrong, but with whom you **want to be**.
+
+### This question
+First discovery → the **ideal self**. Option **(B)**.
+
+### Why not the others
+- **(A) real self** = who I am today. It''s the **second** step. The main trap, for in most office training one begins with the faults.
+- **(C) learning agenda** = the plan, third.
+- **(D) feedback loop** isn''t one of the five; feedback helps in step two.
+
+### The five discoveries
+1. **Ideal self**: who do I want to be?
+2. **Real self**: who am I? Where is the gap?
+3. **Learning agenda**: my plan to close it
+4. **Practice**: try the new way, again and again
+5. **Relationships** that support me (in some books placed in the centre)
+
+*Dream → mirror → plan → practice → friends.*
+
+### Engineers know it
+Set point first, then measure the actual value, then work on the **error**. Without a set point no controller works.
+
+```remember
+First the **dream** (ideal self), then the mirror (real self), then the plan.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsei-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29342,15 +31388,59 @@ In *the quality of the mangoes* we cover *of the mangoes*, and *quality* is left
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct option: He is one of those writers who won the award twice.', 'Choose the correct option: He is one of those writers who ___ won the award twice.
-', '**Idea:** *who* stands for *writers* (plural), the noun just before it, so the verb is plural: *have*.
+', '**Answer: (B) have.**
 
-**Trap:** Matching the verb with *one*.
+### The idea
+A verb must match its subject. In a long sentence there can be two persons in the picture, so ask first: **who** does the action?
+
+*Who* is an empty bag. It takes the number of the word just before it.
+
+### This question, step by step
+1. The word just before *who* is **writers**. That is plural, so *who* is plural here.
+2. *Writers who ___ won the award twice*: *They have won*.
+3. **have**. Option **(B)**.
+
+### Think of the picture
+There is a club of writers. All of them **have** won twice. He is one member of that club. So "won twice" describes the whole club, not only him.
+
+### Why not the others
+- **(A) has** matches *one*. This is the main trap, because *one* stands near the front and shouts loudest.
+- **(C) is having** and **(D) was having**: *have won* is a finished result. We never say *is having won*.
+
+### When is it singular?
+*He is **the only one** of the writers who **has** won twice.* Now the club has just one winner, so *who* means *the only one*.
+
+```remember
+**One of those who** + plural verb. **The only one of those who** + singular verb. Look at the word just before *who*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct option: He is one of those writers who won the award twice.'), stem_md = 'Choose the correct option: He is one of those writers who ___ won the award twice.
-', solution_md = '**Idea:** *who* stands for *writers* (plural), the noun just before it, so the verb is plural: *have*.
+', solution_md = '**Answer: (B) have.**
 
-**Trap:** Matching the verb with *one*.
+### The idea
+A verb must match its subject. In a long sentence there can be two persons in the picture, so ask first: **who** does the action?
+
+*Who* is an empty bag. It takes the number of the word just before it.
+
+### This question, step by step
+1. The word just before *who* is **writers**. That is plural, so *who* is plural here.
+2. *Writers who ___ won the award twice*: *They have won*.
+3. **have**. Option **(B)**.
+
+### Think of the picture
+There is a club of writers. All of them **have** won twice. He is one member of that club. So "won twice" describes the whole club, not only him.
+
+### Why not the others
+- **(A) has** matches *one*. This is the main trap, because *one* stands near the front and shouts loudest.
+- **(C) is having** and **(D) was having**: *have won* is a finished result. We never say *is having won*.
+
+### When is it singular?
+*He is **the only one** of the writers who **has** won twice.* Now the club has just one winner, so *who* means *the only one*.
+
+```remember
+**One of those who** + plural verb. **The only one of those who** + singular verb. Look at the word just before *who*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -29944,15 +32034,55 @@ No *-ing* for: **know, believe, understand, like, love, hate, want, need, own, b
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct form: The snake the farmer before anyone could help.', 'Choose the correct form: The snake ___ the farmer before anyone could help.
-', '**Idea:** Past perfect = had + V3; the V3 of *bite* is *bitten*.
+', '**Answer: (B) had bitten.**
 
-**Trap:** *bit* is the past (V2), not the V3.
+### The idea
+English verbs have three forms: *bite, bit, bitten*. V2 (*bit*) works alone: *The snake bit him.* V3 (*bitten*) needs a helper: *has, had, was*.
+
+And why *had*? Two things happened in the past. The one that happened **first** takes *had* + V3.
+
+### This question, step by step
+1. First: the snake bit the farmer. Second: people tried to help, but too late.
+2. The earlier action takes *had* + V3.
+3. V3 of *bite* is **bitten**: *had bitten*. Option **(B)**.
+
+### Why not the others
+- **(C) had bit**: the right helper, but the wrong form. This is the main trap, because *bit* sounds natural.
+- **(A) has bit**: wrong form again, and *has* belongs to now, not to an old story.
+- **(D) was bitten**: then the farmer would have bitten the snake!
+
+### The same family
+*hide, hid, hidden*; *write, wrote, written*; *ride, rode, ridden*; *break, broke, broken*; *forget, forgot, forgotten*. In each one the helper calls for the last form.
+
+```remember
+After *has, have, had, was*: always **V3**. Two past actions: the earlier one takes **had + V3**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct form: The snake the farmer before anyone could help.'), stem_md = 'Choose the correct form: The snake ___ the farmer before anyone could help.
-', solution_md = '**Idea:** Past perfect = had + V3; the V3 of *bite* is *bitten*.
+', solution_md = '**Answer: (B) had bitten.**
 
-**Trap:** *bit* is the past (V2), not the V3.
+### The idea
+English verbs have three forms: *bite, bit, bitten*. V2 (*bit*) works alone: *The snake bit him.* V3 (*bitten*) needs a helper: *has, had, was*.
+
+And why *had*? Two things happened in the past. The one that happened **first** takes *had* + V3.
+
+### This question, step by step
+1. First: the snake bit the farmer. Second: people tried to help, but too late.
+2. The earlier action takes *had* + V3.
+3. V3 of *bite* is **bitten**: *had bitten*. Option **(B)**.
+
+### Why not the others
+- **(C) had bit**: the right helper, but the wrong form. This is the main trap, because *bit* sounds natural.
+- **(A) has bit**: wrong form again, and *has* belongs to now, not to an old story.
+- **(D) was bitten**: then the farmer would have bitten the snake!
+
+### The same family
+*hide, hid, hidden*; *write, wrote, written*; *ride, rode, ridden*; *break, broke, broken*; *forget, forgot, forgotten*. In each one the helper calls for the last form.
+
+```remember
+After *has, have, had, was*: always **V3**. Two past actions: the earlier one takes **had + V3**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30214,11 +32344,79 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the sentence: If it rains tomorrow, we the match.', 'Complete the sentence: If it rains tomorrow, we ___ the match.
-', '**Idea:** A real, possible future: *if* + present, main clause *will* + V1.
+', '**Answer: (B) will cancel.**
+
+### The idea
+An *if* sentence has two halves: a condition and a result. How sure is the speaker? The tense tells us.
+
+Rain tomorrow is quite **possible**. So this is a real plan, not a dream. For a real future we use:
+
+```formula
+**If** + present, ... **will** + V1
+```
+
+### This question, step by step
+1. The *if* half has *rains*: present form. So it is the real type.
+2. The other half must take *will* + V1.
+3. **will cancel**. Option **(B)**.
+
+### Why not "if it will rain"?
+*If* already points to the future. One *will* in the sentence is enough, and it goes to the result.
+
+### Why not the others
+- **(A) would cancel** goes with *If it **rained***: the speaker thinks rain is unlikely. This is the main trap.
+- **(C) had cancelled** and **(D) cancelled** are past, but tomorrow hasn''t come yet.
+
+### The three steps, from real to impossible
+| If half | Result half | Meaning |
+|---|---|---|
+| rains | will cancel | possible |
+| rained | would cancel | unlikely |
+| had rained | would have cancelled | too late now |
+
+Each time, both halves go one step back together.
+
+```remember
+**Present** in the *if* half → **will** in the other half.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: If it rains tomorrow, we the match.'), stem_md = 'Complete the sentence: If it rains tomorrow, we ___ the match.
-', solution_md = '**Idea:** A real, possible future: *if* + present, main clause *will* + V1.
+', solution_md = '**Answer: (B) will cancel.**
+
+### The idea
+An *if* sentence has two halves: a condition and a result. How sure is the speaker? The tense tells us.
+
+Rain tomorrow is quite **possible**. So this is a real plan, not a dream. For a real future we use:
+
+```formula
+**If** + present, ... **will** + V1
+```
+
+### This question, step by step
+1. The *if* half has *rains*: present form. So it is the real type.
+2. The other half must take *will* + V1.
+3. **will cancel**. Option **(B)**.
+
+### Why not "if it will rain"?
+*If* already points to the future. One *will* in the sentence is enough, and it goes to the result.
+
+### Why not the others
+- **(A) would cancel** goes with *If it **rained***: the speaker thinks rain is unlikely. This is the main trap.
+- **(C) had cancelled** and **(D) cancelled** are past, but tomorrow hasn''t come yet.
+
+### The three steps, from real to impossible
+| If half | Result half | Meaning |
+|---|---|---|
+| rains | will cancel | possible |
+| rained | would cancel | unlikely |
+| had rained | would have cancelled | too late now |
+
+Each time, both halves go one step back together.
+
+```remember
+**Present** in the *if* half → **will** in the other half.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30244,11 +32442,65 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the sentence: If I you, I would accept the offer.', 'Complete the sentence: If I ___ you, I would accept the offer.
-', '**Idea:** An unreal present takes the past subjunctive *were* for every subject.
+', '**Answer: (C) were.**
+
+### The idea
+Can I ever be you? No. This is pure imagination. English shows "not real" by going **one step back** in tense: a talk about now uses a past form.
+
+And there is one special habit. In an unreal wish, *be* becomes **were** for everybody: *if I were, if he were, if she were*.
+
+### This question, step by step
+1. *I would accept*: the word *would* tells us it is imagination about now.
+2. So the *if* half needs the past form.
+3. For *be* in imagination: **were**. Option **(C)**.
+
+### Why not the others
+- **(A) am**: this would mean it is a real possibility.
+- **(B) was being**: *being* shows an action going on. Nobody is in the middle of becoming you.
+- **(D) had been** goes with *would **have** accepted*: a talk about the past. It is the closest trap.
+
+### What about "was"?
+In daily talk many people say *if I was you*. In an exam choose **were**.
+
+### Where do you meet it?
+- *If I **were** the manager, I would change this rule.*
+- *He talks as if he **were** the owner.*
+- *I wish I **were** taller.*
+
+```remember
+Not real now → past form, and *be* → **were** for all: **If I were you**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: If I you, I would accept the offer.'), stem_md = 'Complete the sentence: If I ___ you, I would accept the offer.
-', solution_md = '**Idea:** An unreal present takes the past subjunctive *were* for every subject.
+', solution_md = '**Answer: (C) were.**
+
+### The idea
+Can I ever be you? No. This is pure imagination. English shows "not real" by going **one step back** in tense: a talk about now uses a past form.
+
+And there is one special habit. In an unreal wish, *be* becomes **were** for everybody: *if I were, if he were, if she were*.
+
+### This question, step by step
+1. *I would accept*: the word *would* tells us it is imagination about now.
+2. So the *if* half needs the past form.
+3. For *be* in imagination: **were**. Option **(C)**.
+
+### Why not the others
+- **(A) am**: this would mean it is a real possibility.
+- **(B) was being**: *being* shows an action going on. Nobody is in the middle of becoming you.
+- **(D) had been** goes with *would **have** accepted*: a talk about the past. It is the closest trap.
+
+### What about "was"?
+In daily talk many people say *if I was you*. In an exam choose **were**.
+
+### Where do you meet it?
+- *If I **were** the manager, I would change this rule.*
+- *He talks as if he **were** the owner.*
+- *I wish I **were** taller.*
+
+```remember
+Not real now → past form, and *be* → **were** for all: **If I were you**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30274,11 +32526,77 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the sentence: If he had worked harder, he .', 'Complete the sentence: If he had worked harder, he ___.
-', '**Idea:** Unreal past: *if* + had + V3, main clause *would have* + V3.
+', '**Answer: (C) would have passed.**
+
+### The idea
+The exam is over. He did not work hard, and he did not pass. Nothing can change that now. We only imagine a different past.
+
+To show "unreal **and** past", English goes two steps back: *had* + V3 in one half, *would have* + V3 in the other.
+
+```formula
+**If** + had + V3, ... **would have** + V3
+```
+
+### This question, step by step
+1. The *if* half has *had worked*: the "too late" type.
+2. The result half must take *would have* + V3.
+3. **would have passed**. Option **(C)**.
+
+### Why not the others
+- **(B) would pass** talks about now or the future. This is the main trap: half right, but *have* is missing.
+- **(A) will pass** is a real future. It goes with *If he works harder*.
+- **(D) had passed**: *had* belongs only to the *if* half. Never put it in both.
+
+### One trick to catch the type
+Look at the verb you are **given**, then match:
+
+- works → will pass
+- worked → would pass
+- **had worked → would have passed**
+
+### What really happened?
+Turn the sentence round: he did **not** work hard, so he did **not** pass. In this type the facts are always the opposite of the words.
+
+```remember
+**Had + V3** on one side → **would have + V3** on the other. Too late to change.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: If he had worked harder, he .'), stem_md = 'Complete the sentence: If he had worked harder, he ___.
-', solution_md = '**Idea:** Unreal past: *if* + had + V3, main clause *would have* + V3.
+', solution_md = '**Answer: (C) would have passed.**
+
+### The idea
+The exam is over. He did not work hard, and he did not pass. Nothing can change that now. We only imagine a different past.
+
+To show "unreal **and** past", English goes two steps back: *had* + V3 in one half, *would have* + V3 in the other.
+
+```formula
+**If** + had + V3, ... **would have** + V3
+```
+
+### This question, step by step
+1. The *if* half has *had worked*: the "too late" type.
+2. The result half must take *would have* + V3.
+3. **would have passed**. Option **(C)**.
+
+### Why not the others
+- **(B) would pass** talks about now or the future. This is the main trap: half right, but *have* is missing.
+- **(A) will pass** is a real future. It goes with *If he works harder*.
+- **(D) had passed**: *had* belongs only to the *if* half. Never put it in both.
+
+### One trick to catch the type
+Look at the verb you are **given**, then match:
+
+- works → will pass
+- worked → would pass
+- **had worked → would have passed**
+
+### What really happened?
+Turn the sentence round: he did **not** work hard, so he did **not** pass. In this type the facts are always the opposite of the words.
+
+```remember
+**Had + V3** on one side → **would have + V3** on the other. Too late to change.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30304,11 +32622,67 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the sentence with the same meaning as: If I had known about the meeting, I would have come.', 'Choose the sentence with the same meaning as: If I had known about the meeting, I would have come.
-', '**Idea:** Drop *if* and put *had* before the subject: an inverted conditional with the same meaning.
+', '**Answer: (A) Had I known about the meeting, I would have come.**
+
+### The idea
+*If* is only a signboard: "a condition is coming". English can take down this signboard if it gives another sign: put the helper verb **before** the subject. It looks like a question, but it has no question mark.
+
+```formula
+If I had known = **Had I known**
+```
+
+### This question, step by step
+1. The given sentence has *had known* and *would have come*: a past that can''t be changed.
+2. Drop *if*, bring *had* to the front: *Had I known about the meeting*.
+3. The other half stays the same: *I would have come*. Option **(A)**.
+
+### Why not the others
+- **(B) Did I know ... I would come**: *did* can''t do this job, and the time has changed to now.
+- **(C) Have I known**: the condition needs *had*, not *have*. One letter''s difference, so read slowly.
+- **(D) Knowing about the meeting, I would come**: this says I know. The original says I did **not** know.
+
+### Only three words can jump to the front
+- **Had** I known = If I had known
+- **Were** I rich = If I were rich
+- **Should** you need help = If you need help
+
+In a "find the error" question you may see *If had I known*. Two signs together are wrong: use *if*, or the jump, not both.
+
+```remember
+Drop *if* → **had / were / should** goes to the front. The rest doesn''t change.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gse-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the sentence with the same meaning as: If I had known about the meeting, I would have come.'), stem_md = 'Choose the sentence with the same meaning as: If I had known about the meeting, I would have come.
-', solution_md = '**Idea:** Drop *if* and put *had* before the subject: an inverted conditional with the same meaning.
+', solution_md = '**Answer: (A) Had I known about the meeting, I would have come.**
+
+### The idea
+*If* is only a signboard: "a condition is coming". English can take down this signboard if it gives another sign: put the helper verb **before** the subject. It looks like a question, but it has no question mark.
+
+```formula
+If I had known = **Had I known**
+```
+
+### This question, step by step
+1. The given sentence has *had known* and *would have come*: a past that can''t be changed.
+2. Drop *if*, bring *had* to the front: *Had I known about the meeting*.
+3. The other half stays the same: *I would have come*. Option **(A)**.
+
+### Why not the others
+- **(B) Did I know ... I would come**: *did* can''t do this job, and the time has changed to now.
+- **(C) Have I known**: the condition needs *had*, not *have*. One letter''s difference, so read slowly.
+- **(D) Knowing about the meeting, I would come**: this says I know. The original says I did **not** know.
+
+### Only three words can jump to the front
+- **Had** I known = If I had known
+- **Were** I rich = If I were rich
+- **Should** you need help = If you need help
+
+In a "find the error" question you may see *If had I known*. Two signs together are wrong: use *if*, or the jump, not both.
+
+```remember
+Drop *if* → **had / were / should** goes to the front. The rest doesn''t change.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gse-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30334,11 +32708,61 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Complete the sentence: I wish I the answer yesterday.', 'Complete the sentence: I wish I ___ the answer yesterday.
-', '**Idea:** A wish about the past takes *had* + V3.
+', '**Answer: (C) had known.**
+
+### The idea
+*Wish* is for things that are **not** true. So the tense after *wish* always goes one step back from the real time.
+
+- About now: *I don''t know the answer.* → *I wish I **knew**.*
+- About the past: *I didn''t know the answer.* → *I wish I **had known**.*
+
+### This question, step by step
+1. Find the time word: **yesterday**. So the wish is about the past.
+2. One step back from the past is *had* + V3.
+3. **had known**. Option **(C)**.
+
+### Why not the others
+- **(B) knew** is right for a wish about **now**. This is the main trap: many stop at "wish takes past". The word *yesterday* pushes it one step more.
+- **(A) know**: present means true. A wish is never about a true thing.
+- **(D) would know**: *would* is for something we want to happen later: *I wish it would stop raining.*
+
+### Say the true sentence first
+Before you choose, say what really happened: *I **did not know** yesterday.* Then take one step back: *did not know* → *had known*. This two-step works for every *wish* question.
+
+*If only* works in the same way: *If only I had known!*
+
+```remember
+**wish + V2** = now. **wish + had + V3** = past. Look for the time word.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: I wish I the answer yesterday.'), stem_md = 'Complete the sentence: I wish I ___ the answer yesterday.
-', solution_md = '**Idea:** A wish about the past takes *had* + V3.
+', solution_md = '**Answer: (C) had known.**
+
+### The idea
+*Wish* is for things that are **not** true. So the tense after *wish* always goes one step back from the real time.
+
+- About now: *I don''t know the answer.* → *I wish I **knew**.*
+- About the past: *I didn''t know the answer.* → *I wish I **had known**.*
+
+### This question, step by step
+1. Find the time word: **yesterday**. So the wish is about the past.
+2. One step back from the past is *had* + V3.
+3. **had known**. Option **(C)**.
+
+### Why not the others
+- **(B) knew** is right for a wish about **now**. This is the main trap: many stop at "wish takes past". The word *yesterday* pushes it one step more.
+- **(A) know**: present means true. A wish is never about a true thing.
+- **(D) would know**: *would* is for something we want to happen later: *I wish it would stop raining.*
+
+### Say the true sentence first
+Before you choose, say what really happened: *I **did not know** yesterday.* Then take one step back: *did not know* → *had known*. This two-step works for every *wish* question.
+
+*If only* works in the same way: *If only I had known!*
+
+```remember
+**wish + V2** = now. **wish + had + V3** = past. Look for the time word.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30364,11 +32788,61 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: Unless you do not (A) / work hard (B) / you will not pass (C) / No error (D).', 'Find the part with the error: Unless you do not (A) / work hard (B) / you will not pass (C) / No error (D).
-', '**Idea:** *Unless* already means *if not*, so another *not* is wrong: *Unless you work hard*.
+', '**Answer: (A) Unless you do not.**
+
+### The idea
+Open the word: **unless = if ... not**. The *not* is already sitting inside it.
+
+So *unless you do not work* = *if you do not not work*. Two nots cancel each other, and the sentence says the opposite of what we want.
+
+### This question, step by step
+1. What do we want to say? *If you do **not** work hard, you will not pass.*
+2. Put *unless* in place of *if ... not*: *Unless you **work** hard, you will not pass.*
+3. The words *do not* must go. The error is in part **(A)**.
+
+### Why not the others
+- **(B) work hard** is fine. *Hard* is right; *hardly* would mean almost not.
+- **(C) you will not pass** looks suspicious because of its *not*. But this is the result half, and its *not* is needed. This is the trap.
+- **(D)**: there is an error.
+
+### Two cousins with a hidden "not"
+- **Until** = up to the time ... not: *Wait until I **come***. Not: *until I do not come*.
+- **Lest** = so that ... not: *Walk carefully lest you **should fall***.
+
+In all three, a second *not* is the usual exam error, because in our own languages we do say it with a *not*.
+
+```remember
+**unless, until, lest** already carry a *not*. Never add another one.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: Unless you do not (A) / work hard (B) / you will not pass (C) / No error (D).'), stem_md = 'Find the part with the error: Unless you do not (A) / work hard (B) / you will not pass (C) / No error (D).
-', solution_md = '**Idea:** *Unless* already means *if not*, so another *not* is wrong: *Unless you work hard*.
+', solution_md = '**Answer: (A) Unless you do not.**
+
+### The idea
+Open the word: **unless = if ... not**. The *not* is already sitting inside it.
+
+So *unless you do not work* = *if you do not not work*. Two nots cancel each other, and the sentence says the opposite of what we want.
+
+### This question, step by step
+1. What do we want to say? *If you do **not** work hard, you will not pass.*
+2. Put *unless* in place of *if ... not*: *Unless you **work** hard, you will not pass.*
+3. The words *do not* must go. The error is in part **(A)**.
+
+### Why not the others
+- **(B) work hard** is fine. *Hard* is right; *hardly* would mean almost not.
+- **(C) you will not pass** looks suspicious because of its *not*. But this is the result half, and its *not* is needed. This is the trap.
+- **(D)**: there is an error.
+
+### Two cousins with a hidden "not"
+- **Until** = up to the time ... not: *Wait until I **come***. Not: *until I do not come*.
+- **Lest** = so that ... not: *Walk carefully lest you **should fall***.
+
+In all three, a second *not* is the usual exam error, because in our own languages we do say it with a *not*.
+
+```remember
+**unless, until, lest** already carry a *not*. Never add another one.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30394,11 +32868,67 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct question tag: Let''s go for a walk, ?', 'Choose the correct question tag: Let''s go for a walk, ___?
-', '**Idea:** *Let''s* (= let us, a suggestion) always takes the tag *shall we*.
+', '**Answer: (A) shall we.**
+
+### The idea
+A question tag is a small "right?" at the end of a sentence. Usually we turn the verb round: *He is ill, **isn''t he**?*
+
+But *Let''s go* is not a statement about someone. It is an **invitation**: *Let **us** go, you and I together.* Now ask politely for a yes. In English we say: ***Shall we** go?* So the tag is *shall we*.
+
+### This question, step by step
+1. *Let''s* = *let us*: a suggestion for both of us.
+2. The polite question for a suggestion is *Shall we?*
+3. **shall we**. Option **(A)**.
+
+### Why not the others
+- **(B) will we** asks about the future, not about your agreement.
+- **(C) don''t we** is for a habit: *We go there daily, don''t we?* It tempts because *we* is right.
+- **(D) won''t you** is for an offer to the other person: *Have some tea, **won''t you**?*
+
+### Do not mix these
+| Sentence | Tag |
+|---|---|
+| Let''s go | shall we? |
+| Open the door | will you? |
+| Let him go | will you? |
+
+In *Let **him** go* I am asking **you** to allow it. So it is an order, and the tag is *will you*.
+
+```remember
+**Let''s** → **shall we?** Every other order or request → **will you?**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct question tag: Let''s go for a walk, ?'), stem_md = 'Choose the correct question tag: Let''s go for a walk, ___?
-', solution_md = '**Idea:** *Let''s* (= let us, a suggestion) always takes the tag *shall we*.
+', solution_md = '**Answer: (A) shall we.**
+
+### The idea
+A question tag is a small "right?" at the end of a sentence. Usually we turn the verb round: *He is ill, **isn''t he**?*
+
+But *Let''s go* is not a statement about someone. It is an **invitation**: *Let **us** go, you and I together.* Now ask politely for a yes. In English we say: ***Shall we** go?* So the tag is *shall we*.
+
+### This question, step by step
+1. *Let''s* = *let us*: a suggestion for both of us.
+2. The polite question for a suggestion is *Shall we?*
+3. **shall we**. Option **(A)**.
+
+### Why not the others
+- **(B) will we** asks about the future, not about your agreement.
+- **(C) don''t we** is for a habit: *We go there daily, don''t we?* It tempts because *we* is right.
+- **(D) won''t you** is for an offer to the other person: *Have some tea, **won''t you**?*
+
+### Do not mix these
+| Sentence | Tag |
+|---|---|
+| Let''s go | shall we? |
+| Open the door | will you? |
+| Let him go | will you? |
+
+In *Let **him** go* I am asking **you** to allow it. So it is an order, and the tag is *will you*.
+
+```remember
+**Let''s** → **shall we?** Every other order or request → **will you?**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30424,15 +32954,65 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct question tag: I am your friend, ?', 'Choose the correct question tag: I am your friend, ___?
-', '**Idea:** A positive statement takes a negative tag. The negative tag of *I am* is *aren''t I* (very formal: *am I not*).
+', '**Answer: (B) aren''t I.**
 
-**Trap:** *am I* is positive, so it cannot follow a positive statement.
+### The idea
+A tag is a mirror: it turns yes into no, and no into yes.
+
+- *You are* ready → *aren''t you?*
+- *You aren''t* ready → *are you?*
+
+*I am your friend* is positive. So we need the negative of *am I*. It should be *amn''t I*, but that is so hard to say that standard English gave it up. It borrowed ***aren''t I*** in its place.
+
+### This question, step by step
+1. The statement is positive → the tag must be negative.
+2. The subject is *I* → the tag ends in *I*.
+3. **aren''t I**. Option **(B)**.
+
+### Why not the others
+- **(A) am I** has the right words but no *not*. It is the main trap. It fits only *I am **not** late, am I?*
+- **(C) isn''t it**: people say this after everything in daily talk. In an exam the tag must match the subject.
+- **(D) don''t I**: *do* comes only when the statement has an ordinary verb: *I help you, don''t I?*
+
+### And with "not"?
+*I am not your friend, **am I**?* Here nothing strange happens, because *am I* is easy to say.
+
+The very formal form *am I not?* is also correct.
+
+```remember
+**I am** → **aren''t I?** and **I am not** → **am I?**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct question tag: I am your friend, ?'), stem_md = 'Choose the correct question tag: I am your friend, ___?
-', solution_md = '**Idea:** A positive statement takes a negative tag. The negative tag of *I am* is *aren''t I* (very formal: *am I not*).
+', solution_md = '**Answer: (B) aren''t I.**
 
-**Trap:** *am I* is positive, so it cannot follow a positive statement.
+### The idea
+A tag is a mirror: it turns yes into no, and no into yes.
+
+- *You are* ready → *aren''t you?*
+- *You aren''t* ready → *are you?*
+
+*I am your friend* is positive. So we need the negative of *am I*. It should be *amn''t I*, but that is so hard to say that standard English gave it up. It borrowed ***aren''t I*** in its place.
+
+### This question, step by step
+1. The statement is positive → the tag must be negative.
+2. The subject is *I* → the tag ends in *I*.
+3. **aren''t I**. Option **(B)**.
+
+### Why not the others
+- **(A) am I** has the right words but no *not*. It is the main trap. It fits only *I am **not** late, am I?*
+- **(C) isn''t it**: people say this after everything in daily talk. In an exam the tag must match the subject.
+- **(D) don''t I**: *do* comes only when the statement has an ordinary verb: *I help you, don''t I?*
+
+### And with "not"?
+*I am not your friend, **am I**?* Here nothing strange happens, because *am I* is easy to say.
+
+The very formal form *am I not?* is also correct.
+
+```remember
+**I am** → **aren''t I?** and **I am not** → **am I?**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30458,11 +33038,71 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct question tag: Nobody came to the party, ?', 'Choose the correct question tag: Nobody came to the party, ___?
-', '**Idea:** *Nobody* is negative, so the tag is positive; *nobody, everyone, someone* take *they* in the tag.
+', '**Answer: (C) did they.**
+
+### The idea
+Two questions for every tag: Is the statement yes or no? And which pronoun?
+
+- *Nobody came* has no *not*, but its meaning is **negative**. So the tag is positive.
+- Is *nobody* a man or a woman? We don''t know. English uses **they** for such words.
+
+### This question, step by step
+1. *Nobody* = no person: a negative statement → a positive tag.
+2. *Came* is simple past → helper *did*.
+3. Pronoun → *they*.
+4. **did they**. Option **(C)**.
+
+### Why not the others
+- **(B) didn''t they**: the pronoun is right, but it is negative after a negative. This is the main trap: people look for the word *not* and miss *nobody*.
+- **(A) did he**: positive is right, but the pronoun is wrong.
+- **(D) didn''t he**: both are wrong.
+
+### Hidden negatives
+*Nobody, nothing, never, hardly, seldom, rarely, few, little*: all of these make the sentence negative.
+
+- *He **never** smokes, **does he**?*
+- *She **hardly** speaks, **does she**?*
+- *Nothing is ready, **is it**?* (For things the pronoun is *it*.)
+
+But ***a** few* is positive: *A few came, **didn''t they**?*
+
+```remember
+**nobody / everyone / someone → they**. A hidden "no" makes the tag **positive**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct question tag: Nobody came to the party, ?'), stem_md = 'Choose the correct question tag: Nobody came to the party, ___?
-', solution_md = '**Idea:** *Nobody* is negative, so the tag is positive; *nobody, everyone, someone* take *they* in the tag.
+', solution_md = '**Answer: (C) did they.**
+
+### The idea
+Two questions for every tag: Is the statement yes or no? And which pronoun?
+
+- *Nobody came* has no *not*, but its meaning is **negative**. So the tag is positive.
+- Is *nobody* a man or a woman? We don''t know. English uses **they** for such words.
+
+### This question, step by step
+1. *Nobody* = no person: a negative statement → a positive tag.
+2. *Came* is simple past → helper *did*.
+3. Pronoun → *they*.
+4. **did they**. Option **(C)**.
+
+### Why not the others
+- **(B) didn''t they**: the pronoun is right, but it is negative after a negative. This is the main trap: people look for the word *not* and miss *nobody*.
+- **(A) did he**: positive is right, but the pronoun is wrong.
+- **(D) didn''t he**: both are wrong.
+
+### Hidden negatives
+*Nobody, nothing, never, hardly, seldom, rarely, few, little*: all of these make the sentence negative.
+
+- *He **never** smokes, **does he**?*
+- *She **hardly** speaks, **does she**?*
+- *Nothing is ready, **is it**?* (For things the pronoun is *it*.)
+
+But ***a** few* is positive: *A few came, **didn''t they**?*
+
+```remember
+**nobody / everyone / someone → they**. A hidden "no" makes the tag **positive**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30488,11 +33128,73 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Change into passive: They are building a new bridge.', 'Change into passive: They are building a new bridge.
-', '**Idea:** Present continuous passive = is/are **being** + V3.
+', '**Answer: (B) A new bridge is being built by them.**
+
+### The idea
+In the active voice we watch the workers. In the passive we watch the bridge. The bridge does nothing; something is done **to** it.
+
+Every passive has two parts: a form of *be* + V3. The form of *be* carries the time. Here the work is **going on**, and the *-ing* sits on *be*: *is **being** built*.
+
+### This question, step by step
+1. Object *a new bridge* comes to the front. It is singular → *is*.
+2. The work is going on → *being*.
+3. V3 of *build* → *built*.
+4. **A new bridge is being built by them.** Option **(B)**.
+
+### Why not the others
+- **(A) is built** is the simple present: a habit or a finished state. *Being* is lost. This is the main trap.
+- **(C) has been built**: the work is over. The bridge is ready.
+- **(D) was being built**: the right picture, but in the past.
+
+### One verb through the times
+| Active | Passive |
+|---|---|
+| build | is built |
+| are building | is **being** built |
+| have built | has **been** built |
+| built | was built |
+| will build | will **be** built |
+
+*-ing* in the active always gives *being* in the passive.
+
+```remember
+**are building → is being built**. The time stays the same, only the camera moves.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change into passive: They are building a new bridge.'), stem_md = 'Change into passive: They are building a new bridge.
-', solution_md = '**Idea:** Present continuous passive = is/are **being** + V3.
+', solution_md = '**Answer: (B) A new bridge is being built by them.**
+
+### The idea
+In the active voice we watch the workers. In the passive we watch the bridge. The bridge does nothing; something is done **to** it.
+
+Every passive has two parts: a form of *be* + V3. The form of *be* carries the time. Here the work is **going on**, and the *-ing* sits on *be*: *is **being** built*.
+
+### This question, step by step
+1. Object *a new bridge* comes to the front. It is singular → *is*.
+2. The work is going on → *being*.
+3. V3 of *build* → *built*.
+4. **A new bridge is being built by them.** Option **(B)**.
+
+### Why not the others
+- **(A) is built** is the simple present: a habit or a finished state. *Being* is lost. This is the main trap.
+- **(C) has been built**: the work is over. The bridge is ready.
+- **(D) was being built**: the right picture, but in the past.
+
+### One verb through the times
+| Active | Passive |
+|---|---|
+| build | is built |
+| are building | is **being** built |
+| have built | has **been** built |
+| built | was built |
+| will build | will **be** built |
+
+*-ing* in the active always gives *being* in the passive.
+
+```remember
+**are building → is being built**. The time stays the same, only the camera moves.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30518,11 +33220,71 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Change into passive: You must finish the work today.', 'Change into passive: You must finish the work today.
-', '**Idea:** Modal passive = modal + **be** + V3.
+', '**Answer: (B) The work must be finished by you today.**
+
+### The idea
+*Must, can, may, should, will* are helpers that never change. After them the verb is always the plain form.
+
+In the passive we need *be* + V3. After *must* the plain form of *be* is simply ***be***.
+
+```formula
+must finish → must **be** finished
+```
+
+### This question, step by step
+1. Object *the work* comes to the front.
+2. *Must* stays as it is.
+3. Add *be* + V3: *be finished*.
+4. *You* becomes *by you*, and *today* stays.
+5. **The work must be finished by you today.** Option **(B)**.
+
+### Why not the others
+- **(A) The work must finish today**: here the work itself does the finishing. There is no *be*, so it isn''t passive.
+- **(C) must have finished**: this is a guess about the past: *He must have finished by now.*
+- **(D) is finished** drops *must*. The order has become a plain fact. This is the tempting one, because it is a correct passive, but of another sentence.
+
+### The same pattern everywhere
+- *You **can** see it* → *It **can be** seen.*
+- *They **should** pay the bill* → *The bill **should be** paid.*
+- *We **will** help him* → *He **will be** helped.*
+
+```remember
+Helper + **be** + V3. The helper (*must, can, should, will*) must not disappear.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change into passive: You must finish the work today.'), stem_md = 'Change into passive: You must finish the work today.
-', solution_md = '**Idea:** Modal passive = modal + **be** + V3.
+', solution_md = '**Answer: (B) The work must be finished by you today.**
+
+### The idea
+*Must, can, may, should, will* are helpers that never change. After them the verb is always the plain form.
+
+In the passive we need *be* + V3. After *must* the plain form of *be* is simply ***be***.
+
+```formula
+must finish → must **be** finished
+```
+
+### This question, step by step
+1. Object *the work* comes to the front.
+2. *Must* stays as it is.
+3. Add *be* + V3: *be finished*.
+4. *You* becomes *by you*, and *today* stays.
+5. **The work must be finished by you today.** Option **(B)**.
+
+### Why not the others
+- **(A) The work must finish today**: here the work itself does the finishing. There is no *be*, so it isn''t passive.
+- **(C) must have finished**: this is a guess about the past: *He must have finished by now.*
+- **(D) is finished** drops *must*. The order has become a plain fact. This is the tempting one, because it is a correct passive, but of another sentence.
+
+### The same pattern everywhere
+- *You **can** see it* → *It **can be** seen.*
+- *They **should** pay the bill* → *The bill **should be** paid.*
+- *We **will** help him* → *He **will be** helped.*
+
+```remember
+Helper + **be** + V3. The helper (*must, can, should, will*) must not disappear.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30548,11 +33310,57 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Change into passive: Who wrote this letter?', 'Change into passive: Who wrote this letter?
-', '**Idea:** *Who* becomes *By whom*, and the question keeps question order: *was this letter written*.
+', '**Answer: (B) By whom was this letter written?.**
+
+### The idea
+Two people stand in this question: the writer (unknown) and the letter. In the passive the letter leads, and the unknown writer comes after *by*.
+
+After *by* we need the object form: *who* → **whom**, just as *he* → *him*. So: *by whom*.
+
+### This question, step by step
+1. Answer it first: *Ravi wrote this letter.* → *This letter was written by Ravi.*
+2. Ravi is unknown → *by whom*. It goes to the front, because it is the question.
+3. It is still a question, so *was* comes **before** *this letter*.
+4. **By whom was this letter written?** Option **(B)**.
+
+### Why not the others
+- **(C) By whom this letter was written?** has the right words in the order of a statement. This is the main trap. Check the place of *was*.
+- **(A) Who was this letter written?** lost the *by*. (*Who was this letter written **by**?* is correct in daily English.)
+- **(D) Whom wrote this letter?**: the writer does the action, so it must be *who*, and it is still active.
+
+### Other question words don''t change
+*Why did he break the glass?* → *Why **was the glass** broken by him?* The order is again: question word, *was*, subject, V3.
+
+```remember
+**Who wrote** → **By whom was ... written?** In a question the helper stands before the subject.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change into passive: Who wrote this letter?'), stem_md = 'Change into passive: Who wrote this letter?
-', solution_md = '**Idea:** *Who* becomes *By whom*, and the question keeps question order: *was this letter written*.
+', solution_md = '**Answer: (B) By whom was this letter written?.**
+
+### The idea
+Two people stand in this question: the writer (unknown) and the letter. In the passive the letter leads, and the unknown writer comes after *by*.
+
+After *by* we need the object form: *who* → **whom**, just as *he* → *him*. So: *by whom*.
+
+### This question, step by step
+1. Answer it first: *Ravi wrote this letter.* → *This letter was written by Ravi.*
+2. Ravi is unknown → *by whom*. It goes to the front, because it is the question.
+3. It is still a question, so *was* comes **before** *this letter*.
+4. **By whom was this letter written?** Option **(B)**.
+
+### Why not the others
+- **(C) By whom this letter was written?** has the right words in the order of a statement. This is the main trap. Check the place of *was*.
+- **(A) Who was this letter written?** lost the *by*. (*Who was this letter written **by**?* is correct in daily English.)
+- **(D) Whom wrote this letter?**: the writer does the action, so it must be *who*, and it is still active.
+
+### Other question words don''t change
+*Why did he break the glass?* → *Why **was the glass** broken by him?* The order is again: question word, *was*, subject, V3.
+
+```remember
+**Who wrote** → **By whom was ... written?** In a question the helper stands before the subject.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30578,11 +33386,71 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Change into passive: Open the door.', 'Change into passive: Open the door.
-', '**Idea:** An order becomes *Let* + object + *be* + V3.
+', '**Answer: (B) Let the door be opened.**
+
+### The idea
+*Open the door* is an order. Nobody is named, but we know the subject: **you**. The verb is plain, with no time in it.
+
+How do we make an order about the door itself? We can''t say *Door, be opened!* So English takes the word *let*, which means "allow it to happen".
+
+```formula
+**Let** + object + **be** + V3
+```
+
+### This question, step by step
+1. Object: *the door*.
+2. V3 of *open*: *opened*.
+3. **Let the door be opened.** Option **(B)**.
+
+### Why not the others
+- **(A) The door is opened** is a report. The order has vanished. This is the main trap.
+- **(C) The door be opened** has no *let*, so the sentence has no main verb.
+- **(D) Let open the door** has the order of words mixed up, and *be* + V3 is missing.
+
+### Orders with extras
+- With *do not*: *Do not touch it.* → *Let it **not be touched**.*
+- With *please*: *Please help me.* → *You are **requested to** help me.*
+- Advice: *Obey your parents.* → *Your parents **should be obeyed**.*
+
+So ask first: is it an order, a request or advice?
+
+```remember
+Order: **Let + object + be + V3**. Request (*please*): **You are requested to ...**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change into passive: Open the door.'), stem_md = 'Change into passive: Open the door.
-', solution_md = '**Idea:** An order becomes *Let* + object + *be* + V3.
+', solution_md = '**Answer: (B) Let the door be opened.**
+
+### The idea
+*Open the door* is an order. Nobody is named, but we know the subject: **you**. The verb is plain, with no time in it.
+
+How do we make an order about the door itself? We can''t say *Door, be opened!* So English takes the word *let*, which means "allow it to happen".
+
+```formula
+**Let** + object + **be** + V3
+```
+
+### This question, step by step
+1. Object: *the door*.
+2. V3 of *open*: *opened*.
+3. **Let the door be opened.** Option **(B)**.
+
+### Why not the others
+- **(A) The door is opened** is a report. The order has vanished. This is the main trap.
+- **(C) The door be opened** has no *let*, so the sentence has no main verb.
+- **(D) Let open the door** has the order of words mixed up, and *be* + V3 is missing.
+
+### Orders with extras
+- With *do not*: *Do not touch it.* → *Let it **not be touched**.*
+- With *please*: *Please help me.* → *You are **requested to** help me.*
+- Advice: *Obey your parents.* → *Your parents **should be obeyed**.*
+
+So ask first: is it an order, a request or advice?
+
+```remember
+Order: **Let + object + be + V3**. Request (*please*): **You are requested to ...**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30608,15 +33476,75 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Change into indirect speech: He said, "I am tired."', 'Change into indirect speech: He said, "I am tired."
-', '**Idea:** With a past reporting verb, *am* moves one step back to *was*, and *I* becomes *he*.
+', '**Answer: (C) He said that he was tired.**
 
-**Trap:** *told* needs a person after it (*told me*).
+### The idea
+Direct speech is a recording. Indirect speech is a **report** made later by somebody else. In the report three things shift:
+
+- the person: his *I* is *he* for me
+- the time: his *am* is over by now → *was*
+- the place and day words: *now* → *then*, *today* → *that day*
+
+### This question, step by step
+1. *He said* is past, so the tense goes one step back: *am* → *was*.
+2. *I* is the speaker, *he*.
+3. **He said that he was tired.** Option **(C)**.
+
+### Why not the others
+- **(A) that I am tired**: now the **reporter** is tired! The person wasn''t changed.
+- **(B) that he is tired**: the person is right, but the time wasn''t moved. This is the main trap.
+- **(D) He told that**: *tell* needs a listener: *He told **me** that ...*
+
+### One step back
+| He says | I report |
+|---|---|
+| am / is | was |
+| work | worked |
+| worked | had worked |
+| will | would |
+| can | could |
+
+If the reporting verb is present (*He **says***), nothing moves: *He says that he **is** tired.*
+
+```remember
+Report later = **one step back**, and *I* becomes the speaker. **said that**, but **told me that**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change into indirect speech: He said, "I am tired."'), stem_md = 'Change into indirect speech: He said, "I am tired."
-', solution_md = '**Idea:** With a past reporting verb, *am* moves one step back to *was*, and *I* becomes *he*.
+', solution_md = '**Answer: (C) He said that he was tired.**
 
-**Trap:** *told* needs a person after it (*told me*).
+### The idea
+Direct speech is a recording. Indirect speech is a **report** made later by somebody else. In the report three things shift:
+
+- the person: his *I* is *he* for me
+- the time: his *am* is over by now → *was*
+- the place and day words: *now* → *then*, *today* → *that day*
+
+### This question, step by step
+1. *He said* is past, so the tense goes one step back: *am* → *was*.
+2. *I* is the speaker, *he*.
+3. **He said that he was tired.** Option **(C)**.
+
+### Why not the others
+- **(A) that I am tired**: now the **reporter** is tired! The person wasn''t changed.
+- **(B) that he is tired**: the person is right, but the time wasn''t moved. This is the main trap.
+- **(D) He told that**: *tell* needs a listener: *He told **me** that ...*
+
+### One step back
+| He says | I report |
+|---|---|
+| am / is | was |
+| work | worked |
+| worked | had worked |
+| will | would |
+| can | could |
+
+If the reporting verb is present (*He **says***), nothing moves: *He says that he **is** tired.*
+
+```remember
+Report later = **one step back**, and *I* becomes the speaker. **said that**, but **told me that**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30642,11 +33570,63 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Change into indirect speech: She said to me, "Where do you live?"', 'Change into indirect speech: She said to me, "Where do you live?"
-', '**Idea:** A question becomes a statement order in indirect speech (*where I lived*), *said to* becomes *asked*, and the tense moves back.
+', '**Answer: (B) She asked me where I lived.**
+
+### The idea
+When she asks, it is a real question: *Where **do you live**?* When I report it, I am not asking anybody. I am only **telling**. So the word order becomes that of a statement: *where I lived*.
+
+And *do* came only to help make the question. No question, no *do*.
+
+### This question, step by step
+1. *Said to me* + a question → *asked me*.
+2. *Where* stays as the joining word. No *that*.
+3. *Do you live* → *I live* → one step back → *I lived*.
+4. **She asked me where I lived.** Option **(B)**.
+
+### Why not the others
+- **(A) where did I live** kept the question order. This is the main trap, and very common in our speech.
+- **(C) where do I live**: question order again, and no step back.
+- **(D) She said me**: *say* never takes the person directly. *Said **to** me*, or *asked me*.
+
+### Yes/no questions
+There is no question word, so we use **if** or **whether**: *She said, "Are you ready?"* → *She asked **if I was** ready.*
+
+### A daily sentence
+Not: *Can you tell me where **is the station**?* But: *Can you tell me where **the station is**?* It is the same rule.
+
+```remember
+Reported question = **statement order**, no *do/did*, no question mark. *where I lived*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change into indirect speech: She said to me, "Where do you live?"'), stem_md = 'Change into indirect speech: She said to me, "Where do you live?"
-', solution_md = '**Idea:** A question becomes a statement order in indirect speech (*where I lived*), *said to* becomes *asked*, and the tense moves back.
+', solution_md = '**Answer: (B) She asked me where I lived.**
+
+### The idea
+When she asks, it is a real question: *Where **do you live**?* When I report it, I am not asking anybody. I am only **telling**. So the word order becomes that of a statement: *where I lived*.
+
+And *do* came only to help make the question. No question, no *do*.
+
+### This question, step by step
+1. *Said to me* + a question → *asked me*.
+2. *Where* stays as the joining word. No *that*.
+3. *Do you live* → *I live* → one step back → *I lived*.
+4. **She asked me where I lived.** Option **(B)**.
+
+### Why not the others
+- **(A) where did I live** kept the question order. This is the main trap, and very common in our speech.
+- **(C) where do I live**: question order again, and no step back.
+- **(D) She said me**: *say* never takes the person directly. *Said **to** me*, or *asked me*.
+
+### Yes/no questions
+There is no question word, so we use **if** or **whether**: *She said, "Are you ready?"* → *She asked **if I was** ready.*
+
+### A daily sentence
+Not: *Can you tell me where **is the station**?* But: *Can you tell me where **the station is**?* It is the same rule.
+
+```remember
+Reported question = **statement order**, no *do/did*, no question mark. *where I lived*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -30672,11 +33652,61 @@ Option **(C)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Change into indirect speech: The teacher said, "The earth moves round the sun."', 'Change into indirect speech: The teacher said, "The earth moves round the sun."
-', '**Idea:** A universal truth keeps its present tense even after a past reporting verb.
+', '**Answer: (B) The teacher said that the earth moves round the sun.**
+
+### The idea
+Why do tenses go one step back in a report? Because the thing was true **then**, and may be over now.
+
+But the earth has not stopped! It moved round the sun that day, it does now, and it will tomorrow. A thing that is always true doesn''t belong to "then". So the tense stays.
+
+### This question, step by step
+1. *Said* is past → normally one step back.
+2. Check: is the statement true for all time? Yes, a fact of nature.
+3. So *moves* stays. **The teacher said that the earth moves round the sun.** Option **(B)**.
+
+### Why not the others
+- **(A) moved** follows the usual rule without the check. This is the main trap.
+- **(C) had moved**: two steps back. It sounds as if the earth finished its trip.
+- **(D) told that**: the tense is right, but *told* needs a person: *told **us** that*. A clever trap: read all four to the end.
+
+### What else counts as always true?
+- Science: *Water **boils** at 100 °C.*
+- Arithmetic: *Two and two **make** four.*
+- Proverbs: *Honesty **is** the best policy.*
+- Habits that still go on: *He said that he **gets** up at five.*
+
+```remember
+First ask: **still true today and always?** Then keep the present tense.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gse-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Change into indirect speech: The teacher said, "The earth moves round the sun."'), stem_md = 'Change into indirect speech: The teacher said, "The earth moves round the sun."
-', solution_md = '**Idea:** A universal truth keeps its present tense even after a past reporting verb.
+', solution_md = '**Answer: (B) The teacher said that the earth moves round the sun.**
+
+### The idea
+Why do tenses go one step back in a report? Because the thing was true **then**, and may be over now.
+
+But the earth has not stopped! It moved round the sun that day, it does now, and it will tomorrow. A thing that is always true doesn''t belong to "then". So the tense stays.
+
+### This question, step by step
+1. *Said* is past → normally one step back.
+2. Check: is the statement true for all time? Yes, a fact of nature.
+3. So *moves* stays. **The teacher said that the earth moves round the sun.** Option **(B)**.
+
+### Why not the others
+- **(A) moved** follows the usual rule without the check. This is the main trap.
+- **(C) had moved**: two steps back. It sounds as if the earth finished its trip.
+- **(D) told that**: the tense is right, but *told* needs a person: *told **us** that*. A clever trap: read all four to the end.
+
+### What else counts as always true?
+- Science: *Water **boils** at 100 °C.*
+- Arithmetic: *Two and two **make** four.*
+- Proverbs: *Honesty **is** the best policy.*
+- Habits that still go on: *He said that he **gets** up at five.*
+
+```remember
+First ask: **still true today and always?** Then keep the present tense.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gse-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -31718,11 +34748,75 @@ A **person** runs out **of** a thing: *We have run out of sugar.* The **thing** 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct option: Everyone mistakes while learning.', 'Choose the correct option: Everyone ___ mistakes while learning.
-', '**Idea:** Collocation: *make a mistake*, *do homework*.
+', '**Answer: (B) makes.**
+
+### The idea
+Some words are good friends and always walk together. There is no deep logic, but there is a helpful feeling:
+
+- **make** = something new comes into being: *make tea, make a noise, make a plan, make a mistake*
+- **do** = you carry out some work: *do homework, do the dishes, do your duty*
+
+A mistake was not there before. You produced it. So you **make** it.
+
+### This question, step by step
+1. The noun is *mistakes*. Its friend is *make*.
+2. *Everyone* is singular → *makes*.
+3. **makes**. Option **(B)**.
+
+### Why not the others
+- **(A) does** is the main trap, because in many Indian languages the same verb serves for work and for mistakes.
+- **(C) takes** goes with *a photo, a break, a decision, a risk*.
+- **(D) gives** goes with *advice, an example, an order*.
+
+### More pairs that papers like
+| make | do | take |
+|---|---|---|
+| a decision | a favour | a bath |
+| progress | business | a seat |
+| an effort | damage | responsibility |
+| money | your best | an exam |
+
+(*Take a decision* is also used in Britain and India.)
+
+```remember
+You **make** a mistake (you produce it). You **do** homework (you carry it out).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct option: Everyone mistakes while learning.'), stem_md = 'Choose the correct option: Everyone ___ mistakes while learning.
-', solution_md = '**Idea:** Collocation: *make a mistake*, *do homework*.
+', solution_md = '**Answer: (B) makes.**
+
+### The idea
+Some words are good friends and always walk together. There is no deep logic, but there is a helpful feeling:
+
+- **make** = something new comes into being: *make tea, make a noise, make a plan, make a mistake*
+- **do** = you carry out some work: *do homework, do the dishes, do your duty*
+
+A mistake was not there before. You produced it. So you **make** it.
+
+### This question, step by step
+1. The noun is *mistakes*. Its friend is *make*.
+2. *Everyone* is singular → *makes*.
+3. **makes**. Option **(B)**.
+
+### Why not the others
+- **(A) does** is the main trap, because in many Indian languages the same verb serves for work and for mistakes.
+- **(C) takes** goes with *a photo, a break, a decision, a risk*.
+- **(D) gives** goes with *advice, an example, an order*.
+
+### More pairs that papers like
+| make | do | take |
+|---|---|---|
+| a decision | a favour | a bath |
+| progress | business | a seat |
+| an effort | damage | responsibility |
+| money | your best | an exam |
+
+(*Take a decision* is also used in Britain and India.)
+
+```remember
+You **make** a mistake (you produce it). You **do** homework (you carry it out).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -32884,11 +35978,69 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: She gave me (A) / many useful informations (B) / about the course (C) / No error (D).', 'Find the part with the error: She gave me (A) / many useful informations (B) / about the course (C) / No error (D).
-', '**Idea:** *information* is uncountable: no plural, and *much/a lot of*, not *many*: *a lot of useful information*.
+', '**Answer: (B) many useful informations.**
+
+### The idea
+Can you count it? *One book, two books*: yes. *One information, two informations*: no. Information is like water: we have some, much or little, but we don''t count it. So:
+
+- it never takes *-s*
+- it never takes *a* or *many*
+- it takes a singular verb: *The information **is** useful.*
+
+### This question, step by step
+1. In part (B) we see *many* and *informations*. Both treat it as countable.
+2. Correct: ***much** useful **information***, or better in daily English, *a lot of useful information*.
+3. The error is in **(B)**.
+
+### Why not the others
+- **(A) She gave me** is correct: *give* + person + thing.
+- **(C) about the course** is correct: information **about** something.
+- **(D)**: there is an error.
+
+### How do we count it then?
+With a container, as we do with water: *a glass of water*, *a **piece** of information*, *two pieces of advice*.
+
+### The favourite list of the exams
+*information, advice, furniture, luggage, equipment, scenery, news, bread, work, traffic, hair, machinery.*
+
+All of these are countable in many Indian languages. That is exactly why they are asked.
+
+```remember
+**information, advice, furniture, luggage**: no *-s*, no *a*, no *many*. Say **a piece of**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-065', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: She gave me (A) / many useful informations (B) / about the course (C) / No error (D).'), stem_md = 'Find the part with the error: She gave me (A) / many useful informations (B) / about the course (C) / No error (D).
-', solution_md = '**Idea:** *information* is uncountable: no plural, and *much/a lot of*, not *many*: *a lot of useful information*.
+', solution_md = '**Answer: (B) many useful informations.**
+
+### The idea
+Can you count it? *One book, two books*: yes. *One information, two informations*: no. Information is like water: we have some, much or little, but we don''t count it. So:
+
+- it never takes *-s*
+- it never takes *a* or *many*
+- it takes a singular verb: *The information **is** useful.*
+
+### This question, step by step
+1. In part (B) we see *many* and *informations*. Both treat it as countable.
+2. Correct: ***much** useful **information***, or better in daily English, *a lot of useful information*.
+3. The error is in **(B)**.
+
+### Why not the others
+- **(A) She gave me** is correct: *give* + person + thing.
+- **(C) about the course** is correct: information **about** something.
+- **(D)**: there is an error.
+
+### How do we count it then?
+With a container, as we do with water: *a glass of water*, *a **piece** of information*, *two pieces of advice*.
+
+### The favourite list of the exams
+*information, advice, furniture, luggage, equipment, scenery, news, bread, work, traffic, hair, machinery.*
+
+All of these are countable in many Indian languages. That is exactly why they are asked.
+
+```remember
+**information, advice, furniture, luggage**: no *-s*, no *a*, no *many*. Say **a piece of**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-065', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -32914,11 +36066,71 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: He is honest officer and university teacher.', 'Fill in the blank: He is ___ honest officer and ___ university teacher.
-', '**Idea:** *a/an* by **sound**: *honest* begins with a vowel sound (silent h); *university* begins with a ''yoo'' (consonant) sound.
+', '**Answer: (B) an, a.**
+
+### The idea
+Why do we have *an* at all? Try to say *a apple* quickly. The mouth stops between the two vowels. The *n* is a small bridge. So it is a matter of the **mouth**, not of spelling.
+
+### This question, step by step
+1. *Honest*: say it. The *h* is silent: *on-est*. It begins with a vowel sound → **an**.
+2. *University*: say it. *Yoo-niversity*. It begins with a *y* sound, like *yes*. That is a consonant sound → **a**.
+3. **an, a**. Option **(B)**.
+
+### Why not the others
+- **(A) a, an** goes by the letters: *h* is a consonant, *u* is a vowel. This is exactly the trap, turned round in both blanks.
+- **(C) an, an** gets *honest* right and then trusts the letter *u*.
+- **(D) a, a** misses the silent *h*.
+
+### Words that cheat the eye
+| an | a |
+|---|---|
+| **an** hour | **a** house |
+| **an** heir | **a** European |
+| **an** honour | **a** one-way road |
+| **an** umbrella | **a** uniform, a unit |
+
+*One* begins with *w*: *wun*. So *a one-rupee coin*.
+
+### And if a word comes between?
+Only the **next** word counts: ***an** apple*, but ***a** red apple*; ***a** university*, but ***an** old university*.
+
+```remember
+Close your eyes and say the word. **Vowel sound → an**. Spelling doesn''t matter.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-066', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: He is honest officer and university teacher.'), stem_md = 'Fill in the blank: He is ___ honest officer and ___ university teacher.
-', solution_md = '**Idea:** *a/an* by **sound**: *honest* begins with a vowel sound (silent h); *university* begins with a ''yoo'' (consonant) sound.
+', solution_md = '**Answer: (B) an, a.**
+
+### The idea
+Why do we have *an* at all? Try to say *a apple* quickly. The mouth stops between the two vowels. The *n* is a small bridge. So it is a matter of the **mouth**, not of spelling.
+
+### This question, step by step
+1. *Honest*: say it. The *h* is silent: *on-est*. It begins with a vowel sound → **an**.
+2. *University*: say it. *Yoo-niversity*. It begins with a *y* sound, like *yes*. That is a consonant sound → **a**.
+3. **an, a**. Option **(B)**.
+
+### Why not the others
+- **(A) a, an** goes by the letters: *h* is a consonant, *u* is a vowel. This is exactly the trap, turned round in both blanks.
+- **(C) an, an** gets *honest* right and then trusts the letter *u*.
+- **(D) a, a** misses the silent *h*.
+
+### Words that cheat the eye
+| an | a |
+|---|---|
+| **an** hour | **a** house |
+| **an** heir | **a** European |
+| **an** honour | **a** one-way road |
+| **an** umbrella | **a** uniform, a unit |
+
+*One* begins with *w*: *wun*. So *a one-rupee coin*.
+
+### And if a word comes between?
+Only the **next** word counts: ***an** apple*, but ***a** red apple*; ***a** university*, but ***an** old university*.
+
+```remember
+Close your eyes and say the word. **Vowel sound → an**. Spelling doesn''t matter.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-066', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -32944,11 +36156,71 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: She was elected MLA from her constituency.', 'Fill in the blank: She was elected ___ MLA from her constituency.
-', '**Idea:** *MLA* is read *em-el-ay*, beginning with a vowel sound, so *an*.
+', '**Answer: (B) an.**
+
+### The idea
+The article depends on the first **sound** of the next word. For short forms we read out the letters, so we must listen to the name of the **letter**.
+
+The letter M is written as a consonant, but its name is *em*. It begins with *e*.
+
+### This question, step by step
+1. Read it: *em-el-ay*.
+2. The first sound is *e*, a vowel sound → **an MLA**.
+3. Why not *the*? A constituency elects one MLA, but the state has many, and here we introduce her as one of them.
+4. Option **(B)**.
+
+### Why not the others
+- **(A) a** trusts the letter M. This is the main trap.
+- **(C) the** would need one special person: ***the** MLA of our area*.
+- **(D) no article** is used only for a post that a single person holds: *She was elected **president***. There are many MLAs.
+
+### The letters that begin with a vowel sound
+**A, E, F, H, I, L, M, N, O, R, S, X**: *an FIR, an LED, an NCC cadet, an SP, an X-ray, an hourly bus*.
+
+The others take *a*: *a BA, a CD, a UTO, a PhD, a TV*.
+
+Note U: *yoo* → *a UPSC paper*.
+
+### Read as a word?
+Then go by the word: *a NATO meeting* (*nay-to*), but *an NRI* (*en-ar-eye*).
+
+```remember
+Say the letter: **em → an MLA**. **yoo → a UPSC exam**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-067', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: She was elected MLA from her constituency.'), stem_md = 'Fill in the blank: She was elected ___ MLA from her constituency.
-', solution_md = '**Idea:** *MLA* is read *em-el-ay*, beginning with a vowel sound, so *an*.
+', solution_md = '**Answer: (B) an.**
+
+### The idea
+The article depends on the first **sound** of the next word. For short forms we read out the letters, so we must listen to the name of the **letter**.
+
+The letter M is written as a consonant, but its name is *em*. It begins with *e*.
+
+### This question, step by step
+1. Read it: *em-el-ay*.
+2. The first sound is *e*, a vowel sound → **an MLA**.
+3. Why not *the*? A constituency elects one MLA, but the state has many, and here we introduce her as one of them.
+4. Option **(B)**.
+
+### Why not the others
+- **(A) a** trusts the letter M. This is the main trap.
+- **(C) the** would need one special person: ***the** MLA of our area*.
+- **(D) no article** is used only for a post that a single person holds: *She was elected **president***. There are many MLAs.
+
+### The letters that begin with a vowel sound
+**A, E, F, H, I, L, M, N, O, R, S, X**: *an FIR, an LED, an NCC cadet, an SP, an X-ray, an hourly bus*.
+
+The others take *a*: *a BA, a CD, a UTO, a PhD, a TV*.
+
+Note U: *yoo* → *a UPSC paper*.
+
+### Read as a word?
+Then go by the word: *a NATO meeting* (*nay-to*), but *an NRI* (*en-ar-eye*).
+
+```remember
+Say the letter: **em → an MLA**. **yoo → a UPSC exam**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-067', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -32974,11 +36246,71 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: Brahmaputra is one of the largest rivers of India.', 'Fill in the blank: ___ Brahmaputra is one of the largest rivers of India.
-', '**Idea:** Names of rivers, seas and mountain ranges take *the*.
+', '**Answer: (C) The.**
+
+### The idea
+*The* means "you know which one". A person''s name or a city''s name points to one thing by itself, so it needs no *the*: *Guwahati, Ravi*.
+
+Rivers are different. *The Brahmaputra* is short for *the river Brahmaputra*, the long moving thing that runs across the map. English keeps the *the* for rivers, seas and ranges.
+
+### This question, step by step
+1. *Brahmaputra* is a river → **the**.
+2. **The Brahmaputra is one of the largest rivers of India.** Option **(C)**.
+
+### Why not the others
+- **(D) No article** is the main trap: "names take no article". True for people, cities and most countries, not for rivers.
+- **(A) A** and **(B) An**: there is only one Brahmaputra.
+
+### Which place names take "the"?
+| with *the* | without |
+|---|---|
+| rivers: the Ganga | cities: Dispur |
+| seas: the Bay of Bengal | lakes: Lake Chilika |
+| ranges: the Himalayas | single peaks: Mount Everest |
+| groups of islands: the Andamans | single islands: Majuli |
+| deserts: the Thar | most countries: India |
+
+A feeling for it: **long or many** things take *the* (a river, a range, a group). **One single point** takes nothing.
+
+Countries that are a "union" or a group take it too: *the USA, the Netherlands*.
+
+```remember
+River, sea, range, island group → **the**. City, single peak, single lake → **no article**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-068', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: Brahmaputra is one of the largest rivers of India.'), stem_md = 'Fill in the blank: ___ Brahmaputra is one of the largest rivers of India.
-', solution_md = '**Idea:** Names of rivers, seas and mountain ranges take *the*.
+', solution_md = '**Answer: (C) The.**
+
+### The idea
+*The* means "you know which one". A person''s name or a city''s name points to one thing by itself, so it needs no *the*: *Guwahati, Ravi*.
+
+Rivers are different. *The Brahmaputra* is short for *the river Brahmaputra*, the long moving thing that runs across the map. English keeps the *the* for rivers, seas and ranges.
+
+### This question, step by step
+1. *Brahmaputra* is a river → **the**.
+2. **The Brahmaputra is one of the largest rivers of India.** Option **(C)**.
+
+### Why not the others
+- **(D) No article** is the main trap: "names take no article". True for people, cities and most countries, not for rivers.
+- **(A) A** and **(B) An**: there is only one Brahmaputra.
+
+### Which place names take "the"?
+| with *the* | without |
+|---|---|
+| rivers: the Ganga | cities: Dispur |
+| seas: the Bay of Bengal | lakes: Lake Chilika |
+| ranges: the Himalayas | single peaks: Mount Everest |
+| groups of islands: the Andamans | single islands: Majuli |
+| deserts: the Thar | most countries: India |
+
+A feeling for it: **long or many** things take *the* (a river, a range, a group). **One single point** takes nothing.
+
+Countries that are a "union" or a group take it too: *the USA, the Netherlands*.
+
+```remember
+River, sea, range, island group → **the**. City, single peak, single lake → **no article**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-068', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33004,11 +36336,63 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: My brother goes to the school (A) / every morning (B) / at eight (C) / No error (D).', 'Find the part with the error: My brother goes to the school (A) / every morning (B) / at eight (C) / No error (D).
-', '**Idea:** *school* used for its main purpose (studying) takes no article: *goes to school*.
+', '**Answer: (A) My brother goes to the school.**
+
+### The idea
+*School* can mean two things: the **building**, or the **activity** of studying. When we go there for its real purpose, English treats it as an activity, and an activity needs no article, just like *go to sleep* or *go to work*.
+
+When we go to the building for some other reason, it is a place, and takes *the*.
+
+### This question, step by step
+1. My brother goes every morning at eight. He goes to **study**.
+2. So: *My brother goes to **school***.
+3. *The* is wrong. The error is in **(A)**.
+
+### Why not the others
+- **(B) every morning** is correct. No *in* before *every*: that would be the other common error.
+- **(C) at eight** is correct: *at* for clock time.
+- **(D)**: there is an error.
+
+### See the difference
+- *He goes **to school**.* He is a pupil.
+- *His father went **to the school** to pay the fees.* He visits the building.
+- *She is **in hospital**.* She is ill. *She is **in the hospital**.* She may be visiting somebody.
+
+The same for *college, church, temple (for prayer), prison, bed, market (for buying)*. But *office, station, cinema, bank* always take *the*: *He goes to **the** office.*
+
+```remember
+For its real purpose: **go to school, to bed, to prison**. For another reason: **the**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-069', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: My brother goes to the school (A) / every morning (B) / at eight (C) / No error (D).'), stem_md = 'Find the part with the error: My brother goes to the school (A) / every morning (B) / at eight (C) / No error (D).
-', solution_md = '**Idea:** *school* used for its main purpose (studying) takes no article: *goes to school*.
+', solution_md = '**Answer: (A) My brother goes to the school.**
+
+### The idea
+*School* can mean two things: the **building**, or the **activity** of studying. When we go there for its real purpose, English treats it as an activity, and an activity needs no article, just like *go to sleep* or *go to work*.
+
+When we go to the building for some other reason, it is a place, and takes *the*.
+
+### This question, step by step
+1. My brother goes every morning at eight. He goes to **study**.
+2. So: *My brother goes to **school***.
+3. *The* is wrong. The error is in **(A)**.
+
+### Why not the others
+- **(B) every morning** is correct. No *in* before *every*: that would be the other common error.
+- **(C) at eight** is correct: *at* for clock time.
+- **(D)**: there is an error.
+
+### See the difference
+- *He goes **to school**.* He is a pupil.
+- *His father went **to the school** to pay the fees.* He visits the building.
+- *She is **in hospital**.* She is ill. *She is **in the hospital**.* She may be visiting somebody.
+
+The same for *college, church, temple (for prayer), prison, bed, market (for buying)*. But *office, station, cinema, bank* always take *the*: *He goes to **the** office.*
+
+```remember
+For its real purpose: **go to school, to bed, to prison**. For another reason: **the**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-069', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33034,11 +36418,65 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: This is a secret between you and .', 'Fill in the blank: This is a secret between you and ___.
-', '**Idea:** After a preposition (*between*), use the object form: *me*.
+', '**Answer: (B) me.**
+
+### The idea
+A pronoun has two dresses. One for the doer: *I, he, she, we, they*. One for the receiver: *me, him, her, us, them*.
+
+After a preposition (*to, for, with, between, by*) nobody is doing anything. So the receiver''s dress is needed.
+
+### This question, step by step
+1. *Between* is a preposition.
+2. After it: *me*.
+3. **between you and me**. Option **(B)**.
+
+### Why not the others
+- **(A) I** sounds educated, so many people choose it. It is the main trap. The cause: at school we were told to say *you and I* in place of *me and you*. That is right only for the **subject**: *You and I are friends.*
+- **(C) myself** needs *I* earlier in the sentence: *I hurt myself.*
+- **(D) mine** means *my thing*: *This pen is mine.*
+
+### A quick test
+Take away the other person, or use *us*:
+
+- *a secret between **us*** (not *between we*) → object form → *me*
+- *He gave it to Ravi and ___*: *gave it to **me***, not *to I*
+
+The word *you* hides the problem, because it looks the same in both dresses.
+
+```remember
+After a preposition: **me, him, her, us, them**. **Between you and me**, always.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-070', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: This is a secret between you and .'), stem_md = 'Fill in the blank: This is a secret between you and ___.
-', solution_md = '**Idea:** After a preposition (*between*), use the object form: *me*.
+', solution_md = '**Answer: (B) me.**
+
+### The idea
+A pronoun has two dresses. One for the doer: *I, he, she, we, they*. One for the receiver: *me, him, her, us, them*.
+
+After a preposition (*to, for, with, between, by*) nobody is doing anything. So the receiver''s dress is needed.
+
+### This question, step by step
+1. *Between* is a preposition.
+2. After it: *me*.
+3. **between you and me**. Option **(B)**.
+
+### Why not the others
+- **(A) I** sounds educated, so many people choose it. It is the main trap. The cause: at school we were told to say *you and I* in place of *me and you*. That is right only for the **subject**: *You and I are friends.*
+- **(C) myself** needs *I* earlier in the sentence: *I hurt myself.*
+- **(D) mine** means *my thing*: *This pen is mine.*
+
+### A quick test
+Take away the other person, or use *us*:
+
+- *a secret between **us*** (not *between we*) → object form → *me*
+- *He gave it to Ravi and ___*: *gave it to **me***, not *to I*
+
+The word *you* hides the problem, because it looks the same in both dresses.
+
+```remember
+After a preposition: **me, him, her, us, them**. **Between you and me**, always.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-070', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33064,11 +36502,65 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: We enjoyed at the picnic.', 'Fill in the blank: We enjoyed ___ at the picnic.
-', '**Idea:** *enjoy* needs an object; when it is the subject itself, use the reflexive: *enjoyed ourselves*.
+', '**Answer: (C) ourselves.**
+
+### The idea
+Some verbs can''t stand alone. *Enjoy* always asks: enjoy **what**? *We enjoyed the food.* If we had a good time in general, we ourselves are the answer: *We enjoyed **ourselves***.
+
+When doer and receiver are the same people, English uses the mirror words: *myself, yourself, himself, ourselves, themselves*.
+
+### This question, step by step
+1. Doer: *we*.
+2. *Enjoyed* needs an object, and it is again *we*.
+3. The mirror word of *we* is **ourselves**. Option **(C)**.
+
+### Why not the others
+- **(D) ourself**: *we* are many, so *self* must become *selves*. This is the main trap.
+- **(A) us**: for the same people the plain object form isn''t used.
+- **(B) ours** means *our thing*.
+
+### Self or selves?
+One person: *myself, yourself, himself, herself, itself*. Many: *ourselves, your**selves**, them**selves***.
+
+And note: *himself*, never *hisself*; *themselves*, never *theirselves*.
+
+### Which verbs need the mirror?
+*enjoy, absent, avail, pride*: *He **absented himself** from the class. **Avail yourself** of this offer.* Leaving it out is a favourite "find the error" question.
+
+```remember
+**enjoy + oneself**: *We enjoyed ourselves.* Many people → **-selves**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-071', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: We enjoyed at the picnic.'), stem_md = 'Fill in the blank: We enjoyed ___ at the picnic.
-', solution_md = '**Idea:** *enjoy* needs an object; when it is the subject itself, use the reflexive: *enjoyed ourselves*.
+', solution_md = '**Answer: (C) ourselves.**
+
+### The idea
+Some verbs can''t stand alone. *Enjoy* always asks: enjoy **what**? *We enjoyed the food.* If we had a good time in general, we ourselves are the answer: *We enjoyed **ourselves***.
+
+When doer and receiver are the same people, English uses the mirror words: *myself, yourself, himself, ourselves, themselves*.
+
+### This question, step by step
+1. Doer: *we*.
+2. *Enjoyed* needs an object, and it is again *we*.
+3. The mirror word of *we* is **ourselves**. Option **(C)**.
+
+### Why not the others
+- **(D) ourself**: *we* are many, so *self* must become *selves*. This is the main trap.
+- **(A) us**: for the same people the plain object form isn''t used.
+- **(B) ours** means *our thing*.
+
+### Self or selves?
+One person: *myself, yourself, himself, herself, itself*. Many: *ourselves, your**selves**, them**selves***.
+
+And note: *himself*, never *hisself*; *themselves*, never *theirselves*.
+
+### Which verbs need the mirror?
+*enjoy, absent, avail, pride*: *He **absented himself** from the class. **Avail yourself** of this offer.* Leaving it out is a favourite "find the error" question.
+
+```remember
+**enjoy + oneself**: *We enjoyed ourselves.* Many people → **-selves**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-071', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33094,11 +36586,65 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: Keep yourself (A) / quiet (B) / during the exam (C) / No error (D).', 'Find the part with the error: Keep yourself (A) / quiet (B) / during the exam (C) / No error (D).
-', '**Idea:** *keep, stop, rest, hide* do not take a reflexive here: *Keep quiet*.
+', '**Answer: (A) Keep yourself.**
+
+### The idea
+The mirror words (*yourself, himself*) are for an action that comes back to the doer: *He cut himself.* But some verbs already mean "do it to your own body": *keep, stop, rest, move, hide, turn, bathe*. There the mirror word is extra weight.
+
+### This question, step by step
+1. *Keep quiet* means *stay quiet*. *Keep* works here like *be*.
+2. *Be yourself quiet* sounds odd at once. So *yourself* must go.
+3. Correct: ***Keep quiet** during the exam.* The error is in **(A)**.
+
+### Why not the others
+- **(B) quiet** is right. The trap is *quietly*: after *keep* (= stay) we need an adjective.
+- **(C) during the exam** is right: *during* + noun.
+- **(D)**: there is an error.
+
+### Compare
+- *He **kept** quiet.* ✓
+- *He **hid** behind the door.* ✓ (not *hid himself*, in exam English)
+- *You should **rest** now.* ✓
+- *He **enjoyed himself**.* ✓ Here the mirror word is needed.
+
+So two groups must be kept apart: *keep, stop, rest, hide, qualify* go **without**, *enjoy, absent, avail* go **with**.
+
+(*Keep yourself busy* is fine in daily English: there *keep* means *hold*. In exams the standard item is *keep quiet*.)
+
+```remember
+**Keep quiet**, not *keep yourself quiet*. But **enjoy yourself**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-072', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: Keep yourself (A) / quiet (B) / during the exam (C) / No error (D).'), stem_md = 'Find the part with the error: Keep yourself (A) / quiet (B) / during the exam (C) / No error (D).
-', solution_md = '**Idea:** *keep, stop, rest, hide* do not take a reflexive here: *Keep quiet*.
+', solution_md = '**Answer: (A) Keep yourself.**
+
+### The idea
+The mirror words (*yourself, himself*) are for an action that comes back to the doer: *He cut himself.* But some verbs already mean "do it to your own body": *keep, stop, rest, move, hide, turn, bathe*. There the mirror word is extra weight.
+
+### This question, step by step
+1. *Keep quiet* means *stay quiet*. *Keep* works here like *be*.
+2. *Be yourself quiet* sounds odd at once. So *yourself* must go.
+3. Correct: ***Keep quiet** during the exam.* The error is in **(A)**.
+
+### Why not the others
+- **(B) quiet** is right. The trap is *quietly*: after *keep* (= stay) we need an adjective.
+- **(C) during the exam** is right: *during* + noun.
+- **(D)**: there is an error.
+
+### Compare
+- *He **kept** quiet.* ✓
+- *He **hid** behind the door.* ✓ (not *hid himself*, in exam English)
+- *You should **rest** now.* ✓
+- *He **enjoyed himself**.* ✓ Here the mirror word is needed.
+
+So two groups must be kept apart: *keep, stop, rest, hide, qualify* go **without**, *enjoy, absent, avail* go **with**.
+
+(*Keep yourself busy* is fine in daily English: there *keep* means *hold*. In exams the standard item is *keep quiet*.)
+
+```remember
+**Keep quiet**, not *keep yourself quiet*. But **enjoy yourself**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-072', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33124,11 +36670,71 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: Each of the players given a medal.', 'Fill in the blank: Each of the players ___ given a medal.
-', '**Idea:** *Each* is singular.
+', '**Answer: (C) was.**
+
+### The idea
+*Each* looks at people one at a time, like a teacher who calls the roll. Even if there are eleven players, at any moment we look at **one**. So the verb is singular.
+
+### This question, step by step
+1. Cover *of the players*. It only tells us from which group.
+2. *Each ... ___ given a medal.*
+3. One at a time → **was**. Option **(C)**.
+
+### Why not the others
+- **(A) were** matches *players*, the word nearest to the blank. This is the main trap.
+- **(B) are**: plural again.
+- **(D) have been**: plural too. *Has been* would fit.
+
+### The whole "one at a time" family
+*each, every, everyone, everybody, either, neither, one of, none (usually), many a*:
+
+- *Every boy and every girl **was** present.*
+- *One of the pens **is** missing.*
+- *Neither of the answers **is** right.*
+- *Many a man **has** tried.*
+
+After *of* the noun is plural, but the verb stays singular.
+
+### But not here
+When *each* comes **after** a plural subject, the subject rules: *The players **were** each given a medal.* *They each **have** a car.*
+
+```remember
+**Each / one / neither of the + many people → singular verb.** Cover the *of* part.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-073', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: Each of the players given a medal.'), stem_md = 'Fill in the blank: Each of the players ___ given a medal.
-', solution_md = '**Idea:** *Each* is singular.
+', solution_md = '**Answer: (C) was.**
+
+### The idea
+*Each* looks at people one at a time, like a teacher who calls the roll. Even if there are eleven players, at any moment we look at **one**. So the verb is singular.
+
+### This question, step by step
+1. Cover *of the players*. It only tells us from which group.
+2. *Each ... ___ given a medal.*
+3. One at a time → **was**. Option **(C)**.
+
+### Why not the others
+- **(A) were** matches *players*, the word nearest to the blank. This is the main trap.
+- **(B) are**: plural again.
+- **(D) have been**: plural too. *Has been* would fit.
+
+### The whole "one at a time" family
+*each, every, everyone, everybody, either, neither, one of, none (usually), many a*:
+
+- *Every boy and every girl **was** present.*
+- *One of the pens **is** missing.*
+- *Neither of the answers **is** right.*
+- *Many a man **has** tried.*
+
+After *of* the noun is plural, but the verb stays singular.
+
+### But not here
+When *each* comes **after** a plural subject, the subject rules: *The players **were** each given a medal.* *They each **have** a car.*
+
+```remember
+**Each / one / neither of the + many people → singular verb.** Cover the *of* part.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-073', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33154,11 +36760,61 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: This is the village I was born.', 'Fill in the blank: This is the village ___ I was born.
-', '**Idea:** For a place, the relative adverb is *where* (= in which).
+', '**Answer: (B) where.**
+
+### The idea
+We have two short sentences: *This is the village.* *I was born **there**.* To join them, one word must do two jobs: join, and stand for *there*. For a place that word is **where**.
+
+### This question, step by step
+1. What is missing in *I was born ___*? A place: *there*, *in it*.
+2. *There* → **where**.
+3. **the village where I was born**. Option **(B)**.
+
+### Why not the others
+- **(A) which** is the main trap. *Which* stands for *it*, not for *in it*: *I was born it* is wrong. With *in* it becomes correct: *the village **in which** I was born*.
+- **(C) when** is for time: *the year **when** I was born*.
+- **(D) whom** is for a person.
+
+### The test: what does the second half still need?
+- *This is the village ___ I **visited**.* I visited **it** → *which*.
+- *This is the village ___ I **lived**.* I lived **there** → *where*.
+
+The noun before the blank is the same, but the answers differ. So never decide by *village* alone. Read the verb after the blank.
+
+The same with time: *the day **when** we met* (on it), but *the day **which** changed my life* (it changed).
+
+```remember
+Missing *it* → **which**. Missing *there* → **where** (= in which).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-074', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: This is the village I was born.'), stem_md = 'Fill in the blank: This is the village ___ I was born.
-', solution_md = '**Idea:** For a place, the relative adverb is *where* (= in which).
+', solution_md = '**Answer: (B) where.**
+
+### The idea
+We have two short sentences: *This is the village.* *I was born **there**.* To join them, one word must do two jobs: join, and stand for *there*. For a place that word is **where**.
+
+### This question, step by step
+1. What is missing in *I was born ___*? A place: *there*, *in it*.
+2. *There* → **where**.
+3. **the village where I was born**. Option **(B)**.
+
+### Why not the others
+- **(A) which** is the main trap. *Which* stands for *it*, not for *in it*: *I was born it* is wrong. With *in* it becomes correct: *the village **in which** I was born*.
+- **(C) when** is for time: *the year **when** I was born*.
+- **(D) whom** is for a person.
+
+### The test: what does the second half still need?
+- *This is the village ___ I **visited**.* I visited **it** → *which*.
+- *This is the village ___ I **lived**.* I lived **there** → *where*.
+
+The noun before the blank is the same, but the answers differ. So never decide by *village* alone. Read the verb after the blank.
+
+The same with time: *the day **when** we met* (on it), but *the day **which** changed my life* (it changed).
+
+```remember
+Missing *it* → **which**. Missing *there* → **where** (= in which).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-074', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33184,11 +36840,65 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: This is the best book I have ever read.', 'Fill in the blank: This is the best book ___ I have ever read.
-', '**Idea:** After a superlative (*best*), *all, only, nothing*, use *that*.
+', '**Answer: (C) that.**
+
+### The idea
+*Which* asks us to choose from some things. *That* points a finger: exactly this group. After words like *best, only, all, first* the group is already fixed: there is no choosing left. So English points with *that*.
+
+### This question, step by step
+1. The word before the blank is *book*, and before it stands *best*, a superlative.
+2. After a superlative → **that**.
+3. **the best book that I have ever read**. Option **(C)**.
+
+### Why not the others
+- **(A) which** is the main trap, because a book is a thing, and *which* is for things. In general that is true, but not after a superlative in exam English.
+- **(B) what** already contains *the thing*: *Tell me **what** you read.* It never follows a noun.
+- **(D) who** is only for people.
+
+### When to choose "that"
+| After | Example |
+|---|---|
+| superlatives | the **tallest** building **that** I saw |
+| all, everything, nothing | **All that** glitters is not gold |
+| the only, the same | the **only** pen **that** works |
+| a person and a thing together | the man and the dog **that** were lost |
+
+And notice the tense: *the best that I **have ever read***: from birth to now → *have* + V3.
+
+```remember
+**best, all, only, nothing → that**. Remember: *All **that** glitters is not gold.*
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-075', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: This is the best book I have ever read.'), stem_md = 'Fill in the blank: This is the best book ___ I have ever read.
-', solution_md = '**Idea:** After a superlative (*best*), *all, only, nothing*, use *that*.
+', solution_md = '**Answer: (C) that.**
+
+### The idea
+*Which* asks us to choose from some things. *That* points a finger: exactly this group. After words like *best, only, all, first* the group is already fixed: there is no choosing left. So English points with *that*.
+
+### This question, step by step
+1. The word before the blank is *book*, and before it stands *best*, a superlative.
+2. After a superlative → **that**.
+3. **the best book that I have ever read**. Option **(C)**.
+
+### Why not the others
+- **(A) which** is the main trap, because a book is a thing, and *which* is for things. In general that is true, but not after a superlative in exam English.
+- **(B) what** already contains *the thing*: *Tell me **what** you read.* It never follows a noun.
+- **(D) who** is only for people.
+
+### When to choose "that"
+| After | Example |
+|---|---|
+| superlatives | the **tallest** building **that** I saw |
+| all, everything, nothing | **All that** glitters is not gold |
+| the only, the same | the **only** pen **that** works |
+| a person and a thing together | the man and the dog **that** were lost |
+
+And notice the tense: *the best that I **have ever read***: from birth to now → *have* + V3.
+
+```remember
+**best, all, only, nothing → that**. Remember: *All **that** glitters is not gold.*
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-075', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33214,11 +36924,65 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: The flowers (A) / smell sweetly (B) / in the morning (C) / No error (D).', 'Find the part with the error: The flowers (A) / smell sweetly (B) / in the morning (C) / No error (D).
-', '**Idea:** *smell* here is a linking verb (the flowers are sweet), so it takes the adjective: *smell sweet*.
+', '**Answer: (B) smell sweetly.**
+
+### The idea
+*Sweetly* tells **how** an action is done: *She sings sweetly.* But the flowers are not doing anything. They have no nose! *Smell* here only means *are, as my nose tells me*. So we describe the **flowers**, with an adjective.
+
+### This question, step by step
+1. Put *are* in place of *smell*: *The flowers are sweet.* ✓ It makes sense.
+2. So it is a linking verb, and needs the adjective *sweet*.
+3. *The flowers smell **sweet** in the morning.* The error is in **(B)**.
+
+### Why not the others
+- **(A) The flowers** is correct.
+- **(C) in the morning** is correct.
+- **(D)** is the trap: *smell sweetly* sounds fine, because we learnt that a verb takes *-ly*.
+
+### Verbs of the five senses, and their friends
+*look, smell, taste, feel, sound; seem, become, get, grow, remain*:
+
+- *The tea tastes **good*** (not *well*).
+- *He looks **angry***.
+- *The idea sounds **strange***.
+
+### When "-ly" is right after "look"
+*He looked **angrily** at me.* Here he really does something with his eyes. Try *are/is*: *He is angrily at me* fails. So it is an action, and takes *-ly*.
+
+```remember
+Can I put **is/are** there? Then use the **adjective**: *smell sweet, taste good, look happy*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-076', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: The flowers (A) / smell sweetly (B) / in the morning (C) / No error (D).'), stem_md = 'Find the part with the error: The flowers (A) / smell sweetly (B) / in the morning (C) / No error (D).
-', solution_md = '**Idea:** *smell* here is a linking verb (the flowers are sweet), so it takes the adjective: *smell sweet*.
+', solution_md = '**Answer: (B) smell sweetly.**
+
+### The idea
+*Sweetly* tells **how** an action is done: *She sings sweetly.* But the flowers are not doing anything. They have no nose! *Smell* here only means *are, as my nose tells me*. So we describe the **flowers**, with an adjective.
+
+### This question, step by step
+1. Put *are* in place of *smell*: *The flowers are sweet.* ✓ It makes sense.
+2. So it is a linking verb, and needs the adjective *sweet*.
+3. *The flowers smell **sweet** in the morning.* The error is in **(B)**.
+
+### Why not the others
+- **(A) The flowers** is correct.
+- **(C) in the morning** is correct.
+- **(D)** is the trap: *smell sweetly* sounds fine, because we learnt that a verb takes *-ly*.
+
+### Verbs of the five senses, and their friends
+*look, smell, taste, feel, sound; seem, become, get, grow, remain*:
+
+- *The tea tastes **good*** (not *well*).
+- *He looks **angry***.
+- *The idea sounds **strange***.
+
+### When "-ly" is right after "look"
+*He looked **angrily** at me.* Here he really does something with his eyes. Try *are/is*: *He is angrily at me* fails. So it is an action, and takes *-ly*.
+
+```remember
+Can I put **is/are** there? Then use the **adjective**: *smell sweet, taste good, look happy*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-076', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33244,11 +37008,79 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: He drives (A) / very careful (B) / on the highway (C) / No error (D).', 'Find the part with the error: He drives (A) / very careful (B) / on the highway (C) / No error (D).
-', '**Idea:** *careful* would describe a noun; *drives* is an action verb, so the adverb is needed: *very carefully*.
+', '**Answer: (B) very careful.**
+
+### The idea
+Ask: what does the word describe?
+
+- A thing or person → **adjective**: *a careful driver*.
+- An action → **adverb**: *drives carefully*.
+
+Here we tell **how he drives**. So we need the adverb.
+
+### This question, step by step
+1. *Drives* is a real action. Test with *is*: *He is very careful* also makes sense, but the sentence speaks about driving on the highway.
+2. How does he drive? *Very **carefully***.
+3. The error is in **(B)**.
+
+### Why not the others
+- **(A) He drives** is correct: he + *-s*.
+- **(C) on the highway** is correct.
+- **(D)** is the trap: in daily talk we hear *drive careful*, so the ear lets it pass.
+
+### Adverbs that look strange
+Most take *-ly*, but these don''t:
+
+| Adjective | Adverb |
+|---|---|
+| good | **well** |
+| fast | fast (never *fastly*) |
+| hard | hard (*hardly* = almost not) |
+| late | late (*lately* = recently) |
+
+*He works **hard*** = he works a lot. *He **hardly** works* = he is lazy. One small ending turns the meaning round.
+
+```remember
+Describe the **action** → **-ly**: *drives carefully*. Describe the **person** → *a careful driver*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-077', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: He drives (A) / very careful (B) / on the highway (C) / No error (D).'), stem_md = 'Find the part with the error: He drives (A) / very careful (B) / on the highway (C) / No error (D).
-', solution_md = '**Idea:** *careful* would describe a noun; *drives* is an action verb, so the adverb is needed: *very carefully*.
+', solution_md = '**Answer: (B) very careful.**
+
+### The idea
+Ask: what does the word describe?
+
+- A thing or person → **adjective**: *a careful driver*.
+- An action → **adverb**: *drives carefully*.
+
+Here we tell **how he drives**. So we need the adverb.
+
+### This question, step by step
+1. *Drives* is a real action. Test with *is*: *He is very careful* also makes sense, but the sentence speaks about driving on the highway.
+2. How does he drive? *Very **carefully***.
+3. The error is in **(B)**.
+
+### Why not the others
+- **(A) He drives** is correct: he + *-s*.
+- **(C) on the highway** is correct.
+- **(D)** is the trap: in daily talk we hear *drive careful*, so the ear lets it pass.
+
+### Adverbs that look strange
+Most take *-ly*, but these don''t:
+
+| Adjective | Adverb |
+|---|---|
+| good | **well** |
+| fast | fast (never *fastly*) |
+| hard | hard (*hardly* = almost not) |
+| late | late (*lately* = recently) |
+
+*He works **hard*** = he works a lot. *He **hardly** works* = he is lazy. One small ending turns the meaning round.
+
+```remember
+Describe the **action** → **-ly**: *drives carefully*. Describe the **person** → *a careful driver*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-077', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33274,11 +37106,69 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: This book is (A) / more better (B) / than that one (C) / No error (D).', 'Find the part with the error: This book is (A) / more better (B) / than that one (C) / No error (D).
-', '**Idea:** *better* is already comparative; *more better* is a double comparative.
+', '**Answer: (B) more better.**
+
+### The idea
+There are two ways to compare: add *-er* (*tall, taller*), or put *more* in front (*more useful*). It is like two switches for the same lamp: use one, never both.
+
+*Good* is special: *good, better, best*. In *better* the "more" is already inside. *More better* = *more more good*.
+
+### This question, step by step
+1. *Than that one*: so we need the comparative of *good*.
+2. That is *better*, alone.
+3. *This book is **better** than that one.* The error is in **(B)**.
+
+### Why not the others
+- **(A)** and **(C)** are correct. In (C) *that one* saves repeating *book*.
+- **(D)** is chosen by people who feel that *more* only makes it stronger.
+
+### How do we make it stronger, then?
+With **much** or **far**: ***much better**, **far better**, much taller*. Not with *more* or *very*.
+
+### Other double comparatives
+- *more taller* ✗ → *taller*
+- *most cheapest* ✗ → *cheapest*
+- *more superior than* ✗ → *superior **to***
+- *more preferable than* ✗ → *preferable **to***
+
+Words from Latin ending in *-ior* (*senior, junior, superior, inferior, prior*) already compare, and take **to**, not *than*.
+
+```remember
+One switch only: **better**, not *more better*. Stronger: **much better**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-078', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: This book is (A) / more better (B) / than that one (C) / No error (D).'), stem_md = 'Find the part with the error: This book is (A) / more better (B) / than that one (C) / No error (D).
-', solution_md = '**Idea:** *better* is already comparative; *more better* is a double comparative.
+', solution_md = '**Answer: (B) more better.**
+
+### The idea
+There are two ways to compare: add *-er* (*tall, taller*), or put *more* in front (*more useful*). It is like two switches for the same lamp: use one, never both.
+
+*Good* is special: *good, better, best*. In *better* the "more" is already inside. *More better* = *more more good*.
+
+### This question, step by step
+1. *Than that one*: so we need the comparative of *good*.
+2. That is *better*, alone.
+3. *This book is **better** than that one.* The error is in **(B)**.
+
+### Why not the others
+- **(A)** and **(C)** are correct. In (C) *that one* saves repeating *book*.
+- **(D)** is chosen by people who feel that *more* only makes it stronger.
+
+### How do we make it stronger, then?
+With **much** or **far**: ***much better**, **far better**, much taller*. Not with *more* or *very*.
+
+### Other double comparatives
+- *more taller* ✗ → *taller*
+- *most cheapest* ✗ → *cheapest*
+- *more superior than* ✗ → *superior **to***
+- *more preferable than* ✗ → *preferable **to***
+
+Words from Latin ending in *-ior* (*senior, junior, superior, inferior, prior*) already compare, and take **to**, not *than*.
+
+```remember
+One switch only: **better**, not *more better*. Stronger: **much better**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-078', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33304,11 +37194,59 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the part with the error: Although he was ill (A) / but he came (B) / to the office (C) / No error (D).', 'Find the part with the error: Although he was ill (A) / but he came (B) / to the office (C) / No error (D).
-', '**Idea:** *although* and *but* both show contrast; use only one: *Although he was ill, he came*.
+', '**Answer: (B) but he came.**
+
+### The idea
+Joining words are hooks. Two sentences need **one** hook. *Although* is a hook, and *but* is a hook. If both are used, the sentence hangs from two hooks and no part is the main one.
+
+### This question, step by step
+1. The idea: he was ill; still he came.
+2. With *although*: ***Although** he was ill, he came to the office.*
+3. Or with *but*: *He was ill, **but** he came to the office.*
+4. In the given sentence *although* already did the job, so *but* must go. The error is in **(B)**.
+
+### Why not the others
+- **(A) Although he was ill** could also be changed, but part (B) is where the extra word stands. Read from left to right: the first hook is fine, the second one is too many.
+- **(C) to the office** is correct.
+- **(D)** is the trap: in our own languages we use a pair (*jodio ... tothapi*), so two words feel right.
+
+### Pairs that are allowed, and pairs that aren''t
+- *Although ... **yet*** ✓ (exam English accepts it), *although ... but* ✗
+- *Because ... so* ✗: *Because it rained, we stayed.*
+- *As ... so* ✗ for a reason
+- *Not only ... **but also*** ✓, *either ... or* ✓
+
+```remember
+One idea of contrast = one hook: **although** or **but**, never both. The same for **because** and **so**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-079', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the part with the error: Although he was ill (A) / but he came (B) / to the office (C) / No error (D).'), stem_md = 'Find the part with the error: Although he was ill (A) / but he came (B) / to the office (C) / No error (D).
-', solution_md = '**Idea:** *although* and *but* both show contrast; use only one: *Although he was ill, he came*.
+', solution_md = '**Answer: (B) but he came.**
+
+### The idea
+Joining words are hooks. Two sentences need **one** hook. *Although* is a hook, and *but* is a hook. If both are used, the sentence hangs from two hooks and no part is the main one.
+
+### This question, step by step
+1. The idea: he was ill; still he came.
+2. With *although*: ***Although** he was ill, he came to the office.*
+3. Or with *but*: *He was ill, **but** he came to the office.*
+4. In the given sentence *although* already did the job, so *but* must go. The error is in **(B)**.
+
+### Why not the others
+- **(A) Although he was ill** could also be changed, but part (B) is where the extra word stands. Read from left to right: the first hook is fine, the second one is too many.
+- **(C) to the office** is correct.
+- **(D)** is the trap: in our own languages we use a pair (*jodio ... tothapi*), so two words feel right.
+
+### Pairs that are allowed, and pairs that aren''t
+- *Although ... **yet*** ✓ (exam English accepts it), *although ... but* ✗
+- *Because ... so* ✗: *Because it rained, we stayed.*
+- *As ... so* ✗ for a reason
+- *Not only ... **but also*** ✓, *either ... or* ✓
+
+```remember
+One idea of contrast = one hook: **although** or **but**, never both. The same for **because** and **so**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-079', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33334,11 +37272,71 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: She worked hard she could buy a house.', 'Fill in the blank: She worked hard ___ she could buy a house.
-', '**Idea:** Buying a house was her **purpose**, so *so that*. (*so* alone shows a result.)
+', '**Answer: (B) so that.**
+
+### The idea
+There are two different questions about an action:
+
+- **Why** did she do it? What was her aim? → **so that** (purpose)
+- **What happened** then? → **so** (result)
+
+An aim lies ahead, in the mind. After *so that* we usually find *can, could, may, might*.
+
+### This question, step by step
+1. She worked hard. Why? She **wanted** to buy a house.
+2. The word *could* also points to an aim.
+3. **so that**. Option **(B)**.
+
+### Why not the others
+- **(A) so** is the main trap. *She worked hard, **so** she bought a house*: a result that really came. There would be a comma, and *bought*, not *could buy*.
+- **(C) because** turns it round: she worked hard because she was already able to buy one. That makes no sense.
+- **(D) lest** means *for fear that*: an aim to **avoid** something.
+
+### Three ways to say the same purpose
+- *She worked hard **so that** she could buy a house.*
+- *She worked hard **to** buy a house.*
+- *She worked hard **in order to** buy a house.*
+
+### Not to be confused
+***So** hard **that*** (with a word in between) is a result: *She worked **so hard that** she fell ill.*
+
+```remember
+Aim → **so that ... can/could**. Result → **so**. Avoid → **lest**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-080', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: She worked hard she could buy a house.'), stem_md = 'Fill in the blank: She worked hard ___ she could buy a house.
-', solution_md = '**Idea:** Buying a house was her **purpose**, so *so that*. (*so* alone shows a result.)
+', solution_md = '**Answer: (B) so that.**
+
+### The idea
+There are two different questions about an action:
+
+- **Why** did she do it? What was her aim? → **so that** (purpose)
+- **What happened** then? → **so** (result)
+
+An aim lies ahead, in the mind. After *so that* we usually find *can, could, may, might*.
+
+### This question, step by step
+1. She worked hard. Why? She **wanted** to buy a house.
+2. The word *could* also points to an aim.
+3. **so that**. Option **(B)**.
+
+### Why not the others
+- **(A) so** is the main trap. *She worked hard, **so** she bought a house*: a result that really came. There would be a comma, and *bought*, not *could buy*.
+- **(C) because** turns it round: she worked hard because she was already able to buy one. That makes no sense.
+- **(D) lest** means *for fear that*: an aim to **avoid** something.
+
+### Three ways to say the same purpose
+- *She worked hard **so that** she could buy a house.*
+- *She worked hard **to** buy a house.*
+- *She worked hard **in order to** buy a house.*
+
+### Not to be confused
+***So** hard **that*** (with a word in between) is a result: *She worked **so hard that** she fell ill.*
+
+```remember
+Aim → **so that ... can/could**. Result → **so**. Avoid → **lest**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-080', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33364,11 +37362,67 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: Walk carefully lest you fall.', 'Fill in the blank: Walk carefully lest you ___ fall.
-', '**Idea:** *lest* (for fear that) is followed by *should*, and never by *not*.
+', '**Answer: (C) should.**
+
+### The idea
+*Lest* is an old word: "for fear that". A mother says: *Take an umbrella lest you should get wet.* She doesn''t want it to happen.
+
+So the *not* is already inside, and what follows is a feared thing, not a sure one. For that English uses **should**.
+
+### This question, step by step
+1. *Lest* → *should* + V1.
+2. *Walk carefully lest you **should** fall.*
+3. Option **(C)**.
+
+### Why not the others
+- **(D) may not** is the main trap: we think "so that you may not fall". But *lest* already has the *not*. With both, we would fear **not** falling.
+- **(A) will** and **(B) would**: too sure. A fall is only feared.
+
+### It can also stand alone
+*Walk carefully lest you **fall**.* Without *should* the verb is plain, for every person: *lest he **fall*** (not *falls*). Both forms are correct, so choose what the options give.
+
+### The same thought in three ways
+- *Walk carefully **lest** you should fall.*
+- *Walk carefully **so that** you do **not** fall.*
+- *Walk carefully, **or** you will fall.*
+
+You may know it from the words *lest we forget* on war memorials: "so that we do not forget".
+
+```remember
+**lest + should**, and **no not**. *lest you should fall*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-081', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: Walk carefully lest you fall.'), stem_md = 'Fill in the blank: Walk carefully lest you ___ fall.
-', solution_md = '**Idea:** *lest* (for fear that) is followed by *should*, and never by *not*.
+', solution_md = '**Answer: (C) should.**
+
+### The idea
+*Lest* is an old word: "for fear that". A mother says: *Take an umbrella lest you should get wet.* She doesn''t want it to happen.
+
+So the *not* is already inside, and what follows is a feared thing, not a sure one. For that English uses **should**.
+
+### This question, step by step
+1. *Lest* → *should* + V1.
+2. *Walk carefully lest you **should** fall.*
+3. Option **(C)**.
+
+### Why not the others
+- **(D) may not** is the main trap: we think "so that you may not fall". But *lest* already has the *not*. With both, we would fear **not** falling.
+- **(A) will** and **(B) would**: too sure. A fall is only feared.
+
+### It can also stand alone
+*Walk carefully lest you **fall**.* Without *should* the verb is plain, for every person: *lest he **fall*** (not *falls*). Both forms are correct, so choose what the options give.
+
+### The same thought in three ways
+- *Walk carefully **lest** you should fall.*
+- *Walk carefully **so that** you do **not** fall.*
+- *Walk carefully, **or** you will fall.*
+
+You may know it from the words *lest we forget* on war memorials: "so that we do not forget".
+
+```remember
+**lest + should**, and **no not**. *lest you should fall*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-081', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33394,11 +37448,73 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: He me that he would be late.', 'Fill in the blank: He ___ me that he would be late.
-', '**Idea:** *tell* is followed by the person (*told me*); *say* by the words (*said that*).
+', '**Answer: (B) told.**
+
+### The idea
+*Say* and *tell* both move words from one person to another. But they look at different things:
+
+- **say** looks at the **words**: *He said that he was late.*
+- **tell** looks at the **listener**: *He told **me**.*
+
+### This question, step by step
+1. After the blank stands *me*: the listener comes at once.
+2. So we need *tell*. Past: **told**. Option **(B)**.
+
+### Why not the others
+- **(A) said** is the main trap. It needs *to* before the person: *He said **to** me*.
+- **(C) spoke** also needs *to*, and it is about the act of speaking or a language: *He spoke to me for an hour. He speaks Assamese.*
+- **(D) talked** needs *to* too: *We talked to him*.
+
+### Test by looking at the next word
+| Next word | Choose |
+|---|---|
+| a person (me, him, Ravi) | told |
+| to + person | said, spoke, talked |
+| that ... | said |
+
+### Fixed friends of "tell" (no listener needed)
+*tell the truth, tell a lie, tell a story, tell the time, tell the difference.*
+
+And with an order: *He told me **to wait*** ✓, *He said me to wait* ✗.
+
+```remember
+**tell + person**, **say + words**. *He told me that* = *He said that*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-082', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: He me that he would be late.'), stem_md = 'Fill in the blank: He ___ me that he would be late.
-', solution_md = '**Idea:** *tell* is followed by the person (*told me*); *say* by the words (*said that*).
+', solution_md = '**Answer: (B) told.**
+
+### The idea
+*Say* and *tell* both move words from one person to another. But they look at different things:
+
+- **say** looks at the **words**: *He said that he was late.*
+- **tell** looks at the **listener**: *He told **me**.*
+
+### This question, step by step
+1. After the blank stands *me*: the listener comes at once.
+2. So we need *tell*. Past: **told**. Option **(B)**.
+
+### Why not the others
+- **(A) said** is the main trap. It needs *to* before the person: *He said **to** me*.
+- **(C) spoke** also needs *to*, and it is about the act of speaking or a language: *He spoke to me for an hour. He speaks Assamese.*
+- **(D) talked** needs *to* too: *We talked to him*.
+
+### Test by looking at the next word
+| Next word | Choose |
+|---|---|
+| a person (me, him, Ravi) | told |
+| to + person | said, spoke, talked |
+| that ... | said |
+
+### Fixed friends of "tell" (no listener needed)
+*tell the truth, tell a lie, tell a story, tell the time, tell the difference.*
+
+And with an order: *He told me **to wait*** ✓, *He said me to wait* ✗.
+
+```remember
+**tell + person**, **say + words**. *He told me that* = *He said that*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-082', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33424,11 +37540,69 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: Can you me your pen for a minute?', 'Fill in the blank: Can you ___ me your pen for a minute?
-', '**Idea:** *lend* = give for a time; *borrow* = take for a time (*borrow a pen from you*).
+', '**Answer: (B) lend.**
+
+### The idea
+A pen moves from your hand to mine, and will come back. The same event has two names. It depends on where you stand:
+
+- the giver **lends** (it goes out)
+- the taker **borrows** (it comes in)
+
+### This question, step by step
+1. Who is the subject? **you**. *Can **you** ___ me your pen?*
+2. The pen is yours; you give.
+3. **lend**. Option **(B)**.
+
+### Why not the others
+- **(A) borrow** is the main trap, because in many languages one word serves for both. *Can you borrow me your pen* is a mistake heard everywhere. It would be right with *I*: *Can **I** borrow your pen?*
+- **(C) loan**: in India and Britain this is a noun: *a bank loan*. (Americans use it as a verb too, but the exam wants *lend*.)
+- **(D) take** goes from you, not to me: *take me your pen* has no sense.
+
+### Look at the small words
+- *lend something **to** somebody*
+- *borrow something **from** somebody*
+
+*To* goes away, *from* comes in. If the sentence has *from*, the answer is *borrow*.
+
+### Other pairs with two sides
+*buy / sell*, *teach / learn*, *hire / let out*, *immigrate (come in) / emigrate (go out)*. Ask each time: on which side does the subject stand?
+
+```remember
+**L**end = **l**et it go. **B**orrow = **b**ring it in. *lend to, borrow from*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-083', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: Can you me your pen for a minute?'), stem_md = 'Fill in the blank: Can you ___ me your pen for a minute?
-', solution_md = '**Idea:** *lend* = give for a time; *borrow* = take for a time (*borrow a pen from you*).
+', solution_md = '**Answer: (B) lend.**
+
+### The idea
+A pen moves from your hand to mine, and will come back. The same event has two names. It depends on where you stand:
+
+- the giver **lends** (it goes out)
+- the taker **borrows** (it comes in)
+
+### This question, step by step
+1. Who is the subject? **you**. *Can **you** ___ me your pen?*
+2. The pen is yours; you give.
+3. **lend**. Option **(B)**.
+
+### Why not the others
+- **(A) borrow** is the main trap, because in many languages one word serves for both. *Can you borrow me your pen* is a mistake heard everywhere. It would be right with *I*: *Can **I** borrow your pen?*
+- **(C) loan**: in India and Britain this is a noun: *a bank loan*. (Americans use it as a verb too, but the exam wants *lend*.)
+- **(D) take** goes from you, not to me: *take me your pen* has no sense.
+
+### Look at the small words
+- *lend something **to** somebody*
+- *borrow something **from** somebody*
+
+*To* goes away, *from* comes in. If the sentence has *from*, the answer is *borrow*.
+
+### Other pairs with two sides
+*buy / sell*, *teach / learn*, *hire / let out*, *immigrate (come in) / emigrate (go out)*. Ask each time: on which side does the subject stand?
+
+```remember
+**L**end = **l**et it go. **B**orrow = **b**ring it in. *lend to, borrow from*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-083', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33454,11 +37628,67 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: Smoking badly health.', 'Fill in the blank: Smoking badly ___ health.
-', '**Idea:** *affect* is the verb (to influence); *effect* is the noun (a result).
+', '**Answer: (B) affects.**
+
+### The idea
+One is the push, the other is the mark that the push leaves.
+
+- **affect** = the push: a **verb**, "to change or harm something"
+- **effect** = the mark: a **noun**, "the result"
+
+**A** comes before **E** in the alphabet: first the **a**ction, then the **e**nd result.
+
+### This question, step by step
+1. *Smoking badly ___ health.* The sentence has no verb yet, so the blank is a verb.
+2. Verb → *affect*. The subject *smoking* is singular → *affects*.
+3. **affects**. Option **(B)**.
+
+### Why not the others
+- **(A) effects** is the main trap: the ending *-s* makes it look like a verb, but it is the plural of the noun: *side effects*.
+- **(C) effect** is a noun, singular.
+- **(D) infects** means "gives a germ": *The virus infects the lungs.*
+
+### Turn the sentence round
+*Smoking **affects** health.* = *Smoking has a bad **effect on** health.* If there is *an, the, no* or *bad* in front of the blank, it is the noun: *effect*.
+
+### For the careful reader
+There is a rare verb *to effect* = "to bring about": *The new officer effected many changes.* It is formal, and here it wouldn''t fit: smoking doesn''t bring about health.
+
+```remember
+**A**ffect = **a**ction (verb). **E**ffect = **e**nd result (noun): *have an effect on*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-084', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: Smoking badly health.'), stem_md = 'Fill in the blank: Smoking badly ___ health.
-', solution_md = '**Idea:** *affect* is the verb (to influence); *effect* is the noun (a result).
+', solution_md = '**Answer: (B) affects.**
+
+### The idea
+One is the push, the other is the mark that the push leaves.
+
+- **affect** = the push: a **verb**, "to change or harm something"
+- **effect** = the mark: a **noun**, "the result"
+
+**A** comes before **E** in the alphabet: first the **a**ction, then the **e**nd result.
+
+### This question, step by step
+1. *Smoking badly ___ health.* The sentence has no verb yet, so the blank is a verb.
+2. Verb → *affect*. The subject *smoking* is singular → *affects*.
+3. **affects**. Option **(B)**.
+
+### Why not the others
+- **(A) effects** is the main trap: the ending *-s* makes it look like a verb, but it is the plural of the noun: *side effects*.
+- **(C) effect** is a noun, singular.
+- **(D) infects** means "gives a germ": *The virus infects the lungs.*
+
+### Turn the sentence round
+*Smoking **affects** health.* = *Smoking has a bad **effect on** health.* If there is *an, the, no* or *bad* in front of the blank, it is the noun: *effect*.
+
+### For the careful reader
+There is a rare verb *to effect* = "to bring about": *The new officer effected many changes.* It is formal, and here it wouldn''t fit: smoking doesn''t bring about health.
+
+```remember
+**A**ffect = **a**ction (verb). **E**ffect = **e**nd result (noun): *have an effect on*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-084', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33484,15 +37714,59 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Read the passage and answer: ''Solar panels turn sunlight into electricity. Their cost has fallen sharply in the last ten years, and many villages that had...', 'Read the passage and answer: ''Solar panels turn sunlight into electricity. Their cost has fallen sharply in the last ten years, and many villages that had no grid supply now light their homes with them.'' What can be inferred?
-', '**Idea:** An inference must follow from the text: cost fell and more villages now use them, so lower cost helped.
+', '**Answer: (B) Lower costs have helped more people use solar panels.**
 
-**Trap:** A, C and D say more than the passage.
+### The idea
+To **infer** = to find what is not written, but must be true if the text is true. It is like smoke and fire. We may take one small step from the text, not a jump.
+
+Test each option: "Can I put my finger on the lines that lead to it?"
+
+### This question, step by step
+1. The text says: the cost **fell**. It also says: many villages **now** use panels.
+2. One small step joins them: lower cost helped more people to use them.
+3. Option **(B)**.
+
+### Why not the others
+- **(A) work only in villages**: the text gives villages as an **example**. *Only* is a jump.
+- **(C) The grid will soon be closed**: villages *without* a grid use panels. Nothing is said about closing it.
+- **(D) the cheapest source of all**: the cost has *fallen*. That means cheaper than **before**, not cheaper than all others. This is the main trap, because it sounds sensible and may even be true in the world. But the text doesn''t compare.
+
+### Warning words
+*only, all, never, always, soon, the best, the cheapest*: such strong words are rarely supported by a short passage. *Some, many, more, may, helped* are much safer.
+
+And leave your own knowledge outside. The question is about the passage, not about the world.
+
+```remember
+Inference = **one small step** from the text. Strong words (*only, all, most*) are usually the trap.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-085', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Read the passage and answer: ''Solar panels turn sunlight into electricity. Their cost has fallen sharply in the last ten years, and many villages that had...'), stem_md = 'Read the passage and answer: ''Solar panels turn sunlight into electricity. Their cost has fallen sharply in the last ten years, and many villages that had no grid supply now light their homes with them.'' What can be inferred?
-', solution_md = '**Idea:** An inference must follow from the text: cost fell and more villages now use them, so lower cost helped.
+', solution_md = '**Answer: (B) Lower costs have helped more people use solar panels.**
 
-**Trap:** A, C and D say more than the passage.
+### The idea
+To **infer** = to find what is not written, but must be true if the text is true. It is like smoke and fire. We may take one small step from the text, not a jump.
+
+Test each option: "Can I put my finger on the lines that lead to it?"
+
+### This question, step by step
+1. The text says: the cost **fell**. It also says: many villages **now** use panels.
+2. One small step joins them: lower cost helped more people to use them.
+3. Option **(B)**.
+
+### Why not the others
+- **(A) work only in villages**: the text gives villages as an **example**. *Only* is a jump.
+- **(C) The grid will soon be closed**: villages *without* a grid use panels. Nothing is said about closing it.
+- **(D) the cheapest source of all**: the cost has *fallen*. That means cheaper than **before**, not cheaper than all others. This is the main trap, because it sounds sensible and may even be true in the world. But the text doesn''t compare.
+
+### Warning words
+*only, all, never, always, soon, the best, the cheapest*: such strong words are rarely supported by a short passage. *Some, many, more, may, helped* are much safer.
+
+And leave your own knowledge outside. The question is about the passage, not about the world.
+
+```remember
+Inference = **one small step** from the text. Strong words (*only, all, most*) are usually the trap.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-085', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33518,11 +37792,61 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Read the passage and answer: ''The old bridge, though narrow and slow, still carries most of the town''s traffic, because the new bypass charges a toll.'' The...', 'Read the passage and answer: ''The old bridge, though narrow and slow, still carries most of the town''s traffic, because the new bypass charges a toll.'' The main reason people use the old bridge is that
-', '**Idea:** The passage gives the reason after *because*: the bypass charges a toll, so the old bridge is free.
+', '**Answer: (C) it is free.**
+
+### The idea
+When a question asks for the **reason**, look for the joining words that carry it: *because, since, as, due to, so*. The answer is usually hidden just behind them, in other words.
+
+### This question, step by step
+1. Find *because*: *because the new bypass **charges a toll***.
+2. So the bypass costs money.
+3. People go over the old bridge instead. What does the bridge offer? **No toll**: it is free.
+4. Option **(C)**.
+
+The passage never says *free*. We turned the sentence round: that one costs, so this one does not.
+
+### Why not the others
+- **(A) wider**: the text says *narrow*.
+- **(B) faster**: the text says *slow*.
+- **(D) newer**: the text says *old*; the bypass is new.
+
+Three options are the exact opposite of words in the text. The setter hopes that you remember "something about width and speed" and choose in a hurry.
+
+### The word "though"
+*Though narrow and slow*: this tells us the **bad** sides of the bridge. After *though* comes what speaks against, and the main sentence tells what happens in spite of it. So nothing after *though* can be the reason for using it.
+
+```remember
+Asked for a reason? Go to **because**. What stands after **though** is never the reason.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-086', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Read the passage and answer: ''The old bridge, though narrow and slow, still carries most of the town''s traffic, because the new bypass charges a toll.'' The...'), stem_md = 'Read the passage and answer: ''The old bridge, though narrow and slow, still carries most of the town''s traffic, because the new bypass charges a toll.'' The main reason people use the old bridge is that
-', solution_md = '**Idea:** The passage gives the reason after *because*: the bypass charges a toll, so the old bridge is free.
+', solution_md = '**Answer: (C) it is free.**
+
+### The idea
+When a question asks for the **reason**, look for the joining words that carry it: *because, since, as, due to, so*. The answer is usually hidden just behind them, in other words.
+
+### This question, step by step
+1. Find *because*: *because the new bypass **charges a toll***.
+2. So the bypass costs money.
+3. People go over the old bridge instead. What does the bridge offer? **No toll**: it is free.
+4. Option **(C)**.
+
+The passage never says *free*. We turned the sentence round: that one costs, so this one does not.
+
+### Why not the others
+- **(A) wider**: the text says *narrow*.
+- **(B) faster**: the text says *slow*.
+- **(D) newer**: the text says *old*; the bypass is new.
+
+Three options are the exact opposite of words in the text. The setter hopes that you remember "something about width and speed" and choose in a hurry.
+
+### The word "though"
+*Though narrow and slow*: this tells us the **bad** sides of the bridge. After *though* comes what speaks against, and the main sentence tells what happens in spite of it. So nothing after *though* can be the reason for using it.
+
+```remember
+Asked for a reason? Go to **because**. What stands after **though** is never the reason.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-086', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33548,11 +37872,67 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Cloze: ''Regular exercise keeps the body fit and the mind (1). Doctors advise at least thirty minutes of walking a day, as it (2) the risk of heart disease.''...', 'Cloze: ''Regular exercise keeps the body fit and the mind ___ (1). Doctors advise at least thirty minutes of walking a day, as it ___ (2) the risk of heart disease.'' Choose the word for blank (1).
-', '**Idea:** Same direction as *keeps the body fit*: a positive word for the mind.
+', '**Answer: (A) fresh.**
+
+### The idea
+In a cloze passage the blank is not alone. Its neighbours tell you the direction: up or down, good or bad.
+
+Here the word **and** joins two equal things: *the body fit **and** the mind ___*. *And* goes on in the same direction; *but* would turn round.
+
+### This question, step by step
+1. *Body fit*: good.
+2. *And* → the mind also gets something good.
+3. The only good word is **fresh**. Option **(A)**.
+
+### Why not the others
+- **(B) tired** may cross your mind, because exercise does make you tired. But the sentence is about the benefits. This is the main trap.
+- **(C) heavy** is bad for the mind: *a heavy heart, a heavy head*.
+- **(D) empty**: an empty mind isn''t a benefit.
+
+### How to solve every cloze
+1. Read the **whole** passage once without filling in anything. What is it about? Praise for exercise.
+2. Look at the joining word: *and, but, because, although*.
+3. Decide: good or bad? noun, verb or adjective?
+4. Only then look at the options.
+5. Read it again with your word in it.
+
+After *keeps the mind* we need an adjective, just as *fit* is one. All four options are adjectives, so here only the meaning decides.
+
+```remember
+**and** = same direction. **but** = turn round. Decide good or bad first, then look at the options.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-087', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Cloze: ''Regular exercise keeps the body fit and the mind (1). Doctors advise at least thirty minutes of walking a day, as it (2) the risk of heart disease.''...'), stem_md = 'Cloze: ''Regular exercise keeps the body fit and the mind ___ (1). Doctors advise at least thirty minutes of walking a day, as it ___ (2) the risk of heart disease.'' Choose the word for blank (1).
-', solution_md = '**Idea:** Same direction as *keeps the body fit*: a positive word for the mind.
+', solution_md = '**Answer: (A) fresh.**
+
+### The idea
+In a cloze passage the blank is not alone. Its neighbours tell you the direction: up or down, good or bad.
+
+Here the word **and** joins two equal things: *the body fit **and** the mind ___*. *And* goes on in the same direction; *but* would turn round.
+
+### This question, step by step
+1. *Body fit*: good.
+2. *And* → the mind also gets something good.
+3. The only good word is **fresh**. Option **(A)**.
+
+### Why not the others
+- **(B) tired** may cross your mind, because exercise does make you tired. But the sentence is about the benefits. This is the main trap.
+- **(C) heavy** is bad for the mind: *a heavy heart, a heavy head*.
+- **(D) empty**: an empty mind isn''t a benefit.
+
+### How to solve every cloze
+1. Read the **whole** passage once without filling in anything. What is it about? Praise for exercise.
+2. Look at the joining word: *and, but, because, although*.
+3. Decide: good or bad? noun, verb or adjective?
+4. Only then look at the options.
+5. Read it again with your word in it.
+
+After *keeps the mind* we need an adjective, just as *fit* is one. All four options are adjectives, so here only the meaning decides.
+
+```remember
+**and** = same direction. **but** = turn round. Decide good or bad first, then look at the options.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-087', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33578,11 +37958,67 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Cloze: ''Regular exercise keeps the body fit and the mind (1). Doctors advise at least thirty minutes of walking a day, as it (2) the risk of heart disease.''...', 'Cloze: ''Regular exercise keeps the body fit and the mind ___ (1). Doctors advise at least thirty minutes of walking a day, as it ___ (2) the risk of heart disease.'' Choose the word for blank (2).
-', '**Idea:** Doctors advise walking because it is good for you, so it *reduces* the risk.
+', '**Answer: (B) reduces.**
+
+### The idea
+The small word **as** means *because* here. *Doctors advise walking, **as** it ___ the risk.* So the blank must be a **good reason** for walking.
+
+### This question, step by step
+1. The noun after the blank is *risk of heart disease*: a bad thing.
+2. Walking is good. What does a good thing do to a bad thing? It makes it smaller.
+3. **reduces**. Option **(B)**.
+
+### Why not the others
+- **(A) raises** and **(D) doubles** make the risk bigger. No doctor would advise that. *Raises* is the main trap: people see "exercise" and "good", choose a word that goes up, and forget that *risk* is bad.
+- **(C) causes**: *causes the risk* is also bad.
+
+### Good and bad multiply like plus and minus
+| What | Direction | Result |
+|---|---|---|
+| health (+) | improves (+) | good |
+| risk (−) | reduces (−) | **good** |
+| risk (−) | raises (+) | bad |
+
+Two minus signs give a plus. This little table solves many vocabulary and passage questions: *relieves pain, cuts cost, prevents disease, removes doubt* are all good.
+
+### Grammar check
+*It* = walking, one thing → *reduce**s***.
+
+```remember
+Good action + **bad noun** (*risk, pain, cost*) → a word that makes it **smaller**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-088', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Cloze: ''Regular exercise keeps the body fit and the mind (1). Doctors advise at least thirty minutes of walking a day, as it (2) the risk of heart disease.''...'), stem_md = 'Cloze: ''Regular exercise keeps the body fit and the mind ___ (1). Doctors advise at least thirty minutes of walking a day, as it ___ (2) the risk of heart disease.'' Choose the word for blank (2).
-', solution_md = '**Idea:** Doctors advise walking because it is good for you, so it *reduces* the risk.
+', solution_md = '**Answer: (B) reduces.**
+
+### The idea
+The small word **as** means *because* here. *Doctors advise walking, **as** it ___ the risk.* So the blank must be a **good reason** for walking.
+
+### This question, step by step
+1. The noun after the blank is *risk of heart disease*: a bad thing.
+2. Walking is good. What does a good thing do to a bad thing? It makes it smaller.
+3. **reduces**. Option **(B)**.
+
+### Why not the others
+- **(A) raises** and **(D) doubles** make the risk bigger. No doctor would advise that. *Raises* is the main trap: people see "exercise" and "good", choose a word that goes up, and forget that *risk* is bad.
+- **(C) causes**: *causes the risk* is also bad.
+
+### Good and bad multiply like plus and minus
+| What | Direction | Result |
+|---|---|---|
+| health (+) | improves (+) | good |
+| risk (−) | reduces (−) | **good** |
+| risk (−) | raises (+) | bad |
+
+Two minus signs give a plus. This little table solves many vocabulary and passage questions: *relieves pain, cuts cost, prevents disease, removes doubt* are all good.
+
+### Grammar check
+*It* = walking, one thing → *reduce**s***.
+
+```remember
+Good action + **bad noun** (*risk, pain, cost*) → a word that makes it **smaller**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-088', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33608,15 +38044,73 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the word ENGINEER, remove the second and fourth letters, then reverse the result. What do you get?', 'In the word ENGINEER, remove the second and fourth letters, then reverse the result. What do you get?
-', '**Idea:** ENGINEER → remove N (2nd) and I (4th) → EGNEER → reversed → REENGE.
+', '**Answer: (A) REENGE.**
 
-**Trap:** Recounting letter positions from the changed word instead of the original.
+### The idea
+Such a question tests care, not knowledge. Write the letters down and number them. Don''t do it in your head.
+
+### This question, step by step
+1. Number them:
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| E | N | G | I | N | E | E | R |
+
+2. Cross out the 2nd (N) and the 4th (I) **at the same time**.
+3. Left: E G N E E R.
+4. Write it from the end: R E E N G E.
+5. **REENGE**. Option **(A)**.
+
+### Why not the others
+- **Counting again after the first step** is the main trap. If you remove N first, you have E G I N E E R, and the 4th letter is now N, not I. You get E G I E E R, reversed REEIGE: that is exactly option **(C)**.
+- **(B) REENIE** kept the I and lost the G.
+- **(D) EREING** isn''t a clean reversal: the last letter R must come first.
+
+### Two quick checks
+- 8 letters minus 2 = 6 letters. ✓
+- The answer must begin with the last letter (R) and end with the first (E). This alone throws out (D).
+
+### If the order is turned round
+"First reverse, then remove the 2nd and 4th letters" gives another result. R E E N I G N E → remove E and N → REIGNE. So follow the order of the words.
+
+```remember
+Number the letters **once**, cross out from the **original** word, then reverse.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-089', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the word ENGINEER, remove the second and fourth letters, then reverse the result. What do you get?'), stem_md = 'In the word ENGINEER, remove the second and fourth letters, then reverse the result. What do you get?
-', solution_md = '**Idea:** ENGINEER → remove N (2nd) and I (4th) → EGNEER → reversed → REENGE.
+', solution_md = '**Answer: (A) REENGE.**
 
-**Trap:** Recounting letter positions from the changed word instead of the original.
+### The idea
+Such a question tests care, not knowledge. Write the letters down and number them. Don''t do it in your head.
+
+### This question, step by step
+1. Number them:
+
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| E | N | G | I | N | E | E | R |
+
+2. Cross out the 2nd (N) and the 4th (I) **at the same time**.
+3. Left: E G N E E R.
+4. Write it from the end: R E E N G E.
+5. **REENGE**. Option **(A)**.
+
+### Why not the others
+- **Counting again after the first step** is the main trap. If you remove N first, you have E G I N E E R, and the 4th letter is now N, not I. You get E G I E E R, reversed REEIGE: that is exactly option **(C)**.
+- **(B) REENIE** kept the I and lost the G.
+- **(D) EREING** isn''t a clean reversal: the last letter R must come first.
+
+### Two quick checks
+- 8 letters minus 2 = 6 letters. ✓
+- The answer must begin with the last letter (R) and end with the first (E). This alone throws out (D).
+
+### If the order is turned round
+"First reverse, then remove the 2nd and 4th letters" gives another result. R E E N I G N E → remove E and N → REIGNE. So follow the order of the words.
+
+```remember
+Number the letters **once**, cross out from the **original** word, then reverse.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-089', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33642,11 +38136,75 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Statement: ''All candidates must bring their admit cards to the exam hall.'' Conclusion I: A candidate without an admit card may not be allowed in. Conclusion...', 'Statement: ''All candidates must bring their admit cards to the exam hall.'' Conclusion I: A candidate without an admit card may not be allowed in. Conclusion II: The exam is very difficult.
-', '**Idea:** *must bring* makes I follow; the statement says nothing about difficulty.
+', '**Answer: (A) Only I follows.**
+
+### The idea
+A conclusion **follows** if it must be true (or is clearly meant) when the statement is true. We may use the words of the statement, and nothing from our own head.
+
+### This question, step by step
+**Conclusion I**: a candidate without a card may not be allowed in.
+
+1. The rule says *must bring*. A rule has a consequence: who doesn''t follow it may have trouble.
+2. And the wording is soft: ***may** not be allowed*. It follows. ✓
+
+**Conclusion II**: the exam is very difficult.
+
+3. The statement speaks about cards, not about questions. Nothing on difficulty. ✗
+
+So **only I follows**: option **(A)**.
+
+### Why not the others
+- **(C) Both** is for the reader who thinks: "Strict rules, so it must be a tough exam." That is our own story, not the statement. This is the main trap.
+- **(B)** and **(D)** overlook the meaning of *must*.
+
+### The importance of "may"
+*Will never be allowed to write the exam again* would be too strong. *May not be allowed in* is a small, safe step. In this type of question:
+
+- *may, some, can* → often follow
+- *all, never, only, always* → often don''t
+
+### Ask for each one separately
+Cover conclusion II while you judge I, and then the other way round. They don''t have to help each other.
+
+```remember
+Ask: "Is it **in the statement**?" Not: "Is it true in life?" *May* is safe; new topics never follow.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-090', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statement: ''All candidates must bring their admit cards to the exam hall.'' Conclusion I: A candidate without an admit card may not be allowed in. Conclusion...'), stem_md = 'Statement: ''All candidates must bring their admit cards to the exam hall.'' Conclusion I: A candidate without an admit card may not be allowed in. Conclusion II: The exam is very difficult.
-', solution_md = '**Idea:** *must bring* makes I follow; the statement says nothing about difficulty.
+', solution_md = '**Answer: (A) Only I follows.**
+
+### The idea
+A conclusion **follows** if it must be true (or is clearly meant) when the statement is true. We may use the words of the statement, and nothing from our own head.
+
+### This question, step by step
+**Conclusion I**: a candidate without a card may not be allowed in.
+
+1. The rule says *must bring*. A rule has a consequence: who doesn''t follow it may have trouble.
+2. And the wording is soft: ***may** not be allowed*. It follows. ✓
+
+**Conclusion II**: the exam is very difficult.
+
+3. The statement speaks about cards, not about questions. Nothing on difficulty. ✗
+
+So **only I follows**: option **(A)**.
+
+### Why not the others
+- **(C) Both** is for the reader who thinks: "Strict rules, so it must be a tough exam." That is our own story, not the statement. This is the main trap.
+- **(B)** and **(D)** overlook the meaning of *must*.
+
+### The importance of "may"
+*Will never be allowed to write the exam again* would be too strong. *May not be allowed in* is a small, safe step. In this type of question:
+
+- *may, some, can* → often follow
+- *all, never, only, always* → often don''t
+
+### Ask for each one separately
+Cover conclusion II while you judge I, and then the other way round. They don''t have to help each other.
+
+```remember
+Ask: "Is it **in the statement**?" Not: "Is it true in life?" *May* is safe; new topics never follow.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-090', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33672,11 +38230,73 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Statements: All pens are books. All books are tables. Conclusions: I. All pens are tables. II. Some tables are pens.', 'Statements: All pens are books. All books are tables. Conclusions: I. All pens are tables. II. Some tables are pens.
-', '**Idea:** All pens are inside books, all books inside tables, so all pens are tables (I); and then some tables are pens (II).
+', '**Answer: (C) Both follow.**
+
+### The idea
+Draw circles. "All pens are books" means the pen circle lies **inside** the book circle. "All books are tables" puts the book circle inside the table circle.
+
+It is like Dispur, inside Guwahati, inside Assam.
+
+### This question, step by step
+1. Pens inside books, books inside tables → pens are inside tables.
+2. **Conclusion I**: all pens are tables. ✓
+3. **Conclusion II**: some tables are pens. Look at the table circle: a part of it is filled with pens. Yes, some tables are pens. ✓
+4. **Both follow**: option **(C)**.
+
+### Why not the others
+- **(A) Only I** is the main trap. We accept I and think that II "says less" or "is turned round". But if every pen is a table, those same objects are tables that are pens.
+- **(B)** and **(D)** miss the chain.
+
+### Turning a sentence round
+| Given | Turned round, safely |
+|---|---|
+| All A are B | **Some** B are A |
+| Some A are B | Some B are A |
+| No A is B | No B is A |
+
+**Never**: "All A are B, so **all** B are A." All pens are tables, but not all tables are pens.
+
+### Don''t fight with the sense
+Pens are not tables in life. In this game the statements are the law. Think of A, B and C.
+
+```remember
+All A are B, all B are C → **all A are C**, and **some C are A**. Draw circles inside circles.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gse-p-091', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statements: All pens are books. All books are tables. Conclusions: I. All pens are tables. II. Some tables are pens.'), stem_md = 'Statements: All pens are books. All books are tables. Conclusions: I. All pens are tables. II. Some tables are pens.
-', solution_md = '**Idea:** All pens are inside books, all books inside tables, so all pens are tables (I); and then some tables are pens (II).
+', solution_md = '**Answer: (C) Both follow.**
+
+### The idea
+Draw circles. "All pens are books" means the pen circle lies **inside** the book circle. "All books are tables" puts the book circle inside the table circle.
+
+It is like Dispur, inside Guwahati, inside Assam.
+
+### This question, step by step
+1. Pens inside books, books inside tables → pens are inside tables.
+2. **Conclusion I**: all pens are tables. ✓
+3. **Conclusion II**: some tables are pens. Look at the table circle: a part of it is filled with pens. Yes, some tables are pens. ✓
+4. **Both follow**: option **(C)**.
+
+### Why not the others
+- **(A) Only I** is the main trap. We accept I and think that II "says less" or "is turned round". But if every pen is a table, those same objects are tables that are pens.
+- **(B)** and **(D)** miss the chain.
+
+### Turning a sentence round
+| Given | Turned round, safely |
+|---|---|
+| All A are B | **Some** B are A |
+| Some A are B | Some B are A |
+| No A is B | No B is A |
+
+**Never**: "All A are B, so **all** B are A." All pens are tables, but not all tables are pens.
+
+### Don''t fight with the sense
+Pens are not tables in life. In this game the statements are the law. Think of A, B and C.
+
+```remember
+All A are B, all B are C → **all A are C**, and **some C are A**. Draw circles inside circles.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gse-p-091', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33702,11 +38322,59 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Statements: Some cars are buses. No bus is a train. Conclusions: I. Some cars are not trains. II. No car is a train.', 'Statements: Some cars are buses. No bus is a train. Conclusions: I. Some cars are not trains. II. No car is a train.
-', '**Idea:** The cars that are buses cannot be trains, so some cars are not trains (I). Other cars may or may not be trains, so II is not certain.
+', '**Answer: (A) Only I follows.**
+
+### The idea
+Draw circles again. *Some cars are buses*: the two circles overlap. *No bus is a train*: the train circle doesn''t touch the bus circle at all.
+
+But where does the train circle stand with the **cars**? We are not told. It may touch them or not. That "don''t know" is the key.
+
+### This question, step by step
+1. Take the cars in the overlap: they are cars **and** buses.
+2. No bus is a train. So these cars are certainly not trains.
+3. **Conclusion I**: some cars are not trains. ✓ Certain.
+4. **Conclusion II**: no car is a train. What about the other cars, which are not buses? One of them could be a train. Not certain. ✗
+5. **Only I follows**: option **(A)**.
+
+### Why not the others
+- **(C) Either I or II** is the main trap. "Either ... or" is only for two conclusions of which exactly one must be true and neither is certain alone. Here I is certain by itself.
+- **(B)**: II is the bigger claim. If you can imagine **one** picture against it, it falls.
+- **(D)**: the overlap gives a sure result.
+
+### The way to test
+Try to draw a picture in which the conclusion is **false** while the statements are true. For II: put a train inside the car circle, far from the buses. It works, so II falls. For I: impossible. So I stands.
+
+```remember
+**Some A are B + No B is C → Some A are not C.** Never "No A is C".
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gse-p-092', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Statements: Some cars are buses. No bus is a train. Conclusions: I. Some cars are not trains. II. No car is a train.'), stem_md = 'Statements: Some cars are buses. No bus is a train. Conclusions: I. Some cars are not trains. II. No car is a train.
-', solution_md = '**Idea:** The cars that are buses cannot be trains, so some cars are not trains (I). Other cars may or may not be trains, so II is not certain.
+', solution_md = '**Answer: (A) Only I follows.**
+
+### The idea
+Draw circles again. *Some cars are buses*: the two circles overlap. *No bus is a train*: the train circle doesn''t touch the bus circle at all.
+
+But where does the train circle stand with the **cars**? We are not told. It may touch them or not. That "don''t know" is the key.
+
+### This question, step by step
+1. Take the cars in the overlap: they are cars **and** buses.
+2. No bus is a train. So these cars are certainly not trains.
+3. **Conclusion I**: some cars are not trains. ✓ Certain.
+4. **Conclusion II**: no car is a train. What about the other cars, which are not buses? One of them could be a train. Not certain. ✗
+5. **Only I follows**: option **(A)**.
+
+### Why not the others
+- **(C) Either I or II** is the main trap. "Either ... or" is only for two conclusions of which exactly one must be true and neither is certain alone. Here I is certain by itself.
+- **(B)**: II is the bigger claim. If you can imagine **one** picture against it, it falls.
+- **(D)**: the overlap gives a sure result.
+
+### The way to test
+Try to draw a picture in which the conclusion is **false** while the statements are true. For II: put a train inside the car circle, far from the buses. It works, so II falls. For I: impossible. So I stands.
+
+```remember
+**Some A are B + No B is C → Some A are not C.** Never "No A is C".
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gse-p-092', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33732,11 +38400,71 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Find the odd one out: Brave, Courageous, Fearless, Timid', 'Find the odd one out: Brave, Courageous, Fearless, Timid
-', '**Idea:** Three words mean *without fear*; *timid* means shy and easily frightened.
+', '**Answer: (D) Timid.**
+
+### The idea
+In an odd-one-out question, look for the **group** first, not for the stranger. What do three of the words have in common?
+
+### This question, step by step
+1. *Brave*: faces danger.
+2. *Courageous*: has courage: the same.
+3. *Fearless*: *fear* + *less* = without fear: the same.
+4. *Timid*: easily frightened, shy, like a deer that runs away at every sound: the **opposite**.
+5. Option **(D)**.
+
+### Why not the others
+**(A), (B), (C)** are close cousins. If you choose one of them, it is mostly because you saw a difference in form: *fearless* has *less* in it, *courageous* is long. Form counts only when all meanings agree.
+
+### Where does "timid" come from?
+From Latin *timere*, to fear. In the same family: *in**timid**ate* = to put fear into somebody: *The gang tried to intimidate the witness.* So if you know one, you know the other.
+
+### Build two teams
+| No fear | Fear |
+|---|---|
+| bold, daring, gallant, valiant | timid, shy, cowardly |
+| intrepid, dauntless | meek, nervous, faint-hearted |
+
+*In-trepid* and *daunt-less* are "without fear" by their parts, just like *fear-less*.
+
+One small difference: *timid* is soft (a shy child), *cowardly* is an insult.
+
+```remember
+Find what **three** have in common; the fourth goes. **timid** = easily frightened → *in-timid-ate* = to frighten.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gse-p-093', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Find the odd one out: Brave, Courageous, Fearless, Timid'), stem_md = 'Find the odd one out: Brave, Courageous, Fearless, Timid
-', solution_md = '**Idea:** Three words mean *without fear*; *timid* means shy and easily frightened.
+', solution_md = '**Answer: (D) Timid.**
+
+### The idea
+In an odd-one-out question, look for the **group** first, not for the stranger. What do three of the words have in common?
+
+### This question, step by step
+1. *Brave*: faces danger.
+2. *Courageous*: has courage: the same.
+3. *Fearless*: *fear* + *less* = without fear: the same.
+4. *Timid*: easily frightened, shy, like a deer that runs away at every sound: the **opposite**.
+5. Option **(D)**.
+
+### Why not the others
+**(A), (B), (C)** are close cousins. If you choose one of them, it is mostly because you saw a difference in form: *fearless* has *less* in it, *courageous* is long. Form counts only when all meanings agree.
+
+### Where does "timid" come from?
+From Latin *timere*, to fear. In the same family: *in**timid**ate* = to put fear into somebody: *The gang tried to intimidate the witness.* So if you know one, you know the other.
+
+### Build two teams
+| No fear | Fear |
+|---|---|
+| bold, daring, gallant, valiant | timid, shy, cowardly |
+| intrepid, dauntless | meek, nervous, faint-hearted |
+
+*In-trepid* and *daunt-less* are "without fear" by their parts, just like *fear-less*.
+
+One small difference: *timid* is soft (a shy child), *cowardly* is an insult.
+
+```remember
+Find what **three** have in common; the fourth goes. **timid** = easily frightened → *in-timid-ate* = to frighten.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gse-p-093', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -33762,11 +38490,75 @@ $$\text{too} + \text{adjective} + \text{to do} = \text{so} + \text{adjective} + 
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the adjective form of ''decide'':', 'Choose the adjective form of ''decide'':
-', '**Idea:** decide (verb), decision (noun), decisive (adjective), decisively (adverb).
+', '**Answer: (B) decisive.**
+
+### The idea
+One root, many jobs. The **ending** of a word tells its job, as a uniform does:
+
+| Ending | Job | Here |
+|---|---|---|
+| (none) | verb | decide |
+| -sion, -tion | noun | deci**sion** |
+| -ive | adjective | deci**sive** |
+| -ly | adverb | decisive**ly** |
+
+### This question, step by step
+1. We need an adjective: a word that can stand before a noun.
+2. Test: *a ___ victory*, *a ___ leader*.
+3. *A **decisive** victory*. ✓ Option **(B)**.
+
+### Why not the others
+- **(A) decision** is the noun: *a good decision*. It is the most familiar word, so a hurried reader takes it.
+- **(C) decisively** is the adverb: *He acted decisively.* It is the adjective plus *-ly*, so it is one step too far.
+- **(D) deciding** is the *-ing* form of the verb. It can stand before a noun (*the deciding match*), and that makes it the finest trap. But the real adjective of the family is *decisive*.
+
+### What does it mean?
+Of a person: decides quickly and firmly. Of an event: it settles the matter: *the decisive battle of Saraighat*. Opposite: *indecisive*, a person who can''t choose.
+
+There is one more adjective: *decided*: *a decided improvement* = a clear one.
+
+### The same pattern
+*divide, division, divisive*; *persuade, persuasion, persuasive*; *conclude, conclusion, conclusive*.
+
+```remember
+*-de* → *-sion* (noun) → **-sive (adjective)** → *-sively* (adverb).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gse-p-094', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the adjective form of ''decide'':'), stem_md = 'Choose the adjective form of ''decide'':
-', solution_md = '**Idea:** decide (verb), decision (noun), decisive (adjective), decisively (adverb).
+', solution_md = '**Answer: (B) decisive.**
+
+### The idea
+One root, many jobs. The **ending** of a word tells its job, as a uniform does:
+
+| Ending | Job | Here |
+|---|---|---|
+| (none) | verb | decide |
+| -sion, -tion | noun | deci**sion** |
+| -ive | adjective | deci**sive** |
+| -ly | adverb | decisive**ly** |
+
+### This question, step by step
+1. We need an adjective: a word that can stand before a noun.
+2. Test: *a ___ victory*, *a ___ leader*.
+3. *A **decisive** victory*. ✓ Option **(B)**.
+
+### Why not the others
+- **(A) decision** is the noun: *a good decision*. It is the most familiar word, so a hurried reader takes it.
+- **(C) decisively** is the adverb: *He acted decisively.* It is the adjective plus *-ly*, so it is one step too far.
+- **(D) deciding** is the *-ing* form of the verb. It can stand before a noun (*the deciding match*), and that makes it the finest trap. But the real adjective of the family is *decisive*.
+
+### What does it mean?
+Of a person: decides quickly and firmly. Of an event: it settles the matter: *the decisive battle of Saraighat*. Opposite: *indecisive*, a person who can''t choose.
+
+There is one more adjective: *decided*: *a decided improvement* = a clear one.
+
+### The same pattern
+*divide, division, divisive*; *persuade, persuasion, persuasive*; *conclude, conclusion, conclusive*.
+
+```remember
+*-de* → *-sion* (noun) → **-sive (adjective)** → *-sively* (adverb).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gse-p-094', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37474,15 +42266,51 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Benevolent', 'Select the synonym of: Benevolent
-', '**Idea:** *bene* = good + *vol* = wish: wishing good to others, kind.
+', '**Answer: (B) Kind.**
 
-**Trap:** *Malevolent* (wishing harm) is its antonym.
+### The idea, as a story
+Old Latin had two small words: *bene* = well, good, and *velle/vol* = to wish. A person who **wishes good** to you is *bene-vol-ent*. Think of the shopkeeper who quietly gives rice to a poor family and tells nobody.
+
+*Bene* sits in many words: ***bene**fit* (does good), ***bene**factor* (a person who does good), ***bene**diction* (good words, a blessing).
+
+### This question
+A person who wishes good to others is **kind**. Option **(B)**.
+
+### Why not the others
+- **(A) Cruel** is the opposite. Papers put the opposite among the options, because it feels "connected" with the word.
+- **(C) Wealthy** is a trap for those who think of donations. But a poor man can be benevolent too: he needs only a good wish.
+- **(D) Lazy** has no link.
+
+### Its dark twin
+*Male* = badly. So *malevolent* = wishing harm. The same pair again: *benefactor / malefactor*, *benign / malign*. Learn one half and you get the other free.
+
+```remember
+**bene** = good, **vol** = wish → **benevolent = kind**. **mal** turns it round: malevolent.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Benevolent'), stem_md = 'Select the synonym of: Benevolent
-', solution_md = '**Idea:** *bene* = good + *vol* = wish: wishing good to others, kind.
+', solution_md = '**Answer: (B) Kind.**
 
-**Trap:** *Malevolent* (wishing harm) is its antonym.
+### The idea, as a story
+Old Latin had two small words: *bene* = well, good, and *velle/vol* = to wish. A person who **wishes good** to you is *bene-vol-ent*. Think of the shopkeeper who quietly gives rice to a poor family and tells nobody.
+
+*Bene* sits in many words: ***bene**fit* (does good), ***bene**factor* (a person who does good), ***bene**diction* (good words, a blessing).
+
+### This question
+A person who wishes good to others is **kind**. Option **(B)**.
+
+### Why not the others
+- **(A) Cruel** is the opposite. Papers put the opposite among the options, because it feels "connected" with the word.
+- **(C) Wealthy** is a trap for those who think of donations. But a poor man can be benevolent too: he needs only a good wish.
+- **(D) Lazy** has no link.
+
+### Its dark twin
+*Male* = badly. So *malevolent* = wishing harm. The same pair again: *benefactor / malefactor*, *benign / malign*. Learn one half and you get the other free.
+
+```remember
+**bene** = good, **vol** = wish → **benevolent = kind**. **mal** turns it round: malevolent.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37508,15 +42336,69 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Omnipotent', 'Select the synonym of: Omnipotent
-', '**Idea:** *omni* = all + *potent* = powerful.
+', '**Answer: (B) All-powerful.**
 
-**Trap:** All-knowing is *omniscient*; everywhere is *omnipresent*.
+### The idea, as a story
+*Omni* is Latin for **all**. You sit in it often: *bus* is short for *omni**bus***, "for all", a carriage that everybody could use.
+
+*Potent* means **powerful**: a *potent* medicine works strongly. *Potential* is power that sleeps inside.
+
+So *omni-potent* = having **all power**.
+
+### This question
+Cut the word: *omni | potent* → all | powerful. Option **(B)**.
+
+### Why not the others
+These four options are not random. Three of them are the brothers of our word:
+
+| Word | Parts | Meaning |
+|---|---|---|
+| omni**potent** | power | all-powerful |
+| omni**scient** | *scire*, to know (science) | all-knowing (A) |
+| omni**present** | present | everywhere (C) |
+| omni**vorous** | *vorare*, to eat up | eats everything (D) |
+
+So the first half doesn''t help here: all four have *omni*. The **second half** decides. That is the trap of this question.
+
+### Use it
+*No minister is omnipotent; the court can stop him.* A crow is omnivorous. God is called omnipotent, omniscient and omnipresent in prayers of many religions.
+
+```remember
+*omni* = all. Then look at the tail: **potent** power, **scient** know, **present** be there, **vorous** eat.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Omnipotent'), stem_md = 'Select the synonym of: Omnipotent
-', solution_md = '**Idea:** *omni* = all + *potent* = powerful.
+', solution_md = '**Answer: (B) All-powerful.**
 
-**Trap:** All-knowing is *omniscient*; everywhere is *omnipresent*.
+### The idea, as a story
+*Omni* is Latin for **all**. You sit in it often: *bus* is short for *omni**bus***, "for all", a carriage that everybody could use.
+
+*Potent* means **powerful**: a *potent* medicine works strongly. *Potential* is power that sleeps inside.
+
+So *omni-potent* = having **all power**.
+
+### This question
+Cut the word: *omni | potent* → all | powerful. Option **(B)**.
+
+### Why not the others
+These four options are not random. Three of them are the brothers of our word:
+
+| Word | Parts | Meaning |
+|---|---|---|
+| omni**potent** | power | all-powerful |
+| omni**scient** | *scire*, to know (science) | all-knowing (A) |
+| omni**present** | present | everywhere (C) |
+| omni**vorous** | *vorare*, to eat up | eats everything (D) |
+
+So the first half doesn''t help here: all four have *omni*. The **second half** decides. That is the trap of this question.
+
+### Use it
+*No minister is omnipotent; the court can stop him.* A crow is omnivorous. God is called omnipotent, omniscient and omnipresent in prayers of many religions.
+
+```remember
+*omni* = all. Then look at the tail: **potent** power, **scient** know, **present** be there, **vorous** eat.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37542,11 +42424,51 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Verify', 'Select the synonym of: Verify
-', '**Idea:** *ver* = true + *ify* = make: make sure something is true.
+', '**Answer: (A) Confirm.**
+
+### The idea, as a story
+*Verus* = true in Latin. *-ify* = to make. When the bank sends a man to your house, he looks if you really live there. He makes sure that what you wrote is **true**: he *veri-fies* it.
+
+The same *ver* is in *very* (once it meant "truly": *very good* = truly good), in *verdict* (a true word of the jury) and in *veracity* (truthfulness).
+
+### This question
+To make sure that something is true = to **confirm**. Option **(A)**.
+
+### Why not the others
+- **(B) Deny** = to say it is not true: the opposite result.
+- **(C) Doubt** is the closest trap. Doubt comes **before**: I doubt, so I verify. After verifying, the doubt is gone.
+- **(D) Change**: a checker doesn''t change anything, he only looks.
+
+### Other words with *-ify*
+*simplify* = make simple, *purify* = make pure, *rectify* = make right, *clarify* = make clear, *falsify* = make false. If you meet a new one, say "make ..." first.
+
+```remember
+**ver** = true. **verify** = make sure it is true = **confirm**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Verify'), stem_md = 'Select the synonym of: Verify
-', solution_md = '**Idea:** *ver* = true + *ify* = make: make sure something is true.
+', solution_md = '**Answer: (A) Confirm.**
+
+### The idea, as a story
+*Verus* = true in Latin. *-ify* = to make. When the bank sends a man to your house, he looks if you really live there. He makes sure that what you wrote is **true**: he *veri-fies* it.
+
+The same *ver* is in *very* (once it meant "truly": *very good* = truly good), in *verdict* (a true word of the jury) and in *veracity* (truthfulness).
+
+### This question
+To make sure that something is true = to **confirm**. Option **(A)**.
+
+### Why not the others
+- **(B) Deny** = to say it is not true: the opposite result.
+- **(C) Doubt** is the closest trap. Doubt comes **before**: I doubt, so I verify. After verifying, the doubt is gone.
+- **(D) Change**: a checker doesn''t change anything, he only looks.
+
+### Other words with *-ify*
+*simplify* = make simple, *purify* = make pure, *rectify* = make right, *clarify* = make clear, *falsify* = make false. If you meet a new one, say "make ..." first.
+
+```remember
+**ver** = true. **verify** = make sure it is true = **confirm**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37572,11 +42494,57 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Amiable', 'Select the synonym of: Amiable
-', '**Idea:** *ami* = friend (as in *amicable*).
+', '**Answer: (B) Friendly.**
+
+### The idea, as a story
+*Amicus* is Latin for **friend**. In French it became *ami*. An *amiable* person is one with whom you become friends on a train journey: he smiles, offers tea, asks about your village.
+
+### This question
+*Ami* = friend → **friendly**. Option **(B)**.
+
+### Why not the others
+- **(A) Angry** is the opposite feeling.
+- **(C) Silent** and **(D) Proud** describe people with whom you do not become friends quickly.
+
+### Two words that are always mixed
+- **ami*a*ble** is for a **person**: *an amiable neighbour*.
+- **ami*c*able** is for an **act or a settlement**: *They reached an amicable settlement.*
+
+People are amiable; agreements are amicable. If a fill-in-the-blank question gives both, look at the noun after the blank.
+
+### The rest of the family
+*Amity* = friendship (between countries). *Enemy* is also from here: *in* (not) + *amicus* → *inimicus*, not a friend; so *inimical* = harmful, hostile. *Amateur* comes from *amare*, to love: a person who does it for love, not for money.
+
+```remember
+**ami** = friend. **amiable** person, **amicable** settlement, **inimical** = like an enemy.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Amiable'), stem_md = 'Select the synonym of: Amiable
-', solution_md = '**Idea:** *ami* = friend (as in *amicable*).
+', solution_md = '**Answer: (B) Friendly.**
+
+### The idea, as a story
+*Amicus* is Latin for **friend**. In French it became *ami*. An *amiable* person is one with whom you become friends on a train journey: he smiles, offers tea, asks about your village.
+
+### This question
+*Ami* = friend → **friendly**. Option **(B)**.
+
+### Why not the others
+- **(A) Angry** is the opposite feeling.
+- **(C) Silent** and **(D) Proud** describe people with whom you do not become friends quickly.
+
+### Two words that are always mixed
+- **ami*a*ble** is for a **person**: *an amiable neighbour*.
+- **ami*c*able** is for an **act or a settlement**: *They reached an amicable settlement.*
+
+People are amiable; agreements are amicable. If a fill-in-the-blank question gives both, look at the noun after the blank.
+
+### The rest of the family
+*Amity* = friendship (between countries). *Enemy* is also from here: *in* (not) + *amicus* → *inimicus*, not a friend; so *inimical* = harmful, hostile. *Amateur* comes from *amare*, to love: a person who does it for love, not for money.
+
+```remember
+**ami** = friend. **amiable** person, **amicable** settlement, **inimical** = like an enemy.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37602,11 +42570,51 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Vital', 'Select the synonym of: Vital
-', '**Idea:** *vit* = life: so important that life depends on it, essential.
+', '**Answer: (C) Essential.**
+
+### The idea, as a story
+*Vita* = **life**. A doctor comes and first checks the *vital signs*: pulse, breath, temperature. These show if there is life. The heart is a *vital organ*: without it, no life.
+
+From there the word walked out of the hospital. Anything without which the whole thing dies is *vital*: *Water is vital for paddy. Your admit card is vital on exam day.*
+
+### This question
+Life depends on it → **essential**. Option **(C)**.
+
+### Why not the others
+- **(B) Lively** is the main trap, because *vit* = life leads you there. A *lively* child is full of energy. There is an old sense of *vital* like this too (*a vital person*), but the usual synonym in papers is *essential*.
+- **(A) Minor** is the opposite.
+- **(D) Weak** is the opposite of *full of life*.
+
+### The family
+*Vitamin* (first *vit-amine*, "needed for life"), *vitality* = energy, *revitalise* = give life again: *a plan to revitalise the sick company*.
+
+```remember
+**vit** = life. **vital** = life hangs on it = **essential**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Vital'), stem_md = 'Select the synonym of: Vital
-', solution_md = '**Idea:** *vit* = life: so important that life depends on it, essential.
+', solution_md = '**Answer: (C) Essential.**
+
+### The idea, as a story
+*Vita* = **life**. A doctor comes and first checks the *vital signs*: pulse, breath, temperature. These show if there is life. The heart is a *vital organ*: without it, no life.
+
+From there the word walked out of the hospital. Anything without which the whole thing dies is *vital*: *Water is vital for paddy. Your admit card is vital on exam day.*
+
+### This question
+Life depends on it → **essential**. Option **(C)**.
+
+### Why not the others
+- **(B) Lively** is the main trap, because *vit* = life leads you there. A *lively* child is full of energy. There is an old sense of *vital* like this too (*a vital person*), but the usual synonym in papers is *essential*.
+- **(A) Minor** is the opposite.
+- **(D) Weak** is the opposite of *full of life*.
+
+### The family
+*Vitamin* (first *vit-amine*, "needed for life"), *vitality* = energy, *revitalise* = give life again: *a plan to revitalise the sick company*.
+
+```remember
+**vit** = life. **vital** = life hangs on it = **essential**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37632,11 +42640,57 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Impeccable', 'Select the synonym of: Impeccable
-', '**Idea:** *im* = not + *pecc* = fault: without any fault.
+', '**Answer: (B) Flawless.**
+
+### The idea, as a story
+*Peccare* = to sin, to make a mistake. With *im-* (not) we get a person who **can''t be caught in a mistake**. Imagine an officer: shirt pressed, file complete, English correct, on time every day. The boss searches for something to scold and finds nothing. His work is *im-pecc-able*.
+
+### This question
+*im* (not) + *pecc* (fault) → without a fault → **flawless**. *Flaw* = a small crack, as in glass. Option **(B)**.
+
+### Why not the others
+- **(A) Faulty** is the opposite. The *im-* turns it round.
+- **(C) Rough** is unfinished work.
+- **(D) Doubtful**: nothing is doubtful in perfect work.
+
+### Where do we use it?
+*impeccable English, impeccable manners, impeccable service, an impeccable record.* It is nearly always about conduct or work, not about health or nature.
+
+### Small brother
+*Peccadillo* = a small sin, such as taking a biscuit from your sister''s box.
+
+Similar words: *spotless, faultless, perfect, immaculate* (*im* + *macula*, a stain: without a stain).
+
+```remember
+**im + pecc** = no sin, no fault → **impeccable = flawless**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Impeccable'), stem_md = 'Select the synonym of: Impeccable
-', solution_md = '**Idea:** *im* = not + *pecc* = fault: without any fault.
+', solution_md = '**Answer: (B) Flawless.**
+
+### The idea, as a story
+*Peccare* = to sin, to make a mistake. With *im-* (not) we get a person who **can''t be caught in a mistake**. Imagine an officer: shirt pressed, file complete, English correct, on time every day. The boss searches for something to scold and finds nothing. His work is *im-pecc-able*.
+
+### This question
+*im* (not) + *pecc* (fault) → without a fault → **flawless**. *Flaw* = a small crack, as in glass. Option **(B)**.
+
+### Why not the others
+- **(A) Faulty** is the opposite. The *im-* turns it round.
+- **(C) Rough** is unfinished work.
+- **(D) Doubtful**: nothing is doubtful in perfect work.
+
+### Where do we use it?
+*impeccable English, impeccable manners, impeccable service, an impeccable record.* It is nearly always about conduct or work, not about health or nature.
+
+### Small brother
+*Peccadillo* = a small sin, such as taking a biscuit from your sister''s box.
+
+Similar words: *spotless, faultless, perfect, immaculate* (*im* + *macula*, a stain: without a stain).
+
+```remember
+**im + pecc** = no sin, no fault → **impeccable = flawless**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37662,15 +42716,61 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Penitent', 'Select the synonym of: Penitent
-', '**Idea:** *pen* = regret, punishment: feeling sorry for wrongdoing.
+', '**Answer: (B) Repentant.**
 
-**Trap:** *Pertinent* (relevant) looks similar.
+### The idea, as a story
+Latin *paenitere* = to be sorry. In old churches a person who had done wrong came to say so, felt pain about it, and did a *penance*. That person was a *penitent*. Later, prisons where people should think over their acts were called *penitentiary*.
+
+### This question
+A person who is truly sorry → **repentant**. You can even see it: re-**pent**-ant has the same *pent*. Option **(B)**.
+
+### Why not the others
+- **(A) Proud** is the opposite: a proud man doesn''t say sorry.
+- **(C) Careless** may be the reason for the wrong act, but penitent is the feeling **after** it.
+- **(D) Angry**: angry with others; the penitent is unhappy with himself.
+
+### Look-alikes
+- *pertinent* = relevant, to the point
+- *persistent* = goes on and on
+- *patient* = can wait
+
+Papers like to mix *penitent* and *pertinent*. Look at the middle: *pe-**nit**-ent* and *per-**tin**-ent*.
+
+### In a ladder
+regret (mild) → remorse (it bites at night) → penitent / contrite (sorry and ready to make it good).
+
+```remember
+**penitent, repentant, penance**: all have **pen(t)** = sorry for a wrong act.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Penitent'), stem_md = 'Select the synonym of: Penitent
-', solution_md = '**Idea:** *pen* = regret, punishment: feeling sorry for wrongdoing.
+', solution_md = '**Answer: (B) Repentant.**
 
-**Trap:** *Pertinent* (relevant) looks similar.
+### The idea, as a story
+Latin *paenitere* = to be sorry. In old churches a person who had done wrong came to say so, felt pain about it, and did a *penance*. That person was a *penitent*. Later, prisons where people should think over their acts were called *penitentiary*.
+
+### This question
+A person who is truly sorry → **repentant**. You can even see it: re-**pent**-ant has the same *pent*. Option **(B)**.
+
+### Why not the others
+- **(A) Proud** is the opposite: a proud man doesn''t say sorry.
+- **(C) Careless** may be the reason for the wrong act, but penitent is the feeling **after** it.
+- **(D) Angry**: angry with others; the penitent is unhappy with himself.
+
+### Look-alikes
+- *pertinent* = relevant, to the point
+- *persistent* = goes on and on
+- *patient* = can wait
+
+Papers like to mix *penitent* and *pertinent*. Look at the middle: *pe-**nit**-ent* and *per-**tin**-ent*.
+
+### In a ladder
+regret (mild) → remorse (it bites at night) → penitent / contrite (sorry and ready to make it good).
+
+```remember
+**penitent, repentant, penance**: all have **pen(t)** = sorry for a wrong act.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37696,11 +42796,73 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Monticule', 'Select the synonym of: Monticule
-', '**Idea:** *mont* = hill + *-cule* = small.
+', '**Answer: (A) A small hill.**
+
+### The idea, as a story
+Two pieces: *mont* = **mountain** and *-cule* = **tiny**. Put together: a tiny mountain, a small hill.
+
+You know the tail well:
+
+| Word | "a tiny ..." |
+|---|---|
+| mole**cule** | mass (*moles*) |
+| parti**cle** | part |
+| mus**cle** | mouse! (*musculus*: a moving muscle looked like a little mouse under the skin) |
+| cubi**cle** | sleeping room |
+
+### This question
+*mont* + *cule* → **a small hill**. Option **(A)**.
+
+### Why not the others
+All four options begin with *a small*. So the setter gave you the tail for free, and tests only the head *mont*:
+
+- **(B) bridge** would be *pont* (as in *pontoon* bridge). It rhymes with *mont*: the trap.
+- **(C) coin** may come to mind through *monetary*, money.
+- **(D) temple** has no link.
+
+### Who else has "mont"?
+*Mount, mountain, Mont Blanc* (white mountain), *paramount* (at the top of the hill: most important), *surmount* = to climb over a difficulty.
+
+The word is rare. Nobody uses it in talk, but the paper wants to see if you can **take a word apart**.
+
+```remember
+Unknown word? Cut it. **mont** (hill) + **cule** (small) = small hill.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsv-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Monticule'), stem_md = 'Select the synonym of: Monticule
-', solution_md = '**Idea:** *mont* = hill + *-cule* = small.
+', solution_md = '**Answer: (A) A small hill.**
+
+### The idea, as a story
+Two pieces: *mont* = **mountain** and *-cule* = **tiny**. Put together: a tiny mountain, a small hill.
+
+You know the tail well:
+
+| Word | "a tiny ..." |
+|---|---|
+| mole**cule** | mass (*moles*) |
+| parti**cle** | part |
+| mus**cle** | mouse! (*musculus*: a moving muscle looked like a little mouse under the skin) |
+| cubi**cle** | sleeping room |
+
+### This question
+*mont* + *cule* → **a small hill**. Option **(A)**.
+
+### Why not the others
+All four options begin with *a small*. So the setter gave you the tail for free, and tests only the head *mont*:
+
+- **(B) bridge** would be *pont* (as in *pontoon* bridge). It rhymes with *mont*: the trap.
+- **(C) coin** may come to mind through *monetary*, money.
+- **(D) temple** has no link.
+
+### Who else has "mont"?
+*Mount, mountain, Mont Blanc* (white mountain), *paramount* (at the top of the hill: most important), *surmount* = to climb over a difficulty.
+
+The word is rare. Nobody uses it in talk, but the paper wants to see if you can **take a word apart**.
+
+```remember
+Unknown word? Cut it. **mont** (hill) + **cule** (small) = small hill.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsv-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37726,11 +42888,57 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Conjecture', 'Select the synonym of: Conjecture
-', '**Idea:** A conclusion formed without full proof: a guess.
+', '**Answer: (B) Guess.**
+
+### The idea, as a story
+*Con* = together, *ject* = throw (as in *in**ject**, pro**ject**, e**ject***). You come home and the lamp is broken. There is a ball under the table; the cat is hiding. You throw these bits together: "The cat did it!" But nobody saw it. This is a *con-ject-ure*.
+
+### This question
+A conclusion without full proof → a **guess**. Option **(B)**.
+
+### Why not the others
+- **(A) Proof** is exactly what is missing. This is the opposite.
+- **(C) Rule** is firm; a conjecture may fall tomorrow.
+- **(D) Report** tells what was seen.
+
+### How strong is the guess?
+guess (no thinking needed) → **conjecture** (built from small signs) → hypothesis (a guess that you will test) → theory (tested many times) → fact.
+
+In mathematics a *conjecture* is a statement that everybody believes and nobody has yet proved.
+
+### Use it
+*The date of the exam is only a matter of conjecture until the notice comes.* As a verb: *He conjectured that the pump had failed.* Similar: *surmise, speculation*.
+
+```remember
+**con + ject** = thrown together, no proof → **conjecture = guess**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Conjecture'), stem_md = 'Select the synonym of: Conjecture
-', solution_md = '**Idea:** A conclusion formed without full proof: a guess.
+', solution_md = '**Answer: (B) Guess.**
+
+### The idea, as a story
+*Con* = together, *ject* = throw (as in *in**ject**, pro**ject**, e**ject***). You come home and the lamp is broken. There is a ball under the table; the cat is hiding. You throw these bits together: "The cat did it!" But nobody saw it. This is a *con-ject-ure*.
+
+### This question
+A conclusion without full proof → a **guess**. Option **(B)**.
+
+### Why not the others
+- **(A) Proof** is exactly what is missing. This is the opposite.
+- **(C) Rule** is firm; a conjecture may fall tomorrow.
+- **(D) Report** tells what was seen.
+
+### How strong is the guess?
+guess (no thinking needed) → **conjecture** (built from small signs) → hypothesis (a guess that you will test) → theory (tested many times) → fact.
+
+In mathematics a *conjecture* is a statement that everybody believes and nobody has yet proved.
+
+### Use it
+*The date of the exam is only a matter of conjecture until the notice comes.* As a verb: *He conjectured that the pump had failed.* Similar: *surmise, speculation*.
+
+```remember
+**con + ject** = thrown together, no proof → **conjecture = guess**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37756,11 +42964,55 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Glean', 'Select the synonym of: Glean
-', '**Idea:** To glean is to gather bit by bit (first used for grain left after harvest).
+', '**Answer: (B) Collect gradually.**
+
+### The idea, as a story
+The paddy is cut and carried home. A few grains lie in the field. A poor woman walks slowly behind and picks them up, one by one, until her basket is full. That is **gleaning**. Many old villages allowed the poor to do it.
+
+Today we glean facts: a little from a letter, a little from an old photo, a little from grandmother.
+
+### This question
+Bit by bit, with patience → **collect gradually**. Option **(B)**.
+
+### Why not the others
+- **(A) Scatter** = throw in all directions: the opposite. The harvest scattered the grains, the gleaner gathers them.
+- **(C) Hide** has no link.
+- **(D) Polish** is the trap through *gleam* (with *m*): a polished shoe **gleams**. *Glean* has *n*, like *gr**ain***.
+
+### What it is not
+If you collect everything at once, that isn''t gleaning. *I **gleaned** from his face that he was unhappy*: from small signs.
+
+Similar words: *gather, pick up, garner*.
+
+```remember
+**Glean = grain by grain.** Slowly collect. **Gleam** (with m) = shine.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Glean'), stem_md = 'Select the synonym of: Glean
-', solution_md = '**Idea:** To glean is to gather bit by bit (first used for grain left after harvest).
+', solution_md = '**Answer: (B) Collect gradually.**
+
+### The idea, as a story
+The paddy is cut and carried home. A few grains lie in the field. A poor woman walks slowly behind and picks them up, one by one, until her basket is full. That is **gleaning**. Many old villages allowed the poor to do it.
+
+Today we glean facts: a little from a letter, a little from an old photo, a little from grandmother.
+
+### This question
+Bit by bit, with patience → **collect gradually**. Option **(B)**.
+
+### Why not the others
+- **(A) Scatter** = throw in all directions: the opposite. The harvest scattered the grains, the gleaner gathers them.
+- **(C) Hide** has no link.
+- **(D) Polish** is the trap through *gleam* (with *m*): a polished shoe **gleams**. *Glean* has *n*, like *gr**ain***.
+
+### What it is not
+If you collect everything at once, that isn''t gleaning. *I **gleaned** from his face that he was unhappy*: from small signs.
+
+Similar words: *gather, pick up, garner*.
+
+```remember
+**Glean = grain by grain.** Slowly collect. **Gleam** (with m) = shine.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37786,11 +43038,67 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Obstacle', 'Select the synonym of: Obstacle
-', '**Idea:** Something standing in the way.
+', '**Answer: (A) Barrier.**
+
+### The idea, as a story
+*Ob* = in front of, *stare* = to stand. An *ob-sta-cle* is a thing that **stands in front of you**: a fallen tree on the road to Haflong. In an *obstacle race* you jump over hurdles.
+
+The same *sta* (stand) is in *station, statue, stable, state, stand*.
+
+### This question
+A thing that stands in the way → **barrier**. It once meant a gate of *bars*. Option **(A)**.
+
+### Why not the others
+- **(B) Bridge** helps you across: it does the opposite job.
+- **(C) Support** holds you up.
+- **(D) Shortcut** makes the way shorter.
+
+All three wrong options **help**. If three options point in one direction and one in the other, look carefully at that one.
+
+### Its friends, each with a small picture
+- **impediment**: something round the **feet** (*ped* = foot)
+- **hindrance**: it holds you be**hind**
+- **hurdle**: a frame to jump over
+- **obstruction**: something *built* in front (*struct*)
+
+### Prepositions
+*An obstacle **to** progress*. To remove it: *overcome, surmount, clear*.
+
+```remember
+**ob** (in front) + **sta** (stand) → **obstacle = barrier**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Obstacle'), stem_md = 'Select the synonym of: Obstacle
-', solution_md = '**Idea:** Something standing in the way.
+', solution_md = '**Answer: (A) Barrier.**
+
+### The idea, as a story
+*Ob* = in front of, *stare* = to stand. An *ob-sta-cle* is a thing that **stands in front of you**: a fallen tree on the road to Haflong. In an *obstacle race* you jump over hurdles.
+
+The same *sta* (stand) is in *station, statue, stable, state, stand*.
+
+### This question
+A thing that stands in the way → **barrier**. It once meant a gate of *bars*. Option **(A)**.
+
+### Why not the others
+- **(B) Bridge** helps you across: it does the opposite job.
+- **(C) Support** holds you up.
+- **(D) Shortcut** makes the way shorter.
+
+All three wrong options **help**. If three options point in one direction and one in the other, look carefully at that one.
+
+### Its friends, each with a small picture
+- **impediment**: something round the **feet** (*ped* = foot)
+- **hindrance**: it holds you be**hind**
+- **hurdle**: a frame to jump over
+- **obstruction**: something *built* in front (*struct*)
+
+### Prepositions
+*An obstacle **to** progress*. To remove it: *overcome, surmount, clear*.
+
+```remember
+**ob** (in front) + **sta** (stand) → **obstacle = barrier**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37816,11 +43124,61 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Ephemeral', 'Select the synonym of: Ephemeral
-', '**Idea:** *hemera* = day: lasting only a day, short-lived.
+', '**Answer: (B) Short-lived.**
+
+### The idea, as a story
+There is an insect called the *mayfly*. As an adult it often lives for just one day: it dances over the river and is gone by night. Its scientific name is *Ephemeroptera*. In Greek *epi* = on, *hemera* = day: **"for a day"**.
+
+So *ephemeral* fame is that of a video everybody shares today and nobody knows next week.
+
+### This question
+Only for a day → **short-lived**. Option **(B)**.
+
+### Why not the others
+- **(A) Permanent** is the opposite.
+- **(C) Heavenly** is the sound trap: the word sounds soft and beautiful, like *ethereal* (= as light as air, heavenly).
+- **(D) Ancient** is about age, not about how long it lasts.
+
+### The team of "short"
+*transient* (passes through), *fleeting* (flies past), *momentary* (a moment), *transitory*, *evanescent* (fades like vapour).
+
+### The team of "for ever"
+*permanent, perpetual, eternal, everlasting, perennial* (all through the years: a perennial river like the Brahmaputra).
+
+An APSC odd-one-out question often takes three from one team and one from the other.
+
+```remember
+**epi + hemera** = for one day → **ephemeral = short-lived**. Think of the mayfly.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Ephemeral'), stem_md = 'Select the synonym of: Ephemeral
-', solution_md = '**Idea:** *hemera* = day: lasting only a day, short-lived.
+', solution_md = '**Answer: (B) Short-lived.**
+
+### The idea, as a story
+There is an insect called the *mayfly*. As an adult it often lives for just one day: it dances over the river and is gone by night. Its scientific name is *Ephemeroptera*. In Greek *epi* = on, *hemera* = day: **"for a day"**.
+
+So *ephemeral* fame is that of a video everybody shares today and nobody knows next week.
+
+### This question
+Only for a day → **short-lived**. Option **(B)**.
+
+### Why not the others
+- **(A) Permanent** is the opposite.
+- **(C) Heavenly** is the sound trap: the word sounds soft and beautiful, like *ethereal* (= as light as air, heavenly).
+- **(D) Ancient** is about age, not about how long it lasts.
+
+### The team of "short"
+*transient* (passes through), *fleeting* (flies past), *momentary* (a moment), *transitory*, *evanescent* (fades like vapour).
+
+### The team of "for ever"
+*permanent, perpetual, eternal, everlasting, perennial* (all through the years: a perennial river like the Brahmaputra).
+
+An APSC odd-one-out question often takes three from one team and one from the other.
+
+```remember
+**epi + hemera** = for one day → **ephemeral = short-lived**. Think of the mayfly.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37846,11 +43204,61 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the synonym of: Gregarious', 'Select the synonym of: Gregarious
-', '**Idea:** *greg* = flock: liking to be in a group.
+', '**Answer: (A) Sociable.**
+
+### The idea, as a story
+*Grex, greg-* = a **flock** of sheep. Sheep don''t like to be alone. If one stands apart, it runs back to the others. A *gregarious* person is the same: a wedding, a tea stall, a crowded train, that is where he is happy.
+
+The family helps you to remember:
+
+- con**greg**ate = come together in a flock; con**greg**ation = people at prayer
+- ag**greg**ate = put all together: *55% in aggregate*
+- se**greg**ate = separate from the flock: *segregate dry and wet waste*
+- e**greg**ious = standing out of the flock; now it means outstandingly **bad**: *an egregious mistake*
+
+### This question
+Likes company → **sociable**. Option **(A)**.
+
+### Why not the others
+- **(B) Shy** is the opposite kind of person.
+- **(C) Greedy** is the trap by sound: *gre-* and *gre-*.
+- **(D) Gloomy** = sad and dark.
+
+### In biology
+Animals that live in groups are called gregarious: elephants, deer, locusts.
+
+```remember
+**greg** = flock → **gregarious = loves company**. *congregate* in, *segregate* out.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the synonym of: Gregarious'), stem_md = 'Select the synonym of: Gregarious
-', solution_md = '**Idea:** *greg* = flock: liking to be in a group.
+', solution_md = '**Answer: (A) Sociable.**
+
+### The idea, as a story
+*Grex, greg-* = a **flock** of sheep. Sheep don''t like to be alone. If one stands apart, it runs back to the others. A *gregarious* person is the same: a wedding, a tea stall, a crowded train, that is where he is happy.
+
+The family helps you to remember:
+
+- con**greg**ate = come together in a flock; con**greg**ation = people at prayer
+- ag**greg**ate = put all together: *55% in aggregate*
+- se**greg**ate = separate from the flock: *segregate dry and wet waste*
+- e**greg**ious = standing out of the flock; now it means outstandingly **bad**: *an egregious mistake*
+
+### This question
+Likes company → **sociable**. Option **(A)**.
+
+### Why not the others
+- **(B) Shy** is the opposite kind of person.
+- **(C) Greedy** is the trap by sound: *gre-* and *gre-*.
+- **(D) Gloomy** = sad and dark.
+
+### In biology
+Animals that live in groups are called gregarious: elephants, deer, locusts.
+
+```remember
+**greg** = flock → **gregarious = loves company**. *congregate* in, *segregate* out.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37876,15 +43284,49 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the antonym of: Rancid', 'Select the antonym of: Rancid
-', '**Idea:** Rancid = stale and bad-smelling; the opposite is fresh.
+', '**Answer: (C) Fresh.**
 
-**Trap:** *Stale* and *Rotten* are synonyms placed in an antonym question.
+### The idea, as a story
+You open an old tin of mustard oil or a forgotten packet of butter. A sharp bad smell hits your nose. That smell is *rancid*. Latin *rancere* = to stink. It happens when fat meets air for a long time.
+
+So the word is mainly for **oil, ghee, butter, nuts, chips**. Packets of chips are filled with nitrogen gas for just this reason: no oxygen, no rancid smell.
+
+### This question
+We need the **antonym**. Bad and old → the opposite is **fresh**. Option **(C)**.
+
+### Why not the others
+- **(A) Stale** (old bread) and **(B) Rotten** (old fruit, meat) are near in meaning. This is the main trap: a hurried reader forgets the word *antonym* and marks a synonym.
+- **(D) Sour** describes curd or lime. Sour curd can be perfectly fresh.
+
+### A habit that saves marks
+Underline *synonym* or *antonym* before you look at the options. If you find **two** good answers, like *stale* and *rotten* here, you are surely on the wrong side: there can''t be two right ones.
+
+```remember
+**rancid** = bad-smelling old fat. Opposite: **fresh**. Two "right" options → read the question again.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Rancid'), stem_md = 'Select the antonym of: Rancid
-', solution_md = '**Idea:** Rancid = stale and bad-smelling; the opposite is fresh.
+', solution_md = '**Answer: (C) Fresh.**
 
-**Trap:** *Stale* and *Rotten* are synonyms placed in an antonym question.
+### The idea, as a story
+You open an old tin of mustard oil or a forgotten packet of butter. A sharp bad smell hits your nose. That smell is *rancid*. Latin *rancere* = to stink. It happens when fat meets air for a long time.
+
+So the word is mainly for **oil, ghee, butter, nuts, chips**. Packets of chips are filled with nitrogen gas for just this reason: no oxygen, no rancid smell.
+
+### This question
+We need the **antonym**. Bad and old → the opposite is **fresh**. Option **(C)**.
+
+### Why not the others
+- **(A) Stale** (old bread) and **(B) Rotten** (old fruit, meat) are near in meaning. This is the main trap: a hurried reader forgets the word *antonym* and marks a synonym.
+- **(D) Sour** describes curd or lime. Sour curd can be perfectly fresh.
+
+### A habit that saves marks
+Underline *synonym* or *antonym* before you look at the options. If you find **two** good answers, like *stale* and *rotten* here, you are surely on the wrong side: there can''t be two right ones.
+
+```remember
+**rancid** = bad-smelling old fat. Opposite: **fresh**. Two "right" options → read the question again.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37910,15 +43352,61 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the antonym of: Cessation', 'Select the antonym of: Cessation
-', '**Idea:** Cessation = stopping; the exact opposite of stopping is starting: commencement.
+', '**Answer: (B) Commencement.**
 
-**Trap:** *Ending* is a synonym; *Pause* and *Interruption* are only short stops.
+### The idea, as a story
+*Cease* = to stop. When two armies agree not to shoot, we have a ***cease**fire*. The noun of *cease* is *cessation*: the stopping. *Cessation of work* = work stops.
+
+### This question
+The antonym of **stopping** is **starting**. A formal word for start is *commencement*: *the commencement of the exam*. Option **(B)**.
+
+### Why not the others
+- **(D) Ending** is a synonym. The main trap, if you forget that the question says *antonym*.
+- **(A) Pause** and **(C) Interruption** are half stops: something halts and goes on again. They lie on the same side as *cessation*, only weaker.
+
+So three options say "stop" and one says "start". The lonely one is the answer.
+
+### Look-alike words
+- **cessation** = stopping (*cease*)
+- **secession** = leaving a union: *the secession of a state*
+- **succession** = one after another: *three days in succession*
+- **session** = a sitting: *the winter session*
+
+### Use it
+*There was a **cessation** of rain at noon.* *The **commencement** of the Act* = the day from which a law works. You find this word in the first section of nearly every law.
+
+```remember
+**cease → cessation = stop**. **commence → commencement = start**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Cessation'), stem_md = 'Select the antonym of: Cessation
-', solution_md = '**Idea:** Cessation = stopping; the exact opposite of stopping is starting: commencement.
+', solution_md = '**Answer: (B) Commencement.**
 
-**Trap:** *Ending* is a synonym; *Pause* and *Interruption* are only short stops.
+### The idea, as a story
+*Cease* = to stop. When two armies agree not to shoot, we have a ***cease**fire*. The noun of *cease* is *cessation*: the stopping. *Cessation of work* = work stops.
+
+### This question
+The antonym of **stopping** is **starting**. A formal word for start is *commencement*: *the commencement of the exam*. Option **(B)**.
+
+### Why not the others
+- **(D) Ending** is a synonym. The main trap, if you forget that the question says *antonym*.
+- **(A) Pause** and **(C) Interruption** are half stops: something halts and goes on again. They lie on the same side as *cessation*, only weaker.
+
+So three options say "stop" and one says "start". The lonely one is the answer.
+
+### Look-alike words
+- **cessation** = stopping (*cease*)
+- **secession** = leaving a union: *the secession of a state*
+- **succession** = one after another: *three days in succession*
+- **session** = a sitting: *the winter session*
+
+### Use it
+*There was a **cessation** of rain at noon.* *The **commencement** of the Act* = the day from which a law works. You find this word in the first section of nearly every law.
+
+```remember
+**cease → cessation = stop**. **commence → commencement = start**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37944,11 +43432,55 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the antonym of: Amicable', 'Select the antonym of: Amicable
-', '**Idea:** Amicable = friendly; opposite = hostile.
+', '**Answer: (C) Hostile.**
+
+### The idea, as a story
+*Amicus* = friend. Two brothers divide their father''s land. They sit on the veranda, drink tea, draw a line on paper and shake hands. This is an ***amicable*** settlement: done as friends, without a court.
+
+Now the other picture: *hostis* = enemy. The brothers come with lawyers and sticks. The talk is ***hostile***.
+
+### This question
+Antonym of friendly → **hostile**. Option **(C)**.
+
+### Why not the others
+- **(A) Friendly** is the meaning itself: a synonym.
+- **(B) Cordial** also lies on the friendly side: *cor, cord-* = heart; from the heart.
+- **(D) Peaceful** as well. Peace is what an amicable talk brings.
+
+Three friends and one enemy: the enemy is the answer.
+
+### Don''t mix
+*host* (the man who invites you) and *hostile* look like brothers, and long ago they were: the old root meant **stranger**. A stranger can become a guest or an enemy. From one side come *host, hospital, hospitality*, from the other *hostile*.
+
+```remember
+**amic** = friend, **host-ile** = enemy. *amicable settlement* ↔ *hostile takeover*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Amicable'), stem_md = 'Select the antonym of: Amicable
-', solution_md = '**Idea:** Amicable = friendly; opposite = hostile.
+', solution_md = '**Answer: (C) Hostile.**
+
+### The idea, as a story
+*Amicus* = friend. Two brothers divide their father''s land. They sit on the veranda, drink tea, draw a line on paper and shake hands. This is an ***amicable*** settlement: done as friends, without a court.
+
+Now the other picture: *hostis* = enemy. The brothers come with lawyers and sticks. The talk is ***hostile***.
+
+### This question
+Antonym of friendly → **hostile**. Option **(C)**.
+
+### Why not the others
+- **(A) Friendly** is the meaning itself: a synonym.
+- **(B) Cordial** also lies on the friendly side: *cor, cord-* = heart; from the heart.
+- **(D) Peaceful** as well. Peace is what an amicable talk brings.
+
+Three friends and one enemy: the enemy is the answer.
+
+### Don''t mix
+*host* (the man who invites you) and *hostile* look like brothers, and long ago they were: the old root meant **stranger**. A stranger can become a guest or an enemy. From one side come *host, hospital, hospitality*, from the other *hostile*.
+
+```remember
+**amic** = friend, **host-ile** = enemy. *amicable settlement* ↔ *hostile takeover*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -37974,11 +43506,57 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the antonym of: Feasible', 'Select the antonym of: Feasible
-', '**Idea:** Feasible = can be done; unviable = cannot work.
+', '**Answer: (C) Unviable.**
+
+### The idea, as a story
+French *faire* = to do. *Feasible* = **do-able**. Before a bridge is built over the Brahmaputra, engineers write a ***feasibility report***. It answers one question: **can it be done** with this soil, this money, this time?
+
+### This question
+Antonym of "can be done" → **unviable**: can''t work or live. Option **(C)**.
+
+*Viable* comes from *vie*, life: a *viable* plan can live by itself. *Un-viable*: it will die.
+
+### Why not the others
+- **(A) Practical** and **(B) Possible** are on the same side as *feasible*. They are synonyms, set there for those who forget *antonym*.
+- **(D) Simple**: a feasible plan may be very hard. The Bogibeel bridge was feasible, but not simple. So *simple* is neither a synonym nor an antonym.
+
+### Shades
+- *possible* = not against nature
+- *feasible* = possible **with what we have**
+- *viable* = it can also **keep going**, for example earn its cost
+
+A hotel on a mountain top may be possible, but not feasible; or feasible, but not viable, because no guests come.
+
+```remember
+**feasible = do-able.** Opposite: **unviable, unworkable, impracticable**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Feasible'), stem_md = 'Select the antonym of: Feasible
-', solution_md = '**Idea:** Feasible = can be done; unviable = cannot work.
+', solution_md = '**Answer: (C) Unviable.**
+
+### The idea, as a story
+French *faire* = to do. *Feasible* = **do-able**. Before a bridge is built over the Brahmaputra, engineers write a ***feasibility report***. It answers one question: **can it be done** with this soil, this money, this time?
+
+### This question
+Antonym of "can be done" → **unviable**: can''t work or live. Option **(C)**.
+
+*Viable* comes from *vie*, life: a *viable* plan can live by itself. *Un-viable*: it will die.
+
+### Why not the others
+- **(A) Practical** and **(B) Possible** are on the same side as *feasible*. They are synonyms, set there for those who forget *antonym*.
+- **(D) Simple**: a feasible plan may be very hard. The Bogibeel bridge was feasible, but not simple. So *simple* is neither a synonym nor an antonym.
+
+### Shades
+- *possible* = not against nature
+- *feasible* = possible **with what we have**
+- *viable* = it can also **keep going**, for example earn its cost
+
+A hotel on a mountain top may be possible, but not feasible; or feasible, but not viable, because no guests come.
+
+```remember
+**feasible = do-able.** Opposite: **unviable, unworkable, impracticable**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38004,11 +43582,65 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the antonym of: Defy', 'Select the antonym of: Defy
-', '**Idea:** Defy = openly refuse to obey; opposite = obey (submit).
+', '**Answer: (C) Obey.**
+
+### The idea, as a story
+*De* = away, *fier* = to trust (*fid* = faith). In old times a soldier swore faith to his lord. The day he stood up and said "No more!", he *de-fied* him: he broke the faith **openly**, face to face.
+
+So to *defy* is not just to disobey secretly. It is to disobey with your chin up. Gandhi walked to Dandi and *defied* the salt law.
+
+### This question
+Antonym: to do what the order says → **obey**. Option **(C)**.
+
+### Why not the others
+- **(A) Resist** and **(B) Challenge** are on the same side: they stand against.
+- **(D) Refuse** is the same side too: it says no.
+
+Three say no, one says yes. The yes-word is the answer.
+
+### The adjective and the noun
+*a **defiant** look*, *in **defiance** of the ban*.
+
+### Another meaning
+*It **defies** description* = it can''t be described; the thing "refuses" to be described. *The trick defies explanation.*
+
+### Look-alikes
+*deny* = say it isn''t true. *define* = give the meaning. *deify* = make into a god (from *deity*).
+
+```remember
+**defy** = break faith openly. Opposite: **obey, submit, comply**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Defy'), stem_md = 'Select the antonym of: Defy
-', solution_md = '**Idea:** Defy = openly refuse to obey; opposite = obey (submit).
+', solution_md = '**Answer: (C) Obey.**
+
+### The idea, as a story
+*De* = away, *fier* = to trust (*fid* = faith). In old times a soldier swore faith to his lord. The day he stood up and said "No more!", he *de-fied* him: he broke the faith **openly**, face to face.
+
+So to *defy* is not just to disobey secretly. It is to disobey with your chin up. Gandhi walked to Dandi and *defied* the salt law.
+
+### This question
+Antonym: to do what the order says → **obey**. Option **(C)**.
+
+### Why not the others
+- **(A) Resist** and **(B) Challenge** are on the same side: they stand against.
+- **(D) Refuse** is the same side too: it says no.
+
+Three say no, one says yes. The yes-word is the answer.
+
+### The adjective and the noun
+*a **defiant** look*, *in **defiance** of the ban*.
+
+### Another meaning
+*It **defies** description* = it can''t be described; the thing "refuses" to be described. *The trick defies explanation.*
+
+### Look-alikes
+*deny* = say it isn''t true. *define* = give the meaning. *deify* = make into a god (from *deity*).
+
+```remember
+**defy** = break faith openly. Opposite: **obey, submit, comply**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38034,11 +43666,63 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the antonym of: Nepotism', 'Select the antonym of: Nepotism
-', '**Idea:** Nepotism = favouring relatives; opposite = treating all equally, impartiality.
+', '**Answer: (B) Impartiality.**
+
+### The idea, as a story
+Some popes of old times had no children, so they gave high posts to their **nephews**. In Italian *nipote* = nephew. People smiled bitterly and called it *nepotismo*. Today it means giving jobs and favours to **relatives**.
+
+### This question
+Antonym: looking only at merit, not at the family → **impartiality**. *Im* (not) + *partial* (taking one part, one side). Option **(B)**.
+
+### Why not the others
+- **(A) Favouritism** is the bigger circle: favour to anyone you like, relatives or friends. Same side.
+- **(C) Corruption** is the still bigger circle: nepotism is one form of it. Same side.
+- **(D) Bias** = leaning to one side. Same side.
+
+Notice how the circles sit inside each other: nepotism → favouritism → bias.
+
+### Cousins
+- **nepotism**: to relatives
+- **cronyism**: to old friends (*crony*)
+- **red-tapism**: too many rules and delays
+- **plutocracy**: rule of the rich
+
+### Use it
+*The new chairman was accused of nepotism when three cousins got jobs.* A selection by written exam is a wall against nepotism.
+
+```remember
+**nephew → nepotism.** Opposite: **impartiality**, all are treated alike.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Nepotism'), stem_md = 'Select the antonym of: Nepotism
-', solution_md = '**Idea:** Nepotism = favouring relatives; opposite = treating all equally, impartiality.
+', solution_md = '**Answer: (B) Impartiality.**
+
+### The idea, as a story
+Some popes of old times had no children, so they gave high posts to their **nephews**. In Italian *nipote* = nephew. People smiled bitterly and called it *nepotismo*. Today it means giving jobs and favours to **relatives**.
+
+### This question
+Antonym: looking only at merit, not at the family → **impartiality**. *Im* (not) + *partial* (taking one part, one side). Option **(B)**.
+
+### Why not the others
+- **(A) Favouritism** is the bigger circle: favour to anyone you like, relatives or friends. Same side.
+- **(C) Corruption** is the still bigger circle: nepotism is one form of it. Same side.
+- **(D) Bias** = leaning to one side. Same side.
+
+Notice how the circles sit inside each other: nepotism → favouritism → bias.
+
+### Cousins
+- **nepotism**: to relatives
+- **cronyism**: to old friends (*crony*)
+- **red-tapism**: too many rules and delays
+- **plutocracy**: rule of the rich
+
+### Use it
+*The new chairman was accused of nepotism when three cousins got jobs.* A selection by written exam is a wall against nepotism.
+
+```remember
+**nephew → nepotism.** Opposite: **impartiality**, all are treated alike.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38064,11 +43748,67 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the antonym of: Burgeoning', 'Select the antonym of: Burgeoning
-', '**Idea:** Burgeoning = growing fast; dwindling = becoming smaller gradually.
+', '**Answer: (C) Dwindling.**
+
+### The idea, as a story
+Old French *burjon* = a **bud**. In March every branch is suddenly full of green points, and in two weeks the whole tree is covered. That is *burgeoning*: small at first, then fast and everywhere. *Guwahati''s burgeoning traffic.*
+
+The other picture: the water in a pond in winter. Each day a little lower. That is *dwindling*.
+
+### This question
+Growing fast ↔ **dwindling**, growing less. Option **(C)**.
+
+### Why not the others
+- **(A) Growing**, **(B) Flourishing** (from *flor*, flower) and **(D) Spreading** are all on the side of *more*.
+
+Ask only one question: **up or down?** Three go up, one goes down.
+
+### Two teams
+| Up | Down |
+|---|---|
+| burgeon, flourish, thrive | dwindle, wane, shrink |
+| augment, expand, soar | diminish, decline, ebb |
+
+*Wax and wane* is about the moon: it grows and it shrinks.
+
+### Use it
+*the burgeoning population of the city*; *the dwindling number of rhinos* (the picture of the past, before Kaziranga was protected).
+
+```remember
+**bud → burgeon = grow fast**. Opposite **dwindle = less every day**. Ask: up or down?
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Burgeoning'), stem_md = 'Select the antonym of: Burgeoning
-', solution_md = '**Idea:** Burgeoning = growing fast; dwindling = becoming smaller gradually.
+', solution_md = '**Answer: (C) Dwindling.**
+
+### The idea, as a story
+Old French *burjon* = a **bud**. In March every branch is suddenly full of green points, and in two weeks the whole tree is covered. That is *burgeoning*: small at first, then fast and everywhere. *Guwahati''s burgeoning traffic.*
+
+The other picture: the water in a pond in winter. Each day a little lower. That is *dwindling*.
+
+### This question
+Growing fast ↔ **dwindling**, growing less. Option **(C)**.
+
+### Why not the others
+- **(A) Growing**, **(B) Flourishing** (from *flor*, flower) and **(D) Spreading** are all on the side of *more*.
+
+Ask only one question: **up or down?** Three go up, one goes down.
+
+### Two teams
+| Up | Down |
+|---|---|
+| burgeon, flourish, thrive | dwindle, wane, shrink |
+| augment, expand, soar | diminish, decline, ebb |
+
+*Wax and wane* is about the moon: it grows and it shrinks.
+
+### Use it
+*the burgeoning population of the city*; *the dwindling number of rhinos* (the picture of the past, before Kaziranga was protected).
+
+```remember
+**bud → burgeon = grow fast**. Opposite **dwindle = less every day**. Ask: up or down?
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38094,11 +43834,67 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the antonym of: Ameliorate', 'Select the antonym of: Ameliorate
-', '**Idea:** *melior* = better: ameliorate = make better; opposite = worsen.
+', '**Answer: (B) Worsen.**
+
+### The idea, as a story
+*Melior* is Latin for **better**. *A-melior-ate* = make better, but with a special colour: we *ameliorate* something **bad**. We ameliorate poverty, pain, the condition of tea-garden workers. We don''t ameliorate a good cup of tea.
+
+### This question
+Antonym of *make better* → **worsen**. Option **(B)**.
+
+### Why not the others
+- **(A) Improve** is the direct synonym: the main trap for those who overlook *antonym*.
+- **(C) Help** and **(D) Ease** are on the same side: they make suffering smaller.
+
+### Its good team and its bad team
+| Makes a bad thing better | Makes it worse |
+|---|---|
+| ameliorate | aggravate (*grav* = heavy) |
+| alleviate (*lev* = light) | exacerbate (*acerb* = bitter) |
+| mitigate (*mitis* = soft) | deteriorate (gets worse by itself) |
+
+*Aggravate* and *alleviate* are a beautiful pair: heavy and light.
+
+### Shades
+- *alleviate* pain: it becomes less, though the cause may stay
+- *ameliorate* a condition: the situation itself becomes better
+- *cure*: the cause is gone
+
+```remember
+**melior = better** → **ameliorate** a bad condition. Opposite: **worsen, aggravate**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Ameliorate'), stem_md = 'Select the antonym of: Ameliorate
-', solution_md = '**Idea:** *melior* = better: ameliorate = make better; opposite = worsen.
+', solution_md = '**Answer: (B) Worsen.**
+
+### The idea, as a story
+*Melior* is Latin for **better**. *A-melior-ate* = make better, but with a special colour: we *ameliorate* something **bad**. We ameliorate poverty, pain, the condition of tea-garden workers. We don''t ameliorate a good cup of tea.
+
+### This question
+Antonym of *make better* → **worsen**. Option **(B)**.
+
+### Why not the others
+- **(A) Improve** is the direct synonym: the main trap for those who overlook *antonym*.
+- **(C) Help** and **(D) Ease** are on the same side: they make suffering smaller.
+
+### Its good team and its bad team
+| Makes a bad thing better | Makes it worse |
+|---|---|
+| ameliorate | aggravate (*grav* = heavy) |
+| alleviate (*lev* = light) | exacerbate (*acerb* = bitter) |
+| mitigate (*mitis* = soft) | deteriorate (gets worse by itself) |
+
+*Aggravate* and *alleviate* are a beautiful pair: heavy and light.
+
+### Shades
+- *alleviate* pain: it becomes less, though the cause may stay
+- *ameliorate* a condition: the situation itself becomes better
+- *cure*: the cause is gone
+
+```remember
+**melior = better** → **ameliorate** a bad condition. Opposite: **worsen, aggravate**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38124,11 +43920,63 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the antonym of: Consanguinity', 'Select the antonym of: Consanguinity
-', '**Idea:** *con* + *sanguis* (blood): blood relationship. Opposite = being cut off from others, estrangement.
+', '**Answer: (B) Estrangement.**
+
+### The idea, as a story
+*Con* = together, *sanguis* = **blood**. You and your cousin have a common grandfather: the same blood runs in both. This tie is *consanguinity*. The word lives in law books: who may inherit, who may marry whom.
+
+And *estrangement*? Look inside: *e-**strang**e-ment*. Two people who were close become **strangers**. A son leaves after a quarrel and doesn''t write for ten years.
+
+### This question
+Tie of blood ↔ tie cut → **estrangement**. Option **(B)**.
+
+### Why not the others
+- **(A) Kinship** is a synonym: *kin* = family. The main trap.
+- **(C) Relation** too.
+- **(D) Affection** is a warm feeling. It is near the family side, and it isn''t the opposite.
+
+To be exact, no word is a perfect opposite of "blood tie". We choose the **best**: only estrangement moves away from closeness.
+
+### Related by what?
+- *consanguinity* = by **blood**: brother, uncle
+- *affinity* = by **marriage**: brother-in-law
+
+### More words from blood
+*Sanguine* = hopeful, *sanguinary* = bloody (a sanguinary battle), *sang-froid* = cold blood, calmness.
+
+```remember
+**con + sanguis** = same blood = kinship. Opposite in papers: **estrangement**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsv-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Consanguinity'), stem_md = 'Select the antonym of: Consanguinity
-', solution_md = '**Idea:** *con* + *sanguis* (blood): blood relationship. Opposite = being cut off from others, estrangement.
+', solution_md = '**Answer: (B) Estrangement.**
+
+### The idea, as a story
+*Con* = together, *sanguis* = **blood**. You and your cousin have a common grandfather: the same blood runs in both. This tie is *consanguinity*. The word lives in law books: who may inherit, who may marry whom.
+
+And *estrangement*? Look inside: *e-**strang**e-ment*. Two people who were close become **strangers**. A son leaves after a quarrel and doesn''t write for ten years.
+
+### This question
+Tie of blood ↔ tie cut → **estrangement**. Option **(B)**.
+
+### Why not the others
+- **(A) Kinship** is a synonym: *kin* = family. The main trap.
+- **(C) Relation** too.
+- **(D) Affection** is a warm feeling. It is near the family side, and it isn''t the opposite.
+
+To be exact, no word is a perfect opposite of "blood tie". We choose the **best**: only estrangement moves away from closeness.
+
+### Related by what?
+- *consanguinity* = by **blood**: brother, uncle
+- *affinity* = by **marriage**: brother-in-law
+
+### More words from blood
+*Sanguine* = hopeful, *sanguinary* = bloody (a sanguinary battle), *sang-froid* = cold blood, calmness.
+
+```remember
+**con + sanguis** = same blood = kinship. Opposite in papers: **estrangement**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsv-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38154,15 +44002,61 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the antonym of: Veracity', 'Select the antonym of: Veracity
-', '**Idea:** *ver* = true: veracity = truthfulness; opposite = falsehood.
+', '**Answer: (C) Falsehood.**
 
-**Trap:** *Voracity* (greed) looks similar.
+### The idea, as a story
+*Ver* = true. A witness speaks in court. The judge asks himself: is this man''s word true? He is thinking about the man''s *veracity*. *Verify, verdict, veracity*: three words from one root, all at home in a court.
+
+### This question
+Antonym of truthfulness → **falsehood**. Option **(C)**.
+
+### Why not the others
+- **(A) Truth**, **(B) Honesty** and **(D) Accuracy** are all on the true side. Three synonyms and one opposite: the setter is testing whether you read the word *antonym*.
+
+### One letter''s difference
+- v**e**racity = truthfulness (**ver**ify)
+- v**o**racity = great hunger, greed (de**vour**, carni**vor**e)
+
+*I don''t doubt your veracity, but your voracity shocks me*, said the host as the guest took the sixth roti.
+
+### Truth and exactness
+*Veracity* is mostly about a person or a statement: is it honest? *Accuracy* is about being exact: a clock can be accurate, but it has no veracity.
+
+### Use it
+*The police checked the **veracity** of his statement.* The adjective is *veracious*, and its opposite *mendacious* = lying.
+
+```remember
+v**e**racity = v**e**rify = truth. v**o**racity = dev**o**ur = greed. Opposite of truth: **falsehood**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Veracity'), stem_md = 'Select the antonym of: Veracity
-', solution_md = '**Idea:** *ver* = true: veracity = truthfulness; opposite = falsehood.
+', solution_md = '**Answer: (C) Falsehood.**
 
-**Trap:** *Voracity* (greed) looks similar.
+### The idea, as a story
+*Ver* = true. A witness speaks in court. The judge asks himself: is this man''s word true? He is thinking about the man''s *veracity*. *Verify, verdict, veracity*: three words from one root, all at home in a court.
+
+### This question
+Antonym of truthfulness → **falsehood**. Option **(C)**.
+
+### Why not the others
+- **(A) Truth**, **(B) Honesty** and **(D) Accuracy** are all on the true side. Three synonyms and one opposite: the setter is testing whether you read the word *antonym*.
+
+### One letter''s difference
+- v**e**racity = truthfulness (**ver**ify)
+- v**o**racity = great hunger, greed (de**vour**, carni**vor**e)
+
+*I don''t doubt your veracity, but your voracity shocks me*, said the host as the guest took the sixth roti.
+
+### Truth and exactness
+*Veracity* is mostly about a person or a statement: is it honest? *Accuracy* is about being exact: a clock can be accurate, but it has no veracity.
+
+### Use it
+*The police checked the **veracity** of his statement.* The adjective is *veracious*, and its opposite *mendacious* = lying.
+
+```remember
+v**e**racity = v**e**rify = truth. v**o**racity = dev**o**ur = greed. Opposite of truth: **falsehood**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38188,11 +44082,63 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Select the antonym of: Lucid', 'Select the antonym of: Lucid
-', '**Idea:** *luc* = light: lucid = clear; opposite = obscure (unclear).
+', '**Answer: (B) Obscure.**
+
+### The idea, as a story
+*Lux, luc-* = **light**. When a good teacher explains the transformer, a lamp goes on in your head. His explanation is *lucid*. In the same family: *trans**luc**ent* (light passes through), *e**luc**idate* (to throw light on, explain), *Lucifer* (bringer of light), and *lux*, the unit of illumination that you know from electrical engineering.
+
+The other side: *obscure* = **dark, covered**. A cloud before the moon.
+
+### This question
+Clear ↔ **obscure**, not clear. Option **(B)**.
+
+### Why not the others
+- **(A) Clear** is the synonym, the main trap.
+- **(C) Bright** belongs to light too, so to the same side.
+- **(D) Simple**: lucid writing is easy to follow. Same side again.
+
+### "Obscure" has two uses
+- hard to understand: *an obscure poem*
+- hardly known: *an obscure village*
+
+In both, little light falls on the thing.
+
+### And a medical use
+*The patient had **lucid** intervals* = hours when his mind was clear.
+
+```remember
+**luc** = light → **lucid = clear**. Opposite: **obscure** = dark.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Select the antonym of: Lucid'), stem_md = 'Select the antonym of: Lucid
-', solution_md = '**Idea:** *luc* = light: lucid = clear; opposite = obscure (unclear).
+', solution_md = '**Answer: (B) Obscure.**
+
+### The idea, as a story
+*Lux, luc-* = **light**. When a good teacher explains the transformer, a lamp goes on in your head. His explanation is *lucid*. In the same family: *trans**luc**ent* (light passes through), *e**luc**idate* (to throw light on, explain), *Lucifer* (bringer of light), and *lux*, the unit of illumination that you know from electrical engineering.
+
+The other side: *obscure* = **dark, covered**. A cloud before the moon.
+
+### This question
+Clear ↔ **obscure**, not clear. Option **(B)**.
+
+### Why not the others
+- **(A) Clear** is the synonym, the main trap.
+- **(C) Bright** belongs to light too, so to the same side.
+- **(D) Simple**: lucid writing is easy to follow. Same side again.
+
+### "Obscure" has two uses
+- hard to understand: *an obscure poem*
+- hardly known: *an obscure village*
+
+In both, little light falls on the thing.
+
+### And a medical use
+*The patient had **lucid** intervals* = hours when his mind was clear.
+
+```remember
+**luc** = light → **lucid = clear**. Opposite: **obscure** = dark.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38218,11 +44164,61 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word that cannot be the answer for the antonym of the noun ''Stupor'' because it is the wrong part of speech:', 'Choose the word that cannot be the answer for the antonym of the noun ''Stupor'' because it is the wrong part of speech:
-', '**Idea:** The answer must be the same part of speech as the question word. *Stupor* is a noun; *Active* is an adjective.
+', '**Answer: (D) Active.**
+
+### The idea
+A synonym or antonym must fit into the **same hole** in a sentence. A noun can only be replaced by a noun, an adjective by an adjective. It is like a plug: three pins don''t go into a two-pin socket.
+
+### This question, step by step
+1. *Stupor* = a state in which the mind is half asleep: *He lay in a **stupor**.* It is a **noun**.
+2. Put each option into the hole: *He was full of ___.*
+3. *full of vigour* ✓, *full of energy* ✓, *full of alertness* ✓: nouns.
+4. *full of active* ✗: *active* is an **adjective**. Its noun is *activity*.
+5. Option **(D)**.
+
+### Why not the others
+**(A) Vigour**, **(B) Energy** and **(C) Alertness** are nouns, and all go against stupor. So each of them could stand as an antonym.
+
+The trap is the unusual question. It doesn''t ask for the best opposite. It asks which word **can''t** be one because of its form. In meaning, *active* fits very well: that''s why a hurried reader passes over it.
+
+### Endings that show a noun
+*-ness, -ity, -our, -tion, -ment, -ance*. Endings that show an adjective: *-ive, -ous, -able, -ful, -al*.
+
+### Use it in the exam
+If you don''t know a word, its ending still tells you its job. Often two options fall at once, because they are of the wrong kind.
+
+```remember
+Same meaning is not enough: **same part of speech** too. *stupor* (noun) ↔ *activity*, not *active*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsv-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word that cannot be the answer for the antonym of the noun ''Stupor'' because it is the wrong part of speech:'), stem_md = 'Choose the word that cannot be the answer for the antonym of the noun ''Stupor'' because it is the wrong part of speech:
-', solution_md = '**Idea:** The answer must be the same part of speech as the question word. *Stupor* is a noun; *Active* is an adjective.
+', solution_md = '**Answer: (D) Active.**
+
+### The idea
+A synonym or antonym must fit into the **same hole** in a sentence. A noun can only be replaced by a noun, an adjective by an adjective. It is like a plug: three pins don''t go into a two-pin socket.
+
+### This question, step by step
+1. *Stupor* = a state in which the mind is half asleep: *He lay in a **stupor**.* It is a **noun**.
+2. Put each option into the hole: *He was full of ___.*
+3. *full of vigour* ✓, *full of energy* ✓, *full of alertness* ✓: nouns.
+4. *full of active* ✗: *active* is an **adjective**. Its noun is *activity*.
+5. Option **(D)**.
+
+### Why not the others
+**(A) Vigour**, **(B) Energy** and **(C) Alertness** are nouns, and all go against stupor. So each of them could stand as an antonym.
+
+The trap is the unusual question. It doesn''t ask for the best opposite. It asks which word **can''t** be one because of its form. In meaning, *active* fits very well: that''s why a hurried reader passes over it.
+
+### Endings that show a noun
+*-ness, -ity, -our, -tion, -ment, -ance*. Endings that show an adjective: *-ive, -ous, -able, -ful, -al*.
+
+### Use it in the exam
+If you don''t know a word, its ending still tells you its job. Often two options fall at once, because they are of the wrong kind.
+
+```remember
+Same meaning is not enough: **same part of speech** too. *stupor* (noun) ↔ *activity*, not *active*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsv-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38248,11 +44244,51 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Meaning of the idiom: A white elephant', 'Meaning of the idiom: A white elephant
-', '**Idea:** Kings of Siam are said to have given white elephants, sacred and costly to keep, to people they disliked.
+', '**Answer: (B) A costly but useless possession.**
+
+### The idea, as a story
+In old Siam (today''s Thailand) a white elephant was holy. It couldn''t be made to work, and it couldn''t be sold. But it ate like any elephant! The story says that when the king was angry with a nobleman, he smiled and **gave him a white elephant**. The poor man could not refuse. In a few years the food had ruined him.
+
+### This question
+A thing that costs a lot and brings no use → **a costly but useless possession**. Option **(B)**.
+
+### Why not the others
+- **(A) A rare animal** is the picture itself, word for word. In idiom questions the literal option is nearly always wrong.
+- **(C) A powerful leader** thinks of the strength of an elephant.
+- **(D) A peaceful person** thinks of *white* = peace.
+
+So each wrong option comes from one word of the idiom. The meaning comes from the **story**.
+
+### Use it
+*The stadium became a white elephant after the games: no matches, but crores for repairs.* It is usually said of public buildings, airports and big machines.
+
+```remember
+**White elephant** = eats your money, gives nothing. Remember the king''s "gift".
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Meaning of the idiom: A white elephant'), stem_md = 'Meaning of the idiom: A white elephant
-', solution_md = '**Idea:** Kings of Siam are said to have given white elephants, sacred and costly to keep, to people they disliked.
+', solution_md = '**Answer: (B) A costly but useless possession.**
+
+### The idea, as a story
+In old Siam (today''s Thailand) a white elephant was holy. It couldn''t be made to work, and it couldn''t be sold. But it ate like any elephant! The story says that when the king was angry with a nobleman, he smiled and **gave him a white elephant**. The poor man could not refuse. In a few years the food had ruined him.
+
+### This question
+A thing that costs a lot and brings no use → **a costly but useless possession**. Option **(B)**.
+
+### Why not the others
+- **(A) A rare animal** is the picture itself, word for word. In idiom questions the literal option is nearly always wrong.
+- **(C) A powerful leader** thinks of the strength of an elephant.
+- **(D) A peaceful person** thinks of *white* = peace.
+
+So each wrong option comes from one word of the idiom. The meaning comes from the **story**.
+
+### Use it
+*The stadium became a white elephant after the games: no matches, but crores for repairs.* It is usually said of public buildings, airports and big machines.
+
+```remember
+**White elephant** = eats your money, gives nothing. Remember the king''s "gift".
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38278,15 +44314,59 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Meaning of the idiom: To bury the hatchet', 'Meaning of the idiom: To bury the hatchet
-', '**Idea:** A hatchet (axe) buried = weapons put away: make peace.
+', '**Answer: (B) To make peace.**
 
-**Trap:** The literal option *To hide a weapon*.
+### The idea, as a story
+A *hatchet* is a small axe. Among some Native American peoples, when two tribes made peace, the chiefs dug a hole and **buried their axes**. As long as the axes lay under the earth, nobody could fight. If war came again, they *dug up the hatchet*.
+
+### This question
+Weapons under the earth → **to make peace**. Option **(B)**.
+
+### Why not the others
+- **(A) To hide a weapon** is the literal trap. You hide a weapon in order to use it later. You bury the hatchet in order **not** to use it.
+- **(C) To start a fight** is the opposite: *to dig up the hatchet*, or *to be at daggers drawn*.
+- **(D) To dig a pit** is only half of the picture.
+
+### Use it
+*After ten years the two brothers **buried the hatchet** and opened a shop together.*
+
+### Others about peace
+- *to hold out an olive branch* = to offer peace
+- *to patch up* = to end a quarrel
+- *to clear the air* = to talk openly and remove bad feelings
+- *to smoke the peace pipe* = to make peace, from the same peoples
+
+```remember
+Axe under the earth = **no more fighting** = make peace.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Meaning of the idiom: To bury the hatchet'), stem_md = 'Meaning of the idiom: To bury the hatchet
-', solution_md = '**Idea:** A hatchet (axe) buried = weapons put away: make peace.
+', solution_md = '**Answer: (B) To make peace.**
 
-**Trap:** The literal option *To hide a weapon*.
+### The idea, as a story
+A *hatchet* is a small axe. Among some Native American peoples, when two tribes made peace, the chiefs dug a hole and **buried their axes**. As long as the axes lay under the earth, nobody could fight. If war came again, they *dug up the hatchet*.
+
+### This question
+Weapons under the earth → **to make peace**. Option **(B)**.
+
+### Why not the others
+- **(A) To hide a weapon** is the literal trap. You hide a weapon in order to use it later. You bury the hatchet in order **not** to use it.
+- **(C) To start a fight** is the opposite: *to dig up the hatchet*, or *to be at daggers drawn*.
+- **(D) To dig a pit** is only half of the picture.
+
+### Use it
+*After ten years the two brothers **buried the hatchet** and opened a shop together.*
+
+### Others about peace
+- *to hold out an olive branch* = to offer peace
+- *to patch up* = to end a quarrel
+- *to clear the air* = to talk openly and remove bad feelings
+- *to smoke the peace pipe* = to make peace, from the same peoples
+
+```remember
+Axe under the earth = **no more fighting** = make peace.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38312,11 +44392,57 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Meaning of the idiom: Once in a blue moon', 'Meaning of the idiom: Once in a blue moon
-', '**Idea:** A ''blue moon'' is a rare extra full moon: very rarely.
+', '**Answer: (B) Very rarely.**
+
+### The idea, as a story
+Usually a month has one full moon. The moon needs about 29.5 days for one round, and a month has 30 or 31. So now and then a month has **two** full moons: one on the 1st or 2nd, another at the end. The second is called a *blue moon*. It isn''t blue. It comes only once in two or three years.
+
+### This question
+As rare as that → **very rarely**. Option **(B)**.
+
+### Why not the others
+- **(A) Every month** fits an ordinary full moon. The trap for those who think of the calendar and forget *blue*.
+- **(C) At night** thinks of the moon only.
+- **(D) Very often** is the opposite.
+
+### Use it
+*He lives in Delhi and visits his village **once in a blue moon**.*
+
+### How often? A small ladder
+always → often → *off and on* → *now and then* → seldom → **once in a blue moon** → never
+
+And *when hell freezes over* or *when pigs fly* = never. A blue moon does come, only you must wait. So *very rarely*, not *never*: if both stand among the options, choose *rarely*.
+
+```remember
+Second full moon in a month: once in 2 to 3 years → **once in a blue moon = very rarely**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Meaning of the idiom: Once in a blue moon'), stem_md = 'Meaning of the idiom: Once in a blue moon
-', solution_md = '**Idea:** A ''blue moon'' is a rare extra full moon: very rarely.
+', solution_md = '**Answer: (B) Very rarely.**
+
+### The idea, as a story
+Usually a month has one full moon. The moon needs about 29.5 days for one round, and a month has 30 or 31. So now and then a month has **two** full moons: one on the 1st or 2nd, another at the end. The second is called a *blue moon*. It isn''t blue. It comes only once in two or three years.
+
+### This question
+As rare as that → **very rarely**. Option **(B)**.
+
+### Why not the others
+- **(A) Every month** fits an ordinary full moon. The trap for those who think of the calendar and forget *blue*.
+- **(C) At night** thinks of the moon only.
+- **(D) Very often** is the opposite.
+
+### Use it
+*He lives in Delhi and visits his village **once in a blue moon**.*
+
+### How often? A small ladder
+always → often → *off and on* → *now and then* → seldom → **once in a blue moon** → never
+
+And *when hell freezes over* or *when pigs fly* = never. A blue moon does come, only you must wait. So *very rarely*, not *never*: if both stand among the options, choose *rarely*.
+
+```remember
+Second full moon in a month: once in 2 to 3 years → **once in a blue moon = very rarely**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38342,11 +44468,55 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Meaning of the idiom: To have an axe to grind', 'Meaning of the idiom: To have an axe to grind
-', '**Idea:** From a story of a man who flattered a boy into turning the grindstone to sharpen his own axe.
+', '**Answer: (B) To have a selfish motive.**
+
+### The idea, as a story
+An old American tale: a boy stands near a grindstone. A stranger with an axe comes and says, "What a clever boy! I bet you know how this stone works. Show me!" The boy, proud, turns the heavy stone. The man holds his axe to it and praises him more. When the axe is sharp, the man says, "Now off to school, you lazy boy!"
+
+All the sweet words had one purpose: **he had an axe to grind**.
+
+### This question
+Hidden own interest → **a selfish motive**. Option **(B)**.
+
+### Why not the others
+- **(A) To work very hard** thinks of the boy''s sweat. There is another idiom for this: *to keep one''s nose to the grindstone*. This is the main trap.
+- **(C) To be very angry** thinks of the axe as a weapon.
+- **(D) To cut wood** is literal.
+
+### Use it
+*He praises the new policy, but he **has an axe to grind**: his brother sells those machines.* And often with *no*: *I have **no axe to grind** here; I only want to help.*
+
+Similar: *ulterior motive*, *vested interest*.
+
+```remember
+Sweet words, but his own axe gets sharp → **a selfish motive**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Meaning of the idiom: To have an axe to grind'), stem_md = 'Meaning of the idiom: To have an axe to grind
-', solution_md = '**Idea:** From a story of a man who flattered a boy into turning the grindstone to sharpen his own axe.
+', solution_md = '**Answer: (B) To have a selfish motive.**
+
+### The idea, as a story
+An old American tale: a boy stands near a grindstone. A stranger with an axe comes and says, "What a clever boy! I bet you know how this stone works. Show me!" The boy, proud, turns the heavy stone. The man holds his axe to it and praises him more. When the axe is sharp, the man says, "Now off to school, you lazy boy!"
+
+All the sweet words had one purpose: **he had an axe to grind**.
+
+### This question
+Hidden own interest → **a selfish motive**. Option **(B)**.
+
+### Why not the others
+- **(A) To work very hard** thinks of the boy''s sweat. There is another idiom for this: *to keep one''s nose to the grindstone*. This is the main trap.
+- **(C) To be very angry** thinks of the axe as a weapon.
+- **(D) To cut wood** is literal.
+
+### Use it
+*He praises the new policy, but he **has an axe to grind**: his brother sells those machines.* And often with *no*: *I have **no axe to grind** here; I only want to help.*
+
+Similar: *ulterior motive*, *vested interest*.
+
+```remember
+Sweet words, but his own axe gets sharp → **a selfish motive**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38372,11 +44542,65 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Meaning of the idiom: To save one''s face', 'Meaning of the idiom: To save one''s face
-', '**Idea:** *Face* = reputation: to avoid being shamed.
+', '**Answer: (B) To avoid disgrace.**
+
+### The idea, as a story
+In many countries of Asia one says that a person has *face*: the respect with which others look at him. If he is shamed before people, he *loses face*. The expression came into English from Chinese.
+
+A manager promises a new office by June. In June nothing is ready. So he says: "We decided to make it even better." He is trying to **save his face**.
+
+### This question
+*Face* = honour, good name → **to avoid disgrace**. Option **(B)**.
+
+### Why not the others
+- **(A) To wash one''s face** is literal.
+- **(C) To hide from others** is the near trap: who is ashamed hides. But to save face means to stay in front of people **without** being shamed.
+- **(D) To speak plainly** is *to call a spade a spade*.
+
+### More with "face"
+- *to lose face* = be put to shame
+- *to face the music* = accept the bad results of your act
+- *to keep a straight face* = not laugh
+- *to take at face value* = believe as it looks
+- *to make faces* = twist the face for fun
+
+### Use it
+*The team won the last match and **saved face**.* *A face-saving formula* = a way out in which nobody looks like a loser.
+
+```remember
+**face = good name.** Save it = **avoid disgrace**; lose it = be shamed.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Meaning of the idiom: To save one''s face'), stem_md = 'Meaning of the idiom: To save one''s face
-', solution_md = '**Idea:** *Face* = reputation: to avoid being shamed.
+', solution_md = '**Answer: (B) To avoid disgrace.**
+
+### The idea, as a story
+In many countries of Asia one says that a person has *face*: the respect with which others look at him. If he is shamed before people, he *loses face*. The expression came into English from Chinese.
+
+A manager promises a new office by June. In June nothing is ready. So he says: "We decided to make it even better." He is trying to **save his face**.
+
+### This question
+*Face* = honour, good name → **to avoid disgrace**. Option **(B)**.
+
+### Why not the others
+- **(A) To wash one''s face** is literal.
+- **(C) To hide from others** is the near trap: who is ashamed hides. But to save face means to stay in front of people **without** being shamed.
+- **(D) To speak plainly** is *to call a spade a spade*.
+
+### More with "face"
+- *to lose face* = be put to shame
+- *to face the music* = accept the bad results of your act
+- *to keep a straight face* = not laugh
+- *to take at face value* = believe as it looks
+- *to make faces* = twist the face for fun
+
+### Use it
+*The team won the last match and **saved face**.* *A face-saving formula* = a way out in which nobody looks like a loser.
+
+```remember
+**face = good name.** Save it = **avoid disgrace**; lose it = be shamed.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38402,11 +44626,57 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Meaning of the idiom: To nail one''s colours to the mast', 'Meaning of the idiom: To nail one''s colours to the mast
-', '**Idea:** A flag nailed to the mast cannot be lowered to surrender.
+', '**Answer: (A) To refuse to admit defeat.**
+
+### The idea, as a story
+A ship in battle flies its flag, its *colours*, on the mast. To surrender, the captain pulls the flag down: *to strike one''s colours*. Now a brave captain takes hammer and nails and **nails the flag to the mast**. It can''t be pulled down any more. The enemy understands: this ship will fight to the end.
+
+### This question
+No way to surrender → **to refuse to admit defeat**. Option **(A)**.
+
+### Why not the others
+- **(B) To decorate a ship** is literal: *colours* taken as paint.
+- **(C) To change sides** is the opposite: *to be a turncoat*, *to cross the floor*.
+- **(D) To give up easily** is the opposite too: *to strike one''s colours*, *to throw in the towel*.
+
+### It also means
+To say openly what you stand for, so that you can''t go back: *She **nailed her colours to the mast** and supported the strike.*
+
+### More about flags
+- *with flying colours* = with great success: the ship comes home with its flag still flying
+- *to show one''s true colours* = show what one really is: pirates used false flags
+- *a red flag* = a warning
+
+```remember
+Flag nailed → can''t come down → **no surrender**. *With flying colours* = with great success.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Meaning of the idiom: To nail one''s colours to the mast'), stem_md = 'Meaning of the idiom: To nail one''s colours to the mast
-', solution_md = '**Idea:** A flag nailed to the mast cannot be lowered to surrender.
+', solution_md = '**Answer: (A) To refuse to admit defeat.**
+
+### The idea, as a story
+A ship in battle flies its flag, its *colours*, on the mast. To surrender, the captain pulls the flag down: *to strike one''s colours*. Now a brave captain takes hammer and nails and **nails the flag to the mast**. It can''t be pulled down any more. The enemy understands: this ship will fight to the end.
+
+### This question
+No way to surrender → **to refuse to admit defeat**. Option **(A)**.
+
+### Why not the others
+- **(B) To decorate a ship** is literal: *colours* taken as paint.
+- **(C) To change sides** is the opposite: *to be a turncoat*, *to cross the floor*.
+- **(D) To give up easily** is the opposite too: *to strike one''s colours*, *to throw in the towel*.
+
+### It also means
+To say openly what you stand for, so that you can''t go back: *She **nailed her colours to the mast** and supported the strike.*
+
+### More about flags
+- *with flying colours* = with great success: the ship comes home with its flag still flying
+- *to show one''s true colours* = show what one really is: pirates used false flags
+- *a red flag* = a warning
+
+```remember
+Flag nailed → can''t come down → **no surrender**. *With flying colours* = with great success.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38432,11 +44702,61 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Meaning of the idiom: To show the white feather', 'Meaning of the idiom: To show the white feather
-', '**Idea:** In cock-fighting, a bird with a white tail feather was thought to be a poor fighter.
+', '**Answer: (B) To show cowardice.**
+
+### The idea, as a story
+In cock-fighting people believed that a bird with a **white feather** in its tail was of mixed breed and would run away from a fight. So *to show the white feather* = to show that you are afraid.
+
+In the First World War the picture came back in a cruel form: in Britain some women handed white feathers to young men who weren''t in uniform, to shame them as cowards.
+
+### This question
+Running from a fight → **to show cowardice**. Option **(B)**.
+
+### Why not the others
+- **(A) To show courage** is the opposite. *A feather in one''s cap* = an honour, so many think that every feather is good. This is the main trap.
+- **(C) To surrender peacefully** is a white **flag**, not a white feather. This one is close, so be careful.
+- **(D) To show purity** thinks only of the colour white.
+
+### Three white things
+- white **feather** = cowardice
+- white **flag** = surrender, or a wish to talk
+- white **lie** = a small harmless lie
+
+### Use it
+*The captain did not show the white feather even when half his men were wounded.*
+
+```remember
+White **feather** = coward. White **flag** = surrender. Feather in the **cap** = honour.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Meaning of the idiom: To show the white feather'), stem_md = 'Meaning of the idiom: To show the white feather
-', solution_md = '**Idea:** In cock-fighting, a bird with a white tail feather was thought to be a poor fighter.
+', solution_md = '**Answer: (B) To show cowardice.**
+
+### The idea, as a story
+In cock-fighting people believed that a bird with a **white feather** in its tail was of mixed breed and would run away from a fight. So *to show the white feather* = to show that you are afraid.
+
+In the First World War the picture came back in a cruel form: in Britain some women handed white feathers to young men who weren''t in uniform, to shame them as cowards.
+
+### This question
+Running from a fight → **to show cowardice**. Option **(B)**.
+
+### Why not the others
+- **(A) To show courage** is the opposite. *A feather in one''s cap* = an honour, so many think that every feather is good. This is the main trap.
+- **(C) To surrender peacefully** is a white **flag**, not a white feather. This one is close, so be careful.
+- **(D) To show purity** thinks only of the colour white.
+
+### Three white things
+- white **feather** = cowardice
+- white **flag** = surrender, or a wish to talk
+- white **lie** = a small harmless lie
+
+### Use it
+*The captain did not show the white feather even when half his men were wounded.*
+
+```remember
+White **feather** = coward. White **flag** = surrender. Feather in the **cap** = honour.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38462,11 +44782,67 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Meaning of the idiom: To make both ends meet', 'Meaning of the idiom: To make both ends meet
-', '**Idea:** The two ends are income and spending.
+', '**Answer: (B) To live within one''s income.**
+
+### The idea, as a story
+Imagine a belt that is a bit too short. You pull, and the two ends just meet. Money is like that: one end is **what comes in**, the other is **what goes out**. From the 1st to the 31st the salary must reach. If the ends meet, the family lives without debt.
+
+(Nobody is sure where the phrase first came from; this picture helps to keep it.)
+
+### This question
+Income just covers spending → **to live within one''s income**. Option **(B)**.
+
+### Why not the others
+- **(A) To tie a rope** is the literal trap.
+- **(C) To finish a job** thinks of *end* = finish.
+- **(D) To meet two friends** thinks of *meet*.
+
+Each wrong option hangs on one word: ends, end, meet.
+
+### Use it
+*With three children and one salary, they find it hard to **make both ends meet**.* It is mostly used when this is **difficult**. Nobody says it of a rich man.
+
+### More about money
+- *to live from hand to mouth* = everything earned is eaten the same day
+- *to live beyond one''s means* = spend more than one earns
+- *to tighten one''s belt* = spend less
+- *to break the bank* = cost too much
+
+```remember
+Income end + spending end just touch → **live within one''s income**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Meaning of the idiom: To make both ends meet'), stem_md = 'Meaning of the idiom: To make both ends meet
-', solution_md = '**Idea:** The two ends are income and spending.
+', solution_md = '**Answer: (B) To live within one''s income.**
+
+### The idea, as a story
+Imagine a belt that is a bit too short. You pull, and the two ends just meet. Money is like that: one end is **what comes in**, the other is **what goes out**. From the 1st to the 31st the salary must reach. If the ends meet, the family lives without debt.
+
+(Nobody is sure where the phrase first came from; this picture helps to keep it.)
+
+### This question
+Income just covers spending → **to live within one''s income**. Option **(B)**.
+
+### Why not the others
+- **(A) To tie a rope** is the literal trap.
+- **(C) To finish a job** thinks of *end* = finish.
+- **(D) To meet two friends** thinks of *meet*.
+
+Each wrong option hangs on one word: ends, end, meet.
+
+### Use it
+*With three children and one salary, they find it hard to **make both ends meet**.* It is mostly used when this is **difficult**. Nobody says it of a rich man.
+
+### More about money
+- *to live from hand to mouth* = everything earned is eaten the same day
+- *to live beyond one''s means* = spend more than one earns
+- *to tighten one''s belt* = spend less
+- *to break the bank* = cost too much
+
+```remember
+Income end + spending end just touch → **live within one''s income**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38492,11 +44868,61 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Meaning of the idiom: Hobson''s choice', 'Meaning of the idiom: Hobson''s choice
-', '**Idea:** Hobson let customers take only the horse nearest the door, or none.
+', '**Answer: (B) No real choice.**
+
+### The idea, as a story
+Thomas Hobson of Cambridge, about 400 years ago, rented out horses. Students always wanted the best and fastest ones, and these horses were soon worn out. So Hobson made a rule: "You take the horse **nearest the door**, or you take none." The stable was full, but there was nothing to choose.
+
+### This question
+A choice in name only → **no real choice**. Option **(B)**.
+
+### Why not the others
+- **(A) A wide choice** is the opposite. The full stable tempts you.
+- **(C) A wise choice** is what people guess who think that Hobson was a clever man.
+- **(D) A last-minute choice** is a free guess too.
+
+If an idiom has a **name** in it, the meaning can''t be guessed from the words. You need the story once.
+
+### Don''t mix these three
+- **Hobson''s choice**: this one or nothing
+- **a dilemma**: two choices, both bad (*between the devil and the deep sea*)
+- **to be spoilt for choice**: too many good ones
+
+### Use it
+*There is only one bus to Haflong at night, so it was **Hobson''s choice**.*
+
+```remember
+Hobson: "the horse at the door, or none" → **no real choice**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Meaning of the idiom: Hobson''s choice'), stem_md = 'Meaning of the idiom: Hobson''s choice
-', solution_md = '**Idea:** Hobson let customers take only the horse nearest the door, or none.
+', solution_md = '**Answer: (B) No real choice.**
+
+### The idea, as a story
+Thomas Hobson of Cambridge, about 400 years ago, rented out horses. Students always wanted the best and fastest ones, and these horses were soon worn out. So Hobson made a rule: "You take the horse **nearest the door**, or you take none." The stable was full, but there was nothing to choose.
+
+### This question
+A choice in name only → **no real choice**. Option **(B)**.
+
+### Why not the others
+- **(A) A wide choice** is the opposite. The full stable tempts you.
+- **(C) A wise choice** is what people guess who think that Hobson was a clever man.
+- **(D) A last-minute choice** is a free guess too.
+
+If an idiom has a **name** in it, the meaning can''t be guessed from the words. You need the story once.
+
+### Don''t mix these three
+- **Hobson''s choice**: this one or nothing
+- **a dilemma**: two choices, both bad (*between the devil and the deep sea*)
+- **to be spoilt for choice**: too many good ones
+
+### Use it
+*There is only one bus to Haflong at night, so it was **Hobson''s choice**.*
+
+```remember
+Hobson: "the horse at the door, or none" → **no real choice**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38522,11 +44948,67 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'One word for: Killing of one''s brother', 'One word for: Killing of one''s brother
-', '**Idea:** *frater* = brother + *-cide* = killing.
+', '**Answer: (B) Fratricide.**
+
+### The idea, as a story
+*-cide* comes from *caedere*, to **cut, kill**. You know it from *pesti**cide*** (kills pests) and *sui**cide***. The first part tells you **who** is killed. *Frater* = brother (*fraternity* = brotherhood, *fraternal* = brotherly). In the Mahabharata, Karna and Arjuna are brothers without both knowing it: a story of *fratricide*.
+
+### This question
+Brother → *frater* → **fratricide**. Option **(B)**.
+
+### Why not the others
+- **(A) Patricide**: *pater* = father. It differs by a few letters only: the main trap.
+- **(C) Regicide**: *rex, reg-* = king (*regal*).
+- **(D) Homicide**: *homo* = human being: killing of any person. True, but too wide; the question asks for the exact word.
+
+### The whole row
+| Word | Who |
+|---|---|
+| matricide | mother |
+| patricide | father |
+| fratricide | brother |
+| sororicide | sister |
+| regicide | king |
+| infanticide | small child |
+| genocide | a whole people |
+
+APSC likes this row. Learn the first halves, because they come back in other words: *maternal, paternal, fraternal*.
+
+```remember
+**frater** = brother → **fratricide**. *mater* mother, *pater* father, *reg* king.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One word for: Killing of one''s brother'), stem_md = 'One word for: Killing of one''s brother
-', solution_md = '**Idea:** *frater* = brother + *-cide* = killing.
+', solution_md = '**Answer: (B) Fratricide.**
+
+### The idea, as a story
+*-cide* comes from *caedere*, to **cut, kill**. You know it from *pesti**cide*** (kills pests) and *sui**cide***. The first part tells you **who** is killed. *Frater* = brother (*fraternity* = brotherhood, *fraternal* = brotherly). In the Mahabharata, Karna and Arjuna are brothers without both knowing it: a story of *fratricide*.
+
+### This question
+Brother → *frater* → **fratricide**. Option **(B)**.
+
+### Why not the others
+- **(A) Patricide**: *pater* = father. It differs by a few letters only: the main trap.
+- **(C) Regicide**: *rex, reg-* = king (*regal*).
+- **(D) Homicide**: *homo* = human being: killing of any person. True, but too wide; the question asks for the exact word.
+
+### The whole row
+| Word | Who |
+|---|---|
+| matricide | mother |
+| patricide | father |
+| fratricide | brother |
+| sororicide | sister |
+| regicide | king |
+| infanticide | small child |
+| genocide | a whole people |
+
+APSC likes this row. Learn the first halves, because they come back in other words: *maternal, paternal, fraternal*.
+
+```remember
+**frater** = brother → **fratricide**. *mater* mother, *pater* father, *reg* king.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38552,11 +45034,73 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'One word for: Rule by a small group of people', 'One word for: Rule by a small group of people
-', '**Idea:** *oligo* = few + *-archy* = rule.
+', '**Answer: (C) Oligarchy.**
+
+### The idea, as a story
+*-archy* = **rule** (Greek *arkhein*, to rule). Who rules? The front part says it. *Oligos* = **few**. Picture a town where five rich families decide everything: who gets the contract, who becomes chairman. There are elections, but these five settle it over tea. This is an *oligarchy*.
+
+### This question
+A **small group** → *oligo* → **oligarchy**. Option **(C)**.
+
+### Why not the others
+- **(A) Monarchy**: *mono* = one: one king.
+- **(B) Democracy**: *demos* = the people: all.
+- **(D) Anarchy**: *an* = without: no ruler, disorder.
+
+So the options form a row: no one, one, few, all. Very easy to keep:
+
+| Rule by | Word |
+|---|---|
+| nobody | anarchy |
+| one | monarchy, autocracy |
+| few | **oligarchy** |
+| all | democracy |
+| nobles | aristocracy |
+| the rich | plutocracy |
+| officials | bureaucracy |
+| priests | theocracy |
+
+### "Oligo" elsewhere
+*Oligopoly* = a market with a few sellers, such as mobile networks. *Oligocene, oligosaccharide*: always "few".
+
+```remember
+**mono** one, **oligo** few, **demo** people, **an** none → **oligarchy = rule by a few**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One word for: Rule by a small group of people'), stem_md = 'One word for: Rule by a small group of people
-', solution_md = '**Idea:** *oligo* = few + *-archy* = rule.
+', solution_md = '**Answer: (C) Oligarchy.**
+
+### The idea, as a story
+*-archy* = **rule** (Greek *arkhein*, to rule). Who rules? The front part says it. *Oligos* = **few**. Picture a town where five rich families decide everything: who gets the contract, who becomes chairman. There are elections, but these five settle it over tea. This is an *oligarchy*.
+
+### This question
+A **small group** → *oligo* → **oligarchy**. Option **(C)**.
+
+### Why not the others
+- **(A) Monarchy**: *mono* = one: one king.
+- **(B) Democracy**: *demos* = the people: all.
+- **(D) Anarchy**: *an* = without: no ruler, disorder.
+
+So the options form a row: no one, one, few, all. Very easy to keep:
+
+| Rule by | Word |
+|---|---|
+| nobody | anarchy |
+| one | monarchy, autocracy |
+| few | **oligarchy** |
+| all | democracy |
+| nobles | aristocracy |
+| the rich | plutocracy |
+| officials | bureaucracy |
+| priests | theocracy |
+
+### "Oligo" elsewhere
+*Oligopoly* = a market with a few sellers, such as mobile networks. *Oligocene, oligosaccharide*: always "few".
+
+```remember
+**mono** one, **oligo** few, **demo** people, **an** none → **oligarchy = rule by a few**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38582,11 +45126,53 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'One word for: Fear of closed spaces', 'One word for: Fear of closed spaces
-', '**Idea:** *claustrum* = closed place + *phobia* = fear.
+', '**Answer: (C) Claustrophobia.**
+
+### The idea, as a story
+*Phobos* = fear in Greek. *Claustrum* = a **closed** place in Latin; *close, closet, cloister, enclosure* are its children. A person with *claustrophobia* doesn''t take the lift: when the door shuts, his heart races and he can''t breathe.
+
+### This question
+Closed spaces → *claustro* (hear the word *close* in it) → **claustrophobia**. Option **(C)**.
+
+### Why not the others
+- **(A) Acrophobia**: *akros* = top: fear of **heights** (*acrobat* walks high up).
+- **(B) Hydrophobia**: *hydor* = **water**. It is also the old name of rabies, because the sick person can''t swallow water.
+- **(D) Xenophobia**: *xenos* = **stranger**: fear or hatred of foreigners.
+
+### The opposite of closed
+*Agoraphobia*: *agora* = market place: fear of open or crowded places. This is the favourite partner of *claustrophobia* in the options.
+
+### A few more
+*nyctophobia* = darkness, *arachnophobia* = spiders, *bibliophobia* = books. And *-philia*, *-phile* is the reverse: *biblio**phile*** = lover of books, *hydro**philic*** = water-loving.
+
+```remember
+**claustro = closed**, **acro = height**, **hydro = water**, **xeno = stranger**, **agora = open market**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One word for: Fear of closed spaces'), stem_md = 'One word for: Fear of closed spaces
-', solution_md = '**Idea:** *claustrum* = closed place + *phobia* = fear.
+', solution_md = '**Answer: (C) Claustrophobia.**
+
+### The idea, as a story
+*Phobos* = fear in Greek. *Claustrum* = a **closed** place in Latin; *close, closet, cloister, enclosure* are its children. A person with *claustrophobia* doesn''t take the lift: when the door shuts, his heart races and he can''t breathe.
+
+### This question
+Closed spaces → *claustro* (hear the word *close* in it) → **claustrophobia**. Option **(C)**.
+
+### Why not the others
+- **(A) Acrophobia**: *akros* = top: fear of **heights** (*acrobat* walks high up).
+- **(B) Hydrophobia**: *hydor* = **water**. It is also the old name of rabies, because the sick person can''t swallow water.
+- **(D) Xenophobia**: *xenos* = **stranger**: fear or hatred of foreigners.
+
+### The opposite of closed
+*Agoraphobia*: *agora* = market place: fear of open or crowded places. This is the favourite partner of *claustrophobia* in the options.
+
+### A few more
+*nyctophobia* = darkness, *arachnophobia* = spiders, *bibliophobia* = books. And *-philia*, *-phile* is the reverse: *biblio**phile*** = lover of books, *hydro**philic*** = water-loving.
+
+```remember
+**claustro = closed**, **acro = height**, **hydro = water**, **xeno = stranger**, **agora = open market**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38612,11 +45198,71 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'One word for: People who watch a match', 'One word for: People who watch a match
-', '**Idea:** *spect* = look: spectators watch. An audience mainly listens; a congregation prays; a mob is violent.
+', '**Answer: (B) Spectators.**
+
+### The idea, as a story
+People come together for different reasons, and English has a word for each. The root tells what they **do**:
+
+- *spect* = look: **spect**ators **look**. (*in**spect**, **spect**acles, re**spect*** = look back at)
+- *audi* = hear: **audi**ence **hears**. (*audio, auditorium*)
+- *greg* = flock: con**greg**ation: the flock at **prayer**
+
+### This question
+At a match you look → **spectators**. Option **(B)**.
+
+### Why not the others
+- **(A) Audience** is the main trap: in our mind it means "people who sit and watch". It is right for a concert, a speech, a play, a film. In a stadium we say *spectators*.
+- **(C) Congregation** is in a church or namghar.
+- **(D) Mob** is a wild, angry crowd.
+
+### More crowds
+| Who | Word |
+|---|---|
+| watch TV | viewers |
+| pass by and see an accident | onlookers, bystanders |
+| a line of people | queue |
+| people marching | procession |
+| players | team |
+
+One single person: *a spectator*; but *an audience* is the whole group: *a member of the audience*.
+
+```remember
+**spect = look** → match. **audi = hear** → concert. **greg = flock** → prayer.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One word for: People who watch a match'), stem_md = 'One word for: People who watch a match
-', solution_md = '**Idea:** *spect* = look: spectators watch. An audience mainly listens; a congregation prays; a mob is violent.
+', solution_md = '**Answer: (B) Spectators.**
+
+### The idea, as a story
+People come together for different reasons, and English has a word for each. The root tells what they **do**:
+
+- *spect* = look: **spect**ators **look**. (*in**spect**, **spect**acles, re**spect*** = look back at)
+- *audi* = hear: **audi**ence **hears**. (*audio, auditorium*)
+- *greg* = flock: con**greg**ation: the flock at **prayer**
+
+### This question
+At a match you look → **spectators**. Option **(B)**.
+
+### Why not the others
+- **(A) Audience** is the main trap: in our mind it means "people who sit and watch". It is right for a concert, a speech, a play, a film. In a stadium we say *spectators*.
+- **(C) Congregation** is in a church or namghar.
+- **(D) Mob** is a wild, angry crowd.
+
+### More crowds
+| Who | Word |
+|---|---|
+| watch TV | viewers |
+| pass by and see an accident | onlookers, bystanders |
+| a line of people | queue |
+| people marching | procession |
+| players | team |
+
+One single person: *a spectator*; but *an audience* is the whole group: *a member of the audience*.
+
+```remember
+**spect = look** → match. **audi = hear** → concert. **greg = flock** → prayer.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38642,11 +45288,69 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'One word for: A person who comes into a foreign country to live there', 'One word for: A person who comes into a foreign country to live there
-', '**Idea:** *im* = into: an immigrant comes into a country; an emigrant leaves his own.
+', '**Answer: (B) Immigrant.**
+
+### The idea, as a story
+*Migrare* = to **move** from one place to another. Birds *migrate* from Siberia to Assam in winter. Now stand at a border gate:
+
+- **im**- = **in**: he comes **in** → *immigrant*
+- **e**- = **ex**, out: he goes **out** → *emigrant* (as in ***ex**it, **e**ject*)
+
+It is the same man! In his old country he is an emigrant, in his new country an immigrant.
+
+### This question
+*Comes **into** a foreign country* → **im**migrant. Option **(B)**.
+
+### Why not the others
+- **(A) Emigrant** is the main trap. It would be right with the words *leaves his own country*.
+- **(C) Exodus** is not a person. It is the going out of very many people at one time.
+- **(D) Tourist** comes in too, but goes home after ten days. The question says *to live there*.
+
+### At the airport
+You pass the counter ***Immigration***. The officer checks who comes in (and also who goes out).
+
+### Prepositions
+*emigrate **from** India*, *immigrate **to** Canada*. In a gap question this small word gives the answer away.
+
+### Others on the move
+*refugee* (flees danger), *nomad* (always moving), *expatriate* (lives abroad, often for work).
+
+```remember
+**I**mmigrant = **i**n. **E**migrant = **e**xit. Same man, two sides of the gate.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One word for: A person who comes into a foreign country to live there'), stem_md = 'One word for: A person who comes into a foreign country to live there
-', solution_md = '**Idea:** *im* = into: an immigrant comes into a country; an emigrant leaves his own.
+', solution_md = '**Answer: (B) Immigrant.**
+
+### The idea, as a story
+*Migrare* = to **move** from one place to another. Birds *migrate* from Siberia to Assam in winter. Now stand at a border gate:
+
+- **im**- = **in**: he comes **in** → *immigrant*
+- **e**- = **ex**, out: he goes **out** → *emigrant* (as in ***ex**it, **e**ject*)
+
+It is the same man! In his old country he is an emigrant, in his new country an immigrant.
+
+### This question
+*Comes **into** a foreign country* → **im**migrant. Option **(B)**.
+
+### Why not the others
+- **(A) Emigrant** is the main trap. It would be right with the words *leaves his own country*.
+- **(C) Exodus** is not a person. It is the going out of very many people at one time.
+- **(D) Tourist** comes in too, but goes home after ten days. The question says *to live there*.
+
+### At the airport
+You pass the counter ***Immigration***. The officer checks who comes in (and also who goes out).
+
+### Prepositions
+*emigrate **from** India*, *immigrate **to** Canada*. In a gap question this small word gives the answer away.
+
+### Others on the move
+*refugee* (flees danger), *nomad* (always moving), *expatriate* (lives abroad, often for work).
+
+```remember
+**I**mmigrant = **i**n. **E**migrant = **e**xit. Same man, two sides of the gate.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38672,11 +45376,57 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'One word for: Use of two opposite words together, as in ''deafening silence''', 'One word for: Use of two opposite words together, as in ''deafening silence''
-', '**Idea:** Two contradicting words side by side is an oxymoron.
+', '**Answer: (C) Oxymoron.**
+
+### The idea, as a story
+Greek *oxys* = **sharp**, *moros* = **dull, foolish**. So the word *oxymoron* is itself what it says: *sharp-dull*. Two words that fight each other are forced to sit on the same bench. *Deafening silence*: silence can''t make you deaf, and yet you feel exactly what is meant: a silence so heavy that it hurts.
+
+### This question
+Two opposites together → **oxymoron**. Option **(C)**.
+
+### Why not the others
+- **(A) Simile** compares with *like* or *as*: *as brave as a lion*.
+- **(B) Pun** plays with a double meaning: *An electrician is always up to current events.*
+- **(D) Alliteration** repeats the first sound: ***P**eter **P**iper **p**icked*.
+
+### More oxymorons
+*open secret, bitter sweet, living death, cruel kindness, alone together, original copy.*
+
+### Two close neighbours
+- **Oxymoron**: two opposite **words** side by side.
+- **Paradox**: a whole **statement** that seems to contradict itself but is true: *The child is father of the man.*
+- **Antithesis**: opposite ideas in balance: *Man proposes, God disposes.*
+
+```remember
+**oxy (sharp) + moron (dull)** = two enemies on one bench: *open secret, deafening silence*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One word for: Use of two opposite words together, as in ''deafening silence'''), stem_md = 'One word for: Use of two opposite words together, as in ''deafening silence''
-', solution_md = '**Idea:** Two contradicting words side by side is an oxymoron.
+', solution_md = '**Answer: (C) Oxymoron.**
+
+### The idea, as a story
+Greek *oxys* = **sharp**, *moros* = **dull, foolish**. So the word *oxymoron* is itself what it says: *sharp-dull*. Two words that fight each other are forced to sit on the same bench. *Deafening silence*: silence can''t make you deaf, and yet you feel exactly what is meant: a silence so heavy that it hurts.
+
+### This question
+Two opposites together → **oxymoron**. Option **(C)**.
+
+### Why not the others
+- **(A) Simile** compares with *like* or *as*: *as brave as a lion*.
+- **(B) Pun** plays with a double meaning: *An electrician is always up to current events.*
+- **(D) Alliteration** repeats the first sound: ***P**eter **P**iper **p**icked*.
+
+### More oxymorons
+*open secret, bitter sweet, living death, cruel kindness, alone together, original copy.*
+
+### Two close neighbours
+- **Oxymoron**: two opposite **words** side by side.
+- **Paradox**: a whole **statement** that seems to contradict itself but is true: *The child is father of the man.*
+- **Antithesis**: opposite ideas in balance: *Man proposes, God disposes.*
+
+```remember
+**oxy (sharp) + moron (dull)** = two enemies on one bench: *open secret, deafening silence*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38702,11 +45452,67 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'One word for: A place where birds are kept', 'One word for: A place where birds are kept
-', '**Idea:** *avis* = bird. *Apiary* is for bees.
+', '**Answer: (B) Aviary.**
+
+### The idea, as a story
+*Avis* = **bird** in Latin. From it come *aviary* and also *aviation*: people who built the first aeroplanes looked at birds. The ending *-ary* = **a place for**: *libr**ary*** (for books), *gran**ary*** (for grain), *dispens**ary*** (for medicines). So *avi-ary* = the place for birds, like the big net house in a zoo.
+
+### This question
+*avis* + *ary* → **aviary**. Option **(B)**.
+
+### Why not the others
+- **(A) Apiary** is the main trap: only one letter''s difference. *Apis* = **bee**. Honey boxes stand in an apiary.
+- **(C) Granary**: *granum* = grain.
+- **(D) Armoury**: arms, weapons.
+
+All four are *places for something*. Only the first half decides.
+
+### More "homes"
+| Lives there | Place |
+|---|---|
+| fish | aquarium |
+| horses | stable |
+| dogs | kennel |
+| pigs | sty |
+| wild animals for show | menagerie, zoo |
+| dead bodies before burial | mortuary |
+| plants | nursery, greenhouse |
+
+```remember
+**avi**ation, **avi**ary = birds. **api**s, **api**ary = bees.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One word for: A place where birds are kept'), stem_md = 'One word for: A place where birds are kept
-', solution_md = '**Idea:** *avis* = bird. *Apiary* is for bees.
+', solution_md = '**Answer: (B) Aviary.**
+
+### The idea, as a story
+*Avis* = **bird** in Latin. From it come *aviary* and also *aviation*: people who built the first aeroplanes looked at birds. The ending *-ary* = **a place for**: *libr**ary*** (for books), *gran**ary*** (for grain), *dispens**ary*** (for medicines). So *avi-ary* = the place for birds, like the big net house in a zoo.
+
+### This question
+*avis* + *ary* → **aviary**. Option **(B)**.
+
+### Why not the others
+- **(A) Apiary** is the main trap: only one letter''s difference. *Apis* = **bee**. Honey boxes stand in an apiary.
+- **(C) Granary**: *granum* = grain.
+- **(D) Armoury**: arms, weapons.
+
+All four are *places for something*. Only the first half decides.
+
+### More "homes"
+| Lives there | Place |
+|---|---|
+| fish | aquarium |
+| horses | stable |
+| dogs | kennel |
+| pigs | sty |
+| wild animals for show | menagerie, zoo |
+| dead bodies before burial | mortuary |
+| plants | nursery, greenhouse |
+
+```remember
+**avi**ation, **avi**ary = birds. **api**s, **api**ary = bees.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38732,11 +45538,65 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'One word for: A person who cannot be corrected', 'One word for: A person who cannot be corrected
-', '**Idea:** *in* = not + *corrigible* = correctable.
+', '**Answer: (A) Incorrigible.**
+
+### The idea, as a story
+See the word *correct* inside: in-**corrigi**-ble. *In* = not, *corrig-* = to set right, *-ible* = can be. **Can''t be set right.** The boy is caught copying. He says sorry. Next exam he copies again. And again. The teacher sighs: "He is incorrigible."
+
+### This question
+Cannot be corrected → **incorrigible**. Option **(A)**.
+
+### Why not the others
+All four begin with *in-/il-* (not) and end with *-ible* (can be). So all mean "can''t be ...". Look at the middle:
+
+| Word | Middle | Can''t be ... |
+|---|---|---|
+| in**vinc**ible (B) | *vincere*, win | beaten |
+| il**leg**ible (C) | *legere*, read | read |
+| in**del**ible (D) | *delere*, delete | wiped off |
+
+*Indelible ink* is put on your finger when you vote.
+
+### More of this kind
+*invisible* (seen), *inaudible* (heard), *inedible* (eaten), *inaccessible* (reached), *infallible* (make a mistake), *inevitable* (avoided).
+
+### Use it
+Often with a smile: *an incorrigible optimist* = he hopes and hopes, whatever happens.
+
+```remember
+**in + corrig (correct) + ible** → can''t be corrected. Always read the **middle**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One word for: A person who cannot be corrected'), stem_md = 'One word for: A person who cannot be corrected
-', solution_md = '**Idea:** *in* = not + *corrigible* = correctable.
+', solution_md = '**Answer: (A) Incorrigible.**
+
+### The idea, as a story
+See the word *correct* inside: in-**corrigi**-ble. *In* = not, *corrig-* = to set right, *-ible* = can be. **Can''t be set right.** The boy is caught copying. He says sorry. Next exam he copies again. And again. The teacher sighs: "He is incorrigible."
+
+### This question
+Cannot be corrected → **incorrigible**. Option **(A)**.
+
+### Why not the others
+All four begin with *in-/il-* (not) and end with *-ible* (can be). So all mean "can''t be ...". Look at the middle:
+
+| Word | Middle | Can''t be ... |
+|---|---|---|
+| in**vinc**ible (B) | *vincere*, win | beaten |
+| il**leg**ible (C) | *legere*, read | read |
+| in**del**ible (D) | *delere*, delete | wiped off |
+
+*Indelible ink* is put on your finger when you vote.
+
+### More of this kind
+*invisible* (seen), *inaudible* (heard), *inedible* (eaten), *inaccessible* (reached), *infallible* (make a mistake), *inevitable* (avoided).
+
+### Use it
+Often with a smile: *an incorrigible optimist* = he hopes and hopes, whatever happens.
+
+```remember
+**in + corrig (correct) + ible** → can''t be corrected. Always read the **middle**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38762,11 +45622,61 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: A of soldiers marched past the gate.', 'Fill in the blank: A ___ of soldiers marched past the gate.
-', '**Idea:** *troop* = soldiers; *troupe* = performers.
+', '**Answer: (B) troop.**
+
+### The idea, as a story
+*Troop* and *troupe* are the same old French word, *troupe*, a **group**. English took it twice. The one with simple spelling went to the army: *a troop of soldiers*. The one with the fine French spelling stayed on the **stage**: *a troupe of dancers*, a mobile theatre troupe that travels through Assam in winter.
+
+### This question
+Soldiers march → **troop**. Option **(B)**.
+
+### Why not the others
+- **(A) troupe** is the main trap: same sound, other spelling. For actors, singers, dancers, circus people.
+- **(C) team**: players, or oxen before a cart.
+- **(D) crew**: people who work on a ship, plane or train.
+
+The question tests spelling, not meaning. Hearing doesn''t help, so look at the letters.
+
+### Also right for soldiers
+*An army, a regiment, a battalion, a platoon, a company of soldiers.* In the plural, *troops* simply means soldiers: *Troops were sent to the border.*
+
+*A troop of monkeys* is correct too.
+
+### Other pairs that sound alike
+*stationary* (not moving) / *stationery* (paper, **e**nvelopes); *principal* (head) / *principle* (rule); *cue / queue*.
+
+```remember
+tr**oo**p = s**o**ldiers. tro**upe** = stage people.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: A of soldiers marched past the gate.'), stem_md = 'Fill in the blank: A ___ of soldiers marched past the gate.
-', solution_md = '**Idea:** *troop* = soldiers; *troupe* = performers.
+', solution_md = '**Answer: (B) troop.**
+
+### The idea, as a story
+*Troop* and *troupe* are the same old French word, *troupe*, a **group**. English took it twice. The one with simple spelling went to the army: *a troop of soldiers*. The one with the fine French spelling stayed on the **stage**: *a troupe of dancers*, a mobile theatre troupe that travels through Assam in winter.
+
+### This question
+Soldiers march → **troop**. Option **(B)**.
+
+### Why not the others
+- **(A) troupe** is the main trap: same sound, other spelling. For actors, singers, dancers, circus people.
+- **(C) team**: players, or oxen before a cart.
+- **(D) crew**: people who work on a ship, plane or train.
+
+The question tests spelling, not meaning. Hearing doesn''t help, so look at the letters.
+
+### Also right for soldiers
+*An army, a regiment, a battalion, a platoon, a company of soldiers.* In the plural, *troops* simply means soldiers: *Troops were sent to the border.*
+
+*A troop of monkeys* is correct too.
+
+### Other pairs that sound alike
+*stationary* (not moving) / *stationery* (paper, **e**nvelopes); *principal* (head) / *principle* (rule); *cue / queue*.
+
+```remember
+tr**oo**p = s**o**ldiers. tro**upe** = stage people.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38792,15 +45702,67 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: A of wolves attacked the sheep.', 'Fill in the blank: A ___ of wolves attacked the sheep.
-', '**Idea:** Wolves hunt in a *pack*.
+', '**Answer: (C) pack.**
 
-**Trap:** *flock* is for sheep and birds.
+### The idea, as a story
+Why so many words for "group"? In old England hunting was the sport of the nobles, and they had a special word for every animal. Knowing them showed that you were educated. Many of these words live on in our grammar books.
+
+Wolves hunt **together**, with a leader, in a closed group. This is a *pack*. The same for hounds. A *pack of cards* is also a closed set.
+
+### This question
+Wolves → **pack**. Option **(C)**.
+
+### Why not the others
+- **(A) flock**: sheep, goats, birds. This is the main trap, because *sheep* stands in the same sentence. The blank is about the attackers, not about the victims.
+- **(B) herd**: big grass-eaters: cattle, elephants, deer.
+- **(D) swarm**: insects: bees, locusts, flies.
+
+### Sort them by the way they live
+| Way of life | Word |
+|---|---|
+| big, eat grass | herd |
+| woolly or with feathers | flock |
+| hunt together | pack |
+| tiny, in clouds | swarm |
+| lions | pride |
+| fish | shoal, school |
+| puppies, kittens of one birth | litter |
+
+```remember
+Hunters → **pack** (wolves, hounds). Grass-eaters → **herd**. Birds, sheep → **flock**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: A of wolves attacked the sheep.'), stem_md = 'Fill in the blank: A ___ of wolves attacked the sheep.
-', solution_md = '**Idea:** Wolves hunt in a *pack*.
+', solution_md = '**Answer: (C) pack.**
 
-**Trap:** *flock* is for sheep and birds.
+### The idea, as a story
+Why so many words for "group"? In old England hunting was the sport of the nobles, and they had a special word for every animal. Knowing them showed that you were educated. Many of these words live on in our grammar books.
+
+Wolves hunt **together**, with a leader, in a closed group. This is a *pack*. The same for hounds. A *pack of cards* is also a closed set.
+
+### This question
+Wolves → **pack**. Option **(C)**.
+
+### Why not the others
+- **(A) flock**: sheep, goats, birds. This is the main trap, because *sheep* stands in the same sentence. The blank is about the attackers, not about the victims.
+- **(B) herd**: big grass-eaters: cattle, elephants, deer.
+- **(D) swarm**: insects: bees, locusts, flies.
+
+### Sort them by the way they live
+| Way of life | Word |
+|---|---|
+| big, eat grass | herd |
+| woolly or with feathers | flock |
+| hunt together | pack |
+| tiny, in clouds | swarm |
+| lions | pride |
+| fish | shoal, school |
+| puppies, kittens of one birth | litter |
+
+```remember
+Hunters → **pack** (wolves, hounds). Grass-eaters → **herd**. Birds, sheep → **flock**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38826,11 +45788,63 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which collective noun is NOT correct?', 'Which collective noun is NOT correct?
-', '**Idea:** Lions form a *pride*; *swarm* is for bees and insects.
+', '**Answer: (C) A swarm of lions.**
+
+### The idea
+The question says **NOT** correct. So three phrases are right, and we look for the bad one. Check each noun with its picture.
+
+### This question, step by step
+1. *A fleet of ships*: ✓. *Fleet* is also used for a company''s cars or buses.
+2. *A crew of sailors*: ✓. They work together on board.
+3. *A bench of judges*: ✓. The judges once sat on one long bench: *a five-judge bench of the Supreme Court*.
+4. *A swarm of lions*: ✗. A *swarm* is a cloud of small flying things: bees, locusts.
+5. Option **(C)**. Lions form a **pride**.
+
+### Why "pride"?
+Look at the male lion with his mane, on a rock, with his family around him. Whoever gave the name saw the proudest of all animals.
+
+### Why not the others
+**(D) A bench of judges** sounds the strangest, because a bench is furniture. This is the trap: strange does not mean wrong.
+
+### More that sound strange but are right
+*a bevy of ladies, a board of directors, a panel of experts, a galaxy of stars (also film stars), a school of whales, a volley of shots, a sheaf of papers, a flight of steps.*
+
+### Swarm as a verb
+*The market was **swarming** with people*: full of moving people, like bees.
+
+```remember
+Lions = **pride**, bees = **swarm**, judges = **bench**, ships = **fleet**. First underline **NOT**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which collective noun is NOT correct?'), stem_md = 'Which collective noun is NOT correct?
-', solution_md = '**Idea:** Lions form a *pride*; *swarm* is for bees and insects.
+', solution_md = '**Answer: (C) A swarm of lions.**
+
+### The idea
+The question says **NOT** correct. So three phrases are right, and we look for the bad one. Check each noun with its picture.
+
+### This question, step by step
+1. *A fleet of ships*: ✓. *Fleet* is also used for a company''s cars or buses.
+2. *A crew of sailors*: ✓. They work together on board.
+3. *A bench of judges*: ✓. The judges once sat on one long bench: *a five-judge bench of the Supreme Court*.
+4. *A swarm of lions*: ✗. A *swarm* is a cloud of small flying things: bees, locusts.
+5. Option **(C)**. Lions form a **pride**.
+
+### Why "pride"?
+Look at the male lion with his mane, on a rock, with his family around him. Whoever gave the name saw the proudest of all animals.
+
+### Why not the others
+**(D) A bench of judges** sounds the strangest, because a bench is furniture. This is the trap: strange does not mean wrong.
+
+### More that sound strange but are right
+*a bevy of ladies, a board of directors, a panel of experts, a galaxy of stars (also film stars), a school of whales, a volley of shots, a sheaf of papers, a flight of steps.*
+
+### Swarm as a verb
+*The market was **swarming** with people*: full of moving people, like bees.
+
+```remember
+Lions = **pride**, bees = **swarm**, judges = **bench**, ships = **fleet**. First underline **NOT**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38856,11 +45870,79 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correctly spelt word:', 'Choose the correctly spelt word:
-', '**Idea:** Double *c* and double *m*: ac-com-mo-date.
+', '**Answer: (C) Accommodate.**
+
+### The idea
+Spelling can be **understood**. Cut the word into its old parts, and the double letters explain themselves:
+
+*ad* (to) + *com* (together) + *mod* (measure, fit) + *ate*
+
+*Ad* before *c* changes into *ac*: that gives **cc**. Then *com* + *mod*: that gives **mm**.
+
+### This question, step by step
+1. ac + com + mod + ate.
+2. **a-cc-o-mm-odate**: two c, two m.
+3. Option **(C) Accommodate**.
+
+### Why not the others
+- **(A) Accomodate**: only one m. The most common mistake of all, even on hotel boards.
+- **(B) Acommodate**: only one c.
+- **(D) Acomodate**: one of each.
+
+### A picture for the memory
+The word means "to give room". A good hotel has room for **two** c''s and **two** m''s. A word that accommodates everybody.
+
+### The same build
+| Parts | Word |
+|---|---|
+| ad + company | a**cc**ompany |
+| ad + commit | (co**mm**it, co**mm**i**tt**ee: two m, two t, two e) |
+| re + com + mend | re**comm**end: one c, two m |
+| ad + count | a**cc**ount |
+
+*Recommend* is the reverse trap: *re* has no letter to double, so only one c.
+
+```remember
+Hotel with rooms for all: **2 c + 2 m**: a**cc**o**mm**odate.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correctly spelt word:'), stem_md = 'Choose the correctly spelt word:
-', solution_md = '**Idea:** Double *c* and double *m*: ac-com-mo-date.
+', solution_md = '**Answer: (C) Accommodate.**
+
+### The idea
+Spelling can be **understood**. Cut the word into its old parts, and the double letters explain themselves:
+
+*ad* (to) + *com* (together) + *mod* (measure, fit) + *ate*
+
+*Ad* before *c* changes into *ac*: that gives **cc**. Then *com* + *mod*: that gives **mm**.
+
+### This question, step by step
+1. ac + com + mod + ate.
+2. **a-cc-o-mm-odate**: two c, two m.
+3. Option **(C) Accommodate**.
+
+### Why not the others
+- **(A) Accomodate**: only one m. The most common mistake of all, even on hotel boards.
+- **(B) Acommodate**: only one c.
+- **(D) Acomodate**: one of each.
+
+### A picture for the memory
+The word means "to give room". A good hotel has room for **two** c''s and **two** m''s. A word that accommodates everybody.
+
+### The same build
+| Parts | Word |
+|---|---|
+| ad + company | a**cc**ompany |
+| ad + commit | (co**mm**it, co**mm**i**tt**ee: two m, two t, two e) |
+| re + com + mend | re**comm**end: one c, two m |
+| ad + count | a**cc**ount |
+
+*Recommend* is the reverse trap: *re* has no letter to double, so only one c.
+
+```remember
+Hotel with rooms for all: **2 c + 2 m**: a**cc**o**mm**odate.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38886,11 +45968,75 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correctly spelt word:', 'Choose the correctly spelt word:
-', '**Idea:** *occur* has the stress on the last syllable, so the *r* doubles: occurrence.
+', '**Answer: (B) Occurrence.**
+
+### The idea
+When do we double the last letter before an ending? A simple rule:
+
+If the word ends in **one vowel + one consonant**, and the **stress is at the end**, the consonant doubles.
+
+*oc-CUR*: we press the second part. One vowel *u*, one consonant *r* → **rr**.
+
+### This question, step by step
+1. The front: *oc + cur*: two c.
+2. Stress at the end: *occur* + *ence* → *occu**rr**ence*.
+3. The ending is *-ence*, with e (Latin *currere*, second kind of verb: *current, currency*).
+4. Option **(B) Occurrence**.
+
+### Why not the others
+- **(A) Occurence**: one r. The most common mistake.
+- **(C) Ocurrence**: one c.
+- **(D) Occurrance**: all doubles right, but *-ance* at the end. A fine trap, so look at the tail too.
+
+### The rule at work
+| Stress at the end: double | Stress at the front: single |
+|---|---|
+| refer → refe**rr**ed | offer → offe**r**ed |
+| begin → begi**nn**ing | open → ope**n**ing |
+| admit → admi**tt**ed | visit → visi**t**ed |
+| prefer → prefe**rr**ed | suffer → suffe**r**ing |
+
+But *PREference, REference*: there the stress jumps to the front, so only one r.
+
+```remember
+oc**CUR** is stressed at the end → **2 c, 2 r, -ence**: occurrence.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correctly spelt word:'), stem_md = 'Choose the correctly spelt word:
-', solution_md = '**Idea:** *occur* has the stress on the last syllable, so the *r* doubles: occurrence.
+', solution_md = '**Answer: (B) Occurrence.**
+
+### The idea
+When do we double the last letter before an ending? A simple rule:
+
+If the word ends in **one vowel + one consonant**, and the **stress is at the end**, the consonant doubles.
+
+*oc-CUR*: we press the second part. One vowel *u*, one consonant *r* → **rr**.
+
+### This question, step by step
+1. The front: *oc + cur*: two c.
+2. Stress at the end: *occur* + *ence* → *occu**rr**ence*.
+3. The ending is *-ence*, with e (Latin *currere*, second kind of verb: *current, currency*).
+4. Option **(B) Occurrence**.
+
+### Why not the others
+- **(A) Occurence**: one r. The most common mistake.
+- **(C) Ocurrence**: one c.
+- **(D) Occurrance**: all doubles right, but *-ance* at the end. A fine trap, so look at the tail too.
+
+### The rule at work
+| Stress at the end: double | Stress at the front: single |
+|---|---|
+| refer → refe**rr**ed | offer → offe**r**ed |
+| begin → begi**nn**ing | open → ope**n**ing |
+| admit → admi**tt**ed | visit → visi**t**ed |
+| prefer → prefe**rr**ed | suffer → suffe**r**ing |
+
+But *PREference, REference*: there the stress jumps to the front, so only one r.
+
+```remember
+oc**CUR** is stressed at the end → **2 c, 2 r, -ence**: occurrence.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38916,11 +46062,71 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correctly spelt word:', 'Choose the correctly spelt word:
-', '**Idea:** *i before e, except after c*: receive.
+', '**Answer: (B) Receive.**
+
+### The idea
+There is a sound "ee", which is sometimes written *ie* and sometimes *ei*. The old school rhyme helps:
+
+***i** before **e**, except after **c***.
+
+### This question, step by step
+1. The sound in the second part is "ee": re-**ceive**.
+2. The letter before it is **c** → so **ei**.
+3. **Receive**. Option **(B)**.
+
+### Why not the others
+- **(A) Recieve** is the main trap: the most common wrong form. It follows only the first half of the rhyme.
+- **(C) Riceive**: the first part is *re-* (back): *re* + *ceive* (take) = take in.
+- **(D) Receeve**: no such ending in English.
+
+### After c → ei
+*re**cei**ve, de**cei**ve, con**cei**ve, per**cei**ve, **cei**ling, re**cei**pt, con**cei**t*
+
+### No c → ie
+*bel**ie**ve, rel**ie**f, ach**ie**ve, f**ie**ld, th**ie**f, y**ie**ld, s**ie**ge, p**ie**ce*
+
+### Those who break the rule
+*seize, weird, protein, caffeine, species*. And if the sound isn''t "ee", the rhyme does not count: *neighbour, weigh, height, their, foreign*.
+
+One little sentence for *believe*: never be**lie**ve a **lie**.
+
+```remember
+Sound "ee": **after c → ei** (re**cei**ve). Otherwise **ie** (bel**ie**ve).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correctly spelt word:'), stem_md = 'Choose the correctly spelt word:
-', solution_md = '**Idea:** *i before e, except after c*: receive.
+', solution_md = '**Answer: (B) Receive.**
+
+### The idea
+There is a sound "ee", which is sometimes written *ie* and sometimes *ei*. The old school rhyme helps:
+
+***i** before **e**, except after **c***.
+
+### This question, step by step
+1. The sound in the second part is "ee": re-**ceive**.
+2. The letter before it is **c** → so **ei**.
+3. **Receive**. Option **(B)**.
+
+### Why not the others
+- **(A) Recieve** is the main trap: the most common wrong form. It follows only the first half of the rhyme.
+- **(C) Riceive**: the first part is *re-* (back): *re* + *ceive* (take) = take in.
+- **(D) Receeve**: no such ending in English.
+
+### After c → ei
+*re**cei**ve, de**cei**ve, con**cei**ve, per**cei**ve, **cei**ling, re**cei**pt, con**cei**t*
+
+### No c → ie
+*bel**ie**ve, rel**ie**f, ach**ie**ve, f**ie**ld, th**ie**f, y**ie**ld, s**ie**ge, p**ie**ce*
+
+### Those who break the rule
+*seize, weird, protein, caffeine, species*. And if the sound isn''t "ee", the rhyme does not count: *neighbour, weigh, height, their, foreign*.
+
+One little sentence for *believe*: never be**lie**ve a **lie**.
+
+```remember
+Sound "ee": **after c → ei** (re**cei**ve). Otherwise **ie** (bel**ie**ve).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38946,11 +46152,69 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correctly spelt word:', 'Choose the correctly spelt word:
-', '**Idea:** One *r*, double *s*: harass.
+', '**Answer: (B) Harass.**
+
+### The idea
+Two words are often taken for twins: *harass* and *embarrass*. They aren''t.
+
+- ha**r**a**ss**: **one** r, two s
+- emba**rr**a**ss**: **two** r, two s
+
+### This question, step by step
+1. *Harass* = to trouble someone again and again.
+2. One r, two s.
+3. **Harass**. Option **(B)**.
+
+### Why not the others
+- **(A) Harrass** is the main trap: people feel that so unpleasant a word should have many letters, or they copy *embarrass*.
+- **(C) Haras**: the end is too thin.
+- **(D) Harasse**: an *e* that comes from French; English has dropped it.
+
+### A picture for the memory
+Cut it: ***har** + **ass***. A donkey (*ass*) that is beaten every day is harassed. *Har* with one r, then *ass* with two s.
+
+### Where does it come from?
+Probably from the French cry *hare!*, with which hunters set the dogs on an animal. A harassed person feels just like that: hunted.
+
+### The family
+*harass, harassed, harassing, harass**ment***. The spelling never changes. You meet *harassment* in newspapers and office rules, so it is worth writing correctly.
+
+```remember
+**har + ass** = one r, two s. **embarrass** = two r, two s.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correctly spelt word:'), stem_md = 'Choose the correctly spelt word:
-', solution_md = '**Idea:** One *r*, double *s*: harass.
+', solution_md = '**Answer: (B) Harass.**
+
+### The idea
+Two words are often taken for twins: *harass* and *embarrass*. They aren''t.
+
+- ha**r**a**ss**: **one** r, two s
+- emba**rr**a**ss**: **two** r, two s
+
+### This question, step by step
+1. *Harass* = to trouble someone again and again.
+2. One r, two s.
+3. **Harass**. Option **(B)**.
+
+### Why not the others
+- **(A) Harrass** is the main trap: people feel that so unpleasant a word should have many letters, or they copy *embarrass*.
+- **(C) Haras**: the end is too thin.
+- **(D) Harasse**: an *e* that comes from French; English has dropped it.
+
+### A picture for the memory
+Cut it: ***har** + **ass***. A donkey (*ass*) that is beaten every day is harassed. *Har* with one r, then *ass* with two s.
+
+### Where does it come from?
+Probably from the French cry *hare!*, with which hunters set the dogs on an animal. A harassed person feels just like that: hunted.
+
+### The family
+*harass, harassed, harassing, harass**ment***. The spelling never changes. You meet *harassment* in newspapers and office rules, so it is worth writing correctly.
+
+```remember
+**har + ass** = one r, two s. **embarrass** = two r, two s.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -38976,11 +46240,69 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correctly spelt word:', 'Choose the correctly spelt word:
-', '**Idea:** Double *r* and double *s*: embarrass.
+', '**Answer: (B) Embarrass.**
+
+### The idea
+*Embarrass* = to make someone feel ashamed or shy. Look into the word: there is ***bar*** in it. Old French *embarrasser* = to block with bars. When you''re embarrassed, you stand as if behind bars: no word comes out.
+
+*em + **barr** + **ass***: two r, two s.
+
+### This question, step by step
+1. The middle has two r: *barr*.
+2. The end has two s: *ass*.
+3. **Embarrass**. Option **(B)**.
+
+### Why not the others
+- **(A) Embarass** is the main trap: one r. Here the mistake is the opposite of *harrass*: people drop an r where it is needed.
+- **(C) Embaras** and **(D) Embarras**: the end needs two s.
+
+### A picture for the memory
+When you are embarrassed, **both** cheeks go **r**ed and you **s**mile **s**hyly: **rr**, **ss**. Everything in pairs.
+
+### The family
+*embarrassed* (how I feel), *embarrassing* (the thing that makes me feel so), *embarrassment*.
+
+*I was **embarrassed**. It was an **embarrassing** question.* A person who feels takes *-ed*, the cause takes *-ing*.
+
+### Doubles in one glance
+*acco**mm**odate, occu**rr**ence, commi**tt**ee, posse**ss**ion (two pairs), su**cc**e**ss**, a**ss**a**ss**in.*
+
+```remember
+Both cheeks **r**ed, **r**ed; **s**mile, **s**mile → emba**rr**a**ss**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correctly spelt word:'), stem_md = 'Choose the correctly spelt word:
-', solution_md = '**Idea:** Double *r* and double *s*: embarrass.
+', solution_md = '**Answer: (B) Embarrass.**
+
+### The idea
+*Embarrass* = to make someone feel ashamed or shy. Look into the word: there is ***bar*** in it. Old French *embarrasser* = to block with bars. When you''re embarrassed, you stand as if behind bars: no word comes out.
+
+*em + **barr** + **ass***: two r, two s.
+
+### This question, step by step
+1. The middle has two r: *barr*.
+2. The end has two s: *ass*.
+3. **Embarrass**. Option **(B)**.
+
+### Why not the others
+- **(A) Embarass** is the main trap: one r. Here the mistake is the opposite of *harrass*: people drop an r where it is needed.
+- **(C) Embaras** and **(D) Embarras**: the end needs two s.
+
+### A picture for the memory
+When you are embarrassed, **both** cheeks go **r**ed and you **s**mile **s**hyly: **rr**, **ss**. Everything in pairs.
+
+### The family
+*embarrassed* (how I feel), *embarrassing* (the thing that makes me feel so), *embarrassment*.
+
+*I was **embarrassed**. It was an **embarrassing** question.* A person who feels takes *-ed*, the cause takes *-ing*.
+
+### Doubles in one glance
+*acco**mm**odate, occu**rr**ence, commi**tt**ee, posse**ss**ion (two pairs), su**cc**e**ss**, a**ss**a**ss**in.*
+
+```remember
+Both cheeks **r**ed, **r**ed; **s**mile, **s**mile → emba**rr**a**ss**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39006,11 +46328,57 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correctly spelt word:', 'Choose the correctly spelt word:
-', '**Idea:** Named after Daniel Fahrenheit: *Fahr-en-heit*.
+', '**Answer: (A) Fahrenheit.**
+
+### The idea, as a story
+Daniel Gabriel **Fahrenheit** was a maker of instruments, born in Danzig about 300 years ago. He put mercury into a glass tube and gave the world a good thermometer. The scale carries his name. As it is a name, the spelling follows **German**, not English rules, and it takes a capital F.
+
+### This question, step by step
+1. German *fahren* = to drive, to travel. The *h* only makes the *a* long: **Fahr-en**.
+2. German *-heit* is an ending like English *-hood*: **-heit**, spoken "hite".
+3. **Fahr-en-heit**. Option **(A)**.
+
+### Why not the others
+- **(B) Farenheit**: the first *h* is missing. It can''t be heard, so this is the main trap.
+- **(C) Fahrenhiet**: *i* and *e* have changed places.
+- **(D) Fahrenhite**: written as it sounds.
+
+### A small rule for German
+*ei* = "eye" (Einst**ei**n, H**ei**senberg), *ie* = "ee". Because we say "hite", it must be *ei*.
+
+### And the numbers
+$F = \dfrac95C + 32$. Ice melts at 32 °F, water boils at 212 °F, body heat is about 98.6 °F. Both scales agree at −40.
+
+```remember
+**Fahr + en + heit**: h after a, and **ei**. *He **fahr**-travels with **heit** (height).*
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correctly spelt word:'), stem_md = 'Choose the correctly spelt word:
-', solution_md = '**Idea:** Named after Daniel Fahrenheit: *Fahr-en-heit*.
+', solution_md = '**Answer: (A) Fahrenheit.**
+
+### The idea, as a story
+Daniel Gabriel **Fahrenheit** was a maker of instruments, born in Danzig about 300 years ago. He put mercury into a glass tube and gave the world a good thermometer. The scale carries his name. As it is a name, the spelling follows **German**, not English rules, and it takes a capital F.
+
+### This question, step by step
+1. German *fahren* = to drive, to travel. The *h* only makes the *a* long: **Fahr-en**.
+2. German *-heit* is an ending like English *-hood*: **-heit**, spoken "hite".
+3. **Fahr-en-heit**. Option **(A)**.
+
+### Why not the others
+- **(B) Farenheit**: the first *h* is missing. It can''t be heard, so this is the main trap.
+- **(C) Fahrenhiet**: *i* and *e* have changed places.
+- **(D) Fahrenhite**: written as it sounds.
+
+### A small rule for German
+*ei* = "eye" (Einst**ei**n, H**ei**senberg), *ie* = "ee". Because we say "hite", it must be *ei*.
+
+### And the numbers
+$F = \dfrac95C + 32$. Ice melts at 32 °F, water boils at 212 °F, body heat is about 98.6 °F. Both scales agree at −40.
+
+```remember
+**Fahr + en + heit**: h after a, and **ei**. *He **fahr**-travels with **heit** (height).*
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39036,11 +46404,69 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correctly spelt word:', 'Choose the correctly spelt word:
-', '**Idea:** There is no extra *i* before *-ous*: mis-chie-vous.
+', '**Answer: (B) Mischievous.**
+
+### The idea
+We often hear "mis-chee-vee-us", four parts. But the word has only **three**: ***MIS-chi-vus***. It is simply *mischief* + *ous*. On the way *f* became *v*, just like *thief → thieves*, *leaf → leaves*.
+
+### This question, step by step
+1. Begin with *mischief*: *ie* in the middle.
+2. f → v: *mischiev-*.
+3. Add *-ous*: **mischievous**. Option **(B)**.
+
+### Why not the others
+- **(A) Mischievious** has an extra *i* before *-ous*. It is the main trap, and it comes from the wrong way of speaking. Whoever says it wrongly also writes it wrongly.
+- **(C) Mischevous**: the *i* is missing.
+- **(D) Mischeivous**: *ei* in place of *ie*. No *c* stands just before it (it is *ch*), so *ie*.
+
+### Two groups at the end
+| only *-ous* | *-ious* |
+|---|---|
+| mischiev**ous** | prev**ious** |
+| griev**ous** (hurt) | ser**ious** |
+| dangerous | cur**ious** |
+
+*Grievous* has the same trap: *grief* → *grievous*, not *grievious*.
+
+### Meaning
+Of a child: naughty, but in a sweet way. Of a rumour: harmful: *a mischievous report*.
+
+```remember
+**mischief → mischiev + ous**. Three beats, no extra *i*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correctly spelt word:'), stem_md = 'Choose the correctly spelt word:
-', solution_md = '**Idea:** There is no extra *i* before *-ous*: mis-chie-vous.
+', solution_md = '**Answer: (B) Mischievous.**
+
+### The idea
+We often hear "mis-chee-vee-us", four parts. But the word has only **three**: ***MIS-chi-vus***. It is simply *mischief* + *ous*. On the way *f* became *v*, just like *thief → thieves*, *leaf → leaves*.
+
+### This question, step by step
+1. Begin with *mischief*: *ie* in the middle.
+2. f → v: *mischiev-*.
+3. Add *-ous*: **mischievous**. Option **(B)**.
+
+### Why not the others
+- **(A) Mischievious** has an extra *i* before *-ous*. It is the main trap, and it comes from the wrong way of speaking. Whoever says it wrongly also writes it wrongly.
+- **(C) Mischevous**: the *i* is missing.
+- **(D) Mischeivous**: *ei* in place of *ie*. No *c* stands just before it (it is *ch*), so *ie*.
+
+### Two groups at the end
+| only *-ous* | *-ious* |
+|---|---|
+| mischiev**ous** | prev**ious** |
+| griev**ous** (hurt) | ser**ious** |
+| dangerous | cur**ious** |
+
+*Grievous* has the same trap: *grief* → *grievous*, not *grievious*.
+
+### Meaning
+Of a child: naughty, but in a sweet way. Of a rumour: harmful: *a mischievous report*.
+
+```remember
+**mischief → mischiev + ous**. Three beats, no extra *i*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39068,17 +46494,55 @@ lady''s man = likes the **company** of women. henpecked = **fears** his wife. Tw
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to the word in bold: The contrite driver paid for the broken gate and said sorry to the old man.', 'Choose the word nearest in meaning to the word in bold:
 
 The **contrite** driver paid for the broken gate and said sorry to the old man.
-', '**The picture:** *contrite* = ground to pieces: his pride is ground down, so he is truly sorry.
+', '**Answer: (B) Apologetic.**
 
-**The other options:** *Brief* is the trap for people who think of *concise*. *Proud* is the opposite.
+### The idea, as a story
+*Con* = fully, *tritus* = **rubbed, ground**. Think of chillies under the grindstone. A *contrite* person''s pride has been ground to powder. He doesn''t say "sorry" with one eye on his phone. He stands with his head low.
+
+### This question
+Look at the sentence: he **paid** and **said sorry**. So he feels sorry → **apologetic**. Option **(B)**.
+
+### Why not the others
+- **(C) Brief** is the trap for those who think of *concise* or *trite*. The driver may be short too, but the word isn''t about length.
+- **(A) Proud** is the opposite: pride is just what was ground down.
+- **(D) Careless** may explain why he hit the gate. But *contrite* tells how he feels **afterwards**.
+
+### Use the sentence, even if you don''t know the word
+*paid ... and said sorry*: two good acts after a bad one. Put each option in: *The careless driver paid and said sorry*: possible, but the word that **matches** those acts is *apologetic*.
+
+### The family
+*trite* = worn out by rubbing, said too often: *a trite remark*. *Contrition* is the noun. Neighbours: *penitent, remorseful, repentant*.
+
+```remember
+**con + trite** = ground down → truly **sorry**. *Trite* = worn-out saying.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to the word in bold: The contrite driver paid for the broken gate and said sorry to the old man.'), stem_md = 'Choose the word nearest in meaning to the word in bold:
 
 The **contrite** driver paid for the broken gate and said sorry to the old man.
-', solution_md = '**The picture:** *contrite* = ground to pieces: his pride is ground down, so he is truly sorry.
+', solution_md = '**Answer: (B) Apologetic.**
 
-**The other options:** *Brief* is the trap for people who think of *concise*. *Proud* is the opposite.
+### The idea, as a story
+*Con* = fully, *tritus* = **rubbed, ground**. Think of chillies under the grindstone. A *contrite* person''s pride has been ground to powder. He doesn''t say "sorry" with one eye on his phone. He stands with his head low.
+
+### This question
+Look at the sentence: he **paid** and **said sorry**. So he feels sorry → **apologetic**. Option **(B)**.
+
+### Why not the others
+- **(C) Brief** is the trap for those who think of *concise* or *trite*. The driver may be short too, but the word isn''t about length.
+- **(A) Proud** is the opposite: pride is just what was ground down.
+- **(D) Careless** may explain why he hit the gate. But *contrite* tells how he feels **afterwards**.
+
+### Use the sentence, even if you don''t know the word
+*paid ... and said sorry*: two good acts after a bad one. Put each option in: *The careless driver paid and said sorry*: possible, but the word that **matches** those acts is *apologetic*.
+
+### The family
+*trite* = worn out by rubbing, said too often: *a trite remark*. *Contrition* is the noun. Neighbours: *penitent, remorseful, repentant*.
+
+```remember
+**con + trite** = ground down → truly **sorry**. *Trite* = worn-out saying.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39106,17 +46570,63 @@ The **contrite** driver paid for the broken gate and said sorry to the old man.
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: He published his student''s chapter under his own name and was dismissed for .', 'Fill in the blank:
 
 He published his student''s chapter under his own name and was dismissed for ____.
-', '**The picture:** plagiarism = kidnapping someone''s idea and calling it your own.
+', '**Answer: (B) plagiarism.**
 
-**The other options:** *nepotism* favours relatives, *conjecture* is a guess, *avarice* is endless love of money. Nothing in the sentence is about relatives, guessing or money.
+### The idea, as a story
+Latin *plagiarius* = a **kidnapper**, one who steals children. A Roman poet, Martial, heard that another man was reading out his poems as his own. He called him a *plagiarius*: "You stole my children!" Since then *plagiarism* = stealing somebody''s **words or ideas**.
+
+### This question
+He printed the student''s chapter **under his own name** → **plagiarism**. Option **(B)**.
+
+### Why not the others
+- **(A) nepotism** = favours to relatives. No relative in the sentence. Because it is also a wrong act in an office, it is the closest trap.
+- **(C) conjecture** = a guess without proof. One is not dismissed for a guess.
+- **(D) avarice** = endless love of money. No money in the sentence.
+
+### Find the key words
+Underline *his student''s chapter* and *under his own name*. These two alone give the answer. The word *dismissed* only says that it was something bad.
+
+### Its neighbours
+- *piracy* = copying and selling without the right: films, software
+- *copyright* = the right of the author
+- *forgery* = a false signature or document
+
+How to avoid it? Name the source.
+
+```remember
+Kidnapping someone''s **words** = **plagiarism**. Relatives = nepotism, money = avarice, guess = conjecture.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: He published his student''s chapter under his own name and was dismissed for .'), stem_md = 'Fill in the blank:
 
 He published his student''s chapter under his own name and was dismissed for ____.
-', solution_md = '**The picture:** plagiarism = kidnapping someone''s idea and calling it your own.
+', solution_md = '**Answer: (B) plagiarism.**
 
-**The other options:** *nepotism* favours relatives, *conjecture* is a guess, *avarice* is endless love of money. Nothing in the sentence is about relatives, guessing or money.
+### The idea, as a story
+Latin *plagiarius* = a **kidnapper**, one who steals children. A Roman poet, Martial, heard that another man was reading out his poems as his own. He called him a *plagiarius*: "You stole my children!" Since then *plagiarism* = stealing somebody''s **words or ideas**.
+
+### This question
+He printed the student''s chapter **under his own name** → **plagiarism**. Option **(B)**.
+
+### Why not the others
+- **(A) nepotism** = favours to relatives. No relative in the sentence. Because it is also a wrong act in an office, it is the closest trap.
+- **(C) conjecture** = a guess without proof. One is not dismissed for a guess.
+- **(D) avarice** = endless love of money. No money in the sentence.
+
+### Find the key words
+Underline *his student''s chapter* and *under his own name*. These two alone give the answer. The word *dismissed* only says that it was something bad.
+
+### Its neighbours
+- *piracy* = copying and selling without the right: films, software
+- *copyright* = the right of the author
+- *forgery* = a false signature or document
+
+How to avoid it? Name the source.
+
+```remember
+Kidnapping someone''s **words** = **plagiarism**. Relatives = nepotism, money = avarice, guess = conjecture.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39142,15 +46652,57 @@ He published his student''s chapter under his own name and was dismissed for ___
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word opposite in meaning to: Penitent', 'Choose the word opposite in meaning to: Penitent
-', '**The picture:** penitent = feeling regret, so its opposite feels none: *unrepentant*.
+', '**Answer: (C) Unrepentant.**
 
-**The other options:** *Remorseful* is the same meaning (the usual trap in an opposite question). *Pertinent* only looks alike; it means relevant.
+### The idea, as a story
+Two men broke the same window. One can''t sleep; next morning he comes with the money: he is *penitent*. The other laughs: "So what?" He is ***un**repentant*.
+
+Both words have the same heart, *pent* = to be sorry. *Un-* turns it round.
+
+### This question
+The opposite of *feeling sorry* → **unrepentant**. Option **(C)**.
+
+### Why not the others
+- **(A) Remorseful** is a synonym: *re* (again) + *mors* (bite): the wrong act bites you again and again. The usual trap in an antonym question.
+- **(B) Pertinent** only looks alike: it means *to the point*.
+- **(D) Obedient** is a good quality, but the opposite of obedient is disobedient. It has nothing to do with being sorry.
+
+### A quick way
+In an antonym question, look for a *negative start*: *un-, in-, im-, dis-*. Often (not always!) the answer has one, because English makes opposites in this way. Then check that the rest of the word really belongs to the meaning.
+
+### Neighbours of "unrepentant"
+*impenitent, shameless, remorseless.*
+
+```remember
+**penitent** = sorry. **un-repent-ant** = not sorry. *Pertinent* = relevant, only a look-alike.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Penitent'), stem_md = 'Choose the word opposite in meaning to: Penitent
-', solution_md = '**The picture:** penitent = feeling regret, so its opposite feels none: *unrepentant*.
+', solution_md = '**Answer: (C) Unrepentant.**
 
-**The other options:** *Remorseful* is the same meaning (the usual trap in an opposite question). *Pertinent* only looks alike; it means relevant.
+### The idea, as a story
+Two men broke the same window. One can''t sleep; next morning he comes with the money: he is *penitent*. The other laughs: "So what?" He is ***un**repentant*.
+
+Both words have the same heart, *pent* = to be sorry. *Un-* turns it round.
+
+### This question
+The opposite of *feeling sorry* → **unrepentant**. Option **(C)**.
+
+### Why not the others
+- **(A) Remorseful** is a synonym: *re* (again) + *mors* (bite): the wrong act bites you again and again. The usual trap in an antonym question.
+- **(B) Pertinent** only looks alike: it means *to the point*.
+- **(D) Obedient** is a good quality, but the opposite of obedient is disobedient. It has nothing to do with being sorry.
+
+### A quick way
+In an antonym question, look for a *negative start*: *un-, in-, im-, dis-*. Often (not always!) the answer has one, because English makes opposites in this way. Then check that the rest of the word really belongs to the meaning.
+
+### Neighbours of "unrepentant"
+*impenitent, shameless, remorseless.*
+
+```remember
+**penitent** = sorry. **un-repent-ant** = not sorry. *Pertinent* = relevant, only a look-alike.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39178,17 +46730,59 @@ He published his student''s chapter under his own name and was dismissed for ___
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to the word in bold: The villagers did not name the thief, for fear of reprisal.', 'Choose the word nearest in meaning to the word in bold:
 
 The villagers did not name the thief, for fear of **reprisal**.
-', '**The picture:** *re* = back: seizing back. If they name him, he will hit back.
+', '**Answer: (B) Retaliation.**
 
-**The other options:** *Reluctance* begins with the same letters, but means unwillingness.
+### The idea, as a story
+*Re* = back, *prendre* = to take, seize. In old wars, when one side took a ship, the other side took one **back**: a *reprisal*. You hit me, I hit you back.
+
+In the village everybody knows the thief. But he has six brothers. If you name him, your haystack may burn tomorrow. That fear is the *fear of reprisal*.
+
+### This question
+Hitting back → **retaliation** (*re* + *talis*, "the same back": like for like). Option **(B)**.
+
+### Why not the others
+- **(C) Reluctance** = unwillingness. It is the trap: the villagers **are** reluctant to speak, so it seems to fit the scene. But the word in bold is what they **fear**.
+- **(A) Reward**: nobody fears a reward.
+- **(D) Arrest**: the police would arrest the thief, not the villagers.
+
+### Test by putting it in
+*for fear of retaliation* ✓. *for fear of reluctance* ✗: makes no sense. This takes three seconds and helps in every "nearest in meaning" question.
+
+### The hitting-back family
+*revenge, vengeance, retribution* (deserved punishment), *tit for tat, an eye for an eye*. *Reprisal* is most used between countries or groups.
+
+```remember
+**re + pris** (seize) = hit back → **reprisal = retaliation**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to the word in bold: The villagers did not name the thief, for fear of reprisal.'), stem_md = 'Choose the word nearest in meaning to the word in bold:
 
 The villagers did not name the thief, for fear of **reprisal**.
-', solution_md = '**The picture:** *re* = back: seizing back. If they name him, he will hit back.
+', solution_md = '**Answer: (B) Retaliation.**
 
-**The other options:** *Reluctance* begins with the same letters, but means unwillingness.
+### The idea, as a story
+*Re* = back, *prendre* = to take, seize. In old wars, when one side took a ship, the other side took one **back**: a *reprisal*. You hit me, I hit you back.
+
+In the village everybody knows the thief. But he has six brothers. If you name him, your haystack may burn tomorrow. That fear is the *fear of reprisal*.
+
+### This question
+Hitting back → **retaliation** (*re* + *talis*, "the same back": like for like). Option **(B)**.
+
+### Why not the others
+- **(C) Reluctance** = unwillingness. It is the trap: the villagers **are** reluctant to speak, so it seems to fit the scene. But the word in bold is what they **fear**.
+- **(A) Reward**: nobody fears a reward.
+- **(D) Arrest**: the police would arrest the thief, not the villagers.
+
+### Test by putting it in
+*for fear of retaliation* ✓. *for fear of reluctance* ✗: makes no sense. This takes three seconds and helps in every "nearest in meaning" question.
+
+### The hitting-back family
+*revenge, vengeance, retribution* (deserved punishment), *tit for tat, an eye for an eye*. *Reprisal* is most used between countries or groups.
+
+```remember
+**re + pris** (seize) = hit back → **reprisal = retaliation**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39216,17 +46810,55 @@ The villagers did not name the thief, for fear of **reprisal**.
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: The minister gave the three posts to his nephew, his brother-in-law and his cousin. The newspapers called it plain .', 'Fill in the blank:
 
 The minister gave the three posts to his nephew, his brother-in-law and his cousin. The newspapers called it plain ____.
-', '**The picture:** nepotism comes from the word for nephew: jobs for relatives.
+', '**Answer: (D) nepotism.**
 
-**The other options:** *Consanguinity* is the blood tie itself, not the unfair favour. *Impartiality* is the opposite of nepotism. *Veracity* is truth.
+### The idea, as a story
+Read the sentence: *his **nephew**, his brother-in-law, his cousin*. The answer is hidden in it! Italian *nipote* = nephew → ***nepot**ism*. Popes in old Rome gave high posts to their nephews, and the word was born.
+
+### This question
+Posts for relatives → **nepotism**. Option **(D)**.
+
+### Why not the others
+- **(B) consanguinity** is the finest trap: *same blood*. The nephew and cousin are blood relatives, true. But newspapers don''t blame him for **having** relatives; they blame him for **giving them posts**. (And a brother-in-law isn''t a blood relative at all.)
+- **(A) impartiality** is just what is missing.
+- **(C) veracity** = truthfulness.
+
+### The word "plain" helps
+*called it **plain** ____*: something bad that is easy to see. So we need a bad word. (A) and (C) are good words and fall at once.
+
+### Good word or bad word?
+Before you think about exact meaning, ask: does the sentence praise or blame? This halves the options in most gap questions.
+
+```remember
+Jobs for the **nephew** = **nepotism**. The blood tie itself = consanguinity.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: The minister gave the three posts to his nephew, his brother-in-law and his cousin. The newspapers called it plain .'), stem_md = 'Fill in the blank:
 
 The minister gave the three posts to his nephew, his brother-in-law and his cousin. The newspapers called it plain ____.
-', solution_md = '**The picture:** nepotism comes from the word for nephew: jobs for relatives.
+', solution_md = '**Answer: (D) nepotism.**
 
-**The other options:** *Consanguinity* is the blood tie itself, not the unfair favour. *Impartiality* is the opposite of nepotism. *Veracity* is truth.
+### The idea, as a story
+Read the sentence: *his **nephew**, his brother-in-law, his cousin*. The answer is hidden in it! Italian *nipote* = nephew → ***nepot**ism*. Popes in old Rome gave high posts to their nephews, and the word was born.
+
+### This question
+Posts for relatives → **nepotism**. Option **(D)**.
+
+### Why not the others
+- **(B) consanguinity** is the finest trap: *same blood*. The nephew and cousin are blood relatives, true. But newspapers don''t blame him for **having** relatives; they blame him for **giving them posts**. (And a brother-in-law isn''t a blood relative at all.)
+- **(A) impartiality** is just what is missing.
+- **(C) veracity** = truthfulness.
+
+### The word "plain" helps
+*called it **plain** ____*: something bad that is easy to see. So we need a bad word. (A) and (C) are good words and fall at once.
+
+### Good word or bad word?
+Before you think about exact meaning, ask: does the sentence praise or blame? This halves the options in most gap questions.
+
+```remember
+Jobs for the **nephew** = **nepotism**. The blood tie itself = consanguinity.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39252,15 +46884,53 @@ The minister gave the three posts to his nephew, his brother-in-law and his cous
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to: Consanguinity', 'Choose the word nearest in meaning to: Consanguinity
-', '**The picture:** *con* (together) + *sanguis* (blood): of one blood, so kinship.
+', '**Answer: (A) Kinship.**
 
-**The other options:** *Cheerfulness* belongs to *sanguine*, the blood brother of this word. *Estrangement* is the opposite.
+### The idea, as a story
+Grandmother says: "He is of our blood." In Latin: *con* (same, together) + *sanguis* (blood) + *-ity* (state). *Consanguinity* is this sentence made into one long word. It tells about people who come from the same forefather.
+
+### This question
+Tie of family → **kinship**. *Kin* is the old English word: *kith and kin* = friends and relatives. Option **(A)**.
+
+### Why not the others
+- **(B) Cheerfulness** is the cleverest trap. *Sanguine* = cheerful, hopeful, comes from the same *sanguis*. The setter hopes you know one and mix it with the other.
+- **(C) Estrangement** = close people become strangers: the opposite.
+- **(D) Consent** = agreement. It shares only *con*.
+
+### Long word, small parts
+A word of thirteen letters looks frightening. Cut it: *con | sanguin | ity*. You know the beginning (*con-nect, com-bine*) and the end (*qual-ity, un-ity*). Only the middle must be learnt, once.
+
+### Where it is met
+In medicine: *consanguineous marriage* = marriage between close relatives, such as cousins; some inherited diseases are more likely in the children.
+
+```remember
+**con + sanguis (blood) + ity** = one blood = **kinship**. Hopeful = *sanguine*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsv-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to: Consanguinity'), stem_md = 'Choose the word nearest in meaning to: Consanguinity
-', solution_md = '**The picture:** *con* (together) + *sanguis* (blood): of one blood, so kinship.
+', solution_md = '**Answer: (A) Kinship.**
 
-**The other options:** *Cheerfulness* belongs to *sanguine*, the blood brother of this word. *Estrangement* is the opposite.
+### The idea, as a story
+Grandmother says: "He is of our blood." In Latin: *con* (same, together) + *sanguis* (blood) + *-ity* (state). *Consanguinity* is this sentence made into one long word. It tells about people who come from the same forefather.
+
+### This question
+Tie of family → **kinship**. *Kin* is the old English word: *kith and kin* = friends and relatives. Option **(A)**.
+
+### Why not the others
+- **(B) Cheerfulness** is the cleverest trap. *Sanguine* = cheerful, hopeful, comes from the same *sanguis*. The setter hopes you know one and mix it with the other.
+- **(C) Estrangement** = close people become strangers: the opposite.
+- **(D) Consent** = agreement. It shares only *con*.
+
+### Long word, small parts
+A word of thirteen letters looks frightening. Cut it: *con | sanguin | ity*. You know the beginning (*con-nect, com-bine*) and the end (*qual-ity, un-ity*). Only the middle must be learnt, once.
+
+### Where it is met
+In medicine: *consanguineous marriage* = marriage between close relatives, such as cousins; some inherited diseases are more likely in the children.
+
+```remember
+**con + sanguis (blood) + ity** = one blood = **kinship**. Hopeful = *sanguine*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsv-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39286,15 +46956,55 @@ The minister gave the three posts to his nephew, his brother-in-law and his cous
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word opposite in meaning to: Impeccable', 'Choose the word opposite in meaning to: Impeccable
-', '**The picture:** *im* (not) + *peccare* (to sin): not one fault. The opposite has faults.
+', '**Answer: (B) Faulty.**
 
-**The other options:** *Flawless* and *Polished* are on the same side as the word. *Impatient* only looks alike.
+### The idea, as a story
+A tailor holds up a shirt against the light and turns it on all sides. No loose thread, no crooked seam: *impeccable*. *Im* = not, *peccare* = to sin. A shirt without a sin!
+
+The opposite shirt has one sleeve longer than the other: **faulty**.
+
+### This question
+Without fault ↔ **with faults** → **faulty**. Option **(B)**.
+
+### Why not the others
+- **(A) Flawless** is the synonym: the first and strongest trap.
+- **(D) Polished** is on the good side too: *polished manners*.
+- **(C) Impatient** looks alike, because both begin with *imp-*. It means *can''t wait*.
+
+So here are one synonym, one half-synonym, one look-alike and one true opposite. This is the **standard recipe** for an antonym question. When you know the recipe, you see through it.
+
+### One more thought
+The word already has a *not* in it (*im-*). So its opposite has no *not*: *faulty*. In general: if the question word is negative in form, the antonym is often a plain positive form: *impossible ↔ possible*, *immaculate ↔ stained*.
+
+```remember
+**impeccable = no fault**. Opposite: **faulty, flawed, defective**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Impeccable'), stem_md = 'Choose the word opposite in meaning to: Impeccable
-', solution_md = '**The picture:** *im* (not) + *peccare* (to sin): not one fault. The opposite has faults.
+', solution_md = '**Answer: (B) Faulty.**
 
-**The other options:** *Flawless* and *Polished* are on the same side as the word. *Impatient* only looks alike.
+### The idea, as a story
+A tailor holds up a shirt against the light and turns it on all sides. No loose thread, no crooked seam: *impeccable*. *Im* = not, *peccare* = to sin. A shirt without a sin!
+
+The opposite shirt has one sleeve longer than the other: **faulty**.
+
+### This question
+Without fault ↔ **with faults** → **faulty**. Option **(B)**.
+
+### Why not the others
+- **(A) Flawless** is the synonym: the first and strongest trap.
+- **(D) Polished** is on the good side too: *polished manners*.
+- **(C) Impatient** looks alike, because both begin with *imp-*. It means *can''t wait*.
+
+So here are one synonym, one half-synonym, one look-alike and one true opposite. This is the **standard recipe** for an antonym question. When you know the recipe, you see through it.
+
+### One more thought
+The word already has a *not* in it (*im-*). So its opposite has no *not*: *faulty*. In general: if the question word is negative in form, the antonym is often a plain positive form: *impossible ↔ possible*, *immaculate ↔ stained*.
+
+```remember
+**impeccable = no fault**. Opposite: **faulty, flawed, defective**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39322,17 +47032,61 @@ The minister gave the three posts to his nephew, his brother-in-law and his cous
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: Before printing the story, the editor asked two people to check its .', 'Fill in the blank:
 
 Before printing the story, the editor asked two people to check its ____.
-', '**The picture:** *verus* = true (as in *verify*). An editor checks whether a story is true.
+', '**Answer: (C) veracity.**
 
-**The other options:** *avarice* = greed for money, *cessation* = stopping, *vigour* = lively strength.
+### The idea, as a story
+A reporter comes running: "The bridge will be closed for a year!" The editor doesn''t print at once. She phones the engineer and the police. She wants to know: is it **true**? She checks the ***ver**acity* of the story. *Verus* = true, as in *verify*.
+
+### This question
+*asked two people to **check** its ____*: what does one check before printing? The truth → **veracity**. Option **(C)**.
+
+### Why not the others
+- **(A) avarice** = greed for money. A story has no greed.
+- **(B) cessation** = stopping.
+- **(D) vigour** = lively strength. A story can be written with vigour, but nobody asks two people to check that. This is the nearest trap.
+
+### Let the verb help you
+*Check* goes with: *truth, spelling, quality, accuracy*. Words have friends. The verb before the blank often throws out three options.
+
+### Don''t confuse
+v**e**racity (truth) and v**o**racity (greedy hunger). Funny enough, *avarice* and *voracity* are both kinds of greed: money and food.
+
+### Use it
+*Nobody doubts the **veracity** of the witness.* The common verbs are *check, doubt, question, establish*.
+
+```remember
+Before printing: is it **true**? → **ver**ify its **ver**acity.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: Before printing the story, the editor asked two people to check its .'), stem_md = 'Fill in the blank:
 
 Before printing the story, the editor asked two people to check its ____.
-', solution_md = '**The picture:** *verus* = true (as in *verify*). An editor checks whether a story is true.
+', solution_md = '**Answer: (C) veracity.**
 
-**The other options:** *avarice* = greed for money, *cessation* = stopping, *vigour* = lively strength.
+### The idea, as a story
+A reporter comes running: "The bridge will be closed for a year!" The editor doesn''t print at once. She phones the engineer and the police. She wants to know: is it **true**? She checks the ***ver**acity* of the story. *Verus* = true, as in *verify*.
+
+### This question
+*asked two people to **check** its ____*: what does one check before printing? The truth → **veracity**. Option **(C)**.
+
+### Why not the others
+- **(A) avarice** = greed for money. A story has no greed.
+- **(B) cessation** = stopping.
+- **(D) vigour** = lively strength. A story can be written with vigour, but nobody asks two people to check that. This is the nearest trap.
+
+### Let the verb help you
+*Check* goes with: *truth, spelling, quality, accuracy*. Words have friends. The verb before the blank often throws out three options.
+
+### Don''t confuse
+v**e**racity (truth) and v**o**racity (greedy hunger). Funny enough, *avarice* and *voracity* are both kinds of greed: money and food.
+
+### Use it
+*Nobody doubts the **veracity** of the witness.* The common verbs are *check, doubt, question, establish*.
+
+```remember
+Before printing: is it **true**? → **ver**ify its **ver**acity.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39360,17 +47114,61 @@ Before printing the story, the editor asked two people to check its ____.
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to the word in bold: After the result was declared, the office was inundated with calls.', 'Choose the word nearest in meaning to the word in bold:
 
 After the result was declared, the office was **inundated** with calls.
-', '**The picture:** *unda* = wave. The calls came in like waves.
+', '**Answer: (A) Flooded.**
 
-**The other options:** The office may be annoyed too, but the word tells the **number** of calls, not the feeling.
+### The idea, as a story
+*Unda* = **wave**. *In-unda-te* = to come in with waves. In July the Brahmaputra *inundates* the fields: first the ghat, then the road, then the houses. Now change water into telephone calls: they come and come, wave after wave, and the clerk drowns in them.
+
+### This question
+**Flooded** with calls. Option **(A)**.
+
+### Why not the others
+- **(C) Annoyed** is the near trap: the office was surely annoyed as well. But the word tells **how many** calls, not how the clerks felt.
+- **(B) Informed** begins with the same *in-*. *Informed with calls* isn''t even good English.
+- **(D) Invited** has no link.
+
+### The small word "with"
+*inundated **with** calls, flooded **with** letters, filled **with** water*. *With* fits words of filling. Good proof for (A).
+
+### More words from the wave
+*undulate* = to move or lie in waves: *undulating hills of Dima Hasao*. *Abundant* (*ab-unda-nt*) = it overflows: plenty. *Redundant* = flows over again: more than needed.
+
+### Similar picture
+*snowed under with work*, *swamped with orders*, *an avalanche of complaints*: too much is always a natural disaster in English.
+
+```remember
+**unda = wave** → **inundated = flooded**. *abundant, redundant, undulating* are its cousins.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to the word in bold: After the result was declared, the office was inundated with calls.'), stem_md = 'Choose the word nearest in meaning to the word in bold:
 
 After the result was declared, the office was **inundated** with calls.
-', solution_md = '**The picture:** *unda* = wave. The calls came in like waves.
+', solution_md = '**Answer: (A) Flooded.**
 
-**The other options:** The office may be annoyed too, but the word tells the **number** of calls, not the feeling.
+### The idea, as a story
+*Unda* = **wave**. *In-unda-te* = to come in with waves. In July the Brahmaputra *inundates* the fields: first the ghat, then the road, then the houses. Now change water into telephone calls: they come and come, wave after wave, and the clerk drowns in them.
+
+### This question
+**Flooded** with calls. Option **(A)**.
+
+### Why not the others
+- **(C) Annoyed** is the near trap: the office was surely annoyed as well. But the word tells **how many** calls, not how the clerks felt.
+- **(B) Informed** begins with the same *in-*. *Informed with calls* isn''t even good English.
+- **(D) Invited** has no link.
+
+### The small word "with"
+*inundated **with** calls, flooded **with** letters, filled **with** water*. *With* fits words of filling. Good proof for (A).
+
+### More words from the wave
+*undulate* = to move or lie in waves: *undulating hills of Dima Hasao*. *Abundant* (*ab-unda-nt*) = it overflows: plenty. *Redundant* = flows over again: more than needed.
+
+### Similar picture
+*snowed under with work*, *swamped with orders*, *an avalanche of complaints*: too much is always a natural disaster in English.
+
+```remember
+**unda = wave** → **inundated = flooded**. *abundant, redundant, undulating* are its cousins.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39398,17 +47196,59 @@ After the result was declared, the office was **inundated** with calls.
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: He had taken three sleeping pills and lay in a till noon.', 'Fill in the blank:
 
 He had taken three sleeping pills and lay in a ____ till noon.
-', '**The picture:** *stupere* = to be stunned: the mind is switched off.
+', '**Answer: (D) stupor.**
 
-**The other options:** *vigour* is the opposite. *monticule* = small hill, *menagerie* = collection of animals.
+### The idea, as a story
+*Stupere* = to be **stunned**, struck dumb. Give a man three sleeping pills: he isn''t quite asleep and not awake. You call his name; he moves his lips and sinks back. That is a *stupor*. (*Stupid* first meant "stunned", and *stupendous* is a thing so big that it stuns you.)
+
+### This question
+*sleeping pills ... **lay** ... till noon* → a mind switched off → **stupor**. Option **(D)**.
+
+### Why not the others
+- **(A) vigour** = lively strength. The opposite of what pills do.
+- **(B) monticule** = a small hill. *lay in a small hill*: no.
+- **(C) menagerie** = a collection of wild animals for show. *lay in a menagerie till noon*: he would not live to noon!
+
+Try the funny pictures. They throw out the wrong words quickly, and you remember the words as well.
+
+### How deep is the sleep?
+drowsy → **stupor** → coma. In a stupor you can still be woken by a strong shake, in a coma not.
+
+### Use it
+*a drunken stupor* is the most common phrase.
+
+```remember
+**stupere = stunned** → **stupor** = half-asleep mind. Opposite: **vigour, alertness**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-062', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: He had taken three sleeping pills and lay in a till noon.'), stem_md = 'Fill in the blank:
 
 He had taken three sleeping pills and lay in a ____ till noon.
-', solution_md = '**The picture:** *stupere* = to be stunned: the mind is switched off.
+', solution_md = '**Answer: (D) stupor.**
 
-**The other options:** *vigour* is the opposite. *monticule* = small hill, *menagerie* = collection of animals.
+### The idea, as a story
+*Stupere* = to be **stunned**, struck dumb. Give a man three sleeping pills: he isn''t quite asleep and not awake. You call his name; he moves his lips and sinks back. That is a *stupor*. (*Stupid* first meant "stunned", and *stupendous* is a thing so big that it stuns you.)
+
+### This question
+*sleeping pills ... **lay** ... till noon* → a mind switched off → **stupor**. Option **(D)**.
+
+### Why not the others
+- **(A) vigour** = lively strength. The opposite of what pills do.
+- **(B) monticule** = a small hill. *lay in a small hill*: no.
+- **(C) menagerie** = a collection of wild animals for show. *lay in a menagerie till noon*: he would not live to noon!
+
+Try the funny pictures. They throw out the wrong words quickly, and you remember the words as well.
+
+### How deep is the sleep?
+drowsy → **stupor** → coma. In a stupor you can still be woken by a strong shake, in a coma not.
+
+### Use it
+*a drunken stupor* is the most common phrase.
+
+```remember
+**stupere = stunned** → **stupor** = half-asleep mind. Opposite: **vigour, alertness**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39434,15 +47274,73 @@ He had taken three sleeping pills and lay in a ____ till noon.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which word does NOT belong with the others?', 'Which word does NOT belong with the others?
-', '**The picture:** Three of them stop you: one stands in front, one ties the feet, one holds you behind. *Commencement* means a beginning.
+', '**Answer: (C) Commencement.**
 
-**The other options:** Look at the direction of the meaning first; then the odd word shows itself.
+### The idea, as a story
+You want to reach the bus stand. Three things trouble you:
+
+- a wall **stands** in front: ob**sta**cle (*stare*, stand)
+- a rope is round your **feet**: im**ped**iment (*ped*, foot)
+- a friend holds you from be**hind**: **hind**rance
+
+All three slow you down. Now *commencement*: the moment you **start** walking.
+
+### This question
+Three stop, one starts → **Commencement**. Option **(C)**.
+
+### Why not the others
+**(A) Obstacle**, **(B) Impediment** and **(D) Hindrance** are nearly the same. If you don''t know *impediment*, you may take it as the odd one, because it looks the hardest. This is the trap: **unknown is not the same as odd**.
+
+### Method for odd-one-out
+1. Take the two words you know best. Do they agree?
+2. *Obstacle* and *hindrance* agree: "stops you".
+3. So the group is "stops you". Now test the others: does *commencement* stop you? No.
+
+Two known words are enough to find the group.
+
+### More members of the group
+*barrier, hurdle, block, check, bar, deterrent.* And against them: *aid, boost, incentive*.
+
+A *speech impediment* = a difficulty in speaking, such as a stammer.
+
+```remember
+Find the **group** first (stop, stop, stop), then the stranger (**start**).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-063', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which word does NOT belong with the others?'), stem_md = 'Which word does NOT belong with the others?
-', solution_md = '**The picture:** Three of them stop you: one stands in front, one ties the feet, one holds you behind. *Commencement* means a beginning.
+', solution_md = '**Answer: (C) Commencement.**
 
-**The other options:** Look at the direction of the meaning first; then the odd word shows itself.
+### The idea, as a story
+You want to reach the bus stand. Three things trouble you:
+
+- a wall **stands** in front: ob**sta**cle (*stare*, stand)
+- a rope is round your **feet**: im**ped**iment (*ped*, foot)
+- a friend holds you from be**hind**: **hind**rance
+
+All three slow you down. Now *commencement*: the moment you **start** walking.
+
+### This question
+Three stop, one starts → **Commencement**. Option **(C)**.
+
+### Why not the others
+**(A) Obstacle**, **(B) Impediment** and **(D) Hindrance** are nearly the same. If you don''t know *impediment*, you may take it as the odd one, because it looks the hardest. This is the trap: **unknown is not the same as odd**.
+
+### Method for odd-one-out
+1. Take the two words you know best. Do they agree?
+2. *Obstacle* and *hindrance* agree: "stops you".
+3. So the group is "stops you". Now test the others: does *commencement* stop you? No.
+
+Two known words are enough to find the group.
+
+### More members of the group
+*barrier, hurdle, block, check, bar, deterrent.* And against them: *aid, boost, incentive*.
+
+A *speech impediment* = a difficulty in speaking, such as a stammer.
+
+```remember
+Find the **group** first (stop, stop, stop), then the stranger (**start**).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39470,17 +47368,63 @@ He had taken three sleeping pills and lay in a ____ till noon.
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to the word in bold: From the old files she gleaned a few facts about her grandfather.', 'Choose the word nearest in meaning to the word in bold:
 
 From the old files she **gleaned** a few facts about her grandfather.
-', '**The picture:** glean = to pick up grains left in the field: bit by bit, with patience.
+', '**Answer: (C) Gathered little by little.**
 
-**The other options:** *Guessed* would be *conjecture*. *Copied in full* is the opposite of bit by bit.
+### The idea, as a story
+Old files, yellow paper. In one there is a date, in another a signature, in a third the name of a village. She puts them together, and grandfather''s life slowly appears. Like the woman who walks over the cut field and picks up one grain after another: she **gleans**.
+
+### This question
+*from the old files ... **a few** facts* → **gathered little by little**. Option **(C)**.
+
+### Why not the others
+- **(D) Copied out in full** is the opposite way of working: all at once. The words *a few facts* speak against it.
+- **(B) Guessed** is *conjectured*. She didn''t guess; the facts stood in the files.
+- **(A) Hid** makes no sense with *from*.
+
+### Look at the partner word
+*glean something **from** something*. *From* tells you that something is taken out. *Hid from* would need a person: *hid the facts from her brother*.
+
+### The colours of "collect"
+- *amass* = collect a great heap: *amassed wealth*
+- *accumulate* = it grows by itself over time: *dust accumulates*
+- **glean** = pick small bits with patience
+- *muster* = collect courage or soldiers
+- *hoard* = collect and hide
+
+```remember
+**glean** = pick grain by grain: **little by little**, always *from* something.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-064', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to the word in bold: From the old files she gleaned a few facts about her grandfather.'), stem_md = 'Choose the word nearest in meaning to the word in bold:
 
 From the old files she **gleaned** a few facts about her grandfather.
-', solution_md = '**The picture:** glean = to pick up grains left in the field: bit by bit, with patience.
+', solution_md = '**Answer: (C) Gathered little by little.**
 
-**The other options:** *Guessed* would be *conjecture*. *Copied in full* is the opposite of bit by bit.
+### The idea, as a story
+Old files, yellow paper. In one there is a date, in another a signature, in a third the name of a village. She puts them together, and grandfather''s life slowly appears. Like the woman who walks over the cut field and picks up one grain after another: she **gleans**.
+
+### This question
+*from the old files ... **a few** facts* → **gathered little by little**. Option **(C)**.
+
+### Why not the others
+- **(D) Copied out in full** is the opposite way of working: all at once. The words *a few facts* speak against it.
+- **(B) Guessed** is *conjectured*. She didn''t guess; the facts stood in the files.
+- **(A) Hid** makes no sense with *from*.
+
+### Look at the partner word
+*glean something **from** something*. *From* tells you that something is taken out. *Hid from* would need a person: *hid the facts from her brother*.
+
+### The colours of "collect"
+- *amass* = collect a great heap: *amassed wealth*
+- *accumulate* = it grows by itself over time: *dust accumulates*
+- **glean** = pick small bits with patience
+- *muster* = collect courage or soldiers
+- *hoard* = collect and hide
+
+```remember
+**glean** = pick grain by grain: **little by little**, always *from* something.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39506,15 +47450,75 @@ From the old files she **gleaned** a few facts about her grandfather.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word opposite in meaning to: Rancid', 'Choose the word opposite in meaning to: Rancid
-', '**The picture:** rancid = stinking, said of old oil and butter.
+', '**Answer: (B) Fresh.**
 
-**The other options:** *Stale* and *Rotten* mean the same as rancid. *Random* only looks alike.
+### The idea, as a story
+Grandmother opens the tin of mustard oil that stood in the sun for a year. She turns her face away: *rancid*! Fat and air don''t like each other: after long time they make a sharp, bad smell.
+
+She sends you to the shop, and you come back with new oil, golden and with a good smell: **fresh**.
+
+### This question
+Antonym → **Fresh**. Option **(B)**.
+
+### Why not the others
+- **(A) Stale** and **(D) Rotten**: synonyms. Two of them, so neither can be the answer.
+- **(C) Random** looks and sounds similar. *Random* = without a plan: *a random number*.
+
+So again the recipe: two synonyms, a look-alike, one real opposite.
+
+### Which word for which food?
+| Old and bad | Word |
+|---|---|
+| oil, butter, nuts | rancid |
+| bread, biscuits, news | stale |
+| fruit, eggs, meat | rotten |
+| milk | sour, curdled |
+| a smell in a closed room | musty |
+
+*Stale news* and *a stale joke* are good English; *rancid news* isn''t.
+
+### Engineer''s note
+Food oil is saved from this by *antioxidants* and by nitrogen in the packet. Transformer oil has the same enemy: oxygen.
+
+```remember
+**rancid** (fat gone bad) ↔ **fresh**. *Random* = without plan, only a look-alike.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-065', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Rancid'), stem_md = 'Choose the word opposite in meaning to: Rancid
-', solution_md = '**The picture:** rancid = stinking, said of old oil and butter.
+', solution_md = '**Answer: (B) Fresh.**
 
-**The other options:** *Stale* and *Rotten* mean the same as rancid. *Random* only looks alike.
+### The idea, as a story
+Grandmother opens the tin of mustard oil that stood in the sun for a year. She turns her face away: *rancid*! Fat and air don''t like each other: after long time they make a sharp, bad smell.
+
+She sends you to the shop, and you come back with new oil, golden and with a good smell: **fresh**.
+
+### This question
+Antonym → **Fresh**. Option **(B)**.
+
+### Why not the others
+- **(A) Stale** and **(D) Rotten**: synonyms. Two of them, so neither can be the answer.
+- **(C) Random** looks and sounds similar. *Random* = without a plan: *a random number*.
+
+So again the recipe: two synonyms, a look-alike, one real opposite.
+
+### Which word for which food?
+| Old and bad | Word |
+|---|---|
+| oil, butter, nuts | rancid |
+| bread, biscuits, news | stale |
+| fruit, eggs, meat | rotten |
+| milk | sour, curdled |
+| a smell in a closed room | musty |
+
+*Stale news* and *a stale joke* are good English; *rancid news* isn''t.
+
+### Engineer''s note
+Food oil is saved from this by *antioxidants* and by nitrogen in the packet. Transformer oil has the same enemy: oxygen.
+
+```remember
+**rancid** (fat gone bad) ↔ **fresh**. *Random* = without plan, only a look-alike.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-065', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39542,17 +47546,61 @@ From the old files she **gleaned** a few facts about her grandfather.
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: After two weeks of fighting, both armies agreed to a complete of firing.', 'Fill in the blank:
 
 After two weeks of fighting, both armies agreed to a complete ____ of firing.
-', '**The picture:** *cease* = to stop, so cessation = stopping. (*Ceasefire* has the same *cease* inside.)
+', '**Answer: (B) cessation.**
 
-**The other options:** *commencement* is the opposite, a beginning; APSC used this pair in AEGCL 2023. *conjecture* = a guess, *stupor* = a mind switched off.
+### The idea, as a story
+Two armies have fought for fourteen days. Both are tired. On the last evening, at six o''clock, a whistle: the guns stop. Everywhere. This is the *cessation* of firing, in one word a **cease**fire.
+
+### This question
+*agreed to a **complete** ____ of firing*: they agreed to stop → **cessation**. Option **(B)**.
+
+### Why not the others
+- **(A) commencement** = beginning. They have been firing for two weeks already, so it can''t begin now. This pair of opposites is a favourite; that is why it is offered here.
+- **(C) conjecture** = guess. *a complete guess of firing*: no.
+- **(D) stupor** = a half-asleep mind. The soldiers may be in a stupor, the firing can''t.
+
+### Two hints in the sentence
+- *After two weeks of fighting* → something changes now.
+- *both armies **agreed*** → one agrees to peace, not to more war.
+
+### From the verb to the noun
+cease → cessation. In the same way: *proceed → procession, concede → concession, recede → recession, secede → secession*. The long *ee* becomes *ess*.
+
+*Without cease* = without a break.
+
+```remember
+**cease → cessation = stopping** (*ceasefire*). Opposite: **commencement**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-066', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: After two weeks of fighting, both armies agreed to a complete of firing.'), stem_md = 'Fill in the blank:
 
 After two weeks of fighting, both armies agreed to a complete ____ of firing.
-', solution_md = '**The picture:** *cease* = to stop, so cessation = stopping. (*Ceasefire* has the same *cease* inside.)
+', solution_md = '**Answer: (B) cessation.**
 
-**The other options:** *commencement* is the opposite, a beginning; APSC used this pair in AEGCL 2023. *conjecture* = a guess, *stupor* = a mind switched off.
+### The idea, as a story
+Two armies have fought for fourteen days. Both are tired. On the last evening, at six o''clock, a whistle: the guns stop. Everywhere. This is the *cessation* of firing, in one word a **cease**fire.
+
+### This question
+*agreed to a **complete** ____ of firing*: they agreed to stop → **cessation**. Option **(B)**.
+
+### Why not the others
+- **(A) commencement** = beginning. They have been firing for two weeks already, so it can''t begin now. This pair of opposites is a favourite; that is why it is offered here.
+- **(C) conjecture** = guess. *a complete guess of firing*: no.
+- **(D) stupor** = a half-asleep mind. The soldiers may be in a stupor, the firing can''t.
+
+### Two hints in the sentence
+- *After two weeks of fighting* → something changes now.
+- *both armies **agreed*** → one agrees to peace, not to more war.
+
+### From the verb to the noun
+cease → cessation. In the same way: *proceed → procession, concede → concession, recede → recession, secede → secession*. The long *ee* becomes *ess*.
+
+*Without cease* = without a break.
+
+```remember
+**cease → cessation = stopping** (*ceasefire*). Opposite: **commencement**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-066', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39580,17 +47628,63 @@ After two weeks of fighting, both armies agreed to a complete ____ of firing.
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to the word in bold: We avoided the seat beside the garrulous passenger.', 'Choose the word nearest in meaning to the word in bold:
 
 We avoided the seat beside the **garrulous** passenger.
-', '**The picture:** *garrire* = to chatter.
+', '**Answer: (B) Talkative.**
 
-**The other options:** *Quarrelsome* is the trap: a garrulous person talks too much, but he does not fight.
+### The idea, as a story
+*Garrire* = to **chatter**, like sparrows on a wire. You take the night bus to Silchar. The man beside you begins with the weather, goes on to his knee pain, his daughter''s wedding, the price of fish. At two in the night he has reached his school days. He is *garrulous*.
+
+### This question
+Talks without end about small things → **talkative**. Option **(B)**.
+
+### Why not the others
+- **(A) Quarrelsome** is the main trap, because *garrulous* sounds like it, and one avoids a quarrelsome man as well. But the garrulous man is friendly. He only has no stop button.
+- **(C) Sleepy**: with him nobody sleeps, least of all he.
+- **(D) Dirty** is also a reason to avoid a seat, but it isn''t in the word.
+
+All four would make you avoid the seat. So the sentence alone doesn''t help; the word itself must be known.
+
+### How much do they talk?
+| Much | Little |
+|---|---|
+| garrulous, loquacious (*loqui*, speak) | reticent, taciturn |
+| talkative, voluble | reserved, laconic |
+
+*Eloquent* is praise: speaks **well**. *Garrulous* is no praise: speaks **too much**.
+
+```remember
+**garrulous** = chatters like sparrows = **talkative**. Not quarrelsome!
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-067', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to the word in bold: We avoided the seat beside the garrulous passenger.'), stem_md = 'Choose the word nearest in meaning to the word in bold:
 
 We avoided the seat beside the **garrulous** passenger.
-', solution_md = '**The picture:** *garrire* = to chatter.
+', solution_md = '**Answer: (B) Talkative.**
 
-**The other options:** *Quarrelsome* is the trap: a garrulous person talks too much, but he does not fight.
+### The idea, as a story
+*Garrire* = to **chatter**, like sparrows on a wire. You take the night bus to Silchar. The man beside you begins with the weather, goes on to his knee pain, his daughter''s wedding, the price of fish. At two in the night he has reached his school days. He is *garrulous*.
+
+### This question
+Talks without end about small things → **talkative**. Option **(B)**.
+
+### Why not the others
+- **(A) Quarrelsome** is the main trap, because *garrulous* sounds like it, and one avoids a quarrelsome man as well. But the garrulous man is friendly. He only has no stop button.
+- **(C) Sleepy**: with him nobody sleeps, least of all he.
+- **(D) Dirty** is also a reason to avoid a seat, but it isn''t in the word.
+
+All four would make you avoid the seat. So the sentence alone doesn''t help; the word itself must be known.
+
+### How much do they talk?
+| Much | Little |
+|---|---|
+| garrulous, loquacious (*loqui*, speak) | reticent, taciturn |
+| talkative, voluble | reserved, laconic |
+
+*Eloquent* is praise: speaks **well**. *Garrulous* is no praise: speaks **too much**.
+
+```remember
+**garrulous** = chatters like sparrows = **talkative**. Not quarrelsome!
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-067', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39618,17 +47712,67 @@ We avoided the seat beside the **garrulous** passenger.
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to the word in bold: The audience became restive when the minister was two hours late.', 'Choose the word nearest in meaning to the word in bold:
 
 The audience became **restive** when the minister was two hours late.
-', '**The picture:** restive was first said of horses that would not stand still.
+', '**Answer: (D) Impatient.**
 
-**The other options:** *Restful* looks alike but is nearly the opposite.
+### The idea, as a story
+A *restive* horse! It stamps, turns its head, doesn''t want to stand and doesn''t want to go. The word came from a horse that *rests* where it wants, and doesn''t obey the rider. From the stubborn horse it moved to people who can''t sit still: first they look at the watch, then they talk, then they whistle.
+
+### This question
+*the minister was **two hours late*** → the people lose patience → **impatient**. Option **(D)**.
+
+### Why not the others
+- **(A) Restful** is the main trap: it looks like the nearest brother, and means nearly the opposite: calm, giving rest.
+- **(B) Asleep** also comes from the idea of *rest*. After two hours some may sleep, but the word says unrest.
+- **(C) Grateful**: for waiting two hours? No.
+
+### So remember
+**restive = restless.** It has *rest* in it and means **no** rest.
+
+### Words that cheat you like this
+- *inflammable* = burns easily (same as *flammable*!)
+- *invaluable* = very valuable
+- *priceless* = of very high value
+- *infamous* = famous for bad things
+
+### Use it
+*The crowd grew restive as the train did not come.*
+
+```remember
+**restive = restless, impatient**. The opposite of *restful*. Think of the stamping horse.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-068', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to the word in bold: The audience became restive when the minister was two hours late.'), stem_md = 'Choose the word nearest in meaning to the word in bold:
 
 The audience became **restive** when the minister was two hours late.
-', solution_md = '**The picture:** restive was first said of horses that would not stand still.
+', solution_md = '**Answer: (D) Impatient.**
 
-**The other options:** *Restful* looks alike but is nearly the opposite.
+### The idea, as a story
+A *restive* horse! It stamps, turns its head, doesn''t want to stand and doesn''t want to go. The word came from a horse that *rests* where it wants, and doesn''t obey the rider. From the stubborn horse it moved to people who can''t sit still: first they look at the watch, then they talk, then they whistle.
+
+### This question
+*the minister was **two hours late*** → the people lose patience → **impatient**. Option **(D)**.
+
+### Why not the others
+- **(A) Restful** is the main trap: it looks like the nearest brother, and means nearly the opposite: calm, giving rest.
+- **(B) Asleep** also comes from the idea of *rest*. After two hours some may sleep, but the word says unrest.
+- **(C) Grateful**: for waiting two hours? No.
+
+### So remember
+**restive = restless.** It has *rest* in it and means **no** rest.
+
+### Words that cheat you like this
+- *inflammable* = burns easily (same as *flammable*!)
+- *invaluable* = very valuable
+- *priceless* = of very high value
+- *infamous* = famous for bad things
+
+### Use it
+*The crowd grew restive as the train did not come.*
+
+```remember
+**restive = restless, impatient**. The opposite of *restful*. Think of the stamping horse.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-068', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39656,17 +47800,67 @@ The audience became **restive** when the minister was two hours late.
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: She is so that she irons even her handkerchiefs and measures the sugar in her tea.', 'Fill in the blank:
 
 She is so ____ that she irons even her handkerchiefs and measures the sugar in her tea.
-', '**The picture:** fastidious = very hard to please in small things, fussy.
+', '**Answer: (B) fastidious.**
 
-**The other options:** *frugal* = wastes nothing, *credulous* = believes everything, *licentious* = without morals.
+### The idea, as a story
+*Fastidium* = **disgust**, dislike. A fastidious person is easily disgusted: a drop on the glass, a crooked picture, a shirt with one crease. He sends the tea back because the cup is warm, not hot. In small things nothing is good enough for him.
+
+### This question
+*irons even her handkerchiefs and **measures** the sugar* → everything must be exactly so → **fastidious**. Option **(B)**.
+
+### Why not the others
+- **(A) frugal** = wastes nothing. This is the main trap: *measures the sugar* sounds like saving. But ironing handkerchiefs costs electricity! Only one half fits.
+- **(C) credulous** = believes everything.
+- **(D) licentious** = without morals. It sounds serious, but doesn''t fit sugar and handkerchiefs.
+
+### Both facts must fit
+The sentence gives **two** examples. The answer must explain both. This check throws out the half-right option.
+
+### Praise or blame?
+- *meticulous, careful, thorough*: praise
+- *fastidious*: in between
+- *fussy, finicky, picky*: blame
+
+*He is fastidious **about** his clothes.* Preposition: *about*.
+
+No link with *fast*: a fastidious man is usually slow.
+
+```remember
+**fastidious** = easily disgusted, hard to please in small things. Not *fast*, not *frugal*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-069', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: She is so that she irons even her handkerchiefs and measures the sugar in her tea.'), stem_md = 'Fill in the blank:
 
 She is so ____ that she irons even her handkerchiefs and measures the sugar in her tea.
-', solution_md = '**The picture:** fastidious = very hard to please in small things, fussy.
+', solution_md = '**Answer: (B) fastidious.**
 
-**The other options:** *frugal* = wastes nothing, *credulous* = believes everything, *licentious* = without morals.
+### The idea, as a story
+*Fastidium* = **disgust**, dislike. A fastidious person is easily disgusted: a drop on the glass, a crooked picture, a shirt with one crease. He sends the tea back because the cup is warm, not hot. In small things nothing is good enough for him.
+
+### This question
+*irons even her handkerchiefs and **measures** the sugar* → everything must be exactly so → **fastidious**. Option **(B)**.
+
+### Why not the others
+- **(A) frugal** = wastes nothing. This is the main trap: *measures the sugar* sounds like saving. But ironing handkerchiefs costs electricity! Only one half fits.
+- **(C) credulous** = believes everything.
+- **(D) licentious** = without morals. It sounds serious, but doesn''t fit sugar and handkerchiefs.
+
+### Both facts must fit
+The sentence gives **two** examples. The answer must explain both. This check throws out the half-right option.
+
+### Praise or blame?
+- *meticulous, careful, thorough*: praise
+- *fastidious*: in between
+- *fussy, finicky, picky*: blame
+
+*He is fastidious **about** his clothes.* Preposition: *about*.
+
+No link with *fast*: a fastidious man is usually slow.
+
+```remember
+**fastidious** = easily disgusted, hard to please in small things. Not *fast*, not *frugal*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-069', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39692,15 +47886,53 @@ She is so ____ that she irons even her handkerchiefs and measures the sugar in h
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to: Pertinent', 'Choose the word nearest in meaning to: Pertinent
-', '**The picture:** It pertains to the matter: it holds on to the subject.
+', '**Answer: (C) Relevant.**
 
-**The other options:** *Penitent* (sorry) and *Permanent* (lasting) only look alike. *Stubborn* is *pertinacious*, a different word.
+### The idea, as a story
+*Per* = through, *tenere* = **to hold**. In a meeting about the water pump, one man asks: "How many litres per hour?" His question **holds on** to the subject: *pertinent*. Another asks: "Who is playing tomorrow?" His question lets go of the subject: *impertinent*. (Today *impertinent* mostly means rude: he speaks where he has no business.)
+
+### This question
+Holds to the matter → **relevant**. Option **(C)**.
+
+### Why not the others
+- **(A) Penitent** = sorry for a wrong act. The classical look-alike; papers love this pair.
+- **(B) Permanent** = lasting. It also begins with *per-* and ends with *-ent*: a trap for the eye.
+- **(D) Stubborn** is *pertina**cious***: it has the same root, *hold on*, but it holds on to its own will.
+
+### The "hold" family
+*con**tain**, main**tain**, re**tain**, de**tain**, **ten**ant* (holds a house), ***ten**acious* (holds fast), *per**tain** to* = belong to.
+
+### Use it
+*a pertinent question, facts pertinent **to** the case*. The preposition is *to*, just as in *relevant **to***.
+
+```remember
+**per + ten (hold)** = holds to the subject → **pertinent = relevant**. *Penitent* = sorry.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-070', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to: Pertinent'), stem_md = 'Choose the word nearest in meaning to: Pertinent
-', solution_md = '**The picture:** It pertains to the matter: it holds on to the subject.
+', solution_md = '**Answer: (C) Relevant.**
 
-**The other options:** *Penitent* (sorry) and *Permanent* (lasting) only look alike. *Stubborn* is *pertinacious*, a different word.
+### The idea, as a story
+*Per* = through, *tenere* = **to hold**. In a meeting about the water pump, one man asks: "How many litres per hour?" His question **holds on** to the subject: *pertinent*. Another asks: "Who is playing tomorrow?" His question lets go of the subject: *impertinent*. (Today *impertinent* mostly means rude: he speaks where he has no business.)
+
+### This question
+Holds to the matter → **relevant**. Option **(C)**.
+
+### Why not the others
+- **(A) Penitent** = sorry for a wrong act. The classical look-alike; papers love this pair.
+- **(B) Permanent** = lasting. It also begins with *per-* and ends with *-ent*: a trap for the eye.
+- **(D) Stubborn** is *pertina**cious***: it has the same root, *hold on*, but it holds on to its own will.
+
+### The "hold" family
+*con**tain**, main**tain**, re**tain**, de**tain**, **ten**ant* (holds a house), ***ten**acious* (holds fast), *per**tain** to* = belong to.
+
+### Use it
+*a pertinent question, facts pertinent **to** the case*. The preposition is *to*, just as in *relevant **to***.
+
+```remember
+**per + ten (hold)** = holds to the subject → **pertinent = relevant**. *Penitent* = sorry.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-070', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39728,17 +47960,59 @@ She is so ____ that she irons even her handkerchiefs and measures the sugar in h
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: When the factory closed, there was an of workers from the town.', 'Fill in the blank:
 
 When the factory closed, there was an ____ of workers from the town.
-', '**The picture:** *ex* (out) + *hodos* (road): the road out, taken by many people together.
+', '**Answer: (A) exodus.**
 
-**The other options:** *epitaph* = words on a tomb, *estrangement* = close people becoming strangers. The article *an* fits all four, so only the meaning decides.
+### The idea, as a story
+*Ex* = out, *hodos* = **road**. The second book of the Bible is called *Exodus*: a whole people leaves Egypt on one road. Today: the jute mill closes. In one month hundreds of families lock their doors and stand at the station with their trunks. An *exodus*.
+
+### This question
+*When the factory closed ... **of workers from** the town* → many go out → **exodus**. Option **(A)**.
+
+### Why not the others
+- **(B) epitaph** = words on a tomb. *Epi* (on) + *taphos* (tomb).
+- **(C) estrangement** = close people become strangers. The workers may feel so, but one says *estrangement **between** friends*, not *of workers from a town*. The nearest trap.
+- **(D) abortion** = the ending of a pregnancy, or of a plan.
+
+The article *an* fits all four, so it gives no help. Only the meaning decides.
+
+### "Hodos" is still on the road
+*peri**od*** (a way round), *meth**od*** (a way to follow), *an**ode*** (way up) and *cath**ode*** (way down) in your battery, *di**ode*** (two ways). All from *hodos*!
+
+### Use it
+*the exodus of doctors from villages*, *the holiday exodus*. One man leaving is never an exodus.
+
+```remember
+**ex + hodos** = the road out, for **many** together. *An-ode, di-ode* come from the same road.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-071', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: When the factory closed, there was an of workers from the town.'), stem_md = 'Fill in the blank:
 
 When the factory closed, there was an ____ of workers from the town.
-', solution_md = '**The picture:** *ex* (out) + *hodos* (road): the road out, taken by many people together.
+', solution_md = '**Answer: (A) exodus.**
 
-**The other options:** *epitaph* = words on a tomb, *estrangement* = close people becoming strangers. The article *an* fits all four, so only the meaning decides.
+### The idea, as a story
+*Ex* = out, *hodos* = **road**. The second book of the Bible is called *Exodus*: a whole people leaves Egypt on one road. Today: the jute mill closes. In one month hundreds of families lock their doors and stand at the station with their trunks. An *exodus*.
+
+### This question
+*When the factory closed ... **of workers from** the town* → many go out → **exodus**. Option **(A)**.
+
+### Why not the others
+- **(B) epitaph** = words on a tomb. *Epi* (on) + *taphos* (tomb).
+- **(C) estrangement** = close people become strangers. The workers may feel so, but one says *estrangement **between** friends*, not *of workers from a town*. The nearest trap.
+- **(D) abortion** = the ending of a pregnancy, or of a plan.
+
+The article *an* fits all four, so it gives no help. Only the meaning decides.
+
+### "Hodos" is still on the road
+*peri**od*** (a way round), *meth**od*** (a way to follow), *an**ode*** (way up) and *cath**ode*** (way down) in your battery, *di**ode*** (two ways). All from *hodos*!
+
+### Use it
+*the exodus of doctors from villages*, *the holiday exodus*. One man leaving is never an exodus.
+
+```remember
+**ex + hodos** = the road out, for **many** together. *An-ode, di-ode* come from the same road.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-071', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39764,15 +48038,57 @@ When the factory closed, there was an ____ of workers from the town.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word opposite in meaning to: Feasible', 'Choose the word opposite in meaning to: Feasible
-', '**The picture:** *faire* = to do: feasible = do-able.
+', '**Answer: (C) Unworkable.**
 
-**The other options:** *Doable* is the same meaning. *Flexible* looks alike. A cheap plan may or may not be feasible.
+### The idea, as a story
+An uncle has an idea every Sunday: a hotel on Umananda island, a ropeway to Shillong. You ask only: "Uncle, can it be **done**?" That is the question *Is it feasible?*, from French *faire*, to do.
+
+Most of Uncle''s plans are **un-work-able**: they don''t work.
+
+### This question
+Can be done ↔ can''t be done → **unworkable**. Option **(C)**.
+
+### Why not the others
+- **(A) Doable** is the synonym: do-able = feas-ible, part for part. The main trap.
+- **(B) Flexible** looks alike, ending and all. It means *can be bent*.
+- **(D) Cheap**: a cheap plan may be feasible or not. Money is only one side.
+
+### The ending is a hint
+*-able, -ible* = **can be**. *doable* (can be done), *flexible* (can be bent), *feasible* (can be done), *workable* (can work). To turn it round, English puts *un-* or *in-* in front. Among the four options only one has such a *not*.
+
+### Say it in other ways
+*impracticable, unviable, impossible, not a practical plan, a pipe dream* (a wild idea, as from an opium pipe).
+
+```remember
+**feasible = do-able** (*faire*, do). Opposite: **un-workable**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-072', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Feasible'), stem_md = 'Choose the word opposite in meaning to: Feasible
-', solution_md = '**The picture:** *faire* = to do: feasible = do-able.
+', solution_md = '**Answer: (C) Unworkable.**
 
-**The other options:** *Doable* is the same meaning. *Flexible* looks alike. A cheap plan may or may not be feasible.
+### The idea, as a story
+An uncle has an idea every Sunday: a hotel on Umananda island, a ropeway to Shillong. You ask only: "Uncle, can it be **done**?" That is the question *Is it feasible?*, from French *faire*, to do.
+
+Most of Uncle''s plans are **un-work-able**: they don''t work.
+
+### This question
+Can be done ↔ can''t be done → **unworkable**. Option **(C)**.
+
+### Why not the others
+- **(A) Doable** is the synonym: do-able = feas-ible, part for part. The main trap.
+- **(B) Flexible** looks alike, ending and all. It means *can be bent*.
+- **(D) Cheap**: a cheap plan may be feasible or not. Money is only one side.
+
+### The ending is a hint
+*-able, -ible* = **can be**. *doable* (can be done), *flexible* (can be bent), *feasible* (can be done), *workable* (can work). To turn it round, English puts *un-* or *in-* in front. Among the four options only one has such a *not*.
+
+### Say it in other ways
+*impracticable, unviable, impossible, not a practical plan, a pipe dream* (a wild idea, as from an opium pipe).
+
+```remember
+**feasible = do-able** (*faire*, do). Opposite: **un-workable**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-072', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39800,17 +48116,69 @@ When the factory closed, there was an ____ of workers from the town.
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to the word in bold: The captain was sanguine about winning the final.', 'Choose the word nearest in meaning to the word in bold:
 
 The captain was **sanguine** about winning the final.
-', '**The picture:** Old doctors thought that much blood made a person cheerful and hopeful.
+', '**Answer: (B) Hopeful.**
 
-**The other options:** *Bloodthirsty* is the trap for those who see only *blood* in the word. *Doubtful* is the opposite.
+### The idea, as a story
+Old doctors believed that four juices rule a man''s nature. Too much of one, and you become sad; of another, angry. Those with much **blood** (*sanguis*) had red cheeks, laughed a lot and expected good things. So *sanguine* = cheerful and **hopeful**.
+
+### This question
+*sanguine **about winning*** → he believes they will win → **hopeful**. Option **(B)**.
+
+### Why not the others
+- **(A) Bloodthirsty** is the main trap. If you know only that *sanguis* = blood, you land here. The word for that is *sanguin**ary***: *a sanguinary battle*.
+- **(C) Doubtful** is the opposite.
+- **(D) Silent** has no link.
+
+### The four juices still live in English
+| Juice | Word | Nature |
+|---|---|---|
+| blood | **sanguine** | hopeful |
+| black bile | **melancholy** | sad |
+| yellow bile (choler) | **choleric** | quick to anger |
+| phlegm | **phlegmatic** | slow and calm |
+
+One story, four words. *In a good **humour*** is from there too: *humor* = juice.
+
+### Use it
+*I''m not very sanguine about his chances.* Always *about*.
+
+```remember
+Much blood = red cheeks = **hopeful**. **sanguine** ≠ *sanguinary* (bloody).
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsv-p-073', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to the word in bold: The captain was sanguine about winning the final.'), stem_md = 'Choose the word nearest in meaning to the word in bold:
 
 The captain was **sanguine** about winning the final.
-', solution_md = '**The picture:** Old doctors thought that much blood made a person cheerful and hopeful.
+', solution_md = '**Answer: (B) Hopeful.**
 
-**The other options:** *Bloodthirsty* is the trap for those who see only *blood* in the word. *Doubtful* is the opposite.
+### The idea, as a story
+Old doctors believed that four juices rule a man''s nature. Too much of one, and you become sad; of another, angry. Those with much **blood** (*sanguis*) had red cheeks, laughed a lot and expected good things. So *sanguine* = cheerful and **hopeful**.
+
+### This question
+*sanguine **about winning*** → he believes they will win → **hopeful**. Option **(B)**.
+
+### Why not the others
+- **(A) Bloodthirsty** is the main trap. If you know only that *sanguis* = blood, you land here. The word for that is *sanguin**ary***: *a sanguinary battle*.
+- **(C) Doubtful** is the opposite.
+- **(D) Silent** has no link.
+
+### The four juices still live in English
+| Juice | Word | Nature |
+|---|---|---|
+| blood | **sanguine** | hopeful |
+| black bile | **melancholy** | sad |
+| yellow bile (choler) | **choleric** | quick to anger |
+| phlegm | **phlegmatic** | slow and calm |
+
+One story, four words. *In a good **humour*** is from there too: *humor* = juice.
+
+### Use it
+*I''m not very sanguine about his chances.* Always *about*.
+
+```remember
+Much blood = red cheeks = **hopeful**. **sanguine** ≠ *sanguinary* (bloody).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsv-p-073', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39838,17 +48206,59 @@ The captain was **sanguine** about winning the final.
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: The steep path did not the old pilgrim; she kept climbing.', 'Fill in the blank:
 
 The steep path did not ____ the old pilgrim; she kept climbing.
-', '**The picture:** daunt = to tame by fear, to discourage.
+', '**Answer: (A) daunt.**
 
-**The other options:** *glean* = gather bit by bit, *augment* = increase, *rectify* = make right.
+### The idea, as a story
+*Domare* = to **tame** (as in *domestic*). To tame an animal, one first breaks its courage. So *to daunt* = to take away someone''s courage. A mountain, an exam with 200 questions, a dark forest can daunt us. But the old woman looks up at the path to Kamakhya, takes her stick, and goes.
+
+### This question
+*The steep path did **not** ____ her; she **kept climbing*** → it did not take away her courage → **daunt**. Option **(A)**.
+
+### Why not the others
+- **(B) glean** = gather bit by bit.
+- **(C) augment** = increase. *The path did not increase her*: no.
+- **(D) rectify** = make right. The path needn''t correct the pilgrim.
+
+All four are verbs, so grammar gives no help. The second half of the sentence does.
+
+### The semicolon
+A semicolon (;) often **explains** the first half in other words. *She kept climbing* = *it did not daunt her*. Read the explanation first, then fill the gap.
+
+### The family
+*a **daunting** task* = one that frightens. ***dauntless*** and ***undaunted*** = without fear: *Undaunted, she climbed on.*
+
+```remember
+**daunt** = tame the courage, discourage. **dauntless, undaunted** = fearless.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-074', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: The steep path did not the old pilgrim; she kept climbing.'), stem_md = 'Fill in the blank:
 
 The steep path did not ____ the old pilgrim; she kept climbing.
-', solution_md = '**The picture:** daunt = to tame by fear, to discourage.
+', solution_md = '**Answer: (A) daunt.**
 
-**The other options:** *glean* = gather bit by bit, *augment* = increase, *rectify* = make right.
+### The idea, as a story
+*Domare* = to **tame** (as in *domestic*). To tame an animal, one first breaks its courage. So *to daunt* = to take away someone''s courage. A mountain, an exam with 200 questions, a dark forest can daunt us. But the old woman looks up at the path to Kamakhya, takes her stick, and goes.
+
+### This question
+*The steep path did **not** ____ her; she **kept climbing*** → it did not take away her courage → **daunt**. Option **(A)**.
+
+### Why not the others
+- **(B) glean** = gather bit by bit.
+- **(C) augment** = increase. *The path did not increase her*: no.
+- **(D) rectify** = make right. The path needn''t correct the pilgrim.
+
+All four are verbs, so grammar gives no help. The second half of the sentence does.
+
+### The semicolon
+A semicolon (;) often **explains** the first half in other words. *She kept climbing* = *it did not daunt her*. Read the explanation first, then fill the gap.
+
+### The family
+*a **daunting** task* = one that frightens. ***dauntless*** and ***undaunted*** = without fear: *Undaunted, she climbed on.*
+
+```remember
+**daunt** = tame the courage, discourage. **dauntless, undaunted** = fearless.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-074', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39876,17 +48286,61 @@ The steep path did not ____ the old pilgrim; she kept climbing.
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to the word in bold: The fine had a salutary effect: nobody parked on the footpath again.', 'Choose the word nearest in meaning to the word in bold:
 
 The fine had a **salutary** effect: nobody parked on the footpath again.
-', '**The picture:** *salus* = health: bitter like medicine, but good for you.
+', '**Answer: (D) Beneficial.**
 
-**The other options:** *Respectful* is the trap from the word *salute*. The sentence shows a good result, so *Harmful* is out.
+### The idea, as a story
+*Salus, salut-* = **health**. When people met, they wished each other health: from this we have *salute*. And a *salutary* thing is healthy for you, even if it tastes bitter, like neem or like a fine of 500 rupees. It hurts once and makes you better.
+
+### This question
+*nobody parked on the footpath again* → a good result → **beneficial**. Option **(D)**.
+
+### Why not the others
+- **(C) Respectful** is the main trap: *salute* → respect. Same family, other child.
+- **(A) Harmful**: a fine hurts the driver, so one may think of it. But the sentence tells of a good effect for all.
+- **(B) Temporary**: *never again* is the opposite of temporary.
+
+### The colon helps
+After the colon (:) comes the proof. *Nobody parked there again*: good and lasting. This throws out (A) and (B).
+
+### Salutary and salubrious
+- **salutary** = teaches a good lesson: *a salutary warning, a salutary effect*
+- **salubrious** = good for the body: *the salubrious climate of Haflong*
+
+Both come from *salus*.
+
+```remember
+**salus = health** → **salutary** = bitter but good for you = **beneficial**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsv-p-075', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to the word in bold: The fine had a salutary effect: nobody parked on the footpath again.'), stem_md = 'Choose the word nearest in meaning to the word in bold:
 
 The fine had a **salutary** effect: nobody parked on the footpath again.
-', solution_md = '**The picture:** *salus* = health: bitter like medicine, but good for you.
+', solution_md = '**Answer: (D) Beneficial.**
 
-**The other options:** *Respectful* is the trap from the word *salute*. The sentence shows a good result, so *Harmful* is out.
+### The idea, as a story
+*Salus, salut-* = **health**. When people met, they wished each other health: from this we have *salute*. And a *salutary* thing is healthy for you, even if it tastes bitter, like neem or like a fine of 500 rupees. It hurts once and makes you better.
+
+### This question
+*nobody parked on the footpath again* → a good result → **beneficial**. Option **(D)**.
+
+### Why not the others
+- **(C) Respectful** is the main trap: *salute* → respect. Same family, other child.
+- **(A) Harmful**: a fine hurts the driver, so one may think of it. But the sentence tells of a good effect for all.
+- **(B) Temporary**: *never again* is the opposite of temporary.
+
+### The colon helps
+After the colon (:) comes the proof. *Nobody parked there again*: good and lasting. This throws out (A) and (B).
+
+### Salutary and salubrious
+- **salutary** = teaches a good lesson: *a salutary warning, a salutary effect*
+- **salubrious** = good for the body: *the salubrious climate of Haflong*
+
+Both come from *salus*.
+
+```remember
+**salus = health** → **salutary** = bitter but good for you = **beneficial**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsv-p-075', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39912,15 +48366,61 @@ The fine had a **salutary** effect: nobody parked on the footpath again.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word opposite in meaning to: Dwindling', 'Choose the word opposite in meaning to: Dwindling
-', '**The picture:** dwindle = grow less day by day. *Burgeon* comes from a bud opening: grow fast.
+', '**Answer: (B) Burgeoning.**
 
-**The other options:** *Fading* and *Dying* are on the same side as dwindling.
+### The idea, as a story
+Two shops stand side by side. In the first, fewer people come every month: the shelves are half empty, one bulb is left. Its trade is **dwindling**. In the second, there was one table last year; now there are ten and a queue. Like a bud (*burjon*) that opens in spring: **burgeoning**.
+
+### This question
+Growing less ↔ growing fast → **burgeoning**. Option **(B)**.
+
+### Why not the others
+- **(A) Fading** and **(D) Dying** also go down: the same side as *dwindling*.
+- **(C) Wandering** is a look-alike: *-ndling, -ndering*. It means walking without an aim.
+
+If you don''t know *burgeoning*, you can still find it: (A) and (D) go down, (C) goes sideways. Only (B) is left. **Unknown words are often the answer when all known ones fail.**
+
+### How fast?
+- *dwindle*: slowly, step by step, towards nothing: savings, hopes, crowds
+- *plummet, plunge*: straight down
+- *burgeon, mushroom*: fast up (*mushrooming coaching centres*)
+- *soar*: high up, as prices do
+
+### Use it
+*Our stock of rice is dwindling.* It needs something that can be counted or measured.
+
+```remember
+**dwindle** ↓ little by little. **burgeon** ↑ like buds in spring.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-076', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Dwindling'), stem_md = 'Choose the word opposite in meaning to: Dwindling
-', solution_md = '**The picture:** dwindle = grow less day by day. *Burgeon* comes from a bud opening: grow fast.
+', solution_md = '**Answer: (B) Burgeoning.**
 
-**The other options:** *Fading* and *Dying* are on the same side as dwindling.
+### The idea, as a story
+Two shops stand side by side. In the first, fewer people come every month: the shelves are half empty, one bulb is left. Its trade is **dwindling**. In the second, there was one table last year; now there are ten and a queue. Like a bud (*burjon*) that opens in spring: **burgeoning**.
+
+### This question
+Growing less ↔ growing fast → **burgeoning**. Option **(B)**.
+
+### Why not the others
+- **(A) Fading** and **(D) Dying** also go down: the same side as *dwindling*.
+- **(C) Wandering** is a look-alike: *-ndling, -ndering*. It means walking without an aim.
+
+If you don''t know *burgeoning*, you can still find it: (A) and (D) go down, (C) goes sideways. Only (B) is left. **Unknown words are often the answer when all known ones fail.**
+
+### How fast?
+- *dwindle*: slowly, step by step, towards nothing: savings, hopes, crowds
+- *plummet, plunge*: straight down
+- *burgeon, mushroom*: fast up (*mushrooming coaching centres*)
+- *soar*: high up, as prices do
+
+### Use it
+*Our stock of rice is dwindling.* It needs something that can be counted or measured.
+
+```remember
+**dwindle** ↓ little by little. **burgeon** ↑ like buds in spring.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-076', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39948,17 +48448,55 @@ The fine had a **salutary** effect: nobody parked on the footpath again.
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: The detective had no proof; his theory was pure .', 'Fill in the blank:
 
 The detective had no proof; his theory was pure ____.
-', '**The picture:** *con* (together) + throw: throwing bits together, a guess.
+', '**Answer: (C) conjecture.**
 
-**The other options:** *No proof* in the sentence points to a guess. *veracity* (truth) is what he does not have.
+### The idea, as a story
+The detective has a wet umbrella, a train ticket and a broken cup. He **throws** them **together** (*con* + *ject*) and says: "The brother-in-law!" But nobody has seen anything, there is no fingerprint. It is a *conjecture*.
+
+### This question
+*had **no proof**; his theory was pure ____* → **conjecture**, a guess. Option **(C)**.
+
+### Why not the others
+- **(A) veracity** = truth. It would need proof, and just that is missing. It is the most tempting one for people who trust detectives.
+- **(B) cessation** = stopping.
+- **(D) commencement** = beginning. *a pure beginning* could sound good, but it has no link with proof.
+
+### "Pure"
+*Pure* here means *nothing but*: *pure guesswork, pure luck, pure nonsense*. It makes the noun stronger. *Sheer* and *mere* do similar work: *mere conjecture* = only a guess.
+
+### The throwing family
+*in**ject*** (throw in), *e**ject*** (throw out), *re**ject*** (throw back), *pro**ject*** (throw forward: a plan, or a picture on the wall), *ob**ject*** (throw against), *sub**ject*** (thrown under). *Conjecture* is thrown together.
+
+```remember
+No proof → **con-ject-ure** = facts thrown together = a **guess**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-077', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: The detective had no proof; his theory was pure .'), stem_md = 'Fill in the blank:
 
 The detective had no proof; his theory was pure ____.
-', solution_md = '**The picture:** *con* (together) + throw: throwing bits together, a guess.
+', solution_md = '**Answer: (C) conjecture.**
 
-**The other options:** *No proof* in the sentence points to a guess. *veracity* (truth) is what he does not have.
+### The idea, as a story
+The detective has a wet umbrella, a train ticket and a broken cup. He **throws** them **together** (*con* + *ject*) and says: "The brother-in-law!" But nobody has seen anything, there is no fingerprint. It is a *conjecture*.
+
+### This question
+*had **no proof**; his theory was pure ____* → **conjecture**, a guess. Option **(C)**.
+
+### Why not the others
+- **(A) veracity** = truth. It would need proof, and just that is missing. It is the most tempting one for people who trust detectives.
+- **(B) cessation** = stopping.
+- **(D) commencement** = beginning. *a pure beginning* could sound good, but it has no link with proof.
+
+### "Pure"
+*Pure* here means *nothing but*: *pure guesswork, pure luck, pure nonsense*. It makes the noun stronger. *Sheer* and *mere* do similar work: *mere conjecture* = only a guess.
+
+### The throwing family
+*in**ject*** (throw in), *e**ject*** (throw out), *re**ject*** (throw back), *pro**ject*** (throw forward: a plan, or a picture on the wall), *ob**ject*** (throw against), *sub**ject*** (thrown under). *Conjecture* is thrown together.
+
+```remember
+No proof → **con-ject-ure** = facts thrown together = a **guess**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-077', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -39984,15 +48522,61 @@ The detective had no proof; his theory was pure ____.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word opposite in meaning to: Amicable', 'Choose the word opposite in meaning to: Amicable
-', '**The picture:** *amicus* = friend; *hostis* = enemy.
+', '**Answer: (A) Hostile.**
 
-**The other options:** *Friendly* and *Amiable* mean the same as amicable. A lonely person is without friends, but he is not an enemy.
+### The idea, as a story
+Two words from old Rome: *amicus* = friend, *hostis* = enemy. If two companies end their contract over a cup of tea, it is an *amicable* parting. If they end it with police and lawyers, it is a *hostile* one.
+
+### This question
+Friendly ↔ like an enemy → **hostile**. Option **(A)**.
+
+### Why not the others
+- **(B) Friendly** is the synonym.
+- **(C) Amiable** comes from the same *ami*, so it is a synonym too. The hidden trap: some mark it because it looks "connected".
+- **(D) Lonely** is the finest one: a lonely man has **no** friend. But "no friend" is not "enemy". The opposite of a warm feeling is a cold or angry feeling, not an empty room.
+
+### The degree of an opposite
+Think of a line of numbers: friend (+1), nobody (0), enemy (−1). The antonym of +1 is −1, not 0. This thought helps elsewhere:
+
+- *love ↔ hate*, not *indifference*
+- *praise ↔ blame*, not *silence*
+- *wealthy ↔ poor*, not *average*
+
+### Use it
+*a hostile look, hostile weather, a hostile witness* (one who turns against the side that called him).
+
+```remember
+**amicable (+1) ↔ hostile (−1)**. "No friend" is only zero.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-078', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Amicable'), stem_md = 'Choose the word opposite in meaning to: Amicable
-', solution_md = '**The picture:** *amicus* = friend; *hostis* = enemy.
+', solution_md = '**Answer: (A) Hostile.**
 
-**The other options:** *Friendly* and *Amiable* mean the same as amicable. A lonely person is without friends, but he is not an enemy.
+### The idea, as a story
+Two words from old Rome: *amicus* = friend, *hostis* = enemy. If two companies end their contract over a cup of tea, it is an *amicable* parting. If they end it with police and lawyers, it is a *hostile* one.
+
+### This question
+Friendly ↔ like an enemy → **hostile**. Option **(A)**.
+
+### Why not the others
+- **(B) Friendly** is the synonym.
+- **(C) Amiable** comes from the same *ami*, so it is a synonym too. The hidden trap: some mark it because it looks "connected".
+- **(D) Lonely** is the finest one: a lonely man has **no** friend. But "no friend" is not "enemy". The opposite of a warm feeling is a cold or angry feeling, not an empty room.
+
+### The degree of an opposite
+Think of a line of numbers: friend (+1), nobody (0), enemy (−1). The antonym of +1 is −1, not 0. This thought helps elsewhere:
+
+- *love ↔ hate*, not *indifference*
+- *praise ↔ blame*, not *silence*
+- *wealthy ↔ poor*, not *average*
+
+### Use it
+*a hostile look, hostile weather, a hostile witness* (one who turns against the side that called him).
+
+```remember
+**amicable (+1) ↔ hostile (−1)**. "No friend" is only zero.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-078', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40018,15 +48602,55 @@ The detective had no proof; his theory was pure ____.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word opposite in meaning to: Adversary', 'Choose the word opposite in meaning to: Adversary
-', '**The picture:** An adversary is turned towards you to fight; an ally stands on your side.
+', '**Answer: (D) Ally.**
 
-**The other options:** *Opponent* and *Rival* are the same meaning. *Adviser* only begins alike.
+### The idea, as a story
+*Ad* = towards, *versus* = **turned**. You know *vs*: *India vs Australia* = India turned against Australia. An *adversary* stands turned towards you, face to face, ready to fight.
+
+And *ally*? From *ad* + *ligare*, **to bind** (as in *ligament*, *obligation*). An ally is bound to you: he stands beside you and looks in the same direction.
+
+### This question
+Face to face ↔ side by side → **ally**. Option **(D)**.
+
+### Why not the others
+- **(A) Opponent** (*op-pon*: placed against) and **(C) Rival** are synonyms. Two of them, so neither can be right.
+- **(B) Adviser** begins with the same *adv-*. A look-alike. An adviser may help you, but he isn''t the opposite of an enemy.
+
+### The pretty story of "rival"
+*Rivus* = stream. *Rivalis* = one who uses the **same stream**. Two farmers, one canal, a dry month: of course they quarrel. So *rivals* want the same thing.
+
+### More from "turned"
+*ad**verse*** weather (turned against us), *re**verse***, *con**verse***, *an**nivers**ary* (the year has turned). *Adverse* = harmful (thing), *averse* = unwilling (person).
+
+```remember
+**ad-vers-ary** = turned against you. **ally** = bound to you.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-079', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Adversary'), stem_md = 'Choose the word opposite in meaning to: Adversary
-', solution_md = '**The picture:** An adversary is turned towards you to fight; an ally stands on your side.
+', solution_md = '**Answer: (D) Ally.**
 
-**The other options:** *Opponent* and *Rival* are the same meaning. *Adviser* only begins alike.
+### The idea, as a story
+*Ad* = towards, *versus* = **turned**. You know *vs*: *India vs Australia* = India turned against Australia. An *adversary* stands turned towards you, face to face, ready to fight.
+
+And *ally*? From *ad* + *ligare*, **to bind** (as in *ligament*, *obligation*). An ally is bound to you: he stands beside you and looks in the same direction.
+
+### This question
+Face to face ↔ side by side → **ally**. Option **(D)**.
+
+### Why not the others
+- **(A) Opponent** (*op-pon*: placed against) and **(C) Rival** are synonyms. Two of them, so neither can be right.
+- **(B) Adviser** begins with the same *adv-*. A look-alike. An adviser may help you, but he isn''t the opposite of an enemy.
+
+### The pretty story of "rival"
+*Rivus* = stream. *Rivalis* = one who uses the **same stream**. Two farmers, one canal, a dry month: of course they quarrel. So *rivals* want the same thing.
+
+### More from "turned"
+*ad**verse*** weather (turned against us), *re**verse***, *con**verse***, *an**nivers**ary* (the year has turned). *Adverse* = harmful (thing), *averse* = unwilling (person).
+
+```remember
+**ad-vers-ary** = turned against you. **ally** = bound to you.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-079', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40054,17 +48678,67 @@ The detective had no proof; his theory was pure ____.
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to the word in bold: Parliament repealed the old law.', 'Choose the word nearest in meaning to the word in bold:
 
 Parliament **repealed** the old law.
-', '**The picture:** *re* (back) + call: the law is called back.
+', '**Answer: (B) Withdrew.**
 
-**The other options:** *Repeated* and *Read again* use the wrong meaning of *re* (again).
+### The idea, as a story
+A law is sent out into the country, like a messenger. One day Parliament says: "Come back!" *Re* = back, *appeler* = to **call**. The law is called back, and from that day it has no force. In November 2021 the Prime Minister announced that the three farm laws would be *repealed*, and Parliament did it the same month.
+
+### This question
+Called back → **withdrew** (drew back). Option **(B)**.
+
+### Why not the others
+- **(A) Repeated** and **(D) Read again** use the other meaning of *re-*: **again** (*rewrite, reopen*). Here *re-* means **back** (*return, recall, repay*). This is the main trap.
+- **(C) Strengthened** would be *amended* or *tightened*.
+
+### Life of a law
+| Step | Word |
+|---|---|
+| a proposal is brought in | *introduce a **bill*** |
+| the House agrees | *pass* |
+| it becomes law | *enact* |
+| it is changed | *amend* |
+| it is ended by Parliament | ***repeal*** |
+| a court ends it | *strike down* |
+
+### Look-alikes
+*repel* = push back (*mosquito repellent*), *appeal* = ask a higher court.
+
+```remember
+**re (back) + peal (call)** → law called back = **withdrawn**. By a court: *struck down*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-080', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to the word in bold: Parliament repealed the old law.'), stem_md = 'Choose the word nearest in meaning to the word in bold:
 
 Parliament **repealed** the old law.
-', solution_md = '**The picture:** *re* (back) + call: the law is called back.
+', solution_md = '**Answer: (B) Withdrew.**
 
-**The other options:** *Repeated* and *Read again* use the wrong meaning of *re* (again).
+### The idea, as a story
+A law is sent out into the country, like a messenger. One day Parliament says: "Come back!" *Re* = back, *appeler* = to **call**. The law is called back, and from that day it has no force. In November 2021 the Prime Minister announced that the three farm laws would be *repealed*, and Parliament did it the same month.
+
+### This question
+Called back → **withdrew** (drew back). Option **(B)**.
+
+### Why not the others
+- **(A) Repeated** and **(D) Read again** use the other meaning of *re-*: **again** (*rewrite, reopen*). Here *re-* means **back** (*return, recall, repay*). This is the main trap.
+- **(C) Strengthened** would be *amended* or *tightened*.
+
+### Life of a law
+| Step | Word |
+|---|---|
+| a proposal is brought in | *introduce a **bill*** |
+| the House agrees | *pass* |
+| it becomes law | *enact* |
+| it is changed | *amend* |
+| it is ended by Parliament | ***repeal*** |
+| a court ends it | *strike down* |
+
+### Look-alikes
+*repel* = push back (*mosquito repellent*), *appeal* = ask a higher court.
+
+```remember
+**re (back) + peal (call)** → law called back = **withdrawn**. By a court: *struck down*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-080', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40090,15 +48764,65 @@ Parliament **repealed** the old law.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word opposite in meaning to: Defy', 'Choose the word opposite in meaning to: Defy
-', '**The picture:** defy = to break faith with the master, to refuse openly.
+', '**Answer: (C) Obey.**
 
-**The other options:** *Challenge* is the same meaning. *Deny* and *Define* only look alike.
+### The idea, as a story
+The British said: nobody may make salt. On 6 April 1930, at Dandi, an old man bent down and picked up a lump of salt, in front of everybody. That is to *defy*: he didn''t hide, he didn''t run. He broke the order **openly**.
+
+### This question
+Openly say no ↔ do as told → **obey**. Option **(C)**.
+
+### Why not the others
+- **(B) Challenge** is on the same side: a synonym.
+- **(A) Deny** and **(D) Define** are look-alikes, all beginning with *de-*. *Deny* = say it isn''t so. *Define* = give the exact meaning.
+
+One synonym, two look-alikes, one opposite: again the usual recipe.
+
+### Four words beginning with "de"
+| Word | Meaning | Example |
+|---|---|---|
+| defy | openly refuse | *defy the ban* |
+| deny | say no to a claim | *deny the charge* |
+| define | give the limits | *define a volt* |
+| defer | put off | *defer the exam* |
+
+### Its noun
+*defiance*: *in defiance of the order*. The opposite noun: *obedience, compliance*: *in compliance with the rules*, a phrase from every office letter.
+
+```remember
+**Dandi = defiance.** Opposite of **defy**: **obey, comply**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-081', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Defy'), stem_md = 'Choose the word opposite in meaning to: Defy
-', solution_md = '**The picture:** defy = to break faith with the master, to refuse openly.
+', solution_md = '**Answer: (C) Obey.**
 
-**The other options:** *Challenge* is the same meaning. *Deny* and *Define* only look alike.
+### The idea, as a story
+The British said: nobody may make salt. On 6 April 1930, at Dandi, an old man bent down and picked up a lump of salt, in front of everybody. That is to *defy*: he didn''t hide, he didn''t run. He broke the order **openly**.
+
+### This question
+Openly say no ↔ do as told → **obey**. Option **(C)**.
+
+### Why not the others
+- **(B) Challenge** is on the same side: a synonym.
+- **(A) Deny** and **(D) Define** are look-alikes, all beginning with *de-*. *Deny* = say it isn''t so. *Define* = give the exact meaning.
+
+One synonym, two look-alikes, one opposite: again the usual recipe.
+
+### Four words beginning with "de"
+| Word | Meaning | Example |
+|---|---|---|
+| defy | openly refuse | *defy the ban* |
+| deny | say no to a claim | *deny the charge* |
+| define | give the limits | *define a volt* |
+| defer | put off | *defer the exam* |
+
+### Its noun
+*defiance*: *in defiance of the order*. The opposite noun: *obedience, compliance*: *in compliance with the rules*, a phrase from every office letter.
+
+```remember
+**Dandi = defiance.** Opposite of **defy**: **obey, comply**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-081', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40124,15 +48848,67 @@ Parliament **repealed** the old law.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which word does NOT belong with the others?', 'Which word does NOT belong with the others?
-', '**The picture:** Three of them pass quickly: passing through, one day, flying past. *Perpetual* never ends.
+', '**Answer: (D) Perpetual.**
 
-**The other options:** APSC asked an odd-one-out like this in the AE (PWD) paper of 2024.
+### The idea, as a story
+Three little pictures, all short:
+
+- **transient**: *trans* (across) + *ire* (go): a traveller goes **across** the room and is gone
+- **ephemeral**: *hemera* = day: the mayfly lives **one day**
+- **fleeting**: a deer flies past; you saw it only for a moment
+
+And then **perpetual**: *per* (through) + *petere* (go on): it goes **on and on**: *perpetual snow* on the Himalayas.
+
+### This question
+Three short, one endless → **perpetual**. Option **(D)**.
+
+### Why not the others
+**(A), (B), (C)** all mean *lasting a short time*. The trap: *ephemeral* is the rarest word, so many call it the odd one. But a hard word isn''t an odd word. Take the two you know best, find what they share, and test the others.
+
+### For engineers
+- *transient* current: it appears when a switch is closed and dies out after a few time constants. The *steady state* remains.
+- *perpetual motion machine*: a machine that would run for ever without energy. It can''t exist.
+
+You already use both words!
+
+### Nearby
+*temporary, momentary, passing* ↔ *permanent, eternal, everlasting, perennial*.
+
+```remember
+**Transient** dies out, **perpetual** goes on: ask "how long?" in such a list.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-082', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which word does NOT belong with the others?'), stem_md = 'Which word does NOT belong with the others?
-', solution_md = '**The picture:** Three of them pass quickly: passing through, one day, flying past. *Perpetual* never ends.
+', solution_md = '**Answer: (D) Perpetual.**
 
-**The other options:** APSC asked an odd-one-out like this in the AE (PWD) paper of 2024.
+### The idea, as a story
+Three little pictures, all short:
+
+- **transient**: *trans* (across) + *ire* (go): a traveller goes **across** the room and is gone
+- **ephemeral**: *hemera* = day: the mayfly lives **one day**
+- **fleeting**: a deer flies past; you saw it only for a moment
+
+And then **perpetual**: *per* (through) + *petere* (go on): it goes **on and on**: *perpetual snow* on the Himalayas.
+
+### This question
+Three short, one endless → **perpetual**. Option **(D)**.
+
+### Why not the others
+**(A), (B), (C)** all mean *lasting a short time*. The trap: *ephemeral* is the rarest word, so many call it the odd one. But a hard word isn''t an odd word. Take the two you know best, find what they share, and test the others.
+
+### For engineers
+- *transient* current: it appears when a switch is closed and dies out after a few time constants. The *steady state* remains.
+- *perpetual motion machine*: a machine that would run for ever without energy. It can''t exist.
+
+You already use both words!
+
+### Nearby
+*temporary, momentary, passing* ↔ *permanent, eternal, everlasting, perennial*.
+
+```remember
+**Transient** dies out, **perpetual** goes on: ask "how long?" in such a list.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-082', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40158,15 +48934,71 @@ Parliament **repealed** the old law.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which word does NOT belong with the others?', 'Which word does NOT belong with the others?
-', '**The picture:** Alleviate makes lighter, mitigate makes softer, abate beats down: all make trouble smaller. *Augment* makes a thing bigger.
+', '**Answer: (A) Augment.**
 
-**The other options:** Ask only: up or down?
+### The idea, as a story
+You have a headache. Three helpers come:
+
+- **alleviate**: *levis* = **light** (a lever makes lifting light): it makes the load lighter
+- **mitigate**: *mitis* = **soft**: it makes the blow softer
+- **abate**: *abattre* = beat **down**: the storm abates
+
+The fourth is no helper at all: **augment**, from *augere*, to **increase** (*auction*: the price goes up; *author*: he makes something grow).
+
+### This question
+Three go down, one goes up → **augment**. Option **(A)**.
+
+### Why not the others
+**(B), (C), (D)** all make trouble smaller. The trap: *abate* is short and looks different from the long ones, so it may seem odd. Length is not meaning.
+
+### One question is enough
+**Up or down?** Write an arrow beside each word: ↑ ↓ ↓ ↓. The lonely arrow is the answer.
+
+### Fine differences
+- you *alleviate* pain or poverty
+- you *mitigate* a risk or damage: *mitigation of climate change*
+- a storm, fever or noise *abates*, by itself
+
+### Augment in use
+*He gives tuition to **augment** his income.* *Augmented reality* = reality with something added. *Augmentation of the substation* = more capacity: you''ll meet it in every tender.
+
+```remember
+**augment ↑**; **alleviate, mitigate, abate ↓**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsv-p-083', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which word does NOT belong with the others?'), stem_md = 'Which word does NOT belong with the others?
-', solution_md = '**The picture:** Alleviate makes lighter, mitigate makes softer, abate beats down: all make trouble smaller. *Augment* makes a thing bigger.
+', solution_md = '**Answer: (A) Augment.**
 
-**The other options:** Ask only: up or down?
+### The idea, as a story
+You have a headache. Three helpers come:
+
+- **alleviate**: *levis* = **light** (a lever makes lifting light): it makes the load lighter
+- **mitigate**: *mitis* = **soft**: it makes the blow softer
+- **abate**: *abattre* = beat **down**: the storm abates
+
+The fourth is no helper at all: **augment**, from *augere*, to **increase** (*auction*: the price goes up; *author*: he makes something grow).
+
+### This question
+Three go down, one goes up → **augment**. Option **(A)**.
+
+### Why not the others
+**(B), (C), (D)** all make trouble smaller. The trap: *abate* is short and looks different from the long ones, so it may seem odd. Length is not meaning.
+
+### One question is enough
+**Up or down?** Write an arrow beside each word: ↑ ↓ ↓ ↓. The lonely arrow is the answer.
+
+### Fine differences
+- you *alleviate* pain or poverty
+- you *mitigate* a risk or damage: *mitigation of climate change*
+- a storm, fever or noise *abates*, by itself
+
+### Augment in use
+*He gives tuition to **augment** his income.* *Augmented reality* = reality with something added. *Augmentation of the substation* = more capacity: you''ll meet it in every tender.
+
+```remember
+**augment ↑**; **alleviate, mitigate, abate ↓**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsv-p-083', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40192,15 +49024,67 @@ Parliament **repealed** the old law.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word opposite in meaning to: Lavish', 'Choose the word opposite in meaning to: Lavish
-', '**The picture:** lavish = poured like water; frugal = wasting nothing.
+', '**Answer: (B) Frugal.**
 
-**The other options:** *Generous* and *Luxurious* lie near lavish.
+### The idea, as a story
+Old French *lavasse* = a heavy **shower of rain**; it is related to *lave*, wash. *Lavish*: the money rains down. A wedding with 2,000 guests, five kinds of fish, lights to the main road.
+
+*Frugal* comes from *frux*, **fruit**, profit: the man who knows the value of what the field gives. He switches off the fan when he leaves the room.
+
+### This question
+Pours out ↔ wastes nothing → **frugal**. Option **(B)**.
+
+### Why not the others
+- **(A) Generous** gives freely to others: near to *lavish* (*lavish praise*).
+- **(C) Luxurious** = rich and comfortable: also near.
+- **(D) Lively** is a look-alike with *l* and *v*.
+
+### Four ways with money
+| | Good word | Bad word |
+|---|---|---|
+| spends much | generous | extravagant, wasteful |
+| spends little | **frugal**, thrifty | miserly, stingy |
+
+*Lavish* lies between *generous* and *extravagant*. *Frugal* is praise: Lal Bahadur Shastri lived a frugal life. *Miserly* is blame: he has the money and suffers rather than spend it.
+
+### Also of food
+*a frugal meal* = simple: rice, dal, a chilli.
+
+```remember
+**lavish** = it rains money. **frugal** = uses all, wastes nothing (praise!).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-084', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Lavish'), stem_md = 'Choose the word opposite in meaning to: Lavish
-', solution_md = '**The picture:** lavish = poured like water; frugal = wasting nothing.
+', solution_md = '**Answer: (B) Frugal.**
 
-**The other options:** *Generous* and *Luxurious* lie near lavish.
+### The idea, as a story
+Old French *lavasse* = a heavy **shower of rain**; it is related to *lave*, wash. *Lavish*: the money rains down. A wedding with 2,000 guests, five kinds of fish, lights to the main road.
+
+*Frugal* comes from *frux*, **fruit**, profit: the man who knows the value of what the field gives. He switches off the fan when he leaves the room.
+
+### This question
+Pours out ↔ wastes nothing → **frugal**. Option **(B)**.
+
+### Why not the others
+- **(A) Generous** gives freely to others: near to *lavish* (*lavish praise*).
+- **(C) Luxurious** = rich and comfortable: also near.
+- **(D) Lively** is a look-alike with *l* and *v*.
+
+### Four ways with money
+| | Good word | Bad word |
+|---|---|---|
+| spends much | generous | extravagant, wasteful |
+| spends little | **frugal**, thrifty | miserly, stingy |
+
+*Lavish* lies between *generous* and *extravagant*. *Frugal* is praise: Lal Bahadur Shastri lived a frugal life. *Miserly* is blame: he has the money and suffers rather than spend it.
+
+### Also of food
+*a frugal meal* = simple: rice, dal, a chilli.
+
+```remember
+**lavish** = it rains money. **frugal** = uses all, wastes nothing (praise!).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-084', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40228,17 +49112,63 @@ Parliament **repealed** the old law.
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: The prescription was , so the chemist phoned the doctor to ask what was written.', 'Fill in the blank:
 
 The prescription was ____, so the chemist phoned the doctor to ask what was written.
-', '**The picture:** *il* (not) + *leg* (read) + *ible* (can be).
+', '**Answer: (C) illegible.**
 
-**The other options:** *illegal* = against the law, *ineligible* = not qualified, *impeccable* = without fault.
+### The idea, as a story
+*Legere* = to **read**; from it come *lecture, lesson, legend* ("to be read") and *legible*. With *il-* (not): **can''t be read**. Everybody knows such a prescription: three waves and a hook, and the chemist must phone.
+
+### This question
+*so the chemist phoned the doctor to ask **what was written*** → he couldn''t read it → **illegible**. Option **(C)**.
+
+### Why not the others
+- **(A) illegal** = against the law: *lex, leg-* = law. Only the middle differs: *il-**leg-al*** and *il-**leg-ible***. The main trap. A chemist wouldn''t phone to ask what is written if it were illegal; he would phone the police.
+- **(B) ineligible** = not qualified: *ineligible for the post*. It is about persons.
+- **(D) impeccable** = without fault: the opposite of what we feel here.
+
+### Three look-alikes side by side
+| Word | Can''t be ... |
+|---|---|
+| il**leg**ible | read |
+| in**elig**ible | chosen (*eligere*, elect) |
+| il**leg**al | (against the law) |
+
+### Illegible or unreadable?
+*Illegible*: the **letters** are bad. *Unreadable*: the letters are clear, but the **book** is too boring or too hard.
+
+```remember
+**il + leg (read) + ible** = can''t be read. *Eligible* = can be elected.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-085', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: The prescription was , so the chemist phoned the doctor to ask what was written.'), stem_md = 'Fill in the blank:
 
 The prescription was ____, so the chemist phoned the doctor to ask what was written.
-', solution_md = '**The picture:** *il* (not) + *leg* (read) + *ible* (can be).
+', solution_md = '**Answer: (C) illegible.**
 
-**The other options:** *illegal* = against the law, *ineligible* = not qualified, *impeccable* = without fault.
+### The idea, as a story
+*Legere* = to **read**; from it come *lecture, lesson, legend* ("to be read") and *legible*. With *il-* (not): **can''t be read**. Everybody knows such a prescription: three waves and a hook, and the chemist must phone.
+
+### This question
+*so the chemist phoned the doctor to ask **what was written*** → he couldn''t read it → **illegible**. Option **(C)**.
+
+### Why not the others
+- **(A) illegal** = against the law: *lex, leg-* = law. Only the middle differs: *il-**leg-al*** and *il-**leg-ible***. The main trap. A chemist wouldn''t phone to ask what is written if it were illegal; he would phone the police.
+- **(B) ineligible** = not qualified: *ineligible for the post*. It is about persons.
+- **(D) impeccable** = without fault: the opposite of what we feel here.
+
+### Three look-alikes side by side
+| Word | Can''t be ... |
+|---|---|
+| il**leg**ible | read |
+| in**elig**ible | chosen (*eligere*, elect) |
+| il**leg**al | (against the law) |
+
+### Illegible or unreadable?
+*Illegible*: the **letters** are bad. *Unreadable*: the letters are clear, but the **book** is too boring or too hard.
+
+```remember
+**il + leg (read) + ible** = can''t be read. *Eligible* = can be elected.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-085', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40266,17 +49196,61 @@ The prescription was ____, so the chemist phoned the doctor to ask what was writ
     VALUES (subj, tid, 'THEORY', 'Fill in the blank: The film camera is almost today; hardly anyone uses one.', 'Fill in the blank:
 
 The film camera is almost ____ today; hardly anyone uses one.
-', '**The picture:** obsolete = gone out of habit, no longer in use.
+', '**Answer: (B) obsolete.**
 
-**The other options:** *primordial* = from the first beginning (very old, but not "out of use"). *perpetual* = everlasting. *bona fide* = genuine.
+### The idea, as a story
+*Ob* = away, *solere* = to be **used to** a thing. An *obsolete* thing has gone out of our habits. The typewriter, the STD booth, the floppy disk, the film camera with 36 pictures. They still work! But nobody needs them.
+
+### This question
+***hardly anyone uses one*** → out of use → **obsolete**. Option **(B)**.
+
+### Why not the others
+- **(A) primordial** = from the very beginning of the world. This is the nearest trap: old. But old isn''t the same as unused: the wheel is very old and not obsolete.
+- **(C) perpetual** = everlasting: the opposite direction.
+- **(D) bona fide** = genuine. A film camera is genuine enough, but this has no link with use.
+
+### "Almost" helps
+*almost ____*: it fits a thing that happens step by step. Something can be *almost obsolete*. *Almost primordial* makes no sense.
+
+### Degrees
+*outdated, old-fashioned* (still used by some) → *obsolescent* (**going** out) → **obsolete** (out) → *extinct* (dead: used of animals)
+
+### In your field
+Mercury arc rectifiers are obsolete: thyristors have replaced them. *Planned obsolescence* = a product made so that it will soon be out of date.
+
+```remember
+**obsolete** = out of habit, no longer used. Old alone is not enough.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-086', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank: The film camera is almost today; hardly anyone uses one.'), stem_md = 'Fill in the blank:
 
 The film camera is almost ____ today; hardly anyone uses one.
-', solution_md = '**The picture:** obsolete = gone out of habit, no longer in use.
+', solution_md = '**Answer: (B) obsolete.**
 
-**The other options:** *primordial* = from the first beginning (very old, but not "out of use"). *perpetual* = everlasting. *bona fide* = genuine.
+### The idea, as a story
+*Ob* = away, *solere* = to be **used to** a thing. An *obsolete* thing has gone out of our habits. The typewriter, the STD booth, the floppy disk, the film camera with 36 pictures. They still work! But nobody needs them.
+
+### This question
+***hardly anyone uses one*** → out of use → **obsolete**. Option **(B)**.
+
+### Why not the others
+- **(A) primordial** = from the very beginning of the world. This is the nearest trap: old. But old isn''t the same as unused: the wheel is very old and not obsolete.
+- **(C) perpetual** = everlasting: the opposite direction.
+- **(D) bona fide** = genuine. A film camera is genuine enough, but this has no link with use.
+
+### "Almost" helps
+*almost ____*: it fits a thing that happens step by step. Something can be *almost obsolete*. *Almost primordial* makes no sense.
+
+### Degrees
+*outdated, old-fashioned* (still used by some) → *obsolescent* (**going** out) → **obsolete** (out) → *extinct* (dead: used of animals)
+
+### In your field
+Mercury arc rectifiers are obsolete: thyristors have replaced them. *Planned obsolescence* = a product made so that it will soon be out of date.
+
+```remember
+**obsolete** = out of habit, no longer used. Old alone is not enough.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-086', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40302,15 +49276,65 @@ The film camera is almost ____ today; hardly anyone uses one.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the one word for: a false name used by a writer', 'Choose the one word for: a false name used by a writer
-', '**The picture:** *pseudo* (false) + *onyma* (name).
+', '**Answer: (D) Pseudonym.**
 
-**The other options:** *Synonym* = same meaning, *antonym* = opposite meaning, *epitaph* = words over a tomb.
+### The idea, as a story
+*Pseudes* = **false**, *onyma* = **name**. The great Assamese and Indian writers often had one: Lakshminath Bezbaroa wrote funny pieces as *Kripabar Barbarua*. Dhanpat Rai wrote as *Premchand*. Samuel Clemens became *Mark Twain*. Why? To be free, to hide from the government, or just for fun.
+
+### This question
+A false name used by a writer → **pseudonym**. Option **(D)**.
+
+### Why not the others
+Three options share the tail *-onym* = name, word:
+
+| Word | Front | Meaning |
+|---|---|---|
+| syn**onym** (A) | together, same | same meaning |
+| ant**onym** (B) | against | opposite meaning |
+| pseud**onym** (D) | false | false name |
+
+- **(C) Epitaph** = words on a tomb. It is about a writer''s last text, not his name.
+
+### More of this tail
+*an**onym**ous* = without a name; *hom**onym*** = same sound, other meaning; *acr**onym*** = made of first letters: *RADAR*; *ep**onym*** = named after a person: *volt, ampere*.
+
+### Pen name, alias
+*Pen name* and *nom de plume* are the same as pseudonym. *Alias* is for criminals and films: *Raju alias Chotu*.
+
+```remember
+**pseudo (false) + onym (name)**. *anonymous* = **no** name.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-087', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the one word for: a false name used by a writer'), stem_md = 'Choose the one word for: a false name used by a writer
-', solution_md = '**The picture:** *pseudo* (false) + *onyma* (name).
+', solution_md = '**Answer: (D) Pseudonym.**
 
-**The other options:** *Synonym* = same meaning, *antonym* = opposite meaning, *epitaph* = words over a tomb.
+### The idea, as a story
+*Pseudes* = **false**, *onyma* = **name**. The great Assamese and Indian writers often had one: Lakshminath Bezbaroa wrote funny pieces as *Kripabar Barbarua*. Dhanpat Rai wrote as *Premchand*. Samuel Clemens became *Mark Twain*. Why? To be free, to hide from the government, or just for fun.
+
+### This question
+A false name used by a writer → **pseudonym**. Option **(D)**.
+
+### Why not the others
+Three options share the tail *-onym* = name, word:
+
+| Word | Front | Meaning |
+|---|---|---|
+| syn**onym** (A) | together, same | same meaning |
+| ant**onym** (B) | against | opposite meaning |
+| pseud**onym** (D) | false | false name |
+
+- **(C) Epitaph** = words on a tomb. It is about a writer''s last text, not his name.
+
+### More of this tail
+*an**onym**ous* = without a name; *hom**onym*** = same sound, other meaning; *acr**onym*** = made of first letters: *RADAR*; *ep**onym*** = named after a person: *volt, ampere*.
+
+### Pen name, alias
+*Pen name* and *nom de plume* are the same as pseudonym. *Alias* is for criminals and films: *Raju alias Chotu*.
+
+```remember
+**pseudo (false) + onym (name)**. *anonymous* = **no** name.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-087', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40336,15 +49360,69 @@ The film camera is almost ____ today; hardly anyone uses one.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the one word for: a person who believes things too easily', 'Choose the one word for: a person who believes things too easily
-', '**The picture:** *credere* = to believe.
+', '**Answer: (B) Credulous.**
 
-**The other options:** *Credible* = can be believed (a credible witness). *Creditable* = deserving praise.
+### The idea, as a story
+*Credere* = to **believe**. A man at the bus stand sells a stone "that cures sugar and brings a son". Someone buys it. He is *credulous*: his belief is too cheap.
+
+The same root is in *credit* (the bank believes you will pay), *creed* (what one believes), *in**cred**ible* (can''t be believed).
+
+### This question
+Believes too easily → **credulous**. Option **(B)**.
+
+### Why not the others
+- **(A) Credible** = **can be believed**: a credible witness. The main trap. *Credible* is said of the **speaker** or the story, *credulous* of the **listener**.
+- **(C) Creditable** = deserves **credit**, praise: *a creditable performance*.
+- **(D) Cruel** is only a similar beginning.
+
+### See all three in one sentence
+*The **credible** witness spoke before a **credulous** crowd, and the police did a **creditable** job.*
+
+### Endings give the hint
+- *-ible, -able* = can be ...
+- *-ulous, -ous* = full of ...: *credulous* = full of belief
+
+### With "not"
+*incredible* = unbelievable (a story), *incredulous* = doesn''t believe (a person): *He looked at me with an incredulous smile.*
+
+Similar: *gullible, naive*.
+
+```remember
+Story is **credible**, listener is **credulous**, good work is **creditable**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-088', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the one word for: a person who believes things too easily'), stem_md = 'Choose the one word for: a person who believes things too easily
-', solution_md = '**The picture:** *credere* = to believe.
+', solution_md = '**Answer: (B) Credulous.**
 
-**The other options:** *Credible* = can be believed (a credible witness). *Creditable* = deserving praise.
+### The idea, as a story
+*Credere* = to **believe**. A man at the bus stand sells a stone "that cures sugar and brings a son". Someone buys it. He is *credulous*: his belief is too cheap.
+
+The same root is in *credit* (the bank believes you will pay), *creed* (what one believes), *in**cred**ible* (can''t be believed).
+
+### This question
+Believes too easily → **credulous**. Option **(B)**.
+
+### Why not the others
+- **(A) Credible** = **can be believed**: a credible witness. The main trap. *Credible* is said of the **speaker** or the story, *credulous* of the **listener**.
+- **(C) Creditable** = deserves **credit**, praise: *a creditable performance*.
+- **(D) Cruel** is only a similar beginning.
+
+### See all three in one sentence
+*The **credible** witness spoke before a **credulous** crowd, and the police did a **creditable** job.*
+
+### Endings give the hint
+- *-ible, -able* = can be ...
+- *-ulous, -ous* = full of ...: *credulous* = full of belief
+
+### With "not"
+*incredible* = unbelievable (a story), *incredulous* = doesn''t believe (a person): *He looked at me with an incredulous smile.*
+
+Similar: *gullible, naive*.
+
+```remember
+Story is **credible**, listener is **credulous**, good work is **creditable**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-088', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40370,15 +49448,63 @@ The film camera is almost ____ today; hardly anyone uses one.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word opposite in meaning to: Botch', 'Choose the word opposite in meaning to: Botch
-', '**The picture:** botch = spoil a job by careless work; rectify = make it straight again.
+', '**Answer: (B) Rectify.**
 
-**The other options:** *Spoil* is the same meaning. *Forsake* = abandon, *Rebuke* = scold.
+### The idea, as a story
+A cheap electrician comes. He joins two wires with a bit of cloth tape, breaks the plaster, and says "Done!" At night it sparks. He has *botched* the job. Next day a good one comes, opens all of it, does it again and makes it right: he *rectifies* it. *Rectus* = **straight, right**.
+
+You know him well: a **rectifier** makes the crooked AC straight: DC.
+
+### This question
+Spoil by bad work ↔ make right → **rectify**. Option **(B)**.
+
+### Why not the others
+- **(A) Spoil** is the synonym: the main trap.
+- **(C) Forsake** = to leave someone in need: *He forsook his friends.*
+- **(D) Rebuke** = to scold. One rebukes the electrician, but this doesn''t repair the wire.
+
+### More "rect"
+*cor**rect***, *di**rect*** (straight), *e**rect*** (straight up), *rectangle* (right angles), *rectitude* (straight conduct).
+
+### More words for bad work
+*bungle, mess up, make a hash of, mar*. And for good repair: *mend, set right, remedy, amend*.
+
+### Use it
+*Please rectify the mistake in my admit card.* A useful office sentence. *A botched operation* is seen in newspapers.
+
+```remember
+**rectify** = make straight (**rectifier!**). **botch** = spoil by clumsy work.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-089', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Botch'), stem_md = 'Choose the word opposite in meaning to: Botch
-', solution_md = '**The picture:** botch = spoil a job by careless work; rectify = make it straight again.
+', solution_md = '**Answer: (B) Rectify.**
 
-**The other options:** *Spoil* is the same meaning. *Forsake* = abandon, *Rebuke* = scold.
+### The idea, as a story
+A cheap electrician comes. He joins two wires with a bit of cloth tape, breaks the plaster, and says "Done!" At night it sparks. He has *botched* the job. Next day a good one comes, opens all of it, does it again and makes it right: he *rectifies* it. *Rectus* = **straight, right**.
+
+You know him well: a **rectifier** makes the crooked AC straight: DC.
+
+### This question
+Spoil by bad work ↔ make right → **rectify**. Option **(B)**.
+
+### Why not the others
+- **(A) Spoil** is the synonym: the main trap.
+- **(C) Forsake** = to leave someone in need: *He forsook his friends.*
+- **(D) Rebuke** = to scold. One rebukes the electrician, but this doesn''t repair the wire.
+
+### More "rect"
+*cor**rect***, *di**rect*** (straight), *e**rect*** (straight up), *rectangle* (right angles), *rectitude* (straight conduct).
+
+### More words for bad work
+*bungle, mess up, make a hash of, mar*. And for good repair: *mend, set right, remedy, amend*.
+
+### Use it
+*Please rectify the mistake in my admit card.* A useful office sentence. *A botched operation* is seen in newspapers.
+
+```remember
+**rectify** = make straight (**rectifier!**). **botch** = spoil by clumsy work.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-089', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40404,15 +49530,69 @@ The film camera is almost ____ today; hardly anyone uses one.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word opposite in meaning to: Resolute', 'Choose the word opposite in meaning to: Resolute
-', '**The picture:** resolute = the matter is resolved in the mind, no doubt left. The opposite wavers or falters.
+', '**Answer: (C) Wavering.**
 
-**The other options:** *Determined* is the same meaning. *Resentful* (angry inside) only looks alike.
+### The idea, as a story
+On 1 January everybody makes a *resolution*: "From today I get up at five!" The matter is **solved** in the mind (*re-**solve***). The *resolute* person gets up at five on 2 January as well, and in the rain on the 20th.
+
+The other one lies in bed: "Shall I? Shan''t I?" His will moves like a **wave**: he is *wavering*.
+
+### This question
+Firm ↔ moving here and there → **wavering**. Option **(C)**.
+
+### Why not the others
+- **(A) Determined** is the synonym.
+- **(B) Resentful** is a look-alike with *res-*: it means angry inside for a long time.
+- **(D) Loud**: a resolute person can speak quite softly.
+
+### Picture words for a weak will
+- **waver**: like a flame in the wind
+- **falter**: like a man whose foot slips
+- **vacillate**: swings like a pendulum
+- **hesitate**: stops before the door
+- **dither**: runs about and decides nothing
+
+And for a strong will: *firm, steadfast, unwavering, adamant* (hard as diamond), *dogged*.
+
+### Related forms
+*resolve* (verb and noun), *resolution*, *resolute*, *ir-resolute* = undecided. In your paper *irresolute* could also stand as the answer.
+
+```remember
+**resolute** = the matter is **solved** in the mind. Opposite: **wavering, irresolute**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-090', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word opposite in meaning to: Resolute'), stem_md = 'Choose the word opposite in meaning to: Resolute
-', solution_md = '**The picture:** resolute = the matter is resolved in the mind, no doubt left. The opposite wavers or falters.
+', solution_md = '**Answer: (C) Wavering.**
 
-**The other options:** *Determined* is the same meaning. *Resentful* (angry inside) only looks alike.
+### The idea, as a story
+On 1 January everybody makes a *resolution*: "From today I get up at five!" The matter is **solved** in the mind (*re-**solve***). The *resolute* person gets up at five on 2 January as well, and in the rain on the 20th.
+
+The other one lies in bed: "Shall I? Shan''t I?" His will moves like a **wave**: he is *wavering*.
+
+### This question
+Firm ↔ moving here and there → **wavering**. Option **(C)**.
+
+### Why not the others
+- **(A) Determined** is the synonym.
+- **(B) Resentful** is a look-alike with *res-*: it means angry inside for a long time.
+- **(D) Loud**: a resolute person can speak quite softly.
+
+### Picture words for a weak will
+- **waver**: like a flame in the wind
+- **falter**: like a man whose foot slips
+- **vacillate**: swings like a pendulum
+- **hesitate**: stops before the door
+- **dither**: runs about and decides nothing
+
+And for a strong will: *firm, steadfast, unwavering, adamant* (hard as diamond), *dogged*.
+
+### Related forms
+*resolve* (verb and noun), *resolution*, *resolute*, *ir-resolute* = undecided. In your paper *irresolute* could also stand as the answer.
+
+```remember
+**resolute** = the matter is **solved** in the mind. Opposite: **wavering, irresolute**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-090', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40438,15 +49618,67 @@ The film camera is almost ____ today; hardly anyone uses one.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to: Primordial', 'Choose the word nearest in meaning to: Primordial
-', '**The picture:** *primus* (first) + *ordiri* (to begin).
+', '**Answer: (C) Existing from the beginning.**
 
-**The other options:** In AEGCL 2023 the right option was *Elementary*, in its sense of *first and basic*.
+### The idea, as a story
+*Primus* = **first**, *ordiri* = to **begin**. *Primordial* = there from the first beginning. Scientists speak of the *primordial soup*: the warm sea of the young earth in which life may have begun, almost four billion years ago. Before animals, before trees, before anything: *primordial*.
+
+### This question
+*First* + *begin* → **existing from the beginning**. Option **(C)**.
+
+### Why not the others
+- **(A) Of low quality** thinks of *primitive*, which people often use as an insult.
+- **(B) Gloomy** comes from the picture of a dark old forest: a feeling, not the meaning.
+- **(D) Most expensive** thinks of *prime*, *premium*. It is the same root *first*, but "first in quality".
+
+### The "first" family
+| Word | First in ... |
+|---|---|
+| prime minister | rank |
+| primary school | order |
+| primitive | time: early, simple |
+| primeval | the first age: *primeval forest* |
+| **primordial** | the very beginning |
+| primer | first book; first coat of paint |
+
+### In APSC
+In the AEGCL 2023 paper the accepted meaning was *Elementary*: *first and basic*, like the elements. So if "existing from the beginning" isn''t offered, look for *basic, original, elementary*.
+
+```remember
+**prim (first) + ordi (begin)** → **primordial** = from the very beginning.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'gsv-p-091', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to: Primordial'), stem_md = 'Choose the word nearest in meaning to: Primordial
-', solution_md = '**The picture:** *primus* (first) + *ordiri* (to begin).
+', solution_md = '**Answer: (C) Existing from the beginning.**
 
-**The other options:** In AEGCL 2023 the right option was *Elementary*, in its sense of *first and basic*.
+### The idea, as a story
+*Primus* = **first**, *ordiri* = to **begin**. *Primordial* = there from the first beginning. Scientists speak of the *primordial soup*: the warm sea of the young earth in which life may have begun, almost four billion years ago. Before animals, before trees, before anything: *primordial*.
+
+### This question
+*First* + *begin* → **existing from the beginning**. Option **(C)**.
+
+### Why not the others
+- **(A) Of low quality** thinks of *primitive*, which people often use as an insult.
+- **(B) Gloomy** comes from the picture of a dark old forest: a feeling, not the meaning.
+- **(D) Most expensive** thinks of *prime*, *premium*. It is the same root *first*, but "first in quality".
+
+### The "first" family
+| Word | First in ... |
+|---|---|
+| prime minister | rank |
+| primary school | order |
+| primitive | time: early, simple |
+| primeval | the first age: *primeval forest* |
+| **primordial** | the very beginning |
+| primer | first book; first coat of paint |
+
+### In APSC
+In the AEGCL 2023 paper the accepted meaning was *Elementary*: *first and basic*, like the elements. So if "existing from the beginning" isn''t offered, look for *basic, original, elementary*.
+
+```remember
+**prim (first) + ordi (begin)** → **primordial** = from the very beginning.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'gsv-p-091', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40474,17 +49706,59 @@ The film camera is almost ____ today; hardly anyone uses one.
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to the word in bold: Only bona fide residents can apply for the card.', 'Choose the word nearest in meaning to the word in bold:
 
 Only **bona fide** residents can apply for the card.
-', '**The picture:** *bona fide* = in good faith: real, not false.
+', '**Answer: (D) Genuine.**
 
-**The other options:** *Faithful* is the trap from the word *faith*. *Local* is already in *residents*.
+### The idea, as a story
+Latin: *bona* = good, *fides* = **faith**. In a court of old Rome one asked: did he act *bona fide*, "in good faith", or was it a trick? From there: a *bona fide* thing is **real, honest, no trick**.
+
+*Bona* you know from *bonus* (a good thing extra), *fide* from *con**fide**nce* and *Fido*, the faithful dog''s name.
+
+### This question
+Only real residents can apply, not people with a false address → **genuine**. Option **(D)**.
+
+### Why not the others
+- **(B) Faithful** is the main trap: the word *faith* is in it. But *faithful residents* would mean loyal ones. The card office doesn''t test loyalty.
+- **(A) Local** fits the scene, but *resident* already says it. And the word doesn''t mean it.
+- **(C) Wealthy** thinks of *bonus* and *goods*.
+
+### Its bad twin
+*mala fide* = in **bad** faith: *a mala fide transfer* = made in order to punish. You''ll see both in office orders and court news.
+
+### More Latin that offices love
+*ad hoc* (for this purpose only), *ex officio* (by virtue of the post), *pro rata* (in proportion), *status quo* (as it stands), *sine die* (without a fixed day).
+
+```remember
+**bona fide = good faith = genuine**. **mala fide** = with a bad intention.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-092', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to the word in bold: Only bona fide residents can apply for the card.'), stem_md = 'Choose the word nearest in meaning to the word in bold:
 
 Only **bona fide** residents can apply for the card.
-', solution_md = '**The picture:** *bona fide* = in good faith: real, not false.
+', solution_md = '**Answer: (D) Genuine.**
 
-**The other options:** *Faithful* is the trap from the word *faith*. *Local* is already in *residents*.
+### The idea, as a story
+Latin: *bona* = good, *fides* = **faith**. In a court of old Rome one asked: did he act *bona fide*, "in good faith", or was it a trick? From there: a *bona fide* thing is **real, honest, no trick**.
+
+*Bona* you know from *bonus* (a good thing extra), *fide* from *con**fide**nce* and *Fido*, the faithful dog''s name.
+
+### This question
+Only real residents can apply, not people with a false address → **genuine**. Option **(D)**.
+
+### Why not the others
+- **(B) Faithful** is the main trap: the word *faith* is in it. But *faithful residents* would mean loyal ones. The card office doesn''t test loyalty.
+- **(A) Local** fits the scene, but *resident* already says it. And the word doesn''t mean it.
+- **(C) Wealthy** thinks of *bonus* and *goods*.
+
+### Its bad twin
+*mala fide* = in **bad** faith: *a mala fide transfer* = made in order to punish. You''ll see both in office orders and court news.
+
+### More Latin that offices love
+*ad hoc* (for this purpose only), *ex officio* (by virtue of the post), *pro rata* (in proportion), *status quo* (as it stands), *sine die* (without a fixed day).
+
+```remember
+**bona fide = good faith = genuine**. **mala fide** = with a bad intention.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-092', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40578,17 +49852,75 @@ The person suffers, and suffers because of meddling. Option **(B)**.
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the phrase in bold: My brother has left the city for good.', 'Choose the correct meaning of the phrase in bold:
 
 My brother has left the city **for good**.
-', '**The picture:** Nothing to do with goodness: for good = for ever.
+', '**Answer: (C) For ever.**
 
-**The other options:** The first two options play on the word *good*. That is the trap.
+### The idea, as a story
+Two brothers at the station. One says: "I''m going to Bangalore for a week." The other: "I''m going **for good**." Mother begins to cry at the second one only. She knows: he won''t come back to live here.
+
+The phrase was once longer: *for good and all* = once and for all.
+
+### This question
+*has left the city for good* → **for ever**. Option **(C)**.
+
+### Why not the others
+- **(A) For a better job** and **(B) For a good reason** play with the word *good*. This is the trap. They could even be true, but *for good* doesn''t say why he left. It says **how long**.
+- **(D) For a few days** is the opposite.
+
+### Little phrases with "for"
+| Phrase | Meaning |
+|---|---|
+| for good | for ever |
+| for the time being | only for now |
+| for now | at this moment |
+| for once | this one time |
+| for ages | since very long |
+| for the sake of | because of love for |
+
+### Use it
+*He gave up smoking **for good**.* *The old bridge was closed for good.* It usually comes with *leave, go, stop, close, give up*.
+
+A close friend: *once and for all* = finally: *Let''s settle this once and for all.*
+
+```remember
+**for good = for ever**. It answers "how long?", not "why?".
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-094', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the phrase in bold: My brother has left the city for good.'), stem_md = 'Choose the correct meaning of the phrase in bold:
 
 My brother has left the city **for good**.
-', solution_md = '**The picture:** Nothing to do with goodness: for good = for ever.
+', solution_md = '**Answer: (C) For ever.**
 
-**The other options:** The first two options play on the word *good*. That is the trap.
+### The idea, as a story
+Two brothers at the station. One says: "I''m going to Bangalore for a week." The other: "I''m going **for good**." Mother begins to cry at the second one only. She knows: he won''t come back to live here.
+
+The phrase was once longer: *for good and all* = once and for all.
+
+### This question
+*has left the city for good* → **for ever**. Option **(C)**.
+
+### Why not the others
+- **(A) For a better job** and **(B) For a good reason** play with the word *good*. This is the trap. They could even be true, but *for good* doesn''t say why he left. It says **how long**.
+- **(D) For a few days** is the opposite.
+
+### Little phrases with "for"
+| Phrase | Meaning |
+|---|---|
+| for good | for ever |
+| for the time being | only for now |
+| for now | at this moment |
+| for once | this one time |
+| for ages | since very long |
+| for the sake of | because of love for |
+
+### Use it
+*He gave up smoking **for good**.* *The old bridge was closed for good.* It usually comes with *leave, go, stop, close, give up*.
+
+A close friend: *once and for all* = finally: *Let''s settle this once and for all.*
+
+```remember
+**for good = for ever**. It answers "how long?", not "why?".
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-094', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40754,17 +50086,63 @@ One thing on offer, take it or leave it = **no real choice**. Option **(A)**.
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom in bold: The news of the transfer came like a bolt from the blue.', 'Choose the correct meaning of the idiom in bold:
 
 The news of the transfer came like **a bolt from the blue**.
-', '**The picture:** A bolt of lightning from a clear blue sky.
+', '**Answer: (C) A sudden shock.**
 
-**The other options:** *A stormy night* is literal. The point is that nobody expected it.
+### The idea, as a story
+A clear afternoon, not one cloud. You are drying paddy in the yard. Then **CRACK**: lightning from the blue sky! A *bolt* is a flash of lightning (*thunderbolt*), *the blue* is the sky. With dark clouds you would have been ready. That it came from **blue** sky is the whole point.
+
+### This question
+News that nobody expected, and a hard one → **a sudden shock**. Option **(C)**.
+
+### Why not the others
+- **(D) A stormy night** is literal, and even wrong as a picture: there is no storm in the idiom.
+- **(A) A welcome gift** is also a surprise. But a bolt burns; it is used for **bad** surprises. For a good one we say *a godsend*, *manna from heaven*.
+- **(B) A slow change** is the opposite of a flash.
+
+### Its relatives
+- *out of the blue* = suddenly, good or bad: *She phoned me out of the blue.*
+- *thunderstruck* = so surprised that one can''t speak
+- *like lightning* = very fast
+
+So: *out of the blue* tells only **sudden**; *a bolt from the blue* tells **sudden + shocking**.
+
+### Use it
+*His resignation came like a bolt from the blue.*
+
+```remember
+Lightning from a **clear** sky: nobody was ready → **a sudden shock**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-097', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom in bold: The news of the transfer came like a bolt from the blue.'), stem_md = 'Choose the correct meaning of the idiom in bold:
 
 The news of the transfer came like **a bolt from the blue**.
-', solution_md = '**The picture:** A bolt of lightning from a clear blue sky.
+', solution_md = '**Answer: (C) A sudden shock.**
 
-**The other options:** *A stormy night* is literal. The point is that nobody expected it.
+### The idea, as a story
+A clear afternoon, not one cloud. You are drying paddy in the yard. Then **CRACK**: lightning from the blue sky! A *bolt* is a flash of lightning (*thunderbolt*), *the blue* is the sky. With dark clouds you would have been ready. That it came from **blue** sky is the whole point.
+
+### This question
+News that nobody expected, and a hard one → **a sudden shock**. Option **(C)**.
+
+### Why not the others
+- **(D) A stormy night** is literal, and even wrong as a picture: there is no storm in the idiom.
+- **(A) A welcome gift** is also a surprise. But a bolt burns; it is used for **bad** surprises. For a good one we say *a godsend*, *manna from heaven*.
+- **(B) A slow change** is the opposite of a flash.
+
+### Its relatives
+- *out of the blue* = suddenly, good or bad: *She phoned me out of the blue.*
+- *thunderstruck* = so surprised that one can''t speak
+- *like lightning* = very fast
+
+So: *out of the blue* tells only **sudden**; *a bolt from the blue* tells **sudden + shocking**.
+
+### Use it
+*His resignation came like a bolt from the blue.*
+
+```remember
+Lightning from a **clear** sky: nobody was ready → **a sudden shock**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-097', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40792,17 +50170,63 @@ The news of the transfer came like **a bolt from the blue**.
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom in bold: The leaders signed the paper, but the rank and file were unhappy.', 'Choose the correct meaning of the idiom in bold:
 
 The leaders signed the paper, but **the rank and file** were unhappy.
-', '**The picture:** Soldiers stand in ranks and files; the officers stand outside.
+', '**Answer: (D) The ordinary members.**
 
-**The other options:** *Office papers* comes from the other meaning of *file*. *Leaders ... but* in the sentence also points to the ordinary members.
+### The idea, as a story
+Soldiers on the parade ground. Those who stand side by side make a **rank** (a row, from left to right). Those who stand one behind the other make a **file** (as in *Indian file*). In this great square stand the ordinary soldiers. The officers walk **outside** it.
+
+So *the rank and file* = everybody inside the square: the ordinary people of an organisation.
+
+### This question
+*The **leaders** signed, **but** the rank and file were unhappy* → the others: **the ordinary members**. Option **(D)**.
+
+### Why not the others
+- **(A) The officers** thinks of *rank* = high rank. The main trap: it is exactly the opposite group.
+- **(B) The office papers** thinks of *file* = folder. Papers can''t be unhappy.
+- **(C) The queue at the gate** thinks of *file* = line.
+
+### "But" is a turning point
+Leaders / but / rank and file. *But* puts two different groups against each other. If one side is the leaders, the other can''t be the officers.
+
+### Use it
+*The union leader has lost the trust of the rank and file.* It is used of armies, parties, unions, the police.
+
+Similar: *the grass roots* = ordinary people at the bottom: *grass-roots workers*. Opposite: *top brass* = the highest officers.
+
+```remember
+In **ranks and files** stand the ordinary soldiers → **ordinary members**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-098', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom in bold: The leaders signed the paper, but the rank and file were unhappy.'), stem_md = 'Choose the correct meaning of the idiom in bold:
 
 The leaders signed the paper, but **the rank and file** were unhappy.
-', solution_md = '**The picture:** Soldiers stand in ranks and files; the officers stand outside.
+', solution_md = '**Answer: (D) The ordinary members.**
 
-**The other options:** *Office papers* comes from the other meaning of *file*. *Leaders ... but* in the sentence also points to the ordinary members.
+### The idea, as a story
+Soldiers on the parade ground. Those who stand side by side make a **rank** (a row, from left to right). Those who stand one behind the other make a **file** (as in *Indian file*). In this great square stand the ordinary soldiers. The officers walk **outside** it.
+
+So *the rank and file* = everybody inside the square: the ordinary people of an organisation.
+
+### This question
+*The **leaders** signed, **but** the rank and file were unhappy* → the others: **the ordinary members**. Option **(D)**.
+
+### Why not the others
+- **(A) The officers** thinks of *rank* = high rank. The main trap: it is exactly the opposite group.
+- **(B) The office papers** thinks of *file* = folder. Papers can''t be unhappy.
+- **(C) The queue at the gate** thinks of *file* = line.
+
+### "But" is a turning point
+Leaders / but / rank and file. *But* puts two different groups against each other. If one side is the leaders, the other can''t be the officers.
+
+### Use it
+*The union leader has lost the trust of the rank and file.* It is used of armies, parties, unions, the police.
+
+Similar: *the grass roots* = ordinary people at the bottom: *grass-roots workers*. Opposite: *top brass* = the highest officers.
+
+```remember
+In **ranks and files** stand the ordinary soldiers → **ordinary members**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-098', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -40896,15 +50320,73 @@ A flag that cannot come down = **refusing to give in**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom: To take to heart', 'Choose the correct meaning of the idiom: To take to heart
-', '**The picture:** The words go in and stay there.
+', '**Answer: (C) To be deeply hurt by.**
 
-**The other options:** The options play on *heart* = love and *by heart* = memory.
+### The idea, as a story
+A teacher says in passing: "Your handwriting is like a crab''s walk." The class laughs and forgets it. One boy doesn''t. The words go in, down to the heart, and stay there for years. He *took it to heart*.
+
+### This question
+The words stay and hurt → **to be deeply hurt by**. Option **(C)**.
+
+### Why not the others
+- **(B) To learn by heart** is the main trap: only one small word is different. *By heart* = in the memory: *learn the formula **by** heart*.
+- **(A) To like very much** would be *to lose one''s heart to*, or *to take to somebody*.
+- **(D) To fall in love** also plays with heart = love.
+
+### The heart family
+| Idiom | Meaning |
+|---|---|
+| take **to** heart | be deeply affected by |
+| learn **by** heart | memorise |
+| take heart | get new courage |
+| lose heart | lose courage |
+| have a change of heart | think differently, more kindly |
+| wear one''s heart on one''s sleeve | show all feelings |
+| heart and soul | with full energy |
+
+*Take heart* and *take to heart*: the little *to* turns comfort into pain!
+
+### Use it
+*Don''t take his words to heart; he was only joking.* It can also mean "take seriously": *She took the advice to heart.*
+
+```remember
+**to heart** = it goes in and hurts. **by heart** = in memory. **take heart** = courage.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-100', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom: To take to heart'), stem_md = 'Choose the correct meaning of the idiom: To take to heart
-', solution_md = '**The picture:** The words go in and stay there.
+', solution_md = '**Answer: (C) To be deeply hurt by.**
 
-**The other options:** The options play on *heart* = love and *by heart* = memory.
+### The idea, as a story
+A teacher says in passing: "Your handwriting is like a crab''s walk." The class laughs and forgets it. One boy doesn''t. The words go in, down to the heart, and stay there for years. He *took it to heart*.
+
+### This question
+The words stay and hurt → **to be deeply hurt by**. Option **(C)**.
+
+### Why not the others
+- **(B) To learn by heart** is the main trap: only one small word is different. *By heart* = in the memory: *learn the formula **by** heart*.
+- **(A) To like very much** would be *to lose one''s heart to*, or *to take to somebody*.
+- **(D) To fall in love** also plays with heart = love.
+
+### The heart family
+| Idiom | Meaning |
+|---|---|
+| take **to** heart | be deeply affected by |
+| learn **by** heart | memorise |
+| take heart | get new courage |
+| lose heart | lose courage |
+| have a change of heart | think differently, more kindly |
+| wear one''s heart on one''s sleeve | show all feelings |
+| heart and soul | with full energy |
+
+*Take heart* and *take to heart*: the little *to* turns comfort into pain!
+
+### Use it
+*Don''t take his words to heart; he was only joking.* It can also mean "take seriously": *She took the advice to heart.*
+
+```remember
+**to heart** = it goes in and hurts. **by heart** = in memory. **take heart** = courage.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-100', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41072,17 +50554,65 @@ Honour kept, shame avoided = **to escape disgrace** (disgrace = loss of respect)
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom in bold: The two families have had bad blood between them for years.', 'Choose the correct meaning of the idiom in bold:
 
 The two families have had **bad blood** between them for years.
-', '**The picture:** An old bitter feeling between two sides.
+', '**Answer: (D) Ill feeling.**
 
-**The other options:** *A disease* is literal.
+### The idea, as a story
+People once thought that feelings live in the **blood**. *Hot-blooded* = quickly angry, *cold-blooded* = without pity. If two families hate each other, their blood is "bad". Grandfather''s quarrel over a pond; the fathers don''t greet each other; the sons don''t know the reason any more, but they feel the same. *Bad blood*.
+
+### This question
+*between them for years* → a feeling between two sides → **ill feeling**. Option **(D)**.
+
+### Why not the others
+- **(A) A disease** is literal. A blood disease isn''t *between* two families.
+- **(B) A marriage** often stands between two families. But a marriage isn''t called bad blood; it is rather what bad blood prevents.
+- **(C) A debt** may be the **cause**. The idiom names the feeling.
+
+### Look at "between"
+*Between* needs something shared by two sides. This throws out the disease at once.
+
+### The blood family
+- *blood is thicker than water* = family comes first
+- *in cold blood* = without feeling, planned
+- *flesh and blood* = own family; a human being
+- *blue blood* = noble birth
+- *new blood* = fresh people in a team
+- *make one''s blood boil* = make very angry
+
+```remember
+**bad blood between A and B** = old **ill feeling**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-103', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom in bold: The two families have had bad blood between them for years.'), stem_md = 'Choose the correct meaning of the idiom in bold:
 
 The two families have had **bad blood** between them for years.
-', solution_md = '**The picture:** An old bitter feeling between two sides.
+', solution_md = '**Answer: (D) Ill feeling.**
 
-**The other options:** *A disease* is literal.
+### The idea, as a story
+People once thought that feelings live in the **blood**. *Hot-blooded* = quickly angry, *cold-blooded* = without pity. If two families hate each other, their blood is "bad". Grandfather''s quarrel over a pond; the fathers don''t greet each other; the sons don''t know the reason any more, but they feel the same. *Bad blood*.
+
+### This question
+*between them for years* → a feeling between two sides → **ill feeling**. Option **(D)**.
+
+### Why not the others
+- **(A) A disease** is literal. A blood disease isn''t *between* two families.
+- **(B) A marriage** often stands between two families. But a marriage isn''t called bad blood; it is rather what bad blood prevents.
+- **(C) A debt** may be the **cause**. The idiom names the feeling.
+
+### Look at "between"
+*Between* needs something shared by two sides. This throws out the disease at once.
+
+### The blood family
+- *blood is thicker than water* = family comes first
+- *in cold blood* = without feeling, planned
+- *flesh and blood* = own family; a human being
+- *blue blood* = noble birth
+- *new blood* = fresh people in a team
+- *make one''s blood boil* = make very angry
+
+```remember
+**bad blood between A and B** = old **ill feeling**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-103', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41110,17 +50640,69 @@ The two families have had **bad blood** between them for years.
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom in bold: The court let him off the hook.', 'Choose the correct meaning of the idiom in bold:
 
 The court let him **off the hook**.
-', '**The picture:** The fish slips off the hook and swims away.
+', '**Answer: (B) Freed him from trouble.**
 
-**The other options:** *Caught him* is the opposite: that is being *on* the hook.
+### The idea, as a story
+The fish has bitten. The hook sits in its mouth, the line is tight, the fisherman smiles. Then a jerk, the fish turns, the hook slips, and it''s gone, back into the deep beel. The fish is **off the hook**.
+
+### This question
+The court let him go → **freed him from trouble**. Option **(B)**.
+
+### Why not the others
+- **(C) Caught him** is the opposite: that is **on** the hook. The main trap, for those who see only *hook*.
+- **(A) Punished him**: courts do punish, so the scene pulls you there. But *let him ...* shows that he was set free.
+- **(D) Called him by phone**: an old telephone is *off the hook* when the receiver isn''t in its place. A funny trap.
+
+### On and off
+Two small words turn everything:
+
+- ***on** the hook* = still responsible: *He is on the hook for two lakhs.*
+- ***off** the hook* = free from it
+
+Similar: *on duty / off duty*, *on the record / off the record*.
+
+### Notice the shade
+*Let off the hook* often means that he **deserved** trouble, but escaped. For an innocent man we say *acquitted* or *cleared*.
+
+Others: *by hook or by crook* = by any means; *hook, line and sinker* = he believed all of it, like a fish that swallows everything.
+
+```remember
+Fish slips **off the hook** = **freed** from trouble. **On** the hook = in it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-104', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom in bold: The court let him off the hook.'), stem_md = 'Choose the correct meaning of the idiom in bold:
 
 The court let him **off the hook**.
-', solution_md = '**The picture:** The fish slips off the hook and swims away.
+', solution_md = '**Answer: (B) Freed him from trouble.**
 
-**The other options:** *Caught him* is the opposite: that is being *on* the hook.
+### The idea, as a story
+The fish has bitten. The hook sits in its mouth, the line is tight, the fisherman smiles. Then a jerk, the fish turns, the hook slips, and it''s gone, back into the deep beel. The fish is **off the hook**.
+
+### This question
+The court let him go → **freed him from trouble**. Option **(B)**.
+
+### Why not the others
+- **(C) Caught him** is the opposite: that is **on** the hook. The main trap, for those who see only *hook*.
+- **(A) Punished him**: courts do punish, so the scene pulls you there. But *let him ...* shows that he was set free.
+- **(D) Called him by phone**: an old telephone is *off the hook* when the receiver isn''t in its place. A funny trap.
+
+### On and off
+Two small words turn everything:
+
+- ***on** the hook* = still responsible: *He is on the hook for two lakhs.*
+- ***off** the hook* = free from it
+
+Similar: *on duty / off duty*, *on the record / off the record*.
+
+### Notice the shade
+*Let off the hook* often means that he **deserved** trouble, but escaped. For an innocent man we say *acquitted* or *cleared*.
+
+Others: *by hook or by crook* = by any means; *hook, line and sinker* = he believed all of it, like a fish that swallows everything.
+
+```remember
+Fish slips **off the hook** = **freed** from trouble. **On** the hook = in it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-104', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41224,17 +50806,71 @@ Peg = the man, hole = the job. **Square peg, round hole = a misfit.** The questi
     VALUES (subj, tid, 'THEORY', 'Which saying fits? Ask her any train time and she tells you without looking. She has the timetable .', 'Which saying fits?
 
 Ask her any train time and she tells you without looking. She has the timetable ____.
-', '**The picture:** So near that she only has to touch it.
+', '**Answer: (A) at her fingertips.**
 
-**The other options:** *at sixes and sevens* would mean the timetable is in confusion.
+### The idea, as a story
+Watch a man who plays the harmonium. He doesn''t look for the keys. His fingers rest on them; each note is only a touch away. In the same way, facts can lie under your fingers: you needn''t open a book.
+
+### This question
+*tells you **without looking*** → she knows it perfectly → **at her fingertips**. Option **(A)**.
+
+### Why not the others
+- **(B) at sixes and sevens** = in confusion. *The office was at sixes and sevens after the shift.* It says the opposite of order.
+- **(C) off the hook** = free from trouble. The timetable is in no trouble.
+- **(D) for good** = for ever. *She has the timetable for good*: that would mean nobody wants it back! The nearest trap in grammar, not in sense.
+
+### Look at the grammar of the gap
+*She has the timetable ____*. We need a phrase of **place**: where does she have it? *At her fingertips.*
+
+### The hand family
+- *at hand* = near
+- *at first hand* = seen by oneself
+- *an old hand* = a person with experience
+- *to know like the back of one''s hand* = know perfectly (a place)
+- *all thumbs* = clumsy
+- *to have one''s finger in every pie* = to be mixed up in everything
+
+### Goal for the exam
+Formulas at your fingertips: say them aloud on the way to the office.
+
+```remember
+Only a touch away, without looking → **at one''s fingertips**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-106', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which saying fits? Ask her any train time and she tells you without looking. She has the timetable .'), stem_md = 'Which saying fits?
 
 Ask her any train time and she tells you without looking. She has the timetable ____.
-', solution_md = '**The picture:** So near that she only has to touch it.
+', solution_md = '**Answer: (A) at her fingertips.**
 
-**The other options:** *at sixes and sevens* would mean the timetable is in confusion.
+### The idea, as a story
+Watch a man who plays the harmonium. He doesn''t look for the keys. His fingers rest on them; each note is only a touch away. In the same way, facts can lie under your fingers: you needn''t open a book.
+
+### This question
+*tells you **without looking*** → she knows it perfectly → **at her fingertips**. Option **(A)**.
+
+### Why not the others
+- **(B) at sixes and sevens** = in confusion. *The office was at sixes and sevens after the shift.* It says the opposite of order.
+- **(C) off the hook** = free from trouble. The timetable is in no trouble.
+- **(D) for good** = for ever. *She has the timetable for good*: that would mean nobody wants it back! The nearest trap in grammar, not in sense.
+
+### Look at the grammar of the gap
+*She has the timetable ____*. We need a phrase of **place**: where does she have it? *At her fingertips.*
+
+### The hand family
+- *at hand* = near
+- *at first hand* = seen by oneself
+- *an old hand* = a person with experience
+- *to know like the back of one''s hand* = know perfectly (a place)
+- *all thumbs* = clumsy
+- *to have one''s finger in every pie* = to be mixed up in everything
+
+### Goal for the exam
+Formulas at your fingertips: say them aloud on the way to the office.
+
+```remember
+Only a touch away, without looking → **at one''s fingertips**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-106', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41404,17 +51040,67 @@ Limelight has **no lemon** in it: it is the light of hot lime (calcium oxide, Ca
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom in bold: The new engineer calls a spade a spade.', 'Choose the correct meaning of the idiom in bold:
 
 The new engineer **calls a spade a spade**.
-', '**The picture:** No sweet name for a plain thing.
+', '**Answer: (D) He speaks frankly.**
 
-**The other options:** *Knows his tools* and *digs well* are literal.
+### The idea, as a story
+A *spade* is a tool for digging. A polite man might say: "that, er, instrument for moving earth". The new engineer says: "It''s a spade." If the wiring is bad, he doesn''t say "it could be a little better". He says: "This wiring is dangerous. Change it."
+
+### This question
+He calls things by their plain name → **he speaks frankly**. Option **(D)**.
+
+### Why not the others
+- **(A) He knows his tools** is the finest trap: he is an *engineer*, and a spade is a tool. The setter chose this person on purpose.
+- **(B) He digs well** is literal.
+- **(C) He repeats himself** because *spade* comes twice. Clever, but no.
+
+### A tip on traps
+In a good idiom question the sentence contains a person or thing that fits the **literal** meaning. If the sentence pushes you strongly to the literal option, be suspicious.
+
+### Its opposite
+*to beat about the bush* = not come to the point. *A euphemism* = a sweet name for a hard thing: *passed away* for *died*.
+
+### Good or bad?
+*Frank, candid, outspoken, straightforward*: mostly praise. *Blunt, rude*: when it hurts.
+
+### Use it
+*Let us call a spade a spade: the project has failed.*
+
+```remember
+A plain name for a plain thing → **speaks frankly**. Opposite: *beat about the bush*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-109', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom in bold: The new engineer calls a spade a spade.'), stem_md = 'Choose the correct meaning of the idiom in bold:
 
 The new engineer **calls a spade a spade**.
-', solution_md = '**The picture:** No sweet name for a plain thing.
+', solution_md = '**Answer: (D) He speaks frankly.**
 
-**The other options:** *Knows his tools* and *digs well* are literal.
+### The idea, as a story
+A *spade* is a tool for digging. A polite man might say: "that, er, instrument for moving earth". The new engineer says: "It''s a spade." If the wiring is bad, he doesn''t say "it could be a little better". He says: "This wiring is dangerous. Change it."
+
+### This question
+He calls things by their plain name → **he speaks frankly**. Option **(D)**.
+
+### Why not the others
+- **(A) He knows his tools** is the finest trap: he is an *engineer*, and a spade is a tool. The setter chose this person on purpose.
+- **(B) He digs well** is literal.
+- **(C) He repeats himself** because *spade* comes twice. Clever, but no.
+
+### A tip on traps
+In a good idiom question the sentence contains a person or thing that fits the **literal** meaning. If the sentence pushes you strongly to the literal option, be suspicious.
+
+### Its opposite
+*to beat about the bush* = not come to the point. *A euphemism* = a sweet name for a hard thing: *passed away* for *died*.
+
+### Good or bad?
+*Frank, candid, outspoken, straightforward*: mostly praise. *Blunt, rude*: when it hurts.
+
+### Use it
+*Let us call a spade a spade: the project has failed.*
+
+```remember
+A plain name for a plain thing → **speaks frankly**. Opposite: *beat about the bush*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-109', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41442,17 +51128,65 @@ The new engineer **calls a spade a spade**.
     VALUES (subj, tid, 'THEORY', 'Which saying fits? He had pushed his partner out of the firm. At the farewell he wiped his eyes. Everyone knew these were .', 'Which saying fits?
 
 He had pushed his partner out of the firm. At the farewell he wiped his eyes. Everyone knew these were ____.
-', '**The picture:** The crocodile weeps while it eats you: false tears.
+', '**Answer: (A) crocodile tears.**
 
-**The other options:** *bad blood* is ill feeling between two sides; it does not run from the eyes.
+### The idea, as a story
+Old travellers told that the crocodile **weeps** while it eats its victim, as if it were sorry. Zoologists have really seen this: when it eats, air is pressed through its head, and the eyes become wet. But sorry? No. It chews on.
+
+### This question
+He himself **pushed** his partner **out**, and now he **wipes his eyes** → false tears → **crocodile tears**. Option **(A)**.
+
+### Why not the others
+- **(B) bad blood** = ill feeling between two sides. There may be a lot of it here. But *these were ...* points to what everybody **saw**: the tears.
+- **(C) his own trumpet**: *to blow one''s own trumpet* = praise oneself.
+- **(D) silver linings** = something good in the trouble.
+
+### The word "these"
+*He wiped his eyes. Everyone knew **these** were ...* *These* goes back to the tears. In a gap question always ask what *this, these, it, they* stands for.
+
+### Animals and falsehood
+- *a wolf in sheep''s clothing* = an enemy who looks harmless
+- *a snake in the grass* = a hidden enemy
+- *to cry wolf* = raise a false alarm
+
+### Use it
+*He shed crocodile tears at the funeral.* The verb is *shed*.
+
+```remember
+The crocodile cries while it eats you → **false tears**. *shed crocodile tears*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-110', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which saying fits? He had pushed his partner out of the firm. At the farewell he wiped his eyes. Everyone knew these were .'), stem_md = 'Which saying fits?
 
 He had pushed his partner out of the firm. At the farewell he wiped his eyes. Everyone knew these were ____.
-', solution_md = '**The picture:** The crocodile weeps while it eats you: false tears.
+', solution_md = '**Answer: (A) crocodile tears.**
 
-**The other options:** *bad blood* is ill feeling between two sides; it does not run from the eyes.
+### The idea, as a story
+Old travellers told that the crocodile **weeps** while it eats its victim, as if it were sorry. Zoologists have really seen this: when it eats, air is pressed through its head, and the eyes become wet. But sorry? No. It chews on.
+
+### This question
+He himself **pushed** his partner **out**, and now he **wipes his eyes** → false tears → **crocodile tears**. Option **(A)**.
+
+### Why not the others
+- **(B) bad blood** = ill feeling between two sides. There may be a lot of it here. But *these were ...* points to what everybody **saw**: the tears.
+- **(C) his own trumpet**: *to blow one''s own trumpet* = praise oneself.
+- **(D) silver linings** = something good in the trouble.
+
+### The word "these"
+*He wiped his eyes. Everyone knew **these** were ...* *These* goes back to the tears. In a gap question always ask what *this, these, it, they* stands for.
+
+### Animals and falsehood
+- *a wolf in sheep''s clothing* = an enemy who looks harmless
+- *a snake in the grass* = a hidden enemy
+- *to cry wolf* = raise a false alarm
+
+### Use it
+*He shed crocodile tears at the funeral.* The verb is *shed*.
+
+```remember
+The crocodile cries while it eats you → **false tears**. *shed crocodile tears*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-110', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41768,17 +51502,71 @@ An electrical engineer knows this better than a tailor. A loose terminal has a h
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom in bold: The hospital bill cost us an arm and a leg.', 'Choose the correct meaning of the idiom in bold:
 
 The hospital bill **cost us an arm and a leg**.
-', '**The picture:** The price is part of your body.
+', '**Answer: (A) Was very expensive.**
 
-**The other options:** The hospital in the sentence is there to pull you to the literal meaning.
+### The idea, as a story
+Imagine a shop without price tags. The shopkeeper looks at you and says: "One arm and one leg, please." Would you pay? It is the highest price a body can give. Of course nobody pays so; it is only a strong way to say **far too much**.
+
+(Where it comes from is not known for sure. The nice tale about painters who charged extra for arms and legs has no proof.)
+
+### This question
+A bill that hurts → **was very expensive**. Option **(A)**.
+
+### Why not the others
+- **(B) Was for an operation on the arm** is the main trap, made with care: the bill comes from a **hospital**. The sentence pulls you to the literal sense.
+- **(C) Was paid in two parts** counts: one arm, one leg = two.
+- **(D) Was wrong** is what one often thinks of a hospital bill, but the idiom doesn''t say it.
+
+### More about prices
+| Dear | Cheap |
+|---|---|
+| cost a fortune, cost the earth | dirt cheap |
+| pay through the nose | for a song |
+| a white elephant (cost + no use) | a steal |
+
+*I bought this bicycle **for a song*** = very cheaply. Many think it means *with music*.
+
+### Grammar
+*It **costs** an arm and a leg; it **cost** an arm and a leg yesterday.* *Cost, cost, cost*: never *costed* here.
+
+```remember
+The price is a part of your body → **very expensive**. **For a song** = very cheap.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-115', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom in bold: The hospital bill cost us an arm and a leg.'), stem_md = 'Choose the correct meaning of the idiom in bold:
 
 The hospital bill **cost us an arm and a leg**.
-', solution_md = '**The picture:** The price is part of your body.
+', solution_md = '**Answer: (A) Was very expensive.**
 
-**The other options:** The hospital in the sentence is there to pull you to the literal meaning.
+### The idea, as a story
+Imagine a shop without price tags. The shopkeeper looks at you and says: "One arm and one leg, please." Would you pay? It is the highest price a body can give. Of course nobody pays so; it is only a strong way to say **far too much**.
+
+(Where it comes from is not known for sure. The nice tale about painters who charged extra for arms and legs has no proof.)
+
+### This question
+A bill that hurts → **was very expensive**. Option **(A)**.
+
+### Why not the others
+- **(B) Was for an operation on the arm** is the main trap, made with care: the bill comes from a **hospital**. The sentence pulls you to the literal sense.
+- **(C) Was paid in two parts** counts: one arm, one leg = two.
+- **(D) Was wrong** is what one often thinks of a hospital bill, but the idiom doesn''t say it.
+
+### More about prices
+| Dear | Cheap |
+|---|---|
+| cost a fortune, cost the earth | dirt cheap |
+| pay through the nose | for a song |
+| a white elephant (cost + no use) | a steal |
+
+*I bought this bicycle **for a song*** = very cheaply. Many think it means *with music*.
+
+### Grammar
+*It **costs** an arm and a leg; it **cost** an arm and a leg yesterday.* *Cost, cost, cost*: never *costed* here.
+
+```remember
+The price is a part of your body → **very expensive**. **For a song** = very cheap.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-115', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41806,17 +51594,67 @@ The hospital bill **cost us an arm and a leg**.
     VALUES (subj, tid, 'THEORY', 'Which saying fits? He missed the bus, and so he met the friend who later gave him a job. .', 'Which saying fits?
 
 He missed the bus, and so he met the friend who later gave him a job. ____.
-', '**The picture:** The edge of the dark cloud shines: some good hides in the trouble.
+', '**Answer: (B) Every cloud has a silver lining.**
 
-**The other options:** Nothing was repaired early here, so it is not the *stitch in time*.
+### The idea, as a story
+Look at a dark cloud when the sun stands behind it. The whole cloud is grey, but its **edge** shines like silver. The poet Milton saw it, and people made a saying of it: even in trouble there is a bright edge.
+
+### This question
+Bad: he missed the bus. Good: **and so** he met the friend who gave him a job. The good grew out of the bad → **Every cloud has a silver lining**. Option **(B)**.
+
+### Why not the others
+- **(A) A stitch in time saves nine** = repair early, and you save work. Nothing was repaired here. It''s also a wise saying, so people take it if they only feel "something wise fits here".
+- **(C) He lost his marbles** = he went mad.
+- **(D) He called a spade a spade** = he spoke frankly.
+
+### Find the shape of the story
+Before you look at the options, draw the story with signs: **− then +**. Now look for a saying with the same shape:
+
+| Shape | Saying |
+|---|---|
+| − then + | silver lining; *a blessing in disguise* |
+| + then − | *pride goes before a fall* |
+| − then worse | *out of the frying pan into the fire* |
+| small care → big saving | *a stitch in time* |
+
+*A blessing in disguise* fits too: something that looked bad and was good.
+
+```remember
+Dark cloud, bright edge: **some good in every trouble**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-116', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which saying fits? He missed the bus, and so he met the friend who later gave him a job. .'), stem_md = 'Which saying fits?
 
 He missed the bus, and so he met the friend who later gave him a job. ____.
-', solution_md = '**The picture:** The edge of the dark cloud shines: some good hides in the trouble.
+', solution_md = '**Answer: (B) Every cloud has a silver lining.**
 
-**The other options:** Nothing was repaired early here, so it is not the *stitch in time*.
+### The idea, as a story
+Look at a dark cloud when the sun stands behind it. The whole cloud is grey, but its **edge** shines like silver. The poet Milton saw it, and people made a saying of it: even in trouble there is a bright edge.
+
+### This question
+Bad: he missed the bus. Good: **and so** he met the friend who gave him a job. The good grew out of the bad → **Every cloud has a silver lining**. Option **(B)**.
+
+### Why not the others
+- **(A) A stitch in time saves nine** = repair early, and you save work. Nothing was repaired here. It''s also a wise saying, so people take it if they only feel "something wise fits here".
+- **(C) He lost his marbles** = he went mad.
+- **(D) He called a spade a spade** = he spoke frankly.
+
+### Find the shape of the story
+Before you look at the options, draw the story with signs: **− then +**. Now look for a saying with the same shape:
+
+| Shape | Saying |
+|---|---|
+| − then + | silver lining; *a blessing in disguise* |
+| + then − | *pride goes before a fall* |
+| − then worse | *out of the frying pan into the fire* |
+| small care → big saving | *a stitch in time* |
+
+*A blessing in disguise* fits too: something that looked bad and was good.
+
+```remember
+Dark cloud, bright edge: **some good in every trouble**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-116', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -41990,17 +51828,65 @@ Tip = 1 part seen, 9 parts hidden. *only the tip of the iceberg* = the real prob
     VALUES (subj, tid, 'THEORY', 'Which saying fits? We had planned a surprise party, but the little brother told her everything. .', 'Which saying fits?
 
 We had planned a surprise party, but the little brother told her everything. ____.
-', '**The picture:** Once the cat jumps out, you cannot hide it again.
+', '**Answer: (A) The cat is out of the bag.**
 
-**The other options:** A *bolt from the blue* is a shock to the person; here the point is that the **secret** is known.
+### The idea, as a story
+At an old market a farmer bought a young pig in a sack. A dishonest seller put a **cat** into the sack instead. If the buyer opened it, the cat jumped out, and the trick was known. You can''t put a cat back into a bag!
+
+(Nobody can prove that the saying comes from there, but the picture is perfect.)
+
+### This question
+A **surprise** party = a secret. The little brother **told her everything** → the secret is out → **The cat is out of the bag**. Option **(A)**.
+
+### Why not the others
+- **(B) It was a bolt from the blue** is the main trap: it belongs to *surprise*. But the point is that there will be **no** surprise any more.
+- **(C) We killed two birds with one stone** = two results with one act.
+- **(D) He nailed his colours to the mast** = he openly refused to give up. A small boy who chatters does no such thing.
+
+### Two other secrets
+- *to spill the beans* = tell a secret
+- *to let the cat out of the bag* = the same, often by mistake
+- *to keep something under one''s hat* = keep it secret
+- *to buy a pig in a poke* (sack) = buy without looking: the other half of the same market story
+
+### Use it
+*Who let the cat out of the bag?*
+
+```remember
+Cat jumps out, can''t go back → **the secret is known**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-119', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which saying fits? We had planned a surprise party, but the little brother told her everything. .'), stem_md = 'Which saying fits?
 
 We had planned a surprise party, but the little brother told her everything. ____.
-', solution_md = '**The picture:** Once the cat jumps out, you cannot hide it again.
+', solution_md = '**Answer: (A) The cat is out of the bag.**
 
-**The other options:** A *bolt from the blue* is a shock to the person; here the point is that the **secret** is known.
+### The idea, as a story
+At an old market a farmer bought a young pig in a sack. A dishonest seller put a **cat** into the sack instead. If the buyer opened it, the cat jumped out, and the trick was known. You can''t put a cat back into a bag!
+
+(Nobody can prove that the saying comes from there, but the picture is perfect.)
+
+### This question
+A **surprise** party = a secret. The little brother **told her everything** → the secret is out → **The cat is out of the bag**. Option **(A)**.
+
+### Why not the others
+- **(B) It was a bolt from the blue** is the main trap: it belongs to *surprise*. But the point is that there will be **no** surprise any more.
+- **(C) We killed two birds with one stone** = two results with one act.
+- **(D) He nailed his colours to the mast** = he openly refused to give up. A small boy who chatters does no such thing.
+
+### Two other secrets
+- *to spill the beans* = tell a secret
+- *to let the cat out of the bag* = the same, often by mistake
+- *to keep something under one''s hat* = keep it secret
+- *to buy a pig in a poke* (sack) = buy without looking: the other half of the same market story
+
+### Use it
+*Who let the cat out of the bag?*
+
+```remember
+Cat jumps out, can''t go back → **the secret is known**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-119', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -42028,17 +51914,73 @@ We had planned a surprise party, but the little brother told her everything. ___
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom in bold: After the storm the linemen worked round the clock.', 'Choose the correct meaning of the idiom in bold:
 
 After the storm the linemen worked **round the clock**.
-', '**The picture:** The hand goes all the way round and does not stop.
+', '**Answer: (B) Day and night.**
 
-**The other options:** *In a circle* is literal. *Only in office hours* is the opposite.
+### The idea, as a story
+Look at the clock on the wall. The hand goes to 6, to 12, to 6 again. It never says: "It''s five, I''m going home." After the storm 300 poles lie on the ground, the hospital is dark. The linemen work like the hand: evening, night, morning.
+
+### This question
+**Day and night**. Option **(B)**.
+
+### Why not the others
+- **(C) In a circle** is literal: *round* = circle. The usual trap.
+- **(D) Only in office hours** is the opposite.
+- **(A) Slowly**: the hand of a clock moves slowly, that''s true. But the idiom is about **not stopping**, not about speed.
+
+### "Round" = through the whole
+- *round the clock* = all 24 hours
+- *all the year round* = all twelve months: *The Brahmaputra flows all the year round.*
+
+You may also read *24/7*: all day, seven days a week.
+
+### In the power sector
+A control room is manned round the clock, in three shifts. As an adjective it takes hyphens: *a **round-the-clock** control room*.
+
+### Clock and time
+- *against the clock* = in a hurry
+- *at the eleventh hour* = in the last moment
+- *in the nick of time* = just before it''s too late
+- *to turn the clock back* = return to old ways
+
+```remember
+The hand never stops → **round the clock = day and night**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-120', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom in bold: After the storm the linemen worked round the clock.'), stem_md = 'Choose the correct meaning of the idiom in bold:
 
 After the storm the linemen worked **round the clock**.
-', solution_md = '**The picture:** The hand goes all the way round and does not stop.
+', solution_md = '**Answer: (B) Day and night.**
 
-**The other options:** *In a circle* is literal. *Only in office hours* is the opposite.
+### The idea, as a story
+Look at the clock on the wall. The hand goes to 6, to 12, to 6 again. It never says: "It''s five, I''m going home." After the storm 300 poles lie on the ground, the hospital is dark. The linemen work like the hand: evening, night, morning.
+
+### This question
+**Day and night**. Option **(B)**.
+
+### Why not the others
+- **(C) In a circle** is literal: *round* = circle. The usual trap.
+- **(D) Only in office hours** is the opposite.
+- **(A) Slowly**: the hand of a clock moves slowly, that''s true. But the idiom is about **not stopping**, not about speed.
+
+### "Round" = through the whole
+- *round the clock* = all 24 hours
+- *all the year round* = all twelve months: *The Brahmaputra flows all the year round.*
+
+You may also read *24/7*: all day, seven days a week.
+
+### In the power sector
+A control room is manned round the clock, in three shifts. As an adjective it takes hyphens: *a **round-the-clock** control room*.
+
+### Clock and time
+- *against the clock* = in a hurry
+- *at the eleventh hour* = in the last moment
+- *in the nick of time* = just before it''s too late
+- *to turn the clock back* = return to old ways
+
+```remember
+The hand never stops → **round the clock = day and night**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-120', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -42066,17 +52008,75 @@ After the storm the linemen worked **round the clock**.
     VALUES (subj, tid, 'THEORY', 'Which saying fits? My grandfather is eighty, but he walks five kilometres every morning. He is .', 'Which saying fits?
 
 My grandfather is eighty, but he walks five kilometres every morning. He is ____.
-', '**The picture:** In very good health.
+', '**Answer: (D) as fit as a fiddle.**
 
-**The other options:** *off the hook* = free from trouble or blame; no blame is spoken of here.
+### The idea, as a story
+Why should a *fiddle* (violin) be healthy? *Fit* once meant "suitable, in good order". A fiddle that is well tuned, every string right, is *fit* to be played. And both words begin with *f*: such pairs stay in the ear: *fit as a fiddle, cool as a cucumber, busy as a bee, dead as a doornail*.
+
+### This question
+*eighty, **but** he walks five kilometres every morning* → in very good health → **as fit as a fiddle**. Option **(D)**.
+
+### Why not the others
+- **(A) at sixes and sevens** = in confusion.
+- **(B) a square peg in a round hole** = a person in the wrong place or job.
+- **(C) off the hook** = free from trouble or blame. No blame here.
+
+### "But" shows the way
+At eighty we expect a weak man. *But* turns it round. So the answer must be about **strength or health**. Only (D) is.
+
+### The as ... as family
+| Quality | As ... as |
+|---|---|
+| calm | cool as a cucumber |
+| light | light as a feather |
+| busy | busy as a bee |
+| clear | clear as crystal |
+| blind | blind as a bat |
+| proud | proud as a peacock |
+| old | old as the hills |
+
+Another health idiom: *in the pink* = in very good health. *Under the weather* = a little ill.
+
+```remember
+Well-tuned fiddle = in perfect order → **in very good health**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsv-p-121', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which saying fits? My grandfather is eighty, but he walks five kilometres every morning. He is .'), stem_md = 'Which saying fits?
 
 My grandfather is eighty, but he walks five kilometres every morning. He is ____.
-', solution_md = '**The picture:** In very good health.
+', solution_md = '**Answer: (D) as fit as a fiddle.**
 
-**The other options:** *off the hook* = free from trouble or blame; no blame is spoken of here.
+### The idea, as a story
+Why should a *fiddle* (violin) be healthy? *Fit* once meant "suitable, in good order". A fiddle that is well tuned, every string right, is *fit* to be played. And both words begin with *f*: such pairs stay in the ear: *fit as a fiddle, cool as a cucumber, busy as a bee, dead as a doornail*.
+
+### This question
+*eighty, **but** he walks five kilometres every morning* → in very good health → **as fit as a fiddle**. Option **(D)**.
+
+### Why not the others
+- **(A) at sixes and sevens** = in confusion.
+- **(B) a square peg in a round hole** = a person in the wrong place or job.
+- **(C) off the hook** = free from trouble or blame. No blame here.
+
+### "But" shows the way
+At eighty we expect a weak man. *But* turns it round. So the answer must be about **strength or health**. Only (D) is.
+
+### The as ... as family
+| Quality | As ... as |
+|---|---|
+| calm | cool as a cucumber |
+| light | light as a feather |
+| busy | busy as a bee |
+| clear | clear as crystal |
+| blind | blind as a bat |
+| proud | proud as a peacock |
+| old | old as the hills |
+
+Another health idiom: *in the pink* = in very good health. *Under the weather* = a little ill.
+
+```remember
+Well-tuned fiddle = in perfect order → **in very good health**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsv-p-121', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -42104,17 +52104,67 @@ My grandfather is eighty, but he walks five kilometres every morning. He is ____
     VALUES (subj, tid, 'THEORY', 'Choose the correct meaning of the idiom in bold: You lent him money again? Have you lost your marbles?', 'Choose the correct meaning of the idiom in bold:
 
 You lent him money again? Have you **lost your marbles**?
-', '**The picture:** Not the glass ones: the sense in your head.
+', '**Answer: (C) Gone mad.**
 
-**The other options:** *Lost a game* is literal. The money in the sentence pulls you to *purse* and *poor*.
+### The idea, as a story
+A boy has a pocket full of glass marbles: they are his treasure and his good order. One day the bag tears, the marbles roll in all directions, and he runs after them like a madman. In this idiom the *marbles* are the **wits**, the good sense in the head. If they roll away, there''s nothing left to think with.
+
+### This question
+*You lent him money **again**?* What a silly thing to do! → **Gone mad**. Option **(C)**.
+
+### Why not the others
+- **(A) Lost a game** is literal: a game of marbles.
+- **(B) Lost your purse** and **(D) Become poor** hang on the word *money* in the first sentence. Good traps, because the friend may well end up poor! But the question is about his **sense**.
+
+### The tone
+*Again?* and *Have you ...?* show surprise and scolding. So the meaning must be a scolding word.
+
+### More ways to say it, all informal
+- *Are you out of your mind?*
+- *He has a screw loose.* (An engineer''s idiom!)
+- *He is off his rocker.*
+- *He isn''t all there.*
+
+The opposite: *He still has all his marbles* = he is old, but his mind is sharp.
+
+You wouldn''t write this in an official letter; it is for friends.
+
+```remember
+Marbles = **wits**. Lost them → **gone mad, lost one''s senses**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-122', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the correct meaning of the idiom in bold: You lent him money again? Have you lost your marbles?'), stem_md = 'Choose the correct meaning of the idiom in bold:
 
 You lent him money again? Have you **lost your marbles**?
-', solution_md = '**The picture:** Not the glass ones: the sense in your head.
+', solution_md = '**Answer: (C) Gone mad.**
 
-**The other options:** *Lost a game* is literal. The money in the sentence pulls you to *purse* and *poor*.
+### The idea, as a story
+A boy has a pocket full of glass marbles: they are his treasure and his good order. One day the bag tears, the marbles roll in all directions, and he runs after them like a madman. In this idiom the *marbles* are the **wits**, the good sense in the head. If they roll away, there''s nothing left to think with.
+
+### This question
+*You lent him money **again**?* What a silly thing to do! → **Gone mad**. Option **(C)**.
+
+### Why not the others
+- **(A) Lost a game** is literal: a game of marbles.
+- **(B) Lost your purse** and **(D) Become poor** hang on the word *money* in the first sentence. Good traps, because the friend may well end up poor! But the question is about his **sense**.
+
+### The tone
+*Again?* and *Have you ...?* show surprise and scolding. So the meaning must be a scolding word.
+
+### More ways to say it, all informal
+- *Are you out of your mind?*
+- *He has a screw loose.* (An engineer''s idiom!)
+- *He is off his rocker.*
+- *He isn''t all there.*
+
+The opposite: *He still has all his marbles* = he is old, but his mind is sharp.
+
+You wouldn''t write this in an official letter; it is for friends.
+
+```remember
+Marbles = **wits**. Lost them → **gone mad, lost one''s senses**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-122', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -42142,17 +52192,85 @@ You lent him money again? Have you **lost your marbles**?
     VALUES (subj, tid, 'THEORY', 'Which spelling is correct? The meeting between the two unions was bitter and .', 'Which spelling is correct?
 
 The meeting between the two unions was bitter and ____.
-', '**The picture:** *acrimony* (bitterness) + *ous*: the *y* turns into *i*, as in *harmony, harmonious*.
+', '**Answer: (C) acrimonious.**
 
-**The other options:** *acrimonous* has lost the *i*, *acrimoneous* has *e* in its place, *acriminious* has lost the *o* of *acrimony*. *Sanctimonious*, which APSC asked, is built in the same way.
+### The idea
+Long words are easy if you build them like bricks. Start from the short one that you know:
+
+*acrimony* = bitterness (*acer, acri-* = sharp: *acrid* smoke, *acid*).
+
+When we add *-ous*, the **y** turns into **i**.
+
+### This question, step by step
+1. acrimony → acrimon**i** + **ous**.
+2. **acrimonious**. Option **(C)**.
+3. Meaning: bitter, full of angry words: *a bitter and acrimonious meeting*. It fits.
+
+### Why not the others
+- **(B) acrimonous** has lost the *i*. The main trap: when we speak fast, we don''t hear it.
+- **(A) acrimoneous** has *e* in place of *i*, as in *erroneous, simultaneous*. Those don''t come from a word in *-y*.
+- **(D) acriminious** changed the *o* of *acrim**o**ny* into *i*, perhaps thinking of *criminal*.
+
+### The same step everywhere
+| Word | + ous |
+|---|---|
+| harmony | harmon**i**ous |
+| ceremony | ceremon**i**ous |
+| victory | victor**i**ous |
+| glory | glor**i**ous |
+| study | stud**i**ous |
+| sanctimony | sanctimon**i**ous |
+
+APSC asked the spelling of *sanctimonious*. It is the same brick work.
+
+### Use it
+*an acrimonious debate, an acrimonious divorce*. The opposite: *amicable, cordial*.
+
+```remember
+Find the short word: acrimon**y** → y becomes **i** → acrimon**ious**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-123', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which spelling is correct? The meeting between the two unions was bitter and .'), stem_md = 'Which spelling is correct?
 
 The meeting between the two unions was bitter and ____.
-', solution_md = '**The picture:** *acrimony* (bitterness) + *ous*: the *y* turns into *i*, as in *harmony, harmonious*.
+', solution_md = '**Answer: (C) acrimonious.**
 
-**The other options:** *acrimonous* has lost the *i*, *acrimoneous* has *e* in its place, *acriminious* has lost the *o* of *acrimony*. *Sanctimonious*, which APSC asked, is built in the same way.
+### The idea
+Long words are easy if you build them like bricks. Start from the short one that you know:
+
+*acrimony* = bitterness (*acer, acri-* = sharp: *acrid* smoke, *acid*).
+
+When we add *-ous*, the **y** turns into **i**.
+
+### This question, step by step
+1. acrimony → acrimon**i** + **ous**.
+2. **acrimonious**. Option **(C)**.
+3. Meaning: bitter, full of angry words: *a bitter and acrimonious meeting*. It fits.
+
+### Why not the others
+- **(B) acrimonous** has lost the *i*. The main trap: when we speak fast, we don''t hear it.
+- **(A) acrimoneous** has *e* in place of *i*, as in *erroneous, simultaneous*. Those don''t come from a word in *-y*.
+- **(D) acriminious** changed the *o* of *acrim**o**ny* into *i*, perhaps thinking of *criminal*.
+
+### The same step everywhere
+| Word | + ous |
+|---|---|
+| harmony | harmon**i**ous |
+| ceremony | ceremon**i**ous |
+| victory | victor**i**ous |
+| glory | glor**i**ous |
+| study | stud**i**ous |
+| sanctimony | sanctimon**i**ous |
+
+APSC asked the spelling of *sanctimonious*. It is the same brick work.
+
+### Use it
+*an acrimonious debate, an acrimonious divorce*. The opposite: *amicable, cordial*.
+
+```remember
+Find the short word: acrimon**y** → y becomes **i** → acrimon**ious**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-123', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -42180,17 +52298,77 @@ The meeting between the two unions was bitter and ____.
     VALUES (subj, tid, 'THEORY', 'Which spelling is correct? The young had trained in Paris since she was six.', 'Which spelling is correct?
 
 The young ____ had trained in Paris since she was six.
-', '**The picture:** *dans* (French *danser*, to dance) + *euse* (a woman who does it, as in *masseuse*).
+', '**Answer: (B) danseuse.**
 
-**The other options:** *danceuse* mixes the English *dance* with the French ending. The other two break the block *-euse*.
+### The idea
+This is a **French** word that English has borrowed. So English habits don''t help; you need the French pieces:
+
+- *dans-* from *danser*, to dance: written with **s**
+- *-euse* = a woman who does it: *mass**euse*** (a woman who gives massage), *chant**euse*** (a woman who sings)
+
+### This question, step by step
+1. *dans* + *euse*.
+2. **danseuse**. Option **(B)**.
+3. Say: *don-SERZ*. Meaning: a female ballet dancer.
+
+### Why not the others
+- **(A) danceuse** mixes the English *dan**c**e* with the French ending. The main trap.
+- **(C) dansuse** has lost the *e* in *euse*.
+- **(D) danseuze** writes the sound z with a z. In French an *s* between two vowels is spoken as z: *ro**s**e*.
+
+### Male and female in French words
+| Man | Woman |
+|---|---|
+| mass**eur** | mass**euse** |
+| dans**eur** | dans**euse** |
+| entrepren**eur** | (used for both) |
+
+And *-eur* also in *amateur, chauffeur, saboteur, connoisseur*: all French, all with **eur**, never *-er*.
+
+### More French words that papers like
+*rendezvous, bouquet, restaurateur* (no *n*!), *lieutenant, manoeuvre, etiquette, resume*.
+
+```remember
+French: **dans + euse** (like *mass-euse*). With **s**, and **e-u-s-e**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-124', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which spelling is correct? The young had trained in Paris since she was six.'), stem_md = 'Which spelling is correct?
 
 The young ____ had trained in Paris since she was six.
-', solution_md = '**The picture:** *dans* (French *danser*, to dance) + *euse* (a woman who does it, as in *masseuse*).
+', solution_md = '**Answer: (B) danseuse.**
 
-**The other options:** *danceuse* mixes the English *dance* with the French ending. The other two break the block *-euse*.
+### The idea
+This is a **French** word that English has borrowed. So English habits don''t help; you need the French pieces:
+
+- *dans-* from *danser*, to dance: written with **s**
+- *-euse* = a woman who does it: *mass**euse*** (a woman who gives massage), *chant**euse*** (a woman who sings)
+
+### This question, step by step
+1. *dans* + *euse*.
+2. **danseuse**. Option **(B)**.
+3. Say: *don-SERZ*. Meaning: a female ballet dancer.
+
+### Why not the others
+- **(A) danceuse** mixes the English *dan**c**e* with the French ending. The main trap.
+- **(C) dansuse** has lost the *e* in *euse*.
+- **(D) danseuze** writes the sound z with a z. In French an *s* between two vowels is spoken as z: *ro**s**e*.
+
+### Male and female in French words
+| Man | Woman |
+|---|---|
+| mass**eur** | mass**euse** |
+| dans**eur** | dans**euse** |
+| entrepren**eur** | (used for both) |
+
+And *-eur* also in *amateur, chauffeur, saboteur, connoisseur*: all French, all with **eur**, never *-er*.
+
+### More French words that papers like
+*rendezvous, bouquet, restaurateur* (no *n*!), *lieutenant, manoeuvre, etiquette, resume*.
+
+```remember
+French: **dans + euse** (like *mass-euse*). With **s**, and **e-u-s-e**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-124', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -42218,17 +52396,67 @@ The young ____ had trained in Paris since she was six.
     VALUES (subj, tid, 'THEORY', 'Choose the word nearest in meaning to the word in bold: We were tired of his sanctimonious talk; he himself never paid his taxes.', 'Choose the word nearest in meaning to the word in bold:
 
 We were tired of his **sanctimonious** talk; he himself never paid his taxes.
-', '**The picture:** A show of holiness, not the real thing.
+', '**Answer: (D) Hypocritical.**
 
-**The other options:** *Holy* is the trap: *sanct* does mean holy, but this word is used when the holiness is only for show. *Boring* may be true of the talk, but the second half of the sentence points to a man who does not do what he says.
+### The idea, as a story
+*Sanctus* = **holy** (*saint, sanctuary, sanctify*). A man sits in the front row of every prayer, eyes closed, voice loud. After it he tells everybody how to live an honest life. At home he hides his tax papers. His holiness is a **coat**: under it is something else. English has a word for the coat: *sanctimonious*.
+
+### This question
+*he himself **never paid his taxes*** → he says one thing and does another → **hypocritical**. Option **(D)**.
+
+### Why not the others
+- **(A) Holy** is the main trap: the root says holy. But the word is used **only** for false holiness. Long ago it did mean holy; then people used it with a bitter smile so often that the bitter meaning won.
+- **(C) Boring**: *we were tired of his talk* leads there. But then the second half of the sentence would have no job.
+- **(B) Musical** thinks of *harmonious*, same ending.
+
+### Use both halves
+The semicolon says: now comes the reason. A right answer must agree with the part **after** it.
+
+### Real and false
+| Real | False |
+|---|---|
+| pious, devout, saintly | **sanctimonious** |
+| polite | smooth, oily |
+| modest | falsely humble |
+
+*Hypocrite* comes from the Greek word for **actor**: he plays a role.
+
+```remember
+**sanct** = holy, but only for **show** → **sanctimonious = hypocritical**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-125', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Choose the word nearest in meaning to the word in bold: We were tired of his sanctimonious talk; he himself never paid his taxes.'), stem_md = 'Choose the word nearest in meaning to the word in bold:
 
 We were tired of his **sanctimonious** talk; he himself never paid his taxes.
-', solution_md = '**The picture:** A show of holiness, not the real thing.
+', solution_md = '**Answer: (D) Hypocritical.**
 
-**The other options:** *Holy* is the trap: *sanct* does mean holy, but this word is used when the holiness is only for show. *Boring* may be true of the talk, but the second half of the sentence points to a man who does not do what he says.
+### The idea, as a story
+*Sanctus* = **holy** (*saint, sanctuary, sanctify*). A man sits in the front row of every prayer, eyes closed, voice loud. After it he tells everybody how to live an honest life. At home he hides his tax papers. His holiness is a **coat**: under it is something else. English has a word for the coat: *sanctimonious*.
+
+### This question
+*he himself **never paid his taxes*** → he says one thing and does another → **hypocritical**. Option **(D)**.
+
+### Why not the others
+- **(A) Holy** is the main trap: the root says holy. But the word is used **only** for false holiness. Long ago it did mean holy; then people used it with a bitter smile so often that the bitter meaning won.
+- **(C) Boring**: *we were tired of his talk* leads there. But then the second half of the sentence would have no job.
+- **(B) Musical** thinks of *harmonious*, same ending.
+
+### Use both halves
+The semicolon says: now comes the reason. A right answer must agree with the part **after** it.
+
+### Real and false
+| Real | False |
+|---|---|
+| pious, devout, saintly | **sanctimonious** |
+| polite | smooth, oily |
+| modest | falsely humble |
+
+*Hypocrite* comes from the Greek word for **actor**: he plays a role.
+
+```remember
+**sanct** = holy, but only for **show** → **sanctimonious = hypocritical**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-125', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -42256,17 +52484,61 @@ We were tired of his **sanctimonious** talk; he himself never paid his taxes.
     VALUES (subj, tid, 'THEORY', 'Fill in the blank with the best word: The two chief engineers met in Guwahati and exchanged on sharing power during the floods.', 'Fill in the blank with the best word:
 
 The two chief engineers met in Guwahati and exchanged ____ on sharing power during the floods.
-', '**The picture:** Some words walk together: people *exchange views on* a matter.
+', '**Answer: (C) views.**
 
-**The other options:** If they *exchanged words*, it would often mean a quarrel. *Exchanged looks* means they only looked at each other. The small word *on* also points to *views*.
+### The idea, as a story
+Two chief engineers, one table, tea, a map of the grid. One tells how he sees the matter, the other how he sees it. They leave with a plan. In English: they *exchanged **views***. A *view* = how a thing looks from **where I stand**. By exchanging, each sees it from the other side too.
+
+### This question
+*exchanged ____ **on** sharing power* → **views on** a subject. Option **(C)**.
+
+### Why not the others
+- **(A) words** is the main trap. It seems right: they talked. But *to exchange words* or *to have words with somebody* usually means to **quarrel**.
+- **(B) looks**: *They exchanged looks* = they looked at each other in silence, as when someone says something foolish.
+- **(D) voices**: voices can''t be exchanged.
+
+### The preposition is the key
+*views **on**, opinion **on/of**, advice **on**, a lecture **on***: for serious topics we use *on*. *Looks* and *words* don''t take *on* here.
+
+### Words that walk with "exchange"
+*exchange gifts, greetings, rings, letters, ideas, information, notes* (= compare what one has learnt), *blows* (= fight).
+
+### Office English
+*The two sides exchanged views on load shedding and agreed to meet again.* You can use this sentence in a report. More of the kind: *reach an agreement, hold a meeting, raise an issue, take a decision*.
+
+```remember
+**exchange views on** = discuss. **exchange words** = quarrel. Look at the small word **on**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsv-p-126', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Fill in the blank with the best word: The two chief engineers met in Guwahati and exchanged on sharing power during the floods.'), stem_md = 'Fill in the blank with the best word:
 
 The two chief engineers met in Guwahati and exchanged ____ on sharing power during the floods.
-', solution_md = '**The picture:** Some words walk together: people *exchange views on* a matter.
+', solution_md = '**Answer: (C) views.**
 
-**The other options:** If they *exchanged words*, it would often mean a quarrel. *Exchanged looks* means they only looked at each other. The small word *on* also points to *views*.
+### The idea, as a story
+Two chief engineers, one table, tea, a map of the grid. One tells how he sees the matter, the other how he sees it. They leave with a plan. In English: they *exchanged **views***. A *view* = how a thing looks from **where I stand**. By exchanging, each sees it from the other side too.
+
+### This question
+*exchanged ____ **on** sharing power* → **views on** a subject. Option **(C)**.
+
+### Why not the others
+- **(A) words** is the main trap. It seems right: they talked. But *to exchange words* or *to have words with somebody* usually means to **quarrel**.
+- **(B) looks**: *They exchanged looks* = they looked at each other in silence, as when someone says something foolish.
+- **(D) voices**: voices can''t be exchanged.
+
+### The preposition is the key
+*views **on**, opinion **on/of**, advice **on**, a lecture **on***: for serious topics we use *on*. *Looks* and *words* don''t take *on* here.
+
+### Words that walk with "exchange"
+*exchange gifts, greetings, rings, letters, ideas, information, notes* (= compare what one has learnt), *blows* (= fight).
+
+### Office English
+*The two sides exchanged views on load shedding and agreed to meet again.* You can use this sentence in a report. More of the kind: *reach an agreement, hold a meeting, raise an issue, take a decision*.
+
+```remember
+**exchange views on** = discuss. **exchange words** = quarrel. Look at the small word **on**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsv-p-126', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
