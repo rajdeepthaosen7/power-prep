@@ -64,6 +64,26 @@ $0.693\times10\times10^3\times10^{-7} = 0.693$ ms
 :::step Period and its inverse.
 $T = 1.455$ ms, $f = 687$ Hz
 :::answer $\ans{f \approx 687\ \text{Hz},\ \text{duty} = 11/21 = 52\ \%}$
+:::more **A water clock that fills through two narrow places and empties through one.**
+
+**Wrong turns**
+- R_A + R_B for the period: R_A + 2R_B ✓ 21 k.
+- Duty 50%: never below or equal in this circuit: always above ½.
+- 0.1 µF as 10⁻⁶.
+
+**One line:** f = 1.44/((R_A + 2R_B)C) = 1.44/(21 × 0.1) kHz = 0.686 ✓.
+
+**Where does 0.693 come from?** From ⅓ to ⅔ V_CC: the gap halves: ln 2.
+
+**Independent of V_CC:** thresholds move along: 5 V or 15 V: same f: the clever thing about the 555.
+
+**Duty below 50%:** a diode across R_B: then t_H = 0.693R_AC.
+
+**R_A too small:** when the transistor discharges, V_CC lies on R_A: 5 V/1 kΩ = 5 mA fine; not under some hundred ohms.
+
+**First pulse longer:** starts from 0: ln 3: 1.1.
+
+**Pin 5** with a voltage: frequency modulation.
 :::remember **kΩ × µF = ms.**
 ```
 
@@ -85,6 +105,24 @@ Which $R$ gives a pulse of 1 s with 100 µF?
 :::step $R = T/(1.1C)$.
 $1/(1.1\times10^{-4})$
 :::answer $\ans{R \approx 9.1\ \text{k}\Omega}$
+:::more **A stair light:** press once, it stays on for a fixed time.
+
+**Wrong turns**
+- 0.693: 14.4 kΩ.
+- 100 µF as 10⁻⁶.
+- 11 kΩ: multiplied by 1.1.
+
+**Why 1.1?** From 0 to ⅔V_CC: gap from 1 to ⅓: ln 3 = 1.0986 ✓.
+
+**Practical:** electrolytic capacitors ±20% and leakage: for exact seconds rather 1 µF and 910 kΩ, or a counter behind a fast astable.
+
+**Trigger:** below ⅓V_CC, shorter than the pulse: otherwise the output stays high longer; a second trigger during the pulse does nothing (non-retriggerable); 74123: retriggerable: starts anew: "missing pulse detector".
+
+**Five minutes:** C = 1000 µF, 273 kΩ.
+
+**Reverse question:** R = 10 k, C = 0.1 µF: 1.1 ms.
+
+**Use:** debouncing, delay of alarms, contactors.
 :::remember **Mono: 1.1RC. Astable: 0.693 each.**
 ```
 
@@ -108,6 +146,22 @@ $T = T_1 + T_2$
 :::step $Q_1$ is high during $T_1$.
 duty $= T_1/(T_1 + T_2)$
 :::answer $\ans{f = \dfrac{1}{T_1 + T_2},\quad \text{duty} = \dfrac{T_1}{T_1 + T_2}}$
+:::more **Ping-pong with thinking time.**
+
+**Wrong turns**
+- T₁ + T₂ as frequency.
+- Duty T₁/T₂.
+- "Starts by itself": it needs a first trigger; if a pulse gets lost, it stands still: a disadvantage against the 555 astable.
+
+**Numbers:** 3 ms and 7 ms: 100 Hz, 30%.
+
+**At Q₂:** 70%; Q₂ is the inverse of Q₁ (but for the small gate delays) ✓.
+
+**With both in a chain without ring:** delayed pulse: first gives the delay, second the width: used to fire a thyristor at angle α: T₁ = α, T₂ = width: practical power electronics.
+
+**Three in a ring:** traffic lights: green, yellow, red.
+
+**T = 0.693RC** for a 74121: T₁ = 0.693 × 10 k × 1 µF = 6.9 ms: other factor than the 555: look which chip is given.
 :::remember **Two one-shots in a ring make an astable, with both times free to choose.**
 ```
 

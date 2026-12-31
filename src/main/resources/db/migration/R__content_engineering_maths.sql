@@ -4243,6 +4243,21 @@ A fair die is rolled. Find the probability of getting a number greater than 4.
 :::step Favourable outcomes.
 $\{5, 6\}$, that is 2 outcomes
 :::answer $\ans{P = \dfrac{2}{6} = \dfrac13}$
+:::more **Six equal doors, two of them painted green.**
+
+**Wrong turns**
+- ½: {4, 5, 6}: "greater than 4" leaves out 4.
+- 5 and 6 "or": ⅙ · ⅙: multiplied instead of added.
+
+**Words that decide:** greater than 4: 5, 6; at least 4: 4, 5, 6; at most 4: four; less than 4: three. Half of all lost marks in easy probability come from such words.
+
+**Limits:** every probability lies between 0 and 1: a result of 1.3 or −0.2 is a slip.
+
+**Turned round:** not greater than 4: ⅔ ✓ 1 − ⅓.
+
+**What does ⅓ mean?** In 600 throws about 200 times; not exactly: ±12 (√(npq)).
+
+**In a second throw** the die remembers nothing: again ⅓: the gambler''s mistake is to believe otherwise.
 :::remember **Only when all are equally likely.**
 ```
 
@@ -4254,6 +4269,25 @@ Two fair dice are rolled. Find the probability that the sum is 7.
 :::step Pairs with sum 7.
 $(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)$: 6 pairs
 :::answer $\ans{P = \dfrac{6}{36} = \dfrac16}$
+:::more **A red die and a blue die:** (1, 6) and (6, 1) are two different events.
+
+**Wrong turns**
+- 3/36: (1,6), (2,5), (3,4) counted once.
+- 1/11: sums 2 to 12 taken as equally likely.
+
+**Ladder of the sums**
+
+| sum | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| ways | 1 | 2 | 3 | 4 | 5 | 6 | 5 | 4 | 3 | 2 | 1 |
+
+**Quick proof for 7:** whatever the first shows, exactly one number of the second fits: ⅙ ✓.
+
+**Triangle shape:** two uniform things added give a triangle: as in convolution (box * box) ✓ signals chapter.
+
+**Often asked:** sum ≥ 10: 6/36; doubles: ⅙; sum prime: 15/36; product even: ¾.
+
+**Mean sum:** 7.
 :::remember **Sum 7: 6 pairs, the most of all.**
 ```
 
@@ -4265,6 +4299,27 @@ A fair coin is tossed 4 times. Find the probability of at least one head.
 :::step Use the complement.
 $P(\text{no head}) = \dfrac{1}{16}$
 :::answer $\ans{P = 1 - \dfrac{1}{16} = \dfrac{15}{16}}$. "At least one" is almost always easier through "none".
+:::more **It is easier to count the one empty seat than the fifteen taken.**
+
+**Wrong turns**
+- 4 × ½ = 2: added: more than 1!
+- ¼; ½.
+- "Exactly one": 4/16.
+
+**General:** at least one = 1 − qⁿ: with q = chance of a miss.
+
+**Where it is needed**
+- n machines, each fails with 0.1: at least one fails: 1 − 0.9ⁿ.
+- parallel paths: system works if at least one works ✓ reliability.
+- how many tosses for 99%? ½ⁿ < 0.01: n = 7.
+
+**Series system:** all must work: pⁿ.
+
+**Check by listing for n = 2:** HH, HT, TH: ¾ = 1 − ¼ ✓.
+
+**Unfair coin** p = 0.3: 1 − 0.7⁴ = 0.76.
+
+**Words:** at least one ↔ not none; not all ↔ at least one missing.
 :::remember **1 − P(none).**
 ```
 
@@ -4278,6 +4333,24 @@ $k(1 + 2 + \dots + 6) = 21k = 1$, so $k = \dfrac1{21}$
 :::step Add the even faces.
 $\dfrac{2 + 4 + 6}{21} = \dfrac{12}{21}$
 :::answer $\ans{P(\text{even}) = \dfrac47}$
+:::more **A cake cut into 21 parts:** face n gets n of them.
+
+**Wrong turns**
+- ½: "three of six".
+- k = ⅙.
+- P(6) = 6k forgotten to be 6/21 = 0.286.
+
+**Check:** odd: 9/21 = 3/7 ✓ sum 1.
+
+**Mean:** Σn · n/21 = 91/21 = 4.33: above 3.5 ✓.
+
+**Same pattern in pdf questions:** first make the area 1: "find k": always step one, even if not asked.
+
+**Other loads:** proportional to 1/n: k · 2.45 = 1; six twice as likely as each other: 2/7.
+
+**Conditional:** given even, chance of 6: 6/12 = ½ ✓: only relative sizes count.
+
+**In engineering:** faults spread over parts in proportion to their number: the same sharing of shares.
 :::remember **First make the total 1.**
 ```
 
@@ -4289,6 +4362,24 @@ From 5 men and 4 women, 3 people are chosen at random. Find the probability that
 :::step Choose 2 of the 4 women and 1 of the 5 men.
 $\binom42 \times \binom51 = 6 \times 5 = 30$
 :::answer $\ans{P = \dfrac{30}{84} = \dfrac{5}{14}}$
+:::more **Two pots, one hand in each:** ways multiply.
+
+**Wrong turns**
+- Order counted above, not below: 5 · 4 · 3 mixtures.
+- C(4,2) + C(5,1) = 11.
+- 2/3.
+
+**By order:** W W M: (4/9)(3/8)(5/7) = 60/504; three places for the man: × 3 = 180/504 = 5/14 ✓ second way.
+
+**All cases:** 0 women 10, 1: 40, 2: 30, 3: 4: sum 84 ✓ always a good check.
+
+**At least one woman:** 74/84.
+
+**Name:** hypergeometric: drawing without return; with return it would be binomial: 3 · (4/9)² · (5/9) = 0.329 instead of 0.357.
+
+**Large lots:** both nearly equal: quality control uses binomial.
+
+**C(9,3) quickly:** 9 · 8 · 7/6.
 :::remember **C(4,2)·C(5,1)/C(9,3).**
 ```
 
@@ -4300,6 +4391,24 @@ Four people are in a room. Each was born on one of the 7 days of the week, all d
 :::step Count the ways with all days different: $7 \times 6 \times 5 \times 4$.
 $P(\text{all different}) = \dfrac{840}{2401} \approx 0.35$
 :::answer $\ans{P(\text{at least two share}) \approx 1 - 0.35 = 0.65}$
+:::more **A bus with seven seats and four people who choose blindly:** a clash is likely.
+
+**Wrong turns**
+- 4/7.
+- 1/7³: all the same day.
+- C(7,4)/7⁴: order missing: × 4!.
+
+**Step by step:** 1 · 6/7 · 5/7 · 4/7 = 0.3499 ✓: each new person must avoid the taken ones.
+
+**With 8 people:** certain: more than days (pigeonhole).
+
+**Classical birthday:** 365 days: 23 people already > 50%: surprise: because pairs count: 253 pairs.
+
+**Why useful?** Two computers sending at the same moment; two keys with the same hash value: "birthday attack".
+
+**Exactly two share:** C(4,2) · 7 · 6 · 5/2401 = 0.525.
+
+**Independent of who:** all symmetrical ✓.
 :::remember **1 − 7·6·5·4/7⁴.**
 ```
 
@@ -4377,6 +4486,24 @@ $\dfrac58$
 :::step Second red, given the first was red (4 red of 7 left).
 $\dfrac47$
 :::answer $\ans{P = \dfrac58 \times \dfrac47 = \dfrac{5}{14}}$
+:::more **Each sweet eaten changes the bag.**
+
+**Wrong turns**
+- 25/64: with putting back.
+- 5/8 + 4/7.
+- 4/8.
+
+**By counting:** C(5,2)/C(8,2) = 10/28 ✓ the same: "both at once" = "one after another without return".
+
+**All cases:** RR 20/56, RG 15, GR 15, GG 6: sum 56 ✓.
+
+**One of each colour:** 30/56: two orders!
+
+**Second red, first unknown:** 20/56 + 15/56 = ⅝ ✓ unchanged (example 5).
+
+**Big bag** (5000 and 3000): 0.39: with or without return equal.
+
+**In factories:** drawing 2 of 8 parts of which 3 are bad: both good: this very number.
 :::remember **P(A)·P(B after A).**
 ```
 
@@ -4388,6 +4515,22 @@ Two dice are rolled and the sum is 8. Find the probability that one of them show
 :::step Pairs with a 6 among these.
 $(2,6), (6,2)$
 :::answer $\ans{P = \dfrac25}$. The condition makes the 5 pairs our new sample space.
+:::more **A witness says "the sum was 8":** 31 of 36 worlds vanish.
+
+**Wrong turns**
+- 2/36; 11/36.
+- ⅖ of (4,4) counted twice.
+- ⅓.
+
+**By formula:** P(6 and sum 8)/P(sum 8) = (2/36)/(5/36) ✓.
+
+**Compare without the hint:** 11/36 = 0.31 → 0.40: the hint raised it; for sum 5: 0; for sum 12: 1.
+
+**Other way round:** P(sum 8 | a six) = 2/11: not the same!: confusing the two is **the** mistake of courts and doctors: needs Bayes.
+
+**Words:** "given that", "if it is known", "of those which": all mean: smaller world.
+
+**Tip:** write the small list; formulas only when lists are too long.
 :::remember **Count only within the condition.**
 ```
 
@@ -4399,6 +4542,23 @@ For two switches, $P(A \text{ works}) = 0.6$, $P(B \text{ works}) = 0.5$ and $P(
 :::step Compare.
 $0.3 = 0.3$
 :::answer $\ans{\text{Yes, independent}}$. If the product had not matched, they would be dependent.
+:::more **Two lamps on separate wires:** one says nothing about the other.
+
+**Wrong turns**
+- "Both work can happen together, so dependent".
+- Exclusive = independent: just the opposite: exclusive events (both never) with P > 0 are strongly dependent.
+
+**All four fields:** both 0.3; only A 0.3; only B 0.2; none 0.2 ✓ = 0.4 · 0.5.
+
+**At least one:** 0.6 + 0.5 − 0.3 = 0.8 = 1 − 0.2 ✓.
+
+**If both = 0.35:** positive link (same power supply); 0.1 (smallest possible: 0.6 + 0.5 − 1): negative link.
+
+**Test in conditional form:** P(B | A) = 0.3/0.6 = 0.5 = P(B) ✓.
+
+**Three events:** pairwise independent is not enough: also the triple product.
+
+**In reality:** two pumps on one cable are not independent: common-cause failure.
 :::remember **P(both) = P(A)·P(B).**
 ```
 
@@ -4412,6 +4572,23 @@ $P = \dfrac12 + \dfrac14\cdot\dfrac12 + \left(\dfrac14\right)^2\dfrac12 + \cdots
 :::step Sum of a geometric series $\dfrac{a}{1 - r}$.
 $\dfrac{1/2}{1 - 1/4} = \dfrac23$
 :::answer $\ans{P(\text{A wins}) = \dfrac23}$. Short cut: $P = \dfrac{p}{1 - q^2}$ with $q = 1 - p$.
+:::more **Who begins has the first bite in every round.**
+
+**Wrong turns**
+- ½: "fair coin".
+- ½ + ¼ = ¾: B''s toss counted.
+
+**By one equation:** P = ½ + ½ · ½ · P (after two misses the game begins anew): ¾P = ½: ⅔ ✓: quicker than the series.
+
+**B wins:** ⅓ = half of A''s: since B stands always one miss behind: ratio 1 : q: P_A = 1/(1 + q) ✓ short formula.
+
+**With a die** (six wins): 6/11.
+
+**Three players:** 1 : ½ : ¼ → 4/7, 2/7, 1/7.
+
+**Expected number of tosses:** 2.
+
+**GATE** has this almost yearly: with dice, coins, archers of different skill: then ratio p₁ : q₁p₂: e.g. 0.3 and 0.5: 0.3 : 0.35.
 :::remember **First player: p/(1 − q²).**
 ```
 
@@ -4442,6 +4619,23 @@ A box has 4 white and 6 black balls. One ball is taken out and thrown away witho
 :::step Total probability over the two cases.
 $\dfrac{4}{10}\cdot\dfrac39 + \dfrac{6}{10}\cdot\dfrac49 = \dfrac{12 + 24}{90}$
 :::answer $\ans{P = \dfrac{36}{90} = \dfrac25}$, the same as before. A ball we did not look at changes nothing.
+:::more **A letter thrown away unread changes no news.**
+
+**Wrong turns**
+- 3/9 or 4/9: as if we knew.
+- 0.4 · 0.9.
+
+**By symmetry:** each place in the row is equal: the second ball has the same chance as the first, as the tenth ✓: lottery: it does not matter whether you draw first or last.
+
+**If you did look:** white: 3/9; black: 4/9: mean 0.4 ✓.
+
+**Two thrown away unseen:** still 0.4.
+
+**Backwards:** the second is white: what was the first? P(first white | second white) = 12/36 = ⅓ ✓ Bayes.
+
+**Total probability** = weighted mean of the cases: weights 0.4 and 0.6: this formula carries the whole lesson.
+
+**A puzzle against it:** the show with three doors: the host **knows** and shows a goat: then information flows, and changing is worth ⅔.
 :::remember **Still 4 of 10.**
 ```
 
@@ -4455,6 +4649,30 @@ $P(F) = 0.6(0.02) + 0.4(0.05) = 0.012 + 0.020 = 0.032$
 :::step Bayes.
 $P(M_2 \mid F) = \dfrac{0.020}{0.032}$
 :::answer $\ans{P(M_2 \mid F) = 0.625}$
+:::more **32 broken lamps in the box:** 20 carry the stamp M2.
+
+**Wrong turns**
+- 0.4; 0.05; 0.02.
+- 5/(5 + 2) = 0.714: production shares forgotten.
+
+**As a table for 1000 pieces**
+
+| | M1 | M2 | sum |
+|---|---|---|---|
+| bad | 12 | 20 | 32 |
+| good | 588 | 380 | 968 |
+
+All questions can be read: M1 given good: 588/968 = 0.607.
+
+**Before 40%, after 62.5%:** evidence shifts belief.
+
+**The medical classic:** 1% ill, test 99% right: positive: ill only with 50%: because the many healthy make as many false alarms.
+
+**In engineering:** which unit caused the alarm? Repair first the one with the greatest posterior ✓.
+
+**Three machines:** one more row, nothing new.
+
+**Ratio form:** 12 : 20 = 3 : 5 ✓.
 :::remember **Bayes = this way ÷ all ways.**
 ```
 
@@ -4576,6 +4794,24 @@ $E[X] = \dfrac{1 + 2 + \dots + 6}{6} = \dfrac{21}{6} = 3.5$
 :::step Mean square.
 $E[X^2] = \dfrac{1 + 4 + 9 + 16 + 25 + 36}{6} = \dfrac{91}{6}$
 :::answer $\ans{\operatorname{Var}(X) = \dfrac{91}{6} - 3.5^2 = \dfrac{35}{12} \approx 2.92}$
+:::more **A plank with six equal weights:** it balances at 3.5, where no weight stands.
+
+**Wrong turns**
+- 3: "the middle number".
+- Var = 91/6 = 15.2: mean² not subtracted.
+- σ and variance mixed: σ = 1.71.
+
+**Formula for 1 to n:** mean (n + 1)/2, variance (n² − 1)/12: 35/12 ✓.
+
+**Two dice:** mean 7, variance 35/6: add (independent).
+
+**Changed scale:** 10X + 3: mean 38, variance 100 × 2.92; the +3 does nothing.
+
+**E[X²] ≠ (E[X])²:** difference is just the variance: never negative: check.
+
+**In ac language:** mean = dc, E[X²] = rms², variance = ac power ✓: 15.17 = 12.25 + 2.92.
+
+**A game:** pay 3.5 for one throw: fair.
 :::remember **Var = E[X²] − (E[X])².**
 ```
 
@@ -4591,6 +4827,23 @@ $E[X] = \displaystyle\int_0^2 x\cdot\tfrac{x}{2}\,dx = \dfrac{8}{6} = \dfrac43$
 :::step Probability.
 $P(X < 1) = \displaystyle\int_0^1 \tfrac{x}{2}\,dx = \tfrac14$
 :::answer $\ans{k = \tfrac12, \; E[X] = \tfrac43, \; P(X < 1) = \tfrac14}$
+:::more **A sand heap that grows to the right:** its centre lies right of the middle.
+
+**Wrong turns**
+- k = 1.
+- E = 1: middle of 0 and 2.
+- P(X < 1) = ½.
+- f(2) = 1 read as probability: a density may even be above 1.
+
+**Geometry:** triangle: area ½ · 2 · 2k = 1 ✓; centre at ⅔ of the base: 4/3 ✓; left half is a quarter of the area ✓: no integral needed.
+
+**CDF:** x²/4: median √2 = 1.41; mean 1.33; mode 2.
+
+**Variance:** E[X²] = 2; 2 − 16/9 = 2/9.
+
+**Exactly X = 1:** 0: only intervals have probability: so < or ≤ is the same.
+
+**Mechanical twin:** mass, centre of gravity, moment of inertia = 1, mean, variance.
 :::remember **∫f = 1 first.**
 ```
 
@@ -4602,6 +4855,24 @@ A noise voltage is uniform between $-2$ V and $+2$ V. Find its rms value.
 :::step Mean square.
 $E[V^2] = \displaystyle\int_{-2}^{2} v^2 \cdot \tfrac14\,dv = \tfrac14 \cdot \dfrac{16}{3} = \dfrac43$
 :::answer $\ans{\text{rms} = \sqrt{4/3} = \dfrac{2}{\sqrt3} \approx 1.155 \text{ V}}$. In general, uniform on $(-a, a)$ has rms $\dfrac{a}{\sqrt3}$.
+:::more **An uneasy needle that visits all values equally often.**
+
+**Wrong turns**
+- 0: mean.
+- 1: mean of |V|.
+- 4/√3; (b − a)²/12 = 16/12 = 4/3 ✓ the same.
+
+**Known brothers:** sawtooth and triangle of peak a: rms a/√3: same value distribution ✓; sine a/√2; square a.
+
+**Quantisation noise** of an A/D converter: uniform ±½ step: Δ/√12: gives "6 dB per bit": communication and digital chapters.
+
+**With dc of 3 V:** rms = √(9 + 4/3) = 3.21.
+
+**Power in 1 Ω:** 1.33 W.
+
+**P(|V| > 1.155)** = 42%.
+
+**Sum of two such noises** (independent): rms × √2; not double: as powers add.
 :::remember **Uniform ±a: a/√3.**
 ```
 
@@ -4613,6 +4884,21 @@ A bus comes every 10 minutes. You arrive at a random time. Find your expected wa
 :::step The wait is uniform between 0 and 10.
 $E = \dfrac{0 + 10}{2}$
 :::answer $\ans{5 \text{ minutes}}$. If part of a cycle gives no wait at all, split the cycle: $E = \sum P(\text{part}) \times (\text{average wait in that part})$.
+:::more **Come when you like: on average you wait half a bus.**
+
+**Wrong turns**
+- 10.
+- 0 or random.
+
+**With uneven gaps:** buses at 0, 5, 20 (gaps 5 and 15): you hit the long gap with ¾: wait = ¼ · 2.5 + ¾ · 7.5 = 6.25: more than half of the mean gap (5): "the bus is always late" has a mathematical reason ✓.
+
+**The GATE version (2006/2017 type):** red 2 min, green 1 min: wait = P(red) · half the red: (2/3) · 1 = 0.67 min.
+
+**Chance to wait more than 7 min:** 0.3.
+
+**If buses come completely at random** (exponential, mean 10): expected wait 10, not 5: no memory.
+
+**E of a function:** wait = 10 − t: straight function: E passes through: 10 − 5 ✓.
 :::remember **Half the interval.**
 ```
 
@@ -4636,6 +4922,24 @@ $F_Y(y) = P(\sqrt X \le y) = P(X \le y^2) = y^2$
 :::step Differentiate.
 $f_Y(y) = 2y$
 :::answer $\ans{f_Y(y) = 2y, \; 0 < y < 1}$. Check: $\int_0^1 2y\,dy = 1$.
+:::more **A rubber band stretched unevenly:** where it is stretched much, the marks get thin.
+
+**Wrong turns**
+- √f = 1.
+- f_Y = √y.
+- E[Y] = √(½) = 0.707: the mean of a root is not the root of the mean: ∫2y² = ⅔.
+
+**By the slope formula:** f_Y = f_X · |dx/dy| = 1 · 2y ✓.
+
+**Sense:** X < 0.25 (a quarter of all) becomes Y < 0.5: so little sits below 0.5 ✓.
+
+**Use:** computers make uniform numbers; with F⁻¹ each other distribution: −ln(1 − U)/λ: exponential.
+
+**Y = X²:** f = 1/(2√y): infinite at 0, area 1.
+
+**Same 2y as max of two uniforms** ✓ (max < y: y²): two different stories, one density.
+
+**Not one-to-one** (Y = X² on −1 to 1): add both branches.
 :::remember **CDF first, then differentiate.**
 ```
 
@@ -4659,6 +4963,22 @@ $P(X = 1) = 0.2 + 0.4 = 0.6$
 :::step Conditional chance of $Y = 1$.
 $P(Y = 1 \mid X = 1) = \dfrac{0.4}{0.6} = \dfrac23$
 :::answer $\ans{E[Y \mid X = 1] = 0 \cdot \tfrac13 + 1 \cdot \tfrac23 = \tfrac23}$
+:::more **One row of the table becomes the whole world.**
+
+**Wrong turns**
+- 0.4.
+- E[Y] = 0.7.
+- Column instead of row.
+
+**The other row:** 0.3/0.4 = ¾. Then E[Y] = 0.4 · ¾ + 0.6 · ⅔ = 0.7 ✓: law of total mean: a check.
+
+**Independent?** P(X=1)P(Y=1) = 0.6 · 0.7 = 0.42 ≠ 0.4: slightly dependent; covariance 0.4 − 0.42 = −0.02.
+
+**Correlation:** −0.02/√(0.24 · 0.21) = −0.09.
+
+**For a pdf:** f(y | x) = f(x, y)/f_X(x): the same, sums become integrals: region limits careful.
+
+**Prediction:** the best guess of Y when X is known is exactly E[Y | X]: base of regression and Kalman filter.
 :::remember **Divide by the row''s sum.**
 ```
 
@@ -4672,6 +4992,21 @@ $E[X^2] = 5$, $E[Y^2] = 4$, $E[XY] = 2$. Find $\alpha$ that makes $E[(X - \alpha
 :::step Set the derivative with respect to $\alpha$ to 0.
 $-4 + 8\alpha = 0$
 :::answer $\ans{\alpha = \tfrac12}$, which is $\dfrac{E[XY]}{E[Y^2]} = \dfrac24$.
+:::more **The shadow of X on Y:** how much of Y is in X?
+
+**Wrong turns**
+- 1; 0.4 = 2/5.
+- Minimum value forgotten if asked: 5 − 2 + 1 = 4.
+
+**Geometry:** treat X and Y as arrows with "dot product" E[XY]: α = X·Y/Y·Y ✓ projection; the rest stands at right angles: E[(X − αY)Y] = 2 − 2 = 0 ✓.
+
+**It is least squares** through the origin; with a constant: covariance/variance.
+
+**Echo canceller, noise reduction, adaptive filter:** find α that takes the disturbance Y out of X.
+
+**Minimum:** E[X²] − (E[XY])²/E[Y²] ✓ 5 − 1 = 4.
+
+**Must be ≥ 0:** (E[XY])² ≤ E[X²]E[Y²]: Cauchy-Schwarz: 4 ≤ 20 ✓: a test for given data.
 :::remember **α = E[XY]/E[Y²].**
 ```
 
@@ -4767,6 +5102,26 @@ A fair die is rolled 4 times. Find the probability of exactly two sixes.
 :::step Formula.
 $\dbinom42\left(\tfrac16\right)^2\left(\tfrac56\right)^2 = 6 \cdot \dfrac{1}{36}\cdot\dfrac{25}{36}$
 :::answer $\ans{P = \dfrac{150}{1296} \approx 0.116}$
+:::more **Six patterns of two hits in four shots,** each equally likely.
+
+**Wrong turns**
+- 6 forgotten: 0.019.
+- (⅙)² only: "at least the first two".
+- ½.
+
+**All of them:** 0: 0.482; 1: 0.386; 2: 0.116; 3: 0.015; 4: 0.0008: sum 1 ✓.
+
+**Two or more:** 0.132.
+
+**Mean** 4/6 = 0.67, variance 0.556.
+
+**Four conditions for binomial:** fixed n, two results, same p, independent.
+
+**C(4,2):** the places of the hits ✓.
+
+**The first famous question of probability** (1654): is a six in 4 throws worth betting on? 1 − 0.482 = 0.518: yes: just.
+
+**Ratio trick:** P(k + 1)/P(k) = (n − k)/(k + 1) · p/q: for longer tables.
 :::remember **C(n, k) pᵏ q^(n−k).**
 ```
 
@@ -4778,6 +5133,24 @@ Each fuse is faulty with probability 0.1. In a pack of 10, find the probability 
 :::step Zero and one faulty.
 $P(0) = 0.9^{10} \approx 0.349$, $\quad P(1) = 10(0.1)(0.9)^9 \approx 0.387$
 :::answer $\ans{P(X \ge 2) \approx 1 - 0.349 - 0.387 = 0.264}$
+:::more **Everything but nothing and one.**
+
+**Wrong turns**
+- 1 − P(0) = 0.651: at least one.
+- P(1) without the 10.
+- P(2) = 0.194 only.
+
+**Head:** 0.9¹⁰ = 0.3487; P(1) = P(0) · 10 · (0.1/0.9) = 0.387 ✓ ratio trick.
+
+**Poisson approximation** (λ = 1): 1 − 2/e = 0.264 ✓ astonishingly equal.
+
+**Sampling plan:** "accept the lot if at most one in ten is bad": accepted with 0.736 at 10% bad: too kind: buyer''s risk: quality control.
+
+**With p = 0.01:** 0.0043.
+
+**How large n for P(≥ 1) = 90%?** 22.
+
+**Numbers in GATE:** give 3 decimals: keep five inside.
 :::remember **1 − P(0) − P(1).**
 ```
 
@@ -4789,6 +5162,23 @@ A fair coin is tossed 6 times. Find the probability that heads $-$ tails $= 3$.
 :::step Add the two equations: $2(\text{heads}) = 9$.
 heads $= 4.5$, not a whole number
 :::answer $\ans{P = 0}$
+:::more **Six shoes cannot be split into 4½ and 1½.**
+
+**Wrong turns**
+- C(6,3)/64.
+- 4.5 rounded to 5: 6/64.
+
+**Possible differences:** −6, −4, −2, 0, 2, 4, 6 ✓ always even.
+
+**Difference 2:** 4 heads: 15/64.
+
+**n odd** (7): difference 3 possible: 5 heads: 21/128.
+
+**Random walk:** ±1 steps: after an even number of steps you stand on an even place: chessboard thought.
+
+**Why does GATE ask it?** To punish those who calculate before they think: 2 marks for one line.
+
+**n − 3 = 2t:** general form of the exam: "heads − tails = n − 3": then tails = 1.5: impossible for every n ✓: original version.
 :::remember **n even → difference even.**
 ```
 
@@ -4817,6 +5207,23 @@ A switch works on each try with probability 0.2. On average, how many tries are 
 :::find $E[X]$
 :::idea It works one time in five, so about five tries.
 :::answer $\ans{E[X] = \dfrac{1}{0.2} = 5 \text{ tries}}$
+:::more **One match in five burns:** you will strike about five.
+
+**Wrong turns**
+- 4: misses only: that is the mean number of failures: 1/p − 1: some books count so.
+- 2.5: half of 5.
+
+**Distribution:** 0.2, 0.16, 0.128, 0.102: the **most likely** single number is 1! mean 5, median 4 (0.8³ = 0.51, 0.8⁴ = 0.41): three different "typical" values.
+
+**No memory:** after 10 misses still 5 more on average.
+
+**By one equation:** E = 1 + 0.8E ✓: 5.
+
+**Variance** q/p² = 20: σ = 4.5: wide.
+
+**Two successes:** 10 tries.
+
+**Collecting all 6 faces of a die:** 6(1 + ½ + ⅓ + ¼ + 1/5 + 1/6) = 14.7: sum of such waits: a pretty extension.
 :::remember **Mean = 1/p.**
 ```
 
@@ -4828,6 +5235,25 @@ The expected number of tosses for the first head of a coin is 5. Find the chance
 :::step Two tails, then a head.
 $q^2p = 0.64 \times 0.2$
 :::answer $\ans{P(X = 3) = 0.128}$
+:::more **First find the coin, then play.**
+
+**Wrong turns**
+- p = 5 or ½.
+- p²q; 3 · q²p = 0.384: binomial: order fixed here: no factor 3.
+
+**Not later than third:** 1 − 0.8³ = 0.488.
+
+**After the third:** 0.512 ✓.
+
+**Odd toss:** p/(1 − q²) = 0.556 ✓ first player''s formula.
+
+**From other data to p:** variance 20 → q = 20p²: p = 0.2 ✓; P(1) = 0.2.
+
+**Check of sums:** 0.2 + 0.16 + 0.128 = 0.488 ✓.
+
+**In telecom:** packet repeated until received: with 80% loss five sendings: throughput p.
+
+**Difference in words:** "exactly one head in three tosses": 0.384; "first head at the third": 0.128 ✓.
 :::remember **qqp: miss, miss, hit.**
 ```
 
@@ -4861,6 +5287,28 @@ Together: $\frac{e^{-\lambda}\lambda^k}{k!}$. So **the Poisson is a binomial wit
 :::step None faulty.
 $P(0) = e^{-2} \approx 0.135$
 :::answer $\ans{P(X \ge 1) \approx 0.865}$
+:::more **Raindrops on one tile:** many drops, small chance each.
+
+**Wrong turns**
+- 200 · 0.01 = 2 as probability.
+- 1 − e^(−0.01).
+- e² = 7.4.
+
+**Exact:** 1 − 0.99²⁰⁰ = 0.866 ✓.
+
+**When allowed?** n > 50, p < 0.1.
+
+**All:** 0: 0.135, 1: 0.271, 2: 0.271, 3: 0.180, 4: 0.090.
+
+**Mean = variance** = 2: a sign to recognise it: "variance equals mean".
+
+**Time version:** calls 2 a minute: in 3 min λ = 6 ✓: scale λ with the interval.
+
+**Two streams together:** λ adds.
+
+**Between two events:** exponential with mean 1/λ ✓ next lesson: Poisson counts, exponential waits: two views of one process.
+
+**GATE asks** "at least two": 1 − 3e^(−2) = 0.594.
 :::remember **λ = np; P(none) = e^(−λ).**
 ```
 
@@ -4922,6 +5370,26 @@ $X$ is uniform on $(-2, 6)$. Find $P(X > 1)$ and $E[X]$.
 :::step The piece from 1 to 6 has length 5.
 $P(X > 1) = \dfrac58$
 :::answer $\ans{P(X > 1) = 0.625, \; E[X] = \dfrac{-2 + 6}{2} = 2}$
+:::more **A dart thrown on a stick of 8 m.**
+
+**Wrong turns**
+- 6/8: starting at 0.
+- 5/6.
+- f = 1.
+
+**|X| > 1:** (−2 to −1) + (1 to 6) = 6/8.
+
+**Variance:** 64/12 = 5.33.
+
+**X² > 9:** X > 3 only (−3 lies outside): ⅜ ✓ a favourite trap.
+
+**Given X > 1, chance of X > 4:** ⅖.
+
+**Roots of an equation:** "k uniform on (0, 5): 4x² + 4xk + k + 2 = 0 has real roots?": k² − k − 2 ≥ 0: k ≥ 2: 3/5: classical exam use.
+
+**Mean = middle** ✓.
+
+**Picture:** rectangle of height ⅛.
 :::remember **Part ÷ whole.**
 ```
 
@@ -4933,6 +5401,26 @@ $X$ and $Y$ are independent and uniform on $(0, 2)$. Find $P(\max(X, Y) < 1.5)$.
 :::step The larger is below 1.5 only if both are.
 $0.75 \times 0.75$
 :::answer $\ans{P = 0.5625 = \tfrac{9}{16}}$
+:::more **The slower of two walkers arrives in time only if both do.**
+
+**Wrong turns**
+- 0.75.
+- 0.9375: at least one below: that is the **minimum**.
+- 1.5/4.
+
+**Picture:** square 2 × 2, inner square 1.5 × 1.5 ✓ area 2.25/4.
+
+**Pdf of the maximum:** m/2 on (0, 2); mean 4/3; minimum mean 2/3 ✓ thirds of the way: for n: n/(n + 1).
+
+**Minimum > 1.5:** 0.25² = 1/16.
+
+**Life of systems:** parallel: maximum (all must fail); series: minimum ✓ reliability.
+
+**Three:** 0.75³.
+
+**Exponential lives:** minimum is again exponential with summed rates: two with mean 4: 2.
+
+**In GATE:** P(max > ½) = 1 − (¼)² = 15/16.
 :::remember **Multiply.**
 ```
 
@@ -4948,6 +5436,24 @@ $2025/3600 = \tfrac{9}{16}$
 :::step The rest is "meet".
 $1 - \tfrac{9}{16}$
 :::answer $\ans{\tfrac{7}{16}}$
+:::more **A point rains into a square;** the friends meet in a band around the diagonal.
+
+**Wrong turns**
+- 15/60 = ¼; 30/60 = ½.
+- 9/16: they miss.
+- One triangle only.
+
+**General:** 1 − (1 − w/T)² ✓: w/T = ¼: 7/16. For a half chance: w = 0.293T = 17.6 min.
+
+**Different patience** (10 and 20 min): two different triangles: 1 − ½(50² + 40²)/3600 = 0.43.
+
+**Other area questions:** sum of two uniforms < 1; stick broken in two places → triangle possible: ¼.
+
+**Rule:** two independent uniforms → draw the square, shade, divide.
+
+**Engineering:** two loads that start at random within the hour and run 15 min: chance of overlap: this number: diversity.
+
+**7/16** = 0.4375.
 :::remember **Two uniform numbers = one point in a square. Draw it.**
 ```
 
@@ -4963,6 +5469,26 @@ $0.3 \times 2 + 0.1 \times 4 = 0.6 + 0.4 = 1$ (so it is a pdf)
 :::step Area from 1 to 4.
 $0.3 \times 1 + 0.1 \times 2 = 0.3 + 0.2$
 :::answer $\ans{P(1 < X < 4) = 0.5}$
+:::more **Two boxes of bricks, one high, one long:** the areas count, not the heights.
+
+**Wrong turns**
+- 0.3 + 0.1.
+- (4 − 1)/6 = ½: right by chance!: as if uniform.
+- Heights averaged.
+
+**Mean:** 0.6 · 1 + 0.4 · 4 = 2.2 ✓ box shares × box centres.
+
+**E[X²]:** 0.3 · 8/3 + 0.1 · (216 − 8)/3 = 7.73: variance 2.89.
+
+**Median:** 0.5/0.3 = 1.67.
+
+**CDF:** 0.3x to 2, then 0.6 + 0.1(x − 2).
+
+**P(X > 4 | X > 2):** 0.2/0.4 = ½.
+
+**Unknown height** "k for 2 < x < 6": from total 1 ✓ the exam''s first step.
+
+**Histogram of measured data** is such a pdf: height = share ÷ width of the class ✓.
 :::remember **Total must be 1.**
 ```
 
@@ -4989,6 +5515,26 @@ The life (in years) of a fan motor is exponential with mean 4 years. Find the ch
 :::find $P(X > 2)$
 :::idea Wear without memory.
 :::answer $\ans{P(X > 2) = e^{-2/4} = e^{-0.5} \approx 0.607}$
+:::more **A lamp that never ages:** after two years it is as good as new.
+
+**Wrong turns**
+- 1 − 0.607 = 0.393: fails within 2 years.
+- e^(−8).
+- 0.5: "half of the mean life".
+
+**Chance to reach the mean life:** e^(−1) = 37%, not 50 ✓; median 4 ln 2 = 2.8 years.
+
+**No memory:** given it has run 5 years, 2 more: again 0.607.
+
+**Two motors both > 2:** e^(−1); at least one: 0.845.
+
+**Warranty:** which time for 5% failures? 4 · 0.051 = 0.2 year.
+
+**Same curve as RC discharge** ✓ with τ = mean.
+
+**True machines age:** bath-tub curve: early failures, constant middle (exponential), wear-out: only the flat part fits.
+
+**Rate:** 0.25 per year.
 :::remember **P(X > t) = e^(−t/mean).**
 ```
 
@@ -5002,6 +5548,26 @@ $a = \dfrac32$
 :::step Right tail.
 $\displaystyle\int_1^\infty \tfrac32 e^{-3x}dx = \tfrac12 e^{-3}$
 :::answer $\ans{a = 1.5, \; P(X > 1) = \tfrac12 e^{-3} \approx 0.025}$
+:::more **A tent with two equal curved sides.**
+
+**Wrong turns**
+- a = 3: one side only.
+- e^(−3): without ½.
+- a = 3/2 · |x|.
+
+**Name:** Laplace density.
+
+**P(|X| < 1)** = 1 − e^(−3) = 0.95.
+
+**Variance:** 2/9; σ = 0.47.
+
+**Even function:** mean 0; use symmetry: ∫ = 2∫₀ ✓ as in the calculus lesson.
+
+**The GATE form:** a e^(−3|x|) or "K₁e^(−2|x|) + K₂e^(−3|x|) = 1: relation?": K₁ + ⅔K₂ = 1 ✓ (2K/2, 2K/3): each term''s area alone.
+
+**Its Fourier transform:** 9/(9 + ω²): signals chapter ✓ same integral.
+
+**Speech signals** follow roughly this density: more small values than the bell.
 :::remember **a = 3/2; each side has ½.**
 ```
 
@@ -5028,6 +5594,26 @@ Resistor values are normal with mean 100 $\Omega$ and standard deviation 2 $\Ome
 :::step 96 and 104 are $2\sigma$ below and above the mean.
 $z = \pm 2$
 :::answer $\ans{\text{about } 95\%}$
+:::more **Three rulers for all bells:** one, two, three sigma.
+
+**Wrong turns**
+- 68%.
+- 98 to 102.
+- 4σ: "from 96 to 104 are 8 = 4σ wide": ±2σ ✓.
+
+**From it:** above 104: 2.5%; between 98 and 104: 34 + 47.5 = 81.5%; above 98: 84%.
+
+**1% resistors** (±1 Ω): only 38%: with σ = 2.
+
+**In series 4 pieces:** mean 400, σ = 4 (not 8): ±2%: relative 1%: better than one: averaging helps.
+
+**Exactly:** 95.45%; 95% is at 1.96σ.
+
+**Why is it so common?** Many small independent causes add up: central limit theorem.
+
+**z-value:** (x − μ)/σ: turns every question into one table.
+
+**Six sigma:** 3.4 in a million: a quality slogan.
 :::remember **1σ: 68 %, 2σ: 95 %, 3σ: 99.7 %.**
 ```
 
@@ -5116,6 +5702,23 @@ $\dfrac{32}{6} \approx 5.33$
 :::step Median: average of the 3rd and 4th values.
 $\dfrac{4 + 7}{2} = 5.5$
 :::answer $\ans{\text{mean} \approx 5.33, \; \text{median} = 5.5, \; \text{mode} = 7}$
+:::more **Six pupils in a row by height:** the middle, the average, the most common.
+
+**Wrong turns**
+- Median 4.5 or (2 + 7)/2: not sorted.
+- Mode 2: its count.
+
+**One rich man enters** (9 → 90): mean 18.8, median still 5.5: median is robust ✓: incomes are given as median.
+
+**Relation for skew data:** mode ≈ 3 median − 2 mean: 5.83 here: rough.
+
+**Sum of deviations** from the mean: 0 ✓.
+
+**Which one minimises what?** Mean: sum of squares; median: sum of |deviations|: calculus lesson ✓.
+
+**A value added equal to the mean** does not change the mean, but reduces σ.
+
+**GATE:** "mean of 5 numbers 10, one removed, mean 9: which?" 50 − 36 = 14.
 :::remember **Median: middle one; even number → mean of the middle two.**
 ```
 
@@ -5136,6 +5739,26 @@ Find the standard deviation of 2, 4, 6, 8.
 :::step Squares of the differences from the mean.
 $9 + 1 + 1 + 9 = 20$
 :::answer $\ans{\sigma^2 = \dfrac{20}{4} = 5, \; \sigma = \sqrt5 \approx 2.24}$
+:::more **How restless is the crowd around its middle?**
+
+**Wrong turns**
+- 20/3 = 6.67: sample formula: when "sample" or "estimate" is said: σ = 2.58.
+- 2: mean distance.
+- 0: distances with sign.
+
+**Second way:** mean of squares 30 − 25 = 5 ✓ quicker.
+
+**All + 10:** same σ; all × 3: σ × 3.
+
+**Equal steps d, n values:** d²(n² − 1)/12 = 4 · 15/12 = 5 ✓.
+
+**rms, mean, σ:** 30 = 25 + 5: Pythagoras: rms² = dc² + ac² ✓ electrical view.
+
+**Coefficient of variation:** 45%.
+
+**One outlier** counts squared: so σ reacts strongly.
+
+**On the calculator:** σ_n and σ_(n−1): know which button.
 :::remember **Of the whole data: divide by n.**
 ```
 
@@ -5147,6 +5770,24 @@ A stack has 50 independent plates. Each is 2 mm thick on average with variance 0
 :::step Means add and variances add.
 mean $= 100$ mm, $\quad$ variance $= 50 \times 0.01 = 0.5$
 :::answer $\ans{\text{mean} = 100 \text{ mm}, \; \sigma = \sqrt{0.5} \approx 0.71 \text{ mm}}$
+:::more **Fifty careless masons:** their errors partly cancel.
+
+**Wrong turns**
+- σ = 50 · 0.1 = 5 mm.
+- Variance 50² · 0.01.
+- One plate × 50: that is 50X: σ = 5: **different**: same error 50 times!
+
+**Relative:** one plate 5%; stack 0.71%.
+
+**Chance that the stack is above 101.4 mm:** 2σ: 2.3%.
+
+**Transformer sheets, coil turns, bearings:** tolerance chains: worst case ±15 mm, statistical ±2 mm: saves money.
+
+**Mean of 50** (instead of the sum): σ/√50 = 0.014: measuring often: accuracy with √n: four times the work for double precision.
+
+**Differences:** X − Y: variances **add** too ✓ trap.
+
+**If dependent** (all from one bad roll): full 5 mm.
 :::remember **σ_total = σ√n.**
 ```
 
@@ -5181,6 +5822,23 @@ Noise samples have true mean 0 and variance $\sigma^2$. From 100 samples we comp
 :::step Expectation of a sum.
 $E\left[\sum x_i^2\right] = 100\sigma^2$
 :::answer $\ans{E[A] = \sigma^2 \text{ (unbiased)}, \; E[B] = \tfrac{100}{99}\sigma^2}$. The $n - 1$ rule is only for when the mean is estimated from the same data.
+:::more **A known target needs no correction;** one that is guessed from the hits themselves does.
+
+**Wrong turns**
+- "Always n − 1".
+- B since it is larger, "safer".
+
+**Why n − 1 otherwise?** The mean of the data lies in the middle of **these** data: distances look too small: on average by (n − 1)/n ✓.
+
+**Test with n = 1:** mean from the data: distance 0: n − 1 = 0: no statement: honest; with known mean one value says something.
+
+**Size here:** 1%.
+
+**Degrees of freedom:** one is used up for each parameter guessed: regression line: n − 2.
+
+**Unbiased ≠ best:** a slightly biased one may have a smaller error.
+
+**Noise measuring:** mean 0 known → rms of samples directly ✓ practice.
 :::remember **True mean known → n.**
 ```
 
@@ -5210,6 +5868,25 @@ The regression slopes are $b_{yx} = 0.8$ and $b_{xy} = 0.45$. Find $r$.
 :::step $r^2 = 0.8 \times 0.45$.
 $r^2 = 0.36$
 :::answer $\ans{r = +0.6}$ (positive, like the slopes).
+:::more **Two views of the same cloud:** looking from the left and from below.
+
+**Wrong turns**
+- 0.36.
+- (0.8 + 0.45)/2.
+- 0.8/0.45.
+- Sign lost: slopes −0.8, −0.45: r = −0.6.
+
+**Impossible data:** product > 1: 1.5 and 0.8: then the lines were exchanged: use 1/1.5 and 1/0.8: exam trick: two lines given: test which is y on x.
+
+**Both lines cross** at (x̄, ȳ) ✓ often asked.
+
+**From slopes the ratio of σ:** σ_y/σ_x = √(0.8/0.45) = 1.33.
+
+**r² = 0.36:** 36% of the spread of y is explained by x.
+
+**r = 1:** both lines equal; r = 0: at right angles.
+
+**r measures only straight links:** y = x² on symmetrical x: r = 0 though fully dependent.
 :::remember **r² = b_yx·b_xy, sign of the slopes.**
 ```
 

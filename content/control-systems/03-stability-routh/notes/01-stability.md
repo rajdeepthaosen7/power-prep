@@ -51,6 +51,32 @@ $B = \dfrac{6}{-3 + 1} = \dfrac{6}{-2} = -3$
 :::step Each piece gives one exponential.
 $h(t) = 3e^{-t} - 3e^{-3t}$
 :::answer $\ans{h(t) = 3e^{-t} - 3e^{-3t}}$. Pole $-1$ gave $e^{-t}$ and pole $-3$ gave $e^{-3t}$. Both have negative exponents, so $h(t) \to 0$: stable. Sense check: $h(0) = 3 - 3 = 0$, as expected when there are two more poles than zeros.
+:::more **A choir after the conductor's sign to stop:** each voice fades with its own speed.
+
+**Wrong turns**
+- B = +3: h(0) would be 6: impossible with two spare poles.
+- "The zero decides": here none; and never.
+- Step instead of impulse response: 2 − 3e^(−t) + e^(−3t).
+
+**Highest point:** e^(−2t) = ⅓: t = 0.55 s: h = 1.155.
+
+**With a pole at +1:** one voice gets louder and louder: only one bad pole among a hundred is enough.
+
+**With poles ±j2:** sin 2t for ever: marginal.
+
+**Double pole at 0 or ±jω:** t or t·sin: grows: unstable: "simple poles on the axis: marginal; repeated: unstable".
+
+**Area of h** = T(0) = 2 = end of the step response ✓ (3 − 1).
+
+**Table**
+
+| pole | term |
+|---|---|
+| −a | dies |
+| 0 | constant |
+| +a | grows |
+| −a ± jb | dying swing |
+| ±jb | steady swing |
 :::remember **Left: dies. Right: grows. Axis: stays.**
 ```
 
@@ -108,6 +134,21 @@ $C(s) = G(s)R(s) = \dfrac1s\cdot\dfrac1s = \dfrac{1}{s^2}$
 :::step Inverse transform.
 $c(t) = t$
 :::answer $\ans{c(t) = t}$, a ramp: unbounded. A bounded input made two poles at the origin (one from the system, one from the input), and a double axis pole grows. So the integrator is marginally stable, **not** BIBO stable.
+:::more **A bath with a tap and no drain:** each steady drip fills it to the brim.
+
+**Wrong turns**
+- "Impulse response 1 is bounded, so stable": BIBO asks for ∫|h|: infinite.
+- "Closed loop also unstable": 1/(s + 1): feedback gives the drain.
+
+**Which bounded input keeps it bounded?** A sine: 1 − cos t; a pulse: constant. BIBO demands **all** inputs: one bad example is enough for "no".
+
+**For the pair ±j2:** the bad input is sin 2t: resonance: t·cos 2t.
+
+**In real life** the ramp ends at a stop: valve fully open, amplifier at 15 V: "saturation"; integrator wind-up in PI controllers.
+
+**Name game:** marginally stable = stable in the sense of "free movement does not grow"; not BIBO stable. GATE uses both words: read closely.
+
+**Tank, capacitor with current source, motor angle:** all of this kind: without a controller they never find a steady state.
 :::remember **Pole on the axis: not BIBO stable.**
 ```
 
@@ -139,6 +180,21 @@ $s^2 + 4s - 5 + k = 0$
 :::step A quadratic $s^2 + bs + c$ has both roots on the left when $b > 0$ and $c > 0$ (proved in the next section).
 $b = 4 > 0$; need $c = k - 5 > 0$
 :::answer $\ans{k > 5}$. Check with $k = 9$: $s^2 + 4s + 4 = (s + 2)^2$, both poles at $-2$ ✓. The open loop was unstable, yet enough feedback gain stabilises it.
+:::more **A stick on the palm:** alone it falls; a quick enough hand holds it.
+
+**Wrong turns**
+- k > 0.
+- k < 5: sign.
+- "Open loop unstable, so closed loop too".
+- Checking only the b = 4.
+
+**What if b were negative?** s² − 4s − 5 + k: no k helps: gain moves only the last term; a derivative part (k_d·s) is needed: PD.
+
+**How much k?** k = 5.1: root at −0.025: very slow; k = 9: critical; k = 100: swings (ζ = 0.2), but stable for every greater k (second order).
+
+**Steady error:** G(0) = −k/5: K_p negative: e = 1/(1 − k/5): for k = 9: −1.25: output 2.25 for a wanted 1! Integral action is needed too.
+
+**Real examples:** magnetic levitation, rockets, fighter planes, bicycle: **conditionally** stable: if the gain falls (weak battery), they tip over: a lower **and** no upper limit: different from the usual.
 :::remember **Second order: all coefficients > 0.**
 ```
 
@@ -197,6 +253,21 @@ $s^4: 3,\ s^3: 10,\ s^2: 5,\ s^1:$ missing, $s^0: 2$
 :::step The $s$ term is missing, so the necessary condition fails.
 not stable
 :::answer $\ans{\text{not stable}}$. In fact it is unstable: the Routh array (topic 2) shows two sign changes, so two roots on the right ($0.17 \pm j0.47$).
+:::more **A ladder with a missing rung:** you need not try it.
+
+**Wrong turns**
+- "All given numbers positive, so stable".
+- Only marginal: for even polynomials (s⁴ + 5s² + 4) that is possible: roots ±j1, ±j2: also gaps! So "missing term → **not** stable": either marginal or unstable: Routh tells.
+
+**Short proof:** all roots left → factors (s + a) and (s² + bs + c) with positive numbers: a product of plus signs only gives plus signs, no gaps ✓.
+
+**The turned sentence is false:** all plus does not guarantee stable: s³ + s² + 2s + 8: ab = 2 < 8: unstable. Necessary, not sufficient: asked in words.
+
+**For order 1 and 2** it is sufficient.
+
+**Routh here:** 3, 10, 5, −4, 2: two changes ✓ (b₁: (10 · 5 − 3 · 0)/10 = 5; then (5 · 0 − 10 · 2)/5 = −4).
+
+**In exam:** first look: 2 seconds; then calculate.
 :::remember **Missing or negative term → not stable.** All there: only then Routh.
 ```
 
@@ -208,6 +279,21 @@ Find the range of $K$ for which $s^2 + 4s + K = 0$ has both roots on the left.
 :::step Order 2: all coefficients positive is enough.
 $1 > 0,\ 4 > 0$, need $K > 0$
 :::answer $\ans{K > 0}$. At $K = 0$ one root sits at the origin (marginal); for $K < 0$ one root is on the right.
+:::more **A spring with a damper:** as long as it pulls back (K > 0) and rubs (4 > 0), it comes to rest.
+
+**Wrong turns**
+- 0 < K < 4: border between damped and swinging: that is not the border of stability.
+- K < ∞ thought to need an upper limit.
+
+**What changes with K?** 0 to 4: two real roots; 4: double at −2; above: −2 ± j√(K − 4): the real part stays −2: settling time 2 s for every K > 4, but ever more swing.
+
+**ζ = 2/√K:** for ζ = 0.5: K = 16.
+
+**In reality** a second-order loop also becomes unstable at high gain, since there are always small extra delays (third, fourth pole): the model is then too simple.
+
+**With dead time** 0.1 s: limit about K = 42: Padé or Bode.
+
+**Root locus:** two branches meet at −2 and go up and down: never cross the axis ✓.
 :::remember **K > 0.**
 ```
 
@@ -219,6 +305,21 @@ $s^3 + 2s^2 - s + 5 = 0$. Stable, marginal or unstable?
 :::step Look at the signs.
 $+1,\ +2,\ -1,\ +5$: one sign is different
 :::answer $\ans{\text{unstable}}$, not merely "cannot say". Axis factors ($s$, $s^2 + \omega^2$) and left-half factors all have coefficients of zero or more, and so does any product of them. A negative coefficient is therefore only possible with at least one root on the right.
+:::more **A single red card:** the team plays unstable.
+
+**Wrong turns**
+- "Marginal".
+- Overall sign: −s² − 3s − 2 = 0: **all** negative: multiply by −1: stable! Only **different** signs count.
+
+**How many on the right?** Routh: 1, −1; 2, 5; −3.5; 5: two changes: two roots: 0.46 ± j1.22; the third at −2.93.
+
+**Parity trick:** last coefficient: product of roots = −5: (negative root) × |pair|² ✓: with odd order and positive constant the number of right-half roots is even: 0 or 2: here 2, since not 0: no table needed!
+
+**For even order:** constant positive → even number too; negative constant → odd number: at least one real positive root.
+
+**For s³ + 2s² + s − 5:** exactly one (odd): 1 or 3: sum −2 → 1.
+
+**Such quick countings** win time in MCQs.
 :::remember **One minus among pluses: unstable.**
 ```
 
@@ -250,6 +351,22 @@ $e^{t} - 1 = 15$, so $e^{t} = 16$
 :::step Take the natural log.
 $t = \ln 16 = 2.77\ \text{s}$
 :::answer $\ans{x = e^{t} - 1,\ y = 0.5(1 - e^{-2t}),\ \text{limit reached at } 2.77\ \text{s}}$. The output looks perfect while the inside signal races away (at $t = 10$ s it would be $e^{10} - 1 \approx 22\,000$). In real hardware the amplifier saturates, the "cancellation" breaks and the system misbehaves.
+:::more **A smooth facade in front of a burning house.**
+
+**Wrong turns**
+- "T = 1/(s + 2), so all is well".
+- Limit 15 = e^t: 2.71: near, but −1 forgotten.
+- y also stops at 15.
+
+**After 2.77 s:** the amplifier saturates; the equations no longer hold: y runs away: in the laboratory one sees it at once.
+
+**Internal stability:** all signals inside stay bounded for all bounded inputs **and** disturbances: demands: no cancelling in the right half.
+
+**In state space:** the mode e^t is not seen (not observable) or not reached (not controllable): with rank tests one finds it: chapter 7.
+
+**Which order of the blocks?** Zero first, then the pole: then the mode is not **excited** by u, but any disturbance between them lets it out; pole first: excited, but not visible.
+
+**Right cure:** feedback that **moves** the pole, as in example 3.
 :::remember **Never cancel a right-half pole.**
 ```
 
@@ -269,6 +386,21 @@ $-0.01/3 = -0.0033$
 :::step At $t = 10$: $e^{10} \approx 22\,026$.
 $-0.0033\times22\,026 \approx -73$
 :::answer $\ans{\text{term} = -0.0033\,e^{t},\ \approx -73\ \text{at}\ 10\ \text{s}}$. The output should have settled at 0.5; instead it has run to $-73$ and is still growing. A tiny mismatch lets the hidden pole show itself.
+:::more **A tiny leak in a dam:** at first a drop, after an hour the flood.
+
+**Wrong turns**
+- Neglecting −0.0033: as "0.3%".
+- e¹⁰ = 10e.
+
+**When does it exceed 1?** e^t = 300: t = 5.7 s. With a mismatch of only one in a million: 14.9 s: precision merely buys some seconds: time grows with the logarithm.
+
+**The sign depends** on which side the zero lies: 0.99: runs to +73.
+
+**So the rule:** never cancel poles in the right half; in the left half allowed, if they are quick and well damped: rest: 0.0033·e^(−t): vanishes.
+
+**Lead compensator, PI tuning** cancel stable plant poles: fine; slow ones leave a long tail.
+
+**The rest of the output:** at s = 0: −1.01/(−1 · 2) = 0.505; at −2: (−3.01)/((−2)(−3)) = −0.502 ✓ sum with −0.0033 = 0.
 :::remember **No two parts are ever exactly equal.**
 ```
 
@@ -320,6 +452,20 @@ $-2\tan^{-1}(2/2) = -2\times45° = -90°$
 :::step Check directly: $G(j2) = \dfrac{2 - j2}{2 + j2} = \dfrac{1 - j}{1 + j}$; multiply top and bottom by $1 - j$.
 $\dfrac{(1 - j)^2}{(1 + j)(1 - j)} = \dfrac{1 - 2j + j^2}{1 + 1} = \dfrac{-2j}{2} = -j$
 :::answer $\ans{c(t) = 3\sin(2t - 90°) = -3\cos 2t}$. Sense check: $-j$ has size 1 and angle $-90°$, matching both steps.
+:::more **A tape recorder with a delay head:** the same loudness, only later.
+
+**Wrong turns**
+- Phase −45: only the pole counted; the zero on the right turns the same way.
+- (2 − s) taken as zero on the left: phase cancels: 0.
+- Amplitude 3 × (√8/√8) ✓.
+
+**Range of phase:** 0 at ω = 0 to −180° at ∞; at ω = a just −90°.
+
+**Step response:** starts at −1 (G(∞) = −1), ends at +1: 1 − 2e^(−2t): first the wrong way ✓ RHP zero.
+
+**What for?** Phase shifters, delay lines, sound effects; Padé approximation of a dead time T: (1 − sT/2)/(1 + sT/2): here T = 1 s: at ω = 2: true delay phase −114.6°, Padé −90°: good only for small ω.
+
+**Closing a loop around it** reduces the phase margin without any change of gain: that is why dead time is so nasty.
 :::remember **Gain 1, phase −2 tan⁻¹(ω/a).**
 ```
 
@@ -335,6 +481,22 @@ all-pass, **unstable**
 :::step (iii): zero $+2$, pole $-3$: not mirror images. At $\omega = 0$:
 $|G(j0)| = 2/3$, not 1: not all-pass
 :::answer $\ans{\text{only (i)}}$. A useful all-pass has its poles on the left and its zeros on the right.
+:::more **A mirror on the axis:** pole left, zero right, at equal distance.
+
+**Wrong turns**
+- (ii) chosen for "gain 1".
+- (iii): "one zero, one pole".
+- Sign outside: (3 − s)/(3 + s) also all-pass ✓.
+
+**Second order:** (s² − 2s + 5)/(s² + 2s + 5) ✓ pairs mirrored.
+
+**Discrete version:** zero at 1/a* for pole at a: (z⁻¹ − a)/(1 − az⁻¹): mirror at the unit **circle**.
+
+**Every** non-minimum-phase system = minimum-phase × all-pass: (s − 2)/(s + 3) = (s + 2)/(s + 3) × (s − 2)/(s + 2): same gain, extra phase: standard decomposition, asked for marks.
+
+**From a Bode plot:** gain plot alone cannot tell (s + 2) from (s − 2): the phase does: "minimum phase" is the statement that lets us skip the phase plot.
+
+**Gain of (iii) at ∞:** 1; at 0: ⅔.
 :::remember **(s − a)/(s + a).**
 ```
 
@@ -367,6 +529,22 @@ $4/0.3 = 13.3\ \text{s}$
 :::step B:
 $4/3 = 1.33\ \text{s}$
 :::answer $\ans{A: 13.3\ \text{s},\ B: 1.33\ \text{s}}$. Both are absolutely stable; B is relatively more stable. Topic 2 shows how Routh can check "all poles left of $s = -\sigma$" without finding them.
+:::more **Two swings with the same rhythm, one in water:** both stop, but not equally soon.
+
+**Wrong turns**
+- "Both stable, so equal".
+- Swing frequency 2 thought to decide.
+- 4/2.
+
+**ζ:** A: 0.3/2.02 = 0.148: 62% overshoot; B: 3/3.6 = 0.83: 0.9%: also calmer.
+
+**Three measures of relative stability:** distance from the axis (σ), damping ratio, gain and phase margin: three languages for the same: how far from trouble.
+
+**Why does it matter?** Parameters drift: if a gain change shifts poles by 0.5 to the right, A becomes unstable, B hardly notices.
+
+**Power systems:** low-frequency swings between regions: σ = 0.05 to 0.3: 0.5 Hz: they need more than 10 s: stabilisers (PSS) push σ to the left: exactly case A → B.
+
+**Number of swings:** A: 13.3/3.14 = 4.2; B: 0.4.
 :::remember **t_s = 4/σ.**
 ```
 

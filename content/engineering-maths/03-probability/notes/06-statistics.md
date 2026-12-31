@@ -19,6 +19,23 @@ $\dfrac{32}{6} \approx 5.33$
 :::step Median: average of the 3rd and 4th values.
 $\dfrac{4 + 7}{2} = 5.5$
 :::answer $\ans{\text{mean} \approx 5.33, \; \text{median} = 5.5, \; \text{mode} = 7}$
+:::more **Six pupils in a row by height:** the middle, the average, the most common.
+
+**Wrong turns**
+- Median 4.5 or (2 + 7)/2: not sorted.
+- Mode 2: its count.
+
+**One rich man enters** (9 → 90): mean 18.8, median still 5.5: median is robust ✓: incomes are given as median.
+
+**Relation for skew data:** mode ≈ 3 median − 2 mean: 5.83 here: rough.
+
+**Sum of deviations** from the mean: 0 ✓.
+
+**Which one minimises what?** Mean: sum of squares; median: sum of |deviations|: calculus lesson ✓.
+
+**A value added equal to the mean** does not change the mean, but reduces σ.
+
+**GATE:** "mean of 5 numbers 10, one removed, mean 9: which?" 50 − 36 = 14.
 :::remember **Median: middle one; even number → mean of the middle two.**
 ```
 
@@ -39,6 +56,26 @@ Find the standard deviation of 2, 4, 6, 8.
 :::step Squares of the differences from the mean.
 $9 + 1 + 1 + 9 = 20$
 :::answer $\ans{\sigma^2 = \dfrac{20}{4} = 5, \; \sigma = \sqrt5 \approx 2.24}$
+:::more **How restless is the crowd around its middle?**
+
+**Wrong turns**
+- 20/3 = 6.67: sample formula: when "sample" or "estimate" is said: σ = 2.58.
+- 2: mean distance.
+- 0: distances with sign.
+
+**Second way:** mean of squares 30 − 25 = 5 ✓ quicker.
+
+**All + 10:** same σ; all × 3: σ × 3.
+
+**Equal steps d, n values:** d²(n² − 1)/12 = 4 · 15/12 = 5 ✓.
+
+**rms, mean, σ:** 30 = 25 + 5: Pythagoras: rms² = dc² + ac² ✓ electrical view.
+
+**Coefficient of variation:** 45%.
+
+**One outlier** counts squared: so σ reacts strongly.
+
+**On the calculator:** σ_n and σ_(n−1): know which button.
 :::remember **Of the whole data: divide by n.**
 ```
 
@@ -50,6 +87,24 @@ A stack has 50 independent plates. Each is 2 mm thick on average with variance 0
 :::step Means add and variances add.
 mean $= 100$ mm, $\quad$ variance $= 50 \times 0.01 = 0.5$
 :::answer $\ans{\text{mean} = 100 \text{ mm}, \; \sigma = \sqrt{0.5} \approx 0.71 \text{ mm}}$
+:::more **Fifty careless masons:** their errors partly cancel.
+
+**Wrong turns**
+- σ = 50 · 0.1 = 5 mm.
+- Variance 50² · 0.01.
+- One plate × 50: that is 50X: σ = 5: **different**: same error 50 times!
+
+**Relative:** one plate 5%; stack 0.71%.
+
+**Chance that the stack is above 101.4 mm:** 2σ: 2.3%.
+
+**Transformer sheets, coil turns, bearings:** tolerance chains: worst case ±15 mm, statistical ±2 mm: saves money.
+
+**Mean of 50** (instead of the sum): σ/√50 = 0.014: measuring often: accuracy with √n: four times the work for double precision.
+
+**Differences:** X − Y: variances **add** too ✓ trap.
+
+**If dependent** (all from one bad roll): full 5 mm.
 :::remember **σ_total = σ√n.**
 ```
 
@@ -84,6 +139,23 @@ Noise samples have true mean 0 and variance $\sigma^2$. From 100 samples we comp
 :::step Expectation of a sum.
 $E\left[\sum x_i^2\right] = 100\sigma^2$
 :::answer $\ans{E[A] = \sigma^2 \text{ (unbiased)}, \; E[B] = \tfrac{100}{99}\sigma^2}$. The $n - 1$ rule is only for when the mean is estimated from the same data.
+:::more **A known target needs no correction;** one that is guessed from the hits themselves does.
+
+**Wrong turns**
+- "Always n − 1".
+- B since it is larger, "safer".
+
+**Why n − 1 otherwise?** The mean of the data lies in the middle of **these** data: distances look too small: on average by (n − 1)/n ✓.
+
+**Test with n = 1:** mean from the data: distance 0: n − 1 = 0: no statement: honest; with known mean one value says something.
+
+**Size here:** 1%.
+
+**Degrees of freedom:** one is used up for each parameter guessed: regression line: n − 2.
+
+**Unbiased ≠ best:** a slightly biased one may have a smaller error.
+
+**Noise measuring:** mean 0 known → rms of samples directly ✓ practice.
 :::remember **True mean known → n.**
 ```
 
@@ -113,6 +185,25 @@ The regression slopes are $b_{yx} = 0.8$ and $b_{xy} = 0.45$. Find $r$.
 :::step $r^2 = 0.8 \times 0.45$.
 $r^2 = 0.36$
 :::answer $\ans{r = +0.6}$ (positive, like the slopes).
+:::more **Two views of the same cloud:** looking from the left and from below.
+
+**Wrong turns**
+- 0.36.
+- (0.8 + 0.45)/2.
+- 0.8/0.45.
+- Sign lost: slopes −0.8, −0.45: r = −0.6.
+
+**Impossible data:** product > 1: 1.5 and 0.8: then the lines were exchanged: use 1/1.5 and 1/0.8: exam trick: two lines given: test which is y on x.
+
+**Both lines cross** at (x̄, ȳ) ✓ often asked.
+
+**From slopes the ratio of σ:** σ_y/σ_x = √(0.8/0.45) = 1.33.
+
+**r² = 0.36:** 36% of the spread of y is explained by x.
+
+**r = 1:** both lines equal; r = 0: at right angles.
+
+**r measures only straight links:** y = x² on symmetrical x: r = 0 though fully dependent.
 :::remember **r² = b_yx·b_xy, sign of the slopes.**
 ```
 

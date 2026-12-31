@@ -55,6 +55,21 @@ $y = 2 - 2\cos100t$
 $a_0 = 2,\ a_1 = -2$; all others 0
 :::answer
 When a signal is already a sum of sinusoids, its Fourier series is the signal itself: just read the coefficients. In (ii) the "fundamental" is 100 rad/s, not 50: $\sin^2$ halves the period (lesson 1).
+:::more **A recipe that is already written as a list of ingredients:** no analysis needed.
+
+**Wrong turns**
+- b₁ = +2.
+- c₁ = 4 − 2 = 2.
+- ω₀ = 50 in (ii) with a₂ = −2: a different numbering: allowed, but then it is not the fundamental.
+- a₀ = 6: some books write a₀/2 as the mean: see which form the question uses: a₀/2 = 3 → a₀ = 6!
+
+**Exponential form of (i):** C₀ = 3, C₁ = 2 + j1, C₋₁ = 2 − j1, C₃ = −j2.5, C₋₃ = +j2.5.
+
+**Power of (i):** 9 + 8 + 2 + 12.5 = 31.5.
+
+**Phase of the fundamental:** 4 cos − 2 sin = 4.47 cos(100t + 26.6°): test at t = 0: 4 ✓.
+
+**More such hidden ones:** cos³, sin·cos, cos⁴: use identities: never integrate what can be read.
 :::remember **Compare term by term; squares first into cos 2θ.**
 ```
 
@@ -161,6 +176,22 @@ $b_n = 0$
 :::answer
 $x(t) = \dfrac{4A}{\pi}\left(\sin\omega_0t + \dfrac13\sin3\omega_0t + \dfrac15\sin5\omega_0t + \cdots\right)$.
 Only odd harmonics; harmonic $n$ is $1/n$ of the fundamental. The fundamental, $4A/\pi = 1.27A$, is **taller** than the square wave itself; the higher harmonics pull the peaks back down to $A$.
+:::more **A see-saw approximated by smooth swings:** the first one catches most, the others sharpen the edges.
+
+**Wrong turns**
+- b_n = 2A/nπ: from only one half.
+- Even n not zero: 1 − cos nπ = 0 for even ✓.
+- 4A/π taken as the amplitude of the square wave: it is **larger** than A (1.27 A): the sine sticks out above the flat top.
+
+**Test at a point:** t = T/4: (4A/π)(1 − ⅓ + ⅕ − ⅐) → A ✓ Leibniz' series for π/4.
+
+**At the jump** the series gives the middle: 0.
+
+**Overshoot at the edge:** 9% of the jump, however many terms: Gibbs: never goes away, only gets narrower.
+
+**In inverters:** the output voltage of a single-phase bridge with V_dc: fundamental rms 0.9V_dc ✓ = 4/(π√2): the most used result of this chapter in power electronics.
+
+**Harmonics fall as 1/n** because of the jump.
 :::remember **Square: 4A/nπ, odd n only.**
 ```
 
@@ -223,6 +254,24 @@ $-90^\circ$ for $n > 0$
 $+j\dfrac{2A}{n\pi}$, angle $+90^\circ$
 :::answer
 $C_n = \dfrac{2A}{jn\pi}$ for odd $n$, zero for even $n$ (including $C_0$). Sizes $0.64A, 0.21A, 0.13A, \dots$ on each side.
+:::more **A sine is two arrows turning against each other.**
+
+**Wrong turns**
+- C_n = 4A/jnπ.
+- Angle −90° for all n: for negative n +90°.
+- C₀ from the formula: 0/0: calculate the mean separately.
+
+**Shift by T/4:** C_n·e^(jnπ/2): turns −j into 1 for n = 1: the wave becomes even: real coefficients: only phases change, sizes stay: rule: shifting never changes |C_n|.
+
+**Real part zero** ↔ odd signal ✓; purely real ↔ even.
+
+**Power:** 2(0.64² + 0.21² + 0.13²) = 0.94A² ✓ near 1.
+
+**Spectrum drawn:** lines at ±1, ±3, ±5; even symmetrical sizes, odd phases: always for real signals.
+
+**Why two-sided at all?** e^(jωt) passes an LTI system with one multiplication: H(jnω₀)·C_n: that is the reason for this form.
+
+**From C_n back:** a_n = 2Re, b_n = −2Im ✓.
 :::remember **C_n = (a_n − jb_n)/2.**
 ```
 
@@ -268,6 +317,23 @@ $C_3 = 0.707/9.425 = 0.075$ V
 $C_4 = \ans{0}$
 :::answer
 0.25, 0.225, 0.159, 0.075, 0 V. Sense check: $C_0 = 0.25$ V is the average of a 1 V pulse that is on a quarter of the time ✓. The pulse is even, so every $C_n$ is real (no sines).
+:::more **A short tap contains more high notes than a long one.**
+
+**Wrong turns**
+- d = 4.
+- C₄ as "¼".
+- sin of 0.785 in degree mode.
+- a_n instead of C_n: twice: 0.45 for the fundamental's amplitude.
+
+**Zero lines at** n = 4, 8, 12: at multiples of 1/d: from the first zero line one can read the duty: "the 5th harmonic is missing: d = 1/5 (or 2/5, 3/5)": reverse question.
+
+**Third harmonic removed:** d = ⅓ or ⅔: used in inverters: 120° pulses ✓.
+
+**After the first zero** the signs change: C₅ = −0.045.
+
+**Envelope:** d·sinc(nd): if T₀ grows with the same pulse width: lines become closer, envelope keeps its shape: step to the Fourier transform.
+
+**Power in dc + first three pairs:** 0.0625 + 2(0.0506 + 0.0253 + 0.0056) = 0.226 of total 0.25: 90%: within the first zero: "bandwidth ≈ 1/τ".
 :::remember **C_n = A sin(nπd)/(nπ); zero when nd is whole.**
 ```
 
@@ -359,6 +425,21 @@ $P = 9 + 8 = 17$
 $\ans{\sqrt{17} = 4.12}$
 :::answer
 4.12. A common mistake is $\sqrt{3^2 + 4^2} = 5$, which forgets that a sine's power is peak$^2/2$, not peak$^2$.
+:::more **Two heaters in one room:** heats add, not amperes.
+
+**Wrong turns**
+- 5; or 3 + 4/√2 = 5.83.
+- Peak 7.
+
+**Check in time:** x² = 9 + 24 sin + 16 sin²: mean 9 + 0 + 8 ✓: the mixed term has mean 0: that is the whole secret ("orthogonal").
+
+**When does it not hold?** Two parts of the **same** frequency: 3 sin + 4 cos: first join to 5: 5/√2; or still 9/2 + 16/2 ✓ here they are at 90°: works; with 3 sin + 4 sin: 7/√2: not √(9 + 16)/√2.
+
+**What does each meter show?** Moving coil: 3; moving iron: 4.12; ac-coupled digital: 2.83.
+
+**Diode or transistor loss, cable heating with dc offset:** the same rule.
+
+**Crest factor:** 7/4.12 = 1.7.
 :::remember **DC squared, sines half of the peak squared.**
 ```
 
@@ -380,6 +461,23 @@ $0.032A^2$
 $0.811 + 0.090 + 0.032 = 0.933$
 :::answer
 The fundamental alone carries **81 %** of the power; up to the 5th harmonic, 93 %. Sense check: if all odd harmonics are added, Parseval needs $\dfrac{8A^2}{\pi^2}\left(1 + \dfrac19 + \dfrac1{25} + \cdots\right) = A^2$, which holds because $1 + \tfrac19 + \tfrac1{25} + \cdots = \tfrac{\pi^2}{8}$ ✓.
+:::more **A choir in which one voice is as loud as all others four times over.**
+
+**Wrong turns**
+- 1 : ⅓ : ⅕ for power: that is amplitude: squares: 1 : 1/9 : 1/25.
+- 40.5%: only one of the two lines ±1.
+
+**THD:** √(1/0.811 − 1) = 48.3%: one line from the 81%: rule: THD² = (total − fundamental)/fundamental.
+
+**In a bridge rectifier** with constant dc: line current square: pf = √0.811 = 0.9 ✓: same number, other chapter.
+
+**In an inverter:** 19% of the heating power in a resistor comes from harmonics; in a motor they only heat.
+
+**120° wave** (three-phase bridge current): no third: fundamental 0.955² = 91%; THD 31%.
+
+**After a simple low-pass:** the third weakened to ⅓ or less: 1.2% of power: nearly a sine: why inverters with small filters suffice.
+
+**The sum** 1 + 1/9 + 1/25 = π²/8: proven by engineers' Parseval.
 :::remember **81 %, 9 %, 3 %.**
 ```
 
@@ -397,6 +495,24 @@ $C_{\pm1} = 3$
 $4 + 9 + 9 = 22$
 :::answer
 $P = 22$ both ways ✓. Forgetting the line at $-1$ (giving 13) is the usual slip.
+:::more **Count the same money in notes or in coins:** the sum agrees.
+
+**Wrong turns**
+- 13.
+- 4 + 36 = 40.
+- C₁ = 6.
+
+**Why ¼ + ¼ = ½?** Each of the two lines carries (a/2)²: together a²/2 ✓.
+
+**With phase:** C₁ = 3∠θ: only size counts: power has no memory of phases: from the power spectrum the waveform cannot be rebuilt.
+
+**Signals with power √:** rms = 4.69.
+
+**From C_n lists:** GATE: "C₀ = 1, C₁ = C₋₁ = ½, C₃ = C₋₃ = ¼: power?" 1 + ½ + 1/8 = 1.625 ✓ in the head.
+
+**Missing C₋₁?** For real signals always there: conjugate; if a question gives C₁ only, add it yourself. For complex signals (e^(jω₀t)) alone: power |C₁|² = 1.
+
+**Same with DFT:** (1/N)Σ|X[k]|² = Σ|x[n]|²: factor 1/N.
 :::remember **P = Σ|C_n|² over all n, also the negative ones.**
 ```
 

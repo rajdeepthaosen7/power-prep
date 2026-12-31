@@ -24,6 +24,25 @@ $230 - 220 = 10$ V
 :::step Divide by the no-load voltage.
 $10 \div 230 = 0.0435$
 :::answer $\ans{4.35\ \%}$. (Divided by the full-load voltage it would be $10/220 = 4.55\ \%$: close, but read which one the question wants.)
+:::more **A shop's shelf price and the price after the discount:** per cent of which?
+
+**Wrong turns**
+- 10%: volts read as per cent.
+- 230/220.
+
+**Both definitions:** "regulation down": /V_NL = 4.35; "up": /V_FL = 4.55. If options contain both, look for words; without a hint: most Indian books: no-load as base for transformers.
+
+**In phasor questions:** V_NL = E₂ rated.
+
+**At half load:** about 5 V: 2.2%.
+
+**What does the customer see?** Lamps 9% less bright (V²).
+
+**How to counter it:** taps on the HV winding: ±5% in steps of 2.5%: fewer HV turns → higher LV voltage; on-load tap changer in large units.
+
+**If the load is capacitive:** full-load voltage above 230: negative.
+
+**A small number is not always the best:** small Z → large short-circuit current.
 :::remember **Transformer: usually over V_NL; machines: over V_FL.** Read the question.
 ```
 
@@ -105,6 +124,26 @@ $100 \times (0.064 - 0.024) = 4$ V
 $4^2 = 16$
 $16 \div (2 \times 208) = 0.04$ V
 :::answer $\ans{4\ \%}$. The sideways part added only 0.04 V to an 8 V drop, so the shortcut is excellent ✓.
+:::more **Walking 8 steps forward and 4 aside:** the aside hardly counts.
+
+**Wrong turns**
+- I·Z = 8.94 V: 4.47%: arrows added as numbers.
+- HV ohms with LV current.
+- X cos φ + R sin φ.
+
+**In per cent quicker:** 2 × 0.8 + 4 × 0.6 = 4.0 ✓.
+
+**Exact:** √(208² + 4²) − 200 = 8.04 V: 4.02%.
+
+**When does the shortcut fail?** Large drops (> 15%) or near zero regulation: leading: add (ε_x cos φ + ε_r sin φ)²/200.
+
+**On HV:** 10 × (3.2 + 4.8) = 80 V of 2000 ✓ 4%: same.
+
+**Terminal voltage** if the primary stays at 2000: 192 V.
+
+**To hold 200 V at the load:** primary 2080 V.
+
+**Formula twin:** short transmission line: exactly the same: R cos φ + X sin φ: one formula, two chapters.
 :::remember **I(R cos φ + X sin φ).** Lagging plus.
 ```
 
@@ -138,6 +177,30 @@ $2 \times 1 + 4 \times 0 = 2.0\ \%$
 :::step Leading: subtract.
 $1.6 - 2.4 = -0.8\ \%$
 :::answer $\ans{4.0\ \%\ \text{lagging},\ 2.0\ \%\ \text{unity},\ -0.8\ \%\ \text{leading}}$. The minus sign is real: at this leading load the terminal voltage **rises** by 0.8 % when the load comes on.
+:::more **Wind from ahead, from the side, from behind.**
+
+**Wrong turns**
+- Leading: +0.8.
+- Unity: 2 × 1 + 4 × 1.
+- sin φ negative **and** minus sign: twice.
+
+**Table for the memory**
+
+| pf | regulation |
+|---|---|
+| 0 lag | +4 (ε_x) |
+| 0.447 lag | 4.47 max |
+| 0.8 lag | 4.0 |
+| 1 | 2.0 |
+| 0.894 lead | 0 |
+| 0.8 lead | −0.8 |
+| 0 lead | −4 |
+
+**Refined for unity:** + (4²)/200 = 0.08: 2.08.
+
+**Why can the voltage rise?** The leading current through X adds a voltage in the direction of V: a small resonance with the capacitor load.
+
+**Practical:** at night cables and capacitors left on: voltage in villages above 250 V: lamps burn out.
 :::remember **ε_r cos φ ± ε_x sin φ. Unity: ε_r alone.**
 ```
 
@@ -191,6 +254,22 @@ $4.47\ \%$
 :::step Power factor. $\fx{\cos\phi = \varepsilon_r/\varepsilon_z}$
 $2 \div 4.47 = 0.447$ lagging
 :::answer $\ans{4.47\ \%\ \text{at } 0.447\ \text{pf lagging}}$. Check with the formula: $\sin\phi = 4/4.47 = 0.894$; $2 \times 0.447 + 4 \times 0.894 = 0.894 + 3.578 = 4.47$ ✓. It is higher than the 4.0 % at 0.8 pf, as it must be.
+:::more **Rowing straight against the current:** the whole force is lost.
+
+**Wrong turns**
+- 6%.
+- cos φ = ε_x/ε_z: that is for zero regulation.
+- Leading.
+
+**In ohms:** tan φ = X/R = 2: the load angle equals the impedance angle: 63.4° ✓.
+
+**Proof:** ε_z cos(θ − φ): greatest with φ = θ.
+
+**What load is it?** E.g. a motor at start: pf 0.3 to 0.45!: exactly the worst: lights go dim when the pump starts: at 6 times the current: 27% drop: that is why start current is limited.
+
+**Large transformer** with X/R = 20: maximum at pf 0.05: there ε_z ≈ ε_x.
+
+**Sense check:** never above ε_z, whatever the load: if a result is larger, there is a mistake.
 :::remember **Max = ε_z, at cos φ = ε_r/ε_z lagging.**
 ```
 
@@ -204,6 +283,22 @@ $2 \div 4 = 0.5$
 :::step $\fx{\cos\phi = \varepsilon_x/\varepsilon_z}$
 $4 \div 4.47 = 0.894$
 :::answer $\ans{0.894\ \text{pf leading}}$. Check: $\sin\phi = 2/4.47 = 0.447$; $2 \times 0.894 - 4 \times 0.447 = 1.789 - 1.789 = 0$ ✓. A little more leading than this, and the regulation turns negative (worked example 3 at 0.8 leading gave −0.8 %).
+:::more **Two hands that hold each other in balance.**
+
+**Wrong turns**
+- 0.447.
+- Lagging: both parts plus: never zero.
+- tan φ = 2.
+
+**Pair to remember:** maximum: cos φ = R/Z lagging; zero: cos φ = X/Z leading ✓: angles 63.4° and 26.6°: sum 90°.
+
+**Exact value:** the sideways part (ε_x cos φ + ε_r sin φ) = 4.47: 4.47²/200 = 0.1%: so really zero is at slightly more leading: 0.884 or so: not asked.
+
+**Practice:** a large transformer (X/R = 20): zero at pf 0.9988 leading: so nearly unity already gives a flat voltage: a hint for STATCOM operation.
+
+**Capacitor needed** for a 16 kW load (pf 0.8 lag) to reach it: from +12 to −8 kVAr: 20 kVAr: more than for pf 1.
+
+**In MCQ:** the word "leading" is half of the answer.
 :::remember **tan φ = ε_r/ε_x, leading.**
 ```
 
@@ -226,6 +321,29 @@ $2.0 + 2.6 = 4.6\ \%$
 :::step At 75 % load, multiply by $x$.
 $0.75 \times 4.6 = 3.45\ \%$
 :::answer $\ans{\text{about } 3.45\ \%}$. Trap: putting $\varepsilon_z = 5$ in place of $\varepsilon_x$ (that gives 5 % at full load, too high).
+:::more **A road's bumps are felt in step with speed, not with its square.**
+
+**Wrong turns**
+- ε_z in place of ε_x.
+- x² = 0.5625: 2.6%.
+- pf also multiplied with x.
+
+**Check by volts:** 2000 V: 75% of 5 A = 3.75 A; × (10 · 0.8 + 17.3 · 0.6 = 18.4) = 69 V: 3.45% ✓.
+
+**What goes with what?**
+
+| quantity | with load x |
+|---|---|
+| voltage drop | x |
+| copper loss | x² |
+| iron loss | constant |
+| output | x |
+
+**At unity pf:** 0.75 × 2.5 = 1.9%.
+
+**Largest at 75%:** 0.75 × 5 = 3.75%.
+
+**The 5% on the plate** is ε_z ✓ "impedance voltage": the word "voltage" leads many to think of regulation: it is only its upper limit.
 :::remember **Part load: × x (not x²).**
 ```
 

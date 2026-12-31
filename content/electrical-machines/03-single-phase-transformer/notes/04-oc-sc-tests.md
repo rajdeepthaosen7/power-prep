@@ -77,6 +77,24 @@ $230 \div 0.109 = 2110\ \Omega$
 :::step $\fx{X_0 = V_0/I_\mu}$
 $230 \div 0.488 = 471\ \Omega$
 :::answer $\ans{R_0 \approx 2.1\ \text{k}\Omega,\ X_0 \approx 471\ \Omega}$ (LV side). Iron loss = 25 W. Check with the shortcut: $230^2/25 = 52\,900/25 = 2116\ \Omega$ ✓.
+:::more **Weigh the empty truck:** full voltage, no load: only the iron is on the scale.
+
+**Wrong turns**
+- R₀ = W/I² = 100 Ω: series thinking.
+- X₀ = V/I = 460.
+- Copper loss of I₀: 0.25 × 0.1 = nothing.
+
+**Why on the LV side?** Low, safe voltage easily available; I₀ in amperes larger, better to read. HV side open: beware: full high voltage there!
+
+**Shortcut:** R₀ = V²/W; X₀ from Q = √(115² − 25²) = 112.3 VAr: 230²/112.3 = 471 ✓ no angles at all.
+
+**To HV:** × a².
+
+**Wattmeter:** LPF type, pf 0.22 ✓.
+
+**If the test were done at 10% overvoltage:** watt +20 to 25%, current perhaps double.
+
+**What does the test not show?** Load losses, leakage X, temperature rise.
 :::remember **OC: V, I, W → R₀, X₀.** LV side.
 ```
 
@@ -124,6 +142,22 @@ $300 \div 100 = 3\ \Omega$
 $5^2 - 3^2 = 25 - 9 = 16$
 $\sqrt{16} = 4\ \Omega$
 :::answer $\ans{Z_{eq} = 5\ \Omega,\ R_{eq} = 3\ \Omega,\ X_{eq} = 4\ \Omega}$. The SC power factor is $300/(50 \times 10) = 0.6$: moderate, not low.
+:::more **Push the truck with its brakes on:** a small force shows the friction of the wheels.
+
+**Wrong turns**
+- R = V²/W = 8.3: that is for the parallel branch.
+- X = Z − R = 2.
+- Full voltage applied: 400 A in place of 10: destroyed.
+
+**Why on the HV side?** Small rated current, and the few per cent of a high voltage are easy to produce.
+
+**Is the iron loss really negligible?** At 50 V of, say, 1000: flux 5%: loss 0.25% ✓.
+
+**3-4-5** ✓.
+
+**From it all else:** rated V = 1000, S = 10 kVA: ε_r = 3%, ε_x = 4%, ε_z = 5%: regulation at 0.8 lag: 2.4 + 2.4 = 4.8%; short-circuit current 20 ×.
+
+**At another temperature:** R × (235 + 75)/(235 + 25) = 1.19; X unchanged: the standard asks for 75 °C.
 :::remember **SC: Z = V/I, R = W/I², X by Pythagoras.** HV side.
 ```
 
@@ -137,6 +171,24 @@ $0.75^2 = 0.5625$
 :::step Scale up. $\fx{P_{cu,FL} = W_{sc}/0.5625}$
 $45 \div 0.5625 = 80$ W
 :::answer $\ans{P_{cu,FL} = 80\ \text{W}}$. Sense check: at 75 % current the loss should be a little over half the full-load loss, and $45/80 = 0.56$ ✓.
+:::more **A price for a small bag, scaled up by area, not by length.**
+
+**Wrong turns**
+- 45/0.75 = 60.
+- 45 × 0.5625 = 25.
+- Iron loss added.
+
+**By voltage too:** at 75% current the SC voltage is also 75%.
+
+**At half load the loss is** 20 W; at 120%: 115 W.
+
+**Why was the test not done at full current?** Source too small, or winding must not get warm.
+
+**Continuation in exams:** iron loss 45 W: best load √(45/80) = 0.75: at that very current: nice coincidence: SC loss = iron loss at the test current tells directly: "maximum efficiency at 75%".
+
+**In per cent of rating:** for 5 kVA: 1.6% = ε_r.
+
+**Square law** also for the voltage drop? No: drop ∝ I, loss ∝ I²: keep apart: example 6 of the regulation lesson.
 :::remember **P_FL = W/(fraction)².**
 ```
 
@@ -176,6 +228,22 @@ $X_{eq} = \sqrt{20^2 - 10^2} = \sqrt{300} = 17.3\ \Omega$
 $250 \div 10\,000 = 0.025$
 $100 \div 2000 = 0.05$
 :::answer $\ans{R_0 = 33.3\ \text{k}\Omega,\ X_0 = 10.5\ \text{k}\Omega,\ R_{eq} = 10\ \Omega,\ X_{eq} = 17.3\ \Omega\ \text{(HV side)};\ \varepsilon_r = 2.5\ \%,\ \varepsilon_z = 5\ \%}$. Iron loss 120 W and full-load copper loss 250 W are now known too, which is all lesson 6 needs for efficiency.
+:::more **Two photographs from two sides make the whole person.**
+
+**Wrong turns**
+- OC values left on the LV side, SC on the HV: mixing.
+- R₀ ÷ 100.
+- %Z = 100/200.
+
+**SC part:** Z = 20 Ω, R = 10, X = 17.3; rated HV current 5 A ✓ test at full load; ε_z = 100/2000 = 5% ✓ directly from the voltage; ε_r = 250/10,000 = 2.5% ✓ directly from the watts: two one-line results which one should always use.
+
+**Efficiency at full load, pf 1:** 10,000/(10,000 + 120 + 250) = 96.4%.
+
+**Best load:** √(120/250) = 0.69.
+
+**Regulation at 0.8 lagging:** 2.5 · 0.8 + 4.33 · 0.6 = 4.6%.
+
+**Six answers** from six meter readings, without ever loading it: saves 10 kW of load: the charm of the two tests.
 :::remember **LV to HV: × a².** ε_z = V_sc/V_rated.
 ```
 
@@ -212,6 +280,22 @@ $0.10 \times 440 = 44$ V → a 100 V range is enough
 :::step Moderate pf → ordinary (HPF) meter.
 W3 (100 V, 15 A, HPF)
 :::answer $\ans{\text{W1 for the OC test, W3 for the SC test}}$
+:::more **The right ladle for each pot.**
+
+**Wrong turns**
+- W2 for OC "to be safe": 0.5 A on a 15 A scale: needle hardly moves.
+- W4 for SC: 11.4 A burns the 5 A coil.
+- Tests on the exchanged sides.
+
+**Expected readings:** OC: say 50 W: full scale of W1: 300 × 5 × 0.2 = 300 W ✓ readable. SC: say 100 W at 30 V, 11.4 A: pf 0.3 to 0.6: full scale 1500 W with HPF: small deflection but fits.
+
+**Rule:** current and voltage ranges are limits (coils burn); pf type decides about readability.
+
+**The same for ammeter, voltmeter:** OC: 0 to 2 A, 300 V; SC: 15 A, 50 V.
+
+**Autotransformer** (variac): 0 to 270 V for OC; in SC start from zero: turned too quickly it gives ten times the current.
+
+**APSC and viva** love this one.
 :::remember **OC: full volts, small current, LPF. SC: few volts, full current, ordinary pf.**
 ```
 

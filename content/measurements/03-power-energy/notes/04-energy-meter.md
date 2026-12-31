@@ -65,6 +65,22 @@ $0.02083$ h
 $0.004167/0.02083 = 0.2$ kW
 :::answer
 200 W. Without a calculator: revs per hour $= 5\times3600/75 = 240$; $240/1200 = 0.2$ kW ✓.
+:::more **Count the turns of a water wheel** and you know how much water flows.
+
+**Wrong turns**
+- 1200 per hour taken as speed.
+- 75 s as 0.75 min or 1.25 h.
+- 0.2 kWh as answer: energy per hour = power.
+
+**One formula:** P(kW) = 3600·n/(K·t) = 3600 × 5/(1200 × 75) = 0.2 ✓.
+
+**At home:** the red LED of an electronic meter: "3200 imp/kWh": time 10 blinks: 11.25 s: 1 kW: switch single appliances on and off: you measure each one with a phone's stopwatch.
+
+**Full load of this meter** (10 A, 230 V): 46 rev/min: easily seen by eye; at 10 W only 1 turn in 5 minutes: starting current and creep become important.
+
+**Monthly:** 200 W all day: 144 units.
+
+**Error test:** if a wattmeter shows 210 W: meter runs 4.8% slow: (200 − 210)/210.
 :::remember **kW = revs per hour/K.**
 ```
 
@@ -84,6 +100,24 @@ $0.0125$ kWh
 $800$
 :::answer
 800 rev/kWh. Without a calculator: in 1 hour (36 × 100 s) it would make 360 rev for 0.45 kWh; $360/0.45 = 800$ ✓.
+:::more **How many steps make a kilometre for this walker?**
+
+**Wrong turns**
+- 10/(450 × 100): W·s: units.
+- 0.45 × 100.
+- 1/K.
+
+**Formula turned:** K = 3600n/(P·t) = 36000/45 = 800 ✓.
+
+**In joules:** one turn = 4500 J; 3.6 MJ/4500 = 800 ✓: a pretty check.
+
+**Compare with the plate:** if it says 750: the disc makes too many turns: +6.7% fast: customer pays too much.
+
+**Adjusting:** full load: brake magnet moved outward → slower? A magnet farther out brakes **more**: slower ✓; light load: shading loop for friction; low pf: shading ring.
+
+**Creep:** disc turns without load, as friction compensation is too strong: two holes in the disc stop it.
+
+**Accuracy of the test:** time ±0.5 s in 100: 0.5%: take more turns for a finer result.
 :::remember **K = revs/kWh.**
 ```
 
@@ -101,6 +135,20 @@ $4.6\times2 = 9.2$ kWh
 $250$
 :::answer
 250 rev/kWh.
+:::more **First the bill, then the turns.**
+
+**Wrong turns**
+- 2300/4.6 = 500: the two hours forgotten.
+- 4600 × 2 in Wh, K = 0.25.
+- pf ignored: at pf 0.8: 7.36 kWh: 312.5.
+
+**Speed of the disc:** 1150 rev/h = 19 rev/min.
+
+**Typical continuation:** "Then in 5 hours 1712 turns at 230 V, 5 A: pf?" units = 1712/250 = 6.848; VIt = 5.75 kWh: a pf above 1: impossible: so such numbers must be checked; with 1150 turns: 4.6/5.75 = 0.8 ✓: the real exam pattern: K from the first part, pf from the second.
+
+**Ampere-hour type:** a meter that only counts current (dc): 40 Ah here.
+
+**Half load, half speed:** the torque is proportional to power, the brake to speed ✓: equilibrium: speed ∝ power: principle of the induction meter: driving torque = braking torque: no spring.
 :::remember **K = 2300/9.2.**
 ```
 
@@ -127,6 +175,22 @@ $\sin(85° - 60°) = \sin25° = 0.423$ against $\cos60° = 0.5$
 $(0.423 - 0.5)/0.5 = -0.155$
 :::answer $\ans{-0.4\%\ \text{and}\ -15.5\%}$
 The same small fault is almost invisible at unity pf and large at low pf.
+:::more **A handshake five degrees off:** nobody notices face to face, but sideways one misses the hand.
+
+**Wrong turns**
+- Error +: here −: the angle to be registered is smaller by 5°: for lagging loads too little; for leading loads too much.
+- cos 85°.
+- −15.5 read as absolute percentage points: 0.423 against 0.5.
+
+**Check pf 0.5 leading:** sin(85 + 60) = sin 145° = 0.574: +14.7% ✓.
+
+**Approximation:** error ≈ −tan φ × 5° in radians: 1.732 × 0.0873 = 15.1% (plus 0.4) ✓: the same law as for the wattmeter: tan φ · tan β.
+
+**Who loses?** The electricity board at factories with lagging loads.
+
+**How is it set right?** Copper shading ring on the middle limb: moved up or down, or its resistance changed: until at pf 0.5 the meter is right: "lag adjustment", "power factor adjustment", "quadrature adjustment": three names for one screw.
+
+**At pf 0:** it registers −0.087·VI for lagging: it would even run backwards.
 :::remember **Registers sin(Δ − φ) in place of cos φ.** Cured by the shading ring.
 ```
 

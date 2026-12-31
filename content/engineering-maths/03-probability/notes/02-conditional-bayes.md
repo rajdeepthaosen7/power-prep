@@ -33,6 +33,24 @@ $\dfrac58$
 :::step Second red, given the first was red (4 red of 7 left).
 $\dfrac47$
 :::answer $\ans{P = \dfrac58 \times \dfrac47 = \dfrac{5}{14}}$
+:::more **Each sweet eaten changes the bag.**
+
+**Wrong turns**
+- 25/64: with putting back.
+- 5/8 + 4/7.
+- 4/8.
+
+**By counting:** C(5,2)/C(8,2) = 10/28 ✓ the same: "both at once" = "one after another without return".
+
+**All cases:** RR 20/56, RG 15, GR 15, GG 6: sum 56 ✓.
+
+**One of each colour:** 30/56: two orders!
+
+**Second red, first unknown:** 20/56 + 15/56 = ⅝ ✓ unchanged (example 5).
+
+**Big bag** (5000 and 3000): 0.39: with or without return equal.
+
+**In factories:** drawing 2 of 8 parts of which 3 are bad: both good: this very number.
 :::remember **P(A)·P(B after A).**
 ```
 
@@ -44,6 +62,22 @@ Two dice are rolled and the sum is 8. Find the probability that one of them show
 :::step Pairs with a 6 among these.
 $(2,6), (6,2)$
 :::answer $\ans{P = \dfrac25}$. The condition makes the 5 pairs our new sample space.
+:::more **A witness says "the sum was 8":** 31 of 36 worlds vanish.
+
+**Wrong turns**
+- 2/36; 11/36.
+- ⅖ of (4,4) counted twice.
+- ⅓.
+
+**By formula:** P(6 and sum 8)/P(sum 8) = (2/36)/(5/36) ✓.
+
+**Compare without the hint:** 11/36 = 0.31 → 0.40: the hint raised it; for sum 5: 0; for sum 12: 1.
+
+**Other way round:** P(sum 8 | a six) = 2/11: not the same!: confusing the two is **the** mistake of courts and doctors: needs Bayes.
+
+**Words:** "given that", "if it is known", "of those which": all mean: smaller world.
+
+**Tip:** write the small list; formulas only when lists are too long.
 :::remember **Count only within the condition.**
 ```
 
@@ -55,6 +89,23 @@ For two switches, $P(A \text{ works}) = 0.6$, $P(B \text{ works}) = 0.5$ and $P(
 :::step Compare.
 $0.3 = 0.3$
 :::answer $\ans{\text{Yes, independent}}$. If the product had not matched, they would be dependent.
+:::more **Two lamps on separate wires:** one says nothing about the other.
+
+**Wrong turns**
+- "Both work can happen together, so dependent".
+- Exclusive = independent: just the opposite: exclusive events (both never) with P > 0 are strongly dependent.
+
+**All four fields:** both 0.3; only A 0.3; only B 0.2; none 0.2 ✓ = 0.4 · 0.5.
+
+**At least one:** 0.6 + 0.5 − 0.3 = 0.8 = 1 − 0.2 ✓.
+
+**If both = 0.35:** positive link (same power supply); 0.1 (smallest possible: 0.6 + 0.5 − 1): negative link.
+
+**Test in conditional form:** P(B | A) = 0.3/0.6 = 0.5 = P(B) ✓.
+
+**Three events:** pairwise independent is not enough: also the triple product.
+
+**In reality:** two pumps on one cable are not independent: common-cause failure.
 :::remember **P(both) = P(A)·P(B).**
 ```
 
@@ -68,6 +119,23 @@ $P = \dfrac12 + \dfrac14\cdot\dfrac12 + \left(\dfrac14\right)^2\dfrac12 + \cdots
 :::step Sum of a geometric series $\dfrac{a}{1 - r}$.
 $\dfrac{1/2}{1 - 1/4} = \dfrac23$
 :::answer $\ans{P(\text{A wins}) = \dfrac23}$. Short cut: $P = \dfrac{p}{1 - q^2}$ with $q = 1 - p$.
+:::more **Who begins has the first bite in every round.**
+
+**Wrong turns**
+- ½: "fair coin".
+- ½ + ¼ = ¾: B's toss counted.
+
+**By one equation:** P = ½ + ½ · ½ · P (after two misses the game begins anew): ¾P = ½: ⅔ ✓: quicker than the series.
+
+**B wins:** ⅓ = half of A's: since B stands always one miss behind: ratio 1 : q: P_A = 1/(1 + q) ✓ short formula.
+
+**With a die** (six wins): 6/11.
+
+**Three players:** 1 : ½ : ¼ → 4/7, 2/7, 1/7.
+
+**Expected number of tosses:** 2.
+
+**GATE** has this almost yearly: with dice, coins, archers of different skill: then ratio p₁ : q₁p₂: e.g. 0.3 and 0.5: 0.3 : 0.35.
 :::remember **First player: p/(1 − q²).**
 ```
 
@@ -98,6 +166,23 @@ A box has 4 white and 6 black balls. One ball is taken out and thrown away witho
 :::step Total probability over the two cases.
 $\dfrac{4}{10}\cdot\dfrac39 + \dfrac{6}{10}\cdot\dfrac49 = \dfrac{12 + 24}{90}$
 :::answer $\ans{P = \dfrac{36}{90} = \dfrac25}$, the same as before. A ball we did not look at changes nothing.
+:::more **A letter thrown away unread changes no news.**
+
+**Wrong turns**
+- 3/9 or 4/9: as if we knew.
+- 0.4 · 0.9.
+
+**By symmetry:** each place in the row is equal: the second ball has the same chance as the first, as the tenth ✓: lottery: it does not matter whether you draw first or last.
+
+**If you did look:** white: 3/9; black: 4/9: mean 0.4 ✓.
+
+**Two thrown away unseen:** still 0.4.
+
+**Backwards:** the second is white: what was the first? P(first white | second white) = 12/36 = ⅓ ✓ Bayes.
+
+**Total probability** = weighted mean of the cases: weights 0.4 and 0.6: this formula carries the whole lesson.
+
+**A puzzle against it:** the show with three doors: the host **knows** and shows a goat: then information flows, and changing is worth ⅔.
 :::remember **Still 4 of 10.**
 ```
 
@@ -111,6 +196,30 @@ $P(F) = 0.6(0.02) + 0.4(0.05) = 0.012 + 0.020 = 0.032$
 :::step Bayes.
 $P(M_2 \mid F) = \dfrac{0.020}{0.032}$
 :::answer $\ans{P(M_2 \mid F) = 0.625}$
+:::more **32 broken lamps in the box:** 20 carry the stamp M2.
+
+**Wrong turns**
+- 0.4; 0.05; 0.02.
+- 5/(5 + 2) = 0.714: production shares forgotten.
+
+**As a table for 1000 pieces**
+
+| | M1 | M2 | sum |
+|---|---|---|---|
+| bad | 12 | 20 | 32 |
+| good | 588 | 380 | 968 |
+
+All questions can be read: M1 given good: 588/968 = 0.607.
+
+**Before 40%, after 62.5%:** evidence shifts belief.
+
+**The medical classic:** 1% ill, test 99% right: positive: ill only with 50%: because the many healthy make as many false alarms.
+
+**In engineering:** which unit caused the alarm? Repair first the one with the greatest posterior ✓.
+
+**Three machines:** one more row, nothing new.
+
+**Ratio form:** 12 : 20 = 3 : 5 ✓.
 :::remember **Bayes = this way ÷ all ways.**
 ```
 

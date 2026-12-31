@@ -46,6 +46,22 @@ $V_B = 100\times10^6 \div (1.732 \times 437.38) = 132$ kV
 :::step Actual voltage = pu value × base
 $0.9 \times 132 = 118.8$ kV
 :::answer $\ans{118.8\ \text{kV}}$
+:::more **A map's scale and one distance give all the others.**
+
+**Wrong turns**
+- V_B = S/(3I) = 76.2 kV: phase value taken as the line value.
+- 0.9 multiplied to the current.
+- 132 given as the answer: this is the base.
+
+**Which two bases are chosen?** S_B (one for the whole system) and V_B (one in each zone). Current and impedance then follow: I_B = 437 A, Z_B = 132²/100 = 174 Ω.
+
+**"Star load":** no influence; if it were delta: line voltage is the same.
+
+**The usual continuation:** power of a constant-impedance load at 0.9 pu: 0.81 of nominal.
+
+**A quick look:** 100 MVA at 132 kV: 437 A; at 11 kV: 5249 A; at 33: 1750; at 220: 262; at 400: 144 A: these five are worth knowing: exam numbers come from them.
+
+**So** seeing 437.38 one should think "132 kV" at once.
 :::remember **S_B = √3V_BI_B.**
 ```
 
@@ -120,6 +136,24 @@ $(11 \div 11)^2 = 1$
 :::step $\fx{X_{new} = X_{old}\times2\times1}$
 $0.25 \times 2 = 0.5$ pu
 :::answer $\ans{0.5\ \text{pu}}$
+:::more **A child is tall beside a dwarf and small beside a giant:** pu is a comparison.
+
+**Wrong turns**
+- 0.125.
+- Squared: 1.0.
+- Ohm value thought to change: it stays 0.605 Ω.
+
+**Check by ohms:** 0.25 × 11²/50 = 0.605 Ω; ÷ (11²/100 = 1.21) = 0.5 ✓: if the formula escapes you, go through ohms.
+
+**What does 0.5 mean?** With 100 MVA flowing the drop would be half the voltage.
+
+**Fault level:** 100/0.5 = 200 MVA = 50/0.25 ✓ it cannot depend on the base.
+
+**Bases for exams:** choose the largest or 100 MVA: round numbers.
+
+**Two such machines in parallel:** 0.25 pu on 100: just like one of 100 MVA with its own 0.25 ✓ sense.
+
+**R and X** and Z transform alike; Y the other way round.
 :::remember **X_new = X_old·(S_new/S_old)·(V_old/V_new)².**
 ```
 
@@ -135,6 +169,24 @@ $(10.5 \div 11)^2 = 0.9545^2 = 0.911$
 :::step $\fx{X_{new} = 0.2 \times 2 \times 0.911}$
 $0.364$ pu
 :::answer $\ans{0.364\ \text{pu (not 0.4: the kV factor matters)}}$
+:::more **A shoe size in another country's system:** two changes at once.
+
+**Wrong turns**
+- 0.4.
+- (11/10.5)²: 0.439: turned round: the **old** voltage stands on top.
+- 0.9545 without the square.
+
+**By ohms:** 0.2 × 10.5²/50 = 0.441 Ω; ÷ 1.21 = 0.364 ✓.
+
+**Why old on top?** Z in ohms = pu × V_old²/S_old ✓.
+
+**When does it occur?** Generators 10.5, 13.8 kV; transformers 11/138 kV next to a 132 kV line: zone base is set by the transformer's ratio.
+
+**The emf too:** rated 10.5 kV in an 11 kV zone is 0.955 pu, not 1: often forgotten in fault questions: "generator at rated voltage": E = 0.955: current 0.955/0.364.
+
+**Error if ignored:** 10%.
+
+**Rule for the order:** first draw zones, write V_B in each, then only convert.
 :::remember **Never forget the kV factor.**
 ```
 
@@ -148,6 +200,22 @@ $0.5 \div 0.25 = 2$
 :::step New value
 $0.30 \times 2 = 0.60$ pu
 :::answer $\ans{0.60\ \text{pu}}$
+:::more **Half the ruler for length, and half for area:** which grows more?
+
+**Wrong turns**
+- 0.30: "both halved, so they cancel".
+- 0.15.
+- 1.2: only the kV.
+
+**With numbers:** say 100 MVA, 10 kV: Z_B = 1 Ω: 0.3 Ω; new 50 MVA, 5 kV: Z_B = 0.5 Ω: 0.6 ✓: pick simple numbers when formulas swim.
+
+**Other changes:** both doubled: 0.15; S doubled, V halved: 8 times: 2.4; S × 4 with V × 2: unchanged.
+
+**In currents:** I_B = S/V: unchanged here! So same current, half the voltage base: the drop weighs double ✓: the best explanation.
+
+**Physical meaning:** none has changed in the system.
+
+**MCQ options** 0.15, 0.30, 0.60, 1.20: each belongs to one slip.
 :::remember **Z_pu ∝ S_B/V_B².**
 ```
 
@@ -179,6 +247,26 @@ $100\times10^6 \div (1.732 \times 33000) = 1749.5$ A
 :::step Actual current
 $0.920 \times 1749.5 = 1610$ A
 :::answer $\ans{0.92\ \text{pu, about 1610 A at 33 kV}}$
+:::more **Four hurdles in a row, all measured with the same stick.**
+
+**Wrong turns**
+- Plate values added: 0.2 + 0.1 + 0.08.
+- Line on 33 kV base: 4.59.
+- Base current of the 11 kV side: 5249 A × 0.92 = 4829: that is the current **in the generator**.
+
+**All three currents:** 0.92 pu: generator 4829 A, line 402 A, fault 1610 A ✓ one number for all zones: the beauty of pu.
+
+**Fault MVA:** 100/1.087 = 92.
+
+**Thirds:** generator 37%, line 26%, transformers 37%: who limits.
+
+**Voltage at the 132 kV bus of T₁** during the fault: 0.92 × (0.287 + 0.2) = 0.448 pu = 59 kV.
+
+**With a load current before:** Thevenin: superpose; mostly neglected.
+
+**Asymmetric peak:** × 2.55: 4.1 kA for the breaker.
+
+**Subtransient:** use X″.
 :::remember **I_f = 1/ΣX, × base current at the fault's voltage.**
 ```
 

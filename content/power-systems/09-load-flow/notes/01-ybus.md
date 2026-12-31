@@ -49,6 +49,25 @@ $-j5 - j4 = -j9$
 :::step $\fx{Y_{ik} = -y_{ik}}$
 $Y_{12} = j10,\ Y_{13} = j5,\ Y_{23} = j4$
 :::answer $\ans{Y_{bus} = \begin{bmatrix}-j14.98 & j10 & j5\\ j10 & -j13.98 & j4\\ j5 & j4 & -j9\end{bmatrix}}$
+:::more **A table of friendships:** on the diagonal how well connected one is, beside it who with whom.
+
+**Wrong turns**
+- 1/j0.1 = +j10.
+- j0.04 whole at each end.
+- Y₃₃ with charging.
+- Y₁₂ = −j10.
+
+**Checks:** (1) symmetrical; (2) sum of each row = what goes to earth: row 1: j0.02 ✓; row 3: 0 ✓.
+
+**Changes made easily:** line 2-3 out: Y₂₂ += j4: −j9.98, Y₃₃ = −j5, Y₂₃ = 0. New capacitor of j0.1 at bus 3: −j8.9: only the diagonal.
+
+**Without shunts** the matrix has no inverse (row sums zero): Z_bus needs a way to earth (generators).
+
+**In real systems** R too: complex entries.
+
+**By eye:** diagonal negative imaginary, off-diagonal positive.
+
+**A transformer with tap a:** y/a² on its side, −y/a beside it.
 :::remember **Y_ii = Σy, Y_ik = −y_ik.**
 ```
 
@@ -66,6 +85,24 @@ $X = 0.1$ pu
 :::step Shunt check: $Y_{11} - (\text{series part})$
 $-j8 - (-j20) = j12$ (total line charging at bus 1)
 :::answer $\ans{X = 0.1\ \text{pu per line}}$
+:::more **Two equal bridges between two banks carry together 20:** each 10.
+
+**Wrong turns**
+- 0.05: single line.
+- Y₁₁ = −j2/X = −j8: 0.25: the line charging overlooked.
+- Sign: Y₁₂ = −y = −(−j20) ✓.
+
+**A strange matrix:** |Y₁₁| < |Y₁₂|: only with much shunt capacitance: j12 per bus: an artificial exam network.
+
+**The usual second part:** shunt per line: total at each bus j12: per line and end j6: B of one line j12.
+
+**When one line trips:** Y₁₂ = j10, Y₁₁ = −j10 + j6 = −j4.
+
+**Lesson:** the series element from the off-diagonal, the shunt from the row sum: always this order.
+
+**Row sum:** −j8 + j20 = j12 ✓ directly.
+
+**Reverse reading** is the favourite form in GATE.
 :::remember **Y₁₂ = −(sum of the lines between).**
 ```
 
@@ -96,6 +133,24 @@ $2b = 8000 - 1000 = 7000$
 :::step Divide by 2
 $b = 3500$
 :::answer $\ans{3500\ \text{branches}}$
+:::more **In a big town each knows only a few neighbours.**
+
+**Wrong turns**
+- 4000: diagonal forgotten.
+- 7000: not halved.
+- Parallel lines count once: "branches" = joined pairs.
+
+**How empty is it?** 8000 of 1,000,000: 0.8% filled: 99.2% zeros: "sparsity".
+
+**Neighbours per bus:** 7 on average: 2b/N; real grids 2 to 4.
+
+**Why does it matter?** Storage and time: with full matrices load flow for 10,000 buses would take hours; with sparse technique a second (Tinney's ordering, 1967).
+
+**Z_bus = inverse:** full: each bus feels each other: therefore for load flow Y, for faults Z.
+
+**Zero elements asked:** 992,000; percentage ✓.
+
+**From percentage back:** "90% sparse, 100 buses: lines?" non-zero 1000 = 100 + 2b: 450.
 :::remember **non-zero = N + 2b.**
 ```
 

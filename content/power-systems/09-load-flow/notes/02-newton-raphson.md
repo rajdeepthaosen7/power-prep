@@ -50,6 +50,25 @@ $(-0.5 + j0.2) \div (0.95 + j0.125) = -0.490 + j0.275$
 :::step Subtract $j4$, multiply by $j0.25$
 $V_2^{(2)} = 0.931 - j0.123 = 0.939\angle{-7.50^\circ}$
 :::answer $\ans{0.958 \to 0.939\ \text{pu, heading for the exact}\ 0.938\angle{-7.66^\circ}}$
+:::more **Groping for the light switch in the dark:** each touch a bit nearer.
+
+**Wrong turns**
+- P + jQ instead of P − jQ: conjugate.
+- Load with plus sign.
+- V* forgotten in the second step.
+- V₁ taken as unknown.
+
+**Formula in words:** (current from power) − (currents from neighbours), all ÷ own admittance.
+
+**How many steps?** Here error 0.020, 0.0015: factor about 13 per step; large systems: hundreds of steps; grows with the size.
+
+**Acceleration factor** 1.6: takes the correction larger: half the steps.
+
+**For a PV bus:** first calculate Q from the present voltages, check the limits, then V, then correct the size back to the given: two extra steps.
+
+**Exam asks** just the first step: V₂⁽¹⁾: then V* = 1: easy arithmetic: 1/Y₂₂ · (P − jQ − Y₂₁V₁).
+
+**Check:** drop ≈ XQ = 0.05 and angle XP = 0.125 rad ✓.
 :::remember **Gauss–Seidel: simple, but many small steps.**
 ```
 
@@ -78,6 +97,24 @@ $1.41667$
 :::step $x_3 = 1.41667 - (0.006944 \div 2.83333)$
 $1.414216$
 :::answer $\ans{\text{errors } 0.086,\ 0.0025,\ 0.000002: \text{ each one is roughly the square of the last}}$
+:::more **Sliding down the tangent:** where it meets the ground, start again.
+
+**Wrong turns**
+- Sign: f(1) = −1: minus times minus: x goes up by 0.5.
+- f/f′ upside down.
+- f′ not renewed (that would be the "chord" method: slower).
+
+**Shortcut for roots:** x_new = ½(x + 2/x): mean of x and 2/x: Babylonian: 1.5, 1.41667, 1.414216 ✓.
+
+**When does it fail?** Start at 0 (flat tangent), bad start: runs to the other root −√2 or away.
+
+**Doubling digits:** 1, 3, 6, 12.
+
+**In load flow:** the same with a vector: slope = Jacobian: 3 to 5 steps, no matter how large the system: the reason why it won.
+
+**Price:** in each step a large set of equations.
+
+**With 1/x-type** f(x) = 1/x − a: division without dividing: processors do this.
 :::remember **Newton: the number of right digits doubles each time.**
 ```
 
@@ -109,6 +146,22 @@ $-0.125$ rad $= -7.16^\circ$
 :::step $\Delta|V| = -0.2 \div 4$
 $-0.05$, so $|V_2| = 0.95$
 :::answer $\ans{V_2 = 0.95\angle{-7.16^\circ}\ \text{after one step}}$
+:::more **A cook who tastes once:** too little salt, too little sour: corrects both.
+
+**Wrong turns**
+- Mismatch = calculated − given: wrong direction.
+- δ in degrees = 0.125.
+- P₂ positive: a load is negative injection.
+
+**Quality of this one step:** exact 0.938∠−7.66°: angle 0.5° off, size 0.012: Gauss needed two to get there.
+
+**Why is the Jacobian diagonal here?** At flat start with R = 0: P does not depend on V, Q not on δ: this is the "decoupling": Fast Decoupled Load Flow keeps this matrix for all steps ✓.
+
+**Next step:** P_calc = 4 · 0.95 · sin(−7.16°) = −0.474: mismatch −0.026; and so on.
+
+**2 − 1 = 1** entry: ∂Q/∂V = (2V − cos δ)/X ✓.
+
+**Convergence test:** largest mismatch < 0.001.
 :::remember **Mismatch = given − calculated. P moves δ, Q moves |V|.**
 ```
 
@@ -140,6 +193,26 @@ slack 1, PV 9, PQ 90
 :::step $\fx{2N_{PQ} + N_{PV}}$
 $2 \times 90 + 9 = 189$
 :::answer $\ans{189 \times 189}$
+:::more **Count the questions still open.**
+
+**Wrong turns**
+- 200; 198; 190: slack or PV counted wrongly.
+- PV = 10.
+- 99 + 90 = 189 ✓ second way: angles everywhere but slack, sizes only at PQ.
+
+**Blocks:** H 99 × 99, N 99 × 90, M 90 × 99, L 90 × 90 ✓.
+
+**In rectangular form** (e, f): 2(N − 1) = 198.
+
+**For FDLF:** B′ 99, B″ 90: two smaller ones.
+
+**For dc load flow:** 99.
+
+**GATE variants:** with "20 of the load buses have voltage support": they become PV: 189 − 20 = 169.
+
+**Generator bus without the slack mentioned:** "10 generators **and** a slack bus": then PV = 10: 2 · 89 + 10 = 188: read the sentence twice.
+
+**Sparsity** also in J.
 :::remember **2·N_PQ + N_PV. The slack none.**
 ```
 
@@ -155,6 +228,24 @@ G2, L1, L2, L5, L6: 5
 :::step $2N_{PQ} + N_{PV} = 2\times5 + 4$
 $14$
 :::answer $\ans{14\ \text{equations}}$
+:::more **A waiter who has nothing left to serve becomes a guest.**
+
+**Wrong turns**
+- G2 as PV: 13.
+- L3, L4 as PQ: 16.
+- Slack counted.
+
+**Second way:** angles 9 + sizes at PQ 5 = 14 ✓.
+
+**What does the program do?** After each step: calculates Q of the PV buses; beyond the limit: fix Q, free V; if later V rises above its set value: back to PV.
+
+**Voltage-controlled load bus:** SVC, STATCOM, synchronous condenser, tap changer.
+
+**Physical story:** excitation at its maximum: the voltage falls: next generator is overloaded with Q: chain: voltage collapse: blackout history (2003, 2012 partly).
+
+**Lower limit** (under-excited at night) works likewise.
+
+**Table to know:** slack: V, δ given; PV: P, V; PQ: P, Q.
 :::remember **PV at its Q limit → PQ: one equation more.**
 ```
 
@@ -200,6 +291,22 @@ $P_{12} = 0.1109 \div 0.1 = 1.109;\ P_{13} = 0.1382 \div 0.2 = 0.691;\ P_{23} = 
 :::step Check bus 3: power in
 $0.691 + 0.109 = 0.800$ ✓
 :::answer $\ans{P_{12} = 1.109,\ P_{13} = 0.691,\ P_{23} = 0.109\ \text{pu; slack supplies 1.8 pu}}$
+:::more **A map with straight roads only:** wrong in details, right in the large.
+
+**Wrong turns**
+- Loads positive: angles positive.
+- Slack row included: singular matrix.
+- Angle in degrees in the flows.
+
+**Checks:** slack gives 1.109 + 0.691 = 1.8 ✓; bus 2: 1.109 − 0.109 = 1.0 ✓; bus 3: 0.691 + 0.109 = 0.8 ✓.
+
+**What is thrown away?** R = 0 (no losses), |V| = 1, sin δ = δ: error a few per cent in P; nothing about Q and V.
+
+**What is it good for?** Contingency lists: 1000 outages in seconds; electricity markets (prices at nodes): India's exchange uses such a model for transfer limits.
+
+**If line 1-2 trips:** all 1.8 by 1-3, 1.0 on to bus 2: superposition does not hold for changed networks, but with fixed network the flows are linear in the loads ✓: doubling the loads doubles all.
+
+**Limit 1.0 on line 1-2?** exceeded: re-dispatch: next chapter.
 :::remember **P = Bδ, flow = (δ_i − δ_k)/X.** Angles in radians.
 ```
 

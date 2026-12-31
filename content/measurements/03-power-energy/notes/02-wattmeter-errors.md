@@ -35,6 +35,22 @@ $400\times0.02 = 8$ W
 $8/4000 = 0.002$
 :::answer
 The meter reads **0.2 % more**. (Load side would add $200^2/1000 = 40$ W, i.e. 1 % more; so the supply-side connection is the better one here.)
+:::more **A shopkeeper weighs the goods with the paper bag:** choose the lighter bag.
+
+**Wrong turns**
+- Error negative: both connections read too **high** (for a generator side view the other way).
+- 0.02/1000.
+- "Large current → load side" applied without numbers: here it would be the worse one.
+
+**Border:** I²R_cc = V²/R_pc: I = V/√(R_cc·R_pc) = 200/√20 = 44.7 A: below: supply side; above: load side ✓. This formula settles each such question.
+
+**At 100 A:** 200 W (supply side) against 40: load side ✓ the rule of thumb.
+
+**Compensated wattmeter:** a small winding with the pressure coil's current in opposite sense inside the current coil: removes the 40 W: for low-pf meters.
+
+**Same thought** for ammeter-voltmeter measurement of a resistance: small R: voltmeter directly at R; large R: ammeter directly: border √(R_a R_v).
+
+**At pf 0.1** the 8 W would be 2% of 400 W: at low pf losses weigh more.
 :::remember **Large current: PC on the load side; small current: PC on the supply side.** But always compare I²R_cc with V²/R_pc.
 ```
 
@@ -77,6 +93,24 @@ error $0$
 $10\times0.0087 = 0.087$
 :::answer
 No error at unity pf, but **8.7 %** at pf 0.1.
+:::more **A slightly wrong clock matters little at noon, but much when the train leaves in a minute.**
+
+**Wrong turns**
+- 0.87%.
+- tan of 0.5 radian.
+- Reading too low: for **lagging** loads the coil's inductance makes it too high; for leading too low.
+
+**Why too high?** The pressure coil's current lags by β: so the angle to the lagging load current is φ − β: smaller: cosine larger ✓.
+
+**In watts:** V·I·sin φ·tan β: nearly constant extra: Q × tan β: at pf 0.1 Q is ten times P: that is the whole mystery.
+
+**Correction factor:** true = reading × cos φ/(cos β cos(φ − β)).
+
+**Cure:** a small capacitor across part of the series resistor: C = L/r² (roughly 0.41 L/r² in the exact design); many ohms of pure resistance.
+
+**Transformers' open-circuit test** has pf 0.1 to 0.2: there one uses a special LPF wattmeter ✓ next example.
+
+**pf 0.5:** 1.5%.
 :::remember **Error = tan φ · tan β.**
 ```
 
@@ -112,6 +146,22 @@ $150\times10\times0.2 = 300$ W
 $300/150 = 2$
 :::answer
 2: multiply each reading by 2.
+:::more **A map's scale:** how many kilometres is one centimetre?
+
+**Wrong turns**
+- Rated pf forgotten: MF 10.
+- The load's pf used instead of the meter's.
+- Division count upside down: 0.5.
+
+**Why pf 0.2 as a rating?** With a usual meter (UPF) a load at pf 0.2 would only reach a fifth of the scale: badly readable; so the spring is made five times weaker: full scale at 300 W with 1500 VA.
+
+**With an instrument set of ranges:** 300 V, 10 A: MF 4; 150 V, 5 A: 1.
+
+**With CT 100/5 and PT 11000/110:** multiply by 20 × 100 as well.
+
+**Careful:** the coils can be overloaded though the needle stands low: at pf 0.05 with 10 A and 150 V: only 75 W shown, but full current. So always an ammeter and a voltmeter beside it.
+
+**Example:** needle at 62 divisions: 124 W.
 :::remember **MF = V·I·cos φ/divisions.**
 ```
 

@@ -3229,6 +3229,28 @@ $Q^+ = X\oplus Q$
 :::step $X = 0$: $Q^+ = Q$. $X = 1$: $Q^+ = \bar Q$.
 hold, toggle
 :::answer $\ans{\text{a T flip-flop with input } X}$
+:::more **An XOR is a switch "invert or not":** X decides whether Q comes back as it is or turned over.
+
+**Wrong turns**
+- "D flip-flop, so a delay": the feedback changes its character.
+- XNOR instead: then X = 0 toggles: T = X̄: the usual second option.
+
+**Table**
+
+| X | Q | D = Q⁺ |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 0 |
+
+**Method for all such circuits:** write Q⁺ = D = formula, put in the values of the input, name what remains: Q hold, Q̄ toggle, 0 reset, 1 set.
+
+**Other feedbacks:** D = X + Q: once 1, always 1: "set and keep"; D = XQ: once 0, always 0; D = XQ̄: 0, or a pulse train.
+
+**Use:** T flip-flop with enable: heart of every synchronous counter: T₀ = 1, T₁ = Q₀, T₂ = Q₁Q₀.
+
+**With X = 1** for ever: frequency ÷ 2.
 :::remember **From D to T: $D = T\oplus Q$. From D to JK: $D = J\bar Q + \bar KQ$.**
 ```
 
@@ -3244,6 +3266,27 @@ $KQ$
 :::step Join them. The product of sums form is the same function.
 $T = J\bar Q + KQ = (J + Q)(K + \bar Q)$
 :::answer $\ans{T = J\bar Q + KQ = (J + Q)(K + \bar Q)}$
+:::more **T is a question: "Do you want to change?"** J is asked when Q is 0, K when Q is 1.
+
+**Wrong turns**
+- T = JQ + KQ̄: exchanged: compare with the D formula JQ̄ + K̄Q: there K̄, here K.
+- T = J + K.
+
+**By XOR:** T = Q ⊕ Q⁺ = Q ⊕ (JQ̄ + K̄Q): Q = 0: J; Q = 1: K ✓: general: T = Q ⊕ D.
+
+**Check the four lines:** J = K = 0: 0 hold ✓; 1, 1: Q̄ + Q = 1 ✓ toggle; 1, 0: Q̄: changes only if 0 ✓ set; 0, 1: Q ✓.
+
+**The product form** (J + Q)(K + Q̄) = JK + JQ̄ + KQ: JK is superfluous (consensus) ✓: GATE gave this form to confuse.
+
+**Conversions to know**
+
+| from → to | logic |
+|---|---|
+| D → T | D = T ⊕ Q |
+| D → JK | D = JQ̄ + K̄Q |
+| JK → D | J = D, K = D̄ |
+| JK → T | J = K = T |
+| T → D | T = D ⊕ Q |
 :::remember **T asks only: does it change?**
 ```
 
@@ -3257,6 +3300,22 @@ $JK = 10, 00, 11, 01$
 :::step $J$ is 1, 0, 1, 0: the opposite of $Y$. $K$ is 0, 0, 1, 1: the same as $X$.
 $J = \bar Y$, $K = X$
 :::answer $\ans{J = \bar Y,\quad K = X}$
+:::more **A menu in a foreign language:** the dishes are the same four.
+
+**Wrong turns**
+- J = Y: line 00 "gives 1" → J must be 1 ✓ Ȳ.
+- K = X̄.
+- 01 and 10 exchanged.
+
+**Why are there never don''t-cares here?** JK could use them: set: J = 1, K = × or 0? For "set" from any Q: Q = 0 needs J = 1; Q = 1 needs K = 0: both fixed as both Q can occur ✓.
+
+**Characteristic equation:** Q⁺ = JQ̄ + K̄Q = ȲQ̄ + X̄Q: from this too J = Ȳ, K = X can be read directly: write the K-map of Q⁺ with X, Y, Q, group so that each group contains Q or Q̄: quick and always works.
+
+**With a D flip-flop:** D = ȲQ̄ + X̄Q.
+
+**Test one line:** XY = 11: J = 0, K = 1: reset ✓ 0.
+
+**Such invented flip-flops** (AB, PN, MN) appear in most years: always the same two-step way.
 :::remember **Translate line by line into set, hold, toggle, reset.**
 ```
 
@@ -3268,6 +3327,20 @@ A rising-edge D flip-flop has $\bar Q$ joined to $D$. The clock is 10 kHz. Find 
 :::step Two clock periods for one period of $Q$.
 $10/2$
 :::answer $\ans{5\ \text{kHz}}$
+:::more **A door that opens at one push and closes at the next:** one full open-close needs two pushes.
+
+**Wrong turns**
+- 20 kHz.
+- 10: "each edge": only the **rising** ones count; there are 10,000 of them a second.
+- Duty the same as the clock''s: Q has exactly 50%, whatever the clock''s duty is: used to make a clean clock.
+
+**n in a row:** f/2ⁿ: watch crystal 32,768 Hz → 15 stages → 1 Hz ✓.
+
+**Condition:** delay of the flip-flop must be longer than the hold time: else D changes too early: mostly built in.
+
+**With a latch** instead of an edge-triggered one: Q̄ → D while the clock is high: it swings as fast as it can: "race around": the reason for master-slave and edge triggering: a classical theory question.
+
+**Phase:** Q changes at each rising edge; a second one with falling edges gives the same frequency shifted by 90°.
 :::remember **Toggle = divide by 2.** All counters are built on this line.
 ```
 
@@ -3283,6 +3356,20 @@ $Q = 0$
 :::step After. The gates see the new $Q$.
 $D = 1\oplus0\oplus0 = 1$
 :::answer $\ans{D = 1,\ Q = 0}$
+:::more **A photo at the moment of the flash:** before it people may move, after it too, only the flash counts.
+
+**Wrong turns**
+- D = 0 as the final answer: this was before.
+- Q = 1.
+- X ⊕ Y ⊕ Q read as OR.
+
+**If the clock goes on:** Q: 1, 0, 1, 0: as X ⊕ Y = 1: toggle; with X = Y: hold: so it is a T flip-flop with T = X ⊕ Y ✓ (example 1).
+
+**What circuit is this really?** Sum output of a serial adder/parity checker: Q remembers the parity of all bits so far: X alone: parity of a stream.
+
+**Timing sketch:** D(old) stable → set-up time → edge → Q new after t_pd → D new after t_xor. Max. frequency: 1/(t_pd + t_xor + t_setup).
+
+**In exam** they ask "just after the clock": mark which moment: write two columns, "before" and "after", each time.
 :::remember **Old value in, click, new value out.**
 ```
 
@@ -3296,6 +3383,19 @@ $Q_A = 1$
 :::step B saw $\bar Q_A = 1$, the old value, so it toggles too.
 $Q_B = 1$
 :::answer $\ans{Q_AQ_B = 11}$
+:::more **A group photo:** everyone looks at how the others stood **before** the flash.
+
+**Wrong turns**
+- 10: B looks at the new Q̄_A = 0: that would be a ripple thought.
+- 01.
+
+**Going on:** 11: Q̄_A = 0: B holds; A → 0: 01; then Q̄_A = 1: B → 0, A → 1: 10; then A → 0, B holds: 00: cycle in Q_BQ_A: 00, 11, 10, 01: a **down** counter ✓ as T_B = Q̄_A.
+
+**With Q_A instead:** up counter: 00, 01, 10, 11.
+
+**Hold time in real life:** it works only because Q_A changes a little later than the edge: clock skew (B gets its clock later) can destroy it: a serious theme in chip design.
+
+**Writing style that avoids errors:** a row for the present state with all J, K; then the next row: never change one bit in the same row.
 :::remember **In a common-clock circuit everybody uses the old values.**
 ```
 
@@ -3453,6 +3553,24 @@ $4\times20 = 80$ ns
 :::step One over it.
 $1/(80\times10^{-9})$
 :::answer $\ans{12.5\ \text{MHz}}$
+:::more **A row of dominoes:** the last falls only after all others.
+
+**Wrong turns**
+- 50 MHz: one delay: that is right for a **synchronous** counter (plus gates).
+- 80 MHz.
+- 1/160: two edges.
+
+**Worst change:** 0111 → 1000, 1111 → 0000.
+
+**Before all have settled** wrong numbers appear: 7 → 6 → 4 → 0 → 8: short false codes: a decoder behind it makes needles (glitches): therefore a strobe.
+
+**Modulus and pulses:** 16 states; output frequency at 12.5 MHz: 781 kHz.
+
+**Synchronous of the same parts:** 20 ns + AND gate 10 ns: 33 MHz, for any length with look-ahead.
+
+**Only dividing, not reading?** Then a ripple chain may run faster: each stage only needs its own time: limit is the first flip-flop: a subtle point: divider chains are used at GHz.
+
+**With set-up time given:** add only for synchronous.
 :::remember **1/ns gives GHz: $1/80 = 0.0125$ GHz.**
 ```
 
@@ -3470,6 +3588,25 @@ $1100 = 12$
 :::step It is wiped out at once, so the counter shows 0 to 11.
 12 states
 :::answer $\ans{\text{MOD-12}}$
+:::more **A trap door in the 13th step:** whoever steps on it is back at the bottom at once.
+
+**Wrong turns**
+- 13.
+- 8 + 4 + 1.
+- Synchronous clear assumed: 13.
+- 1111 or 1110 as first with both bits: smallest is 1100 ✓.
+
+**What is on the wires?** For some ns 1100: a needle at Q₂, after that 0000.
+
+**For MOD-10:** Q₃ and Q₁ (1010) ✓. MOD-6: Q₂, Q₁; MOD-13: three bits: Q₃, Q₂, Q₀.
+
+**Preset instead of clear** (load 0011 at 1111): counts 3 to 15: 13 or 12, again async or sync decides.
+
+**Duty of Q₃** at MOD-12: 8 to 11: 4 of 12: 33%.
+
+**Danger:** if one flip-flop clears faster, the gate opens too early and others are not cleared: a latch in the reset way cures it.
+
+**Cascaded:** MOD-12 × MOD-60: a clock.
 :::remember **Asynchronous clear at $N$: MOD-$N$. Synchronous clear at $N$ (it waits for the next clock): MOD-$(N + 1)$.**
 ```
 
@@ -3493,6 +3630,22 @@ $\tfrac34\times65536 = 49152$ clocks
 :::step These last 24 ms.
 $f = 49152/0.024$
 :::answer $\ans{f_{CLK} = 2.05\ \text{MHz}}$
+:::more **A clock face with four quarters:** the lamp is dark only in the first.
+
+**Wrong turns**
+- Half of the period: OR read as one bit.
+- ¼: AND.
+- 65536/0.024 = 2.73 MHz.
+
+**Period:** 32 ms = 65536/2.048 MHz ✓ 2.048 MHz: a well-known telephone clock: nice number: a sign that you are right.
+
+**With AND:** high ¼ of the time: 8 ms. XOR: 2nd and 3rd quarter: ½: 16 ms. NOR: ¼.
+
+**General:** the top k bits divide the round into 2ᵏ equal parts, in order: read any gate on them as a list of parts.
+
+**Low bits** do the same quickly: Q₁, Q₀ OR: high ¾ of each group of four clocks.
+
+**PWM** generators in micro-controllers: comparison of the counter with a number: duty = number/2ᵏ: the same thought, finer.
 :::remember **Top bit: halves. Top two bits: quarters.**
 ```
 
@@ -3506,6 +3659,24 @@ $00 \to 01 \to 10 \to 00$
 :::step Three states. Multiply with the 2 of FF0.
 $2\times3$
 :::answer $\ans{6\ \text{clocks}}$
+:::more **A small wheel drives a bigger one:** two worlds with two clocks.
+
+**Wrong turns**
+- 8: three flip-flops.
+- 3: only the pair.
+- All with the same clock.
+
+**Order of states** Q₂Q₁Q₀: 000, 001, 010, 011, 100, 101, 000 ✓ six: the pair changes when Q₀ falls (1 → 0).
+
+**What is the pair?** J₁ = Q̄₂, J₂ = Q₁: the usual MOD-3 (topic 3).
+
+**Unused:** pair 11: Q₁⁺ = 0, Q₂⁺ = 0: goes to 00 ✓ self-starting.
+
+**This is the inside of the 7492:** ÷2 and ÷3 (÷6): 7490: ÷2 and ÷5: "bi-quinary": order of the two parts decides the code: ÷5 first, then ÷2: symmetrical output with 50% duty.
+
+**If the clock of the pair were Q̄₀ or rising edge:** the same modulus, shifted states.
+
+**MOD of a chain** = product: always.
 :::remember **Cut the circuit where the clock changes, and multiply.**
 ```
 
@@ -3521,6 +3692,24 @@ $00 \to 01 \to 11 \to 10 \to 00$: round of 4
 :::step $333 = 4\times83 + 1$. So only one step counts.
 $01$
 :::answer $\ans{Q_1Q_0 = 01}$
+:::more **A big number is only a small one in disguise:** 333 days later is which weekday?
+
+**Wrong turns**
+- 333 mod 4 = 3 (333/4 = 83.25: rest 0.25 × 4 = 1 ✓).
+- Order: first Q₁, then Q₀.
+- Straight-binary order 00, 01, 10, 11.
+
+**What is it?** A two-bit Johnson counter: 2n = 4 states: Gray order: only one bit changes: two square waves shifted by 90°: "quadrature".
+
+**After 1000 clocks:** rest 0: 00.
+
+**Check of the "JK = D" trick:** J = 1, K = 0: set; J = 0, K = 1: reset ✓.
+
+**In other questions** the start state is not part of the loop: first some steps into the loop, then the rest: subtract them first: a trap.
+
+**All JK questions:** first look for J = K (T) and J = K̄ (D): half of the work falls away.
+
+**Quick calculator:** 333 − 332 = 1.
 :::remember **J = x, K = x̄ is a D flip-flop. Large number: use the rest after division.**
 ```
 
@@ -3560,6 +3749,22 @@ $100, 110, 111, 011, 001, 000, 100$
 :::step Compare place by place. They agree first after 6 steps.
 6
 :::answer $\ans{6}$
+:::more **Two runners on rounds of 3 and 6 minutes,** starting together.
+
+**Wrong turns**
+- 18: product.
+- 3: ring is back, Johnson not.
+- 12.
+
+**Why must one look at the list?** Because both lists contain equal states: 100 and 001: if they came at the same time earlier, that would be the answer: ring 001 at 2, 5; Johnson 001 at 4: no ✓.
+
+**Numbers of states:** ring n, Johnson 2n, binary 2ⁿ: with 3 flip-flops: 3, 6, 8.
+
+**Decoding:** ring: none (each output is a state); Johnson: one 2-input gate per state; binary: n-input gates.
+
+**Unused states:** ring 5, Johnson 2 (101, 010 circle for ever): "lock-out": a start circuit is needed.
+
+**Use:** ring: stepping motors, sequence control; Johnson: 6-pulse firing signals for a three-phase inverter: six states of 60°: exactly fits.
 :::remember **3 and 6 meet at 6, unless they agree earlier by chance. So look at the list.**
 ```
 
@@ -3573,6 +3778,24 @@ $100 \to 110 \to 111 \to 011 \to 001 \to 100$
 :::step Count the states.
 5
 :::answer $\ans{\text{divides by 5}}$
+:::more **Follow the footprints until you reach your own.**
+
+**Wrong turns**
+- 6: Johnson (D₁ = Q̄₃).
+- 7 or 8.
+- 3.
+
+**With start 000:** NAND = 1: 100: then into the loop: 000 is outside: "transient". 010 → 101 → 110 ✓: all find the loop: self-starting.
+
+**Why 5?** NAND of the last two: the ones are shortened by one step: odd division: 2n − 1: general: with D₁ = NAND(Q_(n−1), Q_n): ÷(2n − 1): n = 2: ÷3 ✓; n = 3: ÷5; n = 4: ÷7.
+
+**Output Q₃:** 0, 0, 1, 1, 1: duty 60%; f/5.
+
+**With NOR** instead: also 5, but the zeros and ones exchanged: 40%.
+
+**Where?** Prescalers of radio receivers ÷5/÷6 switchable: choose between Q̄₃ and NAND.
+
+**Check:** no state twice before the end ✓.
 :::remember **Few states: write them out. It is quicker and safer than thinking.**
 ```
 
@@ -3590,6 +3813,24 @@ The input is 1,1,0,1,0,0,1,1,0,1,0,1,1,0. The detector gives 1 whenever the last
 :::step Write 1 for each 101.
 0,1,0,0,0,0,0,1,0,1,0,0
 :::answer $\ans{0,1,0,0,0,0,0,1,0,1,0,0}$: three hits, the last two share a bit
+:::more **A guard with a window of three:** he never forgets the last two people.
+
+**Wrong turns**
+- After a hit starting from zero: 1, 0, 1, 0, 1 gives one hit instead of two.
+- Output shifted by one: the first output belongs to bits 1 to 3.
+- 14 outputs: with 14 bits only 12 windows.
+
+**State machine:** states "nothing", "1", "10": Mealy: 3 states: output 1 in state "10" with input 1 → next state "1" (overlap!); without overlap → "nothing". Moore: 4 states.
+
+**Flip-flops:** 2.
+
+**With a shift register:** three D''s and one AND gate: Q₃·Q̄₂·Q₁: simplest: finite memory.
+
+**Number of hits here:** 3 with, 2 without overlap (bits 8 to 10 are used up, in the rest 0, 1, 1, 0 there is none).
+
+**Which patterns can overlap?** Those whose beginning equals their end: 101, 111, 1001; not 100, 110.
+
+**In networks:** frame markers 01111110.
 :::remember **Overlap: do not start afresh after a hit.**
 ```
 
@@ -3756,6 +3997,24 @@ $\bar Q_2Q_0$
 :::step Join 010 and 110: $Q_1 = 1$ and $Q_0 = 0$ stay.
 $Q_1\bar Q_0$
 :::answer $\ans{D_1 = \bar Q_2Q_0 + Q_1\bar Q_0}$
+:::more **D is a wish for tomorrow:** look at tomorrow''s list and mark it at today''s row.
+
+**Wrong turns**
+- Rows with Q₁ = 1 **now**: 011, 010, 110, 111.
+- Joining 011 and 010 as well: allowed, but superfluous (consensus Q̄₂Q₁).
+- Binary order assumed.
+
+**The others:** D₂ = Q₁Q̄₀ + Q₂Q₀; D₀ = Q₂Q₁ + Q̄₂Q̄₁ = Q₂ ⊙ Q₁ ✓ XNOR.
+
+**Check with 111:** next 101: D₁ = 0·1 + 1·0 = 0 ✓.
+
+**No unused states:** all 8 are in the round.
+
+**Why Gray?** Only one flip-flop changes at each clock: little current, no glitches, safe when read by another clock: pointer of FIFO memories.
+
+**With T flip-flops:** T₁ = Q₁ ⊕ D₁: 1 only in rows 001 and 111: T₁ = Q̄₂Q̄₁Q₀ + Q₂Q₁Q₀.
+
+**Way of work for any counter:** table: present | next | inputs; K-map; unused states test.
 :::remember **D = next state. Collect the rows where it is 1.**
 ```
 
@@ -3771,6 +4030,24 @@ $J_0 = \bar Q_1$, $K_0 = 1$
 :::step $Q_1$ goes 0→0, 0→1, 1→0.
 $J_1 = 0, 1, ×$ and $K_1 = ×, ×, 1$
 :::answer $\ans{J_1 = Q_0,\ K_1 = 1,\ J_0 = \bar Q_1,\ K_0 = 1}$
+:::more **A don''t-care is a free joker:** play it where it makes the hand simplest.
+
+**Wrong turns**
+- J₀ = 1: then 10 → 11.
+- K''s calculated with gates though 1 is enough.
+- Excitation table wrong: 0→0: 0×; 0→1: 1×; 1→0: ×1; 1→1: ×0.
+
+**Check:** 00: J₀ = 1: → 01 ✓; 01: J₁ = 1, K₀ = 1 → 10 ✓; 10: J₀ = 0, K₁ = 1 → 00 ✓.
+
+**With D:** D₁ = Q₀ (·Q̄₁ or joker), D₀ = Q̄₁Q̄₀: one gate: JK needs none: this is the reason why JK was loved in the time of single chips.
+
+**Duty:** Q₁: ⅓, Q₀: ⅓.
+
+**50% duty with ÷3?** Needs both clock edges: a further flip-flop.
+
+**MOD-3 × MOD-2** = 6 ✓ as in topic 2, example 4: now you see where its J''s came from.
+
+**11 → 00** ✓ safe.
 :::remember **Unused states are "don''t care", too.** Check at the end that 11 does not trap the counter: here $11 \to 00$. Good.
 ```
 
@@ -3808,6 +4085,21 @@ it stays, in both states
 :::step $A = 0$: $D = \bar Q$.
 it changes, in both states
 :::answer $\ans{A = 1:\ \text{stay};\ A = 0:\ \text{change}}$
+:::more **A coin on the table:** A = 1: leave it; A = 0: turn it.
+
+**Wrong turns**
+- "MUX with Q̄ at 0, so A = 0 resets".
+- Arrows drawn with exchanged labels.
+
+**State diagram:** two circles; loops labelled 1 at both; arrows both ways labelled 0 ✓: GATE shows four such pictures: test one arrow (A = 0 from 0 → 1) and one loop.
+
+**D = Ā Q̄ + AQ = A ⊙ Q** ✓ XNOR: compare example 1 of the first lesson (XOR: T = X).
+
+**Number of arrows:** states × input values = 4: a drawing with fewer is incomplete.
+
+**With two inputs** at the MUX''s select: 4 choices: hold, load, shift left, shift right: universal shift register 74194: exactly this with 4:1 MUX.
+
+**Outputs:** Moore: written in the circle; Mealy: on the arrow "input/output".
 :::remember **It is a T flip-flop with $T = \bar A$.**
 ```
 
@@ -3821,6 +4113,20 @@ $D = B\oplus C = C\oplus C = 0$
 :::step So $D = C = B = 0$ and $A = 1$.
 $ABCD = 1000$
 :::answer $\ans{8}$
+:::more **A place where the wind stands still:** wherever you throw the leaf, there it stays.
+
+**Wrong turns**
+- Simulating all 16: possible, but only C and A are memories: 4 states: quick too.
+- B = A + A = A: the NOR inverts ✓.
+- 0001 read from the wrong end.
+
+**By simulation:** state (A, C): D = Ā ⊕ C; C⁺ = D; A⁺ = C̄: (1,0): D = 0: C⁺ = 0, A⁺ = 1 ✓ fixed. (0,0): D = 1 → (1,1) → D = 1 → (0,1) → D = 0 → (0,0): a round of three.
+
+**So** four states: one fixed point and a loop of 3: a MOD-3 counter that can hang itself up in 1000: a lock-out example ✓.
+
+**Method in equations:** memory equations with ⁺ taken away: A = C̄, C = Ā ⊕ C: from the second Ā = 0 ✓ at once: A = 1, C = 0.
+
+**The same idea in analog:** equilibrium: dx/dt = 0.
 :::remember **A fixed point: put next = present and solve.**
 ```
 
@@ -3959,6 +4265,26 @@ $0.693\times10\times10^3\times10^{-7} = 0.693$ ms
 :::step Period and its inverse.
 $T = 1.455$ ms, $f = 687$ Hz
 :::answer $\ans{f \approx 687\ \text{Hz},\ \text{duty} = 11/21 = 52\ \%}$
+:::more **A water clock that fills through two narrow places and empties through one.**
+
+**Wrong turns**
+- R_A + R_B for the period: R_A + 2R_B ✓ 21 k.
+- Duty 50%: never below or equal in this circuit: always above ½.
+- 0.1 µF as 10⁻⁶.
+
+**One line:** f = 1.44/((R_A + 2R_B)C) = 1.44/(21 × 0.1) kHz = 0.686 ✓.
+
+**Where does 0.693 come from?** From ⅓ to ⅔ V_CC: the gap halves: ln 2.
+
+**Independent of V_CC:** thresholds move along: 5 V or 15 V: same f: the clever thing about the 555.
+
+**Duty below 50%:** a diode across R_B: then t_H = 0.693R_AC.
+
+**R_A too small:** when the transistor discharges, V_CC lies on R_A: 5 V/1 kΩ = 5 mA fine; not under some hundred ohms.
+
+**First pulse longer:** starts from 0: ln 3: 1.1.
+
+**Pin 5** with a voltage: frequency modulation.
 :::remember **kΩ × µF = ms.**
 ```
 
@@ -3980,6 +4306,24 @@ Which $R$ gives a pulse of 1 s with 100 µF?
 :::step $R = T/(1.1C)$.
 $1/(1.1\times10^{-4})$
 :::answer $\ans{R \approx 9.1\ \text{k}\Omega}$
+:::more **A stair light:** press once, it stays on for a fixed time.
+
+**Wrong turns**
+- 0.693: 14.4 kΩ.
+- 100 µF as 10⁻⁶.
+- 11 kΩ: multiplied by 1.1.
+
+**Why 1.1?** From 0 to ⅔V_CC: gap from 1 to ⅓: ln 3 = 1.0986 ✓.
+
+**Practical:** electrolytic capacitors ±20% and leakage: for exact seconds rather 1 µF and 910 kΩ, or a counter behind a fast astable.
+
+**Trigger:** below ⅓V_CC, shorter than the pulse: otherwise the output stays high longer; a second trigger during the pulse does nothing (non-retriggerable); 74123: retriggerable: starts anew: "missing pulse detector".
+
+**Five minutes:** C = 1000 µF, 273 kΩ.
+
+**Reverse question:** R = 10 k, C = 0.1 µF: 1.1 ms.
+
+**Use:** debouncing, delay of alarms, contactors.
 :::remember **Mono: 1.1RC. Astable: 0.693 each.**
 ```
 
@@ -4003,6 +4347,22 @@ $T = T_1 + T_2$
 :::step $Q_1$ is high during $T_1$.
 duty $= T_1/(T_1 + T_2)$
 :::answer $\ans{f = \dfrac{1}{T_1 + T_2},\quad \text{duty} = \dfrac{T_1}{T_1 + T_2}}$
+:::more **Ping-pong with thinking time.**
+
+**Wrong turns**
+- T₁ + T₂ as frequency.
+- Duty T₁/T₂.
+- "Starts by itself": it needs a first trigger; if a pulse gets lost, it stands still: a disadvantage against the 555 astable.
+
+**Numbers:** 3 ms and 7 ms: 100 Hz, 30%.
+
+**At Q₂:** 70%; Q₂ is the inverse of Q₁ (but for the small gate delays) ✓.
+
+**With both in a chain without ring:** delayed pulse: first gives the delay, second the width: used to fire a thyristor at angle α: T₁ = α, T₂ = width: practical power electronics.
+
+**Three in a ring:** traffic lights: green, yellow, red.
+
+**T = 0.693RC** for a 74121: T₁ = 0.693 × 10 k × 1 µF = 6.9 ms: other factor than the 555: look which chip is given.
 :::remember **Two one-shots in a ring make an astable, with both times free to choose.**
 ```
 

@@ -100,6 +100,22 @@ $6351 \times 26 = 165{,}100$ VA
 $415 \times 398 = 165{,}200$ VA
 :::answer HV winding: $\ans{6.35\ \text{kV},\ 26\ \text{A}}$. LV winding: $\ans{415\ \text{V},\ 398\ \text{A}}$.
 Sense check: both windings on a limb handle the same VA (about 165 kVA each, so about 495 kVA in all), as they must.
+:::more **Look through the eyes of one winding:** it knows nothing of star or delta, only its own volts and amperes.
+
+**Wrong turns**
+- HV winding 11 kV.
+- LV winding 690 A.
+- √3 on both quantities of one side: star: only the voltage; delta: only the current.
+
+**Rating:** 3 × 165 = 495 kVA ✓ = √3 × 11 × 26.
+
+**Turns ratio:** 6351/415 = 15.3, while the line ratio is 26.5.
+
+**Why star on the high side?** Only 58% of the voltage per winding: less insulation, fewer turns; and a neutral to earth. **Delta on the low side:** only 58% of the current per winding, and third harmonics can circle inside.
+
+**If the LV were star:** 240 V, 690 A: thicker wire, fewer turns.
+
+**In service** in India: 11 kV delta/433 V star (Dyn11): the LV **needs** the neutral for single-phase customers: so there the reverse is used.
 :::remember **Star: V/√3, I full. Delta: V full, I/√3.**
 ```
 
@@ -138,6 +154,31 @@ $V_{ph2} = 400$ V
 :::step LV side is star. $\fx{V_L = \sqrt3\,V_{ph}}$
 $1.732 \times 400 = 693$ V
 :::answer $\ans{V_{L2} \approx 693\ \text{V}}$ line to line (400 V line to neutral)
+:::more **From three single flats to a common house:** the outside sees other numbers than the rooms.
+
+**Wrong turns**
+- 400.
+- 231: divided.
+- 693 also line to neutral.
+
+**The four connections with the same units** (11 kV line in):
+
+| primary-secondary | LV line voltage |
+|---|---|
+| Δ-Δ | 400 |
+| Δ-Y | 693 |
+| Y-Y | 400 (if 19 kV in) |
+| Y-Δ | 231 |
+
+For Y-Δ at 11 kV each winding gets only 6.35 kV: 231 V.
+
+**To get 415 V line** in Δ-Y one orders units of 11,000/240 V.
+
+**Phase shift:** the 693 V line voltages stand 30° from the 11 kV ones.
+
+**Currents:** load of 100 A on the LV line: LV winding 100, HV winding 3.64, HV line 6.3 A.
+
+**Power check:** √3 × 693 × 100 = 120 kVA = √3 × 11,000 × 6.3 ✓: always do it: finds each wrong √3.
 :::remember **Δ–Y: line ratio × √3.**
 ```
 
@@ -153,6 +194,22 @@ $V_{ph2} = 6600$ V
 :::step Turns ratio = ratio of **winding** voltages.
 $19053 \div 6600 = 2.887$
 :::answer $\ans{a \approx 2.89}$, not $33/6.6 = 5$. Check: line ratio $= \sqrt3\,a = 1.732 \times 2.887 = 5$ ✓.
+:::more **Compare rooms with rooms,** not the room with the house front.
+
+**Wrong turns**
+- 5.
+- 8.66: multiplied.
+- 5/3.
+
+**In turns:** say LV 1000: HV 2887.
+
+**The reverse Δ-Y of the same line voltages:** 33,000/3811 = 8.66 ✓ here the 8.66 is right: same line ratio, but three times more turns on the HV: reason to choose star for HV.
+
+**Which √3?** Say aloud: "star winding: line ÷ √3": apply only to the star side.
+
+**Referring impedances:** use line voltages squared (V_L ratio²) if you think per phase of an equivalent star: 25; with the winding ratio 8.33 you get the delta winding's value: 3 times: Z_Y = Z_Δ/3 ✓.
+
+**In pu:** all these troubles disappear: neither √3 nor connection: only the 30° shift stays.
 :::remember **Y–Δ: a = line ratio/√3.**
 ```
 
@@ -170,6 +227,22 @@ $66 \div 6.351 = 10.39$
 :::step One unit: the high-voltage winding carries the low current, in the inverse ratio.
 $I_{ph,\Delta} : I_{ph,Y} = 1 : 10.39$
 :::answer $\ans{1 : 6\sqrt3 \approx 1 : 10.4}$. (The **line** currents are in the ratio $1 : 6$; the extra $\sqrt3$ comes from the delta.)
+:::more **High voltage, thin wire; low voltage, thick wire:** per winding.
+
+**Wrong turns**
+- 1 : 6: lines.
+- 1 : 6/√3 = 3.46: √3 at the wrong end.
+- 10.4 : 1.
+
+**With 10 MVA:** delta winding 3.33 MVA/66 = 50.5 A; star winding 525 A ✓ ratio 10.4. Lines: 87.5 and 525 ✓ 1 : 6.
+
+**MCQ options** are 1 : 6, 1 : 6√3, 6√3 : 1, 1 : 2√3: draw the two windings and write volts at them: ten seconds.
+
+**Differential protection** has to take care: CTs on a Δ-Y transformer were connected Y-Δ to repair both the √3 and the 30°: today done by software.
+
+**Ampere-turns** of each limb balance: N_Δ·50.5 = N_Y·525 ✓.
+
+**Unbalanced load** (one phase only): the delta winding of that phase alone carries it: lines A and B of the primary.
 :::remember **66 against 11/√3.** Line currents are 1 : 6.
 ```
 
@@ -267,6 +340,21 @@ $V_{AB}$ at $+30°$
 $60° - 30° = 30°$ ahead
 :::answer $\ans{\text{Yd11}}$: the LV leads the HV by 30°.
 Sense check: join the delta the other way round ($a_1$ to $c_2$, $b_1$ to $a_2$, $c_1$ to $b_2$) and $V_{ab}$ becomes $V_{a_1a_2}$, along $V_A$, which is 30° behind $V_{AB}$: Yd1.
+:::more **The hour hand tells how far the LV vector is behind the HV vector:** each hour 30°.
+
+**Wrong turns**
+- 11 instead of 1: decided by a₁-b₂ or a₁-c₂.
+- Star of the LV neutral drawn into the delta at the wrong place.
+
+**Way with numbers:** V_ab = −V_b(winding): direction of −V_B; V_AB = V_A − V_B at 30°; V_A = 0°, V_B = −120°: −V_B = 60°. HV line 30°, LV line 60°: LV **leads** by 30°: 11 o'clock: Yd11.
+
+**Check with your example's answer** ✓ and with the other joining (a₁-c₂): V_ab = V_a(winding): 0° against 30°: lags: Yd1.
+
+**Memory:** "a₁ to b₂" → 11; "a₁ to c₂" → 1.
+
+**Shift by naming:** renaming the LV terminals cyclicly moves by 4 hours: 11 → 3 → 7; reversing all ends by 6.
+
+**Groups with the same shift** or ±4 hours can be made parallel after re-labelling: 1 with 5 and 9; not with 11, except by exchanging two phases on both sides.
 :::remember **30° ahead = 11 o'clock, 30° behind = 1 o'clock.**
 ```
 
@@ -359,6 +447,22 @@ $0.04 \div 2 = 0.02$ pu
 $0.10 + 0.06 - 0.08 = 0.08$
 $0.08 \div 2 = 0.04$ pu
 :::answer $\ans{Z_1 = 0.06,\ Z_2 = 0.02,\ Z_3 = 0.04\ \text{pu}}$. Check: $Z_1 + Z_2 = 0.08 = Z_{12}$ ✓. (In a real transformer one of the three can even come out slightly negative; that is normal for this model, not a mistake.)
+:::more **Three friends step on the scales in pairs:** from three sums you get each one's weight.
+
+**Wrong turns**
+- Z₁ = ½(sum of all): 0.12.
+- Tests on different bases not converted first: the usual trap: ratings of windings differ (e.g. tertiary 10 MVA): × S_new/S_old.
+- Arms joined in delta.
+
+**Half the total:** (0.08 + 0.10 + 0.06)/2 = 0.12: then subtract the opposite pair: Z₁ = 0.12 − 0.06 = 0.06; Z₂ = 0.12 − 0.10; Z₃ = 0.12 − 0.08 ✓ quickest.
+
+**What does it mean?** Load on 2 and 3 disturb each other only by the drop in Z₁.
+
+**Fault at 3** with source at 1: 1/(0.06 + 0.04) = 10 pu ✓ = 1/Z₁₃.
+
+**Why a third winding?** Delta tertiary for third harmonics and earth-fault currents in Y-Y; feeding a reactor.
+
+**The star point** is no real place: one cannot measure there.
 :::remember **Z₁ = ½(Z₁₂ + Z₁₃ − Z₂₃).**
 ```
 
@@ -397,6 +501,24 @@ $3 \times 100 = 300$ kVA
 :::step V–V is $1/\sqrt3$ of it. $\fx{S_{VV} = S_{\Delta\Delta}/\sqrt3}$
 $300 \div 1.732 = 173.2$ kVA
 :::answer $\ans{173.2\ \text{kVA}}$, not 200 kVA. (Equivalently $\sqrt3 \times 100 = 173.2$.)
+:::more **Two horses instead of three:** the coach still runs, but not with two thirds of the load.
+
+**Wrong turns**
+- 200.
+- 150.
+- "Each at 86.6 kVA": each is full: 100 kVA; only its useful part is 86.6 kW.
+
+**Why?** Winding current = line current now: 100 kVA unit allows I_n: line capacity √3·V·I_n = 173; before it was √3·V·(√3 I_n) = 300 ✓.
+
+**Use:** emergency after one unit fails; growing village: two now, the third later; motor starters with open-delta autotransformers; voltage measuring with two PTs.
+
+**Weak point:** voltages at the load get slightly unequal.
+
+**Percentages:** 57.7% of the old bank; 86.6% of what the two could do as single units.
+
+**With Y-Δ:** open Y-open Δ: the same 57.7%, needs neutral current through the ground.
+
+**Overload if the old load of 300 stays:** 173%: must be shed in minutes.
 :::remember **57.7 % of the bank, not 66.7 %.**
 ```
 
@@ -414,6 +536,22 @@ $\cos 30° = 0.866$
 :::step Real power of each unit.
 $17.32 \times 0.866 = 15.0$ kW
 :::answer $\ans{17.32\ \text{kVA each, at pf 0.866}}$. Check: $15 + 15 = 30$ kW = the load ✓. The tempting answer $30/2 = 15$ kVA is wrong: the units also pass reactive kVA between them.
+:::more **Two carriers, one leaning forward, one backward:** together straight.
+
+**Wrong turns**
+- 15 kVA each.
+- pf 1.
+- One leading and one lagging not mentioned: units at 0.866 **lagging** and 0.866 **leading** ✓.
+
+**Before the fault:** each 10 kVA; now 17.32: +73%: asked: "increase in load of each unit": 73.2%.
+
+**With a load of 0.866 lagging:** angles 30 ± 30: one at pf 1, the other at 0.5: 17.32 × 1 and 17.32 × 0.5 (kW): same as the two wattmeters! ✓ W = V_LI_L cos(30 ∓ φ): the picture is identical.
+
+**Load limit:** 43.3 kVA (√3 × 25).
+
+**Extra copper:** losses for the same load: before 3·(10)² = 300; now 2·(17.32)² = 600: double.
+
+**Reactive exchange:** 8.66 kVAr go round between the two ✓: 17.32² = 15² + 8.66².
 :::remember **Each unit S/√3, used at 86.6 %.**
 ```
 

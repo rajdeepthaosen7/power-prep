@@ -96,6 +96,22 @@ $V_{avg} = 0.637\times325 = 207\ \text{V}$
 :::step Angular frequency
 $\omega = 2\times3.1416\times50 = 314\ \text{rad/s}$
 :::answer $\ans{V_m = 325\ \text{V},\ V_{avg} = 207\ \text{V},\ \omega = 314\ \text{rad/s}}$. Sense check: $207/230 = 0.9$, the average-to-rms ratio ✓.
+:::more **A swing's highest point, its usual height and its rhythm:** three different numbers for one movement.
+
+**Wrong turns**
+- 230 as the peak: insulation and diodes chosen too weak.
+- Average of the whole cycle: 0: "average" of ac always means half a cycle.
+- ω = 50.
+
+**Peak to peak:** 650 V: the oscilloscope shows this.
+
+**Line values:** 415 V between two phases (240 V per phase) or 400 (231): peak 587 V.
+
+**Why "heating value"?** 230 V dc and 230 V ac make the same lamp equally bright: that is the definition of rms.
+
+**Form factor** 1.11, crest factor 1.414: only for a sine. Square: 1 and 1. Triangle: 1.155 and 1.732.
+
+**Time for one swing:** 20 ms; from zero to the peak 5 ms; to half of the peak (30°): 1.67 ms: conversions between degrees and ms (18° = 1 ms) are needed again and again in power electronics.
 :::remember **Peak = 1.414 · rms, mean = 0.9 · rms.**
 ```
 
@@ -158,6 +174,22 @@ $\cos(100\pi t - 45^\circ)$
 :::step RMS magnitude $=$ peak $\div\sqrt2$
 $10\sqrt2/\sqrt2 = 10\ \text{A}$
 :::answer $\ans{\mathbf I = 10\angle-45^\circ\ \text{A}}$. The current lags the voltage by 45°, so the load is R–L. Trap: forgetting the −90° gives $+45^\circ$; forgetting rms gives $10\sqrt2$.
+:::more **Two clocks can only be compared if both count from midnight.**
+
+**Wrong turns**
+- +45: sine and cosine mixed.
+- 10√2.
+- "+45° means leading": only relative to the same kind of wave.
+
+**Test in time:** current's maximum: 100πt + 45° = 90°: t = 2.5 ms; voltage's maximum at 0: current later ✓ lags by 45° (2.5 ms × 18).
+
+**What is the load?** Z = 100/10∠45° = 10∠45° = 7.07 + j7.07 Ω; power 1000 × cos 45° = 707 W.
+
+**Rules for turning:** −cos x = cos(x ± 180°); −sin x = cos(x + 90°); sin x = cos(x − 90°).
+
+**Choose either** sine or cosine as the base, but only one per question: GATE 2011 mixed them on purpose.
+
+**With sine as reference:** v = 100√2 sin(ωt + 90°): V = 100∠90°, I = 10∠45°: again 45° behind ✓: the difference is what counts.
 :::remember **sin x = cos(x − 90°). Phasor length = rms.**
 ```
 
@@ -177,6 +209,20 @@ $\tan^{-1}(-100/100) = -45^\circ$
 :::step Back to time: peak $= 141.4\times\sqrt2$
 $v = 200\cos(\omega t - 45^\circ)\ \text{V}$
 :::answer $\ans{\mathbf V = 141.4\angle-45^\circ\ \text{V}}$. A meter on the pair reads 141.4 V, **not** 100 + 100 = 200 V: the two are 90° apart.
+:::more **100 m east and 100 m south:** you are 141 m from home, though you walked 200.
+
+**Wrong turns**
+- 200 V.
+- 0 V: "opposite": only at 180°.
+- Peak and rms mixed at the end: 141.4 is rms, 200 is the peak.
+
+**If the angle were something else:** 0°: 200; 60°: 173; 90°: 141; 120°: 100; 180°: 0. The 60° and 120° cases are the three-phase ones: 173 = √3 × 100 (difference of two phases), 100 (sum of two phases = minus the third).
+
+**By trigonometry:** cos A + cos(A − 90°) = 2 cos 45° cos(A − 45°) ✓ 1.414: the same in ten lines: that is why phasors were invented (Steinmetz, 1893).
+
+**The difference** v₁ − v₂ = 100 + j100: 141.4∠+45°: the same length here.
+
+**In a series circuit** R and L with equal voltages: exactly this: supply 141.4 V.
 :::remember **Add as arrows, not as numbers.**
 ```
 
@@ -248,6 +294,22 @@ $X_{C2} = X_{C1}\times\dfrac{f_1}{f_2}$
 :::step Put in numbers
 $X_{C2} = 5\times\dfrac{50}{25} = 5\times2$
 :::answer $\ans{X_{C2} = 10\ \Omega}$. Lower frequency, slower change, less current, more opposition ✓. Trap: an inductor would go the other way (2.5 Ω).
+:::more **A small bucket under a tap that is turned to and fro:** the slower the change, the longer the bucket stands full and lets nothing more in.
+
+**Wrong turns**
+- 2.5: coil.
+- 5: "reactance is a fixed property".
+- 10 with minus sign lost in Z: Z = −j10.
+
+**Limits:** f → 0: X_C → ∞: blocks dc; f → ∞: 0: short circuit. A coil the other way.
+
+**Current at the same voltage:** half. At harmonics: 5th: X_C = 1 Ω: the current of the 5th harmonic is five times as easy: capacitors in a network with rectifiers get hot: reason for detuning coils in series.
+
+**C itself:** 1/(314 × 5) = 637 µF.
+
+**With a coil of 5 Ω at 50 Hz in series:** at 50 Hz resonance; at 25 Hz: 2.5 − 10 = −7.5: capacitive: "below resonance the capacitor rules".
+
+**Product X_L·X_C** = L/C: does not depend on f: a nice GATE trick.
 :::remember **X_C ∝ 1/f, X_L ∝ f.**
 ```
 
@@ -289,6 +351,20 @@ $3/25 = 0.12\ \text{S}$
 :::step $B = -X/25$
 $-4/25 = -0.16\ \text{S}$
 :::answer $\ans{\mathbf Y = 0.12 - j0.16\ \text{S}}$. Check: $|\mathbf Y| = \sqrt{0.0144 + 0.0256} = 0.2 = 1/|\mathbf Z| = 1/5$ ✓. Note $G = 0.12 \ne 1/3$.
+:::more **Ease instead of resistance:** for parallel circuits one adds ease.
+
+**Wrong turns**
+- 1/3 + 1/(j4) = 0.333 − j0.25: this belongs to 3 Ω **parallel** to j4.
+- +j0.16.
+- 1/5 as G.
+
+**What does it say?** The coil acts like a parallel pair: R_p = 1/0.12 = 8.33 Ω and X_p = 1/0.16 = 6.25 Ω: same behaviour at this frequency: series ↔ parallel conversion: R_p = Z²/R, X_p = Z²/X ✓ 25/3, 25/4.
+
+**Use:** power factor correction: a parallel capacitor with B = +0.16 S makes the whole purely real: Y = 0.12: the line current falls from 0.2 V to 0.12 V: to 60%.
+
+**Resonance of a practical coil with C** is just this calculation: next chapter.
+
+**At another frequency** everything must be calculated anew: X changes, so G changes as well: G is not constant even though R is.
 :::remember **Y = (R − jX)/|Z|².** So G is not simply 1/R.
 ```
 
@@ -310,6 +386,18 @@ $5.2 + j3.6$
 :::step Divide by 1.6
 $3.25 + j2.25\ \Omega$
 :::answer $\ans{\mathbf Z = 3.25 + j2.25\ \Omega}$. Sense check: $|\mathbf V| = 5$ V, $|\mathbf I| = 1.265$ A, $5/1.265 = 3.95$, and $\sqrt{3.25^2 + 2.25^2} = 3.95$ ✓. Trap: adding the impedances of the branches instead of their currents.
+:::more **Two rivers flow together:** amounts and directions both count.
+
+**Wrong turns**
+- 5/1.265 without angle.
+- (3 + j4)/(1.2 + j0.4): 3/1.2 + j4/0.4 = 2.5 + j10: division part by part: wrong.
+- Conjugate only above.
+
+**In polar form:** 5∠53.1° ÷ 1.265∠18.4° = 3.95∠34.7° ✓ = 3.25 + j2.25. Division: polar is quicker; addition: rectangular.
+
+**Branches one by one:** Z₁ = (3 + j4)/(1 + j) = 3.5 + j0.5; Z₂ = (3 + j4)/(0.2 − j0.6) = −4.5 + j6.5: a negative resistance! Calculated: (3 + j4)(0.2 + j0.6)/0.4 = (0.6 − 2.4 + j(1.8 + 0.8))/0.4 = −4.5 + j6.5: so branch 2 **gives** power: the numbers of the paper are not from a passive circuit; the wanted total is still right. Such a check shows how papers are made.
+
+**Total power:** 1.265² × 3.25 = 5.2 W ✓ (real part of V·I*: 3 × 1.2 + 4 × 0.4 = 5.2).
 :::remember **Divide: multiply by the conjugate below.**
 ```
 
@@ -359,6 +447,22 @@ $2\times80 = 160\ \text{V}$
 :::step $V_C = IX_C$
 $2\times40 = 80\ \text{V}$
 :::answer $\ans{I = 2\ \text{A lagging by } 53.13^\circ;\ V_R = 60,\ V_L = 160,\ V_C = 80\ \text{V}}$. Check with arrows: $\sqrt{60^2 + (160 - 80)^2} = \sqrt{3600 + 6400} = 100$ V ✓. The inductor has 160 V across it on a 100 V supply; adding the readings ($60 + 160 + 80 = 300$ V) is wrong.
+:::more **Two strong people pull a rope against each other:** each pulls with 160 and 80, the knot feels only 80.
+
+**Wrong turns**
+- Z = 30 + 80 + 40.
+- 300 V.
+- X_C − X_L: sign and so "leads".
+
+**What if X_L = X_C = 80?** Resonance: I = 3.33 A; V_L = V_C = 267 V: far above the supply: danger for the capacitor's insulation; the difference zero.
+
+**Power:** 2² × 30 = 120 W; Q = 4 × 40 = 160 VAr; S = 200: pf 0.6 ✓ 3-4-5 again.
+
+**A voltmeter across L and C together:** 80 V; across R and L: 2 × √(900 + 6400) = 171 V.
+
+**In the reverse question** the three readings are given and the supply asked: √(V_R² + (V_L − V_C)²): the most frequent AC question in all APSC papers.
+
+**With a coil that has its own resistance** its voltage is not at 90°: then add R_coil to R first.
 :::remember **Part voltages may exceed the supply: arrows.**
 ```
 
@@ -380,6 +484,22 @@ $X_C^2 = 4444.4,\quad X_C = 66.67\ \Omega$
 :::step $C = \dfrac{1}{2\pi fX_C} = \dfrac{1}{2\times3.1416\times1000\times66.67}$
 $\dfrac{1}{418\,900} = 2.39\times10^{-6}\ \text{F}$
 :::answer $\ans{C = 2.39\ \mu\text{F}}$. Trap: an ordinary divider $X_C/(50 + X_C) = 0.8$ gives $X_C = 200\ \Omega$, which is wrong because R and C are 90° apart. Peak-to-peak or rms does not matter here: only the ratio is used.
+:::more **Two legs of a right-angled triangle:** R and X_C; the source sees the long side.
+
+**Wrong turns**
+- 200 Ω → 0.8 µF.
+- 8/10 taken for the resistor's share.
+- p-p turned to rms for only one of them.
+
+**By 3-4-5:** ratio 0.8 → the other side 0.6: R/Z = 0.6 → Z = 83.3, X_C = 66.7 ✓ in five seconds.
+
+**Voltage across the internal 50 Ω:** 6 V p-p: 8² + 6² = 10² ✓.
+
+**By frequency:** H = 1/√(1 + (ωRC)²) = 0.8 → ωRC = 0.75 ✓: C = 0.75/(6283 × 50) = 2.39 µF: the low-pass way.
+
+**Where is it met?** Cable capacitance loads a sensor: with 10 kΩ inside and 1 nF of cable: at 12 kHz already 0.8: that is why high-frequency lines are 50 Ω and probes have ×10.
+
+**At 2 kHz:** ωRC = 1.5: 5.55 V p-p.
 :::remember **|V_C|/V = X_C/√(R² + X_C²).**
 ```
 
@@ -418,6 +538,22 @@ $\mathbf V_a = 6 - j2\ \text{V}$
 :::step Polar form: $\sqrt{36 + 4}$, $\tan^{-1}(-2/6)$
 $6.32\angle-18.4^\circ\ \text{V}$
 :::answer $\ans{\mathbf V_a = 6 - j2 = 6.32\angle-18.4^\circ\ \text{V}}$. Sense check: smaller than 10 V and lagging a little, as a divider with a capacitor should be ✓.
+:::more **The old book-keeping of currents,** now with arrows.
+
+**Wrong turns**
+- 1/(−j4) = −j0.25: sign.
+- 10∠0 divided with 2 − j4 without the 4 Ω.
+- Conjugate forgotten: 20/3 + 20/j.
+
+**Test by currents:** I_s = (10 − 6 + j2)/2 = 2 + j1; I_C = (6 − j2)/(−j4) = 0.5 + j1.5; I_R = 1.5 − j0.5: sum 2 + j1 ✓.
+
+**Power:** source: Re(10 × (2 − j1)) = 20 W; 2 Ω: 5 × 2 = 10; 4 Ω: 2.5 × 4 = 10 ✓. Q: −10 VAr: capacitor 2.5 × 4 = 10 ✓.
+
+**With conductances:** V_a = 5/(0.5 + 0.25 + j0.25): Millman: one line ✓.
+
+**The calculator** of GATE has no complex mode: so practise (a + jb)/(c + jd) by hand: numerator × conjugate ÷ (c² + d²).
+
+**Two nodes:** the same with a 2 × 2 determinant.
 :::remember **1/(−j) = +j.**
 ```
 
@@ -446,6 +582,22 @@ $\text{top} = 179.2 + j25.6 - j89.6 + 12.8 = 192 - j64$
 :::step Divide by 32
 $\mathbf V_a = 6 - j2\ \text{V}$
 :::answer $\ans{\mathbf V_{th} = 8 - j4\ \text{V},\ \ \mathbf Z_{th} = 1.6 - j0.8\ \Omega}$, and $\mathbf V_a = 6 - j2$ V, the same as the node method ✓. Lesson 2 uses this Thevenin circuit for maximum power transfer.
+:::more **Look into the black box from the outside:** one source, one impedance.
+
+**Wrong turns**
+- Z_th = 2 − j4: series instead of parallel.
+- Load left in for V_th.
+- 8 − j4 as 8.94 V and then dividing sizes only: 8.94 × 4/5.66 = 6.32 ✓ the size is right, if Z_th + 4 is added as arrows.
+
+**Check by short-circuit current:** 10/2 = 5 A; V_th/Z_th = (8 − j4)/(1.6 − j0.8) = 5 ✓.
+
+**Norton:** 5 A in parallel with 1.6 − j0.8.
+
+**What does the −j0.8 tell?** The box looks capacitive: best load is inductive: example 8 of the next lesson.
+
+**Why worth the effort?** For **several** loads: 4 Ω, 10 Ω, a coil: each takes one line; the node method would start anew each time.
+
+**With dependent sources:** V_oc and I_sc, or a test source: like in dc.
 :::remember **AC Thevenin = DC Thevenin with Z.**
 ```
 
@@ -470,6 +622,20 @@ $\mathbf I_1 = \dfrac{10(4 - j2)}{20} = 2 - j1\ \text{A}$
 :::step $\mathbf I_2 = j(2 - j1)$
 $\mathbf I_2 = j2 + 1 = 1 + j2\ \text{A}$
 :::answer $\ans{\mathbf I_1 = 2 - j1 = 2.24\angle-26.6^\circ\ \text{A},\ \ \mathbf I_2 = 1 + j2 = 2.24\angle63.4^\circ\ \text{A}}$. Check: the shared inductor carries $\mathbf I_1 - \mathbf I_2 = 1 - j3$, so its voltage is $j2(1 - j3) = 6 + j2$ V. The same voltage must push $\mathbf I_2$ through $2 - j2$: $(2 - j2)(1 + j2) = 2 + j4 - j2 + 4 = 6 + j2$ ✓.
+:::more **Two rooms share one wall:** what one does, the other feels.
+
+**Wrong turns**
+- Shared term with plus sign (if both run clockwise, minus).
+- −j2 · j = −2: it is +2: j² = −1 twice.
+- Self impedance of mesh 2 as 2 + j2 − (−j2).
+
+**Power check:** source: 10 × 2 = 20 W; 2 Ω: 5 × 2 = 10; right 2 Ω: 5 × 2 = 10 ✓. Q: Im(10 × (2 + j1)) = 10 VAr: coil |1 − j3|² × 2 = 20, capacitor 5 × 2 = −10 ✓.
+
+**By network reduction:** 2 − j2 parallel to j2: (2 − j2)(j2)/2 = 2 + j2; plus 2 = 4 + j2 ✓ = 10/I₁. Quicker here; meshes win with two sources.
+
+**Interesting:** mesh 2 total is purely real: j2 − j2: resonance inside: I₂ is I₁ turned by 90°.
+
+**Number of equations:** b − n + 1 meshes against n − 1 nodes: take the smaller.
 :::remember **Own Z plus, shared Z minus.**
 ```
 

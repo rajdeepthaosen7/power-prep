@@ -60,6 +60,25 @@ $500 + 1000 = 1500\ \text{W}$
 :::step Smallest when the cosine is $-1$
 $500 - 1000 = -500\ \text{W}$
 :::answer $\ans{P = 500\ \text{W}}$; $p$ swings between 1500 W and −500 W. For part of each cycle the load returns energy to the source. Trap: $V_mI_m/2 = 1000$ is the apparent power, not the real power.
+:::more **A sea with waves on a high tide:** the mean level is P, the waves swing 1000 up and down.
+
+**Wrong turns**
+- 1000 W.
+- 2000 × 0.5: ½ forgotten.
+- cos 30°: one of the angles only.
+- 0° difference: 30 − 30.
+
+**When is p negative?** One third of the time (120° of each 360° of the double frequency).
+
+**Numbers:** S = 1000 VA, Q = 866 VAr.
+
+**For a pure R:** 0 to 2P, never negative; pure L: ±Q, mean 0.
+
+**Why does a three-phase motor run smoothly?** The three waves of p add up to a constant: 3P: no pulsing: a single-phase motor hums with 100 Hz: this is the best argument for three phases.
+
+**Product formula:** cos A cos B = ½[cos(A − B) + cos(A + B)]: first part P, second part the wave ✓.
+
+**Lamps flicker** at 100 Hz for the same reason.
 :::remember **P = ½V_mI_m cos φ; swing ± ½V_mI_m.**
 ```
 
@@ -89,6 +108,23 @@ $5^2\times6 = 25\times6$
 :::step Multiply
 $150\ \text{W}$
 :::answer $\ans{P = 150\ \text{W}}$. Check the long way: $|\mathbf Z| = 10\ \Omega$, $V = 5\times10 = 50$ V, $\cos\phi = R/|\mathbf Z| = 0.6$, $P = 50\times5\times0.6 = 150$ W ✓.
+:::more **Three siblings, but only one eats:** L and C borrow and give back.
+
+**Wrong turns**
+- 25 × 10 = 250: this is S.
+- 25 × 8 = 200: Q.
+- (5√2)² × 6: peak squared: then ½ is needed.
+- V²/R = 2500/6: V is not across R alone.
+
+**Triangle:** 150, 200, 250 ✓ 3-4-5.
+
+**If V is given instead:** 50 V: P = V²R/Z² = 2500 × 6/100 = 150 ✓: the correct form with V.
+
+**If the impedances were parallel** (6 Ω ∥ j8): P = V²/6 = 417: different: always look how R is joined.
+
+**Current as phasor** 3 + j4: |I|² = 25: not 3² or (3 + j4)² = −7 + j24: the square of the size.
+
+**In dB or audio:** same: only the real part of a loudspeaker's 8 Ω makes sound and heat.
 :::remember **P = I²R, with rms I.**
 ```
 
@@ -148,6 +184,25 @@ $0.6$
 :::step $Q = S\sin\phi$
 $2300\times0.6 = 1380\ \text{VAR}$
 :::answer $\ans{S = 2300\ \text{VA},\ P = 1840\ \text{W},\ Q = 1380\ \text{VAR}}$ (inductive). Check: $\sqrt{1840^2 + 1380^2} = 2300$ ✓. In a multiple-choice question all three numbers appear as options; the real power is 1840 W.
+:::more **The glass costs you 2300, the drink in it is 1840.**
+
+**Wrong turns**
+- 2300 W.
+- Q = 2300 × 0.2.
+- W, VA, VAr units mixed: in MCQs the unit alone may decide.
+
+**What does the supply company feel?** It must build wires for 10 A, though 8 A would do: 1.56 times the heat.
+
+**As series elements:** Z = 23 Ω: R = 18.4, X = 13.8 Ω (44 mH).
+**As parallel elements:** R_p = 28.75, X_p = 38.3.
+
+**Capacitor for pf 1:** 1380/(314 × 230²) = 83 µF.
+
+**Leading instead:** the same P and |Q|, sign of Q minus.
+
+**Pairs to know:** 0.6 ↔ 0.8; 0.8 ↔ 0.6; 0.707 ↔ 0.707; 0.9 ↔ 0.436; 0.5 ↔ 0.866; 0.95 ↔ 0.312.
+
+**Bill:** the meter at home counts only the 1840 W; factories pay for S (kVA demand) too.
 :::remember **pf 0.8 ↔ 0.6: the 3-4-5 triangle.**
 ```
 
@@ -163,6 +218,24 @@ $1000/200 = 5\ \text{A}$
 :::step $\cos\phi = P/S$
 $600/1000 = 0.6$
 :::answer $\ans{I = 5\ \text{A at pf } 0.6\ \text{lagging}}$ (lagging since $Q > 0$). Trap: $(600 + 800)/200 = 7$ A adds $P$ and $Q$ as if they were in step; they are at right angles.
+:::more **East and north again:** 600 one way, 800 the other: 1000 as the crow flies.
+
+**Wrong turns**
+- 7 A.
+- 3 A: only P.
+- pf 0.8: Q/S.
+
+**Two loads:** add P with P and Q with Q, then the root: never add S or I as numbers, unless the angles agree.
+
+**Current parts:** 3 A in phase ("active"), 4 A at 90° ("reactive"): √(9 + 16) = 5 ✓: this picture of current parts makes capacitor questions easy: the capacitor removes from the 4 A only.
+
+**Z of the load:** 40∠53.1° = 24 + j32.
+
+**If the wires have 1 Ω:** 25 W loss; with full compensation 9 W.
+
+**Same with voltage 100 V:** 10 A: loss four times: why power is sent at high voltage.
+
+**When Q < 0:** "leading": an over-compensated load or a cable at night.
 :::remember **Never add W and VAR.**
 ```
 
@@ -211,6 +284,23 @@ $10\,000/(230\times0.6) = 10\,000/138 = 72.5\ \text{A}$
 :::step $I_2 = P/(V\cos\phi_2)$
 $10\,000/(230\times0.9) = 10\,000/207 = 48.3\ \text{A}$
 :::answer $\ans{Q_C = 8.49\ \text{kVAR},\ C \approx 511\ \mu\text{F}}$; the line current falls from 72.5 A to 48.3 A for the same 10 kW. Line losses fall to $(48.3/72.5)^2 = 0.44$ of before.
+:::more **Milk with much foam: bring your own foam** and the milkman carries less.
+
+**Wrong turns**
+- P(cos φ₂ − cos φ₁).
+- S₁ − S₂ = 16.7 − 11.1 = 5.6 kVAr: sizes subtracted.
+- C with ωV instead of ωV².
+- "The load current falls": only before the point where C is joined.
+
+**With current parts:** reactive: 72.5 × 0.8 = 58 A; after: 48.3 × 0.436 = 21.1 A: capacitor 36.9 A: C = 36.9/(314 × 230) = 511 µF ✓ second way.
+
+**To pf 1:** 13.33 kVAr, 802 µF: 57% more capacitor for only 10% less current: not worthwhile.
+
+**Three-phase:** delta: V = line voltage: a third of the C per phase of a star.
+
+**Too much:** leading pf: current grows again, voltage rises.
+
+**In series instead of parallel?** It changes the load's own voltage: not used for loads.
 :::remember **Q_C = P(tan φ₁ − tan φ₂).**
 ```
 
@@ -258,6 +348,24 @@ $1.732\times400\times0.8 = 554.3$
 :::step Divide
 $10\,000/554.3 = 18.0\ \text{A}$
 :::answer $\ans{I_L = 18.0\ \text{A}}$. Trap: using $3V_LI_L\cos\phi$ gives 10.4 A (wrong); $\sqrt3V_LI_L$ without $\cos\phi$ is the apparent power (12.5 kVA here).
+:::more **Three horses pull one cart:** each takes a third, but the reins cross.
+
+**Wrong turns**
+- 10.4.
+- 14.4: pf left out.
+- V_L/√3 with the √3 as well.
+
+**Per phase:** 3.33 kW; 231 V; 3333/(231 × 0.8) = 18.0 ✓: safest way: think of one phase.
+
+**Output or input?** For a motor the plate gives output: 10 kW at 90%: input 11.1: 20 A: read closely.
+
+**Star or delta inside does not matter** for the line current; the phase current in delta would be 10.4 A: this is where the 10.4 has its true meaning.
+
+**Head rule for 400 V, pf 0.8:** kW × 1.8 = A: 10 kW ≈ 18 A; a 1 hp motor about 1.8 A.
+
+**Q:** 7.5 kVAr ✓ 3-4-5: 7.5, 10, 12.5.
+
+**Neutral current:** 0, balanced.
 :::remember **P = √3 V_L I_L cos φ.**
 ```
 
@@ -273,6 +381,24 @@ $3\times1333 = 4000\ \text{W}$
 :::step Delta: each resistor gets 400 V; $P_\Delta = 3\times400^2/40$
 $3\times4000 = 12\,000\ \text{W}$
 :::answer $\ans{P_Y = 4\ \text{kW},\ P_\Delta = 12\ \text{kW}}$: delta takes 3 times as much ✓. This is why a star-delta starter starts a motor in star (less current and torque), then switches to delta.
+:::more **The same three heaters, pressed gently or hard.**
+
+**Wrong turns**
+- √3 times.
+- Star power more, "as current is larger".
+- 3 × 400²/40 for star.
+
+**Line currents:** star: 5.77 A; delta 17.3 A: also 3 : 1 ✓ (phase in delta 10 A).
+
+**A broken wire (one line lost):** star without neutral: two in series on 400 V: 2 kW (half); delta: one on 400 V plus two in series: 4 + 2 = 6 kW (half too).
+
+**One resistor burnt out:** star without neutral: 2 kW; with neutral 2.67; delta: 8 kW. These four cases are asked often: draw each.
+
+**Equivalent:** delta of 40 Ω = star of 13.3 Ω: 3 × 231²/13.3 = 12 kW ✓.
+
+**Star-delta starter:** torque also a third: only for light starts.
+
+**For capacitors:** the same bank in delta makes 3 times the kVAr: therefore delta.
 :::remember **P_Δ = 3 P_Y.**
 ```
 
@@ -326,6 +452,22 @@ $12.13$
 :::step $P = 80\times1.79/12.13$
 $143.1/12.13 = 11.8\ \text{W}$
 :::answer $\ans{\mathbf Z_L = 1.6 + j0.8\ \Omega,\ P_{max} = 12.5\ \text{W}}$; the best pure resistance (1.79 Ω) gets 11.8 W, and the 4 Ω got 10 W. The order 12.5 > 11.8 > 10 makes sense: the conjugate load is the best possible ✓.
+:::more **A handshake:** same firmness, opposite lean.
+
+**Wrong turns**
+- Z_L = Z_th: without conjugate: 80 × 1.6/(3.2² + 1.6²) = 10 W: less.
+- V²/4|Z|.
+- R_L = 1.6 for the pure resistance: 80 × 1.6/(3.2² + 0.8²) = 11.76: near, but not the best 11.8.
+
+**Exact best value:** P = V²/(2(R_th + |Z|)) = 80/(2 × 3.389) = 11.80 ✓: a handy formula for the pure-resistor case.
+
+**With a transformer** in between: it changes only the size of the load (a²R), not its angle: again |Z_th| = a²R.
+
+**With a load of fixed X, variable R:** R = |Z_th + jX|: the general rule: total of everything that is fixed.
+
+**Efficiency at the match:** at most 50%: fine for aerials and loudspeakers, never for power supply.
+
+**4 Ω** takes 10 W ✓ from lesson 1.
 :::remember **Conjugate: V²/4R. Pure R: |Z|.**
 ```
 
@@ -355,6 +497,24 @@ $\dfrac{1}{1/40 + 1/60}$
 :::step $\dfrac1{40} + \dfrac1{60} = \dfrac{3}{120} + \dfrac{2}{120} = \dfrac{5}{120}$
 $\dfrac{120}{5} = 24\ \text{W}$
 :::answer $\ans{\text{The 40 W bulb glows brighter; together they take only 24 W.}}$ In general $P_{total} = \dfrac{P_1P_2}{P_1 + P_2}$ for two lamps of the same rated voltage in series on that voltage. Sense check: the total is less than either rating ✓. (Split: the 40 W lamp gets $24\times\tfrac{60}{100} = 14.4$ W, the 60 W lamp 9.6 W.)
+:::more **In a queue the slowest is worked hardest.**
+
+**Wrong turns**
+- 60 W is brighter: true in **parallel**.
+- 100 W in total.
+- 50 W average.
+
+**With real tungsten lamps** the filament is cooler and has less resistance than at full voltage: they take somewhat more than 24 W, but the order stays.
+
+**Split by voltage:** 40 W lamp: 60% of V (138 of 230), 60 W lamp: 40%: brightness as squares.
+
+**Three lamps:** 1/P = 1/P₁ + 1/P₂ + 1/P₃.
+
+**n equal lamps in series:** each gets V/n, so P/n²; all together P/n ✓: ten of 100 W: 10 W in all.
+
+**Heaters** the same: two rods of a cooker: series, single, parallel: 4 steps of heat: "low, middle, high".
+
+**Quick answer in exam:** series: smaller watt brighter; parallel: bigger watt brighter.
 :::remember **P = P₁P₂/(P₁ + P₂), like parallel resistors.**
 ```
 
@@ -374,6 +534,22 @@ $88\ \text{V}$
 :::step $V_{25} = 0.182\times1936$
 $352\ \text{V}$
 :::answer $\ans{\text{The 25 W lamp gets 352 V (far above its 220 V) and fuses}}$; then the circuit opens and both go dark. Two equal lamps would share 440 V equally and be safe; unequal lamps share it in the ratio of their resistances.
+:::more **A thin man and a strong man carry a load by sharing length, not strength:** the thin one gets the greater part.
+
+**Wrong turns**
+- Each 220 V: only for equal lamps.
+- The 100 W lamp fuses, "as more power".
+- Compare currents: rated 0.4545 A and 0.1136 A; actual 0.182 A: above the rating of the 25 W lamp ✓: this comparison alone answers the question: no voltages needed.
+
+**Power at the first moment:** 25 W lamp: 64 W: 2.56 times its rating; the other 16 W: dark glow.
+
+**Largest safe voltage for the pair:** current 0.1136 A: 0.1136 × 2420 = 275 V.
+
+**Power then** 25 + 6.25 = 31 W.
+
+**Practical rule:** never put different lamps in series; Christmas-tree chains have all equal ones; one fails → all dark.
+
+**With capacitors in series** the smaller C gets the greater voltage: the same trap.
 :::remember **Series: the smaller wattage gets the larger voltage.**
 ```
 
@@ -395,6 +571,22 @@ $1.10\ \text{H}$
 :::step With a resistor instead, it must drop $230 - 100 = 130$ V (in step with the lamp)
 $130\times0.6 = 78\ \text{W wasted}$
 :::answer $\ans{L \approx 1.10\ \text{H}}$. The choke needs 207 V, not 130 V, because its voltage is at 90° to the lamp's; but it wastes no power, while a resistor would waste 78 W, more than the lamp itself uses.
+:::more **A side wind slows the boat without friction:** the voltage drops, but at a right angle.
+
+**Wrong turns**
+- 130 V for the choke: 0.69 H: the lamp would then get 140 V and burn.
+- 230 + 100.
+- L = X/f.
+
+**pf:** 100/230 = 0.435: poor: so such chokes need a capacitor: 60 W: Q = 207 × 0.6 = 124 VAr: 7.5 µF.
+
+**With a capacitor instead of the choke:** 345 Ω: 9.2 µF: cheaper: used in LED night lamps and small power supplies ("capacitive dropper").
+
+**With coil resistance** of 20 Ω: triangle with R_lamp + 20 as one side: smaller L.
+
+**Tube light:** this is its principle: the choke limits the current and gives the starting kick: 40 W tube, about 110 V, 0.43 A.
+
+**At 60 Hz** the same choke gives more reactance: the lamp gets darker: 86 V.
 :::remember **Choke: √(230² − 100²), no heat. Resistor: 78 W wasted.**
 ```
 

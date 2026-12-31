@@ -52,6 +52,26 @@ $10$ A
 :::step Common part carries the difference.
 $12.5 - 10 = 2.5$ A
 :::answer Series part $\ans{10\ \text{A}}$; common part only $\ans{2.5\ \text{A}}$. A two-winding transformer would need a full 12.5 A secondary.
+:::more **A staircase used by both floors:** only the difference of the crowds walks in the lower part.
+
+**Wrong turns**
+- 22.5: added.
+- Common 12.5.
+- S/50 = 50 A.
+
+**Direction:** the common part's current flows **against** the input: it helps to feed the load ✓.
+
+**Ampere-turns:** series 50 V-part × 10 A = 500; common 200 × 2.5 = 500 ✓ balance.
+
+**So the transformed part** is 500 VA = 20% ✓ (1 − k).
+
+**Compare a potential divider** (resistors): it would waste 500 W.
+
+**Danger:** if the common part breaks, the load gets the full 250 V; and no isolation: at 11 kV/230 V an autotransformer would be deadly: only for near voltages.
+
+**Step-up 200 → 250:** the same currents, reversed.
+
+**Variac:** sliding contact: k from 0 to 1.17.
 :::remember **Common = I₂ − I₁.**
 ```
 
@@ -93,6 +113,28 @@ $200 \div 230 = 0.87$
 :::step Saving equals $k$.
 $0.87 = 87\ \%$
 :::answer $\ans{87\ \%\ \text{saving}}$. Only 13 % of the copper is needed, because the two voltages are close.
+:::more **If the step is low, a small stone is enough.**
+
+**Wrong turns**
+- 13%.
+- 30/200.
+- 200/230 for step-up turned: always low/high ✓.
+
+**Why the fraction k?** Copper ∝ turns × current: series (230 − 200)·I₁, common 200·(I₂ − I₁): each (1 − k) of the two-winding's: ✓.
+
+**Table**
+
+| ratio | saving |
+|---|---|
+| 1.1 : 1 | 91% |
+| 2 : 1 | 50% |
+| 10 : 1 | 10% |
+
+So beyond 2 or 3 : 1 it is hardly worth it: isolation counts more.
+
+**Also smaller:** iron, losses, leakage reactance (× (1 − k)): so better regulation, but larger short-circuit currents: a disadvantage asked in theory.
+
+**Where?** 400/220 kV grid transformers (k = 0.55), starters, 110/230 V travel adapters, voltage stabilisers at home.
 :::remember **Saving = V_low/V_high.**
 ```
 
@@ -129,6 +171,24 @@ $0.8 \times 40 = 32$ kVA
 $40000 \div 500 = 80$ A
 $100 \times 80 = 8000$ VA ✓
 :::answer $\ans{8\ \text{kVA transformed},\ 32\ \text{kVA conducted}}$. A two-winding transformer of only 8 kVA has enough iron and copper for this job.
+:::more **Of 40 travellers 32 walk through the open door, only 8 need the ferry.**
+
+**Wrong turns**
+- 32 transformed.
+- 40 × 400/500 as "output".
+- 20% of 500.
+
+**Nameplate thinking:** windings 100 V/80 A and 400 V/20 A: 8 kVA two-winding ✓.
+
+**Conducted** = V₂ × I₁ = 400 × 80 = 32 ✓; transformed = V₂ × (I₂ − I₁) = 400 × 20 = 8 ✓: two formulas that say what they mean.
+
+**If one wants galvanic isolation:** full 40 kVA iron.
+
+**For step-up** the same with low = input.
+
+**Growth:** at 500 to 490 V: only 0.8 kVA for 40 kVA load: a voltage stabiliser for ±10% needs just a tenth of the load's size: economical!
+
+**Loss:** 8 kVA unit with 97%: 240 W: on 40 kVA: 99.4% ✓ example 7.
 :::remember **Transformed (1 − k), conducted k.**
 ```
 
@@ -164,6 +224,20 @@ $1250 \times 80 = 100{,}000$ VA
 $100000 \div 1000 = 100$ A; $\ 100 - 80 = 20$ A
 $20000 \div 1000 = 20$ A rated ✓
 :::answer $\ans{100\ \text{kVA}}$: **five times** the two-winding rating. Only 20 kVA is transformed; 80 kVA is conducted. Check with $S_{2w}/(1 - k)$: $k = 1000/1250 = 0.8$, so $20/0.2 = 100$ ✓.
+:::more **The same two bricks, stacked instead of side by side:** a taller wall.
+
+**Wrong turns**
+- 25 kVA: 1250 × 20 A: current of the wrong winding.
+- 20 × 1250/1000.
+- Order of windings: with the 1000 V in series: 1250/250 V: 1250 × 20 = 25 kVA: another possible connection ✓: read the wanted voltages.
+
+**Other connections** of this transformer: 1250/1000: 100 kVA; 1250/250: 25; subtractive 1000/750: 750 V × 80 A = 60 kVA, output 60 A at 1000 V, the 1000 V winding carries 20 A.
+
+**Insulation:** the 250 V winding now stands at 1000 to 1250 V above earth: an ordinary transformer may not bear it: practical limit.
+
+**Formula:** S_auto = S·(high)/(high − low) = 20 × 5 ✓.
+
+**Short-circuit %Z:** 5% becomes 1% on the new rating.
 :::remember **S_auto = V_high × I of the series winding.**
 ```
 
@@ -179,6 +253,24 @@ $50$ A
 :::step $\fx{S_{auto} = V_{out} \times I_{series}}$
 $2640 \times 50 = 132{,}000$ VA
 :::answer $\ans{132\ \text{kVA}}$ (eleven times the two-winding rating, since $1 - k = 240/2640 = 1/11$)
+:::more **A booster:** ten per cent more voltage from a small helper.
+
+**Wrong turns**
+- 2400 × 50 = 120: input voltage with series current: input current is 55 A: 2400 × 55 = 132 ✓.
+- 13.2.
+- 5 A used.
+
+**Currents:** output 50, input 55, common 5 A ✓ = 12,000/2400.
+
+**Conducted** 120, transformed 12 ✓.
+
+**Bucking instead** (2160 V output): series winding reversed: 2160 × 50 = 108 kVA, input 2400 × 45 = 108 ✓: factor 9.
+
+**Practice:** long rural lines with sagging voltage: +5 or +10% boosters: standard use.
+
+**Losses** stay those of 12 kVA: efficiency at 132 kVA: 99.8%.
+
+**General for boost:** S/(1 − k) = S(1 + a) with a = 2400/240 = 10: 11 ✓; for buck: S(a − 1) = 9 S ✓: two quick formulas: a + 1 and a − 1.
 :::remember **S_auto = S/(1 − k).**
 ```
 
@@ -219,6 +311,26 @@ $20000 \div 500 = 40$ A
 $50 - 40 = 10$ A
 $5000 \div 500 = 10$ A rated ✓
 :::answer $\ans{V_1 = 400\ \text{V},\ I_2 = 40\ \text{A},\ 20\ \text{kVA}}$. Had the dots been at the same end (additive), $V_1$ would be 600 V and the input $600 \times 50 = 30$ kVA.
+:::more **Two people pull a rope in opposite directions:** only the difference moves.
+
+**Wrong turns**
+- 600 V.
+- 25 kVA: 5 × 5.
+- I₂ = 60: the sum.
+
+**Dots:** joined at the same marks: voltages oppose ✓; joined dot to no-dot: they add.
+
+**It steps up:** 400 → 500 V: output 40 A.
+
+**Common winding:** 10 A: direction: from the joint through 500 V back ✓ ampere-turns: 100 × 50 = 500 × 10 ✓.
+
+**S_auto:** 20 = 5(a − 1) with a = 5 ✓.
+
+**Additive:** 600/500: 30 kVA = 5(a + 1) ✓.
+
+**A dangerous mistake in the laboratory:** wrong polarity: one expects 600 V rating and connects 600 V: windings made for a sum of 400 get 1.5 times the flux: saturation, fuse.
+
+**Test of polarity first:** join one end of each, apply low voltage, measure across the others: sum or difference.
 :::remember **Subtractive: V_low = 500 − 100.** Check the common winding too.
 ```
 
@@ -240,6 +352,22 @@ $100 + 0.619 = 100.619$ kW
 :::step $\fx{\eta = \text{output}/\text{input}}$
 $100 \div 100.619 = 0.9938$
 :::answer $\ans{\eta \approx 99.4\ \%}$. The losses are now spread over five times the output.
+:::more **The same toll for a bus as for a car:** per passenger it hardly counts.
+
+**Wrong turns**
+- 97 × 5.
+- Losses × 5.
+- 99.4 also at other pf: at 0.8: 80/80.62 = 99.2%.
+
+**Per-unit loss:** 3.09% × (1 − k) = 0.62% ✓: general: loss pu, R pu and X pu all × (1 − k): one rule for efficiency, regulation and short-circuit current.
+
+**Loss split:** if iron = copper = 0.31 kW each: maximum efficiency at the same winding currents.
+
+**What does one pay for it?** Short-circuit current 5 times higher in pu; no isolation; the LV side sees HV surges.
+
+**Grid example:** 315 MVA, 400/220 kV: transformed only 142 MVA: saves some hundred tonnes: this is why all 400/220 kV units in India are autotransformers.
+
+**Check:** 100/(100 + 0.619) ✓.
 :::remember **Same losses, more output: better η.**
 ```
 

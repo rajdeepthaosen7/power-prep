@@ -29,6 +29,26 @@ $X$ is uniform on $(-2, 6)$. Find $P(X > 1)$ and $E[X]$.
 :::step The piece from 1 to 6 has length 5.
 $P(X > 1) = \dfrac58$
 :::answer $\ans{P(X > 1) = 0.625, \; E[X] = \dfrac{-2 + 6}{2} = 2}$
+:::more **A dart thrown on a stick of 8 m.**
+
+**Wrong turns**
+- 6/8: starting at 0.
+- 5/6.
+- f = 1.
+
+**|X| > 1:** (−2 to −1) + (1 to 6) = 6/8.
+
+**Variance:** 64/12 = 5.33.
+
+**X² > 9:** X > 3 only (−3 lies outside): ⅜ ✓ a favourite trap.
+
+**Given X > 1, chance of X > 4:** ⅖.
+
+**Roots of an equation:** "k uniform on (0, 5): 4x² + 4xk + k + 2 = 0 has real roots?": k² − k − 2 ≥ 0: k ≥ 2: 3/5: classical exam use.
+
+**Mean = middle** ✓.
+
+**Picture:** rectangle of height ⅛.
 :::remember **Part ÷ whole.**
 ```
 
@@ -40,6 +60,26 @@ $X$ and $Y$ are independent and uniform on $(0, 2)$. Find $P(\max(X, Y) < 1.5)$.
 :::step The larger is below 1.5 only if both are.
 $0.75 \times 0.75$
 :::answer $\ans{P = 0.5625 = \tfrac{9}{16}}$
+:::more **The slower of two walkers arrives in time only if both do.**
+
+**Wrong turns**
+- 0.75.
+- 0.9375: at least one below: that is the **minimum**.
+- 1.5/4.
+
+**Picture:** square 2 × 2, inner square 1.5 × 1.5 ✓ area 2.25/4.
+
+**Pdf of the maximum:** m/2 on (0, 2); mean 4/3; minimum mean 2/3 ✓ thirds of the way: for n: n/(n + 1).
+
+**Minimum > 1.5:** 0.25² = 1/16.
+
+**Life of systems:** parallel: maximum (all must fail); series: minimum ✓ reliability.
+
+**Three:** 0.75³.
+
+**Exponential lives:** minimum is again exponential with summed rates: two with mean 4: 2.
+
+**In GATE:** P(max > ½) = 1 − (¼)² = 15/16.
 :::remember **Multiply.**
 ```
 
@@ -55,6 +95,24 @@ $2025/3600 = \tfrac{9}{16}$
 :::step The rest is "meet".
 $1 - \tfrac{9}{16}$
 :::answer $\ans{\tfrac{7}{16}}$
+:::more **A point rains into a square;** the friends meet in a band around the diagonal.
+
+**Wrong turns**
+- 15/60 = ¼; 30/60 = ½.
+- 9/16: they miss.
+- One triangle only.
+
+**General:** 1 − (1 − w/T)² ✓: w/T = ¼: 7/16. For a half chance: w = 0.293T = 17.6 min.
+
+**Different patience** (10 and 20 min): two different triangles: 1 − ½(50² + 40²)/3600 = 0.43.
+
+**Other area questions:** sum of two uniforms < 1; stick broken in two places → triangle possible: ¼.
+
+**Rule:** two independent uniforms → draw the square, shade, divide.
+
+**Engineering:** two loads that start at random within the hour and run 15 min: chance of overlap: this number: diversity.
+
+**7/16** = 0.4375.
 :::remember **Two uniform numbers = one point in a square. Draw it.**
 ```
 
@@ -70,6 +128,26 @@ $0.3 \times 2 + 0.1 \times 4 = 0.6 + 0.4 = 1$ (so it is a pdf)
 :::step Area from 1 to 4.
 $0.3 \times 1 + 0.1 \times 2 = 0.3 + 0.2$
 :::answer $\ans{P(1 < X < 4) = 0.5}$
+:::more **Two boxes of bricks, one high, one long:** the areas count, not the heights.
+
+**Wrong turns**
+- 0.3 + 0.1.
+- (4 − 1)/6 = ½: right by chance!: as if uniform.
+- Heights averaged.
+
+**Mean:** 0.6 · 1 + 0.4 · 4 = 2.2 ✓ box shares × box centres.
+
+**E[X²]:** 0.3 · 8/3 + 0.1 · (216 − 8)/3 = 7.73: variance 2.89.
+
+**Median:** 0.5/0.3 = 1.67.
+
+**CDF:** 0.3x to 2, then 0.6 + 0.1(x − 2).
+
+**P(X > 4 | X > 2):** 0.2/0.4 = ½.
+
+**Unknown height** "k for 2 < x < 6": from total 1 ✓ the exam's first step.
+
+**Histogram of measured data** is such a pdf: height = share ÷ width of the class ✓.
 :::remember **Total must be 1.**
 ```
 
@@ -96,6 +174,26 @@ The life (in years) of a fan motor is exponential with mean 4 years. Find the ch
 :::find $P(X > 2)$
 :::idea Wear without memory.
 :::answer $\ans{P(X > 2) = e^{-2/4} = e^{-0.5} \approx 0.607}$
+:::more **A lamp that never ages:** after two years it is as good as new.
+
+**Wrong turns**
+- 1 − 0.607 = 0.393: fails within 2 years.
+- e^(−8).
+- 0.5: "half of the mean life".
+
+**Chance to reach the mean life:** e^(−1) = 37%, not 50 ✓; median 4 ln 2 = 2.8 years.
+
+**No memory:** given it has run 5 years, 2 more: again 0.607.
+
+**Two motors both > 2:** e^(−1); at least one: 0.845.
+
+**Warranty:** which time for 5% failures? 4 · 0.051 = 0.2 year.
+
+**Same curve as RC discharge** ✓ with τ = mean.
+
+**True machines age:** bath-tub curve: early failures, constant middle (exponential), wear-out: only the flat part fits.
+
+**Rate:** 0.25 per year.
 :::remember **P(X > t) = e^(−t/mean).**
 ```
 
@@ -109,6 +207,26 @@ $a = \dfrac32$
 :::step Right tail.
 $\displaystyle\int_1^\infty \tfrac32 e^{-3x}dx = \tfrac12 e^{-3}$
 :::answer $\ans{a = 1.5, \; P(X > 1) = \tfrac12 e^{-3} \approx 0.025}$
+:::more **A tent with two equal curved sides.**
+
+**Wrong turns**
+- a = 3: one side only.
+- e^(−3): without ½.
+- a = 3/2 · |x|.
+
+**Name:** Laplace density.
+
+**P(|X| < 1)** = 1 − e^(−3) = 0.95.
+
+**Variance:** 2/9; σ = 0.47.
+
+**Even function:** mean 0; use symmetry: ∫ = 2∫₀ ✓ as in the calculus lesson.
+
+**The GATE form:** a e^(−3|x|) or "K₁e^(−2|x|) + K₂e^(−3|x|) = 1: relation?": K₁ + ⅔K₂ = 1 ✓ (2K/2, 2K/3): each term's area alone.
+
+**Its Fourier transform:** 9/(9 + ω²): signals chapter ✓ same integral.
+
+**Speech signals** follow roughly this density: more small values than the bell.
 :::remember **a = 3/2; each side has ½.**
 ```
 
@@ -135,6 +253,26 @@ Resistor values are normal with mean 100 $\Omega$ and standard deviation 2 $\Ome
 :::step 96 and 104 are $2\sigma$ below and above the mean.
 $z = \pm 2$
 :::answer $\ans{\text{about } 95\%}$
+:::more **Three rulers for all bells:** one, two, three sigma.
+
+**Wrong turns**
+- 68%.
+- 98 to 102.
+- 4σ: "from 96 to 104 are 8 = 4σ wide": ±2σ ✓.
+
+**From it:** above 104: 2.5%; between 98 and 104: 34 + 47.5 = 81.5%; above 98: 84%.
+
+**1% resistors** (±1 Ω): only 38%: with σ = 2.
+
+**In series 4 pieces:** mean 400, σ = 4 (not 8): ±2%: relative 1%: better than one: averaging helps.
+
+**Exactly:** 95.45%; 95% is at 1.96σ.
+
+**Why is it so common?** Many small independent causes add up: central limit theorem.
+
+**z-value:** (x − μ)/σ: turns every question into one table.
+
+**Six sigma:** 3.4 in a million: a quality slogan.
 :::remember **1σ: 68 %, 2σ: 95 %, 3σ: 99.7 %.**
 ```
 

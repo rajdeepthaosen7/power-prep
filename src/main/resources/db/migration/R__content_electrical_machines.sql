@@ -10507,6 +10507,23 @@ $222 \times 0.012 = 2.664$ V per turn
 :::step Turns. $\fx{N_1 = E_1/(4.44f\phi_m)}$
 $230 \div 2.664 = 86.3$
 :::answer $\ans{N_1 \approx 87\ \text{turns}}$. Round **up**: more turns means less flux for the same voltage, so the flux density stays within 1.2 T.
+:::more **Each turn is a small cell of 2.66 V;** 87 of them in a row stand against the mains.
+
+**Wrong turns**
+- 86: rounding down: B = 1.204 T: slightly over.
+- Peak voltage 325 in the formula: 4.44 already turns peak to rms.
+- 2πf instead of 4.44f: 61 turns: B = 1.7 T.
+- Gross area instead of net area (stacking factor 0.95).
+
+**What if the core were twice as big?** 43 turns: less copper, more iron: the designer''s choice.
+
+**Large transformer:** 400 kV with 200 V per turn; small charger: 0.2 V per turn at 50 Hz: hundreds of turns; at 100 kHz only a few: why phone chargers got so small.
+
+**Where does 4.44 come from?** 2π/√2: the peak of the emf is ωNφ_m, divided by √2.
+
+**Secondary for 23 V:** 8.7 turns: 9: ratio not exact: small transformers never are.
+
+**Square wave supply:** 4 in place of 4.44.
 :::remember **Round turns up: less flux.**
 ```
 
@@ -10543,6 +10560,26 @@ $10{,}000 \div 220 = 45.5$ A
 :::step Turns ratio. $\fx{N_1/N_2 = V_1/V_2}$
 $2200 \div 220 = 10$
 :::answer $\ans{I_1 = 4.55\ \text{A},\ I_2 = 45.5\ \text{A},\ N_1:N_2 = 10:1}$. Ten times the voltage, one tenth the current. Sense check: $2200 \times 4.55 \approx 220 \times 45.5 \approx 10{,}000$ VA ✓.
+:::more **A lever:** long arm, small force; short arm, great force: the work is the same.
+
+**Wrong turns**
+- 10 kVA × pf: the pf does not enter: rating in kVA.
+- 45.5 A on the high side.
+- N₁/N₂ = I₁/I₂: upside down.
+
+**Why kVA and not kW?** Heat depends on current (copper) and voltage (iron), not on the angle between them.
+
+**Wire thickness:** LV conductor has ten times the area, HV ten times the turns: copper volume equal in both ✓.
+
+**Ampere-turns balance:** 4.55 × 10N = 45.5 × N ✓: this is the real law; the currents follow from it.
+
+**Load for full current:** 220/45.5 = 4.84 Ω; seen from the HV side 484 Ω.
+
+**Three-phase:** divide by √3V_L.
+
+**At half load:** 2.27 and 22.7 A, voltage the same.
+
+**Head rule:** LV side at 230 V: 4.35 A per kVA.
 :::remember **I = S/V on each side.**
 ```
 
@@ -10626,6 +10663,24 @@ The LV winding of a $\given{400/230\ \text{V}}$, $\given{50\ \text{Hz}}$ transfo
 $25 \div 50 = 0.5$
 $230 \times 0.5 = 115$ V
 :::answer $\ans{115\ \text{V}}$. This is case (c) of the area picture: half the height, twice the length.
+:::more **Filling a glass from a tap:** twice the time, half the flow: the same water.
+
+**Wrong turns**
+- 230: flux doubles: huge current, burnt winding.
+- 460: turned round.
+- 400 V side taken: 200 V: that is right for **that** side.
+
+**What power can it carry at 25 Hz?** Current limit is the same, voltage half: 50% kVA.
+
+**Iron loss at the same B:** hysteresis half, eddy a quarter: cooler.
+
+**At 100 Hz** 460 V would be allowed by the flux (insulation permitting): double the kVA: aircraft use 400 Hz: small and light.
+
+**V/f constant** is the same rule as for speed control of induction motors ✓.
+
+**DC:** f = 0: V = 0 allowed: a transformer on dc has only its winding resistance: it burns.
+
+**At 230 V, 25 Hz** B = 2 × 1.2 = 2.4 T: not possible: the current rises until the resistance takes the voltage.
 :::remember **Same flux = same V/f.**
 ```
 
@@ -10639,6 +10694,24 @@ $200 \div 50 = 4$ V per Hz
 :::step Same flux, same exciting current: keep 4 V per Hz at the new frequency. $\fx{V = 4 \times 30}$
 $4 \times 30 = 120$ V
 :::answer $\ans{120\ \text{V}}$. Trap: using the 400 V rating of the other side (that gives 240 V and twice the normal flux in the core).
+:::more **Each door has its own key:** the 200 V winding asks for its own volts per hertz.
+
+**Wrong turns**
+- 240.
+- 200 × 50/30 = 333.
+- 60 V: ½ of 120: ratio used without need.
+
+**The exciting current from this side** is twice that from the 400 V side in amperes, the same in ampere-turns: "same exciting current as normal" means normal for this side.
+
+**The other side then shows** 240 V.
+
+**In per unit:** V = 0.6 pu, f = 0.6 pu: flux 1 pu ✓: with pu numbers one cannot take the wrong side: a good habit.
+
+**In motor drives** with an output transformer the same: at 5 Hz only 10%: the boost at low speed threatens to saturate it.
+
+**GATE style:** often with "for the same flux density, the voltage at 40 Hz?" one line of head arithmetic.
+
+**Small correction:** the drop at the winding resistance is ignored.
 :::remember **V/f of the fed side.**
 ```
 
@@ -10652,6 +10725,24 @@ $60 \div 50 = 1.2$
 :::step $\fx{B_{m2} = B_{m1} \times 1.2}$
 $1.4 \times 1.2 = 1.68$ T
 :::answer $\ans{B_m \approx 1.68\ \text{T}}$, a 20 % rise, past the knee of CRGO steel. The magnetising current and the core heating rise a lot. To run it safely, the voltage must be cut to $50/60$ of rated.
+:::more **A guest from America in India:** the plug fits, but the rhythm is slower.
+
+**Wrong turns**
+- 1.17: ratio turned.
+- "Same voltage, same flux".
+- Voltage to be raised.
+
+**Allowed voltage:** 83%: 230 → 192 V.
+
+**The other way** (50 Hz unit on 60 Hz): flux 83%: safe; iron loss a bit less; reactance 20% more: regulation worse; kVA the same at the same voltage.
+
+**Current effects:** magnetising current may grow five to ten times, as the curve is flat: noise, heat, third harmonic.
+
+**Motors too:** a 60 Hz motor on 50 Hz: runs at 5/6 speed, flux 120%: overheats unless the voltage is cut.
+
+**Modern devices** with switching power supplies do not care: they rectify first.
+
+**How do we see it in the data sheet?** "50/60 Hz" means designed for 50.
 :::remember **60 Hz unit on 50 Hz: 20 % more flux, saturates.**
 ```
 
@@ -10672,6 +10763,24 @@ $200 \div 1.116 = 179$ W
 :::step Add the two.
 $179 + 100 = 279$ W
 :::answer $\ans{\text{about } 279\ \text{W}}$ (it was 300 W). Sense check: at fixed voltage a higher frequency means less flux, so the core loss should fall a little, not rise ✓.
+:::more **Two workers in the iron:** one minds only the voltage, the other also the time.
+
+**Wrong turns**
+- P_h ∝ f: at constant **flux**: 240.
+- P_e ∝ f²: 144: total 384: that would be with V/f constant (276 V).
+- 1.2^1.6.
+
+**Formulas at given V:** P_e ∝ V²; P_h ∝ V^1.6·f^(−0.6).
+
+**Exponent 2 instead of 1.6:** P_h ∝ V²/f: 167: total 267.
+
+**To separate them in a test:** keep V/f constant, change f: P/f = a + bf: straight line ✓ as in the dc machine.
+
+**At 253 V, 50 Hz** (+10%): P_e 121, P_h 233: 354: +18%.
+
+**Why does the eddy loss not care for f?** The eddy emf is a copy of the voltage per turn ✓.
+
+**Practical:** higher harmonics in the voltage raise the losses only a little; harmonics in the **current** hurt the copper (skin effect).
 :::remember **Fixed V: P_e same, P_h ∝ f^−0.6.**
 ```
 
@@ -10933,6 +11042,24 @@ $0.5 \times 0.98 = 0.49$ A
 :::step Iron loss. $\fx{V_1I_w}$
 $230 \times 0.1 = 23$ W
 :::answer $\ans{\text{iron loss } 23\ \text{W},\ I_w = 0.1\ \text{A},\ I_\mu = 0.49\ \text{A}}$. Almost all of $I_0$ is magnetising.
+:::more **A horse walking in a mill without corn:** a bit of sweat, much harness.
+
+**Wrong turns**
+- 230 × 0.5 = 115 W.
+- I_μ = 0.4: subtraction 0.5 − 0.1.
+- Copper loss added: 0.25 × R: negligible.
+
+**Compare with full load:** a 5 kVA unit: 21.7 A: I₀ = 2.3% ✓ usual 1 to 5%.
+
+**Energy per year:** 23 W × 8760 h = 201 kWh: 1,200 rupees: for a transformer that does nothing: chargers left in the socket on a large scale.
+
+**Q:** 230 × 0.49 = 113 VAr: many idle transformers pull the pf of a town down at night.
+
+**Real shape of I₀:** peaked, with third harmonic: the phasor stands for the equal sine.
+
+**At higher voltage:** I_μ grows quickly (saturation), I_w slowly.
+
+**A gap in the core:** I_μ grows, I_w not.
 :::remember **I_w = I₀cos φ₀, I_μ = I₀sin φ₀.**
 ```
 
@@ -10946,6 +11073,20 @@ $230 \div 0.1 = 2300\ \Omega$
 :::step $\fx{X_0 = V_1/I_\mu}$
 $230 \div 0.49 = 469\ \Omega$
 :::answer $\ans{R_0 = 2300\ \Omega,\ X_0 \approx 469\ \Omega}$. Check: $R_0$ takes $230^2/2300 = 23$ W, the iron loss ✓. $R_0$ is much bigger than $X_0$, because the loss current is much smaller than the magnetising current.
+:::more **Two side doors in front of the shop:** a little goes in there, whether customers come or not.
+
+**Wrong turns**
+- Series connection: R₀ + jX₀.
+- Z₀ = 460 Ω divided into R = Z cos φ = 92 and X = 451: this is the **series** form: another circuit: not used.
+- Values of the other side not referred: × a².
+
+**In per unit:** on 5 kVA, 230 V: Z_b = 10.6 Ω: R₀ = 217 pu, X₀ = 44 pu; the series branch has 0.02 to 0.05 pu: a factor of 1000: that is why one may shift the shunt branch to the front or leave it out.
+
+**Parallel check:** 1/√(1/2300² + 1/469²) = 460 Ω = 230/0.5 ✓.
+
+**With 10% more voltage** X₀ falls (saturation), R₀ stays about the same.
+
+**Induction motor:** the same circuit, but X₀ only 2 to 4 pu because of the air gap ✓.
 :::remember **R₀ = V/I_w, X₀ = V/I_μ.**
 ```
 
@@ -10967,6 +11108,23 @@ $1.3 \div 1.414 = 0.919$ A
 $230 \times 0.919 = 211$
 $211 \times 0.174 = 36.7$ W
 :::answer $\ans{Z_0 = 250\angle80°\ \Omega}$; no-load pf 0.174 lagging; iron loss about 37 W. (Shortcut for the power: $\tfrac12V_mI_m\cos\phi = 0.5 \times 325 \times 1.3 \times 0.174 = 36.8$ W ✓.)
+:::more **Two waves on a screen:** compare heights and moments, and you know the box.
+
+**Wrong turns**
+- 80° taken as +: capacitive.
+- Peak × peak × cos = 73 W: ½ forgotten.
+- 314 used as frequency.
+- Series R = 43.4 Ω and X = 246: right as series values.
+
+**Shunt form:** R₀ = 250/cos 80° = 1440 Ω; X₀ = 250/sin 80° = 254 Ω: note: division, not multiplication, for the parallel pair ✓: 325²/(2 · 1440) = 36.7 W ✓.
+
+**I_w = 0.16, I_μ = 0.905 A** rms.
+
+**Harmonics:** if i₀ also had 0.4 sin(942t): no additional power (v has no third), but rms 0.96 A.
+
+**Time shift:** 80° = 4.4 ms.
+
+**In APSC** this comes with "ideal inductor + resistor equivalent": read whether series or parallel is wanted.
 :::remember **Power: ½·V_m·I_m·cos φ.**
 ```
 
@@ -11004,6 +11162,24 @@ $1.5$ A at $-90°$
 $2^2 + 1.5^2 = 4 + 2.25 = 6.25$
 $\sqrt{6.25} = 2.5$ A
 :::answer $\ans{I_1 = 2.5\ \text{A}}$, not $2 + 1.5 = 3.5$ A: currents at 90° do not add arithmetically.
+:::more **East wind and north wind:** the kite flies in between.
+
+**Wrong turns**
+- 3.5; 2.
+- 2 × 4 = 8: ratio turned: the high side has less current.
+- 1.5 also divided by 2: it is already a primary value.
+
+**pf at the primary:** 2/2.5 = 0.8 lagging, though the load is purely resistive ✓: the transformer always "costs" some lagging.
+
+**With an inductive load** of 4 A at 0 pf: 2 + 1.5 = 3.5: now they add straight ✓; capacitive: 0.5 A.
+
+**With core loss 0.3 A:** (2.3, 1.5): 2.75.
+
+**3-4-5 again:** 1.5, 2, 2.5.
+
+**No load → full load:** the flux stays the same: the primary draws just so much more as to cancel the secondary''s ampere-turns: the self-regulation of a transformer.
+
+**Practical size:** 1.5 A of 2 is a very bad (gapped) transformer: only for teaching.
 :::remember **At 90°: Pythagoras, never plus.**
 ```
 
@@ -11030,6 +11206,24 @@ $\sqrt{115.96} = 10.77$ A
 :::step $\fx{\cos\phi_1 = (\text{along part})/|I_1|}$
 $8.2 \div 10.77 = 0.761$
 :::answer $\ans{I_1 \approx 10.8\ \text{A at } 0.76\ \text{pf lagging}}$. Sense check: a little more than 10 A, and a little more lagging than the load (0.8), because $I_0$ is mostly lagging ✓.
+:::more **Two ropes at slightly different angles:** split each into forward and sideways.
+
+**Wrong turns**
+- 11 A: simple sum: near, as the angles (78° and 37°) are not far apart.
+- pf 0.8 unchanged.
+- cos values added.
+
+**By cosine rule:** √(1 + 100 + 2 · 10 · cos 41.6°) = 10.77 ✓.
+
+**The method is for everything:** any number of loads on one bus: ΣP, ΣQ.
+
+**Error if I₀ is ignored:** 7.7% here; for a usual 3% I₀ about 2%.
+
+**With leading load** 0.8: along 8.2; behind 0.98 − 6 = −5.02: 9.6 A: smaller than 10!: the capacitor load feeds the magnetising current.
+
+**Input power:** V × 8.2: at 230 V: 1886 W; of it 46 W iron loss.
+
+**In exam** give two decimals only at the end.
 :::remember **The magnetising current makes the pf a little worse.**
 ```
 
@@ -11088,6 +11282,20 @@ $2 \times 1.5 = 3.0$ T
 :::step It starts from the residual value. $\fx{B_{peak} = 2B_m + B_r}$
 $3.0 + 0.4 = 3.4$ T
 :::answer $\ans{\text{about } 3.4\ \text{T}}$ in theory. Real CRGO steel saturates near 2 T, so the iron cannot carry this: the extra flux is forced into the air paths, which needs a huge magnetising current. That is the inrush.
+:::more **A swing let go at the wrong moment:** instead of ±1.5 it goes from 0.4 up to 3.4.
+
+**Wrong turns**
+- 1.9 = 1.5 + 0.4.
+- 3.0 − 0.4: if the remanence is against it: 2.6: also possible: worst case is asked.
+- Switched at the voltage **peak**: 1.5 (+0.4): almost no inrush: so the zero is worst: opposite to a capacitor.
+
+**Size of the inrush:** 5 to 10 times the rated current, half waves on one side, with much 2nd harmonic (> 15%): so the differential relay is held back by it ✓.
+
+**How long?** Dies out in 0.1 s to some seconds with L/R: large units longer.
+
+**Ways against it:** point-on-wave switching, pre-insertion resistor, demagnetising.
+
+**Not a fault,** but it may blow the wrong fuse: therefore slow fuses for transformers.
 :::remember **2B_m + B_r: inrush.**
 ```
 
@@ -11404,6 +11612,22 @@ $10^2 = 100$
 :::step Multiply. $\fx{R_2'' = R_2(N_1/N_2)^2}$
 $0.02 \times 100 = 2\ \Omega$
 :::answer $\ans{R_2'' = 2\ \Omega}$. Check by power: at 100 A in the 200 V winding the loss is $100^2 \times 0.02 = 200$ W; the referred current is 10 A, and $10^2 \times 2 = 200$ W ✓.
+:::more **Changing money:** the value stays, the number on the notes changes.
+
+**Wrong turns**
+- × 10: ratio not squared.
+- ÷ 100: wrong direction.
+- Voltages referred with a², too: V × a, I ÷ a, Z × a².
+
+**Which way?** The high side always has the bigger ohms ✓.
+
+**In pu no referring at all:** 0.02/(200²/20,000 = 2 Ω) = 0.01; 2/(2000²/20,000 = 200) = 0.01 ✓ equal: the reason why power engineers love pu.
+
+**Impedance matching:** 8 Ω loudspeaker to 800 Ω amplifier: a = 10: the same rule used on purpose.
+
+**Series capacitor on one side:** X × a² means C ÷ a².
+
+**Current transformer:** ratio 1/20: burden 1 Ω seen from the bar: 0.0025 Ω: that is why it does not disturb.
 :::remember **To the HV side × a², to the LV side ÷ a².**
 ```
 
@@ -11440,6 +11664,24 @@ $4 + 4 = 8\ \Omega$
 $4 \div 100 = 0.04\ \Omega$
 $8 \div 100 = 0.08\ \Omega$
 :::answer $\ans{R_{01} = 4\ \Omega,\ X_{01} = 8\ \Omega;\ R_{02} = 0.04\ \Omega,\ X_{02} = 0.08\ \Omega}$
+:::more **All bills into one currency, then add.**
+
+**Wrong turns**
+- 2 + 0.02 = 2.02.
+- R₀₂ = R₁ + R₂.
+- Back with ÷10.
+
+**Direct for LV:** 2/100 + 0.02 = 0.04 ✓.
+
+**Good design:** both windings with equal pu resistance: 2 and 2 ✓: equal losses in both.
+
+**dc or ac?** R measured with dc is smaller: skin and stray effects add 10 to 20% in large units.
+
+**Leakage X** depends on the space between the windings: far apart: large X, small short-circuit current; close: small X, good regulation: the maker can choose: arc furnace transformers get large X.
+
+**In per cent:** 4 × 10/2000 = 2%; 8 × 10/2000 = 4% ✓ next examples.
+
+**Short-circuit current on the HV side:** 2000/8.94 = 224 A = 22 times rated.
 :::remember **R₀₁ = R₁ + a²R₂.** Same for X.
 ```
 
@@ -11463,6 +11705,22 @@ $4.950 \times 400 = 1980$ V
 :::step Back to the LV side: divide by 10.
 $1980 \div 10 = 198$ V
 :::answer $\ans{V_2 \approx 198\ \text{V}}$ (instead of 200 V at no load). Sense check: the resistive drop is $4.95 \times 4 \approx 20$ V on the HV side, i.e. 1 %: the loss of 2 V on the LV side ✓.
+:::more **A long hose with the nozzle at its end:** a bit of pressure is lost on the way.
+
+**Wrong turns**
+- Load left at 4 Ω on the HV side: a current of 177 A.
+- V₂ = 1980 forgotten to divide.
+- 404.08 rounded too early: 200 × 400/404.08 = 197.98 ✓ in one line: divider × 200.
+
+**On the LV side directly:** 200 V behind 0.04 + j0.08, load 4: 200 × 4/|4.04 + j0.08| = 197.98 ✓ quicker.
+
+**By regulation:** current 49.5 A (half load): drop 49.5 × 0.04 = 1.98 V ✓ X does nothing at pf 1.
+
+**Load of the same size but inductive (j4):** 200 × 4/|0.04 + j4.08| = 196.1: X counts fully now.
+
+**Capacitive −j4:** 200 × 4/3.92 = 204: rise.
+
+**Power:** 9.8 kW; loss 98 W.
 :::remember **Refer, solve, refer back.**
 ```
 
@@ -11500,6 +11758,22 @@ $\sqrt{0.0020} = 0.0447$
 :::step Copper loss. $\fx{I_{FL}^2R_{01}}$
 $10^2 \times 4 = 400$ W
 :::answer $\ans{\varepsilon_r = 2\ \%,\ \varepsilon_x = 4\ \%,\ \varepsilon_z = 4.47\ \%,\ P_{cu,FL} = 400\ \text{W}}$. Check: $400/20\,000 = 2\ \%$ = $\varepsilon_r$ ✓. (We use this transformer again in lesson 5.)
+:::more **The same percentage on each side of the scale.**
+
+**Wrong turns**
+- ε_z = 2 + 4 = 6.
+- With LV current and HV ohms.
+- Copper loss = ε_z × S.
+
+**What does each number tell?** ε_r: copper loss in pu, regulation at pf 1; ε_x: regulation at pf 0; ε_z: short-circuit current = 1/0.0447 = 22 × rated; SC test voltage 4.47% = 89 V.
+
+**On the name plate** only "%Z = 4.47" is written: for a small unit R matters, for large ones Z ≈ X (10 to 15%).
+
+**Parallel running:** two units share the load as 1/Z(pu): equal %Z wanted; also equal X/R.
+
+**At another base** (100 MVA): × S_new/S_old: fault calculations ✓.
+
+**Voltage unit:** 2000 V × 4.47%: with the secondary shorted one needs only 89 V for full current.
 :::remember **ε_r = P_cu/S.**
 ```
 
@@ -11563,6 +11837,26 @@ $57\,600 \div 200 = 288$ mH
 :::step Subtract from $L_1$. $\fx{L_{eff} = L_1 - M^2/L_2}$
 $500 - 288 = 212$ mH
 :::answer $\ans{L_{eff} = 212\ \text{mH}}$. Check with $k$: $L_1L_2 = 100\,000$, $\sqrt{100\,000} = 316.2$, $k = 240/316.2 = 0.759$, $k^2 = 0.576$, and $500 \times (1 - 0.576) = 212$ ✓.
+:::more **The shorted coil says "no" to every change of flux:** only what does not reach it is left.
+
+**Wrong turns**
+- L₁ − M = 260.
+- L₁ − L₂.
+- M²/L₁ subtracted.
+
+**By equations:** 0 = jωL₂I₂ + jωMI₁: I₂ = −(M/L₂)I₁: put into the first ✓.
+
+**Extremes:** k = 1: 0: ideal: the short circuit passes fully; k = 0: 500: no effect.
+
+**With an open secondary:** 500 mH.
+
+**With a load R:** in between, frequency-dependent.
+
+**From this comes the leakage** σ = 1 − k² = 0.424: huge here; real transformers 0.002 or so.
+
+**T-equivalent:** L₁ − M = 260, L₂ − M = −40 (!), M = 240: negative inductance is only arithmetic: 260 + (−40 ∥ 240) = 260 − 48 = 212 ✓.
+
+**Used in:** measuring M: two readings (open, shorted); induction cooker: pot = shorted turn.
 :::remember **L₁ − M²/L₂ = L₁(1 − k²).**
 ```
 
@@ -11846,6 +12140,24 @@ $230 \div 0.109 = 2110\ \Omega$
 :::step $\fx{X_0 = V_0/I_\mu}$
 $230 \div 0.488 = 471\ \Omega$
 :::answer $\ans{R_0 \approx 2.1\ \text{k}\Omega,\ X_0 \approx 471\ \Omega}$ (LV side). Iron loss = 25 W. Check with the shortcut: $230^2/25 = 52\,900/25 = 2116\ \Omega$ ✓.
+:::more **Weigh the empty truck:** full voltage, no load: only the iron is on the scale.
+
+**Wrong turns**
+- R₀ = W/I² = 100 Ω: series thinking.
+- X₀ = V/I = 460.
+- Copper loss of I₀: 0.25 × 0.1 = nothing.
+
+**Why on the LV side?** Low, safe voltage easily available; I₀ in amperes larger, better to read. HV side open: beware: full high voltage there!
+
+**Shortcut:** R₀ = V²/W; X₀ from Q = √(115² − 25²) = 112.3 VAr: 230²/112.3 = 471 ✓ no angles at all.
+
+**To HV:** × a².
+
+**Wattmeter:** LPF type, pf 0.22 ✓.
+
+**If the test were done at 10% overvoltage:** watt +20 to 25%, current perhaps double.
+
+**What does the test not show?** Load losses, leakage X, temperature rise.
 :::remember **OC: V, I, W → R₀, X₀.** LV side.
 ```
 
@@ -11893,6 +12205,22 @@ $300 \div 100 = 3\ \Omega$
 $5^2 - 3^2 = 25 - 9 = 16$
 $\sqrt{16} = 4\ \Omega$
 :::answer $\ans{Z_{eq} = 5\ \Omega,\ R_{eq} = 3\ \Omega,\ X_{eq} = 4\ \Omega}$. The SC power factor is $300/(50 \times 10) = 0.6$: moderate, not low.
+:::more **Push the truck with its brakes on:** a small force shows the friction of the wheels.
+
+**Wrong turns**
+- R = V²/W = 8.3: that is for the parallel branch.
+- X = Z − R = 2.
+- Full voltage applied: 400 A in place of 10: destroyed.
+
+**Why on the HV side?** Small rated current, and the few per cent of a high voltage are easy to produce.
+
+**Is the iron loss really negligible?** At 50 V of, say, 1000: flux 5%: loss 0.25% ✓.
+
+**3-4-5** ✓.
+
+**From it all else:** rated V = 1000, S = 10 kVA: ε_r = 3%, ε_x = 4%, ε_z = 5%: regulation at 0.8 lag: 2.4 + 2.4 = 4.8%; short-circuit current 20 ×.
+
+**At another temperature:** R × (235 + 75)/(235 + 25) = 1.19; X unchanged: the standard asks for 75 °C.
 :::remember **SC: Z = V/I, R = W/I², X by Pythagoras.** HV side.
 ```
 
@@ -11906,6 +12234,24 @@ $0.75^2 = 0.5625$
 :::step Scale up. $\fx{P_{cu,FL} = W_{sc}/0.5625}$
 $45 \div 0.5625 = 80$ W
 :::answer $\ans{P_{cu,FL} = 80\ \text{W}}$. Sense check: at 75 % current the loss should be a little over half the full-load loss, and $45/80 = 0.56$ ✓.
+:::more **A price for a small bag, scaled up by area, not by length.**
+
+**Wrong turns**
+- 45/0.75 = 60.
+- 45 × 0.5625 = 25.
+- Iron loss added.
+
+**By voltage too:** at 75% current the SC voltage is also 75%.
+
+**At half load the loss is** 20 W; at 120%: 115 W.
+
+**Why was the test not done at full current?** Source too small, or winding must not get warm.
+
+**Continuation in exams:** iron loss 45 W: best load √(45/80) = 0.75: at that very current: nice coincidence: SC loss = iron loss at the test current tells directly: "maximum efficiency at 75%".
+
+**In per cent of rating:** for 5 kVA: 1.6% = ε_r.
+
+**Square law** also for the voltage drop? No: drop ∝ I, loss ∝ I²: keep apart: example 6 of the regulation lesson.
 :::remember **P_FL = W/(fraction)².**
 ```
 
@@ -11945,6 +12291,22 @@ $X_{eq} = \sqrt{20^2 - 10^2} = \sqrt{300} = 17.3\ \Omega$
 $250 \div 10\,000 = 0.025$
 $100 \div 2000 = 0.05$
 :::answer $\ans{R_0 = 33.3\ \text{k}\Omega,\ X_0 = 10.5\ \text{k}\Omega,\ R_{eq} = 10\ \Omega,\ X_{eq} = 17.3\ \Omega\ \text{(HV side)};\ \varepsilon_r = 2.5\ \%,\ \varepsilon_z = 5\ \%}$. Iron loss 120 W and full-load copper loss 250 W are now known too, which is all lesson 6 needs for efficiency.
+:::more **Two photographs from two sides make the whole person.**
+
+**Wrong turns**
+- OC values left on the LV side, SC on the HV: mixing.
+- R₀ ÷ 100.
+- %Z = 100/200.
+
+**SC part:** Z = 20 Ω, R = 10, X = 17.3; rated HV current 5 A ✓ test at full load; ε_z = 100/2000 = 5% ✓ directly from the voltage; ε_r = 250/10,000 = 2.5% ✓ directly from the watts: two one-line results which one should always use.
+
+**Efficiency at full load, pf 1:** 10,000/(10,000 + 120 + 250) = 96.4%.
+
+**Best load:** √(120/250) = 0.69.
+
+**Regulation at 0.8 lagging:** 2.5 · 0.8 + 4.33 · 0.6 = 4.6%.
+
+**Six answers** from six meter readings, without ever loading it: saves 10 kW of load: the charm of the two tests.
 :::remember **LV to HV: × a².** ε_z = V_sc/V_rated.
 ```
 
@@ -11981,6 +12343,22 @@ $0.10 \times 440 = 44$ V → a 100 V range is enough
 :::step Moderate pf → ordinary (HPF) meter.
 W3 (100 V, 15 A, HPF)
 :::answer $\ans{\text{W1 for the OC test, W3 for the SC test}}$
+:::more **The right ladle for each pot.**
+
+**Wrong turns**
+- W2 for OC "to be safe": 0.5 A on a 15 A scale: needle hardly moves.
+- W4 for SC: 11.4 A burns the 5 A coil.
+- Tests on the exchanged sides.
+
+**Expected readings:** OC: say 50 W: full scale of W1: 300 × 5 × 0.2 = 300 W ✓ readable. SC: say 100 W at 30 V, 11.4 A: pf 0.3 to 0.6: full scale 1500 W with HPF: small deflection but fits.
+
+**Rule:** current and voltage ranges are limits (coils burn); pf type decides about readability.
+
+**The same for ammeter, voltmeter:** OC: 0 to 2 A, 300 V; SC: 15 A, 50 V.
+
+**Autotransformer** (variac): 0 to 270 V for OC; in SC start from zero: turned too quickly it gives ten times the current.
+
+**APSC and viva** love this one.
 :::remember **OC: full volts, small current, LPF. SC: few volts, full current, ordinary pf.**
 ```
 
@@ -12188,6 +12566,25 @@ $230 - 220 = 10$ V
 :::step Divide by the no-load voltage.
 $10 \div 230 = 0.0435$
 :::answer $\ans{4.35\ \%}$. (Divided by the full-load voltage it would be $10/220 = 4.55\ \%$: close, but read which one the question wants.)
+:::more **A shop''s shelf price and the price after the discount:** per cent of which?
+
+**Wrong turns**
+- 10%: volts read as per cent.
+- 230/220.
+
+**Both definitions:** "regulation down": /V_NL = 4.35; "up": /V_FL = 4.55. If options contain both, look for words; without a hint: most Indian books: no-load as base for transformers.
+
+**In phasor questions:** V_NL = E₂ rated.
+
+**At half load:** about 5 V: 2.2%.
+
+**What does the customer see?** Lamps 9% less bright (V²).
+
+**How to counter it:** taps on the HV winding: ±5% in steps of 2.5%: fewer HV turns → higher LV voltage; on-load tap changer in large units.
+
+**If the load is capacitive:** full-load voltage above 230: negative.
+
+**A small number is not always the best:** small Z → large short-circuit current.
 :::remember **Transformer: usually over V_NL; machines: over V_FL.** Read the question.
 ```
 
@@ -12269,6 +12666,26 @@ $100 \times (0.064 - 0.024) = 4$ V
 $4^2 = 16$
 $16 \div (2 \times 208) = 0.04$ V
 :::answer $\ans{4\ \%}$. The sideways part added only 0.04 V to an 8 V drop, so the shortcut is excellent ✓.
+:::more **Walking 8 steps forward and 4 aside:** the aside hardly counts.
+
+**Wrong turns**
+- I·Z = 8.94 V: 4.47%: arrows added as numbers.
+- HV ohms with LV current.
+- X cos φ + R sin φ.
+
+**In per cent quicker:** 2 × 0.8 + 4 × 0.6 = 4.0 ✓.
+
+**Exact:** √(208² + 4²) − 200 = 8.04 V: 4.02%.
+
+**When does the shortcut fail?** Large drops (> 15%) or near zero regulation: leading: add (ε_x cos φ + ε_r sin φ)²/200.
+
+**On HV:** 10 × (3.2 + 4.8) = 80 V of 2000 ✓ 4%: same.
+
+**Terminal voltage** if the primary stays at 2000: 192 V.
+
+**To hold 200 V at the load:** primary 2080 V.
+
+**Formula twin:** short transmission line: exactly the same: R cos φ + X sin φ: one formula, two chapters.
 :::remember **I(R cos φ + X sin φ).** Lagging plus.
 ```
 
@@ -12302,6 +12719,30 @@ $2 \times 1 + 4 \times 0 = 2.0\ \%$
 :::step Leading: subtract.
 $1.6 - 2.4 = -0.8\ \%$
 :::answer $\ans{4.0\ \%\ \text{lagging},\ 2.0\ \%\ \text{unity},\ -0.8\ \%\ \text{leading}}$. The minus sign is real: at this leading load the terminal voltage **rises** by 0.8 % when the load comes on.
+:::more **Wind from ahead, from the side, from behind.**
+
+**Wrong turns**
+- Leading: +0.8.
+- Unity: 2 × 1 + 4 × 1.
+- sin φ negative **and** minus sign: twice.
+
+**Table for the memory**
+
+| pf | regulation |
+|---|---|
+| 0 lag | +4 (ε_x) |
+| 0.447 lag | 4.47 max |
+| 0.8 lag | 4.0 |
+| 1 | 2.0 |
+| 0.894 lead | 0 |
+| 0.8 lead | −0.8 |
+| 0 lead | −4 |
+
+**Refined for unity:** + (4²)/200 = 0.08: 2.08.
+
+**Why can the voltage rise?** The leading current through X adds a voltage in the direction of V: a small resonance with the capacitor load.
+
+**Practical:** at night cables and capacitors left on: voltage in villages above 250 V: lamps burn out.
 :::remember **ε_r cos φ ± ε_x sin φ. Unity: ε_r alone.**
 ```
 
@@ -12355,6 +12796,22 @@ $4.47\ \%$
 :::step Power factor. $\fx{\cos\phi = \varepsilon_r/\varepsilon_z}$
 $2 \div 4.47 = 0.447$ lagging
 :::answer $\ans{4.47\ \%\ \text{at } 0.447\ \text{pf lagging}}$. Check with the formula: $\sin\phi = 4/4.47 = 0.894$; $2 \times 0.447 + 4 \times 0.894 = 0.894 + 3.578 = 4.47$ ✓. It is higher than the 4.0 % at 0.8 pf, as it must be.
+:::more **Rowing straight against the current:** the whole force is lost.
+
+**Wrong turns**
+- 6%.
+- cos φ = ε_x/ε_z: that is for zero regulation.
+- Leading.
+
+**In ohms:** tan φ = X/R = 2: the load angle equals the impedance angle: 63.4° ✓.
+
+**Proof:** ε_z cos(θ − φ): greatest with φ = θ.
+
+**What load is it?** E.g. a motor at start: pf 0.3 to 0.45!: exactly the worst: lights go dim when the pump starts: at 6 times the current: 27% drop: that is why start current is limited.
+
+**Large transformer** with X/R = 20: maximum at pf 0.05: there ε_z ≈ ε_x.
+
+**Sense check:** never above ε_z, whatever the load: if a result is larger, there is a mistake.
 :::remember **Max = ε_z, at cos φ = ε_r/ε_z lagging.**
 ```
 
@@ -12368,6 +12825,22 @@ $2 \div 4 = 0.5$
 :::step $\fx{\cos\phi = \varepsilon_x/\varepsilon_z}$
 $4 \div 4.47 = 0.894$
 :::answer $\ans{0.894\ \text{pf leading}}$. Check: $\sin\phi = 2/4.47 = 0.447$; $2 \times 0.894 - 4 \times 0.447 = 1.789 - 1.789 = 0$ ✓. A little more leading than this, and the regulation turns negative (worked example 3 at 0.8 leading gave −0.8 %).
+:::more **Two hands that hold each other in balance.**
+
+**Wrong turns**
+- 0.447.
+- Lagging: both parts plus: never zero.
+- tan φ = 2.
+
+**Pair to remember:** maximum: cos φ = R/Z lagging; zero: cos φ = X/Z leading ✓: angles 63.4° and 26.6°: sum 90°.
+
+**Exact value:** the sideways part (ε_x cos φ + ε_r sin φ) = 4.47: 4.47²/200 = 0.1%: so really zero is at slightly more leading: 0.884 or so: not asked.
+
+**Practice:** a large transformer (X/R = 20): zero at pf 0.9988 leading: so nearly unity already gives a flat voltage: a hint for STATCOM operation.
+
+**Capacitor needed** for a 16 kW load (pf 0.8 lag) to reach it: from +12 to −8 kVAr: 20 kVAr: more than for pf 1.
+
+**In MCQ:** the word "leading" is half of the answer.
 :::remember **tan φ = ε_r/ε_x, leading.**
 ```
 
@@ -12390,6 +12863,29 @@ $2.0 + 2.6 = 4.6\ \%$
 :::step At 75 % load, multiply by $x$.
 $0.75 \times 4.6 = 3.45\ \%$
 :::answer $\ans{\text{about } 3.45\ \%}$. Trap: putting $\varepsilon_z = 5$ in place of $\varepsilon_x$ (that gives 5 % at full load, too high).
+:::more **A road''s bumps are felt in step with speed, not with its square.**
+
+**Wrong turns**
+- ε_z in place of ε_x.
+- x² = 0.5625: 2.6%.
+- pf also multiplied with x.
+
+**Check by volts:** 2000 V: 75% of 5 A = 3.75 A; × (10 · 0.8 + 17.3 · 0.6 = 18.4) = 69 V: 3.45% ✓.
+
+**What goes with what?**
+
+| quantity | with load x |
+|---|---|
+| voltage drop | x |
+| copper loss | x² |
+| iron loss | constant |
+| output | x |
+
+**At unity pf:** 0.75 × 2.5 = 1.9%.
+
+**Largest at 75%:** 0.75 × 5 = 3.75%.
+
+**The 5% on the plate** is ε_z ✓ "impedance voltage": the word "voltage" leads many to think of regulation: it is only its upper limit.
 :::remember **Part load: × x (not x²).**
 ```
 
@@ -12575,6 +13071,24 @@ $0.5625 \times 1200 = 675$ W
 :::step Iron loss does not change with load.
 $400$ W
 :::answer $\ans{675\ \text{W and } 400\ \text{W}}$. Trap: $0.75 \times 1200 = 900$ W (forgetting the square).
+:::more **Rent stays, petrol goes with the square of the speed.**
+
+**Wrong turns**
+- 900.
+- Iron loss 300 or 225.
+- 75% of 1600.
+
+**Total:** 1075 W.
+
+**At 125%:** 1875 + 400: windings 56% more heat: only for an hour.
+
+**Where is the best load?** √(400/1200) = 0.577.
+
+**When does the iron loss change?** With voltage (and frequency) only.
+
+**In the exam''s other direction:** "total loss at full load 1600, at half load 700: separate": x² difference: 0.75 P_cu = 900: 1200 ✓, iron 400 ✓: two equations.
+
+**Hot-spot thinking:** oil temperature follows the total loss, winding above oil follows the copper loss: overload is a matter of time constants: oil 3 h, winding 10 min.
 :::remember **P_cu = x² · P_FL; P_i fixed.**
 ```
 
@@ -12616,6 +13130,25 @@ $500 + 200 = 700$ W
 $20{,}000 + 700 = 20{,}700$
 $20{,}000 \div 20{,}700 = 0.9662$
 :::answer $\ans{\eta_{FL} \approx 96.9\ \%,\ \eta_{HL} \approx 96.6\ \%}$. At half load the copper loss fell to a quarter, but the iron loss stayed, so the efficiency dropped a little.
+:::more **A bus half full:** the driver costs the same, the petrol less.
+
+**Wrong turns**
+- 50,000 as output at pf 0.8.
+- Half-load copper 400.
+- Iron loss halved.
+- η = (out − loss)/out.
+
+**Best load:** √(500/800) = 0.79: η = 31,623/(31,623 + 1000) = 96.93%: between: the curve is flat.
+
+**At 10%:** 4000/(4000 + 508) = 88.7%: here it falls steeply.
+
+**Why is it so high?** No moving parts, no air gap: large units 99.7%.
+
+**Small difference, big money:** 0.3% of 500 MVA = 1.5 MW.
+
+**How to calculate safely with the GATE calculator:** η = 1/(1 + loss/out): 1/(1 + 0.0325) = 0.96852.
+
+**By input and output meters** one could never see it: 0.5% meters: therefore by losses.
 :::remember **η = x S cos φ/(x S cos φ + P_i + x² P_cu).**
 ```
 
@@ -12667,6 +13200,22 @@ $2 \times 900 = 1800$ W
 $150{,}000 + 1800 = 151{,}800$
 $150{,}000 \div 151{,}800 = 0.9881$
 :::answer $\ans{150\ \text{kVA (three-quarter load)},\ \eta_{max} \approx 98.8\ \%}$. Check: copper loss at 0.75 load $= 0.5625 \times 1600 = 900$ W = iron loss ✓.
+:::more **The scales are level:** here the machine is at its best.
+
+**Wrong turns**
+- 0.5625 × 200 = 112.5 kVA: root forgotten.
+- √(1600/900) = 133%.
+- Losses 900 only once.
+
+**9, 16 → 3, 4:** examiners take squares: if the root is ugly, check the ratio.
+
+**Neighbours:** full load: 200/(202.5) = 98.77%; 98.81 at best: tiny gain: but over 30 years it pays.
+
+**Power or distribution transformer?** Best at 75%: between: power transformers in stations: near full load; village transformers: 50% or lower.
+
+**If the voltage falls 10%:** iron 729: best x = 0.675 in current.
+
+**At which load is efficiency 98%?** Two answers: quadratic: 0.24 and beyond 1: two loads with equal η always have x₁x₂ = x_max² ✓ example 6.
 :::remember **x = √(P_i/P_cu). Losses there = 2P_i.**
 ```
 
@@ -12683,6 +13232,22 @@ $36 \div 100 = 0.36$
 :::step Square root.
 $\sqrt{0.36} = 0.6$
 :::answer $\ans{60\ \%\ \text{of rated current}}$. Check: at 0.6 the copper loss is $0.36 \times 100 = 36$ W = iron loss ✓.
+:::more **First make the two weights comparable, then balance.**
+
+**Wrong turns**
+- √(36/64) = 0.75: the trap: "looks so neat".
+- 0.75 × 0.8 = 0.6 ✓ right by another way: 0.75 of the **test** current: a good shortcut!
+- 64 × 0.64.
+
+**General:** x = x_test·√(P_i/W_sc) ✓.
+
+**η there:** for a 5 kVA unit: 3000/(3072) = 97.7%.
+
+**Is copper loss at 80% to be corrected for heat?** Not in exams.
+
+**Continuation:** "efficiency at full load pf 0.8": 4000/(4000 + 136) = 96.7%.
+
+**Neat numbers** 36, 64, 100 are built so that both ways give a clean answer: the wrong one too: so always say aloud: "at which current was the SC test?"
 :::remember **Copper to full load first: ÷ 0.8².**
 ```
 
@@ -12708,6 +13273,24 @@ $1800$ W
 $120{,}000 + 1800 = 121{,}800$
 $120{,}000 \div 121{,}800 = 0.9852$
 :::answer $\ans{\eta_{max} \approx 98.5\ \%}$ at 0.8 pf, against 98.8 % at unity pf. Same load (150 kVA), lower peak ✓.
+:::more **The same car on the same road, less cargo:** the best speed stays.
+
+**Wrong turns**
+- New x with 0.8 in it.
+- 98.8 × 0.8 = 79%.
+- Losses × 0.8.
+
+**General formula:** η_max = xS cos φ/(xS cos φ + 2P_i).
+
+**At pf 0:** η = 0: no useful power, but all losses.
+
+**So the highest of all** efficiencies: pf 1 and x = 0.75.
+
+**Two different questions:** "maximum with load" (x) and "maximum with pf" (always 1).
+
+**Backwards:** "η_max = 98.5% at 0.8 pf, 150 kVA: iron loss?" loss = 120(1/0.985 − 1) = 1.83 kW: half: 0.91 ✓.
+
+**Graph:** a family of curves with peaks on one vertical line, one above the other: a picture question.
 :::remember **pf moves the height of the peak, not its place.**
 ```
 
@@ -12733,6 +13316,20 @@ $P_i = 0.64\,P_{cu,FL}$
 :::step Turn it round.
 $P_{cu,FL} = P_i \div 0.64 = 1.5625\,P_i$
 :::answer $\ans{\eta_{max}\ \text{at } 80\ \%\ \text{load};\ P_{cu,FL} \approx 1.56\,P_i}$. Whenever the maximum lies **below** full load, the full-load copper loss is **more** than the iron loss.
+:::more **A hill symmetrical in ratio, not in distance:** 64% and 100% lie equally far from 80% by factor 1.25.
+
+**Wrong turns**
+- Mean 82%.
+- P_i = 1.56P_cu.
+- pf needed: no: the same at both.
+
+**Proof:** loss per output: P_i/x + xP_cu equal at both: P_i(1/x₂ − 1/x₁) = P_cu(x₁ − x₂) → P_i/P_cu = x₁x₂ ✓.
+
+**With numbers:** P_cu = 1000, P_i = 640, 100 kVA: 1.0: 1640/100; 0.64: 640 + 410 = 1050/64 = 16.4 ✓ equal.
+
+**Other pairs:** 50% and 100%: 70.7%, P_i = ½P_cu; a very frequent question: "same efficiency at full and half load".
+
+**If also the efficiency is given** (say 98% at 100 kVA, pf 1): loss 2.04 kW = P_i + P_cu = 1.64P_cu: P_cu = 1.24, P_i = 0.8 kW: complete solution.
 :::remember **x_max = √(x₁x₂), P_i/P_cu = x₁x₂.**
 ```
 
@@ -12778,6 +13375,25 @@ $24 + 12 + 5 = 41$ kWh
 $1100 + 41 = 1141$
 $1100 \div 1141 = 0.964$
 :::answer $\ans{\eta_{\text{all-day}} \approx 96.4\ \%}$. Its full-load (power) efficiency is $100/(100 + 1 + 2) = 97.1\ \%$, higher. Notice the iron loss (24 kWh) is the biggest loss of the day.
+:::more **A watchman paid for 24 hours, porters only by work.**
+
+**Wrong turns**
+- Iron loss for 16 h only.
+- Half load: 1 kW copper instead of 0.5.
+- Efficiencies averaged.
+- kVA × h with pf ≠ 1: multiply by pf.
+
+**Compare:** full load 100/103 = 97.1%; all-day 96.4%.
+
+**What improves it?** Lower iron loss: amorphous core: ⅓: saves 16 kWh a day = 5,840 a year: 35,000 rupees: pays the higher price in few years: star-labelled transformers in India.
+
+**Order of work:** table with rows: hours, kW, kWh, copper; last row iron × 24.
+
+**Load factor:** 1100/2400 = 46%.
+
+**Formula:** none needed: energy out/(energy out + losses).
+
+**Switching one of two** parallel units off at night: practical saving.
 :::remember **Iron × 24 h, copper × x² × its hours.**
 ```
 
@@ -12798,6 +13414,19 @@ $12 + 18 + 7.5 = 37.5$ kWh
 $1100 + 37.5 = 1137.5$
 $1100 \div 1137.5 = 0.967$
 :::answer $\ans{\text{Design B: } 37.5\ \text{kWh lost},\ 96.7\ \%}$, better than A (41 kWh, 96.4 %), even though B''s full-load efficiency is **lower** ($100/103.5 = 96.6\ \%$ against 97.1 %). Cutting the all-day iron loss matters more than the few hours of copper loss.
+:::more **Two workers: one cheap to keep but dear when working, one the other way.**
+
+**Wrong turns**
+- Compared at full load: A 3 kW, B 3.5: "A is better": true only at full load.
+- Copper of B at half load 1.5.
+
+**B:** 12 + 18 + 7.5 = 37.5 kWh against 41: 3.5 kWh a day less ✓ B wins: about 1,280 kWh a year.
+
+**Which load cycle would turn it?** 24 h full load: A 72, B 84: A. Equal: when 12 kWh (iron) = 1 kW × (h_full + ¼h_half): e.g. 12 h full load.
+
+**Best loads:** A: 0.71; B: 0.41: near the average load of this day ✓: rule: maximum near the average load.
+
+**Buying decision:** total owning cost = price + iron loss × A-factor + copper loss × B-factor: tenders of Indian utilities are decided by this formula: iron kW counts several times as much as copper kW.
 :::remember **Distribution: small iron loss. Power transformer: best near full load.**
 ```
 
@@ -13030,6 +13659,22 @@ $6351 \times 26 = 165{,}100$ VA
 $415 \times 398 = 165{,}200$ VA
 :::answer HV winding: $\ans{6.35\ \text{kV},\ 26\ \text{A}}$. LV winding: $\ans{415\ \text{V},\ 398\ \text{A}}$.
 Sense check: both windings on a limb handle the same VA (about 165 kVA each, so about 495 kVA in all), as they must.
+:::more **Look through the eyes of one winding:** it knows nothing of star or delta, only its own volts and amperes.
+
+**Wrong turns**
+- HV winding 11 kV.
+- LV winding 690 A.
+- √3 on both quantities of one side: star: only the voltage; delta: only the current.
+
+**Rating:** 3 × 165 = 495 kVA ✓ = √3 × 11 × 26.
+
+**Turns ratio:** 6351/415 = 15.3, while the line ratio is 26.5.
+
+**Why star on the high side?** Only 58% of the voltage per winding: less insulation, fewer turns; and a neutral to earth. **Delta on the low side:** only 58% of the current per winding, and third harmonics can circle inside.
+
+**If the LV were star:** 240 V, 690 A: thicker wire, fewer turns.
+
+**In service** in India: 11 kV delta/433 V star (Dyn11): the LV **needs** the neutral for single-phase customers: so there the reverse is used.
 :::remember **Star: V/√3, I full. Delta: V full, I/√3.**
 ```
 
@@ -13068,6 +13713,31 @@ $V_{ph2} = 400$ V
 :::step LV side is star. $\fx{V_L = \sqrt3\,V_{ph}}$
 $1.732 \times 400 = 693$ V
 :::answer $\ans{V_{L2} \approx 693\ \text{V}}$ line to line (400 V line to neutral)
+:::more **From three single flats to a common house:** the outside sees other numbers than the rooms.
+
+**Wrong turns**
+- 400.
+- 231: divided.
+- 693 also line to neutral.
+
+**The four connections with the same units** (11 kV line in):
+
+| primary-secondary | LV line voltage |
+|---|---|
+| Δ-Δ | 400 |
+| Δ-Y | 693 |
+| Y-Y | 400 (if 19 kV in) |
+| Y-Δ | 231 |
+
+For Y-Δ at 11 kV each winding gets only 6.35 kV: 231 V.
+
+**To get 415 V line** in Δ-Y one orders units of 11,000/240 V.
+
+**Phase shift:** the 693 V line voltages stand 30° from the 11 kV ones.
+
+**Currents:** load of 100 A on the LV line: LV winding 100, HV winding 3.64, HV line 6.3 A.
+
+**Power check:** √3 × 693 × 100 = 120 kVA = √3 × 11,000 × 6.3 ✓: always do it: finds each wrong √3.
 :::remember **Δ–Y: line ratio × √3.**
 ```
 
@@ -13083,6 +13753,22 @@ $V_{ph2} = 6600$ V
 :::step Turns ratio = ratio of **winding** voltages.
 $19053 \div 6600 = 2.887$
 :::answer $\ans{a \approx 2.89}$, not $33/6.6 = 5$. Check: line ratio $= \sqrt3\,a = 1.732 \times 2.887 = 5$ ✓.
+:::more **Compare rooms with rooms,** not the room with the house front.
+
+**Wrong turns**
+- 5.
+- 8.66: multiplied.
+- 5/3.
+
+**In turns:** say LV 1000: HV 2887.
+
+**The reverse Δ-Y of the same line voltages:** 33,000/3811 = 8.66 ✓ here the 8.66 is right: same line ratio, but three times more turns on the HV: reason to choose star for HV.
+
+**Which √3?** Say aloud: "star winding: line ÷ √3": apply only to the star side.
+
+**Referring impedances:** use line voltages squared (V_L ratio²) if you think per phase of an equivalent star: 25; with the winding ratio 8.33 you get the delta winding''s value: 3 times: Z_Y = Z_Δ/3 ✓.
+
+**In pu:** all these troubles disappear: neither √3 nor connection: only the 30° shift stays.
 :::remember **Y–Δ: a = line ratio/√3.**
 ```
 
@@ -13100,6 +13786,22 @@ $66 \div 6.351 = 10.39$
 :::step One unit: the high-voltage winding carries the low current, in the inverse ratio.
 $I_{ph,\Delta} : I_{ph,Y} = 1 : 10.39$
 :::answer $\ans{1 : 6\sqrt3 \approx 1 : 10.4}$. (The **line** currents are in the ratio $1 : 6$; the extra $\sqrt3$ comes from the delta.)
+:::more **High voltage, thin wire; low voltage, thick wire:** per winding.
+
+**Wrong turns**
+- 1 : 6: lines.
+- 1 : 6/√3 = 3.46: √3 at the wrong end.
+- 10.4 : 1.
+
+**With 10 MVA:** delta winding 3.33 MVA/66 = 50.5 A; star winding 525 A ✓ ratio 10.4. Lines: 87.5 and 525 ✓ 1 : 6.
+
+**MCQ options** are 1 : 6, 1 : 6√3, 6√3 : 1, 1 : 2√3: draw the two windings and write volts at them: ten seconds.
+
+**Differential protection** has to take care: CTs on a Δ-Y transformer were connected Y-Δ to repair both the √3 and the 30°: today done by software.
+
+**Ampere-turns** of each limb balance: N_Δ·50.5 = N_Y·525 ✓.
+
+**Unbalanced load** (one phase only): the delta winding of that phase alone carries it: lines A and B of the primary.
 :::remember **66 against 11/√3.** Line currents are 1 : 6.
 ```
 
@@ -13197,6 +13899,21 @@ $V_{AB}$ at $+30°$
 $60° - 30° = 30°$ ahead
 :::answer $\ans{\text{Yd11}}$: the LV leads the HV by 30°.
 Sense check: join the delta the other way round ($a_1$ to $c_2$, $b_1$ to $a_2$, $c_1$ to $b_2$) and $V_{ab}$ becomes $V_{a_1a_2}$, along $V_A$, which is 30° behind $V_{AB}$: Yd1.
+:::more **The hour hand tells how far the LV vector is behind the HV vector:** each hour 30°.
+
+**Wrong turns**
+- 11 instead of 1: decided by a₁-b₂ or a₁-c₂.
+- Star of the LV neutral drawn into the delta at the wrong place.
+
+**Way with numbers:** V_ab = −V_b(winding): direction of −V_B; V_AB = V_A − V_B at 30°; V_A = 0°, V_B = −120°: −V_B = 60°. HV line 30°, LV line 60°: LV **leads** by 30°: 11 o''clock: Yd11.
+
+**Check with your example''s answer** ✓ and with the other joining (a₁-c₂): V_ab = V_a(winding): 0° against 30°: lags: Yd1.
+
+**Memory:** "a₁ to b₂" → 11; "a₁ to c₂" → 1.
+
+**Shift by naming:** renaming the LV terminals cyclicly moves by 4 hours: 11 → 3 → 7; reversing all ends by 6.
+
+**Groups with the same shift** or ±4 hours can be made parallel after re-labelling: 1 with 5 and 9; not with 11, except by exchanging two phases on both sides.
 :::remember **30° ahead = 11 o''clock, 30° behind = 1 o''clock.**
 ```
 
@@ -13289,6 +14006,22 @@ $0.04 \div 2 = 0.02$ pu
 $0.10 + 0.06 - 0.08 = 0.08$
 $0.08 \div 2 = 0.04$ pu
 :::answer $\ans{Z_1 = 0.06,\ Z_2 = 0.02,\ Z_3 = 0.04\ \text{pu}}$. Check: $Z_1 + Z_2 = 0.08 = Z_{12}$ ✓. (In a real transformer one of the three can even come out slightly negative; that is normal for this model, not a mistake.)
+:::more **Three friends step on the scales in pairs:** from three sums you get each one''s weight.
+
+**Wrong turns**
+- Z₁ = ½(sum of all): 0.12.
+- Tests on different bases not converted first: the usual trap: ratings of windings differ (e.g. tertiary 10 MVA): × S_new/S_old.
+- Arms joined in delta.
+
+**Half the total:** (0.08 + 0.10 + 0.06)/2 = 0.12: then subtract the opposite pair: Z₁ = 0.12 − 0.06 = 0.06; Z₂ = 0.12 − 0.10; Z₃ = 0.12 − 0.08 ✓ quickest.
+
+**What does it mean?** Load on 2 and 3 disturb each other only by the drop in Z₁.
+
+**Fault at 3** with source at 1: 1/(0.06 + 0.04) = 10 pu ✓ = 1/Z₁₃.
+
+**Why a third winding?** Delta tertiary for third harmonics and earth-fault currents in Y-Y; feeding a reactor.
+
+**The star point** is no real place: one cannot measure there.
 :::remember **Z₁ = ½(Z₁₂ + Z₁₃ − Z₂₃).**
 ```
 
@@ -13327,6 +14060,24 @@ $3 \times 100 = 300$ kVA
 :::step V–V is $1/\sqrt3$ of it. $\fx{S_{VV} = S_{\Delta\Delta}/\sqrt3}$
 $300 \div 1.732 = 173.2$ kVA
 :::answer $\ans{173.2\ \text{kVA}}$, not 200 kVA. (Equivalently $\sqrt3 \times 100 = 173.2$.)
+:::more **Two horses instead of three:** the coach still runs, but not with two thirds of the load.
+
+**Wrong turns**
+- 200.
+- 150.
+- "Each at 86.6 kVA": each is full: 100 kVA; only its useful part is 86.6 kW.
+
+**Why?** Winding current = line current now: 100 kVA unit allows I_n: line capacity √3·V·I_n = 173; before it was √3·V·(√3 I_n) = 300 ✓.
+
+**Use:** emergency after one unit fails; growing village: two now, the third later; motor starters with open-delta autotransformers; voltage measuring with two PTs.
+
+**Weak point:** voltages at the load get slightly unequal.
+
+**Percentages:** 57.7% of the old bank; 86.6% of what the two could do as single units.
+
+**With Y-Δ:** open Y-open Δ: the same 57.7%, needs neutral current through the ground.
+
+**Overload if the old load of 300 stays:** 173%: must be shed in minutes.
 :::remember **57.7 % of the bank, not 66.7 %.**
 ```
 
@@ -13344,6 +14095,22 @@ $\cos 30° = 0.866$
 :::step Real power of each unit.
 $17.32 \times 0.866 = 15.0$ kW
 :::answer $\ans{17.32\ \text{kVA each, at pf 0.866}}$. Check: $15 + 15 = 30$ kW = the load ✓. The tempting answer $30/2 = 15$ kVA is wrong: the units also pass reactive kVA between them.
+:::more **Two carriers, one leaning forward, one backward:** together straight.
+
+**Wrong turns**
+- 15 kVA each.
+- pf 1.
+- One leading and one lagging not mentioned: units at 0.866 **lagging** and 0.866 **leading** ✓.
+
+**Before the fault:** each 10 kVA; now 17.32: +73%: asked: "increase in load of each unit": 73.2%.
+
+**With a load of 0.866 lagging:** angles 30 ± 30: one at pf 1, the other at 0.5: 17.32 × 1 and 17.32 × 0.5 (kW): same as the two wattmeters! ✓ W = V_LI_L cos(30 ∓ φ): the picture is identical.
+
+**Load limit:** 43.3 kVA (√3 × 25).
+
+**Extra copper:** losses for the same load: before 3·(10)² = 300; now 2·(17.32)² = 600: double.
+
+**Reactive exchange:** 8.66 kVAr go round between the two ✓: 17.32² = 15² + 8.66².
 :::remember **Each unit S/√3, used at 86.6 %.**
 ```
 
@@ -14030,6 +14797,24 @@ $0.05 + 0.05 = 0.1\ \Omega$
 :::step $\fx{I_c = (E_1 - E_2)/(Z_1 + Z_2)}$
 $10 \div 0.1 = 100$ A
 :::answer $\ans{I_c = 100\ \text{A}}$, flowing with **no load at all**, just from a 2.3 % voltage mismatch.
+:::more **Two lakes at different heights joined by a short pipe:** water runs, although nobody drinks.
+
+**Wrong turns**
+- 10/0.05 = 200.
+- 435 V as cause.
+- "No load, so no current".
+
+**Bus voltage:** 440 − 100 × 0.05 = 435 ✓ the middle.
+
+**How large is it relative?** On a 100 kVA, 440 V unit (227 A): 44%: eats nearly half of the capacity.
+
+**Direction:** out of the higher one, into the lower one; under load the higher one carries more.
+
+**Nature:** Z is mostly X: the current is nearly pure reactive (for equal phase): loads the windings, no kW except I²R.
+
+**Reason in practice:** taps in different positions: one step 2.5%: therefore tap changers of parallel units are locked together (master-follower).
+
+**With 5% taps apart:** 22 V: 220 A: full rated current for nothing.
 :::remember **I_c = ΔE/(Z₁ + Z₂).**
 ```
 
@@ -14043,6 +14828,24 @@ $0.04 + 0.06 = 0.10$ pu
 :::step $\fx{I_c = (E_1 - E_2)/(Z_1 + Z_2)}$
 $0.01 \div 0.10 = 0.1$ pu
 :::answer $\ans{I_c = 10\ \%\ \text{of full-load current}}$. A 1 % ratio error costs 10 % of the rating. Rule of thumb: the percentage circulating current is the ratio error divided by the sum of the per-unit impedances.
+:::more **A small lie in the voltage, a big one in the current.**
+
+**Wrong turns**
+- 1%.
+- 0.01 × 0.1.
+- 0.01/0.04 = 25%.
+
+**Different ratings?** First to a common base: 6% on 500 kVA is 12% on 1000.
+
+**Loss:** both at 10% of rated current: 1% of the copper loss: harmless; under full load: ±10%: one is at 110 (if in phase), really √(1 + 0.1² + 2 · 0.1 · sin φ): at pf 0.8: 106%.
+
+**Rule limit in standards:** ratio tolerance ±0.5%: circulating 5% for 10% loop.
+
+**Larger impedance** makes parallel work more tolerant: a good side of a "bad" %Z.
+
+**With phase error** instead: 1° = 0.0175 pu: 17% current: active power circles: worse than 1% ratio error.
+
+**Head formula:** ΔV%/(Z₁% + Z₂%) = pu current ✓: 1/10.
 :::remember **1 % error → 10 % current.** Same ratio is a must.
 ```
 
@@ -14071,6 +14874,29 @@ $0.06 + 0.06 = 0.12$ pu
 :::step $\fx{I_c = |E_1 - E_2|/(Z_1 + Z_2)}$
 $1 \div 0.12 = 8.33$ pu
 :::answer $\ans{I_c \approx 8.3 \times \text{full-load current}}$: a short circuit in all but name. The protection would trip at once.
+:::more **Two dancers holding hands while one is a sixth of a turn ahead.**
+
+**Wrong turns**
+- "Same voltage, so fine".
+- 30° taken: 2 sin 15° = 0.518: 4.3 pu: for Yd1 with Yy0: also forbidden.
+- 1/0.06.
+
+**Table**
+
+| angle between | ΔE | current at 6% each |
+|---|---|---|
+| 30° | 0.52 | 4.3 |
+| 60° | 1.0 | 8.3 |
+| 120° | 1.73 | 14.4 |
+| 180° | 2.0 | 16.7 |
+
+**Compare the terminal short circuit:** 1/0.06 = 16.7 pu ✓ equal to 180°.
+
+**Before joining** one measures between the terminals to be joined with a voltmeter: must read 0: here it would show the full line voltage: "phasing out".
+
+**Can Yd1 and Yd11 be made to work together?** Yes: exchange two phases on the HV **and** the matching two on the LV of one: Yd1 becomes Yd11 ✓: favourite question.
+
+**Four must-conditions:** same ratio, polarity, phase order, vector group; wish: same %Z, same X/R.
 :::remember **2E sin(θ/2). Never mix clock groups 1 and 11.**
 ```
 
@@ -14119,6 +14945,23 @@ $600 \times 0.4 = 240$ kVA
 :::step How loaded is each?
 $360 \div 500 = 72\ \%$; $\ 240 \div 300 = 80\ \%$
 :::answer $\ans{S_1 = 360\ \text{kVA},\ S_2 = 240\ \text{kVA}}$. Neither is overloaded. Check: $360 + 240 = 600$ ✓. Notice the **lower-reactance** unit takes more, and the two are not equally loaded (72 % and 80 %), so their per-unit impedances are not equal.
+:::more **Two roads into town:** three lanes and two lanes: cars split 3 : 2.
+
+**Wrong turns**
+- By ratings: 375 : 225.
+- S₁ = S·X₁/ΣX: own instead of the other''s.
+
+**In pu:** Z_b = 400²/500k = 0.32: 6.25%; 400²/300k = 0.533: 5.625% ✓ different: smaller pu → higher loaded (80%) ✓.
+
+**Greatest load:** unit 2 full first at 300/0.4 = 750 kVA; ideal would be 800.
+
+**Current:** 600k/400 = 1500 A: 900 and 600; drop: 900 × 0.02 = 18 V = 600 × 0.03 ✓ same drop: this is the law behind it: equal voltages at both ends.
+
+**Ohms allowed?** Only since both are referred to the same side.
+
+**With resistances:** complex division: example 8.
+
+**If a third one of 0.06 Ω** joins: conductances 50, 33.3, 16.7: shares ½, ⅓, 1/6.
 :::remember **Own share = the other''s X over the sum.**
 ```
 
@@ -14134,6 +14977,23 @@ $720 \times 2 \div 3 = 480$ kVA
 :::step $S_2$.
 $720 \times 1 \div 3 = 240$ kVA
 :::answer $\ans{480\ \text{kVA and } 240\ \text{kVA}}$: both at 80 % of their rating. This is ideal sharing.
+:::more **Two workers of different strength who tire equally:** each at 80%.
+
+**Wrong turns**
+- 360 each: "equal impedance".
+- In ohms they are not equal: the smaller unit has twice the ohms ✓: that is why it takes half.
+
+**Maximum:** 900 kVA: both full together: the ideal.
+
+**Why do makers standardise %Z?** 4 to 5% for distribution, 10 to 15% for power units: so that any two may be put side by side.
+
+**Tolerance:** ±10% of the %Z: small differences are accepted.
+
+**Loss thinking:** at which load should one be switched off? When the saved iron loss exceeds the added copper loss: e.g. two equal units: at S < S_r·√(2P_i/P_cu).
+
+**Quick answers:** share = load × own rating/total rating: only with equal pu.
+
+**If X/R differ slightly:** the currents add as arrows: total capacity a little under 900.
 :::remember **Same pu Z: share by rating.** Ideal.
 ```
 
@@ -14152,6 +15012,24 @@ $900 \times 4 \div 10 = 360$ kVA
 $S_{max} \times 0.6 = 500$
 $S_{max} = 500 \div 0.6 = 833$ kVA
 :::answer $\ans{S_1 = 540\ \text{kVA (overloaded by 8 \%)},\ S_2 = 360\ \text{kVA}}$. The pair can carry only $\ans{833\ \text{kVA}}$, not their combined 1000 kVA, without overloading unit 1.
+:::more **The eager worker gets overloaded first.**
+
+**Wrong turns**
+- S₁ = 900 × 4/10.
+- Max = 1000.
+- Limit by the 6% unit: 500/0.4 = 1250: larger: not the one that binds.
+
+**Rule:** the unit with the **smallest pu impedance** is the one that sets the limit ✓ for any ratings.
+
+**S_max quickly:** 500 × (1 + 4/6) = 833 ✓.
+
+**Remedy:** a small reactor in series with unit 1: +2%: equal sharing: 1000; or accept 8% overload for a few hours (oil is slow).
+
+**Voltage drop** at S_max: 4% × (sin-part).
+
+**Fault level:** both together: 500/0.04 + 500/0.06 = 20.8 MVA: parallel operation raises the short-circuit level: breakers must bear it: reason for running with open bus coupler.
+
+**Ohmic equal?** Same rating: pu and ohms in the same ratio.
 :::remember **S_max: when the weaker-Z unit is full.**
 ```
 
@@ -14175,6 +15053,23 @@ $738.5 \div 1000 = 74\ \%$; $\ 461.5 \div 500 = 92\ \%$
 :::step Unit 2 (the more heavily loaded one) hits 500 kVA first. It always takes 12500/32500 of the total.
 $S_{max} = 500 \times 32500 \div 12500 = 1300$ kVA
 :::answer $\ans{S_1 \approx 738.5\ \text{kVA},\ S_2 \approx 461.5\ \text{kVA};\ S_{max} = 1300\ \text{kVA}}$ (out of 1500 kVA installed). Sense check: the smaller unit has the lower % impedance, so it is the one pushed harder.
+:::more **Give each a weight = how easily × how big,** then share like a cake.
+
+**Wrong turns**
+- 5% and 4% used without base: 533 : 667.
+- Unit 1 as limit, "as it carries more kVA".
+
+**On one base** (1000 kVA): 5% and 8%: shares 8/13 and 5/13 ✓ 738.5, 461.5: the usual textbook way: same.
+
+**Weights = short-circuit MVA** 20 and 12.5 ✓: "load shares go as fault levels": a beautiful sentence to remember.
+
+**S_max = 1300** of 1500: 87% usable.
+
+**Check the pu loading ratio:** 0.7385/0.923 = 0.8 = 4%/5% ✓: loadings are inverse to pu impedances.
+
+**What if ratios differ too?** Add circulating current: example 9.
+
+**In stations** one asks for new units with the same or a slightly **higher** %Z than the bigger old one: then the big one fills first: better use.
 :::remember **Weight = S_rated/Z_pu.** The smaller Z_pu fills first.
 ```
 
@@ -14219,6 +15114,20 @@ $P_1 = 377.1 \times \cos 45.0° = 377.1 \times 0.7071 = 266.7$ kW
 $P_2 = 430.0 \times \cos 29.75° = 430.0 \times 0.8682 = 373.3$ kW
 :::answer $\ans{S_1 = 377.1\ \text{kVA at pf 0.707},\ S_2 = 430.0\ \text{kVA at pf 0.868}}$.
 Check: $266.7 + 373.3 = 640$ kW $= 800 \times 0.8$ ✓. But $377.1 + 430.0 = 807.1$ kVA, more than the 800 kVA load: the mismatch in X/R wastes 7 kVA of capacity.
+:::more **Two rowers pulling with slightly different rhythm:** together a bit less than the sum of their pulls.
+
+**Wrong turns**
+- Shares by sizes only: 374/426 without angles: near.
+- S₁ with Z₁ on top.
+- kW and kVA added straight: 377 + 430 = 807 > 800 ✓ must be a bit more.
+
+**Unit 2:** 5.099/9.487 = 0.5375: 430 kVA at −36.87 + 7.12 = −29.75°: pf 0.868; unit 1: pf 0.707: kW 266.7 + 373.3 = 640 ✓; kVAr 266.7 + 213.3 = 480 ✓.
+
+**Who gets the kW?** The unit with less reactance (more R) takes more kW: similar to a generator with less X.
+
+**How bad is it?** Extra 7 kVA of 800: under 1%: X/R of 5 and 2 is a great difference, still harmless: so "same X/R" is only a wish, not a must.
+
+**Head check:** the angles of S₁ and S₂ differ by angle(Z₂) − angle(Z₁) = −15.3° ✓.
 :::remember **Unlike X/R: the kVA add to more than the load.**
 ```
 
@@ -14259,6 +15168,26 @@ $|I_1| = \sqrt{80^2 + 70^2} = \sqrt{11300} = 106.3$ A
 $80 - j60 + j10 = 80 - j50$
 $|I_2| = \sqrt{80^2 + 50^2} = \sqrt{8900} = 94.3$ A
 :::answer $\ans{|I_1| \approx 106.3\ \text{A},\ |I_2| \approx 94.3\ \text{A}}$. Without the 10 V mismatch each would carry 100 A. The circulating current is purely reactive here (the loop is a pure reactance), so it adds to the reactive part of one unit''s current and takes it from the other''s.
+:::more **Two people carry a table evenly, and besides one pushes the other.**
+
+**Wrong turns**
+- Circulating current added as number: 110 and 90.
+- 10/0.5 = 20.
+- Real instead of −j.
+
+**By node equation:** bus voltage V: (E₁ − V)/j0.5 + (E₂ − V)/j0.5 = I ✓ same result: superposition is quicker.
+
+**Without the load:** ±10 A only.
+
+**At pf 1:** 100 − j10: 100.5 both sizes equal: the circulating reactive current hardly matters: the lower pf, the worse.
+
+**Which one is hotter?** Unit 1: (106.3/100)² = +13% loss.
+
+**Cure:** put the taps equal; or if desired: use it on purpose: to shift VArs between two units.
+
+**Sum check:** 80 − j70 + 80 − j50 = 160 − j120 ✓.
+
+**With 100 V difference** (as a mistake of a tap position in HV): 100 A more: dangerous.
 :::remember **I₁ = share + I_c, I₂ = share − I_c.**
 ```
 
@@ -14497,6 +15426,26 @@ $10$ A
 :::step Common part carries the difference.
 $12.5 - 10 = 2.5$ A
 :::answer Series part $\ans{10\ \text{A}}$; common part only $\ans{2.5\ \text{A}}$. A two-winding transformer would need a full 12.5 A secondary.
+:::more **A staircase used by both floors:** only the difference of the crowds walks in the lower part.
+
+**Wrong turns**
+- 22.5: added.
+- Common 12.5.
+- S/50 = 50 A.
+
+**Direction:** the common part''s current flows **against** the input: it helps to feed the load ✓.
+
+**Ampere-turns:** series 50 V-part × 10 A = 500; common 200 × 2.5 = 500 ✓ balance.
+
+**So the transformed part** is 500 VA = 20% ✓ (1 − k).
+
+**Compare a potential divider** (resistors): it would waste 500 W.
+
+**Danger:** if the common part breaks, the load gets the full 250 V; and no isolation: at 11 kV/230 V an autotransformer would be deadly: only for near voltages.
+
+**Step-up 200 → 250:** the same currents, reversed.
+
+**Variac:** sliding contact: k from 0 to 1.17.
 :::remember **Common = I₂ − I₁.**
 ```
 
@@ -14538,6 +15487,28 @@ $200 \div 230 = 0.87$
 :::step Saving equals $k$.
 $0.87 = 87\ \%$
 :::answer $\ans{87\ \%\ \text{saving}}$. Only 13 % of the copper is needed, because the two voltages are close.
+:::more **If the step is low, a small stone is enough.**
+
+**Wrong turns**
+- 13%.
+- 30/200.
+- 200/230 for step-up turned: always low/high ✓.
+
+**Why the fraction k?** Copper ∝ turns × current: series (230 − 200)·I₁, common 200·(I₂ − I₁): each (1 − k) of the two-winding''s: ✓.
+
+**Table**
+
+| ratio | saving |
+|---|---|
+| 1.1 : 1 | 91% |
+| 2 : 1 | 50% |
+| 10 : 1 | 10% |
+
+So beyond 2 or 3 : 1 it is hardly worth it: isolation counts more.
+
+**Also smaller:** iron, losses, leakage reactance (× (1 − k)): so better regulation, but larger short-circuit currents: a disadvantage asked in theory.
+
+**Where?** 400/220 kV grid transformers (k = 0.55), starters, 110/230 V travel adapters, voltage stabilisers at home.
 :::remember **Saving = V_low/V_high.**
 ```
 
@@ -14574,6 +15545,24 @@ $0.8 \times 40 = 32$ kVA
 $40000 \div 500 = 80$ A
 $100 \times 80 = 8000$ VA ✓
 :::answer $\ans{8\ \text{kVA transformed},\ 32\ \text{kVA conducted}}$. A two-winding transformer of only 8 kVA has enough iron and copper for this job.
+:::more **Of 40 travellers 32 walk through the open door, only 8 need the ferry.**
+
+**Wrong turns**
+- 32 transformed.
+- 40 × 400/500 as "output".
+- 20% of 500.
+
+**Nameplate thinking:** windings 100 V/80 A and 400 V/20 A: 8 kVA two-winding ✓.
+
+**Conducted** = V₂ × I₁ = 400 × 80 = 32 ✓; transformed = V₂ × (I₂ − I₁) = 400 × 20 = 8 ✓: two formulas that say what they mean.
+
+**If one wants galvanic isolation:** full 40 kVA iron.
+
+**For step-up** the same with low = input.
+
+**Growth:** at 500 to 490 V: only 0.8 kVA for 40 kVA load: a voltage stabiliser for ±10% needs just a tenth of the load''s size: economical!
+
+**Loss:** 8 kVA unit with 97%: 240 W: on 40 kVA: 99.4% ✓ example 7.
 :::remember **Transformed (1 − k), conducted k.**
 ```
 
@@ -14609,6 +15598,20 @@ $1250 \times 80 = 100{,}000$ VA
 $100000 \div 1000 = 100$ A; $\ 100 - 80 = 20$ A
 $20000 \div 1000 = 20$ A rated ✓
 :::answer $\ans{100\ \text{kVA}}$: **five times** the two-winding rating. Only 20 kVA is transformed; 80 kVA is conducted. Check with $S_{2w}/(1 - k)$: $k = 1000/1250 = 0.8$, so $20/0.2 = 100$ ✓.
+:::more **The same two bricks, stacked instead of side by side:** a taller wall.
+
+**Wrong turns**
+- 25 kVA: 1250 × 20 A: current of the wrong winding.
+- 20 × 1250/1000.
+- Order of windings: with the 1000 V in series: 1250/250 V: 1250 × 20 = 25 kVA: another possible connection ✓: read the wanted voltages.
+
+**Other connections** of this transformer: 1250/1000: 100 kVA; 1250/250: 25; subtractive 1000/750: 750 V × 80 A = 60 kVA, output 60 A at 1000 V, the 1000 V winding carries 20 A.
+
+**Insulation:** the 250 V winding now stands at 1000 to 1250 V above earth: an ordinary transformer may not bear it: practical limit.
+
+**Formula:** S_auto = S·(high)/(high − low) = 20 × 5 ✓.
+
+**Short-circuit %Z:** 5% becomes 1% on the new rating.
 :::remember **S_auto = V_high × I of the series winding.**
 ```
 
@@ -14624,6 +15627,24 @@ $50$ A
 :::step $\fx{S_{auto} = V_{out} \times I_{series}}$
 $2640 \times 50 = 132{,}000$ VA
 :::answer $\ans{132\ \text{kVA}}$ (eleven times the two-winding rating, since $1 - k = 240/2640 = 1/11$)
+:::more **A booster:** ten per cent more voltage from a small helper.
+
+**Wrong turns**
+- 2400 × 50 = 120: input voltage with series current: input current is 55 A: 2400 × 55 = 132 ✓.
+- 13.2.
+- 5 A used.
+
+**Currents:** output 50, input 55, common 5 A ✓ = 12,000/2400.
+
+**Conducted** 120, transformed 12 ✓.
+
+**Bucking instead** (2160 V output): series winding reversed: 2160 × 50 = 108 kVA, input 2400 × 45 = 108 ✓: factor 9.
+
+**Practice:** long rural lines with sagging voltage: +5 or +10% boosters: standard use.
+
+**Losses** stay those of 12 kVA: efficiency at 132 kVA: 99.8%.
+
+**General for boost:** S/(1 − k) = S(1 + a) with a = 2400/240 = 10: 11 ✓; for buck: S(a − 1) = 9 S ✓: two quick formulas: a + 1 and a − 1.
 :::remember **S_auto = S/(1 − k).**
 ```
 
@@ -14664,6 +15685,26 @@ $20000 \div 500 = 40$ A
 $50 - 40 = 10$ A
 $5000 \div 500 = 10$ A rated ✓
 :::answer $\ans{V_1 = 400\ \text{V},\ I_2 = 40\ \text{A},\ 20\ \text{kVA}}$. Had the dots been at the same end (additive), $V_1$ would be 600 V and the input $600 \times 50 = 30$ kVA.
+:::more **Two people pull a rope in opposite directions:** only the difference moves.
+
+**Wrong turns**
+- 600 V.
+- 25 kVA: 5 × 5.
+- I₂ = 60: the sum.
+
+**Dots:** joined at the same marks: voltages oppose ✓; joined dot to no-dot: they add.
+
+**It steps up:** 400 → 500 V: output 40 A.
+
+**Common winding:** 10 A: direction: from the joint through 500 V back ✓ ampere-turns: 100 × 50 = 500 × 10 ✓.
+
+**S_auto:** 20 = 5(a − 1) with a = 5 ✓.
+
+**Additive:** 600/500: 30 kVA = 5(a + 1) ✓.
+
+**A dangerous mistake in the laboratory:** wrong polarity: one expects 600 V rating and connects 600 V: windings made for a sum of 400 get 1.5 times the flux: saturation, fuse.
+
+**Test of polarity first:** join one end of each, apply low voltage, measure across the others: sum or difference.
 :::remember **Subtractive: V_low = 500 − 100.** Check the common winding too.
 ```
 
@@ -14685,6 +15726,22 @@ $100 + 0.619 = 100.619$ kW
 :::step $\fx{\eta = \text{output}/\text{input}}$
 $100 \div 100.619 = 0.9938$
 :::answer $\ans{\eta \approx 99.4\ \%}$. The losses are now spread over five times the output.
+:::more **The same toll for a bus as for a car:** per passenger it hardly counts.
+
+**Wrong turns**
+- 97 × 5.
+- Losses × 5.
+- 99.4 also at other pf: at 0.8: 80/80.62 = 99.2%.
+
+**Per-unit loss:** 3.09% × (1 − k) = 0.62% ✓: general: loss pu, R pu and X pu all × (1 − k): one rule for efficiency, regulation and short-circuit current.
+
+**Loss split:** if iron = copper = 0.31 kW each: maximum efficiency at the same winding currents.
+
+**What does one pay for it?** Short-circuit current 5 times higher in pu; no isolation; the LV side sees HV surges.
+
+**Grid example:** 315 MVA, 400/220 kV: transformed only 142 MVA: saves some hundred tonnes: this is why all 400/220 kV units in India are autotransformers.
+
+**Check:** 100/(100 + 0.619) ✓.
 :::remember **Same losses, more output: better η.**
 ```
 

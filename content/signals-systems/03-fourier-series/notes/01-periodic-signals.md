@@ -64,6 +64,22 @@ $T = \dfrac{2}{0.8}$
 $\ans{T = 2.5\ \text{s}}$
 :::answer
 2.5 s. Sense check: $0.8\pi \times 2.5 = 2\pi$, one full turn ✓. The 8 and the $\pi/4$ play no part. A common wrong answer is 1.25 s, which comes from using $\pi/\omega$.
+:::more **A wheel that turns 0.4 times a second:** how long for one turn?
+
+**Wrong turns**
+- 1.25: π/ω.
+- 0.8 taken as Hz: 1.25 again: f is 0.4 Hz.
+- 8 or π/4 put into it.
+
+**Safest thinking:** "ω·T = 2π": put the T of each option in: only one gives a full turn.
+
+**Shift in time:** π/4 is one eighth of a turn: 2.5/8 = 0.3125 s earlier: phase ↔ time.
+
+**Change one thing:** sin(0.8t): without π: T = 7.85 s. In mixed sums (0.8π and 0.8) no common period exists: watch the π.
+
+**|x(t)|:** half the period: 1.25 s: then the wrong answer becomes right.
+
+**Discrete:** sin(0.8πn): 2π/0.8π = 2.5: not whole: N = 5 (two turns): in discrete time the period must be a whole number: the usual follow-up trap. sin(0.8n): never periodic.
 :::remember **T = 2π/ω.** Size and phase do not matter.
 ```
 
@@ -87,6 +103,22 @@ $T = \dfrac{2\pi}{6}$
 $\ans{T = \dfrac{\pi}{3} \approx 1.05\ \text{s}}$
 :::answer
 $\pi/3$ s, not $2\pi/3$ s. Sense check: $\cos 3t$ itself has period $2\pi/3$; squaring halves it ✓. The constant $\tfrac12$ does not affect the period.
+:::more **A pendulum seen as "how far from the middle":** left and right count alike: twice as often.
+
+**Wrong turns**
+- 2π/3.
+- π/6: halved twice.
+- cos²(3t) = cos(9t²).
+
+**Check by values:** t = 0: 1; t = π/6: cos² 90° = 0; t = π/3: cos² 180° = 1 ✓ again at the start.
+
+**Powers:** even powers halve the period, odd ones (cos³) keep it: cos³θ = (3 cos θ + cos 3θ)/4: the fundamental is still there.
+
+**Mean:** ½; rms of cos²: √(3/8) = 0.612.
+
+**Where?** Power of an ac current: i²R pulses at 100 Hz with 50 Hz mains; torque of a single-phase motor; brightness of a lamp.
+
+**|cos 3t|:** also π/3: same period, other shape: corners, so endless harmonics; cos² has only one: the smoothest way of making all positive.
 :::remember **cos² θ = (1 + cos 2θ)/2.**
 ```
 
@@ -159,6 +191,22 @@ $100/100 = 1,\quad 300/100 = 3,\quad 500/100 = 5$
 $T_0 = 2\pi/100 = 0.0628$ s
 :::answer
 $\omega_0 = 100$ rad/s. The terms are the 1st, 3rd and 5th harmonics. A common wrong answer is 1500, which is the LCM of the frequencies: the LCM belongs to the **periods**, the HCF to the **frequencies**.
+:::more **Three staircases with steps of 100, 300 and 500 cm:** the smallest step fitting all is 100.
+
+**Wrong turns**
+- 1500.
+- 300: the mean.
+- π/4 thought to disturb the period: phases never do.
+
+**If the 100 term were missing:** 300 and 500: HCF 100 all the same: 3rd and 5th harmonics without the first.
+
+**With 100, 300 and 450:** HCF 50: harmonics 2, 6, 9.
+
+**What else is asked of this signal?** rms: √((900 + 100 + 36)/2) = 22.8 V; THD = √(100 + 36)/30 = 38.9%; power in 1 Ω: 518 W.
+
+**What kind of wave?** Only odd harmonics: upper and lower half mirror each other (half-wave symmetry): typical for power systems: transformers and rectifiers make odd ones.
+
+**HCF of decimals:** 0.4 and 0.6: take them times 10: 4 and 6: 2 → 0.2.
 :::remember **HCF; each one ÷ HCF = its harmonic.**
 ```
 
@@ -180,6 +228,26 @@ $\ans{T_0 = 1\ \text{s}}$
 $2\pi$ rad/s, and $2\pi/2\pi = 1$ s ✓
 :::answer
 1 s. Sense check: in 1 s the first term does 2 cycles and the second does 3, both whole numbers ✓.
+:::more **Two bells ring every ½ and every ⅓ minute:** together every full minute.
+
+**Wrong turns**
+- LCM of 4 and 6 = 12: LCM of frequencies.
+- 1/6: product.
+- ½ + ⅓.
+
+**Rule for fractions:** LCM of tops/HCF of bottoms: LCM(1, 1)/HCF(2, 3) = 1/1 ✓.
+
+**By Hz:** 2 Hz and 3 Hz: HCF 1 Hz: T = 1 s: the shortest way: first turn everything to hertz.
+
+**Harmonics:** 2nd and 3rd; none at 1 Hz.
+
+**When the π is only in one:** sin 4πt + cos 6t: ratio irrational: never repeats.
+
+**Difference of phase** or sine/cosine do not matter.
+
+**Power** ½ + ½ = 1.
+
+**In music:** 200 and 300 Hz: a fifth: the ear hears a "missing" ground tone of 100 Hz: this very effect is used in small loudspeakers.
 :::remember **LCM of the periods: LCM of the tops over HCF of the bottoms.**
 ```
 
@@ -201,6 +269,23 @@ $T_0 = 2\pi\times6 = \ans{12\pi\ \text{s}}$
 $\text{LCM}(6\pi, 4\pi) = 12\pi$ ✓
 :::answer
 $\omega_0 = 1/6$ rad/s, $T_0 = 12\pi \approx 37.7$ s. The two terms are the **2nd** and **3rd** harmonics. There is no term at $\omega_0$ itself, and that is fine: the fundamental frequency is about how often the **whole** sum repeats.
+:::more **Two gear wheels that mark the same spot only after 12π seconds.**
+
+**Wrong turns**
+- 5/6: added.
+- ½ − ⅓ = 1/6: here right by chance; for ⅕ and ½ it gives 3/10 against the true 1/10: so do not subtract.
+- LCM of ⅓ and ½ = 1.
+- "Not periodic, as the fundamental is missing".
+
+**General for fractions:** HCF of tops/LCM of bottoms: HCF(1, 1)/LCM(3, 2) = 1/6 ✓.
+
+**Compare with the last example:** there times, here frequencies: two rules that mirror each other: learn one, turn it for the other.
+
+**Fourier series here:** b₂ = 1, a₃ = 1; all others 0.
+
+**Exam trap:** "the fundamental component": size 0; "fundamental frequency": 1/6: two different things.
+
+**Hertz:** 0.0265 Hz.
 :::remember **HCF of ⅓ and ½ is 1/6. Same bottom first.**
 ```
 
@@ -224,6 +309,21 @@ $\omega_0 = 1$ rad/s
 $\ans{T_0 = 2\pi\ \text{s}}$
 :::answer
 $2\pi$ s. Sense check: the factor periods are $\pi$ and $2\pi/3$; their LCM is also $2\pi$ ✓.
+:::more **Two tones multiplied:** a slow one that beats and a quick one.
+
+**Wrong turns**
+- HCF of 2 and 3 = 1: right number, by luck! For sin 2t · cos 4t: HCF 2: T = π, by sums: 6 and 2: HCF 2 ✓; for sin 3t · cos 3t: ½ sin 6t: HCF(3, 3) = 3 would say 2π/3, true π/3 ✗. So always turn it into a sum.
+- Period 2π/6.
+
+**Four formulas:** sin·cos → sines; cos·cos → ½[cos(A − B) + cos(A + B)]; sin·sin → ½[cos(A − B) − cos(A + B)].
+
+**Where?** Amplitude modulation: carrier × message: two side bands; single-phase power; mixer in a radio.
+
+**Mean value:** 0: unequal frequencies; for equal ones a constant remains.
+
+**Triple products** (sin t · cos 2t · cos 4t): take two of them first, then the third, step by step.
+
+**Spectrum:** lines at 1 and 5, heights ½.
 :::remember **sin A cos B = ½[sin(A + B) + sin(A − B)].**
 ```
 
@@ -243,6 +343,24 @@ $5$: rational, periodic, $T = 2\pi$ s
 irrational: **not periodic**
 :::answer
 (A), (B), (C) are periodic; only (D) is not. A $\sqrt3$ in **both** terms (as in B) cancels in the ratio, so it does no harm. A $\sqrt3$ in only **one** term (as in D) spoils it. In the same way $\sin\pi t + \sin t$ has ratio $\pi$, so it is not periodic.
+:::more **Two walkers whose step lengths have no common measure** never step in line again.
+
+**Wrong turns**
+- (B) rejected because √3 is irrational.
+- (D) approximated by 1.732 = 433/250: then "periodic": in theory no.
+- (A) treated as two terms with problems.
+
+**Quick test:** divide both frequencies: fraction → yes.
+
+**Three terms:** each pair must be rational: 1, 2, √3: no.
+
+**Almost periodic:** (D) comes as near to its start as one likes, but never exactly.
+
+**In practice** every measured frequency is a rational number with a tolerance: question of theory; but beat patterns of two generators not synchronised look just so.
+
+**Constant + periodic:** periodic. **e^(−t) sin t, sin t · u(t):** not periodic: must repeat for all time, also the past: other favourite options.
+
+**Product or chirp sin(t²):** not periodic.
 :::remember **√3 in both: fine. In one only: not periodic.**
 ```
 

@@ -63,6 +63,26 @@ $V_2$, the voltage across $Z_2$
 $V_2I\cos(\text{angle of } Z_2)$
 :::answer
 The power consumed by $Z_2$.
+:::more **A judge who hears two witnesses:** he multiplies what he is told, whatever it belongs to.
+
+**Wrong turns**
+- Power of Z₁ + Z₂: this would need the pressure coil across both.
+- Current of the pressure coil thought important.
+- cos of the total angle instead of Z₂'s angle.
+
+**Other wirings**
+
+| pressure coil across | reading |
+|---|---|
+| Z₁ | power of Z₁ |
+| both | total power |
+| a point where current is not the CC's | something without meaning |
+
+**In the exam** the odd wirings are asked: current coil in line 1, pressure coil between lines 2 and 3: reads V_L I_L sin φ: **reactive** power (× √3 = total Q): by the same rule: find the two phasors, take the angle between.
+
+**Sign:** if the angle is above 90°, the needle goes backward: reverse one coil and count it negative.
+
+**Numbers:** 100 V on Z₂, 5 A, 60°: 250 W.
 :::remember **Reading = V_pc · I_cc · cos of the angle between.**
 ```
 
@@ -92,6 +112,22 @@ $\tfrac12E_3I_3\cos\phi_3$
 contributes 0
 :::answer
 $P = \tfrac12\left[E_1I_1\cos\phi_1 + E_3I_3\cos\phi_3\right]$.
+:::more **Dancers make a pair only if they follow the same music.**
+
+**Wrong turns**
+- E₁I₃ terms counted: over a period they average to zero.
+- RMS values with the ½ as well.
+- 5th term ½ · 0 forgotten to be written as 0, or guessed as I₅²R.
+
+**DC too:** if v has 10 V dc and i 2 A dc: + 20 W: no ½.
+
+**Example:** v = 100 sin ωt + 20 sin 3ωt; i = 10 sin(ωt − 60°) + 2 sin(3ωt): ½(100 × 10 × 0.5) + ½ × 40 = 270 W.
+
+**And the pf?** P/(V_rms I_rms): I₅ makes I_rms larger and so the pf smaller, although it brings no power: distortion.
+
+**Does a wattmeter show it rightly?** A dynamometer type yes, as it forms the true average; a rectifier or moving-iron pair with cos φ no.
+
+**In the grid** the voltage is nearly a pure sine: so harmonics of the current carry (almost) no power: only the fundamental counts: P = V·I₁·cos φ₁: base of rectifier calculations.
 :::remember **Same frequency only, ½ V_m I_m cos φ.**
 ```
 

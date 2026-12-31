@@ -58,6 +58,24 @@ $E[X] = \dfrac{1 + 2 + \dots + 6}{6} = \dfrac{21}{6} = 3.5$
 :::step Mean square.
 $E[X^2] = \dfrac{1 + 4 + 9 + 16 + 25 + 36}{6} = \dfrac{91}{6}$
 :::answer $\ans{\operatorname{Var}(X) = \dfrac{91}{6} - 3.5^2 = \dfrac{35}{12} \approx 2.92}$
+:::more **A plank with six equal weights:** it balances at 3.5, where no weight stands.
+
+**Wrong turns**
+- 3: "the middle number".
+- Var = 91/6 = 15.2: mean² not subtracted.
+- σ and variance mixed: σ = 1.71.
+
+**Formula for 1 to n:** mean (n + 1)/2, variance (n² − 1)/12: 35/12 ✓.
+
+**Two dice:** mean 7, variance 35/6: add (independent).
+
+**Changed scale:** 10X + 3: mean 38, variance 100 × 2.92; the +3 does nothing.
+
+**E[X²] ≠ (E[X])²:** difference is just the variance: never negative: check.
+
+**In ac language:** mean = dc, E[X²] = rms², variance = ac power ✓: 15.17 = 12.25 + 2.92.
+
+**A game:** pay 3.5 for one throw: fair.
 :::remember **Var = E[X²] − (E[X])².**
 ```
 
@@ -73,6 +91,23 @@ $E[X] = \displaystyle\int_0^2 x\cdot\tfrac{x}{2}\,dx = \dfrac{8}{6} = \dfrac43$
 :::step Probability.
 $P(X < 1) = \displaystyle\int_0^1 \tfrac{x}{2}\,dx = \tfrac14$
 :::answer $\ans{k = \tfrac12, \; E[X] = \tfrac43, \; P(X < 1) = \tfrac14}$
+:::more **A sand heap that grows to the right:** its centre lies right of the middle.
+
+**Wrong turns**
+- k = 1.
+- E = 1: middle of 0 and 2.
+- P(X < 1) = ½.
+- f(2) = 1 read as probability: a density may even be above 1.
+
+**Geometry:** triangle: area ½ · 2 · 2k = 1 ✓; centre at ⅔ of the base: 4/3 ✓; left half is a quarter of the area ✓: no integral needed.
+
+**CDF:** x²/4: median √2 = 1.41; mean 1.33; mode 2.
+
+**Variance:** E[X²] = 2; 2 − 16/9 = 2/9.
+
+**Exactly X = 1:** 0: only intervals have probability: so < or ≤ is the same.
+
+**Mechanical twin:** mass, centre of gravity, moment of inertia = 1, mean, variance.
 :::remember **∫f = 1 first.**
 ```
 
@@ -84,6 +119,24 @@ A noise voltage is uniform between $-2$ V and $+2$ V. Find its rms value.
 :::step Mean square.
 $E[V^2] = \displaystyle\int_{-2}^{2} v^2 \cdot \tfrac14\,dv = \tfrac14 \cdot \dfrac{16}{3} = \dfrac43$
 :::answer $\ans{\text{rms} = \sqrt{4/3} = \dfrac{2}{\sqrt3} \approx 1.155 \text{ V}}$. In general, uniform on $(-a, a)$ has rms $\dfrac{a}{\sqrt3}$.
+:::more **An uneasy needle that visits all values equally often.**
+
+**Wrong turns**
+- 0: mean.
+- 1: mean of |V|.
+- 4/√3; (b − a)²/12 = 16/12 = 4/3 ✓ the same.
+
+**Known brothers:** sawtooth and triangle of peak a: rms a/√3: same value distribution ✓; sine a/√2; square a.
+
+**Quantisation noise** of an A/D converter: uniform ±½ step: Δ/√12: gives "6 dB per bit": communication and digital chapters.
+
+**With dc of 3 V:** rms = √(9 + 4/3) = 3.21.
+
+**Power in 1 Ω:** 1.33 W.
+
+**P(|V| > 1.155)** = 42%.
+
+**Sum of two such noises** (independent): rms × √2; not double: as powers add.
 :::remember **Uniform ±a: a/√3.**
 ```
 
@@ -95,6 +148,21 @@ A bus comes every 10 minutes. You arrive at a random time. Find your expected wa
 :::step The wait is uniform between 0 and 10.
 $E = \dfrac{0 + 10}{2}$
 :::answer $\ans{5 \text{ minutes}}$. If part of a cycle gives no wait at all, split the cycle: $E = \sum P(\text{part}) \times (\text{average wait in that part})$.
+:::more **Come when you like: on average you wait half a bus.**
+
+**Wrong turns**
+- 10.
+- 0 or random.
+
+**With uneven gaps:** buses at 0, 5, 20 (gaps 5 and 15): you hit the long gap with ¾: wait = ¼ · 2.5 + ¾ · 7.5 = 6.25: more than half of the mean gap (5): "the bus is always late" has a mathematical reason ✓.
+
+**The GATE version (2006/2017 type):** red 2 min, green 1 min: wait = P(red) · half the red: (2/3) · 1 = 0.67 min.
+
+**Chance to wait more than 7 min:** 0.3.
+
+**If buses come completely at random** (exponential, mean 10): expected wait 10, not 5: no memory.
+
+**E of a function:** wait = 10 − t: straight function: E passes through: 10 − 5 ✓.
 :::remember **Half the interval.**
 ```
 
@@ -118,6 +186,24 @@ $F_Y(y) = P(\sqrt X \le y) = P(X \le y^2) = y^2$
 :::step Differentiate.
 $f_Y(y) = 2y$
 :::answer $\ans{f_Y(y) = 2y, \; 0 < y < 1}$. Check: $\int_0^1 2y\,dy = 1$.
+:::more **A rubber band stretched unevenly:** where it is stretched much, the marks get thin.
+
+**Wrong turns**
+- √f = 1.
+- f_Y = √y.
+- E[Y] = √(½) = 0.707: the mean of a root is not the root of the mean: ∫2y² = ⅔.
+
+**By the slope formula:** f_Y = f_X · |dx/dy| = 1 · 2y ✓.
+
+**Sense:** X < 0.25 (a quarter of all) becomes Y < 0.5: so little sits below 0.5 ✓.
+
+**Use:** computers make uniform numbers; with F⁻¹ each other distribution: −ln(1 − U)/λ: exponential.
+
+**Y = X²:** f = 1/(2√y): infinite at 0, area 1.
+
+**Same 2y as max of two uniforms** ✓ (max < y: y²): two different stories, one density.
+
+**Not one-to-one** (Y = X² on −1 to 1): add both branches.
 :::remember **CDF first, then differentiate.**
 ```
 
@@ -141,6 +227,22 @@ $P(X = 1) = 0.2 + 0.4 = 0.6$
 :::step Conditional chance of $Y = 1$.
 $P(Y = 1 \mid X = 1) = \dfrac{0.4}{0.6} = \dfrac23$
 :::answer $\ans{E[Y \mid X = 1] = 0 \cdot \tfrac13 + 1 \cdot \tfrac23 = \tfrac23}$
+:::more **One row of the table becomes the whole world.**
+
+**Wrong turns**
+- 0.4.
+- E[Y] = 0.7.
+- Column instead of row.
+
+**The other row:** 0.3/0.4 = ¾. Then E[Y] = 0.4 · ¾ + 0.6 · ⅔ = 0.7 ✓: law of total mean: a check.
+
+**Independent?** P(X=1)P(Y=1) = 0.6 · 0.7 = 0.42 ≠ 0.4: slightly dependent; covariance 0.4 − 0.42 = −0.02.
+
+**Correlation:** −0.02/√(0.24 · 0.21) = −0.09.
+
+**For a pdf:** f(y | x) = f(x, y)/f_X(x): the same, sums become integrals: region limits careful.
+
+**Prediction:** the best guess of Y when X is known is exactly E[Y | X]: base of regression and Kalman filter.
 :::remember **Divide by the row's sum.**
 ```
 
@@ -154,6 +256,21 @@ $E[X^2] = 5$, $E[Y^2] = 4$, $E[XY] = 2$. Find $\alpha$ that makes $E[(X - \alpha
 :::step Set the derivative with respect to $\alpha$ to 0.
 $-4 + 8\alpha = 0$
 :::answer $\ans{\alpha = \tfrac12}$, which is $\dfrac{E[XY]}{E[Y^2]} = \dfrac24$.
+:::more **The shadow of X on Y:** how much of Y is in X?
+
+**Wrong turns**
+- 1; 0.4 = 2/5.
+- Minimum value forgotten if asked: 5 − 2 + 1 = 4.
+
+**Geometry:** treat X and Y as arrows with "dot product" E[XY]: α = X·Y/Y·Y ✓ projection; the rest stands at right angles: E[(X − αY)Y] = 2 − 2 = 0 ✓.
+
+**It is least squares** through the origin; with a constant: covariance/variance.
+
+**Echo canceller, noise reduction, adaptive filter:** find α that takes the disturbance Y out of X.
+
+**Minimum:** E[X²] − (E[XY])²/E[Y²] ✓ 5 − 1 = 4.
+
+**Must be ≥ 0:** (E[XY])² ≤ E[X²]E[Y²]: Cauchy-Schwarz: 4 ≤ 20 ✓: a test for given data.
 :::remember **α = E[XY]/E[Y²].**
 ```
 

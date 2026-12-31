@@ -90,6 +90,22 @@ $10^2 = 100$
 :::step Multiply. $\fx{R_2' = R_2(N_1/N_2)^2}$
 $0.02 \times 100 = 2\ \Omega$
 :::answer $\ans{R_2' = 2\ \Omega}$. Check by power: at 100 A in the 200 V winding the loss is $100^2 \times 0.02 = 200$ W; the referred current is 10 A, and $10^2 \times 2 = 200$ W ✓.
+:::more **Changing money:** the value stays, the number on the notes changes.
+
+**Wrong turns**
+- × 10: ratio not squared.
+- ÷ 100: wrong direction.
+- Voltages referred with a², too: V × a, I ÷ a, Z × a².
+
+**Which way?** The high side always has the bigger ohms ✓.
+
+**In pu no referring at all:** 0.02/(200²/20,000 = 2 Ω) = 0.01; 2/(2000²/20,000 = 200) = 0.01 ✓ equal: the reason why power engineers love pu.
+
+**Impedance matching:** 8 Ω loudspeaker to 800 Ω amplifier: a = 10: the same rule used on purpose.
+
+**Series capacitor on one side:** X × a² means C ÷ a².
+
+**Current transformer:** ratio 1/20: burden 1 Ω seen from the bar: 0.0025 Ω: that is why it does not disturb.
 :::remember **To the HV side × a², to the LV side ÷ a².**
 ```
 
@@ -126,6 +142,24 @@ $4 + 4 = 8\ \Omega$
 $4 \div 100 = 0.04\ \Omega$
 $8 \div 100 = 0.08\ \Omega$
 :::answer $\ans{R_{01} = 4\ \Omega,\ X_{01} = 8\ \Omega;\ R_{02} = 0.04\ \Omega,\ X_{02} = 0.08\ \Omega}$
+:::more **All bills into one currency, then add.**
+
+**Wrong turns**
+- 2 + 0.02 = 2.02.
+- R₀₂ = R₁ + R₂.
+- Back with ÷10.
+
+**Direct for LV:** 2/100 + 0.02 = 0.04 ✓.
+
+**Good design:** both windings with equal pu resistance: 2 and 2 ✓: equal losses in both.
+
+**dc or ac?** R measured with dc is smaller: skin and stray effects add 10 to 20% in large units.
+
+**Leakage X** depends on the space between the windings: far apart: large X, small short-circuit current; close: small X, good regulation: the maker can choose: arc furnace transformers get large X.
+
+**In per cent:** 4 × 10/2000 = 2%; 8 × 10/2000 = 4% ✓ next examples.
+
+**Short-circuit current on the HV side:** 2000/8.94 = 224 A = 22 times rated.
 :::remember **R₀₁ = R₁ + a²R₂.** Same for X.
 ```
 
@@ -149,6 +183,22 @@ $4.950 \times 400 = 1980$ V
 :::step Back to the LV side: divide by 10.
 $1980 \div 10 = 198$ V
 :::answer $\ans{V_2 \approx 198\ \text{V}}$ (instead of 200 V at no load). Sense check: the resistive drop is $4.95 \times 4 \approx 20$ V on the HV side, i.e. 1 %: the loss of 2 V on the LV side ✓.
+:::more **A long hose with the nozzle at its end:** a bit of pressure is lost on the way.
+
+**Wrong turns**
+- Load left at 4 Ω on the HV side: a current of 177 A.
+- V₂ = 1980 forgotten to divide.
+- 404.08 rounded too early: 200 × 400/404.08 = 197.98 ✓ in one line: divider × 200.
+
+**On the LV side directly:** 200 V behind 0.04 + j0.08, load 4: 200 × 4/|4.04 + j0.08| = 197.98 ✓ quicker.
+
+**By regulation:** current 49.5 A (half load): drop 49.5 × 0.04 = 1.98 V ✓ X does nothing at pf 1.
+
+**Load of the same size but inductive (j4):** 200 × 4/|0.04 + j4.08| = 196.1: X counts fully now.
+
+**Capacitive −j4:** 200 × 4/3.92 = 204: rise.
+
+**Power:** 9.8 kW; loss 98 W.
 :::remember **Refer, solve, refer back.**
 ```
 
@@ -186,6 +236,22 @@ $\sqrt{0.0020} = 0.0447$
 :::step Copper loss. $\fx{I_{FL}^2R_{01}}$
 $10^2 \times 4 = 400$ W
 :::answer $\ans{\varepsilon_r = 2\ \%,\ \varepsilon_x = 4\ \%,\ \varepsilon_z = 4.47\ \%,\ P_{cu,FL} = 400\ \text{W}}$. Check: $400/20\,000 = 2\ \%$ = $\varepsilon_r$ ✓. (We use this transformer again in lesson 5.)
+:::more **The same percentage on each side of the scale.**
+
+**Wrong turns**
+- ε_z = 2 + 4 = 6.
+- With LV current and HV ohms.
+- Copper loss = ε_z × S.
+
+**What does each number tell?** ε_r: copper loss in pu, regulation at pf 1; ε_x: regulation at pf 0; ε_z: short-circuit current = 1/0.0447 = 22 × rated; SC test voltage 4.47% = 89 V.
+
+**On the name plate** only "%Z = 4.47" is written: for a small unit R matters, for large ones Z ≈ X (10 to 15%).
+
+**Parallel running:** two units share the load as 1/Z(pu): equal %Z wanted; also equal X/R.
+
+**At another base** (100 MVA): × S_new/S_old: fault calculations ✓.
+
+**Voltage unit:** 2000 V × 4.47%: with the secondary shorted one needs only 89 V for full current.
 :::remember **ε_r = P_cu/S.**
 ```
 
@@ -249,6 +315,26 @@ $57\,600 \div 200 = 288$ mH
 :::step Subtract from $L_1$. $\fx{L_{eff} = L_1 - M^2/L_2}$
 $500 - 288 = 212$ mH
 :::answer $\ans{L_{eff} = 212\ \text{mH}}$. Check with $k$: $L_1L_2 = 100\,000$, $\sqrt{100\,000} = 316.2$, $k = 240/316.2 = 0.759$, $k^2 = 0.576$, and $500 \times (1 - 0.576) = 212$ ✓.
+:::more **The shorted coil says "no" to every change of flux:** only what does not reach it is left.
+
+**Wrong turns**
+- L₁ − M = 260.
+- L₁ − L₂.
+- M²/L₁ subtracted.
+
+**By equations:** 0 = jωL₂I₂ + jωMI₁: I₂ = −(M/L₂)I₁: put into the first ✓.
+
+**Extremes:** k = 1: 0: ideal: the short circuit passes fully; k = 0: 500: no effect.
+
+**With an open secondary:** 500 mH.
+
+**With a load R:** in between, frequency-dependent.
+
+**From this comes the leakage** σ = 1 − k² = 0.424: huge here; real transformers 0.002 or so.
+
+**T-equivalent:** L₁ − M = 260, L₂ − M = −40 (!), M = 240: negative inductance is only arithmetic: 260 + (−40 ∥ 240) = 260 − 48 = 212 ✓.
+
+**Used in:** measuring M: two readings (open, shorted); induction cooker: pot = shorted turn.
 :::remember **L₁ − M²/L₂ = L₁(1 − k²).**
 ```
 

@@ -94,6 +94,23 @@ $222 \times 0.012 = 2.664$ V per turn
 :::step Turns. $\fx{N_1 = E_1/(4.44f\phi_m)}$
 $230 \div 2.664 = 86.3$
 :::answer $\ans{N_1 \approx 87\ \text{turns}}$. Round **up**: more turns means less flux for the same voltage, so the flux density stays within 1.2 T.
+:::more **Each turn is a small cell of 2.66 V;** 87 of them in a row stand against the mains.
+
+**Wrong turns**
+- 86: rounding down: B = 1.204 T: slightly over.
+- Peak voltage 325 in the formula: 4.44 already turns peak to rms.
+- 2πf instead of 4.44f: 61 turns: B = 1.7 T.
+- Gross area instead of net area (stacking factor 0.95).
+
+**What if the core were twice as big?** 43 turns: less copper, more iron: the designer's choice.
+
+**Large transformer:** 400 kV with 200 V per turn; small charger: 0.2 V per turn at 50 Hz: hundreds of turns; at 100 kHz only a few: why phone chargers got so small.
+
+**Where does 4.44 come from?** 2π/√2: the peak of the emf is ωNφ_m, divided by √2.
+
+**Secondary for 23 V:** 8.7 turns: 9: ratio not exact: small transformers never are.
+
+**Square wave supply:** 4 in place of 4.44.
 :::remember **Round turns up: less flux.**
 ```
 
@@ -130,6 +147,26 @@ $10{,}000 \div 220 = 45.5$ A
 :::step Turns ratio. $\fx{N_1/N_2 = V_1/V_2}$
 $2200 \div 220 = 10$
 :::answer $\ans{I_1 = 4.55\ \text{A},\ I_2 = 45.5\ \text{A},\ N_1:N_2 = 10:1}$. Ten times the voltage, one tenth the current. Sense check: $2200 \times 4.55 \approx 220 \times 45.5 \approx 10{,}000$ VA ✓.
+:::more **A lever:** long arm, small force; short arm, great force: the work is the same.
+
+**Wrong turns**
+- 10 kVA × pf: the pf does not enter: rating in kVA.
+- 45.5 A on the high side.
+- N₁/N₂ = I₁/I₂: upside down.
+
+**Why kVA and not kW?** Heat depends on current (copper) and voltage (iron), not on the angle between them.
+
+**Wire thickness:** LV conductor has ten times the area, HV ten times the turns: copper volume equal in both ✓.
+
+**Ampere-turns balance:** 4.55 × 10N = 45.5 × N ✓: this is the real law; the currents follow from it.
+
+**Load for full current:** 220/45.5 = 4.84 Ω; seen from the HV side 484 Ω.
+
+**Three-phase:** divide by √3V_L.
+
+**At half load:** 2.27 and 22.7 A, voltage the same.
+
+**Head rule:** LV side at 230 V: 4.35 A per kVA.
 :::remember **I = S/V on each side.**
 ```
 
@@ -213,6 +250,24 @@ The LV winding of a $\given{400/230\ \text{V}}$, $\given{50\ \text{Hz}}$ transfo
 $25 \div 50 = 0.5$
 $230 \times 0.5 = 115$ V
 :::answer $\ans{115\ \text{V}}$. This is case (c) of the area picture: half the height, twice the length.
+:::more **Filling a glass from a tap:** twice the time, half the flow: the same water.
+
+**Wrong turns**
+- 230: flux doubles: huge current, burnt winding.
+- 460: turned round.
+- 400 V side taken: 200 V: that is right for **that** side.
+
+**What power can it carry at 25 Hz?** Current limit is the same, voltage half: 50% kVA.
+
+**Iron loss at the same B:** hysteresis half, eddy a quarter: cooler.
+
+**At 100 Hz** 460 V would be allowed by the flux (insulation permitting): double the kVA: aircraft use 400 Hz: small and light.
+
+**V/f constant** is the same rule as for speed control of induction motors ✓.
+
+**DC:** f = 0: V = 0 allowed: a transformer on dc has only its winding resistance: it burns.
+
+**At 230 V, 25 Hz** B = 2 × 1.2 = 2.4 T: not possible: the current rises until the resistance takes the voltage.
 :::remember **Same flux = same V/f.**
 ```
 
@@ -226,6 +281,24 @@ $200 \div 50 = 4$ V per Hz
 :::step Same flux, same exciting current: keep 4 V per Hz at the new frequency. $\fx{V = 4 \times 30}$
 $4 \times 30 = 120$ V
 :::answer $\ans{120\ \text{V}}$. Trap: using the 400 V rating of the other side (that gives 240 V and twice the normal flux in the core).
+:::more **Each door has its own key:** the 200 V winding asks for its own volts per hertz.
+
+**Wrong turns**
+- 240.
+- 200 × 50/30 = 333.
+- 60 V: ½ of 120: ratio used without need.
+
+**The exciting current from this side** is twice that from the 400 V side in amperes, the same in ampere-turns: "same exciting current as normal" means normal for this side.
+
+**The other side then shows** 240 V.
+
+**In per unit:** V = 0.6 pu, f = 0.6 pu: flux 1 pu ✓: with pu numbers one cannot take the wrong side: a good habit.
+
+**In motor drives** with an output transformer the same: at 5 Hz only 10%: the boost at low speed threatens to saturate it.
+
+**GATE style:** often with "for the same flux density, the voltage at 40 Hz?" one line of head arithmetic.
+
+**Small correction:** the drop at the winding resistance is ignored.
 :::remember **V/f of the fed side.**
 ```
 
@@ -239,6 +312,24 @@ $60 \div 50 = 1.2$
 :::step $\fx{B_{m2} = B_{m1} \times 1.2}$
 $1.4 \times 1.2 = 1.68$ T
 :::answer $\ans{B_m \approx 1.68\ \text{T}}$, a 20 % rise, past the knee of CRGO steel. The magnetising current and the core heating rise a lot. To run it safely, the voltage must be cut to $50/60$ of rated.
+:::more **A guest from America in India:** the plug fits, but the rhythm is slower.
+
+**Wrong turns**
+- 1.17: ratio turned.
+- "Same voltage, same flux".
+- Voltage to be raised.
+
+**Allowed voltage:** 83%: 230 → 192 V.
+
+**The other way** (50 Hz unit on 60 Hz): flux 83%: safe; iron loss a bit less; reactance 20% more: regulation worse; kVA the same at the same voltage.
+
+**Current effects:** magnetising current may grow five to ten times, as the curve is flat: noise, heat, third harmonic.
+
+**Motors too:** a 60 Hz motor on 50 Hz: runs at 5/6 speed, flux 120%: overheats unless the voltage is cut.
+
+**Modern devices** with switching power supplies do not care: they rectify first.
+
+**How do we see it in the data sheet?** "50/60 Hz" means designed for 50.
 :::remember **60 Hz unit on 50 Hz: 20 % more flux, saturates.**
 ```
 
@@ -259,6 +350,24 @@ $200 \div 1.116 = 179$ W
 :::step Add the two.
 $179 + 100 = 279$ W
 :::answer $\ans{\text{about } 279\ \text{W}}$ (it was 300 W). Sense check: at fixed voltage a higher frequency means less flux, so the core loss should fall a little, not rise ✓.
+:::more **Two workers in the iron:** one minds only the voltage, the other also the time.
+
+**Wrong turns**
+- P_h ∝ f: at constant **flux**: 240.
+- P_e ∝ f²: 144: total 384: that would be with V/f constant (276 V).
+- 1.2^1.6.
+
+**Formulas at given V:** P_e ∝ V²; P_h ∝ V^1.6·f^(−0.6).
+
+**Exponent 2 instead of 1.6:** P_h ∝ V²/f: 167: total 267.
+
+**To separate them in a test:** keep V/f constant, change f: P/f = a + bf: straight line ✓ as in the dc machine.
+
+**At 253 V, 50 Hz** (+10%): P_e 121, P_h 233: 354: +18%.
+
+**Why does the eddy loss not care for f?** The eddy emf is a copy of the voltage per turn ✓.
+
+**Practical:** higher harmonics in the voltage raise the losses only a little; harmonics in the **current** hurt the copper (skin effect).
 :::remember **Fixed V: P_e same, P_h ∝ f^−0.6.**
 ```
 

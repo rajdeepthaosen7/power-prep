@@ -32,6 +32,24 @@ $0.5625 \times 1200 = 675$ W
 :::step Iron loss does not change with load.
 $400$ W
 :::answer $\ans{675\ \text{W and } 400\ \text{W}}$. Trap: $0.75 \times 1200 = 900$ W (forgetting the square).
+:::more **Rent stays, petrol goes with the square of the speed.**
+
+**Wrong turns**
+- 900.
+- Iron loss 300 or 225.
+- 75% of 1600.
+
+**Total:** 1075 W.
+
+**At 125%:** 1875 + 400: windings 56% more heat: only for an hour.
+
+**Where is the best load?** √(400/1200) = 0.577.
+
+**When does the iron loss change?** With voltage (and frequency) only.
+
+**In the exam's other direction:** "total loss at full load 1600, at half load 700: separate": x² difference: 0.75 P_cu = 900: 1200 ✓, iron 400 ✓: two equations.
+
+**Hot-spot thinking:** oil temperature follows the total loss, winding above oil follows the copper loss: overload is a matter of time constants: oil 3 h, winding 10 min.
 :::remember **P_cu = x² · P_FL; P_i fixed.**
 ```
 
@@ -73,6 +91,25 @@ $500 + 200 = 700$ W
 $20{,}000 + 700 = 20{,}700$
 $20{,}000 \div 20{,}700 = 0.9662$
 :::answer $\ans{\eta_{FL} \approx 96.9\ \%,\ \eta_{HL} \approx 96.6\ \%}$. At half load the copper loss fell to a quarter, but the iron loss stayed, so the efficiency dropped a little.
+:::more **A bus half full:** the driver costs the same, the petrol less.
+
+**Wrong turns**
+- 50,000 as output at pf 0.8.
+- Half-load copper 400.
+- Iron loss halved.
+- η = (out − loss)/out.
+
+**Best load:** √(500/800) = 0.79: η = 31,623/(31,623 + 1000) = 96.93%: between: the curve is flat.
+
+**At 10%:** 4000/(4000 + 508) = 88.7%: here it falls steeply.
+
+**Why is it so high?** No moving parts, no air gap: large units 99.7%.
+
+**Small difference, big money:** 0.3% of 500 MVA = 1.5 MW.
+
+**How to calculate safely with the GATE calculator:** η = 1/(1 + loss/out): 1/(1 + 0.0325) = 0.96852.
+
+**By input and output meters** one could never see it: 0.5% meters: therefore by losses.
 :::remember **η = x S cos φ/(x S cos φ + P_i + x² P_cu).**
 ```
 
@@ -124,6 +161,22 @@ $2 \times 900 = 1800$ W
 $150{,}000 + 1800 = 151{,}800$
 $150{,}000 \div 151{,}800 = 0.9881$
 :::answer $\ans{150\ \text{kVA (three-quarter load)},\ \eta_{max} \approx 98.8\ \%}$. Check: copper loss at 0.75 load $= 0.5625 \times 1600 = 900$ W = iron loss ✓.
+:::more **The scales are level:** here the machine is at its best.
+
+**Wrong turns**
+- 0.5625 × 200 = 112.5 kVA: root forgotten.
+- √(1600/900) = 133%.
+- Losses 900 only once.
+
+**9, 16 → 3, 4:** examiners take squares: if the root is ugly, check the ratio.
+
+**Neighbours:** full load: 200/(202.5) = 98.77%; 98.81 at best: tiny gain: but over 30 years it pays.
+
+**Power or distribution transformer?** Best at 75%: between: power transformers in stations: near full load; village transformers: 50% or lower.
+
+**If the voltage falls 10%:** iron 729: best x = 0.675 in current.
+
+**At which load is efficiency 98%?** Two answers: quadratic: 0.24 and beyond 1: two loads with equal η always have x₁x₂ = x_max² ✓ example 6.
 :::remember **x = √(P_i/P_cu). Losses there = 2P_i.**
 ```
 
@@ -140,6 +193,22 @@ $36 \div 100 = 0.36$
 :::step Square root.
 $\sqrt{0.36} = 0.6$
 :::answer $\ans{60\ \%\ \text{of rated current}}$. Check: at 0.6 the copper loss is $0.36 \times 100 = 36$ W = iron loss ✓.
+:::more **First make the two weights comparable, then balance.**
+
+**Wrong turns**
+- √(36/64) = 0.75: the trap: "looks so neat".
+- 0.75 × 0.8 = 0.6 ✓ right by another way: 0.75 of the **test** current: a good shortcut!
+- 64 × 0.64.
+
+**General:** x = x_test·√(P_i/W_sc) ✓.
+
+**η there:** for a 5 kVA unit: 3000/(3072) = 97.7%.
+
+**Is copper loss at 80% to be corrected for heat?** Not in exams.
+
+**Continuation:** "efficiency at full load pf 0.8": 4000/(4000 + 136) = 96.7%.
+
+**Neat numbers** 36, 64, 100 are built so that both ways give a clean answer: the wrong one too: so always say aloud: "at which current was the SC test?"
 :::remember **Copper to full load first: ÷ 0.8².**
 ```
 
@@ -165,6 +234,24 @@ $1800$ W
 $120{,}000 + 1800 = 121{,}800$
 $120{,}000 \div 121{,}800 = 0.9852$
 :::answer $\ans{\eta_{max} \approx 98.5\ \%}$ at 0.8 pf, against 98.8 % at unity pf. Same load (150 kVA), lower peak ✓.
+:::more **The same car on the same road, less cargo:** the best speed stays.
+
+**Wrong turns**
+- New x with 0.8 in it.
+- 98.8 × 0.8 = 79%.
+- Losses × 0.8.
+
+**General formula:** η_max = xS cos φ/(xS cos φ + 2P_i).
+
+**At pf 0:** η = 0: no useful power, but all losses.
+
+**So the highest of all** efficiencies: pf 1 and x = 0.75.
+
+**Two different questions:** "maximum with load" (x) and "maximum with pf" (always 1).
+
+**Backwards:** "η_max = 98.5% at 0.8 pf, 150 kVA: iron loss?" loss = 120(1/0.985 − 1) = 1.83 kW: half: 0.91 ✓.
+
+**Graph:** a family of curves with peaks on one vertical line, one above the other: a picture question.
 :::remember **pf moves the height of the peak, not its place.**
 ```
 
@@ -190,6 +277,20 @@ $P_i = 0.64\,P_{cu,FL}$
 :::step Turn it round.
 $P_{cu,FL} = P_i \div 0.64 = 1.5625\,P_i$
 :::answer $\ans{\eta_{max}\ \text{at } 80\ \%\ \text{load};\ P_{cu,FL} \approx 1.56\,P_i}$. Whenever the maximum lies **below** full load, the full-load copper loss is **more** than the iron loss.
+:::more **A hill symmetrical in ratio, not in distance:** 64% and 100% lie equally far from 80% by factor 1.25.
+
+**Wrong turns**
+- Mean 82%.
+- P_i = 1.56P_cu.
+- pf needed: no: the same at both.
+
+**Proof:** loss per output: P_i/x + xP_cu equal at both: P_i(1/x₂ − 1/x₁) = P_cu(x₁ − x₂) → P_i/P_cu = x₁x₂ ✓.
+
+**With numbers:** P_cu = 1000, P_i = 640, 100 kVA: 1.0: 1640/100; 0.64: 640 + 410 = 1050/64 = 16.4 ✓ equal.
+
+**Other pairs:** 50% and 100%: 70.7%, P_i = ½P_cu; a very frequent question: "same efficiency at full and half load".
+
+**If also the efficiency is given** (say 98% at 100 kVA, pf 1): loss 2.04 kW = P_i + P_cu = 1.64P_cu: P_cu = 1.24, P_i = 0.8 kW: complete solution.
 :::remember **x_max = √(x₁x₂), P_i/P_cu = x₁x₂.**
 ```
 
@@ -235,6 +336,25 @@ $24 + 12 + 5 = 41$ kWh
 $1100 + 41 = 1141$
 $1100 \div 1141 = 0.964$
 :::answer $\ans{\eta_{\text{all-day}} \approx 96.4\ \%}$. Its full-load (power) efficiency is $100/(100 + 1 + 2) = 97.1\ \%$, higher. Notice the iron loss (24 kWh) is the biggest loss of the day.
+:::more **A watchman paid for 24 hours, porters only by work.**
+
+**Wrong turns**
+- Iron loss for 16 h only.
+- Half load: 1 kW copper instead of 0.5.
+- Efficiencies averaged.
+- kVA × h with pf ≠ 1: multiply by pf.
+
+**Compare:** full load 100/103 = 97.1%; all-day 96.4%.
+
+**What improves it?** Lower iron loss: amorphous core: ⅓: saves 16 kWh a day = 5,840 a year: 35,000 rupees: pays the higher price in few years: star-labelled transformers in India.
+
+**Order of work:** table with rows: hours, kW, kWh, copper; last row iron × 24.
+
+**Load factor:** 1100/2400 = 46%.
+
+**Formula:** none needed: energy out/(energy out + losses).
+
+**Switching one of two** parallel units off at night: practical saving.
 :::remember **Iron × 24 h, copper × x² × its hours.**
 ```
 
@@ -255,6 +375,19 @@ $12 + 18 + 7.5 = 37.5$ kWh
 $1100 + 37.5 = 1137.5$
 $1100 \div 1137.5 = 0.967$
 :::answer $\ans{\text{Design B: } 37.5\ \text{kWh lost},\ 96.7\ \%}$, better than A (41 kWh, 96.4 %), even though B's full-load efficiency is **lower** ($100/103.5 = 96.6\ \%$ against 97.1 %). Cutting the all-day iron loss matters more than the few hours of copper loss.
+:::more **Two workers: one cheap to keep but dear when working, one the other way.**
+
+**Wrong turns**
+- Compared at full load: A 3 kW, B 3.5: "A is better": true only at full load.
+- Copper of B at half load 1.5.
+
+**B:** 12 + 18 + 7.5 = 37.5 kWh against 41: 3.5 kWh a day less ✓ B wins: about 1,280 kWh a year.
+
+**Which load cycle would turn it?** 24 h full load: A 72, B 84: A. Equal: when 12 kWh (iron) = 1 kW × (h_full + ¼h_half): e.g. 12 h full load.
+
+**Best loads:** A: 0.71; B: 0.41: near the average load of this day ✓: rule: maximum near the average load.
+
+**Buying decision:** total owning cost = price + iron loss × A-factor + copper loss × B-factor: tenders of Indian utilities are decided by this formula: iron kW counts several times as much as copper kW.
 :::remember **Distribution: small iron loss. Power transformer: best near full load.**
 ```
 

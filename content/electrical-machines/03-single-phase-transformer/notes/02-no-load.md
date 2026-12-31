@@ -87,6 +87,24 @@ $0.5 \times 0.98 = 0.49$ A
 :::step Iron loss. $\fx{V_1I_w}$
 $230 \times 0.1 = 23$ W
 :::answer $\ans{\text{iron loss } 23\ \text{W},\ I_w = 0.1\ \text{A},\ I_\mu = 0.49\ \text{A}}$. Almost all of $I_0$ is magnetising.
+:::more **A horse walking in a mill without corn:** a bit of sweat, much harness.
+
+**Wrong turns**
+- 230 × 0.5 = 115 W.
+- I_μ = 0.4: subtraction 0.5 − 0.1.
+- Copper loss added: 0.25 × R: negligible.
+
+**Compare with full load:** a 5 kVA unit: 21.7 A: I₀ = 2.3% ✓ usual 1 to 5%.
+
+**Energy per year:** 23 W × 8760 h = 201 kWh: 1,200 rupees: for a transformer that does nothing: chargers left in the socket on a large scale.
+
+**Q:** 230 × 0.49 = 113 VAr: many idle transformers pull the pf of a town down at night.
+
+**Real shape of I₀:** peaked, with third harmonic: the phasor stands for the equal sine.
+
+**At higher voltage:** I_μ grows quickly (saturation), I_w slowly.
+
+**A gap in the core:** I_μ grows, I_w not.
 :::remember **I_w = I₀cos φ₀, I_μ = I₀sin φ₀.**
 ```
 
@@ -100,6 +118,20 @@ $230 \div 0.1 = 2300\ \Omega$
 :::step $\fx{X_0 = V_1/I_\mu}$
 $230 \div 0.49 = 469\ \Omega$
 :::answer $\ans{R_0 = 2300\ \Omega,\ X_0 \approx 469\ \Omega}$. Check: $R_0$ takes $230^2/2300 = 23$ W, the iron loss ✓. $R_0$ is much bigger than $X_0$, because the loss current is much smaller than the magnetising current.
+:::more **Two side doors in front of the shop:** a little goes in there, whether customers come or not.
+
+**Wrong turns**
+- Series connection: R₀ + jX₀.
+- Z₀ = 460 Ω divided into R = Z cos φ = 92 and X = 451: this is the **series** form: another circuit: not used.
+- Values of the other side not referred: × a².
+
+**In per unit:** on 5 kVA, 230 V: Z_b = 10.6 Ω: R₀ = 217 pu, X₀ = 44 pu; the series branch has 0.02 to 0.05 pu: a factor of 1000: that is why one may shift the shunt branch to the front or leave it out.
+
+**Parallel check:** 1/√(1/2300² + 1/469²) = 460 Ω = 230/0.5 ✓.
+
+**With 10% more voltage** X₀ falls (saturation), R₀ stays about the same.
+
+**Induction motor:** the same circuit, but X₀ only 2 to 4 pu because of the air gap ✓.
 :::remember **R₀ = V/I_w, X₀ = V/I_μ.**
 ```
 
@@ -121,6 +153,23 @@ $1.3 \div 1.414 = 0.919$ A
 $230 \times 0.919 = 211$
 $211 \times 0.174 = 36.7$ W
 :::answer $\ans{Z_0 = 250\angle80°\ \Omega}$; no-load pf 0.174 lagging; iron loss about 37 W. (Shortcut for the power: $\tfrac12V_mI_m\cos\phi = 0.5 \times 325 \times 1.3 \times 0.174 = 36.8$ W ✓.)
+:::more **Two waves on a screen:** compare heights and moments, and you know the box.
+
+**Wrong turns**
+- 80° taken as +: capacitive.
+- Peak × peak × cos = 73 W: ½ forgotten.
+- 314 used as frequency.
+- Series R = 43.4 Ω and X = 246: right as series values.
+
+**Shunt form:** R₀ = 250/cos 80° = 1440 Ω; X₀ = 250/sin 80° = 254 Ω: note: division, not multiplication, for the parallel pair ✓: 325²/(2 · 1440) = 36.7 W ✓.
+
+**I_w = 0.16, I_μ = 0.905 A** rms.
+
+**Harmonics:** if i₀ also had 0.4 sin(942t): no additional power (v has no third), but rms 0.96 A.
+
+**Time shift:** 80° = 4.4 ms.
+
+**In APSC** this comes with "ideal inductor + resistor equivalent": read whether series or parallel is wanted.
 :::remember **Power: ½·V_m·I_m·cos φ.**
 ```
 
@@ -158,6 +207,24 @@ $1.5$ A at $-90°$
 $2^2 + 1.5^2 = 4 + 2.25 = 6.25$
 $\sqrt{6.25} = 2.5$ A
 :::answer $\ans{I_1 = 2.5\ \text{A}}$, not $2 + 1.5 = 3.5$ A: currents at 90° do not add arithmetically.
+:::more **East wind and north wind:** the kite flies in between.
+
+**Wrong turns**
+- 3.5; 2.
+- 2 × 4 = 8: ratio turned: the high side has less current.
+- 1.5 also divided by 2: it is already a primary value.
+
+**pf at the primary:** 2/2.5 = 0.8 lagging, though the load is purely resistive ✓: the transformer always "costs" some lagging.
+
+**With an inductive load** of 4 A at 0 pf: 2 + 1.5 = 3.5: now they add straight ✓; capacitive: 0.5 A.
+
+**With core loss 0.3 A:** (2.3, 1.5): 2.75.
+
+**3-4-5 again:** 1.5, 2, 2.5.
+
+**No load → full load:** the flux stays the same: the primary draws just so much more as to cancel the secondary's ampere-turns: the self-regulation of a transformer.
+
+**Practical size:** 1.5 A of 2 is a very bad (gapped) transformer: only for teaching.
 :::remember **At 90°: Pythagoras, never plus.**
 ```
 
@@ -184,6 +251,24 @@ $\sqrt{115.96} = 10.77$ A
 :::step $\fx{\cos\phi_1 = (\text{along part})/|I_1|}$
 $8.2 \div 10.77 = 0.761$
 :::answer $\ans{I_1 \approx 10.8\ \text{A at } 0.76\ \text{pf lagging}}$. Sense check: a little more than 10 A, and a little more lagging than the load (0.8), because $I_0$ is mostly lagging ✓.
+:::more **Two ropes at slightly different angles:** split each into forward and sideways.
+
+**Wrong turns**
+- 11 A: simple sum: near, as the angles (78° and 37°) are not far apart.
+- pf 0.8 unchanged.
+- cos values added.
+
+**By cosine rule:** √(1 + 100 + 2 · 10 · cos 41.6°) = 10.77 ✓.
+
+**The method is for everything:** any number of loads on one bus: ΣP, ΣQ.
+
+**Error if I₀ is ignored:** 7.7% here; for a usual 3% I₀ about 2%.
+
+**With leading load** 0.8: along 8.2; behind 0.98 − 6 = −5.02: 9.6 A: smaller than 10!: the capacitor load feeds the magnetising current.
+
+**Input power:** V × 8.2: at 230 V: 1886 W; of it 46 W iron loss.
+
+**In exam** give two decimals only at the end.
 :::remember **The magnetising current makes the pf a little worse.**
 ```
 
@@ -242,6 +327,20 @@ $2 \times 1.5 = 3.0$ T
 :::step It starts from the residual value. $\fx{B_{peak} = 2B_m + B_r}$
 $3.0 + 0.4 = 3.4$ T
 :::answer $\ans{\text{about } 3.4\ \text{T}}$ in theory. Real CRGO steel saturates near 2 T, so the iron cannot carry this: the extra flux is forced into the air paths, which needs a huge magnetising current. That is the inrush.
+:::more **A swing let go at the wrong moment:** instead of ±1.5 it goes from 0.4 up to 3.4.
+
+**Wrong turns**
+- 1.9 = 1.5 + 0.4.
+- 3.0 − 0.4: if the remanence is against it: 2.6: also possible: worst case is asked.
+- Switched at the voltage **peak**: 1.5 (+0.4): almost no inrush: so the zero is worst: opposite to a capacitor.
+
+**Size of the inrush:** 5 to 10 times the rated current, half waves on one side, with much 2nd harmonic (> 15%): so the differential relay is held back by it ✓.
+
+**How long?** Dies out in 0.1 s to some seconds with L/R: large units longer.
+
+**Ways against it:** point-on-wave switching, pre-insertion resistor, demagnetising.
+
+**Not a fault,** but it may blow the wrong fuse: therefore slow fuses for transformers.
 :::remember **2B_m + B_r: inrush.**
 ```
 
