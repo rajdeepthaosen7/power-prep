@@ -1,5 +1,11 @@
 Calculus starts with one question: what value does $f(x)$ get close to as $x$ gets close to a point? That value is the **limit**. Continuity and the derivative are both built on it. GATE asks about this almost every year, usually as "is this function continuous / differentiable at $x = 0$?".
 
+## Why we need limits at all
+
+A car passes a pole. How fast is it at **that very moment**? Speed is distance divided by time. But in one moment the distance is 0 and the time is 0, and $\frac00$ tells us nothing. So we cheat a little: take the distance in 1 second, then in 0.1 second, then in 0.01 second. The answers may go 21, 20.1, 20.01. We never reach zero time, but everybody can see where the numbers are going: **20**. That is a limit. It asks where the values are **heading**, not what happens at the point itself.
+
+So whenever you see $\frac00$, don't say "impossible". Say: "two things become small together; which one is faster?"
+
 ## Limits
 
 ```definition
@@ -15,6 +21,20 @@ Calculus starts with one question: what value does $f(x)$ get close to as $x$ ge
 - $\lim_{x \to a} \dfrac{x^n - a^n}{x - a} = na^{n-1}$.
 - **L'Hospital's rule:** if putting $x = a$ gives $\dfrac00$ or $\dfrac{\infty}{\infty}$, then $\lim \dfrac{f}{g} = \lim \dfrac{f'}{g'}$. Repeat while the form stays $\dfrac00$.
 ```
+
+### Why these limits are true
+
+**$\frac{\sin x}{x} \to 1$.** Draw a circle of radius 1 and a small angle $x$. The arc has length $x$, the straight height has length $\sin x$, and the outer height is $\tan x$. From the picture $\sin x < x < \tan x$. Divide by $\sin x$: $1 < \frac{x}{\sin x} < \frac{1}{\cos x}$. When $x$ becomes small, $\cos x \to 1$, so $\frac{x}{\sin x}$ is squeezed between 1 and 1.
+
+![For a small angle the height, the arc and the outer height become the same](fig:cal-sinx)
+
+**$\frac{1 - \cos x}{x^2} \to \frac12$.** Write $1 - \cos x = 2\sin^2\frac x2$. For a small angle this is $2\left(\frac x2\right)^2 = \frac{x^2}{2}$.
+
+**$\frac{e^x - 1}{x} \to 1$.** This is what makes the number $e$ special: the curve $e^x$ has slope exactly 1 where it crosses the axis. Near 0 it runs like the line $1 + x$. Turn it over and you get $\frac{\ln(1+x)}{x} \to 1$.
+
+**$\left(1 + \frac kx\right)^x \to e^k$.** Take the logarithm: $x\ln\left(1 + \frac kx\right) \approx x\cdot\frac kx = k$. (This is money with interest added more and more often.)
+
+**L'Hospital's rule.** Suppose $f$ and $g$ are both 0 at $a$. Very near $a$, each curve looks like a straight line through zero: $f \approx f'(a)(x - a)$ and $g \approx g'(a)(x - a)$. Divide: $(x - a)$ cancels, and only the slopes are left. Two runners start from the same line; after a short time the ratio of their distances is the ratio of their speeds. **This also shows why the form must be $\frac00$ (or $\frac\infty\infty$):** if they do not start from the same line, the speeds alone do not decide.
 
 ```example Worked example 1: a standard limit
 Find $\lim_{x \to 0} \dfrac{\sin 3x}{x}$.
@@ -82,6 +102,12 @@ $2k + 1 = 3$
 - $(\max(0, x))^2$: differentiable, derivative $2\max(0, x)$ is continuous.
 ```
 
+### Why differentiable needs more than continuous
+
+Think of a road. **Continuous** means there is no step or gap: you can drive over it. **Differentiable** means there is also no sharp bend: the steering wheel need not jump. A road with a gap surely has no direction at the gap, so without continuity there is no slope. But a road with a sharp corner has no gap, and still two directions at the corner. So smooth implies joined, but joined does not imply smooth.
+
+In formula: if the slope exists, then $f(a + h) - f(a) \approx f'(a)h$, and this goes to 0 with $h$. So the values must join.
+
 ```example Worked example 4: |x| at x = 0
 Is $f(x) = |x|$ differentiable at $x = 0$?
 :::given $f(x) = -x$ for $x < 0$ and $f(x) = x$ for $x \ge 0$
@@ -117,6 +143,12 @@ $b = -1$
 - Product: $(uv)' = u'v + uv'$. Quotient: $\left(\dfrac uv\right)' = \dfrac{u'v - uv'}{v^2}$.
 - **Chain rule:** $\dfrac{d}{dx} f(g(x)) = f'(g(x)) \cdot g'(x)$. Work from the outside in.
 ```
+
+### Why these rules look as they do
+
+- **Product rule.** Think of a rectangle with sides $u$ and $v$. Both grow a little. The new area is a strip $v\,du$ on one side and a strip $u\,dv$ on the other. (The tiny corner $du\,dv$ is too small to count.) So $(uv)' = u'v + uv'$.
+- **Chain rule.** Gear wheels. If wheel 1 turns wheel 2 three times as fast, and wheel 2 turns wheel 3 twice as fast, then wheel 3 is $3\times2$ times as fast. Speeds multiply.
+- **$x^n$.** It is a product of $n$ factors $x$. By the product rule each factor is differentiated once, and leaves $x^{n-1}$. There are $n$ such terms.
 
 ```example Worked example 6: chain rule
 Find $\dfrac{dy}{dx}$ for $y = \sin(x^2 + 1)$ and for $y = e^{\cos x}$.

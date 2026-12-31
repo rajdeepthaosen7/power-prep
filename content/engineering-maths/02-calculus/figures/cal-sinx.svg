@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 240">
+<line x1="40.0" y1="200.0" x2="340.0" y2="200.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="40.0" y1="200.0" x2="280.0" y2="38.1" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="280.0,200.0 280.0,196.4 279.9,192.9 279.8,189.3 279.6,185.8 279.3,182.2 279.0,178.7 278.7,175.1 278.3,171.6 277.9,168.1 277.4,164.5 276.8,161.0 276.2,157.5 275.6,154.0 274.8,150.5 274.1,147.0 273.3,143.6 272.4,140.1 271.5,136.7 270.5,133.2 269.5,129.8 268.4,126.4 267.3,123.1 266.2,119.7 264.9,116.3 263.7,113.0 262.4,109.7 261.0,106.4 259.6,103.1 258.1,99.9 256.6,96.7 255.1,93.5 253.5,90.3 251.8,87.1 250.1,84.0 248.4,80.9 246.6,77.8 244.7,74.8 242.9,71.8 240.9,68.8 239.0,65.8" stroke="#8e4ec6" fill="none" fill-opacity="1" stroke-width="3" stroke-linejoin="round"/>
+<line x1="239.0" y1="65.8" x2="239.0" y2="200.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="280.0" y1="200.0" x2="280.0" y2="38.1" stroke="#1f9d55" stroke-width="2.6"/>
+<polyline points="80.0,200.0 80.0,199.4 80.0,198.8 80.0,198.2 79.9,197.6 79.9,197.0 79.8,196.4 79.8,195.9 79.7,195.3 79.6,194.7 79.6,194.1 79.5,193.5 79.4,192.9 79.3,192.3 79.1,191.8 79.0,191.2 78.9,190.6 78.7,190.0 78.6,189.4 78.4,188.9 78.3,188.3 78.1,187.7 77.9,187.2 77.7,186.6 77.5,186.1 77.3,185.5 77.1,185.0 76.8,184.4 76.6,183.9 76.4,183.3 76.1,182.8 75.8,182.2 75.6,181.7 75.3,181.2 75.0,180.7 74.7,180.2 74.4,179.6 74.1,179.1 73.8,178.6 73.5,178.1 73.2,177.6" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="94.0" y="185.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x</text>
+<text x="211.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">sin x</text>
+<text x="308.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">tan x</text>
+<text x="259.0" y="186.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">arc x</text>
+<text x="150.0" y="218.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">radius 1</text>
+</svg>
