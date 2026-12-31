@@ -5857,6 +5857,20 @@ $0.8 \times 0.25 = 0.2$
 :::step Multiply by $v$.
 $0.2 \times 20 = 4$ V
 :::answer $\ans{e = 4\ \text{V}}$ in one conductor. Sense check: flux cut per second $= 0.8\ \text{T} \times (0.25 \times 20)\ \text{m}^2 = 4$ Wb/s, and 1 Wb/s is 1 V ✓. A real armature joins hundreds of such conductors in series to get hundreds of volts.
+:::more **A mower on a meadow:** the wider the blade, the faster the walk and the thicker the grass, the more is cut per second.
+
+**Wrong turns**
+- Speed put in rpm: only m/s; v = πDN/60.
+- Total length instead of the active length: the end connections lie outside the field.
+- Conductor moving **along** the lines: nothing is cut: 0 V.
+
+**From one bar to the machine:** 500 bars in 2 paths: 250 in series: 250 × 4 V = 1000 V at the peak; but not all bars stand under a pole: average field about 0.6 to 0.7 of the peak.
+
+**Change one thing:** with an angle of 30° between v and B: 2 V. Speed doubled: 8 V.
+
+**Large machines:** B is limited by iron (about 1 T in the gap), v by the strength of the rotor (about 80 m/s for dc): so only length and number of bars are left: this is why big machines are big.
+
+**Direction:** Fleming''s right hand: thumb movement, first finger field, second finger emf.
 :::remember **e = Blv.**
 ```
 
@@ -5870,6 +5884,20 @@ $0.8 \times 50 = 40$
 :::step Multiply by $l$.
 $40 \times 0.25 = 10$ N
 :::answer $\ans{F = 10\ \text{N}}$ on each conductor (about the weight of 1 kg). Hundreds of conductors, each pushed at some radius from the shaft, add up to the motor''s torque.
+:::more **A hand pushing on each rung of a wheel:** each push small, together a strong torque.
+
+**Wrong turns**
+- F = Bl/I.
+- Force along the field: it stands **across** both field and current.
+- Fleming''s right hand for a motor: here it is the left.
+
+**To a torque:** 300 such bars at radius 0.15 m: 300 × 10 × 0.15 = 450 N·m (if all lay under poles).
+
+**Both at once:** in example 1 the bar moved at 20 m/s and gave 4 V; with 50 A it takes 200 W electrically; mechanically F·v = 10 × 20 = 200 W ✓. **EI = Fv:** the whole energy conversion in one line: neither the voltage nor the force comes alone.
+
+**In a generator** the same force acts **against** the movement: the turbine must push it: so a loaded generator is hard to turn, an unloaded one easy.
+
+**A practical point:** the force acts mainly on the teeth, not on the wire in the slot: so the insulation is not crushed.
 :::remember **F = BIl.**
 ```
 
@@ -5910,6 +5938,17 @@ $3 \times 0.5 = 1.5$ V
 :::step At 90°, $\sin 90° = 1$.
 $3 \times 1 = 3$ V
 :::answer $\ans{1.5\ \text{V at } 30°;\ 3\ \text{V at } 90°}$. At 0° and 180° it is 0 V, and at 270° it is −3 V. That is AC.
+:::more **A swing door in the wind:** full wind when it stands along, none when edge-on.
+
+**Wrong turns**
+- θ from the lines or from the plane? Here θ is between the **movement** and the field. If a question gives the angle of the coil''s plane or its flux, cos may be right. At greatest flux the emf is zero.
+- 1.5 V for 90°: one side only.
+
+**By flux:** φ = BA cos ωt, e = ωBA sin ωt: with width w: v = ωw/2: 2Blv ✓.
+
+**Average of half a wave:** 2/π × 3 = 1.91 V: what a commutator with only two segments would give. With many coils side by side the ripple becomes small: with 20 segments per pole under 1%.
+
+**So the commutator** is a rotating rectifier: it turns the connection just when the emf goes through zero. A motor uses the same in reverse: an inverter: the "brushless dc motor" does it with transistors.
 :::remember **Inside every DC machine there is AC.**
 ```
 
@@ -5964,6 +6003,20 @@ $1000 \div 60 = 16.67$
 :::step Multiply. $\fx{f = PN/120}$
 $3 \times 16.67 = 50$ Hz
 :::answer $\ans{f = 50\ \text{Hz}}$, the same as the mains. Check: $6 \times 1000 / 120 = 50$ ✓. The armature core iron is magnetised back and forth at this frequency too, which is why it must be laminated (below).
+:::more **A child on a roundabout passes three pairs of parents (north, south) in each round.**
+
+**Wrong turns**
+- $\dfrac{NP}{60}$: 100 Hz: P is the number of poles, not of pairs.
+- "It is a dc machine: f = 0": outside yes, inside no.
+- Frequency of the poles'' iron: they see a standing field: 0 (nearly): so poles need less lamination, only the pole shoes.
+
+**What follows from f?** Iron loss of the armature: hysteresis ∝ f, eddy ∝ f². Thin sheets of 0.35 to 0.5 mm.
+
+**Change one thing:** 4 poles, 1500 rpm: 50 Hz as well; 6 poles, 3000 rpm: 150 Hz: hot iron: fast machines have few poles.
+
+**The same formula** serves alternators and induction motors: $N_s = \dfrac{120f}{P}$. One formula, three chapters.
+
+**In degrees:** one round = 360° mechanical = 1080° electrical here: factor P/2.
 :::remember **f = PN/120.**
 ```
 
@@ -6461,6 +6514,22 @@ $I_c = 90 \div 6 = 15$ A
 $6 \times 750 = 4500$
 $4500 \div 120 = 37.5$ Hz
 :::answer $\ans{I_c = 15\ \text{A}}$, reversing $\ans{37.5}$ times a second. So each conductor only needs to be thick enough for 15 A, not 90 A.
+:::more **Six counters in a shop:** 90 customers, 15 at each.
+
+**Wrong turns**
+- A = 2 for lap: the opposite.
+- 90 A in each.
+- Shunt field current forgotten if only the load current is given: I_a = I_L + I_sh first.
+
+**In wave:** 45 A per bar at three times the voltage.
+
+**Memory help:** **L**ap: **l**ow voltage, **l**arge current. Wave: 2 always, whatever P.
+
+**Multiplex windings:** duplex lap: A = 2P = 12; triplex: 18; duplex wave: A = 4: "simplex" is meant if nothing is said. This small word is a GATE trap.
+
+**Brushes:** lap needs as many as poles; wave needs only 2, but often has P of them, to share the current.
+
+**For the designer:** a slot with 6 bars carries 6 × 15 = 90 A in total: heat per slot: "electric loading".
 :::remember **Lap: A = P. Wave: A = 2.**
 ```
 
@@ -6547,6 +6616,18 @@ $(21 - 1) \div 2 = 10$
 :::step (b) Try both.
 $(20 + 1) \div 2 = 10.5$; $(20 - 1) \div 2 = 9.5$
 :::answer (a) $\ans{y_c = 11 \text{ or } 10}$: fine. (b) no whole number: a 20-coil armature cannot be wave-wound with all its coils. Designers then leave one coil unconnected, a **dummy coil**, kept only for mechanical balance, and wind the other 19.
+:::more **A round walk that must end one house beside the start,** so that the next round visits new houses.
+
+**Wrong turns**
+- Choosing (20)/2 = 10: then it closes on itself after 2 coils: useless.
+- P instead of P/2.
+- "+1 always": both signs are allowed: progressive and retrogressive.
+
+**Which numbers of coils suit 4 poles?** All odd ones. For 6 poles: C ± 1 divisible by 3: 20, 22, 23, 25, but not 21, 24. For lap any number is fine: a small advantage of lap.
+
+**Why not always lap, then?** Lap in small machines needs many thin wires in series paths, and needs **equaliser rings**, as the parallel paths under different poles never have quite the same emf (gap not even). Wave does not need them: each path runs under **all** poles: an elegant property often asked.
+
+**Resultant pitch:** in wave y = y_b + y_f, nearly two pole pitches.
 :::remember **y_c = (C ± 1)/(P/2) must be whole.**
 ```
 
@@ -6629,6 +6710,21 @@ $2880 \times 1250 = 3{,}600{,}000$
 :::step Divide.
 $36{,}000 \div 3{,}600{,}000 = 0.01$ Wb
 :::answer $\ans{\phi = 0.01\ \text{Wb} = 10\ \text{mWb}}$. Check with the SI form: $K = PZ/(2\pi A) = 2880/12.57 = 229.2$; $\omega = 2\pi \times 1250/60 = 130.9$ rad/s; $E = 229.2 \times 0.01 \times 130.9 = 300$ V ✓.
+:::more **From the total to the single:** 300 V stand on 360 bars in series: 0.833 V each, on average.
+
+**Wrong turns**
+- A = P = 4: 0.02 Wb: "lap" read.
+- Z = 45: slots.
+- "Conductors" and "turns" exchanged: 2 bars = 1 turn. If "16 coil sides with 2 turns" is given: 32 bars.
+- Coils and segments: C = Z/(2 × turns per coil).
+
+**By one bar:** in one round it cuts P·φ = 0.04 Wb; 20.83 rounds a second: 0.833 V ✓ × 360 = 300 V: with this thought nobody needs the formula by heart.
+
+**Is 10 mWb plausible?** Pole area at 0.8 T: 125 cm²: a pole face of 11 × 11 cm: a machine of a few kilowatts ✓.
+
+**Change one thing:** the same with 1500 rpm: 360 V. With flux 12 mWb: 360 V too.
+
+**Coil count** at one turn per coil: 360: for wave with 4 poles it must be odd: a real designer would take 359.
 :::remember **E = φZN/60 · P/A.**
 ```
 
@@ -6648,6 +6744,20 @@ $0.12 \times 600 = 72$
 :::step Divide.
 $86{,}400 \div 72 = 1200$
 :::answer $\ans{Z = 1200\ \text{conductors}}$ (600 turns). Notice that for a lap winding $A = P$, so $P$ and $A$ cancel: $E = \phi ZN/60$. Check: $0.02 \times 1200 \times 600 / 60 = 240$ V ✓.
+:::more **Each team pulls alone:** in lap each path has Z/P bars and lies under one pole pair: the number of poles drops out.
+
+**Wrong turns**
+- Z = 400: A = 2 (wave): the other answer.
+- Turns instead of conductors: 600.
+- Rounding down: always up: a little more voltage can be reduced by the field, a little less not.
+
+**Per path:** 1200/6 = 200 bars in series: 1.2 V each. Check: 6 × 0.02 × 10 rounds = 1.2 ✓.
+
+**Slots:** say 60 slots with 20 bars each; 600 turns, with 5 turns per coil: 120 coils = 120 segments: voltage between neighbours: 240 V over 120/6 = 20 segments: 12 V: allowed up to about 15 to 20 V: beyond this there is danger of a flash round the commutator.
+
+**In wave** the same Z would give 720 V over 120/2 = 60 segments: again 12 V: the segments per path are three times as many: it fits.
+
+**P = 6 is still needed** for the frequency: 30 Hz.
 :::remember **Lap: E = φZN/60.**
 ```
 
@@ -6663,6 +6773,22 @@ $2 \div 4 = 0.5$
 :::step New emf.
 $200 \times 0.5 = 100$ V
 :::answer $\ans{100\ \text{V}}$. More paths means fewer conductors per path, so less voltage; but twice as many paths can carry twice the current, so the **power stays the same**. The copper is the same, so the power must be too.
+:::more **The same people in 2 long or 4 short queues.**
+
+**Wrong turns**
+- 400 V.
+- "Z changes": the bars stay.
+- Power doubled.
+
+**Resistance goes with it:** one path half as long, twice as many: R_a becomes ¼. Armature drop at doubled current: ½: again the same 1 or 2% ✓. And copper loss: (2I)² · R/4 = the same ✓.
+
+**For P poles:** ratio 2/P: with 6 poles 200 V → 66.7 V.
+
+**Typical question:** "A 6-pole lap machine gives 120 V. Re-connected as wave?" 360 V, with a third of the current.
+
+**When which?** Up to about 400 A and high voltage: wave. Welding generators, plating, large machines: lap.
+
+**Compare batteries:** 4 cells in series or 2 × 2: volts and amperes change, energy does not: the winding is only an arrangement of cells.
 :::remember **Wave: volts. Lap: amperes. Power equal.**
 ```
 
@@ -6679,6 +6805,19 @@ $0.9$
 $220 \times 1.2 = 264$
 $264 \times 0.9 = 237.6$ V
 :::answer $\ans{E_2 = 237.6\ \text{V}}$. Sense check: speed up 20 %, flux down 10 %, so a net rise of about 8 % ($1.2 \times 0.9 = 1.08$) ✓.
+:::more **A dynamo on a bicycle:** faster pedalling: brighter lamp; weaker magnet: darker.
+
+**Wrong turns**
+- 220 × (1 + 0.2 − 0.1) = 242: percentages may not be added.
+- 220 × 1.2/0.9: flux on the wrong side: that would be the **speed** needed.
+
+**Which speed would give 220 V with 90% flux?** 1000/0.9 = 1111 rpm.
+
+**Self-excited?** Careful: in a shunt generator the flux itself depends on V: raise the speed by 20% and V rises by **more** than 20% (as long as the iron is not full). The simple proportion only holds if the flux is given or separately excited.
+
+**With load:** first E = V + I_aR_a, then the ratios, then back to V. Never scale V directly.
+
+**The same for motors:** N ∝ E_b/φ: one law, two readings: half of all dc-machine questions are this law plus a drop.
 :::remember **E ∝ φN.**
 ```
 
@@ -7171,6 +7310,20 @@ $6 \div 360 = 1/60$
 :::step Multiply by the fraction. $\fx{AT_d = Z I_c \theta_m/360}$
 $30{,}000 \div 60 = 500$
 :::answer $\ans{500\ \text{AT per pole}}$. (Using 100 A instead of the conductor current 50 A would give 1000, twice too big.)
+:::more **People pushing a cart:** most push sideways, a few push straight back: these few are counted here.
+
+**Where does the formula come from?** Bars within 2θ on each pole (θ on both sides), there are P such zones: bars Z · 2θ/360 per pole; two bars = one turn: Z · θ/360 turns ✓.
+
+**Wrong turns**
+- Electrical instead of mechanical degrees: if 18° electrical is given, first divide by P/2.
+- I_a: 1000.
+- 2θ used **and** not halved for turns.
+
+**How is it paid?** The field winding gets extra ampere-turns: 500 per pole; with 1000 turns: 0.5 A more field current.
+
+**If the shift is given in segments:** 4 segments of 240: 4/240 = 6° ✓: a frequent form.
+
+**Which way is the shift?** Generator: forward in direction of rotation; motor: backward: this makes the part **de**magnetising in both. A wrong shift would magnetise, but the sparks would be terrible.
 :::remember **AT_d = Z·I_c·θ/360, with the conductor current.**
 ```
 
@@ -7186,6 +7339,20 @@ $2500 - 500 = 2000$
 :::step Electrical angle. $\fx{\theta_e = (P/2)\,\theta_m}$
 $3 \times 6 = 18°$
 :::answer Cross AT $\ans{= 2000\ \text{per pole}}$; shift $\ans{18°}$ electrical. Check with the bracket form: $30{,}000 \times (1/12 - 1/60) = 30{,}000 \times 0.0667 = 2000$ ✓.
+:::more **The rest of the crowd pushes sideways:** the field is pushed to one pole tip.
+
+**Wrong turns**
+- 18° in the formula with 360 mechanical.
+- Demagnetising + cross = something else than the total: always 2500.
+- $\dfrac{ZI_c}{P}$ = 5000: conductors, not turns.
+
+**What does the cross part do?** No loss at first sight: one tip stronger, one weaker. But iron saturates: the strong tip gains less than the weak loses: so the total flux falls by 1 to 5%. That is why even with brushes on the axis there is a small "demagnetising by saturation".
+
+**And it moves the neutral line:** by $\tan^{-1}\dfrac{AT_c}{AT_f}$: with field 6000 AT: 18.4° electrical: just our shift ✓: a plausible example.
+
+**Which tip gets stronger?** Generator: the trailing tip; motor: the leading tip.
+
+**Remedies:** interpoles, compensating winding, larger gap under the tips, special pole shoes.
 :::remember **Electrical angle = pole pairs × mechanical.**
 ```
 
@@ -7228,6 +7395,23 @@ $2 \times 50 = 100$ A
 $100 \div 0.001 = 100{,}000$ A/s
 $0.0001 \times 100{,}000 = 10$ V
 :::answer $T_c = \ans{1\ \text{ms}}$, reactance voltage $\ans{= 10\ \text{V}}$. That sounds small, but it acts in a coil that is short-circuited through a brush contact of a few milliohms, so it can drive a large unwanted current and a spark.
+:::more **A train must stop and drive off backward at full speed within one millisecond:** the coil resists.
+
+**Wrong turns**
+- Change of 50 A only: from +50 to −50 are 100.
+- I_a instead of I_c.
+- Brush width in mm.
+- Mica thickness, if given: subtract it.
+
+**What does 10 V do?** More than the few volts that a carbon brush contact can help with (about 1 V per side): so sparks at the leaving edge.
+
+**Three helps:** carbon brushes (high contact resistance), interpoles (give a counter-emf in just this coil: in series with the armature, so that it grows with the load), fewer turns per coil.
+
+**Polarity of interpoles:** generator: like the **next** main pole ahead; motor: like the pole behind. Asked nearly every year somewhere.
+
+**With sinusoidal commutation** the factor is 1.11 larger: 11.1 V.
+
+**If speed doubles:** T_c half: 20 V: fast machines spark more.
 :::remember **Reactance voltage = L · 2I_c/T_c: the cause of sparking.**
 ```
 
@@ -7288,6 +7472,18 @@ $30{,}000 \div 12 = 2500$
 :::step Keep only the part under the pole face.
 $2500 \times 0.7 = 1750$
 :::answer $\ans{1750\ \text{AT per pole}}$. The remaining 750 AT act in the gap between poles, where the interpoles deal with them.
+:::more **A mirror winding:** opposite to each current in the armature stands an equal current in the pole face: the two fields cancel.
+
+**Wrong turns**
+- 2500: also in the gaps.
+- 1750 **turns**: AT! Turns = 1750/I_a = 17.5 at 100 A: bars per pole: 35.
+- Connected in parallel: no: in series with the armature, so that it always fits.
+
+**Why is it built, if it is dear?** In rolling mills and big cranes the load jumps: the changing cross flux makes high voltages between neighbouring segments: a flash all round the commutator. The compensating winding stops this; interpoles alone cannot, as they work only in the gap between the poles.
+
+**Interpoles need** more than 750: also the AT for their own air gap: for 0.3 T in 5 mm about 1200 AT more.
+
+**Typical exam list:** compensating winding: under the poles; interpoles: between; both in series with I_a.
 :::remember **AT_c = total AT per pole × pole arc/pitch.**
 ```
 
@@ -7636,6 +7832,21 @@ $52 \times 0.1 = 5.2$ V
 :::step Generated emf. $\fx{E = V + I_aR_a}$
 $230 + 5.2 = 235.2$ V
 :::answer $\ans{E = 235.2\ \text{V}}$. Sense check: the emf is only about 2 % above the terminal voltage, as expected for a small $R_a$.
+:::more **A baker who eats from his own bread:** he bakes 52, sells 50.
+
+**Wrong turns**
+- I_a = 50 − 2: that is the motor.
+- I_sh = 235/115.
+- E = V − I_aR_a.
+- Brush drop per brush or in total? "1 V per brush": 2 V; "2 V total".
+
+**Power list:** produced 235.2 × 52 = 12.23 kW; armature heat 270 W; field 460 W; load 11.5 kW ✓ sum 12.23.
+
+**What if the load is removed?** I_a = 2 A: drop falls, V rises to about 235 V, thus the field gets stronger, V rises a little more: 240 to 245.
+
+**The drooping curve has three causes:** armature drop, armature reaction, and lower field current because V fell. A separately excited generator has only the first two: a favourite comparison.
+
+**At a short circuit** V = 0, field 0: only the remanence drives the current: the shunt generator protects itself.
 :::remember **I_a = I_L + I_sh. E = V + I_aR_a.**
 ```
 
@@ -7653,6 +7864,20 @@ $40 \times 0.25 = 10$ V
 :::step Add all drops to $V$. $\fx{E = V + I_a(R_a + R_{se}) + V_{brush}}$
 $250 + 10 + 2 = 262$ V
 :::answer $\ans{E = 262\ \text{V}}$
+:::more **One pipe, three narrow places:** all losses in a row.
+
+**Wrong turns**
+- I_sh looked for: there is none.
+- 2 V × 40.
+- R_se in parallel.
+
+**At no load** E ≈ 0 (only remanence): no current, no field. So the voltage **rises** with the load at first: that is why it was used as a booster at the end of long dc lines, never for lamps.
+
+**Power:** produced 262 × 40 = 10.48 kW; given 10 kW; heat 400 W; brushes 80 W ✓.
+
+**Two series generators in parallel** are unstable: the one that takes more gets a stronger field and takes still more: repair: an **equaliser bar** between the series fields, or crossed fields. The same for compound machines: asked often.
+
+**As a brake:** a series motor of a tram becomes such a generator; but only if the field is turned over first, otherwise it kills its own remanence.
 :::remember **Series: one current. The brush drop is counted once.**
 ```
 
@@ -7672,6 +7897,19 @@ $62 \times 0.15 = 9.3$ V
 :::step Emf. $\fx{E = V + I_a(R_a + R_{se})}$
 $250 + 9.3 = 259.3$ V
 :::answer $\ans{E = 259.3\ \text{V}}$
+:::more **The question behind it:** before or behind the series field: where is the shunt field tapped?
+
+**Wrong turns**
+- Shunt field with 259.3 V.
+- Series field with 60 A: this would be short shunt.
+
+**As short shunt with the same numbers:** voltage across the shunt field: 250 + 60 × 0.05 = 253 V; I_sh = 2.02 A; I_a = 62.02; E = 253 + 6.2 = 259.2 V: only 0.1 V difference: in practice unimportant, in exams it counts.
+
+**What is the series field for?** It adds flux with load: lifts the voltage: flat-compound: full-load = no-load voltage; over-compound for long lines; under-compound; **differential**: the series field works against: strongly drooping: welding generator.
+
+**If the field is too strong,** a low resistance (diverter) is put in parallel to the series field.
+
+**Turned into a motor** a cumulative compound generator becomes differential, as only the series current changes its direction: a well-known trap.
 :::remember **Long: I_se = I_a. Short: I_se = I_L.**
 ```
 
@@ -7700,6 +7938,22 @@ $240 + 20 = 260$ V
 :::step Motor: $E$ is below $V$. $\fx{E = V - I_aR_a}$
 $240 - 20 = 220$ V
 :::answer $\ans{260\ \text{V as generator; 220 V as motor}}$. Since $E$ is proportional to speed, the generator must run $260/220 = 1.18$ times faster than the motor, with the same field.
+:::more **Two people at a door:** the stronger decides where it moves.
+
+**Wrong turns**
+- Drop always added.
+- 260/240.
+- 220 V and 260 V exchanged.
+
+**What if E = 240 V exactly?** No current: "floating".
+
+**By which handle does it change over?** Field up → E up → it delivers. Field down → it takes: so in a battery system one hand wheel decides. And the shaft: the generator needs a driver; without one it slows, E falls below V, and it goes on as a motor in the **same** direction: a separately excited or shunt machine changes over gently.
+
+**Power flow:** generator: mains get 240 × 80 = 19.2 kW, shaft gives 20.8 kW + losses. Motor: takes 19.2 kW, develops 17.6 kW.
+
+**Regenerative braking** is this: a lowering crane drives the motor above its no-load speed: E > V: energy back into the mains.
+
+**The 18% speed difference** is asked as "ratio of speeds": E ratio (over flux ratio).
 :::remember **Generator: E above V. Motor: E below V.** The same drop, other sign.
 ```
 
@@ -7781,6 +8035,18 @@ $150 \div 200 = 0.75$
 :::step Critical speed. $\fx{N_c = N \times R_f/R_c}$
 $1000 \times 0.75 = 750$ rpm
 :::answer $R_c = \ans{200\ \Omega}$, $N_c = \ans{750\ \text{rpm}}$. Run it slower than 750 rpm, or raise the field resistance above 200 Ω at 1000 rpm, and it will not build up.
+:::more **A rumour that grows only if each listener tells it to more than one other:** below that it dies out.
+
+**Wrong turns**
+- $N_c = 1000\times\dfrac{200}{150}$: 1333: upside down. Ask: does it build up at 1000? Yes (150 < 200). So the critical speed must be lower ✓.
+- Critical resistance at another speed the same: no: R_c ∝ N: at 750 rpm: 150 Ω.
+- R_f only the winding: the field rheostat counts too.
+
+**Five conditions for build-up:** remanence; right polarity of the field to the rotation; R_f < R_c; N > N_c; (for shunt) load not too heavy: a short circuit at the terminals prevents it; for **series** just the opposite: the load must be connected.
+
+**Repairs:** no remanence: "flash" the field with a battery. Wrong polarity: exchange the field leads, or turn the other way.
+
+**Picture:** field line = slope R_f; the curve scaled down with the speed until it just lies on the line.
 :::remember **R_c = slope of the straight part. N_c = N·R_f/R_c.**
 ```
 
@@ -7801,6 +8067,19 @@ $1.5 + 0.136 = 1.64$ A
 :::step Voltage there.
 $1.64 \times 150 = 245.5$ V
 :::answer About $\ans{245\ \text{V}}$. Sense check: it lies between 240 V and 260 V on the bent (saturated) part of the curve, as it should.
+:::more **A ball rolls up the hill between two walls until there is no room:** the gap between the curves drives the growth.
+
+**Wrong turns**
+- Last point of the table taken: 260 V.
+- E/I = 150 looked up without the interpolation.
+
+**Exactly with a straight line between the two points:** E = 240 + 40(I − 1.5); 150I = 180 + 40I: I = 1.636 A, V = 245.5 ✓ the same.
+
+**Change R_f:** 130 Ω: at 2 A: 260 V: just there: V = 260 V. With 190 Ω: line meets at 1 A: 190 V. With 200 Ω or more: collapse. So small changes near R_c change V a lot: no good regulation there: the working point must lie on the bend.
+
+**At another speed** first scale all E values: 900 rpm: 90, 171, 216, 234: crossing at 150 Ω: at 1.5 A: 216 < 225: below: about 1.35 A, 203 V. Speed −10%, voltage −17%: the self-excited machine exaggerates.
+
+**GATE:** often a straight-line OCC such as E = 40 + 60I with a given R_f: just solve.
 :::remember **Build-up ends at OCC = I_f R_f.** Saturation sets the point.
 ```
 
@@ -7879,6 +8158,21 @@ $240 - 220 = 20$ V
 :::step Divide by the full-load voltage. $\fx{(V_{NL} - V_{FL})/V_{FL}}$
 $20 \div 220 = 0.0909$
 :::answer $\ans{9.1\ \%}$. Watch the bottom line: it is the **full-load** voltage, not the no-load one ($20/240$ would give 8.3 %).
+:::more **How much does the shop price jump when the customers leave?** Always compared with the working price.
+
+**Wrong turns**
+- 8.3%: no-load value below the line.
+- Negative: for a drooping generator it is positive.
+
+**Better or worse?** Small is good: ideal 0. Shunt 5 to 15%; separately excited 3 to 8%; flat-compound 0; over-compound **negative**.
+
+**Motor side:** speed regulation = (N₀ − N_FL)/N_FL: the same form, with full-load value below.
+
+**Transformer:** in the Indian books often (V_NL − V_FL)/V_NL ("down") or /V_FL ("up"): there the definitions differ; for generators and alternators it is full load below: E − V over V.
+
+**Backwards:** "regulation 9%, full-load 220 V": no load 239.8 V.
+
+**Only from R_a?** 220 V machine with a drop of 10 V would give 4.5%; here 9.1%: the rest is armature reaction and the weaker field: a hint that the machine is shunt.
 :::remember **Regulation = (V_NL − V_FL)/V_FL.**
 ```
 
@@ -8133,6 +8427,22 @@ $12 \div 0.4 = 30$ A
 :::step At start the armature is still, so $E_b = 0$.
 $230 \div 0.4 = 575$ A
 :::answer $\ans{30\ \text{A running; 575 A at start}}$, about nineteen times the running current.
+:::more **Swimming against a stream that you make yourself:** the faster you swim, the stronger it is.
+
+**Wrong turns**
+- 230/0.4 while running.
+- (230 + 218)/0.4 = 1120: that is plugging.
+- R_a of the field.
+
+**The motor regulates itself:** more load → slower → E_b smaller → more current → more torque: until it balances. A fall in speed by 5% (E_b 207 V) nearly doubles the current: 57.5 A. That is why the shunt motor holds its speed.
+
+**Power:** input 6.9 kW; developed 218 × 30 = 6.54 kW; heat 360 W: E_b/V = 94.8% = the electrical efficiency of the armature.
+
+**At start** 575 A for some seconds: brushes burn, fuse blows, shaft gets a blow of 19 times the torque.
+
+**Small motors** (toys, fans in a PC) have so much resistance and so little inertia that they are switched on directly.
+
+**Backwards:** I = 0 if E_b = V: ideal no load.
 :::remember **I_a = (V − E_b)/R_a.** That is why a starter is needed.
 ```
 
@@ -8206,6 +8516,20 @@ $240 \div 1 = 240$ A
 :::step Power. $\fx{P_m = E_bI_a}$
 $120 \times 240 = 28{,}800$ W
 :::answer $\ans{I_a = 240\ \text{A},\ P_{m,max} = 28.8\ \text{kW}}$. Check: $V^2/(4R_a) = 57{,}600/2 = 28{,}800$ W ✓. Input is $240 \times 240 = 57.6$ kW, so half is wasted.
+:::more **A hill with its peak just in the middle:** more current gives more push but less speed.
+
+**Wrong turns**
+- "Best efficiency there": it is only 50%.
+- I = V/R_a = 480: stand-still: power 0.
+- P = V²/R.
+
+**Derivation:** P_m = VI − I²R: slope V − 2IR = 0 ✓ E_b = V/2.
+
+**Is it ever used?** Rated current of such a motor is perhaps 30 A: 240 A would burn it: electrical machines live far to the left of the peak. In electronics (aerial, loudspeaker) the same law is really used: maximum power transfer: load = source resistance.
+
+**Torque there:** half of the standstill torque; speed: half the no-load speed. For small permanent-magnet motors in models and robots data sheets show exactly this parabola.
+
+**At a wanted power** below the peak there are two solutions: for P = 10 kW: I = 46 A or 434 A: one takes the small one: a quadratic with two answers: choose with sense.
 :::remember **E_b = V/2 for the most power, 50 % efficiency.**
 ```
 
@@ -8260,6 +8584,22 @@ $220 \div 157.08 = 1.4006$ V·s/rad
 :::step Torque. $\fx{T = K\phi I_a}$
 $1.4006 \times 10 = 14.0$ N·m
 :::answer $\ans{T \approx 14.0\ \text{N·m}}$. Check by power: $220 \times 10 \div 157.08 = 14.0$ ✓
+:::more **One gear ratio, two uses:** how many volts per turn and how many newton-metres per ampere: the same number.
+
+**Wrong turns**
+- K = 220/1500 = 0.147: V per rpm: torque then needs the factor 9.55: T = 9.55 × 0.147 × 10 = 14.0 ✓: also allowed, if one knows it.
+- 1500 as rad/s.
+- Losses subtracted without being given.
+
+**Why are both constants equal?** E·I = T·ω: energy: volts × amperes in = torque × speed out ✓.
+
+**Change one thing:** field weakened to 80%: K = 1.12: torque 11.2 N·m, no-load speed 1875 rpm.
+
+**For the whole machine:** $K\phi = \dfrac{PZ\phi}{2\pi A}$: another way to the same number.
+
+**Head arithmetic:** 1500 rpm = 157 rad/s, 1000 = 104.7, 3000 = 314, 750 = 78.5: know these.
+
+**Motor data sheets** give k_T in N·m/A and k_E in V·s/rad: compare: always the same number.
 :::remember **E = Kφω, T = KφI.** Speed in rad/s.
 ```
 
@@ -8275,6 +8615,22 @@ $400 \div 500 = 0.8$
 :::step At no load $E_b \approx V$. $\fx{\omega = E_b/K\phi}$
 $200 \div 0.8 = 250$ rad/s
 :::answer $\ans{\omega_0 = 250\ \text{rad/s}}$ (about 2390 rpm). The torque test at standstill and the no-load speed share the same $K\phi$.
+:::more **First weigh him standing, then let him run:** the same muscle.
+
+**Wrong turns**
+- E_b not zero at standstill.
+- ω = 50/0.8.
+- Taking off a drop at no load: there I ≈ 0.
+
+**Any load at 200 V:** T = 0.8 × (200 − 0.8ω)/0.1: at 400 N·m: I = 500 A again, E_b = 150 V: 187.5 rad/s. The same torque needs the same current ✓.
+
+**At 200 V standing** the torque would be 1600 N·m at 2000 A: so the test is done with reduced voltage: like the short-circuit test of a transformer.
+
+**Straight line:** torque against speed: from T_stall at zero down to 0 at ω₀: two points: whole characteristic.
+
+**In GATE** this example comes with a chopper: "at duty 0.25": V = 50 V.
+
+**With constant power load** instead: ω and I from E_b I = P: a quadratic: other type: read the load line: constant torque, fan (∝ ω²) or constant power.
 :::remember **Standstill gives Kφ, Kφ gives ω₀.**
 ```
 
@@ -8328,6 +8684,18 @@ $157.08 - 3.57 = 153.5$ rad/s
 :::step In rpm. $\fx{N = 60\omega/2\pi}$
 $153.5 \times 9.549 = 1466$ rpm
 :::answer $\ans{N \approx 1466\ \text{rpm}}$. Check another way: $I_a = 10$ A, $E_b = 220 - 5 = 215$ V, $\omega = 215/1.4006 = 153.5$ ✓. The speed fell only about 2 %.
+:::more **A strong walker with a small rucksack:** hardly slower.
+
+**Wrong turns**
+- $\dfrac{R_aT}{K\phi}$: not squared: 5: the drop in volts, not in rad/s.
+- rpm and rad/s mixed.
+- 14 N·m as shaft torque with friction ignored: fine if nothing is said.
+
+**Steps without the formula** (safer): I = T/K = 10 A → drop 5 V → E_b = 215 V → ω = 215/1.4 ✓.
+
+**How stiff is the line?** 0.255 rad/s per N·m. With extra resistance 2 Ω: 1.27: five times softer: 1322 rpm at 14 N·m.
+
+**With lower voltage** the line moves down **parallel**: 110 V: ω₀ = 78.5; minus 3.57 = 75: the fall is the same in rad/s: at low speed 5%. With a weaker field: higher **and** steeper. These three pictures (voltage, resistance, field) are asked as graphs: learn them as movements of one line.
 :::remember **ω = V/Kφ − R_aT/(Kφ)².**
 ```
 
@@ -8355,6 +8723,18 @@ $200 - 10 = 190$ V
 $1200 \times 190 = 228{,}000$
 $228{,}000 \div 240 = 950$ rpm
 :::answer $\ans{N_2 = 950\ \text{rpm}}$. The trap answer 960 rpm scales speed with $V$ ($1200 \times 200/250$); it forgets that the 10 V drop does not shrink.
+:::more **The rucksack stays equally heavy, only the road gets steeper.**
+
+**Wrong turns**
+- 960: ratio of supply voltages.
+- Current rises to keep the power: only for constant-power loads.
+- 1200 × 240/190.
+
+**In a shunt motor** (field on the same 200 V) it is different: flux falls to 80% (unsaturated): current must rise to 25 A for the same torque: E_b = 187.5; N = 1200 × (187.5/240)/0.8 = 1172 rpm: nearly unchanged! This is the version GATE likes: is the field separately fed?
+
+**With fan load** (T ∝ N²) also the current falls: solve: E_b = 200 − 0.5I, I = 20(N/1200)²: N ≈ 967 rpm. A bit higher than 950 ✓.
+
+**Moment of the dip:** speed cannot jump: E_b = 240 > 200: for a moment current flows **backward**: −80 A: the motor feeds the mains until it has slowed down: protection engineers know this well.
 :::remember **N ∝ E_b at fixed flux.**
 ```
 
@@ -8588,6 +8968,20 @@ $1200 \times 0.95 = 1140$ rpm
 $1200 - 1140 = 60$
 $60 \div 1140 = 0.0526$
 :::answer $\ans{N_{FL} = 1140\ \text{rpm; regulation} \approx 5.3\ \%}$. A typical shunt motor: only a 5 % drop in speed from no load to full load.
+:::more **A calm worker:** give him more, he hardly slows down.
+
+**Wrong turns**
+- Regulation /N₀: 5%: the definition divides by full-load speed.
+- Line current instead of armature current: subtract I_sh first.
+- N ∝ V.
+
+**With armature reaction** (flux −2%): N = 1140/0.98 = 1163 rpm: the drop becomes smaller: sometimes the speed even rises with load: this leads to instability: a small series winding ("stabilising") cures it.
+
+**The field opens by accident:** flux → remanence: the motor runs away at light load, or draws a giant current at full load: therefore no fuse in the field circuit and a "no-field release" in the starter.
+
+**Where used?** Lathes, fans, pumps, conveyor belts: constant speed.
+
+**Overload:** 60 A: E_b = 216: 1080 rpm: torque double, speed only −5% more. So power nearly doubles: the shunt motor "does not notice" an overload; a series motor would slow down and protect itself.
 :::remember **Shunt: nearly constant speed.**
 ```
 
@@ -8639,6 +9033,22 @@ $2^2 = 4$
 :::step New torque.
 $4 \times 50 = 200$ N·m
 :::answer $\ans{T_2 = 200\ \text{N·m}}$. (A shunt motor would give only 100 N·m for the same rise in current.)
+:::more **Current pushes twice:** once as current, once as magnet.
+
+**Wrong turns**
+- 100 N·m.
+- Squared although saturated: from there T ∝ I: beyond the knee 40 A might give only 130.
+- Speed left the same: it falls.
+
+**Speed at the same time** (R neglected): half. So power T·ω: 4 × ½ = 2: only doubled ✓ as the input current doubled: a series motor asks little of the supply for much torque: that is why trains used it for 100 years.
+
+**Start:** with 2 × rated current: 4 × torque; the shunt motor only 2 ×.
+
+**Works on ac too:** field and current reverse together: torque stays forward: universal motor in mixers and drills.
+
+**Trap:** "torque at 40 A is 4 times, so also efficiency"? No: heat I²R is 4 times as well.
+
+**For mixed statement:** T ∝ φI is always right; φ ∝ I only before saturation: write this line first.
 :::remember **T ∝ I² until the iron is full.** Good for trains and hoists.
 ```
 
@@ -8661,6 +9071,20 @@ $220 \div 210 = 1.0476$
 $800 \times 1.0476 = 838.1$
 $838.1 \times 2 = 1676$ rpm
 :::answer $\ans{N_2 \approx 1676\ \text{rpm}}$. Half the current, more than double the speed.
+:::more **Take the load from a sledge dog:** he runs off.
+
+**Wrong turns**
+- 838: flux forgotten.
+- 1600: drop forgotten: near.
+- 419: flux ratio upside down.
+
+**Torque now:** a quarter. Power: 220 × 20 = 4.4 kW against 210 × 40 = 8.4.
+
+**At 5 A:** E_b = 227.5: 800 × 1.083 × 8 = 6933 rpm: the rotor would burst: therefore never with a belt (it could slip off), always geared or directly coupled.
+
+**Speed control of series motors:** field diverter (faster), armature resistance (slower), series-parallel connection of two motors: at trams: in series each gets half the voltage: half speed (R neglected) at the same current; torque for the same **total** current: series 4 times the parallel: a classical question.
+
+**If the load torque changes instead of the current being given:** first I from T ∝ I²: torque a quarter → current half ✓ this is the same example backwards.
 :::remember **Series: N ∝ E_b/I.** Never without load.
 ```
 
@@ -8676,6 +9100,22 @@ $1.5^2 = 2.25$
 :::step New torque.
 $60 \times 2.25 = 135$ N·m
 :::answer $\ans{T_2 = 135\ \text{N·m}}$. The current rose by 1.5 times (current goes as $1/N$), and torque goes as current squared ✓.
+:::more **A man pulling a rope:** heavy bucket: slowly; light bucket: quickly.
+
+**Wrong turns**
+- T·N constant: that would be constant power: 90.
+- 60 × (600/900)².
+- Used for shunt motors.
+
+**Why?** R neglected: E_b = V constant: N ∝ 1/φ ∝ 1/I; T ∝ I² ✓.
+
+**Power:** 60 × 900 against 135 × 600: 1.5 times: input current 1.5 times ✓.
+
+**With another voltage:** N ∝ V/I: at half the voltage and the same torque: half the speed.
+
+**With resistance** (say drop 10% at the first point): E_b falls from 0.9 to 0.85 V: N = 900 × (0.85/0.9)/1.5 = 567 rpm: so 600 is the ideal.
+
+**Load line:** for hoists T is constant by the weight: then N is fixed; for a fan T ∝ N²: T·N² = const with T = cN²: N⁴: a series motor with a fan is very steady. Combining motor law and load law is the way in all such questions.
 :::remember **Series, R neglected: T·N² constant.**
 ```
 
@@ -8877,6 +9317,20 @@ $250 \div 75 = 3.33\ \Omega$
 :::step Subtract what is already there.
 $3.33 - 0.25 = 3.08\ \Omega$
 :::answer $\ans{1000\ \text{A direct; add about } 3.08\ \Omega}$. Direct switching would draw 20 times the rated current.
+:::more **Holding the door while someone inside still pushes with full strength:** at start nobody pushes back.
+
+**Wrong turns**
+- 3.33 Ω as the answer: R_a is already there.
+- 1.5 × 1000.
+- Field also with a resistance: no: full field at start, so that there is much torque and quickly much back emf.
+
+**As it speeds up:** at 50% speed (E_b ≈ 125): 37.5 A: torque only half of the start: so one cuts out resistance in steps: next example.
+
+**Heat in the starter:** about as much as the kinetic energy that the rotor gets: ½Jω²: the starter is built for short time only: a stuck handle burns it.
+
+**Without a starter?** A chopper or controlled rectifier raises the voltage slowly: V = I·R_a = 18.75 V is enough at the beginning: no heat: today''s way (soft start).
+
+**Three-point starter:** no-volt coil, overload release: know both names and what they do.
 :::remember **R_total = V/I_allowed, then minus R_a.**
 ```
 
@@ -8944,6 +9398,23 @@ $4 - 2 = 2$; $2 - 1 = 1$; $1 - 0.5 = 0.5$; $0.5 - 0.25 = 0.25\ \Omega$
 :::step Lower current limit. $\fx{I_2 = kI_1}$
 $0.5 \times 60 = 30$ A
 :::answer Sections $\ans{2,\ 1,\ 0.5,\ 0.25\ \Omega}$ (starter total 3.75 Ω); current swings between $\ans{60\ \text{A and } 30\ \text{A}}$. Check: on the last step, $E_b$ when the current falls to 30 A on the 0.5 Ω total is $240 - 30 \times 0.5 = 225$ V; with only $R_a$ the current becomes $(240 - 225)/0.25 = 60$ A ✓.
+:::more **Stairs with equal ratio, not equal height:** each step halves what is left.
+
+**Wrong turns**
+- Equal sections of 0.94 Ω: the current peaks would be different.
+- n = 5: totals are one more than sections.
+- k = I₂/I₁ > 1.
+- $k^n = \dfrac{R_a}{R_1}$ with n = number of studs.
+
+**Why a ratio?** At the moment of switching E_b is the same: I₂R₁ = I₁R₂ (same V − E_b): R₂/R₁ = I₂/I₁ = k ✓ for each step.
+
+**Speeds at the switching:** E_b = 240 − 30 × 4 = 120 V (50%), then 75%, 87.5%, 93.75%, end 96.9% at 30 A: each step halves the rest ✓.
+
+**If I₂ is given and n asked:** $n = \dfrac{\ln(I_1R_a/V)}{\ln(I_2/I_1)}$.
+
+**Average current** 45 A must give more torque than the load, or it hangs on one stud.
+
+**For series motors** the flux changes with the current too: another formula: rarely asked.
 :::remember **kⁿ = I₁R_a/V. Each total = k × the last.**
 ```
 
@@ -9019,6 +9490,20 @@ $1000 \div 0.8 = 1250$ rpm
 :::step Torque goes as $\phi$ at the same current.
 $T_2/T_1 = 0.8$
 :::answer $\ans{N_2 = 1250\ \text{rpm}}$; torque at rated current $\ans{80\ \%}$ of before. Weakening the field **raises** speed; $1.25 \times 0.8 = 1$, so the power is unchanged ✓.
+:::more **A thinner headwind: he runs faster, but his hands have less grip.**
+
+**Wrong turns**
+- 800 rpm: "less flux, less speed".
+- 1200: +20%.
+- Load torque constant: then the current must rise: 1/0.8 = 1.25 times: with R_a this lowers the speed a little: read which one is constant.
+
+**With numbers and constant torque:** 220 V, R_a = 0.5, 40 A: E_b = 200; then 50 A: 195 V: N = 1000 × 0.975/0.8 = 1219 rpm.
+
+**Range:** up to 2 times (with interpoles 3 to 6): limited by commutation, armature reaction and mechanical strength.
+
+**Whole picture of speed control:** below base speed: by voltage: constant torque (full flux, full current); above: by field: constant power. The same picture returns in induction-motor drives (V/f and field weakening) and in electric cars.
+
+**Is there a case where weakening lowers the speed?** Yes: if E_b < V/2 (very heavy load): rare, but asked.
 :::remember **Weak field: speed up, torque down, power equal.**
 ```
 
@@ -9075,6 +9560,24 @@ $1200 \times 0.526 = 632$ rpm
 $30^2 = 900$
 $900 \times 3.6 = 3240$ W
 :::answer $\ans{N_2 \approx 632\ \text{rpm}}$; $\ans{3.24\ \text{kW}}$ wasted. The armature input is $240 \times 30 = 7.2$ kW and $E_b/V = 120/240 = 50\ \%$: half the power is burnt, at about half the no-load speed ✓.
+:::more **Driving with the foot on the brake and on the gas:** it is slow, and it burns.
+
+**Wrong turns**
+- Speed ∝ R_a/(R_a + R_ext).
+- 600: E_b ratio with 240.
+- Current falls: load torque is the same, so not.
+
+**Speed depends on the load:** at 10 A: E_b = 200: 1053 rpm: with a light load hardly slower: bad regulation: second weakness besides heat.
+
+**Compare: the same speed with lower voltage** (Ward-Leonard or chopper): needed V = 120 + 12 = 132 V: heat only 360 W: input 3.96 kW instead of 7.2.
+
+**Cost:** 3.24 kW × 4000 h × 7 rupees = 90,000 rupees a year: one chopper pays itself in months.
+
+**Rule of thumb:** efficiency of the armature circuit = E_b/V ≈ speed/no-load speed.
+
+**Where still used?** Cranes for short times, starting.
+
+**The no-load speed stays the same** with resistance: lines through one point: with voltage control they are parallel.
 :::remember **Below base speed, but wasteful.**
 ```
 
@@ -9126,6 +9629,24 @@ $230 \div 100 = 2.3\ \Omega$
 :::step Subtract $R_a$.
 $2.3 - 0.25 = 2.05\ \Omega$
 :::answer $\ans{R_b \approx 2.05\ \Omega}$
+:::more **A bicycle dynamo as a brake:** the lamp gets the energy of the ride.
+
+**Wrong turns**
+- 240 V in the sum.
+- 2.3 as the answer.
+- "Holds the load at standstill": no emf, no torque: it cannot hold.
+
+**Braking torque** ∝ I ∝ speed: dies out e-shaped: speed $\omega_0e^{-t/\tau}$ with $\tau = \dfrac{JR}{(K\phi)^2}$.
+
+**Energy:** ½Jω² goes into the resistor (and R_a in the ratio 2.05 : 0.25).
+
+**In stages:** at half speed the current is 50 A: cut out part of the resistor: 0.9 Ω: again 100 A: quicker stop.
+
+**A field is needed:** separately excited: stays; series motor: reverse the field, or it will not build up; shunt: field stays at the supply.
+
+**Three electrical brakes compared:** regenerative: energy back, only above no-load speed; dynamic: energy as heat, down to near zero; plugging: strongest, energy even taken from the mains.
+
+**In lifts and cranes** plus a mechanical brake: always.
 :::remember **R = E_b/I − R_a.** The brake fades with speed.
 ```
 
@@ -9143,6 +9664,24 @@ $4.7 - 0.25 = 4.45\ \Omega$
 :::step At zero speed $E_b = 0$; only the supply drives the current.
 $240 \div 4.7 = 51$ A
 :::answer $\ans{R_{ext} \approx 4.45\ \Omega}$. Without it the current would be $470 \div 0.25 = 1880$ A. At zero speed about 51 A still flows, so the motor would start turning backwards unless it is switched off.
+:::more **Throwing the engine into reverse while the ship still runs forward.**
+
+**Wrong turns**
+- 240 − 230 = 10 V.
+- Resistance of example 5 kept.
+- "Current zero at zero speed": this is dynamic braking.
+
+**Energy:** at the start the mains give 240 × 100 = 24 kW **and** the rotor gives 23 kW: 47 kW go into the resistor: from full speed to zero about three times the kinetic energy is burnt (for small load).
+
+**Torque hardly falls:** from 100 to 51 A: strong until the end: shortest braking time. That is why it is used in rolling mills and presses in spite of the loss.
+
+**Zero-speed switch** opens the contactor.
+
+**Going on in reverse** without switching off is the usual reversing drive.
+
+**Induction motor:** two phases exchanged: slip = 2 − s: the same idea and the same words: next chapter.
+
+**A fourth type:** a crane load pulls the motor backward against its own torque: "plugging by overhauling load".
 :::remember **Plugging: (V + E_b)/I.** Switch off at zero, or it runs backward.
 ```
 
@@ -9425,6 +9964,21 @@ $200 \times 2.25 = 450$ W
 :::step Add.
 $450 + 450 = 900$ W
 :::answer $\ans{900\ \text{W}}$, up from 500 W. A 50 % rise in speed almost doubles the iron loss, because the eddy part grows with the square.
+:::more **Rubbing and stirring:** rubbing costs the same per stroke, stirring costs more the faster one stirs.
+
+**Wrong turns**
+- 500 × 1.5 or 500 × 2.25.
+- Flux also changed: at constant **voltage** a higher speed means less flux: then: hysteresis B^1.6·f, eddy B²f²: other result.
+
+**Backwards (the usual exam form):** iron loss 500 W at 1000 rpm, 900 at 1500: find the parts: W/N = a + bN: 0.5 = a + 1000b; 0.6 = a + 1500b: b = 0.0002, a = 0.3: 300 and 200 ✓. Draw W/f against f: a straight line: intercept = hysteresis.
+
+**With thinner sheets** (half): eddy loss ¼, hysteresis unchanged.
+
+**With silicon steel:** both fall.
+
+**Where is it?** Mostly in the armature teeth: highest B, full frequency.
+
+**Friction and wind:** friction ∝ N, wind ∝ N³: a fan on the shaft takes 3.4 times as much at 1.5 × speed: often forgotten in design.
 :::remember **Hysteresis ∝ N, eddy ∝ N².**
 ```
 
@@ -9471,6 +10025,22 @@ $520.2 + 440 + 800 = 1760.2$ W
 $22{,}000 + 1760.2 = 23{,}760.2$
 $22{,}000 \div 23{,}760.2 = 0.926$
 :::answer $\ans{\eta \approx 92.6\ \%}$
+:::more **A shop''s yearly account:** sales, costs, what is left.
+
+**Wrong turns**
+- Armature loss with 100 A: 500.
+- η = (out − losses)/out: 92.0: for a motor with input below.
+- Field loss forgotten: it is a real loss.
+
+**Input at the shaft:** 23.76 kW: driving torque at 1000 rpm: 227 N·m.
+
+**At half load** (50 A): output 11 kW; I_a = 52: 135 W; + 440 + 800 = 1375: 88.9%: constant part weighs more.
+
+**Where is the peak?** Constant losses 1240 W = I_a² · 0.05: 157 A: above rated load: the armature is generously built, or it is meant for overload.
+
+**Three efficiencies:** mechanical = E·I_a/shaft; electrical = VI/E·I_a; total = product. E = 225.1 V: developed 22.96 kW: mechanical 96.6%, electrical 95.8%: product 92.6 ✓.
+
+**Brush loss:** 2 V × 102 A = 204 W, if given.
 :::remember **η = out/(out + losses).** The armature carries I_L + I_sh.
 ```
 
@@ -9528,6 +10098,22 @@ $2 \times 640 = 1280$ W
 $17{,}600 + 1280 = 18{,}880$
 $17{,}600 \div 18{,}880 = 0.932$
 :::answer $\ans{I_a = 80\ \text{A},\ \eta_{max} \approx 93.2\ \%}$
+:::more **Rent and material costs:** the cost per piece is lowest where both are equal.
+
+**Wrong turns**
+- I = 6400.
+- Constant loss only once in the efficiency.
+- 640/0.1/220.
+
+**Why equal?** Losses per ampere: W_c/I + I·R: the sum of x and c/x is smallest when both are equal ✓. The same mathematics for a transformer (iron = copper), a cable cross-section (Kelvin''s law), order quantities in a store.
+
+**Flat top:** at 40 A: 8.8 kW, losses 800: 91.7%; at 120 A: 26.4, losses 2080: 92.7%: hardly less than 93.2%: so it need not be hit exactly.
+
+**With brush drop** (∝ I): it has no influence on the place of the maximum: only on the height.
+
+**Load as a fraction of full load:** $x = \sqrt{\dfrac{W_c}{W_{cu,FL}}}$: with full-load current 100 A: 0.8.
+
+**Designers** put the maximum where the machine runs most of the day.
 :::remember **I_a²R_a = constant losses.**
 ```
 
@@ -9589,6 +10175,20 @@ $41^2 = 1681$; $1681 \times 0.5 = 840.5$ W
 $995.5 + 840.5 = 1836$ W
 $10{,}000 \div (10{,}000 + 1836) = 10{,}000 \div 11{,}836 = 0.845$
 :::answer Motor $\ans{\eta \approx 82.4\ \%}$; generator $\ans{\eta \approx 84.5\ \%}$. The same machine at the same line current is a little more efficient as a generator here, because its losses are counted against a fixed output instead of a fixed input.
+:::more **Weigh the empty cart, then calculate the full one.**
+
+**Wrong turns**
+- Input 1000 W as constant loss without the 4.5 W (small mistake) or field loss added again: the 250 W of the field are already **in** W_c!
+- Generator: 10,000 as input.
+- Armature current 40 in both.
+
+**Good and bad of the test:** little power, one machine, any load can be calculated. But: heating and commutation at full load are not seen, stray load losses and field distortion left out: the result is a bit too good. Not possible for a series motor (no load: it runs away): **Field''s test** there.
+
+**Correct names:** Swinburne = no-load test; Hopkinson = back to back; brake test = directly, only small machines; retardation = running down.
+
+**At which load is it best?** I_a = √(995.5/0.5) = 44.6 A: near 40 ✓.
+
+**If warm:** R_a rises by some 20%: use the warm value: 0.5 is meant warm here.
 :::remember **Swinburne: no loading needed.** Motor I − I_sh, generator I + I_sh.
 ```
 
@@ -9630,6 +10230,20 @@ $60 \div 72 = 0.8333$
 :::step Square root.
 $\sqrt{0.8333} = 0.9129$
 :::answer $\ans{\eta \approx 91.3\ \%}$ each. The supply gave only $230 \times 12 = 2.76$ kW, while the machines were running at about $230 \times 72 = 16.6$ kW: a full-load test for the cost of the losses.
+:::more **Two people on a seesaw push each other:** only the friction has to be paid from outside.
+
+**Wrong turns**
+- 12/60 = 20% loss: per **pair**: about 8.7% each.
+- √ forgotten: 83.3%: the efficiency of both together.
+- $\dfrac{60}{72}$ with currents exchanged.
+
+**What does the root assume?** Both efficiencies equal. In truth the motor carries more current (72 A), the generator more flux: so better: subtract copper losses from 2.76 kW and share the rest equally: with R_a = 0.1: 518 + 360 = 878 W; rest 1882: 941 each: motor: (16,560 − 518 − 941)/16,560 = 91.2%; generator 13,800/(13,800 + 360 + 941) = 91.4%: nearly the same ✓.
+
+**Which one has the stronger field?** The generator: its emf must be above the bus: turning the field knob decides who drives whom.
+
+**Advantage:** full load, full heating for hours, at 17% of the power.
+
+**Same idea:** Sumpner''s test with two transformers.
 :::remember **η = √(I₂/(I₁ + I₂)).**
 ```
 

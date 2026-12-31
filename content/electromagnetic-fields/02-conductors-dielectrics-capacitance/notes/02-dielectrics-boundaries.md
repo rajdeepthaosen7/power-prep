@@ -50,6 +50,28 @@ $E = 10\times10^{-6}/(5\times8.85\times10^{-12}) = 2.26\times10^5$ V/m
 :::step The bound part.
 $P = (1 - 1/5)\times10 = 8$ µC/m²
 :::answer $\ans{D = 10,\ P = 8\ \mu\text{C/m}^2,\ E = 226\ \text{kV/m}}$. The bound layer is 8 µC/m².
+:::more **Ten soldiers attack, eight are held back by the enemy's guards:** two get through.
+
+**Wrong turns**
+- $D = \dfrac{10}{5}$: D does not know the material.
+- $E = \dfrac{10\mu}{\varepsilon_0} = 1130$ kV/m: without the slab.
+- $P = \varepsilon_rE$.
+
+**The three letters**
+
+| | made by | unit |
+|---|---|---|
+| D | free charge | C/m² |
+| P | bound charge | C/m² |
+| ε₀E | all charge | C/m² |
+
+$D = \varepsilon_0E + P$: 10 = 2 + 8 ✓.
+
+**Susceptibility:** χ = 4: $P = \varepsilon_0\chi E$ ✓.
+
+**If a battery holds the voltage** instead of the charge: E stays, D grows 5 times, P = 4 parts. So first ask: what is fixed, charge or voltage?
+
+**What are the bound charges?** Molecules that turn or stretch: at the surface one row of ends stays over. In water (ε_r = 80) nearly 99% are hidden: that is why salt falls apart in it.
 :::remember **Of 10 parts, 8 are hidden by the bound layer. Only 2 make the field, one fifth.** That is what $\varepsilon_r = 5$ means.
 ```
 
@@ -93,6 +115,22 @@ $314.16\times0.102\times10^{-6}\times1.25\times10^6 = 40.06$
 :::step Turn it over.
 $\tan\delta = 1/40.06 = 0.025$
 :::answer $\ans{P = 20\ \text{W},\quad \tan\delta = 0.025}$
+:::more **A nearly ideal store with a small leak.**
+
+**Wrong turns**
+- tan δ = ωCR = 40: this belongs to a series circuit (with the series R): parallel: turned over.
+- P = V²ωC = 801: that is the reactive power in VAr: × 0.025 = 20 ✓: a check.
+- cos δ as power factor: it is sin δ ≈ 0.025.
+
+**Currents:** 160 mA capacitive, 4 mA through R: ratio 0.025 ✓.
+
+**Series picture:** $r = \dfrac{\tan\delta}{\omega C} = 780$ Ω: the same loss: $0.16^2\times780 = 20$ ✓.
+
+**σ of the material:** $\tan\delta = \dfrac{\sigma}{\omega\varepsilon}$: loss density $\sigma E^2$: this is how microwave ovens cook.
+
+**At double frequency:** if R stays: tan δ halves, power the same. In real insulation tan δ is about constant: then power doubles. Read what is given.
+
+**Good or bad?** 0.025 is poor for a high-voltage capacitor (good film: 0.0002): 20 W would heat it up.
 :::remember **Parallel: tan δ = 1/(ωCR). The loss is V²/R.**
 ```
 
@@ -153,6 +191,22 @@ $E_{2x} = 3$, $E_{2z} = 2$
 :::step The part across: $D$ stays.
 $2\times4 = 5\times E_{2y}$, so $E_{2y} = 1.6$
 :::answer $\ans{\vec E_2 = 3\vec a_x + 1.6\vec a_y + 2\vec a_z}$
+:::more **Crossing from a road onto sand:** what runs along the border stays as it is, what goes across is changed.
+
+**Wrong turns**
+- z taken as the direction across, by habit: the border is y = 0.
+- 4 × 5/2 = 10: ratio turned round: the **larger** ε gets the smaller field.
+- All parts × 2/5.
+
+**D₂:** $5\varepsilon_0(3, 1.6, 2) = \varepsilon_0(15, 8, 10)$; D₁ = ε₀(6, 8, 4): y the same ✓, the others not: a complete check.
+
+**Angles from the normal:** 1: $\tan\theta = \dfrac{\sqrt{13}}{4}$: 42°; 2: $\dfrac{\sqrt{13}}{1.6}$: 66°: tan ratio 2.5 = 5/2 ✓.
+
+**If the border is slanted** (say x + y = 0): find the unit normal, take the part along it by a dot product, the rest is tangential.
+
+**Magnetic twin:** B across, H along stay: with µ instead of ε: the same three lines of work.
+
+**Energy density:** $\frac12\varepsilon E^2$: 1: 29ε₀; 2: 38.9ε₀: it jumps: allowed.
 :::remember **Along: E same. Across: D same. Find the direction across first.**
 ```
 
@@ -166,6 +220,24 @@ $\tan\theta_2 = \tan60^\circ\times1/3 = 0.577$
 :::step Take the angle.
 $\theta_2 = 30^\circ$
 :::answer $\ans{\theta_2 = 30^\circ}$
+:::more **Light in water bends, field lines too, but by another law:** tan instead of sin.
+
+**Wrong turns**
+- tan 60° × 3: 79°: away from the normal.
+- sin used: 16.8°.
+- 60° measured from the **surface**: then 30° from the normal: 10.9°.
+
+**Check the direction:** across, E grows 3 times in the air; along, it stays: so the arrow becomes steeper ✓.
+
+**Size of the field in the air:** with E₁ = 10: along 8.66, across 5 → 15: total 17.3: 1.73 times. So small gaps are dangerous even at a slant.
+
+**No total reflection:** for every angle there is a solution, unlike light.
+
+**Metal as the limit** ($\varepsilon \to \infty$): in the air θ = 0: lines stand square on the surface ✓.
+
+**Friendly pairs:** tan 60°/tan 30° = 3; tan 45° = 1, tan 63.4° = 2: these are the ones used.
+
+**Iron and air:** µ_r = 1000: field lines leave the iron practically at right angles: the pole pictures of machines.
 :::remember **Into smaller ε: towards the normal. Check the direction before you trust the number.**
 ```
 
@@ -179,6 +251,22 @@ $D_{1z} = 10 + 6 = 16$
 :::step Along: $E$ is the same, so $D/\varepsilon$ is the same.
 $D_{1x} = 2\times1/4 = 0.5$
 :::answer $\ans{\vec D_1 = 0.5\vec a_x + 16\vec a_z\ \text{nC/m}^2}$
+:::more **A road junction where new cars join:** more leave than arrived.
+
+**Wrong turns**
+- 10 − 6 = 4: normal the wrong way: positive charge **sends out** lines, upwards too.
+- $D_{1x} = 2$: D along the border is not the same: E is.
+- 2 × 4 = 8.
+
+**Check with E:** below: (0.5, 2.5)/ε₀; above: (0.5, 16)/ε₀: x equal ✓.
+
+**A picture for the sign:** a charged sheet alone in space with 6: it sends 3 up and 3 down: above +3, below −3: jump 6 ✓. So whatever other fields exist, the jump is always the free charge.
+
+**Metal below:** D₂ = 0: $D_{1n} = \rho_s$ ✓: the law of the conductor surface is a special case.
+
+**Units:** nC/m² all through: no ε₀ needed until E is asked: $E_{1z} = \dfrac{16\times10^{-9}}{8.85\times10^{-12}} = 1808$ V/m.
+
+**Magnetic twin:** surface current makes H along jump.
 :::remember **The normal in $D_{1n} - D_{2n} = \rho_s$ points from 2 to 1.** New lines start on the positive charge.
 ```
 
@@ -200,6 +288,20 @@ $E_{\text{air}} = 2.3\times5 = 11.5$ kV/mm
 :::step Compare with what air can stand.
 $11.5 > 3$
 :::answer $\ans{E_{\text{air}} = 11.5\ \text{kV/mm}}$: the void will spark, though the XLPE itself is fine.
+:::more **A weak link in a strong chain:** the air bubble gets more than twice the load and holds only a fraction.
+
+**Wrong turns**
+- 5/2.3: turned round.
+- "Same voltage, same field": layers: same D.
+- Void **along** the field (a long thin channel): there E is the same: 5: also above 3.
+
+**Round bubble:** factor $\dfrac{3\varepsilon_r}{2\varepsilon_r + 1} = 1.23$: 6.2 kV/mm: between the two cases ✓.
+
+**What happens then?** A small spark in every half wave: partial discharge: it eats tiny channels ("trees") into the plastic: after months or years the cable breaks down. That is why cables are tested for partial discharge before delivery (some picocoulombs), and why no bubble or moisture may enter.
+
+**Very thin voids** hold more (Paschen): 0.1 mm of air stands about 5 kV/mm: still below 11.5.
+
+**In old paper cables** oil filled the voids: the main idea of oil and gas pressure cables.
 :::remember **In layers, the material with the smallest ε gets the largest field.**
 ```
 

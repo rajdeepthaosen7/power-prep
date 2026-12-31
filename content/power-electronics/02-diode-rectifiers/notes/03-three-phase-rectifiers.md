@@ -51,6 +51,24 @@ $1.35\times415 = 560$ V
 $300$ Hz
 :::answer
 **About 560 V dc, with 300 Hz ripple.**
+:::more **Six men carry a beam in turns, always the tallest pair:** the beam hardly moves up and down.
+
+**Wrong turns**
+- 1.17V_L or 2.34V_L: 2.34 goes with the **phase** voltage: 2.34 × 239.6 = 560 ✓.
+- 2V_m/π.
+- 150 Hz.
+
+**Where does 1.35 come from?** 3√2/π: average of the top 60° of a sine with peak √2V_L.
+
+**Limits of the ripple:** highest 587 V, lowest 587 × cos 30° = 508: 13.4% from top to bottom; rms ripple only 4.2%: one can often leave out the filter.
+
+**Each diode:** 120° long; PIV = √2V_L = 587 V: low compared with the output (1.05 times): another advantage.
+
+**Current of a resistor load** never reaches zero.
+
+**Where?** Every frequency converter for motors begins with this bridge: 415 V → 560 to 587 V dc link.
+
+**With α:** 560 cos α: next chapter.
 :::remember **V_dc = 1.35V_L, ripple 6f.**
 ```
 
@@ -64,6 +82,21 @@ rms current in each diode.
 $I_{rms} = \sqrt{\tfrac13\times100^2}$
 :::answer
 **57.7 A.** (The 415 V is not needed. 33.3 A is the average; 81.6 A is the line rms.)
+:::more **Three guards share the day:** eight hours each.
+
+**Wrong turns**
+- 33.3 (average), 81.6 (line), 50.
+- 100/√2: single-phase bridge.
+
+**Why √?** Heat: 100² for a third of the time: 3333; root 57.7 ✓.
+
+**The line:** +100 for 120°, −100 for 120°, 0 for 120°: two thirds: 81.6 A. Fundamental: $\dfrac{\sqrt6}{\pi}\times100 = 78$ A; THD 31%; pf = 0.955 (α = 0). These four numbers (0.816, 0.78, 31%, 0.955) are worth learning.
+
+**Check by power:** 1.35 × 415 × 100 = 56 kW; √3 × 415 × 78 = 56 kW ✓.
+
+**Heat in a diode:** 1.0 V × 33.3 A (+ r × 57.7²): the average counts for the fixed drop, the rms for the resistance.
+
+**Harmonics:** no 3rd: 5th 20%, 7th 14%, 11th 9%: 1/n: the reason for 12-pulse circuits with star and delta secondaries.
 :::remember **avg I/3, rms I/√3, line I√(2/3).**
 ```
 

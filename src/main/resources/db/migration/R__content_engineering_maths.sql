@@ -1879,6 +1879,28 @@ $\dfrac{\sin 3x}{x} = 3 \cdot \dfrac{\sin 3x}{3x}$
 :::step As $x \to 0$, $3x \to 0$ too, so $\dfrac{\sin 3x}{3x} \to 1$.
 $3 \times 1$
 :::answer $\ans{3}$
+:::more **A small piece of a circle looks straight:** arc and height are the same: sin 0.03 = 0.029996.
+
+**Wrong turns**
+- 1: "sin x/x = 1": here the angle is 3x, below stands x.
+- 0/0 = 0 or "does not exist".
+- Degrees: the rule only holds in radians (in degrees π/180).
+
+**Test with a number:** x = 0.01: sin 0.03/0.01 = 2.9996 ✓: the quickest check of each limit with the GATE calculator.
+
+**Relatives**
+
+| limit at 0 | value |
+|---|---|
+| tan kx/x | k |
+| (1 − cos x)/x² | ½ |
+| (eˣ − 1)/x | 1 |
+| ln(1 + x)/x | 1 |
+| sin 3x/sin 5x | 3/5 |
+
+**Change one thing:** x → ∞ instead of 0: sin 3x/x → 0, because the top stays below 1: always look first **where** x goes.
+
+**Where is it used?** The sinc function in signals: its value at 0 is this limit.
 :::remember **sin(kx)/x → k.**
 ```
 
@@ -1894,6 +1916,20 @@ $\dfrac{\sin x}{6x}$, still $\dfrac00$
 :::step Again.
 $\dfrac{\cos x}{6} \to \dfrac16$
 :::answer $\ans{\dfrac16}$
+:::more **A runner and his shadow:** x and sin x start together with the same speed and even the same bending; only at the third order do they part.
+
+**Wrong turns**
+- Quotient rule: top and bottom are differentiated **separately**.
+- Going on when it is no longer 0/0: after the third step cos 0/6 is no 0/0: stop.
+- Answer 0: "x and sin x cancel".
+
+**By series, in one line:** sin x = x − x³/6 + x⁵/120: x − sin x = x³/6: divided by x³: 1/6 ✓. For everything around 0 the series is quicker than L''Hospital: know five of them: sin, cos, eˣ, ln(1 + x), (1 + x)ⁿ.
+
+**Test:** x = 0.1: (0.1 − 0.0998334)/0.001 = 0.1666 ✓. With x = 0.0001 the calculator says nonsense (digits lost): do not take x too small.
+
+**Change one thing:** below x²: 0; below x⁴: ∞ (no limit).
+
+**When is L''Hospital allowed?** 0/0 or ∞/∞ only; 0·∞ and ∞ − ∞ must first be turned into a fraction.
 :::remember **0/0 → differentiate top and bottom, again if need be.**
 ```
 
@@ -1917,6 +1953,20 @@ $4 - 1 = 3$
 :::step Set them equal.
 $2k + 1 = 3$
 :::answer $\ans{k = 1}$
+:::more **Two teams build a bridge from both banks:** in the middle the heights must agree.
+
+**Wrong turns**
+- k from f(2) = 0.
+- x² − 1 with x = 2: 3 ✓ not 4.
+- Slopes made equal: that is a further demand (differentiable): k = 4, which would contradict k = 1: so this f can be made continuous, but never smooth.
+
+**Three things must agree:** left limit, right limit, value at the point. If the value at the point is given separately ("f(2) = 5"), it too must be 3.
+
+**Kinds of breaks:** jump (left ≠ right), hole (limit exists, value wrong), pole (runs to infinity).
+
+**Typical exam form:** $\dfrac{\sin 5x}{x}$ for x ≠ 0, and k at 0: k = 5: limit and continuity in one question.
+
+**In circuits:** capacitor voltage and coil current are continuous in time; their slopes jump: just "continuous but not smooth": f with k = 1 is such a curve.
 :::remember **Left value = right value.**
 ```
 
@@ -1951,6 +2001,28 @@ LHD $= -1$
 :::step Right piece $x$ has slope $+1$.
 RHD $= +1$
 :::answer $\ans{\text{Not differentiable at } 0}$ (a corner). It is still continuous: both pieces give 0 at $x = 0$.
+:::more **A mountain hut roof turned round:** in the tip one cannot lay a single tangent.
+
+**Wrong turns**
+- "Derivative 0, as it is the lowest point".
+- "Not continuous": it can be drawn without lifting the pen.
+- Average of −1 and 1.
+
+**Variants of the exam**
+
+| function | at 0 |
+|---|---|
+| \|x\| | corner |
+| x·\|x\| | smooth: slope 2\|x\| = 0 |
+| \|x\|³ | smooth |
+| \|sin x\| | corner |
+| x^(1/3) | vertical tangent: no derivative |
+
+**How many corners has** |x − 1| + |x + 1|? Two: at ±1; between them the function is flat: 2.
+
+**One-way street:** differentiable → continuous; not the other way: this pair is asked in words nearly every year.
+
+**In electronics:** a full-wave rectifier makes |sin|: the corners are what gives the harmonics.
 :::remember **|x|: continuous, no derivative at 0.**
 ```
 
@@ -1966,6 +2038,22 @@ $a = 2$
 :::step Put $a = 2$ in the first equation.
 $b = -1$
 :::answer $\ans{a = 2, \; b = -1}$, one unique pair.
+:::more **A railway switch:** the rail must meet the other in the same place **and** in the same direction, or the train jumps.
+
+**Wrong turns**
+- Only continuity: a + b = 1 has endless solutions.
+- a = 1 from x² = ax.
+- Slope of x² at 1 as 1.
+
+**Picture:** 2x − 1 is just the tangent of x² at (1, 1): of course: the only line that joins smoothly.
+
+**Same task with** x² and ax² + bx + c: two conditions, three letters: then also the second derivative.
+
+**Order of work:** first heights, then slopes; if only slopes are matched, the curve may still have a jump and then has no derivative at all: a trap: "a = 2 with any b"? No.
+
+**Numbers** near the joint: 0.99² = 0.9801; 2 · 1.01 − 1 = 1.02: slopes 1.99 and 2 ✓.
+
+**Used in** roads, cam discs, splines in CAD: a corner in the slope means a jolt in the acceleration.
 :::remember **Two conditions, two unknowns.**
 ```
 
@@ -1993,6 +2081,23 @@ $\cos(x^2 + 1) \cdot 2x$
 :::step Second: outside is $e^{(\,)}$, inside is $\cos x$.
 $e^{\cos x} \cdot (-\sin x)$
 :::answer $\ans{2x\cos(x^2 + 1)}$ and $\ans{-\sin x \, e^{\cos x}}$
+:::more **Gears:** if the first wheel turns 3 times as fast as the hand and the second 2 times as fast as the first: 6 times.
+
+**Wrong turns**
+- cos(x² + 1) without 2x: the most frequent mistake of all calculus.
+- cos(2x).
+- $e^{-\sin x}$: the exponent differentiated in place.
+- $\cos x\cdot e^{\cos x - 1}$: power rule used for an e-function.
+
+**Test at a point:** x = 0: first slope 0; second 0 ✓ (both even functions: flat at 0).
+
+**Three layers:** sin²(3x): 2 sin 3x · cos 3x · 3 = 3 sin 6x.
+
+**With x in base and exponent:** xˣ: take the logarithm: xˣ(ln x + 1): neither rule alone will do.
+
+**Turned round** it is substitution in integrals: if you see f(inside)·inside′, the integral is easy: ∫2x cos(x² + 1)dx = sin(x² + 1).
+
+**In physics:** dP/dt = (dP/dI)(dI/dt): two linked rates: always this rule.
 :::remember **Slope of outside × slope of inside.**
 ```
 
@@ -2006,6 +2111,20 @@ $x + 1 = 0$, so $x = -1$
 :::step Check $f$ at 0: left piece gives $1 - 0 = 1$, right piece gives $0^2 = 0$. They differ.
 $f$ jumps at input 0
 :::answer $\ans{\text{one discontinuity, at } x = -1}$. Only look where the inside function hits a joint of the outside function.
+:::more **A pothole at kilometre 0 of the inner road:** you feel it when **your** clock brings you there, at x = −1.
+
+**Wrong turns**
+- x = 0: the place of f''s break taken for that of the composite.
+- x = +1.
+- g is continuous, so f(g) too.
+
+**Written out:** x ≤ −1: 1 − (x + 1) = −x: at −1: 1; x > −1: (x + 1)²: near 0: jump from 1 to 0 ✓.
+
+**The other order g(f(x)):** f(x) + 1: breaks where f breaks: x = 0. So f∘g and g∘f have different places: read which one is asked.
+
+**If g reached 0 several times** (g = x² − 1): possible breaks at ±1.
+
+**Might the break be hidden?** Yes: if g only touches 0 from one side: g = x²: f(x²) uses only the piece for > 0 except at x = 0 itself: there f(0) = 1, around it x⁴ → 0: a hole. So always look from which side the inner function comes.
 :::remember **g(x) = break point.**
 ```
 
@@ -2075,6 +2194,22 @@ the conditions hold
 :::step $f''(x) = 2x - 4 = 0$.
 $x = 2$
 :::answer $\ans{c = 2}$, which lies inside $(1, 3)$.
+:::more **Throw a ball and catch it at the same height:** at the top it stood still for a moment.
+
+**Wrong turns**
+- c = 1 or 3: these are zeros of f, not of f′.
+- c must lie **inside**, not at the end.
+- Conditions not checked.
+
+**When does it fail?** |x| on [−1, 1]: same height, but a corner: nowhere slope 0. 1/x² on [−1, 1]: not continuous. So all three conditions are needed.
+
+**For any parabola** c is the middle of the interval ✓ 2.
+
+**What does it teach about zeros?** Between two zeros of f lies one of f′. So: if f′ has only one zero, f has at most two. With this one proves "exactly one root" in the algebra lesson.
+
+**More than one c?** Possible: sin x on [0, 2π]: π/2 and 3π/2: the theorem says "at least one".
+
+**In exam:** "how many c?": solve f′ = 0 and count those inside.
 :::remember **f(a) = f(b) → f′(c) = 0.**
 ```
 
@@ -2108,6 +2243,20 @@ $\dfrac{8 - 0}{2 - 0} = 4$
 :::step Set $f''(c) = 3c^2$ equal to it.
 $3c^2 = 4$, $c^2 = \tfrac43$
 :::answer $\ans{c = \tfrac{2}{\sqrt3} \approx 1.155}$ (the negative root is outside $(0, 2)$).
+:::more **From Guwahati to Tezpur in 3 hours for 180 km:** at some moment the needle stood exactly at 60.
+
+**Wrong turns**
+- 8/2 with f(b) only: here f(0) = 0, so by luck right.
+- c = 1: the middle holds only for parabolas.
+- c² = 4/3 → c = 4/3.
+
+**Where does c lie?** Above the middle: the curve gets steeper; 1.155 > 1 ✓: for xⁿ it goes to the right for growing n.
+
+**A speed camera at two points** uses this theorem: average speed over 5 km above the limit → at some moment you were too fast: proof without having seen it.
+
+**Bounds:** if |f′| ≤ 2, then f changes at most 2 per unit: |f(b) − f(a)| ≤ 2(b − a): used for error estimates: "f(0) = 3, f′ ≤ 5: greatest possible f(2)?" 13: a known GATE type.
+
+**With a corner in the interval** it is not certain.
 :::remember **f′(c) = [f(b) − f(a)]/(b − a).**
 ```
 
@@ -2121,6 +2270,20 @@ $\dfrac{33 - 5}{3 - 1} = 14$
 :::step Check with the midpoint rule for a quadratic: $c = 2$, $y''(2) = 6(2) + 2$.
 $14$
 :::answer $\ans{\dfrac{dy}{dx} = 14}$ somewhere in $(1, 3)$.
+:::more **The question sounds deep, but asks only for a chord.**
+
+**Wrong turns**
+- Slopes at the ends: 8 and 20.
+- Their mean: 14: right for a parabola only.
+- (33 − 5)/3.
+
+**Why "at least once"?** The slope runs from 8 to 20 continuously, so it takes each value between: also 9 or 19; but the theorem **guarantees** only 14 without knowing the curve. With this known parabola each value between 8 and 20 is taken: so GATE offers 20, 37, 43, 45 beside the right one: only one lies in the range.
+
+**Quicker for a parabola** px² + qx: chord slope = p(a + b) + q = 3 · 4 + 2 = 14 ✓.
+
+**In mechanics:** constant acceleration: mean speed = speed at half **time**: exactly this rule: s = ut + ½at².
+
+**For a cubic** c is no longer the middle: compare example 2.
 :::remember **For a quadratic c is the middle.**
 ```
 
@@ -2134,6 +2297,23 @@ $\dfrac{f''(c)}{g''(c)} = \dfrac{2c}{3c^2} = \dfrac{2}{3c}$
 :::step Set it equal to $\dfrac37$.
 $\dfrac{2}{3c} = \dfrac37$, $9c = 14$
 :::answer $\ans{c = \tfrac{14}{9} \approx 1.56}$, inside $(1, 2)$.
+:::more **Two runners on the same clock:** if one gained 3 and the other 7, then at one moment their speeds stood as 3 to 7.
+
+**Wrong turns**
+- Two separate c: from f: 1.5; from g: √(7/3) = 1.53: different: the theorem gives **one common** c.
+- 3c²/2c.
+
+**Test:** 2c = 3.11; 3c² = 7.26: ratio 0.4286 = 3/7 ✓.
+
+**What is it good for?** It is the proof behind L''Hospital: f/g near a common zero equals f′/g′ at a point in between.
+
+**With g(x) = x** it becomes the ordinary mean value theorem: general case and special case.
+
+**Condition:** g′ not zero inside.
+
+**In the family:** Rolle → Lagrange → Cauchy: each next one is the last one with one more freedom: ends equal; ends different; second function in place of x. Learn them as one story, not as three theorems.
+
+**Exam:** eˣ and e^(−x) on [a, b]: c = (a + b)/2: a favourite result.
 :::remember **f′(c)/g′(c) = Δf/Δg.**
 ```
 
@@ -2216,6 +2396,22 @@ $3(x^2 - 2x - 3) = 3(x - 3)(x + 1)$
 :::step The product is negative between the roots.
 $-1 < x < 3$
 :::answer $\ans{f \text{ decreases on } (-1, 3)}$ and increases outside it.
+:::more **The sign of the slope is the traffic light:** plus: up; minus: down.
+
+**Wrong turns**
+- Setting f < 0 instead of f′ < 0.
+- (x − 3)(x + 1) negative outside.
+- Roots with wrong signs: −3 and 1.
+
+**A number line with one test value:** x = 0: −9 < 0 ✓ between; x = 10: plus; x = −10: plus.
+
+**Turning points:** at −1: f = 9: local maximum; at 3: −23: local minimum: a cubic with two flat points always goes up, down, up (if a > 0).
+
+**Middle of the two:** x = 1: there f″ = 6x − 6 = 0: the steepest fall: slope −12: inflection point: a cubic is point-symmetric about it.
+
+**How many zeros?** 9 > 0 and −23 < 0: three crossings.
+
+**Without real roots of f′** (x³ + x): always increasing: discriminant of f′ negative: "for which k is x³ + kx increasing everywhere?": k ≥ 0.
 :::remember **Factor f′; negative between the roots (when it opens upwards).**
 ```
 
@@ -2231,6 +2427,22 @@ local max $= 5$ at $x = 1$
 :::step $f''''(3) = 6 > 0$: minimum. $f(3) = 27 - 54 + 27 + 1$.
 local min $= 1$ at $x = 3$
 :::answer $\ans{\text{max } 5 \text{ at } x = 1; \; \text{min } 1 \text{ at } x = 3}$
+:::more **A path over a hill and through a valley.**
+
+**Wrong turns**
+- f″(1) = −6, "negative, so minimum".
+- x-value given as the answer when the **value** is asked: 1 and 5 against 3 and 1: read the question.
+- f″ = 0 taken as "neither": then the test is silent: x⁴ has a minimum there.
+
+**Without f″:** sign of f′ before and after: + → −: top; − → +: bottom: always works.
+
+**Sketch:** f(0) = 1, top (1, 5), bottom (3, 1), then up: f(4) = 5: symmetrical about (2, 3) ✓.
+
+**"Local" only:** f grows without limit: no absolute maximum on the whole line: next example.
+
+**Equation f(x) = m:** three solutions for 1 < m < 5: one drawing answers "for how many m?".
+
+**In engineering:** cost, loss, bending line of a beam: moment largest where shear force = 0 ✓ the same thought.
 :::remember **f″ < 0: top. f″ > 0: bottom.**
 ```
 
@@ -2244,6 +2456,22 @@ $f(1) = 5, \; f(3) = 1$
 :::step Values at the ends.
 $f(0) = 1, \; f(5) = 125 - 150 + 45 + 1 = 21$
 :::answer $\ans{\text{absolute max} = 21 \text{ at } x = 5}$. The end point beats the local maximum. Always check the ends.
+:::more **The highest point of a walk may be the place where you stopped,** not a peak.
+
+**Wrong turns**
+- 5: the local top.
+- f(5) by estimation: 125 − 150 + 45 + 1 = 21 ✓ do it carefully.
+- f″ needed: no: compare values only.
+
+**Method for closed intervals:** (1) flat points inside, (2) points without derivative, (3) both ends: a list of four or five numbers: the largest and the smallest are the answer. No test of type needed.
+
+**The smallest here:** 1: at x = 0 **and** x = 3: a tie.
+
+**Change the interval:** [0, 3.5]: f(3.5) = 1.875: then 5 wins. [0, 4]: f(4) = 5: tie. So the question "for which end b does the maximum change?" 4.
+
+**On open intervals** (0, 5): no maximum: 21 is approached but never reached.
+
+**In machines:** the largest load at the end of the allowed range: thermal limit instead of optimum: the same thing.
 :::remember **Always check the ends too.**
 ```
 
@@ -2257,6 +2485,22 @@ maximum at $x = 2$
 :::step Value.
 $f(2) = 4e^{-2}$
 :::answer $\ans{4e^{-2} \approx 0.54}$
+:::more **First the square pushes up, then the e-function pulls down and wins.**
+
+**Wrong turns**
+- x = 0 as the maximum: there f = 0: minimum.
+- Product rule forgotten.
+- e^(−2) alone: 0.135.
+
+**General pattern:** xⁿe^(−x): maximum at x = n; xⁿe^(−ax): at n/a: with it such questions take ten seconds.
+
+**Why is this top also the highest of all?** f(0) = 0, f(∞) = 0, between them positive with only one flat point ✓.
+
+**Not on the whole line:** for x → −∞: x²e^(−x) → ∞: that is why x > 0 stands there: a detail with consequences.
+
+**Where does it occur?** Step response differences $e^{-t} - e^{-2t}$, critically damped impulse te^(−t): peak at 1/a; radiation curves; probability densities (gamma).
+
+**Inflection points:** f″ = e^(−x)(x² − 4x + 2) = 0: x = 2 ± √2: 0.59 and 3.41: symmetrical around the top.
 :::remember **x²e^(−x): at x = 2.**
 ```
 
@@ -2270,6 +2514,20 @@ critical point $x = -2$
 :::step $f(x) \ge 0$ always, and $f(-2) = 0$.
 lowest value 0
 :::answer $\ans{\text{minimum at } x = -2}$. A critical point can be where $f''$ does not exist.
+:::more **A bird''s beak pointing down:** the tip is the lowest point, though no tangent lies flat there.
+
+**Wrong turns**
+- "f′ = 0 has no solution, so no minimum".
+- (x + 2)^(2/3) thought undefined for x < −2: cube root of a square: fine.
+- Minimum −2: this is the place, the value is 0.
+
+**Which points are critical?** f′ = 0 **or** f′ does not exist (and f itself exists). For 1/x at 0 f does not exist: no critical point.
+
+**Left and right of the tip:** slope → −∞ and +∞: a cusp. |x|: finite slopes: a corner. x^(1/3): both +∞: vertical tangent, no extreme value: compare the sign change of f′: this decides.
+
+**The calculator** may refuse (−1)^(2/3): write ((−1)²)^(1/3).
+
+**In practice:** a search program that only looks for "slope zero" misses such minima: cost functions with |error| have them: they are used in statistics (median).
 :::remember **Check where f′ does not exist.**
 ```
 
@@ -2283,6 +2541,22 @@ $f''(x) = (x - 1)(x - 4)$
 :::step Negative between the roots.
 $1 < x < 4$
 :::answer $\ans{f \text{ decreases on } (1, 4)}$. No need to do the integration.
+:::more **A water meter that runs forward and backward:** its reading falls as long as the flow is negative.
+
+**Wrong turns**
+- Integrating first: x³/3 − 5x²/2 + 4x: right but long.
+- Decreasing where the integrand **falls** (x < 2.5): mixing f′ and f″.
+- Limit 0 important? No: it only shifts f.
+
+**Values:** f(1) = 11/6 = 1.83 (local max), f(4) = −2.67 (local min): f(1) − f(4) = 4.5 = area under the axis: (4 − 1)³/6 ✓ a handy formula for parabolas between their zeros.
+
+**With another upper limit:** ∫₀^(x²): times 2x: chain rule: (x² − 1)(x² − 4)·2x.
+
+**With x in both limits:** upper minus lower, each with its own derivative (Leibniz).
+
+**With x inside the integrand too:** then an additional integral of the partial derivative: read closely.
+
+**In circuits:** capacitor voltage falls while the current is negative: exactly this.
 :::remember **f′(x) = the function inside at x.**
 ```
 
@@ -2296,6 +2570,22 @@ $x = -1, 0, 1$
 :::step $f(\pm1) = 0$ and $f \ge 0$ everywhere, so $\pm1$ are minima. $f(0) = 1$ is higher than its neighbours.
 two minima, one maximum
 :::answer $\ans{2 \text{ minima } (x = \pm1), \; 1 \text{ maximum } (x = 0)}$
+:::more **The letter W:** two feet on the ground, one bump in the middle.
+
+**Wrong turns**
+- 3 minima.
+- f(0) = 1 as a minimum since f′ = 0.
+- Multiplying out: x⁴ − 2x² + 1: right, but the square shows more.
+
+**By f″** = 12x² − 4: at ±1: 8 > 0 ✓; at 0: −4 < 0 ✓.
+
+**General:** (g(x))²: minima at the real zeros of g; maxima where |g| has a local peak. For a cubic g with three real zeros: three minima, two maxima.
+
+**If g has no real zero** (x² + 1)²: only the minimum of g: x = 0: one.
+
+**GATE''s variant:** (x² − 4)²: the same: 2; "(x² − 1)² + x"? then the symmetry is broken: calculate.
+
+**In physics:** a ball in a double well: two rest positions, one unstable: a flip-flop, a snap switch: two stable states and one tipping point.
 :::remember **Minima where the inside is 0.**
 ```
 
@@ -2371,6 +2661,22 @@ $\left[x\dfrac{e^{2x}}{2}\right]_0^1 - \displaystyle\int_0^1 \dfrac{e^{2x}}{2}dx
 :::step First part: $\dfrac{e^2}{2}$. Second part: $\left[\dfrac{e^{2x}}{4}\right]_0^1 = \dfrac{e^2 - 1}{4}$.
 $\dfrac{e^2}{2} - \dfrac{e^2 - 1}{4}$
 :::answer $\ans{\dfrac{e^2 + 1}{4} \approx 2.10}$
+:::more **Share the work:** one is allowed to get simpler, the other must stay handy.
+
+**Wrong turns**
+- u = e^(2x): gets worse: x²/2 appears.
+- ∫e^(2x) = 2e^(2x): divide, not multiply.
+- Second sign: − and then the lower limit: −(e² − 1)/4.
+
+**Order for u:** **LIATE**: logarithm, inverse, algebraic, trigonometric, exponential: the first one in the list becomes u.
+
+**Check by estimate:** at x = 1 the curve is 7.39, at 0.5: 1.36, at 0: 0: Simpson: (0 + 5.44 + 7.39)/6 = 2.14 ✓ near 2.10.
+
+**Table way** for powers: derivatives of x in one column, integrals of e^(2x) in the other, signs + − +: for x³e^(2x) far quicker.
+
+**With limits 0 to ∞ and e^(−2x):** 1/4: from Laplace of t: 1/s² at s = 2 ✓: often the shortest way.
+
+**∫ln x dx** = x ln x − x: with u = ln x, v = 1: the same rule: know it.
 :::remember **∫uv = u∫v − ∫(u′∫v).**
 ```
 
@@ -2403,6 +2709,22 @@ Find $\displaystyle\int_{-\pi}^{\pi} x^2\sin x\,dx$.
 :::step Even $\times$ odd is odd, and the limits are symmetric.
 the area left of 0 cancels the area right of 0
 :::answer $\ans{0}$, without integrating.
+:::more **Scales with the same weights left and right, one pushing up, one down.**
+
+**Wrong turns**
+- 2 × integral from 0 to π: that is for **even** functions.
+- Three lines of integration by parts: right, but wasted.
+- Limits not symmetric: −π to 2π: then the trick only helps for a part.
+
+**Rules:** even × even = even; odd × odd = even; even × odd = odd: like + and −.
+
+**Which are odd?** x, x³, sin, tan, sinh; even: x², cos, |x|, cosh, constants.
+
+**Parts:** an arbitrary f split into even and odd: only the even part counts: ∫₋₁¹(x³ + x² + 5x + 1)dx = 2(1/3 + 1) = 8/3 ✓ in one line.
+
+**In signals:** Fourier series: even signal: no sine terms; odd: no cosine: the same thought saves half of all coefficients.
+
+**Trap:** 1/x from −1 to 1: "odd, so 0": the integral does not exist (pole): only its principal value is 0.
 :::remember **Odd function, symmetric limits: 0.**
 ```
 
@@ -2416,6 +2738,20 @@ $I = \displaystyle\int_0^{\pi/2} \dfrac{\cos x}{\cos x + \sin x}dx$
 :::step Add the two forms of $I$.
 $2I = \displaystyle\int_0^{\pi/2} 1\,dx = \dfrac\pi2$
 :::answer $\ans{I = \dfrac\pi4}$
+:::more **Two people count the same stairs, one from below, one from above:** each step has the same sum.
+
+**Wrong turns**
+- Dividing by cos: tan x/(1 + tan x): possible, but long.
+- π/2: half forgotten.
+- Trick used without the limits matching: a + b − x must turn the function into its partner.
+
+**General:** $\int_a^b\dfrac{f(x)}{f(x) + f(a + b - x)}dx = \dfrac{b - a}{2}$ for every f. So also with √sin, sin⁵, (tan)^√2: all π/4. If a question looks impossible and has such a form: the answer is half the length.
+
+**Test:** middle x = 45°: ½; ends 0 and 1: mean ½ × 1.571 ✓.
+
+**Other uses:** ∫₀^π x sin x dx: replace x by π − x: 2I = π∫sin x = 2π: I = π ✓: the factor x disappears.
+
+**∫₀^(π/2) ln(tan x)dx** = 0: by the same mirror.
 :::remember **x → a + b − x. Result (b − a)/2.**
 ```
 
@@ -2429,6 +2765,20 @@ $I = \displaystyle\int_0^\infty\dfrac{1}{(1 + u^{2026})(1 + u^2)}du$
 :::step Add the two forms. The tops add up to $1 + x^{2026}$, which cancels.
 $2I = \displaystyle\int_0^\infty\dfrac{dx}{1 + x^2} = \dfrac\pi2$
 :::answer $\ans{I = \dfrac\pi4}$. GATE asked for $I/\pi = 0.25$.
+:::more **A giant number that is only decoration:** any power gives the same answer.
+
+**Wrong turns**
+- Fear: numerical attempts: overflow in the calculator.
+- "For x < 1 the fraction is 0, for x > 1 it is 1": then ∫₁^∞ 1/(1 + x²) = π/4 ✓: this rough thought gives the right answer too! For very large powers it is even exact in the limit.
+- The mirror a + b − x: with ∞ it is useless; x → 1/x is the mirror of 0 to ∞.
+
+**Why does it work?** dx/(1 + x²) is the step of the angle: x = tan θ: then it is ∫₀^(π/2) tanⁿθ/(1 + tanⁿθ)dθ: example 3 again ✓: the same trick in another coat.
+
+**Test with a small power:** n = 0: ½ × π/2 = π/4 ✓.
+
+**Lesson:** strange numbers (year numbers) in GATE say: look for a symmetry, not for a calculation.
+
+**Its relatives:** ∫₀^∞ ln x/(1 + x²)dx = 0 by the same mirror.
 :::remember **Limits a to b: try $a + b - x$. Limits 0 to ∞: try $1/x$.**
 ```
 
@@ -2442,6 +2792,22 @@ $\tfrac12[\sin t + \sin(t - 2\tau)]$
 :::step Over a full period of $\tau$, $\sin(t - 2\tau)$ averages to 0; $\sin t$ is a constant.
 $\dfrac{1}{2\pi} \cdot \tfrac12 \cdot 2\pi\sin t$
 :::answer $\ans{\tfrac12\sin t}$
+:::more **A lamp that swings evenly around a fixed point:** over a whole turn only the fixed part is left.
+
+**Wrong turns**
+- 0: "sine times cosine averages to zero": only if both have the **same** phase.
+- t treated as variable of the integration.
+- ½ cos t.
+
+**Other way:** sin(t − τ) = sin t cos τ − cos t sin τ: times cos τ: averages: sin t · ½ − cos t · 0 ✓.
+
+**What is it?** The convolution of sin and cos over one period: again a sine: LTI thought.
+
+**In power engineering:** average of v·i with phase φ: ½V̂Î cos φ: the same formula: product of two waves = constant part + double-frequency part.
+
+**In communication:** a mixer: product with the carrier, then low-pass: only the constant part remains: demodulation.
+
+**Exam hint:** first look at which letter is integrated; everything else goes in front of the integral.
 :::remember **Average of any sine over a full period: 0.**
 ```
 
@@ -2455,6 +2821,22 @@ area $\tfrac12$ each
 :::step Two such intervals.
 $2 \times \tfrac12$
 :::answer $\ans{1}$. Any interval of length 1 gives $\tfrac12$, wherever it starts.
+:::more **Saw teeth:** each tooth has the same area, no matter how many.
+
+**Wrong turns**
+- ∫x dx = 2, [x] forgotten.
+- [x] at negative x: [−0.5] = −1, not 0: x − [x] stays between 0 and 1 also there ✓.
+- 0: "sawtooth, average zero": it lies wholly above the axis.
+
+**Via the staircase:** ∫₀²x = 2; ∫₀²[x] = 0 + 1 = 1; difference 1 ✓.
+
+**∫₀ⁿ[x]dx** = 0 + 1 + 2 and so on up to n − 1 = n(n − 1)/2: asked: n = 5: 10.
+
+**Jumps do not matter** for the integral: single points have no width.
+
+**With x·[x] or [x²]:** cut at each jump: for [x²] on 0 to 2: jumps at 1, √2, √3: sum 5 − √2 − √3 = 1.854: a nice harder exercise.
+
+**In electronics:** time base of an oscilloscope: mean ½ of the peak, rms 1/√3: with offset: sawtooth from 0 to 1.
 :::remember **½ for each unit.**
 ```
 
@@ -2468,6 +2850,22 @@ $\int_0^{\pi}\cos t\,dt = [\sin t]_0^\pi = 0$
 :::step Distance: $v > 0$ up to $\tfrac\pi2$, then $v < 0$. Split.
 $\int_0^{\pi/2}\cos t\,dt + \int_{\pi/2}^{\pi}(-\cos t)\,dt = 1 + 1$
 :::answer $\ans{\text{displacement } 0 \text{ m, distance } 2 \text{ m}}$. The particle went 1 m out and came back.
+:::more **A walk to the shop and home:** the step counter says 2, the map says 0.
+
+**Wrong turns**
+- Distance 0.
+- |∫v dt| instead of ∫|v|dt: the bars stand inside.
+- Forgetting to find where v = 0.
+
+**In general:** find the zeros of v, cut there, make each part positive.
+
+**Up to t = 2π:** distance 4, displacement 0. Average speed 4/2π = 0.637 = 2/π ✓: the average of a rectified sine: known from rectifiers.
+
+**By position:** s = sin t: 0 → 1 → 0: way 1 + 1 ✓: without any integral: look at the turning points of s.
+
+**With v = t² − 3t + 2,** 0 to 3: zeros 1 and 2: 5/6 + 1/6 + 5/6 = 11/6; displacement 1.5: the usual exam case.
+
+**In energy:** a battery that charges and discharges: net Ah (displacement) against throughput (distance): ageing goes with the second.
 :::remember **Distance = ∫|v|. Split where v = 0.**
 ```
 
@@ -2493,6 +2891,22 @@ $x = 0, \; x = 1$
 :::step Between them $x > x^2$ (try $x = 0.5$: $0.5 > 0.25$).
 $\int_0^1 (x - x^2)\,dx = \tfrac12 - \tfrac13$
 :::answer $\ans{\tfrac16}$
+:::more **A leaf between two lines:** cut it into thin vertical strips.
+
+**Wrong turns**
+- x² − x: negative area −1/6: order.
+- Limits 0 to 2.
+- Areas added: ½ + ⅓.
+
+**Short formula:** parabola and line: |a|(x₂ − x₁)³/6 = 1/6 ✓: works for each pair of a parabola with a line, or of two parabolas with a = difference of leading coefficients.
+
+**With horizontal strips:** y from 0 to 1: √y − y: ⅔ − ½ = 1/6 ✓: right curve minus left.
+
+**If the curves cross in between:** cut there: x³ and x on [−1, 1]: ½ in all, though the plain integral gives 0.
+
+**Check by picture:** triangle under y = x: ½; a third of it lies between: 1/6 ✓ (parabola takes ⅓ of the square).
+
+**In thermodynamics and magnetics:** area of a loop = work or loss per cycle: hysteresis loop: the same "upper minus lower".
 :::remember **∫(upper − lower)dx.**
 ```
 
@@ -2506,6 +2920,25 @@ $1 + 2\cos\theta + \cos^2\theta$
 :::step Over $0$ to $2\pi$: $\int 1 = 2\pi$, $\int\cos\theta = 0$, $\int\cos^2\theta = \pi$.
 $2\pi + 0 + \pi = 3\pi$
 :::answer $\ans{A = \tfrac12 \times 3\pi = \tfrac{3\pi}{2} \approx 4.71}$
+:::more **A heart drawn by a rolling coin around another coin.**
+
+**Wrong turns**
+- ½ forgotten: 3π.
+- ∫r dθ: this is no area.
+- Limits 0 to π without doubling.
+- (1 + cos θ)² = 1 + cos²θ.
+
+**Why ½r²?** Each slice is a thin triangle: base r dθ, height r ✓.
+
+**Average trick:** r² averaged over the turn: 1 + 0 + ½ = 1.5; area = ½ · 2π · 1.5 ✓: mean of cos² is ½: no integration.
+
+**Family:** r = a(1 + cos θ): 3πa²/2; circle r = 2a cos θ: πa² (θ from −90° to 90°!); rose r = a cos 2θ: πa²/2.
+
+**Between two curves:** ½∫(r₂² − r₁²)dθ: never (r₂ − r₁)².
+
+**Length of the cardioid:** 8a: from √(r² + r′²).
+
+**In practice:** the cardioid is the pickup pattern of a microphone and of some aerials: full from the front, nothing from behind.
 :::remember **½∫r²dθ.**
 ```
 
@@ -2612,6 +3045,22 @@ $f_y = 2x^3y + 4x$
 :::step Differentiate $f_x$ with respect to $y$.
 $f_{xy} = 6x^2y + 4$
 :::answer $\ans{f_x = 3x^2y^2 + 4y, \; f_y = 2x^3y + 4x, \; f_{xy} = 6x^2y + 4}$ (and $f_{yx}$ from $f_y$ is the same).
+:::more **On a hillside:** how steep is it toward the east? How steep toward the north? Two different answers at the same place.
+
+**Wrong turns**
+- 4xy → f_x = 4: y is a number that stays: 4y.
+- f_x with both letters differentiated.
+- f_xx in place of f_xy: 6xy².
+
+**Test at (1, 1):** f = 5; f_x = 7, f_y = 6: a step of 0.01 to the east: 5.07 (true 5.0703) ✓.
+
+**Total change:** df = 7dx + 6dy: with both 0.01: 0.13: error calculation in measurements uses just this formula.
+
+**Along a path** x(t), y(t): df/dt = f_x·x′ + f_y·y′: chain rule for two letters.
+
+**Gradient** (7, 6): direction of steepest rise, size √85 = 9.2: next chapter.
+
+**f_xy = f_yx** is a free check of your own work: do both once: 2 · 3x²y + 4 = 6x²y + 4 ✓.
 :::remember **f_xy = f_yx.**
 ```
 
@@ -2625,6 +3074,20 @@ $f_x = 2x(y + z^2)$
 :::step Put in the point.
 $2(1)(2 + 1) = 6$
 :::answer $\ans{6}$. Expanding the product first only wastes time.
+:::more **A picture frame that does not move:** only what is inside depends on x.
+
+**Wrong turns**
+- Numbers put in first: then nothing is left to differentiate.
+- 3y differentiated to 3.
+- Product rule for a factor without x.
+
+**Order:** differentiate, then insert.
+
+**Others at the same point:** f_y = 3(y + z²) + (x² + 3y) = 9 + 7 = 16; f_z = 2z(x² + 3y) = 14: for y the product rule **is** needed, since y sits in both brackets: a good comparison.
+
+**Quick numerical test:** f(1.001, 2, 1) = (1.002001 + 6)·3 = 21.006003; f = 21: slope 6.003 ✓: with the GATE calculator every partial derivative can be checked in 20 seconds.
+
+**Meaning:** if x grows by 1%, i.e. 0.01: f by 0.06, which is 0.29%: sensitivity = x·f_x/f = 0.286: the control chapter''s word for the same.
 :::remember **Don''t multiply out.**
 ```
 
@@ -2638,6 +3101,20 @@ $x(2x + 3y) + y(3x + 2y)$
 :::step Expand.
 $2x^2 + 6xy + 2y^2 = 2f$
 :::answer $\ans{xf_x + yf_y = 2f}$
+:::more **A recipe for 4 people cooked for 8:** if everything doubles, the cost of degree 1 doubles, an area of degree 2 becomes four times.
+
+**Wrong turns**
+- n = 3 because of three terms.
+- 3xy has degree 1 + 1 = 2 ✓.
+- Applied to x² + x: mixed degrees: not homogeneous.
+
+**Fractions:** (x³ + y³)/(x + y): degree 2; x/y: degree 0: then x f_x + y f_y = 0.
+
+**The exam''s favourite:** u = tan⁻¹((x³ + y³)/(x − y)): tan u has degree 2: x u_x + y u_y = 2 tan u/sec² u = sin 2u: first find the homogeneous one, then the chain rule.
+
+**Second order:** x²f_xx + 2xy f_xy + y²f_yy = n(n − 1)f: here 2f: check: 2x² + 6xy + 2y² ✓.
+
+**In economy and physics:** gas laws, production functions; in electricity: P = V²/R has degree 2 − 1 = 1 in V and R: double both: double power ✓.
 :::remember **x f_x + y f_y = n f.**
 ```
 
@@ -2672,6 +3149,22 @@ minimum
 :::step Value: $4 + 9 - 8 - 18 + 15$.
 $2$
 :::answer $\ans{\text{min } 2 \text{ at } (2, -3)}$. Check by completing squares: $(x - 2)^2 + (y + 3)^2 + 2$.
+:::more **The lowest point of a bowl:** a marble rests there.
+
+**Wrong turns**
+- Value −(4 + 9) + 15 = 2 ✓, but −13 without +15.
+- (−2, 3): signs.
+- rt − s² > 0 taken alone as "minimum": look at r also.
+
+**By completing squares** no calculus is needed: the constant that remains is the minimum: 15 − 4 − 9 ✓: for every quadratic without xy the quickest way.
+
+**Level lines:** circles around (2, −3): f = 6: radius 2.
+
+**With a condition** (on x + y = 1): Lagrange: here: distance from (2, −3) to the line: (x, y) = (3, −2): value 1 + 1 + 2 = 4: the condition makes it higher ✓.
+
+**With xy-term:** x² + xy + y²: rt − s² = 4 − 1 = 3 > 0 ✓ min; x² + 3xy + y²: 4 − 9 < 0: saddle: although both squares are positive!
+
+**Least squares, economic load dispatch:** always "bottom of a bowl".
 :::remember **rt − s² > 0: r > 0 minimum, r < 0 maximum.**
 ```
 
@@ -2685,6 +3178,20 @@ $(0, 0)$
 :::step $r = 0$, $s = 1$, $t = 0$: $rt - s^2 = -1 < 0$.
 saddle point
 :::answer $\ans{\text{saddle point at } (0, 0)}$: $f$ is positive in two quarters and negative in the other two.
+:::more **A mountain pass:** the highest point of the road, the lowest point between two peaks.
+
+**Wrong turns**
+- "f = 0 there, so minimum".
+- r = 0: "test fails": no: the test is silent only if rt − s² = 0.
+- s²: (−1)² mistakes.
+
+**Walk along y = x:** f = x²: up; along y = −x: −x²: down ✓: turned by 45° it is u² − v²: the standard saddle.
+
+**By eigenvalues** of the matrix [[0, 1], [1, 0]]: +1 and −1: different signs: saddle. Both plus: minimum; both minus: maximum: the same test in matrix language: rt − s² is the determinant.
+
+**x² − y², x³ − 3xy + y³:** at (0, 0) saddle, at (1, 1) minimum (−1): the usual full question: find all points, test each.
+
+**Stability:** power-system swing: the unstable equilibrium is just such a saddle in the energy: transient energy function.
 :::remember **rt − s² < 0 → saddle.**
 ```
 
@@ -2698,6 +3205,22 @@ $u = 1$
 :::step Every point with $x - y = 1$ gives the same smallest value $g(1) = 2$.
 a straight line
 :::answer $\ans{\text{infinitely many minimizers: the line } x - y = 1}$. Here $rt - s^2 = 4 \cdot 4 - (-4)^2 = 0$, so the test would have failed.
+:::more **A river valley:** the whole river bed is equally low.
+
+**Wrong turns**
+- "No minimum, since the test gives 0".
+- One point (1, 0) named as the only one.
+- u = 0 or 2: only one of the two squares is zero there: value 4.
+
+**Why u = 1?** Two wishes: u = 0 and u = 2: the best compromise is the middle: sum of squares 1 + 1 = 2 ✓: the mean minimises squares.
+
+**With numbers:** (5, 4): 1 + 1 = 2 ✓; (1, 0): 2 ✓.
+
+**What says the matrix?** [[4, −4], [−4, 4]]: eigenvalues 8 and 0: zero = direction along the valley (1, 1).
+
+**In fitting data:** if two inputs always move together, the best coefficients are not unique: only their difference is fixed: exactly this valley: machine learning calls it "collinear", and adds a small term λ(x² + y²): then one single point (½, −½) is chosen.
+
+**Exam words:** "unique", "infinitely many", "none": three options: picture first.
 :::remember **u = x − y; a whole line of answers.**
 ```
 
@@ -2771,6 +3294,22 @@ $\left(\int_0^1 x\,dx\right)\left(\int_0^2 y^2\,dy\right)$
 :::step Each one.
 $\tfrac12 \times \tfrac83$
 :::answer $\ans{\tfrac43}$
+:::more **A tiled floor:** rows × columns: each direction counted by itself.
+
+**Wrong turns**
+- Limits exchanged: the inner one belongs to **dy** (written first): y from 0 to 2.
+- y³/3 at 2: 8/3 ✓ not 8.
+- Splitting xy² + 1 or (x + y): only products split.
+
+**Check by mean values:** mean of x: ½; mean of y² on 0 to 2: 4/3; area 2: ½ × 4/3 × 2 = 4/3 ✓.
+
+**With the order turned:** ∫₀²∫₀¹xy²dx dy: the same: on a rectangle the order is free (Fubini).
+
+**When not to split?** e^(xy), sin(x + y), any region that is not a rectangle.
+
+**e^(−x² − y²)** splits: over the whole plane π: that is the way to ∫e^(−x²)dx = √π: a jewel of mathematics: used in probability.
+
+**Meaning:** xy² as mass per area: mass of the plate 4/3.
 :::remember **∫∫f(x)g(y) = ∫f · ∫g, only on a rectangle.**
 ```
 
@@ -2784,6 +3323,20 @@ $\int_0^x e^y\,dy = e^x - 1$
 :::step Outer integral in $x$.
 $\int_0^1 (e^x - 1)\,dx = (e - 1) - 1$
 :::answer $\ans{e - 2 \approx 0.718}$
+:::more **A wedge of cheese cut into slices:** each slice is longer than the last.
+
+**Wrong turns**
+- Both limits 0 to 1: e − 1 = 1.718: the square.
+- y from x to 1: the **other** triangle: value: ∫(e − eˣ)dx = 1: together 1.718 ✓ as the square: a neat check.
+- ∫e^y dy from 0 to x = eˣ: the lower limit gives −1.
+
+**With x inside:** for each y: x from y to 1: ∫₀¹(1 − y)e^y dy = e − 2 ✓: same result, by parts.
+
+**Sense check:** area ½, mean height between 1 and 2.72: 0.718/0.5 = 1.44 ✓ (mostly small y).
+
+**Which order is better?** Take first the one in which the function is easy or in which the limits are simple: e^(y²) for example can only be done with x first: see "reversing the order".
+
+**Always draw** the triangle and mark one strip with an arrow.
 :::remember **Inner limits may hold x, outer ones only numbers.**
 ```
 
@@ -2797,6 +3350,22 @@ $\displaystyle\int_0^1\int_{x^2}^{\sqrt x} dy\,dx$
 :::step Inner: $\sqrt x - x^2$. Outer: $\tfrac23 - \tfrac13$.
 $\tfrac13$
 :::answer $\ans{\tfrac13}$. With $x$ inside instead: $\int_{y=0}^{1}\int_{x=y^2}^{\sqrt y} dx\,dy$, the same shape.
+:::more **Two arcs lean on each other:** like a leaf of a tree.
+
+**Wrong turns**
+- √x − x² in the wrong order: negative: test x = 0.25: 0.5 > 0.06.
+- y > x² drawn as below.
+- Limits of y from 0 to 1: the whole square.
+
+**The three parts of the square:** under x²: ⅓; leaf ⅓; above √x: ⅓: the square falls into three equal parts: easy to remember, and at once the answer.
+
+**Symmetric** about y = x: x and y play the same role: so x̄ = ȳ: centre of gravity: 9/20.
+
+**Function instead of 1:** ∬x dA = ∫x(√x − x²)dx = 2/5 − 1/4 = 3/20; divided by ⅓: 9/20 ✓.
+
+**In general:** area = ∬1 dA; volume = ∬f dA; mass = ∬ρ dA; the region decides the limits, never the function.
+
+**By parabola formulas:** also ⅔ − ⅓.
 :::remember **Area = ∫(√x − x²)dx = 1/3.**
 ```
 
@@ -2820,6 +3389,22 @@ to $y = \sqrt x$
 :::step The leaf reaches from $x = 0$ to $x = 1$.
 outer limits 0 and 1
 :::answer $\ans{\displaystyle\int_0^1\int_{x^2}^{\sqrt x}f(x, y)\,dy\,dx}$
+:::more **First the fence, then the grass:** the limits describe only the field.
+
+**Wrong turns**
+- y from √x to x²: from above to below: sign.
+- Limits "y² to 1" from one condition alone: each strip must fulfil both.
+- Outer limits with letters.
+
+**From the inequalities directly:** y > x² (lower border), x > y² → y < √x (upper border) ✓: no drawing needed if you trust the signs, but draw anyway.
+
+**The other order:** x from y² to √y, y from 0 to 1.
+
+**Test with a point:** (0.5, 0.5): 0.25 < 0.5 < 0.707 ✓ inside; (0.5, 0.9): outside ✓.
+
+**How do the wrong options look?** (a) x² to √x with dx dy exchanged; (b) y² to √y with outer x; (c) 0 to 1 twice: they are killed by the rule "outer limits only numbers, inner limits only the **outer** letter".
+
+**GATE 2009** asked just this in 2 marks: thirty seconds with the rule.
 :::remember **Options with letters in the outer limits can be crossed out at once.**
 ```
 
@@ -2831,6 +3416,19 @@ Reverse the order in $\displaystyle\int_0^1\int_x^1 f(x, y)\,dy\,dx$.
 :::step The triangle has corners $(0, 0)$, $(0, 1)$ and $(1, 1)$. For each $y$ from 0 to 1, $x$ runs from 0 to $y$.
 $\displaystyle\int_0^1\int_0^y f(x, y)\,dx\,dy$
 :::answer $\ans{\int_{y=0}^{1}\int_{x=0}^{y} f\,dx\,dy}$. Always draw the region first.
+:::more **Mowing a meadow lengthwise or crosswise:** the same grass.
+
+**Wrong turns**
+- Only the signs exchanged: ∫ₓ¹∫₀¹: letters in the outer limit.
+- x from y to 1: this is the lower triangle.
+
+**Why do it at all?** ∫₀¹∫ₓ¹ e^(y²) dy dx: nobody can integrate e^(y²); reversed: ∫₀¹ y e^(y²)dy = (e − 1)/2 ✓: only so possible. Other such cases: sin y/y, 1/ln y. If the inner integral looks impossible: reverse.
+
+**Steps:** (1) write the region as inequalities 0 < x < y < 1, (2) read it from the other side: y from 0 to 1, x from 0 to y ✓: the chain of inequalities makes drawing nearly unnecessary.
+
+**Sometimes one becomes two:** if the border has a corner (0 to 2 with y from x²/4 to 3 − x): split.
+
+**Test with f = 1:** both ½ ✓: always check with the area.
 :::remember **Draw it, then read the limits again.**
 ```
 
@@ -2860,6 +3458,22 @@ $J = 1 \cdot 1 - 1 \cdot 0 = 1$
 :::step Limits: $x = y$ gives $u = 0$; $x = y + 2$ gives $u = 2$. $y$ from 0 to 4 gives $v$ from 0 to 4.
 $u: 0 \to 2, \; v: 0 \to 4$
 :::answer $\ans{\int_0^4\int_0^2 u\,du\,dv = 8}$
+:::more **A slanting pack of cards pushed straight:** the thickness of the pack stays the same.
+
+**Wrong turns**
+- |J| forgotten: here by luck 1.
+- u from y to y + 2.
+- J of the wrong direction: ∂(u, v)/∂(x, y) = 1/J.
+
+**Directly:** inner: u²/2 from 0 to 2 = 2, for each y; times 4 = 8 ✓: here the change only makes it prettier; in harder cases it saves all.
+
+**When J is not 1:** u = x + y, v = x − y: J = −½: |J| = ½: the usual exam case: square turned by 45°.
+
+**Meaning of J:** by what factor a small tile grows: polar: r; stretching x = 3u: 3; turning: 1.
+
+**Ellipse** x²/a² + y²/b² = 1: x = au, y = bv: area = ab · π ✓: whole proof in one line.
+
+**Determinant again:** Jacobian = determinant of the matrix of slopes: matrices chapter: det = area factor ✓.
 :::remember **dx dy = |J| du dv.**
 ```
 
@@ -2873,6 +3487,24 @@ $\displaystyle\int_0^{2\pi}\int_0^2 r^2 \cdot r\,dr\,d\theta$
 :::step Inner: $\left[\tfrac{r^4}{4}\right]_0^2 = 4$. Outer: $\times 2\pi$.
 $8\pi$
 :::answer $\ans{8\pi \approx 25.1}$
+:::more **Growth rings of a tree:** outer rings hold more wood.
+
+**Wrong turns**
+- r forgotten: ∫r²dr = 8/3 · 2π = 16.8.
+- r up to 4: the radius is √4 = 2.
+- θ only to π.
+
+**By rings:** ring area 2πr dr, value r²: ∫₀²2πr³dr = 8π ✓: one integral.
+
+**Meaning:** moment of inertia of a disc: ½MR²: M = 4π, R = 2: ½ · 4π · 4 = 8π ✓: known from mechanics.
+
+**Half or quarter disc:** 4π, 2π. **Ring from 1 to 2:** 2π(16 − 1)/4 = 7.5π.
+
+**When polar?** x² + y² in the function **or** a round region: best if both.
+
+**Shifted circle** x² + y² ≤ 2x: r from 0 to 2 cos θ, θ from −90° to 90°.
+
+**Mean of r²** on the disc: 8π/4π = 2 = R²/2: useful in fields: current inside a round wire.
 :::remember **dA = r dr dθ.**
 ```
 
@@ -2978,6 +3610,24 @@ Find $1 + \tfrac13 + \tfrac19 + \tfrac1{27} + \dots$
 :::step $|r| < 1$, so it converges.
 $\dfrac{1}{1 - \frac13}$
 :::answer $\ans{\tfrac32}$
+:::more **Walk two thirds of the remaining way each time:** you never pass the goal.
+
+**Wrong turns**
+- 3/2 from memory for r = ½: this gives 2.
+- $\dfrac{r}{1 - r}$ = ½: begins with ⅓.
+- r = 3: diverges: the formula gives −½: nonsense: check |r| < 1.
+
+**How quickly?** 1; 1.333; 1.444; 1.481; 1.494: the gap falls to a third each time.
+
+**Finite sum:** $\dfrac{1 - r^n}{1 - r}$: six terms: 1.4979.
+
+**With changing signs** (r = −⅓): ¾.
+
+**In our subject:** z-transform of aⁿ: $\dfrac{1}{1 - az^{-1}}$: just this formula; travelling waves on a line (200 − 100 + 50): 133 ✓; feedback: 1/(1 − GH) as endless rounds through the loop.
+
+**Repeating decimals:** 0.777 repeating = 0.7/(1 − 0.1) = 7/9.
+
+**x as ratio:** 1/(1 + x²) = 1 − x² + x⁴: gives the series of tan⁻¹x by integration.
 :::remember **a/(1 − r), |r| < 1.**
 ```
 
@@ -2989,6 +3639,23 @@ Find $\displaystyle\sum_{n=0}^{\infty} \frac{n}{2^n}$.
 :::step Use $\dfrac{r}{(1 - r)^2}$.
 $\dfrac{1/2}{(1/2)^2}$
 :::answer $\ans{2}$
+:::more **Tossing a coin until heads comes:** on average two tosses: this very sum.
+
+**Wrong turns**
+- $\dfrac{1}{(1 - r)^2} = 4$: this is Σ(n + 1)rⁿ or Σnr^(n−1).
+- $\dfrac{r}{1 - r}$ = 1.
+
+**Derivation in two lines:** Σrⁿ = 1/(1 − r); differentiate: Σnr^(n−1) = 1/(1 − r)²; times r ✓.
+
+**By a trick:** S = ½ + 2/4 + 3/8 + 4/16; S/2 = ¼ + 2/8 + 3/16; subtract: S/2 = ½ + ¼ + ⅛ and so on = 1: S = 2 ✓.
+
+**Terms:** 0.5; 1; 1.375; 1.625; 1.78 → 2.
+
+**For a die until six:** Σn(1/6)(5/6)^(n−1) = 6: mean of the geometric distribution = 1/p: probability chapter.
+
+**z-transform:** n·aⁿ ↔ $\dfrac{az^{-1}}{(1 - az^{-1})^2}$: the same formula.
+
+**Σn²rⁿ** = r(1 + r)/(1 − r)³: at ½: 6: rarely, but asked.
 :::remember **Σn rⁿ = r/(1 − r)².**
 ```
 
@@ -3002,6 +3669,22 @@ $\dfrac{a_{n+1}}{a_n} = \dfrac{(n + 1)^2}{n^2} \cdot \dfrac13$
 :::step As $n \to \infty$, $\dfrac{(n + 1)^2}{n^2} \to 1$.
 $L = \tfrac13 < 1$
 :::answer $\ans{\text{converges}}$
+:::more **A snail against a rocket:** n² grows, but 3ⁿ runs away from it.
+
+**Wrong turns**
+- "n² → ∞, so diverges".
+- L = 3: upside down.
+- L = 1 judged as "converges": at 1 the test says nothing: Σ1/n and Σ1/n² both have L = 1.
+
+**Order of growth:** ln n < nᵏ < aⁿ < n! < nⁿ: with this line most questions are answered without a test.
+
+**Value:** from the last formula with r = ⅓: (⅓)(4/3)/(8/27) = 1.5.
+
+**Which test when?** factorials and powers: ratio; a whole bracket to the power n: root test; fractions of polynomials: compare with 1/nᵖ (p > 1 converges); alternating: Leibniz.
+
+**First necessary check:** do the terms go to 0? If not: diverges at once.
+
+**Radius of convergence:** Σn²xⁿ/3ⁿ: |x| < 3: ratio test with x left in: the usual exam use.
 :::remember **Ratio < 1 → has a sum. The power beats n².**
 ```
 
@@ -3039,6 +3722,22 @@ Find the coefficient of $x^3$ in the Maclaurin series of $e^{2x}$.
 :::step The $n = 3$ term.
 $\dfrac{(2x)^3}{3!} = \dfrac{8x^3}{6}$
 :::answer $\ans{\tfrac43}$
+:::more **Pick one plate from the shelf;** you need not take down the whole shelf.
+
+**Wrong turns**
+- 1/3! = 1/6: 2³ forgotten.
+- 2/6: the 2 not cubed.
+- 8: factorial forgotten.
+
+**By derivatives:** f‴(0)/3! = 8/6 ✓: f‴ = 8e^(2x).
+
+**Products:** coefficient of x³ in x·e^(2x): coefficient of x² in e^(2x) = 2; in e^(2x) sin x: multiply short series: x(1 + 2x + 2x²) − x³/6: 2 − 1/6 = 11/6.
+
+**Turned round:** "f‴(0) of e^(2x) sin x": 3! × 11/6 = 11: derivatives through series: quick.
+
+**Approximation:** e^(0.2) with x = 0.1: 1 + 0.2 + 0.02 + 0.00133 = 1.22133; true 1.221403 ✓.
+
+**In control:** e^(−sT) ≈ 1 − sT + s²T²/2: dead time; and e^(At) with a matrix: I + At + A²t²/2: the same series with matrices.
 :::remember **xⁿ of e^(ax): aⁿ/n!.**
 ```
 
@@ -3052,6 +3751,24 @@ $1 + x^2 + \dfrac{x^4}{2!} + \dfrac{x^6}{3!} + \dots$
 :::step Only even powers appear.
 coefficient of $x^5$ is 0
 :::answer $\ans{1 + x^2 + \tfrac{x^4}{2}; \; x^5 \text{ coefficient } = 0}$
+:::more **The same dress in another cloth:** wherever x stood, now x² stands.
+
+**Wrong turns**
+- (eˣ)² = e^(2x): not e^(x²).
+- x⁴/4 instead of x⁴/2.
+- Differentiating five times: endless.
+
+**What does it give us?** ∫₀¹e^(x²)dx has no formula: by series: 1 + ⅓ + 1/10 + 1/42 + 1/216 = 1.4618 (true 1.4627) ✓: five terms are enough.
+
+**Tenth derivative at 0:** coefficient of x¹⁰ is 1/5!: × 10! = 30240: impossible by hand otherwise: a GATE classic.
+
+**Even and odd:** f(−x) = f(x): only even powers; its derivatives of odd order are 0 at 0 ✓.
+
+**With −x²:** the bell curve: 1 − x² + x⁴/2.
+
+**sin(x²)/x²** → 1 at x = 0: limits by series as in lesson 1.
+
+**Rule:** only substitute if the inner part is 0 at x = 0: e^(cos x) needs e·e^(cos x − 1).
 :::remember **Only even powers.**
 ```
 
@@ -3063,6 +3780,22 @@ Find the Taylor series of $\ln x$ about $x = 1$ up to $(x - 1)^3$.
 :::step At $x = 1$: $f'' = 1$, $f'''' = -1$, $f'''''' = 2$.
 $0 + 1(x - 1) - \dfrac{1}{2!}(x - 1)^2 + \dfrac{2}{3!}(x - 1)^3$
 :::answer $\ans{(x - 1) - \tfrac12(x - 1)^2 + \tfrac13(x - 1)^3 - \dots}$
+:::more **A road map with its centre in another town:** near x = 1 it is exact, far away it is useless.
+
+**Wrong turns**
+- Around 0: ln 0 does not exist.
+- Powers of x instead of (x − 1).
+- 2/3! = 1/3 ✓ not 2/3.
+
+**With t = x − 1:** ln(1 + t) = t − t²/2 + t³/3: the known series: no derivatives needed: substitute first.
+
+**Test:** x = 1.1: 0.1 − 0.005 + 0.000333 = 0.095333; true 0.095310 ✓.
+
+**Up to where?** 0 < x ≤ 2: distance to the trouble at 0 is 1: in general: radius = distance to the nearest singular point: complex analysis explains it.
+
+**At x = 2:** ln 2 = 1 − ½ + ⅓ − ¼: true, but terribly slow.
+
+**Linear part alone:** ln x ≈ x − 1: linearisation: an engineer''s daily bread: small-signal model of a diode or a transistor: first two terms of a Taylor series about the working point.
 :::remember **f⁽ⁿ⁾(a)/n! · (x − a)ⁿ.**
 ```
 
@@ -3149,6 +3882,20 @@ $x^2(x - 2) + 4(x - 2) = (x - 2)(x^2 + 4)$
 :::step Solve each factor.
 $x = 2$, $\;x^2 = -4 \Rightarrow x = \pm 2j$
 :::answer $\ans{2, \; 2j, \; -2j}$. The complex roots come as a conjugate pair, as they must with real coefficients.
+:::more **Sort the washing in pairs:** the same bracket appears twice.
+
+**Wrong turns**
+- x² = −4 → x = ±2.
+- Only 2 given.
+- Sign in the second pair: +4x − 8 = 4(x − 2) ✓.
+
+**If no pairs show:** guess a small divisor of the last number: ±1, ±2, ±4, ±8: test 2: 8 − 8 + 8 − 8 = 0 ✓; then divide.
+
+**Check by sum and product:** 2 + 2j − 2j = 2 = −b/a ✓; 2 · 4 = 8 ✓.
+
+**In control:** the root +2 lies in the right half: unstable; the signs + − + − show it: a change of sign in the coefficients betrays it at once. With all plus: x³ + 2x² + 4x + 8: roots −2, ±2j: on the edge: Routh: 2 · 4 = 8 ✓: inner product = outer product: the same factoring by pairs always works at this edge.
+
+**With the calculator:** GATE''s has no root finder: such factoring is needed.
 :::remember **Real coefficients → complex roots in pairs.**
 ```
 
@@ -3162,6 +3909,22 @@ $\dfrac{6}{2} = 3$
 :::step Product $= -\dfrac{d}{a}$.
 $\dfrac{4}{2} = 2$
 :::answer $\ans{\text{sum } 3, \; \text{product } 2}$
+:::more **A family photo from which you read the total age without knowing the names.**
+
+**Wrong turns**
+- Division by a = 2 forgotten: 6 and 4.
+- Signs: −b/a, +c/a, −d/a: they alternate.
+- Product of a quadratic: +c/a; cubic: −d/a.
+
+**Sum of pairs:** c/a = 2.5. **Sum of squares:** 3² − 2 · 2.5 = 4 ✓ no roots needed.
+
+**One root known, others asked:** roots 2 and? test 2: 16 − 24 + 10 − 4 = −2: no.
+
+**Where used?** Matrices: sum of eigenvalues = trace, product = determinant: the same law; control: sum of the poles stays when gain changes (if at least two more poles than zeros): asymptotes.
+
+**Sum of reciprocals:** (c/a)/(−d/a) = 2.5/2 = 1.25.
+
+**Error check:** whenever you have found roots, add them: five seconds.
 :::remember **Sum −b/a, product −d/a (cubic).**
 ```
 
@@ -3175,6 +3938,22 @@ at least 1
 :::step $p''(x) = 3x^2 - 6 < 0$ for $0 < x < 1$, so $p$ only falls there.
 it crosses zero once
 :::answer $\ans{\text{exactly one root in } (0, 1)}$
+:::more **A river crossed on foot:** left bank, right bank: somewhere you were in the water.
+
+**Wrong turns**
+- "Cubic, so three roots here": three in all, but one in (0, 1).
+- Same signs at both ends → "no root": there may be two!
+- Ends themselves counted.
+
+**The other two:** p(2) = −2, p(3) = 11: one in (2, 3); p(−3) = −7, p(−2) = 6: one in (−3, −2) ✓ all three found by signs.
+
+**Nearer:** 6x ≈ 2: x ≈ 0.33; with x³: 0.3399: by one Newton step: 0.333 − (0.037)/(−5.67) = 0.3399 ✓.
+
+**Counting by turning points:** max at −√2: 7.66, min at √2: −3.66: different signs → three real roots.
+
+**Sturm or Descartes:** signs + − +: two or no positive roots ✓ two.
+
+**In GATE:** "f(0)f(1) < 0" + monotone = exactly one: two reasons: both must be given in thought.
 :::remember **Always falling → only once.**
 ```
 
@@ -3186,6 +3965,21 @@ $p(z) = z^2 + (1 + j)z + 1$. Can both roots be real?
 :::step Two real numbers always add up to a real number.
 but $-(1 + j)$ is not real
 :::answer $\ans{\text{No, the roots cannot all be real}}$. With complex coefficients the conjugate-pair rule does **not** apply.
+:::more **Two whole apples never make half a pear.**
+
+**Wrong turns**
+- "Roots come in conjugate pairs": then their sum would be real: also impossible here.
+- Discriminant (1 + j)² − 4 = 2j − 4: complex: its root is needed for exact roots: not asked.
+
+**Could one of them be real?** Put z = x real: x² + x + 1 + jx = 0: imaginary part: x = 0; then 1 = 0: no. So neither is real: a stronger answer.
+
+**Method:** for a real root both parts, real and imaginary, must vanish at the same x: a useful trick.
+
+**Product 1:** so |z₁||z₂| = 1: if one lies inside the unit circle, the other lies outside.
+
+**When do such polynomials appear?** In rotating-frame equations of machines (space vectors) and digital filters for complex signals: rare: but GATE used it to test whether the rule''s **condition** is known.
+
+**Lesson:** each rule has a small print: "with real coefficients".
 :::remember **Pairs only with real coefficients.**
 ```
 
@@ -3206,6 +4000,22 @@ $x^2 + (5 - x)^2 = 13 \Rightarrow 2x^2 - 10x + 12 = 0$
 :::step Divide by 2 and factor.
 $(x - 2)(x - 3) = 0$
 :::answer $\ans{(2, 3) \text{ or } (3, 2)}$. Both give $x + y = 5$ and $4 + 9 = 13$.
+:::more **Two numbers with known sum and known sum of squares:** a riddle for children.
+
+**Wrong turns**
+- (x + y)² = x² + y²: 25 ≠ 13.
+- (5 − x)² = 25 − x².
+- Only one pair.
+
+**Shorter by the product:** 2xy = 25 − 13 = 12: xy = 6: numbers with sum 5 and product 6: 2 and 3 ✓: no quadratic written.
+
+**Difference:** (x − y)² = 13 − 12 = 1: ±1 ✓.
+
+**In a picture:** a line cuts a circle of radius 3.61: distance of the line from the centre 5/√2 = 3.54 < 3.61: two points; at x² + y² = 12.5 they touch: x = y = 2.5: the smallest possible sum of squares for a given sum.
+
+**In our subject:** P and pf questions: R + r known, losses known; two loads with sum and product; economic loading.
+
+**Always test** both equations at the end: ✓.
 :::remember **x + y and x² + y² → a quadratic.**
 ```
 
@@ -3219,6 +4029,20 @@ $(y - 2) + y = 6$
 :::step Solve.
 $y = 4$, $\sqrt x = 2$, $x = 4$
 :::answer $\ans{x = 4, \; y = 4}$
+:::more **A wrapped parcel:** feel its shape before you open it.
+
+**Wrong turns**
+- √x = 2 − y: negative for y > 2: for y ≥ 2 it is y − 2.
+- x = (6 − y)² put in: y² − 4y + 4 = 36 − 12y + y²: 8y = 32: y = 4 ✓: also short here, as y² cancels.
+- √x = ±: the root sign means the non-negative one.
+
+**If y < 2 were allowed:** 2 − y + y = 2 = 6: impossible: so there is only the one solution; the condition was only a help.
+
+**Typical places of |a|:** √(x²) = |x|; √(1 − sin 2x) = |sin x − cos x|: when integrating from 0 to π/2 this must be cut at π/4: 2(√2 − 1) = 0.83: without bars 0: a real exam trap.
+
+**Hidden squares to know:** a² ± 2ab + b²; x² + 1/x² = (x + 1/x)² − 2: for x + 1/x = 3: 7.
+
+**Rms calculations** use the same.
 :::remember **√(a²) = |a|.**
 ```
 
@@ -3241,6 +4065,20 @@ The circles $x^2 + y^2 = 4$ and $(x - 3)^2 + y^2 = r^2$ cut orthogonally. Find $
 :::step Orthogonal: $d^2 = r_1^2 + r^2$.
 $9 = 4 + r^2$
 :::answer $\ans{r = \sqrt5}$
+:::more **Two gears that meet at a right angle:** each one''s tangent goes through the centre of the other.
+
+**Wrong turns**
+- d = r₁ + r₂: touching from outside: r = 1.
+- r = 5: root forgotten.
+- d² = 9: d = 3 ✓.
+
+**Where do they meet?** Subtract: 6x − 9 = 4 − 5: x = 4/3, y = ±1.49. Test of the right angle: (4/3, 1.49)·(4/3 − 3, 1.49) = −2.22 + 2.22 = 0 ✓.
+
+**Meaning in fields:** field lines and equipotential lines always cross at right angles: for two parallel wires both families are circles: exactly such pairs. In the Smith chart too: circles of constant r and x.
+
+**General form** x² + y² + 2gx + 2fy + c: condition 2g₁g₂ + 2f₁f₂ = c₁ + c₂: 0 = −4 + (9 − r²) ✓ r² = 5.
+
+**Position of circles:** d > r₁ + r₂: apart; = : touch; between: two points; d < |r₁ − r₂|: one inside the other.
 :::remember **d² = r₁² + r₂².**
 ```
 
@@ -3252,6 +4090,20 @@ Find the line through the meeting points of $x^2 + y^2 = 1$ and $(x - 1)^2 + y^2
 :::step Expand the second: $x^2 - 2x + 1 + y^2 = 1$. Subtract the first.
 $-2x + 1 = 0$
 :::answer $\ans{x = \tfrac12}$. Both meeting points lie on it: $\left(\tfrac12, \pm\tfrac{\sqrt3}{2}\right)$.
+:::more **Two soap bubbles press together:** the wall between them is flat.
+
+**Wrong turns**
+- Equations added.
+- y-values not found, if they are asked: ±0.866.
+- Used when the circles do not meet: then the line still exists ("radical axis"), but no common points.
+
+**By symmetry:** equal circles with centres 0 and 1: the line is the perpendicular in the middle: x = ½ ✓: no calculation.
+
+**Length of the common chord:** √3 = 1.73. **Common area:** 2π/3 − √3/2 = 1.23: a well-known lens.
+
+**For unequal circles** the line is nearer to the smaller one, still perpendicular to the line of centres.
+
+**The method in general:** subtracting two equations removes the nonlinear part: GPS does just this: distance equations (spheres) subtracted: linear equations for the place. And three-antenna or fault location with travelling waves: the same trick.
 :::remember **Circle − circle = the common line.**
 ```
 

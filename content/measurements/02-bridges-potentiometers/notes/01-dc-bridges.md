@@ -39,6 +39,19 @@ $0.1$
 $425\ \Omega$
 :::answer
 425 Ω.
+:::more **A pair of scales with unequal arms:** the short side carries ten times the weight of the long one.
+
+**Wrong turns**
+- 42 500 Ω: ratio turned round. Ask: P is the small ratio arm and stands beside R: so R is the smaller one too.
+- P and S as neighbours: draw the square: R is joined to P, S to Q (or the way the book draws it): the products of **opposite** arms are equal: P·S = Q·R: 425 000 both ✓.
+
+**How finely can one read?** S in steps of 1 Ω: R in steps of 0.1 Ω: that is why one takes the ratio 0.1.
+
+**With a ratio of 1:** S = 425: only three digits. With 0.01: S = 42 500: a better resolution, but less sensitivity: the arms are too unequal.
+
+**Error:** P, Q ±0.05%, S ±0.1%: R ±0.2%: 0.85 Ω.
+
+**What does not matter:** battery voltage, galvanometer scale and resistance. What does: contact resistances (below 1 Ω: Kelvin double bridge) and thermal voltages: therefore measure with the battery reversed too and take the mean.
 :::remember **R = S·P/Q.**
 ```
 
@@ -64,6 +77,27 @@ $0.25$ V
 $25$ mV/Ω
 :::answer
 About 0.25 V; sensitivity 25 mV/Ω.
+:::more **Four children on a cross-shaped seesaw:** one gets a bit heavier: the seesaw tips by a quarter of it.
+
+**Wrong turns**
+- 1 V: $E\,\dfrac{\Delta R}{R}$: the 4 forgotten.
+- 50 mV/Ω: half.
+
+**Exact value:** $100\left(\dfrac{1010}{2010} - \dfrac12\right) = 0.2488$ V: 0.5% less than 0.25: the bridge is slightly curved: error about $\dfrac12\dfrac{\Delta R}{R}$.
+
+**More active arms:**
+
+| arms that change | output |
+|---|---|
+| 1 (quarter bridge) | E/4 · x |
+| 2 (half bridge) | E/2 · x |
+| 4 (full bridge) | E · x |
+
+In a load cell two gauges are stretched and two pressed: full bridge: four times the signal, exactly linear, and temperature cancels itself. GATE likes this comparison.
+
+**Heat:** 50 V on 1 kΩ: 2.5 W: too much for real resistors: in practice 5 to 10 V.
+
+**With a galvanometer:** Thevenin: 0.25 V behind 1 kΩ.
 :::remember **ΔV = (E/4)·ΔR/R.**
 ```
 
@@ -88,6 +122,18 @@ $12\times303/603 = 6.02985$ V
 :::step Subtract.
 $29.85$ mV
 :::answer $\ans{V_0 = 29.85\ \text{mV}}$
+:::more **The gauge is a thin foil:** with too much current it heats itself and shows a stretch that does not exist. So the current limit comes first.
+
+**Wrong turns**
+- 0.02 × 300 = 6 V as the supply: it is the voltage of one arm.
+- 0.02 × 1200.
+- The current of the gauge taken as 20 mA **after** the change: tiny difference: ignore.
+
+**How large is the stretch?** Gauge factor 2: $\dfrac{\Delta R}{R} = 2\varepsilon$: ε = 0.005 = 5000 microstrain: very much: steel works at below 1500. So real outputs are some millivolts: an amplifier with high common-mode rejection is needed: both points stand at 6 V, and only 30 mV of difference count.
+
+**CMRR question from it:** 6 V common, 30 mV signal: for 1% error: $\dfrac{6}{0.0003} = 20\,000$: 86 dB.
+
+**Temperature:** a second gauge that is not stretched, in the neighbouring arm: "dummy": both warm alike: the ratio stays.
 :::remember **The quick formula $\frac E4\cdot\frac{\Delta R}{R}$ gives 30 mV.** Use it to check, and use the exact way when the options are close.
 ```
 
@@ -103,6 +149,18 @@ $\dfrac{dV}{dR} = \dfrac{ES}{(R + S)^2}$
 :::step Numbers.
 $10\times5000/5050^2 = 1.96\times10^{-3}$
 :::answer $\ans{1.96\ \text{mV}/\Omega}$
+:::more **Two unequal partners:** when 1% of the voltage stands on R, its changes are hardly heard.
+
+**Wrong turns**
+- $\dfrac{E}{4R} = 50$ mV/Ω: only for equal arms.
+- $\dfrac{E}{R + S} = 1.98$: as if the current stayed constant: near, but the option is there too.
+- Wrong element: change in S: $\dfrac{ER}{(R + S)^2} = 0.0196$ mV/Ω.
+
+**A quick feeling:** current 10/5050 = 1.98 mA: 1 Ω more: about 1.98 mV; a bit less, as the current falls ✓.
+
+**Best S for given R and E:** differentiate: S = R: 50 mV/Ω. But then R carries 100 mA: 0.5 W: with a Pt-100 one accepts the dull bridge to keep the sensor cool: a real design choice: so the "bad" values of the question have a reason.
+
+**Exact for +1 Ω:** $10\times\left(\dfrac{51}{5051} - \dfrac{50}{5050}\right) = 0.10097 - 0.09901 = 1.96$ mV ✓.
 :::remember **Sensitivity $= \dfrac{ES}{(R + S)^2}$.** With $R = S$ it is $\dfrac{E}{4R}$, the largest possible. Here the arms are 1 to 100, so the bridge is dull.
 ```
 
@@ -118,6 +176,17 @@ $\dfrac{(p + 1)(p + 1 + x)}{p} = p + (2 + x) + \dfrac{1 + x}{p}$
 :::step A sum $p + \dfrac{k}{p}$ is smallest when both parts are equal.
 $p^2 = 1 + x$
 :::answer $\ans{p = \sqrt{1 + x}}$
+:::more **Where the seesaw is most lively:** with equal arms.
+
+**Wrong turns**
+- p as large as possible: "more ratio, more output": the output falls again: 0.25x at p = 1, but only 0.083x at p = 10.
+- $p = 1 + x$: root forgotten.
+
+**Test:** x = 0.21: p = 1.1: $\dfrac{1.1\times0.21}{2.1\times2.31} = 0.04762$; p = 1: $\dfrac{0.21}{2\times2.21} = 0.04751$: nearly the same: the top is flat ✓.
+
+**The trick "turn it over"** saves the fraction rule: for $\dfrac{p}{(p + a)(p + b)}$ the best is always $p = \sqrt{ab}$: here a = 1, b = 1 + x ✓. The same form appears in: best load of a source ($R_L = \sqrt{R_s\cdot R_s}$), best gear, maximum of $\dfrac{x}{(x + 1)(x + 4)}$ at 2. Learn it once.
+
+**In practice** the ratio is chosen as 1 for small changes; larger ratios are used when linearity is more important than output: with p = 10 the bridge is ten times more linear.
 :::remember **For small $x$, $p \approx 1$: equal arms are the most sensitive, as we said.**
 ```
 

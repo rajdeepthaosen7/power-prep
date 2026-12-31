@@ -49,6 +49,20 @@ $5\times0.1 = 0.5$
 :::step For $\zeta = 1$: $R = 2\sqrt{L/C} = 2\sqrt{100}$
 $2\times10 = 20\ \Omega$
 :::answer $\ans{\omega_n = 10\ \text{rad/s},\ \zeta = 0.5}$; $\ans{R = 20\ \Omega}$ for critical damping. So $\zeta$ = (actual $R$) ÷ (the $R$ needed for critical damping) $= 10/20$ ✓.
+:::more **Coil and capacitor play ball, the resistor takes a little at each throw.**
+
+**Wrong turns**
+- $\zeta = \dfrac R2\sqrt{\dfrac LC} = 50$.
+- ω_n = 100: root forgotten.
+- Parallel formula $\dfrac{1}{2R}\sqrt{\dfrac LC}$ = 0.5: the same number here by chance! With R = 5: series 0.25, parallel 1. Be careful.
+
+**From the equation:** $s^2 + \dfrac RLs + \dfrac{1}{LC}$ = s² + 10s + 100: 2ζω_n = 10 ✓: write this always first: no formula for ζ is needed.
+
+**Mechanical twin:** mass ↔ L, damper ↔ R, spring ↔ 1/C.
+
+**What the capacitor voltage does on a 10 V step:** peak 11.6 V at $\dfrac{\pi}{8.66} = 0.36$ s.
+
+**Change one thing:** C four times larger: ω_n = 5, ζ = 1: critical. L four times larger: ω_n = 5, ζ = 0.25. So C and L act differently on the damping.
 :::remember **ω_n = 1/√(LC), ζ = (R/2)√(C/L).**
 ```
 
@@ -91,6 +105,20 @@ $13.2/2 = 6.6$
 :::step $\zeta = 6.6/11$
 $0.6$
 :::answer $\ans{\omega_n = 11\ \text{rad/s},\ \zeta = 0.6}$.
+:::more **Two numbers are the whole character:** how fast (11), how calm (0.6).
+
+**Wrong turns**
+- ω_n = 121.
+- ζ = 13.2/11 = 1.2: "2" forgotten.
+- Reading the numerator: it only gives the end value: 121/121 = 1.
+
+**If the first coefficient is not 1:** $4s^2 + 12s + 100$: divide by 4: s² + 3s + 25: ω_n = 5, ζ = 0.3.
+
+**If the numerator is different:** $\dfrac{60}{s^2 + 13.2s + 121}$: the same ζ and ω_n; end value 0.5. With an s in the numerator: a zero: more overshoot than the formula says.
+
+**From here** all times: next lesson: σ = 6.6, ω_d = 8.8.
+
+**Friendly pairs:** ζ = 0.6 ↔ √(1 − ζ²) = 0.8; ζ = 0.8 ↔ 0.6; ζ = 0.5 ↔ 0.866; ζ = 0.707 ↔ 0.707; 0.28 ↔ 0.96. Examiners take nearly only these: if yours is 0.6 or 0.8, you are on the right way.
 :::remember **ω_n = √c, ζ = b/2ω_n.**
 ```
 
@@ -147,6 +175,21 @@ equal → critically damped
 :::step R: $b^2 = 18\times18 = 324$, $4c = 4\times35 = 140$
 $324 > 140$ → overdamped
 :::answer $\ans{\text{P underdamped, Q critically damped, R overdamped}}$. Check Q: $s^2 + 10s + 25 = (s + 5)^2$, a double pole ✓.
+:::more **School knowledge:** b² − 4c under the root: minus: swings; zero: edge; plus: two real numbers.
+
+**Wrong turns**
+- ζ calculated with decimals for each: right, but longer: P: 5/(2√15) = 0.645; Q: 1; R: 18/(2√35) = 1.52 ✓.
+- Large middle term = "strong swing".
+
+**Poles:** P: −2.5 ± j2.96; Q: −5, −5; R: −2.26, −15.7.
+
+**Which one is the fastest?** Slowest pole decides: P −2.5, Q −5, R −2.26: Q ✓ critical.
+
+**Two special cases:** b = 0: undamped: swings for ever; b < 0: growing swings: unstable.
+
+**With gain K as last term:** $s^2 + 10s + K$: K < 25 over-, 25 critical, > 25 underdamped: so more gain → less damping: the first root-locus idea.
+
+**No calculation of roots needed** when only the kind is asked: b² against 4c: five seconds each.
 :::remember **b² against 4c: less → swings, equal → critical, more → slow.**
 ```
 
@@ -159,6 +202,19 @@ $7$ rad/s
 :::step $\zeta = \dfrac{16}{2\times7}$
 $16/14 = 1.14$
 :::answer $\ans{\zeta > 1}$: overdamped, **no overshoot**, no oscillation. Never use the overshoot formula (topic 4) before checking that $\zeta < 1$.
+:::more **A door so stiff that it never swings through:** asking for its overshoot is a trick question.
+
+**Wrong turns**
+- 1.14 put into the formula: root of a negative number: the calculator shows an error: a warning.
+- "0.14 overshoot".
+
+**Real poles:** $-8\pm\sqrt{15}$ = −4.13 and −11.87. Settling by the slow one: 4/4.13 = 0.97 s.
+
+**Careful:** no overshoot only if there is **no zero**. $\dfrac{49(1 + s)}{s^2 + 16s + 49}$: zero at −1, nearer than the poles: it does overshoot although ζ > 1! In GATE: "poles real, so never an overshoot" is false in general.
+
+**When would this system be critical?** 2√49 = 14 instead of 16.
+
+**Order of questions for each second-order system:** (1) form s² + bs + c, (2) ω_n, (3) ζ, (4) kind, (5) only then formulas.
 :::remember **ζ ≥ 1: no overshoot.**
 ```
 
@@ -225,6 +281,23 @@ $53.1^\circ = 0.927$ rad
 :::step Put into the formula; $1/0.8 = 1.25$
 $c(t) = 1 - 1.25\,e^{-3t}\sin(4t + 53.1^\circ)$
 :::answer $\ans{c(t) = 1 - 1.25e^{-3t}\sin(4t + 53.1^\circ)}$. Check at $t = 0$: $1 - 1.25\sin53.1^\circ = 1 - 1.25\times0.8 = 0$ ✓. The poles are $-3 \pm j4$: real part 3 = decay rate, imaginary part 4 = ringing frequency, just as topic 1 said.
+:::more **A ball in a bowl with syrup:** it swings 4 rad per second and loses its height with $e^{-3t}$.
+
+**Wrong turns**
+- ω_n = 5 in the sine.
+- 53.1° in the calculator in radian mode together with 4t: use 0.927.
+- $e^{-0.6t}$: ζ alone: it is ζω_n.
+- 1.25 taken as 1/ζ: it is 1/0.8.
+
+**In another form:** $1 - e^{-3t}(\cos4t + 0.75\sin4t)$: the same: 0.75 = σ/ω_d ✓. At t = 0: 1 − 1 = 0 ✓.
+
+**First peak:** t = π/4 = 0.785 s: $1 + e^{-2.356} = 1.095$ ✓.
+
+**The impulse response:** differentiate: $6.25e^{-3t}\sin4t$: (25/4): simpler than the step response: a good way to check.
+
+**Values where it crosses 1:** sin = 0: 4t + 0.927 = π: t = 0.554 s: rise time ✓ (first passage).
+
+**Read a pole pair as a sentence:** "−3: how fast it dies; 4: how fast it swings".
 :::remember **σ = ζω_n in the e-function, ω_d = ω_n√(1 − ζ²) in the sine.** 3-4-5.
 ```
 
@@ -266,6 +339,20 @@ $p_1 = 1$, $p_2 = 2$, $p_2 - p_1 = 1$
 :::step $\dfrac{p_2}{p_2 - p_1}$ and $\dfrac{p_1}{p_2 - p_1}$
 $2$ and $1$
 :::answer $\ans{c(t) = 1 - 2e^{-t} + e^{-2t}}$. Check: $c(0) = 1 - 2 + 1 = 0$ ✓; $c(\infty) = 1$ ✓.
+:::more **Two runners in a relay:** the slow one (−1) sets the time.
+
+**Wrong turns**
+- $1 - e^{-t} - e^{-2t}$: starts at −1.
+- $1 - 2e^{-2t} + e^{-t}$: exchanged: ends right, starts right (0), but the slope: $4 - 1 = 3$: must be 0: so test the **slope** as well.
+- ζ = 1.06, "nearly 1, so $te^{-t}$".
+
+**Start is flat:** $2e^{-t} - 2e^{-2t} = 0$ ✓: every system with two more poles than zeros starts flat.
+
+**Square:** $1 - 2e^{-t} + e^{-2t} = (1 - e^{-t})^2$: so 63% of 63%: 0.4 at t = 1 s; 50% at 1.23 s. A pretty special case (poles 1 : 2).
+
+**98% time:** $1 - e^{-t} = 0.99$: 4.6 s: a bit more than 4τ of the slow pole.
+
+**First-order approximation:** $\dfrac{1}{s + 1}$: 50% at 0.69 s: the ratio 2 is too small: poor.
 :::remember **Two real poles: factor and cover up.**
 ```
 
@@ -302,6 +389,29 @@ $53.1^\circ$
 :::step Denominator: $s^2 + 2\zeta\omega_ns + \omega_n^2$, with $2\times0.6\times5 = 6$ and $5^2 = 25$
 $s^2 + 6s + 25$
 :::answer $\ans{\omega_n = 5\ \text{rad/s},\ \zeta = 0.6,\ \theta = 53.1^\circ}$, $T(s) = \dfrac{25}{s^2 + 6s + 25}$: the same system as the earlier example ✓.
+:::more **A map of the left half:** distance from the origin = speed, angle = calmness.
+
+**Wrong turns**
+- ζ = 4/5: sine.
+- ω_n = 7 or 4.
+- s² − 6s + 25: sign.
+
+**Read-off table**
+
+| move the poles along | what stays |
+|---|---|
+| a vertical line | settling time |
+| a horizontal line | peak time, ringing frequency |
+| a ray from the origin | overshoot, ζ |
+| a circle | ω_n |
+
+A favourite question: "poles move so that the overshoot stays: which path?" ✓ ray.
+
+**Angles:** 60° ↔ 0.5, 45° ↔ 0.707, 53.1° ↔ 0.6, 36.9° ↔ 0.8.
+
+**Specifications as regions:** overshoot below 9.5%: inside the 53.1° wedge; settling below 1 s: left of −4. Together: a cut-off wedge: the place where the designer must bring the poles.
+
+**Quick denominator:** (s + 3)² + 4² ✓.
 :::remember **ζ = cos θ = real part/distance.**
 ```
 

@@ -51,6 +51,21 @@ $ne = 8.5\times10^{28}\times1.6\times10^{-19} = 1.36\times10^{10}$ C/m³
 :::step Divide.
 $v_d = 1/(1.36\times10^{10}\times10^{-6}) = 7.4\times10^{-5}$ m/s
 :::answer $\ans{v_d \approx 0.074\ \text{mm/s}}$
+:::more **A full water hose:** open the tap and water comes out at the far end at once, though each drop has hardly moved.
+
+**Wrong turns**
+- mm² → m² with $10^{-3}$.
+- "Speed of light": that is the signal.
+
+**How long for 1 m?** 13 500 s: nearly four hours. With ac at 50 Hz they only shiver by less than a thousandth of a millimetre to and fro.
+
+**Thinner wire, same current:** faster: v ∝ 1/A. In the thin filament of a lamp the electrons run 100 times faster: that is where they lose most energy.
+
+**Mobility:** field here $E = \rho J = 1.7\times10^{-8}\times10^6 = 0.017$ V/m; $\mu = v/E = 0.0044$ m²/Vs. Check: $\sigma = ne\mu = 1.36\times10^{10}\times0.0044 = 6\times10^7$ S/m ✓.
+
+**Chain to remember:** $J = nev = ne\mu E = \sigma E$: Ohm's law at a point.
+
+**Random speed** of the electrons is over $10^6$ m/s: the drift is only a very faint wind in this storm.
 :::remember **The electrons crawl. The lamp lights at once because the field, not the electron, travels fast, and every electron in the wire starts together.**
 ```
 
@@ -66,6 +81,22 @@ $dI = 4\times10^{12}r^2\times2\pi r\,dr = 8\pi\times10^{12}r^3dr$
 :::step Add the rings from 0 to $a$.
 $I = 8\pi\times10^{12}\times a^4/4 = 2\pi\times10^{12}\times10^{-12}$
 :::answer $\ans{I = 2\pi \approx 6.28\ \text{A}}$
+:::more **Traffic on a round square:** little in the middle, dense at the edge: count ring by ring.
+
+**Wrong turns**
+- $J(a)\times\pi a^2 = 4\times10^6\times3.14\times10^{-6} = 12.6$ A: just twice.
+- $\int4\times10^{12}r^2\,dr$: ring area forgotten.
+- mm put in.
+
+**Short check:** for $J = kr^n$: $I = J(a)\,\pi a^2\times\dfrac{2}{n + 2}$: n = 2: half ✓; n = 1: ⅔; n = 0: 1.
+
+**Field inside at r:** the enclosed current ∝ r⁴: so $H = \dfrac{10^{12}r^4\cdot2\pi}{2\pi r} = 10^{12}r^3$: at the edge 1000 A/m = $\dfrac{I}{2\pi a}$ ✓: the usual second half of a GATE pair.
+
+**When is J like this in reality?** Skin effect: more current outside.
+
+**If J depended on φ too,** the element is $r\,dr\,d\phi$ and one integrates twice.
+
+**Total charge from ρ(r)** in a long cylinder: the same rings.
 :::remember **Uneven J: add rings of area $2\pi r\,dr$.**
 ```
 
@@ -109,6 +140,18 @@ $\varepsilon = 3\times8.85\times10^{-12} = 2.66\times10^{-11}$ F/m
 :::step Divide.
 $\tau = 2.66\times10^{-11}/10^{-15} = 2.66\times10^4$ s
 :::answer $\ans{\tau \approx 26{,}600\ \text{s} \approx 7.4\ \text{hours}}$
+:::more **A drop of ink in honey and in water:** in both it spreads, only the time differs.
+
+**Wrong turns**
+- Time constant $\dfrac\sigma\varepsilon$.
+- 5τ: for "practically zero" ✓, but 37% is asked: 1τ.
+- $\varepsilon_r$ forgotten: 8850 s.
+
+**The same as RC:** $R = \dfrac{d}{\sigma A}$, $C = \dfrac{\varepsilon A}{d}$: product $\dfrac\varepsilon\sigma$: the shape cancels: so for **any** two electrodes in one material: $RC = \dfrac\varepsilon\sigma$. This gives leakage resistances for free: cable with C = 1 µF, paper σ = 10⁻¹³, ε_r = 3.5: R = 310/10⁻⁶ = 310 MΩ.
+
+**Conductor or insulator?** Compare τ with the time of interest: earth ($\sigma = 10^{-2}$, ε_r = 10): 9 ns: for 50 Hz a conductor, for 1 GHz an insulator. The test is $\dfrac{\sigma}{\omega\varepsilon}$: larger than 1: conductor.
+
+**Safety:** plastic pipes for petrol stay charged for hours: therefore conducting additives.
 :::remember **τ = ε/σ. Copper: about $10^{-19}$ s. Rubber: hours. This is why a balloon stays charged.**
 ```
 
@@ -152,6 +195,20 @@ $V = 9\times10^9\times10\times10^{-9}/0.1 = 900$ V
 :::step The surface field of a ball: $kQ/R^2 = V/R$.
 $E_1 = 900/0.1 = 9$ kV/m; $E_2 = 900/0.02 = 45$ kV/m
 :::answer $\ans{Q_1 = 10\ \text{nC},\ Q_2 = 2\ \text{nC};\ E_1 = 9,\ E_2 = 45\ \text{kV/m}}$
+:::more **Two lakes joined by a canal have one level,** but the small one has steeper banks.
+
+**Wrong turns**
+- 6 and 6 nC.
+- Charge ∝ area: 25 : 1: no: ∝ radius.
+- Field larger on the ball with more charge.
+
+**In one row:** Q ∝ R; σ ∝ 1/R; E ∝ 1/R: small ball: five times the surface density ✓: check: $\varepsilon_0\times45\,000 = 398$ nC/m².
+
+**When does it spark?** At 3 MV/m: small ball: V = 60 kV; the large one could stand 300 kV. So the smallest radius decides for the whole apparatus.
+
+**Before joining,** if each had 6 nC: 540 V and 2700 V: after joining 900 V: 4 nC move to the large one; the lost energy: 9.7 µJ − 5.4 µJ = 4.3 µJ in the spark.
+
+**In practice:** corona rings, round shield electrodes, polished bus bars; and the other way: sharp points where one **wants** the discharge: lightning rod, dust filters in power stations.
 :::remember **Same V, so $E = V/R$: the smaller the radius, the stronger the field.** This is why a lightning rod is pointed and why high-voltage fittings are round.
 ```
 
@@ -185,6 +242,22 @@ $9/0.3^2 = 100$ V/m, downwards
 :::step Add. Both point the same way.
 $900 + 100 = 1000$ V/m
 :::answer $\ans{E_z \approx -1000\ \text{V/m}}$ (with $\varepsilon_0 = 8.85\times10^{-12}$: $-999.1$)
+:::more **A mirror for charges:** the metal answers with a charge of the opposite sign at the mirrored place.
+
+**Wrong turns**
+- 900: image forgotten.
+- 800: signs: the image is negative: it pulls **in the same direction** as the real one pushes.
+- Image at 0.1 m below: it is as deep as the charge is high: 0.2.
+
+**On the plate** (z = 0): $2\times\dfrac{9}{0.04} = 450$ V/m. Near the charge the field is large, at the plate still 450.
+
+**Potential at the point:** $\dfrac{9}{0.1} - \dfrac{9}{0.3} = 60$ V; at the plate 0 ✓.
+
+**Below the plate:** no field: the image is only a help for the space **above**. Do not use it below.
+
+**Where is it used?** Capacitance of an overhead line to earth, antennas over ground, electric field under a 400 kV line (about 10 kV/m is the limit for people).
+
+**Force on the charge:** distance 0.4 m: 56 nN: next example.
 :::remember **Between the charge and the plate, both fields point to the plate. They add.**
 ```
 
@@ -198,6 +271,19 @@ $2h = 2$ m
 :::step Coulomb.
 $F = 9\times10^9\times1\times1/2^2$
 :::answer $\ans{F = 2.25\times10^9\ \text{N, towards the plate}}$
+:::more **You and your mirror image:** step one metre back, and he is two metres farther away.
+
+**Wrong turns**
+- $9\times10^9$: distance h.
+- Repulsion: opposite signs always attract: also a negative charge is pulled to the plate.
+
+**Energy to bring it to infinity:** $\dfrac{kQ^2}{4h} = 2.25\times10^9$ J: **half** of what two real charges at 2h would need (4.5): since only one of them is moved, the image goes by itself; the field fills only half of the space. A fine GATE trap.
+
+**1 C is a fairy-tale number:** 2 million tonnes of force. Real: 1 µC at 1 cm: $\dfrac{9\times10^{-3}}{4\times10^{-4}} = 22.5$ N.
+
+**Everyday:** a rubbed balloon sticks to the wall: in the wall charges shift: an "image" is created: dust on the TV, paint drops flying to an earthed car body (electrostatic painting).
+
+**With a dielectric instead of metal:** the image is $\dfrac{\varepsilon_r - 1}{\varepsilon_r + 1}$ times weaker.
 :::remember **Distance is 2h. The common mistake gives an answer 4 times too big.**
 ```
 
@@ -222,6 +308,20 @@ $(h^2 + r^2)^{3/2} = 8^{3/2} = 16\sqrt2$
 :::step Two equal parts, each with $h$ over the distance.
 $E = 2\times8\sqrt2\times2/(16\sqrt2) = 2$
 :::answer $\ans{\vec E = -2\,\vec a_z\ \text{V/m}}$
+:::more **Two people pull at a post in slanted directions:** what is sideways cancels, what is downwards adds.
+
+**Wrong turns**
+- One charge only: 1.
+- $(h^2 + r^2)^{3/2}$ with r = √2: the distance from the foot is $\sqrt{2 + 2} = 2$.
+- A part along x, y: impossible on a conductor.
+
+**Charge density there:** $\rho_s = \varepsilon_0E_n = -2\varepsilon_0$: negative: GATE's second question. Under the charge (r = 0): $E = \dfrac{2\times8\sqrt2}{4} = 5.66$: the largest.
+
+**Sum over the whole plate:** exactly −Q ✓: all field lines of the charge end there.
+
+**Formula:** $\rho_s = -\dfrac{Qh}{2\pi(h^2 + r^2)^{3/2}}$.
+
+**How the numbers are made:** $32\pi\varepsilon_0\sqrt2$ looks terrible but is chosen so that all cancels: first divide by $4\pi\varepsilon_0$: 8√2: then it is simple arithmetic: the usual style of GATE field questions: do not be frightened.
 :::remember **On an earthed plate the field is only normal, and it is twice the normal part of the single charge.**
 ```
 
@@ -244,6 +344,20 @@ $1/8$ along the diagonal, so $\dfrac{1}{8\sqrt2}$ along $+x$ and the same along 
 :::step Add in each direction.
 $\dfrac{1}{8\sqrt2} - \dfrac14 = \dfrac{1 - 2\sqrt2}{8\sqrt2} = -0.162$
 :::answer $\ans{\vec K = \dfrac{1 - 2\sqrt2}{8\sqrt2}(\vec a_x + \vec a_y)}$, towards the corner
+:::more **Two mirrors in the corner of a room:** you see three images: two reversed ones and, in the corner, one that is not reversed.
+
+**Wrong turns**
+- Only two images: the plates would not both be at zero.
+- Far image with −Q.
+- 45° parts of the first two: they pull straight to the plates.
+
+**How many images?** $\dfrac{360°}{\theta} - 1$: 90°: 3; 60°: 5; 45°: 7; 180° (one plate): 1 ✓. Signs alternate as you go round.
+
+**Size of the force:** $0.162\sqrt2 = 0.229$ in units of $\dfrac{Q^2}{4\pi\varepsilon_0d^2}$: against 0.25 for a single plate, and 0.354 for two plates without the far image.
+
+**Between two parallel plates:** endless many images.
+
+**The same with currents:** a wire near iron (image with the **same** direction, attracted), a wire above a superconductor or for high frequency (opposite, repelled): magnetic levitation.
 :::remember **90° corner: three images, and the far one has the same sign as the charge.**
 ```
 
@@ -285,6 +399,30 @@ $B = 0$ and $A = V_0/d$
 :::step The field is minus the slope.
 $E_x = -V_0/d$
 :::answer $\ans{V = V_0x/d,\quad E = V_0/d}$ from the high plate to the low plate
+:::more **A road without bend between two heights is a straight ramp.**
+
+**Wrong turns**
+- $E = +\dfrac{V_0}{d}$ along x: it points from high to low: here to −x.
+- $V = \dfrac{V_0}{x}$.
+
+**With numbers:** 100 V, 2 mm: 50 kV/m; at 0.5 mm from the zero plate 25 V.
+
+**Other shapes with the same equation:**
+
+| shape | V goes like | E goes like |
+|---|---|---|
+| plates | x | constant |
+| coaxial | ln r | 1/r |
+| balls | 1/r | 1/r² |
+| wedge | φ | 1/r |
+
+These four solve nearly every Laplace question in GATE.
+
+**From E to C:** $\rho_s = \varepsilon\dfrac{V_0}{d}$; Q = ρ_s·A; C = $\dfrac{\varepsilon A}{d}$ ✓: the way to find any capacitance.
+
+**With two layers:** two ramps of different steepness: the lower ε has the steeper one.
+
+**Uniqueness:** if a guess fulfils the equation and both borders, it is **the** solution.
 :::remember **Flat plates: V is a straight line, E is the same everywhere.**
 ```
 
@@ -302,6 +440,20 @@ $B = 0$, $A = \dfrac{\rho_vd}{2\varepsilon}$, so $V = \dfrac{\rho_v}{2\varepsilo
 :::step Put $x = d/2$.
 $V_{\max} = \dfrac{\rho_vd^2}{8\varepsilon}$
 :::answer $\ans{V_{\max} = \rho_vd^2/8\varepsilon}$, in the middle
+:::more **A trampoline with sand spread evenly on it, turned upside down:** a parabola.
+
+**Wrong turns**
+- $\dfrac{\rho d^2}{2\varepsilon}$: that is with the field zero at **one** plate.
+- V = 0 everywhere, as both plates are at zero.
+- Minus sign lost: for positive charge the hill opens downwards.
+
+**Field:** $E = \dfrac{\rho}{\varepsilon}\left(x - \dfrac d2\right)$: zero in the middle, largest at the plates: $\dfrac{\rho d}{2\varepsilon}$, pointing to the plates ✓. By Gauss the same: half of the charge goes to each side.
+
+**With $V_0$ at the right plate:** add the straight line: $V = \dfrac{\rho}{2\varepsilon}x(d - x) + \dfrac{V_0x}{d}$: superposition.
+
+**Depletion layer:** on one side the field ends at zero: $V = \dfrac{\rho d^2}{2\varepsilon}$: width ∝ √V: that is why a diode's capacitance falls with reverse voltage.
+
+**Same mathematics:** beam under even load, temperature in a coil with heat made inside: the hot spot is in the middle.
 :::remember **Uniform charge gives a parabola, no charge gives a straight line.** The depletion layer of a diode is solved in the same way.
 ```
 
@@ -315,6 +467,22 @@ $d^2V/dx^2 = 10$
 :::step Multiply with $-\varepsilon_0$.
 $\rho_v = -10\times8.85\times10^{-12}$
 :::answer $\ans{\rho_v = -88.5\ \text{pC/m}^3}$
+:::more **Read the shape of the valley:** a bowl means negative charge, a dome positive.
+
+**Wrong turns**
+- +88.5: minus lost.
+- $5\times8.85$: only one derivative.
+- $\varepsilon_0\times5x^2$.
+
+**E:** −10x V/m: at x = 1: 10 V/m to the left; divergence −10 ✓ × ε₀.
+
+**In three dimensions:** $V = 5(x^2 + y^2 + z^2)$: 30: −265 pC/m³. $V = x^2 - y^2$: 0: no charge.
+
+**In cylinder or ball coordinates** the second derivative is **not** enough: $V = 5r^2$ (cylinder): $\dfrac1r\dfrac{d}{dr}(10r^2) = 20$; ball: $\dfrac{1}{r^2}\dfrac{d}{dr}(10r^3) = 30$ ✓ equal to the sum above. The most frequent error in these questions.
+
+**In a dielectric:** × ε_r.
+
+**Which potentials are possible in empty space?** Those with $\nabla^2V = 0$: x, xy, x² − y², ln r, 1/r. A one-mark question.
 :::remember **ρ = −ε∇²V. A curve that opens upwards sits on negative charge.**
 ```
 

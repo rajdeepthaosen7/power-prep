@@ -66,6 +66,22 @@ $400\times400 = 160000$
 $160000/400 = 400$
 :::answer
 SIL = 400 MW.
+:::more **A cyclist's natural speed:** at it he neither pushes nor brakes.
+
+**Wrong turns**
+- V in volts with the answer in MW.
+- Phase voltage: V_ph²/Z_c = 133 MW: one phase.
+- "SIL = maximum power": no: only the balance point.
+
+**Below SIL:** the line makes VAr: voltage rises; above: it eats VAr: voltage falls.
+
+**Values:** 132 kV: 44 MW; 220: 121 to 132; 400: 400 to 600 (bundled 300 Ω: 533); 765: about 2300 with Z_c 254.
+
+**Real loading:** short lines up to 3 SIL (limit: heat), 300 km: 1.3 (limit: voltage), 600 km and more: below 1 (limit: stability): St. Clair curve: three limits in this order: a good theory question.
+
+**How is SIL raised?** Higher V (square!), bundling, compact towers, series capacitors (virtual Z_c smaller).
+
+**Current at SIL:** 577 A, in phase with the voltage all along.
 :::remember **SIL = V²/Z_c.**
 ```
 
@@ -140,6 +156,21 @@ $P_{max} \propto V^2$
 $(1/2)^2 = 1/4$
 :::answer
 $P/4$.
+:::more **Two people pull a rope at each end; both with half strength.**
+
+**Wrong turns**
+- P/2.
+- X in per unit "unchanged" but with other base: in ohms it is meant.
+
+**If only one end is halved:** P/2 ✓: a frequent variant.
+
+**The other way:** 220 → 400 kV on the same towers' route: 3.3 times; at the same power the current is 0.55 and the loss 0.30.
+
+**With the same current** (heat limit) instead: only half: P = √3VI: short lines feel this one. So "effect of voltage" depends on which limit rules.
+
+**History:** 800 kV lines are often charged at 400 kV in the first years, till the load has grown: this question describes a real practice in India.
+
+**Transient stability** gets worse at the lower voltage: the angle for the same P rises: sin δ four times.
 :::remember **P_max ∝ V².**
 ```
 
@@ -168,6 +199,22 @@ not reliable enough
 each carries 250 MW normally; if one trips, the other can carry the full 500 MW
 :::answer
 A **400 kV double-circuit** line. A 220 kV line (SIL about 121 MW) would need many circuits; 765 kV (SIL about 1460 MW) would be far bigger than needed for 500 MW.
+:::more **Two bridges into a town are better than one wide one:** repairs, floods.
+
+**Wrong turns**
+- One 765 kV circuit "since it has enough".
+- Thermal limit only: twin conductors at 400 kV carry over 800 MW: heat is not the point at 300 km.
+- 220 kV double: 2 × 160.
+
+**What is the rule called?** N − 1: the network must survive the loss of any one part.
+
+**After the trip:** 500 MW on one circuit: 1.25 SIL: just within the curve, voltage help needed.
+
+**Costs:** double circuit on one tower: about 1.6 times a single one; but one tower fall takes both: for very important stations two separate routes.
+
+**Alternatives today:** series compensation 40%, HVDC (worthwhile from about 600 to 800 km).
+
+**Exam use:** first SIL by V²/Z_c, then factor from the curve, then N − 1: three steps for each "choose the voltage" question.
 :::remember **A big station needs two circuits.**
 ```
 
@@ -225,6 +272,24 @@ $0.314$ rad
 $0.314^2/2 = 0.0987/2 = 0.049$
 :::answer
 About 5 % rise (it agrees with 400 → 420.6 kV in topic 3). At 600 km it would be about four times larger (about 20 %).
+:::more **A small angle, but squared:** double the way, four times the rise.
+
+**Wrong turns**
+- 18²/2 = 162: radians!
+- (βl)² without ½: 10%.
+- Linear: 10% at 600 km.
+
+**Exactly at 600 km:** 1/cos 36° = 1.236: 23.6%: the approximation says 19.7: for larger angles use the cosine.
+
+**Another form:** ω²l²LC/2, with v = 1/√(LC): $\dfrac{\omega^2\ell^2}{2v^2}$: with ω = 314, l = 300, v = 3e5: 0.0493 ✓: this form is in many Indian books: "rise = ω²l²/18 × 10⁻¹⁰ × V" with l in km: the same.
+
+**At 60 Hz:** 1.44 times.
+
+**Which lines show it?** Lightly loaded EHV lines and cables.
+
+**Load needed to make it vanish:** SIL. A resistor of Z_c at the end: flat.
+
+**Shunt reactor sizes** in India: 50, 63, 80 MVAr at each end.
 :::remember **Rise ≈ (βl)²/2: 5 % at 300 km, 20 % at 600 km.**
 ```
 

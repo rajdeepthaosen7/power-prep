@@ -46,6 +46,28 @@ $\dfrac{\sin 3x}{x} = 3 \cdot \dfrac{\sin 3x}{3x}$
 :::step As $x \to 0$, $3x \to 0$ too, so $\dfrac{\sin 3x}{3x} \to 1$.
 $3 \times 1$
 :::answer $\ans{3}$
+:::more **A small piece of a circle looks straight:** arc and height are the same: sin 0.03 = 0.029996.
+
+**Wrong turns**
+- 1: "sin x/x = 1": here the angle is 3x, below stands x.
+- 0/0 = 0 or "does not exist".
+- Degrees: the rule only holds in radians (in degrees π/180).
+
+**Test with a number:** x = 0.01: sin 0.03/0.01 = 2.9996 ✓: the quickest check of each limit with the GATE calculator.
+
+**Relatives**
+
+| limit at 0 | value |
+|---|---|
+| tan kx/x | k |
+| (1 − cos x)/x² | ½ |
+| (eˣ − 1)/x | 1 |
+| ln(1 + x)/x | 1 |
+| sin 3x/sin 5x | 3/5 |
+
+**Change one thing:** x → ∞ instead of 0: sin 3x/x → 0, because the top stays below 1: always look first **where** x goes.
+
+**Where is it used?** The sinc function in signals: its value at 0 is this limit.
 :::remember **sin(kx)/x → k.**
 ```
 
@@ -61,6 +83,20 @@ $\dfrac{\sin x}{6x}$, still $\dfrac00$
 :::step Again.
 $\dfrac{\cos x}{6} \to \dfrac16$
 :::answer $\ans{\dfrac16}$
+:::more **A runner and his shadow:** x and sin x start together with the same speed and even the same bending; only at the third order do they part.
+
+**Wrong turns**
+- Quotient rule: top and bottom are differentiated **separately**.
+- Going on when it is no longer 0/0: after the third step cos 0/6 is no 0/0: stop.
+- Answer 0: "x and sin x cancel".
+
+**By series, in one line:** sin x = x − x³/6 + x⁵/120: x − sin x = x³/6: divided by x³: 1/6 ✓. For everything around 0 the series is quicker than L'Hospital: know five of them: sin, cos, eˣ, ln(1 + x), (1 + x)ⁿ.
+
+**Test:** x = 0.1: (0.1 − 0.0998334)/0.001 = 0.1666 ✓. With x = 0.0001 the calculator says nonsense (digits lost): do not take x too small.
+
+**Change one thing:** below x²: 0; below x⁴: ∞ (no limit).
+
+**When is L'Hospital allowed?** 0/0 or ∞/∞ only; 0·∞ and ∞ − ∞ must first be turned into a fraction.
 :::remember **0/0 → differentiate top and bottom, again if need be.**
 ```
 
@@ -84,6 +120,20 @@ $4 - 1 = 3$
 :::step Set them equal.
 $2k + 1 = 3$
 :::answer $\ans{k = 1}$
+:::more **Two teams build a bridge from both banks:** in the middle the heights must agree.
+
+**Wrong turns**
+- k from f(2) = 0.
+- x² − 1 with x = 2: 3 ✓ not 4.
+- Slopes made equal: that is a further demand (differentiable): k = 4, which would contradict k = 1: so this f can be made continuous, but never smooth.
+
+**Three things must agree:** left limit, right limit, value at the point. If the value at the point is given separately ("f(2) = 5"), it too must be 3.
+
+**Kinds of breaks:** jump (left ≠ right), hole (limit exists, value wrong), pole (runs to infinity).
+
+**Typical exam form:** $\dfrac{\sin 5x}{x}$ for x ≠ 0, and k at 0: k = 5: limit and continuity in one question.
+
+**In circuits:** capacitor voltage and coil current are continuous in time; their slopes jump: just "continuous but not smooth": f with k = 1 is such a curve.
 :::remember **Left value = right value.**
 ```
 
@@ -118,6 +168,28 @@ LHD $= -1$
 :::step Right piece $x$ has slope $+1$.
 RHD $= +1$
 :::answer $\ans{\text{Not differentiable at } 0}$ (a corner). It is still continuous: both pieces give 0 at $x = 0$.
+:::more **A mountain hut roof turned round:** in the tip one cannot lay a single tangent.
+
+**Wrong turns**
+- "Derivative 0, as it is the lowest point".
+- "Not continuous": it can be drawn without lifting the pen.
+- Average of −1 and 1.
+
+**Variants of the exam**
+
+| function | at 0 |
+|---|---|
+| \|x\| | corner |
+| x·\|x\| | smooth: slope 2\|x\| = 0 |
+| \|x\|³ | smooth |
+| \|sin x\| | corner |
+| x^(1/3) | vertical tangent: no derivative |
+
+**How many corners has** |x − 1| + |x + 1|? Two: at ±1; between them the function is flat: 2.
+
+**One-way street:** differentiable → continuous; not the other way: this pair is asked in words nearly every year.
+
+**In electronics:** a full-wave rectifier makes |sin|: the corners are what gives the harmonics.
 :::remember **|x|: continuous, no derivative at 0.**
 ```
 
@@ -133,6 +205,22 @@ $a = 2$
 :::step Put $a = 2$ in the first equation.
 $b = -1$
 :::answer $\ans{a = 2, \; b = -1}$, one unique pair.
+:::more **A railway switch:** the rail must meet the other in the same place **and** in the same direction, or the train jumps.
+
+**Wrong turns**
+- Only continuity: a + b = 1 has endless solutions.
+- a = 1 from x² = ax.
+- Slope of x² at 1 as 1.
+
+**Picture:** 2x − 1 is just the tangent of x² at (1, 1): of course: the only line that joins smoothly.
+
+**Same task with** x² and ax² + bx + c: two conditions, three letters: then also the second derivative.
+
+**Order of work:** first heights, then slopes; if only slopes are matched, the curve may still have a jump and then has no derivative at all: a trap: "a = 2 with any b"? No.
+
+**Numbers** near the joint: 0.99² = 0.9801; 2 · 1.01 − 1 = 1.02: slopes 1.99 and 2 ✓.
+
+**Used in** roads, cam discs, splines in CAD: a corner in the slope means a jolt in the acceleration.
 :::remember **Two conditions, two unknowns.**
 ```
 
@@ -160,6 +248,23 @@ $\cos(x^2 + 1) \cdot 2x$
 :::step Second: outside is $e^{(\,)}$, inside is $\cos x$.
 $e^{\cos x} \cdot (-\sin x)$
 :::answer $\ans{2x\cos(x^2 + 1)}$ and $\ans{-\sin x \, e^{\cos x}}$
+:::more **Gears:** if the first wheel turns 3 times as fast as the hand and the second 2 times as fast as the first: 6 times.
+
+**Wrong turns**
+- cos(x² + 1) without 2x: the most frequent mistake of all calculus.
+- cos(2x).
+- $e^{-\sin x}$: the exponent differentiated in place.
+- $\cos x\cdot e^{\cos x - 1}$: power rule used for an e-function.
+
+**Test at a point:** x = 0: first slope 0; second 0 ✓ (both even functions: flat at 0).
+
+**Three layers:** sin²(3x): 2 sin 3x · cos 3x · 3 = 3 sin 6x.
+
+**With x in base and exponent:** xˣ: take the logarithm: xˣ(ln x + 1): neither rule alone will do.
+
+**Turned round** it is substitution in integrals: if you see f(inside)·inside′, the integral is easy: ∫2x cos(x² + 1)dx = sin(x² + 1).
+
+**In physics:** dP/dt = (dP/dI)(dI/dt): two linked rates: always this rule.
 :::remember **Slope of outside × slope of inside.**
 ```
 
@@ -173,6 +278,20 @@ $x + 1 = 0$, so $x = -1$
 :::step Check $f$ at 0: left piece gives $1 - 0 = 1$, right piece gives $0^2 = 0$. They differ.
 $f$ jumps at input 0
 :::answer $\ans{\text{one discontinuity, at } x = -1}$. Only look where the inside function hits a joint of the outside function.
+:::more **A pothole at kilometre 0 of the inner road:** you feel it when **your** clock brings you there, at x = −1.
+
+**Wrong turns**
+- x = 0: the place of f's break taken for that of the composite.
+- x = +1.
+- g is continuous, so f(g) too.
+
+**Written out:** x ≤ −1: 1 − (x + 1) = −x: at −1: 1; x > −1: (x + 1)²: near 0: jump from 1 to 0 ✓.
+
+**The other order g(f(x)):** f(x) + 1: breaks where f breaks: x = 0. So f∘g and g∘f have different places: read which one is asked.
+
+**If g reached 0 several times** (g = x² − 1): possible breaks at ±1.
+
+**Might the break be hidden?** Yes: if g only touches 0 from one side: g = x²: f(x²) uses only the piece for > 0 except at x = 0 itself: there f(0) = 1, around it x⁴ → 0: a hole. So always look from which side the inner function comes.
 :::remember **g(x) = break point.**
 ```
 

@@ -43,6 +43,22 @@ $(1 \times 3 + 2 \times 2) \div 11 = 0.636$ kV, that is 5.8 %
 :::step With the capacitor the feeder carries only $2 - 1.5 = 0.5$ MVAr
 $(3 + 2 \times 0.5) \div 11 = 0.364$ kV, that is 3.3 %
 :::answer $\ans{\text{drop falls from 5.8 \% to 3.3 \%}}$
+:::more **Growing vegetables in your own garden** instead of carrying them from the city: the road stays free.
+
+**Wrong turns**
+- Result as volts: MW·Ω/kV = kV.
+- Phase voltage below.
+- 3 + 0.5 only: X forgotten.
+
+**Other gains:** current from 189 to 160 A; loss from 107 to 76 kW: −29%.
+
+**Full compensation:** Q = 0: 0.273 kV: 2.5%: the rest comes from R·P: capacitors cannot remove it.
+
+**Too much of it:** at night, P = 0.5, Q = 0.3 − 1.5 = −1.2: (0.5 − 2.4)/11 = −0.17 kV: the voltage **rises** above the sending end: so capacitors are switched in steps.
+
+**Where to put it?** For evenly spread load: two thirds of the length, two thirds of the Q: a famous rule.
+
+**What is needed for zero drop?** RP + XQ = 0: Q = −1.5 MVAr: capacitor 3.5: seldom worthwhile.
 :::remember **ΔV ≈ (RP + XQ)/V.**
 ```
 
@@ -73,6 +89,22 @@ $0.81$
 :::step $50\times0.81$
 $40.5$ MVAR
 :::answer $\ans{40.5\ \text{MVAR}}$
+:::more **A sponge that sucks less, the lower the water stands.**
+
+**Wrong turns**
+- 45: linear.
+- 50/0.81 = 61.7.
+- Line and phase: the ratio is the same.
+
+**Good or bad?** Voltage low: the reactor takes less: helps a little by itself; a **capacitor** at low voltage gives less just when it is needed: 81%: bad: the reason for SVC and STATCOM (the last gives constant **current**: 90%).
+
+**At 420 kV:** 55.1 MVAr: takes more when needed ✓.
+
+**Reactance:** 400²/50 = 3200 Ω: 360²/3200 = 40.5 ✓ second way.
+
+**Which reactor may be switched off at 360 kV?** All: they pull down the voltage further: first duty of the operator: open shunt reactors, then switch on capacitors.
+
+**Two of them in parallel:** 81.
 :::remember **Q = Q_r·(V/V_r)².**
 ```
 
@@ -86,6 +118,24 @@ $0.9604/0.96 = 1.0004$
 :::step $100\times1.0004$
 $100.04$ MVAR
 :::answer $\ans{100.04\ \text{MVAR}}$
+:::more **A lazy pendulum gets easier to pull at slow rhythm.**
+
+**Wrong turns**
+- V²·f: capacitor: 92.2.
+- 98 or 96.
+- 0.98/0.96.
+
+**Quick by small changes:** −2% twice = −4%, and +4% from f: 0 ✓: mental answer 100.
+
+**Same for a capacitor:** −4% − 4% = −8%.
+
+**Magnetic flux** goes as V/f: 0.98/0.96 = 1.02: 2% more: near saturation: overfluxing: for transformers there is a V/f relay ✓.
+
+**When would the grid have 48 Hz?** In great emergencies; India's band is 49.90 to 50.05 Hz: today such a question is theory, but the exam likes it.
+
+**Induction motor load** at lower f: P falls (fan ∝ f³), Q rises: grid voltage falls too: a dangerous combination.
+
+**In general:** write Q = V²/(2πfL), take the ratio of the changed quantities: never memorise special cases.
 :::remember **Reactor: V²/f. Capacitor: V²·f.**
 ```
 
@@ -121,6 +171,22 @@ $16 - 9 = 7$ MVAR
 :::step Loss goes as $1/\text{pf}^2$: $(0.6/0.8)^2$
 $0.5625$
 :::answer $\ans{7\ \text{MVAR; the line loss falls to about 56 \% of what it was}}$
+:::more **A beer with much foam:** the glass is full, but little to drink: the capacitor skims the foam.
+
+**Wrong turns**
+- P(cos φ₂ − cos φ₁).
+- Q_C = 12 × (0.8 − 0.6).
+- "Motor current falls": only the **line** current falls; the motor's own stays.
+
+**In apparent power:** 20 → 15 MVA: 5 MVA of the transformer free: can feed 4 MW more at 0.8.
+
+**Until where?** To 1.0 needs 16 MVAr in all: the first 7 save 44% of the loss, the other 9 only 20% more: diminishing gain: 0.95 is usual.
+
+**Capacitor size** at 11 kV, delta: C = Q/(3ωV²) = 61 µF per phase; star: 3 times as much capacitance.
+
+**Not directly at a motor in star-delta or with too much C:** self-excitation after switching off.
+
+**Table:** tan φ: 0.6 → 1.333; 0.8 → 0.75; 0.9 → 0.484; 0.95 → 0.329.
 :::remember **Q_C = P(tan φ₁ − tan φ₂). Loss ∝ 1/pf².**
 ```
 
@@ -136,6 +202,22 @@ $3$ MVAR
 :::step $\cos\phi = 4/\sqrt{16 + 9}$
 $0.80$
 :::answer $\ans{0.80\ \text{lagging}}$
+:::more **The curtain falls: now one sees the mess behind it.**
+
+**Wrong turns**
+- 1 − 2 = −1: leading.
+- 0.97 lowered by a guess.
+- MVA 4/0.97 mixed with MW.
+
+**What happens in the feeder?** Current from 4.12 to 5 MVA: +21%; loss +47%; voltage falls (X·ΔQ): then motors slow and take still more current.
+
+**How does one protect?** Several steps instead of one large bank: if one of four fails, pf = 0.936.
+
+**Turned round** (usual form): "4 MW at 0.8, 2 MVAr added: new pf": 4/√(16 + 1) = 0.97 ✓ the same picture.
+
+**Penalty:** many electricity boards charge extra below 0.9 or 0.85: a tripped bank shows itself in the bill at the end of the month.
+
+**3-4-5:** 4 MW, 3 MVAr, 5 MVA: examiners use this triangle: recognise it and the answer is 0.8 without a calculator.
 :::remember **Q_load = Q_net + Q_C.**
 ```
 

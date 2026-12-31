@@ -53,6 +53,32 @@ $\dfrac{1/\tau}{-1/\tau} = -1$
 :::step So $C(s) = \dfrac1s - \dfrac{1}{s + 1/\tau}$; inverse transform term by term
 $c(t) = 1 - e^{-t/\tau}$
 :::answer $\ans{c(t) = 1 - e^{-t/\tau}}$; with gain $K$: $c(t) = K(1 - e^{-t/\tau})$. Checks: $c(0) = 1 - 1 = 0$ ✓; $c(\infty) = 1 = T(0)$ ✓.
+:::more **Chasing a goal with a speed that is always the remaining distance ÷ τ:** you never quite arrive.
+
+**Wrong turns**
+- $e^{-t\tau}$.
+- $1 + e^{-t/\tau}$: $k_2$ is −1.
+- $\dfrac{1}{\tau}$ forgotten: check c(∞).
+
+**From the same line everything else:**
+
+| t | c |
+|---|---|
+| τ | 0.632 |
+| 2τ | 0.865 |
+| 3τ | 0.950 |
+| 4τ | 0.982 |
+| 5τ | 0.993 |
+
+**Start slope:** 1/τ: with this speed kept, the goal would be reached at τ.
+
+**Never an overshoot, never a swing:** a single pole on the real axis cannot do it. So if a measured curve has an overshoot, the system is not first order.
+
+**Examples:** RC, RL, thermometer, motor speed, tank with outlet.
+
+**With a dead time:** the curve only begins later: $e^{-sL}$: common in process control.
+
+**From a measured curve:** draw log(1 − c) against t: a straight line with slope −1/τ: the best way of fitting.
 :::remember **1 − e^(−t/τ): 63 % after one τ.**
 ```
 
@@ -127,6 +153,22 @@ $t = 4\tau$
 :::step Multiply
 $4\times1 = 4$ s
 :::answer $\ans{4\ \text{s}}$. The 2 in the numerator only makes the final value 2; it does not change the timing.
+:::more **Twice as high a mountain with twice as fast a climber:** the same time.
+
+**Wrong turns**
+- 8 s: 2 × 4.
+- 3 s: that is the 5% band.
+- 2 s, or 0.98 × 2.
+
+**Exactly:** $e^{-t} = 0.02$: t = 3.91: "4τ" is rounded.
+
+**Always bring it to the form** $\dfrac{K}{\tau s + 1}$: $\dfrac{2}{s + 1}$: K = 2, τ = 1. For $\dfrac{2}{s + 4}$: K = 0.5, τ = 0.25: 1 s.
+
+**A trap in words:** "98% of the final value" is not "0.98": it is 1.96 here.
+
+**With a zero** $\dfrac{2(0.5s + 1)}{s + 1}$: the output jumps to 1 at once and then goes on to 2: gap 1 instead of 2: to 0.04: ln 25 = 3.2 s: a zero makes it quicker.
+
+**5%: 3τ, 2%: 4τ, 1%: 4.6τ:** three numbers for life.
 :::remember **2 % band: 4τ.**
 ```
 
@@ -141,6 +183,20 @@ $2.2\times0.01 = 0.022$ s
 :::step Settling time $4\tau$
 $4\times0.01 = 0.04$ s
 :::answer $\ans{t_r = 0.022\ \text{s},\ t_s = 0.04\ \text{s},\ \tau = 0.01\ \text{s}}$. Sense check: $t_s/t_r = 4/2.2 \approx 1.8$, true for every first-order system ✓.
+:::more **One number rules all clocks:** if τ is halved, all times are halved.
+
+**Wrong turns**
+- System taken as second order because of s(s + 100): one s belongs to the step.
+- 100 as the gain: $\dfrac{100}{s + 100}$: K = 1.
+- Rise time 0 to 100%: infinite for first order: therefore 10 to 90.
+
+**Where does 2.2 come from?** 10%: 0.105τ, 90%: 2.303τ: difference 2.197τ ✓ = τ ln 9.
+
+**Bandwidth:** ω = 1/τ = 100 rad/s = 15.9 Hz; $t_r\cdot f = 0.022\times15.9 = 0.35$: the well-known rule $t_r = \dfrac{0.35}{f}$: an oscilloscope with 100 MHz has a rise time of 3.5 ns ✓: the same formula in electronics exams.
+
+**Closed with unity feedback again:** pole at −200 (K = 1): all times half.
+
+**In numbers for a motor drive:** current loop 1 ms, speed loop 10 ms, position 100 ms: each about ten times slower than the inner one.
 :::remember **t_r = 2.2τ, t_s = 4τ.**
 ```
 
@@ -163,6 +219,19 @@ $3\times0.551 = 1.65$ ✓ (measured 1.65)
 :::step Test at 0.6 s: $e^{-0.3} = 0.741$; $3\times(1 - 0.741)$
 $3\times0.259 = 0.78$ ✓ (measured 0.78)
 :::answer $\ans{\tau = 2\ \text{s}}$, so $T(s) = \dfrac{3}{2s + 1}$. Two points agree, so the fit is right.
+:::more **A detective with four photos of a runner:** where was he after which time?
+
+**Wrong turns**
+- 0.632 of 2.98 or of 1.
+- Straight line between 1.6 and 2.6: 1.90 at 2.07 s: near, but bent: test it.
+
+**From two points without the end value?** With equal time steps: values 0.78, 1.65 (Δ 1 s), 2.18: gaps shrink by $e^{-1/\tau}$: (2.18 − 1.65)/(1.65 − 0.78) = 0.61 = $e^{-0.5}$ ✓ τ = 2. End value: 0.78 + 0.87/(1 − 0.61) = 3.0 ✓. A nice trick when a test was stopped too early.
+
+**Test for "is it really first order?"** All points must give the same τ: here 0.6 s: $\ln\dfrac{3}{2.22} = 0.30$: τ = 2.0 ✓; 1.6 s: ln(3/1.35) = 0.8: 2.0 ✓.
+
+**If the curve begins flat** (slope zero at t = 0): second order at least or dead time.
+
+**In GATE:** usually one point on the graph is marked at 63%, or the tangent at the origin is drawn: it meets the end value at τ.
 :::remember **τ = time to 63.2 %.**
 ```
 
@@ -187,6 +256,20 @@ $\tau = 1/11 = 0.091$ s
 :::step Final value $T(0)$
 $10/11 = 0.909$
 :::answer $\ans{\tau:\ 1\ \text{s} \to 0.091\ \text{s}}$, 11 times faster. The price: the output settles at 0.909, not 1, a steady-state error of 0.091 (topic 5 explains it).
+:::more **A strict foreman:** as long as something is missing he pushes ten times: so the work goes 11 times faster.
+
+**Wrong turns**
+- Final value 10: that is the open loop.
+- τ = 0.1: the +1 forgotten.
+- "Closed loop always faster": for first order yes; for higher orders too much gain makes swings.
+
+**What is 11?** 1 + K = 1 + G(0): one factor for all: time ÷ 11, error ÷ 11, influence of parameter changes ÷ 11, bandwidth × 11: gain × bandwidth stays: 10 × 1 = 0.909 × 11 ✓.
+
+**Error for K = 99:** 1%; but the amplifier must deliver 99 times the error at the start: motor and valve have limits: so in reality it will not be 100 times faster.
+
+**How does one kill the error wholly?** An integrator: PI controller: topic 5.
+
+**Op-amp:** open-loop gain 10⁵, corner 10 Hz; as a follower: 1 MHz: the same example with larger numbers.
 :::remember **τ ÷ (1 + K).**
 ```
 
@@ -211,6 +294,20 @@ $c(t) = t - \tau + \tau e^{-t/\tau}$
 :::step Error $= t - c(t)$
 $e(t) = \tau - \tau e^{-t/\tau} = \tau(1 - e^{-t/\tau})$
 :::answer $\ans{c(t) = t - \tau + \tau e^{-t/\tau}}$; the error grows from 0 to $\ans{e_{ss} = \tau}$ and stays there.
+:::more **A friend who walks at your speed but always τ seconds behind:** the distance = speed × τ.
+
+**Wrong turns**
+- $e_{ss} = \dfrac1\tau$.
+- For a ramp of slope 5: τ again: no: 5τ.
+- "τ is a time, so the error is a time": it is both: he is τ late, and by slope × τ short.
+
+**Another way:** the ramp is the area under the step: so integrate $1 - e^{-t/\tau}$: $t - \tau(1 - e^{-t/\tau})$ ✓: no partial fractions needed!
+
+**By $K_v$:** unity feedback: $G = \dfrac{1}{\tau s}$: $K_v = 1/\tau$: e = τ ✓.
+
+**Real life:** a thermometer with τ = 20 s in an oven that warms by 6 °C a minute: it shows 2 °C too little: always. Any tracking by a first-order instrument has this lag.
+
+**With gain K ≠ 1:** the error grows without end: $t - Kt$: slopes differ: check T(0) = 1 first.
 :::remember **e = τ.**
 ```
 
@@ -233,6 +330,21 @@ $g(t) = \dfrac1\tau e^{-t/\tau}$
 :::step Check: derivative of the step response $1 - e^{-t/\tau}$
 $\dfrac{d}{dt}(1 - e^{-t/\tau}) = \dfrac1\tau e^{-t/\tau}$ ✓
 :::answer $\ans{g(t) = \dfrac{1}{\tau}e^{-t/\tau}}$: it jumps to $1/\tau$ at once and then decays with the same time constant.
+:::more **Three relatives:** ramp answer → differentiate → step answer → differentiate → impulse answer: $1 - e^{-t/\tau}$ → $\frac1\tau e^{-t/\tau}$ ✓.
+
+**Wrong turns**
+- $e^{-t/\tau}$: factor lost: check: area must be T(0) = 1: $\frac1\tau\cdot\tau$ ✓.
+- $1 - e^{-t/\tau}$.
+
+**Small τ:** high and short; large τ: low and long; the area is always 1.
+
+**After an impulse there is no error to speak of:** output goes to 0: "steady-state value 0".
+
+**What is the time constant in the picture?** Value falls to 37% of the start after τ; the tangent at the start meets zero at τ.
+
+**Why is this answer so valued?** Because it is the system itself: $\mathcal L\{g\} = T(s)$: next example uses it backwards.
+
+**With K:** $\dfrac K\tau e^{-t/\tau}$: start height K/τ, area K.
 :::remember **(1/τ)e^(−t/τ).**
 ```
 
@@ -251,6 +363,22 @@ $T(s) = \dfrac{2.5}{0.5s + 1}$, so $K = 2.5$, $\tau = 0.5$ s
 :::step Step response $K(1 - e^{-t/\tau})$
 $c(t) = 2.5(1 - e^{-2t})$
 :::answer $\ans{K = 2.5,\ \tau = 0.5\ \text{s},\ c(t) = 2.5(1 - e^{-2t})}$. Check: the step response's slope at 0 is $2.5\times2 = 5 = g(0)$ ✓.
+:::more **From the fingerprint to the person.**
+
+**Wrong turns**
+- K = 5: the start height; the gain is the **area**: 5/2.
+- τ = 2.
+- Step response $5(1 - e^{-2t})$.
+
+**If instead "the step response is 5(1 − e^{-2t})":** then $T = s\cdot\left(\dfrac5s - \dfrac{5}{s + 2}\right) = \dfrac{10}{s + 2}$: a factor of 2: read which response is given: this pair is the most common trap here.
+
+**Ramp response end error** for unity gain does not apply: K = 2.5: output runs ahead.
+
+**More terms:** $g = 5e^{-2t} - 5e^{-3t}$: $\dfrac{5}{(s + 2)(s + 3)}$: K = 5/6.
+
+**With initial conditions?** T(s) is defined for zero start. If a question gives a start value, treat it as an impulse at the input.
+
+**Practice:** give a blow with a hammer to a machine foundation and record: resonance test: the same mathematics.
 :::remember **ke^(−at) → k/(s + a); K = k/a, τ = 1/a.**
 ```
 
@@ -274,6 +402,19 @@ $40/20 = 2$
 :::step Keep that factor as a plain number
 $\dfrac{1}{s+1}\times2$
 :::answer $\ans{\dfrac{2}{s+1}}$. Check: DC gain of the original $= 1\times\dfrac{40}{20} = 2$ ✓. Simply deleting the factor would give $\dfrac{1}{s+1}$, with half the correct final value.
+:::more **A quick assistant and a slow boss:** the visitor notices only the boss. But if the assistant doubles all numbers, this must be kept.
+
+**Wrong turns**
+- $\dfrac{1}{s + 1}$: end value half.
+- $\dfrac{40}{s + 1}$ or $\dfrac{1}{20(s + 1)}$.
+
+**Safe way:** write each factor as (1 + s/a): $\dfrac{1}{1 + s}\cdot\dfrac{40(1 + s/40)}{20(1 + s/20)}$: then the small terms s/40 and s/20 may simply be dropped ✓: 2 stays by itself.
+
+**How good is it?** Exact: $2 - 2.05e^{-t} + 0.05e^{-20t}$; approximation: $2 - 2e^{-t}$: hardly to be told apart after 0.2 s.
+
+**When not?** A pole at −2 beside −1: then keep it. And a far pole **on the right** may never be dropped: unstable!
+
+**A pole and a zero close together** (dipole) nearly cancel, even if they are near the origin: also a permitted simplification, but it leaves a small, long tail.
 :::remember **Drop far poles (5 to 10 times), keep the DC gain.**
 ```
 

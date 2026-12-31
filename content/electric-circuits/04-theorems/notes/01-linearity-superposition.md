@@ -44,6 +44,20 @@ $25/10 = 2.5$
 $2\times2.5 = 5$ A
 :::answer
 5 A. We did not need to know any resistor value. Sense check: 2.5 times the push, 2.5 times the flow ✓.
+:::more **A recipe for 4 people cooked for 10:** everything × 2.5. No one asks how the salt works.
+
+**Wrong turns**
+- 2 + 15 = 17 or 2 + 1.5: added instead of scaled.
+- Power scaled by 2.5 too: power goes with the **square**: 6.25 times.
+
+**When is scaling not allowed?**
+- There is a second source that stays as it was: then only **its own share** stays.
+- A diode or a lamp whose resistance changes.
+- A dependent source is no problem: it scales too.
+
+**Change one thing:** source turned round: −2.5 times: −5 A: just the sign.
+
+**The clever use:** you may choose the answer first: suppose the last resistor has 1 A, walk back to the source, then scale (ladder lesson). And in the laboratory: test a 400 V machine at 40 V and multiply the currents by ten, as long as the iron is not saturated: saturation is where linearity ends in real machines.
 :::remember **One source: just scale.**
 ```
 
@@ -120,6 +134,16 @@ $3\times\dfrac{4}{6} = 2$ A downward
 $2 + 2 = 4$ A
 :::answer
 4 A downward in the 2 Ω. Check with the nodal answer above: $V_A = 8$ V, and $8/2 = 4$ A ✓. Also look at the 4 Ω: with 12 V alone it carries 2 A towards A; with 3 A alone it carries 1 A away from A. Net $2 - 1 = 1$ A towards A, and indeed $(12 - 8)/4 = 1$ A ✓.
+:::more **Two people push a cart:** note what each does alone, then add.
+
+**Wrong turns**
+- Voltage source left in as a gap (opened) or current source as a wire: just turned round. Think: 0 V = wire, 0 A = gap.
+- Divider for the 3 A with 2 Ω on top: 1 A: that is the share of the 4 Ω.
+- Powers added: $2^2\times2 + 2^2\times2 = 16$ W, but the truth is $4^2\times2 = 32$ W.
+
+**Is superposition the quickest way here?** No: one node, one equation: $\dfrac{V - 12}{4} + \dfrac V2 = 3$: V = 8. It pays when the question asks for "the share of each source" or when the sources have different frequencies: then it is the **only** way.
+
+**Change one thing:** the 3 A source turned round: 2 − 2 = 0 A: V_A = 0: the 12 V source delivers 3 A, and all of it goes into the current source. Such zero cases are favourite exam questions: "for which I is the current zero?"
 :::remember **V off: short. I off: open.**
 ```
 
@@ -147,6 +171,18 @@ $1 + 0.4 = 1.4$ A
 $1 - 0.4 = 0.6$ A down
 :::answer
 1.4 A down; 0.6 A down if the 4 V source is reversed. Check by nodal analysis: $\dfrac{V-10}{2} + \dfrac{V-4}{2} + \dfrac{V}{4} = 0$; multiply by 4: $2V - 20 + 2V - 8 + V = 0$, so $5V = 28$, $V = 5.6$ V, and $5.6/4 = 1.4$ A ✓.
+:::more **Two brothers carrying water to the same bucket:** if one turns round, he takes away.
+
+**Wrong turns**
+- 14 V in one loop: the sources are not in series.
+- 3 + 1.2 = 4.2 A: source currents added instead of their shares.
+- Reversed: 1.4 → −1.4: only **one** source is turned.
+
+**Millman:** $V = \dfrac{10/2 + 4/2}{\frac12 + \frac12 + \frac14} = \dfrac{7}{1.25} = 5.6$ V ✓; reversed: $\dfrac{5 - 2}{1.25} = 2.4$ V: 0.6 A ✓. Quickest.
+
+**What does the 4 V battery do?** $(4 - 5.6)/2 = -0.8$ A: it is charged by the 10 V one. In superposition: 1.2 A out (own) minus 2 A in (from the other): −0.8 ✓: the shares of one branch may have different signs.
+
+**The factor per volt:** 0.1 A for each volt of either source: $I = 0.1V_1 + 0.1V_2$: now any pair of voltages takes two seconds: 24 V and −6 V: 1.8 A. This is the thought of the next example.
 :::remember **Add with signs.**
 ```
 
@@ -172,6 +208,17 @@ $0.1\times(-10) = -1$ A
 $4 + (-1) = 3$ A
 :::answer
 3 A. Sense check: doubling $V_1$ doubles its 2 A to 4 A; reversing $V_2$ reverses its 1 A; $4 - 1 = 3$ ✓.
+:::more **A shop with two goods:** two bills tell you both prices; then you can calculate any shopping basket.
+
+**Wrong turns**
+- 2 + 1 = 3 by chance the same number: with other values it fails: test V₁ = 20, V₂ = 10: 5 A.
+- −10 V treated as +10.
+
+**If the box has its own source inside:** $I = a_1V_1 + a_2V_2 + b$: then **three** tests are needed: the third with both at zero. GATE likes this: "with V = 0 the current is 1 A, with V = 10 it is 3 A; for V = 25?" b = 1, a = 0.2: 6 A. Scaling 3 × 2.5 = 7.5 would be wrong.
+
+**Tests that mix both:** (10, 10) → 4 A, (10, −5) → 1 A: two equations: $10a_1 + 10a_2 = 4$, $10a_1 - 5a_2 = 1$: $a_2 = 0.2$, $a_1 = 0.2$.
+
+**In control:** this is the transfer function idea: output = sum of (gain × input).
 :::remember **I = a₁V₁ + a₂V₂.**
 ```
 
@@ -217,6 +264,20 @@ $P = 9\times2 = 18$ W
 $(\sqrt2 + \sqrt8)^2 = (1.414 + 2.828)^2 = 4.243^2 = 18$ W
 :::answer
 18 W, **not** 2 + 8 = 10 W. If the currents were opposite: total $2i_1 - i_1 = i_1$, so $P = 2$ W.
+:::more **Two people push together:** the cart becomes three times as fast, its energy nine times.
+
+**Wrong turns**
+- 10 W: powers added.
+- $\sqrt2 + \sqrt8 = 4.24$ given as the power: square it.
+- Opposite: 8 − 2 = 6 W.
+
+**In the head:** 2 : 8 = 1 : 4, so currents 1 : 2; together 3: 9 × 2 = 18 ✓; opposite: 1: 2 W ✓.
+
+**The two possible answers** 18 and 2 always lie on both sides of the simple sum 10: difference $\pm2\sqrt{P_1P_2} = \pm8$ ✓. This cross term is what "adding powers" forgets.
+
+**When may powers be added?** If the cross term has the average zero: different frequencies, or dc with ac: next example. Or for two currents of the same frequency with 90° between them.
+
+**The same in sound and light:** two loudspeakers with the same tone may be four times as loud, or silent.
 :::remember **P = (√P₁ ± √P₂)².**
 ```
 
@@ -244,6 +305,20 @@ $I_{rms}^2 = 25$
 $I_{rms} = 5$ A
 :::answer
 50 W and 5 A rms. Note that $3 + 4 = 7$ A would be wrong: the two parts add like the sides of a right triangle, $\sqrt{3^2 + 4^2} = 5$ ✓.
+:::more **A steady wind and a swing:** the swing gains with the wind as much as it loses against it.
+
+**Wrong turns**
+- 7 A and 98 W.
+- 4 A as a peak: then rms 2.83: 16 W: read "rms" or "peak".
+- $18 + 32$ also when both parts are dc: no: then $7^2\times2$.
+
+**What do the meters show?** PMMC: 3 A (average). Moving iron and hot wire: 5 A. This is the usual second question.
+
+**General:** $I_{rms} = \sqrt{I_0^2 + I_1^2 + I_2^2}$ and so on with the rms value of each frequency. For $i = 3 + 4\sqrt2\sin\omega t + 2\sqrt2\sin3\omega t$: $\sqrt{9 + 16 + 4} = 5.39$ A.
+
+**With different impedances:** each frequency has its own X: calculate the current for each frequency separately, then add the powers. That is how harmonic questions are solved.
+
+**Ripple:** ac part ÷ dc part = 4/3 = 1.33.
 :::remember **Different frequencies: powers add, rms as √(a² + b²).**
 ```
 
@@ -287,6 +362,20 @@ $10/5.333 = 1.875$ A
 $1.875\times\dfrac{4}{4+2} = 1.25$ A
 :::answer
 1.25 A both times, even though the source currents (2.5 A and 1.875 A) are different ✓.
+:::more **A valley with an echo:** A hears B as loudly as B hears A, although the valley looks different from each side.
+
+**Why?** The resistance matrix is symmetric: $R_{12} = R_{21}$. $I_2 = \dfrac{V_1R_{12}}{\Delta}$: exchange 1 and 2: the same.
+
+**Wrong turns**
+- Expecting equal **source** currents.
+- Exchanging a voltage source and a **voltmeter**: not the theorem. Allowed pairs: V source ↔ ammeter, or I source ↔ voltmeter.
+- Directions forgotten: they are exchanged too.
+
+**Use:** case 2 was not necessary: 1.25 A at once. And GATE's form: "10 V at port 1 gives 1.25 A in port 2. Now 40 V stand at port 2: current at port 1?" 5 A: reciprocity plus scaling.
+
+**Not reciprocal:** circuits with dependent sources, transistors, op-amps, diodes, gyrators.
+
+**In two-port language:** $z_{12} = z_{21}$, $AD - BC = 1$: next chapters.
 :::remember **Reciprocity: one source, only R, L, C.**
 ```
 

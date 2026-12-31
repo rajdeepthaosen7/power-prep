@@ -58,6 +58,19 @@ $F = 0, 1, 1, 0$, so $I_0 = 0$, $I_1 = 1$, $I_2 = 1$, $I_3 = 0$
 :::step Write them in the order that is asked, $I_3$ first.
 $0110$
 :::answer $\ans{I_3I_2I_1I_0 = 0110}$
+:::more **A ticket machine with four slips prepared:** the address says which one comes out.
+
+**Wrong turns**
+- 0110 here is the same forwards and backwards: with other functions the order decides.
+- Select lines exchanged: rows 1 and 2 change places: here no harm, as XOR is symmetrical.
+
+**Any function of two variables** needs only four constants: 16 functions, 16 settings: written with I₃ first: AND 1000, OR 1110, NAND 0111, NOR 0001: always say which end comes first.
+
+**The same with a 2:1 MUX:** select A: I₀ = B, I₁ = B̄: one inverter more, one MUX smaller.
+
+**An FPGA** consists of such tables: a "look-up table" with 4 or 6 select inputs: the program writes the constants. So this example is modern hardware in small.
+
+**Formula:** F = S̄₁S̄₀I₀ + S̄₁S₀I₁ + S₁S̄₀I₂ + S₁S₀I₃.
 :::remember **$I_k$ = value of F in row k. Watch the order of writing.**
 ```
 
@@ -71,6 +84,21 @@ $P = 1$, $Q = 1$
 :::step $X = 1$: $F = \bar Y$.
 $Y = 0$ gives $R = 1$; $Y = 1$ gives $S = 0$
 :::answer $\ans{PQRS = 1110}$. The function is NAND.
+:::more **"Not both":** only when X and Y are both 1 the answer is no.
+
+**Wrong turns**
+- XȲ + X̄ thought to be only XȲ's rows: 10.
+- PQRS read from the bottom: 0111.
+
+**Simplify first:** X̄ + XȲ = X̄ + Ȳ = NAND(X, Y) ✓: rule A + ĀB = A + B: then the table is clear at once: 1, 1, 1, 0.
+
+**Check with one row:** X = 1, Y = 1: X̄ = 0, XȲ = 0: 0 ✓.
+
+**If the select lines were exchanged** (S₁ = Y): rows 01 and 10 change: both 1: the same: NAND is symmetrical. With F = XȲ it would not be.
+
+**Backwards:** a MUX with P, Q, R, S = 1, 0, 0, 1: XNOR; 0, 0, 0, 1: AND; 1, 0, 0, 0: NOR.
+
+**Why does GATE ask it?** One mark for reading the row order: the danger lies in haste, not in knowledge.
 :::remember **P is row 00, S is row 11.**
 ```
 
@@ -99,6 +127,19 @@ $I_0 = I_3 = C_{in}$
 :::step $PQ = 01$ or $10$: $P\oplus Q = 1$, and $1\oplus C_{in} = \bar C_{in}$.
 $I_1 = I_2 = \bar C_{in}$
 :::answer $\ans{I_0 = C_{in},\ I_1 = \bar C_{in},\ I_2 = \bar C_{in},\ I_3 = C_{in}}$
+:::more **Fix two of the three switches:** the third then rules alone, straight or crossed.
+
+**Wrong turns**
+- I₃ = C̄: "1 and 1 make 1".
+- Constants 0 and 1: these come only if C has no influence.
+
+**The carry with the same MUX:** PQ = 00: 0; 01: C; 10: C; 11: 1. So two 4:1 MUX and one inverter make a full adder: a classical question.
+
+**General idea:** n + 1 variables with n select lines: the last variable goes to the data inputs: each is 0, 1, C or C̄: no more possibilities. So a 4:1 MUX (and one inverter) can do **every** function of three variables; an 8:1 of four.
+
+**Which variables on the select lines?** Free to choose: a clever choice saves the inverter or gates.
+
+**From minterms:** Σ(1, 2, 4, 7): pairs (0,1): only odd: C; (2,3): only even: C̄; (4,5): C̄; (6,7): C ✓: the quick way: next examples use it.
 :::remember **Fix the select variables, and simplify what is left.**
 ```
 
@@ -114,6 +155,29 @@ $001 = 1$
 :::step $I_2$: $BC = 10$, always 1.
 $010 = 2$ and $110 = 6$
 :::answer $\ans{F = \Sigma(1, 2, 4, 6)}$
+:::more **A lock with a turned label:** the digits stand in another order than on the door.
+
+**Wrong turns**
+- A, B on the select lines by habit: a wrong list, but it stands in the options.
+- I₁ = Ā: row 001 ✓ not 101.
+- MSB forgotten.
+
+**Table with A outside**
+
+| BC | input | A = 0 | A = 1 |
+|---|---|---|---|
+| 00 | A | 0 | 4 ✓ |
+| 01 | Ā | 1 ✓ | 5 |
+| 10 | 1 | 2 ✓ | 6 ✓ |
+| 11 | 0 | 3 | 7 |
+
+Tick and read off ✓.
+
+**As algebra:** F = A·B̄C̄ + Ā·B̄C + BC̄. Simplify: AB̄C̄ + BC̄ = C̄(A + B): F = AC̄ + BC̄ + ĀB̄C.
+
+**Number pattern:** column distance 4, as A has the weight 4. If B were the free variable, the distance would be 2; for C: 1: neighbours.
+
+**Test:** A = 1, B = 1, C = 0: I₂ = 1 ✓ minterm 6.
 :::remember **The select lines here are B and C, not A and B. Always look which variables sit there.**
 ```
 
@@ -129,6 +193,19 @@ $I_6 = D$
 :::step Row 15 is the $D = 1$ row of $I_7$.
 $I_7 = \bar D$
 :::answer $\ans{I_0\ldots I_7 = \bar D, 1, \bar D, 1, 1, 1, D, \bar D}$
+:::more **Sixteen seats in eight double benches:** look only at the benches with an empty seat.
+
+**Wrong turns**
+- Π read as Σ: everything inverted: D, 0, D, 0, 0, 0, D̄, D.
+- I₆: row 12 = 1100: D = 0 is zero: so F = D ✓; easily exchanged with I₇.
+
+**Quick table:** bench k: rows 2k, 2k + 1: values (even, odd): (1,1) → 1; (0,0) → 0; (0,1) → D; (1,0) → D̄.
+
+**Check I₇:** row 14: 1, row 15: 0: D̄ ✓.
+
+**With a 16:1 MUX** no thinking is needed: just the 16 values. With a 4:1 MUX (AB on select) the data inputs are functions of C and D: AB = 00: zero only at 01: C + D̄; 01: the same: C + D̄; 10: 1; 11: zeros at 00 and 11: C⊕D: so a 4:1 MUX with a few gates does it as well.
+
+**From Π to Σ:** the other twelve numbers: Σ(0, 2, 3, 4, 6, 7, 8, 9, 10, 11, 13, 14).
 :::remember **Rows $2k$ and $2k + 1$ belong to $I_k$. With Π you are given the zeros.**
 ```
 
@@ -180,6 +257,27 @@ factor $(A + C)$
 :::step Join 000 with 100: $B = 0$, $C = 0$ stay.
 factor $(B + C)$
 :::answer $\ans{F = (A + C)(B + C)}$, the same as $AB + C$
+:::more **A row of lamps that are all on; the chosen one goes out.** AND asks "are all three still on?"
+
+**Wrong turns**
+- Σ(0, 2, 4): treated as active high with OR.
+- F = (A + C̄)(B + C̄): in a sum a variable appears plain if it is **0** in the zero row.
+- Other outputs (1, 3, 5, 6, 7) forgotten: there all three lines are 1: F = 1 ✓.
+
+**Four combinations**
+
+| outputs | gate | the listed rows are |
+|---|---|---|
+| active high | OR | ones |
+| active high | NOR | zeros |
+| active low | NAND | ones |
+| active low | AND | zeros |
+
+**Check AB + C:** row 6 (110): 1 ✓; row 4 (100): 0 ✓; row 1: 1 ✓.
+
+**Address decoding** in the 8085 uses such chips (74138): the selected output goes low and switches on one memory chip: chapter on memory: the same reading "which address makes this line 0?".
+
+**Enable not active:** all outputs 1: F = 1 always.
 :::remember **Active low + NAND: ones. Active low + AND: zeros.**
 ```
 

@@ -79,6 +79,21 @@ $A = 20\times10^{-4}$ m², $d = 4\times10^{-3}$ m
 :::step Put in.
 $C = 8.85\times10^{-12}\times6\times20\times10^{-4}/(4\times10^{-3})$
 :::answer $\ans{C = 26.6\ \text{pF}}$
+:::more **In easy units:** $C = 0.0885\,\dfrac{\varepsilon_rA}{d}$ pF with A in cm² and d in **cm**: 0.0885 × 6 × 20/0.4 = 26.6 ✓: learn this form for quick checks.
+
+**Wrong turns**
+- $20\times10^{-2}$ for cm²: 2.66 nF.
+- Both plates' areas added.
+
+**How large would 1 farad be?** With air and 1 mm: 113 km²: a small town. So real large capacitors use very thin layers (electrolytic: nm), rough surfaces, and high ε.
+
+**n plates stacked:** (n − 1) capacitors in parallel: 11 plates: 266 pF.
+
+**Voltage it stands:** glass 30 kV/mm × 4 mm = 120 kV.
+
+**Edge effect:** field bulges at the rim: real C a few per cent larger.
+
+**Moving plates apart** to double distance: C halves; with the battery off: V doubles; energy doubles: you do work against the attraction. With it on: V stays, Q and energy halve: the energy flows back to the battery.
 :::remember **1 cm² = $10^{-4}$ m². 1 mm² = $10^{-6}$ m².**
 ```
 
@@ -96,6 +111,20 @@ $V' = Q/(4\pi\varepsilon_0r) = VR/r$
 :::step Put in $r$.
 $V' = V\left(\dfrac{R^3}{3R^2t}\right)^{1/3}$
 :::answer $\ans{V' = V\left(\dfrac{R}{3t}\right)^{1/3}}$
+:::more **A crowd from a big hall pressed into a small room:** the pressure rises.
+
+**Wrong turns**
+- Energy or potential taken as constant.
+- $4\pi R^2t = 4\pi r^2t$.
+- Cube root forgotten.
+
+**Energy:** $\frac12QV$: rises by the same factor: 19 times: where does it come from? From the surface tension of the bubble which pulls it together.
+
+**The usual sister question:** n equal small drops at V join into one: radius × $n^{1/3}$, charge × n: $V' = n^{2/3}V$: 27 drops: 9 times; field × $n^{1/3}$: 3 times; energy × $n^{5/3}$. Ask it to yourself: the thinking is the same: two things are kept: charge and volume.
+
+**Numbers here:** $\left(\dfrac{0.02}{3\times10^{-6}}\right)^{1/3} = 6667^{1/3} = 18.8$ ✓.
+
+**Can the drop hold it?** Radius 1.06 mm: at 1 kV before: 18.8 kV: field 17 MV/m: above 3: it would spray.
 :::remember **Same charge, smaller ball, higher potential.** For $R = 2$ cm and $t = 1\ \mu$m the potential rises about 19 times.
 ```
 
@@ -124,6 +153,20 @@ $C = 8.85\times10^{-12}$ F
 :::step Energy.
 $W = \tfrac12\times8.85\times10^{-12}\times100^2$
 :::answer $\ans{W = 4.425\times10^{-8}\ \text{J} = 44.25\ \text{nJ}}$
+:::more **Make the numbers kind:** $10^{-4}/10^{-4}$: C is just ε₀: examiners choose it so.
+
+**Wrong turns**
+- mm² → $10^{-3}$ m².
+- ½ forgotten: 88.5 nJ.
+- V instead of V².
+
+**By energy density:** $\frac12\varepsilon_0E^2$ with E = 10⁶ V/m: 4.425 J/m³ × volume $10^{-8}$ m³ ✓ the same.
+
+**Force between the plates:** energy ÷ distance: 44.25 nJ/0.1 mm = 0.44 mN: attraction: also asked: $F = \dfrac{\varepsilon_0AE^2}{2}$ ✓.
+
+**How little is it?** A phone battery holds $4\times10^4$ J: a million million times more. The largest energy per volume that air allows (3 MV/m): 40 J/m³; the magnetic field at 1 T: 400 000 J/m³: that is why motors are built magnetic and not electric: a beautiful exam and interview answer.
+
+**With a slab ε_r = 5 and the battery on:** 221 nJ.
 :::remember **C = εA/d, then W = ½CV².**
 ```
 
@@ -159,6 +202,31 @@ $C = 400$ pF, $V = 20\times10^{-9}/400\times10^{-12} = 50$ V
 :::step Energy before and after.
 $2\ \mu$J before, $\tfrac12\times20\times10^{-9}\times50 = 0.5\ \mu$J after
 :::answer $\ans{V = 50\ \text{V},\ W = 0.5\ \mu\text{J}}$
+:::more **A gummy band pulls the slab in:** the field wants to be where it has it easier.
+
+**Wrong turns**
+- V stays 200: battery on.
+- Energy × 4: also battery on: 8 µJ.
+
+**Both cases side by side** (ε_r = 4)
+
+| | battery off | battery on |
+|---|---|---|
+| Q | same | × 4 |
+| V | ÷ 4 | same |
+| E | ÷ 4 | same |
+| C | × 4 | × 4 |
+| W | ÷ 4 | × 4 |
+
+Learn the two fixed ones; the others follow from Q = CV.
+
+**With the battery on:** it gives ΔQ·V = 60 nC × 200 = 12 µJ; 6 stay in the field, 6 do the work of pulling in ✓: again half and half.
+
+**Pulling it out again** with the battery off: you do 1.5 µJ of work.
+
+**A metal slab of half the gap:** C doubles: V = 100 V.
+
+**In both cases the slab is pulled in:** a favourite true/false item.
 :::remember **Battery off: Q stays. Battery on: V stays.** The lost 1.5 µJ pulled the slab in.
 ```
 
@@ -193,6 +261,17 @@ $\dfrac d2 + \dfrac{d}{2\varepsilon_r} = \dfrac d2\cdot\dfrac{\varepsilon_r + 1}
 :::step $C$ goes with one over this thickness.
 $C = C_0\times d\div\left(\dfrac d2\cdot\dfrac{\varepsilon_r + 1}{\varepsilon_r}\right)$
 :::answer $\ans{C = \dfrac{2\varepsilon_r}{1 + \varepsilon_r}C_0}$
+:::more **Air counts fully, glass only a part:** 1 mm of ε_r = 5 is as good as 0.2 mm of air: "air thickness". With this one idea all layer questions are one line.
+
+**Wrong turns**
+- $\dfrac{1 + \varepsilon_r}{2}C_0$: half of the **area** filled: parallel: the twin question: always in the options. Compare for ε_r = 4: 1.6 (thickness) and 2.5 (area).
+- $2C_0 + 2\varepsilon_rC_0$.
+
+**Does the place matter?** In the middle or at a plate: the same: only the thickness counts.
+
+**A thin slab of thickness t:** $C = \dfrac{\varepsilon_0A}{d - t + t/\varepsilon_r}$. Metal: $\dfrac{\varepsilon_0A}{d - t}$.
+
+**Fields:** in the air ε_r times that of the slab: voltage share: air $\dfrac{\varepsilon_r}{\varepsilon_r + 1}$: with 4: 80% in the air: so a half-filled gap is more dangerous than an empty one: 1.6 times the old field in the air: a practical surprise.
 :::remember **Check with a very large $\varepsilon_r$: the slab is like metal, half the gap is left, so $C = 2C_0$. The formula gives 2. Good.**
 ```
 
@@ -208,6 +287,20 @@ $E_1 = 2/(d/4) = 8/d$ and $E_2 = 6/(d/2) = 12/d$
 :::step Same $D$.
 $\varepsilon_1/\varepsilon_2 = E_2/E_1 = 12/8$
 :::answer $\ans{\varepsilon_1 : \varepsilon_2 = 3 : 2}$
+:::more **Volts per metre, then volts per metre times ε.**
+
+**Wrong turns**
+- 2 : 6 = 1 : 3: thickness forgotten.
+- 2 : 3: turned round: high ε ↔ low field.
+- 10 − 2 = 8 V in the middle: two outer layers.
+
+**By capacitors:** series: same Q: $C_1V_1 = C_2V_2$: $\dfrac{\varepsilon_1}{d/4}\cdot2 = \dfrac{\varepsilon_2}{d/2}\cdot6$: $8\varepsilon_1 = 12\varepsilon_2$ ✓.
+
+**If the order were changed** (both outer layers together): nothing changes: only total thickness of each material counts: outer material d/2 with 4 V, inner d/2 with 6 V: ε₁ : ε₂ = 6 : 4 ✓: shortest way!
+
+**Charge without knowing A?** Not possible; ratio only.
+
+**With dc for a long time** the conductivities decide, not ε: voltage shares then follow $\dfrac{d}{\sigma}$: a known trap with "steady dc" in the text: with leakage: $\sigma_1E_1 = \sigma_2E_2$, and free charge gathers at the borders.
 :::remember **E is volts divided by thickness. Then ε₁E₁ = ε₂E₂.**
 ```
 
@@ -221,6 +314,20 @@ $\tfrac34\times2 + \tfrac14\varepsilon_{r2} = 1.5 + \varepsilon_{r2}/4$
 :::step It must be twice the old one.
 $1.5 + \varepsilon_{r2}/4 = 4$
 :::answer $\ans{\varepsilon_{r2} = 10}$
+:::more **Slices of cake stand side by side,** onion rings one behind the other.
+
+**Wrong turns**
+- $\frac14\varepsilon_2 = 2$: 8: the ¾ that stays forgotten.
+- Series formula.
+- Doubling only the slice: 4.
+
+**Check:** (3 × 2 + 10)/4 = 4 ✓ = 2 × 2.
+
+**When rings?** If the material changes with **radius**: series: $\dfrac{1}{C} = \sum\dfrac{\ln(r_{k+1}/r_k)}{2\pi\varepsilon_kl}$. When slices or lengths? parallel.
+
+**In a slice border the field is along the border:** E the same on both sides ✓: so the potential is still $\ln r$: nothing else changes. D is larger in the slice: more charge sits there: density 5 : 1.
+
+**Half filled with oil** (tank level meter): a coaxial tube standing in a tank: length h in oil: $C = \dfrac{2\pi\varepsilon_0}{\ln(b/a)}[\varepsilon_rh + (H - h)]$: linear in h: a real transducer, asked in the measurements part.
 :::remember **Follow one field line. It tells you series or parallel.**
 ```
 
@@ -234,6 +341,21 @@ $d_1/K_1 + d_2/K_2$
 :::step Put in.
 $C = \varepsilon_0A/(d_1/K_1 + d_2/K_2)$
 :::answer $\ans{C = \dfrac{\varepsilon_0A}{d_1/K_1 + d_2/K_2}}$
+:::more **Middle plate as a railway station between two lines:** you change trains, but the way is one after the other.
+
+**Wrong turns**
+- Parallel, since there are three plates.
+- A thick middle plate: then subtract its thickness.
+
+**With numbers:** A = 100 cm², d₁ = d₂ = 1 mm, K = 2 and 4: air thickness 0.5 + 0.25 = 0.75 mm: 118 pF.
+
+**Voltage shares:** as the air thicknesses: 2 : 1: with 90 V: 60 and 30 V.
+
+**If the middle plate is earthed** and both outer ones carry a voltage: two separate capacitors.
+
+**If the outer plates are joined:** C₁ + C₂ = 177 + 354 = 531 pF: from the middle plate lines go to both sides: this is how multilayer capacitors get their size.
+
+**General way for any plate puzzle:** give a letter to each plate; write the pairs that face each other; then draw them as capacitors between the letters. With five plates and wires crossing, this is the only safe way.
 :::remember **If instead the two outer plates are joined together, the two gaps are parallel and you add $C_1 + C_2$.**
 ```
 
@@ -255,6 +377,24 @@ $50\times10^3/10^{-2} = 5\times10^6$ V/m
 :::step Multiply.
 $8.85\times10^{-12}\times2.26\times5\times10^6\times0.08$
 :::answer $\ans{Q_{\max} = 8\times10^{-6}\ \text{C} = 8\ \mu\text{C}}$
+:::more **How many people fit in front of a wall?** Depends only on its length, not on how far the opposite wall is.
+
+**Wrong turns**
+- V = E·d with a guessed d.
+- 50 kV/cm = 50 000 V/m.
+- ε_r forgotten: 3.5 µC.
+
+**Why does the gap cancel?** $Q = CV = \dfrac{\varepsilon A}{d}\cdot Ed$ ✓.
+
+**Largest energy:** $\frac12\varepsilon E^2$ × volume: here d counts: with 1 mm: 80 cm³: $\frac12\times2\times10^{-11}\times2.5\times10^{13}\times8\times10^{-5} = 0.02$ J.
+
+**Charge density:** 100 µC/m²: for air at 3 MV/m only 26.6 µC/m²: no surface in normal air can hold more: useful for Van de Graaff and all static questions.
+
+**For a ball in air:** $Q_{max} = 4\pi\varepsilon_0R^2E$: R = 10 cm: 3.3 µC.
+
+**With a safety factor of 2:** 4 µC.
+
+**The number** $\varepsilon_0\varepsilon_r = 2\times10^{-11}$: chosen on purpose: all else are powers of ten.
 :::remember **Q = εEA. The gap cancels.** 1 kV/cm = $10^5$ V/m.
 ```
 
@@ -268,6 +408,21 @@ $E_A = 10$, so $E_B = 2\times10/5 = 4$ kV/mm, below 6. B is safe.
 :::step So A decides. Add the voltages.
 $V = 10\times5 + 4\times5 = 70$ kV
 :::answer $\ans{V_{\max} = 70\ \text{kV}}$
+:::more **Two rowers in one boat:** the race is over when the first one gives up.
+
+**Wrong turns**
+- 10 × 5 + 6 × 5 = 80: both at their limit at the same time.
+- B is weaker (6 < 10), so B decides: the load is shared unevenly: A gets 2.5 times the field.
+
+**Rule:** $\varepsilon_rE_b$: 20 and 30: A first ✓. The largest D is 20ε₀.
+
+**After A has broken:** all 70 kV stand on B: 14 kV/mm: it breaks too: at once. So one weak layer means the end of all.
+
+**Compare with A alone, 10 mm:** 100 kV; B alone: 60 kV. The mixture 70: adding "better" ε does not help the voltage.
+
+**How should one mix?** So that $\varepsilon_rE_b$ is equal for both: then each is used fully. The same condition as grading in cables ✓.
+
+**With air as one layer:** ε_rE_b = 3: always the weakest: remove every air film: varnish and oil in transformers do just this.
 :::remember **Compare $\varepsilon_rE_b$ of the layers. The smallest one fails first.** Here 20 for A, 30 for B.
 ```
 

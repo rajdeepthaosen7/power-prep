@@ -5451,6 +5451,20 @@ output at $n = 2$: $h[2] = 1$
 output at $n = 3, 4, \dots$: $0$
 :::answer
 The system repeats each kick for three samples and then forgets it: a short echo of length 3. We will see shortly that this means it **adds up the last three inputs**.
+:::more **Tap a bell once:** the sound that follows tells you all about the bell. Any music played on it is only many such taps.
+
+**Wrong turns**
+- "The output is 1": it is three ones, one after another.
+- "h is the input": h is the **answer** to the shortest possible input.
+
+**What can be read from h without calculating?**
+- begins at n = 0, not before: causal
+- ends: finite memory (FIR): always stable
+- sum = 3: a steady input of 1 gives in the end 3 (dc gain)
+
+**Change one thing:** a kick of size 5 at n = 2: 5, 5, 5 at n = 2, 3, 4: scaled and shifted. These two sentences, "scaled" and "shifted", are the whole meaning of **L** and **TI** in LTI.
+
+**If the system were not LTI** (for example y = x²), the answer to one kick would tell nothing about other inputs. So every h question begins with the silent assumption: LTI.
 :::remember **h[n] = answer to δ[n].**
 ```
 
@@ -5503,6 +5517,17 @@ $y[n] = 1\cdot x[n] + 1\cdot x[n - 1] + 1\cdot x[n - 2]$
 :::answer
 $\ans{y[n] = x[n] + x[n - 1] + x[n - 2]}$: a 3-point **moving sum**. (Divide by 3 and it is a 3-point moving average.)
 Sense check: put in $x[n] = \delta[n]$. Only one term is non-zero at each $n$, and we get 1, 1, 1 at $n = 0, 1, 2$ ✓.
+:::more **A sliding window:** at each moment you see three samples and add them.
+
+**Wrong turns**
+- $x[n + 1]$ instead of $x[n - 1]$: that would be tomorrow''s value: not causal.
+- Dividing by 3 always: only if "average" is asked.
+
+**What does it do to signals?** Constant 1 → 3. Quick changes +1, −1, +1 → ±1: a third of what one would get for a constant: it **smooths**: a simple low-pass filter. Which signal is wiped out completely? One with period 3: 1, −½, −½: sum always 0.
+
+**From equation to h and back:** the coefficients of the equation **are** h: $y[n] = 2x[n] - x[n - 3]$ → h = 2, 0, 0, −1. Only true without y-terms on the right; with $y[n - 1]$ there (feedback) h becomes endless.
+
+**In daily life:** the 7-day average of cases or temperatures in the newspaper is just this with seven ones.
 :::remember **y[n] = Σh[m]x[n − m].**
 ```
 
@@ -5522,6 +5547,27 @@ $y[1] = 1 + 4 = 5$
 $y[2] = 2$
 :::answer
 $\ans{y = 2,\ 5,\ 2}$ for $n = 0, 1, 2$. Sense check with the weights: $y[1] = h[0]x[1] + h[1]x[0] = 4 + 0.5\times2 = 5$ ✓.
+:::more **Two people drop stones into a pond one after the other:** the waves add where they meet.
+
+**Table method** (always safe):
+
+| n | 0 | 1 | 2 |
+|---|---|---|---|
+| 2·h | 2 | 1 | |
+| 4·h shifted | | 4 | 2 |
+| sum | 2 | 5 | 2 |
+
+**Wrong turns**
+- Multiplying sample by sample: 2, 2: this is a product, not a convolution.
+- Second row not shifted: 6, 3.
+
+**Check by sums:** (2 + 4)(1 + 0.5) = 9 = 2 + 5 + 2 ✓: five seconds, finds nearly all mistakes.
+
+**As polynomials:** $(2 + 4z)(1 + 0.5z) = 2 + 5z + 2z^2$ ✓: convolution is the multiplication of polynomials: if you like that better, do it so.
+
+**Length:** 2 + 2 − 1 = 3 ✓.
+
+**GATE** gives x and y and asks for h: divide the polynomials, or find h[0], h[1] one after another: y[0]/x[0] = 1, then 5 = 4·1 + 2·h[1].
 :::remember **Scale, shift, add.**
 ```
 
@@ -5605,6 +5651,19 @@ $s(t) = u(t - 1) + u(t - 3)$
 $s(2) = 1 + 0$
 :::answer
 $\ans{s(2) = 1}$. Only the impulse at $t = 1$ has been "collected" by time 2; the one at $t = 3$ has not arrived yet.
+:::more **A machine that sends each letter twice:** once after 1 s, once after 3 s. A steady stream of letters: after 1 s the first copy flows, after 3 s both.
+
+**Wrong turns**
+- 2: the second has not come yet.
+- h(2) = 0 taken as the answer: the step response is the **sum so far**, not the value at this moment.
+
+**The staircase:** 0 until 1, then 1 until 3, then 2. End value = area of h = 2 ✓.
+
+**Way without h:** $y(t) = x(t - 1) + x(t - 3)$ with x = u ✓: a sum of delayed impulses as h means just "delayed copies": no integral needed.
+
+**Change one thing:** $h = \delta(t - 1) - \delta(t - 3)$: step response a box from 1 to 3: a "zero-order hold": used in digital-to-analog converters.
+
+**Reminder:** the area of δ is 1, whatever stands in front: 3δ(t − 1) makes a step of 3.
 :::remember **s(t) = area of h up to t.**
 ```
 
@@ -5627,6 +5686,18 @@ $(1 - e^{0}) - 0 = 0$, so no jump and no impulse
 :::answer
 $\ans{h(t) = 2e^{-2t}\,u(t)}$.
 Sense check: total area of $h$ $= 2\times\dfrac12 = 1$, which is the final value of $s$ ✓.
+:::more **From the filled bucket back to the tap:** how fast did the level rise at each moment?
+
+**Wrong turns**
+- $h = 1 - e^{-2t}$ divided by something.
+- An impulse added at 0 although s starts at 0: only a **jump** gives an impulse.
+- u(t) forgotten.
+
+**A case with a jump:** $s = (2 + e^{-t})u(t)$: jump 3 at t = 0: $h = 3\delta(t) - e^{-t}u(t)$: this is the version in which marks are lost. Check by area: 3 − 1 = 2 = end value ✓.
+
+**In s:** $S = \dfrac{2}{s(s + 2)}$, $H = sS = \dfrac{2}{s + 2}$ ✓: multiply by s = differentiate.
+
+**In the laboratory** no one can make an impulse; a step is a switch. So one measures s and calculates h: this example is what engineers really do. The same with a thermometer put into hot water, or a motor switched on.
 :::remember **h = ds/dt; a jump in s gives an impulse.**
 ```
 
@@ -5642,6 +5713,19 @@ $h(t) = u(t)$
 $\displaystyle\int_0^t 1\,d\tau = t$ for $t > 0$
 :::answer
 $\ans{y(t) = t\,u(t)}$, the unit ramp. Integrate a switch-on and you get a steadily growing ramp.
+:::more **A water meter:** constant flow, evenly growing reading.
+
+**Wrong turns**
+- u(t): the output taken as the impulse response.
+- "Bounded input, so bounded output": here a bounded 1 gives an endless ramp: the integrator is **not** stable (BIBO).
+
+**The chain:** δ → integrate → u → integrate → t → integrate → t²/2. And backwards with differentiation. Each step multiplies by 1/s: $1, \dfrac1s, \dfrac{1}{s^2}, \dfrac{1}{s^3}$ ✓.
+
+**With an input that has mean zero** (sine): $1 - \cos t$: bounded, but lifted: the start value matters: compare the coil switched at voltage zero.
+
+**Real integrators:** capacitor with constant current, a tank, the angle of a turning shaft (speed in, angle out), the op-amp integrator. That is why a motor in position control always has one 1/s: "type 1".
+
+**Discrete twin:** $y[n] = y[n - 1] + x[n]$: accumulator.
 :::remember **1/s: integrate.**
 ```
 
@@ -5661,6 +5745,21 @@ $1.5 + 0.25 = 1.75$
 $2$
 :::answer
 $\ans{s = 1,\ 1.5,\ 1.75,\ \dots \to 2}$. Check the way back: $h[2] = s[2] - s[1] = 1.75 - 1.5 = 0.25$ ✓.
+:::more **Half of the rest each time:** 1, then half, then a quarter: you come nearer and nearer to 2 but never beyond.
+
+**Wrong turns**
+- End value infinite: "endlessly many terms".
+- s[2] = 0.25: h and s mixed.
+
+**Closed form:** $s[n] = \dfrac{1 - 0.5^{n + 1}}{1 - 0.5} = 2 - 0.5^n$: n = 2: 1.75 ✓.
+
+**From the equation:** h belongs to $y[n] = 0.5y[n - 1] + x[n]$. At rest in the end: y = 0.5y + 1: y = 2 ✓: the quickest way to an end value.
+
+**With other a:** 0.9: end 10, but slow; −0.5: 1, 0.5, 0.75, 0.625: swinging to 0.667; 1.1: runs away; 1: grows for ever: accumulator.
+
+**Compare with continuous:** a = 0.5 per sample ↔ $e^{-t/\tau}$ with one sample = 0.69 τ.
+
+**In money:** a bank balance, a loan paid back: the same equation: with a > 1 as the interest.
 :::remember **s[n] = Σh, h[n] = s[n] − s[n − 1].** End: 1/(1 − a).
 ```
 
@@ -5701,6 +5800,20 @@ $y = e^{-t}$ for $t > 0$
 $y = 0$ for $t < 0$
 :::answer
 $\ans{y(t) = e^{-t}\,u(t)}$. The $u(t)$ is essential: $e^{-t}$ alone would be non-zero (and huge) for negative $t$, before anything happened.
+:::more **A hammer blow on a cart with a brake:** it jumps to a speed at once, then the friction slows it.
+
+**Wrong turns**
+- $e^{t}$: sign.
+- y(0⁺) = 0: "zero initial condition": this is the state at 0⁻; the impulse changes it at once.
+- Output δ(t) as well: only if x itself passes through (same order on both sides).
+
+**Why a jump of just 1?** Integrate the equation over the tiny moment: jump of y + (almost 0) = area of δ = 1 ✓.
+
+**Test:** $y'' = \delta(t) - e^{-t}u$; plus y: δ ✓.
+
+**Electric model:** RC with RC = 1 s and an impulse of 1 V·s: the capacitor jumps to 1 V.
+
+**Second order:** $y'''' + 3y'' + 2y = \delta$: here **y′** jumps by 1, y starts at 0: $e^{-t} - e^{-2t}$. General: the highest derivative takes the impulse, the one below jumps.
 :::remember **y′ + ay = x → h = e^(−at)u(t).**
 ```
 
@@ -5719,6 +5832,20 @@ $\dfrac23$
 :::answer
 $\ans{h(t) = 2e^{-3t}u(t)}$, and the step response settles at $\ans{2/3}$.
 Sense check from the equation: when the output has settled, $y'' = 0$, so $3y = 2\times1$ and $y = 2/3$ ✓.
+:::more **A harder blow (2) and a stronger brake (3).**
+
+**Wrong turns**
+- $2e^{-3t}$ with end value 2.
+- $\frac13$: factor 2 forgotten.
+- $e^{-3t/2}$.
+
+**In s:** $H = \dfrac{2}{s + 3}$: H(0) = ⅔ ✓: "put s = 0" gives the end of the step response at once: the exam way. τ = ⅓ s.
+
+**Whole step response:** $\frac23(1 - e^{-3t})u(t)$; starting slope 2 = h(0⁺) ✓.
+
+**Change one thing:** $y'' + 3y = 2x'' $: $H = \dfrac{2s}{s + 3} = 2 - \dfrac{6}{s + 3}$: $h = 2\delta(t) - 6e^{-3t}u$: now an impulse passes through, and the end value is 0: a high-pass.
+
+**Rule:** numerator order = denominator order → an impulse in h.
 :::remember **h = be^(−at)u, end of the step b/a.**
 ```
 
@@ -6078,6 +6205,22 @@ $e^{-2t}(e^{t} - 1) = e^{-t} - e^{-2t}$
 $\ans{z(t) = (e^{-t} - e^{-2t})\,u(t)}$.
 Sense check 1: $z(0) = 1 - 1 = 0$. The overlap at $t = 0$ has zero width, so the output must start at 0 ✓.
 Sense check 2: area of $z$ $= 1 - \tfrac12 = \tfrac12$, and area of $x$ × area of $h$ $= 1\times\tfrac12 = \tfrac12$ ✓ (the area rule, derived below).
+:::more **Two leaking tanks one after the other:** the second fills from the first and leaks itself: up, then down again.
+
+**In s in one line:** $\dfrac{1}{(s + 1)(s + 2)} = \dfrac{1}{s + 1} - \dfrac{1}{s + 2}$ ✓. In an exam always this way; the integral is for understanding.
+
+**Wrong turns**
+- $e^{-3t}$: multiplied.
+- Limits 0 to ∞: h(t − τ) is zero for τ > t.
+- u(t) forgotten.
+
+**Highest point:** slope zero: $e^{-t} = 2e^{-2t}$: t = ln 2 = 0.69 s: value 0.25.
+
+**If both are equal** ($e^{-t} * e^{-t}$): the formula gives 0/0: the answer is $te^{-t}$: from $\dfrac{1}{(s + 1)^2}$.
+
+**With a step:** $u * e^{-2t}u = \frac12(1 - e^{-2t})$: b = 0 in the formula ✓.
+
+**Order does not matter:** x * h = h * x: flip the simpler one.
 :::remember **e^(−at) * e^(−bt) = (e^(−at) − e^(−bt))/(b − a).**
 ```
 
@@ -6109,6 +6252,24 @@ $\dfrac{1.9^2 - 0.9^2}{2} = \dfrac{3.61 - 0.81}{2} = 1.4$
 $\dfrac{2^2 - 1.1^2}{2} = \dfrac{4 - 1.21}{2} = 1.395$
 :::answer
 Largest at $\ans{t = 3.5}$, value $\ans{1.5}$. Moving the window left brings in smaller values; moving it right loses part of the window past the end of $y$.
+:::more **Looking through a window of a moving train:** where is the view best?
+
+**Wrong turns**
+- t = 4: "y is largest at 4": then half of the window hangs over the edge: 0.875.
+- t = 2: the middle.
+- Largest value 2: the height of y, not an area.
+
+**Most negative:** at t = 0.5: −1.5: by symmetry. Zero at t = 2.
+
+**Range of z:** from −0.5 to 4.5: starts add, ends add ✓.
+
+**Total area:** area x × area y = 1 × 0 = 0 ✓.
+
+**The rule behind it:** convolution with a unit pulse = moving average. With a very narrow pulse of area 1 one gets y itself back: so δ is the "ideal window".
+
+**Discrete example of the same:** best sum of three neighbours in a row of numbers.
+
+**In GATE** such questions look heavy ("find the maximum of the convolution") but need only one drawing and one small area.
 :::remember **Pulse * y = area of y in the window.**
 ```
 
@@ -6142,6 +6303,17 @@ $y[3] = 3\times1 = 3$
 $y = 0$
 :::answer
 $\ans{y = 1, 3, 5, 3}$ at $n = 0, 1, 2, 3$. Length $= 3 + 2 - 1 = 4$ ✓. Sum of $y$ $= 12$, and (sum of $x$) × (sum of $h$) $= 6\times2 = 12$ ✓.
+:::more **Paper-strip method:** write x on one strip, h turned round on the other, slide.
+
+**Quicker: multiply like numbers without carrying:** 123 × 11 = 1353 ✓: y = 1, 3, 5, 3! It works for all short sequences; if a column gets above 9, just write it without a carry.
+
+**Wrong turns**
+- The second copy not shifted: 2, 4, 6.
+- Length 5.
+
+**Circular convolution** is something else: with N = 3: the tail (n = 3) falls back on n = 0: 1 + 3 = 4: 4, 3, 5. GATE mixes the two words: linear or circular (DFT)? With N ≥ 4 both agree.
+
+**What does h = 1, 1 do?** Sum of neighbours. Three times in a row: 1, 3, 3, 1: Pascal''s triangle: repeated averaging comes near to a bell curve: a deep fact of statistics in a small example.
 :::remember **Length N + M − 1; sum of y = product of the sums.**
 ```
 
@@ -6168,6 +6340,19 @@ $y[1] = 2 - 2 = 0$
 $y[2] = -1$
 :::answer
 $\ans{y = 2, 3, 0, -1}$ at $n = -1, 0, 1, 2$. Sum check: $(2 - 1)\times(1 + 2 + 1) = 4$, and $2 + 3 + 0 - 1 = 4$ ✓.
+:::more **Start times add like departure and travel time:** the train leaves at −1, the trip begins at once: first arrival −1.
+
+**Wrong turns**
+- Output written from n = 0: 2, 3, 0, −1: right numbers, wrong place: a favourite option.
+- Length 5.
+
+**With an arrow:** mark n = 0 in each sequence: x = {2, −1↑}, h = {1↑, 2, 1}. In y the arrow stands under the second number: number of samples before the arrow adds: 1 + 0 = 1 ✓.
+
+**As polynomials with z⁻¹:** $(2z - 1)(1 + 2z^{-1} + z^{-2}) = 2z + 3 + 0 - z^{-2}$ ✓: the powers keep the places by themselves: the safest way.
+
+**In continuous time too:** x from −1 to 2, h from 3 to 5: y from 2 to 7.
+
+**A shift of one input** by k shifts the output by k: so you may first shift everything to 0 and put it right at the end.
 :::remember **Start = start of x + start of h.**
 ```
 
@@ -6214,6 +6399,22 @@ peak at $t = 1$
 $1$
 :::answer
 $\ans{\text{Peak} = 1}$ (a triangle of base 2, height 1).
+:::more **Two people with equal combs slide past each other:** the overlap grows evenly, then shrinks.
+
+**Wrong turns**
+- A box of width 2.
+- Peak 2, or ½.
+- Base 1.
+
+**With other sizes:** heights A, B and width T: peak A·B·T. For g of height 1 and width 2: triangle with peak **2** and base 4. This is the usual change in the question.
+
+**Unequal widths** (1 and 3): a trapezium: rises 1, flat 2, falls 1; height = the narrow width: 1.
+
+**In the frequency world:** box ↔ sinc, triangle ↔ sinc²: chapter 4: therefore this example is worth remembering.
+
+**With a third box:** still smoother, base 3, made of parabolas: each convolution makes a signal smoother and longer.
+
+**Area check:** 1 × 1 = ½ × 2 × 1 ✓.
 :::remember **Peak = full overlap; base = 2 widths.**
 ```
 
@@ -6241,6 +6442,20 @@ $\delta[n-1]*\delta[n] + \delta[n-1]*\delta[n-1] + \delta[n+1]*\delta[n] + \delt
 $\delta[n - 1] + \delta[n - 2] + \delta[n + 1] + \delta[n]$
 :::answer
 $\ans{h[n] = \delta[n-2] + \delta[n-1] + \delta[n] + \delta[n+1]}$.
+:::more **Two echoes one after another:** each copy of the first is copied again.
+
+**As polynomials:** $(z^{-1} + z)(1 + z^{-1}) = z^{-1} + z^{-2} + z + 1$ ✓ four ones from −1 to 2.
+
+**Wrong turns**
+- $\delta[n - 1]\cdot\delta[n + 1] = 0$: multiplied instead of convolved.
+- Shifts multiplied.
+- h₁ + h₂: that is for **parallel** systems.
+
+**Is it causal?** No: it has a value at n = −1, from h₁. In a cascade a delay could repair it: with one more δ[n − 1] all is ≥ 0.
+
+**Step response in the end:** 4 = 2 × 2 ✓ product of the dc gains.
+
+**Cascade:** convolve h, multiply H. **Parallel:** add both. **Order in a cascade:** free, as long as both are LTI: a point which is asked with a trap: a squarer and a delay-gain may not be exchanged.
 :::remember **δ[n − a] * δ[n − b] = δ[n − a − b].**
 ```
 
@@ -6330,6 +6545,21 @@ $\dfrac{t^2}{2}u(t)$
 $\dfrac{(t - 1)^2}{2}\,u(t - 1)$
 :::answer
 $\ans{y(t) = \dfrac{(t-1)^2}{2}\,u(t - 1)}$. A common wrong answer delays only the $u$ and not the $t^2$.
+:::more **A film started one minute later:** every scene comes one minute later, not only the first.
+
+**Wrong turns**
+- $\dfrac{t^2}{2}u(t - 1)$: it would start with a jump to ½.
+- $t\,u(t - 1)$: not integrated.
+
+**In s:** $\dfrac{1}{s^2}\cdot\dfrac{e^{-s}}{s} = \dfrac{e^{-s}}{s^3}$ ✓ → t²/2 delayed.
+
+**Value at t = 3:** 2. By area: h from 0 to 2: ½ · 2 · 2 = 2 ✓.
+
+**The same trap turned round:** $h = (t - 1)u(t)$ is **not** a delayed ramp: write it as $t\,u - u$: only $(t - 1)u(t - 1)$ is one. In Laplace questions this decides over right and wrong.
+
+**Both delayed** (h by 2, x by 1): output delayed by 3: delays add.
+
+**An input of a box from 1 to 2:** $\dfrac{(t - 1)^2}{2}u(t - 1) - \dfrac{(t - 2)^2}{2}u(t - 2)$: after 2 a straight line: t − 1.5.
 :::remember **Every t becomes t − 1.**
 ```
 
@@ -6349,6 +6579,19 @@ $y(2) = (1 - e^{-2}) - (1 - e^{-1})$
 $y(2) = e^{-1} - e^{-2} = 0.368 - 0.135 = 0.233$
 :::answer
 $\ans{y(1) = 0.632}$, $\ans{y(2) = 0.233}$: the output charges up while the pulse is on, then decays.
+:::more **A kettle switched on for one minute, then off:** it warms, then cools.
+
+**Wrong turns**
+- $y(2) = 1 - e^{-2}$: switch-off forgotten.
+- After t = 1 decay from 1 instead of from 0.632.
+
+**Shorter for t > 1:** $y = 0.632\,e^{-(t - 1)}$: y(2) = 0.632 × 0.368 = 0.233 ✓: start value × decay: like the transient chapter.
+
+**Narrow pulse, same area:** width 0.1, height 10: y(0.1) = 0.95: nearly 1: and then as h(t): that is why a short pulse can replace an impulse in the laboratory: "short" compared with τ.
+
+**Every box, staircase or triangle** can be built from steps and ramps: then only s(t) is needed. A periodic row of pulses: the same again and again until it repeats: chopper with RL load.
+
+**Area check:** ∫y = 1 × 1 = 1: first part: 1 − 0.632 = 0.368; second 0.632 ✓.
 :::remember **y = s(t) − s(t − 1).**
 ```
 
@@ -6816,6 +7059,28 @@ non-causal
 :::answer
 Causal: (a), (b), (d). $\ans{\text{Non-causal: (c) and (e)}}$.
 Lesson: look only at **where the switch $u(\cdot)$ turns on**; a shift inside the exponential only changes the size.
+:::more **A bell must not ring before it is struck.**
+
+**Wrong turns**
+- (d): "t + T, so earlier": the exponent only changes the size; the switch is u(t).
+- (b): "delayed": also no: only its size is larger.
+- Growing = non-causal: two separate questions.
+
+**Values just after 0:** (b) $e^{aT}$, (d) $e^{-aT}$: finite: fine.
+
+**For systems given by an equation:**
+
+| system | causal? |
+|---|---|
+| y(t) = x(t − 1) | yes |
+| y(t) = x(t + 1) | no |
+| y(t) = x(−t) | no (t = −1 needs x(1)) |
+| y(t) = x(t)·cos(t + 1) | yes (cos is only a known number) |
+| y(t) = x(t/2) | no (t = −2 needs x(−1)) |
+
+Look only at the **time inside x**: must be ≤ t for every t.
+
+**Is non-causal useless?** No: with stored data (pictures, music) one may look ahead.
 :::remember **h(t) = 0 for t < 0. Look where u(·) switches on.**
 ```
 
@@ -6887,6 +7152,19 @@ $= \infty$ → unstable (this is the integrator: a step input gives a ramp)
 $= 2$ (finite) → stable
 :::answer
 $\ans{\text{(a) stable, (b) unstable, (c) stable.}}$
+:::more **A leaking bucket forgets, a tight one never:** the memory of a stable system fades.
+
+**Wrong turns**
+- (b): "u(t) is bounded, so stable": h itself bounded is not enough.
+- Test with h² or with the end value only.
+
+**Why just ∫|h|?** The worst input is +1 where h is plus and −1 where it is minus: then the output reaches exactly ∫|h|. For (a) at most 0.5 for |x| ≤ 1.
+
+**With poles:** (a) −2 ✓, (b) 0: on the edge ✗, (c) 0.5: inside the unit circle ✓. The same answers.
+
+**Which test when?** h given: area. H(s) given: poles in the left half (and not more zeros than poles). Equation given: characteristic roots.
+
+**Special:** δ(t): stable; its derivative δ′(t) (a differentiator): **not** BIBO: a small quick input gives a huge output. $\cos t\,u(t)$: ✗: input cos t brings it to resonance.
 :::remember **∫|h| < ∞ → stable.** An integrator is not.
 ```
 
@@ -6904,6 +7182,20 @@ an endless supply of halves → $\infty$ → unstable
 finite energy, yet unstable
 :::answer
 $\ans{\text{Both are unstable.}}$ Small values are not enough: their **sum of sizes** must be finite. And finite energy ($\sum|h|^2$) is not the test either.
+:::more **A tap that drips ever more slowly can still fill any tank,** if it only slows like 1/n.
+
+**Wrong turns**
+- "h → 0, so stable": (b) goes to 0 and is still unstable.
+- "all values below 1".
+- $(0.9)^n$ confused with constant 0.9: $(0.9)^n$: sum 10: stable!
+
+**Which powers are enough?** $1/n^2$: sum 1.64: stable. $1/n$: not. Border at the power 1.
+
+**How slowly does 1/n grow?** ln n: after a million terms only 14: nobody would notice it by trying on a computer: here only thinking helps.
+
+**In time:** $h = \dfrac{1}{1 + t}$: ∫ = ln: unstable; $\dfrac{1}{1 + t^2}$: π/2: stable.
+
+**Practical systems** (with rational H) fade exponentially or not at all: such in-between cases appear only in exam questions.
 :::remember **1/n: sum grows without end.**
 ```
 
@@ -6971,6 +7263,20 @@ $y[n] - a\,y[n-1] = x[n]$
 $|a| < 1$
 :::answer
 Unstable for $\ans{|a| \ge 1}$. Always cancel common factors first; here the cancellation leaves a single pole at $a$.
+:::more **A mistake crossed out by its opposite:** from outside one sees only what is left.
+
+**In z:** $H = \dfrac{1 - az^{-1}}{(1 - az^{-1})^2} = \dfrac{1}{1 - az^{-1}}$ ✓.
+
+**Wrong turns**
+- |a| > 1 only: at |a| = 1: h = 1, 1, 1: also unstable.
+- Double pole at a: h with n·aⁿ.
+- |2a| < 1.
+
+**A deeper question:** is a cancelled pole harmless? For the output from the input yes (BIBO); inside the system the hidden part may still run away if it is disturbed: "internal stability". With $\dfrac{s - 1}{(s - 1)(s + 2)}$ the transfer function looks fine, but the system has an unstable mode that is not controllable or not observable: this is asked in state space.
+
+**For |a| < 1** end of the step response: $\dfrac{1}{1 - a}$.
+
+**Test with numbers:** a = 0.5: h: 1, 0.5, 0.25: from the original equation: y[0] = 1; y[1] = 2·0.5·1 − 0.5 = 0.5 ✓.
 :::remember **aⁿu[n]: stable for |a| < 1.**
 ```
 
@@ -7007,6 +7313,19 @@ $= -(-0.5)^n$
 $(-0.5)^n - (-0.5)^n = 0$
 :::answer
 $h * h_{inv} = \delta[n]$ ✓. The inverse is IIR but stable ($|-0.5| < 1$). Other inverse pairs: a delay $\delta(t - 2)$ is undone by an advance $\delta(t + 2)$ (non-causal); an integrator $u(t)$ is undone by a differentiator.
+:::more **Taking off a shoe:** what was put on last goes first; for each echo one subtracts its echo.
+
+**Wrong turns**
+- $h_{inv} = \delta[n] - 0.5\delta[n - 1]$: leaves a rest of −0.25 at n = 2.
+- $\dfrac{1}{h[n]}$ sample by sample.
+
+**In z:** $\dfrac{1}{1 + 0.5z^{-1}}$: pole at −0.5 ✓ at once.
+
+**As an equation:** $x[n] = y[n] - 0.5x[n - 1]$: "take the received signal and subtract half of the last corrected one": one line of program: used in telephones and modems (equaliser).
+
+**When is it impossible?** If the echo is **louder** than the original: $1 + 2z^{-1}$: pole at −2: the causal inverse runs away. So: a system can be undone stably only if its zeros lie inside the unit circle ("minimum phase"). In continuous time: zeros in the left half.
+
+**And never** if the system wipes something out completely (y = 0 for some input): what is lost cannot come back.
 :::remember **h * h_inv = δ.**
 ```
 
@@ -7297,6 +7616,21 @@ $y(t) = \dfrac13 e^{t}$
 :::answer
 $\ans{y(t) = \tfrac13 e^{t}}$: the same exponential, one third as big.
 Check in the equation: $y'' + 2y = \tfrac13e^{t} + \tfrac23e^{t} = e^{t} = x$ ✓.
+:::more **A coloured glass:** red light stays red, only weaker. Exponentials are the "pure colours" of LTI systems.
+
+**In one line:** $H(s) = \dfrac{1}{s + 2}$, s = 1: ⅓ ✓.
+
+**Wrong turns**
+- A term with $e^{-2t}$ in the answer: that comes only if the input starts at t = 0: then $\frac13(e^t - e^{-2t})u(t)$.
+- H(−1).
+
+**When is it not allowed?** For $x = e^{-3t}$: H(−3) = −1, but the integral does not converge: the input was endlessly large in the past. The rule holds only for s in the region of convergence: here Re s > −2.
+
+**For $e^{-2t}$:** H infinite: resonance: the input is the system''s own movement: answer $te^{-2t}$ (if started at 0).
+
+**Sum of exponentials:** each with its own H: $e^t + 5$: $\frac13e^t + 2.5$ (H(0) = ½).
+
+**This is why** we decompose signals into $e^{j\omega t}$: Fourier.
 :::remember **e^(st) → H(s)e^(st).**
 ```
 
@@ -7347,6 +7681,29 @@ $\angle H = -\tan^{-1}\dfrac{\omega}{a}$
 $|H| = \dfrac{1}{\sqrt{2}\,a} = \dfrac{0.707}{a}$, $\angle H = -\tan^{-1}1 = -45^\circ$
 :::answer
 $\ans{H(j\omega) = \dfrac{1}{a + j\omega}}$. At $\omega = a$ the gain has fallen to 0.707 of its zero-frequency value $1/a$, and the output lags by $45^\circ$.
+:::more **A swing pushed slowly follows; pushed quickly it hardly moves and is late.**
+
+**Numbers to keep** (a = 1)
+
+| ω | gain | phase |
+|---|---|---|
+| 0 | 1 | 0° |
+| 0.1 | 0.995 | −5.7° |
+| 1 | 0.707 | −45° |
+| 10 | 0.0995 | −84.3° |
+
+**Wrong turns**
+- $\dfrac{1}{a + \omega}$: sizes added.
+- +45°.
+- "0.5 at ω = a": power is ½, amplitude 0.707.
+
+**In dB:** 0.707 = −3 dB: corner frequency; beyond it −20 dB per decade.
+
+**RC low-pass:** a = 1/RC, H = $\dfrac{a}{a + j\omega}$.
+
+**Which h gives which picture?** Short h (large a) ↔ wide pass band; long h ↔ narrow: time and frequency are reciprocal.
+
+**Phase is time:** −45° at ω = 1 rad/s: 0.785 s late.
 :::remember **1/(a + jω): at ω = a 0.707 and −45°.**
 ```
 
@@ -7398,6 +7755,22 @@ $1.414$
 :::answer
 $\ans{y(t) = 1.414\cos(t - 45^\circ)}$.
 Check in the equation: $1.414\cos(t - 45^\circ) = 1.414(0.707\cos t + 0.707\sin t) = \cos t + \sin t$. Then $y'' = -\sin t + \cos t$, and $y'' + y = 2\cos t$ ✓.
+:::more **Same tune, softer and a bit late.**
+
+**Wrong turns**
+- $2\cos t\times\dfrac{1}{1 + j}$ left as it is.
+- cos(t + 45°).
+- Angle in degrees added to t in radians in the calculator.
+
+**Why steady state only?** If switched on at t = 0, a term $-e^{-t}$ is added at the beginning (y(0) must be 0: 1.414 cos 45° = 1): after 5 s it is gone.
+
+**With sin instead of cos:** the same gain and shift: 1.414 sin(t − 45°).
+
+**With phasors:** $\dfrac{2\angle0}{1.414\angle45°}$: just the ac calculation of an RL circuit: R = 1, L = 1: nothing new, only a new name.
+
+**Power:** 2²/2 = 2 in; out 1: half: that is the "half-power frequency".
+
+**If two frequencies come in:** each one separately: example 5.
 :::remember **Same frequency always.**
 ```
 
@@ -7454,6 +7827,22 @@ $\dfrac{2}{1 + \omega^2}$, a real number
 $H(j2) = \dfrac{2}{1 + 4} = 0.4$
 :::answer
 $\cos 2t \to 0.4\cos2t$ and $\sin 2t \to 0.4\sin 2t$. $\ans{\text{Both are eigen-signals, with the same eigenvalue 0.4.}}$ (The system is non-causal, as an even $h$ must be, but it is LTI and stable, which is all the eigen-signal rule needs.)
+:::more **A mirror-symmetric glass bends no light to the side:** it only dims.
+
+**Wrong turns**
+- A phase of −tan⁻¹ω by habit.
+- $\dfrac{1}{1 + \omega^2}$: 2 on top: both halves.
+- "sine becomes cosine".
+
+**Check at ω = 0:** area of h: 2 ✓.
+
+**And if h is real and odd?** H purely imaginary: sin becomes cos and back: ±90°: not eigen-signals (as a differentiator does).
+
+**For an ordinary real h** cos ωt is **not** an eigen-signal, since it is shifted; only $e^{j\omega t}$ is. That is the point of this GATE question.
+
+**Causal version:** delay it by many seconds: $h(t - T)$: then only a pure delay is added: linear phase: no distortion of the shape. That is how such filters are really built: FIR filters with symmetric coefficients: a big theme of digital signal processing.
+
+**0.4:** weaker than 1/√5 = 0.447.
 :::remember **h real and even → H real.** Both keep their form.
 ```
 
@@ -7501,6 +7890,22 @@ $-84.3^\circ$
 $y = 1 + 0.707\cos(t - 45^\circ) + 0.0995\cos(10t - 84.3^\circ)$
 :::answer
 $\ans{y(t) = 1 + 0.707\cos(t - 45^\circ) + 0.0995\cos(10t - 84.3^\circ)}$. The fast wiggle at 10 rad/s is cut to a tenth; the DC passes untouched. A low-pass system **smooths**.
+:::more **A slow hand cannot follow quick shaking:** the drawing gets smooth.
+
+**Wrong turns**
+- One H for all: gain at ω = 1 used for 10 as well.
+- Phase of one tone given to all.
+- DC forgotten or with 0.707.
+
+**How much cleaner?** Before: disturbance 1 against signal 1; after: 0.0995 against 0.707: 14%: seven times better. A second equal stage: 2%.
+
+**The price:** the wanted tone is also weakened and delayed. Choice of the corner: between signal and noise.
+
+**Where is this met?** Ripple after a rectifier: dc passes, 100 Hz is reduced. Speed measuring with a tacho. Anti-aliasing filter before sampling.
+
+**A high-pass would do** $1 - H$: dc gone, slow tone 0.707∠+45°, fast tone 0.995.
+
+**rms of the output:** $\sqrt{1 + 0.25 + 0.005} = 1.12$; of the input: $\sqrt{1 + 0.5 + 0.5} = 1.41$.
 :::remember **DC: H(0). Then add.**
 ```
 
@@ -7520,6 +7925,20 @@ only 19 Hz
 $0.5\cos(2\pi19t)$
 :::answer
 $\ans{y(t) = 0.5\cos(2\pi\,19\,t)}$. (In Chapter 4 you will see that an impulse response of the form "sinc pulse × $\cos(2\pi f_c t)$" has exactly such a rectangular band-pass $H$, centred on $f_c$. Exam questions give $h(t)$ in that form; the work is to find the band and then keep only the tones inside it.)
+:::more **A doorman with a list:** 18 to 22, all others stay outside.
+
+**Wrong turns**
+- Hz and rad/s: cos(19t) has only 3 Hz.
+- 24 let in, as "near".
+- Gain forgotten.
+
+**Edges:** band from 18 to 22: centre 20, width 4 Hz: $h(t) = 0.5\times8\,\text{sinc}(4t)\cos(2\pi20t)$ (with sinc x = sin πx/πx): 2 × gain × width: compare such a form with the question.
+
+**Products first into sums:** cos(2π·5t)·cos(2π·14t) contains 9 and 19 Hz: half each: then 19 passes with 0.25: GATE likes to hide tones so. The same with sin²: half and double frequency.
+
+**Radio:** the tuner is just this: one station through, others stopped.
+
+**An ideal filter is not causal** (sinc begins at −∞): real ones have slopes: 24 Hz would still leak through a little.
 :::remember **Compare each f with the pass band.**
 ```
 
@@ -7537,6 +7956,20 @@ $-4 + 4 = 0$
 output $= 3\times0 = 0$
 :::answer
 $\ans{y_{ss}(t) = 0}$. A zero sitting on the $j\omega$ axis at $\pm j2$ **blocks** the frequency 2 rad/s completely: this is a **notch** filter.
+:::more **A child on a swing pushed at just the moment when nothing moves:** the zero swallows this one frequency.
+
+**Wrong turns**
+- $s = 2$: 8: put s = **j**2.
+- "Zero in the numerator means the output is always 0": only for 2 rad/s.
+- Transient forgotten: at the beginning there is something: $e^{-t}$ and $e^{-2t}$ terms: they die out.
+
+**Other frequencies:** ω = 0: H = 2: dc passes doubled. ω = 1: $\dfrac{3}{(1 + j)(2 + j)}$: size 3/3.16 = 0.95. ω → ∞: 1.
+
+**Practical use:** remove the 50 Hz hum from an ECG: zeros at ±j314 with poles close beside, so that only a narrow notch is cut.
+
+**In circuits:** a series LC to earth at resonance: a short circuit for this frequency: filter for the 5th harmonic.
+
+**Turned round:** a **pole** at ±j2 would let this tone grow without end: resonance.
 :::remember **s² + 4: 2 rad/s gone.**
 ```
 
@@ -7563,6 +7996,19 @@ $-45^\circ$
 :::answer
 (a) $\ans{1}$; (b) $\ans{0}$; (c) $\ans{0.707\cos(\pi n/2 - 45^\circ)}$.
 Check (b) directly: $\tfrac12\big((-1)^n + (-1)^{n-1}\big) = 0$, since neighbouring samples are equal and opposite ✓. Check (c) at $n = 0$: $\tfrac12(\cos0 + \cos(-\pi/2)) = \tfrac12(1 + 0) = 0.5$, and $0.707\cos(-45^\circ) = 0.5$ ✓.
+:::more **Two people who always say the opposite:** their mean is silence.
+
+**General formula:** $H = \cos\dfrac\Omega2\;e^{-j\Omega/2}$: gain cos(Ω/2): 1, 0.707, 0 ✓; delay always half a sample: linear phase ✓ (symmetric h, as in example 4).
+
+**Wrong turns**
+- Ω = π taken as slow: it is the fastest: +, −, +, −. Beyond π the frequencies come back: 1.5π looks like 0.5π.
+- $\cos\pi n$ taken as a constant.
+
+**The difference instead of the sum:** $\frac12(x[n] - x[n - 1])$: dc 0, fastest 1: high-pass. Sum and difference split a signal into two halves: the basic idea of picture compression (wavelets).
+
+**In real frequency:** with 1000 samples per second Ω = π is 500 Hz: half the sampling rate.
+
+**In statistics:** averaging two neighbours removes an error that changes its sign each time: reading a meter up and down the scale and taking the mean: backlash gone.
 :::remember **Ω = π is the fastest discrete signal.**
 ```
 

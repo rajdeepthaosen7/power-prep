@@ -113,6 +113,20 @@ $5.33\ \Omega$
 $28.1$ A
 :::answer
 No offset at $\ans{\theta = 45^\circ}$; maximum offset at $\ans{\theta = -45^\circ}$ (or 135°), starting at about 28 A. Trap: $\theta = 45^\circ$ is the angle that gives **zero** offset, not the largest.
+:::more **Jumping on a moving merry-go-round:** if you run along with the right speed, there is no jerk.
+
+**Wrong turns**
+- 45° for the largest: as shown.
+- θ = 0 "since the voltage is zero there": right only for a pure resistor. For a pure coil it is the worst moment.
+- Offset with R only: 150/3.77.
+
+**General:** offset = $-I_m\sin(\theta - \phi)$: 0 at θ = φ, largest at ±90° ✓.
+
+**It dies with** τ = L/R = 2.65 ms: after half a period (8.3 ms) only 4% are left: with φ = 45° the offset hardly matters. With φ near 90° (lines, transformers) it lasts for many cycles.
+
+**In three phases** the three angles differ by 120°: it is impossible to switch all without offset: at least one phase always gets a large one. Exam sentence.
+
+**For a pure resistor** φ = 0: never an offset: there is nothing to store.
 :::remember **θ = φ: no offset. θ = φ ± 90°: largest.**
 ```
 
@@ -159,6 +173,27 @@ $0.730$
 $17.2$ A
 :::answer
 $\ans{I_m = 9.95\text{ A}}$; worst angle about $\ans{-5.7^\circ}$; first peak about $\ans{17.2\text{ A} = 1.73\,I_m}$. Sense check: $X/R = 10$ is large, so the factor is well above 1 but below 2 ✓.
+:::more **A wave on a high tide:** the first crest stands on the tide; later the tide goes out.
+
+**Wrong turns**
+- 2 × 9.95 = 19.9: only without resistance.
+- $e^{-\pi X/R}$: turned round.
+- 9.95 × 1.73 with rms.
+
+**Second peak** (one period later): offset $e^{-0.942} = 0.39$: 13.8 A; after 5 cycles practically symmetric.
+
+**Factor by X/R**
+
+| X/R | factor |
+|---|---|
+| 3 | 1.35 |
+| 10 | 1.73 |
+| 14 | 1.8 |
+| 30 | 1.9 |
+
+**14 is the value behind the "1.8"** in the making current of breakers ✓: next example.
+
+**What does the first peak do?** Forces go with i²: 1.73² = 3 times the normal: bus bars and windings must stand this in the first 10 ms, long before any breaker opens. That is why it is calculated at all.
 :::remember **First peak up to 2, usually 1.8 times.**
 ```
 
@@ -177,6 +212,17 @@ $i = 10(1 - \cos314t)$ A
 $10\times2 = 20$ A
 :::answer
 $\ans{i = 10(1 - \cos314t)\text{ A}}$, swinging between 0 and $\ans{20\text{ A}}$, never negative. The normal peak is $V_m/(\omega L) = 314/31.4 = 10$ A, so the peak is exactly **doubled**, and the 10 A offset never dies (with $R = 0$, $\tau = L/R$ is infinite). Closing at the voltage peak instead ($\theta = 90^\circ = \phi$) would give $i = 10\sin314t$: no offset at all.
+:::more **A swing pushed only to one side:** it never comes back over the middle.
+
+**Wrong turns**
+- 10 A: the steady value.
+- $i = -10\cos314t$: the offset forgotten: at t = 0 this gives −10 A, but it must be 0.
+
+**By area:** the first half wave of voltage has the area $\dfrac{2V_m}{\omega} = 2$ V·s; divided by L = 0.1: 20 A ✓: at once.
+
+**A transformer at no load** is such a coil: flux instead of current: switched on at voltage zero the flux wants to be twice the normal: the iron saturates at 1.2 times: the magnetising current shoots up to 5 to 10 times the rated current: **inrush**. Full of second harmonic: by this the differential relay knows it is no fault. So this small example explains three exam topics.
+
+**Best moment to switch a coil:** at the voltage **peak**. Best moment for a capacitor: at the voltage **zero** (if empty). Modern breakers do this automatically.
 :::remember **L switched at voltage zero: double. At voltage peak: normal.**
 ```
 
@@ -203,6 +249,22 @@ Its rated making current.
 $51$ kA (peak)
 :::answer
 $\ans{51\text{ kA peak}}$. Equivalently, $1.8\times\sqrt2\times20 = 1.8\times28.3 = 51$ kA ✓.
+:::more **A door must not only be opened but sometimes closed against a crowd:** closing onto a fault is the harder job, since the first peak comes at once.
+
+**Wrong turns**
+- 28.3 kA: offset forgotten.
+- 51 kA rms: making current is always a **peak**.
+- 2.55 × MVA.
+
+**Why is breaking current smaller?** The contacts part after 2 to 5 cycles: by then the offset is mostly gone.
+
+**The full name plate:** 220 kV, 20 kA, 3 s: breaking capacity $\sqrt3\times220\times20 = 7621$ MVA; making 51 kA; short time: 20 kA for 3 s (heat: 1200 kA²s).
+
+**Turned round:** "making capacity 100 kA, symmetrical breaking?" 39.2 kA.
+
+**Where does 2.55 come from?** 1.8 × 1.414 = 2.546 ✓. (For 60 Hz 2.6.)
+
+**Isolators** may neither make nor break; load-break switches may **make** a fault but not break it: a nice interview question.
 :::remember **Making = 2.55 × breaking.**
 ```
 

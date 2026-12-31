@@ -50,6 +50,19 @@ $P = 0$
 :::step (b) $Q_R = (1.05 - 1) \div 0.5$
 $0.10$ pu
 :::answer $\ans{(a)\ P = 0.35,\ Q\ \text{only}\ 0.03;\ (b)\ P = 0,\ Q = 0.10\ \text{pu}}$
+:::more **Two water towers and a pipe:** here the angle is the slope for P, the size the slope for Q.
+
+**Wrong turns**
+- δ in the calculator in radians.
+- "Power flows from higher voltage to lower": active power goes from the **leading** angle, even against the voltage height.
+
+**What if both?** 1.05 and 10°: P = 0.365; Q_R = (1.05 × 0.985 − 1)/0.5 = 0.068: about the sum of the two cases ✓: nearly independent: this is why load-flow programs separate both ("fast decoupled").
+
+**When does it fail?** Lines with much R (low voltage): then the roles mix or even exchange.
+
+**In the control room:** P: valve of the turbine (δ); Q: excitation and tap changers (V). "One hand on steam, one on the field."
+
+**Sign of −0.03:** the receiving end must **give** 0.03 pu: the line's coil needs VAr from both sides.
 :::remember **P ~ δ, Q ~ ΔV.**
 ```
 
@@ -73,6 +86,24 @@ $2000 \times 0.5 = 1000$ W
 :::step $Q_1 = (V_1^2 - V_1V_2\cos\delta)/X$
 $(10000 - 8660) \div 5 = 268$ VAr
 :::answer $\ans{1000\ \text{W and}\ 268\ \text{VAr (sent by bus 1)}}$
+:::more **The leader pays, the follower receives;** but both pay for the coil in between.
+
+**Wrong turns**
+- 2000 as the answer: sin forgotten.
+- Q₁ with sin instead of cos.
+- Phase or line? single phase here.
+
+**Bus 2:** by symmetry it also gives 268 VAr; coil takes 536: check: I = |V₁ − V₂|/X = 51.76/5 = 10.35 A; I²X = 536 ✓.
+
+**P at both ends the same:** the coil takes no P.
+
+**With R** things change: P₁ − P₂ = I²R.
+
+**With V₁ = 110:** P = 1100; Q₁ = (12100 − 9526)/5 = 515; Q₂ received = (9526 − 10000)/5 = −95: bus 2 still gives a bit.
+
+**At δ = 90°:** P_max = 2000 W; Q₁ = 2000 as well: at the limit of stability the line eats as much Q as it carries P: voltage help needed.
+
+**GATE asks** exactly this example with a pure inductance: two minutes, 2 marks.
 :::remember **P = V₁V₂ sin δ/X, Q₁ = (V₁² − V₁V₂ cos δ)/X.**
 ```
 
@@ -115,6 +146,22 @@ An 800 kV line can transfer at most $\given{P}$. It is run at $\given{400\ \text
 :::step $P_{max} \propto V^2$: ratio $(400/800)^2$
 $0.25$
 :::answer $\ans{0.25P}$
+:::more **Two factors, each halved.**
+
+**Wrong turns**
+- 0.5.
+- 0.0625: fourth power.
+- "X changes with voltage": not in ohms.
+
+**In per unit:** on the 800 kV base V = 0.5 at both ends: 0.25 ✓.
+
+**At the same power as before** (say P/8): sin δ was 0.125, is now 0.5: 7.2° → 30°: the reserve to 90° shrinks.
+
+**How to get the lost power back?** Series compensation of 75%: X/4: too much: resonance danger; so only partly.
+
+**The same idea elsewhere:** torque of an induction motor ∝ V²: at 80% voltage 64%; heat of a heater ∝ V²; reactive power of capacitors ∝ V²: "square with voltage" appears in half of electrical engineering: only the current-limited things go straight.
+
+**With both 5% low:** 0.9025: a heavily loaded grid loses 10% of its limit just when it needs it.
 :::remember **¼.**
 ```
 
@@ -136,6 +183,22 @@ $P_{max} = 400^2 \div 60 = 2667$ MW
 :::step New angle
 $\sin\delta = 800 \div 2667 = 0.3$, $\delta = 17.5^\circ$
 :::answer $\ans{P_{max}\ 1600 \to 2667\ \text{MW};\ \delta\ 30^\circ \to 17.5^\circ}$
+:::more **Cutting a corner of a long road:** the same car now needs less of a slope.
+
+**Wrong turns**
+- 1600 × 1.4 = 2240: divide by 0.6.
+- X = 140.
+- δ falls in proportion: 18°: nearly, but it is sin.
+
+**Reserve before instability:** (P_max − P)/P_max: 50% → 70%. Or in margin: 800 → 1867 MW.
+
+**Why not 100%?** P_max infinite on paper, but the line would react wildly, resonance with the generator shaft (sub-synchronous resonance broke a shaft at Mohave in 1970), high voltage on the capacitor at faults. Usual 25 to 70%.
+
+**Thyristor-controlled (TCSC):** changes X within milliseconds: damps swings: Raipur-Rourkela, Kanpur-Ballabhgarh in India.
+
+**Or a second line in parallel:** X = 50: 3200 MW: more, but dear.
+
+**Reactive balance:** the capacitor makes Q ∝ I²: helps itself: more load, more help: unlike the shunt capacitor.
 :::remember **P_max = V²/(X_L − X_C).**
 ```
 

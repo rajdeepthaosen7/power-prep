@@ -25,6 +25,22 @@ $\left(\int_0^1 x\,dx\right)\left(\int_0^2 y^2\,dy\right)$
 :::step Each one.
 $\tfrac12 \times \tfrac83$
 :::answer $\ans{\tfrac43}$
+:::more **A tiled floor:** rows × columns: each direction counted by itself.
+
+**Wrong turns**
+- Limits exchanged: the inner one belongs to **dy** (written first): y from 0 to 2.
+- y³/3 at 2: 8/3 ✓ not 8.
+- Splitting xy² + 1 or (x + y): only products split.
+
+**Check by mean values:** mean of x: ½; mean of y² on 0 to 2: 4/3; area 2: ½ × 4/3 × 2 = 4/3 ✓.
+
+**With the order turned:** ∫₀²∫₀¹xy²dx dy: the same: on a rectangle the order is free (Fubini).
+
+**When not to split?** e^(xy), sin(x + y), any region that is not a rectangle.
+
+**e^(−x² − y²)** splits: over the whole plane π: that is the way to ∫e^(−x²)dx = √π: a jewel of mathematics: used in probability.
+
+**Meaning:** xy² as mass per area: mass of the plate 4/3.
 :::remember **∫∫f(x)g(y) = ∫f · ∫g, only on a rectangle.**
 ```
 
@@ -38,6 +54,20 @@ $\int_0^x e^y\,dy = e^x - 1$
 :::step Outer integral in $x$.
 $\int_0^1 (e^x - 1)\,dx = (e - 1) - 1$
 :::answer $\ans{e - 2 \approx 0.718}$
+:::more **A wedge of cheese cut into slices:** each slice is longer than the last.
+
+**Wrong turns**
+- Both limits 0 to 1: e − 1 = 1.718: the square.
+- y from x to 1: the **other** triangle: value: ∫(e − eˣ)dx = 1: together 1.718 ✓ as the square: a neat check.
+- ∫e^y dy from 0 to x = eˣ: the lower limit gives −1.
+
+**With x inside:** for each y: x from y to 1: ∫₀¹(1 − y)e^y dy = e − 2 ✓: same result, by parts.
+
+**Sense check:** area ½, mean height between 1 and 2.72: 0.718/0.5 = 1.44 ✓ (mostly small y).
+
+**Which order is better?** Take first the one in which the function is easy or in which the limits are simple: e^(y²) for example can only be done with x first: see "reversing the order".
+
+**Always draw** the triangle and mark one strip with an arrow.
 :::remember **Inner limits may hold x, outer ones only numbers.**
 ```
 
@@ -51,6 +81,22 @@ $\displaystyle\int_0^1\int_{x^2}^{\sqrt x} dy\,dx$
 :::step Inner: $\sqrt x - x^2$. Outer: $\tfrac23 - \tfrac13$.
 $\tfrac13$
 :::answer $\ans{\tfrac13}$. With $x$ inside instead: $\int_{y=0}^{1}\int_{x=y^2}^{\sqrt y} dx\,dy$, the same shape.
+:::more **Two arcs lean on each other:** like a leaf of a tree.
+
+**Wrong turns**
+- √x − x² in the wrong order: negative: test x = 0.25: 0.5 > 0.06.
+- y > x² drawn as below.
+- Limits of y from 0 to 1: the whole square.
+
+**The three parts of the square:** under x²: ⅓; leaf ⅓; above √x: ⅓: the square falls into three equal parts: easy to remember, and at once the answer.
+
+**Symmetric** about y = x: x and y play the same role: so x̄ = ȳ: centre of gravity: 9/20.
+
+**Function instead of 1:** ∬x dA = ∫x(√x − x²)dx = 2/5 − 1/4 = 3/20; divided by ⅓: 9/20 ✓.
+
+**In general:** area = ∬1 dA; volume = ∬f dA; mass = ∬ρ dA; the region decides the limits, never the function.
+
+**By parabola formulas:** also ⅔ − ⅓.
 :::remember **Area = ∫(√x − x²)dx = 1/3.**
 ```
 
@@ -74,6 +120,22 @@ to $y = \sqrt x$
 :::step The leaf reaches from $x = 0$ to $x = 1$.
 outer limits 0 and 1
 :::answer $\ans{\displaystyle\int_0^1\int_{x^2}^{\sqrt x}f(x, y)\,dy\,dx}$
+:::more **First the fence, then the grass:** the limits describe only the field.
+
+**Wrong turns**
+- y from √x to x²: from above to below: sign.
+- Limits "y² to 1" from one condition alone: each strip must fulfil both.
+- Outer limits with letters.
+
+**From the inequalities directly:** y > x² (lower border), x > y² → y < √x (upper border) ✓: no drawing needed if you trust the signs, but draw anyway.
+
+**The other order:** x from y² to √y, y from 0 to 1.
+
+**Test with a point:** (0.5, 0.5): 0.25 < 0.5 < 0.707 ✓ inside; (0.5, 0.9): outside ✓.
+
+**How do the wrong options look?** (a) x² to √x with dx dy exchanged; (b) y² to √y with outer x; (c) 0 to 1 twice: they are killed by the rule "outer limits only numbers, inner limits only the **outer** letter".
+
+**GATE 2009** asked just this in 2 marks: thirty seconds with the rule.
 :::remember **Options with letters in the outer limits can be crossed out at once.**
 ```
 
@@ -85,6 +147,19 @@ Reverse the order in $\displaystyle\int_0^1\int_x^1 f(x, y)\,dy\,dx$.
 :::step The triangle has corners $(0, 0)$, $(0, 1)$ and $(1, 1)$. For each $y$ from 0 to 1, $x$ runs from 0 to $y$.
 $\displaystyle\int_0^1\int_0^y f(x, y)\,dx\,dy$
 :::answer $\ans{\int_{y=0}^{1}\int_{x=0}^{y} f\,dx\,dy}$. Always draw the region first.
+:::more **Mowing a meadow lengthwise or crosswise:** the same grass.
+
+**Wrong turns**
+- Only the signs exchanged: ∫ₓ¹∫₀¹: letters in the outer limit.
+- x from y to 1: this is the lower triangle.
+
+**Why do it at all?** ∫₀¹∫ₓ¹ e^(y²) dy dx: nobody can integrate e^(y²); reversed: ∫₀¹ y e^(y²)dy = (e − 1)/2 ✓: only so possible. Other such cases: sin y/y, 1/ln y. If the inner integral looks impossible: reverse.
+
+**Steps:** (1) write the region as inequalities 0 < x < y < 1, (2) read it from the other side: y from 0 to 1, x from 0 to y ✓: the chain of inequalities makes drawing nearly unnecessary.
+
+**Sometimes one becomes two:** if the border has a corner (0 to 2 with y from x²/4 to 3 − x): split.
+
+**Test with f = 1:** both ½ ✓: always check with the area.
 :::remember **Draw it, then read the limits again.**
 ```
 
@@ -114,6 +189,22 @@ $J = 1 \cdot 1 - 1 \cdot 0 = 1$
 :::step Limits: $x = y$ gives $u = 0$; $x = y + 2$ gives $u = 2$. $y$ from 0 to 4 gives $v$ from 0 to 4.
 $u: 0 \to 2, \; v: 0 \to 4$
 :::answer $\ans{\int_0^4\int_0^2 u\,du\,dv = 8}$
+:::more **A slanting pack of cards pushed straight:** the thickness of the pack stays the same.
+
+**Wrong turns**
+- |J| forgotten: here by luck 1.
+- u from y to y + 2.
+- J of the wrong direction: ∂(u, v)/∂(x, y) = 1/J.
+
+**Directly:** inner: u²/2 from 0 to 2 = 2, for each y; times 4 = 8 ✓: here the change only makes it prettier; in harder cases it saves all.
+
+**When J is not 1:** u = x + y, v = x − y: J = −½: |J| = ½: the usual exam case: square turned by 45°.
+
+**Meaning of J:** by what factor a small tile grows: polar: r; stretching x = 3u: 3; turning: 1.
+
+**Ellipse** x²/a² + y²/b² = 1: x = au, y = bv: area = ab · π ✓: whole proof in one line.
+
+**Determinant again:** Jacobian = determinant of the matrix of slopes: matrices chapter: det = area factor ✓.
 :::remember **dx dy = |J| du dv.**
 ```
 
@@ -127,6 +218,24 @@ $\displaystyle\int_0^{2\pi}\int_0^2 r^2 \cdot r\,dr\,d\theta$
 :::step Inner: $\left[\tfrac{r^4}{4}\right]_0^2 = 4$. Outer: $\times 2\pi$.
 $8\pi$
 :::answer $\ans{8\pi \approx 25.1}$
+:::more **Growth rings of a tree:** outer rings hold more wood.
+
+**Wrong turns**
+- r forgotten: ∫r²dr = 8/3 · 2π = 16.8.
+- r up to 4: the radius is √4 = 2.
+- θ only to π.
+
+**By rings:** ring area 2πr dr, value r²: ∫₀²2πr³dr = 8π ✓: one integral.
+
+**Meaning:** moment of inertia of a disc: ½MR²: M = 4π, R = 2: ½ · 4π · 4 = 8π ✓: known from mechanics.
+
+**Half or quarter disc:** 4π, 2π. **Ring from 1 to 2:** 2π(16 − 1)/4 = 7.5π.
+
+**When polar?** x² + y² in the function **or** a round region: best if both.
+
+**Shifted circle** x² + y² ≤ 2x: r from 0 to 2 cos θ, θ from −90° to 90°.
+
+**Mean of r²** on the disc: 8π/4π = 2 = R²/2: useful in fields: current inside a round wire.
 :::remember **dA = r dr dθ.**
 ```
 

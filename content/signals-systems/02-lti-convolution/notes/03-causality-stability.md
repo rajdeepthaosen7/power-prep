@@ -51,6 +51,28 @@ non-causal
 :::answer
 Causal: (a), (b), (d). $\ans{\text{Non-causal: (c) and (e)}}$.
 Lesson: look only at **where the switch $u(\cdot)$ turns on**; a shift inside the exponential only changes the size.
+:::more **A bell must not ring before it is struck.**
+
+**Wrong turns**
+- (d): "t + T, so earlier": the exponent only changes the size; the switch is u(t).
+- (b): "delayed": also no: only its size is larger.
+- Growing = non-causal: two separate questions.
+
+**Values just after 0:** (b) $e^{aT}$, (d) $e^{-aT}$: finite: fine.
+
+**For systems given by an equation:**
+
+| system | causal? |
+|---|---|
+| y(t) = x(t − 1) | yes |
+| y(t) = x(t + 1) | no |
+| y(t) = x(−t) | no (t = −1 needs x(1)) |
+| y(t) = x(t)·cos(t + 1) | yes (cos is only a known number) |
+| y(t) = x(t/2) | no (t = −2 needs x(−1)) |
+
+Look only at the **time inside x**: must be ≤ t for every t.
+
+**Is non-causal useless?** No: with stored data (pictures, music) one may look ahead.
 :::remember **h(t) = 0 for t < 0. Look where u(·) switches on.**
 ```
 
@@ -122,6 +144,19 @@ $= \infty$ → unstable (this is the integrator: a step input gives a ramp)
 $= 2$ (finite) → stable
 :::answer
 $\ans{\text{(a) stable, (b) unstable, (c) stable.}}$
+:::more **A leaking bucket forgets, a tight one never:** the memory of a stable system fades.
+
+**Wrong turns**
+- (b): "u(t) is bounded, so stable": h itself bounded is not enough.
+- Test with h² or with the end value only.
+
+**Why just ∫|h|?** The worst input is +1 where h is plus and −1 where it is minus: then the output reaches exactly ∫|h|. For (a) at most 0.5 for |x| ≤ 1.
+
+**With poles:** (a) −2 ✓, (b) 0: on the edge ✗, (c) 0.5: inside the unit circle ✓. The same answers.
+
+**Which test when?** h given: area. H(s) given: poles in the left half (and not more zeros than poles). Equation given: characteristic roots.
+
+**Special:** δ(t): stable; its derivative δ′(t) (a differentiator): **not** BIBO: a small quick input gives a huge output. $\cos t\,u(t)$: ✗: input cos t brings it to resonance.
 :::remember **∫|h| < ∞ → stable.** An integrator is not.
 ```
 
@@ -139,6 +174,20 @@ an endless supply of halves → $\infty$ → unstable
 finite energy, yet unstable
 :::answer
 $\ans{\text{Both are unstable.}}$ Small values are not enough: their **sum of sizes** must be finite. And finite energy ($\sum|h|^2$) is not the test either.
+:::more **A tap that drips ever more slowly can still fill any tank,** if it only slows like 1/n.
+
+**Wrong turns**
+- "h → 0, so stable": (b) goes to 0 and is still unstable.
+- "all values below 1".
+- $(0.9)^n$ confused with constant 0.9: $(0.9)^n$: sum 10: stable!
+
+**Which powers are enough?** $1/n^2$: sum 1.64: stable. $1/n$: not. Border at the power 1.
+
+**How slowly does 1/n grow?** ln n: after a million terms only 14: nobody would notice it by trying on a computer: here only thinking helps.
+
+**In time:** $h = \dfrac{1}{1 + t}$: ∫ = ln: unstable; $\dfrac{1}{1 + t^2}$: π/2: stable.
+
+**Practical systems** (with rational H) fade exponentially or not at all: such in-between cases appear only in exam questions.
 :::remember **1/n: sum grows without end.**
 ```
 
@@ -206,6 +255,20 @@ $y[n] - a\,y[n-1] = x[n]$
 $|a| < 1$
 :::answer
 Unstable for $\ans{|a| \ge 1}$. Always cancel common factors first; here the cancellation leaves a single pole at $a$.
+:::more **A mistake crossed out by its opposite:** from outside one sees only what is left.
+
+**In z:** $H = \dfrac{1 - az^{-1}}{(1 - az^{-1})^2} = \dfrac{1}{1 - az^{-1}}$ ✓.
+
+**Wrong turns**
+- |a| > 1 only: at |a| = 1: h = 1, 1, 1: also unstable.
+- Double pole at a: h with n·aⁿ.
+- |2a| < 1.
+
+**A deeper question:** is a cancelled pole harmless? For the output from the input yes (BIBO); inside the system the hidden part may still run away if it is disturbed: "internal stability". With $\dfrac{s - 1}{(s - 1)(s + 2)}$ the transfer function looks fine, but the system has an unstable mode that is not controllable or not observable: this is asked in state space.
+
+**For |a| < 1** end of the step response: $\dfrac{1}{1 - a}$.
+
+**Test with numbers:** a = 0.5: h: 1, 0.5, 0.25: from the original equation: y[0] = 1; y[1] = 2·0.5·1 − 0.5 = 0.5 ✓.
 :::remember **aⁿu[n]: stable for |a| < 1.**
 ```
 
@@ -242,6 +305,19 @@ $= -(-0.5)^n$
 $(-0.5)^n - (-0.5)^n = 0$
 :::answer
 $h * h_{inv} = \delta[n]$ ✓. The inverse is IIR but stable ($|-0.5| < 1$). Other inverse pairs: a delay $\delta(t - 2)$ is undone by an advance $\delta(t + 2)$ (non-causal); an integrator $u(t)$ is undone by a differentiator.
+:::more **Taking off a shoe:** what was put on last goes first; for each echo one subtracts its echo.
+
+**Wrong turns**
+- $h_{inv} = \delta[n] - 0.5\delta[n - 1]$: leaves a rest of −0.25 at n = 2.
+- $\dfrac{1}{h[n]}$ sample by sample.
+
+**In z:** $\dfrac{1}{1 + 0.5z^{-1}}$: pole at −0.5 ✓ at once.
+
+**As an equation:** $x[n] = y[n] - 0.5x[n - 1]$: "take the received signal and subtract half of the last corrected one": one line of program: used in telephones and modems (equaliser).
+
+**When is it impossible?** If the echo is **louder** than the original: $1 + 2z^{-1}$: pole at −2: the causal inverse runs away. So: a system can be undone stably only if its zeros lie inside the unit circle ("minimum phase"). In continuous time: zeros in the left half.
+
+**And never** if the system wipes something out completely (y = 0 for some input): what is lost cannot come back.
 :::remember **h * h_inv = δ.**
 ```
 

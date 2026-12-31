@@ -39,6 +39,22 @@ $3(x^2 - 2x - 3) = 3(x - 3)(x + 1)$
 :::step The product is negative between the roots.
 $-1 < x < 3$
 :::answer $\ans{f \text{ decreases on } (-1, 3)}$ and increases outside it.
+:::more **The sign of the slope is the traffic light:** plus: up; minus: down.
+
+**Wrong turns**
+- Setting f < 0 instead of f′ < 0.
+- (x − 3)(x + 1) negative outside.
+- Roots with wrong signs: −3 and 1.
+
+**A number line with one test value:** x = 0: −9 < 0 ✓ between; x = 10: plus; x = −10: plus.
+
+**Turning points:** at −1: f = 9: local maximum; at 3: −23: local minimum: a cubic with two flat points always goes up, down, up (if a > 0).
+
+**Middle of the two:** x = 1: there f″ = 6x − 6 = 0: the steepest fall: slope −12: inflection point: a cubic is point-symmetric about it.
+
+**How many zeros?** 9 > 0 and −23 < 0: three crossings.
+
+**Without real roots of f′** (x³ + x): always increasing: discriminant of f′ negative: "for which k is x³ + kx increasing everywhere?": k ≥ 0.
 :::remember **Factor f′; negative between the roots (when it opens upwards).**
 ```
 
@@ -54,6 +70,22 @@ local max $= 5$ at $x = 1$
 :::step $f''(3) = 6 > 0$: minimum. $f(3) = 27 - 54 + 27 + 1$.
 local min $= 1$ at $x = 3$
 :::answer $\ans{\text{max } 5 \text{ at } x = 1; \; \text{min } 1 \text{ at } x = 3}$
+:::more **A path over a hill and through a valley.**
+
+**Wrong turns**
+- f″(1) = −6, "negative, so minimum".
+- x-value given as the answer when the **value** is asked: 1 and 5 against 3 and 1: read the question.
+- f″ = 0 taken as "neither": then the test is silent: x⁴ has a minimum there.
+
+**Without f″:** sign of f′ before and after: + → −: top; − → +: bottom: always works.
+
+**Sketch:** f(0) = 1, top (1, 5), bottom (3, 1), then up: f(4) = 5: symmetrical about (2, 3) ✓.
+
+**"Local" only:** f grows without limit: no absolute maximum on the whole line: next example.
+
+**Equation f(x) = m:** three solutions for 1 < m < 5: one drawing answers "for how many m?".
+
+**In engineering:** cost, loss, bending line of a beam: moment largest where shear force = 0 ✓ the same thought.
 :::remember **f″ < 0: top. f″ > 0: bottom.**
 ```
 
@@ -67,6 +99,22 @@ $f(1) = 5, \; f(3) = 1$
 :::step Values at the ends.
 $f(0) = 1, \; f(5) = 125 - 150 + 45 + 1 = 21$
 :::answer $\ans{\text{absolute max} = 21 \text{ at } x = 5}$. The end point beats the local maximum. Always check the ends.
+:::more **The highest point of a walk may be the place where you stopped,** not a peak.
+
+**Wrong turns**
+- 5: the local top.
+- f(5) by estimation: 125 − 150 + 45 + 1 = 21 ✓ do it carefully.
+- f″ needed: no: compare values only.
+
+**Method for closed intervals:** (1) flat points inside, (2) points without derivative, (3) both ends: a list of four or five numbers: the largest and the smallest are the answer. No test of type needed.
+
+**The smallest here:** 1: at x = 0 **and** x = 3: a tie.
+
+**Change the interval:** [0, 3.5]: f(3.5) = 1.875: then 5 wins. [0, 4]: f(4) = 5: tie. So the question "for which end b does the maximum change?" 4.
+
+**On open intervals** (0, 5): no maximum: 21 is approached but never reached.
+
+**In machines:** the largest load at the end of the allowed range: thermal limit instead of optimum: the same thing.
 :::remember **Always check the ends too.**
 ```
 
@@ -80,6 +128,22 @@ maximum at $x = 2$
 :::step Value.
 $f(2) = 4e^{-2}$
 :::answer $\ans{4e^{-2} \approx 0.54}$
+:::more **First the square pushes up, then the e-function pulls down and wins.**
+
+**Wrong turns**
+- x = 0 as the maximum: there f = 0: minimum.
+- Product rule forgotten.
+- e^(−2) alone: 0.135.
+
+**General pattern:** xⁿe^(−x): maximum at x = n; xⁿe^(−ax): at n/a: with it such questions take ten seconds.
+
+**Why is this top also the highest of all?** f(0) = 0, f(∞) = 0, between them positive with only one flat point ✓.
+
+**Not on the whole line:** for x → −∞: x²e^(−x) → ∞: that is why x > 0 stands there: a detail with consequences.
+
+**Where does it occur?** Step response differences $e^{-t} - e^{-2t}$, critically damped impulse te^(−t): peak at 1/a; radiation curves; probability densities (gamma).
+
+**Inflection points:** f″ = e^(−x)(x² − 4x + 2) = 0: x = 2 ± √2: 0.59 and 3.41: symmetrical around the top.
 :::remember **x²e^(−x): at x = 2.**
 ```
 
@@ -93,6 +157,20 @@ critical point $x = -2$
 :::step $f(x) \ge 0$ always, and $f(-2) = 0$.
 lowest value 0
 :::answer $\ans{\text{minimum at } x = -2}$. A critical point can be where $f'$ does not exist.
+:::more **A bird's beak pointing down:** the tip is the lowest point, though no tangent lies flat there.
+
+**Wrong turns**
+- "f′ = 0 has no solution, so no minimum".
+- (x + 2)^(2/3) thought undefined for x < −2: cube root of a square: fine.
+- Minimum −2: this is the place, the value is 0.
+
+**Which points are critical?** f′ = 0 **or** f′ does not exist (and f itself exists). For 1/x at 0 f does not exist: no critical point.
+
+**Left and right of the tip:** slope → −∞ and +∞: a cusp. |x|: finite slopes: a corner. x^(1/3): both +∞: vertical tangent, no extreme value: compare the sign change of f′: this decides.
+
+**The calculator** may refuse (−1)^(2/3): write ((−1)²)^(1/3).
+
+**In practice:** a search program that only looks for "slope zero" misses such minima: cost functions with |error| have them: they are used in statistics (median).
 :::remember **Check where f′ does not exist.**
 ```
 
@@ -106,6 +184,22 @@ $f'(x) = (x - 1)(x - 4)$
 :::step Negative between the roots.
 $1 < x < 4$
 :::answer $\ans{f \text{ decreases on } (1, 4)}$. No need to do the integration.
+:::more **A water meter that runs forward and backward:** its reading falls as long as the flow is negative.
+
+**Wrong turns**
+- Integrating first: x³/3 − 5x²/2 + 4x: right but long.
+- Decreasing where the integrand **falls** (x < 2.5): mixing f′ and f″.
+- Limit 0 important? No: it only shifts f.
+
+**Values:** f(1) = 11/6 = 1.83 (local max), f(4) = −2.67 (local min): f(1) − f(4) = 4.5 = area under the axis: (4 − 1)³/6 ✓ a handy formula for parabolas between their zeros.
+
+**With another upper limit:** ∫₀^(x²): times 2x: chain rule: (x² − 1)(x² − 4)·2x.
+
+**With x in both limits:** upper minus lower, each with its own derivative (Leibniz).
+
+**With x inside the integrand too:** then an additional integral of the partial derivative: read closely.
+
+**In circuits:** capacitor voltage falls while the current is negative: exactly this.
 :::remember **f′(x) = the function inside at x.**
 ```
 
@@ -119,6 +213,22 @@ $x = -1, 0, 1$
 :::step $f(\pm1) = 0$ and $f \ge 0$ everywhere, so $\pm1$ are minima. $f(0) = 1$ is higher than its neighbours.
 two minima, one maximum
 :::answer $\ans{2 \text{ minima } (x = \pm1), \; 1 \text{ maximum } (x = 0)}$
+:::more **The letter W:** two feet on the ground, one bump in the middle.
+
+**Wrong turns**
+- 3 minima.
+- f(0) = 1 as a minimum since f′ = 0.
+- Multiplying out: x⁴ − 2x² + 1: right, but the square shows more.
+
+**By f″** = 12x² − 4: at ±1: 8 > 0 ✓; at 0: −4 < 0 ✓.
+
+**General:** (g(x))²: minima at the real zeros of g; maxima where |g| has a local peak. For a cubic g with three real zeros: three minima, two maxima.
+
+**If g has no real zero** (x² + 1)²: only the minimum of g: x = 0: one.
+
+**GATE's variant:** (x² − 4)²: the same: 2; "(x² − 1)² + x"? then the symmetry is broken: calculate.
+
+**In physics:** a ball in a double well: two rest positions, one unstable: a flip-flop, a snap switch: two stable states and one tipping point.
 :::remember **Minima where the inside is 0.**
 ```
 

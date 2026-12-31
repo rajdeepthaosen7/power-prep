@@ -3402,6 +3402,20 @@ $V_m = 48 + 0.7 = 48.7$ V
 PIV $= V_m = 48.7$ V
 :::answer
 **48.7 V.**
+:::more **A gate that must hold back the highest flood:** its height is chosen for the peak, not for the average.
+
+**Wrong turns**
+- 48 V: diode drop forgotten.
+- 97.4 V: factor 2 belongs to the centre tap **or** to a capacitor filter.
+- Load resistor in the reverse half: no current, no drop: all on the diode.
+
+**With a capacitor across the load** the output stays near +V_m while the supply goes to −V_m: PIV = 2V_m = 96 V: the most frequent trap in this question.
+
+**Choosing the diode:** 48.7 V × 1.5 to 2 as reserve for mains peaks: 100 V type.
+
+**Other numbers of this circuit:** dc current 40/π = 12.7 mA; supply rms 34.4 V.
+
+**With a bridge:** drop of two diodes: V_m = 49.4 V, PIV = V_m − 0.7 = 48.7 V: interesting: the other conducting diode takes 0.7 V off.
 :::remember **Half wave and bridge: V_m. Centre tap: 2V_m.**
 ```
 
@@ -3419,6 +3433,27 @@ Frequency of the ac ripple at the output.
 ripple frequency $= f$
 :::answer
 **60 Hz.** (A full-wave rectifier would give 120 Hz.)
+:::more **Count the hills between two church bells:** one per period.
+
+**Wrong turns**
+- 120: full wave.
+- 50: Indian mains taken by habit.
+
+**Table for 50 Hz**
+
+| rectifier | pulses | ripple |
+|---|---|---|
+| half wave | 1 | 50 Hz |
+| bridge, centre tap | 2 | 100 Hz |
+| three-phase, 3 diodes | 3 | 150 Hz |
+| three-phase bridge | 6 | 300 Hz |
+| 12-pulse | 12 | 600 Hz |
+
+**Why does it matter?** The higher, the smaller and quicker the hills: smaller coil and capacitor: L and C needed fall with the frequency.
+
+**A fault finder''s trick:** if the hum of an amplifier changes from 100 to 50 Hz, one diode of the bridge is broken: half wave only: heard or seen on the oscilloscope.
+
+**On the ac side** the harmonics are p·k ± 1: bridge: 3, 5, 7; three-phase bridge: 5, 7, 11, 13.
 :::remember **Half wave f, full wave 2f, three-phase bridge 6f.**
 ```
 
@@ -3450,6 +3485,21 @@ $I_s = 100/(2\times10) = 5$ A; $S = (100/\sqrt2)\times5 = 353.6$ VA
 $250/353.6 = 0.707$
 :::answer
 **0.71.**
+:::more **A shop with full rent but open only half the day.**
+
+**Wrong turns**
+- pf = 1: "resistor".
+- 0.5.
+- rms of the half wave: 10/√2: this is the full sine; half wave: V_m/2R.
+- $P = \dfrac{V_{dc}^2}{R}$ = 101 W.
+
+**Split into two reasons:** the fundamental of the current is in phase: displacement factor 1. Distortion factor = I₁/I = 3.54/5 = 0.707 ✓: the whole loss comes from the shape. THD = √(1/0.707² − 1) = 100%.
+
+**Short proof for all R:** P = I²R, S = V_rms·I: pf = IR/V_rms = V_o,rms/V_rms = (V_m/2)/(V_m/√2) ✓: for a resistor load always pf = output rms ÷ input rms: valid for ac choppers and phase control too: a strong shortcut.
+
+**Bridge with R:** 1. With constant current: 0.9.
+
+**DC in the mains current:** 3.18 A: saturates the transformer: the reason why half wave is used only for small things.
 :::remember **Half wave: 1/√2.**
 ```
 
@@ -3493,6 +3543,24 @@ Average output voltage.
 $2\times322/\pi = 205$ V
 :::answer
 **205 V.** (230 V is the rms value of the supply, not the dc output.)
+:::more **Level the hills into the valleys:** what height remains?
+
+**Wrong turns**
+- 230 V: rms.
+- 102.5: half wave.
+- 322/√2 × 2/π.
+
+**Two versions:** 2V_m/π = 0.637V_m = 0.9V_rms: 0.9 × 228 = 205 ✓.
+
+**With diode drops:** two in series: 205 − 1.4 = 203.6 V. For a 5 V supply these 1.4 V matter much, here not.
+
+**With a large capacitor:** near V_m = 322 V (minus ripple): the average depends on the filter: "capacitor-filtered bridge on 230 V: 325 V": inside every phone charger.
+
+**With a large coil:** 205 V, the same as with R: the coil takes no average voltage.
+
+**Ripple factor** without filter: √((π²/8) − 1) = 0.483. Half wave: 1.21.
+
+**Form factor:** 1.11: well known from moving-coil meters: such a meter reads the average, but its scale shows 1.11 times.
 :::remember **2V_m/π = 0.9V_rms. Half wave: half of it.**
 ```
 
@@ -3508,6 +3576,22 @@ $V_{rms} = 200$ V
 $200^2/50 = 800$ W
 :::answer
 **800 W.** (Using $V_{dc} = 180$ V gives 648 W, which is only the dc part of the power.)
+:::more **An iron gets equally hot, whether the current runs to and fro or always one way.**
+
+**Wrong turns**
+- 648 W.
+- 200²/(2 × 50): that is half wave: 400 W.
+- V_m²/R = 1600.
+
+**When is V_dc·I_dc right?** With a battery as load, or constant current through a big coil: then the power is average voltage × that current: 180 × I. Look at the load first.
+
+**The rest 152 W** come from the ripple: rms of the ripple 87 V: 87²/50 = 152 ✓: 180² + 87² = 200².
+
+**Rectification efficiency** = 648/800 = 81%: this is what is meant by "rectifier efficiency 81.2%" (half wave 40.6%): not a loss in the diodes!
+
+**With the pf rule of example 3:** output rms = input rms: pf = 1 ✓.
+
+**With 0.7 V diodes:** about 2 × 0.7 × average current 3.6 A = 5 W heat in the bridge: needs a small heat sink.
 :::remember **Resistor: use the rms, V²/R.**
 ```
 
@@ -3523,6 +3607,29 @@ $50\sqrt2$ V
 $2\times50\sqrt2 = 100\sqrt2$ V
 :::answer
 **$100\sqrt2 = 141$ V.**
+:::more **A man between two giants on a seesaw:** one end up, the other down: he feels both.
+
+**Wrong turns**
+- 70.7: one half only.
+- 230√2.
+- 100: rms.
+
+**By steps:** diode 1 conducts: the output = +V_m; the other end = −V_m; so across diode 2: 2V_m ✓.
+
+**Compare for the same dc voltage** (45 V here):
+
+| | centre tap | bridge |
+|---|---|---|
+| diodes | 2 | 4 |
+| PIV | 141 V | 70.7 V |
+| drops in series | 1 | 2 |
+| transformer | larger, with tap | normal |
+
+**So:** low voltage and high current (5 V, 100 A): centre tap, as only one drop; high voltage: bridge.
+
+**Transformer rating:** each half carries current only half the time: utilisation factor 0.693 mean against 0.812 for the bridge.
+
+**With thyristors** the same: 2V_m also in the forward direction.
 :::remember **Centre tap: 2V_m.**
 ```
 
@@ -3560,6 +3667,21 @@ $10$ A
 $R = 23$ Ω
 :::answer
 **23 Ω.**
+:::more **Two shops with the same truck traffic but different goods:** the lines get equally hot.
+
+**Wrong turns**
+- 230√2/10 or 0.9 × 230/10 = 20.7: that gives the same **power**: another question!
+- Peak compared with rms.
+
+**The same power:** bridge: 207 × 10 = 2070 W; resistor 23 Ω: 2300 W: so for the same line current the rectifier brings 10% less: pf = 0.9 ✓.
+
+**Square wave in numbers:** rms 10, fundamental $\dfrac{4\times10}{\pi\sqrt2} = 9$ A, THD = √(100 − 81)/9 = 48.4%; third harmonic 3 A, fifth 1.8 A.
+
+**What does the neighbour feel?** The harmonics make extra drops in the line and heat in transformers; the third ones add up in the neutral.
+
+**Diode currents:** average 5 A, rms 7.07 A.
+
+**Where does "constant current" come from?** A large L: ωL at 100 Hz much greater than R.
 :::remember **Square: rms = I.**
 ```
 
@@ -3591,6 +3713,22 @@ $1 - 2\times3.1416\times14/311.13 = 0.7173$, so $\mu = 44.17°$
 $224.17°$
 :::answer
 **About 224.17°.**
+:::more **A relay race with a hand-over zone:** for some metres both hold the stick.
+
+**Wrong turns**
+- 180.
+- $\dfrac{\omega L_sI}{V_m}$ without 2: that belongs to the half-wave or three-pulse type; in the bridge the source current goes from −I to +I: change 2I.
+- 180° − μ.
+
+**Loss of dc voltage:** during μ the output is zero: $V_{dc} = \dfrac{2V_m}{\pi} - \dfrac{2\omega L_sI}{\pi} = 198.1 - 28 = 170$ V. No heat: only volts are missing: like a resistance of 2ωL_s/π = 2 Ω (written also as 4fL_s).
+
+**Longest hand-over:** bigger I: larger μ.
+
+**Good side:** the edges of the source current become softer: less harmonics; bad: later current: displacement factor ≈ cos(μ/2) = 0.927.
+
+**With thyristors:** cos α − cos(α + μ) = the same right side: with α = 0 this example ✓.
+
+**μ in ms:** 44.17/18 = 2.45 ms.
 :::remember **cos μ = 1 − 2ωL_sI/V_m; conducts 180° + μ.**
 ```
 
@@ -3714,6 +3852,19 @@ $i = (V_m/\omega L)(1 - \cos\omega t) \ge 0$ for every $\omega t$
 the diode never turns off
 :::answer
 **360°.**
+:::more **A swing in still air:** what is given in the first half comes back in the second.
+
+**Wrong turns**
+- 180: "the supply turns negative".
+- "Never conducts, as the coil blocks".
+
+**What does the output look like?** The diode always conducts, so the coil sees the full sine, not a rectified one. Average coil voltage: 0 ✓ as it must be.
+
+**Average current:** V_m/ωL: a dc current from an ac source by one diode, without any heat.
+
+**With some resistance:** the current ends earlier: between 180° and 360°: conduction angle β from $\sin(\beta - \phi) + \sin\phi\,e^{-\beta/\tan\phi} = 0$. R only: 180°; L only: 360°: everything else lies between: this row (180 → β → 360) is asked.
+
+**With a freewheeling diode:** after 180° the current goes round in L: then it never falls (R = 0) and grows with each period: towards infinity.
 :::remember **Pure L: conducts always.**
 ```
 
@@ -3731,6 +3882,21 @@ $i = (10/10)(1 - \cos100\pi t) = 1 - \cos100\pi t$ A
 zero at 0, 20, 40 ms; peak (2 A) at 10, 30 ms; never negative; smooth (no sharp corners)
 :::answer
 A **smooth wave** that touches zero once every 20 ms and peaks halfway between.
+:::more **Fill a tank by a pump that later sucks out the same amount.**
+
+**Wrong turns**
+- A half sine and then zero.
+- Peak 1 A.
+- Sharp corners at zero: at 0 the slope is v/L = 0: soft.
+- Negative current: the diode forbids it, and it is not needed.
+
+**By areas:** volts × seconds of the positive half: 10 × 2/(100π) = 63.7 mV·s; ÷ L = 31.8 mH: 2 A ✓: this area way works for each wave shape.
+
+**Without the diode**, switched on at the zero crossing: exactly the same current! A pure L with a worst-case offset: the diode makes no difference here: a surprising exam point.
+
+**Averages:** current 1 A, rms √(1 + 0.5) = 1.22 A.
+
+**With a square wave** ±10 V: a triangle up to 3.14 A: 10 × 10 ms/31.8 mH.
 :::remember **i = (V_m/ωL)(1 − cos ωt), peak 2V_m/ωL.**
 ```
 
@@ -3746,6 +3912,22 @@ $314.16\times0.1 = 31.42$ Ω
 $2\times325.27/31.42$
 :::answer
 **20.71 A.**
+:::more **The coil is filled during the whole positive half,** so the peak comes at 180°, when the voltage is zero.
+
+**Wrong turns**
+- V_m/ωL = 10.35.
+- Peak at 90°.
+- 230 for the peak voltage: 14.6.
+
+**With α = 90°:** i = (V_m/ωL)(cos α − cos ωt): peak at 180°: 10.35 A, end at 270°: conduction 180°. General: from α to 360° − α: symmetrical about 180°; peak (V_m/ωL)(1 + cos α).
+
+**And with α > 90°?** Still works for one SCR: shorter hump.
+
+**Two SCRs back to back** with L (ac controller, thyristor-controlled reactor): control only for α between 90° and 180°: at 90° full sine: this is the TCR of a static VAR compensator: the same formula.
+
+**di/dt at firing:** at α = 0 zero: soft; at 90°: V_m/L = 3.25 A/ms: harmless.
+
+**Energy at the peak:** ½ · 0.1 · 20.7² = 21 J, given back completely.
 :::remember **Peak twice V_m/ωL.**
 ```
 
@@ -3774,6 +3956,20 @@ $\theta_0 = \omega t = 100\pi\times0.0025 = \pi/4 = 45°$
 $(100/10)(1 + 0.707)$
 :::answer
 **17.07 A.**
+:::more **A visitor who comes late sees only the rest of the film,** but the biggest part is still to come.
+
+**Wrong turns**
+- 10(1 − cos 45°) = 2.93: sign: draw the area from 45° to 180°.
+- Time in degrees: 2.5 ms of 20 ms = 45° ✓.
+- 20 A as in the first examples.
+
+**Area way:** ∫ from 45° to 180° of sin = 1.707 ✓.
+
+**What about the next period?** Current ends at 315°; then the diode blocks until 360°; from then on it starts at 0°: peak 20 A and conduction 360° in all following periods: therefore the text says "first cycle".
+
+**Closing at other moments:** 5 ms (90°): 10 A; 10 ms (180°) or later: nothing until the next positive half: then 20 A. So the peak is at most 20 A.
+
+**Compare the inrush of a transformer:** there too the moment of switching decides: worst at zero voltage.
 :::remember **(V_m/ωL)(1 + cos θ₀).**
 ```
 
@@ -3812,6 +4008,23 @@ $2\times81.32\times\cos8.49° - 12(\pi - 0.296) = 160.85 - 34.14 = 126.71$
 $I_{avg} = 1.06$ A
 :::answer
 **About 1.06 A** (the nearest option in the GATE paper is 1.0 A).
+:::more **Water flows into a high tank only while the wave is above its edge.**
+
+**Wrong turns**
+- 57.5 as the peak: θ₁ = 12.0°.
+- (V_dc − 12)/R: negative current parts would be counted.
+- π in degrees.
+- One option "1.0" thought wrong: nearest is meant.
+
+**Other questions for the same circuit:** conduction 163°; peak current (81.3 − 12)/19.04 = 3.64 A; PIV = 81.3 + 12 = 93.3 V: the battery **adds** in the reverse half: often forgotten.
+
+**Charging time:** 60 Ah: about 57 h: trickle.
+
+**Power into the battery:** 12 × 1.06 = 12.7 W: average current counts there; heat in R: rms current²: about 1.71² × 19 = 56 W: a very bad charger! Modern ones use a coil instead of the resistor.
+
+**R chosen for a wanted current:** I = 126.71/(2πR): 5 A: 4.03 Ω.
+
+**With a bridge:** two humps: double: 2.12 A.
 :::remember **sin θ₁ = E/V_m.** Peak value of the secondary!
 ```
 
@@ -3829,6 +4042,22 @@ $2\times100\times\cos30° - 50(\pi - \pi/3) = 173.21 - 104.72 = 68.49$
 $I_{avg} = 1.09$ A
 :::answer
 **1.09 A.**
+:::more **The tank''s edge is at half the height of the wave:** only the upper cap flows.
+
+**Wrong turns**
+- 60° as turn-on: cos instead of sin.
+- 100/π = 31.8 V: "below 50, so no current at all": average against instantaneous value: a very instructive mistake.
+- E(π − 2θ₁) with θ₁ in degrees.
+
+**Conduction:** 120° = 6.67 ms. Peak current 5 A. PIV 150 V.
+
+**Estimate:** the cap: width 1/3 of the period, average height about 0.65 of 5 A: 1.09 ✓.
+
+**rms current:** 2.21 A or so: heat 49 W; battery gets 54.5 W; supply gives the sum 103 W; pf = 103/(70.7 × 2.21) = 0.66.
+
+**When E → V_m:** current → 0; E = 0: V_m/πR = 3.18 A ✓ formula: 200/62.8.
+
+**A bigger battery voltage** makes shorter, higher pulses: the same happens with the capacitor in each power supply: poor pf: today a PFC stage is required.
 :::remember **I = [2V_m cos θ₁ − E(π − 2θ₁)]/2πR.**
 ```
 
@@ -3859,6 +4088,20 @@ through D3, so **D3 conducts** and Z = 40 V
 it takes D2, so X = 20 V and D1 (20 V anode, 40 V cathode) is **off**
 :::answer
 S ON: D1 conducts, D2 and D3 are off. S OFF: D1 is off, D2 and D3 conduct.
+:::more **Water always takes the lowest outlet,** and once it flows there, the higher ones stay dry.
+
+**Wrong turns**
+- "All diodes with a positive voltage somewhere conduct".
+- D2 always, since 10 V or 20 V seem to push.
+- Current sources that "stop": a current source never stops: some path must be there.
+
+**Method for such puzzles:** (1) find each source current that needs a path, (2) list the possible ends with their voltages, (3) the lowest wins, (4) check that all others are in reverse.
+
+**Voltage of the sources:** S on: the 4 A source works between 10 V and 0; S off: 10 V → 20 V: it must lift: a real current source is a coil in a chopper.
+
+**What circuit is it?** Boost-like stages: the coils (4 A, 2 A) charge when S is on and push into the higher voltage when S is off: a two-stage (quadratic) boost converter with a single switch: "coil = current source, capacitor = cell": the usual trick for reading a converter.
+
+**Blocking voltages:** D3 40 V; D2 20 V; D1 20 V.
 :::remember **Current takes the lowest end.** Then check each diode.
 ```
 
@@ -3977,6 +4220,24 @@ $1.35\times415 = 560$ V
 $300$ Hz
 :::answer
 **About 560 V dc, with 300 Hz ripple.**
+:::more **Six men carry a beam in turns, always the tallest pair:** the beam hardly moves up and down.
+
+**Wrong turns**
+- 1.17V_L or 2.34V_L: 2.34 goes with the **phase** voltage: 2.34 × 239.6 = 560 ✓.
+- 2V_m/π.
+- 150 Hz.
+
+**Where does 1.35 come from?** 3√2/π: average of the top 60° of a sine with peak √2V_L.
+
+**Limits of the ripple:** highest 587 V, lowest 587 × cos 30° = 508: 13.4% from top to bottom; rms ripple only 4.2%: one can often leave out the filter.
+
+**Each diode:** 120° long; PIV = √2V_L = 587 V: low compared with the output (1.05 times): another advantage.
+
+**Current of a resistor load** never reaches zero.
+
+**Where?** Every frequency converter for motors begins with this bridge: 415 V → 560 to 587 V dc link.
+
+**With α:** 560 cos α: next chapter.
 :::remember **V_dc = 1.35V_L, ripple 6f.**
 ```
 
@@ -3990,6 +4251,21 @@ rms current in each diode.
 $I_{rms} = \sqrt{\tfrac13\times100^2}$
 :::answer
 **57.7 A.** (The 415 V is not needed. 33.3 A is the average; 81.6 A is the line rms.)
+:::more **Three guards share the day:** eight hours each.
+
+**Wrong turns**
+- 33.3 (average), 81.6 (line), 50.
+- 100/√2: single-phase bridge.
+
+**Why √?** Heat: 100² for a third of the time: 3333; root 57.7 ✓.
+
+**The line:** +100 for 120°, −100 for 120°, 0 for 120°: two thirds: 81.6 A. Fundamental: $\dfrac{\sqrt6}{\pi}\times100 = 78$ A; THD 31%; pf = 0.955 (α = 0). These four numbers (0.816, 0.78, 31%, 0.955) are worth learning.
+
+**Check by power:** 1.35 × 415 × 100 = 56 kW; √3 × 415 × 78 = 56 kW ✓.
+
+**Heat in a diode:** 1.0 V × 33.3 A (+ r × 57.7²): the average counts for the fixed drop, the rms for the resistance.
+
+**Harmonics:** no 3rd: 5th 20%, 7th 14%, 11th 9%: 1/n: the reason for 12-pulse circuits with star and delta secondaries.
 :::remember **avg I/3, rms I/√3, line I√(2/3).**
 ```
 

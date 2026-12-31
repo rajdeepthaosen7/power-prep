@@ -57,6 +57,20 @@ $0.8 \times 0.25 = 0.2$
 :::step Multiply by $v$.
 $0.2 \times 20 = 4$ V
 :::answer $\ans{e = 4\ \text{V}}$ in one conductor. Sense check: flux cut per second $= 0.8\ \text{T} \times (0.25 \times 20)\ \text{m}^2 = 4$ Wb/s, and 1 Wb/s is 1 V ✓. A real armature joins hundreds of such conductors in series to get hundreds of volts.
+:::more **A mower on a meadow:** the wider the blade, the faster the walk and the thicker the grass, the more is cut per second.
+
+**Wrong turns**
+- Speed put in rpm: only m/s; v = πDN/60.
+- Total length instead of the active length: the end connections lie outside the field.
+- Conductor moving **along** the lines: nothing is cut: 0 V.
+
+**From one bar to the machine:** 500 bars in 2 paths: 250 in series: 250 × 4 V = 1000 V at the peak; but not all bars stand under a pole: average field about 0.6 to 0.7 of the peak.
+
+**Change one thing:** with an angle of 30° between v and B: 2 V. Speed doubled: 8 V.
+
+**Large machines:** B is limited by iron (about 1 T in the gap), v by the strength of the rotor (about 80 m/s for dc): so only length and number of bars are left: this is why big machines are big.
+
+**Direction:** Fleming's right hand: thumb movement, first finger field, second finger emf.
 :::remember **e = Blv.**
 ```
 
@@ -70,6 +84,20 @@ $0.8 \times 50 = 40$
 :::step Multiply by $l$.
 $40 \times 0.25 = 10$ N
 :::answer $\ans{F = 10\ \text{N}}$ on each conductor (about the weight of 1 kg). Hundreds of conductors, each pushed at some radius from the shaft, add up to the motor's torque.
+:::more **A hand pushing on each rung of a wheel:** each push small, together a strong torque.
+
+**Wrong turns**
+- F = Bl/I.
+- Force along the field: it stands **across** both field and current.
+- Fleming's right hand for a motor: here it is the left.
+
+**To a torque:** 300 such bars at radius 0.15 m: 300 × 10 × 0.15 = 450 N·m (if all lay under poles).
+
+**Both at once:** in example 1 the bar moved at 20 m/s and gave 4 V; with 50 A it takes 200 W electrically; mechanically F·v = 10 × 20 = 200 W ✓. **EI = Fv:** the whole energy conversion in one line: neither the voltage nor the force comes alone.
+
+**In a generator** the same force acts **against** the movement: the turbine must push it: so a loaded generator is hard to turn, an unloaded one easy.
+
+**A practical point:** the force acts mainly on the teeth, not on the wire in the slot: so the insulation is not crushed.
 :::remember **F = BIl.**
 ```
 
@@ -110,6 +138,17 @@ $3 \times 0.5 = 1.5$ V
 :::step At 90°, $\sin 90° = 1$.
 $3 \times 1 = 3$ V
 :::answer $\ans{1.5\ \text{V at } 30°;\ 3\ \text{V at } 90°}$. At 0° and 180° it is 0 V, and at 270° it is −3 V. That is AC.
+:::more **A swing door in the wind:** full wind when it stands along, none when edge-on.
+
+**Wrong turns**
+- θ from the lines or from the plane? Here θ is between the **movement** and the field. If a question gives the angle of the coil's plane or its flux, cos may be right. At greatest flux the emf is zero.
+- 1.5 V for 90°: one side only.
+
+**By flux:** φ = BA cos ωt, e = ωBA sin ωt: with width w: v = ωw/2: 2Blv ✓.
+
+**Average of half a wave:** 2/π × 3 = 1.91 V: what a commutator with only two segments would give. With many coils side by side the ripple becomes small: with 20 segments per pole under 1%.
+
+**So the commutator** is a rotating rectifier: it turns the connection just when the emf goes through zero. A motor uses the same in reverse: an inverter: the "brushless dc motor" does it with transistors.
 :::remember **Inside every DC machine there is AC.**
 ```
 
@@ -164,6 +203,20 @@ $1000 \div 60 = 16.67$
 :::step Multiply. $\fx{f = PN/120}$
 $3 \times 16.67 = 50$ Hz
 :::answer $\ans{f = 50\ \text{Hz}}$, the same as the mains. Check: $6 \times 1000 / 120 = 50$ ✓. The armature core iron is magnetised back and forth at this frequency too, which is why it must be laminated (below).
+:::more **A child on a roundabout passes three pairs of parents (north, south) in each round.**
+
+**Wrong turns**
+- $\dfrac{NP}{60}$: 100 Hz: P is the number of poles, not of pairs.
+- "It is a dc machine: f = 0": outside yes, inside no.
+- Frequency of the poles' iron: they see a standing field: 0 (nearly): so poles need less lamination, only the pole shoes.
+
+**What follows from f?** Iron loss of the armature: hysteresis ∝ f, eddy ∝ f². Thin sheets of 0.35 to 0.5 mm.
+
+**Change one thing:** 4 poles, 1500 rpm: 50 Hz as well; 6 poles, 3000 rpm: 150 Hz: hot iron: fast machines have few poles.
+
+**The same formula** serves alternators and induction motors: $N_s = \dfrac{120f}{P}$. One formula, three chapters.
+
+**In degrees:** one round = 360° mechanical = 1080° electrical here: factor P/2.
 :::remember **f = PN/120.**
 ```
 

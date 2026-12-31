@@ -131,6 +131,20 @@ $6$ V
 $3$ A/s
 :::answer
 $\ans{3\text{ A/s}}$. The value of R did not matter at this instant, because no current flowed through it yet.
+:::more **Three people at a table:** two have said what they take (0 and 4), the third gets the rest.
+
+**Wrong turns**
+- 10/2 = 5: capacitor voltage forgotten.
+- R asked for: not needed.
+- 14/2: sign of 4 V: it has the same polarity as in normal charging: it helps against the source.
+
+**The other starting slope:** $\dfrac{dv_C}{dt} = \dfrac{i(0^+)}{C} = 0$: the voltage begins flat, the current with a slope: draw both so.
+
+**These two values** (i and its slope, or $v_C$ and its slope) are what fixes the two constants in every second-order solution. So this small example is the first step of each of the next ones.
+
+**With i(0) = 1 A and R = 3 Ω:** $v_L = 10 - 3 - 4 = 3$ V: 1.5 A/s: now R counts.
+
+**Parallel RLC:** KCL instead: $i_C = I - \dfrac{v}{R} - i_L$; $\dfrac{dv}{dt} = \dfrac{i_C}{C}$.
 :::remember **First moment: L takes what is left.**
 ```
 
@@ -163,6 +177,22 @@ $-3A_2 = -10$, so $A_2 = 10/3$
 $-40/3$
 :::answer
 $\ans{v_C = 10 - \tfrac{40}{3}e^{-t} + \tfrac{10}{3}e^{-4t}\text{ V}}$. Checks: at $t = 0$, $10 - 13.33 + 3.33 = 0$ ✓; at $t = \infty$, 10 V ✓. The current $i = C\,dv_C/dt = \tfrac{10}{3}(e^{-t} - e^{-4t})$ starts at 0, rises, and dies: it never reverses, so no oscillation.
+:::more **A door with a strong closer:** it comes back slowly and never swings through.
+
+**Wrong turns**
+- $A_1 + A_2 = 0$: end value forgotten.
+- $\alpha = \dfrac RL$.
+- One condition only.
+
+**Which root rules?** −1: the slow one: after 1 s the $e^{-4t}$ is only 2%. So approximately $10 - 13.3e^{-t}$: first order with 1 s: "dominant pole": R·C = 1.25 s: near.
+
+**When is the current largest?** $e^{-t} = 4e^{-4t}$: $t = \dfrac{\ln4}{3} = 0.46$ s: $\frac{10}{3}(0.63 - 0.157) = 1.57$ A.
+
+**By the characteristic equation:** $s^2 + 5s + 4 = (s + 1)(s + 4)$ ✓: written straight from $s^2 + \dfrac RLs + \dfrac{1}{LC}$.
+
+**Check of slope:** $\frac{40}{3} - \frac{40}{3} = 0$ ✓.
+
+**In control language:** $\dfrac{4}{(s + 1)(s + 4)}$, step 10: the same curve as in the time-response chapter.
 :::remember **ζ > 1: slow, no swing.**
 ```
 
@@ -185,6 +215,26 @@ $1 + A_1 = 0$, so $A_1 = -1$
 $A_2 - A_1 = 0$, so $A_2 = -1$
 :::answer
 $\ans{v_C = 1 - (1 + t)e^{-t}\text{ V}}$. Check: at $t = 0$, $1 - 1 = 0$ ✓; at $t = \infty$, 1 V ✓.
+:::more **The best door closer:** as fast as possible, but no bang.
+
+**Wrong turns**
+- $A_1e^{-t} + A_2e^{-t}$: two equal terms are only one: the t is needed.
+- $R = \sqrt{L/C}$: 2 forgotten (the parallel one is ½).
+
+**Current:** $i = te^{-t}$: largest at t = 1 s: 0.37 A.
+
+**How long does it need?** To 95%: $(1 + t)e^{-t} = 0.05$: t ≈ 4.7 s. The overdamped one with R = 5 would need about 14 s; a slightly underdamped one (ζ = 0.7) only about 3 s, with 5% overshoot: that is why engineers prefer 0.7 to 1.
+
+**Table**
+
+| R | ζ | behaviour |
+|---|---|---|
+| 0 | 0 | swings for ever |
+| 1 | 0.5 | 16% over |
+| 2 | 1 | critical |
+| 5 | 2.5 | slow |
+
+**Exact equality** never happens in reality: it is the border between two worlds. But a favourite exam number: "find R for critical damping".
 :::remember **R = 2√(L/C): critical.**
 ```
 
@@ -239,6 +289,22 @@ $0.163$
 $0.363$ ms
 :::answer
 $\ans{\text{underdamped},\ \zeta = 0.5}$, $\ans{\omega_0 = 10^4\text{ rad/s}}$; the capacitor voltage overshoots by about $\ans{16\ \%}$, first peak at 0.36 ms, ringing at 8660 rad/s. Cross-check: $\alpha = R/(2L) = 10/0.002 = 5000$, and $\alpha/\omega_0 = 0.5$ ✓.
+:::more **A swing in honey:** it goes over the goal once or twice.
+
+**Wrong turns**
+- ζ with $\sqrt{L/C}$: 50: then "overdamped": check: series: $\zeta = \dfrac R2\sqrt{\dfrac CL}$.
+- Overshoot of the **current** meant.
+- Ringing with ω₀ instead of $\omega_d$.
+
+**Overshoot to remember:** ζ = 0.2: 53%, 0.4: 25%, 0.5: 16%, 0.6: 9.5%, 0.7: 4.6%, 0.8: 1.5%.
+
+**With 100 V:** peak 116 V at 0.36 ms; then 97.3, 100.4: each half swing × 0.163.
+
+**Quality factor:** $Q = \dfrac{1}{2\zeta} = 1$.
+
+**How long does the ringing last?** Envelope $e^{-5000t}$: 5/5000 = 1 ms.
+
+**For critical damping:** R = 20 Ω. So this circuit has half of the critical resistance: ζ = ratio R/R_cr = 0.5 ✓: the quickest way to ζ.
 :::remember **ζ = 0.5: about 16% over.**
 ```
 
@@ -267,6 +333,22 @@ $1592$ Hz
 $200$ V
 :::answer
 $\ans{f \approx 1.59\text{ kHz}}$, $\ans{v_{C,\max} = 200\text{ V}}$. This is why a capacitor rated just above the supply voltage can fail in a lightly damped LC circuit.
+:::more **A weight on a spring, let go:** it falls to twice the depth where it would hang at rest.
+
+**Wrong turns**
+- 100 V: without swing.
+- $f = \omega_0$.
+- 141 V: √2: rms thinking.
+
+**Largest current:** $V\sqrt{\dfrac CL} = 100\times0.01 = 1$ A at the moment when $v_C = 100$ V.
+
+**Energy check:** source gives $Q\,V = 1\mu\times200\times100 = 20$ mJ; capacitor $\frac12\times1\mu\times200^2 = 20$ mJ ✓: nothing lost.
+
+**With a diode in series:** the current cannot come back: the capacitor stays at 200 V: a voltage doubler: used in forced commutation of thyristors.
+
+**Real life:** cables between a long inverter lead and the motor make the pulses double at the motor's terminals: insulation suffers: just this effect. And a capacitor bank switched on: up to twice the normal voltage for a moment.
+
+**With start voltage** −100 V: up to 300 V.
 :::remember **LC on DC: up to twice the voltage.**
 ```
 
@@ -315,6 +397,27 @@ $\sqrt{960\,000} = 980$ rad/s
 $0.5\times200 = 100\ \Omega$
 :::answer
 $\ans{\alpha = 200\text{ /s}}$, $\ans{\omega_0 = 1000\text{ rad/s}}$, $\ans{\zeta = 0.2}$ (underdamped). Critical damping needs $\ans{R = 100\ \Omega}$: **smaller** R gives **more** damping here. Check: $\zeta = \frac{1}{2\times500}\times200 = 0.2$ ✓.
+:::more **A leaking bathtub:** in parallel the resistor is a leak: a small leak (large R) hardly disturbs the waves.
+
+**Wrong turns**
+- $\alpha = \dfrac{R}{2L} = 1250$: the series formula: then overdamped: wrong world.
+- $R_{cr} = 2\sqrt{L/C} = 400$.
+
+**Table of the two worlds**
+
+| | series | parallel |
+|---|---|---|
+| α | R/2L | 1/2RC |
+| ω₀ | 1/√LC | the same |
+| R critical | 2√(L/C) | ½√(L/C) |
+| more damping | larger R | smaller R |
+| Q | ω₀L/R | R/ω₀L |
+
+**ζ by ratio:** $\dfrac{R_{cr}}{R} = \dfrac{100}{500} = 0.2$ ✓ (in series it is R/R_cr).
+
+**Q** = 500/200 = 2.5 = 1/(2 × 0.2) ✓.
+
+**How do I know which it is?** Switch off the source (voltage source: short; current source: open) and look at R, L and C: one loop: series; one pair of nodes: parallel. A series circuit with a resistor **across** the capacitor is neither: write the equation.
 :::remember **Series α = R/2L, parallel α = 1/2RC.**
 ```
 

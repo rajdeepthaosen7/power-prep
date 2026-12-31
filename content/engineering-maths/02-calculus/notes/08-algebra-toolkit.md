@@ -28,6 +28,20 @@ $x^2(x - 2) + 4(x - 2) = (x - 2)(x^2 + 4)$
 :::step Solve each factor.
 $x = 2$, $\;x^2 = -4 \Rightarrow x = \pm 2j$
 :::answer $\ans{2, \; 2j, \; -2j}$. The complex roots come as a conjugate pair, as they must with real coefficients.
+:::more **Sort the washing in pairs:** the same bracket appears twice.
+
+**Wrong turns**
+- x² = −4 → x = ±2.
+- Only 2 given.
+- Sign in the second pair: +4x − 8 = 4(x − 2) ✓.
+
+**If no pairs show:** guess a small divisor of the last number: ±1, ±2, ±4, ±8: test 2: 8 − 8 + 8 − 8 = 0 ✓; then divide.
+
+**Check by sum and product:** 2 + 2j − 2j = 2 = −b/a ✓; 2 · 4 = 8 ✓.
+
+**In control:** the root +2 lies in the right half: unstable; the signs + − + − show it: a change of sign in the coefficients betrays it at once. With all plus: x³ + 2x² + 4x + 8: roots −2, ±2j: on the edge: Routh: 2 · 4 = 8 ✓: inner product = outer product: the same factoring by pairs always works at this edge.
+
+**With the calculator:** GATE's has no root finder: such factoring is needed.
 :::remember **Real coefficients → complex roots in pairs.**
 ```
 
@@ -41,6 +55,22 @@ $\dfrac{6}{2} = 3$
 :::step Product $= -\dfrac{d}{a}$.
 $\dfrac{4}{2} = 2$
 :::answer $\ans{\text{sum } 3, \; \text{product } 2}$
+:::more **A family photo from which you read the total age without knowing the names.**
+
+**Wrong turns**
+- Division by a = 2 forgotten: 6 and 4.
+- Signs: −b/a, +c/a, −d/a: they alternate.
+- Product of a quadratic: +c/a; cubic: −d/a.
+
+**Sum of pairs:** c/a = 2.5. **Sum of squares:** 3² − 2 · 2.5 = 4 ✓ no roots needed.
+
+**One root known, others asked:** roots 2 and? test 2: 16 − 24 + 10 − 4 = −2: no.
+
+**Where used?** Matrices: sum of eigenvalues = trace, product = determinant: the same law; control: sum of the poles stays when gain changes (if at least two more poles than zeros): asymptotes.
+
+**Sum of reciprocals:** (c/a)/(−d/a) = 2.5/2 = 1.25.
+
+**Error check:** whenever you have found roots, add them: five seconds.
 :::remember **Sum −b/a, product −d/a (cubic).**
 ```
 
@@ -54,6 +84,22 @@ at least 1
 :::step $p'(x) = 3x^2 - 6 < 0$ for $0 < x < 1$, so $p$ only falls there.
 it crosses zero once
 :::answer $\ans{\text{exactly one root in } (0, 1)}$
+:::more **A river crossed on foot:** left bank, right bank: somewhere you were in the water.
+
+**Wrong turns**
+- "Cubic, so three roots here": three in all, but one in (0, 1).
+- Same signs at both ends → "no root": there may be two!
+- Ends themselves counted.
+
+**The other two:** p(2) = −2, p(3) = 11: one in (2, 3); p(−3) = −7, p(−2) = 6: one in (−3, −2) ✓ all three found by signs.
+
+**Nearer:** 6x ≈ 2: x ≈ 0.33; with x³: 0.3399: by one Newton step: 0.333 − (0.037)/(−5.67) = 0.3399 ✓.
+
+**Counting by turning points:** max at −√2: 7.66, min at √2: −3.66: different signs → three real roots.
+
+**Sturm or Descartes:** signs + − +: two or no positive roots ✓ two.
+
+**In GATE:** "f(0)f(1) < 0" + monotone = exactly one: two reasons: both must be given in thought.
 :::remember **Always falling → only once.**
 ```
 
@@ -65,6 +111,21 @@ $p(z) = z^2 + (1 + j)z + 1$. Can both roots be real?
 :::step Two real numbers always add up to a real number.
 but $-(1 + j)$ is not real
 :::answer $\ans{\text{No, the roots cannot all be real}}$. With complex coefficients the conjugate-pair rule does **not** apply.
+:::more **Two whole apples never make half a pear.**
+
+**Wrong turns**
+- "Roots come in conjugate pairs": then their sum would be real: also impossible here.
+- Discriminant (1 + j)² − 4 = 2j − 4: complex: its root is needed for exact roots: not asked.
+
+**Could one of them be real?** Put z = x real: x² + x + 1 + jx = 0: imaginary part: x = 0; then 1 = 0: no. So neither is real: a stronger answer.
+
+**Method:** for a real root both parts, real and imaginary, must vanish at the same x: a useful trick.
+
+**Product 1:** so |z₁||z₂| = 1: if one lies inside the unit circle, the other lies outside.
+
+**When do such polynomials appear?** In rotating-frame equations of machines (space vectors) and digital filters for complex signals: rare: but GATE used it to test whether the rule's **condition** is known.
+
+**Lesson:** each rule has a small print: "with real coefficients".
 :::remember **Pairs only with real coefficients.**
 ```
 
@@ -85,6 +146,22 @@ $x^2 + (5 - x)^2 = 13 \Rightarrow 2x^2 - 10x + 12 = 0$
 :::step Divide by 2 and factor.
 $(x - 2)(x - 3) = 0$
 :::answer $\ans{(2, 3) \text{ or } (3, 2)}$. Both give $x + y = 5$ and $4 + 9 = 13$.
+:::more **Two numbers with known sum and known sum of squares:** a riddle for children.
+
+**Wrong turns**
+- (x + y)² = x² + y²: 25 ≠ 13.
+- (5 − x)² = 25 − x².
+- Only one pair.
+
+**Shorter by the product:** 2xy = 25 − 13 = 12: xy = 6: numbers with sum 5 and product 6: 2 and 3 ✓: no quadratic written.
+
+**Difference:** (x − y)² = 13 − 12 = 1: ±1 ✓.
+
+**In a picture:** a line cuts a circle of radius 3.61: distance of the line from the centre 5/√2 = 3.54 < 3.61: two points; at x² + y² = 12.5 they touch: x = y = 2.5: the smallest possible sum of squares for a given sum.
+
+**In our subject:** P and pf questions: R + r known, losses known; two loads with sum and product; economic loading.
+
+**Always test** both equations at the end: ✓.
 :::remember **x + y and x² + y² → a quadratic.**
 ```
 
@@ -98,6 +175,20 @@ $(y - 2) + y = 6$
 :::step Solve.
 $y = 4$, $\sqrt x = 2$, $x = 4$
 :::answer $\ans{x = 4, \; y = 4}$
+:::more **A wrapped parcel:** feel its shape before you open it.
+
+**Wrong turns**
+- √x = 2 − y: negative for y > 2: for y ≥ 2 it is y − 2.
+- x = (6 − y)² put in: y² − 4y + 4 = 36 − 12y + y²: 8y = 32: y = 4 ✓: also short here, as y² cancels.
+- √x = ±: the root sign means the non-negative one.
+
+**If y < 2 were allowed:** 2 − y + y = 2 = 6: impossible: so there is only the one solution; the condition was only a help.
+
+**Typical places of |a|:** √(x²) = |x|; √(1 − sin 2x) = |sin x − cos x|: when integrating from 0 to π/2 this must be cut at π/4: 2(√2 − 1) = 0.83: without bars 0: a real exam trap.
+
+**Hidden squares to know:** a² ± 2ab + b²; x² + 1/x² = (x + 1/x)² − 2: for x + 1/x = 3: 7.
+
+**Rms calculations** use the same.
 :::remember **√(a²) = |a|.**
 ```
 
@@ -120,6 +211,20 @@ The circles $x^2 + y^2 = 4$ and $(x - 3)^2 + y^2 = r^2$ cut orthogonally. Find $
 :::step Orthogonal: $d^2 = r_1^2 + r^2$.
 $9 = 4 + r^2$
 :::answer $\ans{r = \sqrt5}$
+:::more **Two gears that meet at a right angle:** each one's tangent goes through the centre of the other.
+
+**Wrong turns**
+- d = r₁ + r₂: touching from outside: r = 1.
+- r = 5: root forgotten.
+- d² = 9: d = 3 ✓.
+
+**Where do they meet?** Subtract: 6x − 9 = 4 − 5: x = 4/3, y = ±1.49. Test of the right angle: (4/3, 1.49)·(4/3 − 3, 1.49) = −2.22 + 2.22 = 0 ✓.
+
+**Meaning in fields:** field lines and equipotential lines always cross at right angles: for two parallel wires both families are circles: exactly such pairs. In the Smith chart too: circles of constant r and x.
+
+**General form** x² + y² + 2gx + 2fy + c: condition 2g₁g₂ + 2f₁f₂ = c₁ + c₂: 0 = −4 + (9 − r²) ✓ r² = 5.
+
+**Position of circles:** d > r₁ + r₂: apart; = : touch; between: two points; d < |r₁ − r₂|: one inside the other.
 :::remember **d² = r₁² + r₂².**
 ```
 
@@ -131,6 +236,20 @@ Find the line through the meeting points of $x^2 + y^2 = 1$ and $(x - 1)^2 + y^2
 :::step Expand the second: $x^2 - 2x + 1 + y^2 = 1$. Subtract the first.
 $-2x + 1 = 0$
 :::answer $\ans{x = \tfrac12}$. Both meeting points lie on it: $\left(\tfrac12, \pm\tfrac{\sqrt3}{2}\right)$.
+:::more **Two soap bubbles press together:** the wall between them is flat.
+
+**Wrong turns**
+- Equations added.
+- y-values not found, if they are asked: ±0.866.
+- Used when the circles do not meet: then the line still exists ("radical axis"), but no common points.
+
+**By symmetry:** equal circles with centres 0 and 1: the line is the perpendicular in the middle: x = ½ ✓: no calculation.
+
+**Length of the common chord:** √3 = 1.73. **Common area:** 2π/3 − √3/2 = 1.23: a well-known lens.
+
+**For unequal circles** the line is nearer to the smaller one, still perpendicular to the line of centres.
+
+**The method in general:** subtracting two equations removes the nonlinear part: GPS does just this: distance equations (spheres) subtracted: linear equations for the place. And three-antenna or fault location with travelling waves: the same trick.
 :::remember **Circle − circle = the common line.**
 ```
 

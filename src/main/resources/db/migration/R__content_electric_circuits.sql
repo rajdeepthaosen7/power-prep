@@ -11587,6 +11587,20 @@ $25/10 = 2.5$
 $2\times2.5 = 5$ A
 :::answer
 5 A. We did not need to know any resistor value. Sense check: 2.5 times the push, 2.5 times the flow ✓.
+:::more **A recipe for 4 people cooked for 10:** everything × 2.5. No one asks how the salt works.
+
+**Wrong turns**
+- 2 + 15 = 17 or 2 + 1.5: added instead of scaled.
+- Power scaled by 2.5 too: power goes with the **square**: 6.25 times.
+
+**When is scaling not allowed?**
+- There is a second source that stays as it was: then only **its own share** stays.
+- A diode or a lamp whose resistance changes.
+- A dependent source is no problem: it scales too.
+
+**Change one thing:** source turned round: −2.5 times: −5 A: just the sign.
+
+**The clever use:** you may choose the answer first: suppose the last resistor has 1 A, walk back to the source, then scale (ladder lesson). And in the laboratory: test a 400 V machine at 40 V and multiply the currents by ten, as long as the iron is not saturated: saturation is where linearity ends in real machines.
 :::remember **One source: just scale.**
 ```
 
@@ -11663,6 +11677,16 @@ $3\times\dfrac{4}{6} = 2$ A downward
 $2 + 2 = 4$ A
 :::answer
 4 A downward in the 2 Ω. Check with the nodal answer above: $V_A = 8$ V, and $8/2 = 4$ A ✓. Also look at the 4 Ω: with 12 V alone it carries 2 A towards A; with 3 A alone it carries 1 A away from A. Net $2 - 1 = 1$ A towards A, and indeed $(12 - 8)/4 = 1$ A ✓.
+:::more **Two people push a cart:** note what each does alone, then add.
+
+**Wrong turns**
+- Voltage source left in as a gap (opened) or current source as a wire: just turned round. Think: 0 V = wire, 0 A = gap.
+- Divider for the 3 A with 2 Ω on top: 1 A: that is the share of the 4 Ω.
+- Powers added: $2^2\times2 + 2^2\times2 = 16$ W, but the truth is $4^2\times2 = 32$ W.
+
+**Is superposition the quickest way here?** No: one node, one equation: $\dfrac{V - 12}{4} + \dfrac V2 = 3$: V = 8. It pays when the question asks for "the share of each source" or when the sources have different frequencies: then it is the **only** way.
+
+**Change one thing:** the 3 A source turned round: 2 − 2 = 0 A: V_A = 0: the 12 V source delivers 3 A, and all of it goes into the current source. Such zero cases are favourite exam questions: "for which I is the current zero?"
 :::remember **V off: short. I off: open.**
 ```
 
@@ -11690,6 +11714,18 @@ $1 + 0.4 = 1.4$ A
 $1 - 0.4 = 0.6$ A down
 :::answer
 1.4 A down; 0.6 A down if the 4 V source is reversed. Check by nodal analysis: $\dfrac{V-10}{2} + \dfrac{V-4}{2} + \dfrac{V}{4} = 0$; multiply by 4: $2V - 20 + 2V - 8 + V = 0$, so $5V = 28$, $V = 5.6$ V, and $5.6/4 = 1.4$ A ✓.
+:::more **Two brothers carrying water to the same bucket:** if one turns round, he takes away.
+
+**Wrong turns**
+- 14 V in one loop: the sources are not in series.
+- 3 + 1.2 = 4.2 A: source currents added instead of their shares.
+- Reversed: 1.4 → −1.4: only **one** source is turned.
+
+**Millman:** $V = \dfrac{10/2 + 4/2}{\frac12 + \frac12 + \frac14} = \dfrac{7}{1.25} = 5.6$ V ✓; reversed: $\dfrac{5 - 2}{1.25} = 2.4$ V: 0.6 A ✓. Quickest.
+
+**What does the 4 V battery do?** $(4 - 5.6)/2 = -0.8$ A: it is charged by the 10 V one. In superposition: 1.2 A out (own) minus 2 A in (from the other): −0.8 ✓: the shares of one branch may have different signs.
+
+**The factor per volt:** 0.1 A for each volt of either source: $I = 0.1V_1 + 0.1V_2$: now any pair of voltages takes two seconds: 24 V and −6 V: 1.8 A. This is the thought of the next example.
 :::remember **Add with signs.**
 ```
 
@@ -11715,6 +11751,17 @@ $0.1\times(-10) = -1$ A
 $4 + (-1) = 3$ A
 :::answer
 3 A. Sense check: doubling $V_1$ doubles its 2 A to 4 A; reversing $V_2$ reverses its 1 A; $4 - 1 = 3$ ✓.
+:::more **A shop with two goods:** two bills tell you both prices; then you can calculate any shopping basket.
+
+**Wrong turns**
+- 2 + 1 = 3 by chance the same number: with other values it fails: test V₁ = 20, V₂ = 10: 5 A.
+- −10 V treated as +10.
+
+**If the box has its own source inside:** $I = a_1V_1 + a_2V_2 + b$: then **three** tests are needed: the third with both at zero. GATE likes this: "with V = 0 the current is 1 A, with V = 10 it is 3 A; for V = 25?" b = 1, a = 0.2: 6 A. Scaling 3 × 2.5 = 7.5 would be wrong.
+
+**Tests that mix both:** (10, 10) → 4 A, (10, −5) → 1 A: two equations: $10a_1 + 10a_2 = 4$, $10a_1 - 5a_2 = 1$: $a_2 = 0.2$, $a_1 = 0.2$.
+
+**In control:** this is the transfer function idea: output = sum of (gain × input).
 :::remember **I = a₁V₁ + a₂V₂.**
 ```
 
@@ -11760,6 +11807,20 @@ $P = 9\times2 = 18$ W
 $(\sqrt2 + \sqrt8)^2 = (1.414 + 2.828)^2 = 4.243^2 = 18$ W
 :::answer
 18 W, **not** 2 + 8 = 10 W. If the currents were opposite: total $2i_1 - i_1 = i_1$, so $P = 2$ W.
+:::more **Two people push together:** the cart becomes three times as fast, its energy nine times.
+
+**Wrong turns**
+- 10 W: powers added.
+- $\sqrt2 + \sqrt8 = 4.24$ given as the power: square it.
+- Opposite: 8 − 2 = 6 W.
+
+**In the head:** 2 : 8 = 1 : 4, so currents 1 : 2; together 3: 9 × 2 = 18 ✓; opposite: 1: 2 W ✓.
+
+**The two possible answers** 18 and 2 always lie on both sides of the simple sum 10: difference $\pm2\sqrt{P_1P_2} = \pm8$ ✓. This cross term is what "adding powers" forgets.
+
+**When may powers be added?** If the cross term has the average zero: different frequencies, or dc with ac: next example. Or for two currents of the same frequency with 90° between them.
+
+**The same in sound and light:** two loudspeakers with the same tone may be four times as loud, or silent.
 :::remember **P = (√P₁ ± √P₂)².**
 ```
 
@@ -11787,6 +11848,20 @@ $I_{rms}^2 = 25$
 $I_{rms} = 5$ A
 :::answer
 50 W and 5 A rms. Note that $3 + 4 = 7$ A would be wrong: the two parts add like the sides of a right triangle, $\sqrt{3^2 + 4^2} = 5$ ✓.
+:::more **A steady wind and a swing:** the swing gains with the wind as much as it loses against it.
+
+**Wrong turns**
+- 7 A and 98 W.
+- 4 A as a peak: then rms 2.83: 16 W: read "rms" or "peak".
+- $18 + 32$ also when both parts are dc: no: then $7^2\times2$.
+
+**What do the meters show?** PMMC: 3 A (average). Moving iron and hot wire: 5 A. This is the usual second question.
+
+**General:** $I_{rms} = \sqrt{I_0^2 + I_1^2 + I_2^2}$ and so on with the rms value of each frequency. For $i = 3 + 4\sqrt2\sin\omega t + 2\sqrt2\sin3\omega t$: $\sqrt{9 + 16 + 4} = 5.39$ A.
+
+**With different impedances:** each frequency has its own X: calculate the current for each frequency separately, then add the powers. That is how harmonic questions are solved.
+
+**Ripple:** ac part ÷ dc part = 4/3 = 1.33.
 :::remember **Different frequencies: powers add, rms as √(a² + b²).**
 ```
 
@@ -11830,6 +11905,20 @@ $10/5.333 = 1.875$ A
 $1.875\times\dfrac{4}{4+2} = 1.25$ A
 :::answer
 1.25 A both times, even though the source currents (2.5 A and 1.875 A) are different ✓.
+:::more **A valley with an echo:** A hears B as loudly as B hears A, although the valley looks different from each side.
+
+**Why?** The resistance matrix is symmetric: $R_{12} = R_{21}$. $I_2 = \dfrac{V_1R_{12}}{\Delta}$: exchange 1 and 2: the same.
+
+**Wrong turns**
+- Expecting equal **source** currents.
+- Exchanging a voltage source and a **voltmeter**: not the theorem. Allowed pairs: V source ↔ ammeter, or I source ↔ voltmeter.
+- Directions forgotten: they are exchanged too.
+
+**Use:** case 2 was not necessary: 1.25 A at once. And GATE''s form: "10 V at port 1 gives 1.25 A in port 2. Now 40 V stand at port 2: current at port 1?" 5 A: reciprocity plus scaling.
+
+**Not reciprocal:** circuits with dependent sources, transistors, op-amps, diodes, gyrators.
+
+**In two-port language:** $z_{12} = z_{21}$, $AD - BC = 1$: next chapters.
 :::remember **Reciprocity: one source, only R, L, C.**
 ```
 
@@ -12031,6 +12120,22 @@ $\dfrac{2\times3}{2+3} = \dfrac{6}{5} = 1.2\ \Omega$
 $7\times1.2 = 8.4$ V in series with 1.2 Ω
 :::answer
 8.4 V in series with 1.2 Ω. Sense check: the answer lies between 6 V and 10 V, closer to 10 V because the 10 V branch has the smaller resistance ✓.
+:::more **Two taps, one bucket:** as currents they add without thinking.
+
+**Wrong turns**
+- 16 V with 5 Ω: series.
+- 8 V: the simple mean.
+- Weights turned round: $\dfrac{10\times2 + 6\times3}{5} = 7.6$: the **smaller** resistance has the greater weight.
+
+**Weighted mean:** $\dfrac{10\times3 + 6\times2}{5} = 8.4$ ✓.
+
+**Inside current at no load:** (10 − 6)/5 = 0.8 A flows round between the two batteries: they are never quite at rest: 3.2 W wasted: do not leave unequal batteries joined.
+
+**Which load gets the most power?** 1.2 Ω: $\dfrac{8.4^2}{4.8} = 14.7$ W.
+
+**Change one thing:** 6 V turned round: 5 − 2 = 3 A: 3.6 V with 1.2 Ω.
+
+**In series instead:** two current sources with parallel resistors one after another: first turn each into a voltage form, then add. Rule: parallel → current, series → voltage.
 :::remember **Parallel: as I sources. Series: as V sources.**
 ```
 
@@ -12054,6 +12159,20 @@ $8\ \Omega$
 $16/8 = 2$ A
 :::answer
 2 A. Check by nodal analysis at A, with the load path $2 + 4 = 6\ \Omega$: $\dfrac{V_A - 18}{3} + \dfrac{V_A}{6} + \dfrac{V_A}{6} = 2$; multiply by 6: $2V_A - 36 + V_A + V_A = 12$, so $V_A = 12$ V and the load current $= 12/6 = 2$ A ✓.
+:::more **Rolling up a carpet towards the load.**
+
+**Wrong turns**
+- Rolling up the load too: then its current is lost.
+- 2 A added to 18 V.
+- After the step "16 V with 2 Ω" the old 3 and 6 Ω still kept.
+
+**Same thing by Thevenin:** open at A: $V = \dfrac{6 + 2}{\frac13 + \frac16} = 16$ V, R = 2 Ω ✓: transformation is Thevenin in small steps.
+
+**Voltage at the load:** 8 V; at A: 12 V. Source current: (18 − 12)/3 = 2 A; 6 Ω: 2 A; from the current source 2 A: 2 + 2 = 2 + 2 ✓.
+
+**What load gets the most power?** Seen from B: 4 Ω: so it is already the best one: 16 W.
+
+**How many steps are sensible?** Up to three or four. For a circuit with branches beyond the load on both sides, roll up from both sides. If a **dependent** source is in the way, change to nodal analysis: the controlling branch must not be rolled up.
 :::remember **Change the form at each step towards the load.**
 ```
 
@@ -12109,6 +12228,21 @@ $4 + 2 = 6$ A
 $4$ A
 :::answer
 Load current 4 A in both cases: the 10 Ω makes no difference outside. Only the source works harder (6 A instead of 4 A) and gives 40 W more.
+:::more **A neighbour at the big river:** he takes his water, you do not notice.
+
+**Wrong turns**
+- Current divider with the source current as if it were fixed.
+- 10 ∥ 5 used for the load.
+
+**The twin:** resistor in series with an ideal current source: the current is fixed by the source: the resistor only changes the source''s voltage.
+
+**When is it NOT redundant?** If the question asks for the source''s current, the source''s power or this resistor''s own power: here 6 A, 120 W, 40 W. So cross it out only for the rest of the circuit.
+
+**In Thevenin:** source shorted → the resistor is shorted as well: vanishes from $R_{Th}$.
+
+**What if the source is dependent but ideal?** The same holds.
+
+**In real life:** the socket at home is nearly ideal: 0.2 Ω inside. A 2 kW heater (8.7 A) lowers it by 1.7 V: hardly seen.
 :::remember **Beside a V source or in series with an I source: redundant.**
 ```
 
@@ -12128,6 +12262,20 @@ $5\times2 = 10$ V
 $V_N = 4 + 10 = 14$ V
 :::answer
 $V_{TH} = 14$ V. Sense check: the current source pushes current "uphill" into N, so N must sit above the 4 V terminal ✓.
+:::more **Two decorations and one real step:** examiners hang resistors where they do nothing.
+
+**Wrong turns**
+- 5 A through the output 3 Ω as well: it has its own way only through the 2 Ω, and then through the ideal source.
+- 4 − 10 = −6 V: direction.
+- Voltage divider of 4 V between 2 and 3 Ω.
+
+**$R_{Th}$:** source shorted, current source open: from a: 3 Ω + 2 Ω = 5 Ω (the other 3 Ω is shorted). Norton: 14/5 = 2.8 A.
+
+**With superposition:** 4 V alone: 4 V at N (no current); 5 A alone: 10 V ✓.
+
+**Power of the 4 V source:** 5 A enter at its +; its own 3 Ω takes 1.33 A: so the source takes 3.67 A: 14.7 W: it is charged.
+
+**Reading habit for GATE:** before writing any equation, mark: (1) resistor across V source, (2) resistor in series with I source, (3) open or shorted parts. Often half of the picture is gone.
 :::remember **Open output: no current, no drop.**
 ```
 
@@ -12153,6 +12301,18 @@ $120 - 20 = 100$ V
 Y and Z are shorted together → $R_{TH} = 0$
 :::answer
 $V_{TH} = 100$ V, $R_{TH} = 0$. The resistors all sit across ideal sources, so they play no part (rule 1).
+:::more **Heights on a map:** W is the sea, X 100 m, Y 120 m, Z 20 m.
+
+**Wrong turns**
+- Adding: 140 V: signs of the way: from Z to W one goes **down** 20.
+- Searching for $R_{Th}$ with the drawn resistors: all are shorted by the ideal sources.
+- "R = 0, so infinite current": only if one really shorts Y and Z: then ideal sources fight: not a sensible circuit.
+
+**What does $R_{Th} = 0$ mean?** Any load gets the full 100 V: 10 Ω: 10 A, 1 Ω: 100 A.
+
+**Which source delivers what with a 10 Ω load?** The 10 A flow Z → W → X → Y: 100 V: 1000 W; 20 V (X-Y): 200 W; 20 V (W-Z): current goes from + to −: takes 200 W: total 1000 = $100^2/10$ ✓.
+
+**No Norton form exists,** since the short-circuit current is infinite: an exam sentence: "a network with $R_{Th} = 0$ has no Norton equivalent".
 :::remember **Only ideal V sources between: R_Th = 0.**
 ```
 
@@ -12315,6 +12475,20 @@ $9\ \Omega$
 $\dfrac{9}{9} = 1$ A
 :::answer
 $V_{Th} = 9$ V, $R_{Th} = 3\ \Omega$, $I_{load} = 1$ A. Now any other load is one line of work: a 3 Ω load takes $9/6 = 1.5$ A, a 15 Ω load takes $9/18 = 0.5$ A.
+:::more **A black box with two screws:** whatever is inside, it behaves like a battery with an inner resistance.
+
+**Wrong turns**
+- $V_{Th} = 12$ V: only without the 12 Ω.
+- $R_{Th} = 16$ or 4 Ω: with the source shorted both resistors join a and b.
+- Load left in while calculating the open voltage.
+
+**Direct check for 6 Ω:** 12 ∥ 6 = 4; 12/(4 + 4) = 1.5 A; share $\dfrac{12}{18}$: 1 A ✓.
+
+**When is it worth it?** For one single load the direct way is as quick. For several loads, for a variable load, for maximum power, for a diode or capacitor as the load: Thevenin wins clearly.
+
+**Three questions from the same box:** short-circuit current 3 A; largest power $\dfrac{81}{12} = 6.75$ W at 3 Ω; load for 4.5 V: 3 Ω (half the voltage = matched).
+
+**With a capacitor as load:** τ = 3C, end value 9 V: the whole transient question is solved.
 :::remember **V_Th open, R_Th with sources off.**
 ```
 
@@ -12334,6 +12508,20 @@ $3\ \Omega$
 $9/3 = 3\ \Omega$ ✓
 :::answer
 3 A in parallel with 3 Ω. Transform back: $3\times3 = 9$ V in series with 3 Ω ✓, the same as the Thevenin form.
+:::more **Same person, other clothes.**
+
+**Wrong turns**
+- $I_N = \dfrac{12}{16}$: the 12 Ω is shorted too.
+- $\dfrac{12}{3}$: source voltage over $R_{Th}$: it must be **V_Th**/R_Th.
+- $R_N$ in series.
+
+**Which is easier?** Look at the drawing: if a short removes branches (as here), start with $I_{sc}$. If the open end removes branches, start with $V_{oc}$. You need two of the three: $V_{oc}$, $I_{sc}$, $R_{Th}$: take the two easiest.
+
+**Load of 6 Ω:** $3\times\dfrac{3}{9} = 1$ A ✓.
+
+**In practice** nobody shorts a battery to measure $I_{sc}$: 12 V/0.05 Ω = 240 A. One measures two loads instead: next example.
+
+**With dependent sources** the ratio $V_{oc}/I_{sc}$ is often the quickest way to $R_{Th}$; but if both are zero (no independent source inside) one needs a test source.
 :::remember **I_N = V_Th/R_Th, the resistor is the same.**
 ```
 
@@ -12353,6 +12541,20 @@ $0.5/10 = 0.05\ \Omega$
 $12/0.6 = 20$ A
 :::answer
 12 V in series with 0.05 Ω; 20 A into 0.55 Ω. Sense check: at 20 A the terminal voltage is $12 - 20\times0.05 = 11$ V, and $11/0.55 = 20$ A ✓.
+:::more **The car''s lamp gets dim when the engine starts:** you see the inner resistance with your own eyes.
+
+**Wrong turns**
+- $\dfrac{11.5}{10} = 1.15$ Ω: that is the load.
+- 12/10.
+- 12/0.55 = 21.8 A.
+
+**From any two readings:** $R = \dfrac{V_1 - V_2}{I_2 - I_1}$, no open-circuit reading needed: (5 A, 11.75 V) and (10 A, 11.5 V): 0.05 Ω, $V_{oc} = 11.75 + 0.25 = 12$ ✓. GATE''s form: "10 Ω load takes 2 A, 20 Ω takes 1.5 A": $2(R + 10) = 1.5(R + 20)$: R = 20 Ω, V = 60 V.
+
+**Starting the engine:** 200 A: with 0.05 Ω only 2 V would be left. So a real starter battery must have about 0.01 Ω: at 0.05 Ω it is worn out: garages test just this.
+
+**Short-circuit current:** 240 A.
+
+**The same for a transformer or a generator:** its impedance in per cent says how much the voltage falls at full load, and how large the fault current is.
 :::remember **R_Th = lost volts ÷ amperes.**
 ```
 
@@ -12384,6 +12586,22 @@ $R_{Th} = 2.4 + 2.4 = 4.8\ \Omega$
 $\dfrac{2}{4.8 + 5.2} = \dfrac{2}{10} = 0.2$ A
 :::answer
 0.2 A from C to D. Sense check: if the bridge were balanced ($V_C = V_D$), $V_{Th}$ would be 0 and no current would flow, as it should ✓.
+:::more **The meter as a guest:** first look at the house without the guest.
+
+**Wrong turns**
+- $R_{Th} = (4 + 6) \parallel (6 + 4) = 5$: the source is shorted, so A and B are **one** point: 4 ∥ 6 on each side.
+- V_Th = 6 + 4.
+- Balance test: 4 × 4 ≠ 6 × 6 ✓ unbalanced.
+
+**Star-delta would take ten lines;** Thevenin five: for the middle branch always Thevenin.
+
+**With an ideal ammeter** (0 Ω): 2/4.8 = 0.417 A. With a voltmeter: 2 V.
+
+**Best galvanometer:** 4.8 Ω: then it gets the most power: sensitivity highest: exam sentence.
+
+**Small unbalance formula:** all arms R, one R + ΔR: $V_{Th} = \dfrac{V}{4}\cdot\dfrac{\Delta R}{R}$, $R_{Th} = R$: used in the measurements chapter.
+
+**Direction:** C is higher: the current flows C → D ✓: which tells you which arm is too large.
 :::remember **Unbalanced bridge: Thevenin seen by the meter.**
 ```
 
@@ -12409,6 +12627,22 @@ $50\times0.6 + j50\times0.8 = 30 + j40$
 $10 + 30 + j40 = 40 + j40$
 :::answer
 $Z_{Th} = 40\sqrt2\angle45^\circ = 56.6\angle45^\circ\ \Omega$. Adding magnitudes ($10 + 50 = 60$) would be wrong.
+:::more **Two mirror-image impedances:** what one lags, the other leads: together a plain resistor.
+
+**Wrong turns**
+- $Z_1 \parallel Z_2 = 5$: magnitudes only.
+- 10 + 50 = 60 at some angle.
+- Angles added in a sum.
+
+**$V_{Th}$ belongs to it:** $100\angle0° \times\dfrac{10\angle60°}{10} = 100\angle60°$ V: the divider with $Z_1 + Z_2 = 10$: the size stays 100 V: surprising, but right: each of the two has 100 V across it, and at ±60° they still add to 100: an equilateral triangle.
+
+**Best load:** $40 - j40$: power $\dfrac{100^2}{4\times40} = 62.5$ W.
+
+**Which form when?**
+- add, subtract: x + jy
+- multiply, divide: size and angle
+
+**Angles by heart:** 53.13° ↔ 3-4-5, 45° ↔ 1-1-√2, 30/60° ↔ 1-√3-2: examiners use nearly only these.
 :::remember **Never add the sizes of impedances.**
 ```
 
@@ -12430,6 +12664,18 @@ capacitive
 $1/(5\times0.667) = 1/3.33 = 0.3$ F
 :::answer
 A 2.38 Ω resistor in series with a 0.3 F capacitor: **a resistor and a capacitor**. ("Minimal" means no extra elements.)
+:::more **Two bricks are enough** to build any passive impedance at **one** frequency.
+
+**Wrong turns**
+- L = 0.667/5 = 0.133 H: positive sign needed.
+- $C = \dfrac{0.667}{5}$.
+- Two elements for all frequencies: the replacement holds only at 5 rad/s: at another frequency the original network behaves differently.
+
+**As a parallel pair instead:** $Y = \dfrac{1}{2.38 - j0.667} = \dfrac{2.38 + j0.667}{6.11} = 0.39 + j0.109$ S: 2.57 Ω in parallel with C = 0.0218 F: other values, same behaviour at this frequency. So read whether series or parallel is asked.
+
+**Series ↔ parallel is a frequent step:** $R_p = \dfrac{|Z|^2}{R_s}$, $X_p = \dfrac{|Z|^2}{X_s}$: 6.11/2.38 = 2.57 ✓, 6.11/0.667 = 9.16 Ω ✓.
+
+**If the imaginary part is zero:** one resistor: resonance.
 :::remember **−j: C. +j: L.**
 ```
 
@@ -12465,6 +12711,18 @@ $\Delta I = -1.5/10.5 = -0.143$ A
 $9/(3 + 7.5) = 9/10.5 = 0.857$ A
 :::answer
 The current falls by 0.143 A, from 1 A to 0.857 A, by both routes ✓.
+:::more **Instead of moving the table, push against it.** The change is described by one small source.
+
+**Wrong turns**
+- 1.5/9: the old total: the new resistance must be in the loop.
+- Original source left on: only the compensation source works.
+- +0.143: a larger resistance gives less current.
+
+**What is it good for?** Large networks: one line changes, one wants to know what happens elsewhere, without solving all again. In measuring: "how much does the ammeter change the current?" An ammeter with 0.5 Ω in the 9 Ω loop: $\Delta I = -\dfrac{1\times0.5}{9.5} = -0.053$ A: −5.3%.
+
+**Close relative: substitution theorem:** a branch may be replaced by a voltage source of its own voltage, or a current source of its own current: nothing else notices. The compensation theorem comes from it.
+
+**In exams** it appears as a one-mark statement question: linear, bilateral networks; the change is found with all original sources switched off.
 :::remember **ΔI = −I·ΔR ÷ (new total).**
 ```
 
@@ -12611,6 +12869,20 @@ $i_x = 4\times\dfrac{4}{6} = 2.67$ A
 $3.33 + 2.67 = 6$ A ✗
 :::answer
 $i_x = 4.5$ A. Keeping the dependent source in each sub-circuit gives the right answer; removing it gives 6 A, which is simply wrong.
+:::more **A shadow:** if you send the person home, the shadow goes too; you cannot send the shadow home alone.
+
+**Shorter equation:** the dependent source takes $0.5i_x = 0.25V_A$: like a resistor of 4 Ω. So the 2 Ω and the "4 Ω" and the real 4 Ω: total 1 S: $V_A = 5 + 4 = 9$ V ✓. A dependent source that depends on its **own** voltage may always be replaced by a resistor.
+
+**Wrong turns**
+- 6 A, as shown.
+- 0.5i_x taken as 0.5 A.
+- 20/4 forgotten on the right side.
+
+**Shares per source:** 2.5 A from the 20 V, 2 A from the 4 A: $i_x = 0.125V + 0.5I$: ready for any other values.
+
+**In exams nodal is faster** than superposition here (one equation against two). Superposition with dependent sources is asked mostly as a concept: "which sources are switched off?" → only the independent ones.
+
+**In amplifiers** the same: for the small-signal picture the battery is shorted, but $\beta i_b$ stays.
 :::remember **Switch off only independent sources.**
 ```
 
@@ -12659,6 +12931,19 @@ $V = 15I$
 $R_{Th} = V/I = 15\ \Omega$
 :::answer
 50 V in series with 15 Ω. If you wrongly switch off the dependent source you get only $2 + 10 = 12\ \Omega$.
+:::more **A door with a spring that pushes back the harder you press:** it feels stiffer than it is: the servant adds 3 Ω.
+
+**Seen at once:** a dependent voltage source $3i_x$ carrying just $i_x$ in the direction of the drop **is** a 3 Ω resistor: 2 + 3 + 10 = 15 ✓. If it helped instead: 2 − 3 + 10 = 9 Ω.
+
+**Wrong turns**
+- 12 Ω.
+- $V_{Th} = 50 + 3i_x$ with $i_x = 5$: the 5 A do not flow in the terminal branch.
+
+**Short-circuit check:** joined a-b: $i_x = -I_{sc}$; $I_{sc} = \dfrac{50}{15} = 3.33$ A: through 2 Ω, the source and against 10 Ω: P at 5 × 3.33 = 16.7 V: 50 − 10 × 3.33 = 16.7 ✓.
+
+**Why is one volt or one ampere a good test?** With I = 1 A the voltage is the resistance itself.
+
+**Most power:** $\dfrac{50^2}{60} = 41.7$ W at 15 Ω.
 :::remember **R_Th = V_test/I_test.**
 ```
 
@@ -12698,6 +12983,18 @@ $i_1 = 4/8 = 0.5$ A, so $I_{sc} = 7\times0.5 = 3.5$ A
 $28/3.5 = 8\ \Omega$ ✓
 :::answer
 28 V in series with 8 Ω, found two ways. Killing the dependent source would give $5 + 1 = 6\ \Omega$ and 20 V: both wrong.
+:::more **A servant whose master sits in another room:** he works even if nobody stands at the door (open output).
+
+**Wrong turns**
+- $V_{Th} = 20$: servant killed.
+- Test current: $i_1 = I$ ✓ only since the 4 A source is open; if another resistor stood beside the 5 Ω, only a share.
+- Sign of $2i_1$: + away from P: adds.
+
+**Compare the last two examples:** there the control was the terminal current: zero at open output, no share in $V_{Th}$. Here the control flows inside: share in both. Ask this question first: "is the control zero when the output is open?"
+
+**A useful trick:** 5 Ω and $2i_1$ together act like 7 Ω for the output voltage: $V_{Th} = 4\times7 = 28$ ✓, $R_{Th} = 7 + 1$ ✓.
+
+**In transistor circuits** just this: emitter resistor and $\beta i_b$: resistances look (1 + β) times larger or smaller. Next example.
 :::remember **Check: V_oc/I_sc must give the same R.**
 ```
 
@@ -12732,6 +13029,18 @@ $I = \dfrac{V}{100} + \dfrac{V}{200} = \dfrac{3V}{200}$
 $\dfrac{200}{3} = 66.7\ \Omega$
 :::answer
 66.7 Ω. The 5 kΩ path looks like $5000/50 = 100\ \Omega$, and 100 Ω in parallel with 200 Ω is 66.7 Ω ✓. Ignoring the source would give about 192 Ω.
+:::more **One worker calls 49 friends:** seen from outside, 50 people carry: the load per call is 50 times smaller.
+
+**Wrong turns**
+- 5000/49 = 102 Ω: the own current forgotten: 1 + 49.
+- 5000 × 50: that is seen from the **base** side.
+- 200 ∥ 5000 = 192.
+
+**The two-way rule:** resistances in the base branch look (1 + β) times **smaller** from the emitter; resistances in the emitter branch look (1 + β) times **larger** from the base. The whole transistor chapter lives from it: input resistance of an amplifier, output resistance of the emitter follower: $\dfrac{r_\pi + R_s}{1 + \beta}$.
+
+**Direction matters:** if the dependent source pushed the other way: (1 − 49): $-\dfrac{5000}{48} = -104$ Ω: negative: the circuit would be unstable. So always check that both currents go the same way.
+
+**Number check:** V = 1 V: 10 mA + 5 mA = 15 mA: 66.7 ✓.
 :::remember **R divided by (1 + β).**
 ```
 
@@ -12757,6 +13066,21 @@ $I = 0.2V - 0.3V = -0.1V$
 $\dfrac{V}{-0.1V} = -10\ \Omega$
 :::answer
 $-10\ \Omega$. The dependent source pushes in more current than the resistor can take, so the network sends current back out.
+:::more **A generous neighbour:** you ask for 2, he brings 3: you even have one left to give away.
+
+**Wrong turns**
+- +10: direction of the source.
+- $5 \parallel\dfrac{1}{0.3} = 2$ Ω: as if the source **took** current: then $I = 0.5V$.
+
+**As a resistor:** the source is $-3.33$ Ω; in parallel with 5: $\dfrac{5\times(-3.33)}{5 - 3.33} = -10$ ✓.
+
+**Is that possible in reality?** Yes: tunnel diode, op-amp circuits, an arc lamp: voltage falls while current rises. They feed oscillators: the negative resistance replaces the loss of the coil. Energy comes from a battery hidden behind the "dependent source".
+
+**Limits:** with 0.2v: exactly infinite resistance: an ideal current source of 0 A.
+
+**With a capacitor across it:** τ = −10C: a growing exponential: unstable: a two-mark idea.
+
+**In maximum power questions** with negative $R_{Th}$ the formula $V^2/4R$ is not valid.
 :::remember **Negative R: the source gives energy.**
 ```
 
@@ -12789,6 +13113,19 @@ $I = \dfrac{V_+}{r}$
 $I_{load} = \dfrac{R_2}{R_1 + R_2}\cdot\dfrac{V}{r}$
 :::answer
 The load current does not depend on the load: the circuit is a **current source** of $\dfrac{R_2V}{(R_1+R_2)r}$ (Norton form with $R_N = \infty$). It is also called a voltage-to-current converter.
+:::more **A water pump with a governor:** it opens the valve until exactly the wanted flow runs, whatever hose is attached.
+
+**Wrong turns**
+- Voltage follower or amplifier: the output **voltage** depends on the load here, the current not.
+- Load current through $R_1$, $R_2$: they are at the other input.
+
+**Numbers:** V = 10 V, $R_1 = R_2$, r = 1 kΩ: 5 mA. With a load of 1 kΩ: output 10 V; with 2 kΩ: 15 V: at a supply of 12 V the op-amp would stick at 12: the current source has a limit (compliance): a practical question.
+
+**How to recognise it:** ask what is held fixed: here the voltage on r. All that hangs in the feedback path gets the same current. If the load hung at the output to ground, a voltage source.
+
+**Where used:** 4 to 20 mA signals in power stations; LED drivers; the constant charging current of a capacitor for a straight saw-tooth.
+
+**$R_N = \infty$** is the sign of a current source, $R_{Th} = 0$ that of a voltage source.
 :::remember **Load in the feedback path: current source.**
 ```
 
@@ -12862,6 +13199,19 @@ $P = 2^2\times3 = 4\times3 = 12$ W
 $P = 1^2\times9 = 9$ W
 :::answer
 The most power (12 W $= 12^2/(4\times3)$ ✓) comes at $R_L = R_s = 3\ \Omega$. A smaller or a larger load both get less.
+:::more **Cycling:** in a very low gear you pedal fast without force, in a very high one hard without speed. In between lies the best power.
+
+**Did you see?** 1 Ω and 9 Ω give the same: since 1 × 9 = 3²: two loads with product $R_s^2$ get equal power. GATE: "a source gives equal power to 1 Ω and 9 Ω: inner resistance?" 3 Ω ✓ in one second.
+
+**Wrong turns**
+- Largest power at the largest current (0 Ω: 4 A, but 0 W).
+- Largest at the largest voltage (open).
+
+**Proof without calculus:** $P = \dfrac{V^2}{R_L + 2R_s + R_s^2/R_L}$: the sum $R_L + \dfrac{R_s^2}{R_L}$ is smallest when both parts are equal ✓: the same thought as in Kelvin''s law.
+
+**How flat is the top?** At $R_L = 2R_s$: 10.67 W: still 89%. So a mismatch of two does little harm.
+
+**Load voltage at the match:** half of V.
 :::remember **R_L = R_s: P = V²/4R_s.**
 ```
 
@@ -12925,6 +13275,15 @@ $30$ W lost inside
 $30 + 30 = 60$ W
 :::answer
 60 W (efficiency $30/60 = 50\%$).
+:::more **Half for the guest, half for the kitchen.**
+
+**Wrong turns**
+- 30 W, or 120.
+- "50% always inside the source": with a Thevenin circuit that stands for a larger network, the **real** losses are higher: the half is only true for the equivalent: if the original has parallel branches, the source gives more than 60 W. Read "single source with series resistance".
+
+**So why does no power station work at the match?** Half of all coal would heat the generators. There one wants efficiency: load resistance much larger than the inner one: 95% and more. Matching is for weak signals: antenna, loudspeaker, solar panel (its own MPPT), radio: where the power is small and precious.
+
+**Efficiency in general:** $\eta = \dfrac{R_L}{R_L + R_s}$: 3 : 1 gives 75% with ¾ of the largest power: a good compromise.
 :::remember **Match: 50% efficiency.**
 ```
 
@@ -12948,6 +13307,20 @@ $R_L = 3\ \Omega$
 $\dfrac{9^2}{4\times3} = \dfrac{81}{12} = 6.75$ W
 :::answer
 $R_L = 3\ \Omega$, 6.75 W. Note: the best load is **not** 4 Ω (the resistor next to the source) and not 12 Ω. It is what the load "sees" looking back.
+:::more **Ask what the load sees when it looks back.**
+
+**Wrong turns**
+- 4 Ω → load gets: $\dfrac{9^2\times4}{49} = 6.61$ W: nearly as much: so the options are close: calculate exactly.
+- $\dfrac{12^2}{4\times4} = 9$ W: source voltage used.
+- 12 ∥ load forgotten.
+
+**What does the source really give?** Load 4.5 V, 1.5 A; the 12 Ω: 0.375 A; source 1.875 A × 12 = 22.5 W: efficiency 30%, not 50% ✓ (see the note before).
+
+**Typical chain in GATE:** network → $V_{Th}$ → $R_{Th}$ → P: three small steps; the marks are lost in $R_{Th}$, mostly with a dependent source.
+
+**If the 12 Ω itself is the thing asked** ("which R across a-b"), then it is not part of the network: $R_{Th} = 4$. So first underline what is the load.
+
+**With two sources** find $V_{Th}$ by superposition or Millman, then the same.
 :::remember **Match to R_Th, not to the nearest resistor.**
 ```
 
@@ -12991,6 +13364,20 @@ $16.67^2\times3 = 277.8\times3 = 833$ W
 $\dfrac{100^2}{4\times3} = \dfrac{10000}{12} = 833$ W ✓
 :::answer
 $Z_L = 3 - j4\ \Omega$ (a resistor with a capacitor), 833 W.
+:::more **A swing set right:** coil and capacitor pass their energy to and fro between them and do not trouble the source any more.
+
+**Wrong turns**
+- $Z_L = Z_s$: $\dfrac{100}{10} = 10$ A: 300 W only.
+- $|Z_s| = 5$ Ω: 100²·5/(8² + 4²) = 625 W: right only for a pure resistor.
+- Peak instead of rms: with 100 V peak: 417 W.
+
+**This is resonance:** the loop has only resistance. Load voltage: $16.67\times5 = 83$ V, inner voltage the same.
+
+**Element:** at 50 Hz: $C = \dfrac{1}{314\times4} = 796$ µF.
+
+**If only the load''s X can be changed:** X = −4. If only R: next example. If R and X are both given limits, take the nearest.
+
+**In radio** exactly this is the "antenna matching". In power: a capacitor bank at the load compensates the line''s reactance only partly: for voltage, not for match.
 :::remember **Z_L = Z_s* (sign of j turned).**
 ```
 
@@ -13034,6 +13421,26 @@ $64 + 9 = 73$, so $P = 4V^2/73 = 0.0548\,V^2$
 $0.0625\,V^2$
 :::answer
 $R_L = 5\ \Omega$ = the magnitude of $Z_s$. It beats 4 Ω (the real part). The conjugate $4 - j3$ would give more, but it is not resistive, so it is not allowed here.
+:::more **A key that is too simple for the lock:** the best simple key is as long as the lock is deep.
+
+**Wrong turns**
+- 4 Ω: the real part.
+- 7 Ω: 4 + 3.
+- Power by $\dfrac{V^2}{4R}$: no: the formula belongs to the conjugate match.
+
+**Formula for this case:** $P = \dfrac{V^2}{2(R_s + |Z_s|)} = \dfrac{V^2}{18}$ ✓ 0.0556.
+
+**Three cases side by side** (V = 100):
+
+| load | P |
+|---|---|
+| conjugate 4 − j3 | 625 W |
+| best resistor 5 Ω | 556 W |
+| 4 Ω | 548 W |
+
+**If the load has a fixed X and a variable R:** $R_L = |Z_s + jX_L|$ = $\sqrt{R_s^2 + (X_s + X_L)^2}$: the general rule: all that cannot be changed counts as part of the source. With it every variation can be solved: for a fixed $X_L$, add it first.
+
+**With a transformer:** only the size of the load can be changed ($n^2$): again equal sizes: $n^2Z_L = |Z_s|$.
 :::remember **Only R allowed: R_L = |Z_s|.**
 ```
 
@@ -13061,6 +13468,17 @@ $10$ V
 $10^2/3 = 100/3 = 33.3$ W
 :::answer
 $R = 0$. (Using "$R_L = R_s$" here, to make the source side 3 Ω, would give only $10^2\times3/36 = 8.3$ W, which is wrong.)
+:::more **Who is being changed, the guest or the road?** If the guest is fixed, make the road as short as possible.
+
+**Wrong turns**
+- R = 6 Ω: 3 Ω in series: "matched".
+- R = ∞: 10²·3/81 = 3.7 W: the least.
+
+**Test at the ends:** for variable things on the source side the best is always at an end of the range: 0 or ∞. So try both ends: ten seconds.
+
+**A trap in the other direction:** a fixed resistor in series **with the variable load**: "find $R_L$ for most power **in $R_L$**": then the fixed one belongs to the source. And "for most power in both together": add both: other answer.
+
+**Example:** source 10 V, 2 Ω inside; load = 3 Ω fixed + R variable: most power in R: R = 5; most in the 3 Ω: R = 0; most in the pair: 3 + R = 2: impossible: R = 0. Three questions, three answers: read whose power is meant.
 :::remember **Matching only when the LOAD varies.**
 ```
 
@@ -13339,6 +13757,20 @@ $v_C(\infty) = 0$, all currents $= 0$
 :::answer
 $\ans{v_C(0^+) = 9\text{ V}}$, $\ans{i_C(0^+) = -1.5\text{ A}}$ (it jumped from 0), and everything ends at 0.
 Sense check: the capacitor **voltage** stayed at 9 V across the switching instant; its **current** jumped from 0 to −1.5 A. That is exactly the rule.
+:::more **A tank with a pipe:** the water level cannot jump, but the flow out of the pipe starts at once when you open the tap.
+
+**Wrong turns**
+- $v_C(0^+) = 12$ V: the capacitor sits beside the 6 Ω, so it only has the divider''s share.
+- $i_C(0^+) = 0$, "since nothing may jump": only the **voltage** of C (and the current of L) may not jump.
+- +1.5 A: sign: the capacitor now gives.
+
+**The rest of the story:** τ = 6 × 50 µ = 300 µs: $v_C = 9e^{-t/300\mu s}$; slope at the start: −9/300 µs = −30 000 V/s ✓.
+
+**Energy:** $\frac12\times50\mu\times81 = 2$ mJ, all burnt in the 6 Ω.
+
+**Was "by chance" really chance?** The 6 Ω keeps the voltage of the capacitor, so its current cannot jump either. Everything directly beside a capacitor keeps its voltage; everything in series with a coil keeps its current.
+
+**If the switch closes again later:** end 9 V, τ with 2 ∥ 6 = 1.5 Ω: 75 µs: quicker than the discharge.
 :::remember **C: voltage carries over. Its current may jump.**
 ```
 
@@ -13372,6 +13804,22 @@ $-12$ A/s
 :::answer
 $\ans{i_L(0^+) = 4\text{ A}}$, $\ans{v_L(0^+) = -24\text{ V}}$, $\ans{di_L/dt = -12\text{ A/s}}$ (the current starts to fall).
 Look at what happened: $v_L$ jumped from 0 to −24 V, **twice the supply voltage**. The current in the 6 Ω jumped from 0 to 4 A.
+:::more **A heavy flywheel suddenly braked:** it breaks whatever stands in its way.
+
+**Wrong turns**
+- +24 V: the current goes **up** through the 6 Ω: the bottom is +.
+- 12 V: "supply voltage".
+- $i_L(0^-) = \dfrac{12}{3 + 6}$: the coil is a wire and shorts the 6 Ω.
+
+**With 600 Ω instead of 6:** 2400 V! With nothing at all: thousands of volts: a spark at the switch. That is how a car''s spark plug works, and why a coil must never be opened carelessly.
+
+**The cure:** a diode beside the coil: then only 0.7 V. The price: the current needs longer to die.
+
+**Energy:** $\frac12\times2\times16 = 16$ J: ends as heat in the 6 Ω.
+
+**Voltage across the switch:** 12 + 24 = 36 V: the switch must stand this: a frequent second question.
+
+**General:** peak = $I_0R$; the larger the resistor, the higher the kick, the faster the end.
 :::remember **L: current carries over. Its voltage may jump: the spark.**
 ```
 
@@ -13398,6 +13846,26 @@ $i(\infty) = 1/R$
 $1$ V and $0$ V
 :::answer
 $\ans{v_R(0^+) = 0}$. Three more facts: the current **cannot oscillate** (oscillation needs both L and C, topic 3); it does **not** fall back to zero (it settles at $1/R$); and the inductor ends up storing $\tfrac12L(1/R)^2$, which is not zero.
+:::more **A heavy door:** you push with full force, at first it does not move; later it goes evenly.
+
+**Wrong turns**
+- $v_R(0^+) = 1$: that would be a capacitor in the place of the coil.
+- $i(\infty) = 0$: coil taken as a gap at the end.
+
+**Both parts exchange roles:**
+
+| | at 0⁺ | at the end |
+|---|---|---|
+| L (empty) | gap | wire |
+| C (empty) | wire | gap |
+
+The whole first lesson in one small table.
+
+**Curves:** $v_R = 1 - e^{-t/\tau}$, $v_L = e^{-t/\tau}$: at every moment their sum is 1 ✓. Output over R: low-pass: smooth. Output over L: high-pass: only the edge passes: a differentiator.
+
+**If the step is a short pulse** (shorter than τ): the current never gets far: this is the principle of a chopper.
+
+**Statement questions** like this one are frequent: go through "start, end, swing, energy" and cross out.
 :::remember **L: first a gap, at last a wire.**
 ```
 
@@ -13418,6 +13886,19 @@ $v_C = 20\times\dfrac{10}{10 + 10}$
 $20\times0.5 = 10$ V
 :::answer
 $\ans{i(0^+) = 2\text{ A}}$, $\ans{v_C(\infty) = 10\text{ V}}$. Trap: 20 V forgets the parallel resistor; 0 V is the value at $0^+$, not at $\infty$. (Topic 2 finds how fast it gets there: the time constant is 100 µs.)
+:::more **An empty bucket with a hole:** first it swallows all water, later it is just as full as inflow and hole allow.
+
+**Wrong turns**
+- 20 V, 0 V as shown.
+- 1 A at the start: 20/20: the capacitor shorts the lower 10 Ω.
+
+**Source current at the end:** 1 A: so it falls from 2 to 1 A: also a good question: $i = 1 + e^{-t/\tau}$.
+
+**Drawing three pictures** (before, just after, long after) costs one minute and gives start and end of **every** quantity in the circuit; with τ all formulas follow. So do not begin with a differential equation.
+
+**With an initial voltage** of 4 V on C: at 0⁺ it is a battery of 4 V: source current (20 − 4)/10 = 1.6 A; lower resistor 0.4 A; into C 1.2 A.
+
+**For a coil in the same place:** at 0⁺ gap: 1 A from the source, $v_L$ = 10 V; at the end a wire: 2 A, all through the coil. Just turned round.
 :::remember **Empty C: first a wire, at last a gap.**
 ```
 
@@ -13442,6 +13923,20 @@ $28$ V
 $28 - 24 = 4$ V
 :::answer
 $\ans{v_L(0^+) = 4\text{ V}}$. Trap: "an inductor is a short in DC, so $v_L = 0$". That was true only **before** switching. At $0^+$ the inductor is a current source, and its voltage can be anything.
+:::more **A photo of two memories:** 8 A and 24 V are carried over; everything else is calculated new.
+
+**Wrong turns**
+- 12 A all through the coil at once.
+- A drop in the 1 Ω before switching: no current there, no drop.
+- Forgetting $R_2$: node 24 V: $v_L = 0$: just the drop of 4 V over 1 Ω makes the answer.
+
+**How does it go on?** End: 12 A through the coil, node 36 V, $v_C = 36$. Series: R = 4 Ω, L and C in one loop: second order.
+
+**First slopes:** $\dfrac{di_L}{dt} = \dfrac4L$, $\dfrac{dv_C}{dt} = \dfrac4C$: from the same picture: GATE''s next step.
+
+**A check by power** at 0⁺: source 12 × 28 = 336 W; R₁: 192, R₂: 16, coil 8 × 4 = 32 (storing), capacitor 4 × 24 = 96 (storing): 336 ✓. Here even at 0⁺ the power balance must hold: a perfect test.
+
+**Order of work:** (1) $0^-$: only $i_L$ and $v_C$. (2) replace: L → current source, C → voltage source. (3) solve a plain dc circuit.
 :::remember **Before: i_L and v_C. After: everything else.**
 ```
 
@@ -13469,6 +13964,20 @@ $4t^3$
 $4t^3$
 :::answer
 $\ans{i(t) = 4t^3\text{ A}}$. Check by differentiating back: $L\,di/dt = 1\times12t^2$ ✓.
+:::more **Filling a bucket from a tap that you open more and more:** the level is the area under the flow curve.
+
+**Wrong turns**
+- $24t$: differentiated: that would be the **voltage** if the current were given.
+- $12t^3$.
+- L in the numerator: for L = 1 H one does not notice: with 2 H: $2t^3$.
+
+**Which way?** For L: v → i: integrate. i → v: differentiate. For C: i → v: integrate. v → i: differentiate. Coil and capacitor are twins with v and i exchanged.
+
+**Energy at t = 1 s:** $\frac12\times1\times4^2 = 8$ J; by $\int vi\,dt = \int48t^5dt = 8$ ✓.
+
+**With a start current** of 3 A: $4t^3 + 3$.
+
+**For pictures instead of formulas:** a rectangle of 5 V for 2 s on 1 H: 10 A; then 0 V: it **stays** 10 A (no resistance); then −5 V for 2 s: back to 0. In converters this "volt-second" area is the main tool: in steady state plus and minus areas are equal.
 :::remember **i = i₀ + area/L.**
 ```
 
@@ -13499,6 +14008,20 @@ $10$ V
 $20$ A/s
 :::answer
 $\ans{20\text{ A/s}}$. In symbols this is $V/L$: at the first instant R plays no part, because no current flows through it yet.
+:::more **The first second on the motorway:** air resistance only comes with speed. So at the start only the mass counts.
+
+**Wrong turns**
+- $\dfrac{10}{2}$: end value.
+- $\dfrac{V - IR}{L}$ with I = 5.
+- Using $\dfrac{di}{dt} = \dfrac{V}{L}$ later: at t = τ it is only 37% of it.
+
+**A picture to keep:** draw the starting slope as a straight line: it reaches the end value 5 A after exactly τ = 0.25 s: 20 × 0.25 = 5 ✓. So: slope = end value ÷ τ, in every first-order circuit.
+
+**With a start current of 2 A:** (10 − 4)/0.5 = 12 A/s: = (5 − 2)/0.25 ✓.
+
+**In protection:** the first rise of a fault current is V/L: that is why reactors are put in: they give the breaker time.
+
+**In choppers** the ripple is $\dfrac{V_L}{L}\times t$: the same formula.
 :::remember **Starting slope: V/L.**
 ```
 
@@ -13515,6 +14038,22 @@ $5\times10^{-3}$ A
 $500$ V/s
 :::answer
 $\ans{500\text{ V/s}}$, which is $V/(RC)$ in symbols.
+:::more **The same line, other names:** end value 5 V, τ = 10 ms: 5/0.01 = 500 V/s ✓.
+
+**Wrong turns**
+- C in µF not changed.
+- $\dfrac{V}{C}$.
+- 5 mA kept for all times: then it would be a straight ramp: only with a **current source**.
+
+**With a constant current** of 5 mA: 500 V/s for ever: 5 V after 10 ms: the saw-tooth generator.
+
+**Where does the slope matter?** dv/dt can fire a thyristor by mistake; a snubber of R and C keeps it low: $\dfrac{V}{RC}$ is just its formula.
+
+**Twin of the last example:** exchange L ↔ C, R ↔ 1/R, v ↔ i: 10/0.5 ↔ 5 mA/10 µF. If you know one of them, you know both.
+
+**With 2 V at the start:** (5 − 2)/0.01 = 300 V/s.
+
+**Second derivative:** $-\dfrac{500}{\tau} = -50\,000$ V/s²: next example''s pattern.
 :::remember **Starting slope: V/RC.**
 ```
 
@@ -13543,6 +14082,20 @@ $-80$ A/s²
 $-20/0.25 = -80$ A/s² ✓
 :::answer
 $\ans{-80\text{ A/s}^2}$.
+:::more **A runner who starts fast and tires:** speed grows, but less and less.
+
+**Where does it come from?** Differentiate the loop equation once: $L\,i'''' + R\,i'' = 0$ (V is constant) ✓: no need to know the solution.
+
+**Wrong turns**
+- 0: "since i′ is a number at 0⁺": a number has no slope: one must differentiate **before** putting in t = 0.
+- +80.
+- $\dfrac{V}{L^2}$.
+
+**By the solution:** $i = 5(1 - e^{-4t})$: $i'' = 20e^{-4t}$, $i'''' = -80e^{-4t}$ ✓.
+
+**For series RLC:** $L\,i'''' + R\,i'' + \dfrac{i}{C} = 0$: at 0⁺ with i(0) = 0: the same −R/L·i′: the capacitor does not matter yet. With i(0) ≠ 0 it does.
+
+**Method for all such questions:** (1) picture at 0⁺; (2) write KVL or KCL as an equation in time; (3) differentiate it; (4) put in the values at 0⁺. It looks frightening in the exam but is four small steps.
 :::remember **i″ = −(R/L)·i′.**
 ```
 
@@ -13714,6 +14267,24 @@ $6.32$ V
 $9.93$ V
 :::answer
 $\ans{\tau = 10\text{ ms}}$, $\ans{i(0) = 5\text{ mA}}$, $\ans{6.32\text{ V}}$ and $\ans{9.93\text{ V}}$. Sense check: after 5τ it is "practically full" ✓.
+:::more **Tea that cools down:** fast at first, then slower and slower: the same curve everywhere in nature.
+
+**Numbers to keep:** after 1, 2, 3, 4, 5 τ: 63, 86, 95, 98, 99.3%.
+
+**Wrong turns**
+- τ = R/C or V in it: τ does not depend on the voltage.
+- 10 × 0.368: that is what is **missing**.
+- kΩ × µF = ms ✓: 2 × 5 = 10 ms: a unit trick that saves all powers of ten.
+
+**Current at 10 ms:** 5 × 0.368 = 1.84 mA; resistor voltage 3.68: 6.32 + 3.68 = 10 ✓.
+
+**In between:** the time from 10% to 90% is 2.2τ = 22 ms: "rise time": used in electronics and control.
+
+**Discharge** with the same R: 10 → 3.68 V after 10 ms.
+
+**Half of it:** 0.69τ: 6.9 ms.
+
+**Where does it matter?** A 50 Hz half wave lasts 10 ms: with τ = 10 ms the capacitor smooths only a little: a filter should have τ five times larger.
 :::remember **τ = RC. 1τ: 63%, 3τ: 95%, 5τ: 99%.**
 ```
 
@@ -13773,6 +14344,22 @@ $2.59$ A
 $1.62$ V
 :::answer
 $\ans{\tau = 0.5\text{ s}}$, $\ans{i(1\text{ s}) = 2.59\text{ A}}$, $\ans{v_L = 1.62\text{ V}}$. KVL check: $4\times2.59 + 1.62 = 10.36 + 1.62 = 11.98 \approx 12$ V ✓.
+:::more **The cart again:** the heavier (L), the longer; the more friction (R), the sooner it reaches its (lower) end speed.
+
+**Wrong turns**
+- τ = LR = 8 s.
+- $3\times0.135$: this is what is missing.
+- Exponent $-\tau t$.
+
+**Time for 1.5 A:** half: 0.69 × 0.5 = 0.35 s.
+
+**Energy at 1 s:** $\frac12\times2\times2.59^2 = 6.7$ J; at the end 9 J.
+
+**Why "large R is quicker"?** The end value is smaller while the starting slope V/L is the same: so it is reached sooner. In practice: to make a relay or a stepper motor quick, one adds a resistor **and** raises the voltage: the same end current, smaller τ.
+
+**Two coils in series, not coupled:** L adds, τ larger.
+
+**Compare:** RC: large R slow. RL: large R fast. Units help: Ω·F = s, H/Ω = s.
 :::remember **τ = L/R: large R is quicker.**
 ```
 
@@ -13831,6 +14418,20 @@ $4e^{-3t}$ A
 $-24e^{-3t}$ V
 :::answer
 $\ans{i_L = 4e^{-3t}\text{ A}}$, $\ans{v_L = -24e^{-3t}\text{ V}}$. Check: $L\,di_L/dt = 2\times(-12e^{-3t}) = -24e^{-3t}$ ✓. And $v_L$ started from its $0^+$ value −24 V, **not** from its $0^-$ value 0.
+:::more **One heartbeat for the whole body:** all currents and voltages of a first-order circuit fade with the same τ. Only start and end differ.
+
+**Wrong turns**
+- R = 3 + 6 or 3 ∥ 6 = 2: the switch has cut off the 3 Ω.
+- Start value of $v_L$ from before switching: 0.
+- $e^{-t/3}$: τ turned round.
+
+**Resistor current:** $4e^{-3t}$ upwards; its power $96e^{-6t}$: note: **power** fades with τ/2. Total: 96/6 = 16 J ✓ = energy of the coil.
+
+**After what time is it practically over?** 5/3 = 1.7 s.
+
+**The universal formula** $x = x_\infty + (x_0 - x_\infty)e^{-t/\tau}$ is all you need for this whole lesson: ask for every quantity three numbers: start (at 0⁺!), end, τ.
+
+**If a switch closes again at t = 1/3 s:** new start 4/e = 1.47 A, new end, new τ: just apply it again piece by piece.
 :::remember **Only start, end and τ are needed.**
 ```
 
@@ -13859,6 +14460,21 @@ $100\times10^{-6}$ s $= 100\ \mu$s
 $10\left(1 - e^{-t/100\,\mu\text{s}}\right)$ V
 :::answer
 $\ans{\tau = 100\ \mu\text{s}}$, $\ans{v_C(t) = 10(1 - e^{-t/100\,\mu s})\text{ V}}$. Trap: taking only the series 10 Ω gives 200 µs. The parallel 10 Ω also drains the capacitor, so it counts.
+:::more **Two holes in the bucket''s wall:** through both of them water moves, so the level settles sooner.
+
+**Wrong turns**
+- 200 µs, or 20 Ω (series): 400 µs.
+- End value 20 V.
+
+**Thevenin says it all:** 10 V behind 5 Ω ✓: replace everything except the capacitor: then it is example 1 again.
+
+**Source current:** starts at 2, ends at 1: $1 + e^{-t/100\mu s}$.
+
+**When does it reach 5 V?** Half: 69 µs.
+
+**Discharge if the switch opens later:** the source is cut off: only the lower 10 Ω: τ = 200 µs: so charging and discharging have **different** time constants in the same circuit: a popular trap.
+
+**Which resistors count?** Stand on the capacitor, switch off the sources, look in: all resistors through which its charge could flow.
 :::remember **R in τ: seen from C, sources off.**
 ```
 
@@ -13877,6 +14493,20 @@ $R_{th} = 1.5\ \Omega$
 $0.67$ s
 :::answer
 $\ans{\tau = 2/3\text{ s}}$.
+:::more **Look with the coil''s eyes,** not with the source''s.
+
+**Wrong turns**
+- 3 Ω: all in series: 0.33 s.
+- From the source''s side one would see other combinations.
+- $R_{Th}/L$: 1.5: that is 1/τ: the pole at −1.5.
+
+**With numbers:** a source of 3 V in one of the parallel branches: $V_{Th} = 1.5$ V; end current 1.5/1.5 = 1 A: $i = 1 - e^{-1.5t}$.
+
+**Dependent source in the circuit:** $R_{Th}$ by a test source; if it becomes negative, the exponent grows: unstable: GATE has asked this.
+
+**Several coils or capacitors:** if they can be joined to **one**, the circuit is first order. Two capacitors with a resistor between them: second order. Test: how many independent start values can I choose?
+
+**For C:** τ = $R_{Th}C$; for L: τ = $L/R_{Th}$: with the same $R_{Th}$, seen from its terminals.
 :::remember **τ = L/R_Th.**
 ```
 
@@ -13899,6 +14529,21 @@ $3\ \Omega$
 $1$ s
 :::answer
 $\ans{\tau = 1\text{ s}}$. Trap: adding the two parallel inductors as $2 + 2 = 4$ H gives 6/3 = 2 s.
+:::more **One train with several wagons:** all move with the same speed: so one mass, one friction.
+
+**Wrong turns**
+- 4 H as shown; or 1.5 H (all parallel).
+- Leaving the current source in as a wire.
+
+**Is it allowed to join the two 2 H coils?** Yes, if both start with fitting currents. If their start currents differ, a circulating dc current may stay between them for ever (no resistance in this small loop): a finer point.
+
+**With mutual inductance** between the two 1 H coils (M = 0.5, aiding): 1 + 1 + 2 × 0.5 = 3 H, total 4 H: τ = 1.33 s; opposing: 1 H, total 2 H: 0.67 s.
+
+**End value:** all currents zero, since the source is gone.
+
+**Capacitors the other way:** in series $\dfrac{C_1C_2}{C_1 + C_2}$, parallel sum.
+
+**Quick look for the order of a circuit:** count L and C after joining: here 1.
 :::remember **Coils join like resistors.**
 ```
 
@@ -13925,6 +14570,20 @@ $v_C = V_2 + (V_1 - V_2)e^{-t/2RC}$
 $v_C = (V_2 - V_1)\left(1 - e^{-t/2RC}\right) + V_1$
 :::answer
 $\ans{v_C(t) = (V_2 - V_1)(1 - e^{-t/2RC}) + V_1}$. Check both ends: $t = 0$ gives $V_1$ ✓, $t = \infty$ gives $V_2$ ✓. If only one R were in the path, τ would be $RC$.
+:::more **A thermometer moved from a glass of water into tea:** it starts at the old temperature and creeps to the new one.
+
+**Wrong turns**
+- Start 0 V: the past is forgotten.
+- τ = RC: the second source has its own R.
+- $V_1e^{-t/\tau} + V_2$: test at t = 0: gives $V_1 + V_2$: wrong. The two-end test finds each such mistake in seconds.
+
+**With numbers:** $V_1 = 5$, $V_2 = 15$, 2RC = 1 s: $15 - 10e^{-t}$; zero crossing if $V_2 = -15$: $-15 + 20e^{-t} = 0$: t = ln(4/3) = 0.29 s.
+
+**Current at 0⁺:** $\dfrac{V_2 - V_1}{2R}$: it jumps.
+
+**Two separate parts:** $V_1e^{-t/\tau}$ (zero-input: the past) + $V_2(1 - e^{-t/\tau})$ (zero-state: the source) ✓: the same sum: words often used in signals and GATE.
+
+**Periodic switching** between two sources: after some cycles the start of one part is the end of the other: that is the ripple of a chopper.
 :::remember **v = end + (start − end)e^(−t/τ).**
 ```
 
@@ -13958,6 +14617,22 @@ $10$
 $23$ ms
 :::answer
 $\ans{t \approx 23\text{ ms}}$ (about 2.3τ). Sense check: between τ (63 %) and 3τ (95 %) ✓.
+:::more **Ten per cent left, one per cent left:** each factor of ten costs 2.3τ: 90%: 2.3, 99%: 4.6, 99.9%: 6.9.
+
+**Wrong turns**
+- $9 = 10e^{-t/\tau}$: that is the time to **fall** to 9 V: 1.05 ms.
+- log₁₀ without 2.303.
+- 0.9 × 5τ.
+
+**Useful logarithms:** ln 2 = 0.693, ln 3 = 1.1, ln 5 = 1.61, ln 10 = 2.3.
+
+**From one value to another:** from 4 to 8 V: gaps 6 and 2: ln 3 = 1.1τ = 11 ms ✓: one never needs t = 0.
+
+**The 555 timer** works between ⅓ and ⅔: charging: gaps ⅔ and ⅓: 0.693 RC; that is where its formula comes from.
+
+**Turned round:** "the voltage goes from 4 to 8 V in 11 ms: find C": τ = 11/1.1 = 10 ms.
+
+**UJT, thyristor firing, relay delay:** the same line with other gaps.
 :::remember **t = τ ln(gap at start ÷ gap now). To 90%: 2.3τ.**
 ```
 
@@ -13992,6 +14667,19 @@ $0.05$ J
 $0.05$ J
 :::answer
 $\ans{0.1\text{ J}}$ given, $\ans{0.05\text{ J}}$ stored, $\ans{0.05\text{ J}}$ lost as heat.
+:::more **A shop with a fixed price:** the battery takes 100 V for each coulomb; the capacitor, when still empty, could have been filled with nearly nothing. The difference is burnt.
+
+**Wrong turns**
+- "Smaller R, less loss": current larger, time shorter: the same loss.
+- 0.1 J stored.
+
+**Proof:** $\int\left(\dfrac VRe^{-t/\tau}\right)^2R\,dt = \dfrac{V^2}{R}\cdot\dfrac\tau2 = \frac12CV^2$ ✓: R cancels.
+
+**How can one save?** In two steps: first 50 V, then 100 V: loss 0.025 J: half. In many small steps: nearly nothing. Or by a **coil**: resonance charging: no loss at all: used in converters.
+
+**Charged from 50 to 100 V:** loss $\frac12C(\Delta V)^2$ = 0.0125 J: always with the **difference**.
+
+**Two capacitors joined:** loss $\frac12\dfrac{C_1C_2}{C_1 + C_2}(V_1 - V_2)^2$: the same rule: a favourite GATE question.
 :::remember **Half stored, half lost, for any R.**
 ```
 
@@ -14251,6 +14939,20 @@ $6$ V
 $3$ A/s
 :::answer
 $\ans{3\text{ A/s}}$. The value of R did not matter at this instant, because no current flowed through it yet.
+:::more **Three people at a table:** two have said what they take (0 and 4), the third gets the rest.
+
+**Wrong turns**
+- 10/2 = 5: capacitor voltage forgotten.
+- R asked for: not needed.
+- 14/2: sign of 4 V: it has the same polarity as in normal charging: it helps against the source.
+
+**The other starting slope:** $\dfrac{dv_C}{dt} = \dfrac{i(0^+)}{C} = 0$: the voltage begins flat, the current with a slope: draw both so.
+
+**These two values** (i and its slope, or $v_C$ and its slope) are what fixes the two constants in every second-order solution. So this small example is the first step of each of the next ones.
+
+**With i(0) = 1 A and R = 3 Ω:** $v_L = 10 - 3 - 4 = 3$ V: 1.5 A/s: now R counts.
+
+**Parallel RLC:** KCL instead: $i_C = I - \dfrac{v}{R} - i_L$; $\dfrac{dv}{dt} = \dfrac{i_C}{C}$.
 :::remember **First moment: L takes what is left.**
 ```
 
@@ -14283,6 +14985,22 @@ $-3A_2 = -10$, so $A_2 = 10/3$
 $-40/3$
 :::answer
 $\ans{v_C = 10 - \tfrac{40}{3}e^{-t} + \tfrac{10}{3}e^{-4t}\text{ V}}$. Checks: at $t = 0$, $10 - 13.33 + 3.33 = 0$ ✓; at $t = \infty$, 10 V ✓. The current $i = C\,dv_C/dt = \tfrac{10}{3}(e^{-t} - e^{-4t})$ starts at 0, rises, and dies: it never reverses, so no oscillation.
+:::more **A door with a strong closer:** it comes back slowly and never swings through.
+
+**Wrong turns**
+- $A_1 + A_2 = 0$: end value forgotten.
+- $\alpha = \dfrac RL$.
+- One condition only.
+
+**Which root rules?** −1: the slow one: after 1 s the $e^{-4t}$ is only 2%. So approximately $10 - 13.3e^{-t}$: first order with 1 s: "dominant pole": R·C = 1.25 s: near.
+
+**When is the current largest?** $e^{-t} = 4e^{-4t}$: $t = \dfrac{\ln4}{3} = 0.46$ s: $\frac{10}{3}(0.63 - 0.157) = 1.57$ A.
+
+**By the characteristic equation:** $s^2 + 5s + 4 = (s + 1)(s + 4)$ ✓: written straight from $s^2 + \dfrac RLs + \dfrac{1}{LC}$.
+
+**Check of slope:** $\frac{40}{3} - \frac{40}{3} = 0$ ✓.
+
+**In control language:** $\dfrac{4}{(s + 1)(s + 4)}$, step 10: the same curve as in the time-response chapter.
 :::remember **ζ > 1: slow, no swing.**
 ```
 
@@ -14305,6 +15023,26 @@ $1 + A_1 = 0$, so $A_1 = -1$
 $A_2 - A_1 = 0$, so $A_2 = -1$
 :::answer
 $\ans{v_C = 1 - (1 + t)e^{-t}\text{ V}}$. Check: at $t = 0$, $1 - 1 = 0$ ✓; at $t = \infty$, 1 V ✓.
+:::more **The best door closer:** as fast as possible, but no bang.
+
+**Wrong turns**
+- $A_1e^{-t} + A_2e^{-t}$: two equal terms are only one: the t is needed.
+- $R = \sqrt{L/C}$: 2 forgotten (the parallel one is ½).
+
+**Current:** $i = te^{-t}$: largest at t = 1 s: 0.37 A.
+
+**How long does it need?** To 95%: $(1 + t)e^{-t} = 0.05$: t ≈ 4.7 s. The overdamped one with R = 5 would need about 14 s; a slightly underdamped one (ζ = 0.7) only about 3 s, with 5% overshoot: that is why engineers prefer 0.7 to 1.
+
+**Table**
+
+| R | ζ | behaviour |
+|---|---|---|
+| 0 | 0 | swings for ever |
+| 1 | 0.5 | 16% over |
+| 2 | 1 | critical |
+| 5 | 2.5 | slow |
+
+**Exact equality** never happens in reality: it is the border between two worlds. But a favourite exam number: "find R for critical damping".
 :::remember **R = 2√(L/C): critical.**
 ```
 
@@ -14359,6 +15097,22 @@ $0.163$
 $0.363$ ms
 :::answer
 $\ans{\text{underdamped},\ \zeta = 0.5}$, $\ans{\omega_0 = 10^4\text{ rad/s}}$; the capacitor voltage overshoots by about $\ans{16\ \%}$, first peak at 0.36 ms, ringing at 8660 rad/s. Cross-check: $\alpha = R/(2L) = 10/0.002 = 5000$, and $\alpha/\omega_0 = 0.5$ ✓.
+:::more **A swing in honey:** it goes over the goal once or twice.
+
+**Wrong turns**
+- ζ with $\sqrt{L/C}$: 50: then "overdamped": check: series: $\zeta = \dfrac R2\sqrt{\dfrac CL}$.
+- Overshoot of the **current** meant.
+- Ringing with ω₀ instead of $\omega_d$.
+
+**Overshoot to remember:** ζ = 0.2: 53%, 0.4: 25%, 0.5: 16%, 0.6: 9.5%, 0.7: 4.6%, 0.8: 1.5%.
+
+**With 100 V:** peak 116 V at 0.36 ms; then 97.3, 100.4: each half swing × 0.163.
+
+**Quality factor:** $Q = \dfrac{1}{2\zeta} = 1$.
+
+**How long does the ringing last?** Envelope $e^{-5000t}$: 5/5000 = 1 ms.
+
+**For critical damping:** R = 20 Ω. So this circuit has half of the critical resistance: ζ = ratio R/R_cr = 0.5 ✓: the quickest way to ζ.
 :::remember **ζ = 0.5: about 16% over.**
 ```
 
@@ -14387,6 +15141,22 @@ $1592$ Hz
 $200$ V
 :::answer
 $\ans{f \approx 1.59\text{ kHz}}$, $\ans{v_{C,\max} = 200\text{ V}}$. This is why a capacitor rated just above the supply voltage can fail in a lightly damped LC circuit.
+:::more **A weight on a spring, let go:** it falls to twice the depth where it would hang at rest.
+
+**Wrong turns**
+- 100 V: without swing.
+- $f = \omega_0$.
+- 141 V: √2: rms thinking.
+
+**Largest current:** $V\sqrt{\dfrac CL} = 100\times0.01 = 1$ A at the moment when $v_C = 100$ V.
+
+**Energy check:** source gives $Q\,V = 1\mu\times200\times100 = 20$ mJ; capacitor $\frac12\times1\mu\times200^2 = 20$ mJ ✓: nothing lost.
+
+**With a diode in series:** the current cannot come back: the capacitor stays at 200 V: a voltage doubler: used in forced commutation of thyristors.
+
+**Real life:** cables between a long inverter lead and the motor make the pulses double at the motor''s terminals: insulation suffers: just this effect. And a capacitor bank switched on: up to twice the normal voltage for a moment.
+
+**With start voltage** −100 V: up to 300 V.
 :::remember **LC on DC: up to twice the voltage.**
 ```
 
@@ -14435,6 +15205,27 @@ $\sqrt{960\,000} = 980$ rad/s
 $0.5\times200 = 100\ \Omega$
 :::answer
 $\ans{\alpha = 200\text{ /s}}$, $\ans{\omega_0 = 1000\text{ rad/s}}$, $\ans{\zeta = 0.2}$ (underdamped). Critical damping needs $\ans{R = 100\ \Omega}$: **smaller** R gives **more** damping here. Check: $\zeta = \frac{1}{2\times500}\times200 = 0.2$ ✓.
+:::more **A leaking bathtub:** in parallel the resistor is a leak: a small leak (large R) hardly disturbs the waves.
+
+**Wrong turns**
+- $\alpha = \dfrac{R}{2L} = 1250$: the series formula: then overdamped: wrong world.
+- $R_{cr} = 2\sqrt{L/C} = 400$.
+
+**Table of the two worlds**
+
+| | series | parallel |
+|---|---|---|
+| α | R/2L | 1/2RC |
+| ω₀ | 1/√LC | the same |
+| R critical | 2√(L/C) | ½√(L/C) |
+| more damping | larger R | smaller R |
+| Q | ω₀L/R | R/ω₀L |
+
+**ζ by ratio:** $\dfrac{R_{cr}}{R} = \dfrac{100}{500} = 0.2$ ✓ (in series it is R/R_cr).
+
+**Q** = 500/200 = 2.5 = 1/(2 × 0.2) ✓.
+
+**How do I know which it is?** Switch off the source (voltage source: short; current source: open) and look at R, L and C: one loop: series; one pair of nodes: parallel. A series circuit with a resistor **across** the capacitor is neither: write the equation.
 :::remember **Series α = R/2L, parallel α = 1/2RC.**
 ```
 
@@ -14671,6 +15462,20 @@ $5.33\ \Omega$
 $28.1$ A
 :::answer
 No offset at $\ans{\theta = 45^\circ}$; maximum offset at $\ans{\theta = -45^\circ}$ (or 135°), starting at about 28 A. Trap: $\theta = 45^\circ$ is the angle that gives **zero** offset, not the largest.
+:::more **Jumping on a moving merry-go-round:** if you run along with the right speed, there is no jerk.
+
+**Wrong turns**
+- 45° for the largest: as shown.
+- θ = 0 "since the voltage is zero there": right only for a pure resistor. For a pure coil it is the worst moment.
+- Offset with R only: 150/3.77.
+
+**General:** offset = $-I_m\sin(\theta - \phi)$: 0 at θ = φ, largest at ±90° ✓.
+
+**It dies with** τ = L/R = 2.65 ms: after half a period (8.3 ms) only 4% are left: with φ = 45° the offset hardly matters. With φ near 90° (lines, transformers) it lasts for many cycles.
+
+**In three phases** the three angles differ by 120°: it is impossible to switch all without offset: at least one phase always gets a large one. Exam sentence.
+
+**For a pure resistor** φ = 0: never an offset: there is nothing to store.
 :::remember **θ = φ: no offset. θ = φ ± 90°: largest.**
 ```
 
@@ -14717,6 +15522,27 @@ $0.730$
 $17.2$ A
 :::answer
 $\ans{I_m = 9.95\text{ A}}$; worst angle about $\ans{-5.7^\circ}$; first peak about $\ans{17.2\text{ A} = 1.73\,I_m}$. Sense check: $X/R = 10$ is large, so the factor is well above 1 but below 2 ✓.
+:::more **A wave on a high tide:** the first crest stands on the tide; later the tide goes out.
+
+**Wrong turns**
+- 2 × 9.95 = 19.9: only without resistance.
+- $e^{-\pi X/R}$: turned round.
+- 9.95 × 1.73 with rms.
+
+**Second peak** (one period later): offset $e^{-0.942} = 0.39$: 13.8 A; after 5 cycles practically symmetric.
+
+**Factor by X/R**
+
+| X/R | factor |
+|---|---|
+| 3 | 1.35 |
+| 10 | 1.73 |
+| 14 | 1.8 |
+| 30 | 1.9 |
+
+**14 is the value behind the "1.8"** in the making current of breakers ✓: next example.
+
+**What does the first peak do?** Forces go with i²: 1.73² = 3 times the normal: bus bars and windings must stand this in the first 10 ms, long before any breaker opens. That is why it is calculated at all.
 :::remember **First peak up to 2, usually 1.8 times.**
 ```
 
@@ -14735,6 +15561,17 @@ $i = 10(1 - \cos314t)$ A
 $10\times2 = 20$ A
 :::answer
 $\ans{i = 10(1 - \cos314t)\text{ A}}$, swinging between 0 and $\ans{20\text{ A}}$, never negative. The normal peak is $V_m/(\omega L) = 314/31.4 = 10$ A, so the peak is exactly **doubled**, and the 10 A offset never dies (with $R = 0$, $\tau = L/R$ is infinite). Closing at the voltage peak instead ($\theta = 90^\circ = \phi$) would give $i = 10\sin314t$: no offset at all.
+:::more **A swing pushed only to one side:** it never comes back over the middle.
+
+**Wrong turns**
+- 10 A: the steady value.
+- $i = -10\cos314t$: the offset forgotten: at t = 0 this gives −10 A, but it must be 0.
+
+**By area:** the first half wave of voltage has the area $\dfrac{2V_m}{\omega} = 2$ V·s; divided by L = 0.1: 20 A ✓: at once.
+
+**A transformer at no load** is such a coil: flux instead of current: switched on at voltage zero the flux wants to be twice the normal: the iron saturates at 1.2 times: the magnetising current shoots up to 5 to 10 times the rated current: **inrush**. Full of second harmonic: by this the differential relay knows it is no fault. So this small example explains three exam topics.
+
+**Best moment to switch a coil:** at the voltage **peak**. Best moment for a capacitor: at the voltage **zero** (if empty). Modern breakers do this automatically.
 :::remember **L switched at voltage zero: double. At voltage peak: normal.**
 ```
 
@@ -14761,6 +15598,22 @@ Its rated making current.
 $51$ kA (peak)
 :::answer
 $\ans{51\text{ kA peak}}$. Equivalently, $1.8\times\sqrt2\times20 = 1.8\times28.3 = 51$ kA ✓.
+:::more **A door must not only be opened but sometimes closed against a crowd:** closing onto a fault is the harder job, since the first peak comes at once.
+
+**Wrong turns**
+- 28.3 kA: offset forgotten.
+- 51 kA rms: making current is always a **peak**.
+- 2.55 × MVA.
+
+**Why is breaking current smaller?** The contacts part after 2 to 5 cycles: by then the offset is mostly gone.
+
+**The full name plate:** 220 kV, 20 kA, 3 s: breaking capacity $\sqrt3\times220\times20 = 7621$ MVA; making 51 kA; short time: 20 kA for 3 s (heat: 1200 kA²s).
+
+**Turned round:** "making capacity 100 kA, symmetrical breaking?" 39.2 kA.
+
+**Where does 2.55 come from?** 1.8 × 1.414 = 2.546 ✓. (For 60 Hz 2.6.)
+
+**Isolators** may neither make nor break; load-break switches may **make** a fault but not break it: a nice interview question.
 :::remember **Making = 2.55 × breaking.**
 ```
 

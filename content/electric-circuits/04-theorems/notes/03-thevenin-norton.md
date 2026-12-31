@@ -91,6 +91,20 @@ $9\ \Omega$
 $\dfrac{9}{9} = 1$ A
 :::answer
 $V_{Th} = 9$ V, $R_{Th} = 3\ \Omega$, $I_{load} = 1$ A. Now any other load is one line of work: a 3 Ω load takes $9/6 = 1.5$ A, a 15 Ω load takes $9/18 = 0.5$ A.
+:::more **A black box with two screws:** whatever is inside, it behaves like a battery with an inner resistance.
+
+**Wrong turns**
+- $V_{Th} = 12$ V: only without the 12 Ω.
+- $R_{Th} = 16$ or 4 Ω: with the source shorted both resistors join a and b.
+- Load left in while calculating the open voltage.
+
+**Direct check for 6 Ω:** 12 ∥ 6 = 4; 12/(4 + 4) = 1.5 A; share $\dfrac{12}{18}$: 1 A ✓.
+
+**When is it worth it?** For one single load the direct way is as quick. For several loads, for a variable load, for maximum power, for a diode or capacitor as the load: Thevenin wins clearly.
+
+**Three questions from the same box:** short-circuit current 3 A; largest power $\dfrac{81}{12} = 6.75$ W at 3 Ω; load for 4.5 V: 3 Ω (half the voltage = matched).
+
+**With a capacitor as load:** τ = 3C, end value 9 V: the whole transient question is solved.
 :::remember **V_Th open, R_Th with sources off.**
 ```
 
@@ -110,6 +124,20 @@ $3\ \Omega$
 $9/3 = 3\ \Omega$ ✓
 :::answer
 3 A in parallel with 3 Ω. Transform back: $3\times3 = 9$ V in series with 3 Ω ✓, the same as the Thevenin form.
+:::more **Same person, other clothes.**
+
+**Wrong turns**
+- $I_N = \dfrac{12}{16}$: the 12 Ω is shorted too.
+- $\dfrac{12}{3}$: source voltage over $R_{Th}$: it must be **V_Th**/R_Th.
+- $R_N$ in series.
+
+**Which is easier?** Look at the drawing: if a short removes branches (as here), start with $I_{sc}$. If the open end removes branches, start with $V_{oc}$. You need two of the three: $V_{oc}$, $I_{sc}$, $R_{Th}$: take the two easiest.
+
+**Load of 6 Ω:** $3\times\dfrac{3}{9} = 1$ A ✓.
+
+**In practice** nobody shorts a battery to measure $I_{sc}$: 12 V/0.05 Ω = 240 A. One measures two loads instead: next example.
+
+**With dependent sources** the ratio $V_{oc}/I_{sc}$ is often the quickest way to $R_{Th}$; but if both are zero (no independent source inside) one needs a test source.
 :::remember **I_N = V_Th/R_Th, the resistor is the same.**
 ```
 
@@ -129,6 +157,20 @@ $0.5/10 = 0.05\ \Omega$
 $12/0.6 = 20$ A
 :::answer
 12 V in series with 0.05 Ω; 20 A into 0.55 Ω. Sense check: at 20 A the terminal voltage is $12 - 20\times0.05 = 11$ V, and $11/0.55 = 20$ A ✓.
+:::more **The car's lamp gets dim when the engine starts:** you see the inner resistance with your own eyes.
+
+**Wrong turns**
+- $\dfrac{11.5}{10} = 1.15$ Ω: that is the load.
+- 12/10.
+- 12/0.55 = 21.8 A.
+
+**From any two readings:** $R = \dfrac{V_1 - V_2}{I_2 - I_1}$, no open-circuit reading needed: (5 A, 11.75 V) and (10 A, 11.5 V): 0.05 Ω, $V_{oc} = 11.75 + 0.25 = 12$ ✓. GATE's form: "10 Ω load takes 2 A, 20 Ω takes 1.5 A": $2(R + 10) = 1.5(R + 20)$: R = 20 Ω, V = 60 V.
+
+**Starting the engine:** 200 A: with 0.05 Ω only 2 V would be left. So a real starter battery must have about 0.01 Ω: at 0.05 Ω it is worn out: garages test just this.
+
+**Short-circuit current:** 240 A.
+
+**The same for a transformer or a generator:** its impedance in per cent says how much the voltage falls at full load, and how large the fault current is.
 :::remember **R_Th = lost volts ÷ amperes.**
 ```
 
@@ -160,6 +202,22 @@ $R_{Th} = 2.4 + 2.4 = 4.8\ \Omega$
 $\dfrac{2}{4.8 + 5.2} = \dfrac{2}{10} = 0.2$ A
 :::answer
 0.2 A from C to D. Sense check: if the bridge were balanced ($V_C = V_D$), $V_{Th}$ would be 0 and no current would flow, as it should ✓.
+:::more **The meter as a guest:** first look at the house without the guest.
+
+**Wrong turns**
+- $R_{Th} = (4 + 6) \parallel (6 + 4) = 5$: the source is shorted, so A and B are **one** point: 4 ∥ 6 on each side.
+- V_Th = 6 + 4.
+- Balance test: 4 × 4 ≠ 6 × 6 ✓ unbalanced.
+
+**Star-delta would take ten lines;** Thevenin five: for the middle branch always Thevenin.
+
+**With an ideal ammeter** (0 Ω): 2/4.8 = 0.417 A. With a voltmeter: 2 V.
+
+**Best galvanometer:** 4.8 Ω: then it gets the most power: sensitivity highest: exam sentence.
+
+**Small unbalance formula:** all arms R, one R + ΔR: $V_{Th} = \dfrac{V}{4}\cdot\dfrac{\Delta R}{R}$, $R_{Th} = R$: used in the measurements chapter.
+
+**Direction:** C is higher: the current flows C → D ✓: which tells you which arm is too large.
 :::remember **Unbalanced bridge: Thevenin seen by the meter.**
 ```
 
@@ -185,6 +243,22 @@ $50\times0.6 + j50\times0.8 = 30 + j40$
 $10 + 30 + j40 = 40 + j40$
 :::answer
 $Z_{Th} = 40\sqrt2\angle45^\circ = 56.6\angle45^\circ\ \Omega$. Adding magnitudes ($10 + 50 = 60$) would be wrong.
+:::more **Two mirror-image impedances:** what one lags, the other leads: together a plain resistor.
+
+**Wrong turns**
+- $Z_1 \parallel Z_2 = 5$: magnitudes only.
+- 10 + 50 = 60 at some angle.
+- Angles added in a sum.
+
+**$V_{Th}$ belongs to it:** $100\angle0° \times\dfrac{10\angle60°}{10} = 100\angle60°$ V: the divider with $Z_1 + Z_2 = 10$: the size stays 100 V: surprising, but right: each of the two has 100 V across it, and at ±60° they still add to 100: an equilateral triangle.
+
+**Best load:** $40 - j40$: power $\dfrac{100^2}{4\times40} = 62.5$ W.
+
+**Which form when?**
+- add, subtract: x + jy
+- multiply, divide: size and angle
+
+**Angles by heart:** 53.13° ↔ 3-4-5, 45° ↔ 1-1-√2, 30/60° ↔ 1-√3-2: examiners use nearly only these.
 :::remember **Never add the sizes of impedances.**
 ```
 
@@ -206,6 +280,18 @@ capacitive
 $1/(5\times0.667) = 1/3.33 = 0.3$ F
 :::answer
 A 2.38 Ω resistor in series with a 0.3 F capacitor: **a resistor and a capacitor**. ("Minimal" means no extra elements.)
+:::more **Two bricks are enough** to build any passive impedance at **one** frequency.
+
+**Wrong turns**
+- L = 0.667/5 = 0.133 H: positive sign needed.
+- $C = \dfrac{0.667}{5}$.
+- Two elements for all frequencies: the replacement holds only at 5 rad/s: at another frequency the original network behaves differently.
+
+**As a parallel pair instead:** $Y = \dfrac{1}{2.38 - j0.667} = \dfrac{2.38 + j0.667}{6.11} = 0.39 + j0.109$ S: 2.57 Ω in parallel with C = 0.0218 F: other values, same behaviour at this frequency. So read whether series or parallel is asked.
+
+**Series ↔ parallel is a frequent step:** $R_p = \dfrac{|Z|^2}{R_s}$, $X_p = \dfrac{|Z|^2}{X_s}$: 6.11/2.38 = 2.57 ✓, 6.11/0.667 = 9.16 Ω ✓.
+
+**If the imaginary part is zero:** one resistor: resonance.
 :::remember **−j: C. +j: L.**
 ```
 
@@ -241,6 +327,18 @@ $\Delta I = -1.5/10.5 = -0.143$ A
 $9/(3 + 7.5) = 9/10.5 = 0.857$ A
 :::answer
 The current falls by 0.143 A, from 1 A to 0.857 A, by both routes ✓.
+:::more **Instead of moving the table, push against it.** The change is described by one small source.
+
+**Wrong turns**
+- 1.5/9: the old total: the new resistance must be in the loop.
+- Original source left on: only the compensation source works.
+- +0.143: a larger resistance gives less current.
+
+**What is it good for?** Large networks: one line changes, one wants to know what happens elsewhere, without solving all again. In measuring: "how much does the ammeter change the current?" An ammeter with 0.5 Ω in the 9 Ω loop: $\Delta I = -\dfrac{1\times0.5}{9.5} = -0.053$ A: −5.3%.
+
+**Close relative: substitution theorem:** a branch may be replaced by a voltage source of its own voltage, or a current source of its own current: nothing else notices. The compensation theorem comes from it.
+
+**In exams** it appears as a one-mark statement question: linear, bilateral networks; the change is found with all original sources switched off.
 :::remember **ΔI = −I·ΔR ÷ (new total).**
 ```
 

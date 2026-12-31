@@ -106,6 +106,22 @@ $e^{-2t}(e^{t} - 1) = e^{-t} - e^{-2t}$
 $\ans{z(t) = (e^{-t} - e^{-2t})\,u(t)}$.
 Sense check 1: $z(0) = 1 - 1 = 0$. The overlap at $t = 0$ has zero width, so the output must start at 0 ✓.
 Sense check 2: area of $z$ $= 1 - \tfrac12 = \tfrac12$, and area of $x$ × area of $h$ $= 1\times\tfrac12 = \tfrac12$ ✓ (the area rule, derived below).
+:::more **Two leaking tanks one after the other:** the second fills from the first and leaks itself: up, then down again.
+
+**In s in one line:** $\dfrac{1}{(s + 1)(s + 2)} = \dfrac{1}{s + 1} - \dfrac{1}{s + 2}$ ✓. In an exam always this way; the integral is for understanding.
+
+**Wrong turns**
+- $e^{-3t}$: multiplied.
+- Limits 0 to ∞: h(t − τ) is zero for τ > t.
+- u(t) forgotten.
+
+**Highest point:** slope zero: $e^{-t} = 2e^{-2t}$: t = ln 2 = 0.69 s: value 0.25.
+
+**If both are equal** ($e^{-t} * e^{-t}$): the formula gives 0/0: the answer is $te^{-t}$: from $\dfrac{1}{(s + 1)^2}$.
+
+**With a step:** $u * e^{-2t}u = \frac12(1 - e^{-2t})$: b = 0 in the formula ✓.
+
+**Order does not matter:** x * h = h * x: flip the simpler one.
 :::remember **e^(−at) * e^(−bt) = (e^(−at) − e^(−bt))/(b − a).**
 ```
 
@@ -137,6 +153,24 @@ $\dfrac{1.9^2 - 0.9^2}{2} = \dfrac{3.61 - 0.81}{2} = 1.4$
 $\dfrac{2^2 - 1.1^2}{2} = \dfrac{4 - 1.21}{2} = 1.395$
 :::answer
 Largest at $\ans{t = 3.5}$, value $\ans{1.5}$. Moving the window left brings in smaller values; moving it right loses part of the window past the end of $y$.
+:::more **Looking through a window of a moving train:** where is the view best?
+
+**Wrong turns**
+- t = 4: "y is largest at 4": then half of the window hangs over the edge: 0.875.
+- t = 2: the middle.
+- Largest value 2: the height of y, not an area.
+
+**Most negative:** at t = 0.5: −1.5: by symmetry. Zero at t = 2.
+
+**Range of z:** from −0.5 to 4.5: starts add, ends add ✓.
+
+**Total area:** area x × area y = 1 × 0 = 0 ✓.
+
+**The rule behind it:** convolution with a unit pulse = moving average. With a very narrow pulse of area 1 one gets y itself back: so δ is the "ideal window".
+
+**Discrete example of the same:** best sum of three neighbours in a row of numbers.
+
+**In GATE** such questions look heavy ("find the maximum of the convolution") but need only one drawing and one small area.
 :::remember **Pulse * y = area of y in the window.**
 ```
 
@@ -170,6 +204,17 @@ $y[3] = 3\times1 = 3$
 $y = 0$
 :::answer
 $\ans{y = 1, 3, 5, 3}$ at $n = 0, 1, 2, 3$. Length $= 3 + 2 - 1 = 4$ ✓. Sum of $y$ $= 12$, and (sum of $x$) × (sum of $h$) $= 6\times2 = 12$ ✓.
+:::more **Paper-strip method:** write x on one strip, h turned round on the other, slide.
+
+**Quicker: multiply like numbers without carrying:** 123 × 11 = 1353 ✓: y = 1, 3, 5, 3! It works for all short sequences; if a column gets above 9, just write it without a carry.
+
+**Wrong turns**
+- The second copy not shifted: 2, 4, 6.
+- Length 5.
+
+**Circular convolution** is something else: with N = 3: the tail (n = 3) falls back on n = 0: 1 + 3 = 4: 4, 3, 5. GATE mixes the two words: linear or circular (DFT)? With N ≥ 4 both agree.
+
+**What does h = 1, 1 do?** Sum of neighbours. Three times in a row: 1, 3, 3, 1: Pascal's triangle: repeated averaging comes near to a bell curve: a deep fact of statistics in a small example.
 :::remember **Length N + M − 1; sum of y = product of the sums.**
 ```
 
@@ -196,6 +241,19 @@ $y[1] = 2 - 2 = 0$
 $y[2] = -1$
 :::answer
 $\ans{y = 2, 3, 0, -1}$ at $n = -1, 0, 1, 2$. Sum check: $(2 - 1)\times(1 + 2 + 1) = 4$, and $2 + 3 + 0 - 1 = 4$ ✓.
+:::more **Start times add like departure and travel time:** the train leaves at −1, the trip begins at once: first arrival −1.
+
+**Wrong turns**
+- Output written from n = 0: 2, 3, 0, −1: right numbers, wrong place: a favourite option.
+- Length 5.
+
+**With an arrow:** mark n = 0 in each sequence: x = {2, −1↑}, h = {1↑, 2, 1}. In y the arrow stands under the second number: number of samples before the arrow adds: 1 + 0 = 1 ✓.
+
+**As polynomials with z⁻¹:** $(2z - 1)(1 + 2z^{-1} + z^{-2}) = 2z + 3 + 0 - z^{-2}$ ✓: the powers keep the places by themselves: the safest way.
+
+**In continuous time too:** x from −1 to 2, h from 3 to 5: y from 2 to 7.
+
+**A shift of one input** by k shifts the output by k: so you may first shift everything to 0 and put it right at the end.
 :::remember **Start = start of x + start of h.**
 ```
 
@@ -242,6 +300,22 @@ peak at $t = 1$
 $1$
 :::answer
 $\ans{\text{Peak} = 1}$ (a triangle of base 2, height 1).
+:::more **Two people with equal combs slide past each other:** the overlap grows evenly, then shrinks.
+
+**Wrong turns**
+- A box of width 2.
+- Peak 2, or ½.
+- Base 1.
+
+**With other sizes:** heights A, B and width T: peak A·B·T. For g of height 1 and width 2: triangle with peak **2** and base 4. This is the usual change in the question.
+
+**Unequal widths** (1 and 3): a trapezium: rises 1, flat 2, falls 1; height = the narrow width: 1.
+
+**In the frequency world:** box ↔ sinc, triangle ↔ sinc²: chapter 4: therefore this example is worth remembering.
+
+**With a third box:** still smoother, base 3, made of parabolas: each convolution makes a signal smoother and longer.
+
+**Area check:** 1 × 1 = ½ × 2 × 1 ✓.
 :::remember **Peak = full overlap; base = 2 widths.**
 ```
 
@@ -269,6 +343,20 @@ $\delta[n-1]*\delta[n] + \delta[n-1]*\delta[n-1] + \delta[n+1]*\delta[n] + \delt
 $\delta[n - 1] + \delta[n - 2] + \delta[n + 1] + \delta[n]$
 :::answer
 $\ans{h[n] = \delta[n-2] + \delta[n-1] + \delta[n] + \delta[n+1]}$.
+:::more **Two echoes one after another:** each copy of the first is copied again.
+
+**As polynomials:** $(z^{-1} + z)(1 + z^{-1}) = z^{-1} + z^{-2} + z + 1$ ✓ four ones from −1 to 2.
+
+**Wrong turns**
+- $\delta[n - 1]\cdot\delta[n + 1] = 0$: multiplied instead of convolved.
+- Shifts multiplied.
+- h₁ + h₂: that is for **parallel** systems.
+
+**Is it causal?** No: it has a value at n = −1, from h₁. In a cascade a delay could repair it: with one more δ[n − 1] all is ≥ 0.
+
+**Step response in the end:** 4 = 2 × 2 ✓ product of the dc gains.
+
+**Cascade:** convolve h, multiply H. **Parallel:** add both. **Order in a cascade:** free, as long as both are LTI: a point which is asked with a trap: a squarer and a delay-gain may not be exchanged.
 :::remember **δ[n − a] * δ[n − b] = δ[n − a − b].**
 ```
 
@@ -358,6 +446,21 @@ $\dfrac{t^2}{2}u(t)$
 $\dfrac{(t - 1)^2}{2}\,u(t - 1)$
 :::answer
 $\ans{y(t) = \dfrac{(t-1)^2}{2}\,u(t - 1)}$. A common wrong answer delays only the $u$ and not the $t^2$.
+:::more **A film started one minute later:** every scene comes one minute later, not only the first.
+
+**Wrong turns**
+- $\dfrac{t^2}{2}u(t - 1)$: it would start with a jump to ½.
+- $t\,u(t - 1)$: not integrated.
+
+**In s:** $\dfrac{1}{s^2}\cdot\dfrac{e^{-s}}{s} = \dfrac{e^{-s}}{s^3}$ ✓ → t²/2 delayed.
+
+**Value at t = 3:** 2. By area: h from 0 to 2: ½ · 2 · 2 = 2 ✓.
+
+**The same trap turned round:** $h = (t - 1)u(t)$ is **not** a delayed ramp: write it as $t\,u - u$: only $(t - 1)u(t - 1)$ is one. In Laplace questions this decides over right and wrong.
+
+**Both delayed** (h by 2, x by 1): output delayed by 3: delays add.
+
+**An input of a box from 1 to 2:** $\dfrac{(t - 1)^2}{2}u(t - 1) - \dfrac{(t - 2)^2}{2}u(t - 2)$: after 2 a straight line: t − 1.5.
 :::remember **Every t becomes t − 1.**
 ```
 
@@ -377,6 +480,19 @@ $y(2) = (1 - e^{-2}) - (1 - e^{-1})$
 $y(2) = e^{-1} - e^{-2} = 0.368 - 0.135 = 0.233$
 :::answer
 $\ans{y(1) = 0.632}$, $\ans{y(2) = 0.233}$: the output charges up while the pulse is on, then decays.
+:::more **A kettle switched on for one minute, then off:** it warms, then cools.
+
+**Wrong turns**
+- $y(2) = 1 - e^{-2}$: switch-off forgotten.
+- After t = 1 decay from 1 instead of from 0.632.
+
+**Shorter for t > 1:** $y = 0.632\,e^{-(t - 1)}$: y(2) = 0.632 × 0.368 = 0.233 ✓: start value × decay: like the transient chapter.
+
+**Narrow pulse, same area:** width 0.1, height 10: y(0.1) = 0.95: nearly 1: and then as h(t): that is why a short pulse can replace an impulse in the laboratory: "short" compared with τ.
+
+**Every box, staircase or triangle** can be built from steps and ramps: then only s(t) is needed. A periodic row of pulses: the same again and again until it repeats: chopper with RL load.
+
+**Area check:** ∫y = 1 × 1 = 1: first part: 1 − 0.632 = 0.368; second 0.632 ✓.
 :::remember **y = s(t) − s(t − 1).**
 ```
 
