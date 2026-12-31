@@ -1,0 +1,9 @@
+title: Reasoning rewritten as stories, all 3 lessons
+lines:
+  - A trainee detective learns which question to ask first in a series, a boy with a pencil learns directions, and a judge shows why your own knowledge is not evidence in statement questions.
+  - Nearly all the 2023 and 2024 APSC reasoning questions are solved inside, with the usual trap named.
+links:
+  - lesson: general-studies/reasoning/gs-re-series
+  - lesson: general-studies/reasoning/gs-re-directions
+  - lesson: general-studies/reasoning/gs-re-logic
+prs: [999]

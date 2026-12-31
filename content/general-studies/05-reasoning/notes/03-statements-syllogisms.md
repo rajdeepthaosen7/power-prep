@@ -1,163 +1,172 @@
-The APGCL syllabus lists "statement" and "verbal deduction" under aptitude, and APSC's 2024 GS paper for the Electrical Inspector post asked statement and conclusion and syllogism questions. These questions look like English, but they are logic. One rule runs through all of them: **use only what the statement says, never your own knowledge or opinion.**
+In every other lesson, knowing more helps you. In this one it **hurts** you. These questions look like English, or like general knowledge, and good students lose marks because they use what they know. Here you must behave like a judge.
 
-## Statement and conclusion
+> A judge may have seen the thief with her own eyes in the market. In court she still has to say, "Is it in the papers in front of me?"
 
-A **conclusion** follows only if it must be true whenever the statement is true. "Probably true" is not enough.
+That is the single rule of the lesson: **only what is on the paper.** We will sit in the court of Judge Barua for one day.
 
-```remember
-A conclusion does **not** follow when it:
-- adds a new fact the statement never gave;
-- goes too far: "all", "always", "only", "never" where the statement said "some" or "many";
-- is an opinion or a guess about the future the statement did not state.
+## Part 1: Does it follow? (Conclusions)
 
-A conclusion **follows** when it simply restates, or is the direct result of, what the statement says.
+First case. The paper says: *"Regular exercise keeps the body fit. Ravi exercises every morning."*
+
+- Lawyer I says: "So Ravi is fit."
+- Lawyer II says: "So only people who exercise are fit."
+
+The judge asks one question of each: **"Can the paper be true and your sentence still be false?"** If it can, the sentence does not follow.
+
+For I: exercise keeps the body fit, and Ravi does it. There is no way out. It follows. For II: maybe Rita never exercises and is still fit. The paper did not say no to that. So II falls. The little word ***only*** killed it.
+
+**Words that go too far:** *all, always, only, never, every, no one*. If the paper says *some* or *many* and the conclusion says *all*, throw it out. **Things that were added:** a reason, a future, an opinion that the paper did not give. *"Petrol price will go up next month"* does not tell you that *people will stop using cars*.
+
+```example Some, all and none
+Statement: "Some of the trains running today are late." Conclusions: I. All trains are late today. II. No train is on time today.
+:::given *some* trains are late
+:::find which conclusion follows
+:::idea Try to make the paper true and the conclusion false. If you can, it falls.
+:::step Suppose 3 trains of 20 are late. The paper is true.
+a possible world
+:::step In that world, I (all late) is false.
+I falls
+:::step In that world, 17 are on time. So II is false.
+II falls
+:::answer **Neither follows**
+:::remember You need only **one** possible world to break a conclusion.
 ```
 
-```example Statement and two conclusions
-:::given
-Statement: "Regular exercise keeps the body fit. Ravi exercises every morning."
-I: Ravi is fit. II: Only people who exercise are fit.
-:::find
-Which conclusion follows?
-:::step Conclusion I
-Exercise keeps the body fit, and Ravi exercises: so Ravi is fit. It follows.
-:::step Conclusion II
-"Only" goes too far: the statement never says that others cannot be fit. It does not follow.
-:::answer
-**Only I follows.**
+**When is it "either I or II"?** The paper says: *"Mohan will go either to Guwahati or to Shillong."* I: he goes to Guwahati. II: he does not go to Guwahati. You can't tell which. But one of them **must** be true, because there is no third way. So *either I or II*. Use this answer only when the two are exact opposites and neither is certain alone.
+
+## Part 2: What did the speaker not say? (Assumptions)
+
+Second case, and it is the other way round. A conclusion comes **after** the statement. An assumption lies **under** it, like the ground under a chair. You see only the chair.
+
+> A shop writes: "Use our toothpaste for whiter teeth."
+> Why would they write it, unless they believed that people *want* white teeth?
+
+They never said it. But take it away and the advertisement is foolish. So the test is: **suppose it is false. Does the statement become foolish?** If yes, it was assumed.
+
+- I. People want whiter teeth. If false, the advertisement is foolish → **assumed**.
+- II. Other toothpastes don't whiten teeth. If false, the advertisement is still fine → **not assumed**.
+
+*Notices* assume that people can read them and will follow them. *Advertisements* assume that people want the thing. And again the big words, *only, best, all*, are hardly ever assumed.
+
+```example A coaching centre
+"Join our coaching for sure success in the APSC exam." Assumptions: I. People want success in the APSC exam. II. Our coaching is the only coaching.
+:::given one advertisement
+:::find the hidden assumption
+:::idea Take each one away and see if the advertisement still stands.
+:::step Suppose nobody wants success in APSC.
+the advertisement is foolish, so I is assumed
+:::step Suppose there are ten other coaching centres.
+the advertisement still stands
+:::answer **Only I is implicit**
+:::remember *Implicit* means hidden inside. Conclusion: comes **after**. Assumption: lies **under**.
 ```
 
-The usual answer options are: only I follows; only II follows; either I or II follows; neither follows; both follow. **"Either I or II"** is right only when I and II are opposites of each other (one of them must be true, not both) and neither follows by itself.
+## Part 3: What should be done, and what caused it?
 
-## Statement and assumption
+**Course of action.** Villages are flooded. (I) Send relief. (II) Move all the villages to another district. A good step is one a sensible district officer would sign today: it **helps with this problem**, it **can be done**, and it is **not bigger than the problem**. So only I. "Ban all vehicles" to reduce traffic is the same kind of over-reaction as II.
 
-An **assumption** is what the writer takes for granted without saying it. Test it: if the assumption were false, would the statement stop making sense? If yes, it is implicit (it is assumed).
+**Cause and effect.** *Onion prices rose. Heavy rain spoiled the onion crop.* Put them on a time line. Which came **first**, and does it explain the other? Rain, then the price. If neither explains the other, look for a common parent: *schools were closed* and *trains were late* may both be children of the same fog.
 
-```example Advertisement
-:::given
-Statement: "Join our coaching for sure success in the APSC exam." (an advertisement)
-I: People want success in the APSC exam. II: Our coaching is the only coaching.
-:::find
-Which assumption is implicit?
-:::step Assumption I
-If nobody wanted success, the advertisement would be pointless. So I is assumed.
-:::step Assumption II
-The advertisement does not need to be the only coaching. Not assumed.
-:::answer
-**Only I is implicit.**
-```
+**A guess, or a decision with a reason?** In the EI paper of 2024 four people did something: Mr. Bhuyan took an umbrella **after checking the weather report**; Mr. Gupta left early **expecting a rally on the road**; Mr. Borah bought a phone **after reading many reviews**; Mr. Das buys lottery tickets on Sunday **because a friend said it is his lucky day**. Which one is *speculative*? The first three have evidence. A lucky day is no evidence. So **Mr. Das**.
 
-```remember
-- Advertisements assume that people want the thing and that the advertisement will reach and influence them.
-- Notices and orders ("Use the stairs during a fire") assume people will read and obey them.
-- Extreme words (only, all, always, best) are usually **not** assumed.
-```
+## Part 4: Circles instead of words (Syllogism)
 
-## Course of action and cause and effect
+The third case is strange. *"All cats are tables. Some tables are green."* The new clerk laughs. The judge does not. In this court, **if the paper says that cats are tables, they are tables.** The silly words are there on purpose, so that you can't use your knowledge.
 
-```remember
-- **Course of action:** follows if it is practical, solves or reduces the problem, and is not extreme. "Ban all vehicles" to cut traffic is too extreme; "improve public transport" follows.
-- **Cause and effect:** one event happened first and led to the other. "Heavy rain for three days" (cause) → "rivers flooded" (effect). Two events can also be effects of one common cause, or have no link at all.
-```
+More than two thousand years ago Aristotle saw that we get lost in such sentences because of the words. His idea was to look only at the **form**. Much later John Venn gave the easiest form: **draw a circle for each group.**
 
-## Syllogism
+There are only four kinds of sentences:
 
-A syllogism gives two (or more) statements about groups, then asks which conclusions must follow. Treat every statement as true, even when it sounds silly ("All cats are tables").
-
-The four kinds of statement:
-
-| Statement | Meaning | Venn picture |
+| Sentence | Picture | What you also get for free |
 |---|---|---|
-| All A are B | every A is inside B | A circle inside B |
-| No A is B | A and B do not touch | two separate circles |
-| Some A are B | at least one A is a B | circles overlap |
-| Some A are not B | at least one A is outside B | part of A outside B |
+| **All A are B** | A's circle sits inside B's | some A are B, **some B are A** |
+| **No A is B** | two circles apart | no B is A |
+| **Some A are B** | circles overlap | some B are A |
+| **Some A are not B** | a piece of A is outside B | nothing about B |
 
-```formula
-- All A are B → Some A are B, and Some B are A (both follow).
-- All A are B does **not** give All B are A.
-- No A is B → No B is A, Some A are not B, Some B are not A.
-- Some A are B → Some B are A.
-- Some A are not B → **nothing** about B (Some B are not A does not follow).
+The first line holds the most common trap. *All engineers are graduates.* So **some** graduates are engineers, yes. But **not** *all graduates are engineers*. A ring inside a box: every ring is in the box, but the box has other things too.
+
+**"Some" means "at least one".** It may even be all. In daily talk *some* means "not all". In this court it does not.
+
+```example The bag that need not touch
+Statements: All pens are books. Some books are bags. Conclusions: I. Some pens are bags. II. Some books are pens.
+:::given two statements
+:::find which conclusions follow
+:::idea Draw in such a way that the conclusion **fails**, if you can. If you can't, it follows.
+:::step Pens: a small circle inside books. Now draw bags so that they touch books but stay away from pens. It is possible.
+so I is not sure
+:::step All pens are books. So those books that are pens are there.
+II is sure
+:::answer **Only II follows**
+:::remember *Some* in the middle breaks the chain. A bag can touch the big circle and miss the small one.
 ```
 
-**How to solve:** draw the smallest Venn diagram that fits the statements. A conclusion follows only if it is true in **every** diagram you can draw. If you can draw even one diagram where it is false, it does not follow.
+Now the APSC one:
 
-```example All and Some
-:::given
-Statements: All pens are books. Some books are bags.
-I: Some pens are bags. II: Some books are pens.
-:::find
-Which conclusions follow?
-:::step Draw pens inside books
-The bags can overlap books without touching pens. So "Some pens are bags" is not certain.
-:::step Conclusion II
-All pens are books, so some books are pens. It follows.
-:::answer
-**Only II follows.**
+```example Four conclusions (EI 2024)
+Statements: 1. Some cubes are squares. 2. All squares are circles. Conclusions: (a) All cubes are circles. (b) Some circles are cubes. (c) Some circles are squares. (d) All squares are cubes.
+:::given some cubes are squares; all squares are circles
+:::find which follow
+:::idea Find the living thing that is in the middle: a cube that is also a square. Follow it.
+:::step There is at least one cube that is a square. All squares are circles, so it is a circle too.
+a circle that is a cube: (b) follows
+:::step Squares are inside circles. So some circles are squares.
+(c) follows
+:::step (a) says *all cubes*. We know only about some.
+falls
+:::step (d) says *all squares are cubes*. We know only that some are.
+falls
+:::answer **Only (b) and (c)**
+:::remember Follow **one real member** through the statements. That is quicker than many circles.
 ```
 
-```example All and All
-:::given
-Statements: All engineers are graduates. All graduates are voters.
-I: All engineers are voters. II: All voters are engineers.
-:::find
-Which conclusions follow?
-:::step Circles inside circles
-engineers ⊂ graduates ⊂ voters
-:::step Check
-I is true in the picture. II reverses an "all", which is never certain.
-:::answer
-**Only I follows.**
-```
+**With "No".** *No fruit is a vegetable. Some vegetables are green.* Follow one green vegetable. It is green, and it is not a fruit. So **some green things are not fruits** ✓. But *no green thing is a fruit*? A green guava can still be there. ✗
 
-```example No and Some
-:::given
-Statements: No fruit is a vegetable. Some vegetables are green.
-I: Some green things are not fruits. II: No green thing is a fruit.
-:::find
-Which conclusions follow?
-:::step The green vegetables
-Those green things are vegetables, and no vegetable is a fruit. So some green things are not fruits: I follows.
-:::step Conclusion II
-Green fruits (outside the vegetables) can still exist. II is not certain.
-:::answer
-**Only I follows.**
-```
+**The "either or" case.** *Some teachers are singers. Some singers are dancers.* I: some teachers are dancers. II: no teacher is a dancer. Neither is sure. But they are exact opposites, so one must be true: **either I or II**.
+
+**The opposite of "all" is not "none".** To break "All birds can fly" you need just one ostrich. So the exact opposite is "**Some birds cannot fly**". In the same way, the opposite of *no* is *some are*.
 
 ```watchout
-- "Some A are B" means **at least one**, possibly all. So "Some A are B" does not rule out "All A are B".
-- A **possibility** conclusion ("All bags being pens is a possibility") follows if you can draw at least one diagram where it is true and the statements do not forbid it.
-- When two conclusions are "Some A are B" and "No A is B" and neither follows alone, the answer is **either I or II** (exactly one of them must be true).
+If the question says "... is a **possibility**", the game changes. Now you don't need it in every picture. If you can draw even **one** picture where it happens, it is possible.
 ```
 
-## Verbal deduction and arrangements in words
+## Part 5: Who is the tallest?
 
-Some questions give a few facts in words and ask what must be true: who is tallest, who sits where, what comes first.
+The last case of the day is a quarrel about height. *A is taller than B. C is shorter than B. D is taller than A.* Don't hold it in the head. Make a ladder, with **the same sign everywhere**: change "C is shorter than B" into B > C.
 
-```example Who is tallest
-:::given
-A is taller than B. C is shorter than B. D is taller than A.
-:::find
-Who is the tallest?
-:::step Write the order
-D > A > B > C
-:::answer
-**D.**
+> D > A > B > C
+
+**Sometimes the ladder has two arms.** In EI 2024: Rabin and Rubul scored more than Haren. Paban scored more than Rubul. So Paban > Rubul > Haren, and Rabin > Haren. Is Haren the lowest? Everyone is above Haren, so **true**. But who is the *highest*? It can be Paban or Rabin. **Not known.** When two arms don't meet, don't join them yourself.
+
+**From both ends.** Anil is 12th from the top and 18th from the bottom. How many in the class? 12 + 18 counts Anil **twice**. So 30 − 1 = **29**.
+
+**When are the most people there?** An office has 20 people: 5 work from 8 to 2, 10 from 10 to 4, and 5 from 12 to 6. When are the computers used most? Draw three lines on a time line. All three lines overlap only from **12 to 2** (EI 2024).
+
+```example Overlap of three groups (EI 2024)
+Group one (5 people): 8 AM to 2 PM. Group two (10): 10 AM to 4 PM. Group three (5): 12 noon to 6 PM. When is the crowd the biggest?
+:::given three groups and their hours
+:::find the hours with the most people
+:::idea The latest start and the earliest end give the time when all are in.
+:::step Latest start: 8, 10, 12.
+12 noon
+:::step Earliest end: 2, 4, 6.
+2 PM
+:::answer **12 noon to 2 PM**
+:::remember Everybody together = **last to come, first to go**.
 ```
+
+## Short summary for the exam
 
 ```remember
-- Write the facts as a chain with > or as a line of seats. Put the fixed facts first, then the relative ones.
-- "Must be true" means true in every arrangement that fits; "can be true" means true in at least one.
-```
-
-## How the exam asks it
-
-```remember
-- Statement and conclusion: only what the statement says; watch for "only", "all", "always".
-- Assumption: would the statement still make sense if it were false?
-- Syllogism: draw Venn circles; a conclusion must hold in every diagram.
-- All A are B → Some A are B and Some B are A, but not All B are A.
+- **Only what is on the paper.** Your own knowledge is not evidence.
+- Conclusion: can the statement be true and this false? Then it does **not** follow. Beware of *all, only, always, never*.
+- Either I or II: exact opposites, and neither is sure.
+- Assumption: suppose it is false. Is the statement foolish now? Then it was assumed.
+- Course of action: helps, can be done, not too big. Cause: came first **and** explains.
+- **All A are B** → some B are A, but never *all B are A*. **Some A are not B** → nothing about B.
+- *Some* in the middle breaks the chain. Follow one real member.
+- Opposite of *all*: **some are not**. Opposite of *no*: some are.
+- Order: one ladder, one sign. Rank: top + bottom **− 1**. All together: last to come, first to go.
 ```
 
 **Typical APSC question:** Statements: All roses are flowers. Some flowers are red. Conclusions: I. Some roses are red. II. Some flowers are roses. (A) Only I follows (B) Only II follows (C) Both follow (D) Neither follows. Answer: (B)

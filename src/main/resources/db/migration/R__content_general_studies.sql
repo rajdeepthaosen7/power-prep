@@ -4599,193 +4599,385 @@ A picture is copied onto a sheet 8.5 inches by 10 inches. A margin of 1.5 inch i
 
 **Typical APSC question:** What is the angle between the hands of a clock at 3:40? (A) 120° (B) 130° (C) 140° (D) 125°. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-re-series'), 1, 'Series, analogies and coding', 'Reasoning questions are puzzles with a hidden rule. Your job is to find the rule fast: check the differences, then the ratios, then squares and cubes. Once the rule is found, the answer is just the next step of it.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-re-series'), 1, 'Series, analogies and coding', 'A series question is a small detective story. Somebody made the numbers with a rule and then hid the rule. You don''t need to be clever. You need to **ask the same questions in the same order**, as a good detective does. In this lesson Ila, a trainee in a police station, learns the order from her senior, Inspector Dutta.
 
-## Number series
+## Part 1: The first question, "how big is each step?"
 
-Try these checks in order (most series fall to one of them):
-1. **Differences** (and differences of differences).
-2. **×n + k** patterns (4, 9, 19, 39 → ×2 + 1 → 79).
-3. **Sum of previous two** (5, 3, 8, 11, 19, 30).
-4. **Squares / cubes / primes** (7, 11, 13, 17, 19, **23**).
-5. **Digit sum** stays the same (17, 44, 62, 53 → all 8 → **26**).
-6. Alternate terms forming two series.
+> Dutta writes: 2, 6, 12, 20, 30, ?
+> "Don''t look at the numbers," he says. "Look at the **gaps**."
 
-```example Second differences
-:::given
+The gaps are 4, 6, 8, 10. Now it is easy: the next gap is 12, so 42.
+
+Why gaps first? Because most people who make such questions start from a simple rule on the gaps. If the gaps don''t speak, take the **gaps of the gaps**.
+
+```example The missing first number (AEGCL 2023)
 ?, 19, 37, 61, 91, 127, 169
-:::find
-The first term.
-:::step Differences
-18, 24, 30, 36, 42 (rising by 6)
-:::step The difference before 18
+:::given six numbers, the first one hidden
+:::find the first number
+:::idea The rule is the same in both directions. Find the gaps and then walk back.
+:::step Gaps from 19 onwards.
+18, 24, 30, 36, 42
+:::step The gaps grow by 6 each time. So the one before 18 is 12.
 12
-:::step First term $= 19 - 12$
-7
-:::answer
-**7.**
+:::step Walk back from 19.
+19 − 12 = 7
+:::answer **7**
+:::remember If the hidden number is at the start, go backwards. Don''t be afraid of it.
 ```
 
-## Letter series and letter analogies
+APGCL 2023 gave a falling one: **17, 13, 11, 7, 5, ?** The gaps are 4, 2, 4, 2, so the next is 4 and the answer is **1**. *These numbers are also primes, and by that rule the next would be 3. But 3 was not in the options.* When two rules fit, **the options decide**.
+
+## Part 2: The gaps run too fast
+
+> Next: 4, 9, 19, 39, ?
+> Ila takes the gaps: 5, 10, 20. "They double!"
+> "Then the numbers themselves are being doubled by somebody," says Dutta. "Check."
+
+4 × 2 + 1 = 9. 9 × 2 + 1 = 19. 19 × 2 + 1 = 39. So the next is **79** (APGCL 2023).
+
+This is the second question: **does each number come from the one before by × and a small + or −?** You ask it when the numbers become about double or triple each time.
+
+```example Double and something (AEGCL 2023)
+12, 32, 72, 152, ?, 632
+:::given a series with one hole
+:::find the missing number
+:::idea The numbers are a little more than double each time. So guess ×2 and see how much is left over.
+:::step 12 × 2 = 24, and 32 is 8 more.
++8
+:::step 32 × 2 = 64, and 72 is 8 more. The same.
+rule: ×2 + 8
+:::step 152 × 2 + 8
+312
+:::step Check with the last: 312 × 2 + 8.
+632 ✓
+:::answer **312**
+:::remember When a number is given *after* the hole, always use it to check. It is free.
+```
+
+## Part 3: The numbers that talk to their neighbours
+
+> 5, 3, 8, 11, ?, 30.
+> The gaps are −2, 5, 3. Nothing. Doubling? No.
+
+Third question: **is each number made from the two before it?** 5 + 3 = 8. 3 + 8 = 11. So 8 + 11 = **19**, and 11 + 19 = 30 ✓ (AEGCL 2023).
+
+*A sign to notice:* the series goes down a little at the start, and then grows quietly.
+
+## Part 4: The strange families
+
+Sometimes the numbers belong to a family, and you either recognise the family or you don''t.
+
+- **Squares**: 1, 4, 9, 16, 25. Often dressed up: 2, 5, 10, 17, 26 is *square plus one*.
+- **Cubes**: 1, 8, 27, 64, 125, 216, 343.
+- **Primes** (nothing divides them): 7, 11, 13, 17, 19, **23** (APGCL 2023).
+- **Two series in one**: 5, 10, 8, 16, 14, 28. Read it as a dance: ×2, −2, ×2, −2.
+
+And one that surprised everyone in 2023:
+
+> 17, 44, 62, 53, ?
+> No order at all! Up, up, down.
+
+When numbers have **no order**, the secret is *inside* each number. 1 + 7 = 8. 4 + 4 = 8. 6 + 2 = 8. 5 + 3 = 8. So the next is the one whose digits add to 8: **26**.
+
+> **Ila''s card, in order:** gaps → times → two before → family → inside the digits.
+
+## Part 5: Letters are only numbers in a costume
+
+A is 1, B is 2, up to Z, 26. You can''t count from A each time, so keep five pegs in the wall: **E J O T Y = 5, 10, 15, 20, 25.** R? It is two before T, so 18.
+
+> "And after Z?" 
+> "It is a round track, like a clock. After Z comes A again."
+
+```example Two letters jump together (AEGCL 2023)
+LNPR : TVXZ :: NPRT : ? Options: FHJL, FLJH, VXZB, JLHF
+:::given the first pair, and NPRT
+:::find its partner
+:::idea See how far each letter jumped in the first pair. Do the same jump.
+:::step L (12) to T (20).
++8
+:::step N to V, P to X, R to Z. All +8.
+rule: +8
+:::step N → V, P → X, R → Z, and T (20) + 8 = 28. The track has 26, so 28 − 26 = 2.
+B
+:::answer **VXZB**
+:::remember Only one option begins with V. Often the first letter is enough.
+```
+
+In **EGIK : FILO :: FHJL : ?** the jump is not equal. E→F is 1, G→I is 2, I→L is 3, K→O is 4. Each letter jumps one more than the last. So F, H, J, L become G, J, M, P: **GJMP** (AEGCL 2023).
+
+**Three letters together: read the columns.** KUZ, MOX, OIV, QET, ? looks mad. Put them one below the other and read **down**:
+
+- First letters: K, M, O, Q → go up by 2 → **S**
+- Second: U, O, I, E → the vowels *backwards* → **A**
+- Third: Z, X, V, T → go down by 2 → **R**
+
+**SAR** (APGCL 2023). The small square of EI 2024 is the same: P M J / Y V S / H E ? Each row goes back by 3, so **B**.
+
+## Part 6: Pairs with the same relation
+
+> *Light : Sun :: Heat : ?*
+
+Don''t look for a word that "goes with" heat. Many words go with heat. **Make a sentence from the first pair, and then put the second into the same sentence.**
+
+"Light **comes from** the Sun." "Heat **comes from** ... **Fire**."
+
+Now all the APSC ones fall:
+
+- An odometer **measures** mileage. A compass **tells** ... **direction**.
+- Bacteria are **seen through** a microscope. The Moon ... through a **telescope**.
+- A pen is the **tool of** a poet. A needle ... of a **tailor**. (*Thread* and *sewing* also go with a needle, but they don''t fit the sentence.)
+- Exercise **is done in** a gym. Eating ... in a **restaurant**.
+- An optimist is **by nature** cheerful. A pessimist ... **gloomy**.
+- 27 and 125 are the **cubes of** 3 and 5. 64 is the cube of 4, and its partner is the cube of **6**: **216**. *(The number jumps by 2 each time: 3 to 5, 4 to 6.)*
+
+```example Make the sentence tight
+Pen : Poet :: Needle : ? (Thread, Button, Sewing, Tailor)
+:::given pen and poet
+:::find the partner of needle
+:::idea A loose sentence lets in many answers. Make it tight until only one can pass.
+:::step Loose: "A pen goes with a poet." Then thread, button and sewing also go with a needle.
+too loose
+:::step Tight: "A pen is the tool of the **person** called a poet."
+a person is needed
+:::step The only person among the options is the tailor.
+Tailor
+:::answer **Tailor**
+:::remember If two options seem right, your sentence is loose. Add one more word to it.
+```
+
+## Part 7: Secret writing
+
+Two friends in a class pass notes. The teacher must not read them. So they hide the words. There are only a few ways children (and examiners) do this.
+
+**1. Push every letter.** NOIDA becomes OPJEB: each letter moves one step. So DELHI becomes **EFMIJ** (AEGCL 2023). Write the push below each letter: +1 +1 +1 +1 +1. If the pushes are not equal, look for a pattern in them, or for letters exchanged by the mirror, A↔Z, B↔Y. *Mirror pairs always add to 27.*
+
+**2. Write it backwards.** PLUMBER : REBMULP. So LABREV read backwards is **VERBAL** (AEGCL 2023).
+
+**3. Change the names of things.** This one is a trap for the mind.
+
+```example The colour of grass (AEGCL 2023)
+If air is called green, green is called red, red is called sea, sea is called blue, blue is called water and water is called pink, what is the colour of grass?
+:::given a list: thing → its new name
+:::find what these people would *say* for the colour of grass
+:::idea First answer the question in the real world. Only then look at the list, **once**.
+:::step Real world: grass is green.
+green
+:::step In the list: green is *called* red.
+red
+:::step Stop here. Don''t go from red to sea.
+one step only
+:::answer **Red**
+:::remember Real answer first. Then **one** step in the list.
+```
+
+## Part 8: Put it in order
+
+*Infection, Consultation, Doctor, Treatment, Recovery.* Don''t arrange words. **Tell it as your own day.** You catch an infection. You go to a doctor. You consult. You get treatment. You recover. So 1, 3, 2, 4, 5 (AEGCL 2023).
+
+## Short summary for the exam
 
 ```remember
-Write the alphabet positions: A1 B2 C3 D4 E5 F6 G7 H8 I9 J10 K11 L12 M13 N14 O15 P16 Q17 R18 S19 T20 U21 V22 W23 X24 Y25 Z26.
-Memory aid **EJOTY** = 5, 10, 15, 20, 25.
+- **Series, in this order:** gaps → gaps of gaps → ×2 + k → sum of the two before → squares, cubes, primes → sum of digits.
+- Two rules fit? **The options decide.** A number after the hole is a free check.
+- No order at all → look inside the digits (17, 44, 62, 53, **26**).
+- Letters: **EJOTY** = 5, 10, 15, 20, 25. After Z comes A. Mirror pairs add to 27.
+- Groups of letters: write one below the other and read **down**.
+- Analogy: make a **tight sentence** from the first pair and use it again.
+- Code: find the push for each letter; or backwards; or changed names (real answer first, then one step).
+- Order: tell it as your own day.
 ```
 
-```example Letter shifts
-:::given
-EGIK : FILO :: FHJL : ?
-:::find
-The missing group.
-:::step E→F (+1), G→I (+2), I→L (+3), K→O (+4)
-pattern +1, +2, +3, +4
-:::step Apply to FHJL
-F+1 = G, H+2 = J, J+3 = M, L+4 = P
-:::answer
-**GJMP.**
-```
-
-## Analogies
-
-Find the **relation** in the first pair and make the same sentence for the second: Light comes from the Sun : Heat comes from **Fire**; a compass shows **direction**; a needle is used by a **tailor**; we exercise in a gym : we eat in a **restaurant**; bacteria are seen with a microscope : the moon with a **telescope**; $27 = 3^3 : 125 = 5^3$ :: $64 = 4^3 : 216 = 6^3$.
-
-## Coding–decoding
-
-```remember
-- Letter shift: NOIDA → OPJEB (+1 each) → DELHI → **EFMIJ**.
-- Reversal: PLUMBER → REBMULP, so LABREV ← **VERBAL**.
-- Substitution chains: if green is called red, the colour of grass (green) is called **red**.
-```
-
-## Meaningful order and odd one out
-
-Arrange by natural sequence of events: Infection → **Doctor** → Consultation → Treatment → Recovery (1, 3, 2, 4, 5).
-
-## How the exam asks it
-
-```remember
-- Series: try differences, then ratios, then squares/cubes, then alternate terms.
-- Letter positions: A = 1 … Z = 26; opposite pairs add to 27 (A–Z, B–Y).
-- Coding: write the letter positions under each word and compare.
-```
-
-**Typical APSC question:** Find the next number: 2, 6, 12, 20, 30, ? (A) 40 (B) 42 (C) 44 (D) 36. Answer: (B); differences are 4, 6, 8, 10, 12.
+**Typical APSC question:** Find the next number: 2, 6, 12, 20, 30, ? (A) 40 (B) 42 (C) 44 (D) 36. Answer: (B); the gaps are 4, 6, 8, 10, 12.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-re-directions'), 1, 'Directions, relations, cubes and dice', '## Direction sense
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-re-directions'), 1, 'Directions, relations, cubes and dice', 'All the questions in this lesson have one enemy: **your own head**. The head can hold two turns, and at the third it mixes left and right. The cure is also one: **a pencil**. Those who draw get these marks, and those who imagine lose them. So keep a paper beside you while you read.
 
-```remember
-- Draw it. North up, East right.
-- **Right turn** = clockwise 90°; **left turn** = anticlockwise 90°.
-- Facing North: right = East. Facing South: right = **West**, left = East.
-- **Shadows:** morning sun in the **East** → shadows fall to the **West**; evening → shadows to the East.
-- Final distance: use Pythagoras (3-4-5, 6-8-10 triangles).
+## Part 1: You are standing on the paper
+
+Draw a small plus sign. Up is **North**, right is **East**, down is **South**, left is **West**.
+
+> Kabir''s little brother asks, "If I face south, which way is my right hand?"
+> Kabir does not think. He stands up, turns his back to the north wall, and lifts his right hand. It points **west**.
+
+Facing north, your right is east. Facing south, everything is reversed. That one thing, *facing south, right is west*, is behind half of the wrong answers. On paper, **turn the paper** so that the arrow you walk along points up. Then left and right are your own.
+
+- **Right turn = clockwise. Left turn = anticlockwise.**
+
+```example Two turns (APGCL 2023)
+A man walks 5 km towards south, turns right and walks 3 km, turns left and walks 5 km. In which direction is he from the start?
+:::given three walks and two turns
+:::find his direction from the start
+:::idea Draw each walk. At the end look only at two things: how far up or down, and how far left or right.
+:::step South 5. Facing south, right is west.
+3 to the west
+:::step Facing west, left is south.
+5 more to the south
+:::step In all: 10 down, 3 left.
+south and west
+:::answer **South-West**
+:::remember The question asks *where he is from the start*, not which way he is facing.
 ```
 
-```example Walk and turn
-:::given
-5 km south, turn right, 3 km, turn left, 5 km.
-:::find
-Direction from the start.
-:::step Facing south, right = west
-3 km west
-:::step Facing west, left = south
-5 km more south
-:::step Position: 10 km south, 3 km west
-South-West
-:::answer
-**South-West.**
-```
+**Going back on yourself.** Opposite walks cut each other. In AEGCL 2023 a child goes 90 m east, 20 m south, 30 m west and 100 m north. East and west: 90 − 30 = 60 m east. North and south: 100 − 20 = 80 m north.
 
-```example Rotating the compass
-:::given
-North is renamed South-East.
-:::find
-What is North-West renamed?
-:::step North → South-East is a turn of 135° clockwise
-add 135° to every direction
-:::step North-West (315°) + 135°
-450° = 90° = East
-:::answer
-**East.**
-```
-
-```example Turning in degrees
-:::given
-Facing West; 45° clockwise, then 180° clockwise, then 270° anticlockwise.
-:::find
-Final direction.
-:::step Net turn $45 + 180 - 270$
-−45° (45° anticlockwise)
-:::step West turned 45° anticlockwise
-South-West
-:::answer
-**South-West.**
-```
-
-```example Morning shadow
-:::given
-Morning; U and V face each other. V''s shadow falls exactly to U''s left.
-:::find
-Direction U faces.
-:::step Morning shadow points West
-U''s left = West
-:::step Left is West when facing
-North
-:::answer
-**U faces North.**
-```
+Now a straight line from the start. It is the long side of a right-angled triangle with sides 60 and 80: $\sqrt{60^2+80^2}$ = **100 m**. You don''t need to calculate if you know the family **3, 4, 5** → 6, 8, 10 → 60, 80, 100. The other useful one is 5, 12, 13.
 
 ![Direction sense: draw it, then use Pythagoras for the straight-line distance](fig:gs5-direction)
 
-## Blood relations
+**A question told backwards.** A boy rides north, turns left and rides 1 km, turns left again and rides 2 km. He is now exactly 1 km **west** of the start. How far did he ride north? He came down 2 km and is again on the start line. So he must have gone up **2 km** (APGCL 2023).
 
-```remember
-"I have no brother or sister, but that man''s father is my father''s son" → my father''s son = **me** → that man''s father is me → the photo is of **my son**.
-Draw a family tree: males in squares, females in circles, marriage as a double line.
+## Part 2: Turning on the spot
+
+Here nobody walks. Only turns. **Add clockwise, subtract anticlockwise, and turn only once in the end.**
+
+```example Many turns, one turn (AEGCL 2023)
+A man faces West. He turns 45° clockwise, then 180° clockwise, then 270° anticlockwise. Which way does he face?
+:::given facing west; +45, +180, −270
+:::find final direction
+:::idea Turning is like money coming in and going out. Find the balance.
+:::step 45 + 180 − 270
+−45
+:::step Minus means anticlockwise. From West, anticlockwise is towards South.
+45° towards south
+:::step Half-way between West and South.
+South-West
+:::answer **South-West**
+:::remember Directions clockwise: N, NE, E, SE, S, SW, W, NW. Each step is 45°.
 ```
 
-## Seating
+**Somebody turned the signboard.** *If North is called South-East, what is North-West called?* A storm turned the whole board. All arms turned by the same amount. From N to SE is 3 steps clockwise (NE, E, SE). So take 3 steps from NW: N, NE, **E**. Answer **East** (AEGCL 2023).
 
-Draw rows/circles; place the sure facts first (A in the middle), then the relative ones (P just right of A, Q just behind P, R north of A); then read the asked direction (Q is **south-east** of R).
+## Part 3: The sun as a compass
 
-## Cubes and dice
+> At six in the morning Kabir sees his long shadow on the field. The sun is in the **east**, so the shadow runs away from it, to the **west**.
 
-```formula
-A cube cut into $n^3$ small cubes ($n$ per edge) with all faces painted:
-- 3 faces painted: 8 (corners)
-- 2 faces: $12(n - 2)$ (edges)
-- 1 face: $6(n - 2)^2$
-- **no face painted: $(n - 2)^3$**
+*Morning: shadow west. Evening: shadow east.* A shadow always runs away from the sun.
+
+```example Two people at a crossing (APGCL 2023)
+One morning U and V stood face to face. V''s shadow was exactly to the left of U. Which direction was U facing?
+:::given morning; V''s shadow is on U''s left
+:::find where U faces
+:::idea The shadow tells you west. Then find how to stand so that west is on your left hand.
+:::step Morning, so the shadow points west.
+U''s left = West
+:::step Stand up and put your left hand to the west. Where is your face?
+North
+:::answer **North**
+:::remember All shadows at one time point the same way, so it does not matter whose shadow it is.
 ```
 
-```example Unpainted cubes
-:::given
-All six faces of a cube are painted (in different colours); cut into 216 equal cubes.
-:::find
-Small cubes with no face painted.
-:::step $n^3 = 216$
-$n = 6$
-:::step $(n - 2)^3 = 4^3$
+*At 12 noon there is almost no shadow, so no question comes from noon.*
+
+## Part 4: Who is this in the photo?
+
+> A man points to a photo: "I have no brother or sister. But **that man''s father is my father''s son.**"
+
+Everyone reads this again and again. Don''t. **Change it from the end, one piece at a time, into simple words.**
+
+- *my father''s son*: he has no brother, so this is **me**.
+- Now the sentence reads: "That man''s father is **me**."
+- So the man in the photo is **my son** (AEGCL 2023).
+
+The trap answer is "himself". It comes to the people who hear the words *father''s son* and stop.
+
+```example From the end
+Pointing to a woman, Ravi says, "She is the wife of the only son of my father''s mother." Who is she?
+:::given one long sentence
+:::find her relation to Ravi
+:::idea Begin at the end of the sentence and replace each piece by one word.
+:::step *my father''s mother*
+Grandmother
+:::step *the only son of* Grandmother
+Father
+:::step *the wife of* Father
+Mother
+:::answer **His mother**
+:::remember Read from the **right end**. For long stories draw a tree: parents above, children below, a double line for marriage.
+```
+
+One warning: a name does not tell you man or woman. Take it only from words like *sister, son, wife*.
+
+## Part 5: Who sits where?
+
+Some facts are **fixed** ("A is in the middle row"). Others **hang** on something ("Q is behind P"). Put the fixed ones first, or there is nothing to hang on.
+
+In APGCL 2023 all face north in three rows. A is in the middle row. P is just to the right of A. Q is just behind P. R is north of A. Draw it:
+
+| | | |
+|---|---|---|
+| | R | |
+| | A | P |
+| | | Q |
+
+From R, go to Q: down and to the right. **South-East.** Without the drawing it takes two minutes, with it ten seconds.
+
+*Round table, facing the centre:* your left hand points **clockwise**. Imagine you are sitting there and the clock is on the table.
+
+## Part 6: The painted cube
+
+A carpenter paints a big wooden cube on all sides and then cuts it into small ones, $n$ along each edge. How many small cubes have no paint?
+
+Don''t learn four formulas. **Peel an orange.** The painted ones are the skin. Take off one layer from the left and one from the right: from $n$, two are gone. The same for front and back, top and bottom. What is inside is a smaller cube with edge $n-2$, and no colour ever touched it.
+
+$$\text{no paint}=(n-2)^3$$
+
+And where do the others sit?
+
+- **Corners** get paint from three sides. A cube has **8** corners, always.
+- **Edges**, without the corners, get two: 12 edges with $n-2$ on each.
+- **Middle of the faces** get one: 6 faces with $(n-2)^2$ on each.
+
+```example Many colours (APGCL 2023)
+A cube is painted blue on two adjacent faces, black on the faces opposite to them and green on the rest. It is cut into 216 equal cubes. How many have no paint?
+:::given all six faces painted; 216 small cubes
+:::find small cubes with no paint
+:::idea The colours are only a story. All the six faces are painted, so just peel.
+:::step 216 = 6 × 6 × 6
+n = 6
+:::step Take off a layer from both sides.
+6 − 2 = 4
+:::step 4 × 4 × 4
 64
-:::answer
-**64** (colours do not matter when every face is painted).
+:::answer **64**
+:::remember Blue, black, green: it changes nothing. Ask only, *is every face painted?*
 ```
 
-```remember
-**Dice:** a number is adjacent to 4 others and opposite to 1. If 1 touches 2, 4 and 6, it touches one of 3/5 and is opposite the other; the one opposite 1 touches all the rest, so **3 and 5 are adjacent** for sure.
+## Part 7: The die
+
+A die has six faces. Hold one face up. **One** is hidden below it (the opposite), and the other **four** are its neighbours. So every number has 4 neighbours and 1 enemy.
+
+```example What must be true? (APGCL 2023)
+A die is numbered 1 to 6. If 1 is adjacent to 2, 4 and 6, which is necessarily true? (A) 2 is opposite to 6 (B) 1 is adjacent to 3 (C) 3 is adjacent to 5 (D) 3 is opposite to 5
+:::given 1 touches 2, 4 and 6
+:::find what must be true in every case
+:::idea 1 needs four neighbours, and we know three. The fourth is 3 or 5, and the other one is its opposite.
+:::step If 3 is opposite to 1, then 3 touches everyone except 1.
+3 touches 5
+:::step If 5 is opposite to 1, then 5 touches everyone except 1.
+5 touches 3
+:::step In both cases 3 and 5 touch.
+always true
+:::answer **(C) 3 is adjacent to 5**
+:::remember *Necessarily* means: true in **every** case. (B) is only *possible*.
 ```
 
-## Counting figures
+If two pictures of a die are given with the same number on top, the four numbers on the sides are its neighbours. The one you never see is below.
 
-Count systematically: single small parts first, then shapes made of 2, 3, … parts together. A triangle split by lines from its top corner into $m$ small triangles along the base contains $\dfrac{m(m+1)}{2}$ triangles (3 parts → 6 triangles).
+## Part 8: How many triangles?
 
-## How the exam asks it
+A big triangle has lines from its top to the base, and there are 4 small ones side by side. Count by size: made of 1 piece: 4. Of 2 pieces: 3. Of 3: 2. Of all 4: 1. Total **10**. So it is 4 + 3 + 2 + 1. **Count the small ones, then add down to 1.**
+
+## Short summary for the exam
 
 ```remember
-- Draw with north up; right turn = clockwise.
-- Morning shadows fall to the west.
-- A painted cube cut into n³ pieces: 8 have three faces painted, (n − 2)³ have none.
+- **Draw. North up.** Right turn = clockwise. Facing south, right is **west**.
+- In the end: net up/down, net left/right. Distance: 3-4-5, 6-8-10.
+- Turning on the spot: + clockwise, − anticlockwise, turn once. Each direction is 45° apart.
+- Shadow: morning **west**, evening **east**.
+- Relations: read from the **end** of the sentence. "My father''s son" (no brothers) = me.
+- Seating: fixed facts first.
+- Cube, $n$ on an edge: no paint $(n-2)^3$, one face $6(n-2)^2$, two faces $12(n-2)$, three faces **8**.
+- Die: 4 neighbours, 1 opposite. 1 touches 2, 4, 6 → **3 and 5 touch**.
+- Triangles side by side: $n + (n-1) + … + 1$.
 ```
 
 **Typical APSC question:** A man walks 6 km north, turns right and walks 8 km. How far is he from the start? (A) 14 km (B) 10 km (C) 12 km (D) 2 km. Answer: (B)
@@ -4819,166 +5011,175 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="330.0" y="268.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">right turn = clockwise 90°; the straight-line distance comes from Pythagoras (3-4-5)</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-re-logic'), 1, 'Statements, syllogisms and verbal deduction', 'The APGCL syllabus lists "statement" and "verbal deduction" under aptitude, and APSC''s 2024 GS paper for the Electrical Inspector post asked statement and conclusion and syllogism questions. These questions look like English, but they are logic. One rule runs through all of them: **use only what the statement says, never your own knowledge or opinion.**
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-re-logic'), 1, 'Statements, syllogisms and verbal deduction', 'In every other lesson, knowing more helps you. In this one it **hurts** you. These questions look like English, or like general knowledge, and good students lose marks because they use what they know. Here you must behave like a judge.
 
-## Statement and conclusion
+> A judge may have seen the thief with her own eyes in the market. In court she still has to say, "Is it in the papers in front of me?"
 
-A **conclusion** follows only if it must be true whenever the statement is true. "Probably true" is not enough.
+That is the single rule of the lesson: **only what is on the paper.** We will sit in the court of Judge Barua for one day.
 
-```remember
-A conclusion does **not** follow when it:
-- adds a new fact the statement never gave;
-- goes too far: "all", "always", "only", "never" where the statement said "some" or "many";
-- is an opinion or a guess about the future the statement did not state.
+## Part 1: Does it follow? (Conclusions)
 
-A conclusion **follows** when it simply restates, or is the direct result of, what the statement says.
+First case. The paper says: *"Regular exercise keeps the body fit. Ravi exercises every morning."*
+
+- Lawyer I says: "So Ravi is fit."
+- Lawyer II says: "So only people who exercise are fit."
+
+The judge asks one question of each: **"Can the paper be true and your sentence still be false?"** If it can, the sentence does not follow.
+
+For I: exercise keeps the body fit, and Ravi does it. There is no way out. It follows. For II: maybe Rita never exercises and is still fit. The paper did not say no to that. So II falls. The little word ***only*** killed it.
+
+**Words that go too far:** *all, always, only, never, every, no one*. If the paper says *some* or *many* and the conclusion says *all*, throw it out. **Things that were added:** a reason, a future, an opinion that the paper did not give. *"Petrol price will go up next month"* does not tell you that *people will stop using cars*.
+
+```example Some, all and none
+Statement: "Some of the trains running today are late." Conclusions: I. All trains are late today. II. No train is on time today.
+:::given *some* trains are late
+:::find which conclusion follows
+:::idea Try to make the paper true and the conclusion false. If you can, it falls.
+:::step Suppose 3 trains of 20 are late. The paper is true.
+a possible world
+:::step In that world, I (all late) is false.
+I falls
+:::step In that world, 17 are on time. So II is false.
+II falls
+:::answer **Neither follows**
+:::remember You need only **one** possible world to break a conclusion.
 ```
 
-```example Statement and two conclusions
-:::given
-Statement: "Regular exercise keeps the body fit. Ravi exercises every morning."
-I: Ravi is fit. II: Only people who exercise are fit.
-:::find
-Which conclusion follows?
-:::step Conclusion I
-Exercise keeps the body fit, and Ravi exercises: so Ravi is fit. It follows.
-:::step Conclusion II
-"Only" goes too far: the statement never says that others cannot be fit. It does not follow.
-:::answer
-**Only I follows.**
+**When is it "either I or II"?** The paper says: *"Mohan will go either to Guwahati or to Shillong."* I: he goes to Guwahati. II: he does not go to Guwahati. You can''t tell which. But one of them **must** be true, because there is no third way. So *either I or II*. Use this answer only when the two are exact opposites and neither is certain alone.
+
+## Part 2: What did the speaker not say? (Assumptions)
+
+Second case, and it is the other way round. A conclusion comes **after** the statement. An assumption lies **under** it, like the ground under a chair. You see only the chair.
+
+> A shop writes: "Use our toothpaste for whiter teeth."
+> Why would they write it, unless they believed that people *want* white teeth?
+
+They never said it. But take it away and the advertisement is foolish. So the test is: **suppose it is false. Does the statement become foolish?** If yes, it was assumed.
+
+- I. People want whiter teeth. If false, the advertisement is foolish → **assumed**.
+- II. Other toothpastes don''t whiten teeth. If false, the advertisement is still fine → **not assumed**.
+
+*Notices* assume that people can read them and will follow them. *Advertisements* assume that people want the thing. And again the big words, *only, best, all*, are hardly ever assumed.
+
+```example A coaching centre
+"Join our coaching for sure success in the APSC exam." Assumptions: I. People want success in the APSC exam. II. Our coaching is the only coaching.
+:::given one advertisement
+:::find the hidden assumption
+:::idea Take each one away and see if the advertisement still stands.
+:::step Suppose nobody wants success in APSC.
+the advertisement is foolish, so I is assumed
+:::step Suppose there are ten other coaching centres.
+the advertisement still stands
+:::answer **Only I is implicit**
+:::remember *Implicit* means hidden inside. Conclusion: comes **after**. Assumption: lies **under**.
 ```
 
-The usual answer options are: only I follows; only II follows; either I or II follows; neither follows; both follow. **"Either I or II"** is right only when I and II are opposites of each other (one of them must be true, not both) and neither follows by itself.
+## Part 3: What should be done, and what caused it?
 
-## Statement and assumption
+**Course of action.** Villages are flooded. (I) Send relief. (II) Move all the villages to another district. A good step is one a sensible district officer would sign today: it **helps with this problem**, it **can be done**, and it is **not bigger than the problem**. So only I. "Ban all vehicles" to reduce traffic is the same kind of over-reaction as II.
 
-An **assumption** is what the writer takes for granted without saying it. Test it: if the assumption were false, would the statement stop making sense? If yes, it is implicit (it is assumed).
+**Cause and effect.** *Onion prices rose. Heavy rain spoiled the onion crop.* Put them on a time line. Which came **first**, and does it explain the other? Rain, then the price. If neither explains the other, look for a common parent: *schools were closed* and *trains were late* may both be children of the same fog.
 
-```example Advertisement
-:::given
-Statement: "Join our coaching for sure success in the APSC exam." (an advertisement)
-I: People want success in the APSC exam. II: Our coaching is the only coaching.
-:::find
-Which assumption is implicit?
-:::step Assumption I
-If nobody wanted success, the advertisement would be pointless. So I is assumed.
-:::step Assumption II
-The advertisement does not need to be the only coaching. Not assumed.
-:::answer
-**Only I is implicit.**
-```
+**A guess, or a decision with a reason?** In the EI paper of 2024 four people did something: Mr. Bhuyan took an umbrella **after checking the weather report**; Mr. Gupta left early **expecting a rally on the road**; Mr. Borah bought a phone **after reading many reviews**; Mr. Das buys lottery tickets on Sunday **because a friend said it is his lucky day**. Which one is *speculative*? The first three have evidence. A lucky day is no evidence. So **Mr. Das**.
 
-```remember
-- Advertisements assume that people want the thing and that the advertisement will reach and influence them.
-- Notices and orders ("Use the stairs during a fire") assume people will read and obey them.
-- Extreme words (only, all, always, best) are usually **not** assumed.
-```
+## Part 4: Circles instead of words (Syllogism)
 
-## Course of action and cause and effect
+The third case is strange. *"All cats are tables. Some tables are green."* The new clerk laughs. The judge does not. In this court, **if the paper says that cats are tables, they are tables.** The silly words are there on purpose, so that you can''t use your knowledge.
 
-```remember
-- **Course of action:** follows if it is practical, solves or reduces the problem, and is not extreme. "Ban all vehicles" to cut traffic is too extreme; "improve public transport" follows.
-- **Cause and effect:** one event happened first and led to the other. "Heavy rain for three days" (cause) → "rivers flooded" (effect). Two events can also be effects of one common cause, or have no link at all.
-```
+More than two thousand years ago Aristotle saw that we get lost in such sentences because of the words. His idea was to look only at the **form**. Much later John Venn gave the easiest form: **draw a circle for each group.**
 
-## Syllogism
+There are only four kinds of sentences:
 
-A syllogism gives two (or more) statements about groups, then asks which conclusions must follow. Treat every statement as true, even when it sounds silly ("All cats are tables").
-
-The four kinds of statement:
-
-| Statement | Meaning | Venn picture |
+| Sentence | Picture | What you also get for free |
 |---|---|---|
-| All A are B | every A is inside B | A circle inside B |
-| No A is B | A and B do not touch | two separate circles |
-| Some A are B | at least one A is a B | circles overlap |
-| Some A are not B | at least one A is outside B | part of A outside B |
+| **All A are B** | A''s circle sits inside B''s | some A are B, **some B are A** |
+| **No A is B** | two circles apart | no B is A |
+| **Some A are B** | circles overlap | some B are A |
+| **Some A are not B** | a piece of A is outside B | nothing about B |
 
-```formula
-- All A are B → Some A are B, and Some B are A (both follow).
-- All A are B does **not** give All B are A.
-- No A is B → No B is A, Some A are not B, Some B are not A.
-- Some A are B → Some B are A.
-- Some A are not B → **nothing** about B (Some B are not A does not follow).
+The first line holds the most common trap. *All engineers are graduates.* So **some** graduates are engineers, yes. But **not** *all graduates are engineers*. A ring inside a box: every ring is in the box, but the box has other things too.
+
+**"Some" means "at least one".** It may even be all. In daily talk *some* means "not all". In this court it does not.
+
+```example The bag that need not touch
+Statements: All pens are books. Some books are bags. Conclusions: I. Some pens are bags. II. Some books are pens.
+:::given two statements
+:::find which conclusions follow
+:::idea Draw in such a way that the conclusion **fails**, if you can. If you can''t, it follows.
+:::step Pens: a small circle inside books. Now draw bags so that they touch books but stay away from pens. It is possible.
+so I is not sure
+:::step All pens are books. So those books that are pens are there.
+II is sure
+:::answer **Only II follows**
+:::remember *Some* in the middle breaks the chain. A bag can touch the big circle and miss the small one.
 ```
 
-**How to solve:** draw the smallest Venn diagram that fits the statements. A conclusion follows only if it is true in **every** diagram you can draw. If you can draw even one diagram where it is false, it does not follow.
+Now the APSC one:
 
-```example All and Some
-:::given
-Statements: All pens are books. Some books are bags.
-I: Some pens are bags. II: Some books are pens.
-:::find
-Which conclusions follow?
-:::step Draw pens inside books
-The bags can overlap books without touching pens. So "Some pens are bags" is not certain.
-:::step Conclusion II
-All pens are books, so some books are pens. It follows.
-:::answer
-**Only II follows.**
+```example Four conclusions (EI 2024)
+Statements: 1. Some cubes are squares. 2. All squares are circles. Conclusions: (a) All cubes are circles. (b) Some circles are cubes. (c) Some circles are squares. (d) All squares are cubes.
+:::given some cubes are squares; all squares are circles
+:::find which follow
+:::idea Find the living thing that is in the middle: a cube that is also a square. Follow it.
+:::step There is at least one cube that is a square. All squares are circles, so it is a circle too.
+a circle that is a cube: (b) follows
+:::step Squares are inside circles. So some circles are squares.
+(c) follows
+:::step (a) says *all cubes*. We know only about some.
+falls
+:::step (d) says *all squares are cubes*. We know only that some are.
+falls
+:::answer **Only (b) and (c)**
+:::remember Follow **one real member** through the statements. That is quicker than many circles.
 ```
 
-```example All and All
-:::given
-Statements: All engineers are graduates. All graduates are voters.
-I: All engineers are voters. II: All voters are engineers.
-:::find
-Which conclusions follow?
-:::step Circles inside circles
-engineers ⊂ graduates ⊂ voters
-:::step Check
-I is true in the picture. II reverses an "all", which is never certain.
-:::answer
-**Only I follows.**
-```
+**With "No".** *No fruit is a vegetable. Some vegetables are green.* Follow one green vegetable. It is green, and it is not a fruit. So **some green things are not fruits** ✓. But *no green thing is a fruit*? A green guava can still be there. ✗
 
-```example No and Some
-:::given
-Statements: No fruit is a vegetable. Some vegetables are green.
-I: Some green things are not fruits. II: No green thing is a fruit.
-:::find
-Which conclusions follow?
-:::step The green vegetables
-Those green things are vegetables, and no vegetable is a fruit. So some green things are not fruits: I follows.
-:::step Conclusion II
-Green fruits (outside the vegetables) can still exist. II is not certain.
-:::answer
-**Only I follows.**
-```
+**The "either or" case.** *Some teachers are singers. Some singers are dancers.* I: some teachers are dancers. II: no teacher is a dancer. Neither is sure. But they are exact opposites, so one must be true: **either I or II**.
+
+**The opposite of "all" is not "none".** To break "All birds can fly" you need just one ostrich. So the exact opposite is "**Some birds cannot fly**". In the same way, the opposite of *no* is *some are*.
 
 ```watchout
-- "Some A are B" means **at least one**, possibly all. So "Some A are B" does not rule out "All A are B".
-- A **possibility** conclusion ("All bags being pens is a possibility") follows if you can draw at least one diagram where it is true and the statements do not forbid it.
-- When two conclusions are "Some A are B" and "No A is B" and neither follows alone, the answer is **either I or II** (exactly one of them must be true).
+If the question says "... is a **possibility**", the game changes. Now you don''t need it in every picture. If you can draw even **one** picture where it happens, it is possible.
 ```
 
-## Verbal deduction and arrangements in words
+## Part 5: Who is the tallest?
 
-Some questions give a few facts in words and ask what must be true: who is tallest, who sits where, what comes first.
+The last case of the day is a quarrel about height. *A is taller than B. C is shorter than B. D is taller than A.* Don''t hold it in the head. Make a ladder, with **the same sign everywhere**: change "C is shorter than B" into B > C.
 
-```example Who is tallest
-:::given
-A is taller than B. C is shorter than B. D is taller than A.
-:::find
-Who is the tallest?
-:::step Write the order
-D > A > B > C
-:::answer
-**D.**
+> D > A > B > C
+
+**Sometimes the ladder has two arms.** In EI 2024: Rabin and Rubul scored more than Haren. Paban scored more than Rubul. So Paban > Rubul > Haren, and Rabin > Haren. Is Haren the lowest? Everyone is above Haren, so **true**. But who is the *highest*? It can be Paban or Rabin. **Not known.** When two arms don''t meet, don''t join them yourself.
+
+**From both ends.** Anil is 12th from the top and 18th from the bottom. How many in the class? 12 + 18 counts Anil **twice**. So 30 − 1 = **29**.
+
+**When are the most people there?** An office has 20 people: 5 work from 8 to 2, 10 from 10 to 4, and 5 from 12 to 6. When are the computers used most? Draw three lines on a time line. All three lines overlap only from **12 to 2** (EI 2024).
+
+```example Overlap of three groups (EI 2024)
+Group one (5 people): 8 AM to 2 PM. Group two (10): 10 AM to 4 PM. Group three (5): 12 noon to 6 PM. When is the crowd the biggest?
+:::given three groups and their hours
+:::find the hours with the most people
+:::idea The latest start and the earliest end give the time when all are in.
+:::step Latest start: 8, 10, 12.
+12 noon
+:::step Earliest end: 2, 4, 6.
+2 PM
+:::answer **12 noon to 2 PM**
+:::remember Everybody together = **last to come, first to go**.
 ```
+
+## Short summary for the exam
 
 ```remember
-- Write the facts as a chain with > or as a line of seats. Put the fixed facts first, then the relative ones.
-- "Must be true" means true in every arrangement that fits; "can be true" means true in at least one.
-```
-
-## How the exam asks it
-
-```remember
-- Statement and conclusion: only what the statement says; watch for "only", "all", "always".
-- Assumption: would the statement still make sense if it were false?
-- Syllogism: draw Venn circles; a conclusion must hold in every diagram.
-- All A are B → Some A are B and Some B are A, but not All B are A.
+- **Only what is on the paper.** Your own knowledge is not evidence.
+- Conclusion: can the statement be true and this false? Then it does **not** follow. Beware of *all, only, always, never*.
+- Either I or II: exact opposites, and neither is sure.
+- Assumption: suppose it is false. Is the statement foolish now? Then it was assumed.
+- Course of action: helps, can be done, not too big. Cause: came first **and** explains.
+- **All A are B** → some B are A, but never *all B are A*. **Some A are not B** → nothing about B.
+- *Some* in the middle breaks the chain. Follow one real member.
+- Opposite of *all*: **some are not**. Opposite of *no*: some are.
+- Order: one ladder, one sign. Rank: top + bottom **− 1**. All together: last to come, first to go.
 ```
 
 **Typical APSC question:** Statements: All roses are flowers. Some flowers are red. Conclusions: I. Some roses are red. II. Some flowers are roses. (A) Only I follows (B) Only II follows (C) Both follow (D) Neither follows. Answer: (B)
