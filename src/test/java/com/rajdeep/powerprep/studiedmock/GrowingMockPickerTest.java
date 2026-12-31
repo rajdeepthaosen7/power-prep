@@ -62,12 +62,25 @@ class GrowingMockPickerTest {
             assertEquals(100, all.stream().mapToInt(Marked::marks).sum());
             assertEquals(85 - old[mock.no() - 1], marks(all, byId, c -> mock.chapters().contains(c.key())));
             assertEquals(old[mock.no() - 1], marks(all, byId, c -> mock.earlier().contains(c.key())));
-            assertEquals(mock.chapters(), all.stream().map(q -> byId.get(q.id()).key()).filter(mock.chapters()::contains).collect(Collectors.toSet()));
+            Set<String> came = all.stream().map(q -> byId.get(q.id()).key()).filter(mock.chapters()::contains).collect(Collectors.toSet());
+            assertEquals(without(mock.chapters(), GrowingMock.QUICK_READ), without(came, GrowingMock.QUICK_READ));
             for (Marked q : all) {
                 assertTrue(used.add(q.id()) || Boolean.FALSE.equals(knew.get(q.id())), "twice, and it was not wrong: " + q.id());
                 knew.put(q.id(), q.id() % 3 != 0);
             }
         }
+    }
+
+    private static Set<String> without(Set<String> from, Set<String> what) { return from.stream().filter(k -> !what.contains(k)).collect(Collectors.toSet()); }
+
+    /** One small topic of Bode and Nyquist among 200 other questions of its chapter. */
+    @Test
+    void aRepeatedIdeaComesInTheMockWhereItsChapterIsNew() {
+        List<Candidate> pool = new ArrayList<>(pool(Set.of(), Map.of()));
+        for (int i = 0; i < 200; i++) pool.add(new Candidate(5000 + i, "control-systems", "frequency-response", "big" + i % 40, 1 + i % 2, false, null, null, true));
+        pool.add(new Candidate(9999, "control-systems", "frequency-response", "ct5-nyquist", 2, false, null, null, true));
+        for (int seed = 0; seed < 20; seed++) assertTrue(pick(5, pool, List.of(), seed).stream().anyMatch(q -> q.id() == 9999));
+        assertEquals(26, RepeatedIdea.ALL.size());
     }
 
     @Test

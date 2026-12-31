@@ -49,7 +49,9 @@ If anything is missing (a source file, an answer key, a syllabus item), ask the 
   (mocks, Office, subject and chapter sets, mistakes). Whole papers, a year range picked by hand and the chapters keep them. The ready-made
   chapter and crash mocks are cleaned by `afterMigrateApplied__sealed_papers.sql`. A new kind of mock needs the same line.
 - **Growing GATE mocks** (owner, 28 Dec 2026): six whole GATE papers for January, past questions of 2010 to 2021 only (2022 is taken whole on 26 January, 31 Dec 2026). Each takes the next chapters of every subject (29 Dec 2026); the old ones get 0, 10, then 20 marks, wrong questions first, and only those can come twice.
-  Inside a chapter the questions are spread over its topics (31 Dec 2026)
+  Inside a chapter the questions are spread over its topics (31 Dec 2026).
+  The chapters come base first, by what GATE asks and not by the order of the books, and each of the 26 ideas GATE repeats
+  (`studiedmock/RepeatedIdea`) comes at least once (1 Jan 2027). The same chapter list is in `src/gatePlan.ts` of power-prep-web
   (`studiedmock/GrowingMock` = the parts, `GrowingMockPicker` = the mix; days on the web page `/gate`). `GET /api/pyq/tracker` = every
   GATE past question with the user's latest answer, shown on `/gate/pyqs`.
 - **Three mocks per chapter**: PYQ only, fresh only (our questions), mixed (about half each). Defined in `<chapter>/mocks.yml`.
