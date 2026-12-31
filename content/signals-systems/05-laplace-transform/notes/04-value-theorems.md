@@ -84,6 +84,24 @@ $\dfrac{3 + 5/s}{1 + 10/s + 21/s^2}$
 $\dfrac{3}{1} = 3$
 :::answer
 $x(0^+) = 3$. (GATE 2014.) Trap: $5/21$ is $X(0)$, the value of the transform at $s = 0$, which is not the initial value of anything.
+:::more **The first moment of a race:** only the fastest count: the highest powers.
+
+**Wrong turns**
+- 5/21.
+- 0.
+- ∞.
+
+**Rule by the gap (n below minus m above):** gap 1: ratio of the leading numbers; gap ≥ 2: 0; gap 0: impulse, divide first ✓: no calculation at all.
+
+**By partial fractions:** poles −3, −7: (−9 + 5)/4 = −1; (−21 + 5)/(−4) = 4: sum 3 ✓.
+
+**So x(t)** = −e^(−3t) + 4e^(−7t): final 0.
+
+**Physical use:** initial current when a coil and a capacitor are switched: from I(s) without inverse.
+
+**x′(0⁺):** lim s(sX − 3) = −25: check with x(t): 3 − 28 = −25 ✓.
+
+**In the exam** 10 seconds.
 :::remember **f(0⁺) = lim sF at s → ∞: only the highest powers.**
 ```
 
@@ -103,6 +121,24 @@ theorem valid
 $\dfrac{5}{0 + 0 + 2} = \dfrac52$
 :::answer
 $f(0^+) = 0$ and $f(\infty) = 5/2$. (GATE 2004, asked word for word in APSC AE (PHE) 2024 Q34: the answer for the **initial** value is 0; $5/2$ is the trap, being the **final** value.)
+:::more **Start and end of a journey** read from the ticket, without travelling.
+
+**Wrong turns**
+- 5/2 for the start.
+- 5: "leading number".
+- Final 0.
+
+**Whole signal:** 2.5 − 5e^(−t) + 2.5e^(−2t): 0 ✓, 2.5 ✓.
+
+**Slope at 0:** 0 (gap 3); curvature 5 ✓.
+
+**Which question was asked?** Underline "initial" or "final": the APSC options hold both.
+
+**Memory:** beginning = **big** s; end = small s. (Time and s are opposites.)
+
+**Test with 1/s:** both give 1 ✓; with 1/(s + 1): 1 and 0 ✓: a mini-check if you forget which is which.
+
+**Unit of the answer:** that of f.
 :::remember **End: put s = 0 in sF, but only if it settles.**
 ```
 
@@ -116,6 +152,22 @@ $x(0^+)$.
 $\to 1$
 :::answer
 $x(0^+) = 1$. The unstable pole does not matter for the initial value. (The value $X(0) = -1$ is **not** an initial value.)
+:::more **On the first step you cannot see that the ladder will break.**
+
+**Wrong turns**
+- −1.
+- "Does not exist, unstable".
+- 2.
+
+**Final value:** no: pole at +0.73: grows ✓.
+
+**Why does the start theorem not need stability?** As s → ∞ one is far to the right of all poles, inside the ROC ✓. For the end one must go to s = 0: there a pole may be in the way.
+
+**The two parts of x(t):** the values at the roots are (r + 2)/(2r + 2): r = 0.732: 0.789; r = −2.732: 0.211: sum 1 ✓.
+
+**e^(3t):** s/(s − 3) → 1 ✓.
+
+**MSQ statement:** "initial value theorem is valid for all rational proper X" true; the final value theorem needs all poles of sF on the left.
 :::remember **Initial value holds for unstable ones too.**
 ```
 
@@ -133,6 +185,20 @@ $X = 1 + \dfrac{1}{s+1}$
 $\lim_{s\to\infty}\dfrac{s}{s+1} = 1$
 :::answer
 $x(t) = \delta(t) + e^{-t}$, so $x(0^+) = 1$.
+:::more **First let the bang fade away,** then listen.
+
+**Wrong turns**
+- ∞.
+- 2 (at s = 0).
+- 1 by "ratio of leading numbers": right number by accident: here the ratio is the size of the impulse! With (3s + 5)/(s + 1): impulse 3, x(0⁺) = 2 ✓ shows the difference.
+
+**Circuit:** a voltage step's derivative on R + C: current with an impulse: e.g. admittance (s + 2)/(s + 1).
+
+**0⁻, 0, 0⁺:** x(0⁻) = 0; at 0 the δ; x(0⁺) = 1 ✓.
+
+**Short way:** remainder of the division over the leading term below: 1/1.
+
+**For s²-types:** (s² + 1)/(s² + 3s + 2): 1 and the rest (−3s − 1)/(s² + 3s + 2): x(0⁺) = −3 ✓ negative though all looks positive.
 :::remember **Divide first.**
 ```
 
@@ -156,6 +222,22 @@ $\dfrac{s^2 - s}{(s+1)^2}$
 $1$
 :::answer
 $f'(0^+) = 1$. Check with lesson 3's answer $f = (1 + 2t)e^{-t}$: $f' = 2e^{-t} - (1+2t)e^{-t} = (1 - 2t)e^{-t}$, which is 1 at $t = 0$ ✓.
+:::more **How quickly does the car leave the line?**
+
+**Wrong turns**
+- 3.
+- s²F without taking off f(0): ∞.
+- −1: the pole's slope only.
+
+**Series trick:** F at large s: (s + 3)/(s² + 2s + 1) = 1/s + 1/s² − 3/s³ by long division: the coefficients are f(0), f′(0), f″(0) ✓: 1, 1, −3: all derivatives in one go. Check: f″ = (−3 + 2t)e^(−t): −3 ✓.
+
+**Use:** di/dt at switching: first slope of a current: V/L ✓.
+
+**For gap 2** the slope is lim s²F directly.
+
+**In control:** first movement in the wrong direction (negative slope): zero in the right half plane ✓.
+
+**With derivative rule:** L{f′} = sF − f(0): then the start theorem again ✓ nothing new to learn.
 :::remember **f′(0⁺) = lim s[sF − f(0⁺)].**
 ```
 
@@ -207,6 +289,24 @@ left half, theorem valid
 $\dfrac{10}{100\sqrt2}$
 :::answer
 $y(\infty) = \dfrac{1}{10\sqrt2}$. (GATE 2019.)
+:::more **A pendulum with friction will come to rest:** where? put s = 0.
+
+**Wrong turns**
+- 10/100 = 0.1.
+- 0.
+- Roots calculated: unnecessary.
+
+**Size:** 1/14.14 = 0.0707 ✓.
+
+**Test of stability for second order:** all coefficients of the same sign ✓; for third order Routh (ab > c).
+
+**How does it get there?** ζ = 1/(2√141.4) = 0.042: long swinging: 4/0.5 = 8 s; first peak nearly double: 0.133.
+
+**The strange √2** is decoration.
+
+**Pole at s = 0 of Y** is allowed: just one: it is the steady part; sY removes it ✓. Two poles at 0: ramp: ∞.
+
+**Sentence for the paper:** "sY(s) has all poles in the left half plane, so the theorem holds", and then the value.
 :::remember **All poles of sF on the left → put s = 0.**
 ```
 
@@ -222,6 +322,25 @@ theorem not valid
 $0$ (a false answer)
 :::answer
 No final value: $f = \sin\omega t$ keeps oscillating. Answer "none of the above" (GATE 1995). Blindly using the formula gives 0, which is wrong.
+:::more **Ask a clock pendulum where it will stop:** it will not.
+
+**Wrong turns**
+- 0.
+- ω.
+- ±1.
+- "Average 0, so 0".
+
+**Rule:** poles **on** the axis (except one at 0) or right of it: no final value ✓.
+
+**The number 0 has a meaning:** it is the mean value. For 1 − cos: 1 ✓.
+
+**With tiny damping:** e^(−0.001t) sin ωt: final value 0: true. So a small change of the pole changes the whole statement: the theorem is strict.
+
+**Initial value:** 0 ✓ valid.
+
+**In an MCQ** the option "0" always stands there, and "cannot be determined / none" is right.
+
+**cos ωt:** s²/(s² + ω²) at 0: 0: same trap.
 :::remember **Poles on the jω axis → no final value.**
 ```
 
@@ -237,6 +356,24 @@ theorem not valid
 $y = e^t - 1$
 :::answer
 Unbounded. The formula would wrongly give $-1$. (AEGCL 2023; GATE EC 2007 asked the same.)
+:::more **A bank account at compound interest** has no end value.
+
+**Wrong turns**
+- −1.
+- 1.
+- 0.
+
+**Look for the sign:** s − 1 below: a minus in the denominator → stop ✓ first look.
+
+**The −1** in the formula is the part that is left if one forgets e^t: y = e^t − 1.
+
+**Same with feedback:** 1/(s − 1) with K = 3 in negative feedback: 3/(s + 2): stable, final 1.5 ✓: now allowed.
+
+**Values:** t = 1: 1.72; t = 5: 147.
+
+**Two exams, same question:** so it is worth learning: "unbounded".
+
+**Checklist for final value questions:** (1) write sF and cancel; (2) roots; (3) all left? (4) s = 0. Step 3 is the one that costs marks.
 :::remember **Pole on the right → runs away.**
 ```
 
@@ -252,6 +389,28 @@ theorem not valid
 $\dfrac14$
 :::answer
 No final value: $f$ swings between 0 and 0.5 for ever. The formula's $1/4$ is only the **average** level of the swing, exactly what the weighted-average picture predicts. It is not a final value.
+:::more **A swing's middle position is not its place of rest.**
+
+**Wrong turns**
+- ¼.
+- ½.
+- 0.
+
+**Still useful:** if you want the dc part of a periodic signal, sF at 0 gives it ✓: mean output of a converter.
+
+**Proof:** a pole at 0 has the residue ¼: this is the constant term; the rest only swings ✓.
+
+**With damping term s:** 1/(s(s² + 0.1s + 4)): final ¼ ✓ real.
+
+**So three cases**
+
+| poles of sF | formula gives |
+|---|---|
+| all left | end value |
+| simple pair on the axis | mean value |
+| right half | nonsense |
+
+**Exam sentence:** "does not exist; oscillates between 0 and 0.5".
 :::remember **Check the poles before the formula.**
 ```
 
@@ -275,6 +434,26 @@ valid
 $\dfrac{10}{5} = 2$
 :::answer
 $f(\infty) = 2$. Sense check by inverting: $\dfrac{10}{s(s+5)} = \dfrac2s - \dfrac{2}{s+5}$, so $f = 2 - 2e^{-5t} \to 2$ ✓.
+:::more **A bath tub with a leak:** the level where in and out are equal.
+
+**Wrong turns**
+- 10.
+- 50.
+- 0 ("5 dies").
+
+**DC thinking:** a step into 10/(s + 5): gain at dc 2 ✓: capacitor open, coil closed.
+
+**How fast?** τ = 0.2 s; 98% after 0.8 s ✓.
+
+**Start:** 0, slope 10.
+
+**With input 3u(t):** 6.
+
+**With ramp:** ∞; follows with slope 2.
+
+**Closed loop:** if 10/(s + 5) stands in unity feedback: 10/(s + 15): 0.667: error ⅓ = 1/(1 + 2) ✓ control: K_p = 2.
+
+**This is the easy version** for warming up: in GATE the same step hides behind a block diagram or an RC network: always "put s = 0, check left".
 :::remember **10/5 = 2.**
 ```
 

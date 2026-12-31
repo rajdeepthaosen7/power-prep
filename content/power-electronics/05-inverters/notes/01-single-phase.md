@@ -95,6 +95,29 @@ it flows the old way, from the left pole through L and R to the right pole: the 
 in the right leg it must go up into the + rail (through D3), in the left leg it comes up from the − rail (through D4)
 :::answer
 **D3 and D4**. (The voltage and current have opposite signs, so the diodes conduct and energy flows back to the source.)
+:::more **A heavy ship after the order "back":** the engine already pulls backward, the ship still glides forward.
+
+**Wrong turns**
+- Q3 and Q4 named: they have their gate signal, but the current goes the other way.
+- D1, D2: these serve the opposite case (voltage +, current −).
+- "No device, the current stops".
+
+**A small table settles all such questions**
+
+| voltage | current | devices |
+|---|---|---|
+| + | + | Q1, Q2 |
+| − | + | D3, D4 |
+| − | − | Q3, Q4 |
+| + | − | D1, D2 |
+
+✓ same signs: transistors; different signs: diodes.
+
+**Where does the energy go?** Voltage times current is negative: the coil gives back to the dc side: "feedback diodes" ✓: the dc capacitor swallows it.
+
+**With pure R** no diode ever works; with pure L half the time (example 9).
+
+**With a leading load** (R, L, C under-damped) the current turns **before** the voltage: then transistors end first and diodes last: thyristors turn off by themselves: load commutation ✓ next chapters.
 :::remember **v and i of unlike sign → diodes.**
 ```
 
@@ -110,6 +133,20 @@ each IGBT gets its gate signal while its own anti-parallel diode is conducting, 
 the IGBT is switched off at the end of its half cycle while carrying the full load current; the current is not zero then
 :::answer
 **ZVS during turn-on.** (Not ZCS at turn-off: the current at that instant is near its peak.)
+:::more **Entering a room through a door that already stands open,** and leaving by slamming it.
+
+**Wrong turns**
+- ZCS at turn-on called the full answer: the current is also about zero there, but the usual word is ZVS because the diode holds the voltage at zero.
+- "Both soft".
+- Leading load mixed in.
+
+**Loss at turn-off:** v and i overlap: ½V I t_off: 300 V, 20 A, 0.3 µs: 0.9 mJ each time; at 50 Hz: nothing; at 20 kHz: 18 W ✓ therefore the topic matters only in PWM.
+
+**A capacitor across the switch** helps here: voltage rises slowly while the current dies; and it is not shorted at turn-on because the diode has emptied it ✓: lossless snubber: the idea of resonant bridges.
+
+**Leading load:** mirror: hard turn-on, soft turn-off (ZCS): good for thyristors.
+
+**Dead time** between the two switches of a leg: the diode fills the gap ✓.
 :::remember **Lagging: ZVS at turn-on. Leading: ZCS at turn-off.**
 ```
 
@@ -165,6 +202,23 @@ $\dfrac{4 \times 230}{\pi}$
 $0.9 \times 230 = 207$ V
 :::answer
 **207 V.** (A half bridge would give $0.45 \times 230 = 103.5$ V. The 230 V itself is the rms of the whole square wave, not of its fundamental.)
+:::more **A box filled with a soft ball:** the ball's top looks out above the box, yet its volume is smaller.
+
+**Wrong turns**
+- 230: rms of the whole wave.
+- 293: peak.
+- 230/√2 = 163.
+- 103.5: half bridge.
+
+**Peak 293 V is higher than 230:** no contradiction: harmonics cut it down ✓.
+
+**Do the harmonics add up?** 207² + 69² + 41.4² + 29.6² + 23² = 42,849 + 4761 + 1714 + 876 + 529 = 50,729; whole: 52,900 ✓ the rest is higher orders.
+
+**To get 230 V fundamental** one needs 255 V dc; from rectified 230 V mains (325 V) by a pulse width of 104° ✓ next lesson.
+
+**Motor on this wave:** torque only from 207 V; the rest only heats.
+
+**0.9 again:** full-wave rectifier mean 0.9V_rms ✓ the same number seen from the other side.
 :::remember **Rms of the fundamental 0.9V, half bridge 0.45V.**
 ```
 
@@ -180,6 +234,24 @@ does not change the size: only the levels $\pm 220$ V matter
 $0.9 \times 220 = 198$ V
 :::answer
 **198 V** (the official range is 196 to 200).
+:::more **The drummer beats faster, not harder.**
+
+**Wrong turns**
+- 220 · 8.
+- 280 (peak).
+- 99 (half bridge).
+
+**Why 400 Hz?** Aircraft and ships: transformers and motors there are about a third of the weight, since V = 4.44 f φ N: eight times f: eight times less flux needed ✓.
+
+**With an L in the load** the frequency does matter: current falls: X = ωL.
+
+**First harmonic to be filtered:** 1200 Hz: small filter ✓: another gain.
+
+**Harmonic voltages:** 66 V at 1200 Hz, 39.6 V at 2000 Hz.
+
+**Range 196 to 200:** made for 0.9 and 0.9003 ✓: no worry about rounding.
+
+**Time per question:** 15 seconds; so read "rms or peak", "half or full bridge" for 10 of them.
 :::remember **0.9V_dc.**
 ```
 
@@ -193,6 +265,24 @@ The 5th harmonic as a percentage of the fundamental.
 $b_5/b_1 = \dfrac{4V/5\pi}{4V/\pi} = \dfrac15$
 :::answer
 **20 %.** (3rd: 33.3 %, 7th: 14.3 %.)
+:::more **A family photo:** each child exactly as small as its number says.
+
+**Wrong turns**
+- 1/25 = 4%: that is for a triangle wave (or for the current in a pure coil) ✓.
+- 5%.
+- Even harmonics listed.
+
+**In the current of an inductive load** each harmonic is divided once more by n: 4% ✓: so the current looks like a triangle.
+
+**Power in R:** 1/25 of the fundamental's: 4%.
+
+**Percent of the whole rms:** 18/100 V: 18%: read "of the fundamental".
+
+**Memory row:** 100, 33.3, 20, 14.3, 11.1, 9.1.
+
+**For three-phase line voltage** the same 20% for the 5th, but no 3rd ✓.
+
+**Filter thought:** LC with corner at 100 Hz: the 3rd is weakened by about 8, the 5th by 24 ✓ (n² · ¼ − 1).
 :::remember **V_n = V₁/n, n odd.**
 ```
 
@@ -210,6 +300,29 @@ $\sqrt{V^2 - 0.81V^2} = \sqrt{0.19}\,V = 0.436V$
 $0.436V/0.9V = 0.484$
 :::answer
 About **48 %.** (A sine has 0 %. This large distortion is why the next note shapes the wave.)
+:::more **The skin of the fruit:** whole minus flesh, but in squares.
+
+**Wrong turns**
+- 1 − 0.9 = 10%.
+- 0.436 (relative to the whole).
+- Only the 3rd: 33.3%.
+
+**Exact:** √(π²/8 − 1) = 0.4834 ✓ a formula with a nice proof: 1 + 1/9 + 1/25 and so on = π²/8.
+
+**Without the triplens** (three-phase line voltage): 31% ✓: √(π²/9 − 1) = 0.311.
+
+**Table**
+
+| wave | THD |
+|---|---|
+| square | 48.3% |
+| 120° pulse | 31.1% |
+| best single pulse (about 134°) | 29% |
+| three-phase line | 31.1% |
+
+**Distortion factor** (fundamental/whole) = 0.9 ✓ other name, other number.
+
+**Grid rule:** below 5%: so inverters need PWM and a filter.
 :::remember **THD = √(V² − V₁²)/V₁ = 48 %.**
 ```
 
@@ -244,6 +357,22 @@ $\Delta i = \dfrac{200 \times 0.01}{0.1} = 20$ A (from $-I_p$ to $+I_p$)
 $I_p = 20/2$
 :::answer
 **10 A.**
+:::more **Filling and emptying a tank with the same pump:** level swings equally above and below the middle.
+
+**Wrong turns**
+- 20 A: whole swing.
+- 5: a quarter.
+- 200/(2π · 50 · 0.1) = 6.4: that is dc voltage over reactance: not a peak of anything.
+
+**Compare the fundamental:** peak 254.6/31.4 = 8.1 A ✓ below 10: triangle peak/(π²/8) = 8.1 ✓.
+
+**rms of the triangle:** 10/√3 = 5.77 A.
+
+**"No dc component" matters:** switching on at zero current: the first half wave climbs to 20 A and the current swings between 0 and 20: with a dc part that R later eats ✓: inrush of transformers.
+
+**Formula also:** I_p = V/(4fL) = 200/20 = 10 ✓ quick.
+
+**The peak lies** at the voltage's turning moment; zero in the middle ✓.
 :::remember **I_p = V(T/2)/(2L).**
 ```
 
@@ -257,6 +386,24 @@ The peak-to-peak load current.
 $\dfrac{V_{dc}}{L}\cdot\dfrac{T}{2} = \dfrac{100}{0.02} \times 0.01$
 :::answer
 **50 A** peak to peak ($\pm 25$ A).
+:::more **The same tank: here the whole difference of the levels is asked.**
+
+**Wrong turns**
+- 25 A.
+- 100/6.28 = 15.9.
+- Full period: 100 A.
+
+**ΔI = V/(2fL)** = 100/2 = 50 ✓.
+
+**Which one is asked?** "peak" ±25; "peak-to-peak" 50; "rms" 14.4; "fundamental rms" 90/6.28 = 14.3 ✓ nearly the same as the whole rms: since the current is almost clean.
+
+**THD of the triangle current:** √(1.0147 − 1) = 12% ✓ against 48% of the voltage: the coil as a filter.
+
+**With 20 kHz switching** the same coil: 0.125 A: PWM.
+
+**Twice the L or f:** half; twice V: double.
+
+**Stored energy at the peak:** ½ · 0.02 · 625 = 6.25 J, swings to the dc capacitor and back twice per cycle ✓.
 :::remember **ΔI = V(T/2)/L.**
 ```
 
@@ -272,6 +419,24 @@ in the middle of each half cycle, a quarter period after the switching
 from the switching to that zero: $T/4 = 20/4 = 5$ ms; each diode pair does this once per cycle
 :::answer
 **5 ms** (and each transistor pair also 5 ms).
+:::more **A swing pushed from behind while it still comes back:** for a quarter of the time the push only brakes.
+
+**Wrong turns**
+- 10 ms: a half cycle.
+- 2.5 ms.
+- 0: "diodes only protect".
+
+**Balance:** in 5 ms the coil gives back just what it took in the other 5 ms ✓: mean power zero.
+
+**R-L load:** diode time = φ/ω for a rough estimate with the fundamental: with 45°: 2.5 ms ✓.
+
+**Each diode's mean current:** for ±25 A: triangle ½ · 25 · 5 ms per 20 ms = 3.1 A; the transistor the same ✓.
+
+**At 60 Hz** 4.17 ms.
+
+**Word check:** "each feedback diode in one cycle": once per cycle, 5 ms. Two pairs together 10 ms.
+
+**Rating rule:** motors with low pf need big diodes; with pf 1 small ones; in regeneration the diodes carry the most ✓.
 :::remember **Diode T/4, transistor T/4.**
 ```
 
@@ -289,6 +454,22 @@ $\dfrac{5^2}{3} = \dfrac{25}{3}$ A², over its 10 µs
 $\dfrac{25}{3} \times \dfrac{10}{20} = \dfrac{25}{6}$
 :::answer
 $\sqrt{25/6} = $ **2.04 A**.
+:::more **Half the day on duty, with a load that goes from minus to plus.**
+
+**Wrong turns**
+- 5/√3 = 2.89: whole time.
+- 5/√2 = 3.5: sine rule.
+- Only the positive part counted: 5/√12 = 1.44: this is right for an IGBT with a separate diode ✓: read the device!
+
+**Two answers for two devices:** MOSFET channel 2.04; IGBT 1.44 and its diode 1.44: 1.44² + 1.44² = 2.04² ✓.
+
+**Why does the MOSFET conduct backward?** The channel is only a resistor; with 20 mΩ it drops 0.1 V: the body diode (0.8 V) does not even open: "synchronous rectification" ✓.
+
+**Loss:** 4.17 · 20 mΩ = 83 mW.
+
+**Ramp rule:** mean square = (a² + ab + b²)/3: (25 − 25 + 25)/3 = 25/3 ✓ general formula for any ramp: learn it.
+
+**Mean of S1:** zero.
 :::remember **I_p/√6.**
 ```
 
@@ -319,6 +500,26 @@ $|Z_1| = \sqrt{3^2 + 3^2} = 4.24\ \Omega$, lagging by 45°
 $V_1 = 0.9 \times 100 = 90$ V
 :::answer
 $I_1 = 90/4.24 = $ **21.2 A**, lagging the fundamental voltage by 45°. (The 3rd harmonic current is only $30/|3 + j9| = 30/9.49 = 3.2$ A.)
+:::more **Out of the noisy choir only the leading voice is listened to.**
+
+**Wrong turns**
+- 100/4.24 = 23.6.
+- 90/6 = 15: R + X.
+- 30 A peak given as rms.
+
+**Whole current:** √(21.2² + 3.16² + 1.2²) = 21.5 A: only 1% more ✓: in R-L loads the fundamental is enough.
+
+**Power:** 21.2² · 3 = 1350 W; harmonics add about 34 W: 2.5%.
+
+**dc side:** 1384/100 = 13.8 A mean ✓.
+
+**Current THD:** 16%: against 48% of the voltage.
+
+**The 3rd in detail:** Z = 3 + j9: 9.49 Ω; V₃ = 30 ✓.
+
+**9.55 mH = 3/(100π)** ✓: number made to give 3 Ω: recognise: 31.8 mH = 10 Ω, 15.9 mH = 5 Ω, 9.55 mH = 3 Ω at 50 Hz.
+
+**At 25 Hz:** X = 1.5: 26.8 A: current grows: V/f control needed ✓.
 :::remember **I₁ = 0.9V/√(R² + X²).** Harmonics meet n·X.
 ```
 
@@ -342,6 +543,24 @@ the current is a pure sine, so the harmonics give no average power
 $P = \dfrac12 \times 1273.2 \times 10 \times \cos60^\circ = \dfrac12 \times 1273.2 \times 10 \times 0.5$
 :::answer
 **3183 W.** (Quick check: $\dfrac{4000}{\pi} \times 2.5 = \dfrac{10000}{\pi}$.)
+:::more **A dancer who only hears one beat:** the other tones pass by.
+
+**Wrong turns**
+- 1000 · 7.07 · 0.5 = 3535: rms of the whole square.
+- 6366: ½ forgotten.
+- cos 60° left out.
+
+**Second way, directly by the integral:** mean of 1000 · 10 sin(θ − 60°) over 0 to π: (10,000/π)[cos 60° + cos 60°] = (10,000/π) · 1 = 3183 ✓ no Fourier needed.
+
+**dc current:** 3183/1000 = 3.18 A ✓.
+
+**Reactive power of the fundamental:** 5513 VAr.
+
+**Power factor:** 3183/(1000 · 7.07) = 0.45 = 0.9 · 0.5 ✓ distortion × displacement: compare the rectifier chapter: the roles of v and i are exchanged.
+
+**When does the shift make zero power?** 90°.
+
+**General rule:** different frequencies never make a mean product: orthogonality ✓ the most useful sentence of Fourier theory.
 :::remember **P = V₁I₁cos φ, both rms.**
 ```
 

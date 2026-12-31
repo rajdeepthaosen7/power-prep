@@ -65,6 +65,23 @@ $0.1 / 2 = 0.05$ H
 :::step Fraction reaching coil 2: $\phi_{21}/\phi_1$
 $0.5/0.8 = 0.625$
 :::answer $\ans{M = 50\ \text{mH}}$; 62.5 % of coil 1's flux reaches coil 2. Sense check: if coil 1's current changes at 10 A/s, coil 2 gets $0.05 \times 10 = 0.5$ V without any wire joining them.
+:::more **A singer and a listener next door:** M says how much of the song is heard for each breath.
+
+**Wrong turns**
+- φ₁ = 0.8 mWb used: M = 80 mH: only the flux that **arrives** counts.
+- N₁ in place of N₂.
+- 0.625 given as k: it is only the share from coil 1's side (k₁).
+
+**k is the mean of two shares:** k = √(k₁k₂), where k₂ is the share of coil 2's flux that reaches coil 1. For coils of similar shape both are equal, then k = 0.625.
+
+**The same M from the other side:** M₁₂ = M₂₁, always, even when a small coil sits inside a large one. So choose the direction in which the flux is easy: current in the long coil, flux through the short one.
+
+**Change one thing**
+- N₂ doubled: M doubled.
+- Current doubled: flux doubled, M the same: M belongs to the shape, not to the current.
+- Iron core in place of air: M hundreds of times larger, until it saturates.
+
+**Where it is met:** a phone on its charging plate: two flat coils, k about 0.5; a transformer: k = 0.98 and more.
 :::remember **M = N₂φ₂₁/i₁.**
 ```
 
@@ -106,6 +123,26 @@ $\sqrt{36} = 6$ mH
 :::step $M = k\sqrt{L_1L_2}$
 $0.5 \times 6 = 3$ mH
 :::answer $\ans{M = 3\ \text{mH}}$. Sense check: $M$ is less than $\sqrt{L_1L_2} = 6$ mH, as it must be.
+:::more **Two friends can share at most what both have.**
+
+**Wrong turns**
+- 0.5 · 36 = 18: root forgotten.
+- 0.5 · (4 + 9)/2 = 3.25: ordinary mean instead of the root of the product.
+- 12: divided by k.
+
+**Pick numbers that are squares:** 4 and 9, 1 and 4, 2 and 8 (4): GATE and APSC do so nearly always. If the root is ugly, read the data again.
+
+**Why the root?** L₁ ~ N₁², L₂ ~ N₂², M ~ N₁N₂: so M² = L₁L₂ for full coupling ✓.
+
+**Table for this pair**
+
+| k | M | aiding | opposing |
+|---|---|---|---|
+| 0 | 0 | 13 | 13 |
+| 0.5 | 3 | 19 | 7 |
+| 1 | 6 | 25 | 1 |
+
+At k = 1 opposing: (3 − 2)² = 1: √L₁ and √L₂ subtract: not zero, since the coils are unequal ✓. With equal coils it would be exactly 0: a coil wound "forth and back": used for wire resistors without inductance.
 :::remember **M = k√(L₁L₂).**
 ```
 
@@ -120,6 +157,27 @@ $\sqrt{0.16} = 0.4$ H
 :::step $k = M/\sqrt{L_1L_2}$
 $0.3/0.4 = 0.75$
 :::answer $\ans{k = 0.75}$, a tightly coupled pair. If someone claimed $M = 0.5$ H for these coils, you would know at once it is impossible ($0.5 > 0.4$).
+:::more **What part of the possible friendship is really there?**
+
+**Wrong turns**
+- 0.3/0.16 = 1.9: no root: above 1: an alarm.
+- 0.3/0.5 = 0.6: mean of the L's.
+- 0.09/0.16 = 0.5625: that is k².
+
+**What is k² good for?** It appears in all energy and short-circuit questions: L seen with a shorted secondary = L₁(1 − k²) = 0.2 · 0.4375 = 87.5 mH. So k can be **measured** with one meter: open: L₁; shorted: L₁(1 − k²).
+
+**Leakage part:** 1 − k² = 44%.
+
+**Which k where?**
+
+| | k |
+|---|---|
+| radio IF coils | 0.01 to 0.05 |
+| wireless charger | 0.3 to 0.6 |
+| air coils side by side | 0.1 to 0.3 |
+| power transformer | 0.98 to 0.998 |
+
+**Impossible data:** M > √(L₁L₂) would give a negative stored energy for some currents: a machine that makes energy from nothing ✓ that is the proof of k ≤ 1.
 :::remember **k > 1: impossible, check the numbers.**
 ```
 
@@ -191,6 +249,23 @@ $\dfrac{di_1}{dt} = 2 \times 100\cos 100t = 200\cos 100t$ A/s
 :::step Multiply by $M$
 $v_2 = 0.1 \times 200\cos 100t = 20\cos 100t$ V
 :::answer $\ans{v_2 = 20\cos 100t\ \text{V}}$. Check with phasors: $\omega M = 100 \times 0.1 = 10\ \Omega$; $|V_2| = \omega M|I_1| = 10 \times 2 = 20$ V ✓. The voltage leads the current by 90°, as for any inductive voltage.
+:::more **A tap on one drum makes the other sound,** though nobody touches it.
+
+**Wrong turns**
+- 20 sin 100t: not differentiated.
+- 0.2 sin: M · i.
+- L₂ di₂/dt searched for: coil 2 carries nothing.
+- Minus sign: only if v₂ is measured + at the undotted end.
+
+**The sign in one picture:** both dots have the same polarity at each moment, when only one coil is driven ✓.
+
+**Coil 1's own voltage** is L₁ · 200 cos 100t: with L₁ = 0.4 H: 80 V: ratio v₂/v₁ = M/L₁ = ¼: only for full coupling is this N₂/N₁.
+
+**At t = 0:** the current is zero, but its change is greatest: 20 V. At the peak of the current: 0 V.
+
+**With dc:** nothing: except at switching on and off: this is how a car's ignition coil makes 20 kV from 12 V.
+
+**How are dots found in the lab?** Battery on coil 1, a dc voltmeter on coil 2: at switching on it kicks positive if its + lies at the dot.
 :::remember **Current into the dot: plus at the other dot.**
 ```
 
@@ -237,6 +312,25 @@ $L = 310/2 = 155\ \mu$H
 :::step $k = M/\sqrt{L_1L_2} = M/L$ (equal coils)
 $35/155 = 0.23$
 :::answer $\ans{M = 35\ \mu\text{H}}$, $k \approx 0.23$ (loosely coupled). Trap: dividing the difference by 2 gives 70 µH, which is wrong.
+:::more **Two men in one boat:** once they row together, once against each other: the difference shows the strength of the second one, fourfold.
+
+**Wrong turns**
+- 70: ÷ 2.
+- 140.
+- L = 310: sum of both coils.
+- k = 35/310.
+
+**In formulas:** (L₁ + L₂ + 2M) − (L₁ + L₂ − 2M) = 4M ✓: each connection contains M twice, since each coil feels the other.
+
+**For three figures out of two readings** the word "identical" is needed; without it only L₁ + L₂ is known.
+
+**Which connection is which?** The larger one is aiding: current enters both dots.
+
+**Smallest possible reading:** never negative: 240 > 0 ✓: gives M ≤ (L₁ + L₂)/2.
+
+**In the lab** this is the standard method: an LCR meter, two readings, one minute. The coils must not be moved between the readings: M depends on the distance.
+
+**With reactances:** at 50 Hz: X = 0.119 and 0.075 Ω: difference ÷ 4ω.
 :::remember **M = difference ÷ 4.**
 ```
 
@@ -255,6 +349,22 @@ $6 + 4 + 4.90 = 14.9$ mH
 :::step $L_{opp} = L_1 + L_2 - 2M$
 $6 + 4 - 4.90 = 5.10$ mH
 :::answer $\ans{L_{aid} = 14.9\ \text{mH},\ L_{opp} = 5.1\ \text{mH}}$. Check: $(14.9 - 5.1)/4 = 2.45$ mH $= M$ ✓.
+:::more **The same pair, once as friends and once as rivals.**
+
+**Wrong turns**
+- M added once: 12.45.
+- k · (6 + 4)/2 = 2.5: near, but by luck.
+- 5.1 rejected "since smaller than one coil": allowed.
+
+**Can the opposing value fall below the smaller coil?** Yes, here 5.10 > 4; for k = 0.9: M = 4.41: 1.18 mH ✓.
+
+**Energy at 2 A:** aiding ½ · 14.9 · 4 = 29.8 mJ; opposing 10.2.
+
+**An old use, the variometer:** one coil turned inside the other: k goes from +0.5 to −0.5, L smoothly from 14.9 to 5.1 mH: tuning without a variable capacitor.
+
+**With three coils** in one line: L = ΣL ± 2ΣM for each pair ✓: three pairs: a frequent MSQ: draw a table of the pairs and write + if both currents enter the dots (or both leave), else −.
+
+**Check by the mean:** (14.9 + 5.1)/2 = 10 = L₁ + L₂ ✓.
 :::remember **Check: (aid − opp)/4 = M.**
 ```
 
@@ -300,6 +410,22 @@ $6 + 4 + 4 = 14$ mH
 :::step $L_{opposing}$
 $20/14 = 1.43$ mH
 :::answer $\ans{3.33\ \text{mH (aiding)},\ 1.43\ \text{mH (opposing)}}$. Compare with no coupling: $24/10 = 2.4$ mH. Aiding raises it, opposing lowers it, just as in series ✓.
+:::more **Two doors side by side whose hinges are connected:** pushing one also moves the other.
+
+**Wrong turns**
+- 24/10 only.
+- Signs in the bottom exchanged: −2M belongs to **aiding** here: in series it was +2M. Easy to mix.
+- Top without −M².
+
+**Limit check:** two equal coils with k = 1 aiding: L₁ = L₂ = M: 0/0: think: it is just one coil with thicker wire: L ✓. Opposing: 0 ✓.
+
+**Derivation in two lines:** V = L₁a + Mb = Ma + L₂b (a, b = the rates of change): solve: a + b = V(L₁ + L₂ − 2M)/(L₁L₂ − M²) ✓.
+
+**With the T picture:** (4 ∥ 2) + 2 = 1.333 + 2 = 3.333 ✓ (L₁ − M = 4, L₂ − M = 2, M = 2): no formula necessary.
+
+**How are the currents shared?** Inversely to L − M: 2 mH arm takes twice: 1 : 2.
+
+**In transformers in parallel** with wrong dots: the denominator story in practice: a huge circulating current: always check polarity before connecting.
 :::remember **(L₁L₂ − M²)/(L₁ + L₂ ∓ 2M).**
 ```
 
@@ -360,6 +486,22 @@ $5 + 1.8 + 3 = 9.8$ J
 :::step Opposing: subtract the mutual part
 $5 + 1.8 - 3 = 3.8$ J
 :::answer $\ans{9.8\ \text{J aiding},\ 3.8\ \text{J opposing}}$. Check $k$: $\sqrt{0.4\times0.9} = \sqrt{0.36} = 0.6$, so $k = 0.3/0.6 = 0.5 \le 1$, and the opposing energy stays positive ✓.
+:::more **A common savings account:** besides the two own amounts there is one that belongs to both.
+
+**Wrong turns**
+- ½M i₁i₂: the ½ is wrong here: M appears twice in building up, ½ + ½.
+- ½ · (total L) · (total i)²: currents of different coils do not add.
+- 3 J counted for each coil.
+
+**Why no ½?** Bring up i₁ first: 5 J. Then i₂: 1.8 J for itself, and while it grows it induces M di₂/dt in coil 1, where the full 5 A already flow: M i₁i₂ ✓.
+
+**Smallest energy:** for given i₁ choose i₂ = −M i₁/L₂ = −1.67 A: 5 − 1.25 = 3.75 J = ½L₁(1 − k²)i₁² ✓: the shorted-secondary value again.
+
+**Never negative** as long as k ≤ 1 ✓.
+
+**Force between the coils:** F = i₁i₂ dM/dx: coils with aiding fluxes pull each other: that is the electrodynamic instrument and the maglev train.
+
+**Units:** H · A² = J ✓.
 :::remember **½L₁i₁² + ½L₂i₂² ± Mi₁i₂.**
 ```
 
@@ -403,6 +545,23 @@ $6 + 1.333 = 7.333$ mH
 :::step Second way: $L_1 - M^2/L_2$
 $10 - 16/6 = 10 - 2.667 = 7.333$ mH
 :::answer $\ans{L_{in} = 7.33\ \text{mH}}$ both ways ✓. Third check: $k^2 = 16/60 = 0.267$, and $10\times(1 - 0.267) = 7.33$ mH ✓.
+:::more **A quiet neighbour who pushes back:** the shorted coil makes the first one feel smaller.
+
+**Wrong turns**
+- 10: "nothing connected to coil 1".
+- 10 − 4 = 6: one arm only.
+- 6 + 2 + 4 = 12.
+- Dots opposite: M → −4: arms 14, 10, −4: (10 ∥ −4) = −6.67: 7.33 ✓ the same: the dots do not matter for a short.
+
+**Meaning:** this is the leakage inductance of a transformer, measured in the short-circuit test: small for good coupling: with k = 0.99: 2% of L₁.
+
+**With coil 2 open:** 10 mH. So open/short ratio gives k² = 1 − 7.33/10 ✓ the simplest measurement of k.
+
+**With a resistor instead of the short:** something between, plus a real part: next lesson's reflected impedance.
+
+**Why does T work?** Because the three coils give the same two equations as the pair. A negative arm (if M > L₂) is only arithmetic, no real coil.
+
+**At 50 Hz:** 2.3 Ω instead of 3.14.
 :::remember **Shorted: L₁(1 − k²).**
 ```
 
@@ -457,6 +616,22 @@ $0.49 + 0.01 = 0.5$
 $0.5 \times 8 = 4$ W
 :::answer $\ans{I_1 = 2\angle{-53.1^\circ}\ \text{A},\ I_2 = 0.707\angle{-8.1^\circ}\ \text{A},\ P_{R_2} = 4\ \text{W}}$.
 Power check: the source gives $\text{Re}(V_sI_1^*) = 10 \times 1.2 = 12$ W. $R_1$ takes $|I_1|^2R_1 = 4\times2 = 8$ W and $R_2$ takes 4 W: $8 + 4 = 12$ W ✓. The coupled coils take no real power; they only pass it across.
+:::more **Two rooms with one drum between them:** each has its own rules (KVL), only the drum's sound passes.
+
+**Wrong turns**
+- + j4 in both equations: fits other current directions: then I₂ only changes its sign, the powers stay ✓.
+- One + and one −: always wrong: the two mutual terms are equal.
+- j4 · j4 = +16.
+
+**Quick way by reflection:** Z = 2 + j5 + 16/(8 + j8) = 2 + j5 + (1 − j1) = 3 + j4 = 5∠53.1° ✓: I₁ = 2∠−53.1° A; |I₂| = 4 · 2/11.31 = 0.707 A; P in R₂ = 0.5 · 8 = 4 W; in R₁ = 8 W; source: 10 · 2 · 0.6 = 12 W ✓.
+
+**So for two loops:** reflection takes one minute, the matrix three. For three loops or a common wire: matrix.
+
+**What the reflected part says:** 1 Ω: the power that crosses: 2² · 1 = 4 W ✓; −j1: an inductive secondary appears capacitive.
+
+**Direction check:** power leaves coil 1 and arrives in R₂; the pair itself keeps nothing.
+
+**With ωM = 8:** 64/(8 + j8) = 4 − j4: total 6 + j1: more power crosses: not always so: there is a best M.
 :::remember **One in, one out of the dot: −jωM.**
 ```
 

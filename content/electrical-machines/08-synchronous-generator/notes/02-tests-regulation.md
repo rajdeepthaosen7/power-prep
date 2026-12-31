@@ -28,6 +28,24 @@ $|E| = \sqrt{1 + 1} = 1.414$ pu → $+41.4\ \%$
 :::step 0.8 leading: $\mathbf E = 0.4 + j0.8$
 $|E| = 0.89$ pu → $(0.89 - 1)/1 = -11\ \%$
 :::answer $\ans{+79\ \%,\ +41\ \%,\ -11\ \%}$. Lagging loads are the worst; a strongly leading load gives **negative** regulation.
+:::more **Take the rucksack off, and see how high the hiker jumps.**
+
+**Wrong turns**
+- Divided by E: 44%.
+- Unity pf thought to be 0%.
+- −11% given as 11%.
+
+**Why is unity not zero?** The drop IX stands at right angles, but it still lengthens the hypotenuse ✓.
+
+**Zero at which pf?** sin θ = IX/2V = 0.5: 30° leading: 0.866 ✓ (example 3's formula).
+
+**Compare a transformer:** X about 0.05 to 0.1 pu: regulation 3 to 6%. A generator has ten times more X: so it cannot live without a voltage regulator ✓.
+
+**Why build with so large X?** Small X means a large air gap, more field copper, more cost; and larger short-circuit currents.
+
+**Terminal voltage when the field is held fixed** at the no-load value: it falls strongly with lagging load: external characteristic: three curves ✓ picture question.
+
+**Speed regulation** is another word: watch the wording.
 :::remember **Lag: much +. Unity: +. Lead: small or −.**
 ```
 
@@ -49,6 +67,22 @@ $-775$ V
 :::step Divide by $V$
 $-775 \div 6351 = -0.122$ → $-12.2\ \%$
 :::answer $\ans{+20.5\ \%\ \text{(lagging)},\ -12.2\ \%\ \text{(leading)}}$. Same current, same machine; only the power factor changed.
+:::more **Two walks with the same steps, one uphill, one downhill.**
+
+**Wrong turns**
+- Line and phase mixed: (7650 − 11000).
+- Leading: 3811 + 1800.
+- IR also with minus: R always loads, whatever the pf.
+
+**Unity:** √(6471² + 1800²) = 6717: +5.8% ✓ between the two.
+
+**Zero regulation:** near sin θ = (1800/2)/6351 = 0.142, slightly more because of R: about 0.98 leading.
+
+**X_s in pu:** base Z = 6351/300 = 21.2: 0.28 pu: small machine with a stiff voltage: therefore only 20%, not 79% ✓ compare example 1.
+
+**Per unit way:** 0.8 + 0.019; 0.6 ± 0.283: E = 1.2045 and 0.878 ✓: shorter numbers, fewer slips.
+
+**Meaning for the operator:** after a trip at 0.8 lagging 11 kV becomes 13.25 kV at the same field: overvoltage relay and quick field reduction.
 :::remember **Reg = (E − V)/V.**
 ```
 
@@ -87,6 +121,24 @@ $\sin\theta = 0.1312$
 :::step $\cos\theta = \sqrt{1 - 0.1312^2} = \sqrt{1 - 0.0172}$
 $\sqrt{0.9828} = 0.991$
 :::answer $\ans{\text{pf} \approx 0.991\ \text{leading}}$. Only a slight lead is needed, because $IX_s$ (500 V) is small next to $V$ (1905 V). Any load leading more than this gives negative regulation.
+:::more **An isosceles triangle:** two long legs, one short base.
+
+**Wrong turns**
+- sin θ = IX/V = 0.262: pf 0.965: the factor 2 forgotten.
+- Lagging: never possible.
+- Line voltage 3300 with 2: 0.0758.
+
+**Second way, by squares:** E² = V² + I²X² − 2V·IX sin θ = V²: IX = 2V sin θ ✓.
+
+**Load angle:** the full angle at the top: 2 · 7.54° = 15.1° ✓.
+
+**Check of power:** V²sin δ/X = 1905² · 0.260/5 = 189 kW per phase; VI cos θ = 1905 · 100 · 0.991 = 188.8 ✓.
+
+**With X_s = 1 pu, rated current:** 0.866; with 0.5 pu: 0.968.
+
+**With R_a:** tan θ = R/X shifts a bit: not needed for GATE: R is given as negligible.
+
+**Same formula for transformers:** zero regulation at tan φ = R/X (leading), the approximate one.
 :::remember **sin θ = IX/2V, leading.**
 ```
 
@@ -151,6 +203,22 @@ $1800 \div 300 = 6\ \Omega$
 :::step Drop $\fx{= IZ_s}$
 $150 \times 6 = 900$ V
 :::answer $\ans{900\ \text{V}}$. The field current itself does not enter the answer; it only tells us which two readings belong together.
+:::more **One tap setting, two readings:** pressure with the tap shut, flow with it open: their ratio is the pipe's resistance.
+
+**Wrong turns**
+- 1800/12 = 150: volt per field ampere.
+- 1800 · 150/12.
+- 1800 taken as line voltage: ÷ √3.
+
+**Proportion in one line:** 1800 · 150/300 = 900 ✓.
+
+**What is this drop made of?** Mostly not a real drop but armature reaction: the armature field eats main flux, and we call the missing voltage "IX": real leakage is only 10 to 20% of it ✓ important idea.
+
+**On short circuit** the current lags 90°, fully demagnetising: the iron is nearly empty: therefore the short-circuit line is straight ✓ (next example).
+
+**Terminal voltage at 150 A,** zero lagging pf: 1800 − 900 = 900; at unity: √(1800² − 900²) = 1559 V ✓ follow-up.
+
+**R_a** measured with dc, times 1.2 to 1.5 for skin effect.
 :::remember **Z_s = E_oc/I_sc at the same I_f.**
 ```
 
@@ -170,6 +238,22 @@ $239.6 \div 18 = 13.31\ \Omega$
 :::step $\fx{X_s = \sqrt{Z_s^2 - R_a^2}}$: $13.31^2 = 177.2$
 $\sqrt{177.2 - 1.0} = \sqrt{176.2} = 13.27\ \Omega$
 :::answer $\ans{Z_s = 13.31\ \Omega,\ X_s = 13.27\ \Omega\ \text{per phase}}$. The two traps: use the **same field current**, and use the **phase** voltage. $R_a$ barely changes the answer.
+:::more **Compare only photos taken at the same hour.**
+
+**Wrong turns**
+- 239.6/12 = 20 Ω: different field currents: the most common trap.
+- 415/18 = 23: line voltage.
+- 13.31 − 1 = 12.31.
+
+**Second way:** bring the open-circuit down to 2 A? Not allowed: this curve bends (saturation) ✓; the short-circuit line may be scaled. That is why one always goes to the field current of rated voltage: "saturated X_s".
+
+**Unsaturated value:** from the air-gap line: if at 2 A it gave 190 V per phase: 190/12 = 15.8 Ω: larger ✓: X_s unsaturated > saturated.
+
+**Regulation at 12 A, 0.8 lagging:** along: 191.7 + 12 = 203.7; across: 143.8 + 159.2 = 303: E = 365: 52% ✓.
+
+**R share:** 1 of 13.3 changes X only by 0.3%: skip it unless asked.
+
+**Practical:** the short-circuit test may be done at slightly wrong speed: E and X change together: I_sc is independent of the speed ✓ MCQ.
 :::remember **Same I_f, then phase value, then ÷.**
 ```
 
@@ -207,6 +291,34 @@ $19.97\ \Omega$
 :::step $Z_s$ in pu $= 13.31 \div 19.97$
 $0.667$ pu ✓
 :::answer $\ans{SCR = 1.5;\ Z_s \approx 0.667\ \text{pu}}$. Both routes agree, which is exactly what the derivation promised.
+:::more **How stubborn is the machine?** A big SCR needs much field and does not care about the load.
+
+**Wrong turns**
+- 2/3 = 0.667 given as the SCR.
+- 12/18.
+- 1.5 as Z.
+
+**From currents:** SCR = short-circuit current at the field of rated voltage/rated current = 18/12 = 1.5 ✓ another definition, the same number.
+
+**Typical values:** turbo 0.5 to 0.6; hydro 1.0 to 1.5 ✓.
+
+**What follows from a large SCR?**
+
+| | large SCR | small SCR |
+|---|---|---|
+| X_s | small | large |
+| regulation | good | bad |
+| stability | high | low |
+| short-circuit current | high | low |
+| air gap, field copper, price | large | small |
+
+✓ this table answers most one-mark questions.
+
+**Saturation:** exact: SCR = 1/X_s(saturated).
+
+**P_max** = EV/X: with E = V = 1: 1.5 pu ✓.
+
+**Trend:** quick voltage regulators allow SCR 0.4: cheaper machines.
 :::remember **SCR = 1/X_s(pu).** Large SCR: stiff, but costly machine.
 ```
 
@@ -249,6 +361,22 @@ $1.45 + j0.60$
 :::step $|E| = \sqrt{2.1025 + 0.36}$
 $\sqrt{2.4625} = 1.569$ pu
 :::answer Regulation $= \ans{57\ \%}$. Hold on to this number.
+:::more **A pessimist's forecast:** everything is counted as bad as on the empty road.
+
+**Wrong turns**
+- Size 0.75 added directly.
+- 1.569 as 156.9%.
+- Z_s from the OCC at rated voltage (60 A): 1.0/1.5 = 0.667: another variant: regulation 51% ✓: books differ: go by the given field current.
+
+**Why too high?** At 40 A the iron is not full; there each ampere of armature reaction costs more voltage. In real loading the iron is full and the same ampere-turns cost less ✓.
+
+**Would the machine really give 1.569?** No: the curve bends: 1.24 to 1.3 at the most.
+
+**Where is it still useful?** As a safe upper estimate and for GATE sums with given X_s: all our per-unit work is EMF method.
+
+**Needed tests:** OCC, SCC, R_a: three small ones, no loading.
+
+**Order to learn:** EMF > ZPF > ASA > MMF ✓: true value near ZPF.
 :::remember **EMF method: too high, pessimistic.**
 ```
 
@@ -288,6 +416,24 @@ $89.9$ A
 :::step Read the OCC at 89.9 A (just under the 90 A point)
 $E \approx 1.24$ pu
 :::answer Regulation $\approx \ans{24\ \%}$, far below the EMF method's 57 %.
+:::more **An optimist's forecast:** everything is a push of ampere-turns, and at the full iron pushes count little.
+
+**Wrong turns**
+- 60 + 40 = 100.
+- cos φ in place of sin φ: 3600 + 1600 + 3840.
+- 89.9/60 = 1.5 → 50%: the curve must be read.
+
+**Sign:** lagging +, leading −: leading: √(5200 − 2880) = 48.2 A: E ≈ 0.86: −14% ✓.
+
+**Unity:** √5200 = 72 A: about 1.12.
+
+**Exact angle form:** F_o along the voltage, F_ar at (90° + φ): cos rule ✓ the same as above.
+
+**Why too low?** Also the leakage drop is turned into ampere-turns: in the full region of the curve these give little voltage: underestimated.
+
+**Name twins:** "ampere-turn method", "Rothert's method" ✓; EMF method = "synchronous impedance method".
+
+**Between 24 and 57** lies the truth: next example: about 36 to 40%.
 :::remember **MMF method: too low, optimistic.**
 ```
 
@@ -348,6 +494,22 @@ $95.2$ A
 :::step Read the OCC at 95.2 A: between 1.24 (90 A) and 1.29 (100 A); $0.52$ of the way
 $1.24 + 0.52 \times 0.05 = 1.266$ pu
 :::answer Regulation $\approx \ans{27\ \%}$. It sits between the MMF answer (24 %) and the EMF answer (57 %), as theory says. Sense check of the triangle: on short circuit $E_r = 0.15$ pu needs $0.15 \div 0.02 = 7.5$ A, and $7.5 + 32.5 = 40$ A, exactly the SCC field ✓.
+:::more **The careful accountant:** each cost in its own currency.
+
+**Wrong turns**
+- 36.9° instead of 43.2°: the angle must be measured from E_r.
+- F_a added directly.
+- Leakage counted twice.
+
+**Finish:** √9068 = 95.2 A: read the curve there: E ≈ 1.27: regulation about 27%, between 24 and 57 ✓. 95 A lies about half-way between 90 A (1.24) and 100 A (1.29).
+
+**What is measured?** A second curve with full current at zero pf lagging (loaded with an under-excited synchronous motor or chokes). It is the OCC, moved down by IX_l and right by F_a: the **Potier triangle** ✓.
+
+**Reactance found so:** a little larger than the true leakage: "Potier reactance"; for smooth rotors nearly equal.
+
+**Why zero pf?** Then all drops lie in one line: only arithmetic ✓ and little real power is needed: a 200 MW machine can be tested in the works.
+
+**ASA method:** adds a correction for saturation; used also for salient machines.
 :::remember **Potier: in between, nearest the truth.**
 ```
 
@@ -417,6 +579,26 @@ $0.341$
 :::step $E = 1.526 + 0.341$
 $1.867$ pu
 :::answer $\ans{E \approx 1.87\ \text{pu},\ \delta \approx 21.5°}$. Treating it as a round rotor with $X_s = X_d = 1.1$ would give $|1 + j1.1(0.8 - j0.6)| = |1.66 + j0.88| = 1.88$ pu, close in size but with the wrong load angle.
+:::more **Two roads of different width:** along the pole flux passes easily, between the poles hard.
+
+**Wrong turns**
+- X_d used for the direction: δ = 27.9°.
+- I_d = I cos ψ.
+- E = 1.526.
+
+**Direct formula:** E = V cos δ + I_d X_d = 0.930 + 0.852 · 1.1 = 1.867 ✓: a quick check.
+
+**Smooth machine with 1.1:** |1 + 0.66 + j0.88| = 1.879 ✓ nearly the same E, but δ 27.9° instead of 21.5°.
+
+**δ in one formula:** tan δ = IX_q cos φ/(V + IX_q sin φ) = 0.56/1.42 ✓ worth learning.
+
+**Power:** EV sin δ/X_d + V²/2(1/X_q − 1/X_d) sin 2δ = 0.622 + 0.260 · 0.682 = 0.799 ✓.
+
+**I_q = I cos ψ** = 0.524; V sin δ = I_q X_q = 0.367 ✓ both agree.
+
+**Leading pf:** ψ = δ − φ: sign care.
+
+**Reluctance part:** 22% of the power without any field.
 :::remember **E = |V + jX_qI| + I_d(X_d − X_q).**
 ```
 
@@ -449,6 +631,24 @@ $110 \div 8 = 13.75\ \Omega$
 :::step $\fx{X_q = V_{min}/I_{max}}$
 $105 \div 12 = 8.75\ \Omega$
 :::answer $\ans{X_d = 13.75\ \Omega,\ X_q = 8.75\ \Omega}$. Sense check: $X_q/X_d = 0.64$, in the usual 0.6 to 0.7 range ✓.
+:::more **A slow parade past two windows:** sometimes the pole stands before the coil, sometimes the gap.
+
+**Wrong turns**
+- 110/12 and 105/8: pairs mixed: 9.17 and 13.1.
+- Average.
+- X_q larger.
+
+**Logic instead of memory:** pole in line → good iron path → large X → small current, and the small current makes little drop in the supply → voltage highest ✓: so V_max goes with I_min.
+
+**How is it done?** Field **open**, rotor driven a little beside synchronous speed (slip below 1%), about 25% voltage at the stator ✓.
+
+**Danger:** field winding must not be shorted, and with a high slip a high voltage arises there; also the rotor may pull into step by reluctance torque.
+
+**Voltage in the field at the X_d moment:** zero (flux at its maximum) ✓ clever MCQ.
+
+**Pu check:** X_q/X_d for turbo: about 0.95.
+
+**What are they for?** δ, reluctance power, stability: example 10.
 :::remember **X_d = V_max/I_min, X_q = V_min/I_max.**
 ```
 

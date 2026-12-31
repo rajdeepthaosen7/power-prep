@@ -33,6 +33,24 @@ $1000/11 = 90.9$
 :::step After.
 $500/6 = 83.3$
 :::answer $\ans{90.9 \to 83.3}$
+:::more **A wild horse with a good rider:** half its strength gone, and the pace hardly changes.
+
+**Wrong turns**
+- A/(1 − Aβ).
+- 100 for both: the ideal 1/β.
+- 50% → 45.
+
+**Rule for small changes:** relative change ÷ (1 + Aβ): 11 ✓; for the large jump of 50% the direct way is needed.
+
+**More loop gain:** A = 100,000: 99.9 → 99.8 ✓: op-amps.
+
+**What is paid?** Gain: 1000 → 91: one more stage. Harold Black drew this on a newspaper on a ferry in 1927: telephone amplifiers had drifted too much.
+
+**All gifts divide or multiply by the same 11:** distortion ÷ 11, bandwidth × 11, resistances × or ÷ 11 ✓.
+
+**What feedback does not cure:** noise that comes in with the signal.
+
+**Danger:** if the phase turns by 180° while Aβ is still 1: oscillator ✓ link to stability.
 :::remember **A fell by 50 %, A_f only by 8 %.**
 ```
 
@@ -64,6 +82,26 @@ $1000\times10\ \text{kHz} = 10$ MHz
 :::step Divide by the new gain.
 $10\ \text{MHz}/50$
 :::answer $\ans{200\ \text{kHz}}$
+:::more **A blanket of fixed area:** shorter but wider.
+
+**Wrong turns**
+- 10 kHz/20.
+- 10 · 50 = 500 kHz.
+- 190 kHz: (20 − 1).
+
+**1 + Aβ = 20:** β = 0.019 ✓.
+
+**Why does it hold?** One pole: A = A₀/(1 + jf/f_b): with feedback the pole moves to f_b(1 + A₀β) ✓.
+
+**Rise time:** 0.35/200 kHz = 1.75 µs against 35 µs.
+
+**Two stages of 50 each:** 2500 with 200 · 0.64 = 129 kHz ✓: better than one stage with 2500 (4 kHz): a favourite follow-up.
+
+**Lower cut-off frequency** goes down by 20 too: f_L/20.
+
+**Op-amp 741:** 1 MHz: gain 100: 10 kHz ✓ the same law.
+
+**Not valid** with several poles close together: peaks arise.
 :::remember **20 times less gain, 20 times more bandwidth.**
 ```
 
@@ -102,6 +140,33 @@ $1 + 9 = 10$
 :::step Multiply.
 $100\times10$
 :::answer $\ans{1000\ \text{k}\Omega}$
+:::more **A stubborn tap:** delivers its litres whatever the counter-pressure.
+
+**Wrong turns**
+- 10 kΩ: divided.
+- 900 kΩ: × 9.
+- 100 Ω for the input.
+
+**Table of the four families**
+
+| amplifier | R_in | R_out |
+|---|---|---|
+| voltage | × | ÷ |
+| current | ÷ | × |
+| transconductance | × | × |
+| transresistance | ÷ | ÷ |
+
+✓ one thought is enough: feedback always makes it **more ideal**.
+
+**Ideal current amplifier:** input 0, output endless.
+
+**Gain:** ÷ 10.
+
+**Sampling names:** output current sampled "in series", input mixed "in shunt": shunt-series ✓.
+
+**Real circuit:** two transistors with R from the second emitter to the first base.
+
+**Loop gain 9 or 1 + Aβ = 9?** Read: "loop gain" = Aβ ✓.
 :::remember **Good current source: large. R_in falls to 1 Ω.**
 ```
 
@@ -115,6 +180,26 @@ $R_{in}$ rises
 :::step Voltage at the output.
 $R_{out}$ falls
 :::answer $\ans{R_{in}\uparrow,\ R_{out}\downarrow}$
+:::more **A better listener and a stronger speaker:** takes nothing from the source, gives freely to the load.
+
+**Wrong turns**
+- Both rise.
+- Reversed.
+- "k small, so nothing changes."
+
+**Why R_in rises:** the feedback voltage stands against the input voltage: less is left over the input: less current ✓.
+
+**Why R_out falls:** if a load pulls the output down, feedback falls, the amplifier pushes more: the droop shrinks ✓.
+
+**Factor:** 1 + kA for both.
+
+**Limits:** k → ∞: gain 1/k; ideal voltage amplifier.
+
+**Example:** op-amp follower: k = 1: R_in 10¹¹, R_out 0.001 Ω ✓.
+
+**Formula version:** R_in(1 + kA), R_out/(1 + kA): the question comes with words, with numbers or with graphs.
+
+**Two keywords suffice:** "series in" → up; "voltage out" → down.
 :::remember **What we want from a voltage amplifier.**
 ```
 
@@ -135,6 +220,29 @@ watches the voltage: shunt
 :::step Ends at the base, where the signal comes in.
 shunt
 :::answer $\ans{\text{shunt-shunt (voltage-shunt)}}$
+:::more **Follow the wire:** where does it start, where does it end?
+
+**Wrong turns**
+- Voltage-series: the end is not in the emitter.
+- Current-series: that would be R_E.
+- "Positive": the CE stage turns the sign: negative ✓.
+
+**Test by shorting:** set v_o = 0: feedback gone → voltage sampled ✓; set i_o = 0 and feedback gone → current sampled. For the input: does it land on the same node as the signal? shunt; on another terminal (emitter)? series ✓.
+
+**Four standard pictures**
+
+| circuit | type |
+|---|---|
+| R_F collector to base | voltage-shunt |
+| R_E unbypassed, output at collector | current-series |
+| follower | voltage-series |
+| second emitter to first base | current-shunt |
+
+✓.
+
+**Effect here:** both resistances fall, gain ≈ R_F/R_S.
+
+**Op-amps:** inverting = voltage-shunt, non-inverting = voltage-series ✓.
 :::remember **R_E would be current-series, but it is bypassed.** The emitter follower is voltage-series with β = 1.
 ```
 

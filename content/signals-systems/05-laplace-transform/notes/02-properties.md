@@ -26,6 +26,22 @@ $-\dfrac{2}{s+4}$
 $\dfrac{10}{s^2+4}$
 :::answer
 $F(s) = \dfrac3s - \dfrac{2}{s+4} + \dfrac{10}{s^2+4}$.
+:::more **A shopping bill:** each item by itself, then the sum.
+
+**Wrong turns**
+- 5 · 2/(s² + 4) = 10 ✓, but 5/(s² + 4) is written often.
+- 3 → 3: a constant is a step here, not an impulse.
+- −2/(s − 4).
+
+**Check by the start:** f(0) = 3 − 2 + 0 = 1; sF at ∞: 3 − 2 + 0 = 1 ✓: ten seconds and all signs are tested.
+
+**End:** no final value because of the sine.
+
+**Poles:** 0, −4, ±j2: read back: steady part, dying part, swing ✓.
+
+**What is not linear?** Products: L{f · g} is not F · G. So sin 2t cos 2t first becomes ½ sin 4t: 2/(s² + 16) ✓.
+
+**Typical one-mark question:** "L{(1 + e^(−t))²}" = 1 + 2e^(−t) + e^(−2t): 1/s + 2/(s + 1) + 1/(s + 2) ✓ multiply out first.
 :::remember **Linearity: factors just go along.**
 ```
 
@@ -57,6 +73,22 @@ $\dfrac{1}{s^2}$
 $\dfrac{e^{-2s}}{s^2}$
 :::answer
 $\dfrac{e^{-2s}}{s^2}$.
+:::more **The whole hill moved two metres:** its shape is the same.
+
+**Wrong turns**
+- e^(−2s)/s² for t · u(t − 2): next example.
+- 1/(s − 2)².
+- (1/s²) − 2/s: that is t − 2 from t = 0 on: starts at −2.
+
+**Look at the letters:** the same (t − 2) in the function and in the step ✓: only then the simple rule.
+
+**Test at s = 1:** ∫₂^∞(t − 2)e^(−t)dt = e^(−2) ✓.
+
+**More of this kind:** sin(3(t − 1))u(t − 1): 3e^(−s)/(s² + 9); e^(−(t−4))u(t − 4): e^(−4s)/(s + 1) ✓.
+
+**In a circuit:** the ramp generator starts 2 s late: the whole answer is the old one, 2 s later: time invariance ✓.
+
+**Units:** s · T must be a pure number.
 :::remember **f(t − T)u(t − T) → e^(−sT)F(s).**
 ```
 
@@ -76,6 +108,20 @@ $\dfrac{2e^{-2s}}{s}$
 $\dfrac{e^{-2s}(1 + 2s)}{s^2}$
 :::answer
 $G(s) = \dfrac{e^{-2s}(1 + 2s)}{s^2}$. Sense check: the extra $\dfrac{2e^{-2s}}{s}$ is exactly the jump of 2 at $t = 2$ that the picture shows.
+:::more **A cake cut at 2:** the left part is thrown away, the rest stays in its place.
+
+**Wrong turns**
+- e^(−2s)/s²: the hill moved: would start at 0, not at 2.
+- 2e^(−2s)/s² .
+- (1/s²) · e^(−2s) · t.
+
+**General recipe:** g(t)u(t − T): write G as L{g(t + T)} · e^(−sT) ✓: here g(t + 2) = t + 2 → 1/s² + 2/s. No thinking about pictures needed.
+
+**More examples:** t²u(t − 1): (t + 1)² = t² + 2t + 1: e^(−s)(2/s³ + 2/s² + 1/s) ✓. sin t · u(t − π): sin(t + π) = −sin t: −e^(−πs)/(s² + 1) ✓. e^(−t)u(t − 3): e^(−3) · e^(−3s)/(s + 1) ✓.
+
+**Test at s = 1:** ∫₂^∞ te^(−t)dt = 3e^(−2) = 0.406; formula e^(−2)(3)/1 ✓.
+
+**In exams** four options: each belongs to one slip: do the test with s = 1: safest.
 :::remember **t = (t − 2) + 2.**
 ```
 
@@ -103,6 +149,26 @@ $\dfrac{5}{s^2 + 25}$
 $\dfrac{5}{(s-2)^2 + 25}$
 :::answer
 $\dfrac{5}{(s-2)^2 + 25}$. Poles at $2 \pm j5$, in the right half: a growing wave. (Watch the sign: $e^{+2t}$ → $s - 2$.)
+:::more **A microphone that howls:** louder and louder.
+
+**Wrong turns**
+- (s + 2)² + 25.
+- 5/(s² + 25 − 2).
+- s − 2 only in one place, if s stands also on top (for cos).
+
+**With cosine:** (s − 2)/((s − 2)² + 25) ✓ both places.
+
+**Written out:** 5/(s² − 4s + 29): from this form back: square: (s − 2)² + 25 ✓.
+
+**Sign rule in words:** multiply by e^(−at): **plus** a: poles move left by a: dies; by e^(+2t): poles move right.
+
+**Doubling time:** 0.35 s; in one period (1.26 s) grows 12 times.
+
+**Unstable by a glance:** the coefficient −4: Routh ✓.
+
+**In control:** ζ negative: −2/√29 = −0.37.
+
+**Fourier transform:** does not exist.
 :::remember **e^(+2t): s → s − 2.**
 ```
 
@@ -118,6 +184,27 @@ $\dfrac{2!}{s^3} = \dfrac{2}{s^3}$
 $\dfrac{2}{(s+3)^3}$
 :::answer
 $\dfrac{2}{(s+3)^3}$: a triple pole at $-3$.
+:::more **A splash in honey:** rises, hesitates, dies.
+
+**Wrong turns**
+- 2/(s³ + 3).
+- 1/(s + 3)³: factorial.
+- 2/(s + 3)².
+- 2/(s − 3)³.
+
+**Check by area:** F(0) = 2/27 = ∫t²e^(−3t)dt ✓.
+
+**Peak:** t = 2/3 s: value 0.444 · e^(−2) = 0.060.
+
+**Start:** order gap 3: f(0) = 0, f′(0) = 0, f″(0) = 2 ✓: lim s³F.
+
+**Three equal RC stages** (buffered): 1/(s + 3)³ → ½t²e^(−3t) ✓.
+
+**In probability:** waiting time for the third event (Erlang).
+
+**Rule of two steps** (first the power, then the shift) works for all: t sin 2t · e^(−t): first 4s/(s² + 4)², then s + 1 ✓.
+
+**Triple pole:** in partial fractions three terms are needed.
 :::remember **tⁿ → n!/s^(n+1), then s → s + a.**
 ```
 
@@ -145,6 +232,26 @@ $\dfrac12\cdot\dfrac{1}{s/2 + 1}$
 $\dfrac12\cdot\dfrac{2}{s + 2}$
 :::answer
 $\dfrac{1}{s+2}$, which agrees with the table ✓.
+:::more **A film run at double speed.**
+
+**Wrong turns**
+- 2/(2s + 1): 1/(s + ½): slow motion instead.
+- ½ forgotten: 2/(s + 2).
+- 1/(2(s + 1)).
+
+**Area:** ∫e^(−2t) = ½ ✓ = F(0).
+
+**Start value stays:** 1 ✓: s/(s + 2) → 1: speed does not change the height.
+
+**Meaning for poles:** all distances from the origin × a: faster signals have poles further out.
+
+**With a circuit:** all C halved (R same): twice as quick: "frequency scaling": filter tables are made for 1 rad/s and then scaled ✓.
+
+**sin 2t from sin t:** ½ · 1/(s²/4 + 1) = 2/(s² + 4) ✓.
+
+**Combined with delay:** f(2t − 6) = f(2(t − 3)): ½F(s/2)e^(−3s) ✓: 3, not 6.
+
+**Negative a:** only two-sided.
 :::remember **(1/a)F(s/a).**
 ```
 
@@ -187,6 +294,20 @@ $s\cdot\dfrac{\omega}{s^2+\omega^2} - 0$
 $\dfrac{s}{s^2+\omega^2}$
 :::answer
 $\cos\omega t \leftrightarrow \dfrac{s}{s^2+\omega^2}$, the same as lesson 1 ✓.
+:::more **Speed from position:** derivative costs one multiplication.
+
+**Wrong turns**
+- −f(0) forgotten: harmless here, not in the next step.
+- Sine from cosine: derivative −ω sin: s · s/(s² + ω²) − 1 = −ω²/(s² + ω²) ✓: here the f(0) = 1 is needed.
+- Divided by ω twice.
+
+**Second derivative:** s²F − sf(0) − f′(0) ✓: differential equations.
+
+**Test for sine:** f″ = −ω²f: s²F − ω = −ω²F → F = ω/(s² + ω²) ✓: so the pair can be derived without any integral at all: from its own differential equation: elegant.
+
+**In circuits:** v_L = L di/dt: V = sLI − Li₀; i_C = C dv/dt: I = sCV − Cv₀ ✓ the starting energy comes in just by this term.
+
+**0⁻ or 0⁺?** Take 0⁻: then jumps give impulses by themselves.
 :::remember **f′ → sF − f(0).**
 ```
 
@@ -204,6 +325,20 @@ $sF(s) - 0$
 $s\cdot s^{-3/2}$
 :::answer
 $s^{-1/2}$. (GATE 2015.) Trap: differentiating $F$ with respect to $s$ is a different property (number 7).
+:::more **Look for a relative** before you try to break a door open.
+
+**Wrong turns**
+- −dF/ds = 1.5s^(−5/2): rule for t · f.
+- s^(−5/2): divided.
+- √π worked out: not necessary.
+
+**Known by heart for GATE:** 1/√(πt) ↔ 1/√s; 2√(t/π) ↔ s^(−3/2) ✓.
+
+**General:** t^p ↔ Γ(p + 1)/s^(p+1): p = −½: Γ(½) = √π: √π/√s, divided by √π ✓ second way.
+
+**Where does 1/√s live?** Heat flowing into the ground, skin effect, a cable of R and C only: "half-order" systems: voltage at a long RC cable.
+
+**Exam sense:** the given pair is always a hint: first find how the asked function is related: derivative, integral, × t, shift, scaling: five candidates: test which fits ✓.
 :::remember **Then only multiply by s.**
 ```
 
@@ -231,6 +366,24 @@ $G(s) = \dfrac{1}{s(s+1)}$
 $1 - e^{-t}$
 :::answer
 $\dfrac{1}{s(s+1)} \leftrightarrow 1 - e^{-t}$. The same chain explains the table: step $\dfrac1s$ → ramp $\dfrac{1}{s^2}$ → $\dfrac{t^2}{2}$ is $\dfrac{1}{s^3}$, each one the area under the one before.
+:::more **A tank with an ever thinner inflow:** fills toward a limit.
+
+**Wrong turns**
+- 1/(s + 1)²: product with itself.
+- s/(s + 1).
+- g = −e^(−t).
+
+**Limit:** 1 = F(0) ✓: the whole area = value of F at 0: always.
+
+**Partial fractions:** 1/s − 1/(s + 1) ✓ second way.
+
+**Circuit:** charge of a capacitor = integral of the current: V = I/(sC) ✓.
+
+**Step answer = integral of the impulse answer** ✓ the same statement in system words: H/s.
+
+**Area twice:** 1/(s²(s + 1)): t − 1 + e^(−t) ✓ next lesson.
+
+**For signals with mean:** ∫ of a sine: 1/(s(s² + 1)) → 1 − cos t: always positive: the inrush flux of a transformer switched on at zero crossing ✓ a lovely link: doubled flux.
 :::remember **∫f → F/s.**
 ```
 
@@ -260,6 +413,22 @@ $-\left[-(s^2+s+1)^{-2}(2s+1)\right]$
 $\dfrac{2s+1}{(s^2+s+1)^2}$
 :::answer
 $\dfrac{2s+1}{(s^2+s+1)^2}$. (GATE 2012; forgetting the minus sign gives the wrong option with $-(2s+1)$.)
+:::more **The slope of a hill in the s-world is a factor t in ours.**
+
+**Wrong turns**
+- −(2s + 1) on top: a planted option.
+- Only F squared, without 2s + 1.
+- Minus twice: +.
+
+**Check at s = 0:** ∫tf dt = 1; formula 1/1 ✓. Is it sensible? For small s, F ≈ 1 − s: area 1, first moment 1 ✓.
+
+**Used backward:** 2s/(s² + 1)² → t sin t ✓; ln((s + 3)/(s + 1)): derivative is simple: −d/ds: 1/(s + 1) − 1/(s + 3) → tf = e^(−t) − e^(−3t): f = (e^(−t) − e^(−3t))/t ✓ the way to handle logs.
+
+**t²f:** +d²F/ds².
+
+**Division by t:** ∫ₛ^∞F du.
+
+**Center of gravity in time:** −F′(0)/F(0) = 1 s: "mean delay" of a system: Elmore delay in chips ✓.
 :::remember **tf → −dF/ds.**
 ```
 
@@ -277,6 +446,24 @@ $-\dfrac{2\omega s}{(s^2+\omega^2)^2}$
 $\dfrac{2\omega s}{(s^2+\omega^2)^2}$
 :::answer
 $t\sin\omega t \leftrightarrow \dfrac{2\omega s}{(s^2+\omega^2)^2}$: a **double** pair of poles on the $j\omega$ axis gives a wave whose size grows like $t$ (resonance).
+:::more **A child on a swing, pushed at each return:** higher and higher.
+
+**Wrong turns**
+- −2ωs.
+- 2ω/(s² + ω²)²: s lost.
+- One pole pair only.
+
+**Its brother:** t cos ωt ↔ (s² − ω²)/(s² + ω²)² ✓.
+
+**And the clean one:** 2ω³/(s² + ω²)² ↔ sin ωt − ωt cos ωt ✓ used in inverse problems.
+
+**When does it occur?** An L-C circuit fed exactly at its own frequency: output amplitude ~ t: until something breaks or R limits it: V = E·ω₀t/2.
+
+**Double pole on the axis = unstable** though each single pole there is only "marginal" ✓ an important MCQ.
+
+**Test:** small t: tωt = ωt²: → 2ω/s³ ✓ for large s.
+
+**In mechanics:** soldiers do not march in step over a bridge.
 :::remember **2ωs/(s² + ω²)²: double poles, grows.**
 ```
 
@@ -326,6 +513,26 @@ $e^{-2t}\left(e^{t} - 1\right)$
 $e^{-t} - e^{-2t}$
 :::answer
 $y(t) = (e^{-t} - e^{-2t})u(t)$ both ways ✓. The $s$ route needed no integral at all.
+:::more **Two filters in a row:** hard with sliding pictures, easy with fractions.
+
+**Wrong turns**
+- e^(−3t): exponents added.
+- (e^(−t) · e^(−2t)).
+- e^(−2t) − e^(−t): negative.
+
+**General:** (e^(−at) − e^(−bt))/(b − a) ✓ worth keeping; a = b: te^(−at).
+
+**Peak:** t = ln 2 = 0.693: value 0.25 ✓.
+
+**Area:** ½ = 1 · ½: product of the areas ✓ quick test: Y(0) = X(0)H(0).
+
+**Start:** 0 with slope 1.
+
+**When is the time way better?** With short pulses and pictures; with exponentials and sines always s.
+
+**Same thing as** an RC with τ = ½ fed by a dying source with τ = 1; or drug level in the blood (absorbed and removed).
+
+**Order does not matter:** x * h = h * x ✓.
 :::remember **x * h → X·H.**
 ```
 
@@ -361,6 +568,24 @@ $F = \dfrac{1 - e^{-s}}{s(1 - e^{-s})(1 + e^{-s})}$
 $\dfrac{1}{s(1 + e^{-s})}$
 :::answer
 $F(s) = \dfrac{1}{s\,(1 + e^{-s})}$.
+:::more **A lighthouse:** know one turn and you know the night.
+
+**Wrong turns**
+- 1 − e^(−s) below: period 1.
+- F₁ alone.
+- F₁ · (1 − e^(−2s)).
+
+**Why?** Each repeat brings one more factor e^(−2s): 1 + e^(−2s) + e^(−4s) and so on: a geometric series with the sum 1/(1 − e^(−2s)) ✓.
+
+**Test at small s:** 1/(2s): mean value ½ as a step ✓.
+
+**Square wave ±1:** 2 × this − 1/s = (1/s)(1 − e^(−s))/(1 + e^(−s)) = (1/s) tanh(s/2) ✓ standard result.
+
+**Full-wave rectified sine:** (ω/(s² + ω²)) coth(πs/2ω).
+
+**Poles:** at 0 and at ±jπ, ±j3π: exactly the odd harmonics ✓ Fourier series hidden in it.
+
+**In a circuit:** L-R load of a square wave: one can also match the ends of a period: quicker for the steady state; Laplace gives the start-up too.
 :::remember **F₁/(1 − e^(−sT)).**
 ```
 

@@ -80,6 +80,26 @@ $6$ dB
 $30^\circ$
 :::answer
 **GM = 6 dB, PM = 30°** — stable. (The 0 dB row comes before the $-180^\circ$ row, so $\omega_{gc} < \omega_{pc}$ ✓.)
+:::more **Two safety distances:** how much louder may it become, and how much later may it answer?
+
+**Wrong turns**
+- GM = 0.5 = −6 dB.
+- PM = 150 or −30.
+- Row 0.8 used.
+
+**With the gain raised by 1.25:** row 0.8 becomes 1.0: PM = 20°, GM = 1.6 ✓ shift the table: a likely follow-up.
+
+**Gain for PM 40°:** row −140°: 1.2 → 1: × 0.833 ✓.
+
+**At gain × 2:** 0.5 → 1 at −180°: limit ✓.
+
+**Typical wishes:** GM > 6 dB, PM 30 to 60°.
+
+**Delay that would eat 30°:** needs ω: not in the table.
+
+**Which one is more telling?** For most loops PM: it is linked with overshoot: 30° ↔ ζ 0.3 ↔ 37%.
+
+**Measured tables** are the normal case in industry: no formula exists.
 :::remember **GM at −180°, PM at |G| = 1.**
 ```
 
@@ -103,6 +123,24 @@ $-90 - 44.1 - 25.9 = -160^\circ$
 $20^\circ$
 :::answer
 **GM = 2 (6 dB) at 1.41 rad/s; PM ≈ 20° at 0.97 rad/s.** Stable, with $\omega_{gc} < \omega_{pc}$ ✓. A PM of 20° is low: the step response will ring (see the $\zeta$ rule below).
+:::more **The first exact, the second by feeling the way.**
+
+**Wrong turns**
+- PM at ω_pc.
+- −20°.
+- tan⁻¹(0.97/2) as tan⁻¹1.94.
+
+**Trial without pain:** the function falls steadily: two trials suffice; start where the lines cross: K/2 = 1.5 for the low part: a bit less: 1 ✓.
+
+**Closed loop at K = 3:** poles −2.67, −0.164 ± j1.05: ζ = 0.155 ✓ PM/100 = 0.2: near; overshoot 61%.
+
+**What K gives PM = 45°?** Phase −135: tan⁻¹ω + tan⁻¹(ω/2) = 45: ω = 0.56: K = 0.56 · 1.146 · 2.077 = 1.33 ✓.
+
+**Improve without losing K_v:** lead compensator: next chapter starts with such loops.
+
+**Delay limit:** 20° = 0.349 rad/0.97 = 0.36 s.
+
+**Two margins of one loop** need not be similar: here both are poor.
 :::remember **GM = 6/K here. Stable: ω_gc < ω_pc.**
 ```
 
@@ -124,6 +162,24 @@ $0.909$
 $1.1$, that is $20\log1.1 = 0.83$ dB
 :::answer
 **GM = 1.1 (only 0.83 dB).** The straight lines of lesson 2 put the gain crossover at 3.16 rad/s, right on top of $\omega_{pc}$, as if the loop were exactly marginal. The exact curve is 0.83 dB lower there, so the loop is just barely stable. Check with Routh: put a general gain $K$ in place of the 10. The characteristic equation is $s^3 + 11s^2 + 10s + 10K = 0$, which is stable only if $11\times10 > 10K$, that is $K < 11$. So the critical gain is 11 and $GM = 11/10 = 1.1$ ✓.
+:::more **A ruler is not good enough** when the gap is as thin as paper.
+
+**Wrong turns**
+- GM = 1 (0 dB) from the lines.
+- 0.909 given.
+- 20 log 0.909 = −0.83: "unstable".
+
+**By formula:** (1/T₁ + 1/T₂)/K = 11/10 ✓.
+
+**PM exactly:** ω_gc ≈ 3.01: tan⁻¹3.01 + tan⁻¹0.301 = 71.6 + 16.8 = 88.4: PM = 1.6° ✓ tiny.
+
+**Such a loop in reality:** swings for a minute after each touch: useless though "stable".
+
+**Reduce K to 2.2:** GM = 5 = 14 dB ✓; PM about 30°: usable, but slower, and K_v is smaller.
+
+**When is the line method allowed?** When crossover lies far (a factor 3) from corners.
+
+**Moral:** "asymptotic" in the question → lines; otherwise calculate.
 :::remember **Then compute exactly.**
 ```
 
@@ -161,6 +217,30 @@ $38.7^\circ$
 $\zeta = 0.354$
 :::answer
 **GM = ∞, PM = 38.7°, $\zeta = 0.354$.** The rule $\zeta \approx PM/100$ gives 0.39: close, as the next section explains.
+:::more **A seat belt that never tears:** no gain makes it unstable, but uncomfortable it can be.
+
+**Wrong turns**
+- A number for GM: the curve never reaches −180°.
+- The negative root for ω² taken.
+- PM = 51.3.
+
+**Second way by ζ:** PM = tan⁻¹(2ζ/√(√(1 + 4ζ⁴) − 2ζ²)): ζ = 0.354: 38.7 ✓ exact formula: only for this type.
+
+**Table for K/(s(s + a))**
+
+| ζ | PM | overshoot |
+|---|---|---|
+| 0.2 | 23° | 53% |
+| 0.35 | 39° | 30% |
+| 0.5 | 52° | 16% |
+| 0.6 | 59° | 9.5% |
+| 0.707 | 65.5° | 4.3% |
+
+✓ up to 60° the rule ζ ≈ PM/100 is good.
+
+**K larger:** PM falls: K = 100: 11°.
+
+**In reality** GM is never infinite: a small extra lag of the amplifier gives a third pole ✓.
 :::remember **GM = ∞, ζ ≈ PM/100.**
 ```
 
@@ -217,6 +297,31 @@ $\pi - \dfrac{\pi}{2} - K = \dfrac{\pi}{2} - K$
 $K = \dfrac{\pi}{2} - \dfrac{\pi}{6} = \dfrac{\pi}{3}$
 :::answer
 **K = π/3 = 1.05.** Without the delay this loop would have PM = 90° at any $K$; the delay takes $1.05$ rad $= 60^\circ$ away.
+:::more **An answer that comes one second late:** the quicker you talk, the more confusing.
+
+**Wrong turns**
+- 60: K in degrees.
+- K = π/2: limit of stability.
+- K = π/6.
+
+**Table**
+
+| K | PM |
+|---|---|
+| 0.39 (π/8) | 67.5° |
+| 0.785 | 45° |
+| 1.05 | 30° |
+| 1.57 | 0 ✓ limit |
+
+**GM at π/3:** 1.5.
+
+**Delay T in general:** KT = π/2 − PM.
+
+**Best practice for such plants** (rule of Ziegler, Skogestad): K = 1/(2T): PM = 61° ✓.
+
+**Steady error for a ramp:** 1/K = 0.95 s: cannot be improved beyond ⅔ s: a delay limits every design: physics, not cleverness.
+
+**Smith predictor:** a trick with a model of the plant to hide the delay ✓ name to know.
 :::remember **ω_gc = K; PM = 90° − K (rad).**
 ```
 
@@ -238,6 +343,24 @@ $0.785$ rad
 $0.39$ s
 :::answer
 **PM falls to about 22°; the loop goes unstable for a delay above about 0.39 s.** Sense check: a 0.2 s delay used about half of the 0.39 s allowance, and PM fell to about half ✓.
+:::more **A credit account in degrees:** each delay draws from it.
+
+**Wrong turns**
+- 0.4° or 0.2 · 57.3 = 11.5.
+- 45/2 = 22.5 s.
+- T_max = 0.785 · 2.
+
+**Speed makes it dear:** the same 0.2 s at ω_gc = 10 costs 115°: unstable: fast loops need quick sensors ✓.
+
+**Digital control:** sampling time T_s costs about 1.5T_s: with T_s = 0.05: 0.075 s: 8.6°. Rule: sample 10 to 20 times quicker than ω_gc ✓.
+
+**ζ falls** from about 0.45 to 0.22: overshoot from 20 to 49%.
+
+**Does a delay change the gain crossover?** No: size 1 ✓: therefore the calculation is so easy.
+
+**Internet control of a robot:** 100 ms: ω_gc below 5.
+
+**Units check:** rad/(rad/s) = s ✓.
 :::remember **T_max = PM(rad)/ω_gc.**
 ```
 
@@ -267,6 +390,26 @@ $N = 2$, $P = 0$
 $2$
 :::answer
 **Closed loop unstable** (two RHP poles). The gain would have to be cut to 0.70 of its value (by 3 dB) to reach the edge.
+:::more **Over the cliff by 42 cm:** step back by a third.
+
+**Wrong turns**
+- "1.42 > 1, so good".
+- GM = +3 dB.
+- N = 1.
+
+**Repair:** gain × 0.7: at the edge; for GM = 6 dB: × 0.35 ✓.
+
+**1.42 ≈ √2:** 3 dB: number friend.
+
+**For conditionally stable loops** (curve crosses the axis three times): −1 between crossings: too little gain can also be unstable: there one GM is not enough ✓.
+
+**Is "open-loop stable" said?** Necessary: else count P.
+
+**Phase margin** is negative as well: in normal loops both have the same sign ✓.
+
+**What does the time answer do?** Grows with about ω_pc until something limits it: a steady swing at the limit of the amplifier: limit cycle.
+
+**In an exam** the number 1.42 with the word "polar" → one division: 20 seconds.
 :::remember **GM < 1, negative in dB → unstable.**
 ```
 

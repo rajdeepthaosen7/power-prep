@@ -11393,6 +11393,20 @@ $0.5\times0.018 = 0.009$
 :::answer
 $c(t) = 0.5e^{-t} + 0.707\sin(t - 45^\circ)$. The first part is the transient and is under 0.01 after 4 s; the second part is the steady sine.
 Sense check: at $t = 0$, $c = 0.5 + 0.707\sin(-45^\circ) = 0.5 - 0.5 = 0$ ✓ (the system started at rest).
+:::more **Jumping on a moving merry-go-round:** at first you stumble, then you go round with it.
+
+**Wrong turns**
+- The dying part ½e^(−t) forgotten, though "complete output" is asked.
+- R = −½: then c(0) would not be 0. Check: ½ − ½ + 0 = 0 ✓.
+- Angle +45°.
+
+**Size of the stumble:** ½ at the start, 0.018 after 4 s: gone.
+
+**Second way for the lasting part:** put s = j1 (next example): 0.707 at −45° ✓. So the long way is needed only when the start is asked.
+
+**Can one switch on without a dying part?** Yes: at the moment when the lasting part itself is zero: input sin(t + 45°): c = 0.707 sin t ✓. In power systems this is the choice of the switching moment: a coil switched at the right angle has no dc offset; at the wrong one the first peak is nearly double.
+
+**General rule:** transient = poles of G; steady part = poles of the input.
 :::remember **Steady state = the sine through G(jω).**
 ```
 
@@ -11414,6 +11428,30 @@ $\dfrac{1}{\sqrt2} = 0.707$
 $-45^\circ$
 :::answer
 **$c(t) = 0.707\sin(t - 45^\circ)$**, the same as the long way gave. The output is smaller and $45^\circ$ late (that is $45/360$ of a cycle, or $0.785$ s at this frequency).
+:::more **Only two questions to ask:** how much smaller, how much later?
+
+**Wrong turns**
+- 0.5: |1 + j| = 2.
+- +45°.
+- sin(t − 0.785) and sin(t − 45°) thought different: the same ✓.
+- cos in place of sin: the kind of the input stays.
+
+**With other inputs**
+
+| input | output |
+|---|---|
+| 5 sin t | 3.54 sin(t − 45°) |
+| sin 10t | 0.0995 sin(10t − 84°) |
+| 3 | 3 |
+| 3 + sin t | 3 + 0.707 sin(t − 45°) |
+
+✓ each tone alone, then add.
+
+**Circuit:** RC with τ = 1 s.
+
+**A frequent variant:** "output is A sin(ωt − 60°): find ω": tan⁻¹ω = 60°: 1.73 rad/s, A = 0.5 ✓.
+
+**Closed or open?** Read carefully which function is given: C/R here is already the closed loop. If G = 1/s in unity feedback is given, first form G/(1 + G) = 1/(s + 1) ✓.
 :::remember **Size × |G|, angle + ∠G.**
 ```
 
@@ -11447,6 +11485,24 @@ $9 - \omega^2$
 $\omega = 3$ rad/s
 :::answer
 **3 rad/s**. The zeros of $s^2 + 9$ are $\pm j3$, right on the $j\omega$ axis, so an input of 3 rad/s is blocked completely. The poles are all in the left half-plane, so the system is stable and the answer is meaningful.
+:::more **A deaf spot:** on just one tone the system does not answer.
+
+**Wrong turns**
+- 9.
+- √(9 + 4).
+- −2 from s + 2: a zero on the real axis swallows no sine.
+
+**Near the notch:** at 2.9: 9 − 8.41 = 0.59: small: the band around it is weak too.
+
+**DC gain:** 18/12 = 1.5: at dc it lives ✓.
+
+**Phase:** jumps by 180° at 3.
+
+**Practice:** "zero steady output for sin 3t" in a disturbance: one puts the **pole** s² + 9 into the controller: then the disturbance vanishes at the output: "internal model": resonant controller of grid inverters ✓ the mirror thought.
+
+**Test of the stability condition:** if a pole were at +1, the answer "3" would have no meaning.
+
+**Input cos 3t with a dying part:** at the start still something is seen, then zero.
 :::remember **s² + ω₀² on top: notch at ω₀.**
 ```
 
@@ -11484,6 +11540,24 @@ $2.2\times0.1 = 0.22$ s
 $\omega_b\times t_r = 10\times0.22 = 2.2$
 :::answer
 **$\omega_b = 10$ rad/s, $t_r = 0.22$ s.** The product $\omega_b t_r = 2.2$ for every first-order system, because $\omega_b = 1/T$ and $t_r = 2.2T$.
+:::more **A quick typist has a wide keyboard of tones.**
+
+**Wrong turns**
+- ω_b = 0.1.
+- t_r = 0.1 or 4T = 0.4 (that is settling).
+- In Hz: 1.59 Hz: × t_r = 0.35 ✓: the scope rule: bandwidth (Hz) × rise time = 0.35.
+
+**Where does 2.2 come from?** e^(−t/T) from 0.9 to 0.1: ln 9 = 2.197 ✓.
+
+**Change one thing:** T halved: bandwidth 20, rise 0.11 s.
+
+**For second order** roughly the same: ω_b t_r ≈ 2 to 3.
+
+**With feedback:** G = K/(1 + sT): closed loop bandwidth (1 + K)/T: gain falls, speed rises: product constant: op-amp gain-bandwidth ✓ link to electronics.
+
+**Why not endlessly wide?** Noise also comes through, and motors saturate.
+
+**Quick reading of data sheets:** a 100 MHz scope shows edges down to 3.5 ns ✓.
 :::remember **ω_b = 1/T, t_r = 2.2T.**
 ```
 
@@ -11593,6 +11667,30 @@ $1.8893$
 $10\times1.3745 = 13.7$ rad/s
 :::answer
 **$M_r = 1.36$ (2.7 dB) at $\omega_r = 8.25$ rad/s; $\omega_b \approx 13.7$ rad/s.** Sense check: $\zeta = 0.4 < 0.707$, so a peak must exist ✓, and $\omega_r$ is below $\omega_n = 10$ ✓.
+:::more **A swing likes its own rhythm,** but friction moves the best rhythm a little lower.
+
+**Wrong turns**
+- 1/(2ζ) = 1.25: value **at** ω_n: the peak is a bit higher and earlier ✓.
+- ω_r = ω_d = 9.17: another formula: √(1 − ζ²).
+- 13.7 for all ζ.
+
+**Three neighbours to keep apart**
+
+| | formula | here |
+|---|---|---|
+| ω_n | | 10 |
+| ω_d (time) | √(1 − ζ²) | 9.17 |
+| ω_r (frequency) | √(1 − 2ζ²) | 8.25 |
+
+✓ order always ω_r < ω_d < ω_n.
+
+**Links:** ζ = 0.707: no peak, ω_b = ω_n. For ζ = 0.4: overshoot 25%.
+
+**Same formula in circuits:** peak voltage at C: Q/√(1 − 1/4Q²) with Q = 1.25 ✓ resonance chapter.
+
+**Good design:** M_r between 1.1 and 1.5.
+
+**Bandwidth formula** is too long for memory: rough: ω_b ≈ ω_n(1.85 − 1.19ζ) = 13.7 ✓.
 :::remember **M_r = 1/(2ζ√(1 − ζ²)), ω_r = ω_n√(1 − 2ζ²).** Only for ζ < 0.707.
 ```
 
@@ -11618,6 +11716,29 @@ $\dfrac{\pi\times0.447}{0.894} = 1.571$
 $0.208$
 :::answer
 **$\zeta \approx 0.45$, overshoot $\approx 21\%$.** A peak of 25 % in the frequency domain goes with an overshoot of about 21 % in the time domain: the two ways of looking agree.
+:::more **From the echo to the size of the cave.**
+
+**Wrong turns**
+- y = 0.8: ζ = 0.894: no peak at all there.
+- 25% as the overshoot.
+- M_r = 1/(2ζ): ζ = 0.4: rough: 25% overshoot.
+
+**Quick way with an angle:** sin 2θ = 1/M_r with ζ = sin θ: 2 sin θ cos θ = 0.8: 2θ = 53.13°: θ = 26.57°: ζ = 0.447 ✓ elegant: 3-4-5 again.
+
+**What else follows?** ω_r/ω_n = √0.6 = 0.775; PM about 45 to 48°.
+
+**Table**
+
+| M_r | ζ | overshoot |
+|---|---|---|
+| 1.04 | 0.6 | 9.5% |
+| 1.25 | 0.447 | 21% |
+| 1.67 | 0.32 | 35% |
+| 2.55 | 0.2 | 53% |
+
+**M_r = √2 or less** is the usual wish.
+
+**In the lab** the frequency test is safer than a step: small signal, no bang.
 :::remember **M_r → ζ → M_p. Take the smaller root.**
 ```
 
@@ -11676,6 +11797,20 @@ $1$
 $-90^\circ$, magnitude 1
 :::answer
 **Delay: 0 dB, $-57.3^\circ$. All-pass: 0 dB, $-90^\circ$.** At $\omega = 100$ the delay gives $-573^\circ$ but the all-pass only about $-169^\circ$: the delay keeps going, the all-pass stops at $-180^\circ$.
+:::more **Two messengers who change no word of the letter,** only its time of arrival.
+
+**Wrong turns**
+- −1°: radian taken as degree.
+- All-pass −45°: only once.
+- dB other than 0.
+
+**Low frequency:** delay −ωT; all-pass −2ω/a = −0.2ω: so this all-pass imitates a delay of 0.2 s ✓ (Padé). For a delay of 0.1 s take a = 20.
+
+**Why are both dangerous?** In a Bode size plot they are invisible! Two plants with the same size plot, but another phase: "minimum phase" is the one with the least lag ✓. From the size plot alone G can only be found for minimum phase.
+
+**Gain margin with a delay:** the phase passes −180° again and again: at least one crossover: so each loop with a delay has a limit of gain.
+
+**Where?** Rolling mill thickness meter 2 m behind the rolls; network control; hot water pipe.
 :::remember **Delay: −ωT·57.3°.**
 ```
 
@@ -12145,6 +12280,33 @@ $-20$ dB
 $-\tan^{-1}10 = -84.3^\circ$ (line says $-90^\circ$)
 :::answer
 At the corner the straight line is 3 dB too high; one decade later it is almost exact (error 0.04 dB). The phase line is off by 5.7° at $10a$. **The straight lines are worst right at the corner.**
+:::more **A road sketched with a ruler:** good far away, rough at the bend.
+
+**Wrong turns**
+- 0.707 read as −0.707 dB.
+- 20 log 0.707 = −1.5: that is 10 log.
+- ω = 50 as "ten times, so −10 dB".
+
+**Errors of the line**
+
+| ω/a | true | line | error |
+|---|---|---|---|
+| 0.5 | −0.97 | 0 | 1 |
+| 1 | −3 | 0 | 3 |
+| 2 | −7 | −6 | 1 |
+| 10 | −20.04 | −20 | 0.04 |
+
+✓ symmetrical around the corner: 1, 3, 1.
+
+**Octave:** × 2 = 6 dB; decade 20 dB: same slope ✓.
+
+**Phase line:** from 0.1a to 10a: −45° per decade.
+
+**For a zero:** the same mirrored: +3 dB at the corner.
+
+**A double pole:** −6 dB at the corner.
+
+**GATE** asks either the asymptotic or the exact value: look for the word. A 3 dB slip can move an answer from stable to unstable (example of margins).
 :::remember **At the corner −3 dB and −45°.**
 ```
 
@@ -12164,6 +12326,25 @@ $\dfrac{1}{0.4} = 2.5$
 $+8$ dB
 :::answer
 **$\omega_n = 10$ rad/s, $\zeta = 0.2$, true value $+8$ dB at 10 rad/s** while the straight lines say 0 dB. Phase there: $-90^\circ$.
+:::more **A bell in the middle of the slope.**
+
+**Wrong turns**
+- 0 dB.
+- 1/(2ζ²).
+- ζ = 4/10 = 0.4: the 2 forgotten: 1/(0.8) = 1.25.
+- 20 log 0.2 = −14.
+
+**The true top:** 1/(2 · 0.2 · 0.98) = 2.55 at 9.6 rad/s: 8.1 dB ✓ nearly the same.
+
+**When may one forget the correction?** ζ between 0.4 and 0.7: error below 3 dB.
+
+**As RLC:** Q = 1/(2ζ) = 2.5 ✓: the same bell as the resonance curve.
+
+**Phase:** falls quickly around 10: from −8° at 3.3 to −171° at 30.
+
+**Slopes:** 0 before, −40 dB/dec after.
+
+**Danger in a loop:** a plant with such a bell above the crossover (a robot arm, a drive shaft): the +8 dB may lift the size over 0 dB again where the phase is −180°: "resonance instability": cured by a notch at 10 ✓.
 :::remember **At ω_n: 1/(2ζ).**
 ```
 
@@ -12177,6 +12358,26 @@ High-frequency slope.
 $4\times(-20)$
 :::answer
 **−80 dB/decade** (and, if minimum phase, a final phase of $-360^\circ$).
+:::more **Four stones in the rucksack:** each pulls equally.
+
+**Wrong turns**
+- −40: order counted as pairs.
+- −80 dB/octave: −24 per octave ✓.
+- −24 dB/decade.
+
+**With zeros:** slope = −20(n − m) ✓: "all-pole" says m = 0.
+
+**Reading backward:** final slope −60: relative degree 3.
+
+**Starting slope:** −20 × type.
+
+**Both ends together:** start −20, end −60: one integrator, two more poles ✓ GATE gives such pictures and asks for the number of poles.
+
+**Final phase** −90(n − m) for minimum phase ✓; with a zero on the right each such zero makes −90 instead of +90.
+
+**Filter language:** 4th order Butterworth: −80 dB per decade: ten times above the corner a ten-thousandth.
+
+**Noise rule:** the loop should fall quickly after the crossover.
 :::remember **n poles: −20n, −90°n.**
 ```
 
@@ -12219,6 +12420,21 @@ $72.4 + 17.6 = 90^\circ$
 $-90 - 90 = -180^\circ$
 :::answer
 **40, 20, −20, −80 dB; phase $-140.7^\circ$ at 1 rad/s and exactly $-180^\circ$ at 3.16 rad/s.** (Two angles whose tangents multiply to 1, here $3.16\times0.316 = 1$, always add to $90^\circ$.) This $-180^\circ$ point will matter in lesson 4.
+:::more **Going down a staircase whose steps get steeper.**
+
+**Wrong turns**
+- K = 10 taken as 10 dB.
+- Integrator at 0.1: −20 dB: it is +20.
+- s + 10 form: 100/(s(s + 1)(s + 10)): the same G: normal form first ✓.
+- Phase of 1/s forgotten.
+
+**Exact at ω = 1:** 20 − 3 − 0.04 = 16.9 dB.
+
+**Where is 0 dB?** From 20 dB at 1 with −40: half a decade: 3.16 by the lines; exactly 3.01 ✓ nearly the phase crossover (3.16): marginal: example in lesson 4.
+
+**A pattern:** phase −180° at the geometric mean of the two corners: √(1 · 10) ✓ always for 1/(s(1 + sT₁)(1 + sT₂)): ω_pc = 1/√(T₁T₂): GM = (1/T₁ + 1/T₂)/K = 11/10 ✓ in one line: worth its weight.
+
+**On paper:** mark 0.1, 1, 10, 100; write dB below; walk: 1 minute.
 :::remember **Add phases one by one; tan⁻¹x + tan⁻¹(1/x) = 90°.**
 ```
 
@@ -12251,6 +12467,25 @@ $\log K = 1.6$
 $39.8$
 :::answer
 **$G(s) = \dfrac{39.8}{s^2}$.** Check: it crosses 0 dB at $\sqrt{39.8} = 6.3$ rad/s, which is between 1 and 10 ✓.
+:::more **Two footprints** and one knows the stride.
+
+**Wrong turns**
+- 32/20 = 1.6 → K = 1.6.
+- 32.
+- 39.8/s: slope −40 means square.
+- 10^(3.2).
+
+**Why "phase always negative"?** To exclude −39.8/s² or zeros on the right: minimum phase.
+
+**Check at 10:** 39.8/100 = 0.398 → −8 dB ✓.
+
+**Crossover for K/s²:** √K; for K/s: K; for K/s³: cube root ✓.
+
+**If the first point were given at ω = 2 with 20 dB:** K/4 = 10: 40 ✓ general: value × ωⁿ.
+
+**Closed loop:** s² + 39.8: swings for ever: PM = 0 ✓.
+
+**Useful dB numbers:** 6 = 2, 10 = 3.16, 14 = 5, 20 = 10, 26 = 20, 32 = 40, 40 = 100 ✓ then no calculator is needed: 32 dB = 26 + 6 = 20 · 2.
 :::remember **At ω = 1: 20 log K.**
 ```
 
@@ -12268,6 +12503,25 @@ $40 - 20 = 20$ dB, slope becomes −40 dB/dec
 $\omega_{gc} = 10\times10^{0.5} = 31.6$ rad/s
 :::answer
 **40 dB at 1 rad/s; −20 then −40 dB/dec; gain crossover ≈ 31.6 rad/s.** (The starting line alone would cross 0 dB at $\omega = K = 100$; the corner at 10 bends it down earlier.)
+:::more **Reading a map from left to right:** height, slope, next bend.
+
+**Wrong turns**
+- Crossover 100.
+- 10 · 0.5.
+- 20 dB at 1.
+- Slope −40 from the start.
+
+**Exact:** ω√(1 + ω²/100) = 100: ω² = −50 + √(2500 + 10⁶) = 951: 30.8 ✓ near.
+
+**PM:** 180 − 90 − tan⁻¹3.08 = 18°: small: it crosses with −40: rule: cross with −20 to have a good PM ✓ the designer''s first law.
+
+**What gain would cross just at the corner?** K = 10: PM 45°.
+
+**K_v = 100** can be read: extend the first line to 0 dB: ω = K_v ✓ steady error from a Bode plot.
+
+**Part of a decade:** 0.5 decade = × 3.16; 0.3 = × 2; 0.7 = × 5 ✓.
+
+**Closed loop roughly:** ω_n = √1000 = 31.6, ζ = 0.158 ✓ PM/100.
 :::remember **Part of a decade = dB/slope.**
 ```
 
@@ -12289,6 +12543,25 @@ $20\log\dfrac{K}{2} = 20$
 $\dfrac{K}{2} = 10$, $K = 20$
 :::answer
 **$G(s) = \dfrac{20(1 + s/2)}{s(1 + s/20)}$.** Check: the starting line $20/\omega$, if extended, crosses 0 dB at $\omega = K = 20$ ✓.
+:::more **A valley road with a flat piece:** a zero lifts, a pole lowers.
+
+**Wrong turns**
+- K = 10: level read as 20 dB = 10 directly.
+- K = 40.
+- Zero and pole exchanged.
+- (s + 2) form with K not corrected: 20(1 + s/2) = 10(s + 2) ✓; whole: 200(s + 2)/(s(s + 20)).
+
+**Second way for K:** on the flat part G ≈ (K/s)(s/2) = K/2 = 10 ✓.
+
+**End:** (K/2) · 20/s = 200/s: crosses 0 dB at 200 ✓.
+
+**What device is it?** PI controller (K_p = 10, zero at 2) with a filter at 20: typical current controller of a drive ✓.
+
+**Phase:** −90 at both ends, in the middle (6.3) up to −35°.
+
+**Tip:** write a small table: corner, change, factor. Then no factor is forgotten.
+
+**Double bend** (change of 40): double factor or a pair with ζ.
 :::remember **Get K from one point before the first corner.**
 ```
 
@@ -12314,6 +12587,25 @@ $R = 2000\times10^{-3}/20$
 $2/20 = 0.1\ \Omega$
 :::answer
 **R = 0.10 Ω.** Sense check: $\zeta = \dfrac{1}{2Q} = 0.025$, very light damping, so a tall sharp peak is right ✓.
+:::more **A tall slender tower:** its height says how small the losses are.
+
+**Wrong turns**
+- Q = 26.
+- 10^(2.6) = 400: 10 log used.
+- R = ω₀L · Q = 40 Ω.
+- C-form: 1/(ω₀C) = 2 Ω ✓ the same reactance.
+
+**What is measured?** V_C/V_s at resonance = Q ✓.
+
+**Bandwidth:** 2000/20 = 100 rad/s = R/L ✓: second way to R: 100 · 10⁻³ = 0.1.
+
+**With R doubled:** 20 dB.
+
+**Low-frequency level** 0 dB: capacitor takes the whole voltage; far above −40 dB/dec ✓.
+
+**The coil''s own resistance** is contained: a real coil of 1 mH has about 0.1 Ω: so no resistor at all: the worst case for a filter: input filters of converters need damping: else 26 dB = 20 times over-voltage at start ✓.
+
+**Peak a bit below ω₀:** not visible at ζ = 0.025.
 :::remember **26 dB = 20. R = ω₀L/Q.**
 ```
 
@@ -12997,6 +13289,21 @@ $-6$
 $G(j\sqrt2) = \dfrac{K}{-6} = -\dfrac{K}{6}$
 :::answer
 **Crosses at $-K/6$, when $\omega = \sqrt2 = 1.41$ rad/s.** For $K = 3$ that is $-0.5$; for $K = 6$ the plot passes right through −1.
+:::more **A comet''s path** meets the axis at one place: find the date first, then the place.
+
+**Wrong turns**
+- ω = 2.
+- Denominator +6.
+- K/6.
+- Real part set to zero: that gives the crossing with the **imaginary** axis.
+
+**Second way, Routh:** s³ + 3s² + 2s + K: K = 6, ω = √2 ✓: the crossing at K = 6 is −1, so for any K it is −K/6. For third order always quicker.
+
+**Shortcut:** for K/(s(s + a)(s + b)): ω = √(ab), crossing −K/(ab(a + b)) ✓: 1 · 2 · 3 = 6.
+
+**Start and end of the plot:** ω → 0: at −90°, far down, along the line Re = −0.75K; ω → ∞: into the origin at −270° ✓: "type 1, relative degree 3".
+
+**With a further zero** at −3: s + 3: no crossing any more: compare.
 :::remember **Im = 0 → ω → value.** Same as Routh.
 ```
 
@@ -13014,6 +13321,23 @@ $\omega_{pc} = 2\pi$ rad/s
 $\dfrac{\pi}{2\pi} = 0.5$
 :::answer
 **At $(-0.5, j0)$.**
+:::more **A clock hand that keeps turning** while the size shrinks: a spiral.
+
+**Wrong turns**
+- Degrees: 0.25ω = 90.
+- ω = 2π Hz.
+- −π/ω with ω = 1.
+- Only one crossing: there are more: at 0.25ω = π/2 + 2π: 10π: −0.1 ✓: the first one counts.
+
+**Stable?** −0.5 lies right of −1 ✓: GM = 2.
+
+**Longest delay with K = π:** crossing −1: π/ω = 1: ω = π, T = 0.5 s ✓.
+
+**General:** K e^(−sT)/s: crossing −2KT/π; stable for KT < π/2 = 1.57 ✓ a formula worth keeping: here 0.785.
+
+**PM:** ω_gc = π; 90° − π · 0.25 · 57.3 = 45° ✓.
+
+**Meaning of KT:** gain × dead time: a pilot with slow reaction must steer gently: drunk driving: T large: weaving.
 :::remember **−90° − ωT = −180°.**
 ```
 
@@ -13095,6 +13419,22 @@ Where the infinite semicircle of the Nyquist contour maps.
 $\dfrac{3s}{s}$
 :::answer
 **To the single point $GH = 3$.** (Numerator and denominator have the same degree, so it is a constant, not the origin.)
+:::more **From very far away every house looks like a point.**
+
+**Wrong turns**
+- Origin: only if the denominator has the higher degree.
+- −5: value at s = 0.
+- 5/(−1).
+
+**The whole plot:** a circle: from −5 (ω = 0) to 3 (ω = ∞): centre −1, radius 4 ✓: goes round −1 once, against the clock: N = −1; P = 1: Z = 0: stable ✓: direct: s − 1 + 3s + 5 = 0: s = −1 ✓.
+
+**If the numerator were of higher degree:** the arc maps to an infinite arc: not physical.
+
+**Type 1:** the small half circle at the origin gives the big arc from +90° to −90° clockwise ✓ other half of the topic.
+
+**Where GATE asks it:** statement type: "image of the infinite semicircle for a proper, not strictly proper function": constant.
+
+**D = 3:** the direct path in state space.
 :::remember **Same degree: one point.** Strictly proper: the origin.
 ```
 
@@ -13148,6 +13488,22 @@ $N = 2$
 $2 + 0 = 2$
 :::answer
 **$K = 3$: stable. $K = 12$: unstable, with 2 closed-loop poles in the RHP.** Check with Routh: $s^3 + 3s^2 + 2s + K$ is stable only if $3\times2 > K$, that is $K < 6$ ✓; and the crossing reaches −1 exactly at $K = 6$ ✓.
+:::more **A fence post at −1:** has the rope been thrown around it?
+
+**Wrong turns**
+- N = 1: only one branch counted: the mirror (negative ω) counts too.
+- K = 12: "crosses at −2, |−2| > 1, stable".
+- P = 1 because of the pole at 0: stepped round to the right: not counted ✓.
+
+**Z = 2:** poles always enter as a pair here: at K = 6 they cross at ±j√2 ✓.
+
+**At K = 12:** roots −3.43 and 0.22 ± j1.86.
+
+**GM at K = 3:** 2; at K = 12: 0.5.
+
+**Why this method, when Routh is quicker?** It works with measured curves and with delays, and shows **how far** one is from the danger ✓.
+
+**Ray trick:** draw a line from −1 to the left: count crossings: clockwise plus, anticlockwise minus ✓ no need to imagine turning.
 :::remember **Z = N + P, N clockwise. Z = 0 → stable.**
 ```
 
@@ -13182,6 +13538,24 @@ $N = 0$, $Z = 0 + 1 = 1$, unstable
 closed-loop pole at $s = 1 - K$
 :::answer
 **$K = 2$: stable (pole at $-1$). $K = 0.5$: unstable (pole at $+0.5$).** Here feedback makes an unstable plant stable, and the anticlockwise turn is exactly what shows it.
+:::more **A stick balanced on a finger:** without a hand it falls; with a strong hand it stands.
+
+**Wrong turns**
+- "Gain small = stable": here the other way round.
+- N = +1.
+- P = 0.
+
+**The circle:** G(jω) = K/(jω − 1) = −K(1 + jω)/(1 + ω²): from −K at ω = 0 to 0 ✓ circle with centre −K/2.
+
+**Limit:** K = 1.
+
+**GM here is below 1:** 1/2 for K = 2: "lower gain margin": the gain may fall to half: so the usual rule "GM > 1 = stable" is valid only for open-loop stable plants ✓ MSQ.
+
+**Real examples:** magnetic bearing, inverted pendulum, fighter plane, bicycle at low speed.
+
+**With a delay of 0.5 s:** too slow: stick shorter → falls quicker → impossible to balance a pencil ✓ try it.
+
+**Z = N + P** with N clockwise positive: some books take Z = P − N: read the sign.
 :::remember **P = 1 needs N = −1.**
 ```
 
@@ -13199,6 +13573,26 @@ $N = 1$
 $1 + 1 = 2$
 :::answer
 **2 closed-loop poles in the RHP** — unstable.
+:::more **Two ways to count the same turns:** walk around −1 or shift the map by 1 and walk around the origin.
+
+**Wrong turns**
+- 0: N taken as −1.
+- 1.
+- 3.
+
+**Reading words:** "1 + G round the origin" is the same as "G round −1" ✓ the wording changes from paper to paper.
+
+**Meaning of 2:** not only was the unstable plant not saved, one more pole went over.
+
+**For stability** one anticlockwise turn would be needed: N = −1.
+
+**When K = 0:** Z = P = 1: no turn ✓.
+
+**Zeros of 1 + G = closed-loop poles; poles of 1 + G = open-loop poles** ✓ the heart of the theorem: number of turns = zeros − poles inside.
+
+**Check by the principle of the argument** in complex variables: (1/2πj)∮f′/f = Z − P ✓ same theorem.
+
+**Time:** 15 seconds.
 :::remember **Just add P.**
 ```
 
@@ -13603,6 +13997,26 @@ $6$ dB
 $30^\circ$
 :::answer
 **GM = 6 dB, PM = 30°** — stable. (The 0 dB row comes before the $-180^\circ$ row, so $\omega_{gc} < \omega_{pc}$ ✓.)
+:::more **Two safety distances:** how much louder may it become, and how much later may it answer?
+
+**Wrong turns**
+- GM = 0.5 = −6 dB.
+- PM = 150 or −30.
+- Row 0.8 used.
+
+**With the gain raised by 1.25:** row 0.8 becomes 1.0: PM = 20°, GM = 1.6 ✓ shift the table: a likely follow-up.
+
+**Gain for PM 40°:** row −140°: 1.2 → 1: × 0.833 ✓.
+
+**At gain × 2:** 0.5 → 1 at −180°: limit ✓.
+
+**Typical wishes:** GM > 6 dB, PM 30 to 60°.
+
+**Delay that would eat 30°:** needs ω: not in the table.
+
+**Which one is more telling?** For most loops PM: it is linked with overshoot: 30° ↔ ζ 0.3 ↔ 37%.
+
+**Measured tables** are the normal case in industry: no formula exists.
 :::remember **GM at −180°, PM at |G| = 1.**
 ```
 
@@ -13626,6 +14040,24 @@ $-90 - 44.1 - 25.9 = -160^\circ$
 $20^\circ$
 :::answer
 **GM = 2 (6 dB) at 1.41 rad/s; PM ≈ 20° at 0.97 rad/s.** Stable, with $\omega_{gc} < \omega_{pc}$ ✓. A PM of 20° is low: the step response will ring (see the $\zeta$ rule below).
+:::more **The first exact, the second by feeling the way.**
+
+**Wrong turns**
+- PM at ω_pc.
+- −20°.
+- tan⁻¹(0.97/2) as tan⁻¹1.94.
+
+**Trial without pain:** the function falls steadily: two trials suffice; start where the lines cross: K/2 = 1.5 for the low part: a bit less: 1 ✓.
+
+**Closed loop at K = 3:** poles −2.67, −0.164 ± j1.05: ζ = 0.155 ✓ PM/100 = 0.2: near; overshoot 61%.
+
+**What K gives PM = 45°?** Phase −135: tan⁻¹ω + tan⁻¹(ω/2) = 45: ω = 0.56: K = 0.56 · 1.146 · 2.077 = 1.33 ✓.
+
+**Improve without losing K_v:** lead compensator: next chapter starts with such loops.
+
+**Delay limit:** 20° = 0.349 rad/0.97 = 0.36 s.
+
+**Two margins of one loop** need not be similar: here both are poor.
 :::remember **GM = 6/K here. Stable: ω_gc < ω_pc.**
 ```
 
@@ -13647,6 +14079,24 @@ $0.909$
 $1.1$, that is $20\log1.1 = 0.83$ dB
 :::answer
 **GM = 1.1 (only 0.83 dB).** The straight lines of lesson 2 put the gain crossover at 3.16 rad/s, right on top of $\omega_{pc}$, as if the loop were exactly marginal. The exact curve is 0.83 dB lower there, so the loop is just barely stable. Check with Routh: put a general gain $K$ in place of the 10. The characteristic equation is $s^3 + 11s^2 + 10s + 10K = 0$, which is stable only if $11\times10 > 10K$, that is $K < 11$. So the critical gain is 11 and $GM = 11/10 = 1.1$ ✓.
+:::more **A ruler is not good enough** when the gap is as thin as paper.
+
+**Wrong turns**
+- GM = 1 (0 dB) from the lines.
+- 0.909 given.
+- 20 log 0.909 = −0.83: "unstable".
+
+**By formula:** (1/T₁ + 1/T₂)/K = 11/10 ✓.
+
+**PM exactly:** ω_gc ≈ 3.01: tan⁻¹3.01 + tan⁻¹0.301 = 71.6 + 16.8 = 88.4: PM = 1.6° ✓ tiny.
+
+**Such a loop in reality:** swings for a minute after each touch: useless though "stable".
+
+**Reduce K to 2.2:** GM = 5 = 14 dB ✓; PM about 30°: usable, but slower, and K_v is smaller.
+
+**When is the line method allowed?** When crossover lies far (a factor 3) from corners.
+
+**Moral:** "asymptotic" in the question → lines; otherwise calculate.
 :::remember **Then compute exactly.**
 ```
 
@@ -13684,6 +14134,30 @@ $38.7^\circ$
 $\zeta = 0.354$
 :::answer
 **GM = ∞, PM = 38.7°, $\zeta = 0.354$.** The rule $\zeta \approx PM/100$ gives 0.39: close, as the next section explains.
+:::more **A seat belt that never tears:** no gain makes it unstable, but uncomfortable it can be.
+
+**Wrong turns**
+- A number for GM: the curve never reaches −180°.
+- The negative root for ω² taken.
+- PM = 51.3.
+
+**Second way by ζ:** PM = tan⁻¹(2ζ/√(√(1 + 4ζ⁴) − 2ζ²)): ζ = 0.354: 38.7 ✓ exact formula: only for this type.
+
+**Table for K/(s(s + a))**
+
+| ζ | PM | overshoot |
+|---|---|---|
+| 0.2 | 23° | 53% |
+| 0.35 | 39° | 30% |
+| 0.5 | 52° | 16% |
+| 0.6 | 59° | 9.5% |
+| 0.707 | 65.5° | 4.3% |
+
+✓ up to 60° the rule ζ ≈ PM/100 is good.
+
+**K larger:** PM falls: K = 100: 11°.
+
+**In reality** GM is never infinite: a small extra lag of the amplifier gives a third pole ✓.
 :::remember **GM = ∞, ζ ≈ PM/100.**
 ```
 
@@ -13740,6 +14214,31 @@ $\pi - \dfrac{\pi}{2} - K = \dfrac{\pi}{2} - K$
 $K = \dfrac{\pi}{2} - \dfrac{\pi}{6} = \dfrac{\pi}{3}$
 :::answer
 **K = π/3 = 1.05.** Without the delay this loop would have PM = 90° at any $K$; the delay takes $1.05$ rad $= 60^\circ$ away.
+:::more **An answer that comes one second late:** the quicker you talk, the more confusing.
+
+**Wrong turns**
+- 60: K in degrees.
+- K = π/2: limit of stability.
+- K = π/6.
+
+**Table**
+
+| K | PM |
+|---|---|
+| 0.39 (π/8) | 67.5° |
+| 0.785 | 45° |
+| 1.05 | 30° |
+| 1.57 | 0 ✓ limit |
+
+**GM at π/3:** 1.5.
+
+**Delay T in general:** KT = π/2 − PM.
+
+**Best practice for such plants** (rule of Ziegler, Skogestad): K = 1/(2T): PM = 61° ✓.
+
+**Steady error for a ramp:** 1/K = 0.95 s: cannot be improved beyond ⅔ s: a delay limits every design: physics, not cleverness.
+
+**Smith predictor:** a trick with a model of the plant to hide the delay ✓ name to know.
 :::remember **ω_gc = K; PM = 90° − K (rad).**
 ```
 
@@ -13761,6 +14260,24 @@ $0.785$ rad
 $0.39$ s
 :::answer
 **PM falls to about 22°; the loop goes unstable for a delay above about 0.39 s.** Sense check: a 0.2 s delay used about half of the 0.39 s allowance, and PM fell to about half ✓.
+:::more **A credit account in degrees:** each delay draws from it.
+
+**Wrong turns**
+- 0.4° or 0.2 · 57.3 = 11.5.
+- 45/2 = 22.5 s.
+- T_max = 0.785 · 2.
+
+**Speed makes it dear:** the same 0.2 s at ω_gc = 10 costs 115°: unstable: fast loops need quick sensors ✓.
+
+**Digital control:** sampling time T_s costs about 1.5T_s: with T_s = 0.05: 0.075 s: 8.6°. Rule: sample 10 to 20 times quicker than ω_gc ✓.
+
+**ζ falls** from about 0.45 to 0.22: overshoot from 20 to 49%.
+
+**Does a delay change the gain crossover?** No: size 1 ✓: therefore the calculation is so easy.
+
+**Internet control of a robot:** 100 ms: ω_gc below 5.
+
+**Units check:** rad/(rad/s) = s ✓.
 :::remember **T_max = PM(rad)/ω_gc.**
 ```
 
@@ -13790,6 +14307,26 @@ $N = 2$, $P = 0$
 $2$
 :::answer
 **Closed loop unstable** (two RHP poles). The gain would have to be cut to 0.70 of its value (by 3 dB) to reach the edge.
+:::more **Over the cliff by 42 cm:** step back by a third.
+
+**Wrong turns**
+- "1.42 > 1, so good".
+- GM = +3 dB.
+- N = 1.
+
+**Repair:** gain × 0.7: at the edge; for GM = 6 dB: × 0.35 ✓.
+
+**1.42 ≈ √2:** 3 dB: number friend.
+
+**For conditionally stable loops** (curve crosses the axis three times): −1 between crossings: too little gain can also be unstable: there one GM is not enough ✓.
+
+**Is "open-loop stable" said?** Necessary: else count P.
+
+**Phase margin** is negative as well: in normal loops both have the same sign ✓.
+
+**What does the time answer do?** Grows with about ω_pc until something limits it: a steady swing at the limit of the amplifier: limit cycle.
+
+**In an exam** the number 1.42 with the word "polar" → one division: 20 seconds.
 :::remember **GM < 1, negative in dB → unstable.**
 ```
 

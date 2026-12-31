@@ -62,6 +62,22 @@ $222/500 = 0.444$ V per turn
 :::step $V_2$ = volts per turn × $N_2$
 $0.444 \times 100 = 44.4$ V
 :::answer $\ans{V_1 = 222\ \text{V},\ V_2 = 44.4\ \text{V}}$. Check with the ratio: $n = 100/500 = 0.2$, and $0.2 \times 222 = 44.4$ V ✓.
+:::more **A wage per hour, the same for all:** who works 500 hours gets 222, who works 100 gets 44.4.
+
+**Wrong turns**
+- 2 mWb taken as rms: ×√2 confusion: 4.44 already holds the peak: 2πf/√2 = 4.44f ✓.
+- V₂ = 5 · 222: turned round.
+- mWb as Wb.
+
+**Where from:** v = N dφ/dt: peak Nωφ_m; rms ÷ √2 ✓.
+
+**At 60 Hz with the same voltage:** the flux falls to 1.67 mWb: less iron: aircraft use 400 Hz to save weight.
+
+**The flux is ruled by the voltage,** not by the load: V fixed → φ_m fixed: from no load to full load the core works the same: so iron loss is constant ✓ a key fact of the transformer chapter.
+
+**Design rule:** about 1 V per turn for small ones of 1 kVA, 20 to 50 V per turn for large.
+
+**On dc:** f = 0: no voltage against the source: only the winding's resistance: it burns ✓ a well-known MCQ.
 :::remember **V = 4.44 f N Φ. Volts per turn are equal.**
 ```
 
@@ -99,6 +115,22 @@ $230 \times 0.1 = 23$ W
 :::step Power out
 $11.5 \times 2 = 23$ W
 :::answer $\ans{V_2 = 11.5\ \text{V},\ I_1 = 0.1\ \text{A}}$, 23 W on both sides ✓. The low-voltage side always carries the bigger current, which is why it has the thicker wire.
+:::more **Changing a banknote into coins:** more pieces, the same value.
+
+**Wrong turns**
+- I₁ = 2/0.05 = 40 A.
+- V₂ = 230/0.05 = 4600.
+- 23 W and 460 W on two sides: any difference shows a slip ✓.
+
+**Check by ampere-turns:** 1000 · 0.1 = 50 · 2 = 100 ✓: the two always balance: the rule behind I₁ = nI₂.
+
+**The load:** 11.5/2 = 5.75 Ω; seen from the primary 5.75 · 400 = 2300 Ω: 230/2300 = 0.1 A ✓ third way.
+
+**Wire:** the current is 20 times larger, so the copper area too: thick wire and few turns: one can tell the sides by eye.
+
+**What a real one adds:** magnetising current (even without load) and a few per cent of voltage drop.
+
+**Why does the grid use high voltage?** The same power with less current: loss I²R: 20 times the voltage, 400 times less loss.
 :::remember **V with N, I against N.**
 ```
 
@@ -128,6 +160,25 @@ $V_2 = -200$ V
 :::step As a phasor
 $200\angle180^\circ$ V
 :::answer $\ans{V_2 = 200\angle 180^\circ\ \text{V}}$. Same size, opposite phase. The power delivered to a load is unaffected.
+:::more **A glove turned inside out:** same size, other hand.
+
+**Wrong turns**
+- 200∠0°: dot not looked at.
+- 12.5: ratio turned.
+- Current sign forgotten: with V₂ + at the undotted end also I₂ = −I₁/n if it leaves the + end.
+
+**Rule in one line:** V₂/V₁ = +n if both + signs lie at dots (or both at undotted ends), else −n. I₂/I₁ = −1/n if both enter the dots, else +1/n ✓.
+
+**When does the sign matter?**
+- Two windings in series: 200 + 200 or 0.
+- Parallel transformers: wrong polarity = short circuit.
+- Autotransformer: adding or bucking.
+- Feedback in switching supplies: flyback or forward.
+For a single load: not at all.
+
+**In three-phase:** 180° becomes the "clock number": Dy11 and Dy1.
+
+**Mental test:** draw a small wave at both dots rising at the same moment ✓.
 :::remember **Wrong end: 180°.**
 ```
 
@@ -165,6 +216,24 @@ $n = 0.1$, so $N_2/N_1 = 0.1$
 :::step Flip to get $N_1 : N_2$
 $N_1/N_2 = 1/0.1 = 10$
 :::answer $\ans{N_1 : N_2 = 10 : 1}$ (step-down). Check: $8 \times 10^2 = 800\ \Omega$ ✓. The speaker sits on the side with fewer turns, so it looks bigger from the side with more turns. This gives maximum power transfer (impedance matching), as we see below.
+:::more **Bicycle gears:** a small push over a long way becomes a strong push over a short one.
+
+**Wrong turns**
+- 100 : 1: root forgotten.
+- 1 : 10: turned: 0.08 Ω would appear.
+- 792 Ω in series: matches, but the speaker gets 1% of the power.
+
+**Which side has more turns?** The side with the higher impedance ✓ always.
+
+**Voltages:** amplifier 100 V, 125 mA ↔ speaker 10 V, 1.25 A: 12.5 W on both.
+
+**Without the formula:** 10 : 1 makes voltage 10 times, current a tenth: V/I 100 times ✓.
+
+**Other places:** antenna 75 Ω ↔ 300 Ω cable: 1 : 2 "balun"; ultrasonic heads; moving-coil record player.
+
+**The limit:** a transformer has a frequency range: below it the magnetising inductance shorts the signal, above it the leakage blocks: hi-fi transformers are therefore large and dear.
+
+**At dc or for batteries** one needs a converter: its duty ratio plays the part of n.
 :::remember **Ratio = √(large ÷ small).**
 ```
 
@@ -177,6 +246,22 @@ $5$
 :::step $Z_{in} = a^2Z_L$
 $25 \times 10 = 250\ \Omega$
 :::answer $\ans{Z_{in} = 250\ \Omega}$. Sense check: the primary has more turns, so the load must look bigger from there ✓.
+:::more **Looking through a telescope from the right end:** things appear larger.
+
+**Wrong turns**
+- 50: once 5.
+- 0.4: looked from the wrong side.
+- 10 + something: an ideal transformer adds nothing itself.
+
+**Check with currents:** 250 V at the primary: 50 V at the secondary, 5 A; primary 1 A: 250/1 = 250 Ω ✓.
+
+**A source resistance the other way:** 25 Ω in the primary appears as 1 Ω at the secondary ✓.
+
+**In pu:** the same number on both sides: this is why power engineers use it: 10 Ω and 250 Ω are both e.g. 0.05 pu.
+
+**R, X, Z all with a²; Y with 1/a²; C with 1/a²** ✓ next example.
+
+**In the exam** "5 : 1 step-down" fixes which side is large; "1 : 5" with a load on the 5-side gives 0.4 Ω. Write N₁ and N₂ at the coils before you calculate.
 :::remember **From the side with more turns: larger.**
 ```
 
@@ -189,6 +274,22 @@ $2^2 = 4$
 :::step A capacitor reflects as $n^2C$
 $4 \times 10 = 40\ \mu$F
 :::answer $\ans{40\ \mu\text{F}}$. Check with impedance: the impedance becomes $1/4$, and a capacitor with $1/4$ of the impedance has 4 times the capacitance ✓. (Trap: answering $10/4 = 2.5\ \mu$F.)
+:::more **Behind this lens large becomes small,** except for capacitors, which are counted upside down.
+
+**Wrong turns**
+- 2.5: rule for ohms used on farads.
+- 20: once 2.
+- 5.
+
+**Charge view:** 1 V at the primary makes 2 V at the capacitor: charge 20 µC there; the primary current is twice the secondary's: 40 µC per volt ✓.
+
+**Energy view:** ½C′V² = ½C(2V)² → C′ = 4C ✓ the shortest proof; also for L: ½L′I² = ½L(I/2)²: L/4.
+
+**Use:** a small capacitor for high voltage is cheaper than a large one for low voltage: in resonant converters and induction heaters the capacitor is put behind a step-up transformer.
+
+**Resonance with a coil of 2.5 mH at the primary:** C′ = 40 µF: ω₀ = 3162 rad/s ✓ a likely 2-mark extension.
+
+**1 : 2 the other way:** C on the primary seen from the secondary: C/4.
 :::remember **C goes the other way: n²C.**
 ```
 
@@ -240,6 +341,24 @@ $4 \times 1 = 4\ \Omega$
 :::step Secondary loop impedance and current
 $4 + 20 + j32 = 24 + j32$, size $\sqrt{576 + 1024} = 40\ \Omega$; $\;I_2 = 200/40 = 5$ A ✓
 :::answer $\ans{I_1 = 10\angle{-53.1^\circ}\ \text{A},\ I_2 = 5\angle{-53.1^\circ}\ \text{A},\ P_L = 500\ \text{W}}$. A third check: the reflected load's resistance carries $I_1$, and $10^2 \times 5 = 500$ W ✓. The power is the same whichever side you calculate on, because the ideal transformer loses nothing.
+:::more **Two languages, one story:** told from the left or from the right it must end the same.
+
+**Wrong turns**
+- R_s also divided by 4 while the load is moved too: move only one side.
+- I₂ = 20 A.
+- P with |Z| = 37.7 Ω.
+
+**When which side?** Bring everything to the side where the question is asked: I₂ or P_L asked: secondary side.
+
+**All powers:** source 100 · 10 · 0.6 = 600 W = 100 (R_s) + 500 ✓.
+
+**Load voltage:** 5 · 37.7 = 188.7 V.
+
+**Best n for this load?** Only the size can be fitted: |Z_L|/n² = R_s: n = √37.7 = 6.1: P = then (100²)(0.53)/((1.53)² + 0.85²) = 1730 W ✓ far more: matching pays.
+
+**With dots opposite:** I₂ turned by 180°, everything else equal ✓.
+
+**In the exam** do the second side only as a check if time is left; the power check is quicker.
 :::remember **Z over, solve, then I and V back.**
 ```
 
@@ -280,6 +399,22 @@ $0.0248^2 \times 8 = 0.000613 \times 8 = 0.0049$ W
 :::step Compare
 $0.125/0.0049 \approx 25$
 :::answer $\ans{n = 0.1\ (N_1 : N_2 = 10 : 1),\ P_{max} = 0.125\ \text{W}}$. Connected directly, the speaker gets only 0.0049 W, about 25 times less. That is why audio amplifiers with valves used an output transformer.
+:::more **A hand crank for a strong man and a weak wheel:** without gears he only turns in the air.
+
+**Wrong turns**
+- 0.5 W: V²/R_s: the quarter forgotten.
+- n = 100.
+- 20²/8 = 50 W: source resistance ignored.
+
+**Efficiency at the match:** 50%: 0.125 W are lost in the 800 Ω too.
+
+**In decibels:** 10 log(0.125/0.0049) = 14 dB: clearly louder.
+
+**Values at the match:** I₁ = 12.5 mA, V₁ = 10 V; speaker 1 V, 125 mA ✓ 0.125 W.
+
+**Modern amplifiers** have an output resistance near 0.01 Ω: they need no matching; the speaker then gets V²/8: "voltage drive": there maximum power transfer is **not** wanted. So the theorem is for sources whose R_s cannot be changed: antennas, sensors, valves.
+
+**Off by a factor of 2 in n?** n = 0.05 → 3200 Ω: P = 64%: the maximum is flat: it need not be exact ✓.
 :::remember **Without it: 25 times less.**
 ```
 
@@ -308,6 +443,25 @@ $8/a^2 = 2 \times 0.25 = 0.5$
 :::step Solve for $a$
 $a^2 = 8/0.5 = 16$, so $a = 4$
 :::answer $\ans{a = 4,\ b = 0.5}$. Check: $8/16 = 0.5\ \Omega$; middle $= 0.5 + j5$; divided by $0.25$ gives $2 + j20$; add $-j20$: $Z_{in} = 2\ \Omega$ ✓. (This is exactly the method of the GATE 2015 question on this chapter, with different numbers.)
+:::more **Peeling an onion from the far end:** each layer changes what lies inside it.
+
+**Wrong turns**
+- Started at the left.
+- The 5 Ω of the coil not divided by b².
+- a² = 8/2: b forgotten.
+- j20 and −j20 with equal signs.
+
+**Two unknowns, two conditions** ✓: imaginary part gives b, real part a: always first the imaginary one, since it holds only one unknown.
+
+**Power:** with 10 V at the input: 5 A and 50 W. Follow the current: 5 A, then 5/0.5 = 10 A in the coil, then 10/4 = 2.5 A in the 8 Ω: 2.5² · 8 = 50 W ✓.
+
+**At another frequency** the balance is lost: e.g. 2000 rad/s: −j10 + j40: +j30: a resonant circuit through a transformer: narrow band.
+
+**Meaning:** an impedance-matching network: antenna tuner.
+
+**Exam time:** 3 minutes: write each step as a complex number, not as a formula.
+
+**General:** Z behind 1 : n seen from the left is Z/n² ✓ apply it as often as there are transformers.
 :::remember **Real and imaginary part: one equation each.**
 ```
 
@@ -361,6 +515,20 @@ $-16.26^\circ$
 $25 \times 6 = 150$ W
 :::answer $\ans{Z_{in} = 6 + j8\ \Omega,\ I_1 = 5\angle{-53.1^\circ}\ \text{A},\ I_2 = 5\angle{-16.3^\circ}\ \text{A},\ P_L = 150\ \text{W}}$.
 Checks: $k = 10/\sqrt{16 \times 8} = 10/11.3 = 0.88$, below 1 ✓. Power in $= \text{Re}(Z_{in})|I_1|^2 = 6 \times 25 = 150$ W, all of it reaching the load since there is no winding resistance ✓. The inductive secondary reflected as $-j8$, capacitive ✓.
+:::more **An echo from the other room:** the first loop hears the second one, but mirrored.
+
+**Wrong turns**
+- Z_R = 6 + j8: conjugate forgotten: total 6 + j24.
+- ωM added in series with ωL₁.
+- I₂ from a turns ratio: this is no ideal transformer.
+
+**Power in:** 50 · 5 · cos 53.13° = 150 W ✓ = power in 6 Ω: the pair is lossless.
+
+**Turned over:** Z_R = (ωM)²/Z₂₂: small Z₂₂ (short) → large Z_R; open secondary → 0 ✓ the opposite of an ideal transformer, where a short gives a short. How do both fit? With the short: Z_in = j16 + 100/j8 = j3.5: small ✓ as it should.
+
+**Limit to the ideal:** k = 1 and L very large: Z_in → Z_L/n² ✓.
+
+**A resonance trick:** a capacitor −j8 in the secondary: Z₂₂ = 6: Z_R = 16.7 Ω real: wireless charging: both sides tuned, so that even at small k much power crosses ✓.
 :::remember **Z_R = ω²M²/Z₂₂.**
 ```
 

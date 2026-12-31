@@ -13357,6 +13357,22 @@ $45^\circ$
 :::step Maximum offset: $\alpha - \theta = -90^\circ$ (or $+90^\circ$)
 $\alpha = -45^\circ$ (or $135^\circ$)
 :::answer $\ans{\alpha = 45^\circ}$ for no offset; $\alpha = -45^\circ$ (equivalently $135^\circ$) for maximum offset
+:::more **Jumping on a swing:** if you jump on just as it passes your height, no jerk; at the wrong moment a big one.
+
+**Wrong turns**
+- α = 0 for no offset: that holds only for a pure resistance.
+- α = 90° for the most: true for a pure coil with a cosine: read the function.
+- ωL calculated with 50 Hz: 3.14: here ω = 377 (60 Hz).
+
+**The full current:** i = (V_m/Z)[sin(ωt + α − θ) − sin(α − θ)e^(−Rt/L)] ✓: at t = 0 always zero.
+
+**Numbers:** Z = 5.33 Ω, V_m/Z = 28.1 A; τ = L/R = 2.65 ms: the offset is gone after half a cycle: so the first peak is hardly larger. In real networks X/R = 15: τ = 48 ms: the offset lives for some cycles ✓.
+
+**Largest first peak** for a pure coil: double.
+
+**Three phases:** always 120° apart: so at least two get an offset at each fault ✓: "in how many phases can the offset be zero?" At most one.
+
+**The same formula** when a transformer or motor coil is switched on.
 :::remember **α = θ: none. α = θ ± 90°: most.**
 ```
 
@@ -13400,6 +13416,28 @@ $0.1 + 0.036 = 0.136$ pu
 :::step Currents $1/0.136,\ 1/0.230,\ 1/1.1$
 $7.35,\ 4.35,\ 0.91$ pu
 :::answer $\ans{X_d'''' = 0.136,\ X_d'' = 0.230,\ X_d = 1.1\ \text{pu}}$: the current starts about 8 times its final value
+:::more **Three doorkeepers:** the damper goes home first, the field winding next; at last only the big inner reactance is on duty, and it lets the least through.
+
+**Wrong turns**
+- Series sum: 0.1 + 1 + 0.15.
+- X_l also put in parallel.
+- Order reversed.
+
+**Physics:** flux in a closed coil cannot jump. So at the first moment damper and field windings answer with counter-currents and keep the flux: armature flux is forced into leakage paths: small X ✓.
+
+**How long?** T″ about 0.03 s (2 cycles), T′ about 1 s ✓: which reactance for what:
+
+| use | X |
+|---|---|
+| breaker making, first relay | X″ |
+| breaker opening, stability | X′ |
+| steady state, V-curves | X_d |
+
+**Same circuit as a transformer** with short-circuited secondaries ✓: that is why it looks parallel.
+
+**No field on the q axis:** X_q′ = X_q for salient poles.
+
+**Test of the result:** X″ always larger than X_l (0.1) ✓.
 :::remember **X″ < X′ < X_d: parallel branches fall away.**
 ```
 
@@ -13417,6 +13455,24 @@ $1$ pu
 :::step Ratio
 $5/1 = 5$
 :::answer $\ans{5}$ (the generator size does not matter: both are on the same base)
+:::more **A dam breaks:** first the flood, then only the normal river.
+
+**Wrong turns**
+- 0.2: reversed.
+- 5√2 or 5 · 1.8: only symmetrical rms is asked.
+- 50 MVA worked in.
+
+**Why does it fall to 1 pu?** At the end the armature reaction works against the field with full strength: E/X_s = 1: rated current! ✓ A generator with SCR 1 can stand a lasting short circuit: only the first second is dangerous.
+
+**With real voltage regulators** the field is pushed up 2 times: 2 pu.
+
+**In amperes:** 13.1 kA → 2.6 kA (next example).
+
+**With a transformer of 0.1 pu in between:** 1/0.3 = 3.33 and 1/1.1 = 0.91: ratio 3.67 ✓: far away faults do not decay: "far-from-generator fault".
+
+**Motors** help also for the first cycles.
+
+**Force** goes with I²: 25 : 1.
 :::remember **Ratio = X_d/X″. The size does not matter.**
 ```
 
@@ -13432,6 +13488,25 @@ $13.1$ kA rms
 :::step Making current $\approx 2.55\times13.1$
 $33.5$ kA peak
 :::answer $\ans{I'''' \approx 13.1\ \text{kA rms; making} \approx 33.5\ \text{kA peak}}$
+:::more **The door must be strong enough to be shut against a storm.**
+
+**Wrong turns**
+- √3 forgotten: 4545 A.
+- 2.55 · 2624.
+- Making current as rms.
+
+**Where does 2.55 come from?** √2 · 1.8 = 2.55 ✓: 1.8 = 1 + e^(−π R/X) with X/R about 14. In the worst case 2.83.
+
+**Which duty for which moment?**
+- **making:** peak, first half cycle: contacts close on a fault
+- **breaking:** rms at the moment of opening (3 to 5 cycles later)
+- **short-time:** 1 s or 3 s rms ✓
+
+**Breaking MVA:** √3 · 11 · 13.1 = 250 = 50/0.2 ✓ the quickest route to the current: 250/(√3 · 11).
+
+**Why is making larger than breaking?** Current is largest at first; and closing contacts are pushed apart by the force.
+
+**Choose:** an 11 kV breaker with 25 kA breaking, 63 kA making: standard ✓ ratio 2.5.
 :::remember **Making ≈ 2.55 × rms.**
 ```
 
@@ -13639,6 +13714,24 @@ $437.4$ A, so $I_f = 875$ A
 :::step Generator side: $I_{base} = \dfrac{100\times10^6}{\sqrt3\times11\times10^3}$
 $5249$ A, so $I_f = 10.5$ kA
 :::answer $\ans{875\ \text{A in the line},\ 10.5\ \text{kA in the generator}}$; fault MVA $= 100/0.5 = 200$ MVA
+:::more **One river with three rapids in a row;** its flow is one number, but each country counts in its own coins.
+
+**Wrong turns**
+- The same amperes on both sides.
+- Line reactance counted only for the line side.
+- 100/0.5 = 200 A.
+
+**Check with the ratio:** 875 · 132/11 = 10,500 ✓.
+
+**Voltages in between:** generator terminals: 1 − 2 · 0.2 = 0.6 pu; after the transformer 0.4 pu; at the fault 0 ✓: stairs downward: relays see how far the fault is: distance protection.
+
+**Fault nearer (at the transformer):** 1/0.3 = 3.33 pu: 333 MVA.
+
+**With resistance?** Ignored: X/R large.
+
+**Load current before the fault** ignored: 1 pu against 2: here not even small; but at right angles: total √(2² + 1²) at most.
+
+**Two such generators in parallel:** 0.1 + 0.1 + 0.2 = 0.4: 2.5 pu: only 25% more: the line rules ✓.
 :::remember **I_f = 1/X_th; base current per voltage level.**
 ```
 
@@ -13670,6 +13763,24 @@ $5\times20 = 100$ MVA
 :::step Check on a common 25 MVA base: each machine $0.25\times\dfrac{25}{5}$
 $1.25$ pu; five in parallel $1.25/5 = 0.25$ pu; $25/0.25 = 100$ MVA
 :::answer $\ans{100\ \text{MVA}}$
+:::more **Five pumps on one tank:** the leak gets water from all.
+
+**Wrong turns**
+- 25/0.05.
+- 5/(0.25/5) = 100: right by luck of the same base ✓ think it through.
+- 20.
+
+**In kA:** 100/(√3 · 13.2) = 4.37 kA.
+
+**Per machine:** 4 times its rated current ✓: MVA of the fault: 4 × MVA of all machines: with 25% always 4 times: no base needed.
+
+**Bus-section reactor:** if two sections are separated by a reactor, a fault gets less from the other side: next idea.
+
+**One machine out:** 80 MVA.
+
+**A grid feeder is added:** + its MVA: just add ✓: "fault levels add like powers": in series: 1/S adds: 100 and 100 in a row: 50.
+
+**This MVA method** is the fastest for all radial questions: draw boxes with S/X, add in parallel, "product over sum" in series ✓.
 :::remember **SC MVA = S/X_pu, parallel: add.**
 ```
 
@@ -13685,6 +13796,24 @@ $1.75$ kA
 :::step Multiply
 $5\times1.75 = 8.75$ kA
 :::answer $\ans{8.75\ \text{kA}}$ (check: fault MVA $= 100/0.2 = 500$ MVA, and $\sqrt3\times33\times8.75 = 500$)
+:::more **Percent times money.**
+
+**Wrong turns**
+- 100/33 = 3.03: √3 forgotten: 15 kA.
+- 0.2 · 1.75.
+- kA and MVA/kV confused: MVA/kV = kA ✓ directly.
+
+**One line:** I = 500/(√3 · 33) = 8.75 ✓.
+
+**In ohms:** Z_base 10.89: X = 2.18 Ω: 19.05 kV/2.18 = 8.75 kA ✓ third way.
+
+**What does "fault level 500 MVA" tell?** Stiffness: a load of 50 MVAr drops the voltage by 50/500 = 10% ✓: S_load/S_fault: a rule for motor starting and wind farms.
+
+**Typical levels:** 11 kV: 250 to 500 MVA; 33 kV: 1000; 132 kV: 5000; 400 kV: 40,000.
+
+**Strong is good for voltage, bad for breakers** ✓: planners look for the middle.
+
+**A second transformer in parallel** nearly doubles it: hence open bus couplers.
 :::remember **I_base = S/(√3V). Fault MVA = S_B/X.**
 ```
 
@@ -13717,6 +13846,26 @@ $10.89\ \Omega$, so reactor $= 0.2\times10.89 = 2.18\ \Omega$
 :::step Fault current $1/0.4$; bus voltage = drop across the reactor $= 0.2\times2.5$
 $0.5$ pu
 :::answer $\ans{0.2\ \text{pu} = 2.18\ \Omega}$; the bus holds 0.5 pu instead of falling to zero
+:::more **A narrow pipe before the garden hose:** when the hose bursts, the house still has water.
+
+**Wrong turns**
+- 0.4 pu as the reactor.
+- 100/500.
+- Ohm on 11 kV.
+
+**Second way by MVA:** 500 and S_R in series give 250: S_R = 500: X = 100/500 = 0.2 ✓.
+
+**In mH:** 2.18/314 = 6.9 mH ✓.
+
+**Normal running:** drop: at 20 MVA: 0.04 pu, almost at right angles to V at good pf: hardly felt; at 0.8 lagging 2.4% ✓: the price.
+
+**Where to place reactors?** Feeder: protects bus voltage for the other feeders ✓; generator: loses always; busbar tie: cheapest in loss.
+
+**Air core:** iron would saturate at the fault, and just then X is needed ✓ MCQ.
+
+**Without it:** new breakers of 500 MVA for each feeder: dearer.
+
+**Fault right at the bus** is not helped by a feeder reactor.
 :::remember **X_needed = S_B/MVA_breaker.**
 ```
 
@@ -13738,6 +13887,31 @@ $0.16$
 :::step $V_A = 1 - 0.16$
 $0.84$ pu
 :::answer $\ans{V_A = 0.84\ \text{pu}}$ (this is the bus-impedance idea of the next topic)
+:::more **You step on my foot, I feel it as you would if I stepped on yours.**
+
+**Wrong turns**
+- 0.8 again.
+- 1 − 0.02 · 10 = 0.8: current of A.
+- Z_AB = 0.8/10.
+
+**Own impedances:** Z_AA = 0.1, Z_BB = 0.125 ✓.
+
+**What does Z_AB = 0.02 mean?** The buses have only a small common way (0.02) to the source ✓: a T: common 0.02, branches 0.08 and 0.105.
+
+**With this T** all can be checked: fault at B: 1/0.125 = 8: V at the branching point 1 − 0.16 = 0.84 = V_A ✓.
+
+**Both in one table**
+
+| fault at | V_A | V_B |
+|---|---|---|
+| A | 0 | 0.8 |
+| B | 0.84 | 0 |
+
+**The stronger bus** (A) sinks less when B is hit ✓.
+
+**Reciprocity** holds for R, L, C, transformers without phase shift.
+
+**Matters for:** voltage dips in factories: a fault 50 km away makes 0.84: contactors hold (they fall at 0.6).
 :::remember **Z_AB = Z_BA.**
 ```
 
@@ -13863,6 +14037,23 @@ $0.66$, so $V_3 = 0.34$ pu
 :::step Bus 2: $V_2 = Z_f/(Z_{22} + Z_f) = 0.007/0.1$
 $0.07$ pu
 :::answer $\ans{I_f = 10\ \text{pu};\ V_1 = 0.39,\ V_2 = 0.07,\ V_3 = 0.34\ \text{pu}}$
+:::more **A stone thrown into a pond:** column 2 tells how deep each place sinks.
+
+**Wrong turns**
+- 1/0.093: Z_f forgotten: 10.75.
+- Row 1 used.
+- V₂ = 0: only for a bolted fault ✓.
+- Voltage rises added.
+
+**V₂ another way:** 1 − 0.93 = 0.07 ✓.
+
+**Line currents:** (V₁ − V₂)/z₁₂: with z₁₂ from the network data: ✓ next question: not from Z-bus elements! z of the line is not Z₁₂.
+
+**Bolted:** 10.75 pu; V₁ = 0.344; V₃ = 0.29.
+
+**Why is Z-bus so loved?** One inversion, and each fault at each bus is one division ✓; Y-bus would have to be solved each time.
+
+**Checks for a Z-bus:** symmetrical; diagonal largest in its row: 0.059 < 0.061 here! Row 1: allowed? Z₁₁ ≥ Z₁₂ must hold for passive reactances: so these printed numbers are a made-up exercise; the method is right all the same ✓.
 :::remember **V_i = 1 − Z_ik·I_f, I_f = 1/(Z_kk + Z_f).**
 ```
 
@@ -13878,6 +14069,26 @@ $Z_{11} = 0.059$
 :::step $I_f = 1/0.059$
 $\approx 17$ pu
 :::answer $\ans{\text{bus 1, about 17 pu}}$
+:::more **Who has the shortest way to the power station?**
+
+**Wrong turns**
+- Bus 3: largest number.
+- Sum of the row.
+- 1/0.061.
+
+**All three:** 16.9, 10.75, 9.09 pu ✓; on 100 MVA: 1695, 1075, 909 MVA.
+
+**Breaker choice:** bus 1 needs the strongest.
+
+**Load placing:** a big motor or arc furnace belongs to bus 1: least flicker ✓.
+
+**When a line is opened** all diagonals grow; when a generator is added they shrink: example 3.
+
+**From Y-bus:** not 1/Y₁₁! The diagonal of the inverse ✓ favourite trap: "Y₁₁ = −j17: Z₁₁ = ?" cannot be said without the rest.
+
+**Weakest bus** is also the candidate for voltage collapse: place for a capacitor or SVC.
+
+**Quick meaning:** diagonal = driving point, off-diagonal = transfer.
 :::remember **Smallest Z_kk = strongest bus.**
 ```
 
@@ -13908,6 +14119,24 @@ $j0.30 - j0.225 = j0.075$
 :::step $Z_{23,new} = j0.12 - \dfrac{j0.30\times j0.12}{j0.40}$
 $j0.12 - j0.09 = j0.03$
 :::answer $\ans{Z_{22,new} = j0.075,\ Z_{23,new} = j0.03\ \text{pu}}$
+:::more **A new drain in the floor:** water stands lower everywhere, most where the drain is.
+
+**Wrong turns**
+- 0.40.
+- Z₂₃ unchanged.
+- Minus and plus with j: (j)² = −1 above, j below: gives +j to subtract ✓.
+
+**General:** Z_new = Z − (column k)(row k)/(Z_kk + z_b) ✓.
+
+**Bus 3 itself:** Z₃₃ − 0.12²/0.4 = Z₃₃ − 0.036: a bit stronger.
+
+**If z_b → 0** (bolted to reference): Z₂₂ = 0 ✓.
+
+**If a generator with 0.1 pu is joined:** the same calculation: a source is a short for the impedance ✓: so fault level at bus 2 rises from 3.3 to 13.3 pu.
+
+**Four building steps:** new bus to reference; new bus to old bus; old bus to reference (here); between two old buses ✓: the last two need reduction.
+
+**A capacitor:** z_b = −j2: 0.3 + 0.053: impedance rises: resonance possible.
 :::remember **Check: j0.30 in parallel with j0.10 is j0.075.**
 ```
 
@@ -14016,6 +14245,24 @@ $10$ A
 :::step Neutral $= 3I_0$
 $30$ A (all of phase a''s current returns by the neutral)
 :::answer $\ans{I_0 = I_1 = I_2 = 10\angle0^\circ\ \text{A}}$
+:::more **One dancer alone can be imagined as three groups** who cancel on the two empty places.
+
+**Wrong turns**
+- 30 for each.
+- Neutral 10 A.
+- I₂ = 0: "nothing turns backward".
+
+**Check on phase b:** I₀ + a²I₁ + aI₂ = 10(1 + a² + a) = 0 ✓.
+
+**Meaning:** a single lamp loads the generator with a backward field of 10 A: heats the rotor at 100 Hz ✓: limits: I₂ of about 5 to 10% in turbo generators.
+
+**Load on two phases (b, c open) with 30 A in a and −30 in b:** I₀ = 0.
+
+**In a delta winding** I₀ would circulate and not reach the line ✓.
+
+**Earth-fault relay (residual connection):** adds the three CTs: sees 3I₀ = 30 A ✓.
+
+**Same pattern as the LG fault:** a phase to ground is a "load" on one phase: three equal currents → networks in series. This small example is the heart of the whole chapter.
 :::remember **One phase only: I₀ = I₁ = I₂ = I/3; neutral 3I₀.**
 ```
 
@@ -14033,6 +14280,25 @@ $\frac13(1 + 1) = 0.667\angle0^\circ$ pu
 :::step $V_2 = \frac13(1 + a^2\cdot a^2) = \frac13(1 + a)$; and $1 + a = -a^2$
 $\frac13\angle60^\circ$ pu
 :::answer $\ans{V_1 = 0.667,\ V_2 = 0.333\angle60^\circ,\ V_0 = 0.333\angle-60^\circ\ \text{pu}}$
+:::more **One leg of a stool is missing:** it still stands two thirds, but it wobbles.
+
+**Wrong turns**
+- V₁ = 1.
+- Angles lost.
+- ⅓ each.
+
+**Check a:** 0.667 + 0.333(∠60° + ∠−60°) = 0.667 + 0.333 = 1 ✓.
+**Check c:** aV₁ + a²V₂ + V₀ = 0.667∠120° + 0.333∠−60° · 2 = 0 ✓.
+
+**Motor:** backward field ⅓: braking torque and much heat: the slip for it is 2 − s: impedance small: current large ✓: hence single-phasing relays.
+
+**Unbalance factor:** V₂/V₁ = 50%; allowed in a network: 2%.
+
+**Two phases lost:** ⅓ each (like example 1).
+
+**If c is only 10% low:** V₂ = V₀ = 0.033 ✓ proportional: quick estimate: deviation/3.
+
+**Three tools:** a³ = 1; 1 + a + a² = 0; a − a² = j√3 ✓ nothing else is needed.
 :::remember **Lost phase: ⅔ forward, ⅓ backward, ⅓ zero.**
 ```
 
@@ -14048,6 +14314,25 @@ $V_0 = 0$
 :::step After: still three equal phasors 120° apart (all turned by the same angle)
 $V_0 = 0$
 :::answer $\ans{V_0 = 0}$ both times: only unequal sizes or unequal angle gaps create $V_0$ and $V_2$
+:::more **Turn the whole picture frame:** the painting stays the same.
+
+**Wrong turns**
+- "V₀ = Δθ · V."
+- Difference small but not zero.
+
+**Then what changes?** Only V₁ turns by Δθ ✓.
+
+**If only one phase turned by Δθ:** V₀ = V(e^(jΔθ) − 1)/3 ≈ jVΔθ/3 ✓: this is the different question.
+
+**What about third harmonics?** All three in step: pure zero sequence, though each phase alone looks balanced ✓: link to transformers and inverters.
+
+**Quick tests of three phasors:**
+- close the triangle? then V₀ = 0
+- triangle equilateral? then V₂ = 0 too ✓
+
+**Line voltages** always close: V₀ of line voltages is always zero ✓ one-mark question.
+
+**Statement type:** "zero sequence exists only when there is a path" is for currents: voltages can have it without a path.
 :::remember **Balanced → no zero and no negative part.**
 ```
 
@@ -14199,6 +14484,26 @@ $0.3\ \Omega$/km
 :::step $X_0 = 0.4 + 2\times0.1$
 $0.6\ \Omega$/km
 :::answer $\ans{X_1 = 0.3,\ X_0 = 0.6\ \Omega/\text{km}}$
+:::more **Neighbours who pull in different directions help each other; if all pull the same way they all get stuck.**
+
+**Wrong turns**
+- X₁ = X_s + X_m.
+- X₀ = X_s − 2X_m.
+- X₂ different: for lines X₂ = X₁ ✓: nothing turns.
+
+**Where from?** V_a = X_s I_a + X_m(I_b + I_c); balanced: I_b + I_c = −I_a: minus; in step: +2I_a ✓ two lines, never to be forgotten.
+
+**Typical:** X₀/X₁ = 2 to 3.5 with earth return.
+
+**100 km:** 30 and 60 Ω; LG at the end from a stiff 132 kV source: 3 · 76.2/(30 + 30 + 60) = 1.9 kA; three-phase 2.54 kA ✓.
+
+**For machines** X₂ ≠ X₁: about X_d″; X₀ very small.
+
+**Capacitances the other way:** C₁ > C₀.
+
+**Earth wire** lowers X₀ ✓.
+
+**Telephone lines** beside: only zero sequence disturbs them: balanced currents cancel far away.
 :::remember **X₁ = X_s − X_m, X₀ = X_s + 2X_m.**
 ```
 
@@ -14212,6 +14517,24 @@ $11\ \Omega$
 :::step $Z_s = Z_1 + Z_m = 15 + 11$
 $26\ \Omega$
 :::answer $\ans{Z_s = 26\ \Omega,\ Z_m = 11\ \Omega}$
+:::more **Two equations, two unknowns,** solved with one subtraction.
+
+**Wrong turns**
+- Z_m = 33.
+- Z_s = 15 − 11.
+- (48 + 15)/3 = 21.
+
+**Direct:** Z_s = (Z₀ + 2Z₁)/3 = 78/3 = 26 ✓.
+
+**Check:** 26 − 11 = 15; 26 + 22 = 48 ✓.
+
+**What are they good for?** Loop impedance of one phase with earth return: Z_s = 26: the current for a phase-to-earth fault at the end: V/26 ✓ = 3V/(15 + 15 + 48): the same: a lovely proof that symmetrical components bring nothing new: only order.
+
+**Distance relay:** measures 15 Ω only if it is told k = (Z₀ − Z₁)/3Z₁ = 0.73: "residual compensation" ✓: I_a + 0.73 · 3I₀.
+
+**Complex values:** same formulas with R and X separately.
+
+**Matrix view:** eigenvalues of a circulant matrix: Z_s − Z_m twice, Z_s + 2Z_m once ✓ maths link.
 :::remember **Z_m = (Z₀ − Z₁)/3.**
 ```
 
@@ -14386,6 +14709,24 @@ $4.656$ kA
 :::step Multiply
 $15.79\times4.656 = 73.5$ kA
 :::answer $\ans{I_f \approx 73.5\ \text{kA}}$
+:::more **Three gates one after the other,** and at the last one an entry fee of three times.
+
+**Wrong turns**
+- X_n once: 0.17: 82.2 kA.
+- 1/0.19: factor 3 forgotten: 24.5 kA.
+- √3 forgotten in the base.
+
+**Compare three-phase:** 1/0.1 = 10 pu = 46.6 kA: the earth fault is larger ✓: because X₀ is small: this is why generator neutrals always get an impedance.
+
+**X_n for equality with three-phase:** 0.1 + 0.05 + 0.01 + 3X_n = 0.3: X_n = 0.047 ✓ typical follow-up.
+
+**In practice:** neutral through a transformer with resistor: 10 A only: stator iron survives.
+
+**Why 3?** Through the neutral flow 3I₀; the drop 3I₀X_n is written in a network where only I₀ flows ✓.
+
+**Healthy phases:** voltage may rise with X₀/X₁.
+
+**Fault through Z_f:** also 3Z_f, in all: Z₁ + Z₂ + Z₀ + 3Z_n + 3Z_f.
 :::remember **LG: I_f = 3E/(X₁ + X₂ + X₀ + 3X_n).**
 ```
 
@@ -14440,6 +14781,24 @@ $0$ ✓
 :::step Ground current $3I_0$
 $10$ pu
 :::answer $\ans{I_1 = 4.17,\ I_2 = -0.83,\ I_0 = -3.33\ \text{pu};\ I_n = 10\ \text{pu}}$ (each faulted phase carries about 6.6 pu)
+:::more **One river, two arms to the sea:** most water takes the wide arm (X₀ small).
+
+**Wrong turns**
+- Series: 1/0.45.
+- I₀ and I₂ exchanged: current divider: the **other** reactance on top ✓.
+- Ground current 3.33.
+
+**Shared voltage:** V₁ = V₂ = V₀ = 0.167 ✓: healthy phase: 0.5 pu.
+
+**Phase b:** I₀ + a²I₁ + aI₂: real part −3.33 − ½(4.17 − 0.83) = −5; imaginary −0.866(4.17 + 0.83) = −4.33: 6.61 ✓.
+
+**Direct formula for the ground current:** 3E X₂/(X₁X₂ + X₁X₀ + X₂X₀) = 0.6/0.06 = 10 ✓ quick.
+
+**If ungrounded:** X₀ = ∞: I₁ = 1/0.4: becomes a pure LL ✓.
+
+**Ground current by fault type here:** LG 6.67, LLG 10: the relay in the neutral sees more.
+
+**Memory picture:** LG series, LL two parallel, LLG three parallel ✓.
 :::remember **LLG: I₁ = E/(X₁ + X₂∥X₀), ground 3I₀.**
 ```
 
@@ -14464,6 +14823,33 @@ $j1.5 - j0.5 - j1 = 0$
 :::step All three non-zero
 not LG (unequal), not LL ($I_0 \ne 0$)
 :::answer $\ans{\text{LLG}}$
+:::more **Fingerprints:** each fault leaves its own pattern in three numbers.
+
+**Wrong turns**
+- LL because I₂ is negative.
+- LG because all are there.
+- Signs ignored.
+
+**The complete key**
+
+| pattern | fault |
+|---|---|
+| only I₁ | three-phase |
+| I₁ = I₂ = I₀ | LG |
+| I₁ = −I₂, I₀ = 0 | LL |
+| I₁ + I₂ + I₀ = 0, all there | LLG |
+
+✓.
+
+**Which phase is healthy?** Sum zero = I_a: phase a.
+
+**X₂ : X₀:** 0.5 X₂ = 1 X₀: X₂ = 2X₀ ✓ hidden information.
+
+**Ground current** 3 pu.
+
+**Open conductor in a:** the same sum zero, but currents small: load size.
+
+**When phase b is the faulted one in LG:** sizes equal, angles by 120° apart: then convert: read the reference.
 :::remember **LG: equal. LL: I₁ = −I₂. LLG: sum zero, all there.**
 ```
 
@@ -14481,6 +14867,25 @@ $3/0.45 = 6.67$ pu
 :::step LL: $\sqrt3/(0.2 + 0.2)$
 $1.732/0.4 = 4.33$ pu
 :::answer $\ans{\text{LG } 6.67 > \text{3-phase } 5 > \text{LL } 4.33\ \text{pu}}$
+:::more **Which storm is worst?** At the generator the one-phase storm, far out on the line the three-phase storm.
+
+**Wrong turns**
+- "Three-phase is always the largest": the usual slip ✓.
+- LL: 1/0.4 = 2.5: √3 forgotten.
+
+**LG larger if** X₀ < X₁ (with X₂ = X₁) ✓.
+
+**LLG here:** phase 6.61, ground 10.
+
+**Far out:** X₀ = 3X₁: LG = 3/(5X₁) = 0.6 of three-phase ✓.
+
+**So breakers near power stations** are checked with LG as well.
+
+**How often?** LG 70 to 80%, LL 15%, LLG 10%, three-phase 5% ✓: most frequent = LG; most severe for stability = three-phase.
+
+**LL/three-phase = 0.866** independent of X₀ ✓: from this relays on delta sides are set.
+
+**Neutral reactor to make LG = 5:** 3X_n = 0.6 − 0.45 = 0.15: 0.05 pu ✓.
 :::remember **LL = 0.866 × 3-phase (X₁ = X₂). LG larger if X₀ < X₁.**
 ```
 
@@ -14594,6 +14999,21 @@ $6.35$ kV
 :::step After the fault each healthy phase sits at line voltage
 $\sqrt3\times6.35 = 11$ kV
 :::answer $\ans{11\ \text{kV}}$, so the insulation of every phase must stand full line voltage, not 6.35 kV.
+:::more **A floating raft:** hold one corner down on the ground and the others rise.
+
+**Wrong turns**
+- 6.35: nothing changes: true for solid grounding ✓.
+- 19 kV: √3 once more.
+
+**The line voltages** do not change at all: motors run on: this is the reason for ungrounded systems: no trip at the first fault ✓.
+
+**Fault current:** only the capacitive 3ωCV_ph: a few amperes: hard for relays to find: search by voltage of the open delta: 3V₀.
+
+**Danger:** arcing grounds: arc goes out and comes back, charging the line up to 3 to 5 times ✓; and a second fault on another phase is a full short circuit.
+
+**Lightning arresters:** 100% arrester for ungrounded, 80% for effectively grounded ✓ MCQ: X₀/X₁ < 3 and R₀/X₁ < 1.
+
+**Insulation price:** small at 11 kV, huge at 132 kV: so above 66 kV everything is solidly grounded.
 :::remember **Ungrounded: × √3.**
 ```
 
@@ -14646,6 +15066,24 @@ $0.2958$
 :::step $L = 1/0.2958$
 $3.38$ H
 :::answer $\ans{L \approx 3.4\ \text{H}}$. Then the fault current is almost zero and the arc puts itself out.
+:::more **A swing in balance:** what the capacitors take, the coil gives.
+
+**Wrong turns**
+- 1/(ω²C) = 10.1 H: the 3 forgotten.
+- C given for the whole line: read "per phase".
+- Farad and µF.
+
+**Numbers for 33 kV:** capacitive fault current: 3 · 314 · 10⁻⁶ · 19,050 = 17.95 A; coil: 19,050/(314 · 3.38) = 17.95 A ✓ equal and opposite: zero at the fault.
+
+**Rating of the coil:** 19.05 kV · 17.95 A = 342 kVA, short time ✓ a frequent second part.
+
+**Why 3C?** Seen from the neutral the three capacitors are parallel.
+
+**Under- or over-compensated?** Lines are switched: C changes: taps on the coil; one stays some percent off resonance.
+
+**Where?** Overhead lines at medium voltage with much lightning: 80% of the faults heal by themselves ✓.
+
+**Names:** arc suppression coil, ground fault neutralizer: the same thing.
 :::remember **ωL = 1/(3ωC).**
 ```
 

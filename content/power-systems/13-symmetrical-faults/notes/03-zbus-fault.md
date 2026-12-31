@@ -52,6 +52,23 @@ $0.66$, so $V_3 = 0.34$ pu
 :::step Bus 2: $V_2 = Z_f/(Z_{22} + Z_f) = 0.007/0.1$
 $0.07$ pu
 :::answer $\ans{I_f = 10\ \text{pu};\ V_1 = 0.39,\ V_2 = 0.07,\ V_3 = 0.34\ \text{pu}}$
+:::more **A stone thrown into a pond:** column 2 tells how deep each place sinks.
+
+**Wrong turns**
+- 1/0.093: Z_f forgotten: 10.75.
+- Row 1 used.
+- V₂ = 0: only for a bolted fault ✓.
+- Voltage rises added.
+
+**V₂ another way:** 1 − 0.93 = 0.07 ✓.
+
+**Line currents:** (V₁ − V₂)/z₁₂: with z₁₂ from the network data: ✓ next question: not from Z-bus elements! z of the line is not Z₁₂.
+
+**Bolted:** 10.75 pu; V₁ = 0.344; V₃ = 0.29.
+
+**Why is Z-bus so loved?** One inversion, and each fault at each bus is one division ✓; Y-bus would have to be solved each time.
+
+**Checks for a Z-bus:** symmetrical; diagonal largest in its row: 0.059 < 0.061 here! Row 1: allowed? Z₁₁ ≥ Z₁₂ must hold for passive reactances: so these printed numbers are a made-up exercise; the method is right all the same ✓.
 :::remember **V_i = 1 − Z_ik·I_f, I_f = 1/(Z_kk + Z_f).**
 ```
 
@@ -67,6 +84,26 @@ $Z_{11} = 0.059$
 :::step $I_f = 1/0.059$
 $\approx 17$ pu
 :::answer $\ans{\text{bus 1, about 17 pu}}$
+:::more **Who has the shortest way to the power station?**
+
+**Wrong turns**
+- Bus 3: largest number.
+- Sum of the row.
+- 1/0.061.
+
+**All three:** 16.9, 10.75, 9.09 pu ✓; on 100 MVA: 1695, 1075, 909 MVA.
+
+**Breaker choice:** bus 1 needs the strongest.
+
+**Load placing:** a big motor or arc furnace belongs to bus 1: least flicker ✓.
+
+**When a line is opened** all diagonals grow; when a generator is added they shrink: example 3.
+
+**From Y-bus:** not 1/Y₁₁! The diagonal of the inverse ✓ favourite trap: "Y₁₁ = −j17: Z₁₁ = ?" cannot be said without the rest.
+
+**Weakest bus** is also the candidate for voltage collapse: place for a capacitor or SVC.
+
+**Quick meaning:** diagonal = driving point, off-diagonal = transfer.
 :::remember **Smallest Z_kk = strongest bus.**
 ```
 
@@ -97,6 +134,24 @@ $j0.30 - j0.225 = j0.075$
 :::step $Z_{23,new} = j0.12 - \dfrac{j0.30\times j0.12}{j0.40}$
 $j0.12 - j0.09 = j0.03$
 :::answer $\ans{Z_{22,new} = j0.075,\ Z_{23,new} = j0.03\ \text{pu}}$
+:::more **A new drain in the floor:** water stands lower everywhere, most where the drain is.
+
+**Wrong turns**
+- 0.40.
+- Z₂₃ unchanged.
+- Minus and plus with j: (j)² = −1 above, j below: gives +j to subtract ✓.
+
+**General:** Z_new = Z − (column k)(row k)/(Z_kk + z_b) ✓.
+
+**Bus 3 itself:** Z₃₃ − 0.12²/0.4 = Z₃₃ − 0.036: a bit stronger.
+
+**If z_b → 0** (bolted to reference): Z₂₂ = 0 ✓.
+
+**If a generator with 0.1 pu is joined:** the same calculation: a source is a short for the impedance ✓: so fault level at bus 2 rises from 3.3 to 13.3 pu.
+
+**Four building steps:** new bus to reference; new bus to old bus; old bus to reference (here); between two old buses ✓: the last two need reduction.
+
+**A capacitor:** z_b = −j2: 0.3 + 0.053: impedance rises: resonance possible.
 :::remember **Check: j0.30 in parallel with j0.10 is j0.075.**
 ```
 

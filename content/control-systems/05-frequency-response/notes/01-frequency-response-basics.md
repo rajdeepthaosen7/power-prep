@@ -81,6 +81,20 @@ $0.5\times0.018 = 0.009$
 :::answer
 $c(t) = 0.5e^{-t} + 0.707\sin(t - 45^\circ)$. The first part is the transient and is under 0.01 after 4 s; the second part is the steady sine.
 Sense check: at $t = 0$, $c = 0.5 + 0.707\sin(-45^\circ) = 0.5 - 0.5 = 0$ ✓ (the system started at rest).
+:::more **Jumping on a moving merry-go-round:** at first you stumble, then you go round with it.
+
+**Wrong turns**
+- The dying part ½e^(−t) forgotten, though "complete output" is asked.
+- R = −½: then c(0) would not be 0. Check: ½ − ½ + 0 = 0 ✓.
+- Angle +45°.
+
+**Size of the stumble:** ½ at the start, 0.018 after 4 s: gone.
+
+**Second way for the lasting part:** put s = j1 (next example): 0.707 at −45° ✓. So the long way is needed only when the start is asked.
+
+**Can one switch on without a dying part?** Yes: at the moment when the lasting part itself is zero: input sin(t + 45°): c = 0.707 sin t ✓. In power systems this is the choice of the switching moment: a coil switched at the right angle has no dc offset; at the wrong one the first peak is nearly double.
+
+**General rule:** transient = poles of G; steady part = poles of the input.
 :::remember **Steady state = the sine through G(jω).**
 ```
 
@@ -102,6 +116,30 @@ $\dfrac{1}{\sqrt2} = 0.707$
 $-45^\circ$
 :::answer
 **$c(t) = 0.707\sin(t - 45^\circ)$**, the same as the long way gave. The output is smaller and $45^\circ$ late (that is $45/360$ of a cycle, or $0.785$ s at this frequency).
+:::more **Only two questions to ask:** how much smaller, how much later?
+
+**Wrong turns**
+- 0.5: |1 + j| = 2.
+- +45°.
+- sin(t − 0.785) and sin(t − 45°) thought different: the same ✓.
+- cos in place of sin: the kind of the input stays.
+
+**With other inputs**
+
+| input | output |
+|---|---|
+| 5 sin t | 3.54 sin(t − 45°) |
+| sin 10t | 0.0995 sin(10t − 84°) |
+| 3 | 3 |
+| 3 + sin t | 3 + 0.707 sin(t − 45°) |
+
+✓ each tone alone, then add.
+
+**Circuit:** RC with τ = 1 s.
+
+**A frequent variant:** "output is A sin(ωt − 60°): find ω": tan⁻¹ω = 60°: 1.73 rad/s, A = 0.5 ✓.
+
+**Closed or open?** Read carefully which function is given: C/R here is already the closed loop. If G = 1/s in unity feedback is given, first form G/(1 + G) = 1/(s + 1) ✓.
 :::remember **Size × |G|, angle + ∠G.**
 ```
 
@@ -135,6 +173,24 @@ $9 - \omega^2$
 $\omega = 3$ rad/s
 :::answer
 **3 rad/s**. The zeros of $s^2 + 9$ are $\pm j3$, right on the $j\omega$ axis, so an input of 3 rad/s is blocked completely. The poles are all in the left half-plane, so the system is stable and the answer is meaningful.
+:::more **A deaf spot:** on just one tone the system does not answer.
+
+**Wrong turns**
+- 9.
+- √(9 + 4).
+- −2 from s + 2: a zero on the real axis swallows no sine.
+
+**Near the notch:** at 2.9: 9 − 8.41 = 0.59: small: the band around it is weak too.
+
+**DC gain:** 18/12 = 1.5: at dc it lives ✓.
+
+**Phase:** jumps by 180° at 3.
+
+**Practice:** "zero steady output for sin 3t" in a disturbance: one puts the **pole** s² + 9 into the controller: then the disturbance vanishes at the output: "internal model": resonant controller of grid inverters ✓ the mirror thought.
+
+**Test of the stability condition:** if a pole were at +1, the answer "3" would have no meaning.
+
+**Input cos 3t with a dying part:** at the start still something is seen, then zero.
 :::remember **s² + ω₀² on top: notch at ω₀.**
 ```
 
@@ -172,6 +228,24 @@ $2.2\times0.1 = 0.22$ s
 $\omega_b\times t_r = 10\times0.22 = 2.2$
 :::answer
 **$\omega_b = 10$ rad/s, $t_r = 0.22$ s.** The product $\omega_b t_r = 2.2$ for every first-order system, because $\omega_b = 1/T$ and $t_r = 2.2T$.
+:::more **A quick typist has a wide keyboard of tones.**
+
+**Wrong turns**
+- ω_b = 0.1.
+- t_r = 0.1 or 4T = 0.4 (that is settling).
+- In Hz: 1.59 Hz: × t_r = 0.35 ✓: the scope rule: bandwidth (Hz) × rise time = 0.35.
+
+**Where does 2.2 come from?** e^(−t/T) from 0.9 to 0.1: ln 9 = 2.197 ✓.
+
+**Change one thing:** T halved: bandwidth 20, rise 0.11 s.
+
+**For second order** roughly the same: ω_b t_r ≈ 2 to 3.
+
+**With feedback:** G = K/(1 + sT): closed loop bandwidth (1 + K)/T: gain falls, speed rises: product constant: op-amp gain-bandwidth ✓ link to electronics.
+
+**Why not endlessly wide?** Noise also comes through, and motors saturate.
+
+**Quick reading of data sheets:** a 100 MHz scope shows edges down to 3.5 ns ✓.
 :::remember **ω_b = 1/T, t_r = 2.2T.**
 ```
 
@@ -281,6 +355,30 @@ $1.8893$
 $10\times1.3745 = 13.7$ rad/s
 :::answer
 **$M_r = 1.36$ (2.7 dB) at $\omega_r = 8.25$ rad/s; $\omega_b \approx 13.7$ rad/s.** Sense check: $\zeta = 0.4 < 0.707$, so a peak must exist ✓, and $\omega_r$ is below $\omega_n = 10$ ✓.
+:::more **A swing likes its own rhythm,** but friction moves the best rhythm a little lower.
+
+**Wrong turns**
+- 1/(2ζ) = 1.25: value **at** ω_n: the peak is a bit higher and earlier ✓.
+- ω_r = ω_d = 9.17: another formula: √(1 − ζ²).
+- 13.7 for all ζ.
+
+**Three neighbours to keep apart**
+
+| | formula | here |
+|---|---|---|
+| ω_n | | 10 |
+| ω_d (time) | √(1 − ζ²) | 9.17 |
+| ω_r (frequency) | √(1 − 2ζ²) | 8.25 |
+
+✓ order always ω_r < ω_d < ω_n.
+
+**Links:** ζ = 0.707: no peak, ω_b = ω_n. For ζ = 0.4: overshoot 25%.
+
+**Same formula in circuits:** peak voltage at C: Q/√(1 − 1/4Q²) with Q = 1.25 ✓ resonance chapter.
+
+**Good design:** M_r between 1.1 and 1.5.
+
+**Bandwidth formula** is too long for memory: rough: ω_b ≈ ω_n(1.85 − 1.19ζ) = 13.7 ✓.
 :::remember **M_r = 1/(2ζ√(1 − ζ²)), ω_r = ω_n√(1 − 2ζ²).** Only for ζ < 0.707.
 ```
 
@@ -306,6 +404,29 @@ $\dfrac{\pi\times0.447}{0.894} = 1.571$
 $0.208$
 :::answer
 **$\zeta \approx 0.45$, overshoot $\approx 21\%$.** A peak of 25 % in the frequency domain goes with an overshoot of about 21 % in the time domain: the two ways of looking agree.
+:::more **From the echo to the size of the cave.**
+
+**Wrong turns**
+- y = 0.8: ζ = 0.894: no peak at all there.
+- 25% as the overshoot.
+- M_r = 1/(2ζ): ζ = 0.4: rough: 25% overshoot.
+
+**Quick way with an angle:** sin 2θ = 1/M_r with ζ = sin θ: 2 sin θ cos θ = 0.8: 2θ = 53.13°: θ = 26.57°: ζ = 0.447 ✓ elegant: 3-4-5 again.
+
+**What else follows?** ω_r/ω_n = √0.6 = 0.775; PM about 45 to 48°.
+
+**Table**
+
+| M_r | ζ | overshoot |
+|---|---|---|
+| 1.04 | 0.6 | 9.5% |
+| 1.25 | 0.447 | 21% |
+| 1.67 | 0.32 | 35% |
+| 2.55 | 0.2 | 53% |
+
+**M_r = √2 or less** is the usual wish.
+
+**In the lab** the frequency test is safer than a step: small signal, no bang.
 :::remember **M_r → ζ → M_p. Take the smaller root.**
 ```
 
@@ -364,6 +485,20 @@ $1$
 $-90^\circ$, magnitude 1
 :::answer
 **Delay: 0 dB, $-57.3^\circ$. All-pass: 0 dB, $-90^\circ$.** At $\omega = 100$ the delay gives $-573^\circ$ but the all-pass only about $-169^\circ$: the delay keeps going, the all-pass stops at $-180^\circ$.
+:::more **Two messengers who change no word of the letter,** only its time of arrival.
+
+**Wrong turns**
+- −1°: radian taken as degree.
+- All-pass −45°: only once.
+- dB other than 0.
+
+**Low frequency:** delay −ωT; all-pass −2ω/a = −0.2ω: so this all-pass imitates a delay of 0.2 s ✓ (Padé). For a delay of 0.1 s take a = 20.
+
+**Why are both dangerous?** In a Bode size plot they are invisible! Two plants with the same size plot, but another phase: "minimum phase" is the one with the least lag ✓. From the size plot alone G can only be found for minimum phase.
+
+**Gain margin with a delay:** the phase passes −180° again and again: at least one crossover: so each loop with a delay has a limit of gain.
+
+**Where?** Rolling mill thickness meter 2 m behind the rolls; network control; hot water pipe.
 :::remember **Delay: −ωT·57.3°.**
 ```
 

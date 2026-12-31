@@ -42,6 +42,22 @@ $1/1000 = 0.001$ V
 $50/1000 = 0.05$ V
 :::answer $\ans{0.001\ \text{V and } 0.05\ \text{V}}$
 The official key gives the same.
+:::more **A ruler with a thousand lines,** once for one metre, once for fifty.
+
+**Wrong turns**
+- 1/2000 = 0.5 mV: with the half digit: some books do; the official key here takes 10³.
+- 50/3.5.
+- 0.001 for both.
+
+**What does "3½" mean?** Three places can show 0 to 9, the first only 0 or 1: up to 1999: "2000 counts". So on a "2 V" range the step is 1 mV as well ✓ the same number: 2/2000 = 1/1000: no contradiction if the range is named 2 V.
+
+**4½ digits:** 10⁴: 0.1 mV on 1 V.
+
+**Accuracy is something else:** ±(0.5% of reading + 1 digit): at 1.000 V: 5 mV + 1 mV = 6 mV: the last figure is then only decoration. Typical question: "50 V range, reads 10.00, ±0.5% ±2 counts": 0.05 + 0.02 ✓.
+
+**Relation with bits:** 2000 counts ≈ 11 bits.
+
+**Choose the range** just above the value: 0.9 V on the 50 V range would be shown as 0.90 ± 0.05: poor.
 :::remember **Resolution = range/10ⁿ.** The half digit does not count here.
 ```
 
@@ -78,6 +94,23 @@ $300/20 = 15$ whole cycles → sine averages to 0
 $1$ V
 :::answer
 **1.000.**
+:::more **A cup held in the rain for whole waves of wind:** gusts and calms cancel, the mean remains.
+
+**Wrong turns**
+- 2.000: peak.
+- 1.707: rms-like.
+- "The sine makes it unstable".
+- 1.225: √(1 + ½): rms: a dual-slope ADC measures the **mean**.
+
+**When does the hum not vanish?** If the time is no whole multiple of 20 ms: e.g. 310 ms: half a wave is left: area 2/314 = 6.4 mVs over 310 ms: 0.02 V error: 1.02 ✓.
+
+**So the time is chosen** 20, 40, 100, 300 ms: 100 ms suits both 50 Hz (5 cycles) and 60 Hz (6 cycles) ✓ the clever choice of world-wide meters.
+
+**Display:** 1.000 with 3 digits + leading.
+
+**Does R or C matter?** Up and down use the same: cancels; the clock too ✓. Only V_ref counts: the reason for its accuracy.
+
+**Slow:** about 1 to 3 readings a second: you see it at your multimeter.
 :::remember **Integrate over whole 20 ms: no mains hum.**
 ```
 
@@ -93,6 +126,25 @@ $200 \times 1/2 = 100$ ms
 :::step Add.
 $200 + 100 = 300$ ms
 :::answer $\ans{0.3\ \text{s}}$
+:::more **Climb with the guest's strength, come down with your own:** the time down tells how strong he was.
+
+**Wrong turns**
+- 200 or 100 only.
+- 10 periods of 50 Hz = 500 ms.
+- 200 + 200: full scale.
+- V_ref/V_in: 400.
+
+**Counts:** with a clock of 10 kHz: up 2000 counts, down 1000: the display 1.000 V if the up time is 2000 counts = V_ref 2.000 ✓: so the counter reads directly in volts: the trick of the design.
+
+**Longest conversion** (2 V): 400 ms: 2.5 readings a second.
+
+**A negative input:** the reference is switched to the other sign; polarity sign shown.
+
+**If V_in is above V_ref:** T₂ > T₁: overflow: display "1   ".
+
+**Compare:** SAR 10 µs, flash 10 ns: but this one kills noise: example 2.
+
+**GATE form:** "T₂ given, find V_in": 100/200 · 2 = 1 ✓ backward.
 :::remember **T₂ = T₁·V_in/V_ref.**
 ```
 
@@ -127,6 +179,31 @@ Samples per cycle.
 $100$
 :::answer
 **$10^2$ samples per cycle.**
+:::more **A film camera:** a hundred pictures of each turn of the wheel: smooth motion.
+
+**Wrong turns**
+- 10 bits worked in: 2¹⁰: resolution in voltage, not in time.
+- 0.01.
+- 2: Nyquist's minimum.
+
+**How many are needed?**
+
+| samples per cycle | what you see |
+|---|---|
+| below 2 | a wrong, slow wave (aliasing) |
+| 2 to 5 | right frequency, shape poor |
+| 10 | good for viewing |
+| 100 | nearly perfect |
+
+So this scope is good up to about 1 MHz for viewing, 5 MHz in theory ✓.
+
+**A sample each** 100 ns; between two samples at the steepest place the sine rises by 6.3% of the peak.
+
+**Memory:** 10,000 points hold 1 ms = 100 cycles.
+
+**Alias example:** 9.9 MHz sampled with 10 MS/s looks like 100 kHz! ✓: turn the time knob: if the picture changes oddly, be suspicious.
+
+**10 bits:** 1024 steps: ordinary scopes have 8.
 :::remember **Sample rate/signal frequency.**
 ```
 

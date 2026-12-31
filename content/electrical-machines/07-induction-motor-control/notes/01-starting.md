@@ -38,6 +38,22 @@ $1 \div 0.16$
 :::step Work it out
 $6.25$ pu
 :::answer $\ans{I_{st} = 6.25\ \text{pu}}$, about six times full-load current. Sense check: this is inside the usual "5 to 7 times" band ✓.
+:::more **A door that is hardest to open when nobody pushes back from inside:** at rest the motor has no back pressure, so the current rushes in.
+
+**Wrong turns**
+- 0.16 pu: current and impedance mixed.
+- 6.25 times the no-load current.
+- Full-load impedance used: at full load Z is about 1 pu, because R₂/s is large.
+
+**In ampere:** 15 kW, 415 V, full load about 28 A: start 175 A for some seconds.
+
+**Why is it bad?** For the motor itself 5 s are bearable (heat: 39 times the normal copper loss). For the network it is worse: with a line impedance of 0.02 pu the voltage falls to 0.16/0.18 = 89%: lamps go dim.
+
+**At 90% voltage:** 5.6 pu; torque 81%.
+
+**Typical exam link:** the blocked-rotor test gives just this Z: "at 25% voltage full-load current flows: starting current at full voltage?" 1/0.25 = 4 pu ✓ one line.
+
+**Rule in India:** direct starting is usually allowed up to about 5 to 10 HP on the public network.
 :::remember **I_st = 1/Z in pu: 5 to 7 times.**
 ```
 
@@ -91,6 +107,30 @@ $5 \times 5 = 25$
 :::step Multiply by $\fx{s_{fl}}$
 $25 \times 0.03 = 0.75$
 :::answer $\ans{T_{st} = 0.75\,T_{fl}}$. A huge current but only three quarters of full-load torque: at standstill most of the current is reactive and makes little torque. Sense check: DOL starting torque of 0.5 to 2 times full load is normal ✓.
+:::more **A shouting crowd that moves little:** loud, but not in step.
+
+**Wrong turns**
+- 5 · 0.03 = 0.15: the square forgotten.
+- 25.
+- 5² · (1/0.03).
+
+**Where from?** T ∝ I₂²R₂/s: ratio (I_st² R₂/1)/(I_fl² R₂/s_fl) ✓.
+
+**At full load** one ampere is worth 33 times (1/s) more torque than at start: this is what "in step" means: pf 0.98 against 0.2.
+
+**Table (I ratio 6)**
+
+| s_fl | T_st/T_fl |
+|---|---|
+| 2% | 0.72 |
+| 3% | 1.08 |
+| 5% | 1.8 |
+
+So a motor with high efficiency (small slip) starts weakly: the designer's dilemma ✓ solved by double cage and deep bars: they behave like 5% at start and 2% in running.
+
+**The assumption:** the same R₂ at start and running; magnetising current ignored.
+
+**Next step** in each such question: multiply with x² of the starter.
 :::remember **T_st/T_fl = (I_st/I_fl)² · s_fl.**
 ```
 
@@ -154,6 +194,24 @@ $210 \div 3 = 70$ A
 :::step Torque falls to $\fx{1/3}$
 $1.5 \div 3 = 0.5$
 :::answer $\ans{70\ \text{A and}\ 0.5\,T_{fl}}$. Sense check: current and torque fall by the same factor, so the torque per line ampere is unchanged ✓. But half of full-load torque cannot start a fully loaded conveyor.
+:::more **Two gears of a bicycle:** begin in the light one, change when it rolls.
+
+**Wrong turns**
+- 210/√3 = 121 A: √3 only once.
+- 1.5/√3.
+- 70 A as phase current of the delta (121 A in direct start).
+
+**Two steps of √3:** winding voltage ÷ √3 → winding current ÷ √3 (121 → 70); and in star line = winding current, while in delta line = √3 × winding (210) ✓: together 3.
+
+**Only for motors** whose windings are made for the full line voltage (400/690 V plate) and with six ends led out ✓ MCQ.
+
+**The moment of change-over:** at about 80% speed; the current jumps for an instant, even above direct start: "open transition".
+
+**Useful for:** fans, pumps, machine tools started empty.
+
+**If the load needs 0.6 T_fl at start:** star-delta fails: autotransformer with 0.8 tap: 0.96 ✓.
+
+**Voltage dip:** a third as well.
 :::remember **Star start: line current ⅓, torque ⅓.**
 ```
 
@@ -203,6 +261,24 @@ $x = \sqrt{0.333} = 0.577$ (58 %)
 :::step $\fx{T_{st} = x^2 T_{DOL}}$
 $0.333 \times 1.8 = 0.6$ pu
 :::answer $\ans{58\ \%\ \text{tap; starting torque 0.6 pu}}$ (60 % of full-load torque). Sense check: a 58 % tap is exactly what star–delta does, and here too current and torque both fell to one third ✓.
+:::more **A transformer pays twice:** it lowers the voltage, and what the motor takes is taken from the line reduced once more.
+
+**Wrong turns**
+- x = 2/6 = 0.33: only one x: torque 0.2.
+- T = x · 1.8.
+- Motor current 2 pu: it is 0.577 · 6 = 3.46; the line sees 2 ✓.
+
+**What would a reactor do with 2 pu?** x = 0.33: torque 0.2 pu: three times less: next example but one.
+
+**Standard taps** 50, 65, 80%: with 65%: line 2.54 pu; 50%: 1.5 pu, torque 0.45.
+
+**Magnetising current** of the transformer comes on top: 10 to 20%.
+
+**Closed change-over (Korndorfer):** without a pause: part of the winding stays in as a reactor.
+
+**Modern starters:** thyristor soft starter: like a reactor (current ∝ x), cheap; inverter: full torque with 1.5 pu line current: the true solution ✓.
+
+**Check:** same torque per line ampere as direct: 1.8/6 = 0.6/2 = 0.3 ✓.
 :::remember **Line current x², torque x².**
 ```
 
@@ -218,6 +294,22 @@ $0.49 \div 0.333$
 :::step Work it out
 $1.47$
 :::answer $\ans{1.47\ \text{times}}$ the star–delta line current. It also gives 1.47 times the torque (0.49 against 0.333 of DOL). Sense check: a 70 % tap is higher than star–delta's 58 %, so both current and torque must come out higher ✓.
+:::more **Two staircases with different first steps.**
+
+**Wrong turns**
+- 0.7/0.577 = 1.21: only the voltages.
+- 0.7/0.333 = 2.1: motor current instead of line current.
+- 0.49.
+
+**In direct numbers** (I_DOL = 6 pu): 2.94 and 2.0 pu.
+
+**Which one is better?** Per ampere of the line equal ✓: the autotransformer only allows one to choose. Star-delta costs three contactors, the other also a transformer: 3 to 4 times the price.
+
+**When is the tap equal to star-delta?** x = 1/√3 = 57.7% ✓.
+
+**Tap for full-load torque** with T_DOL = 1.5 T_fl: x² = 0.667: 82%: line 4 pu.
+
+**A common statement question:** "for the same line current an autotransformer gives more torque than a stator resistance" ✓ true; "than star-delta": equal if the tap is 58%.
 :::remember **0.49 against 0.33.**
 ```
 
@@ -249,6 +341,30 @@ $0.5\,I_{DOL}$
 :::step Autotransformer: line current $\fx{= x^2 I_{DOL}}$
 $0.25\,I_{DOL}$
 :::answer $\ans{\text{reactor } 0.5\,I_{DOL};\ \text{autotransformer } 0.25\,I_{DOL}}$. For the same torque the reactor starter loads the supply twice as much. Sense check: torque per line ampere for the reactor is $0.25 \div 0.5 = 0.5$ of DOL, which equals $x$ ✓.
+:::more **One pays for the ticket, the other for ticket and guide.**
+
+**Wrong turns**
+- Both 0.25.
+- x = 0.25.
+- Reactor 0.707.
+
+**General table (voltage at the motor = x)**
+
+| starter | motor current | line current | torque |
+|---|---|---|---|
+| resistor, reactor, soft starter | x | x | x² |
+| autotransformer | x | x² | x² |
+| star-delta | 0.577 | ⅓ | ⅓ |
+
+Learn this table: it solves the whole section ✓.
+
+**Same line current allowed (0.25):** reactor gives torque 0.0625, autotransformer 0.25: four times ✓ the same truth from the other side.
+
+**Why is a reactor still used?** Simple, cheap, and during run-up its voltage drop shrinks by itself as the current falls: smooth.
+
+**Resistor:** as the reactor, but wastes heat; better pf.
+
+**For very large motors** (MW): reactor + capacitor bank.
 :::remember **Reactor: I × x, T × x². Auto: both x².**
 ```
 
@@ -300,6 +416,26 @@ $177 \times 177 \times 0.4 = 12\,532$
 :::step Ratios: current $177 \div 248$, torque $12\,532 \div 3075$
 current $0.71$, torque $4.1$
 :::answer $\ans{\text{current falls to 0.71; torque rises to 4.1 times}}$. Sense check: with $R = X_2$ this is the largest possible starting torque, equal to the motor's maximum torque ✓.
+:::more **Fewer words, but to the point.**
+
+**Wrong turns**
+- "More resistance, less torque": true only beyond R = X.
+- Current ratio squared alone: 0.51.
+- 0.35 as the total.
+
+**Finished:** second torque measure: 177² · 0.4 = 12,500: 4.07 times, with 71% of the current ✓.
+
+**Per ampere:** 12.4 against 70.7: nearly 6 times better.
+
+**Best possible:** R = X₂ = 0.4 ✓: just this case: maximum torque at start.
+
+**More: R = 0.8:** I = 112 A, 10,000: 80%: less again ✓.
+
+**During run-up** the resistance is taken out in steps, so that the torque stays between two limits: saw-tooth curve.
+
+**Where still used?** Cranes, cement mills, ball mills: heavy start. Price: rings and brushes.
+
+**For a cage motor** the same effect by skin effect: at 50 Hz the current runs in the upper part of deep bars: R₂ three times larger; at 2 Hz it spreads ✓.
 :::remember **Best start: R₂ + R_ext = X₂.**
 ```
 
@@ -368,6 +504,31 @@ $0.4286 \times 0.4286 = 0.1837$
 :::step Times DOL value
 $0.1837 \times 1.715 = 0.315$
 :::answer $\ans{(a)\ 1.72,\ (b)\ 0.57,\ (c)\ 0.62,\ (d)\ 0.32}$. Sense check: the reactor allows 3 times full-load line current (more than star–delta's $7 \div 3 = 2.33$) yet gives the least torque ✓.
+:::more **One patient, four medicines:** find the base value once.
+
+**Wrong turns**
+- (d) with x² of the voltage only: 3²· 0.035 = 0.315 directly ✓ quicker: line current = motor current.
+- (c) line current 0.6 · 7: it is 0.36 · 7 = 2.52.
+- 0.35 for the slip.
+
+**Finished (d):** 0.1837 · 1.715 = 0.315.
+
+**Compare with currents**
+
+| | line current | torque |
+|---|---|---|
+| DOL | 7 | 1.715 |
+| star-delta | 2.33 | 0.572 |
+| auto 60% | 2.52 | 0.617 |
+| reactor | 3 | 0.315 |
+
+The reactor takes most and gives least ✓.
+
+**Which one can start a load of 0.5 T_fl?** All but the reactor.
+
+**Time to run up** ~ 1/(T_motor − T_load): with 0.572 against 0.5: hardly any surplus: runs up endlessly: choose more.
+
+**Exam speed:** torque from current directly: T/T_fl = (motor current ratio)² · s ✓ for all four.
 :::remember **⅓, x², or (limit/I_sc)².**
 ```
 

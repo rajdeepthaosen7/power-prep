@@ -48,6 +48,23 @@ $-0.0625$ S
 $0.075$ S
 :::answer
 $\ans{Y_{11} = 0.06875,\ Y_{12} = Y_{21} = -0.0625,\ Y_{22} = 0.075\ \text{S}}$: exactly what the short-circuit tests gave in lesson 1 ✓. Two routes, one answer.
+:::more **Turn the whole glove inside out,** not finger by finger.
+
+**Wrong turns**
+- 1/60, 1/50, 1/55.
+- Diagonal not exchanged: Y₁₁ = 60/800.
+- Δ = 3300 + 2500.
+- Sign of the off-diagonals.
+
+**Proof in one multiplication:** 60 · 0.06875 − 50 · 0.0625 = 4.125 − 3.125 = 1 ✓; 60 · (−0.0625) + 50 · 0.075 = 0 ✓.
+
+**When impossible?** Δ = 0: all four equal (a shunt element alone): Z = [R, R; R, R]: no Y ✓.
+
+**2 × 2 inverse as a rhyme:** "swap the main, negate the side, divide by delta": used in state space, normal equations, everywhere.
+
+**1/Y₁₁ = 14.5 Ω** is Z_in with short at the far end; Z₁₁ = 60 with open end: the two extremes: for every load the input lies between 14.5 and 60 ✓ a nice check: with 20 Ω: 26.7.
+
+**Units:** Ω/Ω² = S ✓.
 :::remember **Never turn over single entries.**
 ```
 
@@ -67,6 +84,22 @@ $5.71\ \Omega$
 $8.57\ \Omega$
 :::answer
 $\ans{Z_{11} = 7.14,\ Z_{12} = Z_{21} = 5.71,\ Z_{22} = 8.57\ \Omega}$: the same as the open-circuit tests in lesson 1 ✓.
+:::more **The way home is the way there,** only with the signs read the other way.
+
+**Wrong turns**
+- Δ = 0.075 + 0.04: minus times minus is plus, then subtract.
+- Z₁₂ = −5.71.
+- 1/0.3.
+
+**With whole numbers:** multiply Y by 20: [6, −4; −4, 5]: Δ = 14; inverse [5, 4; 4, 6]/14; × 20: 100/14 = 7.14 ✓, 80/14 = 5.71 ✓: decimals avoided: a good habit.
+
+**The T behind it:** arms 1.43, 2.86, shunt 5.71 ✓ delta-star.
+
+**Ybus → Zbus** in power systems is just this for n buses: Z₁₁ is the Thevenin impedance of bus 1 for fault current ✓: 1/7.14.
+
+**Sense check:** Z₁₁ < 10 (its shunt) ✓; Z₁₂ smaller than both.
+
+**If the bridge is cut** (Y_c = 0): Z₁₁ = 10, Z₂₂ = 20, Z₁₂ = 0 ✓ two separate boxes.
 :::remember **Two boxes, same recipe, both directions.**
 ```
 
@@ -109,6 +142,20 @@ $1.1$
 :::answer
 $\ans{A = 1.2,\ B = 16\ \Omega,\ C = 0.02\ \text{S},\ D = 1.1}$, the same as the direct tests of lesson 1 ✓.
 Notice: if $Z_{21} = 0$ (port 1 cannot affect port 2 at all), ABCD does not exist.
+:::more **Four numbers divided by the same one:** the transfer.
+
+**Wrong turns**
+- Divided by Z₁₂: equal here, but wrong for amplifiers.
+- B = Z₂₂/Z₂₁.
+- D = Z₁₁/Z₂₁.
+
+**Derivation in two lines:** open: V₁ = 60I₁, V₂ = 50I₁ → A, C ✓. Short: 0 = 50I₁ + 55I₂ → −I₂ = (50/55)I₁ → D = 1.1; V₁ = 60I₁ + 50I₂ = (60 − 45.45)I₁ → B = 14.545 · 1.1 = 16 ✓.
+
+**Back:** Z₁₁ = A/C = 60, Z₂₂ = D/C = 55, Z₁₂ = 1/C (reciprocal) ✓: when C = 0 (series element) no Z.
+
+**Table to memorise only this:** A = Z₁₁/Z₂₁, C = 1/Z₂₁; the rest by AD − BC = 1 and D = Z₂₂/Z₂₁ ✓.
+
+**In one step for loads:** V₁/V₂ = A + B/Z_L: with 20 Ω: 1.2 + 0.8 = 2 ✓ (example 9).
 :::remember **A = Z₁₁/Z₂₁, C = 1/Z₂₁.**
 ```
 
@@ -143,6 +190,29 @@ $-0.909$
 $0.0182$ S
 :::answer
 $\ans{h_{11} = 14.55\ \Omega,\ h_{12} = 0.909,\ h_{21} = -0.909,\ h_{22} = 0.0182\ \text{S}}$, matching lesson 1 ✓. Also $h_{12} = -h_{21}$ ✓ (reciprocal).
+:::more **Same guests, another table order.**
+
+**Wrong turns**
+- h₁₁ = Z₁₁.
+- h₂₂ = 55.
+- h₂₁ positive.
+- Division by Z₁₁ (that is g).
+
+**Why Z₂₂?** Solve the second Z equation for I₂: I₂ = (V₂ − Z₂₁I₁)/Z₂₂ ✓: gives h₂₁ and h₂₂ at once; put it into the first: h₁₁, h₁₂.
+
+**So no table is needed:** each conversion is "solve for the quantities on the left side".
+
+**Series-parallel connection** of two boxes (input in series, output in parallel): h adds ✓: feedback amplifiers.
+
+| connection | what adds |
+|---|---|
+| series-series | Z |
+| parallel-parallel | Y |
+| series-parallel | h |
+| parallel-series | g |
+| chain | ABCD multiply |
+
+**From Y:** h₁₁ = 1/Y₁₁ = 14.55 ✓ quick test.
 :::remember **h: ÷ Z₂₂. ABCD: ÷ Z₂₁.**
 ```
 
@@ -221,6 +291,22 @@ $\begin{bmatrix}10 & 10\\ 10 & 10\end{bmatrix}$
 $\begin{bmatrix}60 & 50\\ 50 & 55\end{bmatrix}$
 :::answer
 $\ans{Z_{11} = 60,\ Z_{12} = Z_{21} = 50,\ Z_{22} = 55\ \Omega}$. Sense check: the 10 Ω in the common wire is simply in series with the 40 Ω shunt, which gives our old T with a 50 Ω shunt ✓.
+:::more **One toll gate on the common way home:** all cars from both sides pay there.
+
+**Wrong turns**
+- 10 added only to Z₁₁ and Z₂₂: forgets that I₂ also drops voltage in the common wire.
+- Parallel to the 40 Ω.
+- Y added.
+
+**By eye:** 40 + 10 = 50 in one line ✓.
+
+**In transistor circuits:** emitter resistor R_E without a capacitor: exactly this "common wire": input resistance grows by (β + 1)R_E: series feedback ✓.
+
+**In measurement:** a common earth wire for two sensors: one disturbs the other: "earth loop": Z₁₂ = 10 is the disturbance: therefore separate returns.
+
+**A warning (Brune's test):** adding Z is allowed only if the joining does not upset the port condition (current in = current out): with two T's having through wires at the bottom it is fine if one is turned properly; not for each circuit ✓ MSQ material.
+
+**With transformers** (1 : 1) always allowed.
 :::remember **Series: Z adds.**
 ```
 
@@ -261,6 +347,29 @@ $\dfrac{2700 - 2304}{1936} = \dfrac{396}{1936}$
 $\dfrac{48\times44}{396} = \dfrac{2112}{396} = 5.33\ \Omega$
 :::answer
 $\ans{Z_{21} = 5.33\ \Omega}$, the same $16/3$ we got in lesson 1 by following the current ✓. The direct route was quicker here; the Y route never needs you to guess how the current splits.
+:::more **Two bridges over the same river:** traffic adds.
+
+**Wrong turns**
+- Z added.
+- Signs in Y₂₁: −4 − 44 = −48.
+- Δ without the square of 44.
+- Answer −5.33.
+
+**Compare the ways**
+
+| way | time |
+|---|---|
+| current sharing | 1.5 min |
+| delta-star | 0.5 min |
+| Y matrices | 3 min |
+
+The matrix wins only when the parts are known already as boxes.
+
+**The other entries:** Z₁₁ = 54 · 44/396 = 6 ✓ (0.667 + 5.333), Z₂₂ = 50/9 = 5.56 ✓.
+
+**Tidy arithmetic:** keep the common factor 1/44 outside until the end ✓.
+
+**Twin-T notch filter:** two T's in parallel: Y₂₁ of one is the negative of the other at one frequency: sum 0: no signal: ω = 1/RC: calculated in just this manner ✓.
 :::remember **Parallel: Y adds. Cascade: ABCD multiply.**
 ```
 
@@ -315,6 +424,24 @@ $C = 0.25\ \text{S},\ D = 1.5$
 :::answer
 (i) $\ans{A = 1.5, B = 2, C = 0.25, D = 1}$; (ii) $\ans{A = 1, B = 2, C = 0.25, D = 1.5}$.
 Sense check by the open test: in (i), with the output open, the 2 Ω and 4 Ω form a potential divider, $V_2 = V_1\times4/6$, so $A = 6/4 = 1.5$ ✓. In (ii), the series 2 Ω carries no current when the output is open, so $V_2 = V_1$ and $A = 1$ ✓. Both have $AD - BC = 1$ ✓.
+:::more **Shoes and socks:** the order matters.
+
+**Wrong turns**
+- Matrices added.
+- Multiplied in the wrong order: gives the other answer: both appear among the options.
+- 0.25 as 4.
+
+**Reading aid:** first the element nearest to the **source** (port 1), then on to the right ✓.
+
+**Relation of the two:** A and D exchanged: turning a reciprocal box round = exchange A and D ✓ B and C stay.
+
+**Check:** 1.5 · 1 − 2 · 0.25 = 1 ✓ both.
+
+**Lines:** "nominal T and π" are three such matrices; two lines in series: product; a transformer in between: [1/n, 0; 0, n] ✓.
+
+**Input with a 4 Ω load:** (i) (1.5 · 4 + 2)/(0.25 · 4 + 1) = 4 Ω: 2 + 4 ∥ 4 ✓: with 4 Ω at the end again 4 Ω at the front: such an L is a step of the R-2R ladder in DACs ✓ surprise link.
+
+**Three equal sections:** the matrix three times.
 :::remember **Order matters: series first ≠ shunt first.**
 ```
 
@@ -346,6 +473,22 @@ $R_b = 800/10 = 80\ \Omega$
 :::answer
 $\ans{\pi:\ 160\ \Omega\ \text{(port 1 shunt)},\ 16\ \Omega\ \text{(series)},\ 80\ \Omega\ \text{(port 2 shunt)}}$.
 Sense check with star–delta (the T is a star, the π a delta): $\Sigma(\text{products}) = 10\times5 + 5\times50 + 50\times10 = 800$. Each delta arm = 800 ÷ the opposite star arm: $800/50 = 16$, $800/5 = 160$, $800/10 = 80$ ✓.
+:::more **A star with new clothes:** outside nobody notices.
+
+**Wrong turns**
+- R_c = −16: sign of Y₁₂.
+- R_a = 1/Y₁₁ = 14.5: the bridge not taken off.
+- Shunts exchanged: the one near port 1 is **opposite** the arm of port 2: 800/5 = 160 ✓.
+
+**Check at port 1, port 2 open:** 160 ∥ (16 + 80) = 160 · 96/256 = 60 ✓ = Z₁₁. With short: 160 ∥ 16 = 14.55 ✓.
+
+**When do we want a π?** Lines: capacitance at both ends; parallel connection of boxes.
+
+**When does no real π exist?** If some y comes out negative: with sources or mutual inductance.
+
+**Rule for size:** delta arms are larger than star arms (three times if equal) ✓.
+
+**At one frequency only** for L and C networks: a T of a coil and capacitors has a π only for this ω.
 :::remember **T → π is just star → delta.**
 ```
 
@@ -398,6 +541,21 @@ $27/1.4 = 19.29\ \Omega$
 :::answer
 $\ans{Z_{in} = 26.67\ \Omega,\ V_2 = 50.9\ \text{V},\ Z_{out} = 19.29\ \Omega}$.
 Check by plain circuit sense: looking in, $10 + 50\parallel(5 + 20) = 10 + 16.67 = 26.67$ ✓. Looking back from the load, $5 + 50\parallel(10 + 10) = 5 + 14.29 = 19.29$ ✓. Thevenin: $V_{Th} = 50\times140/70 = 100$ V, so $V_2 = 100\times20/39.29 = 50.9$ V ✓.
+:::more **A traveller between two countries:** what he sees depends on who stands behind the door.
+
+**Wrong turns**
+- Z_in = A · 20 + B = 40: not divided.
+- V₂ = 140/2 = 70: Z_s forgotten: V₁ is 101.8.
+- Z_out with A, D not exchanged: (1.2 · 10 + 16)/(0.02 · 10 + 1.1) = 21.5.
+- Source not shorted for Z_out.
+
+**One matrix for all:** source impedance as first box: [1 10; 0 1][1.2 16; 0.02 1.1] = [1.4, 27; 0.02, 1.1]: V_s/V₂ = 1.4 + 27/20 = 2.75: 140/2.75 = 50.9 ✓ the most elegant way.
+
+**Power:** in 101.8 · 3.818 = 388.7 W; load 129.6 W: the T eats two thirds: an attenuator.
+
+**Best load:** Z_out = 19.29 Ω: 20 is nearly matched ✓: P = 100²/(4 · 19.29) = 129.6.
+
+**Power systems use the same:** V_S = AV_R + BI_R ✓.
 :::remember **Z_in = (AZ_L + B)/(CZ_L + D).**
 ```
 
@@ -454,6 +612,24 @@ $V_R = V_S/A$
 $220/0.96 = 229.2$ kV
 :::answer
 $\ans{V_R \approx 229\ \text{kV}}$: higher than the sending voltage, because $A < 1$. This rise at no load (from the line's own capacitance) is the Ferranti effect of the power systems chapter.
+:::more **A long rope that swings higher at its free end.**
+
+**Wrong turns**
+- 220 · 0.96 = 211 kV.
+- "Loss makes the end lower": without current no drop.
+- B used.
+
+**Where does A < 1 come from?** A = 1 + ZY/2: Z = jX, Y = jB: product −XB: 1 − 0.04 ✓: X · B = 0.08.
+
+**With length:** rise ~ l²: A = cos(βl): 0.06° per km at 50 Hz: 0.96 → 16.3° → 270 km ✓: a line of 270 km.
+
+**At 600 km:** cos 36° = 0.81: +24%: therefore shunt reactors are switched on at night.
+
+**Charging current:** C · V_R: with C = 10⁻³ S: 127 kV · 10⁻³ = 132 A flows though nobody uses power ✓.
+
+**In exams:** "maximum length for a rise below 5%": cos(βl) = 0.952: 17.8°: 296 km.
+
+**For a T of resistors** A > 1 always: only L with C can lift a voltage ✓.
 :::remember **No load: V_R = V_S/A (Ferranti).**
 ```
 

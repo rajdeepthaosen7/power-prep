@@ -71,6 +71,22 @@ $45^\circ$
 :::step Maximum offset: $\alpha - \theta = -90^\circ$ (or $+90^\circ$)
 $\alpha = -45^\circ$ (or $135^\circ$)
 :::answer $\ans{\alpha = 45^\circ}$ for no offset; $\alpha = -45^\circ$ (equivalently $135^\circ$) for maximum offset
+:::more **Jumping on a swing:** if you jump on just as it passes your height, no jerk; at the wrong moment a big one.
+
+**Wrong turns**
+- α = 0 for no offset: that holds only for a pure resistance.
+- α = 90° for the most: true for a pure coil with a cosine: read the function.
+- ωL calculated with 50 Hz: 3.14: here ω = 377 (60 Hz).
+
+**The full current:** i = (V_m/Z)[sin(ωt + α − θ) − sin(α − θ)e^(−Rt/L)] ✓: at t = 0 always zero.
+
+**Numbers:** Z = 5.33 Ω, V_m/Z = 28.1 A; τ = L/R = 2.65 ms: the offset is gone after half a cycle: so the first peak is hardly larger. In real networks X/R = 15: τ = 48 ms: the offset lives for some cycles ✓.
+
+**Largest first peak** for a pure coil: double.
+
+**Three phases:** always 120° apart: so at least two get an offset at each fault ✓: "in how many phases can the offset be zero?" At most one.
+
+**The same formula** when a transformer or motor coil is switched on.
 :::remember **α = θ: none. α = θ ± 90°: most.**
 ```
 
@@ -114,6 +130,28 @@ $0.1 + 0.036 = 0.136$ pu
 :::step Currents $1/0.136,\ 1/0.230,\ 1/1.1$
 $7.35,\ 4.35,\ 0.91$ pu
 :::answer $\ans{X_d'' = 0.136,\ X_d' = 0.230,\ X_d = 1.1\ \text{pu}}$: the current starts about 8 times its final value
+:::more **Three doorkeepers:** the damper goes home first, the field winding next; at last only the big inner reactance is on duty, and it lets the least through.
+
+**Wrong turns**
+- Series sum: 0.1 + 1 + 0.15.
+- X_l also put in parallel.
+- Order reversed.
+
+**Physics:** flux in a closed coil cannot jump. So at the first moment damper and field windings answer with counter-currents and keep the flux: armature flux is forced into leakage paths: small X ✓.
+
+**How long?** T″ about 0.03 s (2 cycles), T′ about 1 s ✓: which reactance for what:
+
+| use | X |
+|---|---|
+| breaker making, first relay | X″ |
+| breaker opening, stability | X′ |
+| steady state, V-curves | X_d |
+
+**Same circuit as a transformer** with short-circuited secondaries ✓: that is why it looks parallel.
+
+**No field on the q axis:** X_q′ = X_q for salient poles.
+
+**Test of the result:** X″ always larger than X_l (0.1) ✓.
 :::remember **X″ < X′ < X_d: parallel branches fall away.**
 ```
 
@@ -131,6 +169,24 @@ $1$ pu
 :::step Ratio
 $5/1 = 5$
 :::answer $\ans{5}$ (the generator size does not matter: both are on the same base)
+:::more **A dam breaks:** first the flood, then only the normal river.
+
+**Wrong turns**
+- 0.2: reversed.
+- 5√2 or 5 · 1.8: only symmetrical rms is asked.
+- 50 MVA worked in.
+
+**Why does it fall to 1 pu?** At the end the armature reaction works against the field with full strength: E/X_s = 1: rated current! ✓ A generator with SCR 1 can stand a lasting short circuit: only the first second is dangerous.
+
+**With real voltage regulators** the field is pushed up 2 times: 2 pu.
+
+**In amperes:** 13.1 kA → 2.6 kA (next example).
+
+**With a transformer of 0.1 pu in between:** 1/0.3 = 3.33 and 1/1.1 = 0.91: ratio 3.67 ✓: far away faults do not decay: "far-from-generator fault".
+
+**Motors** help also for the first cycles.
+
+**Force** goes with I²: 25 : 1.
 :::remember **Ratio = X_d/X″. The size does not matter.**
 ```
 
@@ -146,6 +202,25 @@ $13.1$ kA rms
 :::step Making current $\approx 2.55\times13.1$
 $33.5$ kA peak
 :::answer $\ans{I'' \approx 13.1\ \text{kA rms; making} \approx 33.5\ \text{kA peak}}$
+:::more **The door must be strong enough to be shut against a storm.**
+
+**Wrong turns**
+- √3 forgotten: 4545 A.
+- 2.55 · 2624.
+- Making current as rms.
+
+**Where does 2.55 come from?** √2 · 1.8 = 2.55 ✓: 1.8 = 1 + e^(−π R/X) with X/R about 14. In the worst case 2.83.
+
+**Which duty for which moment?**
+- **making:** peak, first half cycle: contacts close on a fault
+- **breaking:** rms at the moment of opening (3 to 5 cycles later)
+- **short-time:** 1 s or 3 s rms ✓
+
+**Breaking MVA:** √3 · 11 · 13.1 = 250 = 50/0.2 ✓ the quickest route to the current: 250/(√3 · 11).
+
+**Why is making larger than breaking?** Current is largest at first; and closing contacts are pushed apart by the force.
+
+**Choose:** an 11 kV breaker with 25 kA breaking, 63 kA making: standard ✓ ratio 2.5.
 :::remember **Making ≈ 2.55 × rms.**
 ```
 

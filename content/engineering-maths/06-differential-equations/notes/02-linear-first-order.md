@@ -41,6 +41,26 @@ Solve $\dfrac{dy}{dx} + y = 1$ with $y(0) = 0$.
 :::step $ye^x = \int e^x\,dx + C = e^x + C$, so $y = 1 + Ce^{-x}$.
 $y(0) = 1 + C = 0$, so $C = -1$.
 :::answer $\ans{y = 1 - e^{-x}}$
+:::more **Filling a leaking bucket:** quick at first, then slower, until inflow equals leak.
+
+**Wrong turns**
+- 1 + e^(−x).
+- C fixed before the PI is added.
+- Factor e^(−x).
+
+**Without calculation:** end value 1 (y′ = 0), start 0, time constant 1: y = end + (start − end)e^(−x/τ) ✓: this one line solves all first order steps: RC, RL, heat, motor.
+
+**Numbers:** after 1: 0.632; 3: 0.95; 5: 0.993.
+
+**Slope at the start** 1: straight on one would arrive at x = 1 ✓ measuring τ from a picture.
+
+**With y(0) = 3:** 1 + 2e^(−x): falls to 1.
+
+**Integrating factor idea:** (y e^x)′ = y′e^x + y e^x ✓: product rule backward.
+
+**Separation works too:** dy/(1 − y) = dx: −ln(1 − y) = x ✓.
+
+**Laplace:** 1/(s(s + 1)) ✓ third way.
 :::remember **Factor e^(∫P dx).** This is the RC charging curve.
 ```
 
@@ -51,6 +71,27 @@ Solve $x\dfrac{dy}{dx} + y = x^2$ with $y(1) = 1$, for $x > 0$.
 :::idea Sometimes it already is a product.
 :::step $xy = \dfrac{x^3}{3} + C$. At $x = 1$: $1 = \tfrac13 + C$, so $C = \tfrac23$.
 :::answer $\ans{y = \dfrac{x^2}{3} + \dfrac{2}{3x}}$
+:::more **A gift already wrapped:** look before you calculate.
+
+**Wrong turns**
+- Factor e^x or e^(∫1/x) = x used on the undivided equation: then x² y′.
+- y = x³/3 + ⅔: not divided by x.
+- C = 1.
+
+**The regular way:** ÷ x: y′ + y/x = x: IF = e^(ln x) = x: xy′ + y = x² ✓: back at the start: the equation was already multiplied.
+
+**Check:** y′ = 2x/3 − 2/(3x²); xy′ + y = 2x²/3 − 2/(3x) + x²/3 + 2/(3x) = x² ✓.
+
+**y(2)** = 4/3 + 1/3 = 5/3.
+
+**At x = 0** it breaks off (1/x): interval x > 0; only with C = 0 it passes through 0 ✓.
+
+**Other wrapped gifts:**
+- y′ sin x + y cos x = (y sin x)′
+- (xy′ − y)/x² = (y/x)′ ✓
+- 2yy′ = (y²)′
+
+**In exact equations** the same eye is needed.
 :::remember **xy′ + y = (xy)′.**
 ```
 
@@ -62,6 +103,24 @@ Solve $\dfrac{dy}{dx} + 2y = 4x$ with $y(0) = 0$.
 :::step $ye^{2x} = \int 4x\,e^{2x}\,dx = (2x - 1)e^{2x} + C$ (by parts).
 $y = 2x - 1 + Ce^{-2x}$; $y(0) = -1 + C = 0$, so $C = 1$.
 :::answer $\ans{y = 2x - 1 + e^{-2x}}$. Check: $y' + 2y = 2 - 2e^{-2x} + 4x - 2 + 2e^{-2x} = 4x$.
+:::more **A dog follows its walking master** always half a second behind.
+
+**Wrong turns**
+- y = 2x: put in: 2 + 4x ≠ 4x.
+- By parts slip: (2x + 1)e^(2x).
+- C = 0.
+
+**Guess instead:** try y = ax + b: a + 2ax + 2b = 4x: a = 2, b = −1 ✓: ten seconds; then add Ce^(−2x).
+
+**Steady lag:** the input wants 2x; output 2x − 1 = 2(x − ½): lag = time constant ½ ✓: same rule as in control: ramp error = 1/K_v.
+
+**Values:** y(1) = 1.135; y(3) = 5.002.
+
+**At the start:** y ≈ 2x²: soft start, since y′(0) = 0 ✓.
+
+**Circuit:** RC with ramp voltage: thermometers in an oven that heats up show too little by slope × τ ✓.
+
+**Superposition:** 4x + 6: add 3(1 − e^(−2x)).
 :::remember **y = 2x − 1 + e^(−2x).**
 ```
 
@@ -72,6 +131,26 @@ A voltage obeys $\dfrac{dv}{dt} + 0.5v = 0$ with $v(0) = 10$. Find $v(2)$ and $v
 :::idea Forward it dies, backward it was larger.
 :::step $v(2) = 10e^{-1} = 3.68$. $v(-2) = 10e^{1} = 27.18$.
 :::answer $\ans{3.68 \text{ and } 27.18}$. Going back in time, a decaying quantity was **larger**.
+:::more **A film played backward:** the cooling tea gets hotter.
+
+**Wrong turns**
+- v(−2) = 3.68.
+- 10 − 0.5 · 2 = 9: straight line.
+- "Negative time not allowed".
+
+**Product:** 3.68 · 27.18 = 100 = 10² ✓: geometric symmetry around t = 0.
+
+**Half-life:** ln 2/0.5 = 1.386.
+
+**Ratio over equal times** is always the same: each 2 units ÷ e ✓: a test for measured curves: on log paper a straight line.
+
+**Age of wood by carbon-14:** exactly this backward way: half-life 5730 years: 25% left: 11,460 years ✓.
+
+**Two measurements → constant:** v(1) = 6, v(3) = 1.5: ratio 4 in 2: k = ln 4/2 = 0.693.
+
+**Units:** 0.5 per second; exponent has no unit.
+
+**In circuits** the equation is usually valid only from the switching on: backward beyond this moment makes no sense ✓.
 :::remember **e^(−0.5t): t = −2 → e⁺¹.**
 ```
 
@@ -95,6 +174,24 @@ On which interval is $(x^2 - 4)\dfrac{dy}{dx} + xy = 1$, $y(1) = 0$, sure to hav
 :::idea Bring it to the plain form, and look where it breaks.
 :::step $P$ and $Q$ break at $x = \pm 2$. The start point $1$ lies between them.
 :::answer $\ans{-2 < x < 2}$, or any open interval inside it that contains 1.
+:::more **A bridge between two gaps:** one can walk only up to the edges.
+
+**Wrong turns**
+- x > 2.
+- All x except ±2: three separate pieces ✓: one start point lives only in one.
+- 1 included at the ends.
+
+**Start value elsewhere:** y(3) = 0: interval (2, ∞); y(−5): (−∞, −2) ✓.
+
+**Theorem:** P and Q continuous → exactly one solution on the whole piece ✓. For nonlinear equations the piece may be smaller (tan x!).
+
+**Real solution:** IF = √(4 − x²) (up to sign): y = −[sin⁻¹(x/2) − π/6]/√(4 − x²): at ±2 it runs away ✓: the edges are real.
+
+**GATE form:** "the largest interval in which a unique solution exists": first divide by the leading coefficient, then list zeros.
+
+**Hidden breaks:** tan x: at π/2; ln x: x > 0; √x: x ≥ 0 ✓.
+
+**Quick:** 20 seconds; no solving.
 :::remember **The piece between the breaks that holds the start.**
 ```
 

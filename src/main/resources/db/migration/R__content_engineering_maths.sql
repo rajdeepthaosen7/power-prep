@@ -8443,6 +8443,28 @@ Find the order and degree of $\left(\dfrac{d^2y}{dx^2}\right)^3 + \left(\dfrac{d
 :::find the order and the degree
 :::idea Order: how often differentiated. Degree: the power on that highest one.
 :::answer $\ans{\text{order } 2, \text{ degree } 3}$. The power 4 on $y''$ does not decide the degree.
+:::more **Order is the floor you live on; degree is how many times the top bell is rung.**
+
+**Wrong turns**
+- Degree 4: the largest power seen anywhere.
+- Order 3.
+- Order 6 = 2 · 3.
+
+**First clear roots and fractions.** Example: √(1 + y′²) = y″: square: 1 + y′² = y″²: order 2, degree 2 ✓ the most common trap.
+
+**When is there no degree?** sin(y″) + y = 0: cannot be made a polynomial: degree not defined ✓.
+
+**More for practice**
+
+| equation | order, degree |
+|---|---|
+| y‴ + 2y″² = 0 | 3, 1 |
+| (y″)^(3/2) = y′ + 1 | 2, 3 |
+| y′ = sin x | 1, 1 |
+
+**Why does order matter?** It tells how many starting values are needed: order 2: two: place and speed; in a circuit: number of independent L and C ✓.
+
+**Linear means** degree 1 in y and all its derivatives: here far from it.
 :::remember **Order first, then its power.**
 ```
 
@@ -8454,6 +8476,24 @@ Which of these are linear? (a) $t\,y'' + y = \sin t$ (b) $y\,y'' = 1$ (c) $y'' +
 :::step (a) $t$ multiplies $y''$, but $t$ is not the unknown: linear, time-varying.
 (b) $y$ times $y''$: nonlinear. (c) $\sin y$: nonlinear. (d) constant coefficients: linear, time-invariant.
 :::answer $\ans{(a) \text{ and } (d)}$
+:::more **The unknown must travel alone:** no partner, no costume.
+
+**Wrong turns**
+- (a) called nonlinear because of t: t is known, like a clock ✓.
+- sin t on the right side taken as nonlinear: it is the input.
+- (b) linear since only first power.
+
+**Test by doubling:** if y solves the equation without input, does 2y too? (b): 2y · 2y′ = 4: no ✓.
+
+**What does linear give us?** Adding of solutions, CF + PI, Laplace, transfer function. Without it: only tricks and computers.
+
+**Technical examples:** RC with a diode: nonlinear; pendulum: θ″ + sin θ = 0: nonlinear, for small swings sin θ ≈ θ: linear ✓: "linearisation".
+
+**Machine swing equation:** Mδ″ = P_m − P_max sin δ: nonlinear.
+
+**A borderline case:** y′ + y = y²: nonlinear, but Bernoulli''s substitution v = 1/y makes it linear ✓.
+
+**Four labels:** linear or not, time-invariant or not: (a) LTV, (d) LTI.
 :::remember **No y·y′, no y², no sin y.** t may do what it wants.
 ```
 
@@ -8478,6 +8518,24 @@ Solve $\dfrac{dy}{dx} = e^{-2x}$.
 :::idea Only x on the right: integrate and be done.
 :::step $\int e^{ax}\,dx = \dfrac{e^{ax}}{a}$ with $a = -2$.
 :::answer $\ans{y = -\tfrac12 e^{-2x} + K}$
+:::more **The speed at each place is known: only add up.**
+
+**Wrong turns**
+- −2e^(−2x): differentiated.
+- e^(−3x)/(−3): power rule used.
+- K forgotten.
+
+**Check:** (−½)(−2)e^(−2x) = e^(−2x) ✓.
+
+**With y(0) = 0:** K = ½: y = ½(1 − e^(−2x)): rises to ½: a filling curve ✓.
+
+**With y(∞) = 0:** K = 0: conditions may stand anywhere.
+
+**Family of curves:** all the same shape, moved up and down by K ✓; when y is on the right side (next example) the curves are stretched instead.
+
+**Second order:** y″ = e^(−2x): integrate twice: ¼e^(−2x) + K₁x + K₂ ✓: two constants.
+
+**Practical:** current through a capacitor known: voltage = 1/C ∫ i dt + V₀: the constant is the charge from before ✓.
 :::remember **Don''t forget the constant.**
 ```
 
@@ -8489,6 +8547,28 @@ Solve $\dfrac{dy}{dx} = xy$ with $y(0) = 2$.
 :::step $\ln|y| = \dfrac{x^2}{2} + C$, so $y = Ae^{x^2/2}$.
 $y(0) = A = 2$.
 :::answer $\ans{y = 2e^{x^2/2}}$
+:::more **Sort the laundry:** all y in one basket, all x in the other.
+
+**Wrong turns**
+- y = e^(x²/2) + 2: the constant added after the exponential.
+- ln y = x² + C: ½ lost.
+- A from ln 2 = C: fine: e^C = 2 ✓.
+
+**Check:** y′ = 2x e^(x²/2) = x y ✓.
+
+**y(2)** = 2e² = 14.8.
+
+**The constant sits as a factor** because e^(a + C) = e^C · e^a ✓.
+
+**A lost solution:** dividing by y excludes y = 0; it is also a solution (A = 0).
+
+**When is separating possible?** y′ = f(x) · g(y). Not possible for y′ = x + y: there the integrating factor.
+
+**Homogeneous type:** y′ = F(y/x): with v = y/x it becomes separable ✓ the next trick.
+
+**Growth y′ = xy:** faster than e^x: by x = 4: 2e⁸ = 5962.
+
+**With minus:** e^(−x²/2): the bell curve ✓ probability.
 :::remember **dy/y = x dx.**
 ```
 
@@ -8499,6 +8579,24 @@ Solve $\dfrac{dy}{dx} = 1 + y^2$ with $y(0) = 0$.
 :::idea The same, with another known integral.
 :::step $\tan^{-1} y = x + C$; $y(0) = 0$ gives $C = 0$.
 :::answer $\ans{y = \tan x}$
+:::more **A snowball that grows by its own square:** it becomes endless in a short time.
+
+**Wrong turns**
+- ln(1 + y²).
+- y = tan x + C.
+- y²/2 = x: the integral of y dy, not of dy/(1 + y²).
+
+**Check:** sec²x = 1 + tan²x ✓.
+
+**Only up to x = π/2:** there the solution runs away to infinity, though the equation looks innocent ✓: linear equations never do this: question type "largest interval of the solution".
+
+**With y(0) = 1:** tan(x + π/4): escapes at π/4 already.
+
+**y(π/4) = 1** ✓ the usual number asked.
+
+**Relatives:** y′ = 1 − y²: tanh x: calm, goes to 1; y′ = √(1 − y²): sin x; y′ = y²: 1/(C − x) ✓ four integrals to know.
+
+**Numerical trap:** Euler with h = 0.5 passes over the infinity and gives some harmless number: so think before computing.
 :::remember **∫dy/(1 + y²) = tan⁻¹y.**
 ```
 
@@ -8510,6 +8608,26 @@ Given $\dot x_1 = x_2$ and $\dot x_2 = 1$ for $t \ge 0$, with $x_1(0) = 0$ and $
 :::step $x_2 = t$ (it starts at 0 and grows at rate 1).
 $\dot x_1 = t$, so $x_1 = \dfrac{t^2}{2}$.
 :::answer $\ans{x_1(2) = 2}$
+:::more **A tap fills the first tank, and the level of this opens the second tap.**
+
+**Wrong turns**
+- x₁ = 2t = 4: x₂ at the end times the time.
+- x₁(2) = 1: ½ · 2.
+- Both integrated as constants.
+
+**In state form:** A = [0 1; 0 0], B = [0; 1]: double integrator ✓: 1/s².
+
+**With starting values x₁(0) = 3, x₂(0) = −1:** 3 − 2 + 2 = 3 ✓: s = s₀ + ut + ½at²: school physics.
+
+**e^(At)** = [1 t; 0 1] ✓: used in control questions.
+
+**A satellite or a train without friction** behaves so: force → speed → place.
+
+**Three in a chain:** t³/6 ✓: 1/s³.
+
+**If the second depends on the first** (ẋ₂ = −x₁): no start point any more: then together: swings: matrix methods.
+
+**Area picture:** triangle under the speed line: ½ · 2 · 2 = 2 ✓.
 :::remember **Speed t → distance t²/2.**
 ```
 
@@ -8521,6 +8639,24 @@ Find $y(1)$ if $\dfrac{dy}{dt} = e^{-t^2}$ and $y(0) = 0$.
 :::step $f(0) = 1$, $f(0.5) = e^{-0.25} = 0.7788$, $f(1) = e^{-1} = 0.3679$.
 $\dfrac{0.5}{3}\big[1 + 4(0.7788) + 0.3679\big] = \dfrac{4.4831}{6}$
 :::answer $\ans{y(1) \approx 0.747}$
+:::more **A field with a curved hedge:** no formula for the area, but a measuring tape helps.
+
+**Wrong turns**
+- (−½t)e^(−t²): there is no such simple antiderivative ✓.
+- Weights 1, 2, 1 (trapezoidal): 0.731.
+- h/3 with h = 1.
+
+**True:** 0.7468; Simpson 0.7472: error 0.0004 ✓ with only three points.
+
+**By series:** 1 − ⅓ + 1/10 − 1/42 + 1/216 = 0.7475 ✓ second way.
+
+**Rough bounds:** between e^(−1) = 0.37 and 1; a bit above the straight mean 0.68, since the curve is mostly bowed upward ✓.
+
+**Error function:** erf(1) = 2/√π · 0.7468 = 0.8427 ✓ tables of the normal distribution.
+
+**To ∞:** √π/2 = 0.886 exact: the famous one.
+
+**Message:** a definite number exists even when no formula does.
 :::remember **Simpson: h/3(1, 4, 1).**
 ```
 
@@ -8638,6 +8774,26 @@ Solve $\dfrac{dy}{dx} + y = 1$ with $y(0) = 0$.
 :::step $ye^x = \int e^x\,dx + C = e^x + C$, so $y = 1 + Ce^{-x}$.
 $y(0) = 1 + C = 0$, so $C = -1$.
 :::answer $\ans{y = 1 - e^{-x}}$
+:::more **Filling a leaking bucket:** quick at first, then slower, until inflow equals leak.
+
+**Wrong turns**
+- 1 + e^(−x).
+- C fixed before the PI is added.
+- Factor e^(−x).
+
+**Without calculation:** end value 1 (y′ = 0), start 0, time constant 1: y = end + (start − end)e^(−x/τ) ✓: this one line solves all first order steps: RC, RL, heat, motor.
+
+**Numbers:** after 1: 0.632; 3: 0.95; 5: 0.993.
+
+**Slope at the start** 1: straight on one would arrive at x = 1 ✓ measuring τ from a picture.
+
+**With y(0) = 3:** 1 + 2e^(−x): falls to 1.
+
+**Integrating factor idea:** (y e^x)′ = y′e^x + y e^x ✓: product rule backward.
+
+**Separation works too:** dy/(1 − y) = dx: −ln(1 − y) = x ✓.
+
+**Laplace:** 1/(s(s + 1)) ✓ third way.
 :::remember **Factor e^(∫P dx).** This is the RC charging curve.
 ```
 
@@ -8648,6 +8804,27 @@ Solve $x\dfrac{dy}{dx} + y = x^2$ with $y(1) = 1$, for $x > 0$.
 :::idea Sometimes it already is a product.
 :::step $xy = \dfrac{x^3}{3} + C$. At $x = 1$: $1 = \tfrac13 + C$, so $C = \tfrac23$.
 :::answer $\ans{y = \dfrac{x^2}{3} + \dfrac{2}{3x}}$
+:::more **A gift already wrapped:** look before you calculate.
+
+**Wrong turns**
+- Factor e^x or e^(∫1/x) = x used on the undivided equation: then x² y′.
+- y = x³/3 + ⅔: not divided by x.
+- C = 1.
+
+**The regular way:** ÷ x: y′ + y/x = x: IF = e^(ln x) = x: xy′ + y = x² ✓: back at the start: the equation was already multiplied.
+
+**Check:** y′ = 2x/3 − 2/(3x²); xy′ + y = 2x²/3 − 2/(3x) + x²/3 + 2/(3x) = x² ✓.
+
+**y(2)** = 4/3 + 1/3 = 5/3.
+
+**At x = 0** it breaks off (1/x): interval x > 0; only with C = 0 it passes through 0 ✓.
+
+**Other wrapped gifts:**
+- y′ sin x + y cos x = (y sin x)′
+- (xy′ − y)/x² = (y/x)′ ✓
+- 2yy′ = (y²)′
+
+**In exact equations** the same eye is needed.
 :::remember **xy′ + y = (xy)′.**
 ```
 
@@ -8659,6 +8836,24 @@ Solve $\dfrac{dy}{dx} + 2y = 4x$ with $y(0) = 0$.
 :::step $ye^{2x} = \int 4x\,e^{2x}\,dx = (2x - 1)e^{2x} + C$ (by parts).
 $y = 2x - 1 + Ce^{-2x}$; $y(0) = -1 + C = 0$, so $C = 1$.
 :::answer $\ans{y = 2x - 1 + e^{-2x}}$. Check: $y'' + 2y = 2 - 2e^{-2x} + 4x - 2 + 2e^{-2x} = 4x$.
+:::more **A dog follows its walking master** always half a second behind.
+
+**Wrong turns**
+- y = 2x: put in: 2 + 4x ≠ 4x.
+- By parts slip: (2x + 1)e^(2x).
+- C = 0.
+
+**Guess instead:** try y = ax + b: a + 2ax + 2b = 4x: a = 2, b = −1 ✓: ten seconds; then add Ce^(−2x).
+
+**Steady lag:** the input wants 2x; output 2x − 1 = 2(x − ½): lag = time constant ½ ✓: same rule as in control: ramp error = 1/K_v.
+
+**Values:** y(1) = 1.135; y(3) = 5.002.
+
+**At the start:** y ≈ 2x²: soft start, since y′(0) = 0 ✓.
+
+**Circuit:** RC with ramp voltage: thermometers in an oven that heats up show too little by slope × τ ✓.
+
+**Superposition:** 4x + 6: add 3(1 − e^(−2x)).
 :::remember **y = 2x − 1 + e^(−2x).**
 ```
 
@@ -8669,6 +8864,26 @@ A voltage obeys $\dfrac{dv}{dt} + 0.5v = 0$ with $v(0) = 10$. Find $v(2)$ and $v
 :::idea Forward it dies, backward it was larger.
 :::step $v(2) = 10e^{-1} = 3.68$. $v(-2) = 10e^{1} = 27.18$.
 :::answer $\ans{3.68 \text{ and } 27.18}$. Going back in time, a decaying quantity was **larger**.
+:::more **A film played backward:** the cooling tea gets hotter.
+
+**Wrong turns**
+- v(−2) = 3.68.
+- 10 − 0.5 · 2 = 9: straight line.
+- "Negative time not allowed".
+
+**Product:** 3.68 · 27.18 = 100 = 10² ✓: geometric symmetry around t = 0.
+
+**Half-life:** ln 2/0.5 = 1.386.
+
+**Ratio over equal times** is always the same: each 2 units ÷ e ✓: a test for measured curves: on log paper a straight line.
+
+**Age of wood by carbon-14:** exactly this backward way: half-life 5730 years: 25% left: 11,460 years ✓.
+
+**Two measurements → constant:** v(1) = 6, v(3) = 1.5: ratio 4 in 2: k = ln 4/2 = 0.693.
+
+**Units:** 0.5 per second; exponent has no unit.
+
+**In circuits** the equation is usually valid only from the switching on: backward beyond this moment makes no sense ✓.
 :::remember **e^(−0.5t): t = −2 → e⁺¹.**
 ```
 
@@ -8692,6 +8907,24 @@ On which interval is $(x^2 - 4)\dfrac{dy}{dx} + xy = 1$, $y(1) = 0$, sure to hav
 :::idea Bring it to the plain form, and look where it breaks.
 :::step $P$ and $Q$ break at $x = \pm 2$. The start point $1$ lies between them.
 :::answer $\ans{-2 < x < 2}$, or any open interval inside it that contains 1.
+:::more **A bridge between two gaps:** one can walk only up to the edges.
+
+**Wrong turns**
+- x > 2.
+- All x except ±2: three separate pieces ✓: one start point lives only in one.
+- 1 included at the ends.
+
+**Start value elsewhere:** y(3) = 0: interval (2, ∞); y(−5): (−∞, −2) ✓.
+
+**Theorem:** P and Q continuous → exactly one solution on the whole piece ✓. For nonlinear equations the piece may be smaller (tan x!).
+
+**Real solution:** IF = √(4 − x²) (up to sign): y = −[sin⁻¹(x/2) − π/6]/√(4 − x²): at ±2 it runs away ✓: the edges are real.
+
+**GATE form:** "the largest interval in which a unique solution exists": first divide by the leading coefficient, then list zeros.
+
+**Hidden breaks:** tan x: at π/2; ln x: x > 0; √x: x ≥ 0 ✓.
+
+**Quick:** 20 seconds; no solving.
 :::remember **The piece between the breaks that holds the start.**
 ```
 
@@ -8783,6 +9016,26 @@ Solve $y'''' - 5y'' + 6y = 0$ with $y(0) = 0$ and $y''(0) = 1$.
 :::step $y(0)$: $C_1 + C_2 = 0$. $y''(0)$: $2C_1 + 3C_2 = 1$.
 So $C_2 = 1$, $C_1 = -1$.
 :::answer $\ans{y = e^{3x} - e^{2x}}$
+:::more **Two runners start together:** one grows with e^(2x), the other with e^(3x): the quicker wins at once.
+
+**Wrong turns**
+- m = −2, −3: signs of a factor (m − 2)(m − 3) ✓.
+- C₁ = 1, C₂ = −1: y negative while y′(0) = +1 ✓ test the sign.
+- One constant only.
+
+**Check:** y′ = 3e^(3x) − 2e^(2x): at 0: 1 ✓.
+
+**y(1)** = 20.09 − 7.39 = 12.7.
+
+**Positive roots = growing = unstable** ✓: the same thing control calls poles on the right.
+
+**Building the equation from the roots:** sum 5, product 6: y″ − (sum)y′ + (product)y ✓: backward question.
+
+**Laplace:** Y = 1/(s² − 5s + 6) = 1/(s − 3) − 1/(s − 2) ✓ the same fractions.
+
+**Wronskian** of the two: e^(5x) ≠ 0: independent ✓.
+
+**y(0) = y′(0) = 0** gives only y = 0.
 :::remember **Quadratic in m → two exponentials.**
 ```
 
@@ -8794,6 +9047,26 @@ Solve $y'''' + 4y'' + 3y = 0$ with $y(0) = 1$ and $y''(0) = 0$.
 :::step $C_1 + C_2 = 1$ and $-C_1 - 3C_2 = 0$.
 So $C_1 = \tfrac32$, $C_2 = -\tfrac12$.
 :::answer $\ans{y = \tfrac32 e^{-x} - \tfrac12 e^{-3x}}$
+:::more **A heavy door with a closer:** it returns without swinging.
+
+**Wrong turns**
+- C₁ = C₂ = ½.
+- y′(0) = C₁ + 3C₂.
+- Signs of roots.
+
+**Check:** 3/2 − 1/2 = 1 ✓; −3/2 + 3/2 = 0 ✓.
+
+**Which term lives longest?** e^(−x): after x = 2: 0.203 against 0.001 ✓: the slow pole rules: dominant pole.
+
+**y(1)** = 0.552 − 0.025 = 0.527.
+
+**Damping:** ω_n = √3, 2ζω_n = 4: ζ = 1.15: over-damped ✓.
+
+**Does it cross zero?** 3e^(−x) = e^(−3x): e^(2x) = ⅓: x negative: never for x > 0 ✓.
+
+**Circuit:** series RLC with R = 4, L = 1, C = ⅓: capacitor charged to 1 V.
+
+**Area under the curve:** 3/2 − 1/6 = 4/3 ✓: also from the equation: integrate: 0 − 0 + 4(0 − 1) + 3∫y = 0: 4/3 without solving! Nice trick.
 :::remember **y(0) and y′(0).**
 ```
 
@@ -8805,6 +9078,32 @@ Solve $y'''' + 4y'' + 4y = 0$ with $y(0) = 1$ and $y''(0) = 0$.
 :::step $y(0) = C_1 = 1$.
 $y'' = C_2e^{-2x} - 2(C_1 + C_2x)e^{-2x}$, so $y''(0) = C_2 - 2 = 0$ and $C_2 = 2$.
 :::answer $\ans{y = (1 + 2x)e^{-2x}}$
+:::more **The best door closer:** quickest without swinging.
+
+**Wrong turns**
+- C₁e^(−2x) + C₂e^(−2x): only one constant in truth ✓.
+- y′(0) = C₂ = 0: product rule forgotten.
+- (1 − 2x).
+
+**Check:** y′ = −4x e^(−2x) ✓: zero at 0; always negative: falls steadily.
+
+**y(1)** = 3e^(−2) = 0.406.
+
+**Why does an x appear?** Two roots m and m + ε: (e^((m+ε)x) − e^(mx))/ε → x e^(mx) ✓: the limit of two neighbours.
+
+**Compare the family with ω_n = 2**
+
+| ζ | behaviour |
+|---|---|
+| 0.5 | swings, overshoots |
+| 1 | this |
+| 2 | creeps |
+
+**Triple root:** (C₁ + C₂x + C₃x²)e^(mx).
+
+**Laplace:** (s + 4)/(s + 2)² = 1/(s + 2) + 2/(s + 2)² ✓.
+
+**In matrices:** Jordan block ✓.
 :::remember **(C₁ + C₂x)e^(mx).**
 ```
 
@@ -8816,6 +9115,24 @@ $y'''' - 2y'' + y = 0$, $y(0) = 1$ and $y(1) = 2e$. Find $y(2)$.
 :::step $y(0) = C_1 = 1$. $y(1) = (1 + C_2)e = 2e$, so $C_2 = 1$.
 $y = (1 + x)e^{x}$.
 :::answer $\ans{y(2) = 3e^2}$
+:::more **A rope fixed at two poles** instead of a ball thrown with known speed.
+
+**Wrong turns**
+- y(1) = 1 + C₂: e lost.
+- y(2) = 3e.
+- m = −1.
+
+**Check:** y(1) = 2e ✓.
+
+**Danger of two-point conditions:** they can have no or endlessly many solutions: y″ + y = 0, y(0) = 0, y(π) = 0: sin x with any factor ✓; with y(π) = 1: none. Starting values never have this trouble.
+
+**Here safe:** two equations, two unknowns, determinant 1 · e ≠ 0 ✓.
+
+**Quick form:** divide y by e^x: a straight line 1 + x: through (0, 1) and (1, 2): at 2: 3 ✓: the most elegant way: repeated root → y e^(−mx) is a line.
+
+**Practice:** y(0) = 2, y(1) = 0: line 2 − 2x: y(2) = −2e² ✓.
+
+**Eigenvalue problems** (buckling, waveguides) are of the two-point type.
 :::remember **Put in each, then solve.**
 ```
 
@@ -8826,6 +9143,28 @@ Solve $y'''' + 4y = 0$ with $y(0) = 2$ and $y''(0) = 6$.
 :::idea No friction: it swings for ever.
 :::step $y(0) = C_1 = 2$. $y''(0) = 2C_2 = 6$, so $C_2 = 3$.
 :::answer $\ans{y = 2\cos 2x + 3\sin 2x}$
+:::more **A weight on a spring without air:** it never stops.
+
+**Wrong turns**
+- e^(±2x).
+- C₂ = 6: the factor 2 of the derivative forgotten.
+- ω = 4.
+
+**Largest swing:** √(4 + 9) = 3.61 ✓; phase: 3.61 cos(2x − 56.3°).
+
+**Period** π, not 2π ✓.
+
+**First zero:** tan 2x = −⅔: 2x = 146.3° = 2.55: x = 1.28.
+
+**Energy:** y′² + 4y² = 36 + 16 = 52: always the same ✓: check of any later point.
+
+**Circuit:** L = 1, C = ¼.
+
+**Sign check:** y″ − 4y = 0 would give e^(±2x): cosh, sinh: no swinging: one sign decides between swing and run-away ✓.
+
+**In general** C₁ = y(0), C₂ = y′(0)/ω ✓ to be known by heart.
+
+**y(π/2)** = −2: half a period: minus the start ✓.
 :::remember **m = ±iω → cos ωx, sin ωx.**
 ```
 
@@ -8837,6 +9176,28 @@ Solve $y'''' + 2y'' + 5y = 0$ with $y(0) = 1$ and $y''(0) = 1$.
 :::step $y(0) = C_1 = 1$.
 $y''(0) = -C_1 + 2C_2 = 1$, so $C_2 = 1$.
 :::answer $\ans{y = e^{-x}(\cos 2x + \sin 2x)}$
+:::more **A bell:** it rings and fades.
+
+**Wrong turns**
+- C₂ = ½: −C₁ forgotten: y′(0) = αC₁ + βC₂ ✓.
+- cos 5x.
+- e^(−2x): divided only once by 2.
+
+**Quick:** m² + 2m + 5 = (m + 1)² + 4 ✓: complete the square: α = −1, β = 2.
+
+**General:** C₂ = (y′(0) − αy(0))/β = (1 + 1)/2 = 1 ✓.
+
+**Size and phase:** √2 e^(−x) cos(2x − 45°).
+
+**ζ** = 1/√5 = 0.447; overshoot rule 21%.
+
+**First top:** y′ = e^(−x)(cos 2x − 3 sin 2x) = 0: tan 2x = ⅓: x = 0.161: y = 1.077 ✓.
+
+**First zero:** 2x = 135°: 1.18.
+
+**Per period (π):** size × e^(−π) = 4%: nearly dead after one swing.
+
+**Laplace:** (s + 3)/((s + 1)² + 4) ✓.
 :::remember **e^(αx)(C₁ cos βx + C₂ sin βx).**
 ```
 
@@ -8846,6 +9207,31 @@ Find the general solution of $y'''''' - y'' = 0$.
 :::find one term for each root
 :::idea One part for each root.
 :::answer $\ans{y = C_1 + C_2e^{x} + C_3e^{-x}}$. The root $m = 0$ gives the constant $C_1$.
+:::more **Three roots, three voices.** The root 0 is a voice that hums one tone for ever.
+
+**Wrong turns**
+- Root 0 forgotten: only two constants for order three ✓.
+- m² − 1 only.
+- C₁x: only for a double zero root: y‴ − y″ = 0.
+
+**Another way:** let v = y′: v″ − v = 0: v = Ae^x + Be^(−x); integrate: + C ✓.
+
+**Table of roots**
+
+| root | term |
+|---|---|
+| 0 | 1 |
+| 0, 0 | 1, x |
+| ±2i | cos 2x, sin 2x |
+| ±2i twice | also x cos 2x, x sin 2x |
+
+✓.
+
+**With cosh:** C₁ + A cosh x + B sinh x: the same.
+
+**y⁗ − y = 0:** ±1, ±i: four terms: the bending beam ✓.
+
+**For the solution to stay finite as x → ∞:** C₂ = 0: "bounded solution": frequent small addition.
 :::remember **m = 0 → a constant.**
 ```
 
@@ -8942,6 +9328,26 @@ Find the general solution of $y'''' + 3y'' + 2y = 4$.
 :::idea Own behaviour plus what the input forces.
 :::step Try $y_p = A$: then $2A = 4$, so $A = 2$.
 :::answer $\ans{y = C_1e^{-x} + C_2e^{-2x} + 2}$
+:::more **A pendulum pushed by steady wind:** it swings around a new resting place.
+
+**Wrong turns**
+- A = 4.
+- PI multiplied by the constants.
+- CF roots +1, +2.
+
+**Meaning:** y → 2 whatever the start ✓: final value = input/(coefficient of y): dc gain ½.
+
+**If the y term is missing:** y″ + 3y′ = 4: try Ax: 3A = 4: y_p = 4x/3 ✓: runs on.
+
+**Operator way:** 4/(D² + 3D + 2) with D = 0: 2 ✓.
+
+**CF = natural response, PI = forced response** ✓: transient and steady state of circuits.
+
+**Laplace:** 4/(s(s + 1)(s + 2)): the part 2/s ✓ the same.
+
+**Right side 4 + 6x:** add PI for 6x: 3x − 4.5 ✓: check: 3 · 3 + 2(3x − 4.5) = 6x ✓.
+
+**Two free constants** remain: order 2.
 :::remember **y = CF + PI.** Constant: divide by the y-coefficient.
 ```
 
@@ -8952,6 +9358,24 @@ Find a particular integral of $y'''' - y = e^{2x}$.
 :::idea An exponential comes back as an exponential.
 :::step $f(2) = 4 - 1 = 3$.
 :::answer $\ans{y_p = \tfrac13 e^{2x}}$
+:::more **Shout e^(2x) into the cave: e^(2x) comes back, only weaker by a third.**
+
+**Wrong turns**
+- f(2) = 4 + 1.
+- e^(2x)/(−3).
+- CF with cos: m² − 1 gives e^(±x).
+
+**Check:** (4/3 − 1/3)e^(2x) ✓.
+
+**The same as transfer functions:** H(s) = 1/(s² − 1), at s = 2: ⅓ ✓: e^(st) are the eigenfunctions of linear systems: one thought for the whole of signals.
+
+**Other inputs at once:** 5e^(−3x): 5/8; constant 7: −7 ✓ (a = 0); cosh 2x: ⅓ cosh 2x.
+
+**e^(2x) · x:** needs a shift: e^(2x)/((D + 2)² − 1) x = e^(2x)(x/3 − 4/9) ✓ next step.
+
+**General solution:** C₁e^x + C₂e^(−x) + ⅓e^(2x).
+
+**When f(a) = 0:** next example.
 :::remember **e^(ax)/f(a).**
 ```
 
@@ -8962,6 +9386,24 @@ Find a particular integral of $y'''' - y = e^{x}$.
 :::idea If the input has the system''s own rhythm, it builds up.
 :::step $y_p'''' = A(2 + x)e^{x}$, so $y_p'''' - y_p = 2Ae^{x} = e^{x}$ and $A = \tfrac12$.
 :::answer $\ans{y_p = \tfrac12 x e^{x}}$
+:::more **Pushing a swing exactly in its own rhythm:** it goes higher and higher.
+
+**Wrong turns**
+- 1/0 "no solution".
+- Ax e^x put in without the product rule.
+- ½e^x.
+
+**Rule:** x e^(ax)/f′(a): f′ = 2m: 2: ½ ✓: one line; double root: x²e^(ax)/f″(a).
+
+**Where does it come from?** Like the repeated root: input root + own root equal ✓.
+
+**In Laplace:** 1/((s − 1)²(s + 1)): double pole ✓.
+
+**Alternative PI:** ½x e^x + 5e^x is as good: the difference lies in the CF ✓: so different books give different PIs: options may look different and be right.
+
+**For sine:** y″ + y = sin x: −½x cos x ✓: true resonance: grows without friction: soldiers break step on a bridge.
+
+**Right side e^x + e^(2x):** ½x e^x + ⅓e^(2x) ✓.
 :::remember **f(a) = 0 → put an x in front.**
 ```
 
@@ -8972,6 +9414,32 @@ Find a particular integral of $y'''' + 4y = \sin x$.
 :::idea For a sine put D² = −ω².
 :::step $f(-1) = -1 + 4 = 3$.
 :::answer $\ans{y_p = \tfrac13\sin x}$
+:::more **Shake the box at 1; the box likes 2:** it follows, a little weaker or stronger, in step.
+
+**Wrong turns**
+- D² = +1: 1/5.
+- D = −1.
+- CF forgotten: C₁ cos 2x + C₂ sin 2x.
+
+**Check:** −⅓ sin x + 4/3 sin x = sin x ✓.
+
+**Static answer** would be ¼: now ⅓: nearer to resonance: larger ✓.
+
+**With other frequencies**
+
+| input | PI |
+|---|---|
+| sin 1.9x | 2.56 sin 1.9x |
+| sin 2x | −(x/4) cos 2x |
+| sin 3x | −⅕ sin 3x |
+
+✓ after resonance the sign turns: opposite phase.
+
+**With a D term:** y″ + 2y′ + 4y = sin x: 1/(3 + 2D): multiply by (3 − 2D): (3 sin x − 2 cos x)/13 ✓.
+
+**Circuit view:** H(j1) = 1/(4 − 1) ✓: phasors do the same.
+
+**cos x** likewise ⅓ cos x.
 :::remember **sin ωx/f(−ω²).**
 ```
 
@@ -8983,6 +9451,28 @@ Solve $y'''' + 3y'' + 2y = 2$ with $y(0) = 0$ and $y''(0) = 0$.
 :::step $y(0) = C_1 + C_2 + 1 = 0$. $y''(0) = -C_1 - 2C_2 = 0$.
 So $C_1 = -2C_2$, then $-C_2 + 1 = 0$: $C_2 = 1$, $C_1 = -2$.
 :::answer $\ans{y = 1 - 2e^{-x} + e^{-2x}}$
+:::more **First collect all parts of the machine, then adjust the screws.**
+
+**Wrong turns**
+- Constants from the CF alone: C₁ = C₂ = 0: y = 1: wrong start ✓.
+- C₁ = 2.
+- PI = 2.
+
+**Check:** 1 − 2 + 1 = 0 ✓; 2 − 2 = 0 ✓; end 1.
+
+**Nice form:** (1 − e^(−x))² ✓: never negative, no overshoot.
+
+**y(1)** = 0.3996.
+
+**Laplace:** 2/(s(s + 1)(s + 2)) = 1/s − 2/(s + 1) + 1/(s + 2) ✓.
+
+**Start:** y ≈ x²: second order starts flat.
+
+**Two equal RC stages with a buffer** give nearly such a curve; τ = 1 and ½.
+
+**Impulse response:** derivative/2: e^(−x) − e^(−2x) ✓ (for input δ).
+
+**Initial values not zero:** y(0) = 1, y′(0) = 0: then nothing moves: y = 1: already at rest ✓ think before calculating.
 :::remember **Constants last.**
 ```
 
@@ -9002,6 +9492,22 @@ Find a particular integral of $y'''' + y = \sec x$.
 :::step $\int \sin x\sec x\,dx = \int \tan x\,dx = -\ln|\cos x|$.
 $\int \cos x\sec x\,dx = x$.
 :::answer $\ans{y_p = \cos x\,\ln|\cos x| + x\sin x}$
+:::more **The constants learn to walk:** where the table is silent, let C₁ and C₂ change with x.
+
+**Wrong turns**
+- Table: A sec x: no.
+- Signs: y_p = −y₁∫y₂r/W + y₂∫y₁r/W ✓ minus at the first.
+- r taken before dividing by the leading coefficient.
+
+**Check at small x:** y_p ≈ −x²/2 + x² = x²/2: y″ = 1 = sec 0 ✓.
+
+**Which right sides need this method?** sec x, tan x, ln x, 1/x, e^x/x: everything that is not exponential, sine or polynomial ✓.
+
+**For e^(2x)/x with double root 2:** y_p = x e^(2x) ln x (after dropping a CF part) ✓ a frequent question.
+
+**W never zero** as long as y₁ and y₂ are independent: Abel: W = C e^(−∫P dx) ✓: "W(0) = 3, P = 2: W(1) = 3e^(−2)": one-mark question.
+
+**General:** the convolution with sin x gives the same: ∫ sin(x − t) sec t dt ✓.
 :::remember **W = y₁y₂′ − y₂y₁′.**
 ```
 
@@ -9027,6 +9533,26 @@ $y'''' + 3y'' + 2y = \delta(t)$ with $y(0^-) = 1$ and $y''(0^-) = 0$. Find $y(0^
 :::idea A hammer blow changes the speed at once, but not the place.
 :::step $y''(0^+) - y''(0^-) = 1$. $y$ itself is continuous.
 :::answer $\ans{y(0^+) = 1, \; y''(0^+) = 1}$
+:::more **A billiard ball is hit:** it is still at its place, but already runs.
+
+**Wrong turns**
+- y jumps to 2.
+- y′(0⁺) = 0.
+- Terms 3y′ and 2y also counted: their integrals over zero time vanish ✓.
+
+**After that** free motion: y = 3e^(−t) − 2e^(−2t): y(0) = 1, y′ = −3 + 4 = 1 ✓.
+
+**With 5δ:** jump 5; with 2y″: jump 1/2 ✓: divide by the leading coefficient.
+
+**With δ′ on the right:** y itself jumps by 1 and y′ by −3 ✓: a zero in the transfer function.
+
+**Order one:** y′ + y = δ: y jumps by 1.
+
+**Circuits:** impulse voltage on a coil: current jumps by 1/L; impulse current into C: voltage jumps by 1/C ✓.
+
+**Laplace** with 0⁻ values does all this by itself ✓: hence L⁻ is used.
+
+**Physics:** m Δv = impulse.
 :::remember **y′ jumps by 1, y does not.**
 ```
 
@@ -9112,6 +9638,22 @@ Solve $x^2y'''' + xy'' - y = 0$.
 :::idea The power of x and the order of the derivative fit together, so try x^m.
 :::step $m(m - 1) + m - 1 = m^2 - 1 = 0$, so $m = \pm 1$.
 :::answer $\ans{y = C_1x + \dfrac{C_2}{x}}$
+:::more **Each derivative takes one x away, and each factor x brings it back:** powers survive.
+
+**Wrong turns**
+- m² + m − 1: x y′ counted twice.
+- e^(mx).
+- C₂x^(−1) dropped because "infinite at 0".
+
+**Indicial equation:** m² + (a − 1)m + b = 0 ✓: with a = 1: m² − 1.
+
+**Check:** 1/x: x² · 2/x³ + x(−1/x²) − 1/x = (2 − 1 − 1)/x = 0 ✓.
+
+**Substitution x = e^t:** ÿ + (a − 1)ẏ + by = 0 ✓: constant coefficients: the whole old lesson comes back: roots → e^(mt) = x^m.
+
+**Finite at 0?** C₂ = 0; finite at ∞? C₁ = 0: boundary conditions in fields ✓: E inside and outside of a cylinder (potential A r + B/r): exactly this equation.
+
+**y(1) = 2, y′(1) = 0:** C₁ = C₂ = 1: x + 1/x ✓.
 :::remember **m(m − 1) + am + b = 0.**
 ```
 
@@ -9122,6 +9664,26 @@ Solve $x^2y'''' - 2xy'' + 2y = 0$.
 :::idea The same with other numbers.
 :::step $m(m - 1) - 2m + 2 = m^2 - 3m + 2 = 0$, so $m = 1, 2$.
 :::answer $\ans{y = C_1x + C_2x^2}$
+:::more **The same lock, another key.**
+
+**Wrong turns**
+- m² − 2m + 2: the (a − 1) forgotten: roots 1 ± i.
+- Sum of roots: 1 − a = 3 ✓ quick check; product b = 2 ✓.
+- e^x, e^(2x).
+
+**By eye:** try y = x: 0 − 2x + 2x = 0 ✓; y = x²: 2 − 4 + 2 = 0 ✓: ten seconds.
+
+**Wronskian:** x · 2x − x² · 1 = x²: zero at x = 0: allowed, since the plain form breaks there (P = −2/x) ✓.
+
+**Interval:** x > 0 or x < 0.
+
+**Backward:** which equation has x² and x³? sum 5 = 1 − a: a = −4; b = 6 ✓.
+
+**With right side x³:** try Ax³: 6A − 6A + 2A = 2A = 1: ½x³ ✓.
+
+**With right side x²:** resonance: x² ln x ✓ (A = 1).
+
+**Both solutions pass through 0:** y(0) = 0 always: y(0) = 1 is impossible.
 :::remember **Two roots → x^m₁, x^m₂.**
 ```
 
@@ -9132,6 +9694,24 @@ Solve $x^2y'''' - xy'' + y = 0$.
 :::idea Root twice: here a ln x comes in, not an x.
 :::step $m(m - 1) - m + 1 = m^2 - 2m + 1 = (m - 1)^2$, so $m = 1, 1$.
 :::answer $\ans{y = x(C_1 + C_2\ln x)}$
+:::more **A twin root again, but here the twin wears a ln.**
+
+**Wrong turns**
+- x(C₁ + C₂x): this is the constant-coefficient rule ✓ the trap.
+- m = −1.
+- ln x without x.
+
+**Why ln?** With t = ln x the solution is (C₁ + C₂t)e^t ✓: t = ln x: that is all.
+
+**Check of x ln x:** y′ = ln x + 1; y″ = 1/x: x − x ln x − x + x ln x = 0 ✓.
+
+**y(1) = 0, y′(1) = 1:** x ln x: at e: e ✓.
+
+**m = 0 twice:** x²y″ + xy′ = 0: C₁ + C₂ ln x ✓: potential of a line charge or coaxial cable: V = V₀ ln(r/b)/ln(a/b): this equation is Laplace''s in cylinder form!
+
+**Behaviour at 0:** x ln x → 0 ✓.
+
+**Condition for a double root:** (a − 1)² = 4b ✓: 4 = 4.
 :::remember **x^m(C₁ + C₂ ln x).**
 ```
 
@@ -9142,6 +9722,28 @@ Solve $x^2y'''' + xy'' + y = 0$.
 :::idea Complex roots swing in ln x.
 :::step $m(m - 1) + m + 1 = m^2 + 1 = 0$, so $m = \pm i$ ($\alpha = 0$, $\beta = 1$).
 :::answer $\ans{y = C_1\cos(\ln x) + C_2\sin(\ln x)}$
+:::more **A swing whose beats get longer and longer:** in ln x even, in x stretched.
+
+**Wrong turns**
+- cos x, sin x.
+- x^i left standing: right, but not real ✓: x^i = e^(i ln x).
+- α forgotten when it is not 0: x^α in front.
+
+**Zeros of sin(ln x):** x = 1, e^π = 23.1, e^(2π) = 535: each time × 23 ✓; toward 0 endlessly many.
+
+**With damping:** x²y″ + 3xy′ + 5y = 0: m² + 2m + 5 = 0: −1 ± 2i: (1/x)[C₁ cos(2 ln x) + C₂ sin(2 ln x)] ✓: compare with the constant example 6: same numbers.
+
+**y(1) = 1, y′(1) = 0:** cos(ln x) ✓.
+
+**Table of partners**
+
+| constant coefficients | Cauchy-Euler |
+|---|---|
+| e^(mx) | x^m |
+| x e^(mx) | x^m ln x |
+| cos βx | cos(β ln x) |
+
+✓ only x → ln x.
 :::remember **cos(β ln x), sin(β ln x).**
 ```
 
@@ -9153,6 +9755,28 @@ Solve $x^2y'''' - 2xy'' + 2y = 0$ with $y(1) = 0$ and $y''(1) = 1$.
 :::step $y(1) = C_1 + C_2 = 0$. $y''(1) = C_1 + 2C_2 = 1$.
 So $C_2 = 1$, $C_1 = -1$.
 :::answer $\ans{y = x^2 - x}$
+:::more **At 1 all powers are 1:** the friendliest starting point.
+
+**Wrong turns**
+- y′(1) = C₁ + C₂.
+- x − x²: y′(1) = −1 ✓ sign test.
+- Conditions at 0: impossible here.
+
+**Check:** 2x² − 2x(2x − 1) + 2x² − 2x = 0 ✓.
+
+**y(2)** = 2; y(3) = 6.
+
+**Lowest point** at x = ½: −¼: still x > 0 ✓.
+
+**With t = ln x:** e^(2t) − e^t: the same as constant example 1 with 1 and 2: ✓.
+
+**General at x = 1:** C₁ + C₂ = y; m₁C₁ + m₂C₂ = y′: C₂ = (y′ − m₁y)/(m₂ − m₁) ✓.
+
+**With conditions y(1) = 0, y(2) = 4:** C₂ · 2 = 4: 2x² − 2x ✓.
+
+**GATE** likes y(1), y(2) → y(3): answer in 40 seconds.
+
+**Unique?** P, Q unbroken for x > 0 ✓.
 :::remember **At x = 1 everything is easy.**
 ```
 
@@ -9164,6 +9788,26 @@ Which of $x^2$, $x^3$, $x^{-2}$, $\ln x$ solves $x^2y'''' + 2xy'' - 6y = 0$?
 :::step $m(m - 1) + 2m - 6 = m^2 + m - 6 = (m + 3)(m - 2) = 0$, so $m = 2$ or $-3$.
 The solutions are $x^2$ and $x^{-3}$.
 :::answer $\ans{x^2}$
+:::more **Try the keys in the lock** instead of studying the lock.
+
+**Wrong turns**
+- x³: root −3 read with the wrong sign ✓: prepared trap.
+- x^(−2).
+- ln x: only with double root.
+
+**By trying x²:** 2 + 4 − 6 = 0 ✓; x³: 6 + 6 − 6 = 6 ✗.
+
+**In your head for x^m:** m(m − 1) + 2m − 6.
+
+**This equation is well known:** radial part of Laplace in spheres: r²R″ + 2rR′ − l(l + 1)R = 0 with l = 2: r^l and r^(−l−1) ✓: r², r^(−3).
+
+**l = 0:** constants and 1/r: point charge ✓; l = 1: r and 1/r²: uniform field and dipole.
+
+**Sum of solutions:** 5x² − x^(−3) also right: an option may hide so ✓.
+
+**Not a solution:** x² · x^(−3).
+
+**Time:** 20 seconds.
 :::remember **m = 2, −3.** Or just put in the options.
 ```
 
@@ -9231,6 +9875,31 @@ Name each: (a) $u_t = 4u_{xx}$ (b) $u_{tt} = 9u_{xx}$ (c) $u_{xx} + u_{yy} = 0$ 
 :::idea Count the time derivatives.
 :::step (a) one $t$-derivative: heat. (b) two: wave. (c) no time, zero: Laplace. (d) no time, a source: Poisson.
 :::answer $\ans{\text{heat, wave, Laplace, Poisson}}$
+:::more **Three characters:** the heat forgets, the wave remembers, the soap film is at rest.
+
+**Wrong turns**
+- (a) wave because 4 = c².
+- (d) Laplace.
+- u_t and u_tt misread.
+
+**What do they do?**
+
+| equation | behaviour | example |
+|---|---|---|
+| heat | smooths out | iron bar, skin effect, diffusion |
+| wave | runs with speed c | line, string, light |
+| Laplace | mean value of neighbours | field between plates |
+| Poisson | with charge inside | pn junction |
+
+✓.
+
+**Speeds:** (b) c = 3; (a) diffusion constant 4: unit m²/s.
+
+**Conditions needed:** heat: one start + borders; wave: two starts (place, speed) + borders; Laplace: only borders ✓ MCQ.
+
+**Transmission line:** with R and G: telegraph equation: both u_tt and u_t: mixture.
+
+**Schrödinger** has one t-derivative but an i: waves.
 :::remember **One: heat. Two: wave. None: Laplace; with a source: Poisson.**
 ```
 
@@ -9241,6 +9910,22 @@ Classify (a) $u_{xx} + 4u_{xy} + 4u_{yy} = 0$ (b) $u_{xx} - u_{yy} = 0$ (c) $u_{
 :::idea The same test as for conic sections.
 :::step (a) $16 - 16 = 0$ (b) $0 + 4 = 4$ (c) $0 - 4 = -4$.
 :::answer $\ans{\text{parabolic, hyperbolic, elliptic}}$
+:::more **Parabola, hyperbola, ellipse:** old friends from school.
+
+**Wrong turns**
+- B = 2 in (a): the coefficient of u_xy is 4: whole B ✓; books that write 2B use B² − AC.
+- (b) −4.
+- Only second derivatives count; u_x, u_y do not matter ✓.
+
+**Link with example 1:** heat (A = c, others 0): 0: parabolic; wave: hyperbolic; Laplace: elliptic ✓.
+
+**Coefficients with x, y:** type changes from place to place: x u_xx + u_yy = 0: −4x: elliptic for x > 0, hyperbolic for x < 0 ✓ the usual harder version (Tricomi; flow around a wing at the speed of sound).
+
+**(a) solved:** (D_x + 2D_y)² u = 0: u = f(y − 2x) + x g(y − 2x).
+
+**(b)** f(x + y) + g(x − y) ✓: d''Alembert.
+
+**Memory:** alphabet: elliptic, parabolic, hyperbolic: −, 0, +.
 :::remember **B² − 4AC: < 0 elliptic, = 0 parabolic, > 0 hyperbolic.**
 ```
 
@@ -9250,6 +9935,23 @@ Does $u = e^{x}\cos y$ satisfy Laplace''s equation?
 :::find $u_{xx} + u_{yy}$
 :::idea Harmonic: the bends in x and y cancel.
 :::answer $\ans{0}$, so yes, $u$ is harmonic.
+:::more **A stretched rubber sheet:** where it bends up in one direction, it bends down in the other.
+
+**Wrong turns**
+- u_yy = +e^x cos y: minus twice? cos → −sin → −cos: once ✓.
+- u_x u_y computed.
+
+**Why did we know it?** e^z = e^x cos y + i e^x sin y: real and imaginary parts of an analytic function are always harmonic ✓: complex variables.
+
+**Conjugate:** v = e^x sin y ✓.
+
+**Others:** x² − y² ✓; xy ✓; x² + y²: 4: no; ln(x² + y²) ✓ except at 0; x³ − 3xy² ✓.
+
+**Find k:** u = e^(kx) cos 3y harmonic: k² = 9: k = ±3 ✓ typical NAT.
+
+**No hills or valleys inside:** highest and lowest values stand on the border ✓: maximum principle: hence no charge can be held still by static fields (Earnshaw).
+
+**Mean value:** in the centre of a circle stands the average of the rim.
 :::remember **u_xx + u_yy = 0.**
 ```
 
@@ -9277,6 +9979,26 @@ Solve $u_t = u_{xx}$ for $0 < x < \pi$ with $u(0, t) = u(\pi, t) = 0$ and $u(x, 
 :::step $u = 3\sin x\,e^{-t}$.
 At $x = \pi/2$, $t = 1$: $3 \times 1 \times e^{-1}$.
 :::answer $\ans{u(\pi/2, 1) = 3/e \approx 1.10}$
+:::more **A hot middle, cold ends:** the bump sinks but keeps its shape.
+
+**Wrong turns**
+- 3e^(−π²): L = π makes nπ/L = 1 ✓; with L = 1: e^(−π²t).
+- Factor 3 forgotten.
+- sin(π/2) = 0.
+
+**Check:** u_t = −u; u_xx = −u ✓.
+
+**With start 3 sin x + 2 sin 4x:** 3 sin x e^(−t) + 2 sin 4x e^(−16t) ✓: the fine wrinkle is gone 16 times faster.
+
+**Any start:** Fourier sine series, each term with its own decay ✓.
+
+**Time constant** in real life: L²/(π²c²): a rod twice as long cools four times more slowly ✓.
+
+**Half value:** t = ln 2 = 0.69.
+
+**End t → ∞:** 0; with ends at 10° and 30°: a straight line between ✓: steady part first, then the rest as here.
+
+**Method name:** separation of variables: X(x)T(t).
 :::remember **e^(−c²(nπ/L)²t).** Short waves die first.
 ```
 
@@ -9286,6 +10008,26 @@ Solve $u_{tt} = 4u_{xx}$ for $0 < x < \pi$ with ends fixed, $u(x, 0) = \sin x$ a
 :::find $u(x, t)$
 :::idea A string swings in place.
 :::answer $\ans{u = \sin x\cos 2t}$
+:::more **A guitar string plucked in a sine shape and let go.**
+
+**Wrong turns**
+- cos 4t: c² = 4: c = 2 ✓.
+- e^(−4t): heat.
+- sin 2t: that belongs to a string that is struck (start speed).
+
+**Check:** u_tt = −4u; 4u_xx = −4u ✓.
+
+**As two running waves:** ½[sin(x + 2t) + sin(x − 2t)] ✓: d''Alembert: standing wave = two that meet.
+
+**Period:** π; at t = π/4 the string is flat but fastest.
+
+**With u(x, 0) = 0, u_t = sin x:** ½ sin x sin 2t ✓: divide by nc.
+
+**Overtones:** sin 3x: cos 6t: three times the pitch: all are whole multiples: therefore a string sounds musical and a drum does not ✓.
+
+**Pitch:** f = c/2L, c = √(tension/mass per metre): tighten: higher.
+
+**u(π/2, π/2)** = cos π = −1 ✓ typical number asked.
 :::remember **sin(nπx/L)·cos(cnπt/L).**
 ```
 

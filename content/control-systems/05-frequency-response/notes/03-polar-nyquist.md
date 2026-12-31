@@ -61,6 +61,21 @@ $-6$
 $G(j\sqrt2) = \dfrac{K}{-6} = -\dfrac{K}{6}$
 :::answer
 **Crosses at $-K/6$, when $\omega = \sqrt2 = 1.41$ rad/s.** For $K = 3$ that is $-0.5$; for $K = 6$ the plot passes right through −1.
+:::more **A comet's path** meets the axis at one place: find the date first, then the place.
+
+**Wrong turns**
+- ω = 2.
+- Denominator +6.
+- K/6.
+- Real part set to zero: that gives the crossing with the **imaginary** axis.
+
+**Second way, Routh:** s³ + 3s² + 2s + K: K = 6, ω = √2 ✓: the crossing at K = 6 is −1, so for any K it is −K/6. For third order always quicker.
+
+**Shortcut:** for K/(s(s + a)(s + b)): ω = √(ab), crossing −K/(ab(a + b)) ✓: 1 · 2 · 3 = 6.
+
+**Start and end of the plot:** ω → 0: at −90°, far down, along the line Re = −0.75K; ω → ∞: into the origin at −270° ✓: "type 1, relative degree 3".
+
+**With a further zero** at −3: s + 3: no crossing any more: compare.
 :::remember **Im = 0 → ω → value.** Same as Routh.
 ```
 
@@ -78,6 +93,23 @@ $\omega_{pc} = 2\pi$ rad/s
 $\dfrac{\pi}{2\pi} = 0.5$
 :::answer
 **At $(-0.5, j0)$.**
+:::more **A clock hand that keeps turning** while the size shrinks: a spiral.
+
+**Wrong turns**
+- Degrees: 0.25ω = 90.
+- ω = 2π Hz.
+- −π/ω with ω = 1.
+- Only one crossing: there are more: at 0.25ω = π/2 + 2π: 10π: −0.1 ✓: the first one counts.
+
+**Stable?** −0.5 lies right of −1 ✓: GM = 2.
+
+**Longest delay with K = π:** crossing −1: π/ω = 1: ω = π, T = 0.5 s ✓.
+
+**General:** K e^(−sT)/s: crossing −2KT/π; stable for KT < π/2 = 1.57 ✓ a formula worth keeping: here 0.785.
+
+**PM:** ω_gc = π; 90° − π · 0.25 · 57.3 = 45° ✓.
+
+**Meaning of KT:** gain × dead time: a pilot with slow reaction must steer gently: drunk driving: T large: weaving.
 :::remember **−90° − ωT = −180°.**
 ```
 
@@ -159,6 +191,22 @@ Where the infinite semicircle of the Nyquist contour maps.
 $\dfrac{3s}{s}$
 :::answer
 **To the single point $GH = 3$.** (Numerator and denominator have the same degree, so it is a constant, not the origin.)
+:::more **From very far away every house looks like a point.**
+
+**Wrong turns**
+- Origin: only if the denominator has the higher degree.
+- −5: value at s = 0.
+- 5/(−1).
+
+**The whole plot:** a circle: from −5 (ω = 0) to 3 (ω = ∞): centre −1, radius 4 ✓: goes round −1 once, against the clock: N = −1; P = 1: Z = 0: stable ✓: direct: s − 1 + 3s + 5 = 0: s = −1 ✓.
+
+**If the numerator were of higher degree:** the arc maps to an infinite arc: not physical.
+
+**Type 1:** the small half circle at the origin gives the big arc from +90° to −90° clockwise ✓ other half of the topic.
+
+**Where GATE asks it:** statement type: "image of the infinite semicircle for a proper, not strictly proper function": constant.
+
+**D = 3:** the direct path in state space.
 :::remember **Same degree: one point.** Strictly proper: the origin.
 ```
 
@@ -212,6 +260,22 @@ $N = 2$
 $2 + 0 = 2$
 :::answer
 **$K = 3$: stable. $K = 12$: unstable, with 2 closed-loop poles in the RHP.** Check with Routh: $s^3 + 3s^2 + 2s + K$ is stable only if $3\times2 > K$, that is $K < 6$ ✓; and the crossing reaches −1 exactly at $K = 6$ ✓.
+:::more **A fence post at −1:** has the rope been thrown around it?
+
+**Wrong turns**
+- N = 1: only one branch counted: the mirror (negative ω) counts too.
+- K = 12: "crosses at −2, |−2| > 1, stable".
+- P = 1 because of the pole at 0: stepped round to the right: not counted ✓.
+
+**Z = 2:** poles always enter as a pair here: at K = 6 they cross at ±j√2 ✓.
+
+**At K = 12:** roots −3.43 and 0.22 ± j1.86.
+
+**GM at K = 3:** 2; at K = 12: 0.5.
+
+**Why this method, when Routh is quicker?** It works with measured curves and with delays, and shows **how far** one is from the danger ✓.
+
+**Ray trick:** draw a line from −1 to the left: count crossings: clockwise plus, anticlockwise minus ✓ no need to imagine turning.
 :::remember **Z = N + P, N clockwise. Z = 0 → stable.**
 ```
 
@@ -246,6 +310,24 @@ $N = 0$, $Z = 0 + 1 = 1$, unstable
 closed-loop pole at $s = 1 - K$
 :::answer
 **$K = 2$: stable (pole at $-1$). $K = 0.5$: unstable (pole at $+0.5$).** Here feedback makes an unstable plant stable, and the anticlockwise turn is exactly what shows it.
+:::more **A stick balanced on a finger:** without a hand it falls; with a strong hand it stands.
+
+**Wrong turns**
+- "Gain small = stable": here the other way round.
+- N = +1.
+- P = 0.
+
+**The circle:** G(jω) = K/(jω − 1) = −K(1 + jω)/(1 + ω²): from −K at ω = 0 to 0 ✓ circle with centre −K/2.
+
+**Limit:** K = 1.
+
+**GM here is below 1:** 1/2 for K = 2: "lower gain margin": the gain may fall to half: so the usual rule "GM > 1 = stable" is valid only for open-loop stable plants ✓ MSQ.
+
+**Real examples:** magnetic bearing, inverted pendulum, fighter plane, bicycle at low speed.
+
+**With a delay of 0.5 s:** too slow: stick shorter → falls quicker → impossible to balance a pencil ✓ try it.
+
+**Z = N + P** with N clockwise positive: some books take Z = P − N: read the sign.
 :::remember **P = 1 needs N = −1.**
 ```
 
@@ -263,6 +345,26 @@ $N = 1$
 $1 + 1 = 2$
 :::answer
 **2 closed-loop poles in the RHP** — unstable.
+:::more **Two ways to count the same turns:** walk around −1 or shift the map by 1 and walk around the origin.
+
+**Wrong turns**
+- 0: N taken as −1.
+- 1.
+- 3.
+
+**Reading words:** "1 + G round the origin" is the same as "G round −1" ✓ the wording changes from paper to paper.
+
+**Meaning of 2:** not only was the unstable plant not saved, one more pole went over.
+
+**For stability** one anticlockwise turn would be needed: N = −1.
+
+**When K = 0:** Z = P = 1: no turn ✓.
+
+**Zeros of 1 + G = closed-loop poles; poles of 1 + G = open-loop poles** ✓ the heart of the theorem: number of turns = zeros − poles inside.
+
+**Check by the principle of the argument** in complex variables: (1/2πj)∮f′/f = Z − P ✓ same theorem.
+
+**Time:** 15 seconds.
 :::remember **Just add P.**
 ```
 

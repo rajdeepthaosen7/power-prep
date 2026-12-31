@@ -79,6 +79,29 @@ square wave $\pm V_{dc}/2$, fundamental peak $\dfrac4\pi \cdot \dfrac{V_{dc}}{2}
 pole voltage minus $v_{NO}$, which holds only triplens: the fundamental is unchanged
 :::answer
 $\dfrac{2V_{dc}}{\pi}$, option **(B)**. ($4V_{dc}/\pi$ is the full-bridge square wave of $\pm V_{dc}$.)
+:::more **Three people on a raft:** they all rise and sink together with the common wave (the 3rd), only the differences are felt.
+
+**Wrong turns**
+- 4V/π: full bridge.
+- 0.45 V_dc: the rms.
+- √3 · 2V/π = 1.10 V: line voltage peak.
+
+**From the steps directly:** the phase wave has levels ⅓, ⅔, ⅓: Fourier: (4/π)V[⅓ + ⅓ sin 30°] = (4/π) · ½ V = 2V/π ✓.
+
+**A ladder of peak values**
+
+| | peak of the fundamental |
+|---|---|
+| pole or phase, six-step | 0.637 V |
+| sine PWM limit | 0.5 V |
+| space vector limit | 0.577 V |
+| line, six-step | 1.10 V |
+
+✓ asked in turn over the years.
+
+**Harmonics left:** 5, 7, 11, 13 with 1/n.
+
+**For 415 V motors:** V_dc = 587 V (√2 · 415): six-step line rms 0.78 · 587 = 458 V ✓ more than enough.
 :::remember **Phase peak 2V/π, pole peak 2V/π.**
 ```
 
@@ -94,6 +117,20 @@ a square wave: it has every odd harmonic, the 3rd included
 the difference of two poles whose 3rd harmonics are in phase ($3 \times 120° = 360°$): they cancel
 :::answer
 **The pole voltage has a 3rd harmonic; the line voltage is free of it**, option (B).
+:::more **Three friends jump at the same moment:** seen from each other nobody has moved.
+
+**Wrong turns**
+- Both have it.
+- Neither.
+- Phase voltage (to the star point) mixed with pole voltage (to the dc middle): the **phase** voltage is free of it too ✓.
+
+**Where does the 3rd go?** It stands between star point and dc middle: v_NO: a square wave of three times the frequency, height V/6 ✓: with a connected neutral a big 3rd current would flow: so the neutral stays open.
+
+**Useful:** one may add a 3rd harmonic on purpose to the reference: 15% more output, nobody notices: 0.577 instead of 0.5 ✓.
+
+**Bearing currents** of motors come from this common-mode voltage.
+
+**The same law** in transformers: 3rd harmonic flux in star without neutral; in a delta it circulates.
 :::remember **Line voltage: no 3, 9, 15.**
 ```
 
@@ -109,6 +146,21 @@ every output wave has half-wave symmetry (the second half is the first turned up
 no even harmonics
 :::answer
 **Only odd harmonics** (C). In the line voltage the triplens also cancel, so the lowest harmonic there is the 5th.
+:::more **A mirror makes the second half:** what is up becomes down.
+
+**Wrong turns**
+- "Only triplen": that is what is missing.
+- "Odd and even".
+
+**One-line proof:** f(t + T/2) = −f(t); an even harmonic would repeat itself after T/2 with the **same** sign: contradiction ✓.
+
+**When do even ones appear?** Unequal halves: a faulty switch, dead time unequal, half-controlled converters ✓: even harmonics are a sign of illness.
+
+**Order list for six-step:** 6k ± 1: 5, 7, 11, 13, 17, 19.
+
+**Direction of turning:** 5th backward (negative sequence), 7th forward: in a motor both produce a pulsating torque of the **6th** order ✓ favourite follow-up.
+
+**At low speed** (5 Hz) this is a 30 Hz shaking: cogging: reason for PWM.
 :::remember **Half-wave symmetry → only odd ones.**
 ```
 
@@ -134,6 +186,22 @@ $V_{ph} = \dfrac{\sqrt2}{3}V_d$
 $\dfrac{1.414}{3} \times 300 = 0.471 \times 300$
 :::answer
 **141.4 V**, option (B). (R does not matter for the voltage.)
+:::more **A staircase of one and two steps.**
+
+**Wrong turns**
+- 0.816 · 300 = 245: line.
+- 0.45 · 300 = 135: fundamental ✓ both in the options.
+- 300/√3 = 173.
+
+**By hand:** squares over six pieces: (1 + 4 + 1)/9 · 2/6 = 2/9: root 0.471 ✓.
+
+**√2/3 and √(2/3):** 0.471 and 0.816: they look alike: phase = line/√3 ✓.
+
+**Compare with 135:** harmonics: √(141.4² − 135²) = 42 V: 31%.
+
+**Is voltage independent of the load?** For a balanced R star yes; also for R-L in 180° mode (each pole is always tied to a rail) ✓; in 120° mode no: open legs float.
+
+**Question belongs to a pair:** the missing number stands in the partner: look at the common data before giving up.
 :::remember **V_ph = 0.471V, V_L = 0.816V.**
 ```
 
@@ -149,6 +217,26 @@ $1.5 \times 20 = 30\ \Omega$
 $\dfrac{300^2}{30} = \dfrac{90\,000}{30}$
 :::answer
 **3.0 kW**, option (D). Check: $3 \times 141.4^2/20 = 3 \times 20\,000/20 = 3000$ W.
+:::more **Two pipes side by side, then one alone:** the total resistance never changes while they swap places.
+
+**Wrong turns**
+- 300²/20 = 4.5 kW.
+- 135² · 3/20 = 2.73 kW: fundamental only.
+- 300²/60.
+
+**dc current:** 10 A, perfectly smooth ✓.
+
+**Each phase:** 10 A for a third of the time, 5 A for two thirds: rms √(100/3 + 50/3) = 7.07 ✓ = 141.4/20.
+
+**Switch:** half of the time: 5 A rms.
+
+**Fundamental share:** 91%.
+
+**In 120° mode:** 300²/40 = 2.25 kW ✓ ¾.
+
+**Delta with 20 Ω each:** three times: 9 kW: star-delta.
+
+**General line:** star 180°: 2V²/(3R); star 120°: V²/(2R); delta 180°: 2V²/R ✓ three formulas for this whole question family.
 :::remember **1.5R across V: P = V²/1.5R.**
 ```
 
@@ -164,6 +252,22 @@ $V_L^2 = \dfrac23 \times 600^2 = 240\,000$ V²
 $240\,000/30 = 8000$ W
 :::answer
 Three resistors: **24 kW**. (Same as $2V_{dc}^2/R = 2 \times 360\,000/30$.)
+:::more **Each resistor stands directly between two poles.**
+
+**Wrong turns**
+- 600²/30 · 3 = 36 kW: as if the voltage were there all the time: it is there ⅔ of the time ✓: 36 · ⅔ = 24: the quickest way!
+- 600²/45 = 8 kW: treated as a star.
+- 0.78 used: 21.9 kW.
+
+**Second way:** delta 30 = star 10: 600²/15 = 24 kW ✓.
+
+**dc current:** 40 A.
+
+**Resistor current rms** 16.3 A; line √3 · 16.3 = 28.3 ✓ (three-phase waves without triplens: √3 holds).
+
+**At each moment:** two resistors parallel to the dc, the third shorted (both ends on the same rail) ✓: R/2 = 15 Ω: 24 kW constant. Lovely picture: check it in the interval table.
+
+**From mains:** 40 A dc: 32 A line current of the rectifier.
 :::remember **P = 3·(0.816V)²/R = 2V²/R.**
 ```
 
@@ -185,6 +289,24 @@ $X_h = hX_1$
 $I_h = \dfrac{\alpha_hV_1}{hX_1}$
 :::answer
 $\dfrac{\alpha_h}{h}$ times the fundamental current, option **(D)**.
+:::more **A heavy door swings with the slow push, not with the quick knocking.**
+
+**Wrong turns**
+- α_h · h.
+- α_h.
+- α_h/h².
+
+**For the six-step wave** α_h = 1/h: current 1/h²: 5th 4%, 7th 2% ✓.
+
+**THD of current:** about 4.6% against 31% of the voltage.
+
+**Motor as a load:** for harmonics it is nearly a pure (leakage) inductance of about 0.2 pu, while the fundamental sees 1 pu: so the 5th current is 0.2/(5 · 0.2) = 20% of rated ✓: larger than the formula with one L says.
+
+**Capacitive load:** α_h · h: grows: square wave on a capacitor: spikes ✓ mirror question.
+
+**Resistive:** α_h.
+
+**A quick unit check** decides: at h = 1 all are 1.
 :::remember **I_h = α_h/h.**
 ```
 
@@ -230,6 +352,29 @@ $2 \times 20 = 40\ \Omega$ across 600 V
 $600/40 = 15$ A; $P = 600 \times 15$
 :::answer
 **9 kW** (official range 8.5 to 9.5), the same at every instant. (180° mode would give $600^2/30 = 12$ kW.)
+:::more **In a team of three, one always rests.**
+
+**Wrong turns**
+- 12 kW.
+- 600²/20 = 18 kW: one resistor alone across the dc.
+- (0.707 · 600)² · 3/20 = 27: line formula wrongly used.
+
+**Phase rms:** ±300 V for ⅔ of the time: 300 · 0.816 = 245 V: 3 · 245²/20 = 9 kW ✓.
+
+**Compare**
+
+| | 180° | 120° |
+|---|---|---|
+| phase rms | 0.471 V | 0.408 V |
+| line rms | 0.816 V | 0.707 V |
+| power, star R | V²/1.5R | V²/2R |
+| safety against shoot-through | dead time needed | 60° pause built in |
+
+✓.
+
+**Phase wave** at 120° is a 120° pulse, the line wave has six steps: exactly exchanged against 180° mode: a pretty MCQ.
+
+**Brushless dc motors** run so: two phases carry, the third is used to sense the position ✓.
 :::remember **P = V²/2R.**
 ```
 
@@ -257,6 +402,25 @@ $m_a = 0.8/1 = 0.8$
 $0.8 \times \dfrac{600}{2} = 240$ V
 :::answer
 $240/\sqrt2 = $ **169.71 V**, option (A). (The 40 Hz and 10 kHz do not change the size.)
+:::more **Three amplifiers, each with half of the supply up and half down.**
+
+**Wrong turns**
+- 480/√2 = 339: whole 600.
+- 240: the peak.
+- 294: line rms (√3 · 169.7).
+- 0.8 · 0.45 · 600 = 216.
+
+**Line rms:** 0.612 · m · V_dc = 294 V ✓ formula in books.
+
+**Speed:** 40 Hz, 4 poles: 1200 rpm; V/f: 294/40 = 7.35 V/Hz: a 368 V, 50 Hz machine; at 50 Hz one would want m = 1 ✓.
+
+**How to get 415 V from 600 V:** needs m = 1.13: third harmonic injection.
+
+**What does the motor hear?** 10 kHz whine; current nearly a sine.
+
+**Pulse number:** 10,000/40 = 250 per cycle.
+
+**Trick numbers:** 169.71 = 120√2 ✓.
 :::remember **V_ph,rms = m·V/(2√2).**
 ```
 
@@ -274,6 +438,27 @@ $V_{ph} = \dfrac{5000}{3 \times 10} = 166.7$ V rms, peak $166.7\sqrt2 = 235.7$ V
 $m_a = \dfrac{235.7}{1000/2}$
 :::answer
 **0.47.** (The signs of P and Q say which way power flows; they do not change the voltage needed.)
+:::more **From the bill (VA) to the tariff (m).**
+
+**Wrong turns**
+- 5000/(√3 · 10) = 289 V taken as phase.
+- m = 235.7/1000 = 0.24.
+- 4000 W only.
+- rms used: 0.33.
+
+**Signs:** −4000: power goes into the converter (it rectifies: charging); −3000: it takes VARs as well ✓: they do not change |S|.
+
+**Line voltage:** 289 V.
+
+**Where else?** Solar inverter, STATCOM (P = 0): the same four steps.
+
+**Largest S with 10 A at m = 1:** 353.6 V · 3 · 10 = 10.6 kVA.
+
+**Rounding:** 0.4714 → "0.47" ✓ two decimals: exactly √2/3: chance.
+
+**Angle:** tan⁻¹(3/4): inside the third quadrant: 216.9°.
+
+**Two-step rule:** S = 3VI*, then peak = m V_dc/2.
 :::remember **S = 3VI → V → peak → ÷ V_dc/2.**
 ```
 
@@ -302,6 +487,24 @@ $X_s = 2\pi \times 50 \times 0.005 = 1.571\ \Omega$; $I_sX_s = 35.7$ V, at 90°
 $\tan\delta = 35.7/220 = 0.162$
 :::answer
 $\delta = $ **9.2°** (official range 9.1 to 9.3). The 400 V and 20 kHz are not needed.
+:::more **A right triangle again:** 220 along, 35.7 upright.
+
+**Wrong turns**
+- sin δ = 0.162: 9.3: still in the range by luck.
+- Peak and rms mixed.
+- 400 V used.
+
+**Converter voltage:** √(220² + 35.7²) = 222.9 V rms, 315 V peak: m = 315/400 = 0.79 ✓ next question of the pair.
+
+**Lag or lead?** Charging: power into the converter: its voltage **lags** the mains ✓.
+
+**Power check:** 220 · 222.9 · sin 9.2°/1.571 = 4990 W ✓.
+
+**Discharging:** the same with δ = −9.2°, current turned: vehicle-to-grid.
+
+**If only the size of the voltage is raised:** VARs are sent: δ for P, size for Q: like a synchronous machine ✓ the best thought of this lesson.
+
+**Smaller L:** smaller angle, more ripple.
 :::remember **tan δ = IX/V.**
 ```
 

@@ -20427,6 +20427,23 @@ $0.1 / 2 = 0.05$ H
 :::step Fraction reaching coil 2: $\phi_{21}/\phi_1$
 $0.5/0.8 = 0.625$
 :::answer $\ans{M = 50\ \text{mH}}$; 62.5 % of coil 1''s flux reaches coil 2. Sense check: if coil 1''s current changes at 10 A/s, coil 2 gets $0.05 \times 10 = 0.5$ V without any wire joining them.
+:::more **A singer and a listener next door:** M says how much of the song is heard for each breath.
+
+**Wrong turns**
+- φ₁ = 0.8 mWb used: M = 80 mH: only the flux that **arrives** counts.
+- N₁ in place of N₂.
+- 0.625 given as k: it is only the share from coil 1''s side (k₁).
+
+**k is the mean of two shares:** k = √(k₁k₂), where k₂ is the share of coil 2''s flux that reaches coil 1. For coils of similar shape both are equal, then k = 0.625.
+
+**The same M from the other side:** M₁₂ = M₂₁, always, even when a small coil sits inside a large one. So choose the direction in which the flux is easy: current in the long coil, flux through the short one.
+
+**Change one thing**
+- N₂ doubled: M doubled.
+- Current doubled: flux doubled, M the same: M belongs to the shape, not to the current.
+- Iron core in place of air: M hundreds of times larger, until it saturates.
+
+**Where it is met:** a phone on its charging plate: two flat coils, k about 0.5; a transformer: k = 0.98 and more.
 :::remember **M = N₂φ₂₁/i₁.**
 ```
 
@@ -20468,6 +20485,26 @@ $\sqrt{36} = 6$ mH
 :::step $M = k\sqrt{L_1L_2}$
 $0.5 \times 6 = 3$ mH
 :::answer $\ans{M = 3\ \text{mH}}$. Sense check: $M$ is less than $\sqrt{L_1L_2} = 6$ mH, as it must be.
+:::more **Two friends can share at most what both have.**
+
+**Wrong turns**
+- 0.5 · 36 = 18: root forgotten.
+- 0.5 · (4 + 9)/2 = 3.25: ordinary mean instead of the root of the product.
+- 12: divided by k.
+
+**Pick numbers that are squares:** 4 and 9, 1 and 4, 2 and 8 (4): GATE and APSC do so nearly always. If the root is ugly, read the data again.
+
+**Why the root?** L₁ ~ N₁², L₂ ~ N₂², M ~ N₁N₂: so M² = L₁L₂ for full coupling ✓.
+
+**Table for this pair**
+
+| k | M | aiding | opposing |
+|---|---|---|---|
+| 0 | 0 | 13 | 13 |
+| 0.5 | 3 | 19 | 7 |
+| 1 | 6 | 25 | 1 |
+
+At k = 1 opposing: (3 − 2)² = 1: √L₁ and √L₂ subtract: not zero, since the coils are unequal ✓. With equal coils it would be exactly 0: a coil wound "forth and back": used for wire resistors without inductance.
 :::remember **M = k√(L₁L₂).**
 ```
 
@@ -20482,6 +20519,27 @@ $\sqrt{0.16} = 0.4$ H
 :::step $k = M/\sqrt{L_1L_2}$
 $0.3/0.4 = 0.75$
 :::answer $\ans{k = 0.75}$, a tightly coupled pair. If someone claimed $M = 0.5$ H for these coils, you would know at once it is impossible ($0.5 > 0.4$).
+:::more **What part of the possible friendship is really there?**
+
+**Wrong turns**
+- 0.3/0.16 = 1.9: no root: above 1: an alarm.
+- 0.3/0.5 = 0.6: mean of the L''s.
+- 0.09/0.16 = 0.5625: that is k².
+
+**What is k² good for?** It appears in all energy and short-circuit questions: L seen with a shorted secondary = L₁(1 − k²) = 0.2 · 0.4375 = 87.5 mH. So k can be **measured** with one meter: open: L₁; shorted: L₁(1 − k²).
+
+**Leakage part:** 1 − k² = 44%.
+
+**Which k where?**
+
+| | k |
+|---|---|
+| radio IF coils | 0.01 to 0.05 |
+| wireless charger | 0.3 to 0.6 |
+| air coils side by side | 0.1 to 0.3 |
+| power transformer | 0.98 to 0.998 |
+
+**Impossible data:** M > √(L₁L₂) would give a negative stored energy for some currents: a machine that makes energy from nothing ✓ that is the proof of k ≤ 1.
 :::remember **k > 1: impossible, check the numbers.**
 ```
 
@@ -20553,6 +20611,23 @@ $\dfrac{di_1}{dt} = 2 \times 100\cos 100t = 200\cos 100t$ A/s
 :::step Multiply by $M$
 $v_2 = 0.1 \times 200\cos 100t = 20\cos 100t$ V
 :::answer $\ans{v_2 = 20\cos 100t\ \text{V}}$. Check with phasors: $\omega M = 100 \times 0.1 = 10\ \Omega$; $|V_2| = \omega M|I_1| = 10 \times 2 = 20$ V ✓. The voltage leads the current by 90°, as for any inductive voltage.
+:::more **A tap on one drum makes the other sound,** though nobody touches it.
+
+**Wrong turns**
+- 20 sin 100t: not differentiated.
+- 0.2 sin: M · i.
+- L₂ di₂/dt searched for: coil 2 carries nothing.
+- Minus sign: only if v₂ is measured + at the undotted end.
+
+**The sign in one picture:** both dots have the same polarity at each moment, when only one coil is driven ✓.
+
+**Coil 1''s own voltage** is L₁ · 200 cos 100t: with L₁ = 0.4 H: 80 V: ratio v₂/v₁ = M/L₁ = ¼: only for full coupling is this N₂/N₁.
+
+**At t = 0:** the current is zero, but its change is greatest: 20 V. At the peak of the current: 0 V.
+
+**With dc:** nothing: except at switching on and off: this is how a car''s ignition coil makes 20 kV from 12 V.
+
+**How are dots found in the lab?** Battery on coil 1, a dc voltmeter on coil 2: at switching on it kicks positive if its + lies at the dot.
 :::remember **Current into the dot: plus at the other dot.**
 ```
 
@@ -20599,6 +20674,25 @@ $L = 310/2 = 155\ \mu$H
 :::step $k = M/\sqrt{L_1L_2} = M/L$ (equal coils)
 $35/155 = 0.23$
 :::answer $\ans{M = 35\ \mu\text{H}}$, $k \approx 0.23$ (loosely coupled). Trap: dividing the difference by 2 gives 70 µH, which is wrong.
+:::more **Two men in one boat:** once they row together, once against each other: the difference shows the strength of the second one, fourfold.
+
+**Wrong turns**
+- 70: ÷ 2.
+- 140.
+- L = 310: sum of both coils.
+- k = 35/310.
+
+**In formulas:** (L₁ + L₂ + 2M) − (L₁ + L₂ − 2M) = 4M ✓: each connection contains M twice, since each coil feels the other.
+
+**For three figures out of two readings** the word "identical" is needed; without it only L₁ + L₂ is known.
+
+**Which connection is which?** The larger one is aiding: current enters both dots.
+
+**Smallest possible reading:** never negative: 240 > 0 ✓: gives M ≤ (L₁ + L₂)/2.
+
+**In the lab** this is the standard method: an LCR meter, two readings, one minute. The coils must not be moved between the readings: M depends on the distance.
+
+**With reactances:** at 50 Hz: X = 0.119 and 0.075 Ω: difference ÷ 4ω.
 :::remember **M = difference ÷ 4.**
 ```
 
@@ -20617,6 +20711,22 @@ $6 + 4 + 4.90 = 14.9$ mH
 :::step $L_{opp} = L_1 + L_2 - 2M$
 $6 + 4 - 4.90 = 5.10$ mH
 :::answer $\ans{L_{aid} = 14.9\ \text{mH},\ L_{opp} = 5.1\ \text{mH}}$. Check: $(14.9 - 5.1)/4 = 2.45$ mH $= M$ ✓.
+:::more **The same pair, once as friends and once as rivals.**
+
+**Wrong turns**
+- M added once: 12.45.
+- k · (6 + 4)/2 = 2.5: near, but by luck.
+- 5.1 rejected "since smaller than one coil": allowed.
+
+**Can the opposing value fall below the smaller coil?** Yes, here 5.10 > 4; for k = 0.9: M = 4.41: 1.18 mH ✓.
+
+**Energy at 2 A:** aiding ½ · 14.9 · 4 = 29.8 mJ; opposing 10.2.
+
+**An old use, the variometer:** one coil turned inside the other: k goes from +0.5 to −0.5, L smoothly from 14.9 to 5.1 mH: tuning without a variable capacitor.
+
+**With three coils** in one line: L = ΣL ± 2ΣM for each pair ✓: three pairs: a frequent MSQ: draw a table of the pairs and write + if both currents enter the dots (or both leave), else −.
+
+**Check by the mean:** (14.9 + 5.1)/2 = 10 = L₁ + L₂ ✓.
 :::remember **Check: (aid − opp)/4 = M.**
 ```
 
@@ -20662,6 +20772,22 @@ $6 + 4 + 4 = 14$ mH
 :::step $L_{opposing}$
 $20/14 = 1.43$ mH
 :::answer $\ans{3.33\ \text{mH (aiding)},\ 1.43\ \text{mH (opposing)}}$. Compare with no coupling: $24/10 = 2.4$ mH. Aiding raises it, opposing lowers it, just as in series ✓.
+:::more **Two doors side by side whose hinges are connected:** pushing one also moves the other.
+
+**Wrong turns**
+- 24/10 only.
+- Signs in the bottom exchanged: −2M belongs to **aiding** here: in series it was +2M. Easy to mix.
+- Top without −M².
+
+**Limit check:** two equal coils with k = 1 aiding: L₁ = L₂ = M: 0/0: think: it is just one coil with thicker wire: L ✓. Opposing: 0 ✓.
+
+**Derivation in two lines:** V = L₁a + Mb = Ma + L₂b (a, b = the rates of change): solve: a + b = V(L₁ + L₂ − 2M)/(L₁L₂ − M²) ✓.
+
+**With the T picture:** (4 ∥ 2) + 2 = 1.333 + 2 = 3.333 ✓ (L₁ − M = 4, L₂ − M = 2, M = 2): no formula necessary.
+
+**How are the currents shared?** Inversely to L − M: 2 mH arm takes twice: 1 : 2.
+
+**In transformers in parallel** with wrong dots: the denominator story in practice: a huge circulating current: always check polarity before connecting.
 :::remember **(L₁L₂ − M²)/(L₁ + L₂ ∓ 2M).**
 ```
 
@@ -20722,6 +20848,22 @@ $5 + 1.8 + 3 = 9.8$ J
 :::step Opposing: subtract the mutual part
 $5 + 1.8 - 3 = 3.8$ J
 :::answer $\ans{9.8\ \text{J aiding},\ 3.8\ \text{J opposing}}$. Check $k$: $\sqrt{0.4\times0.9} = \sqrt{0.36} = 0.6$, so $k = 0.3/0.6 = 0.5 \le 1$, and the opposing energy stays positive ✓.
+:::more **A common savings account:** besides the two own amounts there is one that belongs to both.
+
+**Wrong turns**
+- ½M i₁i₂: the ½ is wrong here: M appears twice in building up, ½ + ½.
+- ½ · (total L) · (total i)²: currents of different coils do not add.
+- 3 J counted for each coil.
+
+**Why no ½?** Bring up i₁ first: 5 J. Then i₂: 1.8 J for itself, and while it grows it induces M di₂/dt in coil 1, where the full 5 A already flow: M i₁i₂ ✓.
+
+**Smallest energy:** for given i₁ choose i₂ = −M i₁/L₂ = −1.67 A: 5 − 1.25 = 3.75 J = ½L₁(1 − k²)i₁² ✓: the shorted-secondary value again.
+
+**Never negative** as long as k ≤ 1 ✓.
+
+**Force between the coils:** F = i₁i₂ dM/dx: coils with aiding fluxes pull each other: that is the electrodynamic instrument and the maglev train.
+
+**Units:** H · A² = J ✓.
 :::remember **½L₁i₁² + ½L₂i₂² ± Mi₁i₂.**
 ```
 
@@ -20765,6 +20907,23 @@ $6 + 1.333 = 7.333$ mH
 :::step Second way: $L_1 - M^2/L_2$
 $10 - 16/6 = 10 - 2.667 = 7.333$ mH
 :::answer $\ans{L_{in} = 7.33\ \text{mH}}$ both ways ✓. Third check: $k^2 = 16/60 = 0.267$, and $10\times(1 - 0.267) = 7.33$ mH ✓.
+:::more **A quiet neighbour who pushes back:** the shorted coil makes the first one feel smaller.
+
+**Wrong turns**
+- 10: "nothing connected to coil 1".
+- 10 − 4 = 6: one arm only.
+- 6 + 2 + 4 = 12.
+- Dots opposite: M → −4: arms 14, 10, −4: (10 ∥ −4) = −6.67: 7.33 ✓ the same: the dots do not matter for a short.
+
+**Meaning:** this is the leakage inductance of a transformer, measured in the short-circuit test: small for good coupling: with k = 0.99: 2% of L₁.
+
+**With coil 2 open:** 10 mH. So open/short ratio gives k² = 1 − 7.33/10 ✓ the simplest measurement of k.
+
+**With a resistor instead of the short:** something between, plus a real part: next lesson''s reflected impedance.
+
+**Why does T work?** Because the three coils give the same two equations as the pair. A negative arm (if M > L₂) is only arithmetic, no real coil.
+
+**At 50 Hz:** 2.3 Ω instead of 3.14.
 :::remember **Shorted: L₁(1 − k²).**
 ```
 
@@ -20819,6 +20978,22 @@ $0.49 + 0.01 = 0.5$
 $0.5 \times 8 = 4$ W
 :::answer $\ans{I_1 = 2\angle{-53.1^\circ}\ \text{A},\ I_2 = 0.707\angle{-8.1^\circ}\ \text{A},\ P_{R_2} = 4\ \text{W}}$.
 Power check: the source gives $\text{Re}(V_sI_1^*) = 10 \times 1.2 = 12$ W. $R_1$ takes $|I_1|^2R_1 = 4\times2 = 8$ W and $R_2$ takes 4 W: $8 + 4 = 12$ W ✓. The coupled coils take no real power; they only pass it across.
+:::more **Two rooms with one drum between them:** each has its own rules (KVL), only the drum''s sound passes.
+
+**Wrong turns**
+- + j4 in both equations: fits other current directions: then I₂ only changes its sign, the powers stay ✓.
+- One + and one −: always wrong: the two mutual terms are equal.
+- j4 · j4 = +16.
+
+**Quick way by reflection:** Z = 2 + j5 + 16/(8 + j8) = 2 + j5 + (1 − j1) = 3 + j4 = 5∠53.1° ✓: I₁ = 2∠−53.1° A; |I₂| = 4 · 2/11.31 = 0.707 A; P in R₂ = 0.5 · 8 = 4 W; in R₁ = 8 W; source: 10 · 2 · 0.6 = 12 W ✓.
+
+**So for two loops:** reflection takes one minute, the matrix three. For three loops or a common wire: matrix.
+
+**What the reflected part says:** 1 Ω: the power that crosses: 2² · 1 = 4 W ✓; −j1: an inductive secondary appears capacitive.
+
+**Direction check:** power leaves coil 1 and arrives in R₂; the pair itself keeps nothing.
+
+**With ωM = 8:** 64/(8 + j8) = 4 − j4: total 6 + j1: more power crosses: not always so: there is a best M.
 :::remember **One in, one out of the dot: −jωM.**
 ```
 
@@ -21307,6 +21482,22 @@ $222/500 = 0.444$ V per turn
 :::step $V_2$ = volts per turn × $N_2$
 $0.444 \times 100 = 44.4$ V
 :::answer $\ans{V_1 = 222\ \text{V},\ V_2 = 44.4\ \text{V}}$. Check with the ratio: $n = 100/500 = 0.2$, and $0.2 \times 222 = 44.4$ V ✓.
+:::more **A wage per hour, the same for all:** who works 500 hours gets 222, who works 100 gets 44.4.
+
+**Wrong turns**
+- 2 mWb taken as rms: ×√2 confusion: 4.44 already holds the peak: 2πf/√2 = 4.44f ✓.
+- V₂ = 5 · 222: turned round.
+- mWb as Wb.
+
+**Where from:** v = N dφ/dt: peak Nωφ_m; rms ÷ √2 ✓.
+
+**At 60 Hz with the same voltage:** the flux falls to 1.67 mWb: less iron: aircraft use 400 Hz to save weight.
+
+**The flux is ruled by the voltage,** not by the load: V fixed → φ_m fixed: from no load to full load the core works the same: so iron loss is constant ✓ a key fact of the transformer chapter.
+
+**Design rule:** about 1 V per turn for small ones of 1 kVA, 20 to 50 V per turn for large.
+
+**On dc:** f = 0: no voltage against the source: only the winding''s resistance: it burns ✓ a well-known MCQ.
 :::remember **V = 4.44 f N Φ. Volts per turn are equal.**
 ```
 
@@ -21344,6 +21535,22 @@ $230 \times 0.1 = 23$ W
 :::step Power out
 $11.5 \times 2 = 23$ W
 :::answer $\ans{V_2 = 11.5\ \text{V},\ I_1 = 0.1\ \text{A}}$, 23 W on both sides ✓. The low-voltage side always carries the bigger current, which is why it has the thicker wire.
+:::more **Changing a banknote into coins:** more pieces, the same value.
+
+**Wrong turns**
+- I₁ = 2/0.05 = 40 A.
+- V₂ = 230/0.05 = 4600.
+- 23 W and 460 W on two sides: any difference shows a slip ✓.
+
+**Check by ampere-turns:** 1000 · 0.1 = 50 · 2 = 100 ✓: the two always balance: the rule behind I₁ = nI₂.
+
+**The load:** 11.5/2 = 5.75 Ω; seen from the primary 5.75 · 400 = 2300 Ω: 230/2300 = 0.1 A ✓ third way.
+
+**Wire:** the current is 20 times larger, so the copper area too: thick wire and few turns: one can tell the sides by eye.
+
+**What a real one adds:** magnetising current (even without load) and a few per cent of voltage drop.
+
+**Why does the grid use high voltage?** The same power with less current: loss I²R: 20 times the voltage, 400 times less loss.
 :::remember **V with N, I against N.**
 ```
 
@@ -21373,6 +21580,25 @@ $V_2 = -200$ V
 :::step As a phasor
 $200\angle180^\circ$ V
 :::answer $\ans{V_2 = 200\angle 180^\circ\ \text{V}}$. Same size, opposite phase. The power delivered to a load is unaffected.
+:::more **A glove turned inside out:** same size, other hand.
+
+**Wrong turns**
+- 200∠0°: dot not looked at.
+- 12.5: ratio turned.
+- Current sign forgotten: with V₂ + at the undotted end also I₂ = −I₁/n if it leaves the + end.
+
+**Rule in one line:** V₂/V₁ = +n if both + signs lie at dots (or both at undotted ends), else −n. I₂/I₁ = −1/n if both enter the dots, else +1/n ✓.
+
+**When does the sign matter?**
+- Two windings in series: 200 + 200 or 0.
+- Parallel transformers: wrong polarity = short circuit.
+- Autotransformer: adding or bucking.
+- Feedback in switching supplies: flyback or forward.
+For a single load: not at all.
+
+**In three-phase:** 180° becomes the "clock number": Dy11 and Dy1.
+
+**Mental test:** draw a small wave at both dots rising at the same moment ✓.
 :::remember **Wrong end: 180°.**
 ```
 
@@ -21410,6 +21636,24 @@ $n = 0.1$, so $N_2/N_1 = 0.1$
 :::step Flip to get $N_1 : N_2$
 $N_1/N_2 = 1/0.1 = 10$
 :::answer $\ans{N_1 : N_2 = 10 : 1}$ (step-down). Check: $8 \times 10^2 = 800\ \Omega$ ✓. The speaker sits on the side with fewer turns, so it looks bigger from the side with more turns. This gives maximum power transfer (impedance matching), as we see below.
+:::more **Bicycle gears:** a small push over a long way becomes a strong push over a short one.
+
+**Wrong turns**
+- 100 : 1: root forgotten.
+- 1 : 10: turned: 0.08 Ω would appear.
+- 792 Ω in series: matches, but the speaker gets 1% of the power.
+
+**Which side has more turns?** The side with the higher impedance ✓ always.
+
+**Voltages:** amplifier 100 V, 125 mA ↔ speaker 10 V, 1.25 A: 12.5 W on both.
+
+**Without the formula:** 10 : 1 makes voltage 10 times, current a tenth: V/I 100 times ✓.
+
+**Other places:** antenna 75 Ω ↔ 300 Ω cable: 1 : 2 "balun"; ultrasonic heads; moving-coil record player.
+
+**The limit:** a transformer has a frequency range: below it the magnetising inductance shorts the signal, above it the leakage blocks: hi-fi transformers are therefore large and dear.
+
+**At dc or for batteries** one needs a converter: its duty ratio plays the part of n.
 :::remember **Ratio = √(large ÷ small).**
 ```
 
@@ -21422,6 +21666,22 @@ $5$
 :::step $Z_{in} = a^2Z_L$
 $25 \times 10 = 250\ \Omega$
 :::answer $\ans{Z_{in} = 250\ \Omega}$. Sense check: the primary has more turns, so the load must look bigger from there ✓.
+:::more **Looking through a telescope from the right end:** things appear larger.
+
+**Wrong turns**
+- 50: once 5.
+- 0.4: looked from the wrong side.
+- 10 + something: an ideal transformer adds nothing itself.
+
+**Check with currents:** 250 V at the primary: 50 V at the secondary, 5 A; primary 1 A: 250/1 = 250 Ω ✓.
+
+**A source resistance the other way:** 25 Ω in the primary appears as 1 Ω at the secondary ✓.
+
+**In pu:** the same number on both sides: this is why power engineers use it: 10 Ω and 250 Ω are both e.g. 0.05 pu.
+
+**R, X, Z all with a²; Y with 1/a²; C with 1/a²** ✓ next example.
+
+**In the exam** "5 : 1 step-down" fixes which side is large; "1 : 5" with a load on the 5-side gives 0.4 Ω. Write N₁ and N₂ at the coils before you calculate.
 :::remember **From the side with more turns: larger.**
 ```
 
@@ -21434,6 +21694,22 @@ $2^2 = 4$
 :::step A capacitor reflects as $n^2C$
 $4 \times 10 = 40\ \mu$F
 :::answer $\ans{40\ \mu\text{F}}$. Check with impedance: the impedance becomes $1/4$, and a capacitor with $1/4$ of the impedance has 4 times the capacitance ✓. (Trap: answering $10/4 = 2.5\ \mu$F.)
+:::more **Behind this lens large becomes small,** except for capacitors, which are counted upside down.
+
+**Wrong turns**
+- 2.5: rule for ohms used on farads.
+- 20: once 2.
+- 5.
+
+**Charge view:** 1 V at the primary makes 2 V at the capacitor: charge 20 µC there; the primary current is twice the secondary''s: 40 µC per volt ✓.
+
+**Energy view:** ½C′V² = ½C(2V)² → C′ = 4C ✓ the shortest proof; also for L: ½L′I² = ½L(I/2)²: L/4.
+
+**Use:** a small capacitor for high voltage is cheaper than a large one for low voltage: in resonant converters and induction heaters the capacitor is put behind a step-up transformer.
+
+**Resonance with a coil of 2.5 mH at the primary:** C′ = 40 µF: ω₀ = 3162 rad/s ✓ a likely 2-mark extension.
+
+**1 : 2 the other way:** C on the primary seen from the secondary: C/4.
 :::remember **C goes the other way: n²C.**
 ```
 
@@ -21485,6 +21761,24 @@ $4 \times 1 = 4\ \Omega$
 :::step Secondary loop impedance and current
 $4 + 20 + j32 = 24 + j32$, size $\sqrt{576 + 1024} = 40\ \Omega$; $\;I_2 = 200/40 = 5$ A ✓
 :::answer $\ans{I_1 = 10\angle{-53.1^\circ}\ \text{A},\ I_2 = 5\angle{-53.1^\circ}\ \text{A},\ P_L = 500\ \text{W}}$. A third check: the reflected load''s resistance carries $I_1$, and $10^2 \times 5 = 500$ W ✓. The power is the same whichever side you calculate on, because the ideal transformer loses nothing.
+:::more **Two languages, one story:** told from the left or from the right it must end the same.
+
+**Wrong turns**
+- R_s also divided by 4 while the load is moved too: move only one side.
+- I₂ = 20 A.
+- P with |Z| = 37.7 Ω.
+
+**When which side?** Bring everything to the side where the question is asked: I₂ or P_L asked: secondary side.
+
+**All powers:** source 100 · 10 · 0.6 = 600 W = 100 (R_s) + 500 ✓.
+
+**Load voltage:** 5 · 37.7 = 188.7 V.
+
+**Best n for this load?** Only the size can be fitted: |Z_L|/n² = R_s: n = √37.7 = 6.1: P = then (100²)(0.53)/((1.53)² + 0.85²) = 1730 W ✓ far more: matching pays.
+
+**With dots opposite:** I₂ turned by 180°, everything else equal ✓.
+
+**In the exam** do the second side only as a check if time is left; the power check is quicker.
 :::remember **Z over, solve, then I and V back.**
 ```
 
@@ -21525,6 +21819,22 @@ $0.0248^2 \times 8 = 0.000613 \times 8 = 0.0049$ W
 :::step Compare
 $0.125/0.0049 \approx 25$
 :::answer $\ans{n = 0.1\ (N_1 : N_2 = 10 : 1),\ P_{max} = 0.125\ \text{W}}$. Connected directly, the speaker gets only 0.0049 W, about 25 times less. That is why audio amplifiers with valves used an output transformer.
+:::more **A hand crank for a strong man and a weak wheel:** without gears he only turns in the air.
+
+**Wrong turns**
+- 0.5 W: V²/R_s: the quarter forgotten.
+- n = 100.
+- 20²/8 = 50 W: source resistance ignored.
+
+**Efficiency at the match:** 50%: 0.125 W are lost in the 800 Ω too.
+
+**In decibels:** 10 log(0.125/0.0049) = 14 dB: clearly louder.
+
+**Values at the match:** I₁ = 12.5 mA, V₁ = 10 V; speaker 1 V, 125 mA ✓ 0.125 W.
+
+**Modern amplifiers** have an output resistance near 0.01 Ω: they need no matching; the speaker then gets V²/8: "voltage drive": there maximum power transfer is **not** wanted. So the theorem is for sources whose R_s cannot be changed: antennas, sensors, valves.
+
+**Off by a factor of 2 in n?** n = 0.05 → 3200 Ω: P = 64%: the maximum is flat: it need not be exact ✓.
 :::remember **Without it: 25 times less.**
 ```
 
@@ -21553,6 +21863,25 @@ $8/a^2 = 2 \times 0.25 = 0.5$
 :::step Solve for $a$
 $a^2 = 8/0.5 = 16$, so $a = 4$
 :::answer $\ans{a = 4,\ b = 0.5}$. Check: $8/16 = 0.5\ \Omega$; middle $= 0.5 + j5$; divided by $0.25$ gives $2 + j20$; add $-j20$: $Z_{in} = 2\ \Omega$ ✓. (This is exactly the method of the GATE 2015 question on this chapter, with different numbers.)
+:::more **Peeling an onion from the far end:** each layer changes what lies inside it.
+
+**Wrong turns**
+- Started at the left.
+- The 5 Ω of the coil not divided by b².
+- a² = 8/2: b forgotten.
+- j20 and −j20 with equal signs.
+
+**Two unknowns, two conditions** ✓: imaginary part gives b, real part a: always first the imaginary one, since it holds only one unknown.
+
+**Power:** with 10 V at the input: 5 A and 50 W. Follow the current: 5 A, then 5/0.5 = 10 A in the coil, then 10/4 = 2.5 A in the 8 Ω: 2.5² · 8 = 50 W ✓.
+
+**At another frequency** the balance is lost: e.g. 2000 rad/s: −j10 + j40: +j30: a resonant circuit through a transformer: narrow band.
+
+**Meaning:** an impedance-matching network: antenna tuner.
+
+**Exam time:** 3 minutes: write each step as a complex number, not as a formula.
+
+**General:** Z behind 1 : n seen from the left is Z/n² ✓ apply it as often as there are transformers.
 :::remember **Real and imaginary part: one equation each.**
 ```
 
@@ -21606,6 +21935,20 @@ $-16.26^\circ$
 $25 \times 6 = 150$ W
 :::answer $\ans{Z_{in} = 6 + j8\ \Omega,\ I_1 = 5\angle{-53.1^\circ}\ \text{A},\ I_2 = 5\angle{-16.3^\circ}\ \text{A},\ P_L = 150\ \text{W}}$.
 Checks: $k = 10/\sqrt{16 \times 8} = 10/11.3 = 0.88$, below 1 ✓. Power in $= \text{Re}(Z_{in})|I_1|^2 = 6 \times 25 = 150$ W, all of it reaching the load since there is no winding resistance ✓. The inductive secondary reflected as $-j8$, capacitive ✓.
+:::more **An echo from the other room:** the first loop hears the second one, but mirrored.
+
+**Wrong turns**
+- Z_R = 6 + j8: conjugate forgotten: total 6 + j24.
+- ωM added in series with ωL₁.
+- I₂ from a turns ratio: this is no ideal transformer.
+
+**Power in:** 50 · 5 · cos 53.13° = 150 W ✓ = power in 6 Ω: the pair is lossless.
+
+**Turned over:** Z_R = (ωM)²/Z₂₂: small Z₂₂ (short) → large Z_R; open secondary → 0 ✓ the opposite of an ideal transformer, where a short gives a short. How do both fit? With the short: Z_in = j16 + 100/j8 = j3.5: small ✓ as it should.
+
+**Limit to the ideal:** k = 1 and L very large: Z_in → Z_L/n² ✓.
+
+**A resonance trick:** a capacitor −j8 in the secondary: Z₂₂ = 6: Z_R = 16.7 Ω real: wireless charging: both sides tuned, so that even at small k much power crosses ✓.
 :::remember **Z_R = ω²M²/Z₂₂.**
 ```
 
@@ -22019,6 +22362,22 @@ $V_1 = 50\times I_2$, so $Z_{12} = 50\ \Omega$
 :::answer
 $\ans{Z_{11} = 60\ \Omega,\ Z_{12} = Z_{21} = 50\ \Omega,\ Z_{22} = 55\ \Omega}$.
 Sense check: $Z_{12} = Z_{21}$, as it must be for a network of plain resistors (see reciprocity below). The common trap is $Z_{12} = 55$: adding the output arm, which carries no current when the output is open.
+:::more **A box with two doors:** knock at one door and listen at both.
+
+**Wrong turns**
+- Z₁₂ = 55 or 60: an arm without current has no drop.
+- Z₁₁ = 10 + 50 ∥ 5 = 14.5: port 2 shorted instead of open.
+- Z₂₂ = 15: 10 and 5 in line.
+
+**At first sight:** T: the shunt arm is Z₁₂; what is left over at each side is the series arm ✓. Backward too: given Z = [60, 50; 50, 55]: T with 10, 50, 5 in three seconds.
+
+**What may be negative?** Z₁₁ − Z₁₂ < 0 is possible in ac or with sources: then no T of plain resistors exists.
+
+**A test by numbers:** I₁ = 1 A, I₂ = 0: V₁ = 60 V, V₂ = 50 V ✓. Both currents 1 A: V₁ = 110, V₂ = 105.
+
+**Change one thing:** shunt arm taken away (∞): Z does not exist: current could not enter at an open port 2. Series arms taken away: all four = 50.
+
+**Names:** Z₁₁ driving point, Z₂₁ transfer. "Open-circuit parameters".
 :::remember **T network: Z₁₁ = left + middle, Z₂₂ = right + middle, Z₁₂ = middle.**
 ```
 
@@ -22050,6 +22409,20 @@ $\dfrac{20\times15}{35} = \dfrac{300}{35} = 8.57\ \Omega$
 :::answer
 $\ans{Z_{11} = 7.14,\ Z_{12} = Z_{21} = 5.71,\ Z_{22} = 8.57\ \Omega}$.
 Sense check: each of $Z_{11}$ and $Z_{22}$ is smaller than the shunt arm on its own side, as a parallel combination must be.
+:::more **A canal with two ways:** water divides itself, and only what passes the far weir counts there.
+
+**Wrong turns**
+- Z₁₁ = 10 + 5 + 20.
+- Z₂₁ = 7.14 · 20/35: divider wrong: V₂ = V₁ · 20/25 = 5.71 ✓: second way: voltage divider: shorter!
+- Z₁₂ ≠ Z₂₁ after a slip: use reciprocity as the check.
+
+**Symmetrical formulas** (shunts a, b; bridge c; Σ = sum): Z₁₁ = a(b + c)/Σ, Z₂₂ = b(a + c)/Σ, Z₁₂ = ab/Σ ✓: this is delta → star: the T has arms ac/Σ = 1.43, bc/Σ = 2.86 and ab/Σ = 5.71 ✓: 1.43 + 5.71 = 7.14.
+
+**So:** convert to a T and read off: often the quickest for a π.
+
+**Which parameters fit which shape?** T → Z by eye; π → Y by eye ✓; L-sections → ABCD.
+
+**For the exam:** if the picture is a π and Z is asked: Y by eye, then invert (next lesson), or star.
 :::remember **π by Z: Z₁₂ = product of the shunts ÷ sum of all.**
 ```
 
@@ -22075,6 +22448,20 @@ $2\times\dfrac{2}{3}I_1 = \dfrac{4}{3}I_1$
 $V_2 = 4I_1 + \dfrac43 I_1 = \dfrac{16}{3}I_1$
 :::answer
 $\ans{Z_{21} = 16/3 = 5.33\ \Omega}$. The trap: taking $V_2 = V_N$ (forgetting the drop in the 2 Ω) gives 4 Ω. Lesson 2 gets the same answer a second way, by adding Y matrices.
+:::more **A shortcut over the roof:** part of the current arrives at terminal 2 before it goes down.
+
+**Wrong turns**
+- 4 Ω.
+- Direction in the 2 Ω wrong: 4 − 4/3 = 2.67.
+- Share 3/9 instead of 6/9: the larger current takes the path with **less** resistance ✓.
+
+**Second way, delta → star:** the three resistors 6, 1, 2 form a triangle (1, 2, N): star arms: at 1: 6 · 1/9 = 0.667; at 2: 1 · 2/9 = 0.222; at N: 6 · 2/9 = 1.333. Then Z₂₁ = 1.333 + 4 = 5.33 ✓ in 30 seconds: the best way.
+
+**All values:** Z₁₁ = 0.667 + 5.333 = 6 Ω; Z₂₂ = 5.56 Ω.
+
+**Z₂₁ larger than the shunt arm:** possible because of the bridge.
+
+**Where such networks occur:** bridged-T attenuators and notch filters (with R and C): the bridge can cancel the signal at one frequency: Z₂₁ = 0 ✓.
 :::remember **V₂ is measured at the terminal, not at the inner node.**
 ```
 
@@ -22134,6 +22521,23 @@ $-0.2$ S
 :::answer
 $\ans{Y_{11} = 0.3,\ Y_{12} = Y_{21} = -0.2,\ Y_{22} = 0.25\ \text{S}}$.
 Notice $Y_{11} = 0.3$ S while $1/Z_{11} = 1/7.14 = 0.14$ S. They are **not** reciprocals of each other, because they are measured with port 2 in different states (shorted for Y, open for Z).
+:::more **With the other door locked by a short:** each branch at the door simply counts.
+
+**Wrong turns**
+- 1/0.1 and so on as resistances.
+- +0.2.
+- Y₁₁ = 0.1 + 0.2 + 0.05.
+- Reciprocals of Z.
+
+**Why minus?** V₁ = 1 V, port 2 shorted: 0.2 A flows through the bridge and **out** at port 2; I₂ is counted inward ✓.
+
+**Like the bus matrix of a power grid:** Y_ii = sum at the bus, Y_ij = −y: the same rule ✓: the π network is the small Ybus.
+
+**The 20 Ω and Y₁₁:** shorted: it does not matter ✓.
+
+**Backward:** Y = [0.3, −0.2; −0.2, 0.25]: bridge 0.2, shunts 0.1 and 0.05: π drawn at once.
+
+**Existence:** the series arm alone (shunts open): Y = 0.2[1, −1; −1, 1]: exists, but its determinant is 0: Z does not exist ✓ a favourite MCQ: "series element: which parameters do not exist?" Z.
 :::remember **π: Y₁₁ = Y_a + Y_c, Y₁₂ = −Y_c.**
 ```
 
@@ -22164,6 +22568,23 @@ $0.075$ S
 :::answer
 $\ans{Y_{11} = 0.06875,\ Y_{12} = Y_{21} = -0.0625,\ Y_{22} = 0.075\ \text{S}}$.
 Again $Y_{11} \ne 1/Z_{11}$ ($1/60 = 0.0167$). Lesson 2 shows that the whole Y matrix is the matrix inverse of the whole Z matrix.
+:::more **A road that forks behind the first bridge:** 10 of 11 cars take the short way.
+
+**Wrong turns**
+- 1/60.
+- 5/55 instead of 50/55: share turned round.
+- Sign of Y₂₁.
+- 10 + 5 = 15 for the 50 Ω forgotten.
+
+**Test:** V₁ = 14.545 V: I₁ = 1 A, I₂ = −0.909 A ✓.
+
+**In one formula (T: a, b, shunt c; Δ = ab + bc + ca = 800):** Y₁₁ = (b + c)/Δ, Y₂₂ = (a + c)/Δ, Y₁₂ = −c/Δ ✓: 55/800, 60/800, 50/800. Same Δ as in star-delta.
+
+**The equivalent π:** bridge 800/50 = 16 Ω, shunts 160 and 80 ✓ (last example of lesson 2).
+
+**Which test for what?** Open: Z; short: Y; mixed: h; output only: ABCD ✓ one line for the whole topic.
+
+**Reciprocity check:** Y₂₂ way: share of I₂ into the 10 Ω: 50/60 · 0.075 = 0.0625 ✓.
 :::remember **Y₁₁ is not 1/Z₁₁: one is shorted, the other open.**
 ```
 
@@ -22206,6 +22627,23 @@ $h_{22} = \dfrac{1}{55} = 0.0182$ S
 :::answer
 $\ans{h_{11} = 14.55\ \Omega,\ h_{12} = 0.909,\ h_{21} = -0.909,\ h_{22} = 0.0182\ \text{S}}$.
 Sense check: $h_{12} = -h_{21}$. That is the reciprocity rule for h (proved below).
+:::more **A mixed recipe:** half open test, half short test.
+
+**Wrong turns**
+- h₂₁ positive: current out of port 2.
+- h₁₁ = 60.
+- h₂₂ = 55: it is a conductance.
+- h₁₂ = 55/50.
+
+**The equations:** V₁ = h₁₁I₁ + h₁₂V₂; I₂ = h₂₁I₁ + h₂₂V₂: read from them which quantity is set to zero ✓ no need to learn the tests by heart.
+
+**Why for transistors?** Input: low resistance: best measured with short output; output: high resistance: with open input. h_ie, h_re, h_fe, h_oe: for a common emitter stage 1 kΩ, 10⁻⁴, 100, 20 µS: h_fe = β ✓.
+
+**Here h₂₁ = −0.909,** in a transistor +100: gain: not reciprocal.
+
+**For an ideal transformer:** h₁₁ = 0, h₁₂ = 1/n, h₂₁ = −1/n, h₂₂ = 0: h exists although Z and Y do not ✓ MCQ.
+
+**Inverse:** g parameters.
 :::remember **h₁₁ in Ω, h₂₂ in S, the other two plain numbers.**
 ```
 
@@ -22225,6 +22663,22 @@ $I_1 - 0.5I_1 = V_X$, so $V_X = 0.5\,I_1$
 $V_1 = 1\times I_1 + 0.5I_1 = 1.5\,I_1$
 :::answer
 $\ans{h_{11} = 1.5\ \Omega}$. Without the source it would be $1 + (2\parallel2) = 2\ \Omega$. The source carries away half of $I_1$ by itself, so the resistors pass less current and the input looks smaller. A dependent source can make an input impedance smaller than the series resistor alone, even zero or negative.
+:::more **A thief at the crossing:** he takes half of the current away before it can press on the resistors.
+
+**Wrong turns**
+- 2 Ω: source ignored.
+- Source set to zero, "as in Thevenin": only independent ones.
+- 0.5I₁ against the arrow: V_X = 1.5I₁: 2.5 Ω.
+
+**With another gain k:** V_X = (1 − k)I₁; h₁₁ = 1 + (1 − k): k = 2: 0; k = 3: −1 Ω: negative: oscillator ✓.
+
+**h₂₁ too:** current out of port 2: V_X/2 + 0.5I₁ = 0.25 + 0.5 = 0.75: h₂₁ = −0.75.
+
+**Method with dependent sources:** feed I₁ = 1 A, call the unknown node X, one KCL ✓. Never use series/parallel formulas across the source.
+
+**Miller''s thought:** a source tied to the input current changes the look of the input: that is how feedback makes amplifiers with 0.1 Ω or 10 MΩ input.
+
+**Time:** 1.5 minutes: a typical 2-mark NAT.
 :::remember **Controlled source: keep it in, follow the current.**
 ```
 
@@ -22270,6 +22724,28 @@ $1.1$
 :::answer
 $\ans{A = 1.2,\ B = 16\ \Omega,\ C = 0.02\ \text{S},\ D = 1.1}$.
 Check: $AD - BC = 1.2\times1.1 - 16\times0.02 = 1.32 - 0.32 = 1$ ✓ (reciprocal). $A \ne D$, so not symmetric, as expected with unequal 10 Ω and 5 Ω arms.
+:::more **What must I send so that one unit arrives?**
+
+**Wrong turns**
+- A = V₂/V₁ = 0.833.
+- B = V₁/I₂ with minus sign: −16.
+- D = A.
+- C in Ω.
+
+**By multiplying:** [1 10; 0 1][1 0; 0.02 1][1 5; 0 1] = [1.2 10; 0.02 1][1 5; 0 1] = [1.2, 16; 0.02, 1.1] ✓ second way: no tests needed.
+
+**Meaning in words**
+
+| | |
+|---|---|
+| A = 1.2 | 20% more voltage must be sent at no load |
+| B = 16 Ω | volts per ampere into a short |
+| C = 0.02 S | amperes needed for 1 V at the open end |
+| D = 1.1 | 10% more current must be sent |
+
+**Transmission lines:** A = D = 0.96∠1°, B = 80∠80° Ω, C = j10⁻³ S: the same box ✓.
+
+**Check AD − BC = 1** finds almost each slip: always do it.
 :::remember **T: AD − BC = 1 is the check.**
 ```
 
@@ -22335,6 +22811,30 @@ $V_2 = 10I_1 + 2I_2$
 $Z_{11} = 5,\ Z_{12} = 0,\ Z_{21} = 10,\ Z_{22} = 2\ \Omega$
 :::answer
 $\ans{Z_{12} = 0 \ne Z_{21} = 10}$: **not reciprocal.** A signal at port 1 reaches port 2, but nothing at port 2 comes back to port 1. That is exactly what an amplifier is meant to do.
+:::more **A one-way street:** you hear me, I do not hear you.
+
+**Wrong turns**
+- Z₂₁ = 2 · 10.
+- Z₁₂ = 10: exchanged.
+- "Has resistors, so reciprocal": the source spoils it.
+- Z₁₁ = 15.
+
+**Equation first:** V₁ = Z₁₁I₁ + Z₁₂I₂: just write what the picture says and compare ✓.
+
+**With load 8 Ω:** V₂ = 10I₁ · 8/10 = 8I₁; input 5 Ω: voltage gain 8/5 = 1.6 ✓.
+
+**Reciprocity in all sets**
+
+| set | condition |
+|---|---|
+| Z | Z₁₂ = Z₂₁ |
+| Y | Y₁₂ = Y₂₁ |
+| h | h₁₂ = −h₂₁ |
+| ABCD | AD − BC = 1 |
+
+Here ABCD: A = 0.5, B = 1, C = 0.1, D = 0.2: AD − BC = 0 ✓ not 1. (General: AD − BC = Z₁₂/Z₂₁.)
+
+**Which networks are reciprocal?** All of R, L, C, transformers; not: with dependent sources, gyrators, transistors.
 :::remember **Z₁₂ ≠ Z₂₁: a one-way box (amplifier).**
 ```
 
@@ -22373,6 +22873,20 @@ $1.5$
 $2.25 - 1.25 = 1$
 :::answer
 $\ans{A = D = 1.5,\ B = 10\ \Omega,\ C = 0.125\ \text{S}}$: reciprocal ($AD - BC = 1$) ✓ and symmetric ($A = D$) ✓. In Z: $Z_{11} = Z_{22} = 12\ \Omega$, $Z_{12} = Z_{21} = 8\ \Omega$.
+:::more **A person with equal face from both sides,** and a fair street: two different virtues.
+
+**Wrong turns**
+- "Symmetric, so reciprocal": not by definition; and reciprocal does not mean symmetric (the earlier T).
+- B = 8 (4 + 4): the third part forgotten.
+- C = 8.
+
+**Symmetric in all sets:** Z₁₁ = Z₂₂; Y₁₁ = Y₂₂; A = D; h: Δh = 1 ✓.
+
+**Characteristic impedance:** Z₀ = √(B/C) = √80 = 8.94 Ω: if one hangs 8.94 Ω on the end, the input also shows 8.94 ✓: test: 4 + 8 ∥ 12.94 = 4 + 4.944 = 8.944 ✓. A chain of such T''s is an artificial line.
+
+**Only three numbers are free** in a reciprocal box, only two in a symmetric one: so two measurements (open, short) are enough: Z_oc = 12, Z_sc = 6.67: Z₀ = √(12 · 6.67) = 8.94 ✓ this is how lines are measured.
+
+**In each unit of the chain** the voltage falls by the factor A + √(BC) = 1.5 + 1.118 = 2.618.
 :::remember **Symmetric A = D. Reciprocal AD − BC = 1.**
 ```
 
@@ -22764,6 +23278,23 @@ $-0.0625$ S
 $0.075$ S
 :::answer
 $\ans{Y_{11} = 0.06875,\ Y_{12} = Y_{21} = -0.0625,\ Y_{22} = 0.075\ \text{S}}$: exactly what the short-circuit tests gave in lesson 1 ✓. Two routes, one answer.
+:::more **Turn the whole glove inside out,** not finger by finger.
+
+**Wrong turns**
+- 1/60, 1/50, 1/55.
+- Diagonal not exchanged: Y₁₁ = 60/800.
+- Δ = 3300 + 2500.
+- Sign of the off-diagonals.
+
+**Proof in one multiplication:** 60 · 0.06875 − 50 · 0.0625 = 4.125 − 3.125 = 1 ✓; 60 · (−0.0625) + 50 · 0.075 = 0 ✓.
+
+**When impossible?** Δ = 0: all four equal (a shunt element alone): Z = [R, R; R, R]: no Y ✓.
+
+**2 × 2 inverse as a rhyme:** "swap the main, negate the side, divide by delta": used in state space, normal equations, everywhere.
+
+**1/Y₁₁ = 14.5 Ω** is Z_in with short at the far end; Z₁₁ = 60 with open end: the two extremes: for every load the input lies between 14.5 and 60 ✓ a nice check: with 20 Ω: 26.7.
+
+**Units:** Ω/Ω² = S ✓.
 :::remember **Never turn over single entries.**
 ```
 
@@ -22783,6 +23314,22 @@ $5.71\ \Omega$
 $8.57\ \Omega$
 :::answer
 $\ans{Z_{11} = 7.14,\ Z_{12} = Z_{21} = 5.71,\ Z_{22} = 8.57\ \Omega}$: the same as the open-circuit tests in lesson 1 ✓.
+:::more **The way home is the way there,** only with the signs read the other way.
+
+**Wrong turns**
+- Δ = 0.075 + 0.04: minus times minus is plus, then subtract.
+- Z₁₂ = −5.71.
+- 1/0.3.
+
+**With whole numbers:** multiply Y by 20: [6, −4; −4, 5]: Δ = 14; inverse [5, 4; 4, 6]/14; × 20: 100/14 = 7.14 ✓, 80/14 = 5.71 ✓: decimals avoided: a good habit.
+
+**The T behind it:** arms 1.43, 2.86, shunt 5.71 ✓ delta-star.
+
+**Ybus → Zbus** in power systems is just this for n buses: Z₁₁ is the Thevenin impedance of bus 1 for fault current ✓: 1/7.14.
+
+**Sense check:** Z₁₁ < 10 (its shunt) ✓; Z₁₂ smaller than both.
+
+**If the bridge is cut** (Y_c = 0): Z₁₁ = 10, Z₂₂ = 20, Z₁₂ = 0 ✓ two separate boxes.
 :::remember **Two boxes, same recipe, both directions.**
 ```
 
@@ -22825,6 +23372,20 @@ $1.1$
 :::answer
 $\ans{A = 1.2,\ B = 16\ \Omega,\ C = 0.02\ \text{S},\ D = 1.1}$, the same as the direct tests of lesson 1 ✓.
 Notice: if $Z_{21} = 0$ (port 1 cannot affect port 2 at all), ABCD does not exist.
+:::more **Four numbers divided by the same one:** the transfer.
+
+**Wrong turns**
+- Divided by Z₁₂: equal here, but wrong for amplifiers.
+- B = Z₂₂/Z₂₁.
+- D = Z₁₁/Z₂₁.
+
+**Derivation in two lines:** open: V₁ = 60I₁, V₂ = 50I₁ → A, C ✓. Short: 0 = 50I₁ + 55I₂ → −I₂ = (50/55)I₁ → D = 1.1; V₁ = 60I₁ + 50I₂ = (60 − 45.45)I₁ → B = 14.545 · 1.1 = 16 ✓.
+
+**Back:** Z₁₁ = A/C = 60, Z₂₂ = D/C = 55, Z₁₂ = 1/C (reciprocal) ✓: when C = 0 (series element) no Z.
+
+**Table to memorise only this:** A = Z₁₁/Z₂₁, C = 1/Z₂₁; the rest by AD − BC = 1 and D = Z₂₂/Z₂₁ ✓.
+
+**In one step for loads:** V₁/V₂ = A + B/Z_L: with 20 Ω: 1.2 + 0.8 = 2 ✓ (example 9).
 :::remember **A = Z₁₁/Z₂₁, C = 1/Z₂₁.**
 ```
 
@@ -22859,6 +23420,29 @@ $-0.909$
 $0.0182$ S
 :::answer
 $\ans{h_{11} = 14.55\ \Omega,\ h_{12} = 0.909,\ h_{21} = -0.909,\ h_{22} = 0.0182\ \text{S}}$, matching lesson 1 ✓. Also $h_{12} = -h_{21}$ ✓ (reciprocal).
+:::more **Same guests, another table order.**
+
+**Wrong turns**
+- h₁₁ = Z₁₁.
+- h₂₂ = 55.
+- h₂₁ positive.
+- Division by Z₁₁ (that is g).
+
+**Why Z₂₂?** Solve the second Z equation for I₂: I₂ = (V₂ − Z₂₁I₁)/Z₂₂ ✓: gives h₂₁ and h₂₂ at once; put it into the first: h₁₁, h₁₂.
+
+**So no table is needed:** each conversion is "solve for the quantities on the left side".
+
+**Series-parallel connection** of two boxes (input in series, output in parallel): h adds ✓: feedback amplifiers.
+
+| connection | what adds |
+|---|---|
+| series-series | Z |
+| parallel-parallel | Y |
+| series-parallel | h |
+| parallel-series | g |
+| chain | ABCD multiply |
+
+**From Y:** h₁₁ = 1/Y₁₁ = 14.55 ✓ quick test.
 :::remember **h: ÷ Z₂₂. ABCD: ÷ Z₂₁.**
 ```
 
@@ -22937,6 +23521,22 @@ $\begin{bmatrix}10 & 10\\ 10 & 10\end{bmatrix}$
 $\begin{bmatrix}60 & 50\\ 50 & 55\end{bmatrix}$
 :::answer
 $\ans{Z_{11} = 60,\ Z_{12} = Z_{21} = 50,\ Z_{22} = 55\ \Omega}$. Sense check: the 10 Ω in the common wire is simply in series with the 40 Ω shunt, which gives our old T with a 50 Ω shunt ✓.
+:::more **One toll gate on the common way home:** all cars from both sides pay there.
+
+**Wrong turns**
+- 10 added only to Z₁₁ and Z₂₂: forgets that I₂ also drops voltage in the common wire.
+- Parallel to the 40 Ω.
+- Y added.
+
+**By eye:** 40 + 10 = 50 in one line ✓.
+
+**In transistor circuits:** emitter resistor R_E without a capacitor: exactly this "common wire": input resistance grows by (β + 1)R_E: series feedback ✓.
+
+**In measurement:** a common earth wire for two sensors: one disturbs the other: "earth loop": Z₁₂ = 10 is the disturbance: therefore separate returns.
+
+**A warning (Brune''s test):** adding Z is allowed only if the joining does not upset the port condition (current in = current out): with two T''s having through wires at the bottom it is fine if one is turned properly; not for each circuit ✓ MSQ material.
+
+**With transformers** (1 : 1) always allowed.
 :::remember **Series: Z adds.**
 ```
 
@@ -22977,6 +23577,29 @@ $\dfrac{2700 - 2304}{1936} = \dfrac{396}{1936}$
 $\dfrac{48\times44}{396} = \dfrac{2112}{396} = 5.33\ \Omega$
 :::answer
 $\ans{Z_{21} = 5.33\ \Omega}$, the same $16/3$ we got in lesson 1 by following the current ✓. The direct route was quicker here; the Y route never needs you to guess how the current splits.
+:::more **Two bridges over the same river:** traffic adds.
+
+**Wrong turns**
+- Z added.
+- Signs in Y₂₁: −4 − 44 = −48.
+- Δ without the square of 44.
+- Answer −5.33.
+
+**Compare the ways**
+
+| way | time |
+|---|---|
+| current sharing | 1.5 min |
+| delta-star | 0.5 min |
+| Y matrices | 3 min |
+
+The matrix wins only when the parts are known already as boxes.
+
+**The other entries:** Z₁₁ = 54 · 44/396 = 6 ✓ (0.667 + 5.333), Z₂₂ = 50/9 = 5.56 ✓.
+
+**Tidy arithmetic:** keep the common factor 1/44 outside until the end ✓.
+
+**Twin-T notch filter:** two T''s in parallel: Y₂₁ of one is the negative of the other at one frequency: sum 0: no signal: ω = 1/RC: calculated in just this manner ✓.
 :::remember **Parallel: Y adds. Cascade: ABCD multiply.**
 ```
 
@@ -23031,6 +23654,24 @@ $C = 0.25\ \text{S},\ D = 1.5$
 :::answer
 (i) $\ans{A = 1.5, B = 2, C = 0.25, D = 1}$; (ii) $\ans{A = 1, B = 2, C = 0.25, D = 1.5}$.
 Sense check by the open test: in (i), with the output open, the 2 Ω and 4 Ω form a potential divider, $V_2 = V_1\times4/6$, so $A = 6/4 = 1.5$ ✓. In (ii), the series 2 Ω carries no current when the output is open, so $V_2 = V_1$ and $A = 1$ ✓. Both have $AD - BC = 1$ ✓.
+:::more **Shoes and socks:** the order matters.
+
+**Wrong turns**
+- Matrices added.
+- Multiplied in the wrong order: gives the other answer: both appear among the options.
+- 0.25 as 4.
+
+**Reading aid:** first the element nearest to the **source** (port 1), then on to the right ✓.
+
+**Relation of the two:** A and D exchanged: turning a reciprocal box round = exchange A and D ✓ B and C stay.
+
+**Check:** 1.5 · 1 − 2 · 0.25 = 1 ✓ both.
+
+**Lines:** "nominal T and π" are three such matrices; two lines in series: product; a transformer in between: [1/n, 0; 0, n] ✓.
+
+**Input with a 4 Ω load:** (i) (1.5 · 4 + 2)/(0.25 · 4 + 1) = 4 Ω: 2 + 4 ∥ 4 ✓: with 4 Ω at the end again 4 Ω at the front: such an L is a step of the R-2R ladder in DACs ✓ surprise link.
+
+**Three equal sections:** the matrix three times.
 :::remember **Order matters: series first ≠ shunt first.**
 ```
 
@@ -23062,6 +23703,22 @@ $R_b = 800/10 = 80\ \Omega$
 :::answer
 $\ans{\pi:\ 160\ \Omega\ \text{(port 1 shunt)},\ 16\ \Omega\ \text{(series)},\ 80\ \Omega\ \text{(port 2 shunt)}}$.
 Sense check with star–delta (the T is a star, the π a delta): $\Sigma(\text{products}) = 10\times5 + 5\times50 + 50\times10 = 800$. Each delta arm = 800 ÷ the opposite star arm: $800/50 = 16$, $800/5 = 160$, $800/10 = 80$ ✓.
+:::more **A star with new clothes:** outside nobody notices.
+
+**Wrong turns**
+- R_c = −16: sign of Y₁₂.
+- R_a = 1/Y₁₁ = 14.5: the bridge not taken off.
+- Shunts exchanged: the one near port 1 is **opposite** the arm of port 2: 800/5 = 160 ✓.
+
+**Check at port 1, port 2 open:** 160 ∥ (16 + 80) = 160 · 96/256 = 60 ✓ = Z₁₁. With short: 160 ∥ 16 = 14.55 ✓.
+
+**When do we want a π?** Lines: capacitance at both ends; parallel connection of boxes.
+
+**When does no real π exist?** If some y comes out negative: with sources or mutual inductance.
+
+**Rule for size:** delta arms are larger than star arms (three times if equal) ✓.
+
+**At one frequency only** for L and C networks: a T of a coil and capacitors has a π only for this ω.
 :::remember **T → π is just star → delta.**
 ```
 
@@ -23114,6 +23771,21 @@ $27/1.4 = 19.29\ \Omega$
 :::answer
 $\ans{Z_{in} = 26.67\ \Omega,\ V_2 = 50.9\ \text{V},\ Z_{out} = 19.29\ \Omega}$.
 Check by plain circuit sense: looking in, $10 + 50\parallel(5 + 20) = 10 + 16.67 = 26.67$ ✓. Looking back from the load, $5 + 50\parallel(10 + 10) = 5 + 14.29 = 19.29$ ✓. Thevenin: $V_{Th} = 50\times140/70 = 100$ V, so $V_2 = 100\times20/39.29 = 50.9$ V ✓.
+:::more **A traveller between two countries:** what he sees depends on who stands behind the door.
+
+**Wrong turns**
+- Z_in = A · 20 + B = 40: not divided.
+- V₂ = 140/2 = 70: Z_s forgotten: V₁ is 101.8.
+- Z_out with A, D not exchanged: (1.2 · 10 + 16)/(0.02 · 10 + 1.1) = 21.5.
+- Source not shorted for Z_out.
+
+**One matrix for all:** source impedance as first box: [1 10; 0 1][1.2 16; 0.02 1.1] = [1.4, 27; 0.02, 1.1]: V_s/V₂ = 1.4 + 27/20 = 2.75: 140/2.75 = 50.9 ✓ the most elegant way.
+
+**Power:** in 101.8 · 3.818 = 388.7 W; load 129.6 W: the T eats two thirds: an attenuator.
+
+**Best load:** Z_out = 19.29 Ω: 20 is nearly matched ✓: P = 100²/(4 · 19.29) = 129.6.
+
+**Power systems use the same:** V_S = AV_R + BI_R ✓.
 :::remember **Z_in = (AZ_L + B)/(CZ_L + D).**
 ```
 
@@ -23170,6 +23842,24 @@ $V_R = V_S/A$
 $220/0.96 = 229.2$ kV
 :::answer
 $\ans{V_R \approx 229\ \text{kV}}$: higher than the sending voltage, because $A < 1$. This rise at no load (from the line''s own capacitance) is the Ferranti effect of the power systems chapter.
+:::more **A long rope that swings higher at its free end.**
+
+**Wrong turns**
+- 220 · 0.96 = 211 kV.
+- "Loss makes the end lower": without current no drop.
+- B used.
+
+**Where does A < 1 come from?** A = 1 + ZY/2: Z = jX, Y = jB: product −XB: 1 − 0.04 ✓: X · B = 0.08.
+
+**With length:** rise ~ l²: A = cos(βl): 0.06° per km at 50 Hz: 0.96 → 16.3° → 270 km ✓: a line of 270 km.
+
+**At 600 km:** cos 36° = 0.81: +24%: therefore shunt reactors are switched on at night.
+
+**Charging current:** C · V_R: with C = 10⁻³ S: 127 kV · 10⁻³ = 132 A flows though nobody uses power ✓.
+
+**In exams:** "maximum length for a rise below 5%": cos(βl) = 0.952: 17.8°: 296 km.
+
+**For a T of resistors** A > 1 always: only L with C can lift a voltage ✓.
 :::remember **No load: V_R = V_S/A (Ferranti).**
 ```
 

@@ -39,6 +39,26 @@ $\dfrac{2}{s+3}$
 $2e^{-3t}u(t)$
 :::answer
 $h(t) = 2e^{-3t}u(t)$. (GATE 2023.) The option $2e^{-3t}$ without $u(t)$ would exist before $t = 0$ too: not causal. Time constant $= 1/3$ s.
+:::more **The machine's fingerprint** is taken with one short knock.
+
+**Wrong turns**
+- 2e^(−3t) for all t.
+- 3e^(−2t).
+- 2/(s − 3).
+
+**Without Laplace:** the knock 2δ lifts y at once to 2, then y′ = −3y: 2e^(−3t) ✓.
+
+**DC gain:** ⅔; bandwidth 3 rad/s.
+
+**Step answer:** ⅔(1 − e^(−3t)).
+
+**Why must the system be at rest?** Otherwise the old energy adds its own part (last examples).
+
+**In circuits:** RC with x = source: RC y′ + y = x: h = (1/RC)e^(−t/RC) ✓.
+
+**Causal** because of u(t); **stable** because the area under h is finite: ⅔ ✓.
+
+**Two seconds:** "y′ + a y = b x → b e^(−at)u(t)".
 :::remember **H = Y/X at rest.** h is its inverse, with u(t).
 ```
 
@@ -69,6 +89,24 @@ $\dfrac{1}{(s+1)(s+2)}$
 $1$ and $-1$
 :::answer
 $h(t) = (e^{-t} - e^{-2t})u(t)$: two poles, two exponential terms, both dying out.
+:::more **Two pots, one behind the other:** the water comes out later and smoother.
+
+**Wrong turns**
+- e^(−t) + e^(−2t).
+- 1/((s + 1)(s + 2)) not split.
+- x read as step.
+
+**Start:** 0, slope 1 ✓: a second-order system never jumps.
+
+**Step answer:** ½ − e^(−t) + ½e^(−2t).
+
+**Peak of h:** 0.25 at 0.69 s.
+
+**From coefficients:** ω_n = 1.414, ζ = 1.06: overdamped ✓ two real roots.
+
+**If 3 is replaced:** by 2: complex: e^(−t) sin t; by 2.83: critical; by 0: sin √2 t/√2; by −1: grows ✓ one letter, all behaviours.
+
+**As a circuit:** series RLC with L = 1, R = 3, C = ½.
 :::remember **h = sum of one exponential per pole.**
 ```
 
@@ -84,6 +122,24 @@ $(s + 2)Y = (s + 3)X$
 $1 + \dfrac{1}{s+2}$
 :::answer
 $h(t) = \delta(t) + e^{-2t}u(t)$. Part of the input passes straight through (the impulse), because the input's derivative appears on the right.
+:::more **A window with a curtain:** some light goes straight through, some comes slowly.
+
+**Wrong turns**
+- (s + 2)/(s + 3): turned round.
+- e^(−2t) only.
+- δ + 3e^(−2t).
+
+**Check:** H(0) = 1.5 = 1 + ½ ✓; H(∞) = 1 = size of δ ✓.
+
+**Step answer:** starts at 1, goes to 1.5: 1.5 − 0.5e^(−2t).
+
+**Kind of filter:** gain 1.5 at dc and 1 at high frequency: lag network ✓ control.
+
+**Inverse system:** (s + 2)/(s + 3): 1 − 1/(s + 3): δ − e^(−3t): undoes it ✓.
+
+**With numerator of higher degree** (x″): derivative of δ: not physical.
+
+**In exam:** "h contains an impulse ↔ equal degrees" as MSQ.
 :::remember **Divide → δ(t).**
 ```
 
@@ -115,6 +171,24 @@ $\dfrac{s}{s(s+4)}$
 $\dfrac{1}{s+4}$
 :::answer
 $h(t) = e^{-4t}u(t)$. (APGCL 2023. The option $\tfrac14(1 - e^{-4t})u(t)$ is the step response itself. APSC's provisional key gave $-e^{-4t}u(t)$, but $1/(s+4)$ has no minus sign: $e^{-4t}u(t)$ is right.)
+:::more **From the filled tank back to the flow:** take the slope.
+
+**Wrong turns**
+- ¼(1 − e^(−4t)).
+- −e^(−4t).
+- 1/(s² + 4s) seen as H.
+
+**In time:** d/dt[¼(1 − e^(−4t))] = e^(−4t) ✓ second way.
+
+**If the step answer jumps at 0,** its derivative holds an impulse: 2 + 3e^(−t): 5δ − 3e^(−t) ✓ do not forget.
+
+**Ramp answer given:** s²· ✓.
+
+**In practice** one measures the step answer (easy) and calculates h (hard to measure: a true impulse would break the machine) ✓.
+
+**Provisional keys** can be wrong: with a check in time you can object with a reason. This example has taught it.
+
+**H = 1/(s + 4):** dc gain ¼ ✓ = final of the step.
 :::remember **H = s × step response.**
 ```
 
@@ -128,6 +202,26 @@ Its dc gain.
 $\dfrac{1}{0 + 2}$
 :::answer
 $0.5$. A steady input of 1 V ends up as 0.5 V at the output.
+:::more **Leave the tap half open and wait:** what level comes?
+
+**Wrong turns**
+- 1.
+- 2.
+- At ∞: 0.
+
+**Frequency view:** s = jω with ω = 0 ✓: H(j0).
+
+**When not?** Pole at 0 (integrator): dc gain ∞; pole on the right: no meaning.
+
+**Area under h:** ∫e^(−2t) = ½ ✓ third meaning.
+
+**In dB:** −6 dB.
+
+**Circuit:** two equal resistors with a capacitor over one: dc gain ½ ✓.
+
+**Also called** K in "K/(1 + sT)": ½/(1 + 0.5s): bring to this form first: then dc gain and τ can be read ✓ typical slip: reading 1 from 1/(s + 2).
+
+**With sine input of 2 rad/s:** 0.354 at −45°.
 :::remember **DC gain = H(0), if stable.**
 ```
 
@@ -151,6 +245,26 @@ $54$
 $-54$
 :::answer
 $y(t) = 54\left(e^{-t/6} - e^{-t/3}\right)u(t)$. Check: $y(0) = 0$ ✓ (gap 2).
+:::more **Two clocks tick in the answer:** the system's and the input's.
+
+**Wrong turns**
+- H = 3/(s + 6).
+- X = 3/(s − ⅓).
+- 9/(⅙ · ⅓).
+
+**General:** k(e^(−at) − e^(−bt))/(b − a) with k = 9, b − a = 1/6 ✓ 54.
+
+**Peak:** t = ln(b/a)/(b − a) = 6 ln 2 = 4.16: 54 · (0.5 − 0.25) = 13.5 ✓.
+
+**Which one lasts?** e^(−t/6): the system's own (slower).
+
+**Natural and forced part:** 54e^(−t/6) natural; −54e^(−t/3) forced ✓: names asked.
+
+**Forced part alone:** try y = Ae^(−t/3): −A/3 + A/6 = 9 → A = −54 ✓ the classical method.
+
+**If the input had e^(−t/6):** same pole: 9te^(−t/6): next but one.
+
+**y(0) = 0** gives the other factor.
 :::remember **Y = H·X.** One part from the system, one from the input.
 ```
 
@@ -207,6 +321,22 @@ $H = \dfrac{1}{s+5}$
 $\dfrac{2}{(s+3)(s+5)}\times(s+5) = \dfrac{2}{s+3}$
 :::answer
 $x(t) = 2e^{-3t}u(t)$. (GATE 2014; missing the 2 from the subtraction picks $e^{-3t}u(t)$.)
+:::more **A detective:** from the footprints and the shoe back to the walker.
+
+**Wrong turns**
+- x = y/h.
+- e^(−3t).
+- Multiplied: Y · H.
+
+**In time:** x = y′ + 5y: −3e^(−3t) + 5e^(−5t) + 5e^(−3t) − 5e^(−5t) = 2e^(−3t) ✓ neat second way.
+
+**Why does e^(−5t) vanish?** It was the system's own; the input holds only the foreign exponent ✓: so by looking: input ~ e^(−3t); factor from y: k/(5 − 3) = 1 → k = 2 ✓ ten seconds.
+
+**Name:** deconvolution: sharpening blurred photos, seismology, taking the room's echo out of a record.
+
+**Danger:** divides by small numbers at high frequency: noise explodes.
+
+**System identification:** the same with H = Y/X.
 :::remember **X = Y/H.**
 ```
 
@@ -222,6 +352,24 @@ $Y = \dfrac{1}{(s+2)^2}$, $H = \dfrac{1}{s+2}$
 $\dfrac{1}{s+2}$
 :::answer
 $x = e^{-2t}u(t)$. (GATE 1995.) A first-order system fed its own impulse response gives $t\,h(t)$: the input sits exactly on the system's pole, making a double pole (resonance).
+:::more **Pushing at the system's own speed:** the answer lasts longer than either.
+
+**Wrong turns**
+- δ(t).
+- te^(−2t) as input.
+- t.
+
+**Time check:** e^(−2t) * e^(−2t) = ∫₀ᵗe^(−2t)dτ = te^(−2t) ✓.
+
+**Compare with near poles:** 2 and 2.1: (e^(−2t) − e^(−2.1t))/0.1 ≈ te^(−2t) ✓: so nothing dramatic happens when the poles meet: the formula only changes its dress.
+
+**Peak:** t = ½: 0.184.
+
+**With an undamped pole** (integrator fed by a step): t: grows: true resonance ✓; with damping it remains finite.
+
+**General:** exponent equal to a pole of order m → t^m times that exponential.
+
+**Classical method:** trial solution Ate^(−2t) ✓ the well-known rule "multiply by t".
 :::remember **Then a factor t comes in.**
 ```
 
@@ -248,6 +396,22 @@ $y = 2 - e^{-2t}$
 :::answer
 $y(t) = 2 - e^{-2t}$ for $t \ge 0$. Checks: $y(0) = 2 - 1 = 1$ ✓ (the stored value); $y(\infty) = 2 = 4\times H(0) = 4\times\dfrac12$ ✓.
 The two parts: from the stored value alone, $\dfrac{1}{s+2} \to e^{-2t}$ (**zero-input response**); from the input alone, $\dfrac{4}{s(s+2)} \to 2 - 2e^{-2t}$ (**zero-state response**). Their sum is the answer.
+:::more **A half-full tank and an open tap.**
+
+**Wrong turns**
+- 1 forgotten: 2 − 2e^(−2t).
+- Sign: s Y + 1.
+- 4u(t) → 4.
+
+**Two parts:** old store alone e^(−2t); tap alone 2(1 − e^(−2t)); sum 2 − e^(−2t) ✓: "zero-input" and "zero-state": names in MCQs.
+
+**One-line way:** y = end + (start − end)e^(−t/τ) = 2 + (1 − 2)e^(−2t) ✓: for each first-order system with a dc source: the transients chapter: fastest of all.
+
+**Start from y(0⁻) = 2:** then y = 2 for ever: no transient: "choose the initial value so that there is no transient" ✓ favourite question.
+
+**Transfer function** describes only the zero-state part ✓.
+
+**y(0) = 3:** falls: 2 + e^(−2t).
 :::remember **y′ → sY − y(0).**
 ```
 
@@ -275,6 +439,26 @@ $h(1) = 1$
 triangle
 :::answer
 A triangle from 0 to 2 with peak **1** at $t = 1$. (GATE 2015.) Sense check: the peak equals the full overlap area of the two unit pulses, $1\times1 = 1$.
+:::more **Two sliding windows:** the overlap grows to the full pane, then shrinks.
+
+**Wrong turns**
+- 2.
+- Flat pulse from 0 to 2.
+- ½.
+
+**By areas:** total area 1 · 1 = 1 = ½ · 2 · 1 ✓.
+
+**Height h, width T each:** peak h²T ✓: with h = 2, T = 3: 12.
+
+**Different widths** (1 and 3): trapezoid: top 1, from 1 to 3, end at 4 ✓.
+
+**Three blocks:** smooth bell of parabolas: toward the Gauss curve: central limit ✓ probability.
+
+**Frequency:** (sin(ω/2)/(ω/2))²: zeros at 1 Hz, 2 Hz: a double averaging filter kills 1 Hz better.
+
+**Step answer:** S-shaped, 0 to 1 in 2 s: "soft start" for lifts.
+
+**Causal:** starts at 0 ✓.
 :::remember **Each block multiplies in s.**
 ```
 
@@ -320,6 +504,26 @@ $\dfrac{\pi}{2}$ rad
 no extra 180°
 :::answer
 $90^\circ$. (GATE 2015.) The size is multiplied by $\dfrac{\sin(\pi/2)}{\pi/2} = \dfrac{2}{\pi} \approx 0.64$. Trap: the window is $T$ but the delay is only $T/2$.
+:::more **A newspaper with the average of the last week:** it tells about the middle of the week, not about today.
+
+**Wrong turns**
+- 180: delay T.
+- 45.
+- 90 lead.
+
+**H:** (1 − e^(−sT))/(sT): = e^(−jωT/2) · sinc ✓: delay T/2.
+
+**Test with a ramp:** average of t over the last T: t − T/2 ✓ the plainest proof.
+
+**At f = 1/T:** size 0: whole period averaged: 0: used by meters: 20 ms window kills 50 Hz ✓.
+
+**At f = 1.5/T:** size 0.21, sinc negative: extra 180°.
+
+**In power electronics:** current sampling and PWM: total delay 1.5T: a hold gives T/2 ✓: limits the control speed.
+
+**At low frequency** nearly only the delay: size 1.
+
+**Stock charts:** the "20-day line" lags by 10 days.
 :::remember **Lag = ωT/2.**
 ```
 

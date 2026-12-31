@@ -35,6 +35,21 @@ switches that block reverse voltage; the body diode would conduct and short it
 a bridge of bare MOSFETs can only work where anti-parallel diodes are wanted: a VSI
 :::answer
 **True, because MOSFETs have inherently anti-parallel diodes**, option (B). (Being voltage driven at the gate has nothing to do with it.)
+:::more **A door that can only be locked from one side** is no use where both sides must be locked.
+
+**Wrong turns**
+- "False, a CSI is possible too": without extra diodes the body diode shorts.
+- Mixed up with gate control.
+
+**CSI switches:** block both directions of voltage, carry current in one ✓; VSI switches: carry both directions, block one ✓: mirror image: learn this pair.
+
+**How to build a CSI with MOSFETs:** a diode in series with each: more loss ✓: "having no other power device" excludes just that.
+
+**Which devices fit a CSI by nature?** Thyristor, symmetrical GTO, reverse-blocking IGBT.
+
+**Dead time ↔ overlap:** VSI: never both on (short of a capacitor); CSI: never both off (open of a coil) ✓ second mirror pair.
+
+**dc side:** VSI capacitor, CSI inductor. Short-circuit safety: the CSI wins: the coil holds the current.
 :::remember **MOSFET bridge → VSI.**
 ```
 
@@ -65,6 +80,24 @@ a reverse voltage must be put across it for at least its turn-off time
 a capacitor charged by the link current provides that reverse voltage
 :::answer
 **Capacitors** (A). The diodes only isolate the capacitors from the load; the inductor is the current source.
+:::more **A spring that pushes the bolt back.** It was wound up in the last stroke.
+
+**Wrong turns**
+- Diodes: they only keep the charge from running off through the load ✓.
+- Inductor.
+- Resistor.
+
+**Auto-sequential (ASCSI):** six thyristors, six diodes, six capacitors ✓ number question.
+
+**Turn-off time given to the thyristor:** C V/I: with small load current long, with large current short: at overload the commutation fails.
+
+**Voltage spikes** at each commutation: L_leak · di/dt with motors: so C must be large enough.
+
+**Load commutation:** with a leading load (over-excited synchronous motor) no capacitors are needed ✓: big drives of pumps and fans (LCI), HVDC cousins.
+
+**Modern:** GTO or IGCT with PWM: capacitors only as filters.
+
+**One-mark memory:** VSI: capacitor on the dc side; CSI: capacitor on the ac side.
 :::remember **CSI: capacitors.**
 ```
 
@@ -82,6 +115,23 @@ $RC = 10 \times 0.1\times10^{-6} = 1$ µs
 each half cycle must last at least one time constant: $\dfrac T2 \ge RC$, so $f_{max} = \dfrac{1}{2RC}$
 :::answer
 $\dfrac{1}{2 \times 1\ \mu\text{s}} = $ **500 kHz**, option (C). (This is the idealised textbook estimate the question expects; with real thyristor turn-off times and the full capacitor charging, practical CSIs run far below it.)
+:::more **A glass must be emptied and filled** before the next guest.
+
+**Wrong turns**
+- 1/(RC) = 1 MHz: only half a period per τ.
+- 1/(2πRC) = 159 kHz: corner frequency.
+- 1/(4RC) = 250 kHz: if two time constants per half cycle are asked.
+- The current 10 A used.
+
+**What would be honest?** A full swing needs 3 to 5 time constants: 100 to 170 kHz; and a real thyristor needs 10 to 50 µs to recover: below 20 kHz ✓.
+
+**So take it as a formula question:** "theoretical maximum": f = 1/(2RC).
+
+**With 1 µF:** 50 kHz.
+
+**Voltage of the capacitor:** 10 A · 10 Ω = 100 V.
+
+**In an exam:** if your careful value is not among the options, look for the book formula that gives one: 500 kHz ✓.
 :::remember **Here f = 1/(2RC).**
 ```
 
@@ -108,6 +158,21 @@ it brings the switch voltage or current to zero at the switching instants (ZVS o
 almost no overlap of $v$ and $i$, so little switching loss
 :::answer
 **To reduce the switching losses** (B).
+:::more **Changing trains at the moment both stand still.**
+
+**Wrong turns**
+- "Convert square into sine": this happens too, but as a means, not the purpose ✓ the tempting option.
+- "Large peaky voltage": a side effect to be avoided.
+
+**Numbers:** 400 V, 10 A, 100 ns overlap, 100 kHz: ½ · 400 · 10 · 10⁻⁷ · 2 · 10⁵ = 40 W hard; soft a few watts ✓.
+
+**What one wins:** higher frequency → small transformer: phone charger, LLC converter in TVs, induction cooker (20 to 80 kHz) ✓.
+
+**ZVS or ZCS?** Above resonance the tank looks inductive: ZVS: good for MOSFETs; below: capacitive: ZCS: good for thyristors and IGBTs ✓.
+
+**Price:** higher peak currents; control by frequency.
+
+**Less noise (EMI)** as well: soft edges.
 :::remember **Resonance → ZVS/ZCS → higher frequency.**
 ```
 
@@ -141,6 +206,28 @@ The right option.
 the mains side converter is a rectifier (and charger); the load side converter is an inverter
 :::answer
 **Both inverter and rectifier** (C).
+:::more **A water tower:** a pump fills, a pipe delivers.
+
+**Wrong turns**
+- Only inverter: the output side alone.
+
+**Three kinds**
+
+| | normal way | on failure |
+|---|---|---|
+| offline | mains directly | switches in 4 to 10 ms |
+| line-interactive | mains with voltage steps | 2 to 4 ms |
+| online | rectifier + inverter always | 0 ms |
+
+✓ "static" = no rotating parts (compare motor-generator with flywheel).
+
+**Static bypass switch:** thyristors that connect mains directly if the inverter fails.
+
+**Efficiency:** offline 98%, online 90 to 95%.
+
+**At home** the "inverter" does both with one bridge: rectifier when mains is there, inverter when not ✓: bidirectional.
+
+**Rectifier's rating:** load plus charging: 1.2 to 1.3 times.
 :::remember **UPS: rectifier + battery + inverter.**
 ```
 
@@ -154,6 +241,29 @@ The option of the official key.
 cheap per watt-hour, supplies large currents for minutes, works on float charge for years
 :::answer
 **Lead-acid** (C), as the official UTO 2025 key gives. (Li-ion and Ni-Cd are also used today, so "all of the above" is a tempting trap; the key treats lead-acid as the standard UPS battery.)
+:::more **The old lorry:** heavy, cheap, reliable.
+
+**Wrong turns**
+- "All of the above": true today, but the key says lead-acid ✓.
+
+**Numbers per cell:** lead-acid 2 V, Ni-Cd 1.2 V, Li-ion 3.7 V ✓ asked separately.
+
+**Compare**
+
+| | lead-acid | Li-ion |
+|---|---|---|
+| Wh per kg | 35 | 150 |
+| cycles | 300 to 500 | 2000 and more |
+| price per kWh | low | falling |
+| needs a protection circuit | no | yes |
+
+**Float charge:** 2.25 V per cell: 13.5 V for a 12 V battery ✓ stands so for years: just the UPS duty: rarely emptied.
+
+**Sealed type (VRLA):** no water, may stand in an office.
+
+**Life rule:** every 10 °C more halves it: keep it cool.
+
+**In substations:** 110 V or 220 V lead-acid for relays and breakers ✓.
 :::remember **By the key: lead-acid.**
 ```
 
@@ -169,6 +279,21 @@ $12 \times 150 = 1800$ Wh
 $1800/150$
 :::answer
 **12 h** (C), taking the battery and inverter as ideal.
+:::more **A tank and a tap:** litres by litres per hour.
+
+**Wrong turns**
+- 150/150 = 1 h: voltage forgotten.
+- 1800/12.
+
+**Quick:** current 150/12 = 12.5 A; 150/12.5 = 12 h ✓.
+
+**Honest value:** inverter 85%, only 80% of the charge may be used: 12 · 0.68 = 8.2 h ✓; and Ah are given for a 10 h or 20 h discharge: here fine; at 1500 W (125 A) not 1.2 h but about 40 minutes: Peukert effect.
+
+**Backward question:** 300 W for 4 h: 1200 Wh: ideal 100 Ah; real 150 Ah ✓: so sizes in shops.
+
+**Charging:** 15 A (a tenth of the Ah): about 12 h with losses.
+
+**Two batteries:** series: 24 V, 150 Ah; parallel: 12 V, 300 Ah: the same energy ✓.
 :::remember **t = V·Ah/P.**
 ```
 

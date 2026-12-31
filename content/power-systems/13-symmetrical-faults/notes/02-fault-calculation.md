@@ -33,6 +33,24 @@ $437.4$ A, so $I_f = 875$ A
 :::step Generator side: $I_{base} = \dfrac{100\times10^6}{\sqrt3\times11\times10^3}$
 $5249$ A, so $I_f = 10.5$ kA
 :::answer $\ans{875\ \text{A in the line},\ 10.5\ \text{kA in the generator}}$; fault MVA $= 100/0.5 = 200$ MVA
+:::more **One river with three rapids in a row;** its flow is one number, but each country counts in its own coins.
+
+**Wrong turns**
+- The same amperes on both sides.
+- Line reactance counted only for the line side.
+- 100/0.5 = 200 A.
+
+**Check with the ratio:** 875 · 132/11 = 10,500 ✓.
+
+**Voltages in between:** generator terminals: 1 − 2 · 0.2 = 0.6 pu; after the transformer 0.4 pu; at the fault 0 ✓: stairs downward: relays see how far the fault is: distance protection.
+
+**Fault nearer (at the transformer):** 1/0.3 = 3.33 pu: 333 MVA.
+
+**With resistance?** Ignored: X/R large.
+
+**Load current before the fault** ignored: 1 pu against 2: here not even small; but at right angles: total √(2² + 1²) at most.
+
+**Two such generators in parallel:** 0.1 + 0.1 + 0.2 = 0.4: 2.5 pu: only 25% more: the line rules ✓.
 :::remember **I_f = 1/X_th; base current per voltage level.**
 ```
 
@@ -64,6 +82,24 @@ $5\times20 = 100$ MVA
 :::step Check on a common 25 MVA base: each machine $0.25\times\dfrac{25}{5}$
 $1.25$ pu; five in parallel $1.25/5 = 0.25$ pu; $25/0.25 = 100$ MVA
 :::answer $\ans{100\ \text{MVA}}$
+:::more **Five pumps on one tank:** the leak gets water from all.
+
+**Wrong turns**
+- 25/0.05.
+- 5/(0.25/5) = 100: right by luck of the same base ✓ think it through.
+- 20.
+
+**In kA:** 100/(√3 · 13.2) = 4.37 kA.
+
+**Per machine:** 4 times its rated current ✓: MVA of the fault: 4 × MVA of all machines: with 25% always 4 times: no base needed.
+
+**Bus-section reactor:** if two sections are separated by a reactor, a fault gets less from the other side: next idea.
+
+**One machine out:** 80 MVA.
+
+**A grid feeder is added:** + its MVA: just add ✓: "fault levels add like powers": in series: 1/S adds: 100 and 100 in a row: 50.
+
+**This MVA method** is the fastest for all radial questions: draw boxes with S/X, add in parallel, "product over sum" in series ✓.
 :::remember **SC MVA = S/X_pu, parallel: add.**
 ```
 
@@ -79,6 +115,24 @@ $1.75$ kA
 :::step Multiply
 $5\times1.75 = 8.75$ kA
 :::answer $\ans{8.75\ \text{kA}}$ (check: fault MVA $= 100/0.2 = 500$ MVA, and $\sqrt3\times33\times8.75 = 500$)
+:::more **Percent times money.**
+
+**Wrong turns**
+- 100/33 = 3.03: √3 forgotten: 15 kA.
+- 0.2 · 1.75.
+- kA and MVA/kV confused: MVA/kV = kA ✓ directly.
+
+**One line:** I = 500/(√3 · 33) = 8.75 ✓.
+
+**In ohms:** Z_base 10.89: X = 2.18 Ω: 19.05 kV/2.18 = 8.75 kA ✓ third way.
+
+**What does "fault level 500 MVA" tell?** Stiffness: a load of 50 MVAr drops the voltage by 50/500 = 10% ✓: S_load/S_fault: a rule for motor starting and wind farms.
+
+**Typical levels:** 11 kV: 250 to 500 MVA; 33 kV: 1000; 132 kV: 5000; 400 kV: 40,000.
+
+**Strong is good for voltage, bad for breakers** ✓: planners look for the middle.
+
+**A second transformer in parallel** nearly doubles it: hence open bus couplers.
 :::remember **I_base = S/(√3V). Fault MVA = S_B/X.**
 ```
 
@@ -111,6 +165,26 @@ $10.89\ \Omega$, so reactor $= 0.2\times10.89 = 2.18\ \Omega$
 :::step Fault current $1/0.4$; bus voltage = drop across the reactor $= 0.2\times2.5$
 $0.5$ pu
 :::answer $\ans{0.2\ \text{pu} = 2.18\ \Omega}$; the bus holds 0.5 pu instead of falling to zero
+:::more **A narrow pipe before the garden hose:** when the hose bursts, the house still has water.
+
+**Wrong turns**
+- 0.4 pu as the reactor.
+- 100/500.
+- Ohm on 11 kV.
+
+**Second way by MVA:** 500 and S_R in series give 250: S_R = 500: X = 100/500 = 0.2 ✓.
+
+**In mH:** 2.18/314 = 6.9 mH ✓.
+
+**Normal running:** drop: at 20 MVA: 0.04 pu, almost at right angles to V at good pf: hardly felt; at 0.8 lagging 2.4% ✓: the price.
+
+**Where to place reactors?** Feeder: protects bus voltage for the other feeders ✓; generator: loses always; busbar tie: cheapest in loss.
+
+**Air core:** iron would saturate at the fault, and just then X is needed ✓ MCQ.
+
+**Without it:** new breakers of 500 MVA for each feeder: dearer.
+
+**Fault right at the bus** is not helped by a feeder reactor.
 :::remember **X_needed = S_B/MVA_breaker.**
 ```
 
@@ -132,6 +206,31 @@ $0.16$
 :::step $V_A = 1 - 0.16$
 $0.84$ pu
 :::answer $\ans{V_A = 0.84\ \text{pu}}$ (this is the bus-impedance idea of the next topic)
+:::more **You step on my foot, I feel it as you would if I stepped on yours.**
+
+**Wrong turns**
+- 0.8 again.
+- 1 − 0.02 · 10 = 0.8: current of A.
+- Z_AB = 0.8/10.
+
+**Own impedances:** Z_AA = 0.1, Z_BB = 0.125 ✓.
+
+**What does Z_AB = 0.02 mean?** The buses have only a small common way (0.02) to the source ✓: a T: common 0.02, branches 0.08 and 0.105.
+
+**With this T** all can be checked: fault at B: 1/0.125 = 8: V at the branching point 1 − 0.16 = 0.84 = V_A ✓.
+
+**Both in one table**
+
+| fault at | V_A | V_B |
+|---|---|---|
+| A | 0 | 0.8 |
+| B | 0.84 | 0 |
+
+**The stronger bus** (A) sinks less when B is hit ✓.
+
+**Reciprocity** holds for R, L, C, transformers without phase shift.
+
+**Matters for:** voltage dips in factories: a fault 50 km away makes 0.84: contactors hold (they fall at 0.6).
 :::remember **Z_AB = Z_BA.**
 ```
 
