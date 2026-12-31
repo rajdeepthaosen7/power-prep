@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 280">
+<line x1="180.0" y1="140.0" x2="340.0" y2="140.0" stroke="currentColor" stroke-width="3"/>
+<line x1="180.0" y1="140.0" x2="180.0" y2="14.0" stroke="currentColor" stroke-width="3"/>
+<line x1="20.0" y1="140.0" x2="180.0" y2="140.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="180.0" y1="140.0" x2="180.0" y2="266.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="255.0" cy="65.0" r="12" fill="#e5484d"/><text x="255.0" y="65.5" font-size="19.200000000000003" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="105.0" cy="65.0" r="12" fill="#2f6bff"/><text x="105.0" y="65.5" font-size="19.200000000000003" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<circle cx="255.0" cy="215.0" r="12" fill="#2f6bff"/><text x="255.0" y="215.5" font-size="19.200000000000003" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<circle cx="105.0" cy="215.0" r="12" fill="#e5484d"/><text x="105.0" y="215.5" font-size="19.200000000000003" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<text x="275.0" y="51.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">+Q (real)</text>
+<text x="105.0" y="41.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">image −Q</text>
+<text x="255.0" y="239.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">image −Q</text>
+<text x="105.0" y="239.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">image +Q</text>
+<line x1="219.0" y1="85.0" x2="189.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/><polygon points="183.0,85.0 189.0,82.3 189.0,87.7" fill="currentColor"/><line x1="219.0" y1="85.0" x2="249.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/><polygon points="255.0,85.0 249.0,87.7 249.0,82.3" fill="currentColor"/>
+<text x="217.5" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">d</text>
+<text x="320.0" y="126.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V = 0</text>
+<text x="156.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V = 0</text>
+</svg>

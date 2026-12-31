@@ -64,6 +64,7 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'conductors-dielectrics-capacitance'), 'Conductors, images and Laplace''s equation', 'ef2-conductors', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'conductors-dielectrics-capacitance'), 'Dielectrics and boundary conditions', 'ef2-dielectrics', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'conductors-dielectrics-capacitance'), 'Capacitance and stored energy', 'ef2-capacitance', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'conductors-dielectrics-capacitance'), 'Chapter 2 at a glance', 'ef2-chapter-summary', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'conductors-dielectrics-capacitance'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug IN ('capacitance-stored-energy-breakdown-131', 'dielectric-boundary-conditions-278', 'dielectric-insulating-materials-249', 'poisson-laplace-equations-47');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Magnetic field of currents: Biot-Savart law', 'ef3-biot-savart', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'electromagnetic-fields'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'magnetostatics'), 'Ampere''s circuital law', 'ef3-biot-ampere', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -2053,297 +2054,1370 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="310.0" y="188.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">straight to V: add up kQ/r, plain numbers</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-conductors'), 1, 'Conductors, images and Laplace''s equation', 'In a conductor the charges are free to move, so they keep moving until the field inside is zero. That one fact explains almost everything here: the charge sits on the surface, the whole conductor is at one potential, and the field just outside leaves the surface at right angles. The method of images is a neat trick built on the same idea.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-conductors'), 1, 'Conductors, images and Laplace''s equation', '## The idea: charges that are free to run
+
+Take two bodies, a piece of copper and a piece of glass. In glass every electron is tied to its own atom. In copper each atom has let one electron go, and these free electrons wander through the metal like people in a crowded market.
+
+Put both in an electric field. In glass the electrons only lean a little. In copper they **run**. What happens next depends on one question: is there a way round for them?
+
+- **A closed path with a battery:** they keep running. This is **current**.
+- **No path, only a lump of metal:** they run until they pile up on the skin, and then stop. This is the metal **at rest** (electrostatics).
+
+Almost everything in this lesson comes from these two cases.
 
 ## Current and current density
 
+### From one electron to the current in a wire
+
+Without a battery the electrons rush about in all directions, so on average nothing moves. With a field $E$ along the wire, each electron gets a small push. It speeds up, hits an atom, loses its speed, and starts again. The result is a slow average walk along the wire, the **drift speed** $v_d$. A harder push gives a faster walk, so $v_d = \mu E$. The number $\mu$ is the **mobility**.
+
+Now count. Let there be $n$ free electrons in each cubic metre, each with charge $e$. In one second every electron moves $v_d$ metres. So all the electrons in a length $v_d$ of the wire pass through the end face. That volume is $A v_d$, and it holds the charge $n e A v_d$. So
+
+$$I = n e v_d A \quad\Rightarrow\quad J = \frac IA = n e v_d$$
+
+$J$ is the **current density**, the current through each square metre. Put $v_d = \mu E$:
+
+$$J = (n e\mu)E = \sigma E$$
+
+The bracket belongs only to the material. It is the **conductivity** $\sigma$. So Ohm''s law at a point is not a new law. It only says that the walk is as fast as the push.
+
+![In one second, all the electrons in a length v_d of the wire cross the end face](fig:em2-drift)
+
 ```formula
-$$I = \int_S\vec J\cdot d\vec S, \qquad \vec J = \sigma\vec E\ \ \text{(point form of Ohm''s law)}$$
-$\sigma$ = conductivity (S/m). For a uniform bar: $R = \dfrac{\ell}{\sigma A}$.
-**Continuity equation** (charge is conserved): $$\nabla\cdot\vec J = -\frac{\partial\rho_v}{\partial t}$$
+$$I = \int_S\vec J\cdot d\vec S, \qquad \vec J = \sigma\vec E$$
+$\vec J = \rho_v\vec v$ and $\sigma = ne\mu$.
+$J$ in A/m², $\sigma$ in S/m. $\sigma$ of copper $= 5.8\times10^7$ S/m.
+```
+
+**From the point to the whole bar.** For a uniform bar of length $\ell$ and area $A$: $V = E\ell$ and $I = JA = \sigma EA$. Divide them, and $E$ cancels:
+
+$$R = \frac VI = \frac{\ell}{\sigma A}$$
+
+A long bar shares the voltage over more metres, so the push is weaker. A thick bar has more lanes. That is why $\ell$ is on top and $A$ is below.
+
+```example Worked example 1: how fast do electrons walk?
+A copper wire of 1 mm² carries 1 A. Copper has $8.5\times10^{28}$ free electrons per m³. Find the drift speed.
+:::given $\given{I = 1\ \text{A}},\ \given{A = 10^{-6}\ \text{m}^2},\ \given{n = 8.5\times10^{28}\ \text{m}^{-3}},\ e = 1.6\times10^{-19}$ C
+:::find $v_d$
+:::idea The charge that passes in one second is the charge that stands in a length $v_d$ of the wire.
+:::step Turn the formula round.
+$v_d = I/(neA)$
+:::step The free charge in 1 m³.
+$ne = 8.5\times10^{28}\times1.6\times10^{-19} = 1.36\times10^{10}$ C/m³
+:::step Divide.
+$v_d = 1/(1.36\times10^{10}\times10^{-6}) = 7.4\times10^{-5}$ m/s
+:::answer $\ans{v_d \approx 0.074\ \text{mm/s}}$
+:::remember **The electrons crawl. The lamp lights at once because the field, not the electron, travels fast, and every electron in the wire starts together.**
+```
+
+```example Worked example 2: current when J is not uniform (GATE type)
+In a round wire of radius 1 mm the current density is $J = 4\times10^{12}\,r^2$ A/m² along the wire, with $r$ in metres. Find the total current.
+:::given $\given{J = 4\times10^{12}r^2},\ \given{a = 10^{-3}\ \text{m}}$
+:::find $I$
+:::idea $J$ changes with $r$, so $J\times A$ is wrong. Cut the face into thin rings. On one ring $J$ is the same everywhere.
+:::step Area of a ring of radius $r$ and width $dr$.
+$dS = 2\pi r\,dr$
+:::step Current through that ring.
+$dI = 4\times10^{12}r^2\times2\pi r\,dr = 8\pi\times10^{12}r^3dr$
+:::step Add the rings from 0 to $a$.
+$I = 8\pi\times10^{12}\times a^4/4 = 2\pi\times10^{12}\times10^{-12}$
+:::answer $\ans{I = 2\pi \approx 6.28\ \text{A}}$
+:::remember **Uneven J: add rings of area $2\pi r\,dr$.**
+```
+
+### Continuity: charge is never lost
+
+Put a closed bag round some charge. If current flows **out** of the bag, the charge inside must go **down** by the same amount each second. There is no other place it can come from.
+
+$$\oint_S\vec J\cdot d\vec S = -\frac{dQ}{dt}$$
+
+For a very small bag, the outflow per unit volume is the divergence. So at a point
+
+$$\nabla\cdot\vec J = -\frac{\partial\rho_v}{\partial t}$$
+
+If nothing is piling up (steady current), the right side is zero: what goes in comes out. For a bag round a joint of wires this is **Kirchhoff''s current law**. So KCL is only the conservation of charge.
+
+```formula
+**Continuity equation:** $\nabla\cdot\vec J = -\dfrac{\partial\rho_v}{\partial t}$. Steady current: $\nabla\cdot\vec J = 0$ (this is KCL).
+```
+
+### How fast does charge reach the skin?
+<!-- exam: gate -->
+
+Drop some charge inside a conductor. The charges push each other apart, so they leave. How quickly? Put two facts together:
+
+1. $\vec J = \sigma\vec E$, so $\nabla\cdot\vec J = \sigma\,\nabla\cdot\vec E = \dfrac{\sigma}{\varepsilon}\rho_v$ (Gauss).
+2. Continuity: $\nabla\cdot\vec J = -\dfrac{\partial\rho_v}{\partial t}$.
+
+So $\dfrac{\partial\rho_v}{\partial t} = -\dfrac{\sigma}{\varepsilon}\rho_v$. The charge falls at a rate that depends on how much is left. That is the same story as a capacitor emptying through a resistor, so the answer has the same shape:
+
+$$\rho_v = \rho_0\,e^{-t/\tau}, \qquad \tau = \frac{\varepsilon}{\sigma}$$
+
+$\tau$ is the **relaxation time**. For copper it is $8.85\times10^{-12}/5.8\times10^7 \approx 1.5\times10^{-19}$ s. The charge is at the skin before you can blink. For a good insulator it can be hours. **That is the real difference between a conductor and an insulator: how fast a charge can leave.**
+
+```example Worked example 3: a charge inside rubber
+Rubber has $\sigma = 10^{-15}$ S/m and $\varepsilon_r = 3$. How long until a charge inside falls to 37%?
+:::given $\given{\sigma = 10^{-15}\ \text{S/m}},\ \given{\varepsilon_r = 3}$
+:::find $\tau$
+:::idea 37% is $e^{-1}$. So the time asked is exactly one relaxation time.
+:::step Permittivity.
+$\varepsilon = 3\times8.85\times10^{-12} = 2.66\times10^{-11}$ F/m
+:::step Divide.
+$\tau = 2.66\times10^{-11}/10^{-15} = 2.66\times10^4$ s
+:::answer $\ans{\tau \approx 26{,}600\ \text{s} \approx 7.4\ \text{hours}}$
+:::remember **τ = ε/σ. Copper: about $10^{-19}$ s. Rubber: hours. This is why a balloon stays charged.**
 ```
 
 ## Conductors in electrostatic equilibrium
 
+Now the second case: a lump of metal, no path round. Put it in a field that points to the right. The free electrons run to the left, against the field. The left face becomes negative, and the right face is left positive.
+
+These two layers of charge make **their own field inside**, pointing from right to left, against the outside one. As long as any field is left inside, more electrons run and the layers grow. When do they stop? Only when the two fields cancel exactly. So in the end
+
+$$\vec E_{\text{inside}} = 0$$
+
+The metal did not block the field like a wall. **It built an equal and opposite field.**
+
+![The charges run to the two faces until their own field cancels the outside field](fig:em2-shield)
+
+Now the other facts follow one by one.
+
+1. **No charge inside.** $E = 0$ everywhere inside, so $\nabla\cdot\vec D = \rho_v = 0$. Any extra charge must sit on the surface.
+2. **One potential.** Moving a charge inside takes no work, because there is no field to push against. So the whole body is an **equipotential**.
+3. **The field outside is square to the surface.** If it leaned, it would have a part along the surface, and that part would drive the surface electrons sideways. They would move until it is gone.
+4. **The field just outside is $\rho_s/\varepsilon$.** A flat pillbox half in the metal: no flux in the metal side, so all of $\rho_s$ comes out on the other side.
+
 ```remember
-In a perfect conductor in electrostatics:
-- $\vec E = 0$ **inside**.
-- Charge density inside is zero; any excess charge sits on the **surface**.
-- The conductor is an **equipotential** body.
-- Just outside, $\vec E$ is **normal** to the surface: $E_n = \dfrac{\rho_s}{\varepsilon}$, $E_t = 0$.
-- Free charge placed inside a good conductor spreads to the surface in about the **relaxation time** $\tau = \varepsilon/\sigma$ (about $10^{-19}$ s for copper).
+In a conductor at rest (electrostatics):
+- $\vec E = 0$ **inside**, and the charge density inside is zero.
+- Extra charge sits on the **surface**.
+- The body is an **equipotential**.
+- Just outside, $\vec E$ is **normal** to the surface: $E_n = \rho_s/\varepsilon$, $E_t = 0$.
+- Charge put inside reaches the surface in about $\tau = \varepsilon/\sigma$.
+```
+
+```example Worked example 4: why a sharp point leaks
+Two metal balls of radius 10 cm and 2 cm are far apart, joined by a thin wire. Together they hold 12 nC. Find the charge and the surface field of each.
+:::given $\given{R_1 = 0.1\ \text{m}},\ \given{R_2 = 0.02\ \text{m}},\ \given{Q_1 + Q_2 = 12\ \text{nC}}$
+:::find $Q_1, Q_2, E_1, E_2$
+:::idea The wire makes them one conductor, so they have the same potential. $V = kQ/R$, so the charge is shared in the ratio of the radii.
+:::step Share the charge.
+$Q_1/Q_2 = R_1/R_2 = 5$, so $Q_1 = 10$ nC and $Q_2 = 2$ nC
+:::step The common potential.
+$V = 9\times10^9\times10\times10^{-9}/0.1 = 900$ V
+:::step The surface field of a ball: $kQ/R^2 = V/R$.
+$E_1 = 900/0.1 = 9$ kV/m; $E_2 = 900/0.02 = 45$ kV/m
+:::answer $\ans{Q_1 = 10\ \text{nC},\ Q_2 = 2\ \text{nC};\ E_1 = 9,\ E_2 = 45\ \text{kV/m}}$
+:::remember **Same V, so $E = V/R$: the smaller the radius, the stronger the field.** This is why a lightning rod is pointed and why high-voltage fittings are round.
 ```
 
 ## Method of images
 
-A charge near a large **grounded conducting plane** produces the same field (in the region above the plane) as the charge plus an **image charge** of opposite sign, placed at the mirror point below the plane. The plane is then exactly at zero potential.
+### The problem, and the trick
+
+Hold a charge $+Q$ at height $h$ above a large metal plate joined to earth. It pulls electrons up from the earth, and they spread on the plate, thick under the charge and thin far away. To find the field we need this spread. But the spread depends on the field. We are going in a circle.
+
+Here is the trick. Forget the plate. Put a second charge $-Q$ at the mirror point, a depth $h$ below. Look at any point on the middle plane. It is **equally far** from $+Q$ and from $-Q$, so the two potentials cancel: $V = 0$ on the whole plane. But $V = 0$ is exactly what the earthed plate gives.
+
+Above the plane, both problems have the same charge and the same potential at the border. There can be only one field that fits (this is the uniqueness theorem, below). So the field **above** the plate is the field of the pair.
+
+![A charge above an earthed plate has the same field above it as the pair +Q and −Q](fig:em2-images)
 
 ```formula
-Charge $+Q$ at height $h$ above a grounded plane $z = 0$ → image $-Q$ at $z = -h$.
-The image is used only to find the field **above** the plane; below the plane (inside the conductor) $E = 0$.
+Charge $+Q$ at height $h$ above an earthed plane $z = 0$: image $-Q$ at $z = -h$.
+- Use it only **above** the plane. Inside the metal $E = 0$.
+- **Force** on the charge: towards the plate, $F = \dfrac{Q^2}{4\pi\varepsilon(2h)^2}$. The distance is $2h$, not $h$.
 ```
 
-```example Field between a charge and a ground plane
-:::given
-$+1$ nC at (0, 0, 0.2) m above the grounded plane $z = 0$; $\varepsilon_0 = 8.85\times10^{-12}$ F/m.
-:::find
-$E_z$ at (0, 0, 0.1).
-:::idea A grounded plate acts like a mirror with an opposite charge behind it. Forget the plate and use the two charges.
-:::step Constant $k = 1/4\pi\varepsilon_0$
-$8.99\times10^9$
-:::step From the real charge (0.1 m above the point, pushing down): $-kQ/0.1^2$
-$-899.2$ V/m
-:::step Image $-1$ nC at $z = -0.2$ (0.3 m below, pulling down): $-kQ/0.3^2$
-$-99.9$ V/m
-:::step Add
-$-999.1$ V/m
-:::answer
-**$E_z \approx -999.09$ V/m** (pointing towards the plane).
-:::remember **Image: same distance, opposite sign.** Here both push down.
+```example Worked example 5: field between a charge and the ground (GATE 2018)
+A charge of 1 nC is at (0, 0, 0.2) m. The plane $z = 0$ is a conducting ground plane. Find $E_z$ at (0, 0, 0.1) m.
+:::given $\given{Q = 1\ \text{nC}},\ \given{h = 0.2\ \text{m}}$, the point is halfway down
+:::find $E_z$
+:::idea Remove the plate and put $-1$ nC at $z = -0.2$. Then use Coulomb twice.
+:::step Field of the real charge, 0.1 m above the point. It pushes down.
+$9\times10^9\times10^{-9}/0.1^2 = 900$ V/m, downwards
+:::step Field of the image, 0.3 m below. It is negative, so it pulls down.
+$9/0.3^2 = 100$ V/m, downwards
+:::step Add. Both point the same way.
+$900 + 100 = 1000$ V/m
+:::answer $\ans{E_z \approx -1000\ \text{V/m}}$ (with $\varepsilon_0 = 8.85\times10^{-12}$: $-999.1$)
+:::remember **Between the charge and the plate, both fields point to the plate. They add.**
 ```
 
-```remember
-- A line charge parallel to a ground plane → image line charge of opposite sign.
-- A charge between two planes at 90° → three images.
-- Images are why a transmission line''s capacitance to earth is calculated with an image conductor below ground.
+```example Worked example 6: the force on the charge (APSC type)
+A charge of 1 C is 1 m from an earthed metal plate. Find the force between them.
+:::given $\given{Q = 1\ \text{C}},\ \given{h = 1\ \text{m}}$
+:::find $F$
+:::idea The plate pulls as if $-1$ C stood behind it. That image is 2 m away from the charge.
+:::step Distance between charge and image.
+$2h = 2$ m
+:::step Coulomb.
+$F = 9\times10^9\times1\times1/2^2$
+:::answer $\ans{F = 2.25\times10^9\ \text{N, towards the plate}}$
+:::remember **Distance is 2h. The common mistake gives an answer 4 times too big.**
 ```
 
-![Method of images: a charge above a grounded plane](fig:em2-images)
+### The charge on the plate
+<!-- exam: gate -->
+
+The real charge on the plate is what makes the field, so let us find it. Take a point on the plate at distance $r$ from the foot of $Q$. The distance to $Q$ and to the image is $\sqrt{h^2 + r^2}$. Each gives a field $\dfrac{kQ}{h^2 + r^2}$. The parts along the plate cancel. The parts into the plate add, each with the factor $\dfrac{h}{\sqrt{h^2+r^2}}$:
+
+$$E = \frac{2kQh}{(h^2 + r^2)^{3/2}} = \frac{Qh}{2\pi\varepsilon_0(h^2 + r^2)^{3/2}}\ \text{into the plate}$$
+
+The skin of a conductor has $\rho_s = \varepsilon_0E_n$, so $\rho_s = -\dfrac{Qh}{2\pi(h^2 + r^2)^{3/2}}$. It is strongest at the foot. If you add it over the whole plate, you get exactly $-Q$: every line from $Q$ ends on the plate.
+
+```example Worked example 7: field at a point on the plate (GATE 2014)
+A charge of $32\pi\varepsilon_0\sqrt2$ C is at (0, 0, 2). The $x$-$y$ plane is a conducting plate. Find $\vec E$ at $(\sqrt2, \sqrt2, 0)$ just above the plate.
+:::given $\given{Q = 32\pi\varepsilon_0\sqrt2},\ \given{h = 2}$, point at $r = \sqrt{2 + 2} = 2$ from the foot
+:::find $\vec E$
+:::idea On the plate only the part into the plate is left. Use the formula just derived.
+:::step Constant part.
+$Q/(4\pi\varepsilon_0) = 8\sqrt2$
+:::step Distance to the charge, cubed.
+$(h^2 + r^2)^{3/2} = 8^{3/2} = 16\sqrt2$
+:::step Two equal parts, each with $h$ over the distance.
+$E = 2\times8\sqrt2\times2/(16\sqrt2) = 2$
+:::answer $\ans{\vec E = -2\,\vec a_z\ \text{V/m}}$
+:::remember **On an earthed plate the field is only normal, and it is twice the normal part of the single charge.**
+```
+
+### Two plates in a corner
+<!-- exam: gate -->
+
+Two earthed plates meet at 90°, and $+Q$ stands in the corner. One image is needed for each plate. But the image of plate 1 spoils the zero of plate 2, so it needs its own image too. This gives **three** images: $-Q$, $-Q$, and $+Q$ in the far corner. It is the same as the pictures you see of yourself in two mirrors in the corner of a lift. For an angle of $360^\circ/n$ with $n$ even there are $n - 1$ images.
+
+![Charge in a 90° corner: two images of −Q and one of +Q](fig:em2-corner)
+
+```example Worked example 8: force in a corner (GATE 2015)
+$+Q$ is at distance $d$ from each of two earthed plates that meet at right angles. The force is $\dfrac{Q^2}{4\pi\varepsilon_0d^2}\vec K$. Find $\vec K$.
+:::given Charge at $(d, d)$; images $-Q$ at $(-d, d)$, $-Q$ at $(d, -d)$, $+Q$ at $(-d, -d)$
+:::find $\vec K$
+:::idea Three simple Coulomb forces. Two pull towards the plates. The far $+Q$ pushes away along the diagonal, but it is weaker.
+:::step Pull of the image across each plate, distance $2d$.
+$1/4$ along $-x$, and $1/4$ along $-y$
+:::step Push of the far image, distance $2\sqrt2\,d$.
+$1/8$ along the diagonal, so $\dfrac{1}{8\sqrt2}$ along $+x$ and the same along $+y$
+:::step Add in each direction.
+$\dfrac{1}{8\sqrt2} - \dfrac14 = \dfrac{1 - 2\sqrt2}{8\sqrt2} = -0.162$
+:::answer $\ans{\vec K = \dfrac{1 - 2\sqrt2}{8\sqrt2}(\vec a_x + \vec a_y)}$, towards the corner
+:::remember **90° corner: three images, and the far one has the same sign as the charge.**
+```
+
+**A long wire above the ground** works in the same way: a wire with $+\rho_L$ at height $h$ has an image $-\rho_L$ at depth $h$. Right under the wire each gives $\dfrac{\rho_L}{2\pi\varepsilon_0h}$ downwards, so the field at the ground is $\dfrac{\rho_L}{\pi\varepsilon_0h}$. This is why the earth raises the capacitance of a transmission line.
 
 ## Poisson''s and Laplace''s equations
 
+Gauss and Coulomb need the charge. In practice we often know the **voltages** instead: this plate is at 0 V, that one at 100 V. So we want an equation with only $V$ in it. We already have the two parts:
+
+1. $\nabla\cdot\vec D = \rho_v$, which is $\nabla\cdot(\varepsilon\vec E) = \rho_v$.
+2. $\vec E = -\nabla V$.
+
+Put 2 into 1: $\nabla\cdot(\varepsilon\nabla V) = -\rho_v$. If the material is the same everywhere, $\varepsilon$ comes out:
+
 ```formula
-$$\nabla^2V = -\frac{\rho_v}{\varepsilon}\ \ \text{(Poisson)}, \qquad \nabla^2V = 0\ \ \text{(Laplace, charge-free region)}$$
-Solving Laplace''s equation with the boundary voltages gives $V$ everywhere; $\vec E = -\nabla V$.
-**Uniqueness theorem:** a solution that satisfies Laplace''s equation and the boundary conditions is the only one.
+$$\nabla^2V = -\frac{\rho_v}{\varepsilon}\qquad\text{(Poisson)}$$
+$$\nabla^2V = 0\qquad\text{(Laplace, no charge)}$$
+- If $\varepsilon$ changes from place to place: $\nabla\cdot(\varepsilon\nabla V) = -\rho_v$. $\varepsilon$ must stay **inside**.
+- $\nabla^2V$: $\dfrac{d^2V}{dx^2}$ (flat), $\dfrac1r\dfrac{d}{dr}\!\left(r\dfrac{dV}{dr}\right)$ (cylinder), $\dfrac{1}{R^2}\dfrac{d}{dR}\!\left(R^2\dfrac{dV}{dR}\right)$ (sphere).
 ```
 
-```example Parallel plates by Laplace
-:::given
-Plates at $x = 0$ ($V = 0$) and $x = d$ ($V = V_0$), no charge between.
-:::find
-$V(x)$ and $E$.
-:::idea No charge between the plates, so the potential runs in a straight line. Its slope is the field.
-:::step $\dfrac{d^2V}{dx^2} = 0$ → integrate twice
+**What does it mean?** $\nabla^2V$ measures how much the potential curve bends. No charge, no bend. So with no charge the value at each point is just the average of its neighbours. For this reason $V$ can have no peak and no pit in a charge-free region.
+
+```remember
+**Uniqueness theorem:** if a $V$ satisfies Laplace''s (or Poisson''s) equation and has the right values at the borders, it is **the only** answer.
+**Why:** suppose there were two. Their difference also obeys Laplace, and it is zero on all borders. With no peak and no pit allowed inside, it must be zero everywhere. So the two are the same.
+**Use:** you may guess the answer in any way, even with an image charge. If it fits, it is right.
+```
+
+```example Worked example 9: parallel plates by Laplace
+Plates at $x = 0$ (0 V) and $x = d$ ($V_0$), no charge between them. Find $V(x)$ and $E$.
+:::given $\given{V(0) = 0},\ \given{V(d) = V_0},\ \rho_v = 0$
+:::find $V(x)$, $E$
+:::idea No charge means no bend. A curve without a bend is a straight line.
+:::step $d^2V/dx^2 = 0$. Integrate twice.
 $V = Ax + B$
-:::step $V(0) = 0$ → $B = 0$; $V(d) = V_0$ → $A = V_0/d$
-$V = \dfrac{V_0x}{d}$
-:::step $E = -dV/dx$
-$-\dfrac{V_0}{d}\hat a_x$
-:::answer
-**$V = V_0x/d$; uniform field $V_0/d$** pointing from the high-voltage plate to the low one.
-:::remember **V = V₀x/d, E = V₀/d.**
+:::step Use the two borders.
+$B = 0$ and $A = V_0/d$
+:::step The field is minus the slope.
+$E_x = -V_0/d$
+:::answer $\ans{V = V_0x/d,\quad E = V_0/d}$ from the high plate to the low plate
+:::remember **Flat plates: V is a straight line, E is the same everywhere.**
+```
+
+![Without charge V is a straight line; with a cloud of positive charge it bulges up](fig:em2-laplace)
+
+```example Worked example 10: with a cloud of charge between the plates
+The same plates are both at 0 V, and the gap is filled with a uniform positive charge $\rho_v$. Find the highest potential.
+:::given $\given{V(0) = V(d) = 0},\ \rho_v$ uniform
+:::find $V_{\max}$
+:::idea Now the curve bends by the same amount everywhere. That is a parabola. By symmetry the top is in the middle.
+:::step $d^2V/dx^2 = -\rho_v/\varepsilon$. Integrate twice.
+$V = -\dfrac{\rho_vx^2}{2\varepsilon} + Ax + B$
+:::step Use the borders.
+$B = 0$, $A = \dfrac{\rho_vd}{2\varepsilon}$, so $V = \dfrac{\rho_v}{2\varepsilon}x(d - x)$
+:::step Put $x = d/2$.
+$V_{\max} = \dfrac{\rho_vd^2}{8\varepsilon}$
+:::answer $\ans{V_{\max} = \rho_vd^2/8\varepsilon}$, in the middle
+:::remember **Uniform charge gives a parabola, no charge gives a straight line.** The depletion layer of a diode is solved in the same way.
+```
+
+```example Worked example 11: charge from a given potential (GATE type)
+In air $V = 5x^2$ volts, with $x$ in metres. Find the charge density.
+:::given $\given{V = 5x^2}$
+:::find $\rho_v$
+:::idea We have $V$ and want the charge. Poisson does it in one step.
+:::step Bend of the curve.
+$d^2V/dx^2 = 10$
+:::step Multiply with $-\varepsilon_0$.
+$\rho_v = -10\times8.85\times10^{-12}$
+:::answer $\ans{\rho_v = -88.5\ \text{pC/m}^3}$
+:::remember **ρ = −ε∇²V. A curve that opens upwards sits on negative charge.**
+```
+
+## The reason behind each result
+
+```remember
+- **$\vec J = \sigma\vec E$:** the drift speed grows with the push.
+- **Continuity and KCL:** charge is never made or lost.
+- **$E = 0$ inside a metal:** any field would move the free charges until they cancel it.
+- **Field outside is normal:** a part along the skin would drive the skin charges.
+- **Strong field at points:** same $V$ on the whole body, and $E = V/R$.
+- **Images:** the pair gives $V = 0$ on the plane, and only one field fits the borders.
+- **Laplace:** no charge, no bend.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- $\mathbf J = \sigma\mathbf E$; $I = \int \mathbf J\cdot d\mathbf S$.
-- Inside a conductor in equilibrium: $E = 0$, charge only on the surface, whole body equipotential.
-- Just outside: $E$ normal to the surface, $E = \rho_s/\varepsilon$.
-- Poisson: $\nabla^2 V = -\rho_v/\varepsilon$; Laplace (charge-free): $\nabla^2 V = 0$.
+- Inside a conductor at rest $E = 0$; the whole body is at one potential; charge is only on the surface.
+- Charge near an earthed plate: force with distance $2h$.
+- Poisson: $\nabla^2V = -\rho_v/\varepsilon$. Laplace: $\nabla^2V = 0$. For an **inhomogeneous** medium: $\nabla\cdot(\varepsilon\nabla V) = -\rho_v$.
+- Unit of $J$ is A/m², of $\sigma$ is S/m.
+```
+
+### What GATE asks
+
+```remember
+- Total current from an uneven $J$ (rings), and charge from the continuity equation.
+- One charge and an earthed plate: field at a point, force, charge density on the plate.
+- Two plates in a corner: three images.
+- Charge density from a given $V$, or $V$ between electrodes from Laplace.
 ```
 
 **Typical GATE-style question:** Inside a conductor in electrostatic equilibrium, the electric field is (A) maximum (B) zero (C) equal to the surface field (D) infinite. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-conductors') AND cs.slug = 'main'), 'em2-images', '<svg xmlns="http://www.w3.org/2000/svg" width="700" viewBox="0 0 700 260">
-<rect x="60" y="160" width="280" height="90" fill="currentColor" opacity="0.07"/>
-<line x1="60.0" y1="160.0" x2="340.0" y2="160.0" stroke="currentColor" stroke-width="2.4"/>
-<text x="70.0" y="180.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">grounded plane (V = 0)</text>
-<circle cx="200.0" cy="80.0" r="8.0" fill="#e5484d" stroke="none"/>
-<text x="214.0" y="72.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">+Q at height h</text>
-<circle cx="200.0" cy="240.0" r="8.0" fill="none" stroke="#2f6bff" stroke-width="2" stroke-dasharray="3 2"/>
-<text x="214.0" y="244.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">image −Q at depth h</text>
-<path d="M 200 88 Q 150 110 110 160" stroke="#e5484d" fill="none" stroke-width="1.4"/>
-<path d="M 200 88 Q 175 110 155 160" stroke="#e5484d" fill="none" stroke-width="1.4"/>
-<path d="M 200 88 Q 224 110 245 160" stroke="#e5484d" fill="none" stroke-width="1.4"/>
-<path d="M 200 88 Q 249 110 290 160" stroke="#e5484d" fill="none" stroke-width="1.4"/>
-<line x1="200.0" y1="88.0" x2="200.0" y2="152.0" stroke="#e5484d" stroke-width="1.4"/><polygon points="200.0,158.0 197.3,152.0 202.7,152.0" fill="#e5484d"/>
-<line x1="200.0" y1="160.0" x2="200.0" y2="230.0" stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="400.0" y="70.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">the plane can be removed and</text>
-<text x="400.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">replaced by an equal and opposite</text>
-<text x="400.0" y="110.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">charge at the mirror point</text>
-<text x="400.0" y="140.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">the field above the plane is</text>
-<text x="400.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">unchanged; below it is zero</text>
-<text x="400.0" y="190.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">force on Q = Q² / (4πε₀(2h)²)</text>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-conductors') AND cs.slug = 'main'), 'em2-drift', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 200">
+<line x1="30.0" y1="60.0" x2="400.0" y2="60.0" stroke="currentColor" stroke-width="2"/>
+<line x1="30.0" y1="130.0" x2="400.0" y2="130.0" stroke="currentColor" stroke-width="2"/>
+<ellipse cx="400.0" cy="95.0" rx="12.0" ry="35.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<ellipse cx="30.0" cy="95.0" rx="12.0" ry="35.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<rect x="250.0" y="61.0" width="150.0" height="68.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.14" stroke-width="0"/>
+<line x1="250.0" y1="60.0" x2="250.0" y2="130.0" stroke="#2f6bff" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="70.0" cy="80.0" r="7" fill="#2f6bff"/><text x="70.0" y="80.5" font-size="11.200000000000001" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<line x1="79.0" y1="80.0" x2="92.0" y2="80.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="97.0,80.0 92.0,82.2 92.0,77.8" fill="#2f6bff"/>
+<circle cx="110.0" cy="110.0" r="7" fill="#2f6bff"/><text x="110.0" y="110.5" font-size="11.200000000000001" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<line x1="119.0" y1="110.0" x2="132.0" y2="110.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="137.0,110.0 132.0,112.2 132.0,107.8" fill="#2f6bff"/>
+<circle cx="150.0" cy="78.0" r="7" fill="#2f6bff"/><text x="150.0" y="78.5" font-size="11.200000000000001" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<line x1="159.0" y1="78.0" x2="172.0" y2="78.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="177.0,78.0 172.0,80.2 172.0,75.8" fill="#2f6bff"/>
+<circle cx="190.0" cy="112.0" r="7" fill="#2f6bff"/><text x="190.0" y="112.5" font-size="11.200000000000001" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<line x1="199.0" y1="112.0" x2="212.0" y2="112.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="217.0,112.0 212.0,114.2 212.0,109.8" fill="#2f6bff"/>
+<circle cx="225.0" cy="84.0" r="7" fill="#2f6bff"/><text x="225.0" y="84.5" font-size="11.200000000000001" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<line x1="234.0" y1="84.0" x2="247.0" y2="84.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="252.0,84.0 247.0,86.2 247.0,81.8" fill="#2f6bff"/>
+<circle cx="280.0" cy="80.0" r="7" fill="#2f6bff"/><text x="280.0" y="80.5" font-size="11.200000000000001" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<line x1="289.0" y1="80.0" x2="302.0" y2="80.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="307.0,80.0 302.0,82.2 302.0,77.8" fill="#2f6bff"/>
+<circle cx="300.0" cy="112.0" r="7" fill="#2f6bff"/><text x="300.0" y="112.5" font-size="11.200000000000001" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<line x1="309.0" y1="112.0" x2="322.0" y2="112.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="327.0,112.0 322.0,114.2 322.0,109.8" fill="#2f6bff"/>
+<circle cx="335.0" cy="84.0" r="7" fill="#2f6bff"/><text x="335.0" y="84.5" font-size="11.200000000000001" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<line x1="344.0" y1="84.0" x2="357.0" y2="84.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="362.0,84.0 357.0,86.2 357.0,81.8" fill="#2f6bff"/>
+<circle cx="365.0" cy="112.0" r="7" fill="#2f6bff"/><text x="365.0" y="112.5" font-size="11.200000000000001" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<line x1="374.0" y1="112.0" x2="387.0" y2="112.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="392.0,112.0 387.0,114.2 387.0,109.8" fill="#2f6bff"/>
+<line x1="325.0" y1="148.0" x2="256.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/><polygon points="250.0,148.0 256.0,145.3 256.0,150.7" fill="currentColor"/><line x1="325.0" y1="148.0" x2="394.0" y2="148.0" stroke="currentColor" stroke-width="1.2"/><polygon points="400.0,148.0 394.0,150.7 394.0,145.3" fill="currentColor"/>
+<text x="325.0" y="166.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">length v<tspan dy="4" font-size="78%">d</tspan><tspan dy="-4"> (walk in 1 second)</tspan></text>
+<text x="418.0" y="95.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">area A</text>
+<line x1="150.0" y1="30.0" x2="78.0" y2="30.0" stroke="#e5484d" stroke-width="2"/><polygon points="70.0,30.0 78.0,26.4 78.0,33.6" fill="#e5484d"/>
+<text x="160.0" y="30.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">field E and current I (electrons walk the other way)</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-dielectrics'), 1, 'Dielectrics and boundary conditions', '## Dielectrics and polarisation
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-conductors') AND cs.slug = 'main'), 'em2-shield', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 250">
+<path d="M20 50 Q 230 24 440 50" stroke="#e5484d" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<polygon points="236.0,37.0 228.0,40.6 228.0,33.4" fill="#e5484d"/>
+<line x1="20.0" y1="90.0" x2="138.0" y2="90.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="146.0,90.0 138.0,93.6 138.0,86.4" fill="#e5484d"/>
+<line x1="314.0" y1="90.0" x2="432.0" y2="90.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="440.0,90.0 432.0,93.6 432.0,86.4" fill="#e5484d"/>
+<line x1="20.0" y1="130.0" x2="138.0" y2="130.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="146.0,130.0 138.0,133.6 138.0,126.4" fill="#e5484d"/>
+<line x1="314.0" y1="130.0" x2="432.0" y2="130.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="440.0,130.0 432.0,133.6 432.0,126.4" fill="#e5484d"/>
+<line x1="20.0" y1="170.0" x2="138.0" y2="170.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="146.0,170.0 138.0,173.6 138.0,166.4" fill="#e5484d"/>
+<line x1="314.0" y1="170.0" x2="432.0" y2="170.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="440.0,170.0 432.0,173.6 432.0,166.4" fill="#e5484d"/>
+<path d="M20 210 Q 230 236 440 210" stroke="#e5484d" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<polygon points="236.0,223.0 228.0,226.6 228.0,219.4" fill="#e5484d"/>
+<rect x="160.0" y="62.0" width="140.0" height="136.0" rx="14" stroke="currentColor" fill="currentColor" fill-opacity="0.05" stroke-width="2"/>
+<circle cx="160.0" cy="84.0" r="8" fill="#2f6bff"/><text x="160.0" y="84.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<circle cx="300.0" cy="84.0" r="8" fill="#e5484d"/><text x="300.0" y="84.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="160.0" cy="107.0" r="8" fill="#2f6bff"/><text x="160.0" y="107.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<circle cx="300.0" cy="107.0" r="8" fill="#e5484d"/><text x="300.0" y="107.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="160.0" cy="130.0" r="8" fill="#2f6bff"/><text x="160.0" y="130.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<circle cx="300.0" cy="130.0" r="8" fill="#e5484d"/><text x="300.0" y="130.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="160.0" cy="153.0" r="8" fill="#2f6bff"/><text x="160.0" y="153.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<circle cx="300.0" cy="153.0" r="8" fill="#e5484d"/><text x="300.0" y="153.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="160.0" cy="176.0" r="8" fill="#2f6bff"/><text x="160.0" y="176.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<circle cx="300.0" cy="176.0" r="8" fill="#e5484d"/><text x="300.0" y="176.5" font-size="12.8" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<text x="230.0" y="116.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">E = 0 inside</text>
+<text x="230.0" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">one potential</text>
+<text x="230.0" y="236.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">outside field + own field of the two layers = 0</text>
+<text x="60.0" y="32.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">outside field</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-conductors') AND cs.slug = 'main'), 'em2-images', '<svg xmlns="http://www.w3.org/2000/svg" width="520" viewBox="0 0 520 300">
+<line x1="20.0" y1="150.0" x2="380.0" y2="150.0" stroke="currentColor" stroke-width="3"/>
+<text x="388.0" y="150.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="700">V = 0</text>
+<line x1="20.0" y1="160.0" x2="28.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="34.0" y1="160.0" x2="42.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="48.0" y1="160.0" x2="56.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="62.0" y1="160.0" x2="70.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="76.0" y1="160.0" x2="84.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="90.0" y1="160.0" x2="98.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="104.0" y1="160.0" x2="112.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="118.0" y1="160.0" x2="126.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="132.0" y1="160.0" x2="140.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="146.0" y1="160.0" x2="154.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="160.0" y1="160.0" x2="168.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="174.0" y1="160.0" x2="182.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="188.0" y1="160.0" x2="196.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="202.0" y1="160.0" x2="210.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="216.0" y1="160.0" x2="224.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="230.0" y1="160.0" x2="238.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="244.0" y1="160.0" x2="252.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="258.0" y1="160.0" x2="266.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="272.0" y1="160.0" x2="280.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="286.0" y1="160.0" x2="294.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="300.0" y1="160.0" x2="308.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="314.0" y1="160.0" x2="322.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="328.0" y1="160.0" x2="336.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="342.0" y1="160.0" x2="350.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="356.0" y1="160.0" x2="364.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<line x1="370.0" y1="160.0" x2="378.0" y2="152.0" stroke="currentColor" stroke-width="0.8"/>
+<polyline points="210.4,54.0 215.6,51.0 220.8,48.1 226.1,45.2 231.4,42.4 236.7,39.6 242.0,36.9 247.4,34.2 252.9,31.7 258.3,29.2 263.8,26.8 269.4,24.5 275.0,22.3 280.6,20.2 286.2,18.2 291.9,16.3 297.7,14.6 303.4,12.9 307.8,11.7" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="212.0,60.0 218.0,60.0 224.0,60.1 230.0,60.3 236.0,60.6 242.0,60.9 248.0,61.4 253.9,62.1 259.9,62.8 265.8,63.8 271.7,64.9 277.5,66.3 283.3,67.8 289.1,69.6 294.7,71.6 300.3,73.8 305.8,76.3 311.1,79.0 316.3,82.0 321.3,85.3 326.1,88.9 330.7,92.7 335.1,96.8 339.2,101.2 343.0,105.9 346.4,110.8 349.5,116.0 352.1,121.3 354.4,126.9 356.2,132.6 357.5,138.5 358.2,144.4 358.5,150.4 358.5,150.4" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="358.5,148.0 355.4,141.0 361.7,141.0" fill="#2f6bff"/>
+<polyline points="210.4,66.0 215.6,69.0 220.7,72.1 225.8,75.3 230.9,78.5 235.8,81.9 240.7,85.4 245.5,89.0 250.1,92.8 254.5,96.9 258.8,101.1 262.8,105.6 266.5,110.3 269.9,115.2 272.9,120.4 275.5,125.8 277.6,131.4 279.2,137.2 280.3,143.1 280.7,149.1 280.7,150.6" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="280.7,148.0 277.6,141.0 283.9,141.0" fill="#2f6bff"/>
+<polyline points="206.0,70.4 209.0,75.6 211.9,80.8 214.8,86.1 217.6,91.4 220.4,96.7 223.0,102.1 225.4,107.6 227.7,113.2 229.7,118.8 231.5,124.5 233.0,130.3 234.1,136.2 234.9,142.2 235.3,148.2 235.3,151.2" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="235.3,148.0 232.2,141.0 238.5,141.0" fill="#2f6bff"/>
+<polyline points="200.0,72.0 200.0,78.0 200.0,84.0 200.0,90.0 200.0,96.0 200.0,102.0 200.0,108.0 200.0,114.0 200.0,120.0 200.0,126.0 200.0,132.0 200.0,138.0 200.0,144.0 200.0,150.0 200.0,150.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="200.0,148.0 196.8,141.0 203.2,141.0" fill="#2f6bff"/>
+<polyline points="194.0,70.4 191.0,75.6 188.1,80.8 185.2,86.1 182.4,91.4 179.6,96.7 177.0,102.1 174.6,107.6 172.3,113.2 170.3,118.8 168.5,124.5 167.0,130.3 165.9,136.2 165.1,142.2 164.7,148.2 164.7,151.2" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="164.7,148.0 161.5,141.0 167.8,141.0" fill="#2f6bff"/>
+<polyline points="189.6,66.0 184.4,69.0 179.3,72.1 174.2,75.3 169.1,78.5 164.2,81.9 159.3,85.4 154.5,89.0 149.9,92.8 145.5,96.9 141.2,101.1 137.2,105.6 133.5,110.3 130.1,115.2 127.1,120.4 124.5,125.8 122.4,131.4 120.8,137.2 119.7,143.1 119.3,149.1 119.3,150.6" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="119.3,148.0 116.1,141.0 122.4,141.0" fill="#2f6bff"/>
+<polyline points="188.0,60.0 182.0,60.0 176.0,60.1 170.0,60.3 164.0,60.6 158.0,60.9 152.0,61.4 146.1,62.1 140.1,62.8 134.2,63.8 128.3,64.9 122.5,66.3 116.7,67.8 110.9,69.6 105.3,71.6 99.7,73.8 94.2,76.3 88.9,79.0 83.7,82.0 78.7,85.3 73.9,88.9 69.3,92.7 64.9,96.8 60.8,101.2 57.0,105.9 53.6,110.8 50.5,116.0 47.9,121.3 45.6,126.9 43.8,132.6 42.5,138.5 41.8,144.4 41.5,150.4 41.5,150.4" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polygon points="41.5,148.0 38.3,141.0 44.6,141.0" fill="#2f6bff"/>
+<polyline points="189.6,54.0 184.4,51.0 179.2,48.1 173.9,45.2 168.6,42.4 163.3,39.6 158.0,36.9 152.6,34.2 147.1,31.7 141.7,29.2 136.2,26.8 130.6,24.5 125.0,22.3 119.4,20.2 113.8,18.2 108.1,16.3 102.3,14.6 96.6,12.9 92.2,11.7" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="200.0" cy="60.0" r="12" fill="#e5484d"/><text x="200.0" y="60.5" font-size="19.200000000000003" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="200.0" cy="240.0" r="12" fill="#2f6bff"/><text x="200.0" y="240.5" font-size="19.200000000000003" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<line x1="200.0" y1="162.0" x2="200.0" y2="227.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="200.0" y="36.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">+Q</text>
+<text x="222.0" y="240.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">−Q (image)</text>
+<line x1="60.0" y1="105.0" x2="60.0" y2="66.0" stroke="currentColor" stroke-width="1.2"/><polygon points="60.0,60.0 62.7,66.0 57.3,66.0" fill="currentColor"/><line x1="60.0" y1="105.0" x2="60.0" y2="144.0" stroke="currentColor" stroke-width="1.2"/><polygon points="60.0,150.0 57.3,144.0 62.7,144.0" fill="currentColor"/>
+<text x="48.0" y="105.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">h</text>
+<line x1="60.0" y1="197.0" x2="60.0" y2="160.0" stroke="currentColor" stroke-width="1.2"/><polygon points="60.0,154.0 62.7,160.0 57.3,160.0" fill="currentColor"/><line x1="60.0" y1="197.0" x2="60.0" y2="234.0" stroke="currentColor" stroke-width="1.2"/><polygon points="60.0,240.0 57.3,234.0 62.7,234.0" fill="currentColor"/>
+<text x="48.0" y="195.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">h</text>
+<text x="396.0" y="60.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">above: real field</text>
+<text x="396.0" y="78.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">= field of the pair</text>
+<text x="396.0" y="220.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">below: metal,</text>
+<text x="396.0" y="238.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">really E = 0</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-conductors') AND cs.slug = 'main'), 'em2-corner', '<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 280">
+<line x1="180.0" y1="140.0" x2="340.0" y2="140.0" stroke="currentColor" stroke-width="3"/>
+<line x1="180.0" y1="140.0" x2="180.0" y2="14.0" stroke="currentColor" stroke-width="3"/>
+<line x1="20.0" y1="140.0" x2="180.0" y2="140.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="180.0" y1="140.0" x2="180.0" y2="266.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="255.0" cy="65.0" r="12" fill="#e5484d"/><text x="255.0" y="65.5" font-size="19.200000000000003" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<circle cx="105.0" cy="65.0" r="12" fill="#2f6bff"/><text x="105.0" y="65.5" font-size="19.200000000000003" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<circle cx="255.0" cy="215.0" r="12" fill="#2f6bff"/><text x="255.0" y="215.5" font-size="19.200000000000003" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">−</text>
+<circle cx="105.0" cy="215.0" r="12" fill="#e5484d"/><text x="105.0" y="215.5" font-size="19.200000000000003" text-anchor="middle" dominant-baseline="middle" fill="white" font-weight="700">+</text>
+<text x="275.0" y="51.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">+Q (real)</text>
+<text x="105.0" y="41.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">image −Q</text>
+<text x="255.0" y="239.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">image −Q</text>
+<text x="105.0" y="239.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">image +Q</text>
+<line x1="219.0" y1="85.0" x2="189.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/><polygon points="183.0,85.0 189.0,82.3 189.0,87.7" fill="currentColor"/><line x1="219.0" y1="85.0" x2="249.0" y2="85.0" stroke="currentColor" stroke-width="1.2"/><polygon points="255.0,85.0 249.0,87.7 249.0,82.3" fill="currentColor"/>
+<text x="217.5" y="99.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">d</text>
+<text x="320.0" y="126.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V = 0</text>
+<text x="156.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V = 0</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-conductors') AND cs.slug = 'main'), 'em2-laplace', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 230">
+<line x1="60.0" y1="180.0" x2="393.0" y2="180.0" stroke="currentColor" stroke-width="1.3"/><polygon points="400.0,180.0 393.0,183.2 393.0,176.8" fill="currentColor"/><line x1="60.0" y1="180.0" x2="60.0" y2="27.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,20.0 63.1,27.0 56.9,27.0" fill="currentColor"/><text x="406.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">x</text><text x="68.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="340.0" y1="20.0" x2="340.0" y2="180.0" stroke="currentColor" stroke-width="3"/>
+<line x1="60.0" y1="20.0" x2="60.0" y2="180.0" stroke="currentColor" stroke-width="3"/>
+<line x1="60.0" y1="180.0" x2="340.0" y2="60.0" stroke="#2f6bff" stroke-width="2.4"/>
+<polyline points="60.0,180.0 63.5,175.8 67.0,171.7 70.5,167.7 74.0,163.8 77.5,160.1 81.0,156.4 84.5,152.9 88.0,149.4 91.5,146.1 95.0,142.8 98.5,139.7 102.0,136.7 105.5,133.7 109.0,130.9 112.5,128.2 116.0,125.6 119.5,123.1 123.0,120.7 126.5,118.4 130.0,116.2 133.5,114.2 137.0,112.2 140.5,110.4 144.0,108.6 147.5,107.0 151.0,105.4 154.5,104.0 158.0,102.7 161.5,101.4 165.0,100.3 168.5,99.3 172.0,98.4 175.5,97.6 179.0,96.9 182.5,96.3 186.0,95.8 189.5,95.5 193.0,95.2 196.5,95.1 200.0,95.0 203.5,95.1 207.0,95.2 210.5,95.5 214.0,95.8 217.5,96.3 221.0,96.9 224.5,97.6 228.0,98.4 231.5,99.3 235.0,100.3 238.5,101.4 242.0,102.7 245.5,104.0 249.0,105.4 252.5,107.0 256.0,108.6 259.5,110.4 263.0,112.2 266.5,114.2 270.0,116.2 273.5,118.4 277.0,120.7 280.5,123.1 284.0,125.6 287.5,128.2 291.0,130.9 294.5,133.7 298.0,136.6 301.5,139.7 305.0,142.8 308.5,146.1 312.0,149.4 315.5,152.9 319.0,156.4 322.5,160.1 326.0,163.8 329.5,167.7 333.0,171.7 336.5,175.8 340.0,180.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="348.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">V<tspan dy="4" font-size="78%">0</tspan></text>
+<text x="235.0" y="72.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">no charge: straight</text>
+<text x="200.0" y="160.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">charge ρ, both plates at 0 V</text>
+<text x="60.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x = 0</text>
+<text x="340.0" y="200.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">x = d</text>
+</svg>
+', 5) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-dielectrics'), 1, 'Dielectrics and boundary conditions', '## The idea: charges that can only lean
 
-A **dielectric** (insulator) has no free charges, but its molecules form tiny **dipoles** when placed in an electric field. This alignment is **polarisation** $\vec P$ (dipole moment per unit volume). It reduces the field inside the material.
+In an insulator no electron can run. But the electron cloud of each atom can still **lean**. Put the material in a field: the cloud shifts a little one way, the nucleus a little the other way. Each atom becomes a tiny pair of $+$ and $-$, a **dipole**. In water the molecules are dipoles already, and the field only turns them into line.
+
+Such a material is called a **dielectric**. The lean is very small, less than the size of an atom. But there are so many atoms that the effect is large, and it explains the whole lesson: why a slab raises the capacitance, why the field bends at a border, and why an air bubble can kill a cable.
+
+## Dielectrics and polarisation
+
+### What the lean does
+
+Look at the slab between two charged plates. Inside it, the $+$ end of each dipole sits next to the $-$ end of its neighbour. They cancel. But at the two faces there is no neighbour. So one face is left with a thin layer of $-$ and the other with a thin layer of $+$. These are **bound charges**: they are real, but they cannot leave.
+
+The bound layer has the opposite sign to the plate next to it. So it hides a part of the plate''s charge, and the field inside the slab becomes **weaker**.
+
+![Inside, neighbours cancel. At the faces a bound layer is left, and it weakens the field](fig:em2-dipoles)
+
+Compare with a metal: there the charges run until the field is **zero**. Here they only lean, so the field falls but does not vanish. The number that says how many times weaker it gets is $\varepsilon_r$, the **relative permittivity**. For air it is 1, paper and oil about 2 to 4, glass 5 to 10, water 80.
+
+### Why D = ε₀E + P
+
+Let the plates carry a free charge $\rho_s$ on each square metre. Let the bound layer be $P$ on each square metre. (The dipole moment per unit volume and the bound charge per unit area are the same number: a block of area $S$ and length $\ell$ has charge $PS$ at its ends, moment $PS\ell$, volume $S\ell$.)
+
+Gauss with **all** the charge gives the field: $\varepsilon_0E = \rho_s - P$. Move $P$ over:
+
+$$\rho_s = \varepsilon_0E + P$$
+
+The right side is what we call $D$. So $D$ is simply the field made by the **free** charge alone, the charge that we put there ourselves. That is why it is so useful: we never need to know the bound charge.
+
+For most materials the lean grows with the field, $P = \varepsilon_0\chi_eE$. Then $D = \varepsilon_0(1 + \chi_e)E$, and the bracket is $\varepsilon_r$.
 
 ```formula
-$$\vec D = \varepsilon_0\vec E + \vec P = \varepsilon_0\varepsilon_r\vec E = \varepsilon\vec E$$
-$\vec P = \varepsilon_0\chi_e\vec E$, $\varepsilon_r = 1 + \chi_e$ ($\chi_e$ = electric susceptibility).
-**Gauss''s law** uses only free charge: $\nabla\cdot\vec D = \rho_v$.
+$$\vec D = \varepsilon_0\vec E + \vec P = \varepsilon_0\varepsilon_r\vec E$$
+$$\vec P = \varepsilon_0\chi_e\vec E, \qquad \varepsilon_r = 1 + \chi_e$$
+- Gauss''s law needs only the free charge: $\nabla\cdot\vec D = \rho_v$.
+- Bound charge: on a face $\rho_{sb} = \vec P\cdot\vec a_n$; inside $\rho_{vb} = -\nabla\cdot\vec P$.
+- $P = \left(1 - \dfrac{1}{\varepsilon_r}\right)D$
 ```
 
+$\chi_e$ is the **susceptibility**: how easily the material leans. It is never negative, because a cloud always leans the way it is pushed. So $\varepsilon_r$ is never below 1 in statics.
+
+```example Worked example 1: free charge and bound charge
+A slab with $\varepsilon_r = 5$ fills the gap between plates that carry 10 µC/m². Find $D$, $E$, $P$ and the bound charge.
+:::given $\given{\rho_s = 10\ \mu\text{C/m}^2},\ \given{\varepsilon_r = 5}$
+:::find $D, E, P$
+:::idea $D$ sees only the free charge, so begin with it.
+:::step $D$ equals the free charge on the plate.
+$D = 10$ µC/m²
+:::step Divide by $\varepsilon$.
+$E = 10\times10^{-6}/(5\times8.85\times10^{-12}) = 2.26\times10^5$ V/m
+:::step The bound part.
+$P = (1 - 1/5)\times10 = 8$ µC/m²
+:::answer $\ans{D = 10,\ P = 8\ \mu\text{C/m}^2,\ E = 226\ \text{kV/m}}$. The bound layer is 8 µC/m².
+:::remember **Of 10 parts, 8 are hidden by the bound layer. Only 2 make the field, one fifth.** That is what $\varepsilon_r = 5$ means.
+```
+
+### Dielectric strength: when the lean becomes a break
+
+Pull harder and harder. At some field an electron is torn off. It is thrown forward, hits other atoms and frees more electrons, and they free still more. This **avalanche** makes a conducting path, and the insulator has failed. In air you see it as a spark. In a solid the path stays burnt for ever.
+
 ```definition
-- **Dielectric strength:** the largest field a material can stand without breaking down (air ≈ 3 MV/m).
-- **Dielectric loss / loss tangent $\tan\delta$:** a real dielectric has a small conduction current in phase with the voltage. For the parallel model (C ∥ R): $\tan\delta = \dfrac{I_R}{I_C} = \dfrac{1}{\omega CR}$. Series model: $\tan\delta = \omega CR_s$.
+- **Dielectric strength:** the largest field that a material can stand without breaking down. Air: about 3 MV/m (3 kV/mm, 30 kV/cm).
+```
+
+It is not a fixed number like $\varepsilon_r$. It becomes lower with **moisture**, with heat, with impurities and air bubbles, with higher frequency and with a longer time under voltage. A thick sheet stands more volts, but fewer volts **per mm** than a thin one, because it has more weak spots and loses its heat less easily.
+
+### Dielectric loss and tan δ
+
+In AC the dipoles must turn back and forth 100 times a second at 50 Hz. They rub against their neighbours, and a few charges leak through. Both give heat. So a real capacitor is not perfect: besides the charging current $I_C$, which leads the voltage by 90°, it takes a small current $I_R$ in phase with the voltage.
+
+The total current then leads by a little less than 90°. The missing angle is $\delta$, the **loss angle**.
+
+![The total current leads by 90° − δ, because a small part is in phase with V](fig:em2-tan-delta)
+
+Read it from the picture: $\tan\delta = I_R/I_C$. For $C$ parallel to $R$: $I_R = V/R$ and $I_C = V\omega C$. The heat is $VI_R = V\cdot I_C\tan\delta$. So
+
+```formula
+$$\tan\delta = \frac{I_R}{I_C} = \frac{1}{\omega CR}\quad\text{(parallel)}$$
+$$\tan\delta = \omega CR_s\quad\text{(series)}$$
+$$\text{Loss: } P = \frac{V^2}{R} = V^2\omega C\tan\delta$$
+```
+
+In the series model the same current flows in both, so the voltages are compared: $\tan\delta = IR_s/(I/\omega C) = \omega CR_s$. A good capacitor has a **large** parallel $R$ or a **small** series $R_s$. Both make $\tan\delta$ small.
+
+```example Worked example 2: loss in a high-voltage capacitor (GATE 2010 idea)
+At 5 kV, 50 Hz a lossy capacitor behaves like 0.102 µF in parallel with 1.25 MΩ. Find the power loss and $\tan\delta$.
+:::given $\given{V = 5000\ \text{V}},\ \given{C = 0.102\ \mu\text{F}},\ \given{R = 1.25\ \text{M}\Omega},\ \omega = 314.16$
+:::find $P$, $\tan\delta$
+:::idea Only the resistor takes power. $\tan\delta$ compares its current with the capacitor''s current.
+:::step Power in the resistor.
+$P = 5000^2/(1.25\times10^6) = 20$ W
+:::step $\omega CR$.
+$314.16\times0.102\times10^{-6}\times1.25\times10^6 = 40.06$
+:::step Turn it over.
+$\tan\delta = 1/40.06 = 0.025$
+:::answer $\ans{P = 20\ \text{W},\quad \tan\delta = 0.025}$
+:::remember **Parallel: tan δ = 1/(ωCR). The loss is V²/R.**
 ```
 
 ## Good insulating materials
 
+Every wish in the list has a simple reason.
+
+| We want | Because |
+|---|---|
+| high dielectric strength | it must not spark |
+| high resistance | little leakage |
+| high thermal conductivity | the heat of the loss must get out |
+| low $\tan\delta$ | little heat is made |
+| strength, no brittleness | it must also hold the conductor |
+| no water absorbed | water conducts and has a high loss |
+| low $\varepsilon_r$ in cables and lines | less capacitance, less charging current |
+
 ```remember
-**Wanted:** high dielectric strength, high insulation resistivity, high thermal conductivity (to carry heat away), low dielectric loss, mechanical strength, not absorbing moisture.
-**Not wanted:** high **relative permittivity** (raises capacitance and charging current) for cable and line insulation; moisture (it **increases dielectric loss** and lowers resistivity and strength).
-(For a **capacitor** dielectric, high $\varepsilon_r$ is of course wanted.)
+- **Moisture** gets in: resistance and strength **fall**, dielectric loss **rises**.
+- **High $\varepsilon_r$ is not wanted** in cable and line insulation. In a **capacitor** it is wanted.
+- Good dielectrics: mica, glass, porcelain, paper in oil, XLPE, SF₆ gas, vacuum.
 ```
 
 ## Boundary conditions between two dielectrics
 
+A field line comes out of oil and enters glass. Does it go straight on? No. One part of the field stays the same, and the other part changes. Two small tests at the border tell us which.
+
+![A thin loop tests the part along the border; a flat pillbox tests the part across it](fig:em2-boundary)
+
+**Test 1: a thin loop across the border.** The static field gives no net work round a closed loop. Make the two short sides vanishingly small. Then only the two long sides count, one in each material: $E_{1t}\ell - E_{2t}\ell = 0$. So
+
+$$E_{1t} = E_{2t}$$
+
+**Test 2: a flat pillbox across the border.** What comes out minus what goes in is the free charge inside. Make the box very flat. Then only the two lids count: $D_{1n}S - D_{2n}S = \rho_sS$. On a normal border there is no **free** charge, so
+
+$$D_{1n} = D_{2n}\quad\Rightarrow\quad \varepsilon_1E_{1n} = \varepsilon_2E_{2n}$$
+
+**In plain words:** along the border $E$ goes on as if nothing were there. Across the border $E$ is weaker in the material that leans more, because of the bound layer.
+
 ```formula
-At a boundary with no free surface charge:
-$$E_{1t} = E_{2t}\ \ \text{(tangential E continuous)}$$
-$$D_{1n} = D_{2n} \Rightarrow \varepsilon_1E_{1n} = \varepsilon_2E_{2n}\ \ \text{(normal D continuous)}$$
-Refraction of field lines: $$\frac{\tan\theta_1}{\tan\theta_2} = \frac{\varepsilon_1}{\varepsilon_2}$$ ($\theta$ measured from the normal)
-With free surface charge $\rho_s$: $D_{1n} - D_{2n} = \rho_s$.
+$$E_{1t} = E_{2t}, \qquad D_{1n} - D_{2n} = \rho_s$$
+With no free charge: $D_{1n} = D_{2n}$.
+$$\frac{\tan\theta_1}{\tan\theta_2} = \frac{\varepsilon_1}{\varepsilon_2}$$
+$\theta$ is measured from the normal.
 ```
 
-```example Field across a dielectric boundary
-:::given
-Boundary $y = 0$; region 1 ($y < 0$): $\varepsilon_r = 2$, $\vec E_1 = 3\hat a_x + 4\hat a_y + 2\hat a_z$; region 2 ($y > 0$): $\varepsilon_r = 5$.
-:::find
-$\vec E_2$.
-:::idea Along the border the field stays as it is. Across it D stays, and so E shrinks in the denser material.
-:::step Normal is $y$: tangential parts ($x$, $z$) unchanged
+**Where the law of bending comes from.** From the normal, $\tan\theta = E_t/E_n$. $E_t$ is the same on both sides. So $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{E_{2n}}{E_{1n}} = \dfrac{\varepsilon_1}{\varepsilon_2}$. In the material with larger $\varepsilon$, $E_n$ is smaller, so the line lies **flatter**, away from the normal.
+
+![Field lines lean away from the normal in the material with the larger permittivity](fig:em2-refraction)
+
+```example Worked example 3: field across a border (GATE 2015)
+The plane $y = 0$ divides region 1 ($y < 0$, $\varepsilon_r = 2$) from region 2 ($y > 0$, $\varepsilon_r = 5$). In region 1 $\vec E_1 = 3\vec a_x + 4\vec a_y + 2\vec a_z$. Find $\vec E_2$.
+:::given $\given{\varepsilon_{r1} = 2},\ \given{\varepsilon_{r2} = 5},\ \given{\vec E_1 = 3\vec a_x + 4\vec a_y + 2\vec a_z}$
+:::find $\vec E_2$
+:::idea First ask: which direction goes across the border? The border is $y = 0$, so it is $y$. Only that part changes.
+:::step The parts along the border stay.
 $E_{2x} = 3$, $E_{2z} = 2$
-:::step Normal D continuous: $2\times4 = 5E_{2y}$
-$E_{2y} = 1.6$
-:::answer
-**$\vec E_2 = 3\hat a_x + 1.6\hat a_y + 2\hat a_z$.**
-:::remember **E_t same, D_n same.** First find which direction is normal.
+:::step The part across: $D$ stays.
+$2\times4 = 5\times E_{2y}$, so $E_{2y} = 1.6$
+:::answer $\ans{\vec E_2 = 3\vec a_x + 1.6\vec a_y + 2\vec a_z}$
+:::remember **Along: E same. Across: D same. Find the direction across first.**
+```
+
+```example Worked example 4: how much does a line bend?
+A field line in oil-soaked paper ($\varepsilon_r = 3$) meets an air gap at 60° from the normal. At what angle does it go on in the air?
+:::given $\given{\varepsilon_{r1} = 3},\ \given{\theta_1 = 60^\circ},\ \varepsilon_{r2} = 1$
+:::find $\theta_2$
+:::idea Air leans less, so the field across is stronger there. The line must come closer to the normal.
+:::step The law of bending.
+$\tan\theta_2 = \tan60^\circ\times1/3 = 0.577$
+:::step Take the angle.
+$\theta_2 = 30^\circ$
+:::answer $\ans{\theta_2 = 30^\circ}$
+:::remember **Into smaller ε: towards the normal. Check the direction before you trust the number.**
+```
+
+```example Worked example 5: with free charge on the border
+The border $z = 0$ carries 6 nC/m² of free charge. Below it ($\varepsilon_r = 4$) $\vec D_2 = 2\vec a_x + 10\vec a_z$ nC/m². Above it is air. Find $\vec D_1$ in the air.
+:::given $\given{\rho_s = 6\ \text{nC/m}^2},\ \given{\vec D_2 = 2\vec a_x + 10\vec a_z},\ \varepsilon_{r2} = 4$
+:::find $\vec D_1$
+:::idea Across the border $D$ jumps by the free charge. Along the border it is $E$, not $D$, that stays.
+:::step Across: lines from below plus new lines from the charge.
+$D_{1z} = 10 + 6 = 16$
+:::step Along: $E$ is the same, so $D/\varepsilon$ is the same.
+$D_{1x} = 2\times1/4 = 0.5$
+:::answer $\ans{\vec D_1 = 0.5\vec a_x + 16\vec a_z\ \text{nC/m}^2}$
+:::remember **The normal in $D_{1n} - D_{2n} = \rho_s$ points from 2 to 1.** New lines start on the positive charge.
+```
+
+### Why an air bubble is dangerous
+
+Take a cable with solid insulation and a tiny flat bubble inside, lying across the field. Across a border $D$ is the same, so
+
+$$E_{\text{air}} = \varepsilon_rE_{\text{solid}}$$
+
+The air gets the **stronger** field, though it is the **weaker** insulator. It sparks again and again inside the solid. This is **partial discharge**, and it slowly eats the insulation. This is why cables are filled with oil or gas, or made without voids.
+
+```example Worked example 6: a void in cable insulation
+XLPE ($\varepsilon_r = 2.3$) works at 5 kV/mm. It has a thin air void across the field. Air breaks at about 3 kV/mm. Is it safe?
+:::given $\given{E_{\text{solid}} = 5\ \text{kV/mm}},\ \given{\varepsilon_r = 2.3}$
+:::find the field in the void
+:::idea $D$ is the same in both, so the air gets $\varepsilon_r$ times the field.
+:::step Multiply.
+$E_{\text{air}} = 2.3\times5 = 11.5$ kV/mm
+:::step Compare with what air can stand.
+$11.5 > 3$
+:::answer $\ans{E_{\text{air}} = 11.5\ \text{kV/mm}}$: the void will spark, though the XLPE itself is fine.
+:::remember **In layers, the material with the smallest ε gets the largest field.**
 ```
 
 ```watchout
-- The **normal** component of $E$ jumps (it is $D_n$ that is continuous); the **tangential** component of $D$ jumps (it is $E_t$ that is continuous).
-- Conductor–dielectric boundary: $E_t = 0$, $D_n = \rho_s$.
+- The **normal** part of $E$ jumps; it is $D_n$ that goes on. The **tangential** part of $D$ jumps; it is $E_t$ that goes on.
+- Border of a conductor: $E_t = 0$ and $D_n = \rho_s$. The metal side has no field at all.
+- $\theta$ is measured from the **normal**. If the question gives the angle from the surface, take 90° minus it.
+```
+
+## The reason behind each result
+
+```remember
+- **$\varepsilon_r$:** how many times the bound layer weakens the field.
+- **$D = \varepsilon_0E + P$:** Gauss with the bound layer moved to the other side. $D$ counts only free charge.
+- **$\tan\delta$:** current in phase with $V$ divided by current at 90°.
+- **$E_t$ same:** no work round a thin loop. **$D_n$ same:** no free charge in a flat box.
+- **Lines bend:** only the part across the border changes.
+- **Voids spark:** same $D$, small $\varepsilon$, large $E$.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- $\mathbf D = \varepsilon_0\varepsilon_r\mathbf E$; polarisation $\mathbf P = \varepsilon_0\chi_e\mathbf E$, $\varepsilon_r = 1 + \chi_e$.
-- At a boundary with no free surface charge: tangential $E$ is continuous, normal $D$ is continuous.
+- Dielectric strength depends on thickness, temperature, moisture, frequency. Unit: kV/mm.
+- Moisture: loss goes up, resistance goes down.
+- Parallel model: $\tan\delta = 1/(\omega CR)$.
+- Not wanted in insulation: high relative permittivity, high loss.
+- $\mathbf D = \varepsilon_0\varepsilon_r\mathbf E$, $\varepsilon_r = 1 + \chi_e$.
+```
+
+### What GATE asks
+
+```remember
+- $\vec E_2$ from $\vec E_1$ across a plane border. The border may be $x = 0$, $y = 0$ or $z = 0$: find the normal first.
 - $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\varepsilon_1}{\varepsilon_2}$.
+- Loss and $\tan\delta$ of a lossy capacitor.
+- Field in each layer of a layered insulator.
 ```
 
 **Typical GATE-style question:** At the boundary between two dielectrics with no free surface charge, which quantity is continuous? (A) normal E (B) tangential D (C) normal D (D) all of E. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-capacitance'), 1, 'Capacitance and stored energy', 'A capacitor is two conductors that hold equal and opposite charge, and its capacitance just says how much charge it holds per volt. Every formula here comes from the same three steps: assume a charge Q, find E with Gauss''s law, then find the voltage between the plates. C = Q / V.
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-dielectrics') AND cs.slug = 'main'), 'em2-dipoles', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 270">
+<rect x="50.0" y="30.0" width="360.0" height="12.0" rx="0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.25" stroke-width="1.6"/>
+<rect x="50.0" y="228.0" width="360.0" height="12.0" rx="0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.25" stroke-width="1.6"/>
+<rect x="50.0" y="60.0" width="360.0" height="150.0" rx="0" stroke="currentColor" fill="#1f9d55" fill-opacity="0.08" stroke-width="1.2"/>
+<text x="70.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="70.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="110.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="110.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="150.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="150.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="190.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="190.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="230.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="230.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="270.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="270.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="310.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="310.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="350.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="350.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="390.0" y="36.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="390.0" y="233.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<ellipse cx="82.0" cy="86.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="82.0" y="77.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="82.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="82.0" cy="134.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="82.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="82.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="82.0" cy="182.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="82.0" y="173.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="82.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="131.0" cy="86.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="131.0" y="77.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="131.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="131.0" cy="134.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="131.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="131.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="131.0" cy="182.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="131.0" y="173.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="131.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="180.0" cy="86.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="180.0" y="77.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="180.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="180.0" cy="134.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="180.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="180.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="180.0" cy="182.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="180.0" y="173.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="180.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="229.0" cy="86.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="229.0" y="77.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="229.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="229.0" cy="134.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="229.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="229.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="229.0" cy="182.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="229.0" y="173.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="229.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="278.0" cy="86.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="278.0" y="77.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="278.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="278.0" cy="134.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="278.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="278.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="278.0" cy="182.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="278.0" y="173.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="278.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="327.0" cy="86.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="327.0" y="77.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="327.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="327.0" cy="134.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="327.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="327.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="327.0" cy="182.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="327.0" y="173.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="327.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="376.0" cy="86.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="376.0" y="77.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="376.0" y="95.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="376.0" cy="134.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="376.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="376.0" y="143.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<ellipse cx="376.0" cy="182.0" rx="11.0" ry="20.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1"/>
+<text x="376.0" y="173.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">−</text>
+<text x="376.0" y="191.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">+</text>
+<text x="420.0" y="66.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">bound −</text>
+<text x="420.0" y="204.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#e5484d">bound +</text>
+<text x="230.0" y="14.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">free charge on the plate: ρ<tspan dy="4" font-size="78%">s</tspan></text>
+<text x="230.0" y="256.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">field in the slab = 1/ε<tspan dy="4" font-size="78%">r</tspan><tspan dy="-4"> of the field without it</tspan></text>
+<line x1="24.0" y1="60.0" x2="24.0" y2="202.0" stroke="#8e4ec6" stroke-width="2.2"/><polygon points="24.0,210.0 20.4,202.0 27.6,202.0" fill="#8e4ec6"/>
+<text x="14.0" y="135.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">E</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-dielectrics') AND cs.slug = 'main'), 'em2-tan-delta', '<svg xmlns="http://www.w3.org/2000/svg" width="320" viewBox="0 0 320 240">
+<line x1="70.0" y1="200.0" x2="282.0" y2="200.0" stroke="currentColor" stroke-width="2.2"/><polygon points="290.0,200.0 282.0,203.6 282.0,196.4" fill="currentColor"/>
+<text x="300.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="70.0" y1="200.0" x2="70.0" y2="48.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="70.0,40.0 73.6,48.0 66.4,48.0" fill="#2f6bff"/>
+<text x="52.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">I<tspan dy="4" font-size="78%">C</tspan></text>
+<line x1="70.0" y1="200.0" x2="110.0" y2="200.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="118.0,200.0 110.0,203.6 110.0,196.4" fill="#e5484d"/>
+<text x="100.0" y="218.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I<tspan dy="4" font-size="78%">R</tspan><tspan dy="-4"> (loss)</tspan></text>
+<line x1="70.0" y1="40.0" x2="118.0" y2="40.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="118.0" y1="200.0" x2="118.0" y2="40.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="70.0" y1="200.0" x2="115.7" y2="47.7" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="118.0,40.0 119.1,48.7 112.3,46.6" fill="#8e4ec6"/>
+<text x="132.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">I</text>
+<polyline points="93.0,123.4 92.4,123.2 91.9,123.0 91.3,122.9 90.7,122.7 90.2,122.6 89.6,122.4 89.1,122.3 88.5,122.2 87.9,122.0 87.3,121.9 86.8,121.8 86.2,121.7 85.6,121.5 85.1,121.4 84.5,121.3 83.9,121.2 83.3,121.1 82.8,121.0 82.2,120.9 81.6,120.8 81.0,120.8 80.5,120.7 79.9,120.6 79.3,120.5 78.7,120.5 78.1,120.4 77.6,120.4 77.0,120.3 76.4,120.3 75.8,120.2 75.2,120.2 74.7,120.1 74.1,120.1 73.5,120.1 72.9,120.1 72.3,120.0 71.7,120.0 71.2,120.0 70.6,120.0 70.0,120.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="84.0" y="104.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">δ</text>
+<polyline points="104.0,200.0 104.0,198.9 103.9,197.8 103.8,196.7 103.7,195.7 103.6,194.6 103.4,193.5 103.2,192.5 102.9,191.4 102.6,190.3 102.3,189.3 101.9,188.3 101.5,187.3 101.1,186.3 100.6,185.3 100.2,184.3 99.6,183.4 99.1,182.4 98.5,181.5 97.9,180.6 97.3,179.7 96.6,178.8 95.9,178.0 95.2,177.2 94.5,176.4 93.7,175.6 92.9,174.9 92.1,174.2 91.3,173.5 90.4,172.8 89.5,172.2 88.6,171.5 87.7,171.0 86.8,170.4 85.8,169.9 84.8,169.4 83.8,168.9 82.8,168.5 81.8,168.1 80.8,167.8 79.8,167.4" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="126.0" y="172.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">90° − δ</text>
+<text x="160.0" y="96.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="700">tan δ = I<tspan dy="4" font-size="78%">R</tspan><tspan dy="-4"> / I</tspan><tspan dy="4" font-size="78%">C</tspan></text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-dielectrics') AND cs.slug = 'main'), 'em2-boundary', '<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 240">
+<rect x="10.0" y="120.0" width="460.0" height="100.0" rx="0" stroke="currentColor" fill="#2f6bff" fill-opacity="0.1" stroke-width="0"/>
+<line x1="10.0" y1="120.0" x2="470.0" y2="120.0" stroke="currentColor" stroke-width="2"/>
+<text x="20.0" y="26.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">material 1</text>
+<text x="20.0" y="208.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">material 2</text>
+<rect x="60.0" y="104.0" width="130.0" height="32.0" rx="0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.8"/>
+<line x1="100.0" y1="104.0" x2="142.0" y2="104.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="150.0,104.0 142.0,107.6 142.0,100.4" fill="#1f9d55"/>
+<line x1="150.0" y1="136.0" x2="108.0" y2="136.0" stroke="#1f9d55" stroke-width="2.2"/><polygon points="100.0,136.0 108.0,132.4 108.0,139.6" fill="#1f9d55"/>
+<line x1="70.0" y1="74.0" x2="172.0" y2="74.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="180.0,74.0 172.0,77.6 172.0,70.4" fill="#e5484d"/>
+<line x1="70.0" y1="166.0" x2="172.0" y2="166.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="180.0,166.0 172.0,169.6 172.0,162.4" fill="#e5484d"/>
+<text x="125.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">E<tspan dy="4" font-size="78%">1t</tspan></text>
+<text x="125.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">E<tspan dy="4" font-size="78%">2t</tspan></text>
+<text x="125.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">loop: no net work</text>
+<ellipse cx="350.0" cy="106.0" rx="52.0" ry="11.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<ellipse cx="350.0" cy="134.0" rx="52.0" ry="11.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<line x1="298.0" y1="106.0" x2="298.0" y2="134.0" stroke="#1f9d55" stroke-width="1.6"/>
+<line x1="402.0" y1="106.0" x2="402.0" y2="134.0" stroke="#1f9d55" stroke-width="1.6"/>
+<line x1="350.0" y1="100.0" x2="350.0" y2="56.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="350.0,48.0 353.6,56.0 346.4,56.0" fill="#8e4ec6"/>
+<line x1="350.0" y1="192.0" x2="350.0" y2="150.0" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="350.0,142.0 353.6,150.0 346.4,150.0" fill="#8e4ec6"/>
+<text x="364.0" y="56.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">D<tspan dy="4" font-size="78%">1n</tspan></text>
+<text x="364.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">D<tspan dy="4" font-size="78%">2n</tspan></text>
+<text x="350.0" y="218.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">box: in = out</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-dielectrics') AND cs.slug = 'main'), 'em2-refraction', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 260">
+<rect x="10.0" y="130.0" width="400.0" height="120.0" rx="0" stroke="currentColor" fill="#2f6bff" fill-opacity="0.12" stroke-width="0"/>
+<line x1="10.0" y1="130.0" x2="410.0" y2="130.0" stroke="currentColor" stroke-width="2"/>
+<line x1="210.0" y1="12.0" x2="210.0" y2="248.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="106.1" y1="190.0" x2="203.1" y2="134.0" stroke="#e5484d" stroke-width="2.6"/><polygon points="210.0,130.0 204.9,137.1 201.3,130.9" fill="#e5484d"/>
+<line x1="210.0" y1="130.0" x2="261.0" y2="41.7" stroke="#e5484d" stroke-width="2.6"/><polygon points="265.0,34.7 264.1,43.5 257.9,39.9" fill="#e5484d"/>
+<polyline points="232.0,91.9 231.5,91.6 231.0,91.3 230.5,91.1 230.0,90.8 229.5,90.5 228.9,90.3 228.4,90.0 227.9,89.8 227.4,89.6 226.8,89.3 226.3,89.1 225.8,88.9 225.2,88.7 224.7,88.5 224.1,88.3 223.6,88.2 223.0,88.0 222.5,87.8 221.9,87.7 221.4,87.5 220.8,87.4 220.3,87.2 219.7,87.1 219.1,87.0 218.6,86.8 218.0,86.7 217.5,86.6 216.9,86.5 216.3,86.5 215.7,86.4 215.2,86.3 214.6,86.2 214.0,86.2 213.5,86.1 212.9,86.1 212.3,86.1 211.7,86.0 211.2,86.0 210.6,86.0 210.0,86.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="222.0" y="70.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ<tspan dy="4" font-size="78%">1</tspan></text>
+<polyline points="171.9,152.0 172.5,153.0 173.1,154.0 173.7,154.9 174.4,155.9 175.1,156.8 175.8,157.7 176.5,158.6 177.3,159.4 178.1,160.3 178.9,161.1 179.7,161.9 180.6,162.7 181.4,163.5 182.3,164.2 183.2,164.9 184.1,165.6 185.1,166.3 186.0,166.9 187.0,167.5 188.0,168.1 189.0,168.7 190.0,169.2 191.1,169.7 192.1,170.2 193.2,170.7 194.2,171.1 195.3,171.5 196.4,171.8 197.5,172.2 198.6,172.5 199.7,172.8 200.9,173.0 202.0,173.3 203.1,173.5 204.3,173.6 205.4,173.8 206.5,173.9 207.7,173.9 208.8,174.0 210.0,174.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="184.0" y="186.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">θ<tspan dy="4" font-size="78%">2</tspan></text>
+<text x="396.0" y="30.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">small ε: steep, strong E</text>
+<text x="396.0" y="232.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">large ε: flat, weak E</text>
+<text x="204.0" y="22.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">normal</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-capacitance'), 1, 'Capacitance and stored energy', '## The idea: a tank for charge
+
+Pour the same litre of water into a narrow glass and into a wide tub. In the glass the level rises high, in the tub hardly at all. The tub has more **room**.
+
+Charge behaves in the same way. Put a charge $Q$ on a conductor and its potential $V$ rises. $V$ is the level. A conductor that takes a lot of charge for a small rise has a large **capacitance**.
+
+A single conductor has little room, because its own charges push each other away. But bring a second, earthed conductor near it. Opposite charge is pulled to the facing side, and it holds the first charge in place. Now the level drops, and there is room for much more. **Two conductors close to each other, with an insulator between them: this is a capacitor.**
 
 ## Capacitance
 
 ```definition
-**Capacitance** of two conductors carrying $+Q$ and $-Q$ with potential difference $V$:
-$$C = \frac{Q}{V}$$
-It depends only on the geometry and the dielectric, not on $Q$ or $V$.
-**Method:** assume $Q$ → find $\vec E$ (Gauss) → find $V = -\int\vec E\cdot d\vec l$ → $C = Q/V$.
+**Capacitance** of two conductors with charges $+Q$ and $-Q$ and voltage $V$ between them:
+$$C = \frac QV\qquad\text{unit: farad (F)} = \text{coulomb per volt}$$
 ```
+
+**Why does $C$ not depend on $Q$?** Double the charge. Every bit of field doubles, so the voltage doubles too. The ratio stays. So $C$ depends only on the shape, the size and the insulator.
+
+This also gives the method. $Q$ will cancel at the end, so we may assume any $Q$:
+
+![Four steps for every capacitor: assume Q, find E, find V, divide](fig:em2-cap-steps)
 
 ## Standard capacitors
 
+### Parallel plates
+
+Area $A$, gap $d$, charge $\pm Q$.
+
+1. The charge per area is $\rho_s = Q/A$, and $D = \rho_s$.
+2. $E = D/\varepsilon = Q/(\varepsilon A)$, the same everywhere in the gap.
+3. $V = Ed = Qd/(\varepsilon A)$.
+4. Divide: $C = \dfrac{\varepsilon A}{d}$.
+
+**Read it:** a larger plate has more room. A smaller gap means that the two charges hold each other better. A better insulator hides more of the charge.
+
+### Coaxial cable
+
+Inner radius $a$, outer radius $b$, length $L$, charge $\rho_L$ on each metre.
+
+1. Gauss on a cylinder: $E = \dfrac{\rho_L}{2\pi\varepsilon r}$.
+2. $V = \displaystyle\int_a^bE\,dr = \frac{\rho_L}{2\pi\varepsilon}\ln\frac ba$.
+3. $Q = \rho_LL$, so $C = \dfrac{2\pi\varepsilon L}{\ln(b/a)}$.
+
+The field is not the same everywhere. It is **strongest at the inner conductor**, because there the lines are most crowded: $E_{\max} = \dfrac{V}{a\ln(b/a)}$. The insulation fails there first.
+
+![In a coaxial cable the lines are most crowded at the inner conductor](fig:em2-coax)
+
+### Two spheres, and a sphere alone
+
+1. $E = \dfrac{Q}{4\pi\varepsilon r^2}$ between the spheres.
+2. $V = \dfrac{Q}{4\pi\varepsilon}\left(\dfrac1a - \dfrac1b\right)$.
+3. $C = \dfrac{4\pi\varepsilon ab}{b - a}$.
+
+For a sphere alone, let $b$ go to infinity: $1/b = 0$, so $C = 4\pi\varepsilon a$. The capacitance of a ball is just its radius times a constant. Even the whole earth ($a = 6370$ km) has only about 0.7 mF. A farad is a very large unit.
+
+### Two wires of a line
+
+Two wires of radius $a$ at spacing $d$, with $+\rho_L$ and $-\rho_L$. Between them both fields point the same way. Each gives $\dfrac{\rho_L}{2\pi\varepsilon}\ln\dfrac da$ (from its own skin to the other wire). Together $V = \dfrac{\rho_L}{\pi\varepsilon}\ln\dfrac da$, so $C = \dfrac{\pi\varepsilon}{\ln(d/a)}$ per metre.
+
+One wire at height $h$ above the earth has its image at distance $2h$. The voltage to earth is **half** the voltage to the image. So $C = \dfrac{2\pi\varepsilon}{\ln(2h/a)}$ per metre.
+
 ```formula
-| Geometry | Capacitance |
+| Shape | Capacitance |
 |---|---|
-| Parallel plates (area $A$, gap $d$) | $C = \dfrac{\varepsilon A}{d}$ |
-| Coaxial cable (radii $a < b$, length $L$) | $C = \dfrac{2\pi\varepsilon L}{\ln(b/a)}$ |
-| Concentric spheres ($a < b$) | $C = \dfrac{4\pi\varepsilon ab}{b - a}$ |
-| Isolated sphere (radius $a$) | $C = 4\pi\varepsilon a$ |
-| Two-wire line (radius $a$, spacing $d \gg a$), per metre | $C = \dfrac{\pi\varepsilon}{\ln(d/a)}$ |
+| Parallel plates | $C = \dfrac{\varepsilon A}{d}$ |
+| Coaxial, $a < b$, length $L$ | $C = \dfrac{2\pi\varepsilon L}{\ln(b/a)}$ |
+| Two spheres, $a < b$ | $C = \dfrac{4\pi\varepsilon ab}{b - a}$ |
+| One sphere alone | $C = 4\pi\varepsilon a$ |
+| Two wires, per metre | $C = \dfrac{\pi\varepsilon}{\ln(d/a)}$ |
+| Wire above earth, per metre | $C = \dfrac{2\pi\varepsilon}{\ln(2h/a)}$ |
+```
+
+```example Worked example 1: a foil capacitor (APSC type)
+Plates of 20 cm² are separated by glass 0.4 cm thick with $\varepsilon_r = 6$. Find $C$.
+:::given $\given{A = 20\ \text{cm}^2},\ \given{d = 0.4\ \text{cm}},\ \given{\varepsilon_r = 6}$
+:::find $C$
+:::idea One formula. The only danger is the units, so go to metres first.
+:::step Metres.
+$A = 20\times10^{-4}$ m², $d = 4\times10^{-3}$ m
+:::step Put in.
+$C = 8.85\times10^{-12}\times6\times20\times10^{-4}/(4\times10^{-3})$
+:::answer $\ans{C = 26.6\ \text{pF}}$
+:::remember **1 cm² = $10^{-4}$ m². 1 mm² = $10^{-6}$ m².**
+```
+
+```example Worked example 2: a soap bubble bursts (GATE type)
+A charged soap bubble of radius $R$ and very thin wall $t$ is at potential $V$. It collapses into one round drop and loses no charge. Find the potential of the drop.
+:::given bubble $\given{R},\ \given{t \ll R},\ \given{V}$
+:::find $V''$ of the drop
+:::idea Two things stay the same: the charge and the volume of the liquid. A smaller ball has a smaller $C$, so the level must rise.
+:::step Charge of the bubble.
+$Q = CV = 4\pi\varepsilon_0RV$
+:::step Same liquid: thin shell = solid drop of radius $r$.
+$4\pi R^2t = \tfrac43\pi r^3$, so $r = (3R^2t)^{1/3}$
+:::step Potential of the drop.
+$V'' = Q/(4\pi\varepsilon_0r) = VR/r$
+:::step Put in $r$.
+$V'' = V\left(\dfrac{R^3}{3R^2t}\right)^{1/3}$
+:::answer $\ans{V'' = V\left(\dfrac{R}{3t}\right)^{1/3}}$
+:::remember **Same charge, smaller ball, higher potential.** For $R = 2$ cm and $t = 1\ \mu$m the potential rises about 19 times.
 ```
 
 ## Energy stored
 
+Charging is work. The first bit of charge moves to an empty plate and costs nothing. The next bit is pushed back by what is already there. The last bit has to climb the full voltage $V$. So on average a charge climbs $V/2$, and the work is $Q\times V/2$.
+
+![The voltage grows with the charge, so the work is the triangle under the line](fig:em2-energy)
+
 ```formula
-$$W = \frac12CV^2 = \frac12QV = \frac{Q^2}{2C}$$
-Energy density in the field: $w = \frac12\varepsilon E^2 = \frac12\vec D\cdot\vec E$ (J/m³).
+$$W = \tfrac12QV = \tfrac12CV^2 = \frac{Q^2}{2C}$$
+Energy in each m³ of field: $w = \tfrac12\varepsilon E^2 = \tfrac12DE$ (J/m³)
 ```
 
-```example Energy in a small capacitor
-:::given
-Plate area 100 mm², spacing 0.1 mm, air ($\varepsilon_0 = 8.85\times10^{-12}$ F/m), 100 V.
-:::find
-Stored energy.
-:::idea Large plates and a small gap store more. Get everything into metres first.
-:::step Convert units
+**Where is this energy?** Put $C = \varepsilon A/d$ and $V = Ed$ into $\frac12CV^2$. It becomes $\frac12\varepsilon E^2\times Ad$. And $Ad$ is just the volume of the gap. So the energy sits in the **field**, $\frac12\varepsilon E^2$ in each cubic metre.
+
+```example Worked example 3: energy in a small capacitor (APGCL 2023)
+Plates of 100 mm² are 0.1 mm apart in air, with 100 V. Find the stored energy.
+:::given $\given{A = 100\ \text{mm}^2},\ \given{d = 0.1\ \text{mm}},\ \given{V = 100\ \text{V}}$
+:::find $W$
+:::idea First $C$, then $\frac12CV^2$. Metres first.
+:::step Metres.
 $A = 10^{-4}$ m², $d = 10^{-4}$ m
-:::step $C = \varepsilon_0A/d$
-$8.85\times10^{-12}$ F
-:::step $W = \frac12CV^2 = \frac12\times8.85\times10^{-12}\times100^2$
-$4.425\times10^{-8}$ J
-:::answer
-**44.25 nJ.**
-:::remember **C = εA/d, W = ½CV².** 1 mm² = 10⁻⁶ m².
+:::step Capacitance. The two $10^{-4}$ cancel.
+$C = 8.85\times10^{-12}$ F
+:::step Energy.
+$W = \tfrac12\times8.85\times10^{-12}\times100^2$
+:::answer $\ans{W = 4.425\times10^{-8}\ \text{J} = 44.25\ \text{nJ}}$
+:::remember **C = εA/d, then W = ½CV².**
+```
+
+### Pull the plates apart: two different stories
+
+This is asked often, and it is easy if you first ask one question: **is the battery still connected?**
+
+| | Battery removed: $Q$ stays | Battery connected: $V$ stays |
+|---|---|---|
+| gap $d$ becomes $2d$ | $C$ is half | $C$ is half |
+| voltage | $V = Q/C$ **doubles** | same |
+| charge | same | $Q = CV$ is **half** |
+| field $E$ | same ($Q/\varepsilon A$) | half ($V/d$) |
+| energy | $Q^2/2C$ **doubles** | $\frac12CV^2$ is **half** |
+
+In the first case you pull against the attraction, and your work goes into the field. In the second case charge flows back into the battery.
+
+**The pull between the plates.** Pull one plate a small distance $x$ with the charge fixed. The new space $Ax$ is filled with field, so your work is $\frac12\varepsilon E^2\times Ax$. Work is force times distance, so
+
+$$F = \tfrac12\varepsilon E^2A = \frac{Q^2}{2\varepsilon A}$$
+
+It always pulls the plates together, for AC and DC, because $E$ is squared. This force moves the pointer of an electrostatic voltmeter.
+
+```example Worked example 4: sliding in a slab
+An air capacitor of 100 pF is charged to 200 V and the battery is removed. A slab with $\varepsilon_r = 4$ is pushed in and fills the gap. Find the new voltage and energy.
+:::given $\given{C_0 = 100\ \text{pF}},\ \given{V_0 = 200\ \text{V}},\ \given{\varepsilon_r = 4}$, battery removed
+:::find $V$, $W$
+:::idea No battery, so $Q$ cannot change. Begin with $Q$.
+:::step The charge.
+$Q = 100\times10^{-12}\times200 = 20$ nC
+:::step New capacitance and voltage.
+$C = 400$ pF, $V = 20\times10^{-9}/400\times10^{-12} = 50$ V
+:::step Energy before and after.
+$2\ \mu$J before, $\tfrac12\times20\times10^{-9}\times50 = 0.5\ \mu$J after
+:::answer $\ans{V = 50\ \text{V},\ W = 0.5\ \mu\text{J}}$
+:::remember **Battery off: Q stays. Battery on: V stays.** The lost 1.5 µJ pulled the slab in.
 ```
 
 ## Capacitors with more than one dielectric
 
+Only one question matters: **does a field line pass through both materials, or only one?**
+
+![Layers one behind the other are in series; blocks side by side are in parallel](fig:em2-series-parallel)
+
+**One behind the other: series.** A line leaves the plate, crosses material 1 and then material 2. No charge sits at the border, so $D$ is the same in both. The voltages add. So these are two capacitors in series, and $E$ is larger where $\varepsilon$ is smaller.
+
+$$\frac1C = \frac{1}{C_1} + \frac{1}{C_2} \quad\Rightarrow\quad C = \frac{\varepsilon_0A}{\dfrac{d_1}{\varepsilon_{r1}} + \dfrac{d_2}{\varepsilon_{r2}}}$$
+
+A useful way to see it: a layer of thickness $d_1$ with $\varepsilon_{r1}$ counts like $d_1/\varepsilon_{r1}$ of air. Add these "air thicknesses".
+
+**Side by side: parallel.** Each material touches both plates. Both have the same $V$ and the same $E$. The charges add, so $C = C_1 + C_2$.
+
 ```remember
-- Dielectric layers **stacked across the gap** (the field passes through one after the other): **series** capacitors. $D$ is the same in all layers, so $E$ is larger in the layer with smaller $\varepsilon$.
-- Dielectrics **side by side** (each touching both plates): **parallel** capacitors; same $V$ and same $E$ in each.
+- **Across the gap, layers:** series, same $D$. $C = \dfrac{\varepsilon_0A}{\sum d_i/\varepsilon_{ri}}$
+- **Side by side:** parallel, same $E$. $C = \dfrac{\varepsilon_0}{d}\sum A_i\varepsilon_{ri}$
+- **Slab of thickness $t$ in an air gap $d$:** $C = \dfrac{\varepsilon_0A}{d - t + t/\varepsilon_r}$. A **metal** slab: $C = \dfrac{\varepsilon_0A}{d - t}$ (metal has no field in it, so the gap is simply shorter).
+- **Round capacitors:** rings are series, slices of cake are parallel.
 ```
 
-```example Layered capacitor
-:::given
-Gap $d$: outer layers $\varepsilon_1$ (thickness $d/4$ each), middle slab $\varepsilon_2$ (thickness $d/2$). 10 V applied; 2 V across each outer layer.
-:::find
-$\varepsilon_1 : \varepsilon_2$.
-:::idea The layers lie one behind the other, so the same D goes through all. The weaker material takes the larger field.
-:::step Voltage across the middle slab
+```example Worked example 5: half the gap filled (GATE 2014)
+An air capacitor has $C_0$. Half of its gap thickness is filled with a dielectric $\varepsilon_r$. Find the new capacitance.
+:::given $\given{C_0 = \varepsilon_0A/d},\ \given{\text{half the thickness filled}}$
+:::find $C$
+:::idea A line passes first the air, then the slab. Series. Use air thickness.
+:::step Air thickness of the two halves.
+$\dfrac d2 + \dfrac{d}{2\varepsilon_r} = \dfrac d2\cdot\dfrac{\varepsilon_r + 1}{\varepsilon_r}$
+:::step $C$ goes with one over this thickness.
+$C = C_0\times d\div\left(\dfrac d2\cdot\dfrac{\varepsilon_r + 1}{\varepsilon_r}\right)$
+:::answer $\ans{C = \dfrac{2\varepsilon_r}{1 + \varepsilon_r}C_0}$
+:::remember **Check with a very large $\varepsilon_r$: the slab is like metal, half the gap is left, so $C = 2C_0$. The formula gives 2. Good.**
+```
+
+```example Worked example 6: three layers (GATE 2014)
+The outer layers ($\varepsilon_1$) are $d/4$ thick each, the middle slab ($\varepsilon_2$) is $d/2$. With 10 V applied, each outer layer has 2 V. Find $\varepsilon_1 : \varepsilon_2$.
+:::given $\given{V = 10},\ \given{2\ \text{V in each outer layer}}$
+:::find $\varepsilon_1 : \varepsilon_2$
+:::idea Layers, so $D$ is the same: $\varepsilon_1E_1 = \varepsilon_2E_2$. Find each $E$ from voltage over thickness.
+:::step Voltage left for the middle.
 $10 - 2 - 2 = 6$ V
-:::step Fields: $E_1 = 2/(d/4)$, $E_2 = 6/(d/2)$
-$E_1 = 8/d$, $E_2 = 12/d$
-:::step Same $D$: $\varepsilon_1E_1 = \varepsilon_2E_2$ → $\varepsilon_1/\varepsilon_2 = E_2/E_1$
-$12/8 = 1.5$
-:::answer
-**$\varepsilon_1 : \varepsilon_2 = 3 : 2$.**
-:::remember **ε₁E₁ = ε₂E₂, E = V/thickness.**
+:::step The fields.
+$E_1 = 2/(d/4) = 8/d$ and $E_2 = 6/(d/2) = 12/d$
+:::step Same $D$.
+$\varepsilon_1/\varepsilon_2 = E_2/E_1 = 12/8$
+:::answer $\ans{\varepsilon_1 : \varepsilon_2 = 3 : 2}$
+:::remember **E is volts divided by thickness. Then ε₁E₁ = ε₂E₂.**
 ```
 
-```example Coaxial capacitor with a sector replaced
-:::given
-Coaxial capacitor with $\varepsilon_{r1} = 2$; a quarter (90° sector, full length) is replaced by $\varepsilon_{r2}$; capacitance doubles.
-:::find
-$\varepsilon_{r2}$.
-:::idea A slice of cake runs from the inner to the outer wire: such slices are in parallel. So average the ε by angle.
-:::step Sectors are in parallel: $C \propto \frac34\varepsilon_{r1} + \frac14\varepsilon_{r2}$
-$1.5 + \varepsilon_{r2}/4$
-:::step Must equal twice the original ($2\times2$)
+```example Worked example 7: a slice of the cake (GATE 2019)
+In a coaxial capacitor with $\varepsilon_{r1} = 2$ a quarter (a 90° slice, full length) is replaced by $\varepsilon_{r2}$. The capacitance doubles. Find $\varepsilon_{r2}$.
+:::given $\given{\varepsilon_{r1} = 2},\ \given{\text{90° of 360°}},\ \given{C'' = 2C}$
+:::find $\varepsilon_{r2}$
+:::idea A line goes straight from the inner to the outer wall and stays in its slice. So slices are parallel, and we may take the average $\varepsilon_r$ by angle.
+:::step Average $\varepsilon_r$.
+$\tfrac34\times2 + \tfrac14\varepsilon_{r2} = 1.5 + \varepsilon_{r2}/4$
+:::step It must be twice the old one.
 $1.5 + \varepsilon_{r2}/4 = 4$
-:::step Solve
-$\varepsilon_{r2} = 10$
-:::answer
-**$\varepsilon_{r2} = 10$.**
-:::remember **Sectors: parallel. Rings: series.**
+:::answer $\ans{\varepsilon_{r2} = 10}$
+:::remember **Follow one field line. It tells you series or parallel.**
 ```
 
-```example Half the gap filled
-:::given
-Air capacitor $C_0$ (gap $d$); half the **gap thickness** is filled with a dielectric of relative permittivity $\varepsilon_r$.
-:::find
-New capacitance.
-:::idea Half the gap filled makes two layers in series. The empty half still limits, so it can never more than double.
-:::step Two layers in series: $C_a = \dfrac{\varepsilon_0A}{d/2} = 2C_0$, $C_b = \dfrac{\varepsilon_r\varepsilon_0A}{d/2} = 2\varepsilon_rC_0$
-series
-:::step $C = \dfrac{C_aC_b}{C_a + C_b} = \dfrac{4\varepsilon_rC_0^2}{2C_0(1 + \varepsilon_r)}$
-$\dfrac{2\varepsilon_rC_0}{1 + \varepsilon_r}$
-:::answer
-**$C = \dfrac{2\varepsilon_r}{1 + \varepsilon_r}C_0$** (between $C_0$ and $2C_0$).
-:::remember **Gap filled = series, area filled = parallel.**
+```example Worked example 8: three plates, two gaps (APSC 2025 type)
+Three plates of area $A$ stand in a row with gaps $d_1$ (filled with $K_1$) and $d_2$ (filled with $K_2$). Find the capacitance between the two outer plates.
+:::given $\given{A},\ \given{d_1, K_1},\ \given{d_2, K_2}$
+:::find $C$
+:::idea A line goes from plate 1 to plate 2, and a new one from plate 2 to plate 3. The middle plate only joins them. So it is series, and a thin middle plate changes nothing.
+:::step Add the air thicknesses.
+$d_1/K_1 + d_2/K_2$
+:::step Put in.
+$C = \varepsilon_0A/(d_1/K_1 + d_2/K_2)$
+:::answer $\ans{C = \dfrac{\varepsilon_0A}{d_1/K_1 + d_2/K_2}}$
+:::remember **If instead the two outer plates are joined together, the two gaps are parallel and you add $C_1 + C_2$.**
+```
+
+## Capacitance and breakdown
+
+How much charge can a capacitor hold? As much as the insulator allows. The field may reach the dielectric strength $E_b$ and no more. With $Q = DA = \varepsilon EA$:
+
+$$Q_{\max} = \varepsilon E_bA, \qquad V_{\max} = E_bd$$
+
+**The gap is not in $Q_{\max}$.** A thinner gap gives more $C$ but stands less voltage, and the two effects cancel. More charge needs more **area**. The largest energy is $\frac12\varepsilon E_b^2$ for each m³ of insulator.
+
+```example Worked example 9: the largest charge (GATE 2008, APGCL 2023)
+A polymer has $\varepsilon_r = 2.26$ and a strength of 50 kV/cm. The plates are 20 cm by 40 cm. Find the largest charge.
+:::given $\given{\varepsilon_r = 2.26},\ \given{E_b = 50\ \text{kV/cm}},\ \given{A = 0.2\times0.4\ \text{m}^2}$
+:::find $Q_{\max}$
+:::idea The gap is not given, and it is not needed. $Q = \varepsilon E_bA$.
+:::step Strength in V/m.
+$50\times10^3/10^{-2} = 5\times10^6$ V/m
+:::step Multiply.
+$8.85\times10^{-12}\times2.26\times5\times10^6\times0.08$
+:::answer $\ans{Q_{\max} = 8\times10^{-6}\ \text{C} = 8\ \mu\text{C}}$
+:::remember **Q = εEA. The gap cancels.** 1 kV/cm = $10^5$ V/m.
+```
+
+```example Worked example 10: which layer fails first?
+Two layers of 5 mm each: A has $\varepsilon_r = 2$ and strength 10 kV/mm, B has $\varepsilon_r = 5$ and strength 6 kV/mm. What is the largest voltage?
+:::given $\given{d_A = d_B = 5\ \text{mm}},\ \given{\varepsilon_{rA} = 2, E_{bA} = 10},\ \given{\varepsilon_{rB} = 5, E_{bB} = 6}$
+:::find $V_{\max}$
+:::idea $D$ is the same, so $2E_A = 5E_B$. Raise the voltage in your mind and see which layer reaches its limit first.
+:::step Suppose A is at its limit.
+$E_A = 10$, so $E_B = 2\times10/5 = 4$ kV/mm, below 6. B is safe.
+:::step So A decides. Add the voltages.
+$V = 10\times5 + 4\times5 = 70$ kV
+:::answer $\ans{V_{\max} = 70\ \text{kV}}$
+:::remember **Compare $\varepsilon_rE_b$ of the layers. The smallest one fails first.** Here 20 for A, 30 for B.
+```
+
+## The reason behind each result
+
+```remember
+- **$C = \varepsilon A/d$:** more area is more room; a near plate and a leaning insulator hold the charge back.
+- **ln in round capacitors:** the field falls as $1/r$, and the sum of $1/r$ is a logarithm.
+- **½ in the energy:** the voltage grows from 0 to $V$, so the average is half.
+- **Series or parallel:** follow one field line.
+- **Battery off:** $Q$ stays. **Battery on:** $V$ stays.
+- **Gap not in $Q_{\max}$:** $Q = \varepsilon EA$, and $E$ is the limit.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- Parallel plate: $C = \varepsilon A/d$. Coaxial: $C = 2\pi\varepsilon L/\ln(b/a)$. Isolated sphere: $C = 4\pi\varepsilon_0 R$.
-- Energy $W = \tfrac12 CV^2$; energy density $\tfrac12\varepsilon E^2$.
-- Dielectrics side by side: capacitors in parallel; layered between the plates: in series.
+- $C$ goes with area, with $\varepsilon_r$, and with one over the gap.
+- $W = \tfrac12CV^2$; energy density $\tfrac12\varepsilon E^2$.
+- Isolated sphere $4\pi\varepsilon_0R$; coaxial $2\pi\varepsilon L/\ln(b/a)$.
+- Layers in series: $C = \varepsilon_0A/(d_1/K_1 + d_2/K_2)$.
+```
+
+### What GATE asks
+
+```remember
+- Partly filled plates and coaxial capacitors: series or parallel?
+- Voltage or field in each layer.
+- Largest charge or voltage before breakdown.
+- What changes when the gap or the slab changes, with and without battery.
+- Same charge on a new shape (bubble and drop).
 ```
 
 **Typical GATE-style question:** If the plate separation of a parallel-plate capacitor is halved and its area doubled, its capacitance becomes (A) the same (B) double (C) four times (D) half. Answer: (C)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-capacitance') AND cs.slug = 'main'), 'em2-cap-steps', '<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 100">
+<rect x="8.0" y="26.0" width="100.0" height="48.0" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="58.0" y="50.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">assume Q</text>
+<line x1="109.0" y1="50.0" x2="119.0" y2="50.0" stroke="currentColor" stroke-width="1.8"/><polygon points="127.0,50.0 119.0,53.6 119.0,46.4" fill="currentColor"/>
+<rect x="128.0" y="26.0" width="100.0" height="48.0" rx="8" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="178.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">find E</text>
+<text x="178.0" y="62.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">Gauss</text>
+<line x1="229.0" y1="50.0" x2="239.0" y2="50.0" stroke="currentColor" stroke-width="1.8"/><polygon points="247.0,50.0 239.0,53.6 239.0,46.4" fill="currentColor"/>
+<rect x="248.0" y="26.0" width="100.0" height="48.0" rx="8" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="298.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">find V</text>
+<text x="298.0" y="62.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">add up E</text>
+<line x1="349.0" y1="50.0" x2="359.0" y2="50.0" stroke="currentColor" stroke-width="1.8"/><polygon points="367.0,50.0 359.0,53.6 359.0,46.4" fill="currentColor"/>
+<rect x="368.0" y="26.0" width="100.0" height="48.0" rx="8" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="1.6"/>
+<text x="418.0" y="44.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">C = Q / V</text>
+<text x="418.0" y="62.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Q cancels</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-capacitance') AND cs.slug = 'main'), 'em2-coax', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 240">
+<circle cx="120.0" cy="120.0" r="100.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="3"/>
+<circle cx="120.0" cy="120.0" r="26.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.2" stroke-width="2.4"/>
+<line x1="147.0" y1="120.0" x2="212.0" y2="120.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="218.0,120.0 212.0,122.7 212.0,117.3" fill="#2f6bff"/>
+<line x1="144.9" y1="109.7" x2="205.0" y2="84.8" stroke="#2f6bff" stroke-width="1.4"/><polygon points="210.5,82.5 206.0,87.3 204.0,82.3" fill="#2f6bff"/>
+<line x1="139.1" y1="100.9" x2="185.1" y2="54.9" stroke="#2f6bff" stroke-width="1.4"/><polygon points="189.3,50.7 187.0,56.9 183.1,53.0" fill="#2f6bff"/>
+<line x1="130.3" y1="95.1" x2="155.2" y2="35.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="157.5,29.5 157.7,36.0 152.7,34.0" fill="#2f6bff"/>
+<line x1="120.0" y1="93.0" x2="120.0" y2="28.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="120.0,22.0 122.7,28.0 117.3,28.0" fill="#2f6bff"/>
+<line x1="109.7" y1="95.1" x2="84.8" y2="35.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="82.5,29.5 87.3,34.0 82.3,36.0" fill="#2f6bff"/>
+<line x1="100.9" y1="100.9" x2="54.9" y2="54.9" stroke="#2f6bff" stroke-width="1.4"/><polygon points="50.7,50.7 56.9,53.0 53.0,56.9" fill="#2f6bff"/>
+<line x1="95.1" y1="109.7" x2="35.0" y2="84.8" stroke="#2f6bff" stroke-width="1.4"/><polygon points="29.5,82.5 36.0,82.3 34.0,87.3" fill="#2f6bff"/>
+<line x1="93.0" y1="120.0" x2="28.0" y2="120.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="22.0,120.0 28.0,117.3 28.0,122.7" fill="#2f6bff"/>
+<line x1="95.1" y1="130.3" x2="35.0" y2="155.2" stroke="#2f6bff" stroke-width="1.4"/><polygon points="29.5,157.5 34.0,152.7 36.0,157.7" fill="#2f6bff"/>
+<line x1="100.9" y1="139.1" x2="54.9" y2="185.1" stroke="#2f6bff" stroke-width="1.4"/><polygon points="50.7,189.3 53.0,183.1 56.9,187.0" fill="#2f6bff"/>
+<line x1="109.7" y1="144.9" x2="84.8" y2="205.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="82.5,210.5 82.3,204.0 87.3,206.0" fill="#2f6bff"/>
+<line x1="120.0" y1="147.0" x2="120.0" y2="212.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="120.0,218.0 117.3,212.0 122.7,212.0" fill="#2f6bff"/>
+<line x1="130.3" y1="144.9" x2="155.2" y2="205.0" stroke="#2f6bff" stroke-width="1.4"/><polygon points="157.5,210.5 152.7,206.0 157.7,204.0" fill="#2f6bff"/>
+<line x1="139.1" y1="139.1" x2="185.1" y2="185.1" stroke="#2f6bff" stroke-width="1.4"/><polygon points="189.3,189.3 183.1,187.0 187.0,183.1" fill="#2f6bff"/>
+<line x1="144.9" y1="130.3" x2="205.0" y2="155.2" stroke="#2f6bff" stroke-width="1.4"/><polygon points="210.5,157.5 204.0,157.7 206.0,152.7" fill="#2f6bff"/>
+<text x="120.0" y="120.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">+ρ<tspan dy="4" font-size="78%">L</tspan></text>
+<line x1="270.0" y1="200.0" x2="433.0" y2="200.0" stroke="currentColor" stroke-width="1.3"/><polygon points="440.0,200.0 433.0,203.2 433.0,196.8" fill="currentColor"/><line x1="270.0" y1="200.0" x2="270.0" y2="37.0" stroke="currentColor" stroke-width="1.3"/><polygon points="270.0,30.0 273.1,37.0 266.9,37.0" fill="currentColor"/><text x="446.0" y="200.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">r</text><text x="278.0" y="32.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">E</text>
+<polyline points="305.1,60.0 306.3,64.8 307.6,69.3 308.8,73.5 310.1,77.4 311.3,81.1 312.6,84.6 313.8,87.9 315.1,91.0 316.3,94.0 317.6,96.7 318.8,99.4 320.1,101.9 321.3,104.3 322.6,106.5 323.8,108.7 325.1,110.8 326.3,112.8 327.6,114.7 328.8,116.5 330.1,118.2 331.3,119.9 332.6,121.5 333.8,123.0 335.1,124.5 336.3,125.9 337.6,127.3 338.8,128.6 340.1,129.9 341.3,131.1 342.6,132.3 343.8,133.4 345.1,134.5 346.3,135.6 347.6,136.6 348.8,137.6 350.1,138.6 351.3,139.6 352.6,140.5 353.8,141.4 355.1,142.2 356.3,143.1 357.5,143.9 358.8,144.7 360.0,145.4 361.3,146.2 362.5,146.9 363.8,147.6 365.0,148.3 366.3,149.0 367.5,149.6 368.8,150.3 370.0,150.9 371.3,151.5 372.5,152.1 373.8,152.7 375.0,153.2 376.3,153.8 377.5,154.3 378.8,154.8 380.0,155.3 381.3,155.8 382.5,156.3 383.8,156.8 385.0,157.3 386.3,157.7 387.5,158.2 388.8,158.6 390.0,159.1 391.3,159.5 392.5,159.9 393.8,160.3 395.0,160.7 396.3,161.1 397.5,161.5 398.8,161.8 400.0,162.2 401.3,162.6 402.5,162.9 403.8,163.3 405.0,163.6" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="305.0" y1="60.0" x2="305.0" y2="200.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="405.0" y1="164.0" x2="405.0" y2="200.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="305.0" y="214.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">a</text>
+<text x="405.0" y="214.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">b</text>
+<text x="312.0" y="46.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">strongest here</text>
+<text x="362.0" y="122.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">falls as 1/r</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-capacitance') AND cs.slug = 'main'), 'em2-energy', '<svg xmlns="http://www.w3.org/2000/svg" width="390" viewBox="0 0 390 220">
+<line x1="60.0" y1="180.0" x2="293.0" y2="180.0" stroke="currentColor" stroke-width="1.3"/><polygon points="300.0,180.0 293.0,183.2 293.0,176.8" fill="currentColor"/><line x1="60.0" y1="180.0" x2="60.0" y2="27.0" stroke="currentColor" stroke-width="1.3"/><polygon points="60.0,20.0 63.1,27.0 56.9,27.0" fill="currentColor"/><text x="306.0" y="180.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">charge</text><text x="68.0" y="22.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">voltage</text>
+<polygon points="60.0,180.0 250.0,180.0 250.0,60.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.18" stroke-width="0" stroke-linejoin="round"/>
+<line x1="60.0" y1="180.0" x2="250.0" y2="60.0" stroke="#2f6bff" stroke-width="2.4"/>
+<line x1="250.0" y1="60.0" x2="250.0" y2="180.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="60.0" y1="60.0" x2="250.0" y2="60.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="48.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V</text>
+<text x="250.0" y="198.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Q</text>
+<text x="192.0" y="154.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">W = ½QV</text>
+<text x="120.0" y="50.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">last bit climbs the full V</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-capacitance') AND cs.slug = 'main'), 'em2-series-parallel', '<svg xmlns="http://www.w3.org/2000/svg" width="480" viewBox="0 0 480 260">
+<line x1="30.0" y1="40.0" x2="200.0" y2="40.0" stroke="currentColor" stroke-width="4"/>
+<line x1="30.0" y1="180.0" x2="200.0" y2="180.0" stroke="currentColor" stroke-width="4"/>
+<rect x="30.0" y="42.0" width="170.0" height="60.0" rx="0" stroke="currentColor" fill="#2f6bff" fill-opacity="0.15" stroke-width="0"/>
+<rect x="30.0" y="102.0" width="170.0" height="76.0" rx="0" stroke="currentColor" fill="#1f9d55" fill-opacity="0.15" stroke-width="0"/>
+<line x1="30.0" y1="102.0" x2="200.0" y2="102.0" stroke="currentColor" stroke-width="1"/>
+<text x="60.0" y="72.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">ε<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="60.0" y="142.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">ε<tspan dy="4" font-size="78%">2</tspan></text>
+<line x1="130.0" y1="42.0" x2="130.0" y2="168.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="130.0,176.0 126.4,168.0 133.6,168.0" fill="#e5484d"/>
+<text x="116.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">one line passes both</text>
+<text x="116.0" y="226.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">SERIES, same D</text>
+<text x="116.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">layers</text>
+<line x1="270.0" y1="40.0" x2="450.0" y2="40.0" stroke="currentColor" stroke-width="4"/>
+<line x1="270.0" y1="180.0" x2="450.0" y2="180.0" stroke="currentColor" stroke-width="4"/>
+<rect x="270.0" y="42.0" width="80.0" height="136.0" rx="0" stroke="currentColor" fill="#2f6bff" fill-opacity="0.15" stroke-width="0"/>
+<rect x="350.0" y="42.0" width="100.0" height="136.0" rx="0" stroke="currentColor" fill="#1f9d55" fill-opacity="0.15" stroke-width="0"/>
+<line x1="350.0" y1="42.0" x2="350.0" y2="178.0" stroke="currentColor" stroke-width="1"/>
+<text x="290.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">ε<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="430.0" y="110.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">ε<tspan dy="4" font-size="78%">2</tspan></text>
+<line x1="320.0" y1="42.0" x2="320.0" y2="168.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="320.0,176.0 316.4,168.0 323.6,168.0" fill="#e5484d"/>
+<line x1="395.0" y1="42.0" x2="395.0" y2="168.0" stroke="#e5484d" stroke-width="2.2"/><polygon points="395.0,176.0 391.4,168.0 398.6,168.0" fill="#e5484d"/>
+<text x="360.0" y="206.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">each line stays in one</text>
+<text x="360.0" y="226.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">PARALLEL, same E</text>
+<text x="360.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">side by side</text>
+</svg>
+', 4) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-chapter-summary'), 1, 'Chapter 2 at a glance', '## The whole chapter on one page
+
+### The chain of ideas
+
+1. In a **conductor** charges run. With a path they give current, $\vec J = \sigma\vec E$. Without a path they run until $E = 0$ inside.
+2. So a conductor is at **one potential**. This gives images, and the borders for Laplace''s equation.
+3. In a **dielectric** charges only lean. The field falls to $1/\varepsilon_r$. $D$ counts only the free charge.
+4. At a border: $E_t$ stays, $D_n$ stays.
+5. Two conductors with a dielectric between them store charge: $C = Q/V$, and energy $\frac12CV^2$, which sits in the field.
+
+![The chapter as one map](fig:em2-map)
+
+### Formulas
+
+```formula
+- $\vec J = \sigma\vec E = \rho_v\vec v$; $R = \ell/\sigma A$; $\nabla\cdot\vec J = -\partial\rho_v/\partial t$; $\tau = \varepsilon/\sigma$.
+- Conductor: $E = 0$ inside, $E_n = \rho_s/\varepsilon$ outside.
+- Image: $-Q$ at the mirror point; $F = \dfrac{Q^2}{4\pi\varepsilon(2h)^2}$; $\rho_s = -\dfrac{Qh}{2\pi(h^2 + r^2)^{3/2}}$.
+- $\nabla^2V = -\rho_v/\varepsilon$; no charge: $\nabla^2V = 0$.
+- $\vec D = \varepsilon_0\vec E + \vec P$; $\varepsilon_r = 1 + \chi_e$; $P = (1 - 1/\varepsilon_r)D$.
+- $\tan\delta = \dfrac{1}{\omega CR}$ (parallel), $\omega CR_s$ (series); loss $V^2\omega C\tan\delta$.
+- $E_{1t} = E_{2t}$; $D_{1n} - D_{2n} = \rho_s$; $\dfrac{\tan\theta_1}{\tan\theta_2} = \dfrac{\varepsilon_1}{\varepsilon_2}$.
+- $C$: plates $\dfrac{\varepsilon A}{d}$; coaxial $\dfrac{2\pi\varepsilon L}{\ln(b/a)}$; spheres $\dfrac{4\pi\varepsilon ab}{b - a}$; one sphere $4\pi\varepsilon a$; two wires $\dfrac{\pi\varepsilon}{\ln(d/a)}$.
+- $W = \tfrac12CV^2 = \dfrac{Q^2}{2C}$; $w = \tfrac12\varepsilon E^2$; pull of plates $\dfrac{Q^2}{2\varepsilon A}$.
+- Layers: $C = \dfrac{\varepsilon_0A}{\sum d_i/\varepsilon_{ri}}$; $Q_{\max} = \varepsilon E_bA$.
+```
+
+### Facts that are asked again and again
+
+```remember
+- KCL is the continuity equation for steady current.
+- Relaxation time: copper about $10^{-19}$ s, good insulators hours.
+- 90° corner: three images.
+- For an inhomogeneous medium $\varepsilon$ stays inside: $\nabla\cdot(\varepsilon\nabla V) = -\rho_v$.
+- Air breaks at about 3 kV/mm. Water has $\varepsilon_r = 80$.
+- Moisture: loss up, resistance and strength down.
+- In layers the material with the smallest $\varepsilon$ gets the largest field, so air bubbles spark.
+- In a coaxial cable the field is strongest at the inner conductor.
+```
+
+### Traps
+
+```watchout
+- Force to an earthed plate: distance $2h$.
+- The image works only above the plate.
+- Find the **normal** direction before you use the border rules.
+- $\tan\delta$: parallel $1/\omega CR$, series $\omega CR$. Don''t swap.
+- Half the **thickness** filled: series. Half the **area** filled: parallel.
+- Battery off: $Q$ stays. Battery on: $V$ stays.
+- cm² to m² is $10^{-4}$, kV/cm to V/m is $10^5$.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef2-chapter-summary') AND cs.slug = 'main'), 'em2-map', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 300">
+<rect x="140.0" y="6.0" width="180.0" height="36.0" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">put matter in a field</text>
+<rect x="10.0" y="80.0" width="190.0" height="54.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="105.0" y="107.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<rect x="260.0" y="80.0" width="190.0" height="54.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="355.0" y="107.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="105.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">conductor: charges run</text>
+<text x="105.0" y="118.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">E = 0 inside</text>
+<text x="355.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">dielectric: they lean</text>
+<text x="355.0" y="118.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">E falls to 1/ε<tspan dy="4" font-size="78%">r</tspan></text>
+<line x1="190.0" y1="43.0" x2="127.2" y2="74.4" stroke="currentColor" stroke-width="1.8"/><polygon points="120.0,78.0 125.5,71.2 128.8,77.6" fill="currentColor"/>
+<line x1="270.0" y1="43.0" x2="332.8" y2="74.4" stroke="currentColor" stroke-width="1.8"/><polygon points="340.0,78.0 331.2,77.6 334.5,71.2" fill="currentColor"/>
+<rect x="10.0" y="176.0" width="190.0" height="40.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="105.0" y="196.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">images, Laplace</text>
+<rect x="260.0" y="176.0" width="190.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="355.0" y="196.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">borders: E<tspan dy="4" font-size="78%">t</tspan><tspan dy="-4">, D</tspan><tspan dy="4" font-size="78%">n</tspan><tspan dy="-4"> same</tspan></text>
+<line x1="105.0" y1="135.0" x2="105.0" y2="166.0" stroke="currentColor" stroke-width="1.8"/><polygon points="105.0,174.0 101.4,166.0 108.6,166.0" fill="currentColor"/>
+<line x1="355.0" y1="135.0" x2="355.0" y2="166.0" stroke="currentColor" stroke-width="1.8"/><polygon points="355.0,174.0 351.4,166.0 358.6,166.0" fill="currentColor"/>
+<rect x="120.0" y="250.0" width="220.0" height="42.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="271.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">capacitor: C = Q/V, W = ½CV²</text>
+<line x1="105.0" y1="217.0" x2="172.6" y2="244.9" stroke="currentColor" stroke-width="1.8"/><polygon points="180.0,248.0 171.2,248.3 174.0,241.6" fill="currentColor"/>
+<line x1="355.0" y1="217.0" x2="287.4" y2="244.9" stroke="currentColor" stroke-width="1.8"/><polygon points="280.0,248.0 286.0,241.6 288.8,248.3" fill="currentColor"/>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'electromagnetic-fields') AND slug = 'ef3-biot-savart'), 1, 'Magnetic field of currents: Biot-Savart law', '## Currents make magnetic fields
 
 In Chapter 1 we studied **static charges** and their electric field. Now the charges move steadily: a **steady (DC) current**. A steady current produces a **magnetic field** that does not change with time. The study of such fields is **magnetostatics**.

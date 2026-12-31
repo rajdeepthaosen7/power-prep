@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 300">
+<rect x="140.0" y="6.0" width="180.0" height="36.0" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">put matter in a field</text>
+<rect x="10.0" y="80.0" width="190.0" height="54.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="105.0" y="107.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<rect x="260.0" y="80.0" width="190.0" height="54.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="355.0" y="107.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor"></text>
+<text x="105.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">conductor: charges run</text>
+<text x="105.0" y="118.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">E = 0 inside</text>
+<text x="355.0" y="98.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">dielectric: they lean</text>
+<text x="355.0" y="118.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">E falls to 1/ε<tspan dy="4" font-size="78%">r</tspan></text>
+<line x1="190.0" y1="43.0" x2="127.2" y2="74.4" stroke="currentColor" stroke-width="1.8"/><polygon points="120.0,78.0 125.5,71.2 128.8,77.6" fill="currentColor"/>
+<line x1="270.0" y1="43.0" x2="332.8" y2="74.4" stroke="currentColor" stroke-width="1.8"/><polygon points="340.0,78.0 331.2,77.6 334.5,71.2" fill="currentColor"/>
+<rect x="10.0" y="176.0" width="190.0" height="40.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="105.0" y="196.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">images, Laplace</text>
+<rect x="260.0" y="176.0" width="190.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="355.0" y="196.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">borders: E<tspan dy="4" font-size="78%">t</tspan><tspan dy="-4">, D</tspan><tspan dy="4" font-size="78%">n</tspan><tspan dy="-4"> same</tspan></text>
+<line x1="105.0" y1="135.0" x2="105.0" y2="166.0" stroke="currentColor" stroke-width="1.8"/><polygon points="105.0,174.0 101.4,166.0 108.6,166.0" fill="currentColor"/>
+<line x1="355.0" y1="135.0" x2="355.0" y2="166.0" stroke="currentColor" stroke-width="1.8"/><polygon points="355.0,174.0 351.4,166.0 358.6,166.0" fill="currentColor"/>
+<rect x="120.0" y="250.0" width="220.0" height="42.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="271.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">capacitor: C = Q/V, W = ½CV²</text>
+<line x1="105.0" y1="217.0" x2="172.6" y2="244.9" stroke="currentColor" stroke-width="1.8"/><polygon points="180.0,248.0 171.2,248.3 174.0,241.6" fill="currentColor"/>
+<line x1="355.0" y1="217.0" x2="287.4" y2="244.9" stroke="currentColor" stroke-width="1.8"/><polygon points="280.0,248.0 286.0,241.6 288.8,248.3" fill="currentColor"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" viewBox="0 0 320 240">
+<line x1="70.0" y1="200.0" x2="282.0" y2="200.0" stroke="currentColor" stroke-width="2.2"/><polygon points="290.0,200.0 282.0,203.6 282.0,196.4" fill="currentColor"/>
+<text x="300.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V</text>
+<line x1="70.0" y1="200.0" x2="70.0" y2="48.0" stroke="#2f6bff" stroke-width="2.2"/><polygon points="70.0,40.0 73.6,48.0 66.4,48.0" fill="#2f6bff"/>
+<text x="52.0" y="46.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">I<tspan dy="4" font-size="78%">C</tspan></text>
+<line x1="70.0" y1="200.0" x2="110.0" y2="200.0" stroke="#e5484d" stroke-width="2.4"/><polygon points="118.0,200.0 110.0,203.6 110.0,196.4" fill="#e5484d"/>
+<text x="100.0" y="218.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">I<tspan dy="4" font-size="78%">R</tspan><tspan dy="-4"> (loss)</tspan></text>
+<line x1="70.0" y1="40.0" x2="118.0" y2="40.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="118.0" y1="200.0" x2="118.0" y2="40.0" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="70.0" y1="200.0" x2="115.7" y2="47.7" stroke="#8e4ec6" stroke-width="2.4"/><polygon points="118.0,40.0 119.1,48.7 112.3,46.6" fill="#8e4ec6"/>
+<text x="132.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#8e4ec6">I</text>
+<polyline points="93.0,123.4 92.4,123.2 91.9,123.0 91.3,122.9 90.7,122.7 90.2,122.6 89.6,122.4 89.1,122.3 88.5,122.2 87.9,122.0 87.3,121.9 86.8,121.8 86.2,121.7 85.6,121.5 85.1,121.4 84.5,121.3 83.9,121.2 83.3,121.1 82.8,121.0 82.2,120.9 81.6,120.8 81.0,120.8 80.5,120.7 79.9,120.6 79.3,120.5 78.7,120.5 78.1,120.4 77.6,120.4 77.0,120.3 76.4,120.3 75.8,120.2 75.2,120.2 74.7,120.1 74.1,120.1 73.5,120.1 72.9,120.1 72.3,120.0 71.7,120.0 71.2,120.0 70.6,120.0 70.0,120.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="84.0" y="104.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">δ</text>
+<polyline points="104.0,200.0 104.0,198.9 103.9,197.8 103.8,196.7 103.7,195.7 103.6,194.6 103.4,193.5 103.2,192.5 102.9,191.4 102.6,190.3 102.3,189.3 101.9,188.3 101.5,187.3 101.1,186.3 100.6,185.3 100.2,184.3 99.6,183.4 99.1,182.4 98.5,181.5 97.9,180.6 97.3,179.7 96.6,178.8 95.9,178.0 95.2,177.2 94.5,176.4 93.7,175.6 92.9,174.9 92.1,174.2 91.3,173.5 90.4,172.8 89.5,172.2 88.6,171.5 87.7,171.0 86.8,170.4 85.8,169.9 84.8,169.4 83.8,168.9 82.8,168.5 81.8,168.1 80.8,167.8 79.8,167.4" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="126.0" y="172.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">90° − δ</text>
+<text x="160.0" y="96.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-weight="700">tan δ = I<tspan dy="4" font-size="78%">R</tspan><tspan dy="-4"> / I</tspan><tspan dy="4" font-size="78%">C</tspan></text>
+</svg>
