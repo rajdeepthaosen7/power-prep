@@ -12429,17 +12429,25 @@ In cascade: **multiply**. Like the wheels of a kilometre counter.
 ', '**Answer: (B) 10.**
 
 ### The idea
-For each full round of one, the other goes one step: they multiply.
+A MOD 2 counter has 2 states, a MOD 5 counter has 5. "Cascaded" means: when the first has finished a round, the second moves one step. Like the hands of a clock: for each round of the minute hand the hour hand moves a bit.
 
-### This question
-$2\cdot5 = 10$. Option **(B)**.
+For each of the 2 states of the one there are 5 states of the other.
+
+### This question, step by step
+1. Number of combinations: $2\times5 = $ **10**, option **(B)**.
+
+This is a decade counter, just the way the well-known chip 7490 is built.
 
 ### Why not the others
-- **(A) 7** added. The great trap.
-- **(C)**, **(D)** powers.
+- **(A) 7** adds. This is the main trap. Adding would mean that one counts after the other has stopped.
+- **(C) 25** is $5^2$, and **(D) 32** is $2^5$: powers instead of a product.
+
+How many flip-flops are needed? MOD 2: one. MOD 5: three, because $2^2 = 4$ is too few and $2^3 = 8$ is enough. Together four, and $2^4 = 16 \ge 10$ ✓.
+
+In a digital clock you find 60 = 10 × 6, and 24 = 2 × 12 or 4 × 6.
 
 ```remember
-**60 = 6 × 10: seconds of a digital clock.**
+Cascade: the numbers of states are **multiplied**.
 ```
 ', 'READY', 'NAT', 10, 10, 1, 'UNVERIFIED', 'gate-2022-26', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12447,17 +12455,25 @@ $2\cdot5 = 10$. Option **(B)**.
 ', solution_md = '**Answer: (B) 10.**
 
 ### The idea
-For each full round of one, the other goes one step: they multiply.
+A MOD 2 counter has 2 states, a MOD 5 counter has 5. "Cascaded" means: when the first has finished a round, the second moves one step. Like the hands of a clock: for each round of the minute hand the hour hand moves a bit.
 
-### This question
-$2\cdot5 = 10$. Option **(B)**.
+For each of the 2 states of the one there are 5 states of the other.
+
+### This question, step by step
+1. Number of combinations: $2\times5 = $ **10**, option **(B)**.
+
+This is a decade counter, just the way the well-known chip 7490 is built.
 
 ### Why not the others
-- **(A) 7** added. The great trap.
-- **(C)**, **(D)** powers.
+- **(A) 7** adds. This is the main trap. Adding would mean that one counts after the other has stopped.
+- **(C) 25** is $5^2$, and **(D) 32** is $2^5$: powers instead of a product.
+
+How many flip-flops are needed? MOD 2: one. MOD 5: three, because $2^2 = 4$ is too few and $2^3 = 8$ is enough. Together four, and $2^4 = 16 \ge 10$ ✓.
+
+In a digital clock you find 60 = 10 × 6, and 24 = 2 × 12 or 4 × 6.
 
 ```remember
-**60 = 6 × 10: seconds of a digital clock.**
+Cascade: the numbers of states are **multiplied**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 10, nat_max = 10, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12487,17 +12503,27 @@ $2\cdot5 = 10$. Option **(B)**.
 ', '**Answer: (B) 12.5.**
 
 ### The idea
-In a ripple counter each stage waits for the one before. The delays add up.
+In a **ripple** counter each flip-flop gives the clock to the next one. The change runs through like a row of falling dominoes. Only when the last one has fallen is the count right. The next clock pulse must wait for that.
 
-### This question
-$4\cdot20 = 80$ ns; $\dfrac{1}{80\ \text{ns}} = 12.5$ MHz. Option **(B)**.
+```formula
+$$f_{max} = \frac{1}{n\times t_{delay}}$$
+```
+
+### This question, step by step
+1. Four stages, 20 ns each: $4\times20 = 80$ ns.
+2. $f_{max} = \dfrac{1}{80\ \text{ns}} = $ **12.5 MHz**, option **(B)**.
 
 ### Why not the others
-- **(D) 50** one delay: a synchronous counter. The great trap.
-- **(C)**, **(A)** no.
+- **(D) 50.0** counts only one stage: $\dfrac{1}{20\ \text{ns}}$. This is the main trap. It would be right for a **synchronous** counter, where all switch at the same moment.
+- **(C) 25.0** counts two stages.
+- **(A) 6.3** counts eight.
+
+So the ripple counter is simple and cheap, but slow, and it gets slower with each additional stage. A 16-bit ripple counter would reach only 3 MHz.
+
+While the change is still running, wrong numbers appear for a short time. That can disturb other circuits.
 
 ```remember
-**Ripple: 1/(n·t). Synchronous: 1/t (plus gates).**
+Ripple: delays **add**. Synchronous: only **one** delay (and the gates).
 ```
 ', 'READY', 'NAT', 12.5, 12.5, 1, 'UNVERIFIED', 'gate-2022-29', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12505,17 +12531,27 @@ $4\cdot20 = 80$ ns; $\dfrac{1}{80\ \text{ns}} = 12.5$ MHz. Option **(B)**.
 ', solution_md = '**Answer: (B) 12.5.**
 
 ### The idea
-In a ripple counter each stage waits for the one before. The delays add up.
+In a **ripple** counter each flip-flop gives the clock to the next one. The change runs through like a row of falling dominoes. Only when the last one has fallen is the count right. The next clock pulse must wait for that.
 
-### This question
-$4\cdot20 = 80$ ns; $\dfrac{1}{80\ \text{ns}} = 12.5$ MHz. Option **(B)**.
+```formula
+$$f_{max} = \frac{1}{n\times t_{delay}}$$
+```
+
+### This question, step by step
+1. Four stages, 20 ns each: $4\times20 = 80$ ns.
+2. $f_{max} = \dfrac{1}{80\ \text{ns}} = $ **12.5 MHz**, option **(B)**.
 
 ### Why not the others
-- **(D) 50** one delay: a synchronous counter. The great trap.
-- **(C)**, **(A)** no.
+- **(D) 50.0** counts only one stage: $\dfrac{1}{20\ \text{ns}}$. This is the main trap. It would be right for a **synchronous** counter, where all switch at the same moment.
+- **(C) 25.0** counts two stages.
+- **(A) 6.3** counts eight.
+
+So the ripple counter is simple and cheap, but slow, and it gets slower with each additional stage. A 16-bit ripple counter would reach only 3 MHz.
+
+While the change is still running, wrong numbers appear for a short time. That can disturb other circuits.
 
 ```remember
-**Ripple: 1/(n·t). Synchronous: 1/t (plus gates).**
+Ripple: delays **add**. Synchronous: only **one** delay (and the gates).
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 12.5, nat_max = 12.5, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-29', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12545,17 +12581,26 @@ $4\cdot20 = 80$ ns; $\dfrac{1}{80\ \text{ns}} = 12.5$ MHz. Option **(B)**.
 ', '**Answer: (B) 2.05.**
 
 ### The idea
-The two top bits run through 00, 01, 10, 11, each a quarter of the time. The OR is 1 in three of them.
+The two highest bits of the counter show in which **quarter** of its round it is: 00, 01, 10, 11. An OR of them is 0 only in the first quarter, and 1 in the other three.
 
-### This question
-$\tfrac34\cdot65536 = 49152$ clocks in 24 ms: 2.05 MHz. Option **(B)**.
+### This question, step by step
+1. One round: $2^{16} = 65\,536$ pulses.
+2. Y is high for three quarters: $\frac34\times65\,536 = 49\,152$ pulses.
+3. This lasts 24 ms. One pulse: $\dfrac{24\ \text{ms}}{49\,152} = 0.488$ µs.
+4. $f = \dfrac{49\,152}{0.024} = 2.048$ MHz, rounded **2.05 MHz**, option **(B)**.
+
+### Check
+A whole round lasts 32 ms, a quarter 8 ms. $3\times8 = 24$ ✓.
 
 ### Why not the others
-- **(C) 2.73** the whole count in 24 ms. The great trap.
-- **(A)** half. **(D)** no.
+- **(A) 1.37** takes half of the round: $\dfrac{32\,768}{0.024}$. This is the main trap. That would be the highest bit alone.
+- **(C) 2.73** takes the 24 ms for the whole round.
+- **(D) 4.10** is twice the right value.
+
+With an AND instead of the OR, Y would be high in only one quarter.
 
 ```remember
-**OR of two bits: ¾. AND: ¼.**
+Two top bits: four quarters. **OR: ¾**, AND: ¼, XOR: ½.
 ```
 ', 'READY', 'NAT', 2.04, 2.06, 1, 'UNVERIFIED', 'gate-2021-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12563,17 +12608,26 @@ $\tfrac34\cdot65536 = 49152$ clocks in 24 ms: 2.05 MHz. Option **(B)**.
 ', solution_md = '**Answer: (B) 2.05.**
 
 ### The idea
-The two top bits run through 00, 01, 10, 11, each a quarter of the time. The OR is 1 in three of them.
+The two highest bits of the counter show in which **quarter** of its round it is: 00, 01, 10, 11. An OR of them is 0 only in the first quarter, and 1 in the other three.
 
-### This question
-$\tfrac34\cdot65536 = 49152$ clocks in 24 ms: 2.05 MHz. Option **(B)**.
+### This question, step by step
+1. One round: $2^{16} = 65\,536$ pulses.
+2. Y is high for three quarters: $\frac34\times65\,536 = 49\,152$ pulses.
+3. This lasts 24 ms. One pulse: $\dfrac{24\ \text{ms}}{49\,152} = 0.488$ µs.
+4. $f = \dfrac{49\,152}{0.024} = 2.048$ MHz, rounded **2.05 MHz**, option **(B)**.
+
+### Check
+A whole round lasts 32 ms, a quarter 8 ms. $3\times8 = 24$ ✓.
 
 ### Why not the others
-- **(C) 2.73** the whole count in 24 ms. The great trap.
-- **(A)** half. **(D)** no.
+- **(A) 1.37** takes half of the round: $\dfrac{32\,768}{0.024}$. This is the main trap. That would be the highest bit alone.
+- **(C) 2.73** takes the 24 ms for the whole round.
+- **(D) 4.10** is twice the right value.
+
+With an AND instead of the OR, Y would be high in only one quarter.
 
 ```remember
-**OR of two bits: ¾. AND: ¼.**
+Two top bits: four quarters. **OR: ¾**, AND: ¼, XOR: ½.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2.04, nat_max = 2.06, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12680,17 +12734,24 @@ In this circuit, the race around
 ', '**Answer: (A) does not occur.**
 
 ### The idea
-Racing around needs a way back: output to input, as in the JK. Here nothing comes back: a plain clocked SR latch.
+**Race around** is a special illness of the **JK** flip-flop. With J = K = 1 it turns over. If the clock pulse is long, the new output comes back to the input gates while the clock is still high. So it turns over again, and again, like a dog that runs after its own tail. In the end nobody knows where it stops.
 
-### This question
-Option **(A)**.
+For this one thing is needed: the output must be **fed back** to the input gates.
+
+### This question, step by step
+1. Look at the figure: the first two gates get only A, B and CLK. Nothing comes back from the output.
+2. So it is a clocked SR latch, not a JK.
+3. Race around **does not occur**, option **(A)**.
 
 ### Why not the others
-- **(C)** A = B = 1: a forbidden state, but no race. The great trap.
-- **(B)**, **(D)** the latch rests.
+- **(C)** CLK = 1 and A = B = 1 is the main trap. This is the **forbidden** state of an SR latch: both outputs become 1. That is bad, but it is a quiet state. Nothing races.
+- **(D)** A = B = 0: the latch keeps its state.
+- **(B)** CLK = 0: the inputs are locked.
+
+Cures for the race in a JK: react only to the **edge** of the clock, or use master and slave, or make the pulse very short.
 
 ```remember
-**Race around: only JK, J = K = 1, long clock.** Cure: master-slave.
+Race around needs **feedback to the inputs**: only JK (and T), with 1, 1 and a long clock.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12705,17 +12766,24 @@ In this circuit, the race around
 ', solution_md = '**Answer: (A) does not occur.**
 
 ### The idea
-Racing around needs a way back: output to input, as in the JK. Here nothing comes back: a plain clocked SR latch.
+**Race around** is a special illness of the **JK** flip-flop. With J = K = 1 it turns over. If the clock pulse is long, the new output comes back to the input gates while the clock is still high. So it turns over again, and again, like a dog that runs after its own tail. In the end nobody knows where it stops.
 
-### This question
-Option **(A)**.
+For this one thing is needed: the output must be **fed back** to the input gates.
+
+### This question, step by step
+1. Look at the figure: the first two gates get only A, B and CLK. Nothing comes back from the output.
+2. So it is a clocked SR latch, not a JK.
+3. Race around **does not occur**, option **(A)**.
 
 ### Why not the others
-- **(C)** A = B = 1: a forbidden state, but no race. The great trap.
-- **(B)**, **(D)** the latch rests.
+- **(C)** CLK = 1 and A = B = 1 is the main trap. This is the **forbidden** state of an SR latch: both outputs become 1. That is bad, but it is a quiet state. Nothing races.
+- **(D)** A = B = 0: the latch keeps its state.
+- **(B)** CLK = 0: the inputs are locked.
+
+Cures for the race in a JK: react only to the **edge** of the clock, or use master and slave, or make the pulse very short.
 
 ```remember
-**Race around: only JK, J = K = 1, long clock.** Cure: master-slave.
+Race around needs **feedback to the inputs**: only JK (and T), with 1, 1 and a long clock.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

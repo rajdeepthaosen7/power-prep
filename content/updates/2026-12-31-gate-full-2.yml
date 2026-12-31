@@ -1,0 +1,7 @@
+title: "Full solutions for 355 more GATE questions"
+lines:
+  - "355 more GATE past questions in the chapters of growing mocks 2 and 3 (dc machines, rectifiers, transmission lines, load flow, counters, probability and more) now have a full solution with the idea, the steps and why the other options are wrong."
+links:
+  - page: /practise
+    label: Practise
+prs: [206]
