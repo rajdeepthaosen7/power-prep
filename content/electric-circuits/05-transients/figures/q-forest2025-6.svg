@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="285" viewBox="0 0 285 205">
+<circle cx="34.0" cy="40.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="34.0" cy="180.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="22.0" y="44.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="22.0" y="184.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="38.0" y1="40.0" x2="240.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="38.0" y1="180.0" x2="240.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="140.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="140.0" cy="180.0" r="3" fill="currentColor"/>
+<polyline points="140.0,40.0 140.0,58.8 135.0,61.9 145.0,68.1 135.0,74.4 145.0,80.6 135.0,86.9 145.0,93.1 140.0,96.2 140.0,115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="153.0" y="81.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R</text>
+<line x1="140.0" y1="115.0" x2="140.0" y2="132.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="132.0" x2="140.0" y2="134.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="129.0" y1="134.0" x2="151.0" y2="134.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="129.0" y1="142.0" x2="151.0" y2="142.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="140.0" y1="142.0" x2="140.0" y2="144.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="144.0" x2="140.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="158.0" y="143.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">C</text>
+<polyline points="240.0,40.0 240.0,58.8 235.0,61.9 245.0,68.1 235.0,74.4 245.0,80.6 235.0,86.9 245.0,93.1 240.0,96.2 240.0,115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="253.0" y="81.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R</text>
+<line x1="240.0" y1="115.0" x2="240.0" y2="132.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="240.0" y1="132.0" x2="240.0" y2="134.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="229.0" y1="134.0" x2="251.0" y2="134.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="229.0" y1="142.0" x2="251.0" y2="142.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="240.0" y1="142.0" x2="240.0" y2="144.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="240.0" y1="144.0" x2="240.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="258.0" y="143.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">C</text>
+</svg>

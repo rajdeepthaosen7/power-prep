@@ -12512,16 +12512,27 @@ Iron **attracts** lines (more inside), superconductor **expels** them. The flux 
 ', '**Answer: (A) $10x\hat x + 20y\hat y - 30z\hat z$.**
 
 ### The idea
-There are no single magnetic poles: what flows in flows out. So the **divergence** of B is always 0. Add: x-part after x, y-part after y, z-part after z.
+Magnetic field lines have no beginning and no end. There is no magnetic "charge". As much flux goes into any small box as comes out. In mathematics: the **divergence** is zero.
 
-### This question
-A: $10+20-30 = 0$ ✓. B: −10. C: 20. D: 10. Option **(A)**.
+```formula
+$$\nabla\cdot\mathbf B = \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z} = 0$$
+```
+
+Each part is differentiated by its **own** letter.
+
+### This question, step by step
+1. (A): $10 + 20 - 30 = 0$ ✓.
+2. (B): $\partial(10y)/\partial x = 0$, $\partial(20x)/\partial y = 0$, $-10$. Sum −10.
+3. (C): $0 + 20 + 0 = 20$.
+4. (D): $10 + 0 + 0 = 10$.
+5. Only **(A)** can be a magnetic field.
 
 ### Why not the others
-**(D)** looks well balanced (20, −30 in the wrong places). The trap: only the *own* variable counts.
+- **(B)**, **(C)** and **(D)** have the same numbers 10, 20, 30, but the letters are mixed. This is the trap: at first sight $10 + 20 - 30 = 0$ also seems to fit in (C). But $10z$ in the x direction has no x in it, so its derivative is 0.
+- Some test the **curl** instead. The curl may well be different from zero: it shows where currents flow.
 
 ```remember
-**B: div = 0. Electrostatic E: curl = 0.**
+Magnetic field: **divergence 0**. Electrostatic field: curl 0.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2021-5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12529,16 +12540,27 @@ A: $10+20-30 = 0$ ✓. B: −10. C: 20. D: 10. Option **(A)**.
 ', solution_md = '**Answer: (A) $10x\hat x + 20y\hat y - 30z\hat z$.**
 
 ### The idea
-There are no single magnetic poles: what flows in flows out. So the **divergence** of B is always 0. Add: x-part after x, y-part after y, z-part after z.
+Magnetic field lines have no beginning and no end. There is no magnetic "charge". As much flux goes into any small box as comes out. In mathematics: the **divergence** is zero.
 
-### This question
-A: $10+20-30 = 0$ ✓. B: −10. C: 20. D: 10. Option **(A)**.
+```formula
+$$\nabla\cdot\mathbf B = \frac{\partial B_x}{\partial x} + \frac{\partial B_y}{\partial y} + \frac{\partial B_z}{\partial z} = 0$$
+```
+
+Each part is differentiated by its **own** letter.
+
+### This question, step by step
+1. (A): $10 + 20 - 30 = 0$ ✓.
+2. (B): $\partial(10y)/\partial x = 0$, $\partial(20x)/\partial y = 0$, $-10$. Sum −10.
+3. (C): $0 + 20 + 0 = 20$.
+4. (D): $10 + 0 + 0 = 10$.
+5. Only **(A)** can be a magnetic field.
 
 ### Why not the others
-**(D)** looks well balanced (20, −30 in the wrong places). The trap: only the *own* variable counts.
+- **(B)**, **(C)** and **(D)** have the same numbers 10, 20, 30, but the letters are mixed. This is the trap: at first sight $10 + 20 - 30 = 0$ also seems to fit in (C). But $10z$ in the x direction has no x in it, so its derivative is 0.
+- Some test the **curl** instead. The curl may well be different from zero: it shows where currents flow.
 
 ```remember
-**B: div = 0. Electrostatic E: curl = 0.**
+Magnetic field: **divergence 0**. Electrostatic field: curl 0.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12568,18 +12590,29 @@ A: $10+20-30 = 0$ ✓. B: −10. C: 20. D: 10. Option **(A)**.
 ', '**Answer: (C) $\dfrac{J_a}{5}r^4$.**
 
 ### The idea
-Ampere: go round a circle of radius $r$; only the current **inside** counts. And rings farther out have more area: a factor $2\pi r$.
+**Ampere''s law**: go once around in a circle. $H$ times the length of the way equals the current inside.
+
+```formula
+$$H\times2\pi r = I_{inside}$$
+```
+
+Inside the conductor only the current **within** the circle counts. The current density is not even here: it grows with $r^3$, so most of the current runs near the outside. We must add it up ring by ring. A ring at $r''$ has the area $2\pi r''\,dr''$.
 
 ### This question, step by step
-1. $I = \int_0^rJ_ar^3\cdot2\pi r\,dr = \dfrac{2\pi J_ar^5}{5}$
-2. ÷ $2\pi r$: $\dfrac{J_ar^4}{5}$. Option **(C)**.
+1. Current inside $r$: $I = \displaystyle\int_0^rJ_ar''^3\times2\pi r''\,dr'' = 2\pi J_a\int_0^rr''^4dr'' = \dfrac{2\pi J_ar^5}{5}$.
+2. Divide by $2\pi r$: $H = \dfrac{J_a}{5}r^4$, option **(C)**. Its direction is around the axis.
+
+### Check
+Units: $J$ is A/m², so $J_ar^3$ is A/m². Times one more $r$: A/m ✓. So (B) and (D) with $r^3$ have the wrong unit and fall at once.
 
 ### Why not the others
-- **(A) ¼ r⁴** forgets the $r$ of the ring. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** $\dfrac{J_a}{4}r^4$ forgets the $r''$ of the ring: $\displaystyle\int r''^3dr'' = \dfrac{r^4}{4}$. This is the main trap. The rings outside are longer and carry more.
+- **(B)** and **(D)** have the wrong power of $r$.
+
+For an even density $J$ one gets $H = \dfrac{Jr}{2}$ in the same way.
 
 ```remember
-**J ∝ rⁿ → H ∝ r^{n+1}/(n+2).** Even current ($n=0$): $\dfrac{Jr}2$ ✓.
+Rings: always **2πr dr**. Then divide by the way 2πr.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2022-23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12587,18 +12620,29 @@ Ampere: go round a circle of radius $r$; only the current **inside** counts. And
 ', solution_md = '**Answer: (C) $\dfrac{J_a}{5}r^4$.**
 
 ### The idea
-Ampere: go round a circle of radius $r$; only the current **inside** counts. And rings farther out have more area: a factor $2\pi r$.
+**Ampere''s law**: go once around in a circle. $H$ times the length of the way equals the current inside.
+
+```formula
+$$H\times2\pi r = I_{inside}$$
+```
+
+Inside the conductor only the current **within** the circle counts. The current density is not even here: it grows with $r^3$, so most of the current runs near the outside. We must add it up ring by ring. A ring at $r''$ has the area $2\pi r''\,dr''$.
 
 ### This question, step by step
-1. $I = \int_0^rJ_ar^3\cdot2\pi r\,dr = \dfrac{2\pi J_ar^5}{5}$
-2. ÷ $2\pi r$: $\dfrac{J_ar^4}{5}$. Option **(C)**.
+1. Current inside $r$: $I = \displaystyle\int_0^rJ_ar''^3\times2\pi r''\,dr'' = 2\pi J_a\int_0^rr''^4dr'' = \dfrac{2\pi J_ar^5}{5}$.
+2. Divide by $2\pi r$: $H = \dfrac{J_a}{5}r^4$, option **(C)**. Its direction is around the axis.
+
+### Check
+Units: $J$ is A/m², so $J_ar^3$ is A/m². Times one more $r$: A/m ✓. So (B) and (D) with $r^3$ have the wrong unit and fall at once.
 
 ### Why not the others
-- **(A) ¼ r⁴** forgets the $r$ of the ring. The great trap.
-- **(B)**, **(D)** no.
+- **(A)** $\dfrac{J_a}{4}r^4$ forgets the $r''$ of the ring: $\displaystyle\int r''^3dr'' = \dfrac{r^4}{4}$. This is the main trap. The rings outside are longer and carry more.
+- **(B)** and **(D)** have the wrong power of $r$.
+
+For an even density $J$ one gets $H = \dfrac{Jr}{2}$ in the same way.
 
 ```remember
-**J ∝ rⁿ → H ∝ r^{n+1}/(n+2).** Even current ($n=0$): $\dfrac{Jr}2$ ✓.
+Rings: always **2πr dr**. Then divide by the way 2πr.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -12833,17 +12877,27 @@ Same direction: zero in the middle, and the wires **attract**. Opposite directio
 ', '**Answer: (C) L/2 H/m.**
 
 ### The idea
-Inductance = flux per ampere. The flux passes through the gap between the strips. Half the gap, half the flux.
+**Inductance** is the flux per ampere. Between the two strips the field is even, like between capacitor plates: $H = \dfrac Iw$. It does not depend on the distance. The flux is this field times the area between the strips, which is distance × length.
 
-### This question
-$L = \mu\dfrac{\text{gap}}{\text{width}}$: option **(C)**.
+```formula
+$$L = \frac{\mu\,x}{w}\ \text{per metre}$$
+```
+
+### This question, step by step
+1. $L$ is proportional to the distance $x$.
+2. The distance is halved, so the space for the flux is halved.
+3. New value: **L/2**, option **(C)**.
 
 ### Why not the others
-- **(A) 2L** that is the capacitance. The great trap.
-- **(B)**, **(D)** squares: no.
+- **(A) 2L** is the main trap: it mixes this up with the **capacitance**, $C = \dfrac{\varepsilon w}{x}$. That one doubles when the plates come closer.
+- **(B) L/4** and **(D) 4L** use the square of the distance.
+
+A rule helps to remember it: for such a pair of conductors $L\times C = \mu\varepsilon$ always stays the same. So if one doubles, the other must halve ✓.
+
+This is why the forward and return conductors in power electronics lie close together: little inductance, small voltage spikes when switching.
 
 ```remember
-**Nearer together: L falls, C rises, L·C stays (= με).** So busbars are placed close.
+Closer together: **less L, more C**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2003-5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -12851,17 +12905,27 @@ $L = \mu\dfrac{\text{gap}}{\text{width}}$: option **(C)**.
 ', solution_md = '**Answer: (C) L/2 H/m.**
 
 ### The idea
-Inductance = flux per ampere. The flux passes through the gap between the strips. Half the gap, half the flux.
+**Inductance** is the flux per ampere. Between the two strips the field is even, like between capacitor plates: $H = \dfrac Iw$. It does not depend on the distance. The flux is this field times the area between the strips, which is distance × length.
 
-### This question
-$L = \mu\dfrac{\text{gap}}{\text{width}}$: option **(C)**.
+```formula
+$$L = \frac{\mu\,x}{w}\ \text{per metre}$$
+```
+
+### This question, step by step
+1. $L$ is proportional to the distance $x$.
+2. The distance is halved, so the space for the flux is halved.
+3. New value: **L/2**, option **(C)**.
 
 ### Why not the others
-- **(A) 2L** that is the capacitance. The great trap.
-- **(B)**, **(D)** squares: no.
+- **(A) 2L** is the main trap: it mixes this up with the **capacitance**, $C = \dfrac{\varepsilon w}{x}$. That one doubles when the plates come closer.
+- **(B) L/4** and **(D) 4L** use the square of the distance.
+
+A rule helps to remember it: for such a pair of conductors $L\times C = \mu\varepsilon$ always stays the same. So if one doubles, the other must halve ✓.
+
+This is why the forward and return conductors in power electronics lie close together: little inductance, small voltage spikes when switching.
 
 ```remember
-**Nearer together: L falls, C rises, L·C stays (= με).** So busbars are placed close.
+Closer together: **less L, more C**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2003-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

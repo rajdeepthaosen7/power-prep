@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 195">
+<line x1="45.0" y1="45.0" x2="45.0" y2="91.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="45" cy="105" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="45.0" y1="113.4" x2="45.0" y2="95.9" stroke="currentColor" stroke-width="1.3"/><polygon points="45.0,95.9 47.4,101.4 42.6,101.4" fill="currentColor"/>
+<line x1="45.0" y1="119.0" x2="45.0" y2="165.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="67.0" y="109.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">20 A</text>
+<line x1="45.0" y1="45.0" x2="160.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="45.0" r="3" fill="currentColor"/>
+<text x="150.0" y="31.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">a</text>
+<polyline points="150.0,45.0 150.0,75.0 145.0,80.0 155.0,90.0 145.0,100.0 155.0,110.0 145.0,120.0 155.0,130.0 150.0,135.0 150.0,165.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="163.0" y="109.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<polyline points="160.0,45.0 180.0,45.0 185.0,50.0 195.0,40.0 205.0,50.0 215.0,40.0 225.0,50.0 235.0,40.0 240.0,45.0 260.0,45.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="210.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<line x1="260.0" y1="45.0" x2="370.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="270.0" cy="45.0" r="3" fill="currentColor"/>
+<text x="270.0" y="31.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">b</text>
+<polyline points="270.0,45.0 270.0,75.0 265.0,80.0 275.0,90.0 265.0,100.0 275.0,110.0 265.0,120.0 275.0,130.0 270.0,135.0 270.0,165.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="283.0" y="109.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">1 Ω</text>
+<line x1="370.0" y1="45.0" x2="370.0" y2="91.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="370" cy="105" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="370.0" y1="96.6" x2="370.0" y2="114.1" stroke="currentColor" stroke-width="1.3"/><polygon points="370.0,114.1 367.6,108.6 372.4,108.6" fill="currentColor"/>
+<line x1="370.0" y1="119.0" x2="370.0" y2="165.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="392.0" y="109.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 A</text>
+<line x1="45.0" y1="165.0" x2="370.0" y2="165.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="165.0" r="3" fill="currentColor"/>
+<circle cx="270.0" cy="165.0" r="3" fill="currentColor"/>
+<text x="150.0" y="183.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">o</text>
+</svg>
