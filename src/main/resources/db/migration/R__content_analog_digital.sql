@@ -5206,6 +5206,226 @@ The order of the columns is 00, 01, **11, 10**, not 00, 01, 10, 11. And the edge
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-k-maps');
   SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad1-logic-gates';
+  SELECT id INTO qid FROM question WHERE content_key = 'gate2010-q53';
+  IF qid IS NULL THEN
+    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
+      JOIN question x ON x.id = qs.question_id
+      WHERE (s.code, qs.q_no) IN (('GATE-2010', '53')) AND x.content_key IS NULL
+      ORDER BY qs.question_id LIMIT 1;
+  END IF;
+  IF qid IS NULL THEN
+    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
+                         difficulty, answer_status, content_key, origin)
+    VALUES (subj, tid, 'NUMERICAL', 'Statement for Linked Answer Questions 52 and 53: The following Karnaugh map represents a function $F$. | X \ YZ | 00 | 01 | 11 | 10 | |---|---|---|---|---|...', '**Statement for Linked Answer Questions 52 and 53:** The following Karnaugh map represents a function $F$.
+
+| X \ YZ | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| **0** | 1 | 1 | 1 | 0 |
+| **1** | 0 | 0 | 1 | 0 |
+
+Which of the following circuits is a realization of the above function $F$?
+
+![Four circuits. A: X with its own inverse into an AND gate, Y and Z into an AND gate, both into an AND gate. B: X on both inputs of an AND gate, Y and Z into an AND gate, both into an OR gate. C: X with its own inverse into an AND gate, Y and Z into a NAND gate, both into an AND gate. D: X-bar and Y-bar (each made with a NAND gate) into an AND gate, Y and Z into an AND gate, both into an OR gate](fig:q-gate2010-q53)
+', '**Answer: (D) Circuit (D).**
+
+### The idea
+First the shortest form from the map: $\bar X\bar Y+YZ$. That needs two ANDs and one OR.
+
+### This question
+Only (B) and (D) end with OR; (B) has X instead of $\bar X\bar Y$. Option **(D)**.
+
+### Why not the others
+**(A)**, **(C)** end with AND. **(B)** gives $X+YZ$: the great trap.
+
+```remember
+**Test one cell: X = Y = Z = 0 must give 1.** (B) and (A) fail at once.
+```
+', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q53', 'PYQ') RETURNING id INTO qid;
+  ELSE
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Statement for Linked Answer Questions 52 and 53: The following Karnaugh map represents a function $F$. | X \ YZ | 00 | 01 | 11 | 10 | |---|---|---|---|---|...'), stem_md = '**Statement for Linked Answer Questions 52 and 53:** The following Karnaugh map represents a function $F$.
+
+| X \ YZ | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| **0** | 1 | 1 | 1 | 0 |
+| **1** | 0 | 0 | 1 | 0 |
+
+Which of the following circuits is a realization of the above function $F$?
+
+![Four circuits. A: X with its own inverse into an AND gate, Y and Z into an AND gate, both into an AND gate. B: X on both inputs of an AND gate, Y and Z into an AND gate, both into an OR gate. C: X with its own inverse into an AND gate, Y and Z into a NAND gate, both into an AND gate. D: X-bar and Y-bar (each made with a NAND gate) into an AND gate, Y and Z into an AND gate, both into an OR gate](fig:q-gate2010-q53)
+', solution_md = '**Answer: (D) Circuit (D).**
+
+### The idea
+First the shortest form from the map: $\bar X\bar Y+YZ$. That needs two ANDs and one OR.
+
+### This question
+Only (B) and (D) end with OR; (B) has X instead of $\bar X\bar Y$. Option **(D)**.
+
+### Why not the others
+**(A)**, **(C)** end with AND. **(B)** gives $X+YZ$: the great trap.
+
+```remember
+**Test one cell: X = Y = Z = 0 must give 1.** (B) and (A) fail at once.
+```
+', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q53', origin = 'PYQ', updated_at = now() WHERE id = qid;
+  END IF;
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '53', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('53');
+  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', 'Circuit (A)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', 'Circuit (B)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', 'Circuit (C)', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', 'Circuit (D)', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
+  DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-gate2010-q53', '<svg xmlns="http://www.w3.org/2000/svg" width="699" viewBox="-25.4 -343.0 635.1 348.8" font-family="sans-serif">
+<text x="-13.8" y="-317.5" font-size="13" text-anchor="middle" fill="currentColor">X</text>
+<polyline points="-4.6,-322.0 18.4,-322.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="18.4,-333.5 18.4,-310.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="18.4,-333.5 23.0,-333.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="18.4,-310.5 23.0,-310.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="74.2,-322.0 78.2,-322.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="70.2" cy="-322.0" r="4.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 34.2 -337.0 L 51.2 -337.0 A 15 15 0 0 1 51.2 -307.0 L 34.2 -307.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="23.0,-333.5 34.2,-333.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="23.0,-310.5 34.2,-310.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="78.2,-322.0 87.4,-322.0 87.4,-319.7 101.2,-319.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="9.2,-322.0 9.2,-296.7 101.2,-296.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="9.2" cy="-322.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="18.4" cy="-322.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="152.4,-308.2 156.4,-308.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 120.4 -323.2 L 137.4 -323.2 A 15 15 0 0 1 137.4 -293.2 L 120.4 -293.2 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="101.2,-319.7 120.4,-319.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="101.2,-296.7 120.4,-296.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="156.4,-308.2 165.6,-308.2 165.6,-292.1 179.4,-292.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="73.6" y="-260.0" font-size="13" text-anchor="middle" fill="currentColor">Y</text>
+<text x="73.6" y="-237.0" font-size="13" text-anchor="middle" fill="currentColor">Z</text>
+<polyline points="82.8,-264.5 101.2,-264.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="82.8,-241.5 101.2,-241.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="152.4,-253.0 156.4,-253.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 120.4 -268.0 L 137.4 -268.0 A 15 15 0 0 1 137.4 -238.0 L 120.4 -238.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="101.2,-264.5 120.4,-264.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="101.2,-241.5 120.4,-241.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="156.4,-253.0 165.6,-253.0 165.6,-269.1 179.4,-269.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="230.6,-280.6 234.6,-280.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 198.6 -295.59999999999997 L 215.6 -295.59999999999997 A 15 15 0 0 1 215.6 -265.59999999999997 L 198.6 -265.59999999999997 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="179.4,-292.1 198.6,-292.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="179.4,-269.1 198.6,-269.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="234.6,-280.6 248.4,-280.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="257.6" y="-276.1" font-size="13" text-anchor="middle" fill="currentColor">F</text>
+<text x="119.6" y="-207.1" font-size="13" text-anchor="middle" fill="currentColor">(A)</text>
+<text x="340.4" y="-317.5" font-size="13" text-anchor="middle" fill="currentColor">X</text>
+<polyline points="349.6,-322.0 377.2,-322.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="377.2,-333.5 377.2,-310.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="377.2,-333.5 395.6,-333.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="377.2,-310.5 395.6,-310.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="377.2" cy="-322.0" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="446.8,-322.0 450.8,-322.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 414.8 -337.0 L 431.8 -337.0 A 15 15 0 0 1 431.8 -307.0 L 414.8 -307.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="395.6,-333.5 414.8,-333.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="395.6,-310.5 414.8,-310.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="450.8,-322.0 460.0,-322.0 460.0,-292.1 478.4,-292.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="368.0" y="-260.0" font-size="13" text-anchor="middle" fill="currentColor">Y</text>
+<text x="368.0" y="-237.0" font-size="13" text-anchor="middle" fill="currentColor">Z</text>
+<polyline points="377.2,-264.5 395.6,-264.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="377.2,-241.5 395.6,-241.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="446.8,-253.0 450.8,-253.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 414.8 -268.0 L 431.8 -268.0 A 15 15 0 0 1 431.8 -238.0 L 414.8 -238.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="395.6,-264.5 414.8,-264.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="395.6,-241.5 414.8,-241.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="450.8,-253.0 460.0,-253.0 460.0,-269.1 478.4,-269.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="525.0,-280.6 529.0,-280.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 493.0 -295.59999999999997 Q 502.0 -280.59999999999997 493.0 -265.59999999999997 Q 515.0 -265.59999999999997 525.0 -280.59999999999997 Q 515.0 -295.59999999999997 493.0 -295.59999999999997 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="473.8,-292.1 497.0,-292.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="473.8,-269.1 497.0,-269.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="529.0,-280.6 542.8,-280.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="552.0" y="-276.1" font-size="13" text-anchor="middle" fill="currentColor">F</text>
+<text x="450.8" y="-207.1" font-size="13" text-anchor="middle" fill="currentColor">(B)</text>
+<text x="-13.8" y="-124.3" font-size="13" text-anchor="middle" fill="currentColor">X</text>
+<polyline points="-4.6,-128.8 18.4,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="18.4,-140.3 18.4,-117.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="18.4,-140.3 23.0,-140.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="18.4,-117.3 23.0,-117.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="74.2,-128.8 78.2,-128.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="70.2" cy="-128.8" r="4.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 34.2 -143.79999999999998 L 51.2 -143.79999999999998 A 15 15 0 0 1 51.2 -113.79999999999998 L 34.2 -113.79999999999998 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="23.0,-140.3 34.2,-140.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="23.0,-117.3 34.2,-117.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="78.2,-128.8 87.4,-128.8 87.4,-126.5 101.2,-126.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="9.2,-128.8 9.2,-103.5 101.2,-103.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="9.2" cy="-128.8" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="18.4" cy="-128.8" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="152.4,-115.0 156.4,-115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 120.4 -130.0 L 137.4 -130.0 A 15 15 0 0 1 137.4 -100.0 L 120.4 -100.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="101.2,-126.5 120.4,-126.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="101.2,-103.5 120.4,-103.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="156.4,-115.0 165.6,-115.0 165.6,-98.9 179.4,-98.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="73.6" y="-66.8" font-size="13" text-anchor="middle" fill="currentColor">Y</text>
+<text x="73.6" y="-43.8" font-size="13" text-anchor="middle" fill="currentColor">Z</text>
+<polyline points="82.8,-71.3 101.2,-71.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="82.8,-48.3 101.2,-48.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="152.4,-59.8 156.4,-59.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="148.4" cy="-59.8" r="4.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 112.4 -74.80000000000001 L 129.4 -74.80000000000001 A 15 15 0 0 1 129.4 -44.800000000000004 L 112.4 -44.800000000000004 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="101.2,-71.3 112.4,-71.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="101.2,-48.3 112.4,-48.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="156.4,-59.8 165.6,-59.8 165.6,-75.9 179.4,-75.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="230.6,-87.4 234.6,-87.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 198.6 -102.39999999999999 L 215.6 -102.39999999999999 A 15 15 0 0 1 215.6 -72.39999999999999 L 198.6 -72.39999999999999 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="179.4,-98.9 198.6,-98.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="179.4,-75.9 198.6,-75.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="234.6,-87.4 248.4,-87.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="257.6" y="-82.9" font-size="13" text-anchor="middle" fill="currentColor">F</text>
+<text x="119.6" y="-4.7" font-size="13" text-anchor="middle" fill="currentColor">(C)</text>
+<text x="308.2" y="-128.9" font-size="13" text-anchor="middle" fill="currentColor">X</text>
+<polyline points="317.4,-133.4 340.4,-133.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="340.4,-144.9 340.4,-121.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="340.4,-144.9 345.0,-144.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="340.4,-121.9 345.0,-121.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="396.2,-133.4 400.2,-133.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="392.2" cy="-133.4" r="4.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 356.2 -148.4 L 373.2 -148.4 A 15 15 0 0 1 373.2 -118.4 L 356.2 -118.4 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="345.0,-144.9 356.2,-144.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="345.0,-121.9 356.2,-121.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="400.2,-133.4 446.2,-133.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="308.2" y="-78.3" font-size="13" text-anchor="middle" fill="currentColor">Y</text>
+<polyline points="317.4,-82.8 340.4,-82.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="340.4,-94.3 340.4,-71.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="340.4,-94.3 345.0,-94.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="340.4,-71.3 345.0,-71.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="396.2,-82.8 400.2,-82.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="392.2" cy="-82.8" r="4.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<path d="M 356.2 -97.8 L 373.2 -97.8 A 15 15 0 0 1 373.2 -67.8 L 356.2 -67.8 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="345.0,-94.3 356.2,-94.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="345.0,-71.3 356.2,-71.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="400.2,-82.8 418.6,-82.8 418.6,-110.4 446.2,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="497.4,-121.9 501.4,-121.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 465.40000000000003 -136.89999999999998 L 482.40000000000003 -136.89999999999998 A 15 15 0 0 1 482.40000000000003 -106.89999999999999 L 465.40000000000003 -106.89999999999999 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="446.2,-133.4 465.4,-133.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="446.2,-110.4 465.4,-110.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="331.2,-82.8 331.2,-46.0 427.8,-46.0 427.8,-71.3 446.2,-71.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="427.8" y="-30.0" font-size="13" text-anchor="middle" fill="currentColor">Z</text>
+<polyline points="434.7,-34.5 441.6,-34.5 441.6,-48.3 446.2,-48.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="497.4,-59.8 501.4,-59.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 465.40000000000003 -74.80000000000001 L 482.40000000000003 -74.80000000000001 A 15 15 0 0 1 482.40000000000003 -44.800000000000004 L 465.40000000000003 -44.800000000000004 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="446.2,-71.3 465.4,-71.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="446.2,-48.3 465.4,-48.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="340.4" cy="-133.4" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="331.2" cy="-82.8" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="340.4" cy="-82.8" r="2.6" fill="currentColor" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="501.4,-121.9 510.6,-121.9 510.6,-103.5 524.4,-103.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="501.4,-59.8 510.6,-59.8 510.6,-80.5 524.4,-80.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="571.0,-92.0 575.0,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 539.0 -107.0 Q 548.0 -92.0 539.0 -77.0 Q 561.0 -77.0 571.0 -92.0 Q 561.0 -107.0 539.0 -107.0 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="519.8,-103.5 543.0,-103.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="519.8,-80.5 543.0,-80.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="575.0,-92.0 588.8,-92.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="598.0" y="-87.5" font-size="13" text-anchor="middle" fill="currentColor">F</text>
+<text x="450.8" y="-4.7" font-size="13" text-anchor="middle" fill="currentColor">(D)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+  DELETE FROM question_concept WHERE question_id = qid;
+  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad1-logic-gates');
+  SELECT id INTO subj FROM subject WHERE slug = 'analog-digital';
+  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'ad1-logic-gates';
   SELECT id INTO qid FROM question WHERE content_key = 'jmapgcl-2023-77';
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
@@ -17298,9 +17518,9 @@ A hole in the middle: option **(B)**.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ad7-filters-oscillators');
 -- mock tests
-INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ad-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 63, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'digital-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 2001-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ad-ch1-mock-pyq', 'Chapter 1 mock: PYQs only', 'CHAPTER', 67, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'digital-basics'), 'PYQ', 'All Chapter 1 exam questions (GATE EE 2001-2026, APSC 2023), asked the APSC way (NAT as single-answer MCQ).', 1) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ad-ch1-mock-pyq');
-INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ad-ch1-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'gate-2007-33'), (2, 'gate-2014-s2-q21'), (3, 'aegcl-2023-64'), (4, 'gate-2009-13'), (5, 'gate-2013-16'), (6, 'gate-2014-s3-q21'), (7, 'gate-2011-24'), (8, 'gate-2007-22'), (9, 'gate-2019-36'), (10, 'gate-2018-14'), (11, 'gate-2001-1-20'), (12, 'gate-2026-45'), (13, 'gate-2017_1-13'), (14, 'gate2016-s2-q26'), (15, 'aegcl-2023-65'), (16, 'gate-2004-66'), (17, 'apgcl-2023-78'), (18, 'gate-2025-37'), (19, 'gate-2015-s2-q23'), (20, 'gate-2024-24'), (21, 'gate-2012-7'), (22, 'gate-2010-52'), (23, 'gate-2014-s2-q50'), (24, 'gate-2017_1-36'), (25, 'gate-2017_2-10'), (26, 'gate-2018-37'), (27, 'gate-2019-35'), (28, 'gate2016-s2-q1')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
+INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ad-ch1-mock-pyq'), v.pos, qq.id, NULL FROM (VALUES (1, 'gate-2007-33'), (2, 'gate-2014-s2-q21'), (3, 'aegcl-2023-64'), (4, 'gate-2009-13'), (5, 'gate-2013-16'), (6, 'gate-2014-s3-q21'), (7, 'gate-2011-24'), (8, 'gate-2007-22'), (9, 'gate-2019-36'), (10, 'gate-2018-14'), (11, 'gate-2001-1-20'), (12, 'gate-2026-45'), (13, 'gate-2017_1-13'), (14, 'gate2016-s2-q26'), (15, 'aegcl-2023-65'), (16, 'gate-2004-66'), (17, 'apgcl-2023-78'), (18, 'gate-2025-37'), (19, 'gate-2015-s2-q23'), (20, 'gate-2024-24'), (21, 'gate-2012-7'), (22, 'gate-2010-52'), (23, 'gate2010-q53'), (24, 'gate-2014-s2-q50'), (25, 'gate-2017_1-36'), (26, 'gate-2017_2-10'), (27, 'gate-2018-37'), (28, 'gate-2019-35'), (29, 'gate2016-s2-q1')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
 INSERT INTO test(code, title, kind, duration_min, marks_correct, marks_wrong, status, subject_id, chapter_id, variant, description, sort_order) VALUES ('ad-ch1-mock-fresh', 'Chapter 1 mock: fresh questions', 'CHAPTER', 24, 1, 0.25, 'PUBLISHED', (SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'digital-basics'), 'FRESH', 'New APSC-style questions (one-line facts and hand-worked numericals, some from other APSC papers), at least one for every concept of the chapter.', 2) ON CONFLICT (code) DO UPDATE SET title = EXCLUDED.title, kind = EXCLUDED.kind, duration_min = EXCLUDED.duration_min, marks_correct = EXCLUDED.marks_correct, marks_wrong = EXCLUDED.marks_wrong, status = EXCLUDED.status, subject_id = EXCLUDED.subject_id, chapter_id = EXCLUDED.chapter_id, variant = EXCLUDED.variant, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order, updated_at = now();
 DELETE FROM test_question WHERE test_id = (SELECT id FROM test WHERE code = 'ad-ch1-mock-fresh');
 INSERT INTO test_question(test_id, position, question_id, section) SELECT (SELECT id FROM test WHERE code = 'ad-ch1-mock-fresh'), v.pos, qq.id, NULL FROM (VALUES (1, 'ad1-p-001'), (2, 'ad1-p-002'), (3, 'ad1-p-003'), (4, 'ad1-p-004'), (5, 'ad1-p-005'), (6, 'ad1-p-006'), (7, 'ad1-p-007'), (8, 'ad1-p-008'), (9, 'ad1-p-009'), (10, 'ad1-p-010'), (11, 'ad1-p-011'), (12, 'ad1-p-012'), (13, 'ad1-p-013'), (14, 'ad1-p-014'), (15, 'ad1-p-015'), (16, 'ad1-p-016'), (17, 'ad1-p-017'), (18, 'ad1-p-018'), (19, 'ad1-p-019'), (20, 'ad1-p-020'), (21, 'ad1-p-021'), (22, 'ad1-p-022')) AS v(pos, k) JOIN question qq ON qq.content_key = v.k;
