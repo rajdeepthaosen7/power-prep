@@ -92,3 +92,32 @@ merged:
   - {drop: aephe-2024-76, keep: apgcl-2023-6, move_history: true}
   - {drop: jmapgcl-2023-15, keep: gate-2001-bulbs, move_history: true, labels: {A: D, B: C, C: null, D: null}}
   - {drop: gate-2003-24, keep: jephe-2025-22, move_history: true, labels: {B: null, C: null, D: B}}
+  # Chapters of GATE mocks 2 to 6 and 8085 (31 Dec 2026)
+  - {drop: gate1996-q1.7, keep: uto-2025-42, move_history: true, labels: {D: null}}
+  - {drop: jephe-2025-32, keep: uto-2025-42, move_history: true, labels: {A: B, B: C, C: null, D: D}}
+  - {drop: gate2019-q43, keep: forest-2025-13, move_history: true, labels: {A: null, B: null, C: A, D: null}}
+  - {drop: forest-2025-17, keep: aegcl-2023-61, move_history: true, labels: {C: D, D: C}}
+  - {drop: jmapgcl-2023-21, keep: apdcl-2023-55, move_history: true, labels: {A: C, B: null, C: null}}
+  - {drop: gate-2024-15, keep: forest-2025-80, move_history: true}
+  - {drop: gate1993-q6.4, keep: gate2002-q1.19, move_history: true, labels: {A: B, B: A, C: null, D: null}}
+  - {drop: aephe-2024-39, keep: gate2007-q38, move_history: true}
+  - {drop: gate2012-q43, keep: apgcl-2023-57, move_history: true}
+  - {drop: eiped-2024-53, keep: gate-2003-21, move_history: true}
+  - {drop: eiped-2024-54, keep: gate2003-q73, move_history: true}
+  - {drop: eiped-2024-52, keep: gate2002-q2.21, move_history: true}
+  - {drop: gate2002-q2.17, keep: eiped-2024-50, move_history: true}
+  - {drop: aephe-2024-62, keep: gate1999-q1.20, move_history: true, labels: {A: B, B: D, C: C, D: A}}
+  - {drop: forest-2025-39, keep: gate2004-q48, move_history: true}
+  - {drop: jephe-2025-60, keep: aegcl-2023-10, move_history: true, labels: {A: D, C: null, D: C}}
+  - {drop: jmapgcl-2023-92, keep: aegcl-2023-10, move_history: true, labels: {A: D, B: null, D: B}}
+  - {drop: jephe-2025-59, keep: apdcl-2023-74, move_history: true, labels: {A: D, C: null, D: null}}
+  - {drop: uto-2025-24, keep: forest-2025-28, move_history: true, labels: {C: null, D: C}}
+  - {drop: gate2016-s2-q22, keep: forest-2025-27, move_history: true}
+  - {drop: uto-2025-26, keep: gate1994-q1.6, move_history: true}
+  - {drop: gate1994-q4.18, keep: aephe-2024-45, move_history: true, labels: {A: null, B: null, C: D, D: null}}
+  - {drop: apdcl-2023-16, keep: apgcl-2023-81, move_history: true, labels: {C: null, D: null}}
+  - {drop: apdcl-2023-9, keep: gate2016-s2-q2, move_history: true}
+  - {drop: apdcl-2023-6, keep: gate1993-q6.11, move_history: true}
+  - {drop: eiped-2024-67, keep: gate1994-q1.17, move_history: true}
+  - {drop: apgcl-2023-1, keep: gate2005-q32, move_history: true}
+  - {drop: forest-2025-q73, keep: forest-2025-73, move_history: true, labels: {A: D, B: C, C: A, D: null}}

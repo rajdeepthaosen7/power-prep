@@ -4,6 +4,7 @@
 paper: {source: GATE-2015, q_prefix: "S1-Q", key_prefix: gate2015-s1, title: "GATE EE 2015, Set 1"}
 questions:
   - n: 23
+    topic: ec6-phasors
     marks: 1
     type: MCQ
     difficulty: 3
@@ -33,6 +34,7 @@ questions:
 
       **Answer: (D).**
   - n: 29
+    topic: ec4-thevenin-norton
     marks: 1
     type: NAT
     nat: {min: 3.3, max: 3.4}
@@ -57,6 +59,7 @@ questions:
 
       **Answer: about 3.36 V.**
   - n: 31
+    topic: em2-generators
     marks: 1
     type: MCQ
     difficulty: 2

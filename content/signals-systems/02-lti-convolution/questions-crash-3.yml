@@ -221,7 +221,7 @@
 
     **Also remember:** this $y$ is the impulse response of $H(s) = 1/(s + 1)$.
 - key: gate-2008-3
-  topic: sg2-impulse-step
+  topic: sg2-eigen
   sources:
   - code: GATE-2008
     q: '3'
@@ -252,7 +252,7 @@
 
     **Also remember:** a real system gives $H(s^*) = H(s)^*$, so the sine stays a sine.
 - key: gate-2018-16
-  topic: sg2-impulse-step
+  topic: sg2-eigen
   sources:
   - code: GATE-2018
     q: '16'
@@ -437,37 +437,6 @@
     **Trap:** Forgetting the $1/c$ from $d\tau$.
 
     **Also remember:** check with widths: compressing both signals compresses $z$ and shrinks its area.
-- key: gate-2024-15
-  topic: sg2-convolution
-  sources:
-  - code: GATE-2024
-    q: '15'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: UNVERIFIED
-  stem: |
-    Suppose signal $y(t)$ is obtained by the time-reversal of signal $x(t)$, i.e., $y(t) = x(-t)$. Which one of the following options is always true for the convolution of $x(t)$ and $y(t)$?
-  options:
-  - label: A
-    md: It is an even signal.
-    correct: true
-  - label: B
-    md: It is an odd signal.
-  - label: C
-    md: It is a causal signal.
-  - label: D
-    md: It is an anti-causal signal.
-  solution: |
-    **Idea:** $z(t) = \int x(\tau)x(\tau - t)d\tau$ is the **autocorrelation** of $x$.
-
-    **Steps:** Replace $t$ by $-t$ and shift the variable: same integral → $z(-t) = z(t)$ → **even**.
-
-    **Trap:** Causality depends on where $x$ lives; evenness is always true.
-
-    **Also remember:** autocorrelation peaks at $t = 0$.
 # Task #72 (Dec 2026): figure questions skipped earlier, now written.
 - key: gate-2013-3
   topic: sg2-impulse-step
@@ -627,7 +596,7 @@
 
     **Also remember:** an FIR filter is always stable; an IIR filter is stable only if its poles are inside the unit circle.
 - key: gate-2007-9
-  topic: sg2-impulse-step
+  topic: sg2-eigen
   sources:
   - code: GATE-2007
     q: '9'

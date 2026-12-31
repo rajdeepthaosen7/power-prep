@@ -286,6 +286,7 @@ questions:
       **Answer: (A).**
   - n: "1.19"
     marks: 1
+    also: [{code: GATE-1993, q: "6.4", marks: 1}]
     type: MCQ
     difficulty: 2
     topic: sg2-convolution
@@ -655,27 +656,6 @@ questions:
       **Trap:** using the whole line, $1 \times 1/0.2 = 5$ pu (option D), ignores the midpoint support.
 
       **Answer: (A) 9.8 pu.**
-  - n: "2.17"
-    marks: 2
-    type: MCQ
-    difficulty: 2
-    topic: ct7-model
-    status: REVIEWED
-    stem: |
-      For the system $\dot X = \begin{bmatrix}2 & 3\\0 & 5\end{bmatrix}X + \begin{bmatrix}1\\0\end{bmatrix}u$, which of the
-      following statements is true?
-    options:
-      - {label: A, md: 'The system is controllable but unstable'}
-      - {label: B, md: 'The system is uncontrollable but unstable', correct: true}
-      - {label: C, md: 'The system is controllable but stable'}
-      - {label: D, md: 'The system is uncontrollable but stable'}
-    solution: |
-      **Idea used:** controllability matrix $[B \;\; AB]$; stability from the eigenvalues.
-
-      1. $AB = \begin{bmatrix}2\\0\end{bmatrix}$, so $[B \;\; AB] = \begin{bmatrix}1 & 2\\0 & 0\end{bmatrix}$: rank 1 < 2, **uncontrollable** (the input cannot reach $x_2$).
-      2. A is triangular, so its eigenvalues are 2 and 5: both positive, **unstable**.
-
-      **Answer: (B).**
   - n: "2.20"
     marks: 2
     type: MCQ
@@ -699,6 +679,7 @@ questions:
       **Answer: (B).**
   - n: "2.21"
     marks: 2
+    also: [{code: EIPED-2024, q: "52", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: ct7-model

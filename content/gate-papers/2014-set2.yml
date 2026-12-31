@@ -4,6 +4,7 @@
 paper: {source: GATE-2014, q_prefix: "S2-Q", key_prefix: gate2014-s2, title: "GATE EE 2014, Set 2"}
 questions:
   - n: 12
+    topic: em4-auto
     marks: 1
     type: NAT
     nat: {min: 545, max: 555}

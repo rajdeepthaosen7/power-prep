@@ -323,35 +323,6 @@
   solution: |
     **Idea:** driven above synchronous speed, the rotor runs faster than the field, slip turns negative and power flows back to the supply: generator, $S < 0$ **(C)**. $1 < S < 2$ is plugging (braking).
 
-- key: uto-2025-26
-  topic: em6-rotating-field
-  sources:
-  - code: UTO-2025
-    q: '26'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: THEORY
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    Skewing is used in induction motor to reduce torque due to
-  options:
-  - label: A
-    md: time harmonics
-  - label: B
-    md: space harmonics
-  - label: C
-    md: slot harmonics
-    correct: true
-  - label: D
-    md: reverse rotating fields
-  solution: |
-    **Idea:** the slots make the air-gap permeance ripple. The resulting *slot harmonics* cause cogging (magnetic locking) and noise.
-
-    **Steps:** skewing the rotor bars by about one slot pitch averages out the slot ripple, so the slot-harmonic torques fall **(C)**.
-
-    **Trap:** time harmonics come from the supply and cannot be removed by changing the rotor.
 - key: uto-2025-27
   topic: em6-rotating-field
   sources:
@@ -443,10 +414,8 @@
 - key: forest-2025-27
   topic: em6-single-phase
   sources:
-  - code: FOREST-2025
-    q: '27'
-    marks: 1
-    primary: true
+    - {code: FOREST-2025, q: "27", marks: 1, primary: true}
+    - {code: GATE-2016, q: "S2-Q22", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1

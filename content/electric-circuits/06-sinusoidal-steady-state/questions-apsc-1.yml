@@ -297,10 +297,10 @@
 - key: uto-2025-42
   topic: ec6-power
   sources:
-  - code: UTO-2025
-    q: '42'
-    marks: 1
-    primary: true
+    - {code: UTO-2025, q: "42", marks: 1, primary: true}
+    - {code: GATE-1996, q: "1.7", marks: 1}
+    - {code: AEPHE-2024, q: "93", marks: 1}
+    - {code: JEPHE-2025, q: "32", marks: 1}
   type: MCQ
   nature: THEORY
   difficulty: 1

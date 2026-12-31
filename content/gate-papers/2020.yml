@@ -6,6 +6,7 @@
 paper: {source: GATE-2020, q_prefix: "", key_prefix: gate2020, title: "GATE EE 2020"}
 questions:
   - n: 18
+    topic: ec6-phasors
     marks: 1
     type: NAT
     nat: {min: 1.7, max: 1.75}

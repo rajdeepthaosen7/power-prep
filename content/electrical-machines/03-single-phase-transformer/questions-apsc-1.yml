@@ -176,33 +176,6 @@
 
     **Steps:** total ≈ 600 W **(D)**.
 
-- key: uto-2025-24
-  topic: em3-efficiency
-  sources:
-  - code: UTO-2025
-    q: '24'
-    marks: 1
-    primary: true
-  type: MCQ
-  nature: NUMERICAL
-  difficulty: 1
-  status: OFFICIAL_KEY
-  stem: |
-    A 500 kVA, 3-phase transformer has iron losses of 300 W and full-load copper losses of 600 W. The percentage load at which the transformer is expected to have maximum efficiency is
-  options:
-  - label: A
-    md: 50%
-  - label: B
-    md: 70.7%
-    correct: true
-  - label: C
-    md: 87.5%
-  - label: D
-    md: 141.4%
-  solution: |
-    **Idea:** efficiency is maximum when copper loss equals iron loss. Copper loss varies as the square of the load fraction $x$.
-
-    **Steps:** $x^2 \times 600 = 300$, so $x = \sqrt{0.5} = 0.707$, that is 70.7% load **(B)**.
 - key: uto-2025-60
   topic: em3-tests
   sources:
@@ -290,10 +263,8 @@
 - key: forest-2025-28
   topic: em3-efficiency
   sources:
-  - code: FOREST-2025
-    q: '28'
-    marks: 1
-    primary: true
+    - {code: FOREST-2025, q: "28", marks: 1, primary: true}
+    - {code: UTO-2025, q: "24", marks: 1}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

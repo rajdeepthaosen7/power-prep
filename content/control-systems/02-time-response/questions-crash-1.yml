@@ -385,10 +385,8 @@
 - key: gate-2003-21
   topic: ct2-poles-response
   sources:
-  - code: GATE-2003
-    q: '21'
-    marks: 1
-    primary: true
+    - {code: GATE-2003, q: "21", marks: 1, primary: true}
+    - {code: EIPED-2024, q: "53", marks: 1}
   type: MCQ
   nature: NUMERICAL
   difficulty: 1

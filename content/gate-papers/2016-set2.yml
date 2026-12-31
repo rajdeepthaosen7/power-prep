@@ -15,6 +15,7 @@ paper: {source: GATE-2016, q_prefix: "S2-Q", key_prefix: gate2016-s2, title: "GA
 questions:
   - n: 2
     marks: 1
+    also: [{code: APDCL-2023, q: "9", marks: 1}]
     type: MCQ
     difficulty: 1
     topic: op-amp-active-filters-9
@@ -399,32 +400,6 @@ questions:
       of their geometric mean, or $\sqrt{10}$ itself (3.16).
 
       **Answer: 0.316 rad/s.**
-  - n: 22
-    marks: 1
-    type: MCQ
-    difficulty: 1
-    topic: single-phase-induction-motor-101
-    stem: |
-      The direction of rotation of a single-phase capacitor run induction motor is reversed by
-    options:
-      - {label: A, md: "interchanging the terminals of the AC supply."}
-      - {label: B, md: "interchanging the terminals of the capacitor."}
-      - {label: C, md: "interchanging the terminals of the auxiliary winding.", correct: true}
-      - {label: D, md: "interchanging the terminals of both the windings."}
-    solution: |
-      **Idea used:** the motor turns from the winding whose current **leads** towards the one that lags. To reverse it, reverse the
-      current in **only one** winding, so the order of the two fields flips.
-
-      1. Swap the auxiliary winding terminals: its current turns by $180°$ relative to the main winding, so the rotating field (and the
-         rotor) reverses. This is the usual way.
-      2. Swapping the supply terminals reverses **both** winding currents together, so the order does not change. No reversal.
-      3. Swapping both windings: same thing, both flip, no reversal.
-      4. The run capacitor is non-polar; turning it round changes nothing.
-
-      **Without a calculator:** "reverse one, not both." Swapping the main winding alone would also work, but that option is not
-      given.
-
-      **Answer: (C).**
   - n: 24
     marks: 1
     type: MCQ

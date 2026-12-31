@@ -230,10 +230,8 @@
 - key: apgcl-2023-57
   topic: ct3-routh
   sources:
-  - code: APGCL-2023
-    q: '57'
-    marks: 1.5
-    primary: true
+    - {code: APGCL-2023, q: "57", marks: 1.5, primary: true}
+    - {code: GATE-2012, q: "43", marks: 2}
   type: MCQ
   nature: NUMERICAL
   difficulty: 2

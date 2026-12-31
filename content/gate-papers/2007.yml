@@ -416,6 +416,7 @@ questions:
       **Answer: (A).**
   - n: 38
     marks: 2
+    also: [{code: AEPHE-2024, q: "39", marks: 1}]
     type: MCQ
     difficulty: 2
     topic: ct3-routh
@@ -536,7 +537,7 @@ questions:
     marks: 2
     type: MCQ
     difficulty: 1
-    topic: em7-starting
+    topic: em7-stepper
     status: UNVERIFIED
     stem: |
       A three-phase, three-stack, variable reluctance step motor has 20 poles on each rotor and stator stack. The step angle of this step

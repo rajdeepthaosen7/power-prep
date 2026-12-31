@@ -21288,74 +21288,6 @@ Option **(C)**.
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me4-pt');
   SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me5-cro';
-  SELECT id INTO qid FROM question WHERE content_key = 'apdcl-2023-6';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('APDCL-2023', '6')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'A cathode-ray oscilloscope (CRO) screen has 10 divisions on the horizontal scale. If a voltage signal of $5\sin(100\pi t + 45^\circ)$ is examined with a...', 'A cathode-ray oscilloscope (CRO) screen has 10 divisions on the horizontal scale. If a voltage signal of $5\sin(100\pi t + 45^\circ)$ is examined with a line base setting of 5 msec/division, then the number of cycles of signal displayed on the screen will be
-', '**Answer: (B) 2.5.**
-
-### The idea
-The screen is a window in **time**. How wide is the window, and how long is one wave? Divide.
-
-### This question, step by step
-1. Window: 10 divisions × 5 ms = 50 ms
-2. Wave: $\omega = 100\pi = 2\pi f\Rightarrow f = 50$ Hz, one cycle 20 ms
-3. $\dfrac{50}{20} = 2.5$ cycles. Option **(B)**.
-
-### Why not the others
-- **(C) 5** takes $f = 100$ Hz, reading $100\pi$ as if the 2 were not there. The great trap.
-- **(A) 0.5** divides something the wrong way round. **(D) 10** is one cycle per division.
-- The 5 V only makes the picture tall. The 45° only moves it sideways.
-
-```remember
-**$100\pi$ is 50 Hz, one cycle 20 ms.** To see one single cycle: 2 ms/div.
-```
-
-**Asked before (APSC):** APDCL 2023 electrical Q6.
-', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-6', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A cathode-ray oscilloscope (CRO) screen has 10 divisions on the horizontal scale. If a voltage signal of $5\sin(100\pi t + 45^\circ)$ is examined with a...'), stem_md = 'A cathode-ray oscilloscope (CRO) screen has 10 divisions on the horizontal scale. If a voltage signal of $5\sin(100\pi t + 45^\circ)$ is examined with a line base setting of 5 msec/division, then the number of cycles of signal displayed on the screen will be
-', solution_md = '**Answer: (B) 2.5.**
-
-### The idea
-The screen is a window in **time**. How wide is the window, and how long is one wave? Divide.
-
-### This question, step by step
-1. Window: 10 divisions × 5 ms = 50 ms
-2. Wave: $\omega = 100\pi = 2\pi f\Rightarrow f = 50$ Hz, one cycle 20 ms
-3. $\dfrac{50}{20} = 2.5$ cycles. Option **(B)**.
-
-### Why not the others
-- **(C) 5** takes $f = 100$ Hz, reading $100\pi$ as if the 2 were not there. The great trap.
-- **(A) 0.5** divides something the wrong way round. **(D) 10** is one cycle per division.
-- The 5 V only makes the picture tall. The 45° only moves it sideways.
-
-```remember
-**$100\pi$ is 50 Hz, one cycle 20 ms.** To see one single cycle: 2 ms/div.
-```
-
-**Asked before (APSC):** APDCL 2023 electrical Q6.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '6', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('6');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '2.5', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '5', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me5-cro');
-  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
   SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me5-digital';
   SELECT id INTO qid FROM question WHERE content_key = 'jephe-2025-36';
   IF qid IS NULL THEN
@@ -22368,7 +22300,7 @@ Inside such an oscilloscope both ground clips are tied together. So both must go
   IF qid IS NULL THEN
     SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
       JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '61')) AND x.content_key IS NULL
+      WHERE (s.code, qs.q_no) IN (('AEGCL-2023', '61'), ('FOREST-2025', '17')) AND x.content_key IS NULL
       ORDER BY qs.question_id LIMIT 1;
   END IF;
   IF qid IS NULL THEN
@@ -22435,82 +22367,13 @@ The meter can show up to 2 mm of movement: $2\ \text{V}\div1\ \text{V/mm}$.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '61', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('61');
+  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '17', qid, 1, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
+  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('61', '17');
   DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.1 V/mm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.05 V/mm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1 V/mm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.5 V/mm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  DELETE FROM question_mcq_option WHERE question_id = qid;
-  DELETE FROM question_concept WHERE question_id = qid;
-  INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me6-transducers');
-  SELECT id INTO subj FROM subject WHERE slug = 'measurements';
-  SELECT id INTO tid FROM topic WHERE subject_id = subj AND slug = 'me6-transducers';
-  SELECT id INTO qid FROM question WHERE content_key = 'forest-2025-17';
-  IF qid IS NULL THEN
-    SELECT qs.question_id INTO qid FROM question_source qs JOIN source s ON s.id = qs.source_id
-      JOIN question x ON x.id = qs.question_id
-      WHERE (s.code, qs.q_no) IN (('FOREST-2025', '17')) AND x.content_key IS NULL
-      ORDER BY qs.question_id LIMIT 1;
-  END IF;
-  IF qid IS NULL THEN
-    INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
-                         difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'NUMERICAL', 'An LVDT is used for measuring 1 mm displacement. For this purpose, a voltmeter of range (0-2) V is connected at the output of the LVDT through an amplifier...', 'An LVDT is used for measuring 1 mm displacement. For this purpose, a voltmeter of range (0-2) V is connected at the output of the LVDT through an amplifier having a gain of 500. Determine the sensitivity of LVDT if the output is 2 mV.
-', '**Answer: (D) 1 V/mm.**
-
-### The idea
-Sensitivity = how much output for one unit of input. The LVDT alone gives 2 mV for 1 mm. This is tiny, so an amplifier with gain 500 follows.
-
-### This question, step by step
-1. LVDT alone: 2 mV/mm. This is not in the list.
-2. With amplifier: $2\text{ mV}\times500 = 1$ V for 1 mm.
-3. So the **whole set** has 1 V/mm. Option **(D)**.
-
-### Why not the others
-- **(C) 0.5** divides by the 2 V range of the meter. The trap: the range is only the size of the scale.
-- **(A)**, **(B)** slips of zeros.
-
-(Strictly, *sensitivity of the LVDT* is 0.002 V/mm. Only (D) fits the numbers, so the whole chain is meant.)
-
-```remember
-**In a chain, sensitivities multiply:** mV/mm × gain × divisions/V. LVDT: AC-fed, no friction, output zero in the middle.
-```
-
-**Asked before (APSC):** Forest 2025 Q17.
-', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'forest-2025-17', 'PYQ') RETURNING id INTO qid;
-  ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'An LVDT is used for measuring 1 mm displacement. For this purpose, a voltmeter of range (0-2) V is connected at the output of the LVDT through an amplifier...'), stem_md = 'An LVDT is used for measuring 1 mm displacement. For this purpose, a voltmeter of range (0-2) V is connected at the output of the LVDT through an amplifier having a gain of 500. Determine the sensitivity of LVDT if the output is 2 mV.
-', solution_md = '**Answer: (D) 1 V/mm.**
-
-### The idea
-Sensitivity = how much output for one unit of input. The LVDT alone gives 2 mV for 1 mm. This is tiny, so an amplifier with gain 500 follows.
-
-### This question, step by step
-1. LVDT alone: 2 mV/mm. This is not in the list.
-2. With amplifier: $2\text{ mV}\times500 = 1$ V for 1 mm.
-3. So the **whole set** has 1 V/mm. Option **(D)**.
-
-### Why not the others
-- **(C) 0.5** divides by the 2 V range of the meter. The trap: the range is only the size of the scale.
-- **(A)**, **(B)** slips of zeros.
-
-(Strictly, *sensitivity of the LVDT* is 0.002 V/mm. Only (D) fits the numbers, so the whole chain is meant.)
-
-```remember
-**In a chain, sensitivities multiply:** mV/mm × gain × divisions/V. LVDT: AC-fed, no friction, output zero in the middle.
-```
-
-**Asked before (APSC):** Forest 2025 Q17.
-', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'forest-2025-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
-  END IF;
-  INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'FOREST-2025'), '17', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
-  DELETE FROM question_source WHERE question_id = qid AND q_no LIKE '~%' AND q_no NOT IN ('17');
-  DELETE FROM question_option WHERE question_id = qid AND label NOT IN ('A', 'B', 'C', 'D');
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'A', '0.1 V/mm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'B', '0.05 V/mm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '0.5 V/mm', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
-  INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '1 V/mm', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('me6-transducers');

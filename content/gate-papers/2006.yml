@@ -421,7 +421,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 1
-    topic: pe3-half-wave
+    topic: pe2-single-phase
     status: REVIEWED
     stem: |
       A single-phase half wave uncontrolled converter circuit is shown in figure. A 2-winding transformer is used at the

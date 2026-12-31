@@ -38,7 +38,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
-    topic: me2-ac-bridges
+    topic: me2-potentiometer
     status: REVIEWED
     stem: |
       A transfer instrument employed in the standardization of a polar type a.c. potentiometer is

@@ -105,6 +105,7 @@ chapters:
     topics:
       - {slug: em7-starting, name: "Starting methods", note: 01-starting.md}
       - {slug: em7-speed-control, name: "Speed control", note: 02-speed-control.md}
+      - {slug: em7-stepper, name: "Stepper, servo and brushless motors", note: 03-stepper-servo.md}
     name: Starting and speed control; single-phase motors
     sort: 7
     description: Starting methods, speed control including V/f, single-phase induction motors, stepper motors.

@@ -617,7 +617,7 @@ questions:
     marks: 1
     type: NAT
     difficulty: 1
-    topic: pe3-three-phase
+    topic: pe2-three-phase
     status: REVIEWED
     stem: |
       A three phase ac-to-dc diode bridge rectifier is supplied from a three-phase, 440 V source. The rectifier supplies a
@@ -738,7 +738,7 @@ questions:
     marks: 1
     type: MCQ
     difficulty: 2
-    topic: synchronous-machines-salient-pole-two-reaction-296
+    topic: em8-regulation
     status: REVIEWED
     key_note: 'The angle symbols are garbled in our copy (ψ is printed as Ω in the stem). The options use ψ, so the internal power factor angle is taken as ψ.'
     stem: |

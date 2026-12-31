@@ -4,6 +4,7 @@
 paper: {source: GATE-2015, q_prefix: "S2-Q", key_prefix: gate2015-s2, title: "GATE EE 2015, Set 2"}
 questions:
   - n: 31
+    topic: em2-motor
     marks: 1
     type: NAT
     nat: {min: 177, max: 183}
@@ -27,6 +28,7 @@ questions:
 
       **Answer: about 180 rad/s.**
   - n: 32
+    topic: em6-slip-power
     marks: 1
     type: NAT
     nat: {min: 400, max: 403}
@@ -53,6 +55,7 @@ questions:
 
       **Answer: about 402 Nm.**
   - n: 33
+    topic: em2-windings-emf
     marks: 1
     type: MCQ
     difficulty: 2

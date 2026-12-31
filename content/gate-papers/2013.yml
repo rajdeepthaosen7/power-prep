@@ -4,6 +4,7 @@
 paper: {source: GATE-2013, q_prefix: "", key_prefix: gate2013, title: "GATE EE 2013"}
 questions:
   - n: 2
+    topic: ec6-phasors
     marks: 1
     type: MCQ
     status: UNVERIFIED
@@ -28,6 +29,7 @@ questions:
 
       **Answer: (D).**
   - n: 22
+    topic: ec6-phasors
     marks: 1
     type: MCQ
     status: UNVERIFIED
