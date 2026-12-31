@@ -93207,15 +93207,41 @@ Vigyan Dhara: 3 schemes → 1, Department of Science and Technology, 2024. ANRF 
 (iv). One Indian athlete was disqualified for not fulfilling the weight restrictions of an event.
 
 Select the correct answer from the codes given below.
-', '**Idea:** check each fact about Paris 2024.
+', '**Answer: (C) (i), (iii) and (iv) are correct.**
 
-**Steps:**
-1. India sent 117 athletes: true.
-2. India won 6 medals (1 silver, Neeraj Chopra in javelin, and 5 bronze), not 12: false.
-3. Manu Bhaker''s bronze in the 10 m air pistol was India''s first medal of the Games: true.
-4. Wrestler Vinesh Phogat was disqualified before the 50 kg final for being 100 g over the weight limit: true.
+### The idea
+In a statement question judge each line alone, tick or cross, and only then look at the codes. Often **one** sure cross is enough.
 
-So (i), (iii) and (iv) **(C)**.
+### This question, step by step
+1. **(i)** 117 athletes: true ✓.
+2. **(ii)** 12 medals, 2 silver, 10 bronze: false ✗. India won **6**: 1 silver, 5 bronze.
+3. **(iii)** Manu Bhaker won the first one: true ✓: bronze, 10 m air pistol, 28 July.
+4. **(iv)** One disqualified for weight: true ✓: Vinesh Phogat, 100 g over 50 kg, on the morning of the final.
+5. **(i), (iii), (iv)**. Option **(C)**.
+
+If you know only that (ii) is false, then (A), (B) and (D) all fall, for all three contain it. One fact, full marks!
+
+### Why not the others
+- **(D) All** is the main trap: three of the four are right, and the numbers in (ii) look so exact. They are simply the true ones doubled.
+- **(A)** and **(B)** contain (ii).
+
+### India''s six medals in Paris
+| Medal | Who |
+|---|---|
+| **silver** | Neeraj Chopra, javelin (89.45 m) |
+| bronze | Manu Bhaker, pistol |
+| bronze | Manu Bhaker and Sarabjot Singh, mixed pistol |
+| bronze | Swapnil Kusale, rifle 3 positions |
+| bronze | hockey, men |
+| bronze | Aman Sehrawat, wrestling |
+
+**Manu Bhaker**: the first Indian of free India with **two medals at one** Olympic Games. **Aman**: at 21 the youngest Indian medallist.
+
+Tokyo 2020: **7** medals (1 gold): the record. Lovlina Borgohain of Assam: bronze there; in Paris she lost in the quarter-final. Next: **Los Angeles 2028**, with cricket.
+
+```remember
+Paris 2024: **1 silver + 5 bronze = 6**. Find **one** false line, strike all codes with it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the following statements in connection with India''s participation and achievements in the Paris Summer Olympics held in 2024: (i). The Indian...'), stem_md = 'Consider the following statements in connection with India''s participation and achievements in the Paris Summer Olympics held in 2024:
@@ -93226,15 +93252,41 @@ So (i), (iii) and (iv) **(C)**.
 (iv). One Indian athlete was disqualified for not fulfilling the weight restrictions of an event.
 
 Select the correct answer from the codes given below.
-', solution_md = '**Idea:** check each fact about Paris 2024.
+', solution_md = '**Answer: (C) (i), (iii) and (iv) are correct.**
 
-**Steps:**
-1. India sent 117 athletes: true.
-2. India won 6 medals (1 silver, Neeraj Chopra in javelin, and 5 bronze), not 12: false.
-3. Manu Bhaker''s bronze in the 10 m air pistol was India''s first medal of the Games: true.
-4. Wrestler Vinesh Phogat was disqualified before the 50 kg final for being 100 g over the weight limit: true.
+### The idea
+In a statement question judge each line alone, tick or cross, and only then look at the codes. Often **one** sure cross is enough.
 
-So (i), (iii) and (iv) **(C)**.
+### This question, step by step
+1. **(i)** 117 athletes: true ✓.
+2. **(ii)** 12 medals, 2 silver, 10 bronze: false ✗. India won **6**: 1 silver, 5 bronze.
+3. **(iii)** Manu Bhaker won the first one: true ✓: bronze, 10 m air pistol, 28 July.
+4. **(iv)** One disqualified for weight: true ✓: Vinesh Phogat, 100 g over 50 kg, on the morning of the final.
+5. **(i), (iii), (iv)**. Option **(C)**.
+
+If you know only that (ii) is false, then (A), (B) and (D) all fall, for all three contain it. One fact, full marks!
+
+### Why not the others
+- **(D) All** is the main trap: three of the four are right, and the numbers in (ii) look so exact. They are simply the true ones doubled.
+- **(A)** and **(B)** contain (ii).
+
+### India''s six medals in Paris
+| Medal | Who |
+|---|---|
+| **silver** | Neeraj Chopra, javelin (89.45 m) |
+| bronze | Manu Bhaker, pistol |
+| bronze | Manu Bhaker and Sarabjot Singh, mixed pistol |
+| bronze | Swapnil Kusale, rifle 3 positions |
+| bronze | hockey, men |
+| bronze | Aman Sehrawat, wrestling |
+
+**Manu Bhaker**: the first Indian of free India with **two medals at one** Olympic Games. **Aman**: at 21 the youngest Indian medallist.
+
+Tokyo 2020: **7** medals (1 gold): the record. Lovlina Borgohain of Assam: bronze there; in Paris she lost in the quarter-final. Next: **Los Angeles 2028**, with cricket.
+
+```remember
+Paris 2024: **1 silver + 5 bronze = 6**. Find **one** false line, strike all codes with it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'eiped-2024-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'EIPED-2024'), '2', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -99693,11 +99745,55 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who wrote the Arthashastra?', 'Who wrote the Arthashastra?
-', '**Idea:** **Kautilya** (Chanakya), Mauryan statecraft. **Megasthenes** wrote *Indica*; **Banabhatta** *Harshacharita*; **Kalhana** *Rajatarangini*.
+', '**Answer: (A) Kautilya.**
+
+### The idea, as a story
+A poor, clever teacher is insulted at the court of the rich Nanda king. He unties his hair and swears not to bind it again until the king has fallen. He finds a boy, Chandragupta, trains him, and together they found the **Maurya** empire (about 321 BC). This is the old tale of **Chanakya**, also called **Kautilya** or Vishnugupta.
+
+What such a man knows about power stands in the **Arthashastra**: taxes, spies, war, wages, even the fine for a goldsmith who cheats.
+
+The book was lost for centuries. In 1905 R. Shamasastry found a palm-leaf copy in Mysore, and in 1909 it was printed.
+
+### This question
+→ **Kautilya**. Option **(A)**.
+
+### Why not the others
+- **(B) Megasthenes** lived in the same time and at the same court: the Greek ambassador. His book is the *Indica*. The main trap.
+- **(C) Banabhatta** wrote the *Harshacharita* for King Harsha, 900 years later.
+- **(D) Kalhana** wrote the *Rajatarangini*, on the kings of Kashmir.
+
+### A hook
+*Artha* = wealth, gain. *Shastra* = science. The science of the state''s wealth: *artha* is also in *arthaniti* (economics).
+
+```remember
+**Kautilya = Chanakya: Arthashastra** (inside view). **Megasthenes: Indica** (guest''s view). Both under Chandragupta Maurya.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who wrote the Arthashastra?'), stem_md = 'Who wrote the Arthashastra?
-', solution_md = '**Idea:** **Kautilya** (Chanakya), Mauryan statecraft. **Megasthenes** wrote *Indica*; **Banabhatta** *Harshacharita*; **Kalhana** *Rajatarangini*.
+', solution_md = '**Answer: (A) Kautilya.**
+
+### The idea, as a story
+A poor, clever teacher is insulted at the court of the rich Nanda king. He unties his hair and swears not to bind it again until the king has fallen. He finds a boy, Chandragupta, trains him, and together they found the **Maurya** empire (about 321 BC). This is the old tale of **Chanakya**, also called **Kautilya** or Vishnugupta.
+
+What such a man knows about power stands in the **Arthashastra**: taxes, spies, war, wages, even the fine for a goldsmith who cheats.
+
+The book was lost for centuries. In 1905 R. Shamasastry found a palm-leaf copy in Mysore, and in 1909 it was printed.
+
+### This question
+→ **Kautilya**. Option **(A)**.
+
+### Why not the others
+- **(B) Megasthenes** lived in the same time and at the same court: the Greek ambassador. His book is the *Indica*. The main trap.
+- **(C) Banabhatta** wrote the *Harshacharita* for King Harsha, 900 years later.
+- **(D) Kalhana** wrote the *Rajatarangini*, on the kings of Kashmir.
+
+### A hook
+*Artha* = wealth, gain. *Shastra* = science. The science of the state''s wealth: *artha* is also in *arthaniti* (economics).
+
+```remember
+**Kautilya = Chanakya: Arthashastra** (inside view). **Megasthenes: Indica** (guest''s view). Both under Chandragupta Maurya.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -99723,11 +99819,51 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Rajatarangini, a 12th-century history of Kashmir, was written by:', 'Rajatarangini, a 12th-century history of Kashmir, was written by:
-', '**Idea:** **Kalhana**. Jayadeva wrote *Gita Govinda*; Al-Biruni *Kitab-ul-Hind*; Vishakhadatta *Mudrarakshasa*.
+', '**Answer: (D) Kalhana.**
+
+### The idea, as a story
+Most old Indian books praise one king. **Kalhana** did something new. Around **1148-50** in Kashmir he sat down with old inscriptions, coins and chronicles, compared them, and wrote the story of **all** the kings of Kashmir, good and bad. He even said that a historian must judge without love and hate. So many call the book India''s first real history.
+
+*Raja* = king, *tarangini* = river with waves (*taranga* = wave). **River of kings**: one wave comes, one goes.
+
+### This question
+→ **Kalhana**. Option **(D)**.
+
+### Why not the others
+- **(B) Al-Biruni** is the best trap: he too wrote a sober book about India, *Kitab-ul-Hind*, but a hundred years earlier; he came with Mahmud of Ghazni.
+- **(A) Jayadeva**: *Gita Govinda*, songs about Radha and Krishna.
+- **(C) Vishakhadatta**: *Mudrarakshasa*, a play about Chanakya.
+
+### Two K''s
+**K**alhana, **K**ashmir. And don''t mix him with **Bilhana**, also from Kashmir, who wrote the *Vikramankadevacharita* for a Chalukya king.
+
+```remember
+**K**alhana → **K**ashmir → *Rajatarangini*, "river of kings", 12th century.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Rajatarangini, a 12th-century history of Kashmir, was written by:'), stem_md = 'Rajatarangini, a 12th-century history of Kashmir, was written by:
-', solution_md = '**Idea:** **Kalhana**. Jayadeva wrote *Gita Govinda*; Al-Biruni *Kitab-ul-Hind*; Vishakhadatta *Mudrarakshasa*.
+', solution_md = '**Answer: (D) Kalhana.**
+
+### The idea, as a story
+Most old Indian books praise one king. **Kalhana** did something new. Around **1148-50** in Kashmir he sat down with old inscriptions, coins and chronicles, compared them, and wrote the story of **all** the kings of Kashmir, good and bad. He even said that a historian must judge without love and hate. So many call the book India''s first real history.
+
+*Raja* = king, *tarangini* = river with waves (*taranga* = wave). **River of kings**: one wave comes, one goes.
+
+### This question
+→ **Kalhana**. Option **(D)**.
+
+### Why not the others
+- **(B) Al-Biruni** is the best trap: he too wrote a sober book about India, *Kitab-ul-Hind*, but a hundred years earlier; he came with Mahmud of Ghazni.
+- **(A) Jayadeva**: *Gita Govinda*, songs about Radha and Krishna.
+- **(C) Vishakhadatta**: *Mudrarakshasa*, a play about Chanakya.
+
+### Two K''s
+**K**alhana, **K**ashmir. And don''t mix him with **Bilhana**, also from Kashmir, who wrote the *Vikramankadevacharita* for a Chalukya king.
+
+```remember
+**K**alhana → **K**ashmir → *Rajatarangini*, "river of kings", 12th century.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -99753,11 +99889,61 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which book is Babur''s own memoir?', 'Which book is Babur''s own memoir?
-', '**Idea:** **Babur** wrote the *Baburnama* in **Turkish**. *Akbarnama* and *Ain-i-Akbari* are by **Abul Fazl**.
+', '**Answer: (C) Baburnama (Tuzuk-i-Baburi).**
+
+### The idea, as a story
+**Babur** won at Panipat in 1526. In the evening he sat in his tent and wrote. He complained about the heat, that India had no good melons, no ice, no good horses. He praised the monsoon and the skilled workers. This is a diary, honest and lively: the **Baburnama**. He wrote it in his mother tongue, **Chagatai Turkish**. His grandson Akbar had it translated into **Persian** by Abdur Rahim Khan-i-Khanan.
+
+### This question
+*Babur''s **own** memoir* → **Baburnama (Tuzuk-i-Baburi)**. Option **(C)**.
+
+### Why not the others
+- **(B) Humayun-nama** was written by **Gulbadan Begum**, Babur''s **daughter**, about her brother.
+- **(D) Akbarnama** and **(A) Ain-i-Akbari**: both by **Abul Fazl**. The *Ain* is its third part: rules, prices, soldiers, crops.
+
+### Who wrote his life himself?
+| Emperor | Book | By |
+|---|---|---|
+| **Babur** | Baburnama | himself |
+| Humayun | Humayun-nama | his sister Gulbadan |
+| Akbar | Akbarnama | Abul Fazl (Akbar didn''t write) |
+| **Jahangir** | Tuzuk-i-Jahangiri | himself |
+| Shah Jahan | Padshahnama | Abdul Hamid Lahori |
+
+*Tuzuk* in the title = memoirs of the man himself. *Nama* = book.
+
+```remember
+***Tuzuk*** = own memoirs: only **Babur** and **Jahangir**. Babur wrote in **Turkish**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which book is Babur''s own memoir?'), stem_md = 'Which book is Babur''s own memoir?
-', solution_md = '**Idea:** **Babur** wrote the *Baburnama* in **Turkish**. *Akbarnama* and *Ain-i-Akbari* are by **Abul Fazl**.
+', solution_md = '**Answer: (C) Baburnama (Tuzuk-i-Baburi).**
+
+### The idea, as a story
+**Babur** won at Panipat in 1526. In the evening he sat in his tent and wrote. He complained about the heat, that India had no good melons, no ice, no good horses. He praised the monsoon and the skilled workers. This is a diary, honest and lively: the **Baburnama**. He wrote it in his mother tongue, **Chagatai Turkish**. His grandson Akbar had it translated into **Persian** by Abdur Rahim Khan-i-Khanan.
+
+### This question
+*Babur''s **own** memoir* → **Baburnama (Tuzuk-i-Baburi)**. Option **(C)**.
+
+### Why not the others
+- **(B) Humayun-nama** was written by **Gulbadan Begum**, Babur''s **daughter**, about her brother.
+- **(D) Akbarnama** and **(A) Ain-i-Akbari**: both by **Abul Fazl**. The *Ain* is its third part: rules, prices, soldiers, crops.
+
+### Who wrote his life himself?
+| Emperor | Book | By |
+|---|---|---|
+| **Babur** | Baburnama | himself |
+| Humayun | Humayun-nama | his sister Gulbadan |
+| Akbar | Akbarnama | Abul Fazl (Akbar didn''t write) |
+| **Jahangir** | Tuzuk-i-Jahangiri | himself |
+| Shah Jahan | Padshahnama | Abdul Hamid Lahori |
+
+*Tuzuk* in the title = memoirs of the man himself. *Nama* = book.
+
+```remember
+***Tuzuk*** = own memoirs: only **Babur** and **Jahangir**. Babur wrote in **Turkish**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -99783,11 +99969,53 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '''Vande Mataram'' first appeared in which novel?', '''Vande Mataram'' first appeared in which novel?
-', '**Idea:** *Anandamath* by **Bankim Chandra Chattopadhyay**. *Devdas* is by **Sarat** Chandra Chattopadhyay.
+', '**Answer: (B) Anandamath.**
+
+### The idea, as a story
+Bengal, about 1770: a terrible famine, and the Company still collects its taxes. Groups of monks, the **sannyasis**, rise up. A hundred years later **Bankim Chandra Chattopadhyay**, a deputy magistrate in British service, makes a novel of it: **Anandamath** (1882), "the abbey of joy". In it the monks sing a hymn to the Mother: **Vande Mataram**: "I bow to thee, Mother".
+
+**Rabindranath Tagore** sang it at the Congress session of **1896** in Calcutta. In 1905, when Bengal was divided, it became the cry of the streets. In 1950 it was made the **national song**.
+
+### This question
+→ **Anandamath**. Option **(B)**.
+
+### Why not the others
+- **(C) Devdas**: by **Sarat** Chandra Chattopadhyay, same surname! The main trap.
+- **(A) Godan**: by Premchand, about a poor farmer and a cow.
+- **(D) Gitanjali**: Tagore''s poems. *Jana Gana Mana* is Tagore''s too, but it isn''t in Gitanjali.
+
+### Don''t mix
+- National **song**: Vande Mataram: Bankim
+- National **anthem**: Jana Gana Mana: Tagore
+
+```remember
+Monks revolt → **Anandamath** (1882) → **Vande Mataram**: **Bankim**, not Sarat.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '''Vande Mataram'' first appeared in which novel?'), stem_md = '''Vande Mataram'' first appeared in which novel?
-', solution_md = '**Idea:** *Anandamath* by **Bankim Chandra Chattopadhyay**. *Devdas* is by **Sarat** Chandra Chattopadhyay.
+', solution_md = '**Answer: (B) Anandamath.**
+
+### The idea, as a story
+Bengal, about 1770: a terrible famine, and the Company still collects its taxes. Groups of monks, the **sannyasis**, rise up. A hundred years later **Bankim Chandra Chattopadhyay**, a deputy magistrate in British service, makes a novel of it: **Anandamath** (1882), "the abbey of joy". In it the monks sing a hymn to the Mother: **Vande Mataram**: "I bow to thee, Mother".
+
+**Rabindranath Tagore** sang it at the Congress session of **1896** in Calcutta. In 1905, when Bengal was divided, it became the cry of the streets. In 1950 it was made the **national song**.
+
+### This question
+→ **Anandamath**. Option **(B)**.
+
+### Why not the others
+- **(C) Devdas**: by **Sarat** Chandra Chattopadhyay, same surname! The main trap.
+- **(A) Godan**: by Premchand, about a poor farmer and a cow.
+- **(D) Gitanjali**: Tagore''s poems. *Jana Gana Mana* is Tagore''s too, but it isn''t in Gitanjali.
+
+### Don''t mix
+- National **song**: Vande Mataram: Bankim
+- National **anthem**: Jana Gana Mana: Tagore
+
+```remember
+Monks revolt → **Anandamath** (1882) → **Vande Mataram**: **Bankim**, not Sarat.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -99813,11 +100041,51 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '''Poverty and Un-British Rule in India'', which set out the drain theory, was written by:', '''Poverty and Un-British Rule in India'', which set out the drain theory, was written by:
-', '**Idea:** **Dadabhai Naoroji**, the ''Grand Old Man of India''. (R. C. Dutt wrote *The Economic History of India*, also on the drain.)
+', '**Answer: (A) Dadabhai Naoroji.**
+
+### The idea, as a story
+A bucket with a hole. India works, India pays taxes, and yet it gets poorer. Why? **Dadabhai Naoroji**, a Parsi from Bombay, did the sums. The salaries and pensions of British officers, the cost of their army, the profits of their firms: all this flowed to England and never came back. He called it the **drain of wealth**. In **1901** he put it in a book with a biting title: *Poverty and **Un-British** Rule in India*. He meant: you British boast of fairness; what you do here isn''t British at all.
+
+He could say it to their faces: in 1892 he was the first Indian elected to the **British Parliament**.
+
+### This question
+→ **Dadabhai Naoroji**. Option **(A)**.
+
+### Why not the others
+- **(B) R. C. Dutt** is the main trap: *The Economic History of India*, same subject, about the same time.
+- **(C) Tilak**: *Gita Rahasya*, *The Arctic Home in the Vedas*.
+- **(D) Gokhale**: Gandhi''s political guru; founded the *Servants of India Society*.
+
+### More about him
+"Grand Old Man of India". Three times President of the Congress (1886, 1893, 1906). In 1906 he spoke the word *Swaraj* there.
+
+```remember
+Bucket with a hole = **drain theory** = **Naoroji**, 1901. Title with ***Un-British***.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '''Poverty and Un-British Rule in India'', which set out the drain theory, was written by:'), stem_md = '''Poverty and Un-British Rule in India'', which set out the drain theory, was written by:
-', solution_md = '**Idea:** **Dadabhai Naoroji**, the ''Grand Old Man of India''. (R. C. Dutt wrote *The Economic History of India*, also on the drain.)
+', solution_md = '**Answer: (A) Dadabhai Naoroji.**
+
+### The idea, as a story
+A bucket with a hole. India works, India pays taxes, and yet it gets poorer. Why? **Dadabhai Naoroji**, a Parsi from Bombay, did the sums. The salaries and pensions of British officers, the cost of their army, the profits of their firms: all this flowed to England and never came back. He called it the **drain of wealth**. In **1901** he put it in a book with a biting title: *Poverty and **Un-British** Rule in India*. He meant: you British boast of fairness; what you do here isn''t British at all.
+
+He could say it to their faces: in 1892 he was the first Indian elected to the **British Parliament**.
+
+### This question
+→ **Dadabhai Naoroji**. Option **(A)**.
+
+### Why not the others
+- **(B) R. C. Dutt** is the main trap: *The Economic History of India*, same subject, about the same time.
+- **(C) Tilak**: *Gita Rahasya*, *The Arctic Home in the Vedas*.
+- **(D) Gokhale**: Gandhi''s political guru; founded the *Servants of India Society*.
+
+### More about him
+"Grand Old Man of India". Three times President of the Congress (1886, 1893, 1906). In 1906 he spoke the word *Swaraj* there.
+
+```remember
+Bucket with a hole = **drain theory** = **Naoroji**, 1901. Title with ***Un-British***.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -99843,11 +100111,51 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '''India Wins Freedom'' is the autobiography of:', '''India Wins Freedom'' is the autobiography of:
-', '**Idea:** **Maulana Azad**. Nehru wrote *The Discovery of India* and *Glimpses of World History*.
+', '**Answer: (D) Maulana Abul Kalam Azad.**
+
+### The idea, as a story
+**Maulana Abul Kalam Azad** was President of the Congress in the hardest years, 1940 to 1946: Quit India, prison, talks with the British. He saw from close by how the country slid towards partition, and he was against it till the end. In the 1950s he told his memories in Urdu to Humayun Kabir, who wrote them in English. The book came out in **1959**, a year after his death.
+
+But he had left **30 pages** closed: "to be opened after thirty years". In 1988 they were printed: hard words on Nehru and Patel about partition.
+
+### This question
+*India Wins Freedom* → **Maulana Azad**. Option **(D)**.
+
+### Why not the others
+- **(A) Nehru** is the main trap: *The Discovery of India*, *Glimpses of World History*, *An Autobiography* (also called *Toward Freedom*). "India ..." and "Freedom" both sound like Nehru.
+- **(B) Patel** left letters, no such book.
+- **(C) Rajendra Prasad**: *Atmakatha*, *India Divided*.
+
+### More on Azad
+First **education minister** of free India. His birthday, **11 November**, is *National Education Day*. Bharat Ratna 1992. His paper: *Al-Hilal* (1912).
+
+```remember
+*India **Wins Freedom*** = **Azad**; the name ***Azad*** itself means **free**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '''India Wins Freedom'' is the autobiography of:'), stem_md = '''India Wins Freedom'' is the autobiography of:
-', solution_md = '**Idea:** **Maulana Azad**. Nehru wrote *The Discovery of India* and *Glimpses of World History*.
+', solution_md = '**Answer: (D) Maulana Abul Kalam Azad.**
+
+### The idea, as a story
+**Maulana Abul Kalam Azad** was President of the Congress in the hardest years, 1940 to 1946: Quit India, prison, talks with the British. He saw from close by how the country slid towards partition, and he was against it till the end. In the 1950s he told his memories in Urdu to Humayun Kabir, who wrote them in English. The book came out in **1959**, a year after his death.
+
+But he had left **30 pages** closed: "to be opened after thirty years". In 1988 they were printed: hard words on Nehru and Patel about partition.
+
+### This question
+*India Wins Freedom* → **Maulana Azad**. Option **(D)**.
+
+### Why not the others
+- **(A) Nehru** is the main trap: *The Discovery of India*, *Glimpses of World History*, *An Autobiography* (also called *Toward Freedom*). "India ..." and "Freedom" both sound like Nehru.
+- **(B) Patel** left letters, no such book.
+- **(C) Rajendra Prasad**: *Atmakatha*, *India Divided*.
+
+### More on Azad
+First **education minister** of free India. His birthday, **11 November**, is *National Education Day*. Bharat Ratna 1992. His paper: *Al-Hilal* (1912).
+
+```remember
+*India **Wins Freedom*** = **Azad**; the name ***Azad*** itself means **free**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -99873,11 +100181,53 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which book won the International Booker Prize 2025?', 'Which book won the International Booker Prize 2025?
-', '**Idea:** *Heart Lamp* (Kannada stories), translated by **Deepa Bhasthi**. *Tomb of Sand* won the International Booker in **2022**.
+', '**Answer: (C) Heart Lamp by Banu Mushtaq.**
+
+### The idea, as a story
+**Banu Mushtaq** is a lawyer and activist from Hassan in Karnataka. For over thirty years she wrote short stories in **Kannada** about women in Muslim families of the south: about patience, anger, laughter. **Deepa Bhasthi** chose twelve and brought them into English: **Heart Lamp**. In May **2025** it won the **International Booker**: the first **Kannada** book and the first book of **short stories** to do so.
+
+### This question
+International Booker **2025** → **Heart Lamp**. Option **(C)**.
+
+### Why not the others
+- **(D) Tomb of Sand** is the main trap: the same prize, but **2022**: Geetanjali Shree, from **Hindi** (*Ret Samadhi*), translated by Daisy Rockwell. The first Indian win.
+- **(A) The God of Small Things** (1997) and **(B) The White Tiger** (2008) won the **other** Booker.
+
+### Two Bookers
+| | Booker Prize | International Booker |
+|---|---|---|
+| for | a novel written **in English** | a book **translated** into English |
+| money | to the author | half to the **translator** |
+| Indian winners | Roy 1997, Kiran Desai 2006, Adiga 2008 | Shree 2022, **Mushtaq 2025** |
+
+```remember
+*International* = **translated**. **Hindi 2022** (Tomb of Sand), **Kannada 2025** (Heart Lamp).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which book won the International Booker Prize 2025?'), stem_md = 'Which book won the International Booker Prize 2025?
-', solution_md = '**Idea:** *Heart Lamp* (Kannada stories), translated by **Deepa Bhasthi**. *Tomb of Sand* won the International Booker in **2022**.
+', solution_md = '**Answer: (C) Heart Lamp by Banu Mushtaq.**
+
+### The idea, as a story
+**Banu Mushtaq** is a lawyer and activist from Hassan in Karnataka. For over thirty years she wrote short stories in **Kannada** about women in Muslim families of the south: about patience, anger, laughter. **Deepa Bhasthi** chose twelve and brought them into English: **Heart Lamp**. In May **2025** it won the **International Booker**: the first **Kannada** book and the first book of **short stories** to do so.
+
+### This question
+International Booker **2025** → **Heart Lamp**. Option **(C)**.
+
+### Why not the others
+- **(D) Tomb of Sand** is the main trap: the same prize, but **2022**: Geetanjali Shree, from **Hindi** (*Ret Samadhi*), translated by Daisy Rockwell. The first Indian win.
+- **(A) The God of Small Things** (1997) and **(B) The White Tiger** (2008) won the **other** Booker.
+
+### Two Bookers
+| | Booker Prize | International Booker |
+|---|---|---|
+| for | a novel written **in English** | a book **translated** into English |
+| money | to the author | half to the **translator** |
+| Indian winners | Roy 1997, Kiran Desai 2006, Adiga 2008 | Shree 2022, **Mushtaq 2025** |
+
+```remember
+*International* = **translated**. **Hindi 2022** (Tomb of Sand), **Kannada 2025** (Heart Lamp).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -99903,11 +100253,55 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which pair is correctly matched?', 'Which pair is correctly matched?
-', '**Idea:** *The Inheritance of Loss* — **Kiran Desai** (Booker 2006). *Midnight''s Children* — Rushdie; *A Suitable Boy* — Vikram Seth; *The Guide* — R. K. Narayan.
+', '**Answer: (B).**
+
+### The idea
+In a matching question check each pair on its own. As soon as one is surely right, you''re done; the others only have to be surely wrong.
+
+### This question, step by step
+1. *The Guide*: the story of Raju, the tourist guide who becomes a holy man: **R. K. Narayan** ✗ Khushwant Singh.
+2. *The Inheritance of Loss*: Kalimpong in the 1980s, an old judge, his granddaughter: **Kiran Desai** ✓.
+3. Option **(B)**.
+
+### Why not the others
+- **(C)** and **(D)** are simply **exchanged**: *Midnight''s Children* = Salman **Rushdie**, *A Suitable Boy* = Vikram **Seth**. The classical trick: two wrong pairs made from two right ones. If you see it, both fall together.
+- **(A) Khushwant Singh** wrote *Train to Pakistan*.
+
+### A hook for each
+- *Midnight''s Children*: born at midnight on 15 August 1947. Booker 1981, and "Booker of Bookers".
+- *A Suitable Boy*: a mother looks for a husband for Lata; nearly 1,400 pages.
+- *The Guide*: Dev Anand played him in the film.
+- *The Inheritance of Loss*: Booker **2006**. Kiran''s mother **Anita** Desai was on the shortlist three times and never won: the daughter "inherited" the loss and turned it.
+
+```remember
+Mother **Anita**, daughter **Kiran** Desai: Booker 2006. Two pairs exchanged = both wrong.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which pair is correctly matched?'), stem_md = 'Which pair is correctly matched?
-', solution_md = '**Idea:** *The Inheritance of Loss* — **Kiran Desai** (Booker 2006). *Midnight''s Children* — Rushdie; *A Suitable Boy* — Vikram Seth; *The Guide* — R. K. Narayan.
+', solution_md = '**Answer: (B).**
+
+### The idea
+In a matching question check each pair on its own. As soon as one is surely right, you''re done; the others only have to be surely wrong.
+
+### This question, step by step
+1. *The Guide*: the story of Raju, the tourist guide who becomes a holy man: **R. K. Narayan** ✗ Khushwant Singh.
+2. *The Inheritance of Loss*: Kalimpong in the 1980s, an old judge, his granddaughter: **Kiran Desai** ✓.
+3. Option **(B)**.
+
+### Why not the others
+- **(C)** and **(D)** are simply **exchanged**: *Midnight''s Children* = Salman **Rushdie**, *A Suitable Boy* = Vikram **Seth**. The classical trick: two wrong pairs made from two right ones. If you see it, both fall together.
+- **(A) Khushwant Singh** wrote *Train to Pakistan*.
+
+### A hook for each
+- *Midnight''s Children*: born at midnight on 15 August 1947. Booker 1981, and "Booker of Bookers".
+- *A Suitable Boy*: a mother looks for a husband for Lata; nearly 1,400 pages.
+- *The Guide*: Dev Anand played him in the film.
+- *The Inheritance of Loss*: Booker **2006**. Kiran''s mother **Anita** Desai was on the shortlist three times and never won: the daughter "inherited" the loss and turned it.
+
+```remember
+Mother **Anita**, daughter **Kiran** Desai: Booker 2006. Two pairs exchanged = both wrong.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -99933,11 +100327,65 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Kirtan Ghosha was written by:', 'Kirtan Ghosha was written by:
-', '**Idea:** **Sankardeva** wrote *Kirtan Ghosha*; his disciple **Madhavdeva** wrote *Nam Ghosha*.
+', '**Answer: (A) Srimanta Sankardeva.**
+
+### The idea, as a story
+Around 1500 **Srimanta Sankardeva** went from village to village in Assam. He said: no costly sacrifice, no priest between; **sing** the name of the one God, all castes together. But for singing one needs songs in the people''s own tongue. So he wrote the **Kirtan Ghosha**: *kirtan* = singing praise, *ghosha* = the refrain that everybody repeats. It lies on the altar of every *namghar*.
+
+### This question
+→ **Sankardeva**. Option **(A)**.
+
+### Why not the others
+- **(B) Madhavdeva** is the main trap: his best disciple wrote the ***Nam** Ghosha* (also *Hazari Ghosha*: a thousand verses). One word different!
+- **(C) Lakshminath Bezbaroa** (19th/20th century): *Burhi Aair Sadhu*, and the state song *O Mur Apunar Desh*.
+- **(D) Jyoti Prasad Agarwala**: *Joymoti*, the first Assamese film (1935).
+
+### The four books of the Vaishnavas
+| Book | By |
+|---|---|
+| Kirtan | **Sankardeva** |
+| Dasam | **Sankardeva** |
+| Nam Ghosha | **Madhavdeva** |
+| Ratnavali | **Madhavdeva** |
+
+Teacher two, pupil two.
+
+Sankardeva also made the *Borgeet* and the first plays, the *Ankiya Naat* (the first: *Chihna Yatra*).
+
+```remember
+**Kirtan** Ghosha: **Sankardeva**, the teacher. **Nam** Ghosha: **M**adhavdeva, the pupil (na**m**, **M**adhav).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Kirtan Ghosha was written by:'), stem_md = 'Kirtan Ghosha was written by:
-', solution_md = '**Idea:** **Sankardeva** wrote *Kirtan Ghosha*; his disciple **Madhavdeva** wrote *Nam Ghosha*.
+', solution_md = '**Answer: (A) Srimanta Sankardeva.**
+
+### The idea, as a story
+Around 1500 **Srimanta Sankardeva** went from village to village in Assam. He said: no costly sacrifice, no priest between; **sing** the name of the one God, all castes together. But for singing one needs songs in the people''s own tongue. So he wrote the **Kirtan Ghosha**: *kirtan* = singing praise, *ghosha* = the refrain that everybody repeats. It lies on the altar of every *namghar*.
+
+### This question
+→ **Sankardeva**. Option **(A)**.
+
+### Why not the others
+- **(B) Madhavdeva** is the main trap: his best disciple wrote the ***Nam** Ghosha* (also *Hazari Ghosha*: a thousand verses). One word different!
+- **(C) Lakshminath Bezbaroa** (19th/20th century): *Burhi Aair Sadhu*, and the state song *O Mur Apunar Desh*.
+- **(D) Jyoti Prasad Agarwala**: *Joymoti*, the first Assamese film (1935).
+
+### The four books of the Vaishnavas
+| Book | By |
+|---|---|
+| Kirtan | **Sankardeva** |
+| Dasam | **Sankardeva** |
+| Nam Ghosha | **Madhavdeva** |
+| Ratnavali | **Madhavdeva** |
+
+Teacher two, pupil two.
+
+Sankardeva also made the *Borgeet* and the first plays, the *Ankiya Naat* (the first: *Chihna Yatra*).
+
+```remember
+**Kirtan** Ghosha: **Sankardeva**, the teacher. **Nam** Ghosha: **M**adhavdeva, the pupil (na**m**, **M**adhav).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -99963,11 +100411,53 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which Assamese writer won the Jnanpith Award in 1979 for ''Mrityunjay''?', 'Which Assamese writer won the Jnanpith Award in 1979 for ''Mrityunjay''?
-', '**Idea:** **Birendra Kumar Bhattacharya** (1979). The other Assamese winners: **Mamoni Raisom Goswami** (2000) and **Nilmani Phookan** (2021).
+', '**Answer: (D) Birendra Kumar Bhattacharya.**
+
+### The idea, as a story
+1942, Quit India, near the railway at Panigaon in Assam. A small band of freedom fighters wants to derail a military train. Among them is a Vaishnava monk who has never hurt an insect. May one kill for freedom? This is the question of **Mrityunjay** ("he who conquers death", 1970). **Birendra Kumar Bhattacharya** got the **Jnanpith** for **1979** for it: the first for Assamese.
+
+### This question
+→ **Birendra Kumar Bhattacharya**. Option **(D)**.
+
+### Why not the others
+- **(A) Mamoni Raisom Goswami** (Indira Goswami): Jnanpith **2000**, the second. She also helped in the talks with ULFA. The main trap.
+- **(B) Nilmani Phookan**, the poet: for **2021**, the third.
+- **(C) Homen Borgohain**: Sahitya Akademi award for *Pita Putra*, no Jnanpith.
+
+### Three in a row
+**B**irendra 1979 → **M**amoni 2000 → **N**ilmani 2021. Nearly every **21** years! 1979 + 21 = 2000, + 21 = 2021. That''s by chance, but nice to remember.
+
+### The prize
+Jnanpith: since 1965, for writers in Indian languages (and English). The first: G. Sankara Kurup (Malayalam).
+
+```remember
+**1979, 2000, 2021**: Birendra, Mamoni, Nilmani. *Mrityunjay* = 1942 in Assam.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Assamese writer won the Jnanpith Award in 1979 for ''Mrityunjay''?'), stem_md = 'Which Assamese writer won the Jnanpith Award in 1979 for ''Mrityunjay''?
-', solution_md = '**Idea:** **Birendra Kumar Bhattacharya** (1979). The other Assamese winners: **Mamoni Raisom Goswami** (2000) and **Nilmani Phookan** (2021).
+', solution_md = '**Answer: (D) Birendra Kumar Bhattacharya.**
+
+### The idea, as a story
+1942, Quit India, near the railway at Panigaon in Assam. A small band of freedom fighters wants to derail a military train. Among them is a Vaishnava monk who has never hurt an insect. May one kill for freedom? This is the question of **Mrityunjay** ("he who conquers death", 1970). **Birendra Kumar Bhattacharya** got the **Jnanpith** for **1979** for it: the first for Assamese.
+
+### This question
+→ **Birendra Kumar Bhattacharya**. Option **(D)**.
+
+### Why not the others
+- **(A) Mamoni Raisom Goswami** (Indira Goswami): Jnanpith **2000**, the second. She also helped in the talks with ULFA. The main trap.
+- **(B) Nilmani Phookan**, the poet: for **2021**, the third.
+- **(C) Homen Borgohain**: Sahitya Akademi award for *Pita Putra*, no Jnanpith.
+
+### Three in a row
+**B**irendra 1979 → **M**amoni 2000 → **N**ilmani 2021. Nearly every **21** years! 1979 + 21 = 2000, + 21 = 2021. That''s by chance, but nice to remember.
+
+### The prize
+Jnanpith: since 1965, for writers in Indian languages (and English). The first: G. Sankara Kurup (Malayalam).
+
+```remember
+**1979, 2000, 2021**: Birendra, Mamoni, Nilmani. *Mrityunjay* = 1942 in Assam.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -99993,11 +100483,57 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which statement is correct?', 'Which statement is correct?
-', '**Idea:** **Bible** — best-selling book; **Harry Potter** — best-selling series. Tolstoy never won a Nobel; *Gitanjali* is Tagore''s.
+', '**Answer: (C) The Bible is the best-selling book of all time.**
+
+### The idea
+Four statements, only one true. Test each with one hard fact.
+
+### This question, step by step
+1. **(A)** Tolstoy and the Nobel? He was proposed several times and never got it. (The first, in 1901, went to Sully Prudhomme.) ✗
+2. **(B)** *Gitanjali* is by **Tagore**: Nobel 1913 ✗. Sarojini Naidu: *The Golden Threshold*, *The Bird of Time*.
+3. **(C)** The Bible: some billions of copies printed: the best-selling **book** ✓.
+4. **(D)** Best-selling **series**: *Harry Potter*, over 600 million copies ✗. *The Lord of the Rings*: about 150 million.
+5. Option **(C)**.
+
+### Why not the others
+The main trap is **(A)**: *War and Peace* is so great that "surely he got the Nobel". But the prize began when he was over seventy, and the jury found him too much against state and church. Gandhi also never got the Peace Nobel. Great name isn''t the same as prize.
+
+### Book or series?
+(C) and (D) both say *best-selling*. Read the next word: **book** / **book series**.
+
+### Tolstoy and India
+His *Letter to a Hindu* (1908) moved the young Gandhi, who called his farm in South Africa **Tolstoy Farm**.
+
+```remember
+Best-selling **book**: Bible. **Series**: Harry Potter. No Nobel: **Tolstoy, Gandhi**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which statement is correct?'), stem_md = 'Which statement is correct?
-', solution_md = '**Idea:** **Bible** — best-selling book; **Harry Potter** — best-selling series. Tolstoy never won a Nobel; *Gitanjali* is Tagore''s.
+', solution_md = '**Answer: (C) The Bible is the best-selling book of all time.**
+
+### The idea
+Four statements, only one true. Test each with one hard fact.
+
+### This question, step by step
+1. **(A)** Tolstoy and the Nobel? He was proposed several times and never got it. (The first, in 1901, went to Sully Prudhomme.) ✗
+2. **(B)** *Gitanjali* is by **Tagore**: Nobel 1913 ✗. Sarojini Naidu: *The Golden Threshold*, *The Bird of Time*.
+3. **(C)** The Bible: some billions of copies printed: the best-selling **book** ✓.
+4. **(D)** Best-selling **series**: *Harry Potter*, over 600 million copies ✗. *The Lord of the Rings*: about 150 million.
+5. Option **(C)**.
+
+### Why not the others
+The main trap is **(A)**: *War and Peace* is so great that "surely he got the Nobel". But the prize began when he was over seventy, and the jury found him too much against state and church. Gandhi also never got the Peace Nobel. Great name isn''t the same as prize.
+
+### Book or series?
+(C) and (D) both say *best-selling*. Read the next word: **book** / **book series**.
+
+### Tolstoy and India
+His *Letter to a Hindu* (1908) moved the young Gandhi, who called his farm in South Africa **Tolstoy Farm**.
+
+```remember
+Best-selling **book**: Bible. **Series**: Harry Potter. No Nobel: **Tolstoy, Gandhi**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100023,11 +100559,51 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who was the first Chief Election Commissioner of India?', 'Who was the first Chief Election Commissioner of India?
-', '**Idea:** **Sukumar Sen** ran the first general election (1951-52). **T. N. Seshan** is famous for reforms in the 1990s.
+', '**Answer: (B) Sukumar Sen.**
+
+### The idea, as a story
+1951. 173 million voters, more than four out of five can''t read. How shall they vote? **Sukumar Sen**, a mathematician and ICS officer, had an idea: for each party a **picture**, and a box of its own. Many women gave their names only as "wife of ..." or "mother of ..."; nearly three million were struck off the list for this. Elephants and boats carried the ballot boxes. It took four months. And it worked.
+
+Sen was so good that **Sudan** borrowed him for its first election.
+
+### This question
+First Chief Election Commissioner → **Sukumar Sen** (1950 to 1958). Option **(B)**.
+
+### Why not the others
+- **(C) T. N. Seshan** (1990 to 1996) is the most famous: he enforced the code of conduct and brought voter ID cards. The main trap: famous ≠ first.
+- **(A) B. N. Rau**: constitutional **adviser** to the Constituent Assembly.
+- **(D) S. Radhakrishnan**: first **Vice**-President, second President.
+
+### The office
+Article **324**. Set up on **25 January 1950**, so 25 January is *National Voters'' Day*. First woman in the post: V. S. Ramadevi (1990). Since 1993 there are three commissioners.
+
+```remember
+First: **Su**kumar **S**en, picture symbols. Reformer: **Seshan**. Voters'' Day: **25 January**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who was the first Chief Election Commissioner of India?'), stem_md = 'Who was the first Chief Election Commissioner of India?
-', solution_md = '**Idea:** **Sukumar Sen** ran the first general election (1951-52). **T. N. Seshan** is famous for reforms in the 1990s.
+', solution_md = '**Answer: (B) Sukumar Sen.**
+
+### The idea, as a story
+1951. 173 million voters, more than four out of five can''t read. How shall they vote? **Sukumar Sen**, a mathematician and ICS officer, had an idea: for each party a **picture**, and a box of its own. Many women gave their names only as "wife of ..." or "mother of ..."; nearly three million were struck off the list for this. Elephants and boats carried the ballot boxes. It took four months. And it worked.
+
+Sen was so good that **Sudan** borrowed him for its first election.
+
+### This question
+First Chief Election Commissioner → **Sukumar Sen** (1950 to 1958). Option **(B)**.
+
+### Why not the others
+- **(C) T. N. Seshan** (1990 to 1996) is the most famous: he enforced the code of conduct and brought voter ID cards. The main trap: famous ≠ first.
+- **(A) B. N. Rau**: constitutional **adviser** to the Constituent Assembly.
+- **(D) S. Radhakrishnan**: first **Vice**-President, second President.
+
+### The office
+Article **324**. Set up on **25 January 1950**, so 25 January is *National Voters'' Day*. First woman in the post: V. S. Ramadevi (1990). Since 1993 there are three commissioners.
+
+```remember
+First: **Su**kumar **S**en, picture symbols. Reformer: **Seshan**. Voters'' Day: **25 January**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100053,11 +100629,73 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who was the first woman Chief Minister in India?', 'Who was the first woman Chief Minister in India?
-', '**Idea:** **Sucheta Kripalani** (Uttar Pradesh, 1963). **Sarojini Naidu** was the first woman **Governor** (also UP).
+', '**Answer: (A) Sucheta Kripalani.**
+
+### The idea, as a story
+**Sucheta Kripalani** taught history at Banaras. In 1942 she worked underground, in 1946 she went with Gandhi through burning Noakhali. On the night of **14 August 1947** she sang *Vande Mataram* in the Constituent Assembly, just before Nehru''s "Tryst with Destiny". In **1963** she became Chief Minister of **Uttar Pradesh**: the first woman to head a state.
+
+### This question
+→ **Sucheta Kripalani**. Option **(A)**.
+
+### Why not the others
+- **(B) Sarojini Naidu** is the main trap: also UP, also a first: but first woman **Governor** (1947).
+- **(C) Indira Gandhi**: first woman **Prime Minister** (1966).
+- **(D) Nandini Satpathy**: Chief Minister of Odisha (1972), the second woman.
+
+### First women: one line each
+| Post | Who |
+|---|---|
+| Governor | Sarojini Naidu |
+| **Chief Minister** | **Sucheta Kripalani** |
+| Prime Minister | Indira Gandhi |
+| President | Pratibha Patil (2007) |
+| Speaker of Lok Sabha | Meira Kumar (2009) |
+| Supreme Court judge | Fathima Beevi (1989) |
+| Union minister | Rajkumari Amrit Kaur |
+
+### And Assam?
+**Syeda Anwara Taimur** (1980): the only woman Chief Minister of Assam so far.
+
+Her husband J. B. Kripalani was Congress President in 1947, and later in the **opposition** to her party.
+
+```remember
+UP twice: **Naidu Governor 1947, Kripalani CM 1963**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who was the first woman Chief Minister in India?'), stem_md = 'Who was the first woman Chief Minister in India?
-', solution_md = '**Idea:** **Sucheta Kripalani** (Uttar Pradesh, 1963). **Sarojini Naidu** was the first woman **Governor** (also UP).
+', solution_md = '**Answer: (A) Sucheta Kripalani.**
+
+### The idea, as a story
+**Sucheta Kripalani** taught history at Banaras. In 1942 she worked underground, in 1946 she went with Gandhi through burning Noakhali. On the night of **14 August 1947** she sang *Vande Mataram* in the Constituent Assembly, just before Nehru''s "Tryst with Destiny". In **1963** she became Chief Minister of **Uttar Pradesh**: the first woman to head a state.
+
+### This question
+→ **Sucheta Kripalani**. Option **(A)**.
+
+### Why not the others
+- **(B) Sarojini Naidu** is the main trap: also UP, also a first: but first woman **Governor** (1947).
+- **(C) Indira Gandhi**: first woman **Prime Minister** (1966).
+- **(D) Nandini Satpathy**: Chief Minister of Odisha (1972), the second woman.
+
+### First women: one line each
+| Post | Who |
+|---|---|
+| Governor | Sarojini Naidu |
+| **Chief Minister** | **Sucheta Kripalani** |
+| Prime Minister | Indira Gandhi |
+| President | Pratibha Patil (2007) |
+| Speaker of Lok Sabha | Meira Kumar (2009) |
+| Supreme Court judge | Fathima Beevi (1989) |
+| Union minister | Rajkumari Amrit Kaur |
+
+### And Assam?
+**Syeda Anwara Taimur** (1980): the only woman Chief Minister of Assam so far.
+
+Her husband J. B. Kripalani was Congress President in 1947, and later in the **opposition** to her party.
+
+```remember
+UP twice: **Naidu Governor 1947, Kripalani CM 1963**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100083,11 +100721,55 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who was the first Indian to go to the International Space Station?', 'Who was the first Indian to go to the International Space Station?
-', '**Idea:** **Shubhanshu Shukla**, on **Axiom-4** in 2025. **Rakesh Sharma** was the first Indian in space (1984), on a Soviet craft, before the ISS existed.
+', '**Answer: (D) Shubhanshu Shukla.**
+
+### The idea, as a story
+In 1984 Indira Gandhi asked **Rakesh Sharma** by radio how India looked from up there. He said: *"Saare jahan se achha."* He was in the Soviet station **Salyut 7**. Then for 41 years no Indian citizen went up.
+
+On 25 June **2025** Group Captain **Shubhanshu Shukla** of the Air Force flew with the private mission **Axiom-4** in a SpaceX Dragon to the **International Space Station**, and stayed there about 18 days.
+
+### This question
+First Indian on the **ISS** → **Shubhanshu Shukla**. Option **(D)**.
+
+### Why not the others
+- **(A) Rakesh Sharma**: first Indian in **space**. The main trap. The ISS was begun only in 1998.
+- **(B) Kalpana Chawla** (1997, 2003) and **(C) Sunita Williams**: of Indian **origin**, but American citizens. Sunita lived on the ISS for months; still, she isn''t "Indian" in such questions.
+
+### Read two words
+*first Indian in space* → Sharma. *first Indian to the **ISS*** → Shukla. *first woman of Indian origin* → Chawla.
+
+### What comes next
+*Gaganyaan*: India''s own crewed flight; Shukla was trained for it. Russian word for space traveller: *cosmonaut*, American: *astronaut*, Indian: *gaganyatri* / *vyomanaut*.
+
+```remember
+**Sharma: Salyut 1984. Shukla: Station (ISS) 2025.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who was the first Indian to go to the International Space Station?'), stem_md = 'Who was the first Indian to go to the International Space Station?
-', solution_md = '**Idea:** **Shubhanshu Shukla**, on **Axiom-4** in 2025. **Rakesh Sharma** was the first Indian in space (1984), on a Soviet craft, before the ISS existed.
+', solution_md = '**Answer: (D) Shubhanshu Shukla.**
+
+### The idea, as a story
+In 1984 Indira Gandhi asked **Rakesh Sharma** by radio how India looked from up there. He said: *"Saare jahan se achha."* He was in the Soviet station **Salyut 7**. Then for 41 years no Indian citizen went up.
+
+On 25 June **2025** Group Captain **Shubhanshu Shukla** of the Air Force flew with the private mission **Axiom-4** in a SpaceX Dragon to the **International Space Station**, and stayed there about 18 days.
+
+### This question
+First Indian on the **ISS** → **Shubhanshu Shukla**. Option **(D)**.
+
+### Why not the others
+- **(A) Rakesh Sharma**: first Indian in **space**. The main trap. The ISS was begun only in 1998.
+- **(B) Kalpana Chawla** (1997, 2003) and **(C) Sunita Williams**: of Indian **origin**, but American citizens. Sunita lived on the ISS for months; still, she isn''t "Indian" in such questions.
+
+### Read two words
+*first Indian in space* → Sharma. *first Indian to the **ISS*** → Shukla. *first woman of Indian origin* → Chawla.
+
+### What comes next
+*Gaganyaan*: India''s own crewed flight; Shukla was trained for it. Russian word for space traveller: *cosmonaut*, American: *astronaut*, Indian: *gaganyatri* / *vyomanaut*.
+
+```remember
+**Sharma: Salyut 1984. Shukla: Station (ISS) 2025.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100113,11 +100795,65 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who was the first Indian to win an individual Olympic gold medal?', 'Who was the first Indian to win an individual Olympic gold medal?
-', '**Idea:** **Abhinav Bindra**, 10 m air rifle, **Beijing 2008**. Neeraj Chopra''s gold came in 2021 (javelin).
+', '**Answer: (C) Abhinav Bindra.**
+
+### The idea, as a story
+From 1928 India won eight golds in hockey: **team** golds. But one person alone on the top step? Generations waited. **Milkha Singh** missed bronze by a tenth of a second in Rome 1960.
+
+On 11 August **2008** in **Beijing**, 10 m air rifle. **Abhinav Bindra** and a Finn are level before the last shot. He shoots 10.8 of 10.9. Gold, the first alone.
+
+### This question
+→ **Abhinav Bindra**. Option **(C)**.
+
+### Why not the others
+- **(D) Neeraj Chopra** is the main trap: javelin gold in **Tokyo 2020** (held in August **2021**): the first in **athletics**, the second individual gold. In Paris 2024 he won silver.
+- **(B) K. D. Jadhav**: wrestling **bronze**, Helsinki **1952**: the first individual **medal** of free India.
+- **(A) Milkha Singh**: fourth, no medal.
+
+### Medal or gold? Man or woman?
+| First ... | Who |
+|---|---|
+| individual medal (free India) | K. D. Jadhav 1952 |
+| **individual gold** | **Bindra 2008** |
+| woman with a medal | Karnam Malleswari 2000 (bronze) |
+| woman with silver | P. V. Sindhu 2016 |
+| athletics gold | Neeraj Chopra 2021 |
+| from Assam | **Lovlina Borgohain** 2021 (bronze, boxing) |
+
+```remember
+**Jadhav medal 1952, Bindra gold 2008, Neeraj athletics 2021.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who was the first Indian to win an individual Olympic gold medal?'), stem_md = 'Who was the first Indian to win an individual Olympic gold medal?
-', solution_md = '**Idea:** **Abhinav Bindra**, 10 m air rifle, **Beijing 2008**. Neeraj Chopra''s gold came in 2021 (javelin).
+', solution_md = '**Answer: (C) Abhinav Bindra.**
+
+### The idea, as a story
+From 1928 India won eight golds in hockey: **team** golds. But one person alone on the top step? Generations waited. **Milkha Singh** missed bronze by a tenth of a second in Rome 1960.
+
+On 11 August **2008** in **Beijing**, 10 m air rifle. **Abhinav Bindra** and a Finn are level before the last shot. He shoots 10.8 of 10.9. Gold, the first alone.
+
+### This question
+→ **Abhinav Bindra**. Option **(C)**.
+
+### Why not the others
+- **(D) Neeraj Chopra** is the main trap: javelin gold in **Tokyo 2020** (held in August **2021**): the first in **athletics**, the second individual gold. In Paris 2024 he won silver.
+- **(B) K. D. Jadhav**: wrestling **bronze**, Helsinki **1952**: the first individual **medal** of free India.
+- **(A) Milkha Singh**: fourth, no medal.
+
+### Medal or gold? Man or woman?
+| First ... | Who |
+|---|---|
+| individual medal (free India) | K. D. Jadhav 1952 |
+| **individual gold** | **Bindra 2008** |
+| woman with a medal | Karnam Malleswari 2000 (bronze) |
+| woman with silver | P. V. Sindhu 2016 |
+| athletics gold | Neeraj Chopra 2021 |
+| from Assam | **Lovlina Borgohain** 2021 (bronze, boxing) |
+
+```remember
+**Jadhav medal 1952, Bindra gold 2008, Neeraj athletics 2021.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100143,11 +100879,55 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who was the first Assamese to receive the Bharat Ratna?', 'Who was the first Assamese to receive the Bharat Ratna?
-', '**Idea:** **Gopinath Bordoloi**, 1999 (posthumous). **Bhupen Hazarika** got it in 2019.
+', '**Answer: (B) Gopinath Bordoloi.**
+
+### The idea, as a story
+1946. The British Cabinet Mission wants to put Assam in one group with Muslim-majority Bengal. If it happens, Assam will probably go to East Pakistan. Delhi''s leaders hesitate. A quiet man from Raha, **Gopinath Bordoloi**, says **no**, goes to Gandhi, and gets his support: "If Assam keeps quiet, it is finished." The plan fails, Assam stays in India.
+
+He was the first Chief Minister of Assam and died in 1950. People call him **Lokapriya**, loved by the people. The Bharat Ratna came in **1999**, almost fifty years after his death.
+
+### This question
+→ **Gopinath Bordoloi**. Option **(B)**.
+
+### Why not the others
+- **(C) Bhupen Hazarika** is the main trap: **2019**, the second, also after death.
+- **(A) Tarun Gogoi**: Chief Minister for 15 years; *Padma Bhushan*.
+- **(D) Lachit Barphukan**: general of 1671; the prize began in 1954.
+
+### His other marks
+- Bordoloi Sub-Committee: from it came the **Sixth Schedule** for the hill areas.
+- Gauhati University, the medical college at Dibrugarh, the High Court.
+- Guwahati''s airport has his name.
+
+```remember
+**Bordoloi 1999, Bhupen Hazarika 2019**: exactly 20 years apart. *Lokapriya* saved Assam in 1946.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who was the first Assamese to receive the Bharat Ratna?'), stem_md = 'Who was the first Assamese to receive the Bharat Ratna?
-', solution_md = '**Idea:** **Gopinath Bordoloi**, 1999 (posthumous). **Bhupen Hazarika** got it in 2019.
+', solution_md = '**Answer: (B) Gopinath Bordoloi.**
+
+### The idea, as a story
+1946. The British Cabinet Mission wants to put Assam in one group with Muslim-majority Bengal. If it happens, Assam will probably go to East Pakistan. Delhi''s leaders hesitate. A quiet man from Raha, **Gopinath Bordoloi**, says **no**, goes to Gandhi, and gets his support: "If Assam keeps quiet, it is finished." The plan fails, Assam stays in India.
+
+He was the first Chief Minister of Assam and died in 1950. People call him **Lokapriya**, loved by the people. The Bharat Ratna came in **1999**, almost fifty years after his death.
+
+### This question
+→ **Gopinath Bordoloi**. Option **(B)**.
+
+### Why not the others
+- **(C) Bhupen Hazarika** is the main trap: **2019**, the second, also after death.
+- **(A) Tarun Gogoi**: Chief Minister for 15 years; *Padma Bhushan*.
+- **(D) Lachit Barphukan**: general of 1671; the prize began in 1954.
+
+### His other marks
+- Bordoloi Sub-Committee: from it came the **Sixth Schedule** for the hill areas.
+- Gauhati University, the medical college at Dibrugarh, the High Court.
+- Guwahati''s airport has his name.
+
+```remember
+**Bordoloi 1999, Bhupen Hazarika 2019**: exactly 20 years apart. *Lokapriya* saved Assam in 1946.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100173,11 +100953,61 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who is called the ''Iron Man of India''?', 'Who is called the ''Iron Man of India''?
-', '**Idea:** **Sardar Patel**, who joined the princely states to India.
+', '**Answer: (A) Sardar Vallabhbhai Patel.**
+
+### The idea, as a story
+August 1947: India is free, but full of holes: more than **560** princely states, each with its own king, and each may choose. **Sardar Vallabhbhai Patel**, home minister, and his secretary **V. P. Menon** travel, talk, promise a pension, and when needed show the fist. Junagadh: a vote. Hyderabad: *Operation Polo*, 1948. In less than two years one country has grown.
+
+Hard outside, not to be bent: **Iron Man**. Germany''s Bismarck did a similar job and was called the *Iron Chancellor*.
+
+### This question
+→ **Sardar Patel**. Option **(A)**.
+
+### Why not the others
+- **(B) Tilak**: *Lokmanya*; "Swaraj is my birthright".
+- **(C) Subhas Chandra Bose**: *Netaji*.
+- **(D) Shastri**: *Man of Peace*; "Jai Jawan Jai Kisan". The opposite of iron, and yet firm in 1965.
+
+### More on Patel
+- *Sardar* (leader): from the women of **Bardoli**, 1928, after the tax fight.
+- **31 October**: *National Unity Day*.
+- *Statue of Unity*, 182 m, on the Narmada: the highest in the world. The iron for it was collected from farmers.
+- Bharat Ratna 1991.
+
+And the *Iron Lady*: Margaret Thatcher; in India Indira Gandhi; *Iron Lady of Manipur*: Irom Sharmila.
+
+```remember
+He joined over **560 states** → **Iron Man: Patel**. 31 October, Unity Day.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who is called the ''Iron Man of India''?'), stem_md = 'Who is called the ''Iron Man of India''?
-', solution_md = '**Idea:** **Sardar Patel**, who joined the princely states to India.
+', solution_md = '**Answer: (A) Sardar Vallabhbhai Patel.**
+
+### The idea, as a story
+August 1947: India is free, but full of holes: more than **560** princely states, each with its own king, and each may choose. **Sardar Vallabhbhai Patel**, home minister, and his secretary **V. P. Menon** travel, talk, promise a pension, and when needed show the fist. Junagadh: a vote. Hyderabad: *Operation Polo*, 1948. In less than two years one country has grown.
+
+Hard outside, not to be bent: **Iron Man**. Germany''s Bismarck did a similar job and was called the *Iron Chancellor*.
+
+### This question
+→ **Sardar Patel**. Option **(A)**.
+
+### Why not the others
+- **(B) Tilak**: *Lokmanya*; "Swaraj is my birthright".
+- **(C) Subhas Chandra Bose**: *Netaji*.
+- **(D) Shastri**: *Man of Peace*; "Jai Jawan Jai Kisan". The opposite of iron, and yet firm in 1965.
+
+### More on Patel
+- *Sardar* (leader): from the women of **Bardoli**, 1928, after the tax fight.
+- **31 October**: *National Unity Day*.
+- *Statue of Unity*, 182 m, on the Narmada: the highest in the world. The iron for it was collected from farmers.
+- Bharat Ratna 1991.
+
+And the *Iron Lady*: Margaret Thatcher; in India Indira Gandhi; *Iron Lady of Manipur*: Irom Sharmila.
+
+```remember
+He joined over **560 states** → **Iron Man: Patel**. 31 October, Unity Day.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100203,11 +101033,67 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match the nickname with the person: ''Sudhakantha''', 'Match the nickname with the person: ''Sudhakantha''
-', '**Idea:** **Sudhakantha** — **Bhupen Hazarika**. **Lokapriya** — **Gopinath Bordoloi**. Jyoti Prasad is **Rupkonwar**; Bishnu Rabha is **Kalaguru**.
+', '**Answer: (D) Bhupen Hazarika.**
+
+### The idea, as a story
+*Sudha* = nectar, *kantha* = throat: **the voice of nectar**. **Bhupen Hazarika** sang at ten in the presence of Jyoti Prasad and Bishnu Rabha. Later, at Columbia University in New York, he heard Paul Robeson sing *Ol'' Man River*. At home on the Brahmaputra he made of it *Bistirno Parore* (*Ganga behti ho kyun*): "O river, why do you flow on, so silent?"
+
+### This question
+→ **Bhupen Hazarika**. Option **(D)**.
+
+### Why not the others
+All four are beloved Assamese with a title:
+
+| Title | Means | Who |
+|---|---|---|
+| **Sudhakantha** | voice of nectar | Bhupen Hazarika |
+| Lokapriya | loved by the people | Gopinath Bordoloi |
+| Rupkonwar | prince of beauty | Jyoti Prasad Agarwala |
+| Kalaguru | master of the arts | Bishnu Prasad Rabha |
+
+The main trap is **(C) Bishnu Rabha**: he sang too. But *kala* is art in general, *kantha* is only the **throat**. So take the word apart: throat → singer.
+
+### More titles
+*Deshbhakta* = Tarun Ram Phookan; *Karmavir* = Nabin Chandra Bordoloi; *Rasaraj* = Lakshminath Bezbaroa; *Sahityarathi* also Bezbaroa.
+
+### His dates
+Born in Sadiya 1926. Dadasaheb Phalke Award 1992. Bharat Ratna 2019. The bridge Dhola-Sadiya has his name (9.15 km).
+
+```remember
+*Kantha* = throat → singer → **Bhupen Hazarika**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match the nickname with the person: ''Sudhakantha'''), stem_md = 'Match the nickname with the person: ''Sudhakantha''
-', solution_md = '**Idea:** **Sudhakantha** — **Bhupen Hazarika**. **Lokapriya** — **Gopinath Bordoloi**. Jyoti Prasad is **Rupkonwar**; Bishnu Rabha is **Kalaguru**.
+', solution_md = '**Answer: (D) Bhupen Hazarika.**
+
+### The idea, as a story
+*Sudha* = nectar, *kantha* = throat: **the voice of nectar**. **Bhupen Hazarika** sang at ten in the presence of Jyoti Prasad and Bishnu Rabha. Later, at Columbia University in New York, he heard Paul Robeson sing *Ol'' Man River*. At home on the Brahmaputra he made of it *Bistirno Parore* (*Ganga behti ho kyun*): "O river, why do you flow on, so silent?"
+
+### This question
+→ **Bhupen Hazarika**. Option **(D)**.
+
+### Why not the others
+All four are beloved Assamese with a title:
+
+| Title | Means | Who |
+|---|---|---|
+| **Sudhakantha** | voice of nectar | Bhupen Hazarika |
+| Lokapriya | loved by the people | Gopinath Bordoloi |
+| Rupkonwar | prince of beauty | Jyoti Prasad Agarwala |
+| Kalaguru | master of the arts | Bishnu Prasad Rabha |
+
+The main trap is **(C) Bishnu Rabha**: he sang too. But *kala* is art in general, *kantha* is only the **throat**. So take the word apart: throat → singer.
+
+### More titles
+*Deshbhakta* = Tarun Ram Phookan; *Karmavir* = Nabin Chandra Bordoloi; *Rasaraj* = Lakshminath Bezbaroa; *Sahityarathi* also Bezbaroa.
+
+### His dates
+Born in Sadiya 1926. Dadasaheb Phalke Award 1992. Bharat Ratna 2019. The bridge Dhola-Sadiya has his name (9.15 km).
+
+```remember
+*Kantha* = throat → singer → **Bhupen Hazarika**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100233,11 +101119,51 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '''Frontier Gandhi'' was:', '''Frontier Gandhi'' was:
-', '**Idea:** **Khan Abdul Ghaffar Khan** of the North-West Frontier, who led the **Khudai Khidmatgar**.
+', '**Answer: (C) Khan Abdul Ghaffar Khan.**
+
+### The idea, as a story
+The Pathans near the Khyber Pass: every man with a gun, blood revenge over generations. Among them, of all people, grows an army **without** weapons. **Khan Abdul Ghaffar Khan** makes 100,000 men swear: no violence, no revenge. They wear brick-red shirts: *Khudai Khidmatgar*, servants of God, the **Red Shirts**. In April 1930 in Peshawar the British shoot at them in the Qissa Khwani Bazaar. They don''t hit back. Soldiers of the Garhwal Rifles refuse to fire on them.
+
+So: a Gandhi at the **frontier**.
+
+### This question
+→ **Khan Abdul Ghaffar Khan**. Option **(C)**. Also *Badshah Khan* and *Bacha Khan*.
+
+### Why not the others
+- **(B) Abdul Qayyum Khan**: also from the Frontier, but a leader of the Muslim League against him. The main trap by the name.
+- **(D) Maulana Azad**: Congress President.
+- **(A) Dr Zakir Husain**: third President of India.
+
+### After 1947
+He was against partition. When the Congress accepted it, he said: "You have thrown us to the **wolves**." In Pakistan he sat in prison for many years. Bharat Ratna **1987**: the first non-Indian citizen to get it (Mandela followed in 1990).
+
+```remember
+**Red Shirts** without weapons at the **Frontier** → **Ghaffar Khan**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '''Frontier Gandhi'' was:'), stem_md = '''Frontier Gandhi'' was:
-', solution_md = '**Idea:** **Khan Abdul Ghaffar Khan** of the North-West Frontier, who led the **Khudai Khidmatgar**.
+', solution_md = '**Answer: (C) Khan Abdul Ghaffar Khan.**
+
+### The idea, as a story
+The Pathans near the Khyber Pass: every man with a gun, blood revenge over generations. Among them, of all people, grows an army **without** weapons. **Khan Abdul Ghaffar Khan** makes 100,000 men swear: no violence, no revenge. They wear brick-red shirts: *Khudai Khidmatgar*, servants of God, the **Red Shirts**. In April 1930 in Peshawar the British shoot at them in the Qissa Khwani Bazaar. They don''t hit back. Soldiers of the Garhwal Rifles refuse to fire on them.
+
+So: a Gandhi at the **frontier**.
+
+### This question
+→ **Khan Abdul Ghaffar Khan**. Option **(C)**. Also *Badshah Khan* and *Bacha Khan*.
+
+### Why not the others
+- **(B) Abdul Qayyum Khan**: also from the Frontier, but a leader of the Muslim League against him. The main trap by the name.
+- **(D) Maulana Azad**: Congress President.
+- **(A) Dr Zakir Husain**: third President of India.
+
+### After 1947
+He was against partition. When the Congress accepted it, he said: "You have thrown us to the **wolves**." In Pakistan he sat in prison for many years. Bharat Ratna **1987**: the first non-Indian citizen to get it (Mandela followed in 1990).
+
+```remember
+**Red Shirts** without weapons at the **Frontier** → **Ghaffar Khan**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100263,11 +101189,61 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who invented the telephone?', 'Who invented the telephone?
-', '**Idea:** **Bell**, 1876. Edison — practical bulb; Marconi — radio; Morse — telegraph code.
+', '**Answer: (B) Alexander Graham Bell.**
+
+### The idea, as a story
+**Alexander Graham Bell** taught deaf people to speak; his mother and his wife were deaf. So he thought about sound day and night. How does it shake the ear? Could a shaking iron plate make a shaking **current**? In March **1876** he spilt acid and called into his apparatus: *"Mr Watson, come here, I want to see you."* His helper in the next room heard it, through the **wire**.
+
+On the same February day another man, Elisha Gray, had handed in papers for the same thing, only some hours later!
+
+### This question
+→ **Alexander Graham Bell**. Option **(B)**.
+
+### Why not the others
+- **(A) Samuel Morse**: **telegraph** and dots and dashes (1844). It came before: only signs, no voice.
+- **(C) Thomas Edison**: phonograph (1877), useful bulb (1879). He also improved Bell''s microphone: the main trap.
+- **(D) Guglielmo Marconi**: **wireless** (1890s). It came after.
+
+### The chain
+Each one solves the limit of the one before:
+
+telegraph (signs, wire) → **telephone** (voice, wire) → radio (no wire) → television (picture too)
+
+### Unit
+The *decibel* honours him: a tenth of a **bel**.
+
+```remember
+**Bell** rings on the telephone, **1876**. Morse = signs, Marconi = without wire.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who invented the telephone?'), stem_md = 'Who invented the telephone?
-', solution_md = '**Idea:** **Bell**, 1876. Edison — practical bulb; Marconi — radio; Morse — telegraph code.
+', solution_md = '**Answer: (B) Alexander Graham Bell.**
+
+### The idea, as a story
+**Alexander Graham Bell** taught deaf people to speak; his mother and his wife were deaf. So he thought about sound day and night. How does it shake the ear? Could a shaking iron plate make a shaking **current**? In March **1876** he spilt acid and called into his apparatus: *"Mr Watson, come here, I want to see you."* His helper in the next room heard it, through the **wire**.
+
+On the same February day another man, Elisha Gray, had handed in papers for the same thing, only some hours later!
+
+### This question
+→ **Alexander Graham Bell**. Option **(B)**.
+
+### Why not the others
+- **(A) Samuel Morse**: **telegraph** and dots and dashes (1844). It came before: only signs, no voice.
+- **(C) Thomas Edison**: phonograph (1877), useful bulb (1879). He also improved Bell''s microphone: the main trap.
+- **(D) Guglielmo Marconi**: **wireless** (1890s). It came after.
+
+### The chain
+Each one solves the limit of the one before:
+
+telegraph (signs, wire) → **telephone** (voice, wire) → radio (no wire) → television (picture too)
+
+### Unit
+The *decibel* honours him: a tenth of a **bel**.
+
+```remember
+**Bell** rings on the telephone, **1876**. Morse = signs, Marconi = without wire.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100293,11 +101269,53 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The AC induction motor was invented by:', 'The AC induction motor was invented by:
-', '**Idea:** **Tesla**, 1888. **Faraday** found electromagnetic induction and built the first dynamo (1831).
+', '**Answer: (A) Nikola Tesla.**
+
+### The idea, as a story
+**Nikola Tesla** walks in a park in Budapest in 1882 and recites Goethe. Suddenly he sees it: if two currents are shifted in time, their field **turns** by itself. A turning field drags a piece of copper with it, without brushes, without sparks. He draws it with a stick in the sand. In **1888** he gets the patents; Westinghouse buys them. (In Italy **Galileo Ferraris** had the same idea at nearly the same time.)
+
+### This question
+AC **induction motor** → **Tesla**. Option **(A)**.
+
+### Why not the others
+- **(B) Michael Faraday** is the main trap: the word *induction*! He found the **law** (1831) and the first dynamo, a copper disc. The motor based on it came 57 years later.
+- **(C) Edison** fought **for DC** and against Tesla''s AC: the *War of the Currents*.
+- **(D) James Watt**: improved the steam engine; no electricity.
+
+### What you know from your subject
+Rotating field $N_s = \dfrac{120f}P$; the rotor must lag behind (**slip**), otherwise nothing is induced.
+
+### Names as units
+tesla (flux density), farad (capacitance), watt (power). Edison has no SI unit.
+
+```remember
+Faraday found the **law** (1831), Tesla made the **motor** (1888).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The AC induction motor was invented by:'), stem_md = 'The AC induction motor was invented by:
-', solution_md = '**Idea:** **Tesla**, 1888. **Faraday** found electromagnetic induction and built the first dynamo (1831).
+', solution_md = '**Answer: (A) Nikola Tesla.**
+
+### The idea, as a story
+**Nikola Tesla** walks in a park in Budapest in 1882 and recites Goethe. Suddenly he sees it: if two currents are shifted in time, their field **turns** by itself. A turning field drags a piece of copper with it, without brushes, without sparks. He draws it with a stick in the sand. In **1888** he gets the patents; Westinghouse buys them. (In Italy **Galileo Ferraris** had the same idea at nearly the same time.)
+
+### This question
+AC **induction motor** → **Tesla**. Option **(A)**.
+
+### Why not the others
+- **(B) Michael Faraday** is the main trap: the word *induction*! He found the **law** (1831) and the first dynamo, a copper disc. The motor based on it came 57 years later.
+- **(C) Edison** fought **for DC** and against Tesla''s AC: the *War of the Currents*.
+- **(D) James Watt**: improved the steam engine; no electricity.
+
+### What you know from your subject
+Rotating field $N_s = \dfrac{120f}P$; the rotor must lag behind (**slip**), otherwise nothing is induced.
+
+### Names as units
+tesla (flux density), farad (capacitance), watt (power). Edison has no SI unit.
+
+```remember
+Faraday found the **law** (1831), Tesla made the **motor** (1888).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100323,11 +101341,53 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which Indian scientist invented the crescograph?', 'Which Indian scientist invented the crescograph?
-', '**Idea:** **Jagadish Chandra Bose**; the crescograph measures **plant growth**. He also worked on **radio waves** in the 1890s.
+', '**Answer: (D) J. C. Bose.**
+
+### The idea, as a story
+Does a plant feel? A plant grows about a hundredth of a millimetre in a minute: nobody can see that. **Jagadish Chandra Bose** built an instrument with two levers that made the movement **ten thousand times** larger: a point of light jumps on the wall. He touched the plant, gave it poison, or music: the line changed. The name: *crescere* = to grow (as in *crescent*, the growing moon) + *-graph* = writes.
+
+### This question
+→ **J. C. Bose**. Option **(D)**.
+
+### Why not the others
+- **(B) S. N. Bose** is the main trap: the other Bose: physics of light particles, *bosons*.
+- **(A) C. V. Raman**: scattering of light, Nobel 1930.
+- **(C) Meghnad Saha**: *ionisation equation*: what stars are made of. He was a pupil of J. C. Bose, as S. N. Bose was.
+
+### His other work: radio
+In 1895, in Calcutta, he rang a bell and fired gunpowder at a distance with **millimetre waves**, before Marconi''s famous tests. He didn''t want a patent: knowledge belongs to all. Today 5G uses such waves.
+
+### Institute
+*Bose Institute*, Calcutta, 1917. He also wrote one of the first Bengali science-fiction stories.
+
+```remember
+**Cresc**ent moon grows, **cresco**graph writes the growth of plants: **J**agadish: **J**ungle.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which Indian scientist invented the crescograph?'), stem_md = 'Which Indian scientist invented the crescograph?
-', solution_md = '**Idea:** **Jagadish Chandra Bose**; the crescograph measures **plant growth**. He also worked on **radio waves** in the 1890s.
+', solution_md = '**Answer: (D) J. C. Bose.**
+
+### The idea, as a story
+Does a plant feel? A plant grows about a hundredth of a millimetre in a minute: nobody can see that. **Jagadish Chandra Bose** built an instrument with two levers that made the movement **ten thousand times** larger: a point of light jumps on the wall. He touched the plant, gave it poison, or music: the line changed. The name: *crescere* = to grow (as in *crescent*, the growing moon) + *-graph* = writes.
+
+### This question
+→ **J. C. Bose**. Option **(D)**.
+
+### Why not the others
+- **(B) S. N. Bose** is the main trap: the other Bose: physics of light particles, *bosons*.
+- **(A) C. V. Raman**: scattering of light, Nobel 1930.
+- **(C) Meghnad Saha**: *ionisation equation*: what stars are made of. He was a pupil of J. C. Bose, as S. N. Bose was.
+
+### His other work: radio
+In 1895, in Calcutta, he rang a bell and fired gunpowder at a distance with **millimetre waves**, before Marconi''s famous tests. He didn''t want a patent: knowledge belongs to all. Today 5G uses such waves.
+
+### Institute
+*Bose Institute*, Calcutta, 1917. He also wrote one of the first Bengali science-fiction stories.
+
+```remember
+**Cresc**ent moon grows, **cresco**graph writes the growth of plants: **J**agadish: **J**ungle.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100353,11 +101413,57 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The transistor was invented in 1947 by:', 'The transistor was invented in 1947 by:
-', '**Idea:** **Bardeen, Brattain and Shockley** at Bell Labs (Nobel 1956). **Kilby and Noyce** made the integrated circuit.
+', '**Answer: (C) Bardeen, Brattain and Shockley.**
+
+### The idea, as a story
+Before 1947 every radio had glass **valves**: big, hot, easily broken. The first computer, ENIAC, had 18,000 of them, and one died every other day. At **Bell Labs** three men looked for something solid. In December **1947** **Bardeen** and **Brattain** pressed two gold points on a piece of **germanium**: it amplified! **Shockley**, their boss, was angry that he hadn''t been there, and in a few weeks thought out a better one: the junction transistor, the one of your textbook.
+
+*Trans-istor* = *trans*fer re*sistor*.
+
+### This question
+→ **Bardeen, Brattain and Shockley**. Option **(C)**; Nobel **1956**.
+
+### Why not the others
+- **(B) Kilby and Noyce**: the **integrated circuit** (1958-59): many transistors on one chip. The main trap: the next step.
+- **(D) Watson and Crick**: the double helix of DNA (1953).
+- **(A) The Wright brothers**: aeroplane (1903).
+
+### The chain
+valve (1904 diode, 1906 triode) → **transistor 1947** → IC 1958 → microprocessor **1971** (Intel 4004) → your phone with billions of transistors
+
+### A rare man
+**John Bardeen** got the Physics Nobel **twice**: transistor (1956), superconductivity (1972). No one else has.
+
+```remember
+**B**, **B**, **S** at **B**ell Lab**s**, 1947. Chip: Kilby and Noyce.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transistor was invented in 1947 by:'), stem_md = 'The transistor was invented in 1947 by:
-', solution_md = '**Idea:** **Bardeen, Brattain and Shockley** at Bell Labs (Nobel 1956). **Kilby and Noyce** made the integrated circuit.
+', solution_md = '**Answer: (C) Bardeen, Brattain and Shockley.**
+
+### The idea, as a story
+Before 1947 every radio had glass **valves**: big, hot, easily broken. The first computer, ENIAC, had 18,000 of them, and one died every other day. At **Bell Labs** three men looked for something solid. In December **1947** **Bardeen** and **Brattain** pressed two gold points on a piece of **germanium**: it amplified! **Shockley**, their boss, was angry that he hadn''t been there, and in a few weeks thought out a better one: the junction transistor, the one of your textbook.
+
+*Trans-istor* = *trans*fer re*sistor*.
+
+### This question
+→ **Bardeen, Brattain and Shockley**. Option **(C)**; Nobel **1956**.
+
+### Why not the others
+- **(B) Kilby and Noyce**: the **integrated circuit** (1958-59): many transistors on one chip. The main trap: the next step.
+- **(D) Watson and Crick**: the double helix of DNA (1953).
+- **(A) The Wright brothers**: aeroplane (1903).
+
+### The chain
+valve (1904 diode, 1906 triode) → **transistor 1947** → IC 1958 → microprocessor **1971** (Intel 4004) → your phone with billions of transistors
+
+### A rare man
+**John Bardeen** got the Physics Nobel **twice**: transistor (1956), superconductivity (1972). No one else has.
+
+```remember
+**B**, **B**, **S** at **B**ell Lab**s**, 1947. Chip: Kilby and Noyce.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100383,11 +101489,59 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who invented the World Wide Web?', 'Who invented the World Wide Web?
-', '**Idea:** **Tim Berners-Lee**, 1989, at CERN. **Vint Cerf** co-designed **TCP/IP** (the internet''s rules).
+', '**Answer: (B) Tim Berners-Lee.**
+
+### The idea, as a story
+**CERN** near Geneva, 1989. Thousands of scientists, each with another computer, and nobody finds the papers of the others. **Tim Berners-Lee** proposes: put links into the texts, so that one click leads from page to page, wherever it lies. His boss writes on it: *"Vague but exciting."* He invents **HTML** (how a page is written), **HTTP** (how it''s fetched) and the **URL** (the address). In 1993 CERN gives it to the world for **free**.
+
+### This question
+World Wide **Web** → **Tim Berners-Lee**. Option **(B)**.
+
+### Why not the others
+- **(C) Vint Cerf** is the main trap: with Bob Kahn he made **TCP/IP** (1970s): the **internet**.
+- **(A) Bill Gates**: Microsoft, Windows.
+- **(D) Charles Babbage**: the *analytical engine*, 19th century: father of the computer.
+
+### Internet and web are not the same!
+- **Internet** = the **roads**: cables, routers, TCP/IP. Since 1969 (ARPANET).
+- **Web** = the **buses** on it: pages with links. Since 1989-91.
+
+E-mail and WhatsApp use the roads too, without the web.
+
+### In India
+Public internet since **15 August 1995** (VSNL).
+
+```remember
+**Web: Tim, CERN, 1989.** **Internet: Cerf, TCP/IP.** (CERN and Cerf sound alike: careful!)
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who invented the World Wide Web?'), stem_md = 'Who invented the World Wide Web?
-', solution_md = '**Idea:** **Tim Berners-Lee**, 1989, at CERN. **Vint Cerf** co-designed **TCP/IP** (the internet''s rules).
+', solution_md = '**Answer: (B) Tim Berners-Lee.**
+
+### The idea, as a story
+**CERN** near Geneva, 1989. Thousands of scientists, each with another computer, and nobody finds the papers of the others. **Tim Berners-Lee** proposes: put links into the texts, so that one click leads from page to page, wherever it lies. His boss writes on it: *"Vague but exciting."* He invents **HTML** (how a page is written), **HTTP** (how it''s fetched) and the **URL** (the address). In 1993 CERN gives it to the world for **free**.
+
+### This question
+World Wide **Web** → **Tim Berners-Lee**. Option **(B)**.
+
+### Why not the others
+- **(C) Vint Cerf** is the main trap: with Bob Kahn he made **TCP/IP** (1970s): the **internet**.
+- **(A) Bill Gates**: Microsoft, Windows.
+- **(D) Charles Babbage**: the *analytical engine*, 19th century: father of the computer.
+
+### Internet and web are not the same!
+- **Internet** = the **roads**: cables, routers, TCP/IP. Since 1969 (ARPANET).
+- **Web** = the **buses** on it: pages with links. Since 1989-91.
+
+E-mail and WhatsApp use the roads too, without the web.
+
+### In India
+Public internet since **15 August 1995** (VSNL).
+
+```remember
+**Web: Tim, CERN, 1989.** **Internet: Cerf, TCP/IP.** (CERN and Cerf sound alike: careful!)
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100413,11 +101567,61 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The neutron was discovered by:', 'The neutron was discovered by:
-', '**Idea:** **Chadwick**, 1932. Electron — **J. J. Thomson** (1897). Nucleus and proton — **Rutherford**.
+', '**Answer: (A) James Chadwick.**
+
+### The idea, as a story
+Look into the atom step by step:
+
+1. **1897, J. J. Thomson**: rays in a glass tube bend in a field: tiny negative pieces: the **electron**.
+2. **1911, Rutherford**: shoots at gold foil; a few come straight back "as if a shell had bounced off tissue paper": there''s a small hard **nucleus**. Around 1919: the **proton**.
+3. But the sum was wrong: helium has 2 protons and weighs as much as **4**. Something without charge must be in it. **1932, James Chadwick**, Rutherford''s pupil, finds it: the **neutron**.
+
+### This question
+→ **James Chadwick**. Option **(A)**. Nobel 1935.
+
+### Why not the others
+- **(C) Ernest Rutherford** had **predicted** the neutron in 1920. The main trap.
+- **(B) J. J. Thomson**: electron.
+- **(D) Niels Bohr**: electrons on fixed orbits (1913).
+
+### Why was the neutron found last?
+It has no charge: no field bends it, it leaves no trace. That''s also what makes it the best key for a nucleus: nothing pushes it back. Six years later (1938) Hahn and Strassmann split uranium with it. Without the neutron no nuclear power station.
+
+### Order for the exam
+**E**lectron 1897 → **P**roton 1919 → **N**eutron 1932: E, P, N.
+
+```remember
+No charge = hard to find = last: **Chadwick, 1932**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The neutron was discovered by:'), stem_md = 'The neutron was discovered by:
-', solution_md = '**Idea:** **Chadwick**, 1932. Electron — **J. J. Thomson** (1897). Nucleus and proton — **Rutherford**.
+', solution_md = '**Answer: (A) James Chadwick.**
+
+### The idea, as a story
+Look into the atom step by step:
+
+1. **1897, J. J. Thomson**: rays in a glass tube bend in a field: tiny negative pieces: the **electron**.
+2. **1911, Rutherford**: shoots at gold foil; a few come straight back "as if a shell had bounced off tissue paper": there''s a small hard **nucleus**. Around 1919: the **proton**.
+3. But the sum was wrong: helium has 2 protons and weighs as much as **4**. Something without charge must be in it. **1932, James Chadwick**, Rutherford''s pupil, finds it: the **neutron**.
+
+### This question
+→ **James Chadwick**. Option **(A)**. Nobel 1935.
+
+### Why not the others
+- **(C) Ernest Rutherford** had **predicted** the neutron in 1920. The main trap.
+- **(B) J. J. Thomson**: electron.
+- **(D) Niels Bohr**: electrons on fixed orbits (1913).
+
+### Why was the neutron found last?
+It has no charge: no field bends it, it leaves no trace. That''s also what makes it the best key for a nucleus: nothing pushes it back. Six years later (1938) Hahn and Strassmann split uranium with it. Without the neutron no nuclear power station.
+
+### Order for the exam
+**E**lectron 1897 → **P**roton 1919 → **N**eutron 1932: E, P, N.
+
+```remember
+No charge = hard to find = last: **Chadwick, 1932**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100443,11 +101647,57 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'X-rays were discovered by:', 'X-rays were discovered by:
-', '**Idea:** **Röntgen**, 1895 (first Nobel in Physics, 1901). **Becquerel** found radioactivity.
+', '**Answer: (D) Wilhelm Röntgen.**
+
+### The idea, as a story
+November **1895**, Würzburg. **Wilhelm Röntgen** has wrapped his gas tube in black cardboard. The room is dark. Still, a screen on the far table **glows**! Something goes through the cardboard. He holds his hand between: he sees his own **bones**. For weeks he tells nobody, sleeps in the laboratory. Then he makes a picture of his wife''s hand with the ring. She says: "I have seen my death."
+
+He didn''t know what it was, so he wrote **X**, as in algebra.
+
+### This question
+→ **Wilhelm Röntgen**. Option **(D)**. He got the **first** Nobel Prize in Physics, 1901, and took no patent.
+
+### Why not the others
+- **(A) Henri Becquerel**: a few months later (1896) looked for X-rays in uranium salt and found **radioactivity**. The main trap.
+- **(B) Marie Curie**: **polonium** and **radium** (1898); two Nobel Prizes.
+- **(C) Max Planck**: energy comes in portions: **quantum** (1900).
+
+### One leads to the other
+Röntgen 1895 → Becquerel 1896 → Curie 1898 → Rutherford''s nucleus 1911.
+
+### Physics
+Fast electrons hit a metal and are stopped: *Bremsstrahlung*. Wavelength about 0.01 to 10 nm. In a heart scan or at the airport it''s still the same.
+
+```remember
+Unknown = **X**: **Röntgen 1895**, first Physics Nobel 1901. Becquerel = radioactivity.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'X-rays were discovered by:'), stem_md = 'X-rays were discovered by:
-', solution_md = '**Idea:** **Röntgen**, 1895 (first Nobel in Physics, 1901). **Becquerel** found radioactivity.
+', solution_md = '**Answer: (D) Wilhelm Röntgen.**
+
+### The idea, as a story
+November **1895**, Würzburg. **Wilhelm Röntgen** has wrapped his gas tube in black cardboard. The room is dark. Still, a screen on the far table **glows**! Something goes through the cardboard. He holds his hand between: he sees his own **bones**. For weeks he tells nobody, sleeps in the laboratory. Then he makes a picture of his wife''s hand with the ring. She says: "I have seen my death."
+
+He didn''t know what it was, so he wrote **X**, as in algebra.
+
+### This question
+→ **Wilhelm Röntgen**. Option **(D)**. He got the **first** Nobel Prize in Physics, 1901, and took no patent.
+
+### Why not the others
+- **(A) Henri Becquerel**: a few months later (1896) looked for X-rays in uranium salt and found **radioactivity**. The main trap.
+- **(B) Marie Curie**: **polonium** and **radium** (1898); two Nobel Prizes.
+- **(C) Max Planck**: energy comes in portions: **quantum** (1900).
+
+### One leads to the other
+Röntgen 1895 → Becquerel 1896 → Curie 1898 → Rutherford''s nucleus 1911.
+
+### Physics
+Fast electrons hit a metal and are stopped: *Bremsstrahlung*. Wavelength about 0.01 to 10 nm. In a heart scan or at the airport it''s still the same.
+
+```remember
+Unknown = **X**: **Röntgen 1895**, first Physics Nobel 1901. Becquerel = radioactivity.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100473,11 +101723,59 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Penicillin was discovered by:', 'Penicillin was discovered by:
-', '**Idea:** **Fleming**, 1928. **Jenner** — smallpox vaccine; **Pasteur** — rabies vaccine and pasteurisation.
+', '**Answer: (C) Alexander Fleming.**
+
+### The idea, as a story
+**Alexander Fleming** in London was a bit untidy. In summer **1928** he went on holiday and left dishes with bacteria on the table. When he came back in September, one had **mould** on it, and around the mould a clear ring: the bacteria there were **dead**. He said: "That''s funny." The mould was *Penicillium*, so: **penicillin**.
+
+He couldn''t make enough of it. In 1940 **Florey** and **Chain** in Oxford did: just in time for the wounded of the war. All three got the Nobel in 1945.
+
+### This question
+→ **Alexander Fleming**. Option **(C)**.
+
+### Why not the others
+- **(A) Edward Jenner**: 1796, cowpox against **smallpox**: the first **vaccine** (*vacca* = cow).
+- **(D) Louis Pasteur**: rabies vaccine (1885), pasteurised milk. The main trap: the greatest name about germs.
+- **(B) Robert Koch**: found the germs of **tuberculosis** (1882) and cholera.
+
+### Vaccine or antibiotic?
+- **Vaccine**: trains the body **before**; also against viruses.
+- **Antibiotic**: kills **bacteria** when you''re ill; useless against a cold or flu (viruses).
+
+### Fleming''s warning
+In his Nobel speech he said: who takes too little makes the germs **resistant**. That is today''s great problem.
+
+```remember
+A dirty dish, 1928 → mould → **Fleming**. Cow → **Jenner**. Dog → **Pasteur** (rabies).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Penicillin was discovered by:'), stem_md = 'Penicillin was discovered by:
-', solution_md = '**Idea:** **Fleming**, 1928. **Jenner** — smallpox vaccine; **Pasteur** — rabies vaccine and pasteurisation.
+', solution_md = '**Answer: (C) Alexander Fleming.**
+
+### The idea, as a story
+**Alexander Fleming** in London was a bit untidy. In summer **1928** he went on holiday and left dishes with bacteria on the table. When he came back in September, one had **mould** on it, and around the mould a clear ring: the bacteria there were **dead**. He said: "That''s funny." The mould was *Penicillium*, so: **penicillin**.
+
+He couldn''t make enough of it. In 1940 **Florey** and **Chain** in Oxford did: just in time for the wounded of the war. All three got the Nobel in 1945.
+
+### This question
+→ **Alexander Fleming**. Option **(C)**.
+
+### Why not the others
+- **(A) Edward Jenner**: 1796, cowpox against **smallpox**: the first **vaccine** (*vacca* = cow).
+- **(D) Louis Pasteur**: rabies vaccine (1885), pasteurised milk. The main trap: the greatest name about germs.
+- **(B) Robert Koch**: found the germs of **tuberculosis** (1882) and cholera.
+
+### Vaccine or antibiotic?
+- **Vaccine**: trains the body **before**; also against viruses.
+- **Antibiotic**: kills **bacteria** when you''re ill; useless against a cold or flu (viruses).
+
+### Fleming''s warning
+In his Nobel speech he said: who takes too little makes the germs **resistant**. That is today''s great problem.
+
+```remember
+A dirty dish, 1928 → mould → **Fleming**. Cow → **Jenner**. Dog → **Pasteur** (rabies).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100503,11 +101801,63 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Blood groups were discovered by:', 'Blood groups were discovered by:
-', '**Idea:** **Landsteiner** (A, B, O). **Harvey** described blood circulation; **Hooke** named the cell.
+', '**Answer: (B) Karl Landsteiner.**
+
+### The idea, as a story
+Around 1900 doctors gave blood to dying patients. Some lived; others died at once, and no one knew why. **Karl Landsteiner** in Vienna took blood from himself and his colleagues and mixed it drop by drop in little glasses. Some mixtures stayed smooth, others **clotted**. In a table a pattern appeared: three groups: **A, B, O** (1901). A year later his pupils found **AB**.
+
+### This question
+→ **Karl Landsteiner**. Option **(B)**. Nobel 1930. In 1940 he also found the **Rh** factor (with Wiener), named after the Rhesus monkey.
+
+### Why not the others
+- **(C) William Harvey** (1628): the blood **circulates**, the heart is the pump. The main trap: also blood.
+- **(A) Gregor Mendel**: peas, laws of heredity.
+- **(D) Robert Hooke**: saw *cells* in cork (1665); also the law of springs.
+
+### Who may give to whom?
+| Group | Gives to | Takes from |
+|---|---|---|
+| **O−** | all: universal **donor** | O− |
+| **AB+** | AB+ | all: universal **receiver** |
+
+A child of two O parents is O.
+
+### Day
+14 June, Landsteiner''s birthday: **World Blood Donor Day**.
+
+```remember
+Harvey: blood **runs**. Landsteiner: blood has **groups**. 14 June.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Blood groups were discovered by:'), stem_md = 'Blood groups were discovered by:
-', solution_md = '**Idea:** **Landsteiner** (A, B, O). **Harvey** described blood circulation; **Hooke** named the cell.
+', solution_md = '**Answer: (B) Karl Landsteiner.**
+
+### The idea, as a story
+Around 1900 doctors gave blood to dying patients. Some lived; others died at once, and no one knew why. **Karl Landsteiner** in Vienna took blood from himself and his colleagues and mixed it drop by drop in little glasses. Some mixtures stayed smooth, others **clotted**. In a table a pattern appeared: three groups: **A, B, O** (1901). A year later his pupils found **AB**.
+
+### This question
+→ **Karl Landsteiner**. Option **(B)**. Nobel 1930. In 1940 he also found the **Rh** factor (with Wiener), named after the Rhesus monkey.
+
+### Why not the others
+- **(C) William Harvey** (1628): the blood **circulates**, the heart is the pump. The main trap: also blood.
+- **(A) Gregor Mendel**: peas, laws of heredity.
+- **(D) Robert Hooke**: saw *cells* in cork (1665); also the law of springs.
+
+### Who may give to whom?
+| Group | Gives to | Takes from |
+|---|---|---|
+| **O−** | all: universal **donor** | O− |
+| **AB+** | AB+ | all: universal **receiver** |
+
+A child of two O parents is O.
+
+### Day
+14 June, Landsteiner''s birthday: **World Blood Donor Day**.
+
+```remember
+Harvey: blood **runs**. Landsteiner: blood has **groups**. 14 June.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100533,11 +101883,73 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A hygrometer measures:', 'A hygrometer measures:
-', '**Idea:** **hygro**meter — humidity. **Hydro**meter — liquid density. **Anemo**meter — wind speed. **Pyro**meter — high temperature.
+', '**Answer: (A) Humidity.**
+
+### The idea
+All four names end in *-meter*. The first half tells what is measured. So learn the **Greek word**, not the list:
+
+| Greek | Means | Instrument |
+|---|---|---|
+| *hygros* | **moist** | **hygro**meter: moisture of the air |
+| *hydor* | water | **hydro**meter: density of a liquid |
+| *anemos* | wind | **anemo**meter: wind speed |
+| *pyr* | fire | **pyro**meter: very high heat |
+
+### This question, step by step
+1. *hygro* = moist → **humidity**. Option **(A)**.
+
+### Why not the others
+- **(B) Density of liquids** is the main trap: hy**d**ro and hy**g**ro differ in **one** letter.
+- **(C) Wind speed**: anemometer.
+- **(D) Very high temperatures**: pyrometer, e.g. for molten steel.
+
+### How to keep them apart
+Hy**g**ro: the **g**as (air). Hy**d**ro: the **d**ensity.
+
+### How does it work?
+The oldest hygrometer uses a **hair**: it grows longer in moist air. (You see it on yourself in the monsoon.) The other way: two thermometers, one with a wet cloth: *wet and dry bulb*. Dry air → much evaporation → big difference.
+
+### In your work
+The hydrometer checks a lead-acid battery: 1.28 full, about 1.15 empty. Moisture in transformer oil and in the air around insulators matters too.
+
+```remember
+hy**g**ro = **g**as moist = humidity. hy**d**ro = **d**ensity.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A hygrometer measures:'), stem_md = 'A hygrometer measures:
-', solution_md = '**Idea:** **hygro**meter — humidity. **Hydro**meter — liquid density. **Anemo**meter — wind speed. **Pyro**meter — high temperature.
+', solution_md = '**Answer: (A) Humidity.**
+
+### The idea
+All four names end in *-meter*. The first half tells what is measured. So learn the **Greek word**, not the list:
+
+| Greek | Means | Instrument |
+|---|---|---|
+| *hygros* | **moist** | **hygro**meter: moisture of the air |
+| *hydor* | water | **hydro**meter: density of a liquid |
+| *anemos* | wind | **anemo**meter: wind speed |
+| *pyr* | fire | **pyro**meter: very high heat |
+
+### This question, step by step
+1. *hygro* = moist → **humidity**. Option **(A)**.
+
+### Why not the others
+- **(B) Density of liquids** is the main trap: hy**d**ro and hy**g**ro differ in **one** letter.
+- **(C) Wind speed**: anemometer.
+- **(D) Very high temperatures**: pyrometer, e.g. for molten steel.
+
+### How to keep them apart
+Hy**g**ro: the **g**as (air). Hy**d**ro: the **d**ensity.
+
+### How does it work?
+The oldest hygrometer uses a **hair**: it grows longer in moist air. (You see it on yourself in the monsoon.) The other way: two thermometers, one with a wet cloth: *wet and dry bulb*. Dry air → much evaporation → big difference.
+
+### In your work
+The hydrometer checks a lead-acid battery: 1.28 full, about 1.15 empty. Moisture in transformer oil and in the air around insulators matters too.
+
+```remember
+hy**g**ro = **g**as moist = humidity. hy**d**ro = **d**ensity.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100563,11 +101975,69 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A lactometer tests milk by measuring its:', 'A lactometer tests milk by measuring its:
-', '**Idea:** the lactometer reads **density**, so it shows added water, but it **cannot** tell the fat content.
+', '**Answer: (D) Density.**
+
+### The idea
+A glass float swims in the milk. In thick, heavy milk it stands higher; in thin milk it sinks deeper. This is Archimedes: a float sinks until it has pushed away its own weight. So the lactometer can feel only **one** thing: how heavy a litre is: the **density**.
+
+*Lac, lactis* = milk.
+
+### This question, step by step
+1. Pure milk: about 1.028 to 1.034 g/cm³. Water: 1.000.
+2. Water added → density goes **down** → the float sinks deeper.
+3. It measures **density**. Option **(D)**.
+
+### Why not the others
+- **(A) Fat content** is the main trap: "good milk = fat milk". But fat is **lighter** than water! Milk with much cream has a *lower* density, as if water were in it. Fat is found by the **Gerber** test (or Babcock).
+- **(B) Acidity**: by titration or pH paper.
+- **(C) Temperature**: thermometer. One must know it, though, to correct the reading.
+
+### How to cheat the lactometer
+Take off the cream (density up), then add water (density down): it shows "good". So dairies use a second test.
+
+### Relatives
+- *hydrometer*: any liquid, battery acid
+- *saccharometer*: sugar
+- *alcoholometer*: spirit
+
+All are the same float with another scale.
+
+```remember
+A float feels only **density**. Fat is **light**, so it can''t be read from it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A lactometer tests milk by measuring its:'), stem_md = 'A lactometer tests milk by measuring its:
-', solution_md = '**Idea:** the lactometer reads **density**, so it shows added water, but it **cannot** tell the fat content.
+', solution_md = '**Answer: (D) Density.**
+
+### The idea
+A glass float swims in the milk. In thick, heavy milk it stands higher; in thin milk it sinks deeper. This is Archimedes: a float sinks until it has pushed away its own weight. So the lactometer can feel only **one** thing: how heavy a litre is: the **density**.
+
+*Lac, lactis* = milk.
+
+### This question, step by step
+1. Pure milk: about 1.028 to 1.034 g/cm³. Water: 1.000.
+2. Water added → density goes **down** → the float sinks deeper.
+3. It measures **density**. Option **(D)**.
+
+### Why not the others
+- **(A) Fat content** is the main trap: "good milk = fat milk". But fat is **lighter** than water! Milk with much cream has a *lower* density, as if water were in it. Fat is found by the **Gerber** test (or Babcock).
+- **(B) Acidity**: by titration or pH paper.
+- **(C) Temperature**: thermometer. One must know it, though, to correct the reading.
+
+### How to cheat the lactometer
+Take off the cream (density up), then add water (density down): it shows "good". So dairies use a second test.
+
+### Relatives
+- *hydrometer*: any liquid, battery acid
+- *saccharometer*: sugar
+- *alcoholometer*: spirit
+
+All are the same float with another scale.
+
+```remember
+A float feels only **density**. Fat is **light**, so it can''t be read from it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100593,11 +102063,63 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which instrument measures the rotation speed (rpm) of a shaft?', 'Which instrument measures the rotation speed (rpm) of a shaft?
-', '**Idea:** **tachometer** — rpm. **Odometer** — distance. **Ondometer** — frequency of electromagnetic waves. **Altimeter** — height.
+', '**Answer: (C) Tachometer.**
+
+### The idea
+Greek *tachos* = **speed** (as in *tachycardia*, a heart that beats too fast). A *tachometer* tells how fast something **turns**: rounds per minute.
+
+### This question, step by step
+1. Shaft, rpm → **tachometer**. Option **(C)**.
+
+### Why not the others
+- **(D) Odometer** is the main trap: *hodos* = way. It counts the kilometres run. In a car three clocks stand side by side: **speedometer** (km/h), **odometer** (km), **tachometer** (rpm).
+- **(A) Ondometer**: *onde* = wave: frequency of electromagnetic waves. A rare word, only one letter more than *odometer*.
+- **(B) Altimeter**: *altus* = high: height of an aeroplane, by air pressure.
+
+### How does it measure?
+- **DC tacho-generator**: voltage grows with speed: used in control systems as **feedback**.
+- **Stroboscope**: flashes of light; if the shaft seems to stand still, the frequency fits.
+- **Digital**: a light barrier counts the pulses.
+
+### In the machine lab
+You press a hand tachometer on the shaft of the induction motor: 1440 rpm. Then slip $= \dfrac{1500 - 1440}{1500} = 4\%$.
+
+### More from *-meter*
+*fathometer* (depth of the sea), *lactometer*, *ammeter*, *seismograph* (earthquake), *barometer* (air pressure).
+
+```remember
+**Tacho = speed** of turning. **Odo = way**. **Onda = wave**. **Alti = height**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which instrument measures the rotation speed (rpm) of a shaft?'), stem_md = 'Which instrument measures the rotation speed (rpm) of a shaft?
-', solution_md = '**Idea:** **tachometer** — rpm. **Odometer** — distance. **Ondometer** — frequency of electromagnetic waves. **Altimeter** — height.
+', solution_md = '**Answer: (C) Tachometer.**
+
+### The idea
+Greek *tachos* = **speed** (as in *tachycardia*, a heart that beats too fast). A *tachometer* tells how fast something **turns**: rounds per minute.
+
+### This question, step by step
+1. Shaft, rpm → **tachometer**. Option **(C)**.
+
+### Why not the others
+- **(D) Odometer** is the main trap: *hodos* = way. It counts the kilometres run. In a car three clocks stand side by side: **speedometer** (km/h), **odometer** (km), **tachometer** (rpm).
+- **(A) Ondometer**: *onde* = wave: frequency of electromagnetic waves. A rare word, only one letter more than *odometer*.
+- **(B) Altimeter**: *altus* = high: height of an aeroplane, by air pressure.
+
+### How does it measure?
+- **DC tacho-generator**: voltage grows with speed: used in control systems as **feedback**.
+- **Stroboscope**: flashes of light; if the shaft seems to stand still, the frequency fits.
+- **Digital**: a light barrier counts the pulses.
+
+### In the machine lab
+You press a hand tachometer on the shaft of the induction motor: 1440 rpm. Then slip $= \dfrac{1500 - 1440}{1500} = 4\%$.
+
+### More from *-meter*
+*fathometer* (depth of the sea), *lactometer*, *ammeter*, *seismograph* (earthquake), *barometer* (air pressure).
+
+```remember
+**Tacho = speed** of turning. **Odo = way**. **Onda = wave**. **Alti = height**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100623,11 +102145,69 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A sphygmomanometer measures:', 'A sphygmomanometer measures:
-', '**Idea:** **blood pressure**. An **audiometer** tests hearing; a **stethoscope** lets you hear the heart.
+', '**Answer: (B) Blood pressure.**
+
+### The idea
+A terrible word, but only three pieces: *sphygmos* = **pulse**, *manos* = thin (as in *manometer*, a pressure meter for gas), *metron* = measure. A **pulse-pressure-meter**.
+
+### This question, step by step
+1. The doctor puts a cuff round your arm, pumps it up until the blood stops, lets the air out slowly.
+2. First sound: **systolic** pressure (heart squeezes): about 120.
+3. Sound disappears: **diastolic** (heart rests): about 80.
+4. → **Blood pressure**, in mm of mercury. Option **(B)**.
+
+### Why not the others
+- **(D) Heartbeat sounds**: *stethoscope*: *-scope* = to look or listen into. The main trap: it''s used in the same moment.
+- **(A) Blood sugar**: *glucometer*.
+- **(C) Hearing**: *audiometer*.
+
+### Endings help
+- *-meter* gives a **number**
+- *-scope* lets you **see or hear**
+- *-graph* **writes** it down: *electrocardiograph* (heart), *encephalograph* (brain)
+
+### Why mercury?
+It''s 13.6 times as heavy as water. With water the column would be 1.6 m high instead of 120 mm. (120 × 13.6 = 1632 mm.)
+
+### Short facts
+Inventor of the cuff: Riva-Rocci (1896). High pressure: from 140/90. *World Hypertension Day*: 17 May.
+
+```remember
+**Sphygmo = pulse** → blood pressure. *Stetho-scope* only listens.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A sphygmomanometer measures:'), stem_md = 'A sphygmomanometer measures:
-', solution_md = '**Idea:** **blood pressure**. An **audiometer** tests hearing; a **stethoscope** lets you hear the heart.
+', solution_md = '**Answer: (B) Blood pressure.**
+
+### The idea
+A terrible word, but only three pieces: *sphygmos* = **pulse**, *manos* = thin (as in *manometer*, a pressure meter for gas), *metron* = measure. A **pulse-pressure-meter**.
+
+### This question, step by step
+1. The doctor puts a cuff round your arm, pumps it up until the blood stops, lets the air out slowly.
+2. First sound: **systolic** pressure (heart squeezes): about 120.
+3. Sound disappears: **diastolic** (heart rests): about 80.
+4. → **Blood pressure**, in mm of mercury. Option **(B)**.
+
+### Why not the others
+- **(D) Heartbeat sounds**: *stethoscope*: *-scope* = to look or listen into. The main trap: it''s used in the same moment.
+- **(A) Blood sugar**: *glucometer*.
+- **(C) Hearing**: *audiometer*.
+
+### Endings help
+- *-meter* gives a **number**
+- *-scope* lets you **see or hear**
+- *-graph* **writes** it down: *electrocardiograph* (heart), *encephalograph* (brain)
+
+### Why mercury?
+It''s 13.6 times as heavy as water. With water the column would be 1.6 m high instead of 120 mm. (120 × 13.6 = 1632 mm.)
+
+### Short facts
+Inventor of the cuff: Riva-Rocci (1896). High pressure: from 140/90. *World Hypertension Day*: 17 May.
+
+```remember
+**Sphygmo = pulse** → blood pressure. *Stetho-scope* only listens.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100653,11 +102233,79 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which is NOT one of the seven SI base units?', 'Which is NOT one of the seven SI base units?
-', '**Idea:** the 7 base units: metre, kilogram, second, **ampere**, kelvin, **mole**, **candela**. The **volt** is a **derived** unit.
+', '**Answer: (A) Volt.**
+
+### The idea
+Seven units are like seven letters: all others are words built from them. You need a measure for **length, mass, time, current, temperature, amount, light**:
+
+| Quantity | Unit |
+|---|---|
+| length | metre |
+| mass | kilogram |
+| time | second |
+| **current** | **ampere** |
+| temperature | kelvin |
+| amount of substance | mole |
+| luminous intensity | candela |
+
+### This question, step by step
+1. Candela ✓, mole ✓, ampere ✓: all in the table.
+2. **Volt**: joule per coulomb: built up. Option **(A)**.
+3. In base units: $\mathrm{V} = \dfrac{\mathrm{kg\,m^2}}{\mathrm{A\,s^3}}$.
+
+### Why not the others
+- **(C) Mole** and **(B) Candela** are the ones people doubt, because they are rare in daily life. The main trap.
+- **(D) Ampere**: many think that the coulomb or the volt must be the base. It''s the ampere.
+
+### A sentence for the seven
+**"M**y **K**itten **S**leeps **A**ll **K**inds **M**ost **C**omfortably": **m**etre, **k**ilogram, **s**econd, **a**mpere, **k**elvin, **m**ole, **c**andela.
+
+### New since 2019
+They no longer hang on a piece of metal in Paris but on constants of nature: the kilogram on Planck''s $h$, the ampere on the charge of the electron, the metre on the speed of light.
+
+*Radian* and *steradian* were once "supplementary" units; now derived.
+
+```remember
+Electric base unit = **ampere**. Volt, ohm, watt, tesla: all **derived**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which is NOT one of the seven SI base units?'), stem_md = 'Which is NOT one of the seven SI base units?
-', solution_md = '**Idea:** the 7 base units: metre, kilogram, second, **ampere**, kelvin, **mole**, **candela**. The **volt** is a **derived** unit.
+', solution_md = '**Answer: (A) Volt.**
+
+### The idea
+Seven units are like seven letters: all others are words built from them. You need a measure for **length, mass, time, current, temperature, amount, light**:
+
+| Quantity | Unit |
+|---|---|
+| length | metre |
+| mass | kilogram |
+| time | second |
+| **current** | **ampere** |
+| temperature | kelvin |
+| amount of substance | mole |
+| luminous intensity | candela |
+
+### This question, step by step
+1. Candela ✓, mole ✓, ampere ✓: all in the table.
+2. **Volt**: joule per coulomb: built up. Option **(A)**.
+3. In base units: $\mathrm{V} = \dfrac{\mathrm{kg\,m^2}}{\mathrm{A\,s^3}}$.
+
+### Why not the others
+- **(C) Mole** and **(B) Candela** are the ones people doubt, because they are rare in daily life. The main trap.
+- **(D) Ampere**: many think that the coulomb or the volt must be the base. It''s the ampere.
+
+### A sentence for the seven
+**"M**y **K**itten **S**leeps **A**ll **K**inds **M**ost **C**omfortably": **m**etre, **k**ilogram, **s**econd, **a**mpere, **k**elvin, **m**ole, **c**andela.
+
+### New since 2019
+They no longer hang on a piece of metal in Paris but on constants of nature: the kilogram on Planck''s $h$, the ampere on the charge of the electron, the metre on the speed of light.
+
+*Radian* and *steradian* were once "supplementary" units; now derived.
+
+```remember
+Electric base unit = **ampere**. Volt, ohm, watt, tesla: all **derived**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100683,11 +102331,75 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '1 tesla is equal to:', '1 tesla is equal to:
-', '**Idea:** tesla = flux density = **Wb/m²**. (1 J/C is a **volt**.)
+', '**Answer: (D) 1 weber per square metre.**
+
+### The idea
+**Weber** counts all the lines of force that go through a window: the flux. **Tesla** tells how **densely** they stand: lines per square metre. Like rain: litres in all, and litres per square metre.
+
+```formula
+$$B = \frac\Phi A \;\Rightarrow\; \mathrm{T} = \frac{\mathrm{Wb}}{\mathrm{m^2}}$$
+```
+
+### This question, step by step
+1. Density → per **area**.
+2. **1 weber per square metre**. Option **(D)**.
+
+### Why not the others
+- **(A) 1 weber per metre**: per length, not per area. The main trap: read to the end. (Wb/m is the unit of the vector potential A.)
+- **(C) 1 joule per coulomb** = volt.
+- **(B) 1 henry per ampere**: no such quantity; henry = weber **per ampere**.
+
+### Three more faces of the tesla
+$$1\,\mathrm T = 1\,\frac{\mathrm N}{\mathrm{A\,m}} = 1\,\frac{\mathrm{V\,s}}{\mathrm{m^2}} = 10^4\,\text{gauss}$$
+
+From $F = BIL$ and from $e = \dfrac{d\Phi}{dt}$. If you know both formulas, you can build it at any time.
+
+### How big is it?
+- earth: about 0.00005 T
+- fridge magnet: 0.01 T
+- transformer core: 1.5 T
+- MRI in hospital: 1.5 to 3 T
+- LHC magnets: 8 T
+
+```remember
+Weber = all lines, **tesla = per m²**. $1\,\mathrm T = 10^4$ gauss.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '1 tesla is equal to:'), stem_md = '1 tesla is equal to:
-', solution_md = '**Idea:** tesla = flux density = **Wb/m²**. (1 J/C is a **volt**.)
+', solution_md = '**Answer: (D) 1 weber per square metre.**
+
+### The idea
+**Weber** counts all the lines of force that go through a window: the flux. **Tesla** tells how **densely** they stand: lines per square metre. Like rain: litres in all, and litres per square metre.
+
+```formula
+$$B = \frac\Phi A \;\Rightarrow\; \mathrm{T} = \frac{\mathrm{Wb}}{\mathrm{m^2}}$$
+```
+
+### This question, step by step
+1. Density → per **area**.
+2. **1 weber per square metre**. Option **(D)**.
+
+### Why not the others
+- **(A) 1 weber per metre**: per length, not per area. The main trap: read to the end. (Wb/m is the unit of the vector potential A.)
+- **(C) 1 joule per coulomb** = volt.
+- **(B) 1 henry per ampere**: no such quantity; henry = weber **per ampere**.
+
+### Three more faces of the tesla
+$$1\,\mathrm T = 1\,\frac{\mathrm N}{\mathrm{A\,m}} = 1\,\frac{\mathrm{V\,s}}{\mathrm{m^2}} = 10^4\,\text{gauss}$$
+
+From $F = BIL$ and from $e = \dfrac{d\Phi}{dt}$. If you know both formulas, you can build it at any time.
+
+### How big is it?
+- earth: about 0.00005 T
+- fridge magnet: 0.01 T
+- transformer core: 1.5 T
+- MRI in hospital: 1.5 to 3 T
+- LHC magnets: 8 T
+
+```remember
+Weber = all lines, **tesla = per m²**. $1\,\mathrm T = 10^4$ gauss.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100713,11 +102425,79 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A light-year is a unit of:', 'A light-year is a unit of:
-', '**Idea:** the **distance** light travels in one year, about **9.46 × 10¹⁵ m**.
+', '**Answer: (C) Distance.**
+
+### The idea
+The word has *year* in it, so it sounds like time. But think of "Guwahati is three **hours** away": you say hours and mean the **way**. A light-year is the way light runs in one year.
+
+### This question, step by step
+1. Speed: $3\times10^8$ m/s. A year: about $3.15\times10^7$ s.
+2. Way: $3\times10^8\times3.15\times10^7 = 9.46\times10^{15}$ m: 9.46 million million km.
+3. Unit of **distance**. Option **(C)**.
+
+### Why not the others
+- **(D) Time** is the main trap: the word *year*.
+- **(B) Brightness**: the word *light*.
+- **(A) Speed**: light has the highest speed; but a light-year is speed **×** time.
+
+### Feel the size
+| From here to ... | Light needs |
+|---|---|
+| Moon | 1.3 s |
+| Sun | 8 min 20 s |
+| nearest star (Proxima Centauri) | 4.2 years |
+| across the Milky Way | 100,000 years |
+
+So when you look at a star 100 light-years away, you see it as it was 100 years ago.
+
+### Its brothers
+- **Astronomical unit** (AU): earth to sun: $1.5\times10^{11}$ m
+- **Parsec**: 3.26 light-years: the largest of the three
+- **Ångström**: $10^{-10}$ m; **fermi**: $10^{-15}$ m
+
+Order: AU < light-year < parsec.
+
+```remember
+Light-**year** = a **way**: $9.46\times10^{15}$ m. Parsec = 3.26 of them.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A light-year is a unit of:'), stem_md = 'A light-year is a unit of:
-', solution_md = '**Idea:** the **distance** light travels in one year, about **9.46 × 10¹⁵ m**.
+', solution_md = '**Answer: (C) Distance.**
+
+### The idea
+The word has *year* in it, so it sounds like time. But think of "Guwahati is three **hours** away": you say hours and mean the **way**. A light-year is the way light runs in one year.
+
+### This question, step by step
+1. Speed: $3\times10^8$ m/s. A year: about $3.15\times10^7$ s.
+2. Way: $3\times10^8\times3.15\times10^7 = 9.46\times10^{15}$ m: 9.46 million million km.
+3. Unit of **distance**. Option **(C)**.
+
+### Why not the others
+- **(D) Time** is the main trap: the word *year*.
+- **(B) Brightness**: the word *light*.
+- **(A) Speed**: light has the highest speed; but a light-year is speed **×** time.
+
+### Feel the size
+| From here to ... | Light needs |
+|---|---|
+| Moon | 1.3 s |
+| Sun | 8 min 20 s |
+| nearest star (Proxima Centauri) | 4.2 years |
+| across the Milky Way | 100,000 years |
+
+So when you look at a star 100 light-years away, you see it as it was 100 years ago.
+
+### Its brothers
+- **Astronomical unit** (AU): earth to sun: $1.5\times10^{11}$ m
+- **Parsec**: 3.26 light-years: the largest of the three
+- **Ångström**: $10^{-10}$ m; **fermi**: $10^{-15}$ m
+
+Order: AU < light-year < parsec.
+
+```remember
+Light-**year** = a **way**: $9.46\times10^{15}$ m. Parsec = 3.26 of them.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100743,11 +102523,69 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'One nautical mile is equal to:', 'One nautical mile is equal to:
-', '**Idea:** **1,852 m**. A land (statute) mile is about **1,609 m**; 1,760 is the number of **yards** in a mile.
+', '**Answer: (B) 1,852 metres.**
+
+### The idea
+At sea there are no milestones. A sailor measures by **angles** on the globe. One minute of arc ($\frac1{60}$ of a degree) along a meridian is one **nautical mile**. So the mile fits directly on his chart.
+
+### This question, step by step
+1. Round the earth: about 40,000 km = 360° = 21,600 minutes.
+2. $\dfrac{40{,}000}{21{,}600} = 1.852$ km ✓.
+3. **1,852 metres**. Option **(B)**.
+
+### Why not the others
+- **(C) 1,609 metres**: the **land** mile (statute mile). The main trap.
+- **(A) 1,760 metres**: 1,760 is the number of **yards** in a land mile: right number, wrong unit.
+- **(D) 1,000 metres** = 1 km.
+
+### Knot
+**1 knot = 1 nautical mile per hour** = 1.852 km/h. The name: sailors threw a rope with knots into the sea and counted how many ran through the hand in half a minute. "30 knots per hour" is wrong: *per hour* is already inside.
+
+### Law of the sea
+| Zone | Nautical miles |
+|---|---|
+| territorial waters | 12 |
+| contiguous zone | 24 |
+| exclusive economic zone (EEZ) | **200** |
+
+200 × 1.852 = 370 km. Aeroplanes also count in nautical miles and knots, and cyclone warnings give wind in knots.
+
+```remember
+Sea mile **1852** (one minute of arc), land mile 1609 m = 1760 **yards**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'One nautical mile is equal to:'), stem_md = 'One nautical mile is equal to:
-', solution_md = '**Idea:** **1,852 m**. A land (statute) mile is about **1,609 m**; 1,760 is the number of **yards** in a mile.
+', solution_md = '**Answer: (B) 1,852 metres.**
+
+### The idea
+At sea there are no milestones. A sailor measures by **angles** on the globe. One minute of arc ($\frac1{60}$ of a degree) along a meridian is one **nautical mile**. So the mile fits directly on his chart.
+
+### This question, step by step
+1. Round the earth: about 40,000 km = 360° = 21,600 minutes.
+2. $\dfrac{40{,}000}{21{,}600} = 1.852$ km ✓.
+3. **1,852 metres**. Option **(B)**.
+
+### Why not the others
+- **(C) 1,609 metres**: the **land** mile (statute mile). The main trap.
+- **(A) 1,760 metres**: 1,760 is the number of **yards** in a land mile: right number, wrong unit.
+- **(D) 1,000 metres** = 1 km.
+
+### Knot
+**1 knot = 1 nautical mile per hour** = 1.852 km/h. The name: sailors threw a rope with knots into the sea and counted how many ran through the hand in half a minute. "30 knots per hour" is wrong: *per hour* is already inside.
+
+### Law of the sea
+| Zone | Nautical miles |
+|---|---|
+| territorial waters | 12 |
+| contiguous zone | 24 |
+| exclusive economic zone (EEZ) | **200** |
+
+200 × 1.852 = 370 km. Aeroplanes also count in nautical miles and knots, and cyclone warnings give wind in knots.
+
+```remember
+Sea mile **1852** (one minute of arc), land mile 1609 m = 1760 **yards**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100773,11 +102611,53 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who is known as the father of India''s space programme?', 'Who is known as the father of India''s space programme?
-', '**Idea:** **Vikram Sarabhai** set up ISRO''s beginnings. **Homi Bhabha** — nuclear programme.
+', '**Answer: (A) Vikram Sarabhai.**
+
+### The idea, as a story
+**Thumba**, a fishing village in Kerala, 1963. It lies near the magnetic equator, just right for rockets. The church becomes the office, the bishop''s house the workshop; parts of the rocket come on a **bicycle**. The man behind it: **Vikram Sarabhai**, a mill owner''s son from Ahmedabad. When people asked if a poor country needs rockets, he said: not to race to the moon, but to help the common man: weather, TV for villages, fish.
+
+### This question
+→ **Vikram Sarabhai**. Option **(A)**.
+
+### Why not the others
+- **(B) Homi J. Bhabha**: father of the **nuclear** programme. The main trap: he helped Sarabhai to begin.
+- **(D) Satish Dhawan**: led ISRO after him (1972 to 1984). The launch site **Sriharikota** has his name.
+- **(C) Abdul Kalam**: SLV-3 and missiles: *Missile Man*.
+
+### Order
+INCOSPAR 1962 → **ISRO 15 August 1969** → Aryabhata 1975 (first satellite) → SLV-3 1980 → Chandrayaan-1 2008 → Mangalyaan 2013 → Chandrayaan-3 **23 August 2023** (*National Space Day*).
+
+### His name lives on
+The lander of Chandrayaan is called **Vikram**. He also founded IIM Ahmedabad. *Sarabhai* died in 1971, 52 years old.
+
+```remember
+**Sarabhai: space. Bhabha: atom. Dhawan: Sriharikota. Kalam: missiles.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-062', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who is known as the father of India''s space programme?'), stem_md = 'Who is known as the father of India''s space programme?
-', solution_md = '**Idea:** **Vikram Sarabhai** set up ISRO''s beginnings. **Homi Bhabha** — nuclear programme.
+', solution_md = '**Answer: (A) Vikram Sarabhai.**
+
+### The idea, as a story
+**Thumba**, a fishing village in Kerala, 1963. It lies near the magnetic equator, just right for rockets. The church becomes the office, the bishop''s house the workshop; parts of the rocket come on a **bicycle**. The man behind it: **Vikram Sarabhai**, a mill owner''s son from Ahmedabad. When people asked if a poor country needs rockets, he said: not to race to the moon, but to help the common man: weather, TV for villages, fish.
+
+### This question
+→ **Vikram Sarabhai**. Option **(A)**.
+
+### Why not the others
+- **(B) Homi J. Bhabha**: father of the **nuclear** programme. The main trap: he helped Sarabhai to begin.
+- **(D) Satish Dhawan**: led ISRO after him (1972 to 1984). The launch site **Sriharikota** has his name.
+- **(C) Abdul Kalam**: SLV-3 and missiles: *Missile Man*.
+
+### Order
+INCOSPAR 1962 → **ISRO 15 August 1969** → Aryabhata 1975 (first satellite) → SLV-3 1980 → Chandrayaan-1 2008 → Mangalyaan 2013 → Chandrayaan-3 **23 August 2023** (*National Space Day*).
+
+### His name lives on
+The lander of Chandrayaan is called **Vikram**. He also founded IIM Ahmedabad. *Sarabhai* died in 1971, 52 years old.
+
+```remember
+**Sarabhai: space. Bhabha: atom. Dhawan: Sriharikota. Kalam: missiles.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100803,11 +102683,73 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who is called the father of the White Revolution (Operation Flood)?', 'Who is called the father of the White Revolution (Operation Flood)?
-', '**Idea:** **Verghese Kurien** (Amul). **M. S. Swaminathan** — Green Revolution in India.
+', '**Answer: (D) Verghese Kurien.**
+
+### The idea, as a story
+**Verghese Kurien**, an engineer from Kerala, didn''t want to go to Anand, a dusty small town in Gujarat. He had to: the state had paid for his studies. There he saw farmers who were cheated by middlemen. Under **Tribhuvandas Patel** they had founded a cooperative. Kurien stayed for life. Everybody said: baby milk powder can be made only from cow''s milk. He made it from **buffalo** milk. The name: **Amul** (*amulya*, priceless).
+
+From **1970** *Operation Flood* carried the model through the whole country. India became the largest milk producer in the world (since 1998).
+
+### This question
+**White** = milk → **Verghese Kurien**. Option **(D)**.
+
+### Why not the others
+- **(C) Tribhuvandas Patel** founded the cooperative in 1946: the main trap.
+- **(A) M. S. Swaminathan**: **Green** Revolution in India.
+- **(B) Norman Borlaug**: Green Revolution in the world (wheat; Nobel Peace Prize 1970).
+
+### The colours
+| Colour | What |
+|---|---|
+| white | milk |
+| green | grain |
+| blue | fish |
+| yellow | oilseeds |
+| golden | fruit, honey |
+| pink | onions, meat |
+| silver | eggs |
+| golden fibre | jute |
+
+His birthday, **26 November**: *National Milk Day*. (Also Constitution Day.)
+
+```remember
+**White: Kurien (Amul). Green: Swaminathan, Borlaug.** 26 November.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-063', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who is called the father of the White Revolution (Operation Flood)?'), stem_md = 'Who is called the father of the White Revolution (Operation Flood)?
-', solution_md = '**Idea:** **Verghese Kurien** (Amul). **M. S. Swaminathan** — Green Revolution in India.
+', solution_md = '**Answer: (D) Verghese Kurien.**
+
+### The idea, as a story
+**Verghese Kurien**, an engineer from Kerala, didn''t want to go to Anand, a dusty small town in Gujarat. He had to: the state had paid for his studies. There he saw farmers who were cheated by middlemen. Under **Tribhuvandas Patel** they had founded a cooperative. Kurien stayed for life. Everybody said: baby milk powder can be made only from cow''s milk. He made it from **buffalo** milk. The name: **Amul** (*amulya*, priceless).
+
+From **1970** *Operation Flood* carried the model through the whole country. India became the largest milk producer in the world (since 1998).
+
+### This question
+**White** = milk → **Verghese Kurien**. Option **(D)**.
+
+### Why not the others
+- **(C) Tribhuvandas Patel** founded the cooperative in 1946: the main trap.
+- **(A) M. S. Swaminathan**: **Green** Revolution in India.
+- **(B) Norman Borlaug**: Green Revolution in the world (wheat; Nobel Peace Prize 1970).
+
+### The colours
+| Colour | What |
+|---|---|
+| white | milk |
+| green | grain |
+| blue | fish |
+| yellow | oilseeds |
+| golden | fruit, honey |
+| pink | onions, meat |
+| silver | eggs |
+| golden fibre | jute |
+
+His birthday, **26 November**: *National Milk Day*. (Also Constitution Day.)
+
+```remember
+**White: Kurien (Amul). Green: Swaminathan, Borlaug.** 26 November.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100833,11 +102775,63 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Sattriya, a classical dance, belongs to:', 'Sattriya, a classical dance, belongs to:
-', '**Idea:** **Sattriya** of **Assam**, started by **Sankardeva**, recognised as classical in **2000**.
+', '**Answer: (C) Assam.**
+
+### The idea, as a story
+In the 15th century **Sankardeva** wanted to tell the stories of Krishna to people who couldn''t read. So he let them be **danced** and played. In the monasteries, the **satras**, monks kept the dance alive for 500 years, first only men. From *satra*: ***Sattriya***.
+
+In the 20th century it came out of the monastery onto the stage; women dance it too. On **15 November 2000** the Sangeet Natak Akademi made it the **eighth** classical dance of India.
+
+### This question
+→ **Assam**. Option **(C)**.
+
+### Why not the others
+- **(D) Manipur**: *Manipuri* (Ras Lila), soft, with the barrel-shaped skirt. The main trap: also from the North-East, also Vaishnava, also Krishna.
+- **(A) Odisha**: *Odissi*.
+- **(B) Kerala**: *Kathakali*, *Mohiniyattam*.
+
+### Things about it
+- instruments: *khol* (drum), *taal* (cymbals), flute
+- dress: *paat* silk
+- songs: *Borgeet*
+- names: Maniram Dutta Muktiyar Barbayan, **Jatin Goswami** (with Padma Bhushan), Indira P. P. Bora
+
+### Folk or classical?
+*Bihu*, *Bagurumba*, *Jhumur* are **folk** dances. Sattriya has a written tradition and fixed rules: classical.
+
+```remember
+**Satra → Sattriya**: Sankardeva, classical since **2000**, the 8th.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-064', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Sattriya, a classical dance, belongs to:'), stem_md = 'Sattriya, a classical dance, belongs to:
-', solution_md = '**Idea:** **Sattriya** of **Assam**, started by **Sankardeva**, recognised as classical in **2000**.
+', solution_md = '**Answer: (C) Assam.**
+
+### The idea, as a story
+In the 15th century **Sankardeva** wanted to tell the stories of Krishna to people who couldn''t read. So he let them be **danced** and played. In the monasteries, the **satras**, monks kept the dance alive for 500 years, first only men. From *satra*: ***Sattriya***.
+
+In the 20th century it came out of the monastery onto the stage; women dance it too. On **15 November 2000** the Sangeet Natak Akademi made it the **eighth** classical dance of India.
+
+### This question
+→ **Assam**. Option **(C)**.
+
+### Why not the others
+- **(D) Manipur**: *Manipuri* (Ras Lila), soft, with the barrel-shaped skirt. The main trap: also from the North-East, also Vaishnava, also Krishna.
+- **(A) Odisha**: *Odissi*.
+- **(B) Kerala**: *Kathakali*, *Mohiniyattam*.
+
+### Things about it
+- instruments: *khol* (drum), *taal* (cymbals), flute
+- dress: *paat* silk
+- songs: *Borgeet*
+- names: Maniram Dutta Muktiyar Barbayan, **Jatin Goswami** (with Padma Bhushan), Indira P. P. Bora
+
+### Folk or classical?
+*Bihu*, *Bagurumba*, *Jhumur* are **folk** dances. Sattriya has a written tradition and fixed rules: classical.
+
+```remember
+**Satra → Sattriya**: Sankardeva, classical since **2000**, the 8th.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100863,11 +102857,85 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which state has two classical dance forms recognised by the Sangeet Natak Akademi?', 'Which state has two classical dance forms recognised by the Sangeet Natak Akademi?
-', '**Idea:** **Kerala** — **Kathakali** and **Mohiniyattam**.
+', '**Answer: (B) Kerala.**
+
+### The idea
+Eight dances, but only seven states. So one state must have **two**. Draw a line from each dance to its home:
+
+| Dance | State |
+|---|---|
+| Bharatanatyam | Tamil Nadu |
+| Kathak | north India (UP) |
+| **Kathakali** | **Kerala** |
+| **Mohiniyattam** | **Kerala** |
+| Kuchipudi | Andhra Pradesh |
+| Odissi | Odisha |
+| Manipuri | Manipur |
+| Sattriya | Assam |
+
+### This question, step by step
+1. **Kerala** stands twice. Option **(B)**.
+
+### Why not the others
+- **(C) Tamil Nadu** is the main trap: it''s the most famous land of dance, but only with *Bharatanatyam*.
+- **(A) Assam**: only *Sattriya*. *Bihu* is folk.
+- **(D) Odisha**: *Odissi*. *Chhau* of Mayurbhanj is counted only by the Ministry of Culture.
+
+### The two from Kerala: man and woman
+- **Kathakali**: *katha* = story, *kali* = play. Men with green faces, huge crowns, eyes that speak. All night long. Wild.
+- **Mohiniyattam**: *Mohini*, the enchantress (Vishnu as a woman), *attam* = dance. Women in white and gold, soft as palms in the wind.
+
+Loud and soft, both from one state.
+
+And don''t mix: **Kathak** (north) and **Kathakali** (south). Both from *katha*, story.
+
+### Kerala''s old school
+*Kalamandalam*, founded by the poet Vallathol, 1930.
+
+```remember
+Kerala = **Kathakali + Mohiniyattam**: he and she.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-065', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which state has two classical dance forms recognised by the Sangeet Natak Akademi?'), stem_md = 'Which state has two classical dance forms recognised by the Sangeet Natak Akademi?
-', solution_md = '**Idea:** **Kerala** — **Kathakali** and **Mohiniyattam**.
+', solution_md = '**Answer: (B) Kerala.**
+
+### The idea
+Eight dances, but only seven states. So one state must have **two**. Draw a line from each dance to its home:
+
+| Dance | State |
+|---|---|
+| Bharatanatyam | Tamil Nadu |
+| Kathak | north India (UP) |
+| **Kathakali** | **Kerala** |
+| **Mohiniyattam** | **Kerala** |
+| Kuchipudi | Andhra Pradesh |
+| Odissi | Odisha |
+| Manipuri | Manipur |
+| Sattriya | Assam |
+
+### This question, step by step
+1. **Kerala** stands twice. Option **(B)**.
+
+### Why not the others
+- **(C) Tamil Nadu** is the main trap: it''s the most famous land of dance, but only with *Bharatanatyam*.
+- **(A) Assam**: only *Sattriya*. *Bihu* is folk.
+- **(D) Odisha**: *Odissi*. *Chhau* of Mayurbhanj is counted only by the Ministry of Culture.
+
+### The two from Kerala: man and woman
+- **Kathakali**: *katha* = story, *kali* = play. Men with green faces, huge crowns, eyes that speak. All night long. Wild.
+- **Mohiniyattam**: *Mohini*, the enchantress (Vishnu as a woman), *attam* = dance. Women in white and gold, soft as palms in the wind.
+
+Loud and soft, both from one state.
+
+And don''t mix: **Kathak** (north) and **Kathakali** (south). Both from *katha*, story.
+
+### Kerala''s old school
+*Kalamandalam*, founded by the poet Vallathol, 1930.
+
+```remember
+Kerala = **Kathakali + Mohiniyattam**: he and she.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-065', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100893,11 +102961,69 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'How many classical dances does the Sangeet Natak Akademi recognise?', 'How many classical dances does the Sangeet Natak Akademi recognise?
-', '**Idea:** **8**. The Ministry of Culture also counts **Chhau**, which makes **9**.
+', '**Answer: (A) 8.**
+
+### The idea
+The number depends on **who** counts.
+
+- **Sangeet Natak Akademi** (since 1953, the national academy for music, dance, drama): **8**
+- **Ministry of Culture**: the same 8 and **Chhau**: 9
+
+### This question, step by step
+1. The question names the Akademi → **8**. Option **(A)**.
+
+### Why not the others
+- **(C) 7** was right until **2000**, when *Sattriya* came in as the eighth. Old books still print it. The main trap.
+- **(B) 6** is even older: *Kuchipudi* and *Odissi* were recognised late.
+- **(D) 10**: nobody counts so.
+
+(If 9 stood among the options, you''d have to look at the name of the office even more carefully.)
+
+### Keep all eight
+From north to south, in your mind on the map:
+**Kathak** (UP) → **Sattriya** (Assam) → **Manipuri** → **Odissi** → **Kuchipudi** (Andhra) → **Bharatanatyam** (Tamil Nadu) → **Kathakali, Mohiniyattam** (Kerala)
+
+Or: *"**B**ig **K**ids **K**ick **K**erosene **M**ugs, **M**aking **O**dd **S**ounds"*: Bharatanatyam, Kathak, Kathakali, Kuchipudi, Manipuri, Mohiniyattam, Odissi, Sattriya.
+
+### Chhau
+Three kinds: Purulia (West Bengal), Seraikella (Jharkhand), both with **masks**; Mayurbhanj (Odisha) **without**. On UNESCO''s list since 2010.
+
+```remember
+Akademi **8**, Ministry **9** (with Chhau). The 8th was **Sattriya**, 2000.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-066', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'How many classical dances does the Sangeet Natak Akademi recognise?'), stem_md = 'How many classical dances does the Sangeet Natak Akademi recognise?
-', solution_md = '**Idea:** **8**. The Ministry of Culture also counts **Chhau**, which makes **9**.
+', solution_md = '**Answer: (A) 8.**
+
+### The idea
+The number depends on **who** counts.
+
+- **Sangeet Natak Akademi** (since 1953, the national academy for music, dance, drama): **8**
+- **Ministry of Culture**: the same 8 and **Chhau**: 9
+
+### This question, step by step
+1. The question names the Akademi → **8**. Option **(A)**.
+
+### Why not the others
+- **(C) 7** was right until **2000**, when *Sattriya* came in as the eighth. Old books still print it. The main trap.
+- **(B) 6** is even older: *Kuchipudi* and *Odissi* were recognised late.
+- **(D) 10**: nobody counts so.
+
+(If 9 stood among the options, you''d have to look at the name of the office even more carefully.)
+
+### Keep all eight
+From north to south, in your mind on the map:
+**Kathak** (UP) → **Sattriya** (Assam) → **Manipuri** → **Odissi** → **Kuchipudi** (Andhra) → **Bharatanatyam** (Tamil Nadu) → **Kathakali, Mohiniyattam** (Kerala)
+
+Or: *"**B**ig **K**ids **K**ick **K**erosene **M**ugs, **M**aking **O**dd **S**ounds"*: Bharatanatyam, Kathak, Kathakali, Kuchipudi, Manipuri, Mohiniyattam, Odissi, Sattriya.
+
+### Chhau
+Three kinds: Purulia (West Bengal), Seraikella (Jharkhand), both with **masks**; Mayurbhanj (Odisha) **without**. On UNESCO''s list since 2010.
+
+```remember
+Akademi **8**, Ministry **9** (with Chhau). The 8th was **Sattriya**, 2000.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-066', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100923,11 +103049,61 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Kuchipudi is the classical dance of:', 'Kuchipudi is the classical dance of:
-', '**Idea:** **Kuchipudi** — Andhra Pradesh. Bharatanatyam — Tamil Nadu; Odissi — Odisha.
+', '**Answer: (D) Andhra Pradesh.**
+
+### The idea, as a story
+**Kuchipudi** is the name of a **village** in the Krishna district of Andhra Pradesh. In the 17th century the poet-monk **Siddhendra Yogi** let the Brahmin boys of the village swear to dance once in their life the play of Satyabhama, Krishna''s proud wife. The whole village became dancers, father to son.
+
+Its sign: the dancer stands on the edge of a **brass plate** and moves with it, sometimes with a pot of water on the head: *Tarangam*. And she speaks too, not only dances.
+
+### This question
+→ **Andhra Pradesh**. Option **(D)**.
+
+### Why not the others
+- **(B) Tamil Nadu**: *Bharatanatyam*. It looks very similar (same drum, same Carnatic music). The main trap.
+- **(A) Karnataka**: *Yakshagana*, a folk theatre; no classical dance of its own.
+- **(C) Odisha**: *Odissi*, with the three bends of the body (*tribhanga*).
+
+### Similar words
+- **Kuchipudi**: Andhra, dance
+- **Kathak, Kathakali**: north, Kerala
+- **Koodiyattam**: Kerala, old Sanskrit **theatre** (UNESCO)
+
+### Names
+Vempati Chinna Satyam, **Raja and Radha Reddy**, Yamini Krishnamurthy.
+
+```remember
+**Kuchipudi = a village in Andhra**. Brass plate under the feet.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-067', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Kuchipudi is the classical dance of:'), stem_md = 'Kuchipudi is the classical dance of:
-', solution_md = '**Idea:** **Kuchipudi** — Andhra Pradesh. Bharatanatyam — Tamil Nadu; Odissi — Odisha.
+', solution_md = '**Answer: (D) Andhra Pradesh.**
+
+### The idea, as a story
+**Kuchipudi** is the name of a **village** in the Krishna district of Andhra Pradesh. In the 17th century the poet-monk **Siddhendra Yogi** let the Brahmin boys of the village swear to dance once in their life the play of Satyabhama, Krishna''s proud wife. The whole village became dancers, father to son.
+
+Its sign: the dancer stands on the edge of a **brass plate** and moves with it, sometimes with a pot of water on the head: *Tarangam*. And she speaks too, not only dances.
+
+### This question
+→ **Andhra Pradesh**. Option **(D)**.
+
+### Why not the others
+- **(B) Tamil Nadu**: *Bharatanatyam*. It looks very similar (same drum, same Carnatic music). The main trap.
+- **(A) Karnataka**: *Yakshagana*, a folk theatre; no classical dance of its own.
+- **(C) Odisha**: *Odissi*, with the three bends of the body (*tribhanga*).
+
+### Similar words
+- **Kuchipudi**: Andhra, dance
+- **Kathak, Kathakali**: north, Kerala
+- **Koodiyattam**: Kerala, old Sanskrit **theatre** (UNESCO)
+
+### Names
+Vempati Chinna Satyam, **Raja and Radha Reddy**, Yamini Krishnamurthy.
+
+```remember
+**Kuchipudi = a village in Andhra**. Brass plate under the feet.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-067', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100953,11 +103129,77 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Bhaona, the traditional theatre form, belongs to:', 'Bhaona, the traditional theatre form, belongs to:
-', '**Idea:** **Bhaona** — the staging of Sankardeva''s **Ankiya Naat**. Jatra — West Bengal; Dashavatar — Goa; Therukoothu — Tamil Nadu.
+', '**Answer: (C) Assam.**
+
+### The idea, as a story
+Night, the namghar of the village. Oil lamps, the *khol* thunders. The **Sutradhar** in white comes, sings and explains. Then demons with giant masks (*mukha*) from Majuli rush through the crowd, the children scream with joy. In the end Krishna wins. This is **Bhaona**.
+
+**Sankardeva** wrote the plays, the **Ankiya Naat** (one-act plays) in *Brajavali*, a mixture of Assamese and Maithili. *Naat* = the **text**, *Bhaona* = the **performance**.
+
+### This question
+→ **Assam**. Option **(C)**.
+
+### Why not the others
+- **(D) West Bengal**: *Jatra*, loud, on an open stage. The main trap, as our neighbour.
+- **(A) Goa**: *Dashavatar*.
+- **(B) Tamil Nadu**: *Therukoothu*, street play.
+
+### All in one line for the states
+| State | Theatre |
+|---|---|
+| **Assam** | **Bhaona** |
+| West Bengal | Jatra |
+| UP | Nautanki, Ramlila |
+| Maharashtra | Tamasha |
+| Gujarat | Bhavai |
+| Karnataka | Yakshagana |
+| Kashmir | Bhand Pather |
+
+### First play
+*Chihna Yatra* (about 1468), with painted scenes: some say, one of the first with a painted stage anywhere. It''s now lost.
+
+Largest: *Baresahariya Bhaona* at Jamugurihat, with many stages at once.
+
+```remember
+*Ankiya Naat* = text, **Bhaona** = play on stage: Sankardeva, **Assam**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-068', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Bhaona, the traditional theatre form, belongs to:'), stem_md = 'Bhaona, the traditional theatre form, belongs to:
-', solution_md = '**Idea:** **Bhaona** — the staging of Sankardeva''s **Ankiya Naat**. Jatra — West Bengal; Dashavatar — Goa; Therukoothu — Tamil Nadu.
+', solution_md = '**Answer: (C) Assam.**
+
+### The idea, as a story
+Night, the namghar of the village. Oil lamps, the *khol* thunders. The **Sutradhar** in white comes, sings and explains. Then demons with giant masks (*mukha*) from Majuli rush through the crowd, the children scream with joy. In the end Krishna wins. This is **Bhaona**.
+
+**Sankardeva** wrote the plays, the **Ankiya Naat** (one-act plays) in *Brajavali*, a mixture of Assamese and Maithili. *Naat* = the **text**, *Bhaona* = the **performance**.
+
+### This question
+→ **Assam**. Option **(C)**.
+
+### Why not the others
+- **(D) West Bengal**: *Jatra*, loud, on an open stage. The main trap, as our neighbour.
+- **(A) Goa**: *Dashavatar*.
+- **(B) Tamil Nadu**: *Therukoothu*, street play.
+
+### All in one line for the states
+| State | Theatre |
+|---|---|
+| **Assam** | **Bhaona** |
+| West Bengal | Jatra |
+| UP | Nautanki, Ramlila |
+| Maharashtra | Tamasha |
+| Gujarat | Bhavai |
+| Karnataka | Yakshagana |
+| Kashmir | Bhand Pather |
+
+### First play
+*Chihna Yatra* (about 1468), with painted scenes: some say, one of the first with a painted stage anywhere. It''s now lost.
+
+Largest: *Baresahariya Bhaona* at Jamugurihat, with many stages at once.
+
+```remember
+*Ankiya Naat* = text, **Bhaona** = play on stage: Sankardeva, **Assam**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-068', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -100983,11 +103225,67 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Match: Yakshagana is the folk theatre of:', 'Match: Yakshagana is the folk theatre of:
-', '**Idea:** **Yakshagana** — Karnataka. Tamasha — Maharashtra; Theyyam — Kerala; Nautanki — Uttar Pradesh.
+', '**Answer: (B) Karnataka.**
+
+### The idea, as a story
+Coast of **Karnataka**, after the harvest. At nine in the evening the drums begin, at six in the morning the demon falls. Dancers with crowns as large as wheels, painted faces, bells on the feet; between the songs they speak freely, make jokes, answer each other. *Yaksha* = demigod, *gana* = song: **song of the Yakshas**.
+
+### This question
+→ **Karnataka**. Option **(B)**.
+
+### Why not the others
+- **(D) Kerala** is the main trap: *Kathakali* and *Theyyam* have the same giant crowns and painted faces. The difference: in Kathakali the actor is **silent**, a singer sings for him. In Yakshagana the actor himself **speaks**.
+- **(C) Maharashtra**: *Tamasha*.
+- **(A) Uttar Pradesh**: *Nautanki*.
+
+### How to keep the south apart
+| State | Name |
+|---|---|
+| **K**arnataka | Ya**k**shagana |
+| Kerala | Theyyam, Kathakali, Koodiyattam |
+| Tamil Nadu | Therukoothu |
+| Andhra | Veethi Natakam, Burra Katha |
+
+*Ya**ksh**agana* and *Karnataka*: both have the **k** in the middle.
+
+### Names
+**Shivaram Karanth**, writer and Jnanpith winner, made it new. Two styles: *Thenkutittu* (south), *Badagutittu* (north).
+
+```remember
+*Song of the Yakshas* → **Karnataka**, actors **speak**. Kathakali is silent.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-069', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Match: Yakshagana is the folk theatre of:'), stem_md = 'Match: Yakshagana is the folk theatre of:
-', solution_md = '**Idea:** **Yakshagana** — Karnataka. Tamasha — Maharashtra; Theyyam — Kerala; Nautanki — Uttar Pradesh.
+', solution_md = '**Answer: (B) Karnataka.**
+
+### The idea, as a story
+Coast of **Karnataka**, after the harvest. At nine in the evening the drums begin, at six in the morning the demon falls. Dancers with crowns as large as wheels, painted faces, bells on the feet; between the songs they speak freely, make jokes, answer each other. *Yaksha* = demigod, *gana* = song: **song of the Yakshas**.
+
+### This question
+→ **Karnataka**. Option **(B)**.
+
+### Why not the others
+- **(D) Kerala** is the main trap: *Kathakali* and *Theyyam* have the same giant crowns and painted faces. The difference: in Kathakali the actor is **silent**, a singer sings for him. In Yakshagana the actor himself **speaks**.
+- **(C) Maharashtra**: *Tamasha*.
+- **(A) Uttar Pradesh**: *Nautanki*.
+
+### How to keep the south apart
+| State | Name |
+|---|---|
+| **K**arnataka | Ya**k**shagana |
+| Kerala | Theyyam, Kathakali, Koodiyattam |
+| Tamil Nadu | Therukoothu |
+| Andhra | Veethi Natakam, Burra Katha |
+
+*Ya**ksh**agana* and *Karnataka*: both have the **k** in the middle.
+
+### Names
+**Shivaram Karanth**, writer and Jnanpith winner, made it new. Two styles: *Thenkutittu* (south), *Badagutittu* (north).
+
+```remember
+*Song of the Yakshas* → **Karnataka**, actors **speak**. Kathakali is silent.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-069', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101013,11 +103311,59 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Tamasha is a folk theatre of:', 'Tamasha is a folk theatre of:
-', '**Idea:** **Tamasha** — Maharashtra. Bhavai — Gujarat; Swang — Haryana.
+', '**Answer: (A) Maharashtra.**
+
+### The idea, as a story
+In the camps of the **Maratha** soldiers there was little fun. In the evening came a troupe: a drum (*dholki*), a joker, and women who danced the **Lavani**, fast and with a saucy look. The Persian word *tamasha* means "show, fun". In Hindi and Assamese we still say *tamasha* for a spectacle.
+
+### This question
+→ **Maharashtra**. Option **(A)**.
+
+### Why not the others
+- **(B) Gujarat**: *Bhavai*. The main trap: the neighbour, also with jokes. In Bhavai women''s roles are played by men; in Tamasha by **women**.
+- **(C) Haryana**: *Swang*.
+- **(D) Rajasthan**: *Khyal*, *Ghoomar* (dance), *Kathputli* (puppets).
+
+### Two kinds of Tamasha
+*Dholki phad* (with songs) and *Loknatya* (people''s theatre with a story).
+
+### What else belongs to Maharashtra?
+*Lavani, Povada* (hero songs about Shivaji), *Gondhal*, *Koli* dance of the fishermen, *Warli* painting, *Paithani* saris, *Ganesh Chaturthi* (made public by Tilak, 1893).
+
+### Names
+Ram Joshi, Patthe Bapurao, **Vithabai Narayangaonkar**.
+
+```remember
+*Tamasha* = "show": **Maharashtra**, with **Lavani**. Bhavai = Gujarat.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-070', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Tamasha is a folk theatre of:'), stem_md = 'Tamasha is a folk theatre of:
-', solution_md = '**Idea:** **Tamasha** — Maharashtra. Bhavai — Gujarat; Swang — Haryana.
+', solution_md = '**Answer: (A) Maharashtra.**
+
+### The idea, as a story
+In the camps of the **Maratha** soldiers there was little fun. In the evening came a troupe: a drum (*dholki*), a joker, and women who danced the **Lavani**, fast and with a saucy look. The Persian word *tamasha* means "show, fun". In Hindi and Assamese we still say *tamasha* for a spectacle.
+
+### This question
+→ **Maharashtra**. Option **(A)**.
+
+### Why not the others
+- **(B) Gujarat**: *Bhavai*. The main trap: the neighbour, also with jokes. In Bhavai women''s roles are played by men; in Tamasha by **women**.
+- **(C) Haryana**: *Swang*.
+- **(D) Rajasthan**: *Khyal*, *Ghoomar* (dance), *Kathputli* (puppets).
+
+### Two kinds of Tamasha
+*Dholki phad* (with songs) and *Loknatya* (people''s theatre with a story).
+
+### What else belongs to Maharashtra?
+*Lavani, Povada* (hero songs about Shivaji), *Gondhal*, *Koli* dance of the fishermen, *Warli* painting, *Paithani* saris, *Ganesh Chaturthi* (made public by Tilak, 1893).
+
+### Names
+Ram Joshi, Patthe Bapurao, **Vithabai Narayangaonkar**.
+
+```remember
+*Tamasha* = "show": **Maharashtra**, with **Lavani**. Bhavai = Gujarat.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-070', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101043,11 +103389,65 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Bagurumba is a folk dance of which community of Assam?', 'Bagurumba is a folk dance of which community of Assam?
-', '**Idea:** **Bagurumba** — **Bodo**. **Jhumur** — tea tribes.
+', '**Answer: (D) Bodo.**
+
+### The idea, as a story
+Spring in the **Bodo** villages: the *Bwisagu* festival. Young women in yellow-green *dokhona* spread their *aronai* shawls like wings: they are **butterflies**. So it''s also called the butterfly dance. A long flute (*sifung*), a drum (*kham*), the bowed *serja*. It is mostly danced by women, slowly and softly, with the arms wide open.
+
+### This question
+→ **Bodo**. Option **(D)**.
+
+### Why not the others
+- **(C) Tea tribes**: *Jhumur*, arm in arm in a line, red-bordered white saris. The main trap.
+- **(A) Mising**: *Gumrag* at *Ali-Aye-Ligang*.
+- **(B) Karbi**: *Hacha-Kekan* after the harvest; *Chomangkan* for the dead.
+
+### Table for Assam''s communities
+| Community | Festival | Dance |
+|---|---|---|
+| **Bodo** | Bwisagu | **Bagurumba** |
+| Mising | Ali-Aye-Ligang | Gumrag |
+| Karbi | Rongker | Hacha-Kekan |
+| Dimasa | Busu Dima | Baidima |
+| Tiwa | Jonbeel Mela, Wanchuwa | |
+| Rabha | Baikho | Farkanti |
+| Deori | Bohagiyo Bisu | |
+| Tea tribes | Karam, Tusu | Jhumur |
+
+```remember
+Butterfly dance **Bagurumba**: **B**odo, **B**wisagu.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-071', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Bagurumba is a folk dance of which community of Assam?'), stem_md = 'Bagurumba is a folk dance of which community of Assam?
-', solution_md = '**Idea:** **Bagurumba** — **Bodo**. **Jhumur** — tea tribes.
+', solution_md = '**Answer: (D) Bodo.**
+
+### The idea, as a story
+Spring in the **Bodo** villages: the *Bwisagu* festival. Young women in yellow-green *dokhona* spread their *aronai* shawls like wings: they are **butterflies**. So it''s also called the butterfly dance. A long flute (*sifung*), a drum (*kham*), the bowed *serja*. It is mostly danced by women, slowly and softly, with the arms wide open.
+
+### This question
+→ **Bodo**. Option **(D)**.
+
+### Why not the others
+- **(C) Tea tribes**: *Jhumur*, arm in arm in a line, red-bordered white saris. The main trap.
+- **(A) Mising**: *Gumrag* at *Ali-Aye-Ligang*.
+- **(B) Karbi**: *Hacha-Kekan* after the harvest; *Chomangkan* for the dead.
+
+### Table for Assam''s communities
+| Community | Festival | Dance |
+|---|---|---|
+| **Bodo** | Bwisagu | **Bagurumba** |
+| Mising | Ali-Aye-Ligang | Gumrag |
+| Karbi | Rongker | Hacha-Kekan |
+| Dimasa | Busu Dima | Baidima |
+| Tiwa | Jonbeel Mela, Wanchuwa | |
+| Rabha | Baikho | Farkanti |
+| Deori | Bohagiyo Bisu | |
+| Tea tribes | Karam, Tusu | Jhumur |
+
+```remember
+Butterfly dance **Bagurumba**: **B**odo, **B**wisagu.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-071', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101073,11 +103473,71 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Cheraw, the bamboo dance, is from:', 'Cheraw, the bamboo dance, is from:
-', '**Idea:** **Cheraw** — Mizoram. **Hojagiri** — Tripura; **Wangala** — Meghalaya (Garo).
+', '**Answer: (C) Mizoram.**
+
+### The idea, as a story
+Six men kneel on the ground. They hold long bamboos crosswise and clap them together, open, shut, open, shut. Between them girls jump in and out: a mistake costs an ankle! It''s the oldest dance of the **Mizo**. Once it was danced when a woman died in childbirth, to give her soul a safe way to the land of the dead (*Pialral*). Today it opens every festival, and *Chapchar Kut* in March above all.
+
+*Cheraw*: people often call it just the **bamboo dance**.
+
+### This question
+→ **Mizoram**. Option **(C)**.
+
+### Why not the others
+- **(D) Tripura**: *Hojagiri* of the Reang (Bru): women balance on an earthen **pitcher** with a bottle on the head. The main trap: also a balancing act.
+- **(A) Meghalaya**: *Wangala* (Garo, 100 drums), *Nongkrem* (Khasi).
+- **(B) Nagaland**: war dances; *Hornbill Festival* on 1 December.
+
+### Seven sisters, one festival each
+| State | Festival |
+|---|---|
+| Mizoram | Chapchar Kut |
+| Meghalaya | Wangala, Nongkrem |
+| Nagaland | Hornbill, Sekrenyi |
+| Manipur | Lai Haraoba, Yaoshang |
+| Tripura | Kharchi, Garia |
+| Arunachal | Losar, Solung, Nyokum |
+| Assam | Bihu |
+
+In 2010 more than 10,000 people danced Cheraw together in Aizawl and set a world record.
+
+```remember
+Bamboos clap, girls jump: **Cheraw, Mizoram**. Pitcher: *Hojagiri*, Tripura.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-072', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Cheraw, the bamboo dance, is from:'), stem_md = 'Cheraw, the bamboo dance, is from:
-', solution_md = '**Idea:** **Cheraw** — Mizoram. **Hojagiri** — Tripura; **Wangala** — Meghalaya (Garo).
+', solution_md = '**Answer: (C) Mizoram.**
+
+### The idea, as a story
+Six men kneel on the ground. They hold long bamboos crosswise and clap them together, open, shut, open, shut. Between them girls jump in and out: a mistake costs an ankle! It''s the oldest dance of the **Mizo**. Once it was danced when a woman died in childbirth, to give her soul a safe way to the land of the dead (*Pialral*). Today it opens every festival, and *Chapchar Kut* in March above all.
+
+*Cheraw*: people often call it just the **bamboo dance**.
+
+### This question
+→ **Mizoram**. Option **(C)**.
+
+### Why not the others
+- **(D) Tripura**: *Hojagiri* of the Reang (Bru): women balance on an earthen **pitcher** with a bottle on the head. The main trap: also a balancing act.
+- **(A) Meghalaya**: *Wangala* (Garo, 100 drums), *Nongkrem* (Khasi).
+- **(B) Nagaland**: war dances; *Hornbill Festival* on 1 December.
+
+### Seven sisters, one festival each
+| State | Festival |
+|---|---|
+| Mizoram | Chapchar Kut |
+| Meghalaya | Wangala, Nongkrem |
+| Nagaland | Hornbill, Sekrenyi |
+| Manipur | Lai Haraoba, Yaoshang |
+| Tripura | Kharchi, Garia |
+| Arunachal | Losar, Solung, Nyokum |
+| Assam | Bihu |
+
+In 2010 more than 10,000 people danced Cheraw together in Aizawl and set a world record.
+
+```remember
+Bamboos clap, girls jump: **Cheraw, Mizoram**. Pitcher: *Hojagiri*, Tripura.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-072', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101103,11 +103563,53 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'India''s national motto ''Satyameva Jayate'' is taken from the:', 'India''s national motto ''Satyameva Jayate'' is taken from the:
-', '**Idea:** **Mundaka Upanishad**. The emblem itself is Ashoka''s **Lion Capital at Sarnath**.
+', '**Answer: (B) Mundaka Upanishad.**
+
+### The idea, as a story
+In a forest school a pupil asks: "What must I know so that I know everything?" The answer is the **Mundaka Upanishad**. (*Mundaka* = shaven: it shaves off error like a razor.) In its third part stands: ***Satyam eva jayate nanritam***: "Truth **alone** wins, not falsehood." Pandit Madan Mohan Malaviya made the words known; on **26 January 1950** they were put under the state emblem in Devanagari.
+
+### This question
+→ **Mundaka Upanishad**. Option **(B)**.
+
+### Why not the others
+- **(C) Rig Veda** is the main trap: "the oldest, so surely". From it come the *Gayatri Mantra* and "*Ekam sat vipra bahudha vadanti*".
+- **(D) Bhagavad Gita**: "*Yogakshemam vahamyaham*": motto of LIC; "*Nabhah sprisham diptam*": the Air Force.
+- **(A) Arthashastra**: statecraft.
+
+### The emblem
+**Lion Capital of Ashoka at Sarnath** (3rd century BC). Four lions, three are seen. On the plate below: elephant, galloping **horse** (left), **bull** (right), lion, and wheels between. The bell-shaped lotus was left out. The wheel with 24 spokes is on our flag.
+
+### Other mottos
+Supreme Court: *Yato dharmastato jayah* (Mahabharata). Doordarshan: *Satyam Shivam Sundaram*.
+
+```remember
+*Satyameva Jayate*: **Mundaka** Upanishad. Lions: **Sarnath**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-073', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'India''s national motto ''Satyameva Jayate'' is taken from the:'), stem_md = 'India''s national motto ''Satyameva Jayate'' is taken from the:
-', solution_md = '**Idea:** **Mundaka Upanishad**. The emblem itself is Ashoka''s **Lion Capital at Sarnath**.
+', solution_md = '**Answer: (B) Mundaka Upanishad.**
+
+### The idea, as a story
+In a forest school a pupil asks: "What must I know so that I know everything?" The answer is the **Mundaka Upanishad**. (*Mundaka* = shaven: it shaves off error like a razor.) In its third part stands: ***Satyam eva jayate nanritam***: "Truth **alone** wins, not falsehood." Pandit Madan Mohan Malaviya made the words known; on **26 January 1950** they were put under the state emblem in Devanagari.
+
+### This question
+→ **Mundaka Upanishad**. Option **(B)**.
+
+### Why not the others
+- **(C) Rig Veda** is the main trap: "the oldest, so surely". From it come the *Gayatri Mantra* and "*Ekam sat vipra bahudha vadanti*".
+- **(D) Bhagavad Gita**: "*Yogakshemam vahamyaham*": motto of LIC; "*Nabhah sprisham diptam*": the Air Force.
+- **(A) Arthashastra**: statecraft.
+
+### The emblem
+**Lion Capital of Ashoka at Sarnath** (3rd century BC). Four lions, three are seen. On the plate below: elephant, galloping **horse** (left), **bull** (right), lion, and wheels between. The bell-shaped lotus was left out. The wheel with 24 spokes is on our flag.
+
+### Other mottos
+Supreme Court: *Yato dharmastato jayah* (Mahabharata). Doordarshan: *Satyam Shivam Sundaram*.
+
+```remember
+*Satyameva Jayate*: **Mundaka** Upanishad. Lions: **Sarnath**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-073', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101133,11 +103635,71 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The national anthem was adopted by the Constituent Assembly on:', 'The national anthem was adopted by the Constituent Assembly on:
-', '**Idea:** **24 January 1950**, two days before the Constitution came into force. It takes about **52 seconds**.
+', '**Answer: (A) 24 January 1950.**
+
+### The idea, as a story
+The Constitution is finished (26 November 1949). In two days it will come into force. The Constituent Assembly meets once more, on **24 January 1950**, for the last time. Three things on that day:
+
+1. **Jana Gana Mana** becomes the national **anthem**, *Vande Mataram* gets equal honour as the national song.
+2. **Rajendra Prasad** is elected President.
+3. All members **sign** the Constitution.
+
+### This question
+→ **24 January 1950**. Option **(A)**.
+
+### Why not the others
+- **(B) 26 January 1950** is the main trap: Republic Day; the emblem was adopted on this day.
+- **(D) 26 November 1949**: Constitution adopted.
+- **(C) 15 August 1947**: independence.
+
+### Dates of the symbols
+| Symbol | Adopted |
+|---|---|
+| flag | **22 July 1947** |
+| **anthem, song** | **24 January 1950** |
+| emblem | 26 January 1950 |
+| calendar (Saka) | 22 March 1957 |
+
+### On the anthem
+Tagore wrote it in Bengali in 1911, first of **five** verses. First sung on **27 December 1911** at the Calcutta session of the Congress. He called the English version *The Morning Song of India*. Full: about **52 seconds**, short: 20. In it stand *Punjab, Sindhu, Gujarat, Maratha, Dravida, Utkala, Banga*. Bangladesh''s anthem is his too.
+
+```remember
+Last meeting **24 January 1950**: anthem + President + signatures.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-074', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The national anthem was adopted by the Constituent Assembly on:'), stem_md = 'The national anthem was adopted by the Constituent Assembly on:
-', solution_md = '**Idea:** **24 January 1950**, two days before the Constitution came into force. It takes about **52 seconds**.
+', solution_md = '**Answer: (A) 24 January 1950.**
+
+### The idea, as a story
+The Constitution is finished (26 November 1949). In two days it will come into force. The Constituent Assembly meets once more, on **24 January 1950**, for the last time. Three things on that day:
+
+1. **Jana Gana Mana** becomes the national **anthem**, *Vande Mataram* gets equal honour as the national song.
+2. **Rajendra Prasad** is elected President.
+3. All members **sign** the Constitution.
+
+### This question
+→ **24 January 1950**. Option **(A)**.
+
+### Why not the others
+- **(B) 26 January 1950** is the main trap: Republic Day; the emblem was adopted on this day.
+- **(D) 26 November 1949**: Constitution adopted.
+- **(C) 15 August 1947**: independence.
+
+### Dates of the symbols
+| Symbol | Adopted |
+|---|---|
+| flag | **22 July 1947** |
+| **anthem, song** | **24 January 1950** |
+| emblem | 26 January 1950 |
+| calendar (Saka) | 22 March 1957 |
+
+### On the anthem
+Tagore wrote it in Bengali in 1911, first of **five** verses. First sung on **27 December 1911** at the Calcutta session of the Congress. He called the English version *The Morning Song of India*. Full: about **52 seconds**, short: 20. In it stand *Punjab, Sindhu, Gujarat, Maratha, Dravida, Utkala, Banga*. Bangladesh''s anthem is his too.
+
+```remember
+Last meeting **24 January 1950**: anthem + President + signatures.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-074', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101163,11 +103725,61 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'India''s national aquatic animal is the:', 'India''s national aquatic animal is the:
-', '**Idea:** the **Ganges river dolphin** (in Assam it is the *xihu*). The **elephant** is the national heritage animal.
+', '**Answer: (D) Ganges river dolphin.**
+
+### The idea, as a story
+It is nearly **blind**. In muddy river water eyes are of no use. So it calls ("click, click") and listens for the echo: it sees with its **ears**, like a bat or a sonar. When it comes up to breathe, one hears "soo", so people call it *susu*, in Assam ***xihu***. As it eats at the top of the food chain, it shows whether a river is healthy, as the tiger shows it for the forest.
+
+In **2009** it became the **national aquatic animal**. **Guwahati** took it as its city animal in 2016.
+
+### This question
+→ **Ganges river dolphin**. Option **(D)**.
+
+### Why not the others
+- **(C) Dugong**: sea cow of the Gulf of Mannar; state animal of the Andamans. The main trap.
+- **(A) Olive ridley turtle**: lays its eggs in masses at Gahirmatha, Odisha.
+- **(B) Mahseer**: a noble river **fish**.
+
+A dolphin isn''t a fish: it breathes with lungs, gives milk.
+
+### The national list
+Animal: tiger (1973). Bird: peacock (1963). **Heritage** animal: elephant (2010). Aquatic: dolphin. Tree: banyan. Flower: lotus. Fruit: mango. River: Ganga (2008). Microbe: *Lactobacillus*.
+
+### Protect
+*Project Dolphin*, 2020. Sanctuary: Vikramshila, Bihar. Endangered; about 6,300 counted in the Ganga and Brahmaputra basins.
+
+```remember
+Blind, clicks like sonar: *xihu*: **aquatic animal, 2009**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-075', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'India''s national aquatic animal is the:'), stem_md = 'India''s national aquatic animal is the:
-', solution_md = '**Idea:** the **Ganges river dolphin** (in Assam it is the *xihu*). The **elephant** is the national heritage animal.
+', solution_md = '**Answer: (D) Ganges river dolphin.**
+
+### The idea, as a story
+It is nearly **blind**. In muddy river water eyes are of no use. So it calls ("click, click") and listens for the echo: it sees with its **ears**, like a bat or a sonar. When it comes up to breathe, one hears "soo", so people call it *susu*, in Assam ***xihu***. As it eats at the top of the food chain, it shows whether a river is healthy, as the tiger shows it for the forest.
+
+In **2009** it became the **national aquatic animal**. **Guwahati** took it as its city animal in 2016.
+
+### This question
+→ **Ganges river dolphin**. Option **(D)**.
+
+### Why not the others
+- **(C) Dugong**: sea cow of the Gulf of Mannar; state animal of the Andamans. The main trap.
+- **(A) Olive ridley turtle**: lays its eggs in masses at Gahirmatha, Odisha.
+- **(B) Mahseer**: a noble river **fish**.
+
+A dolphin isn''t a fish: it breathes with lungs, gives milk.
+
+### The national list
+Animal: tiger (1973). Bird: peacock (1963). **Heritage** animal: elephant (2010). Aquatic: dolphin. Tree: banyan. Flower: lotus. Fruit: mango. River: Ganga (2008). Microbe: *Lactobacillus*.
+
+### Protect
+*Project Dolphin*, 2020. Sanctuary: Vikramshila, Bihar. Endangered; about 6,300 counted in the Ganga and Brahmaputra basins.
+
+```remember
+Blind, clicks like sonar: *xihu*: **aquatic animal, 2009**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-075', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101193,11 +103805,65 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The state bird of Assam is the:', 'The state bird of Assam is the:
-', '**Idea:** **white-winged wood duck** (*Deo hanh*). State animal: **one-horned rhino**; flower: **Kopou**; tree: **Hollong**.
+', '**Answer: (C) White-winged wood duck.**
+
+### The idea, as a story
+Deep in the wet forests of upper Assam, at dusk, a strange cry like a ghost''s. The people say ***Deo hanh***: spirit duck. It is the **white-winged wood duck**: a big shy bird that sleeps in tree holes and comes to dark pools at night. Only some hundreds live in the world. In *Dehing Patkai* and *Nameri* you may hear it, if you''re lucky.
+
+### This question
+→ **White-winged wood duck**. Option **(C)**.
+
+### Why not the others
+- **(D) Great Indian hornbill**: state bird of **Arunachal Pradesh** (and Kerala). The main trap.
+- **(A) Bengal florican** (*Ulu mora*): rare bird of the grassland in Kaziranga and Manas; no state bird.
+- **(B) Peacock**: **national** bird.
+
+### Assam''s symbols
+| | |
+|---|---|
+| Animal | one-horned rhino |
+| **Bird** | **white-winged wood duck** (Deo hanh) |
+| Flower | foxtail orchid (*Kopou phul*) |
+| Tree | Hollong |
+| Song | O Mur Apunar Desh |
+
+### Neighbours
+Meghalaya: hill myna, clouded leopard. Nagaland: Blyth''s tragopan, mithun. Manipur: Mrs Hume''s pheasant, sangai. Mizoram: Mrs Hume''s pheasant. Tripura: green imperial pigeon.
+
+```remember
+Ghost duck ***Deo hanh*** = Assam. Hornbill = Arunachal.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-076', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The state bird of Assam is the:'), stem_md = 'The state bird of Assam is the:
-', solution_md = '**Idea:** **white-winged wood duck** (*Deo hanh*). State animal: **one-horned rhino**; flower: **Kopou**; tree: **Hollong**.
+', solution_md = '**Answer: (C) White-winged wood duck.**
+
+### The idea, as a story
+Deep in the wet forests of upper Assam, at dusk, a strange cry like a ghost''s. The people say ***Deo hanh***: spirit duck. It is the **white-winged wood duck**: a big shy bird that sleeps in tree holes and comes to dark pools at night. Only some hundreds live in the world. In *Dehing Patkai* and *Nameri* you may hear it, if you''re lucky.
+
+### This question
+→ **White-winged wood duck**. Option **(C)**.
+
+### Why not the others
+- **(D) Great Indian hornbill**: state bird of **Arunachal Pradesh** (and Kerala). The main trap.
+- **(A) Bengal florican** (*Ulu mora*): rare bird of the grassland in Kaziranga and Manas; no state bird.
+- **(B) Peacock**: **national** bird.
+
+### Assam''s symbols
+| | |
+|---|---|
+| Animal | one-horned rhino |
+| **Bird** | **white-winged wood duck** (Deo hanh) |
+| Flower | foxtail orchid (*Kopou phul*) |
+| Tree | Hollong |
+| Song | O Mur Apunar Desh |
+
+### Neighbours
+Meghalaya: hill myna, clouded leopard. Nagaland: Blyth''s tragopan, mithun. Manipur: Mrs Hume''s pheasant, sangai. Mizoram: Mrs Hume''s pheasant. Tripura: green imperial pigeon.
+
+```remember
+Ghost duck ***Deo hanh*** = Assam. Hornbill = Arunachal.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-076', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101223,11 +103889,69 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Ustad Bismillah Khan is linked with the:', 'Ustad Bismillah Khan is linked with the:
-', '**Idea:** **Bismillah Khan** — shehnai (Bharat Ratna 2001). Amjad Ali Khan — sarod; Zakir Hussain — tabla; Shivkumar Sharma — santoor.
+', '**Answer: (B) Shehnai.**
+
+### The idea, as a story
+At every wedding in Banaras one hears the **shehnai**. Until **Bismillah Khan** it was just this: music for weddings and temple gates. He sat for hours at the Ganga by the temple of Balaji and practised, a devout Muslim who played for Vishwanath. He brought the shehnai into the concert hall. On the morning of **26 January 1950**, and in August 1947 at the Red Fort, he played for the free country.
+
+Somebody offered him a house in America. He asked: "Can you bring my Ganga there too?"
+
+### This question
+→ **Shehnai**. Option **(B)**. Bharat Ratna **2001**.
+
+### Why not the others
+- **(C) Sarod**: Amjad Ali Khan, Ali Akbar Khan. The main trap (all of them *Ustad ... Khan*).
+- **(D) Tabla**: Zakir Hussain, Alla Rakha.
+- **(A) Santoor**: Shivkumar Sharma.
+
+### Sort by how they sound
+| Kind | Examples |
+|---|---|
+| **wind** | **shehnai**, bansuri, nadaswaram (south) |
+| plucked | sitar, sarod, veena, tanpura |
+| struck strings | santoor (100 strings) |
+| bow | sarangi, violin, esraj |
+| drum | tabla, mridangam, pakhawaj, khol |
+
+### Musicians with Bharat Ratna
+M. S. Subbulakshmi (1998), Ravi Shankar (1999), Lata Mangeshkar and Bismillah Khan (2001), Bhimsen Joshi (2009), **Bhupen Hazarika** (2019).
+
+```remember
+Wedding music → concert hall: **Bismillah Khan, shehnai**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-077', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Ustad Bismillah Khan is linked with the:'), stem_md = 'Ustad Bismillah Khan is linked with the:
-', solution_md = '**Idea:** **Bismillah Khan** — shehnai (Bharat Ratna 2001). Amjad Ali Khan — sarod; Zakir Hussain — tabla; Shivkumar Sharma — santoor.
+', solution_md = '**Answer: (B) Shehnai.**
+
+### The idea, as a story
+At every wedding in Banaras one hears the **shehnai**. Until **Bismillah Khan** it was just this: music for weddings and temple gates. He sat for hours at the Ganga by the temple of Balaji and practised, a devout Muslim who played for Vishwanath. He brought the shehnai into the concert hall. On the morning of **26 January 1950**, and in August 1947 at the Red Fort, he played for the free country.
+
+Somebody offered him a house in America. He asked: "Can you bring my Ganga there too?"
+
+### This question
+→ **Shehnai**. Option **(B)**. Bharat Ratna **2001**.
+
+### Why not the others
+- **(C) Sarod**: Amjad Ali Khan, Ali Akbar Khan. The main trap (all of them *Ustad ... Khan*).
+- **(D) Tabla**: Zakir Hussain, Alla Rakha.
+- **(A) Santoor**: Shivkumar Sharma.
+
+### Sort by how they sound
+| Kind | Examples |
+|---|---|
+| **wind** | **shehnai**, bansuri, nadaswaram (south) |
+| plucked | sitar, sarod, veena, tanpura |
+| struck strings | santoor (100 strings) |
+| bow | sarangi, violin, esraj |
+| drum | tabla, mridangam, pakhawaj, khol |
+
+### Musicians with Bharat Ratna
+M. S. Subbulakshmi (1998), Ravi Shankar (1999), Lata Mangeshkar and Bismillah Khan (2001), Bhimsen Joshi (2009), **Bhupen Hazarika** (2019).
+
+```remember
+Wedding music → concert hall: **Bismillah Khan, shehnai**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-077', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101253,11 +103977,57 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Pt Hariprasad Chaurasia is famous for playing the:', 'Pt Hariprasad Chaurasia is famous for playing the:
-', '**Idea:** **Hariprasad Chaurasia** — bansuri (flute). **Ravi Shankar** — sitar.
+', '**Answer: (A) Flute.**
+
+### The idea, as a story
+His father was a wrestler in Allahabad and wanted a wrestler. The boy **Hariprasad** learnt music in secret in a neighbour''s house. He heard a flute on the radio and was lost. Later he begged the strict teacher **Annapurna Devi** (daughter of Allauddin Khan) for lessons. She said: "Then unlearn everything first." To prove it he turned the flute round and began anew with the **left** hand. He plays so to this day.
+
+### This question
+→ **Flute** (*bansuri*). Option **(A)**.
+
+### Why not the others
+- **(D) Santoor** is the main trap: his friend **Shivkumar Sharma**. As *Shiv-Hari* the two made film music (*Silsila*, *Chandni*).
+- **(B) Sitar**: Ravi Shankar, Vilayat Khan, Nikhil Banerjee.
+- **(C) Violin**: L. Subramaniam, V. G. Jog, N. Rajam.
+
+### Hari = Krishna = flute
+The name helps: **Hari** is Krishna, and Krishna plays the flute. **Shiv** Kumar: santoor from Kashmir, land of Shiva at Amarnath.
+
+### Before him
+**Pannalal Ghosh** made the bansuri longer (about 80 cm) and a concert instrument. In the south: **T. R. Mahalingam**.
+
+Bansuri: a piece of **bamboo** with six or seven holes. *Baans* = bamboo, *sur* = tone.
+
+```remember
+**Hari**prasad → Krishna → **flute**. **Shiv**kumar → santoor.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-078', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Pt Hariprasad Chaurasia is famous for playing the:'), stem_md = 'Pt Hariprasad Chaurasia is famous for playing the:
-', solution_md = '**Idea:** **Hariprasad Chaurasia** — bansuri (flute). **Ravi Shankar** — sitar.
+', solution_md = '**Answer: (A) Flute.**
+
+### The idea, as a story
+His father was a wrestler in Allahabad and wanted a wrestler. The boy **Hariprasad** learnt music in secret in a neighbour''s house. He heard a flute on the radio and was lost. Later he begged the strict teacher **Annapurna Devi** (daughter of Allauddin Khan) for lessons. She said: "Then unlearn everything first." To prove it he turned the flute round and began anew with the **left** hand. He plays so to this day.
+
+### This question
+→ **Flute** (*bansuri*). Option **(A)**.
+
+### Why not the others
+- **(D) Santoor** is the main trap: his friend **Shivkumar Sharma**. As *Shiv-Hari* the two made film music (*Silsila*, *Chandni*).
+- **(B) Sitar**: Ravi Shankar, Vilayat Khan, Nikhil Banerjee.
+- **(C) Violin**: L. Subramaniam, V. G. Jog, N. Rajam.
+
+### Hari = Krishna = flute
+The name helps: **Hari** is Krishna, and Krishna plays the flute. **Shiv** Kumar: santoor from Kashmir, land of Shiva at Amarnath.
+
+### Before him
+**Pannalal Ghosh** made the bansuri longer (about 80 cm) and a concert instrument. In the south: **T. R. Mahalingam**.
+
+Bansuri: a piece of **bamboo** with six or seven holes. *Baans* = bamboo, *sur* = tone.
+
+```remember
+**Hari**prasad → Krishna → **flute**. **Shiv**kumar → santoor.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-078', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101283,11 +104053,73 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which part of the CPU reads and interprets a program''s instructions and sends control signals?', 'Which part of the CPU reads and interprets a program''s instructions and sends control signals?
-', '**Idea:** the **control unit**. The **ALU** does the arithmetic and logic; registers and cache only store data.
+', '**Answer: (D) Control unit.**
+
+### The idea, as a story
+A kitchen in a hotel. The **head cook** reads the order slip aloud: "Two dosas, one tea!" He himself cooks nothing; he only **tells** each one what to do and when. The cooks at the stove do the work. On the table lie the things just needed.
+
+- head cook = **control unit** (CU)
+- cooks = **ALU**: adds, subtracts, compares
+- table = **registers**
+- small shelf beside it = **cache**
+
+### This question
+*Reads, interprets and sends control signals* → **control unit**. Option **(D)**.
+
+### Why not the others
+- **(A) ALU** is the main trap: "the part that works". It calculates, but only when told.
+- **(C) Register** and **(B) Cache** only **keep** data for a short time.
+
+### The round that never stops
+**Fetch → Decode → Execute** (→ Store). The CU fetches the instruction from memory, decodes it, and gives the order to execute. A 3 GHz processor has three thousand million ticks a second for this.
+
+### CPU = CU + ALU + registers
+This line is asked again and again. RAM and hard disk are **not** part of the CPU.
+
+### Two registers with a name
+- *Program counter*: address of the **next** instruction
+- *Instruction register*: the one being worked on now
+
+You know both from the 8085.
+
+```remember
+**CU commands, ALU calculates, registers hold.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-079', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which part of the CPU reads and interprets a program''s instructions and sends control signals?'), stem_md = 'Which part of the CPU reads and interprets a program''s instructions and sends control signals?
-', solution_md = '**Idea:** the **control unit**. The **ALU** does the arithmetic and logic; registers and cache only store data.
+', solution_md = '**Answer: (D) Control unit.**
+
+### The idea, as a story
+A kitchen in a hotel. The **head cook** reads the order slip aloud: "Two dosas, one tea!" He himself cooks nothing; he only **tells** each one what to do and when. The cooks at the stove do the work. On the table lie the things just needed.
+
+- head cook = **control unit** (CU)
+- cooks = **ALU**: adds, subtracts, compares
+- table = **registers**
+- small shelf beside it = **cache**
+
+### This question
+*Reads, interprets and sends control signals* → **control unit**. Option **(D)**.
+
+### Why not the others
+- **(A) ALU** is the main trap: "the part that works". It calculates, but only when told.
+- **(C) Register** and **(B) Cache** only **keep** data for a short time.
+
+### The round that never stops
+**Fetch → Decode → Execute** (→ Store). The CU fetches the instruction from memory, decodes it, and gives the order to execute. A 3 GHz processor has three thousand million ticks a second for this.
+
+### CPU = CU + ALU + registers
+This line is asked again and again. RAM and hard disk are **not** part of the CPU.
+
+### Two registers with a name
+- *Program counter*: address of the **next** instruction
+- *Instruction register*: the one being worked on now
+
+You know both from the 8085.
+
+```remember
+**CU commands, ALU calculates, registers hold.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-079', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101313,11 +104145,71 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which memory loses its contents when the power is switched off?', 'Which memory loses its contents when the power is switched off?
-', '**Idea:** **RAM is volatile**. ROM, hard disks and SSDs keep their data.
+', '**Answer: (C) RAM.**
+
+### The idea, as a story
+You write on the **blackboard** and in your **notebook**. In the evening the board is wiped; the notebook stays. The board is quick and large, all can see it, but only for now.
+
+- blackboard = **RAM**: works only with power: *volatile* (it flies away; *volare* = fly)
+- notebook = hard disk, SSD
+- printed book = **ROM**: can only be read
+
+### This question
+Contents lost without power → **RAM**. Option **(C)**.
+
+### Why not the others
+- **(D) ROM** is the main trap: only one letter different. *Read Only Memory*: it keeps the start program (BIOS).
+- **(A) Hard disk**: stores by magnetism. **(B) SSD**: stores by trapped charge (flash). Both keep it for years.
+
+### Why does RAM forget?
+In *DRAM* each bit is a tiny **capacitor**. It leaks, so it must be refreshed many times in a second. No power, no refresh, all gone. *SRAM* (in the cache) is a flip-flop of transistors: needs no refresh, but power all the same.
+
+| | DRAM | SRAM |
+|---|---|---|
+| made of | capacitor | flip-flop |
+| speed | slower | faster |
+| used as | main memory | cache |
+
+### So
+Save your file! Until you press *save*, it stands only on the blackboard.
+
+```remember
+**RAM** = blackboard, volatile. **ROM** = printed book.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-080', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which memory loses its contents when the power is switched off?'), stem_md = 'Which memory loses its contents when the power is switched off?
-', solution_md = '**Idea:** **RAM is volatile**. ROM, hard disks and SSDs keep their data.
+', solution_md = '**Answer: (C) RAM.**
+
+### The idea, as a story
+You write on the **blackboard** and in your **notebook**. In the evening the board is wiped; the notebook stays. The board is quick and large, all can see it, but only for now.
+
+- blackboard = **RAM**: works only with power: *volatile* (it flies away; *volare* = fly)
+- notebook = hard disk, SSD
+- printed book = **ROM**: can only be read
+
+### This question
+Contents lost without power → **RAM**. Option **(C)**.
+
+### Why not the others
+- **(D) ROM** is the main trap: only one letter different. *Read Only Memory*: it keeps the start program (BIOS).
+- **(A) Hard disk**: stores by magnetism. **(B) SSD**: stores by trapped charge (flash). Both keep it for years.
+
+### Why does RAM forget?
+In *DRAM* each bit is a tiny **capacitor**. It leaks, so it must be refreshed many times in a second. No power, no refresh, all gone. *SRAM* (in the cache) is a flip-flop of transistors: needs no refresh, but power all the same.
+
+| | DRAM | SRAM |
+|---|---|---|
+| made of | capacitor | flip-flop |
+| speed | slower | faster |
+| used as | main memory | cache |
+
+### So
+Save your file! Until you press *save*, it stands only on the blackboard.
+
+```remember
+**RAM** = blackboard, volatile. **ROM** = printed book.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-080', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101343,11 +104235,75 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Arrange from fastest to slowest:', 'Arrange from fastest to slowest:
-', '**Idea:** **registers > cache > RAM > disk**. Size goes the other way.
+', '**Answer: (B) Registers, cache, RAM, hard disk.**
+
+### The idea
+You study at a desk. In your **hand** is one pen. On the **desk** lie a few books. In the **cupboard** many. In the **library** in town all of them. The nearer, the faster, but the less fits in.
+
+| Place | Computer | Size | Time |
+|---|---|---|---|
+| hand | register | bytes | under 1 ns |
+| desk | cache | MB | some ns |
+| cupboard | RAM | GB | about 100 ns |
+| library | hard disk | TB | some ms |
+
+### This question, step by step
+1. Fastest: **registers** (inside the CPU).
+2. Then **cache**, then **RAM**, then **hard disk**.
+3. Option **(B)**.
+
+### Why not the others
+- **(C) Cache first** is the main trap: everybody has heard "cache is very fast". But the register is in the hand itself.
+- **(A)** puts the RAM before the cache: then the cache would have no use.
+- **(D)** has everything turned round, only the disk is right.
+
+### Everything runs the other way for size and price
+Fast = small = dear per byte. Slow = large = cheap.
+
+### Feel the difference
+If a register took **1 second**, the RAM would take a few minutes, and the hard disk **a month or more**. That''s why a computer with too little RAM is so slow: it runs to the library again and again (*virtual memory*, swapping).
+
+SSD stands between RAM and hard disk.
+
+```remember
+Hand → desk → cupboard → library: **register, cache, RAM, disk**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-081', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Arrange from fastest to slowest:'), stem_md = 'Arrange from fastest to slowest:
-', solution_md = '**Idea:** **registers > cache > RAM > disk**. Size goes the other way.
+', solution_md = '**Answer: (B) Registers, cache, RAM, hard disk.**
+
+### The idea
+You study at a desk. In your **hand** is one pen. On the **desk** lie a few books. In the **cupboard** many. In the **library** in town all of them. The nearer, the faster, but the less fits in.
+
+| Place | Computer | Size | Time |
+|---|---|---|---|
+| hand | register | bytes | under 1 ns |
+| desk | cache | MB | some ns |
+| cupboard | RAM | GB | about 100 ns |
+| library | hard disk | TB | some ms |
+
+### This question, step by step
+1. Fastest: **registers** (inside the CPU).
+2. Then **cache**, then **RAM**, then **hard disk**.
+3. Option **(B)**.
+
+### Why not the others
+- **(C) Cache first** is the main trap: everybody has heard "cache is very fast". But the register is in the hand itself.
+- **(A)** puts the RAM before the cache: then the cache would have no use.
+- **(D)** has everything turned round, only the disk is right.
+
+### Everything runs the other way for size and price
+Fast = small = dear per byte. Slow = large = cheap.
+
+### Feel the difference
+If a register took **1 second**, the RAM would take a few minutes, and the hard disk **a month or more**. That''s why a computer with too little RAM is so slow: it runs to the library again and again (*virtual memory*, swapping).
+
+SSD stands between RAM and hard disk.
+
+```remember
+Hand → desk → cupboard → library: **register, cache, RAM, disk**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-081', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101373,11 +104329,67 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'How many bits make a byte?', 'How many bits make a byte?
-', '**Idea:** **8 bits = 1 byte**. **4 bits = 1 nibble**.
+', '**Answer: (A) 8.**
+
+### The idea
+A **bit** is one switch: 0 or 1 (**bi**nary digi**t**). With one switch you can say only yes or no. To write letters one needs more: with 8 switches there are $2^8 = 256$ patterns: enough for all letters, digits and signs. So **8 bits** were tied to one bundle: the **byte**.
+
+### This question, step by step
+1. 1 byte = **8 bits**. Option **(A)**.
+
+### Why not the others
+- **(B) 4** bits = a **nibble** (half a byte; *to nibble* = a small bite!). The main trap.
+- **(C) 16**: often a *word* (in the 8086).
+- **(D) 2**: nothing.
+
+### Capital or small?
+**B** = byte, **b** = bit. Your internet of "100 M**b**ps" brings only 12.5 M**B** a second. This question is asked: divide by **8**.
+
+### The ladder
+bit → nibble (4) → **byte (8)** → KB → MB → GB → TB → PB → EB → ZB → YB
+
+Each step × 1024. "**K**ind **M**others **G**ive **T**ea; **P**eople **E**at **Z**esty **Y**oghurt."
+
+### Small sums
+- "BYTE" in ASCII needs 4 bytes = 32 bits.
+- The largest number in a byte: $2^8 - 1 = 255$.
+- One hex digit = 1 nibble, so a byte = two hex digits: FF = 255.
+
+```remember
+**bit × 8 = byte**, × 4 = nibble. Mbps ÷ 8 = MB/s.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-082', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'How many bits make a byte?'), stem_md = 'How many bits make a byte?
-', solution_md = '**Idea:** **8 bits = 1 byte**. **4 bits = 1 nibble**.
+', solution_md = '**Answer: (A) 8.**
+
+### The idea
+A **bit** is one switch: 0 or 1 (**bi**nary digi**t**). With one switch you can say only yes or no. To write letters one needs more: with 8 switches there are $2^8 = 256$ patterns: enough for all letters, digits and signs. So **8 bits** were tied to one bundle: the **byte**.
+
+### This question, step by step
+1. 1 byte = **8 bits**. Option **(A)**.
+
+### Why not the others
+- **(B) 4** bits = a **nibble** (half a byte; *to nibble* = a small bite!). The main trap.
+- **(C) 16**: often a *word* (in the 8086).
+- **(D) 2**: nothing.
+
+### Capital or small?
+**B** = byte, **b** = bit. Your internet of "100 M**b**ps" brings only 12.5 M**B** a second. This question is asked: divide by **8**.
+
+### The ladder
+bit → nibble (4) → **byte (8)** → KB → MB → GB → TB → PB → EB → ZB → YB
+
+Each step × 1024. "**K**ind **M**others **G**ive **T**ea; **P**eople **E**at **Z**esty **Y**oghurt."
+
+### Small sums
+- "BYTE" in ASCII needs 4 bytes = 32 bits.
+- The largest number in a byte: $2^8 - 1 = 255$.
+- One hex digit = 1 nibble, so a byte = two hex digits: FF = 255.
+
+```remember
+**bit × 8 = byte**, × 4 = nibble. Mbps ÷ 8 = MB/s.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-082', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101403,11 +104415,69 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', '1 kilobyte (KB) in computing is:', '1 kilobyte (KB) in computing is:
-', '**Idea:** **2¹⁰ = 1,024 bytes**.
+', '**Answer: (D) 1,024 bytes.**
+
+### The idea
+We count in tens, because we have ten fingers. A computer has only two (0 and 1), so round numbers are powers of **2**: 2, 4, 8, ..., 512, **1024**. $2^{10} = 1024$ lies so near to 1000 that people borrowed the word *kilo* for it.
+
+### This question, step by step
+1. $1\,\text{KB} = 2^{10}$ bytes = **1,024 bytes**. Option **(D)**.
+
+### Why not the others
+- **(A) 1,000 bytes** is the main trap. In physics kilo = 1000. Makers of hard disks count so too: your "1 TB" disk shows only 931 GB in the computer. Nobody has cheated you; they count differently.
+- **(C) 1,024 bits**: right number, wrong unit: that would be 1 K**b**.
+- **(B) 1,000 bits**: both wrong.
+
+### The clean names
+Since 1998 there''s an own word: **KiB** (*kibibyte*) = 1024, KB = 1000. In exams the old way is still meant.
+
+### Powers of two worth keeping
+| | |
+|---|---|
+| $2^{10}$ | 1024: 1 K |
+| $2^{16}$ | 65,536: **64 K**: memory of the 8085 |
+| $2^{20}$ | 1 M |
+| $2^{30}$ | 1 G |
+| $2^{32}$ | 4 G |
+
+With them: "How many address lines for 4 KB?" $4\,\mathrm K = 2^2\times2^{10} = 2^{12}$ → **12**.
+
+```remember
+1 KB = $2^{10}$ = **1024 bytes** (not bits, not 1000).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-083', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), '1 kilobyte (KB) in computing is:'), stem_md = '1 kilobyte (KB) in computing is:
-', solution_md = '**Idea:** **2¹⁰ = 1,024 bytes**.
+', solution_md = '**Answer: (D) 1,024 bytes.**
+
+### The idea
+We count in tens, because we have ten fingers. A computer has only two (0 and 1), so round numbers are powers of **2**: 2, 4, 8, ..., 512, **1024**. $2^{10} = 1024$ lies so near to 1000 that people borrowed the word *kilo* for it.
+
+### This question, step by step
+1. $1\,\text{KB} = 2^{10}$ bytes = **1,024 bytes**. Option **(D)**.
+
+### Why not the others
+- **(A) 1,000 bytes** is the main trap. In physics kilo = 1000. Makers of hard disks count so too: your "1 TB" disk shows only 931 GB in the computer. Nobody has cheated you; they count differently.
+- **(C) 1,024 bits**: right number, wrong unit: that would be 1 K**b**.
+- **(B) 1,000 bits**: both wrong.
+
+### The clean names
+Since 1998 there''s an own word: **KiB** (*kibibyte*) = 1024, KB = 1000. In exams the old way is still meant.
+
+### Powers of two worth keeping
+| | |
+|---|---|
+| $2^{10}$ | 1024: 1 K |
+| $2^{16}$ | 65,536: **64 K**: memory of the 8085 |
+| $2^{20}$ | 1 M |
+| $2^{30}$ | 1 G |
+| $2^{32}$ | 4 G |
+
+With them: "How many address lines for 4 KB?" $4\,\mathrm K = 2^2\times2^{10} = 2^{12}$ → **12**.
+
+```remember
+1 KB = $2^{10}$ = **1024 bytes** (not bits, not 1000).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-083', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101433,11 +104503,65 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The 1''s complement of 1011 is:', 'The 1''s complement of 1011 is:
-', '**Idea:** flip every bit: 1→0, 0→1, so **1011 → 0100**. The **2''s complement** adds 1: **0101**.
+', '**Answer: (C) 0100.**
+
+### The idea
+*Complement* = what is missing to make it full. For a binary digit, full is 1. If I have 1, 0 is missing; if I have 0, 1 is missing. So: **turn every bit over**, like a photo negative.
+
+### This question, step by step
+1. 1 0 1 1
+2. 0 1 0 0
+3. **0100**. Option **(C)**.
+4. Check: number + complement = 1111: 1011 + 0100 = 1111 ✓.
+
+### Why not the others
+- **(D) 0101** is the **2''s** complement: 0100 + 1. The main trap: read the number in front of *complement*.
+- **(A) 1100**: 1011 + 1.
+- **(B) 1011**: the number itself.
+
+### In decimal it''s the 9''s complement
+9''s complement of 374: 625 (each digit up to 9). 10''s complement: 626. The same pair of ideas.
+
+### What is it for?
+A computer can only add. $A - B$ becomes $A +$ (complement of B). With the 1''s complement there''s one ugly thing: **two zeros**: 0000 and 1111. That''s why one uses the 2''s complement.
+
+### In hardware
+Just a row of **NOT** gates. Or XOR gates with a control line: 0 → number passes, 1 → turned over. This is the adder-subtractor from your digital book.
+
+```remember
+1''s = **flip** all. 2''s = flip **+ 1**. Check: number + 1''s = all ones.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-084', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The 1''s complement of 1011 is:'), stem_md = 'The 1''s complement of 1011 is:
-', solution_md = '**Idea:** flip every bit: 1→0, 0→1, so **1011 → 0100**. The **2''s complement** adds 1: **0101**.
+', solution_md = '**Answer: (C) 0100.**
+
+### The idea
+*Complement* = what is missing to make it full. For a binary digit, full is 1. If I have 1, 0 is missing; if I have 0, 1 is missing. So: **turn every bit over**, like a photo negative.
+
+### This question, step by step
+1. 1 0 1 1
+2. 0 1 0 0
+3. **0100**. Option **(C)**.
+4. Check: number + complement = 1111: 1011 + 0100 = 1111 ✓.
+
+### Why not the others
+- **(D) 0101** is the **2''s** complement: 0100 + 1. The main trap: read the number in front of *complement*.
+- **(A) 1100**: 1011 + 1.
+- **(B) 1011**: the number itself.
+
+### In decimal it''s the 9''s complement
+9''s complement of 374: 625 (each digit up to 9). 10''s complement: 626. The same pair of ideas.
+
+### What is it for?
+A computer can only add. $A - B$ becomes $A +$ (complement of B). With the 1''s complement there''s one ugly thing: **two zeros**: 0000 and 1111. That''s why one uses the 2''s complement.
+
+### In hardware
+Just a row of **NOT** gates. Or XOR gates with a control line: 0 → number passes, 1 → turned over. This is the adder-subtractor from your digital book.
+
+```remember
+1''s = **flip** all. 2''s = flip **+ 1**. Check: number + 1''s = all ones.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-084', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101463,11 +104587,75 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The 2''s complement of a binary number is:', 'The 2''s complement of a binary number is:
-', '**Idea:** 2''s complement = **1''s complement + 1**. Computers use it to store **negative numbers**.
+', '**Answer: (B) Its 1''s complement plus 1.**
+
+### The idea
+Think of the kilometre counter in an old car: 0000. Go **one back**: 9999. So 9999 plays the role of −1. In binary: one back from 0000 is 1111. So 1111 = −1! That''s the 2''s complement: negative numbers are what you get by turning the counter backwards.
+
+How do you find −5 without turning? **Flip the bits and add 1**.
+
+### This question, step by step
+1. 5 = 0101
+2. flip: 1010
+3. +1: **1011** = −5
+4. Check: 0101 + 1011 = 1 0000: the 1 falls out, 0000 remains ✓: 5 + (−5) = 0.
+5. → **1''s complement plus 1**. Option **(B)**.
+
+### Why not the others
+- **(C) minus 1**: wrong direction. The main trap for those who learnt it without a check.
+- **(A) last bit flipped**: that changes the number by 1 only.
+- **(D) shifted left**: that''s × 2.
+
+### Quick way by eye
+From the right: copy all up to and **including the first 1**; flip the rest. 0110**1000** → 1001**1000**.
+
+### Why is it so loved?
+- only **one** zero
+- subtraction = addition, the same adder
+- the first bit shows the sign: 1 = negative
+
+### Range
+n bits: $-2^{n-1}$ to $2^{n-1} - 1$. With 8 bits: **−128 to +127**.
+
+```remember
+**Flip and add 1.** Test: number + its 2''s complement = 0.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-085', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The 2''s complement of a binary number is:'), stem_md = 'The 2''s complement of a binary number is:
-', solution_md = '**Idea:** 2''s complement = **1''s complement + 1**. Computers use it to store **negative numbers**.
+', solution_md = '**Answer: (B) Its 1''s complement plus 1.**
+
+### The idea
+Think of the kilometre counter in an old car: 0000. Go **one back**: 9999. So 9999 plays the role of −1. In binary: one back from 0000 is 1111. So 1111 = −1! That''s the 2''s complement: negative numbers are what you get by turning the counter backwards.
+
+How do you find −5 without turning? **Flip the bits and add 1**.
+
+### This question, step by step
+1. 5 = 0101
+2. flip: 1010
+3. +1: **1011** = −5
+4. Check: 0101 + 1011 = 1 0000: the 1 falls out, 0000 remains ✓: 5 + (−5) = 0.
+5. → **1''s complement plus 1**. Option **(B)**.
+
+### Why not the others
+- **(C) minus 1**: wrong direction. The main trap for those who learnt it without a check.
+- **(A) last bit flipped**: that changes the number by 1 only.
+- **(D) shifted left**: that''s × 2.
+
+### Quick way by eye
+From the right: copy all up to and **including the first 1**; flip the rest. 0110**1000** → 1001**1000**.
+
+### Why is it so loved?
+- only **one** zero
+- subtraction = addition, the same adder
+- the first bit shows the sign: 1 = negative
+
+### Range
+n bits: $-2^{n-1}$ to $2^{n-1} - 1$. With 8 bits: **−128 to +127**.
+
+```remember
+**Flip and add 1.** Test: number + its 2''s complement = 0.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-085', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101493,11 +104681,71 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Murray (Baudot) code used in teleprinters uses how many bits for each character?', 'The Murray (Baudot) code used in teleprinters uses how many bits for each character?
-', '**Idea:** **5 bits**. **ASCII** uses **7 bits** (128 characters).
+', '**Answer: (A) 5.**
+
+### The idea, as a story
+In Morse code *E* is one dot and *Q* four signs: good for a human ear, bad for a machine, which wants each letter to be **equally long**. **Émile Baudot**, a French telegraph officer, took five keys (1870s): 5 fingers, 5 bits for each letter. **Donald Murray** changed it around 1901 so that the most used letters needed the fewest holes in the paper tape. With it the teleprinters rattled in every newspaper office till the 1980s.
+
+### This question
+→ **5 bits**. Option **(A)**.
+
+### Why not the others
+- **(B) 7**: **ASCII** (1963): $2^7 = 128$ characters. The main trap.
+- **(C) 8**: extended ASCII, EBCDIC (IBM): 256.
+- **(D) 4**: BCD: only the digits.
+
+### But 5 bits give only 32 patterns!
+26 letters + 10 digits = 36: too many. The trick: a **shift** sign, as on a keyboard: "now letters", "now figures". So each pattern has two meanings.
+
+### Codes in a row
+| Code | Bits | Characters |
+|---|---|---|
+| BCD | 4 | 10 digits |
+| **Baudot/Murray** | **5** | 32 (× 2 by shift) |
+| ASCII | 7 | 128 |
+| EBCDIC | 8 | 256 |
+| Unicode | 8 to 32 | all scripts, also Assamese |
+
+### His name today
+**Baud** = number of signal changes per second.
+
+```remember
+One hand, **5** fingers: **Baudot, Murray: 5 bits**. ASCII: 7.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-086', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Murray (Baudot) code used in teleprinters uses how many bits for each character?'), stem_md = 'The Murray (Baudot) code used in teleprinters uses how many bits for each character?
-', solution_md = '**Idea:** **5 bits**. **ASCII** uses **7 bits** (128 characters).
+', solution_md = '**Answer: (A) 5.**
+
+### The idea, as a story
+In Morse code *E* is one dot and *Q* four signs: good for a human ear, bad for a machine, which wants each letter to be **equally long**. **Émile Baudot**, a French telegraph officer, took five keys (1870s): 5 fingers, 5 bits for each letter. **Donald Murray** changed it around 1901 so that the most used letters needed the fewest holes in the paper tape. With it the teleprinters rattled in every newspaper office till the 1980s.
+
+### This question
+→ **5 bits**. Option **(A)**.
+
+### Why not the others
+- **(B) 7**: **ASCII** (1963): $2^7 = 128$ characters. The main trap.
+- **(C) 8**: extended ASCII, EBCDIC (IBM): 256.
+- **(D) 4**: BCD: only the digits.
+
+### But 5 bits give only 32 patterns!
+26 letters + 10 digits = 36: too many. The trick: a **shift** sign, as on a keyboard: "now letters", "now figures". So each pattern has two meanings.
+
+### Codes in a row
+| Code | Bits | Characters |
+|---|---|---|
+| BCD | 4 | 10 digits |
+| **Baudot/Murray** | **5** | 32 (× 2 by shift) |
+| ASCII | 7 | 128 |
+| EBCDIC | 8 | 256 |
+| Unicode | 8 to 32 | all scripts, also Assamese |
+
+### His name today
+**Baud** = number of signal changes per second.
+
+```remember
+One hand, **5** fingers: **Baudot, Murray: 5 bits**. ASCII: 7.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-086', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101523,11 +104771,79 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In which code does only one bit change between two neighbouring values?', 'In which code does only one bit change between two neighbouring values?
-', '**Idea:** **Gray code**; used in rotary encoders so a reading is never badly wrong. **BCD** writes each decimal digit in 4 bits.
+', '**Answer: (D) Gray code.**
+
+### The idea
+A disc turns, and light barriers read its angle as a binary number. From 3 to 4 in ordinary binary: 011 → 100: **three** bits must change at the same moment. But no machine is so exact. For an instant it may read 111 = 7! With the **Gray** code only **one** bit changes at each step. The worst that can happen: one reads the old or the new value.
+
+### This question, step by step
+1. Look at the row:
+
+| Decimal | Binary | Gray |
+|---|---|---|
+| 0 | 000 | 000 |
+| 1 | 001 | 001 |
+| 2 | 010 | 011 |
+| 3 | 011 | 010 |
+| 4 | 100 | 110 |
+
+2. In the Gray column always only one bit changes.
+3. **Gray code**. Option **(D)**.
+
+### Why not the others
+- **(C) Excess-3** is the main trap: also a special code. It''s BCD + 3 and **self-complementing**.
+- **(A) BCD**: each decimal digit in 4 bits: 7 → 8: 0111 → 1000: four changes.
+- **(B) ASCII**: letters.
+
+### From binary to Gray
+First bit stays. Then each bit **XOR** its left neighbour: 1011 → 1, 1⊕0 = 1, 0⊕1 = 1, 1⊕1 = 0 → **1110**.
+
+### Where do you meet it?
+On the edges of the **Karnaugh map**: 00, 01, 11, 10! That''s why neighbours can be put together.
+
+Other names: *unit distance code*, *reflected code*. It isn''t weighted.
+
+```remember
+One step, **one bit**: Gray. K-map: 00 01 **11** 10.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-087', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In which code does only one bit change between two neighbouring values?'), stem_md = 'In which code does only one bit change between two neighbouring values?
-', solution_md = '**Idea:** **Gray code**; used in rotary encoders so a reading is never badly wrong. **BCD** writes each decimal digit in 4 bits.
+', solution_md = '**Answer: (D) Gray code.**
+
+### The idea
+A disc turns, and light barriers read its angle as a binary number. From 3 to 4 in ordinary binary: 011 → 100: **three** bits must change at the same moment. But no machine is so exact. For an instant it may read 111 = 7! With the **Gray** code only **one** bit changes at each step. The worst that can happen: one reads the old or the new value.
+
+### This question, step by step
+1. Look at the row:
+
+| Decimal | Binary | Gray |
+|---|---|---|
+| 0 | 000 | 000 |
+| 1 | 001 | 001 |
+| 2 | 010 | 011 |
+| 3 | 011 | 010 |
+| 4 | 100 | 110 |
+
+2. In the Gray column always only one bit changes.
+3. **Gray code**. Option **(D)**.
+
+### Why not the others
+- **(C) Excess-3** is the main trap: also a special code. It''s BCD + 3 and **self-complementing**.
+- **(A) BCD**: each decimal digit in 4 bits: 7 → 8: 0111 → 1000: four changes.
+- **(B) ASCII**: letters.
+
+### From binary to Gray
+First bit stays. Then each bit **XOR** its left neighbour: 1011 → 1, 1⊕0 = 1, 0⊕1 = 1, 1⊕1 = 0 → **1110**.
+
+### Where do you meet it?
+On the edges of the **Karnaugh map**: 00, 01, 11, 10! That''s why neighbours can be put together.
+
+Other names: *unit distance code*, *reflected code*. It isn''t weighted.
+
+```remember
+One step, **one bit**: Gray. K-map: 00 01 **11** 10.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-087', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101553,11 +104869,81 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The unit of data at the data link layer is called a:', 'The unit of data at the data link layer is called a:
-', '**Idea:** data link layer — **frame**; network layer — **packet**; transport layer — **segment**; physical layer — **bit**.
+', '**Answer: (C) Frame.**
+
+### The idea
+You send a letter from Guwahati to Delhi. First the **letter** itself, then you put it in an envelope with the address, the post puts it in a sack for the next city, the sack goes on a truck. At each stage something is wrapped round it, and it gets a new name.
+
+| Layer | Name of the parcel | Address on it |
+|---|---|---|
+| 4 transport | **segment** | port |
+| 3 network | **packet** | IP |
+| 2 data link | **frame** | MAC |
+| 1 physical | **bits** | none |
+
+### This question, step by step
+1. Data link layer → **frame**. Option **(C)**.
+
+### Why not the others
+- **(D) Packet** is the main trap: in daily talk everything is a "packet". It belongs to the network layer.
+- **(A) Segment**: transport layer.
+- **(B) Bit**: physical.
+
+### Why "frame"?
+It really is a **frame** round the packet: a header in front, a trailer (checksum, CRC) behind. Only this layer adds something at the **end** too.
+
+### Remember downwards
+**S**egment, **P**acket, **F**rame, **B**its: "**S**ome **P**eople **F**ear **B**irthdays".
+
+### Which device works where?
+- **Hub, repeater**: layer 1
+- **Switch, bridge**: layer 2 (looks at the MAC address)
+- **Router**: layer 3 (looks at the IP address)
+
+The layers 5 to 7 simply say *data*.
+
+```remember
+**S**ome **P**eople **F**ear **B**irthdays: 4 segment, 3 packet, **2 frame**, 1 bit.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-088', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The unit of data at the data link layer is called a:'), stem_md = 'The unit of data at the data link layer is called a:
-', solution_md = '**Idea:** data link layer — **frame**; network layer — **packet**; transport layer — **segment**; physical layer — **bit**.
+', solution_md = '**Answer: (C) Frame.**
+
+### The idea
+You send a letter from Guwahati to Delhi. First the **letter** itself, then you put it in an envelope with the address, the post puts it in a sack for the next city, the sack goes on a truck. At each stage something is wrapped round it, and it gets a new name.
+
+| Layer | Name of the parcel | Address on it |
+|---|---|---|
+| 4 transport | **segment** | port |
+| 3 network | **packet** | IP |
+| 2 data link | **frame** | MAC |
+| 1 physical | **bits** | none |
+
+### This question, step by step
+1. Data link layer → **frame**. Option **(C)**.
+
+### Why not the others
+- **(D) Packet** is the main trap: in daily talk everything is a "packet". It belongs to the network layer.
+- **(A) Segment**: transport layer.
+- **(B) Bit**: physical.
+
+### Why "frame"?
+It really is a **frame** round the packet: a header in front, a trailer (checksum, CRC) behind. Only this layer adds something at the **end** too.
+
+### Remember downwards
+**S**egment, **P**acket, **F**rame, **B**its: "**S**ome **P**eople **F**ear **B**irthdays".
+
+### Which device works where?
+- **Hub, repeater**: layer 1
+- **Switch, bridge**: layer 2 (looks at the MAC address)
+- **Router**: layer 3 (looks at the IP address)
+
+The layers 5 to 7 simply say *data*.
+
+```remember
+**S**ome **P**eople **F**ear **B**irthdays: 4 segment, 3 packet, **2 frame**, 1 bit.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-088', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101583,11 +104969,79 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'How many layers does the OSI model have?', 'How many layers does the OSI model have?
-', '**Idea:** **7**: physical, data link, network, transport, session, presentation, application. (TCP/IP is usually drawn with 4.)
+', '**Answer: (B) 7.**
+
+### The idea, as a story
+In the 1970s each firm had its own network: an IBM machine couldn''t talk with a DEC machine. The standards office **ISO** drew a common plan (1984): cut the big job into **seven** small ones, one above the other. Each layer only talks to its neighbours. If you change the cable, the e-mail program doesn''t notice.
+
+OSI = **O**pen **S**ystems **I**nterconnection.
+
+### This question
+→ **7**. Option **(B)**.
+
+### Why not the others
+- **(C) 4**: the **TCP/IP** model, which the internet really uses. The main trap. (Some books draw it with **5**: option (D).)
+- **(A) 6**: nobody''s.
+
+### The seven, from below
+**P**hysical, **D**ata link, **N**etwork, **T**ransport, **S**ession, **P**resentation, **A**pplication
+
+*"**P**lease **D**o **N**ot **T**hrow **S**ausage **P**izza **A**way."*
+
+### What does each do?
+| No. | Does |
+|---|---|
+| 7 application | HTTP, SMTP, DNS |
+| 6 presentation | encryption, compression, format |
+| 5 session | opens and closes the talk |
+| 4 transport | end to end, safe arrival: TCP, UDP |
+| 3 network | finds the way: IP |
+| 2 data link | from one device to the next: MAC |
+| 1 physical | volts, light, plugs |
+
+In TCP/IP the layers 5 to 7 are put together.
+
+```remember
+**OSI 7** (theory), **TCP/IP 4** (practice). "Please do not throw sausage pizza away."
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-089', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'How many layers does the OSI model have?'), stem_md = 'How many layers does the OSI model have?
-', solution_md = '**Idea:** **7**: physical, data link, network, transport, session, presentation, application. (TCP/IP is usually drawn with 4.)
+', solution_md = '**Answer: (B) 7.**
+
+### The idea, as a story
+In the 1970s each firm had its own network: an IBM machine couldn''t talk with a DEC machine. The standards office **ISO** drew a common plan (1984): cut the big job into **seven** small ones, one above the other. Each layer only talks to its neighbours. If you change the cable, the e-mail program doesn''t notice.
+
+OSI = **O**pen **S**ystems **I**nterconnection.
+
+### This question
+→ **7**. Option **(B)**.
+
+### Why not the others
+- **(C) 4**: the **TCP/IP** model, which the internet really uses. The main trap. (Some books draw it with **5**: option (D).)
+- **(A) 6**: nobody''s.
+
+### The seven, from below
+**P**hysical, **D**ata link, **N**etwork, **T**ransport, **S**ession, **P**resentation, **A**pplication
+
+*"**P**lease **D**o **N**ot **T**hrow **S**ausage **P**izza **A**way."*
+
+### What does each do?
+| No. | Does |
+|---|---|
+| 7 application | HTTP, SMTP, DNS |
+| 6 presentation | encryption, compression, format |
+| 5 session | opens and closes the talk |
+| 4 transport | end to end, safe arrival: TCP, UDP |
+| 3 network | finds the way: IP |
+| 2 data link | from one device to the next: MAC |
+| 1 physical | volts, light, plugs |
+
+In TCP/IP the layers 5 to 7 are put together.
+
+```remember
+**OSI 7** (theory), **TCP/IP 4** (practice). "Please do not throw sausage pizza away."
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-089', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101613,11 +105067,67 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An IPv6 address is how many bits long?', 'An IPv6 address is how many bits long?
-', '**Idea:** **IPv6 = 128 bits**; **IPv4 = 32 bits**.
+', '**Answer: (A) 128.**
+
+### The idea, as a story
+When the internet was small, somebody chose **32** bits for the address: $2^{32} = 4.3$ thousand million. "Enough for ever!" Then came phones, watches, fridges; and there are eight thousand million people. In 2011 the last large block was given away. The new one was made with room to spare: **128** bits: $2^{128}$ = a number with 39 digits. Every grain of sand could have its own address.
+
+### This question
+**IPv6** → **128 bits**. Option **(A)**.
+
+### Why not the others
+- **(B) 32**: IPv**4**. The main trap.
+- **(C) 64**: half of it; the first 64 bits name the network, the last 64 the device.
+- **(D) 256**: length of an encryption key (AES-256).
+
+It''s **four** times as long as IPv4 in bits; the number of addresses isn''t four times, but $2^{96}$ times as large!
+
+### How are they written?
+| | Look | Parts |
+|---|---|---|
+| IPv4 | 192.168.1.1 | 4 × 8 bits, **decimal**, dots |
+| IPv6 | 2001:db8::1 | 8 × 16 bits, **hexadecimal**, colons |
+
+In IPv4 no part can be more than **255**. "192.300.1.1" is wrong at first sight: a favourite question.
+
+### And MAC?
+**48** bits, burnt into the network card: 6 pairs of hex digits.
+
+```remember
+v4 = **32**, v6 = **128**, MAC = **48** bits.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-090', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An IPv6 address is how many bits long?'), stem_md = 'An IPv6 address is how many bits long?
-', solution_md = '**Idea:** **IPv6 = 128 bits**; **IPv4 = 32 bits**.
+', solution_md = '**Answer: (A) 128.**
+
+### The idea, as a story
+When the internet was small, somebody chose **32** bits for the address: $2^{32} = 4.3$ thousand million. "Enough for ever!" Then came phones, watches, fridges; and there are eight thousand million people. In 2011 the last large block was given away. The new one was made with room to spare: **128** bits: $2^{128}$ = a number with 39 digits. Every grain of sand could have its own address.
+
+### This question
+**IPv6** → **128 bits**. Option **(A)**.
+
+### Why not the others
+- **(B) 32**: IPv**4**. The main trap.
+- **(C) 64**: half of it; the first 64 bits name the network, the last 64 the device.
+- **(D) 256**: length of an encryption key (AES-256).
+
+It''s **four** times as long as IPv4 in bits; the number of addresses isn''t four times, but $2^{96}$ times as large!
+
+### How are they written?
+| | Look | Parts |
+|---|---|---|
+| IPv4 | 192.168.1.1 | 4 × 8 bits, **decimal**, dots |
+| IPv6 | 2001:db8::1 | 8 × 16 bits, **hexadecimal**, colons |
+
+In IPv4 no part can be more than **255**. "192.300.1.1" is wrong at first sight: a favourite question.
+
+### And MAC?
+**48** bits, burnt into the network card: 6 pairs of hex digits.
+
+```remember
+v4 = **32**, v6 = **128**, MAC = **48** bits.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-090', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101643,11 +105153,67 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A device that turns digital signals into analog signals and back is a:', 'A device that turns digital signals into analog signals and back is a:
-', '**Idea:** **mo**dulator–**dem**odulator. A **router** joins networks; a **switch** joins devices in one network.
+', '**Answer: (D) Modem.**
+
+### The idea, as a story
+A telephone line was made for **voices**: soft waves. A computer speaks in steps: 0, 1, 0. The line doesn''t understand it. So one needs an interpreter at each end: one who **sings** the steps as tones, and one who hears the tones and turns them back into steps. The first is a **mo**dulator, the second a **dem**odulator. Both in one box: **modem**.
+
+(Older people remember the whistling when they went online: that was the singing.)
+
+### This question
+Digital ↔ analog → **Modem**. Option **(D)**.
+
+### Why not the others
+- **(A) Router** is the main trap: the box at home is often both. *Router* = finds the **route** between networks (home ↔ internet).
+- **(B) Switch**: joins devices inside **one** network.
+- **(C) Repeater**: makes a tired signal strong again and passes it on. It translates nothing.
+
+### Which box works where?
+| Box | Layer | Looks at |
+|---|---|---|
+| repeater, hub | 1 | nothing |
+| switch, bridge | 2 | MAC |
+| router | 3 | IP |
+| gateway | up to 7 | translates between different systems |
+
+### In your field
+*PLCC* (power line carrier communication) sends messages on the high-voltage line itself: a modem there too, with a wave trap.
+
+```remember
+**MO**dulate + **DEM**odulate. Router = route. Switch = inside.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-091', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A device that turns digital signals into analog signals and back is a:'), stem_md = 'A device that turns digital signals into analog signals and back is a:
-', solution_md = '**Idea:** **mo**dulator–**dem**odulator. A **router** joins networks; a **switch** joins devices in one network.
+', solution_md = '**Answer: (D) Modem.**
+
+### The idea, as a story
+A telephone line was made for **voices**: soft waves. A computer speaks in steps: 0, 1, 0. The line doesn''t understand it. So one needs an interpreter at each end: one who **sings** the steps as tones, and one who hears the tones and turns them back into steps. The first is a **mo**dulator, the second a **dem**odulator. Both in one box: **modem**.
+
+(Older people remember the whistling when they went online: that was the singing.)
+
+### This question
+Digital ↔ analog → **Modem**. Option **(D)**.
+
+### Why not the others
+- **(A) Router** is the main trap: the box at home is often both. *Router* = finds the **route** between networks (home ↔ internet).
+- **(B) Switch**: joins devices inside **one** network.
+- **(C) Repeater**: makes a tired signal strong again and passes it on. It translates nothing.
+
+### Which box works where?
+| Box | Layer | Looks at |
+|---|---|---|
+| repeater, hub | 1 | nothing |
+| switch, bridge | 2 | MAC |
+| router | 3 | IP |
+| gateway | up to 7 | translates between different systems |
+
+### In your field
+*PLCC* (power line carrier communication) sends messages on the high-voltage line itself: a modem there too, with a wave trap.
+
+```remember
+**MO**dulate + **DEM**odulate. Router = route. Switch = inside.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-091', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101673,11 +105239,79 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'What does DNS do?', 'What does DNS do?
-', '**Idea:** **DNS** (Domain Name System) looks up the IP address for a name. **SMTP** sends email; **HTTPS** encrypts web pages.
+', '**Answer: (C) Turns website names into IP addresses.**
+
+### The idea, as a story
+You want to call Ravi. You know his **name**, but the phone needs a **number**. So you look in the contacts. On the internet it''s the same: people remember *google.com*, machines need 142.250.x.x. The contact list of the whole internet is **DNS**: *Domain Name System* (Paul Mockapetris, 1983).
+
+### This question
+Name → IP address → **(C)**.
+
+### Why not the others
+- **(B) Assigns MAC addresses**: they''re given by the maker of the card. The main trap is a cousin: **DHCP** gives out **IP** addresses to the devices of a network.
+- **(D) Sends email**: SMTP.
+- **(A) Encrypts**: HTTPS (TLS).
+
+### What happens when you type an address?
+1. Your computer asks the DNS server: "What number has this name?"
+2. Answer: the IP address (kept for a while in the cache).
+3. The browser opens a connection to it (TCP), then asks for the page (HTTP).
+
+If the DNS is down, "the internet is dead", though all cables work.
+
+### Protocols in one list
+| | Does | Port |
+|---|---|---|
+| HTTP / HTTPS | web pages | 80 / 443 |
+| SMTP | **send** mail | 25 |
+| POP3, IMAP | **fetch** mail | 110, 143 |
+| FTP | files | 21 |
+| **DNS** | **names** | **53** |
+
+### Endings
+.in India, .gov government, .edu education, .org organisation.
+
+```remember
+**DNS** = contact list of the internet: name → number.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-092', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'What does DNS do?'), stem_md = 'What does DNS do?
-', solution_md = '**Idea:** **DNS** (Domain Name System) looks up the IP address for a name. **SMTP** sends email; **HTTPS** encrypts web pages.
+', solution_md = '**Answer: (C) Turns website names into IP addresses.**
+
+### The idea, as a story
+You want to call Ravi. You know his **name**, but the phone needs a **number**. So you look in the contacts. On the internet it''s the same: people remember *google.com*, machines need 142.250.x.x. The contact list of the whole internet is **DNS**: *Domain Name System* (Paul Mockapetris, 1983).
+
+### This question
+Name → IP address → **(C)**.
+
+### Why not the others
+- **(B) Assigns MAC addresses**: they''re given by the maker of the card. The main trap is a cousin: **DHCP** gives out **IP** addresses to the devices of a network.
+- **(D) Sends email**: SMTP.
+- **(A) Encrypts**: HTTPS (TLS).
+
+### What happens when you type an address?
+1. Your computer asks the DNS server: "What number has this name?"
+2. Answer: the IP address (kept for a while in the cache).
+3. The browser opens a connection to it (TCP), then asks for the page (HTTP).
+
+If the DNS is down, "the internet is dead", though all cables work.
+
+### Protocols in one list
+| | Does | Port |
+|---|---|---|
+| HTTP / HTTPS | web pages | 80 / 443 |
+| SMTP | **send** mail | 25 |
+| POP3, IMAP | **fetch** mail | 110, 143 |
+| FTP | files | 21 |
+| **DNS** | **names** | **53** |
+
+### Endings
+.in India, .gov government, .edu education, .org organisation.
+
+```remember
+**DNS** = contact list of the internet: name → number.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-092', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101703,11 +105337,63 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A special value placed at the end of data to show that the input is over (for example, −1) is called a:', 'A special value placed at the end of data to show that the input is over (for example, −1) is called a:
-', '**Idea:** a **sentinel** marks an important state, such as the end of the data. A **flag** is a bit set when some condition happens.
+', '**Answer: (B) Sentinel.**
+
+### The idea, as a story
+A *sentinel* is a **guard** at the gate. Data comes in one after another: marks of students: 45, 67, 82, ... The program doesn''t know how many there will be. So one agrees: when **−1** comes, it''s over. −1 can never be a mark, so there''s no mix-up. The guard stands at the end of the row.
+
+### This question
+A special value at the end → **Sentinel**. Option **(B)**.
+
+### Why not the others
+- **(C) Flag** is the main trap: a flag is a variable that is **raised** when something has happened: *found = true*. You know the flags of the 8085: zero, carry, sign. A flag stands **beside** the data, a sentinel stands **in** the row.
+- **(A) Parity bit**: extra bit to find errors: makes the number of ones even or odd.
+- **(D) Pointer**: holds an **address**.
+
+### Where do you meet sentinels?
+- In C a text ends with `\0`.
+- A linked list ends with *NULL*.
+- *EOF* at the end of a file.
+
+### Choose it well
+It must be a value that can **never** be real. For temperatures −1 would be bad: in Tawang it''s possible. Take −999.
+
+### In a loop
+Read → is it −1? → no: add, read again; yes: stop. Read once **before** the loop, otherwise −1 is added too: a classical mistake.
+
+```remember
+Guard at the end of the row = **sentinel**. Flag = raised beside it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-093', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A special value placed at the end of data to show that the input is over (for example, −1) is called a:'), stem_md = 'A special value placed at the end of data to show that the input is over (for example, −1) is called a:
-', solution_md = '**Idea:** a **sentinel** marks an important state, such as the end of the data. A **flag** is a bit set when some condition happens.
+', solution_md = '**Answer: (B) Sentinel.**
+
+### The idea, as a story
+A *sentinel* is a **guard** at the gate. Data comes in one after another: marks of students: 45, 67, 82, ... The program doesn''t know how many there will be. So one agrees: when **−1** comes, it''s over. −1 can never be a mark, so there''s no mix-up. The guard stands at the end of the row.
+
+### This question
+A special value at the end → **Sentinel**. Option **(B)**.
+
+### Why not the others
+- **(C) Flag** is the main trap: a flag is a variable that is **raised** when something has happened: *found = true*. You know the flags of the 8085: zero, carry, sign. A flag stands **beside** the data, a sentinel stands **in** the row.
+- **(A) Parity bit**: extra bit to find errors: makes the number of ones even or odd.
+- **(D) Pointer**: holds an **address**.
+
+### Where do you meet sentinels?
+- In C a text ends with `\0`.
+- A linked list ends with *NULL*.
+- *EOF* at the end of a file.
+
+### Choose it well
+It must be a value that can **never** be real. For temperatures −1 would be bad: in Tawang it''s possible. Take −999.
+
+### In a loop
+Read → is it −1? → no: add, read again; yes: stop. Read once **before** the loop, otherwise −1 is added too: a classical mistake.
+
+```remember
+Guard at the end of the row = **sentinel**. Flag = raised beside it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-093', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101733,11 +105419,79 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which picture method records and analyses how data moves through an existing or planned system?', 'Which picture method records and analyses how data moves through an existing or planned system?
-', '**Idea:** a **data flow diagram (DFD)**. A **flowchart** shows the steps of one program.
+', '**Answer: (A) Data flow diagram.**
+
+### The idea
+Two different questions about an office:
+
+- "**Where** do the papers go?" From the counter to the clerk, to the file, to the officer. → **data flow diagram**
+- "**In what order** are things done? If yes ..., if no ...?" → **flowchart**
+
+### This question, step by step
+1. *How **data moves** through a **system*** → **data flow diagram**, DFD. Option **(A)**.
+
+### Why not the others
+- **(B) Flowchart** is the main trap, for it has *flow* too. It shows **steps and decisions** of one program; a DFD has no "if" and no loop.
+- **(C) Gantt chart**: bars on a time line: who works from when to when in a project.
+- **(D) Pie chart**: parts of a whole.
+
+### The signs
+| DFD | Flowchart |
+|---|---|
+| circle: process | oval: start, stop |
+| arrow: data | rectangle: step |
+| two lines: store | **diamond: decision** |
+| square: outside person | parallelogram: input, output |
+
+### Levels
+Level 0 = *context diagram*: the whole system is one single bubble. Level 1, 2: look inside. Like zooming in on a map.
+
+### When is it used?
+At the beginning, in **system analysis**, to understand the old system or plan the new one. The question''s words *existing or planned* come from there.
+
+Other plan pictures: *PERT / CPM* (which task waits for which), *ER diagram* (tables of a database).
+
+```remember
+Data moves = **DFD**. Steps with yes/no = **flowchart**. Time bars = Gantt.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-094', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which picture method records and analyses how data moves through an existing or planned system?'), stem_md = 'Which picture method records and analyses how data moves through an existing or planned system?
-', solution_md = '**Idea:** a **data flow diagram (DFD)**. A **flowchart** shows the steps of one program.
+', solution_md = '**Answer: (A) Data flow diagram.**
+
+### The idea
+Two different questions about an office:
+
+- "**Where** do the papers go?" From the counter to the clerk, to the file, to the officer. → **data flow diagram**
+- "**In what order** are things done? If yes ..., if no ...?" → **flowchart**
+
+### This question, step by step
+1. *How **data moves** through a **system*** → **data flow diagram**, DFD. Option **(A)**.
+
+### Why not the others
+- **(B) Flowchart** is the main trap, for it has *flow* too. It shows **steps and decisions** of one program; a DFD has no "if" and no loop.
+- **(C) Gantt chart**: bars on a time line: who works from when to when in a project.
+- **(D) Pie chart**: parts of a whole.
+
+### The signs
+| DFD | Flowchart |
+|---|---|
+| circle: process | oval: start, stop |
+| arrow: data | rectangle: step |
+| two lines: store | **diamond: decision** |
+| square: outside person | parallelogram: input, output |
+
+### Levels
+Level 0 = *context diagram*: the whole system is one single bubble. Level 1, 2: look inside. Like zooming in on a map.
+
+### When is it used?
+At the beginning, in **system analysis**, to understand the old system or plan the new one. The question''s words *existing or planned* come from there.
+
+Other plan pictures: *PERT / CPM* (which task waits for which), *ER diagram* (tables of a database).
+
+```remember
+Data moves = **DFD**. Steps with yes/no = **flowchart**. Time bars = Gantt.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-094', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101763,11 +105517,79 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'A program that translates the whole source program at once is a:', 'A program that translates the whole source program at once is a:
-', '**Idea:** **compiler** — whole program; **interpreter** — one line at a time; **assembler** — assembly language to machine code.
+', '**Answer: (D) Compiler.**
+
+### The idea, as a story
+A speech in Japanese. Two ways to translate:
+
+- The **translator** takes the whole text home, works, and brings the finished Assamese book. It took long, but then everybody reads fast. → **compiler**
+- The **interpreter** stands beside the speaker: a sentence, translated, a sentence, translated. You start at once, but it''s always slower. → **interpreter**
+
+### This question
+*Whole program at once* → **Compiler**. Option **(D)**.
+
+### Why not the others
+- **(A) Interpreter**: line by line. The main trap.
+- **(B) Assembler**: translates **assembly** language (MOV A, B) into machine code.
+- **(C) Loader**: carries the finished program into the memory. It translates nothing.
+
+### Compare
+| | Compiler | Interpreter |
+|---|---|---|
+| errors | all in a list at the end | stops at the **first** |
+| running | fast | slow |
+| makes a file (.exe)? | yes | no |
+| examples | C, C++ | Python, JavaScript |
+
+**Java** does both: compiled to *bytecode*, then run by the JVM.
+
+### The whole way of a program
+source code → **compiler** → object code → **linker** (joins the libraries) → **loader** → runs
+
+### Levels of language
+machine (0, 1) → assembly (mnemonics) → high-level (C, Java) → 4GL (SQL)
+
+```remember
+Whole book = **compiler**. Sentence by sentence = **interpreter**. MOV = assembler.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-095', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A program that translates the whole source program at once is a:'), stem_md = 'A program that translates the whole source program at once is a:
-', solution_md = '**Idea:** **compiler** — whole program; **interpreter** — one line at a time; **assembler** — assembly language to machine code.
+', solution_md = '**Answer: (D) Compiler.**
+
+### The idea, as a story
+A speech in Japanese. Two ways to translate:
+
+- The **translator** takes the whole text home, works, and brings the finished Assamese book. It took long, but then everybody reads fast. → **compiler**
+- The **interpreter** stands beside the speaker: a sentence, translated, a sentence, translated. You start at once, but it''s always slower. → **interpreter**
+
+### This question
+*Whole program at once* → **Compiler**. Option **(D)**.
+
+### Why not the others
+- **(A) Interpreter**: line by line. The main trap.
+- **(B) Assembler**: translates **assembly** language (MOV A, B) into machine code.
+- **(C) Loader**: carries the finished program into the memory. It translates nothing.
+
+### Compare
+| | Compiler | Interpreter |
+|---|---|---|
+| errors | all in a list at the end | stops at the **first** |
+| running | fast | slow |
+| makes a file (.exe)? | yes | no |
+| examples | C, C++ | Python, JavaScript |
+
+**Java** does both: compiled to *bytecode*, then run by the JVM.
+
+### The whole way of a program
+source code → **compiler** → object code → **linker** (joins the libraries) → **loader** → runs
+
+### Levels of language
+machine (0, 1) → assembly (mnemonics) → high-level (C, Java) → 4GL (SQL)
+
+```remember
+Whole book = **compiler**. Sentence by sentence = **interpreter**. MOV = assembler.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-095', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101793,11 +105615,75 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Malware that spreads by itself across a network, without attaching to a file, is a:', 'Malware that spreads by itself across a network, without attaching to a file, is a:
-', '**Idea:** a **worm** spreads on its own. A **virus** needs a host file; a **trojan** pretends to be useful software.
+', '**Answer: (C) Worm.**
+
+### The idea, as a story
+Think of three pests:
+
+- A **virus** can''t walk. It sits in a file and waits until **you** carry it on: you open the attachment. Like a flu, which needs a body.
+- A **worm** crawls by itself. It finds a hole in the network and creeps from computer to computer, while you sleep.
+- A **Trojan** is a gift with soldiers inside, like the wooden horse before Troy: "free game!"
+
+### This question
+*By itself, without a file* → **Worm**. Option **(C)**.
+
+### Why not the others
+- **(D) Virus** is the main trap: people call everything a virus. It needs a **host file**.
+- **(A) Trojan**: doesn''t copy itself at all; **you** let it in.
+- **(B) Spyware**: watches: passwords, keys (*keylogger*).
+
+### More members
+| Name | Does |
+|---|---|
+| **ransomware** | locks your files, wants money: *WannaCry*, 2017 (it spread as a worm) |
+| adware | shows advertisements |
+| rootkit | hides deep in the system |
+| **phishing** | no program: a false mail or page that asks for your password |
+
+### For our branch
+**Stuxnet** (2010): a worm that crept into the control of centrifuges in Iran and destroyed them, while the screens showed "all normal". Since then every substation with SCADA has to think about security.
+
+First internet worm: *Morris worm*, 1988.
+
+```remember
+**Worm walks alone**, virus needs a **host**, trojan needs **your trust**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-096', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Malware that spreads by itself across a network, without attaching to a file, is a:'), stem_md = 'Malware that spreads by itself across a network, without attaching to a file, is a:
-', solution_md = '**Idea:** a **worm** spreads on its own. A **virus** needs a host file; a **trojan** pretends to be useful software.
+', solution_md = '**Answer: (C) Worm.**
+
+### The idea, as a story
+Think of three pests:
+
+- A **virus** can''t walk. It sits in a file and waits until **you** carry it on: you open the attachment. Like a flu, which needs a body.
+- A **worm** crawls by itself. It finds a hole in the network and creeps from computer to computer, while you sleep.
+- A **Trojan** is a gift with soldiers inside, like the wooden horse before Troy: "free game!"
+
+### This question
+*By itself, without a file* → **Worm**. Option **(C)**.
+
+### Why not the others
+- **(D) Virus** is the main trap: people call everything a virus. It needs a **host file**.
+- **(A) Trojan**: doesn''t copy itself at all; **you** let it in.
+- **(B) Spyware**: watches: passwords, keys (*keylogger*).
+
+### More members
+| Name | Does |
+|---|---|
+| **ransomware** | locks your files, wants money: *WannaCry*, 2017 (it spread as a worm) |
+| adware | shows advertisements |
+| rootkit | hides deep in the system |
+| **phishing** | no program: a false mail or page that asks for your password |
+
+### For our branch
+**Stuxnet** (2010): a worm that crept into the control of centrifuges in Iran and destroyed them, while the screens showed "all normal". Since then every substation with SCADA has to think about security.
+
+First internet worm: *Morris worm*, 1988.
+
+```remember
+**Worm walks alone**, virus needs a **host**, trojan needs **your trust**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-096', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101823,11 +105709,81 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'SIM in a mobile phone stands for:', 'SIM in a mobile phone stands for:
-', '**Idea:** **Subscriber Identity Module**. APDCL asked this in 2023.
+', '**Answer: (B) Subscriber Identity Module.**
+
+### The idea
+You buy a new phone, put in the old small card, and your number is there. So the number doesn''t live in the phone but in the card. The card tells the network **who the customer is**. The customer of a telephone company is called a **subscriber**.
+
+### This question, step by step
+1. **S**ubscriber **I**dentity **M**odule. Option **(B)**.
+
+### Why not the others
+- **(A) Secure Identity Module** is the main trap: it **is** secure, and it sounds modern.
+- **(C) System Information Module**: no.
+- **(D) Subscriber Integrated Memory**: first word right, then wrong. Read every word to the end.
+
+### What''s on the card?
+- **IMSI**: your number in the world''s network, 15 digits
+- a secret key, with which the card proves who it is
+- a few contacts, SMS
+
+It''s a tiny computer. **eSIM**: the same, soldered into the phone.
+
+### Relatives
+| Short | Long | Belongs to |
+|---|---|---|
+| **IMEI** | International Mobile Equipment Identity | the **phone** (`*#06#`) |
+| PUK | Personal Unblocking Key | after 3 wrong PINs |
+| GSM | Global System for Mobile communications | network |
+| CDMA | Code Division Multiple Access | network |
+| OTP | One-Time Password | |
+
+IMEI = the **device**, SIM = the **person**. A stolen phone is blocked by its IMEI (portal *Sanchar Saathi*).
+
+APDCL asked this in 2023.
+
+```remember
+The **S**ubscriber''s identity: **SIM**. The phone''s identity: **IMEI**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-097', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'SIM in a mobile phone stands for:'), stem_md = 'SIM in a mobile phone stands for:
-', solution_md = '**Idea:** **Subscriber Identity Module**. APDCL asked this in 2023.
+', solution_md = '**Answer: (B) Subscriber Identity Module.**
+
+### The idea
+You buy a new phone, put in the old small card, and your number is there. So the number doesn''t live in the phone but in the card. The card tells the network **who the customer is**. The customer of a telephone company is called a **subscriber**.
+
+### This question, step by step
+1. **S**ubscriber **I**dentity **M**odule. Option **(B)**.
+
+### Why not the others
+- **(A) Secure Identity Module** is the main trap: it **is** secure, and it sounds modern.
+- **(C) System Information Module**: no.
+- **(D) Subscriber Integrated Memory**: first word right, then wrong. Read every word to the end.
+
+### What''s on the card?
+- **IMSI**: your number in the world''s network, 15 digits
+- a secret key, with which the card proves who it is
+- a few contacts, SMS
+
+It''s a tiny computer. **eSIM**: the same, soldered into the phone.
+
+### Relatives
+| Short | Long | Belongs to |
+|---|---|---|
+| **IMEI** | International Mobile Equipment Identity | the **phone** (`*#06#`) |
+| PUK | Personal Unblocking Key | after 3 wrong PINs |
+| GSM | Global System for Mobile communications | network |
+| CDMA | Code Division Multiple Access | network |
+| OTP | One-Time Password | |
+
+IMEI = the **device**, SIM = the **person**. A stolen phone is blocked by its IMEI (portal *Sanchar Saathi*).
+
+APDCL asked this in 2023.
+
+```remember
+The **S**ubscriber''s identity: **SIM**. The phone''s identity: **IMEI**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-097', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101853,11 +105809,81 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which form of iron has the least carbon and is the purest commercial iron?', 'Which form of iron has the least carbon and is the purest commercial iron?
-', '**Idea:** **wrought iron** (under about 0.1% carbon). Cast iron has 2–4% and is brittle; pig iron, straight from the blast furnace, about 4%.
+', '**Answer: (A) Wrought iron.**
+
+### The idea
+Iron from the furnace is full of **carbon** from the coke. Carbon makes iron hard, but **brittle**, like glass. The more one burns it out, the softer and tougher the iron gets. So only one number matters: percent of carbon.
+
+| Iron | Carbon | Behaves |
+|---|---|---|
+| **pig iron** | about 4% | raw, from the blast furnace |
+| **cast iron** | 2 to 4% | hard, breaks |
+| **steel** | 0.1 to 2% | strong |
+| **wrought iron** | **below 0.1%** | soft, can be forged |
+
+### This question, step by step
+1. Least carbon = purest → **wrought iron**. Option **(A)**.
+
+### Why not the others
+- **(D) Steel** is the main trap: the "best" iron. But best isn''t purest: a little carbon is needed for the strength.
+- **(C) Pig iron**: the **most** impure.
+- **(B) Cast iron**: re-melted pig iron.
+
+*Wrought* is an old past form of *work*: iron worked with the hammer.
+
+### Seen in daily life
+- cast iron: manhole covers, stoves, old motor frames
+- wrought iron: chains, gates, blacksmith''s work
+- steel: rails, bridges
+
+### Wonder of Delhi
+The **Iron Pillar** at Mehrauli, from the Gupta time, 1,600 years old, almost no rust: very pure iron with phosphorus.
+
+### In your subject
+Pure soft iron: easy to magnetise, small hysteresis. Transformer cores: iron with 3 to 4% **silicon**.
+
+```remember
+Carbon falls: **pig → cast → steel → wrought** (purest).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-098', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which form of iron has the least carbon and is the purest commercial iron?'), stem_md = 'Which form of iron has the least carbon and is the purest commercial iron?
-', solution_md = '**Idea:** **wrought iron** (under about 0.1% carbon). Cast iron has 2–4% and is brittle; pig iron, straight from the blast furnace, about 4%.
+', solution_md = '**Answer: (A) Wrought iron.**
+
+### The idea
+Iron from the furnace is full of **carbon** from the coke. Carbon makes iron hard, but **brittle**, like glass. The more one burns it out, the softer and tougher the iron gets. So only one number matters: percent of carbon.
+
+| Iron | Carbon | Behaves |
+|---|---|---|
+| **pig iron** | about 4% | raw, from the blast furnace |
+| **cast iron** | 2 to 4% | hard, breaks |
+| **steel** | 0.1 to 2% | strong |
+| **wrought iron** | **below 0.1%** | soft, can be forged |
+
+### This question, step by step
+1. Least carbon = purest → **wrought iron**. Option **(A)**.
+
+### Why not the others
+- **(D) Steel** is the main trap: the "best" iron. But best isn''t purest: a little carbon is needed for the strength.
+- **(C) Pig iron**: the **most** impure.
+- **(B) Cast iron**: re-melted pig iron.
+
+*Wrought* is an old past form of *work*: iron worked with the hammer.
+
+### Seen in daily life
+- cast iron: manhole covers, stoves, old motor frames
+- wrought iron: chains, gates, blacksmith''s work
+- steel: rails, bridges
+
+### Wonder of Delhi
+The **Iron Pillar** at Mehrauli, from the Gupta time, 1,600 years old, almost no rust: very pure iron with phosphorus.
+
+### In your subject
+Pure soft iron: easy to magnetise, small hysteresis. Transformer cores: iron with 3 to 4% **silicon**.
+
+```remember
+Carbon falls: **pig → cast → steel → wrought** (purest).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-098', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101883,11 +105909,69 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Galinstan, an alloy that stays liquid at room temperature, is made of:', 'Galinstan, an alloy that stays liquid at room temperature, is made of:
-', '**Idea:** **Ga + In + Sn** (''stan'' from *stannum*, tin). It replaces mercury in some thermometers.
+', '**Answer: (D) Gallium, indium and tin.**
+
+### The idea
+The name is the recipe. Cut it: **Gal** + **in** + **stan**:
+
+- *gal* = **gal**lium
+- *in* = **in**dium
+- *stan* = ***stan**num*, Latin for **tin** (sign **Sn**!)
+
+### This question, step by step
+1. Gallium + indium + tin. Option **(D)**.
+2. It stays liquid down to about −19 °C.
+
+### Why not the others
+- **(A) ... and thallium**: the main trap: gallium, indium, thallium stand below each other in the periodic table (group 13). But *stan* isn''t *thal*.
+- **(B) Gallium, iron and tin**: *in* read as *iron*.
+- **(C) Germanium**: *gal* isn''t *ger*.
+
+### What is it good for?
+**Mercury** is poison: a broken thermometer gives off vapour. The *Minamata Convention* (2013) wants to end its use. Galinstan can replace it in fever thermometers. It also cools fast computer chips, for it conducts heat much better than water.
+
+### Metals that are liquid
+At room temperature only **mercury** (−39 °C). **Gallium** melts at 29.8 °C: in your **hand**! Caesium at 28.4 °C. In an Assam summer both would be liquid on the table.
+
+### Latin names behind the signs
+Sn *stannum* tin, Pb *plumbum* lead (**plumb**er!), Fe *ferrum*, Cu *cuprum*, Ag *argentum*, Au *aurum*, Hg *hydrargyrum*, W *wolfram*.
+
+```remember
+**Gal-in-stan** = gallium, indium, *stannum* (tin). Mercury''s harmless cousin.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-099', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Galinstan, an alloy that stays liquid at room temperature, is made of:'), stem_md = 'Galinstan, an alloy that stays liquid at room temperature, is made of:
-', solution_md = '**Idea:** **Ga + In + Sn** (''stan'' from *stannum*, tin). It replaces mercury in some thermometers.
+', solution_md = '**Answer: (D) Gallium, indium and tin.**
+
+### The idea
+The name is the recipe. Cut it: **Gal** + **in** + **stan**:
+
+- *gal* = **gal**lium
+- *in* = **in**dium
+- *stan* = ***stan**num*, Latin for **tin** (sign **Sn**!)
+
+### This question, step by step
+1. Gallium + indium + tin. Option **(D)**.
+2. It stays liquid down to about −19 °C.
+
+### Why not the others
+- **(A) ... and thallium**: the main trap: gallium, indium, thallium stand below each other in the periodic table (group 13). But *stan* isn''t *thal*.
+- **(B) Gallium, iron and tin**: *in* read as *iron*.
+- **(C) Germanium**: *gal* isn''t *ger*.
+
+### What is it good for?
+**Mercury** is poison: a broken thermometer gives off vapour. The *Minamata Convention* (2013) wants to end its use. Galinstan can replace it in fever thermometers. It also cools fast computer chips, for it conducts heat much better than water.
+
+### Metals that are liquid
+At room temperature only **mercury** (−39 °C). **Gallium** melts at 29.8 °C: in your **hand**! Caesium at 28.4 °C. In an Assam summer both would be liquid on the table.
+
+### Latin names behind the signs
+Sn *stannum* tin, Pb *plumbum* lead (**plumb**er!), Fe *ferrum*, Cu *cuprum*, Ag *argentum*, Au *aurum*, Hg *hydrargyrum*, W *wolfram*.
+
+```remember
+**Gal-in-stan** = gallium, indium, *stannum* (tin). Mercury''s harmless cousin.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-099', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101913,11 +105997,71 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which alloy is used for the heating elements of electric heaters and irons?', 'Which alloy is used for the heating elements of electric heaters and irons?
-', '**Idea:** **nichrome** (nickel + chromium) has high resistance and does not oxidise easily when hot.
+', '**Answer: (C) Nichrome.**
+
+### The idea
+A heater needs a wire that gets red-hot in **air**, for years, and doesn''t burn away. Three wishes:
+
+1. high **resistivity** (much heat in a short wire): about 60 times copper
+2. doesn''t **oxidise**: chromium makes a thin tight skin that protects it
+3. high melting point: about 1400 °C
+
+### This question, step by step
+1. **Nichrome** = nickel (about 80%) + chromium (20%). Option **(C)**.
+
+### Why not the others
+- **(B) German silver** (copper, zinc, nickel) is the main trap: also a resistance wire, for rheostats; it can''t stand red heat.
+- **(A) Solder** (tin + lead) melts already at about 183 °C: just the opposite use.
+- **(D) Duralumin** (aluminium + copper ...): light and strong: aeroplanes.
+
+### Which wire for which job?
+| Job | Material | Why |
+|---|---|---|
+| heater | nichrome, Kanthal | hot in air |
+| bulb filament | tungsten | melts at 3422 °C, but only **without** air |
+| standard resistor, shunt | **manganin**, constantan | resistance doesn''t change with heat |
+| fuse | tin-lead, silver, copper | melts at the right time |
+
+### A sum
+1000 W at 230 V: $R = \dfrac{V^2}P = 53\,\Omega$. With a wire of 0.4 mm thickness: some 6 m, wound into a coil. With copper it would be nearly 400 m!
+
+```remember
+Heater = **ni**ckel + **chrome**: high ρ, no rust when red-hot.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-100', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which alloy is used for the heating elements of electric heaters and irons?'), stem_md = 'Which alloy is used for the heating elements of electric heaters and irons?
-', solution_md = '**Idea:** **nichrome** (nickel + chromium) has high resistance and does not oxidise easily when hot.
+', solution_md = '**Answer: (C) Nichrome.**
+
+### The idea
+A heater needs a wire that gets red-hot in **air**, for years, and doesn''t burn away. Three wishes:
+
+1. high **resistivity** (much heat in a short wire): about 60 times copper
+2. doesn''t **oxidise**: chromium makes a thin tight skin that protects it
+3. high melting point: about 1400 °C
+
+### This question, step by step
+1. **Nichrome** = nickel (about 80%) + chromium (20%). Option **(C)**.
+
+### Why not the others
+- **(B) German silver** (copper, zinc, nickel) is the main trap: also a resistance wire, for rheostats; it can''t stand red heat.
+- **(A) Solder** (tin + lead) melts already at about 183 °C: just the opposite use.
+- **(D) Duralumin** (aluminium + copper ...): light and strong: aeroplanes.
+
+### Which wire for which job?
+| Job | Material | Why |
+|---|---|---|
+| heater | nichrome, Kanthal | hot in air |
+| bulb filament | tungsten | melts at 3422 °C, but only **without** air |
+| standard resistor, shunt | **manganin**, constantan | resistance doesn''t change with heat |
+| fuse | tin-lead, silver, copper | melts at the right time |
+
+### A sum
+1000 W at 230 V: $R = \dfrac{V^2}P = 53\,\Omega$. With a wire of 0.4 mm thickness: some 6 m, wound into a coil. With copper it would be nearly 400 m!
+
+```remember
+Heater = **ni**ckel + **chrome**: high ρ, no rust when red-hot.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-100', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101943,11 +106087,87 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Bronze is an alloy of copper and:', 'Bronze is an alloy of copper and:
-', '**Idea:** bronze = copper + **tin**. Brass = copper + **zinc**. German silver = copper + zinc + nickel (no silver).
+', '**Answer: (B) Tin.**
+
+### The idea
+Alloys of copper are like tea: copper is the water, and what you add gives the name.
+
+| Added | Name |
+|---|---|
+| **tin** | **bronze** |
+| **zinc** | **brass** |
+| zinc + nickel | German silver |
+| tin (more: about 22%) | **bell metal** (*kanh*) |
+| nickel | constantan, coins |
+
+### This question, step by step
+1. Bronze = copper + **tin**. Option **(B)**.
+
+### Why not the others
+- **(C) Zinc** gives brass: the main trap: the two are always mixed.
+- **(D) Nickel**: cupro-nickel.
+- **(A) Lead**: with tin: solder.
+
+### A help
+Bra**ss** and **z**inc both hiss: ss, z. Bronze is the medal for the **t**hird place: **t**in.
+
+### Why did bronze give an age its name?
+Copper alone is soft. With one tenth tin it becomes hard enough for swords. The *Bronze Age* (from about 3300 BC): the **Harappans** cast the *Dancing Girl* of Mohenjo-daro of it. Iron came later.
+
+### In Assam
+- **Sarthebari** (Barpeta): **bell metal** (*kanh*): copper + tin
+- **Hajo**: **brass** (*pital*): copper + zinc
+
+APSC likes this pair.
+
+### Electrical
+Phosphor bronze: springs and brush holders. Brass: terminals of plugs and lamp holders.
+
+```remember
+**Bronze: tin. Brass: zinc.** Sarthebari *kanh* (tin), Hajo *pital* (zinc).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-101', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Bronze is an alloy of copper and:'), stem_md = 'Bronze is an alloy of copper and:
-', solution_md = '**Idea:** bronze = copper + **tin**. Brass = copper + **zinc**. German silver = copper + zinc + nickel (no silver).
+', solution_md = '**Answer: (B) Tin.**
+
+### The idea
+Alloys of copper are like tea: copper is the water, and what you add gives the name.
+
+| Added | Name |
+|---|---|
+| **tin** | **bronze** |
+| **zinc** | **brass** |
+| zinc + nickel | German silver |
+| tin (more: about 22%) | **bell metal** (*kanh*) |
+| nickel | constantan, coins |
+
+### This question, step by step
+1. Bronze = copper + **tin**. Option **(B)**.
+
+### Why not the others
+- **(C) Zinc** gives brass: the main trap: the two are always mixed.
+- **(D) Nickel**: cupro-nickel.
+- **(A) Lead**: with tin: solder.
+
+### A help
+Bra**ss** and **z**inc both hiss: ss, z. Bronze is the medal for the **t**hird place: **t**in.
+
+### Why did bronze give an age its name?
+Copper alone is soft. With one tenth tin it becomes hard enough for swords. The *Bronze Age* (from about 3300 BC): the **Harappans** cast the *Dancing Girl* of Mohenjo-daro of it. Iron came later.
+
+### In Assam
+- **Sarthebari** (Barpeta): **bell metal** (*kanh*): copper + tin
+- **Hajo**: **brass** (*pital*): copper + zinc
+
+APSC likes this pair.
+
+### Electrical
+Phosphor bronze: springs and brush holders. Brass: terminals of plugs and lamp holders.
+
+```remember
+**Bronze: tin. Brass: zinc.** Sarthebari *kanh* (tin), Hajo *pital* (zinc).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-101', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -101973,11 +106193,69 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Temporary hardness of water is caused by:', 'Temporary hardness of water is caused by:
-', '**Idea:** **bicarbonates** → temporary, removed by **boiling**. Sulphates and chlorides → permanent, removed by washing soda or ion exchange.
+', '**Answer: (A) Bicarbonates of calcium and magnesium.**
+
+### The idea
+Rain runs over limestone and takes a bit of it along. With the carbon dioxide of the air it dissolves as **bicarbonate**: $\mathrm{Ca(HCO_3)_2}$. If you **boil** the water, the gas goes off again, and the lime falls out as white scale in the kettle. The hardness is gone: it was only **temporary**.
+
+$$\mathrm{Ca(HCO_3)_2 \to CaCO_3\downarrow + H_2O + CO_2\uparrow}$$
+
+### This question, step by step
+1. Temporary = goes away by boiling = **bicarbonates of calcium and magnesium**. Option **(A)**.
+
+### Why not the others
+- **(B) Sulphates of calcium and magnesium** (and chlorides): **permanent** hardness. The main trap. Boiling doesn''t help.
+- **(C) Sodium and potassium**: their salts don''t make water hard at all.
+- **(D) Iron and zinc**: iron makes brown spots, not hardness.
+
+### How do you notice hard water?
+Soap doesn''t foam: calcium catches the soap and makes grey scum.
+
+### How to remove
+| Kind | By |
+|---|---|
+| temporary | **boiling**; lime (Clark''s method) |
+| permanent | washing **soda**, zeolite, **ion exchange** |
+
+### For power stations
+In the boiler scale lies on the tubes like a blanket: heat can''t pass, the tube gets too hot and bursts. So feed water is softened and *demineralised*. In Assam groundwater the greater trouble is iron, arsenic and fluoride.
+
+```remember
+Gone after boiling → **bi**carbonate. **S**ulphate, chloride **s**tay.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-102', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Temporary hardness of water is caused by:'), stem_md = 'Temporary hardness of water is caused by:
-', solution_md = '**Idea:** **bicarbonates** → temporary, removed by **boiling**. Sulphates and chlorides → permanent, removed by washing soda or ion exchange.
+', solution_md = '**Answer: (A) Bicarbonates of calcium and magnesium.**
+
+### The idea
+Rain runs over limestone and takes a bit of it along. With the carbon dioxide of the air it dissolves as **bicarbonate**: $\mathrm{Ca(HCO_3)_2}$. If you **boil** the water, the gas goes off again, and the lime falls out as white scale in the kettle. The hardness is gone: it was only **temporary**.
+
+$$\mathrm{Ca(HCO_3)_2 \to CaCO_3\downarrow + H_2O + CO_2\uparrow}$$
+
+### This question, step by step
+1. Temporary = goes away by boiling = **bicarbonates of calcium and magnesium**. Option **(A)**.
+
+### Why not the others
+- **(B) Sulphates of calcium and magnesium** (and chlorides): **permanent** hardness. The main trap. Boiling doesn''t help.
+- **(C) Sodium and potassium**: their salts don''t make water hard at all.
+- **(D) Iron and zinc**: iron makes brown spots, not hardness.
+
+### How do you notice hard water?
+Soap doesn''t foam: calcium catches the soap and makes grey scum.
+
+### How to remove
+| Kind | By |
+|---|---|
+| temporary | **boiling**; lime (Clark''s method) |
+| permanent | washing **soda**, zeolite, **ion exchange** |
+
+### For power stations
+In the boiler scale lies on the tubes like a blanket: heat can''t pass, the tube gets too hot and bursts. So feed water is softened and *demineralised*. In Assam groundwater the greater trouble is iron, arsenic and fluoride.
+
+```remember
+Gone after boiling → **bi**carbonate. **S**ulphate, chloride **s**tay.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-102', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102003,11 +106281,69 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Lactose intolerance is usually caused by a shortage of which enzyme?', 'Lactose intolerance is usually caused by a shortage of which enzyme?
-', '**Idea:** **lactase** breaks down **lactose**, the **sugar** in milk. Lactose is a sugar, not a fat.
+', '**Answer: (D) Lactase.**
+
+### The idea
+Watch the last letters:
+
+- ***-ose*** = a **sugar**: lact**ose**, gluc**ose**, fruct**ose**, sucr**ose**
+- ***-ase*** = an **enzyme**, scissors that cut: lact**ase**, lip**ase**, amyl**ase**
+
+So lact**ase** cuts lact**ose**. If the scissors are missing, the milk sugar goes uncut into the large intestine; bacteria eat it and make gas. Belly ache an hour after the glass of milk.
+
+### This question, step by step
+1. Lactose isn''t cut → **lactase** is short. Option **(D)**.
+
+### Why not the others
+- **(A) Lipase**: cuts **fat** (*lipos*).
+- **(B) Amylase**: cuts **starch**; it''s already in the spittle (*ptyalin*). The main trap: starch and sugar are near.
+- **(C) Pepsin**: cuts **protein** in the stomach.
+
+### Is it a disease?
+Not really. Babies have the enzyme; in most grown-up people of the world it becomes less. Peoples who kept cows for thousands of years have kept it. So it''s **no allergy** (that''s against the milk **protein**).
+
+### Why is curd often no problem?
+The bacteria have already turned much of the lactose into **lactic acid**. They did the cutting for you.
+
+### Lactose = glucose + galactose
+Sucrose (cane sugar) = glucose + fructose. Maltose = glucose + glucose.
+
+```remember
+**-ose** sugar, **-ase** scissors. Lact**ase** missing → lact**ose** trouble.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-103', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Lactose intolerance is usually caused by a shortage of which enzyme?'), stem_md = 'Lactose intolerance is usually caused by a shortage of which enzyme?
-', solution_md = '**Idea:** **lactase** breaks down **lactose**, the **sugar** in milk. Lactose is a sugar, not a fat.
+', solution_md = '**Answer: (D) Lactase.**
+
+### The idea
+Watch the last letters:
+
+- ***-ose*** = a **sugar**: lact**ose**, gluc**ose**, fruct**ose**, sucr**ose**
+- ***-ase*** = an **enzyme**, scissors that cut: lact**ase**, lip**ase**, amyl**ase**
+
+So lact**ase** cuts lact**ose**. If the scissors are missing, the milk sugar goes uncut into the large intestine; bacteria eat it and make gas. Belly ache an hour after the glass of milk.
+
+### This question, step by step
+1. Lactose isn''t cut → **lactase** is short. Option **(D)**.
+
+### Why not the others
+- **(A) Lipase**: cuts **fat** (*lipos*).
+- **(B) Amylase**: cuts **starch**; it''s already in the spittle (*ptyalin*). The main trap: starch and sugar are near.
+- **(C) Pepsin**: cuts **protein** in the stomach.
+
+### Is it a disease?
+Not really. Babies have the enzyme; in most grown-up people of the world it becomes less. Peoples who kept cows for thousands of years have kept it. So it''s **no allergy** (that''s against the milk **protein**).
+
+### Why is curd often no problem?
+The bacteria have already turned much of the lactose into **lactic acid**. They did the cutting for you.
+
+### Lactose = glucose + galactose
+Sucrose (cane sugar) = glucose + fructose. Maltose = glucose + glucose.
+
+```remember
+**-ose** sugar, **-ase** scissors. Lact**ase** missing → lact**ose** trouble.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-103', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102033,11 +106369,83 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which acid is present in curd?', 'Which acid is present in curd?
-', '**Idea:** curd — **lactic**; lemon — citric; tamarind — tartaric; vinegar — acetic; ant sting — formic.
+', '**Answer: (C) Lactic acid.**
+
+### The idea
+Mother puts a spoon of old curd into warm milk. In the spoon live millions of bacteria (*Lactobacillus*). At night they eat the milk **sugar** and give off **lactic acid**. The acid makes the milk protein (casein) clot. In the morning: curd, a bit sour.
+
+*Lac* = milk → *lactic*.
+
+### This question, step by step
+1. Curd → **lactic acid**. Option **(C)**.
+
+### Why not the others
+Each wrong option is another kitchen or garden:
+
+| Acid | Where |
+|---|---|
+| **lactic** | curd, sour milk; tired **muscles** |
+| citric (D) | lemon, orange (*citrus*) |
+| tartaric (A) | **tamarind**, grapes |
+| acetic (B) | vinegar |
+| malic | apple |
+| oxalic | spinach, tomato |
+| **formic** | **ant** sting, nettle (*formica* = ant) |
+| hydrochloric | stomach |
+| carbonic | soda water |
+
+The main trap is **citric**: "sour = lemon".
+
+### Two finger exercises
+- **Ant** bites, bee stings: acid → rub on baking **soda** (weak base). **Wasp**: the sting is alkaline → vinegar.
+- Why shouldn''t one keep curd or tamarind in brass or copper pots? The acid dissolves the metal: poison. So they are tinned inside (*kalai*).
+
+### Two more uses
+Curd grows quickly in summer, slowly in winter: bacteria like 30 to 40 °C.
+
+```remember
+**Lac**tic = milk/curd. **Citr**ic = lemon. **Form**ic = ant. **Tart**aric = tamarind.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-104', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which acid is present in curd?'), stem_md = 'Which acid is present in curd?
-', solution_md = '**Idea:** curd — **lactic**; lemon — citric; tamarind — tartaric; vinegar — acetic; ant sting — formic.
+', solution_md = '**Answer: (C) Lactic acid.**
+
+### The idea
+Mother puts a spoon of old curd into warm milk. In the spoon live millions of bacteria (*Lactobacillus*). At night they eat the milk **sugar** and give off **lactic acid**. The acid makes the milk protein (casein) clot. In the morning: curd, a bit sour.
+
+*Lac* = milk → *lactic*.
+
+### This question, step by step
+1. Curd → **lactic acid**. Option **(C)**.
+
+### Why not the others
+Each wrong option is another kitchen or garden:
+
+| Acid | Where |
+|---|---|
+| **lactic** | curd, sour milk; tired **muscles** |
+| citric (D) | lemon, orange (*citrus*) |
+| tartaric (A) | **tamarind**, grapes |
+| acetic (B) | vinegar |
+| malic | apple |
+| oxalic | spinach, tomato |
+| **formic** | **ant** sting, nettle (*formica* = ant) |
+| hydrochloric | stomach |
+| carbonic | soda water |
+
+The main trap is **citric**: "sour = lemon".
+
+### Two finger exercises
+- **Ant** bites, bee stings: acid → rub on baking **soda** (weak base). **Wasp**: the sting is alkaline → vinegar.
+- Why shouldn''t one keep curd or tamarind in brass or copper pots? The acid dissolves the metal: poison. So they are tinned inside (*kalai*).
+
+### Two more uses
+Curd grows quickly in summer, slowly in winter: bacteria like 30 to 40 °C.
+
+```remember
+**Lac**tic = milk/curd. **Citr**ic = lemon. **Form**ic = ant. **Tart**aric = tamarind.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-104', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102063,11 +106471,57 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Raman effect is:', 'The Raman effect is:
-', '**Idea:** in the Raman effect the scattered light **changes wavelength** (inelastic). **Rayleigh** scattering is elastic and makes the sky blue.
+', '**Answer: (B) Inelastic scattering of light by matter.**
+
+### The idea, as a story
+1921, on a ship in the Mediterranean. **C. V. Raman** looks at the deep blue of the sea. Everybody says: only the sky mirrored. He doesn''t believe it, takes a small prism out of his pocket and tests: the **water itself** scatters the light. At home in Calcutta he goes on. On **28 February 1928** he sees: a tiny part of the scattered light has another **colour** than before.
+
+Why? The light particle hits a molecule and leaves it some energy (or takes some). Like a ball that hits a **soft** thing: it comes back slower: *inelastic*. Less energy = longer wave = redder.
+
+### This question
+→ **Inelastic scattering**. Option **(B)**.
+
+### Why not the others
+- **(C) Elastic scattering** = **Rayleigh**: same colour as before; it makes the **sky** blue. The main trap.
+- **(A) Bending around an obstacle** = diffraction.
+- **(D) Total internal reflection**: optical fibre, diamond, mirage.
+
+### What is it good for?
+Each molecule takes its own portion of energy. So the changed colours are like a **fingerprint**: one finds drugs, false gems, poison in food, without touching.
+
+### Dates
+**28 February** = *National Science Day*. Nobel **1930**: first Asian in science. He was so sure that he booked the ship in July.
+
+```remember
+Colour changes = **in**elastic = **Raman**. Colour stays = elastic = Rayleigh (sky).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-105', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Raman effect is:'), stem_md = 'The Raman effect is:
-', solution_md = '**Idea:** in the Raman effect the scattered light **changes wavelength** (inelastic). **Rayleigh** scattering is elastic and makes the sky blue.
+', solution_md = '**Answer: (B) Inelastic scattering of light by matter.**
+
+### The idea, as a story
+1921, on a ship in the Mediterranean. **C. V. Raman** looks at the deep blue of the sea. Everybody says: only the sky mirrored. He doesn''t believe it, takes a small prism out of his pocket and tests: the **water itself** scatters the light. At home in Calcutta he goes on. On **28 February 1928** he sees: a tiny part of the scattered light has another **colour** than before.
+
+Why? The light particle hits a molecule and leaves it some energy (or takes some). Like a ball that hits a **soft** thing: it comes back slower: *inelastic*. Less energy = longer wave = redder.
+
+### This question
+→ **Inelastic scattering**. Option **(B)**.
+
+### Why not the others
+- **(C) Elastic scattering** = **Rayleigh**: same colour as before; it makes the **sky** blue. The main trap.
+- **(A) Bending around an obstacle** = diffraction.
+- **(D) Total internal reflection**: optical fibre, diamond, mirage.
+
+### What is it good for?
+Each molecule takes its own portion of energy. So the changed colours are like a **fingerprint**: one finds drugs, false gems, poison in food, without touching.
+
+### Dates
+**28 February** = *National Science Day*. Nobel **1930**: first Asian in science. He was so sure that he booked the ship in July.
+
+```remember
+Colour changes = **in**elastic = **Raman**. Colour stays = elastic = Rayleigh (sky).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-105', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102093,11 +106547,67 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The word ''boson'' was coined by Paul Dirac in honour of:', 'The word ''boson'' was coined by Paul Dirac in honour of:
-', '**Idea:** **S. N. Bose** (Bose–Einstein statistics). Particles obeying Fermi–Dirac statistics are **fermions**, after Enrico Fermi.
+', '**Answer: (A) Satyendra Nath Bose.**
+
+### The idea, as a story
+Dacca, 1924. The young lecturer **Satyendra Nath Bose** explains Planck''s radiation law to his class and makes a "mistake": he treats light particles as if one couldn''t tell them apart. And suddenly everything fits! English journals refuse his paper. So he sends it to **Einstein**: "Respected Master, ..." Einstein translates it into German himself and has it printed.
+
+Since then: *Bose-Einstein statistics*. **Paul Dirac** called all particles that obey it **bosons**.
+
+### This question
+→ **Satyendra Nath Bose**. Option **(A)**.
+
+### Why not the others
+- **(B) Jagadish Chandra Bose** is the main trap: plants, radio, crescograph. He was S. N. Bose''s **teacher**.
+- **(C) Subhas Chandra Bose**: Netaji.
+- **(D) Ananda Mohan Bose**: founder of the *Indian Association* (1876), first Indian *Wrangler* at Cambridge.
+
+### Two families of particles
+| | **Bosons** | **Fermions** |
+|---|---|---|
+| spin | 0, 1, 2 | ½, 3/2 |
+| like to be together? | yes | no (Pauli) |
+| examples | photon, gluon, **Higgs** | electron, proton, neutron |
+
+Because electrons are fermions, each needs its own place in the atom: hence chemistry. Because photons are bosons, all can march in step: hence the **laser**.
+
+He never got the Nobel; several Nobel Prizes were given for work with bosons. *Padma Vibhushan* 1954.
+
+```remember
+**S**. N. = **s**tatistics → bosons. **J**. C. = plants.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-106', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The word ''boson'' was coined by Paul Dirac in honour of:'), stem_md = 'The word ''boson'' was coined by Paul Dirac in honour of:
-', solution_md = '**Idea:** **S. N. Bose** (Bose–Einstein statistics). Particles obeying Fermi–Dirac statistics are **fermions**, after Enrico Fermi.
+', solution_md = '**Answer: (A) Satyendra Nath Bose.**
+
+### The idea, as a story
+Dacca, 1924. The young lecturer **Satyendra Nath Bose** explains Planck''s radiation law to his class and makes a "mistake": he treats light particles as if one couldn''t tell them apart. And suddenly everything fits! English journals refuse his paper. So he sends it to **Einstein**: "Respected Master, ..." Einstein translates it into German himself and has it printed.
+
+Since then: *Bose-Einstein statistics*. **Paul Dirac** called all particles that obey it **bosons**.
+
+### This question
+→ **Satyendra Nath Bose**. Option **(A)**.
+
+### Why not the others
+- **(B) Jagadish Chandra Bose** is the main trap: plants, radio, crescograph. He was S. N. Bose''s **teacher**.
+- **(C) Subhas Chandra Bose**: Netaji.
+- **(D) Ananda Mohan Bose**: founder of the *Indian Association* (1876), first Indian *Wrangler* at Cambridge.
+
+### Two families of particles
+| | **Bosons** | **Fermions** |
+|---|---|---|
+| spin | 0, 1, 2 | ½, 3/2 |
+| like to be together? | yes | no (Pauli) |
+| examples | photon, gluon, **Higgs** | electron, proton, neutron |
+
+Because electrons are fermions, each needs its own place in the atom: hence chemistry. Because photons are bosons, all can march in step: hence the **laser**.
+
+He never got the Nobel; several Nobel Prizes were given for work with bosons. *Padma Vibhushan* 1954.
+
+```remember
+**S**. N. = **s**tatistics → bosons. **J**. C. = plants.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-106', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102123,11 +106633,65 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Srinivasa Ramanujan''s birthday, 22 December, is celebrated as:', 'Srinivasa Ramanujan''s birthday, 22 December, is celebrated as:
-', '**Idea:** **22 December** — National Mathematics Day. Ramanujan (1887–1920) was a **mathematician**, FRS 1918.
+', '**Answer: (D) National Mathematics Day.**
+
+### The idea, as a story
+A clerk in the port of Madras, 20 pounds a year, sends a letter with 120 formulas to **G. H. Hardy** in Cambridge (1913). No proofs. Hardy looks at them the whole evening: "They must be true, for nobody would have the imagination to invent them." **Ramanujan** comes to England, works in the war for five years, falls ill, goes home and dies in 1920, 32 years old.
+
+Hardy visits him in hospital: "My taxi had a dull number: **1729**." Ramanujan: "No! It''s the smallest number that is a sum of two cubes in **two** ways": $1^3 + 12^3 = 9^3 + 10^3$.
+
+### This question
+22 December → **National Mathematics Day** (since 2012). Option **(D)**.
+
+### Why not the others
+| Day | Date | Because of |
+|---|---|---|
+| National Science Day (A) | **28 February** | Raman effect |
+| Teachers'' Day (B) | **5 September** | Radhakrishnan |
+| National Technology Day (C) | **11 May** | Pokhran-II, 1998 |
+| **Mathematics Day** | **22 December** | Ramanujan |
+
+The main trap is Science Day: "great scientist, so Science Day".
+
+### More days
+Engineers'' Day: **15 September** (Visvesvaraya). National Energy Conservation Day: **14 December**. Space Day: 23 August. Statistics Day: 29 June (Mahalanobis).
+
+World *Pi Day*: 14 March (3.14).
+
+```remember
+**22 December**, shortest day, short life: **Ramanujan, 1729**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-107', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Srinivasa Ramanujan''s birthday, 22 December, is celebrated as:'), stem_md = 'Srinivasa Ramanujan''s birthday, 22 December, is celebrated as:
-', solution_md = '**Idea:** **22 December** — National Mathematics Day. Ramanujan (1887–1920) was a **mathematician**, FRS 1918.
+', solution_md = '**Answer: (D) National Mathematics Day.**
+
+### The idea, as a story
+A clerk in the port of Madras, 20 pounds a year, sends a letter with 120 formulas to **G. H. Hardy** in Cambridge (1913). No proofs. Hardy looks at them the whole evening: "They must be true, for nobody would have the imagination to invent them." **Ramanujan** comes to England, works in the war for five years, falls ill, goes home and dies in 1920, 32 years old.
+
+Hardy visits him in hospital: "My taxi had a dull number: **1729**." Ramanujan: "No! It''s the smallest number that is a sum of two cubes in **two** ways": $1^3 + 12^3 = 9^3 + 10^3$.
+
+### This question
+22 December → **National Mathematics Day** (since 2012). Option **(D)**.
+
+### Why not the others
+| Day | Date | Because of |
+|---|---|---|
+| National Science Day (A) | **28 February** | Raman effect |
+| Teachers'' Day (B) | **5 September** | Radhakrishnan |
+| National Technology Day (C) | **11 May** | Pokhran-II, 1998 |
+| **Mathematics Day** | **22 December** | Ramanujan |
+
+The main trap is Science Day: "great scientist, so Science Day".
+
+### More days
+Engineers'' Day: **15 September** (Visvesvaraya). National Energy Conservation Day: **14 December**. Space Day: 23 August. Statistics Day: 29 June (Mahalanobis).
+
+World *Pi Day*: 14 March (3.14).
+
+```remember
+**22 December**, shortest day, short life: **Ramanujan, 1729**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-107', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102153,11 +106717,75 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the Chandrayaan-2 mission, which was the rover?', 'In the Chandrayaan-2 mission, which was the rover?
-', '**Idea:** **Vikram** = lander, **Pragyan** = rover, plus an orbiter. Chandrayaan-3 used the same names.
+', '**Answer: (C) Pragyan.**
+
+### The idea, as a story
+A family trip to the moon: three members.
+
+- The **orbiter** stays above and goes round.
+- **Vikram**, the **lander**, goes down (named after Vikram Sarabhai).
+- In his belly sits **Pragyan** (*wisdom*), the **rover** with six wheels, who rolls out.
+
+On 7 September 2019, 2.1 km above the ground, Vikram fell silent: he had come in too fast. The orbiter works to this day. In 2023 brother *Chandrayaan-3* did it right: soft landing on **23 August**.
+
+### This question
+Rover → **Pragyan**. Option **(C)**.
+
+### Why not the others
+- **(D) Vikram** is the lander: the main trap. *To **rove*** = to wander about; *to land* = to set down.
+- **(B) Mangalyaan**: to **Mars**, 2013-14.
+- **(A) Aditya** (L1): looks at the **sun**, 2023.
+
+### The three trips
+| | Year | Result |
+|---|---|---|
+| Chandrayaan-1 | 2008 | found **water** on the moon |
+| Chandrayaan-2 | 2019 | orbiter ✓, landing ✗ |
+| Chandrayaan-3 | 2023 | first near the **south pole**; no orbiter of its own |
+
+India: fourth country with a soft landing (after USSR, USA, China). The place: *Shiv Shakti Point*. Where Vikram of 2019 fell: *Tiranga Point*.
+
+Next: Chandrayaan-4 is to bring back stones.
+
+```remember
+**V**ikram lands (**v**ertical), **P**ragyan walks (**p**aws). 23 August 2023.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-108', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the Chandrayaan-2 mission, which was the rover?'), stem_md = 'In the Chandrayaan-2 mission, which was the rover?
-', solution_md = '**Idea:** **Vikram** = lander, **Pragyan** = rover, plus an orbiter. Chandrayaan-3 used the same names.
+', solution_md = '**Answer: (C) Pragyan.**
+
+### The idea, as a story
+A family trip to the moon: three members.
+
+- The **orbiter** stays above and goes round.
+- **Vikram**, the **lander**, goes down (named after Vikram Sarabhai).
+- In his belly sits **Pragyan** (*wisdom*), the **rover** with six wheels, who rolls out.
+
+On 7 September 2019, 2.1 km above the ground, Vikram fell silent: he had come in too fast. The orbiter works to this day. In 2023 brother *Chandrayaan-3* did it right: soft landing on **23 August**.
+
+### This question
+Rover → **Pragyan**. Option **(C)**.
+
+### Why not the others
+- **(D) Vikram** is the lander: the main trap. *To **rove*** = to wander about; *to land* = to set down.
+- **(B) Mangalyaan**: to **Mars**, 2013-14.
+- **(A) Aditya** (L1): looks at the **sun**, 2023.
+
+### The three trips
+| | Year | Result |
+|---|---|---|
+| Chandrayaan-1 | 2008 | found **water** on the moon |
+| Chandrayaan-2 | 2019 | orbiter ✓, landing ✗ |
+| Chandrayaan-3 | 2023 | first near the **south pole**; no orbiter of its own |
+
+India: fourth country with a soft landing (after USSR, USA, China). The place: *Shiv Shakti Point*. Where Vikram of 2019 fell: *Tiranga Point*.
+
+Next: Chandrayaan-4 is to bring back stones.
+
+```remember
+**V**ikram lands (**v**ertical), **P**ragyan walks (**p**aws). 23 August 2023.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-108', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102183,11 +106811,63 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Matsya 6000, the submersible of India''s manned ocean mission Samudrayaan, is built to take:', 'Matsya 6000, the submersible of India''s manned ocean mission Samudrayaan, is built to take:
-', '**Idea:** **3 people to 6,000 m**, under the **Deep Ocean Mission**, by **NIOT, Chennai**.
+', '**Answer: (B) 3 people to 6,000 m.**
+
+### The idea, as a story
+Up into space we have *Gaganyaan*; down into the sea **Samudrayaan**. *Matsya* = fish, the first avatar of Vishnu, who saved the world from the flood. *6000* is the depth in **metres**. Down there it''s black, 2 °C, and on each square centimetre press **600 kg**. So the cabin is a ball of titanium, 2.1 m wide inside, with room for **three** people.
+
+### This question
+→ **3 people to 6,000 m**. Option **(B)**.
+
+### Why not the others
+- **(A) 3 people to 600 m**: a zero is missing. The main trap for quick eyes. The name itself has the number!
+- **(C) 6 people to 3,000 m**: the two numbers exchanged.
+- **(D) 1 person**.
+
+### What do they seek there?
+**Polymetallic nodules**: black potatoes on the sea floor with nickel, cobalt, copper, manganese: for batteries. India has a claimed area in the **central Indian Ocean**, given by the *International Seabed Authority* (Jamaica).
+
+### Belongs to
+**Deep Ocean Mission** (2021), Ministry of **Earth Sciences**; built by **NIOT**, Chennai. *Gaganyaan* is planned for three people as well.
+
+### Pressure, quickly
+Each 10 m of water = 1 atmosphere more. 6000 m → 600 atmospheres.
+
+Deepest place: Mariana Trench, about 11,000 m.
+
+```remember
+**Matsya 6000** = 6000 m, 3 people, NIOT Chennai: the number is in the name.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-109', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Matsya 6000, the submersible of India''s manned ocean mission Samudrayaan, is built to take:'), stem_md = 'Matsya 6000, the submersible of India''s manned ocean mission Samudrayaan, is built to take:
-', solution_md = '**Idea:** **3 people to 6,000 m**, under the **Deep Ocean Mission**, by **NIOT, Chennai**.
+', solution_md = '**Answer: (B) 3 people to 6,000 m.**
+
+### The idea, as a story
+Up into space we have *Gaganyaan*; down into the sea **Samudrayaan**. *Matsya* = fish, the first avatar of Vishnu, who saved the world from the flood. *6000* is the depth in **metres**. Down there it''s black, 2 °C, and on each square centimetre press **600 kg**. So the cabin is a ball of titanium, 2.1 m wide inside, with room for **three** people.
+
+### This question
+→ **3 people to 6,000 m**. Option **(B)**.
+
+### Why not the others
+- **(A) 3 people to 600 m**: a zero is missing. The main trap for quick eyes. The name itself has the number!
+- **(C) 6 people to 3,000 m**: the two numbers exchanged.
+- **(D) 1 person**.
+
+### What do they seek there?
+**Polymetallic nodules**: black potatoes on the sea floor with nickel, cobalt, copper, manganese: for batteries. India has a claimed area in the **central Indian Ocean**, given by the *International Seabed Authority* (Jamaica).
+
+### Belongs to
+**Deep Ocean Mission** (2021), Ministry of **Earth Sciences**; built by **NIOT**, Chennai. *Gaganyaan* is planned for three people as well.
+
+### Pressure, quickly
+Each 10 m of water = 1 atmosphere more. 6000 m → 600 atmospheres.
+
+Deepest place: Mariana Trench, about 11,000 m.
+
+```remember
+**Matsya 6000** = 6000 m, 3 people, NIOT Chennai: the number is in the name.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-109', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102213,11 +106893,73 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The Kanchan armour of the Arjun tank gets its name from:', 'The Kanchan armour of the Arjun tank gets its name from:
-', '**Idea:** developed in **India** by DRDO''s lab at **Kanchanbagh, Hyderabad**.
+', '**Answer: (A) Kanchanbagh, Hyderabad, where DRDO''s lab developed it.**
+
+### The idea, as a story
+A tank needs a skin that no shell can pierce. Plain steel would have to be a metre thick; no engine could move it. The laboratory **DMRL** (*Defence Metallurgical Research Laboratory*) made a **sandwich**: ceramic tiles between plates of hard steel. The tile breaks the shell, the steel catches the pieces. The mixture is secret.
+
+And the name? Not gold: the laboratory stands at **Kanchanbagh** in Hyderabad. *Bagh* = garden.
+
+### This question
+→ **Kanchanbagh, Hyderabad**. Option **(A)**.
+
+### Why not the others
+- **(D) gold-coloured paint** is the main trap: *kanchan* = gold in Sanskrit, and also in Assamese.
+- **(B) The Kanchenjunga peak**: sounds similar: "five treasures of the snow".
+- **(C) A Russian design bureau**: T-90 is Russian, the armour isn''t.
+
+### Where is it used?
+On the **Arjun**, India''s own main battle tank (made at **Avadi**, near Chennai), and on newer T-72 and T-90.
+
+### DRDO in names
+| Name | What |
+|---|---|
+| Arjun | tank |
+| Tejas | light fighter |
+| Pinaka | rocket launcher |
+| Akash | surface to air |
+| **Nag** | against tanks |
+| Agni, Prithvi | ballistic |
+| BrahMos | with Russia: **Brahm**aputra + **Mos**kva |
+
+```remember
+Name from the **place**: **Kanchan**bagh. BrahMos: also from places, two rivers.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-110', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The Kanchan armour of the Arjun tank gets its name from:'), stem_md = 'The Kanchan armour of the Arjun tank gets its name from:
-', solution_md = '**Idea:** developed in **India** by DRDO''s lab at **Kanchanbagh, Hyderabad**.
+', solution_md = '**Answer: (A) Kanchanbagh, Hyderabad, where DRDO''s lab developed it.**
+
+### The idea, as a story
+A tank needs a skin that no shell can pierce. Plain steel would have to be a metre thick; no engine could move it. The laboratory **DMRL** (*Defence Metallurgical Research Laboratory*) made a **sandwich**: ceramic tiles between plates of hard steel. The tile breaks the shell, the steel catches the pieces. The mixture is secret.
+
+And the name? Not gold: the laboratory stands at **Kanchanbagh** in Hyderabad. *Bagh* = garden.
+
+### This question
+→ **Kanchanbagh, Hyderabad**. Option **(A)**.
+
+### Why not the others
+- **(D) gold-coloured paint** is the main trap: *kanchan* = gold in Sanskrit, and also in Assamese.
+- **(B) The Kanchenjunga peak**: sounds similar: "five treasures of the snow".
+- **(C) A Russian design bureau**: T-90 is Russian, the armour isn''t.
+
+### Where is it used?
+On the **Arjun**, India''s own main battle tank (made at **Avadi**, near Chennai), and on newer T-72 and T-90.
+
+### DRDO in names
+| Name | What |
+|---|---|
+| Arjun | tank |
+| Tejas | light fighter |
+| Pinaka | rocket launcher |
+| Akash | surface to air |
+| **Nag** | against tanks |
+| Agni, Prithvi | ballistic |
+| BrahMos | with Russia: **Brahm**aputra + **Mos**kva |
+
+```remember
+Name from the **place**: **Kanchan**bagh. BrahMos: also from places, two rivers.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-110', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102243,11 +106985,59 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Where is India''s first 3-D printed post office?', 'Where is India''s first 3-D printed post office?
-', '**Idea:** **Cambridge Layout, Bengaluru**, opened August 2023.
+', '**Answer: (D) Bengaluru.**
+
+### The idea, as a story
+Imagine a giant icing bag that runs on rails and lays a sausage of concrete, layer upon layer, day and night. No bricks, no moulds. In **43 days** a building of about 1,000 square feet stood: a **post office** at **Cambridge Layout** in **Bengaluru**, opened on **18 August 2023**. Built by Larsen & Toubro with the help of **IIT Madras**. In the ordinary way it would have taken half a year or more.
+
+### This question
+→ **Bengaluru**. Option **(D)**.
+
+### Why not the others
+- **(A) Chennai** is the main trap: IIT **Madras** gave the technology, and the first 3-D printed **house** (2021) stands on its campus.
+- **(C) Hyderabad**: near it, at Siddipet, a 3-D printed **temple** (2023).
+- **(B) New Delhi**: no.
+
+### Post offices with a story
+- **Hikkim**, Himachal: for long called the highest in the world (4,400 m)
+- **Dal Lake**, Srinagar: floating
+- PIN code (1972): 6 digits; the first **7** = eastern and north-eastern zone; Assam **78**
+- first Indian stamp: *Scinde Dawk*, 1852
+
+### Word
+*3-D printing* = **additive** manufacturing: one adds material. Milling and drilling take away: *subtractive*.
+
+```remember
+Printed **post office**: **Bengaluru 2023**. Printed **house**: IIT Madras, Chennai.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-111', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Where is India''s first 3-D printed post office?'), stem_md = 'Where is India''s first 3-D printed post office?
-', solution_md = '**Idea:** **Cambridge Layout, Bengaluru**, opened August 2023.
+', solution_md = '**Answer: (D) Bengaluru.**
+
+### The idea, as a story
+Imagine a giant icing bag that runs on rails and lays a sausage of concrete, layer upon layer, day and night. No bricks, no moulds. In **43 days** a building of about 1,000 square feet stood: a **post office** at **Cambridge Layout** in **Bengaluru**, opened on **18 August 2023**. Built by Larsen & Toubro with the help of **IIT Madras**. In the ordinary way it would have taken half a year or more.
+
+### This question
+→ **Bengaluru**. Option **(D)**.
+
+### Why not the others
+- **(A) Chennai** is the main trap: IIT **Madras** gave the technology, and the first 3-D printed **house** (2021) stands on its campus.
+- **(C) Hyderabad**: near it, at Siddipet, a 3-D printed **temple** (2023).
+- **(B) New Delhi**: no.
+
+### Post offices with a story
+- **Hikkim**, Himachal: for long called the highest in the world (4,400 m)
+- **Dal Lake**, Srinagar: floating
+- PIN code (1972): 6 digits; the first **7** = eastern and north-eastern zone; Assam **78**
+- first Indian stamp: *Scinde Dawk*, 1852
+
+### Word
+*3-D printing* = **additive** manufacturing: one adds material. Milling and drilling take away: *subtractive*.
+
+```remember
+Printed **post office**: **Bengaluru 2023**. Printed **house**: IIT Madras, Chennai.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-111', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102273,11 +107063,63 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Purabi honey was launched on World Bee Day 2023 by:', 'Purabi honey was launched on World Bee Day 2023 by:
-', '**Idea:** **WAMUL** sells under the **Purabi** brand. World Bee Day is **20 May**.
+', '**Answer: (C) WAMUL, the West Assam milk union.**
+
+### The idea, as a story
+Morning in Guwahati: the blue-white milk bag at the door says **Purabi**. *Purab* = east. It belongs to the farmers themselves: **WAMUL**, *West Assam Milk Producers'' Cooperative Union Limited*, looked after by the National Dairy Development Board. Collecting milk in villages means: a van drives to every village anyway. Why not bring **honey** too? So on World Bee Day, **20 May 2023**, Purabi honey was launched.
+
+### This question
+→ **WAMUL**. Option **(C)**.
+
+### Why not the others
+- **(D) Amul** is the main trap: W**AMUL** has the same letters in it, and Amul also sells honey. Amul is from **Gujarat**.
+- **(A) Assam Agricultural University**: Jorhat; research and teaching.
+- **(B) NAFED**: buys pulses, oilseeds, onions for the state.
+
+### Word
+**W A M U L**: **W**est **A**ssam **M**ilk **U**nion **L**td.
+
+### World Bee Day
+20 May: birthday of **Anton Janša** of Slovenia, a pioneer of beekeeping. Three quarters of our food plants need bees or other insects.
+
+Honey belongs to the **Sweet Revolution** (*National Beekeeping and Honey Mission*).
+
+### More goods from Assam
+Goods from here with the **GI** tag: Muga silk, Joha rice, Tezpur litchi, Kaji nemu.
+
+```remember
+**Purabi = WAMUL** (Assam). Amul = Anand, Gujarat. Bee Day: **20 May**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-112', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Purabi honey was launched on World Bee Day 2023 by:'), stem_md = 'Purabi honey was launched on World Bee Day 2023 by:
-', solution_md = '**Idea:** **WAMUL** sells under the **Purabi** brand. World Bee Day is **20 May**.
+', solution_md = '**Answer: (C) WAMUL, the West Assam milk union.**
+
+### The idea, as a story
+Morning in Guwahati: the blue-white milk bag at the door says **Purabi**. *Purab* = east. It belongs to the farmers themselves: **WAMUL**, *West Assam Milk Producers'' Cooperative Union Limited*, looked after by the National Dairy Development Board. Collecting milk in villages means: a van drives to every village anyway. Why not bring **honey** too? So on World Bee Day, **20 May 2023**, Purabi honey was launched.
+
+### This question
+→ **WAMUL**. Option **(C)**.
+
+### Why not the others
+- **(D) Amul** is the main trap: W**AMUL** has the same letters in it, and Amul also sells honey. Amul is from **Gujarat**.
+- **(A) Assam Agricultural University**: Jorhat; research and teaching.
+- **(B) NAFED**: buys pulses, oilseeds, onions for the state.
+
+### Word
+**W A M U L**: **W**est **A**ssam **M**ilk **U**nion **L**td.
+
+### World Bee Day
+20 May: birthday of **Anton Janša** of Slovenia, a pioneer of beekeeping. Three quarters of our food plants need bees or other insects.
+
+Honey belongs to the **Sweet Revolution** (*National Beekeeping and Honey Mission*).
+
+### More goods from Assam
+Goods from here with the **GI** tag: Muga silk, Joha rice, Tezpur litchi, Kaji nemu.
+
+```remember
+**Purabi = WAMUL** (Assam). Amul = Anand, Gujarat. Bee Day: **20 May**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-112', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102303,11 +107145,61 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The ozone hole over Antarctica was first reported in:', 'The ozone hole over Antarctica was first reported in:
-', '**Idea:** **1985** (British Antarctic Survey). The **Montreal Protocol** followed in **1987**; World Ozone Day is **16 September**.
+', '**Answer: (B) 1985.**
+
+### The idea, as a story
+Three Britons in the ice of **Halley Bay**, Antarctica: Farman, Gardiner and Shanklin. Since 1957 their old instrument measures the ozone each day. In the southern spring (September, October) it shows less each year. Is the instrument broken? They send for a new one: the same. In **May 1985** they print it in *Nature*: over Antarctica a **hole** opens every spring. A NASA satellite had seen it too, but the computer had thrown away such low values as "errors"!
+
+### This question
+→ **1985**. Option **(B)**.
+
+### Why not the others
+- **(C) 1974** is the main trap: in this year **Molina and Rowland** **warned** that CFCs could destroy ozone. Nobel 1995. Warning first, proof eleven years later.
+- **(D) 1992**: Rio, Earth Summit.
+- **(A) 2005**: Kyoto Protocol comes into force.
+
+### The chain
+warning 1974 → hole **1985** → Vienna Convention 1985 → **Montreal Protocol 1987** → CFCs out → the hole is slowly closing (over Antarctica it should be healed around 2066)
+
+It is the most successful environment treaty: every country signed.
+
+### Why Antarctica, why spring?
+In the icy night of winter special clouds form; on their ice the chlorine gets ready. When the first sun comes in September, it strikes.
+
+One chlorine atom can break **100,000** ozone molecules. Ozone unit: *Dobson*. **16 September**: Ozone Day.
+
+```remember
+**74 warned, 85 found, 87 acted** (Montreal).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-113', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The ozone hole over Antarctica was first reported in:'), stem_md = 'The ozone hole over Antarctica was first reported in:
-', solution_md = '**Idea:** **1985** (British Antarctic Survey). The **Montreal Protocol** followed in **1987**; World Ozone Day is **16 September**.
+', solution_md = '**Answer: (B) 1985.**
+
+### The idea, as a story
+Three Britons in the ice of **Halley Bay**, Antarctica: Farman, Gardiner and Shanklin. Since 1957 their old instrument measures the ozone each day. In the southern spring (September, October) it shows less each year. Is the instrument broken? They send for a new one: the same. In **May 1985** they print it in *Nature*: over Antarctica a **hole** opens every spring. A NASA satellite had seen it too, but the computer had thrown away such low values as "errors"!
+
+### This question
+→ **1985**. Option **(B)**.
+
+### Why not the others
+- **(C) 1974** is the main trap: in this year **Molina and Rowland** **warned** that CFCs could destroy ozone. Nobel 1995. Warning first, proof eleven years later.
+- **(D) 1992**: Rio, Earth Summit.
+- **(A) 2005**: Kyoto Protocol comes into force.
+
+### The chain
+warning 1974 → hole **1985** → Vienna Convention 1985 → **Montreal Protocol 1987** → CFCs out → the hole is slowly closing (over Antarctica it should be healed around 2066)
+
+It is the most successful environment treaty: every country signed.
+
+### Why Antarctica, why spring?
+In the icy night of winter special clouds form; on their ice the chlorine gets ready. When the first sun comes in September, it strikes.
+
+One chlorine atom can break **100,000** ozone molecules. Ozone unit: *Dobson*. **16 September**: Ozone Day.
+
+```remember
+**74 warned, 85 found, 87 acted** (Montreal).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-113', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102333,11 +107225,71 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which treaty amendment added HFCs to the phase-out list of the Montreal Protocol?', 'Which treaty amendment added HFCs to the phase-out list of the Montreal Protocol?
-', '**Idea:** the **Kigali Amendment**, 2016. HFCs do not harm ozone but are strong greenhouse gases.
+', '**Answer: (A) Kigali Amendment (2016).**
+
+### The idea, as a story
+First act: fridges are cooled with **CFCs**. They eat the ozone. *Montreal 1987* forbids them.
+
+Second act: industry takes **HFCs** instead. No chlorine, ozone is saved. All clap.
+
+Third act: somebody measures: HFCs heat the earth up to **thousands** of times more than carbon dioxide! We have changed one trouble for another. So in October **2016** in **Kigali**, capital of Rwanda, 197 countries add: HFCs must go down too: by more than 80% till the late 2040s. This alone could save up to half a degree of warming.
+
+### This question
+→ **Kigali Amendment**. Option **(A)**.
+
+### Why not the others
+- **(B) Kyoto Protocol** (1997) is the main trap: also a K, and HFCs stand on its list of six greenhouse gases. But it''s a climate treaty, not an **amendment of Montreal**.
+- **(C) Paris Agreement** (2015): 1.5 to 2 °C.
+- **(D) Doha Amendment** (2012): changed the **Kyoto** Protocol (second period).
+
+### Which belongs to which?
+| Treaty | Amendment |
+|---|---|
+| Montreal (ozone) | London, Copenhagen, ..., **Kigali** |
+| Kyoto (climate) | Doha |
+
+India ratified Kigali in **2021**: freeze in 2028, 85% less by 2047.
+
+### What comes after HFC?
+Ammonia, propane (R-290), CO₂ and HFOs. Look at the label of a new AC: R-32 or R-290.
+
+```remember
+**Kigali 2016** changed **Montreal**: HFCs go down. **Doha 2012** changed **Kyoto**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-114', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which treaty amendment added HFCs to the phase-out list of the Montreal Protocol?'), stem_md = 'Which treaty amendment added HFCs to the phase-out list of the Montreal Protocol?
-', solution_md = '**Idea:** the **Kigali Amendment**, 2016. HFCs do not harm ozone but are strong greenhouse gases.
+', solution_md = '**Answer: (A) Kigali Amendment (2016).**
+
+### The idea, as a story
+First act: fridges are cooled with **CFCs**. They eat the ozone. *Montreal 1987* forbids them.
+
+Second act: industry takes **HFCs** instead. No chlorine, ozone is saved. All clap.
+
+Third act: somebody measures: HFCs heat the earth up to **thousands** of times more than carbon dioxide! We have changed one trouble for another. So in October **2016** in **Kigali**, capital of Rwanda, 197 countries add: HFCs must go down too: by more than 80% till the late 2040s. This alone could save up to half a degree of warming.
+
+### This question
+→ **Kigali Amendment**. Option **(A)**.
+
+### Why not the others
+- **(B) Kyoto Protocol** (1997) is the main trap: also a K, and HFCs stand on its list of six greenhouse gases. But it''s a climate treaty, not an **amendment of Montreal**.
+- **(C) Paris Agreement** (2015): 1.5 to 2 °C.
+- **(D) Doha Amendment** (2012): changed the **Kyoto** Protocol (second period).
+
+### Which belongs to which?
+| Treaty | Amendment |
+|---|---|
+| Montreal (ozone) | London, Copenhagen, ..., **Kigali** |
+| Kyoto (climate) | Doha |
+
+India ratified Kigali in **2021**: freeze in 2028, 85% less by 2047.
+
+### What comes after HFC?
+Ammonia, propane (R-290), CO₂ and HFOs. Look at the label of a new AC: R-32 or R-290.
+
+```remember
+**Kigali 2016** changed **Montreal**: HFCs go down. **Doha 2012** changed **Kyoto**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-114', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102363,11 +107315,69 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which of these is a renewable energy resource that can still be exhausted?', 'Which of these is a renewable energy resource that can still be exhausted?
-', '**Idea:** **biomass** grows again, but runs out if used faster than it grows. Coal, petroleum and gas are non-renewable.
+', '**Answer: (D) Biomass.**
+
+### The idea
+*Renewable* means: it comes back. But how fast? Compare:
+
+- **Sun, wind**: use as much as you like; tomorrow there is just as much. *Inexhaustible*.
+- **Forest, fish, groundwater, biomass**: grows again, but only at its own speed. Take more than grows, and one day it''s gone. *Renewable, but exhaustible*.
+- **Coal, oil, gas**: took millions of years. *Non-renewable*.
+
+It''s like money: salary (sun), a savings book with interest (forest), a treasure found once (coal).
+
+### This question, step by step
+1. Renewable? → coal, petroleum, gas fall away.
+2. Left: **Biomass**. Can it be exhausted? Yes, if a village cuts wood faster than it grows. Option **(D)**.
+
+### Why not the others
+**(A) Coal, (B) Petroleum, (C) Natural gas** are fossil: all three on one side, so the fourth is the answer even without knowing the word. The main trap is the odd wording: *renewable that can still be exhausted* sounds like a contradiction, and makes people unsure.
+
+### What counts as biomass?
+wood, dung (*gobar* gas), rice straw, bagasse of sugar cane, municipal waste, algae.
+
+### Is it good for the climate?
+The plant took CO₂ from the air and gives it back when it burns: about neutral, **if** it''s planted again.
+
+### India
+Burning straw pellets together with coal in power stations (*co-firing*, SAMARTH mission) also helps against the smoke of the fields.
+
+```remember
+Grows again, but slowly: **biomass, forest, fish**: use only the interest.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-115', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of these is a renewable energy resource that can still be exhausted?'), stem_md = 'Which of these is a renewable energy resource that can still be exhausted?
-', solution_md = '**Idea:** **biomass** grows again, but runs out if used faster than it grows. Coal, petroleum and gas are non-renewable.
+', solution_md = '**Answer: (D) Biomass.**
+
+### The idea
+*Renewable* means: it comes back. But how fast? Compare:
+
+- **Sun, wind**: use as much as you like; tomorrow there is just as much. *Inexhaustible*.
+- **Forest, fish, groundwater, biomass**: grows again, but only at its own speed. Take more than grows, and one day it''s gone. *Renewable, but exhaustible*.
+- **Coal, oil, gas**: took millions of years. *Non-renewable*.
+
+It''s like money: salary (sun), a savings book with interest (forest), a treasure found once (coal).
+
+### This question, step by step
+1. Renewable? → coal, petroleum, gas fall away.
+2. Left: **Biomass**. Can it be exhausted? Yes, if a village cuts wood faster than it grows. Option **(D)**.
+
+### Why not the others
+**(A) Coal, (B) Petroleum, (C) Natural gas** are fossil: all three on one side, so the fourth is the answer even without knowing the word. The main trap is the odd wording: *renewable that can still be exhausted* sounds like a contradiction, and makes people unsure.
+
+### What counts as biomass?
+wood, dung (*gobar* gas), rice straw, bagasse of sugar cane, municipal waste, algae.
+
+### Is it good for the climate?
+The plant took CO₂ from the air and gives it back when it burns: about neutral, **if** it''s planted again.
+
+### India
+Burning straw pellets together with coal in power stations (*co-firing*, SAMARTH mission) also helps against the smoke of the fields.
+
+```remember
+Grows again, but slowly: **biomass, forest, fish**: use only the interest.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-115', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102393,11 +107403,75 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When one plant releases chemicals that stop other plants from growing near it, this is called:', 'When one plant releases chemicals that stop other plants from growing near it, this is called:
-', '**Idea:** **allelopathy**, a kind of **amensalism** (one harmed, the other unaffected). Example: Parthenium.
+', '**Answer: (C) Allelopathy.**
+
+### The idea, as a story
+Under the **walnut** tree hardly anything grows. It isn''t the shadow: its roots and leaves give off a poison (*juglone*). "This is **my** ground!" The same is done by **Parthenium** (*carrot grass*, called Congress grass), which came to India with wheat in the 1950s and now kills the grass along every road.
+
+*Allelon* = each other, *pathos* = suffering: **allelo-pathy**.
+
+### This question
+Plant poisons the neighbours → **Allelopathy**. Option **(C)**.
+
+### Why not the others
+The others are ways to **live together**:
+
+| Name | A | B | Example |
+|---|---|---|---|
+| mutualism (A) | + | + | bee and flower, lichen |
+| commensalism (D) | + | 0 | orchid on a tree |
+| parasitism | + | − | tick on a cow |
+| predation | + | − | tiger and deer |
+| competition | − | − | two trees for light |
+| **amensalism** | 0 | − | **allelopathy**, Penicillium |
+
+- **(B) Symbiosis** = living together closely (often used like mutualism). The main trap: it sounds like the general word.
+
+### Useful too
+Rice, mustard and marigold hold back weeds or worms by such chemicals. Farmers plant marigold between tomatoes. Less spray is needed.
+
+### Invaders in Assam
+*Mikania* (mile-a-minute), *Parthenium*, water hyacinth (*meteka*), *Mimosa* in Kaziranga.
+
+```remember
+**Allelopathy** = chemical war of plants: walnut, **Parthenium**. Kind: amensalism.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-116', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When one plant releases chemicals that stop other plants from growing near it, this is called:'), stem_md = 'When one plant releases chemicals that stop other plants from growing near it, this is called:
-', solution_md = '**Idea:** **allelopathy**, a kind of **amensalism** (one harmed, the other unaffected). Example: Parthenium.
+', solution_md = '**Answer: (C) Allelopathy.**
+
+### The idea, as a story
+Under the **walnut** tree hardly anything grows. It isn''t the shadow: its roots and leaves give off a poison (*juglone*). "This is **my** ground!" The same is done by **Parthenium** (*carrot grass*, called Congress grass), which came to India with wheat in the 1950s and now kills the grass along every road.
+
+*Allelon* = each other, *pathos* = suffering: **allelo-pathy**.
+
+### This question
+Plant poisons the neighbours → **Allelopathy**. Option **(C)**.
+
+### Why not the others
+The others are ways to **live together**:
+
+| Name | A | B | Example |
+|---|---|---|---|
+| mutualism (A) | + | + | bee and flower, lichen |
+| commensalism (D) | + | 0 | orchid on a tree |
+| parasitism | + | − | tick on a cow |
+| predation | + | − | tiger and deer |
+| competition | − | − | two trees for light |
+| **amensalism** | 0 | − | **allelopathy**, Penicillium |
+
+- **(B) Symbiosis** = living together closely (often used like mutualism). The main trap: it sounds like the general word.
+
+### Useful too
+Rice, mustard and marigold hold back weeds or worms by such chemicals. Farmers plant marigold between tomatoes. Less spray is needed.
+
+### Invaders in Assam
+*Mikania* (mile-a-minute), *Parthenium*, water hyacinth (*meteka*), *Mimosa* in Kaziranga.
+
+```remember
+**Allelopathy** = chemical war of plants: walnut, **Parthenium**. Kind: amensalism.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-116', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102423,11 +107497,69 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which is NOT one of the three market mechanisms of the Kyoto Protocol?', 'Which is NOT one of the three market mechanisms of the Kyoto Protocol?
-', '**Idea:** Kyoto''s three tools: **emissions trading, CDM, Joint Implementation**. Net-zero pledges belong to the Paris era.
+', '**Answer: (B) Net zero pledges.**
+
+### The idea, as a story
+Kyoto 1997: 37 rich countries promise: by 2012 five percent less greenhouse gas than in 1990. "Too dear at home!" they complain. So they get three doors to save **somewhere else**, where it''s cheaper:
+
+1. **Emissions trading**: a rich country buys the leftover rights of another rich one.
+2. **Joint Implementation** (JI): a project in another **rich** country.
+3. **Clean Development Mechanism** (CDM): a project in a **developing** country: a German firm pays for a wind park in India and gets the credits (*CER*).
+
+### This question
+**NOT** one of the three → **Net zero pledges**. Option **(B)**.
+
+### Why not the others
+**(A), (C), (D)** are the three doors. The main trap is Joint Implementation: hardly anybody remembers it, so it''s marked as the stranger. Remember: *joint* = two rich ones **together**.
+
+*Net zero*: put out only as much as is taken in again. It came with **Paris** (2015). India: net zero by **2070** (said at Glasgow, 2021: *Panchamrit*).
+
+### Kyoto and Paris
+| | Kyoto 1997 | Paris 2015 |
+|---|---|---|
+| who? | only rich countries | **all** |
+| target | from above, fixed | each its own (**NDC**) |
+| in force | 2005 | 2016 |
+
+### Did India earn?
+Yes: after China it had the second most CDM projects; the *Delhi Metro* got credits too.
+
+```remember
+Kyoto''s three: **trade, joint (rich-rich), CDM (rich-poor)**. Net zero = Paris time.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-117', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which is NOT one of the three market mechanisms of the Kyoto Protocol?'), stem_md = 'Which is NOT one of the three market mechanisms of the Kyoto Protocol?
-', solution_md = '**Idea:** Kyoto''s three tools: **emissions trading, CDM, Joint Implementation**. Net-zero pledges belong to the Paris era.
+', solution_md = '**Answer: (B) Net zero pledges.**
+
+### The idea, as a story
+Kyoto 1997: 37 rich countries promise: by 2012 five percent less greenhouse gas than in 1990. "Too dear at home!" they complain. So they get three doors to save **somewhere else**, where it''s cheaper:
+
+1. **Emissions trading**: a rich country buys the leftover rights of another rich one.
+2. **Joint Implementation** (JI): a project in another **rich** country.
+3. **Clean Development Mechanism** (CDM): a project in a **developing** country: a German firm pays for a wind park in India and gets the credits (*CER*).
+
+### This question
+**NOT** one of the three → **Net zero pledges**. Option **(B)**.
+
+### Why not the others
+**(A), (C), (D)** are the three doors. The main trap is Joint Implementation: hardly anybody remembers it, so it''s marked as the stranger. Remember: *joint* = two rich ones **together**.
+
+*Net zero*: put out only as much as is taken in again. It came with **Paris** (2015). India: net zero by **2070** (said at Glasgow, 2021: *Panchamrit*).
+
+### Kyoto and Paris
+| | Kyoto 1997 | Paris 2015 |
+|---|---|---|
+| who? | only rich countries | **all** |
+| target | from above, fixed | each its own (**NDC**) |
+| in force | 2005 | 2016 |
+
+### Did India earn?
+Yes: after China it had the second most CDM projects; the *Delhi Metro* got credits too.
+
+```remember
+Kyoto''s three: **trade, joint (rich-rich), CDM (rich-poor)**. Net zero = Paris time.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-117', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102453,11 +107585,63 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'In the power sector, AT&C losses stands for:', 'In the power sector, AT&C losses stands for:
-', '**Idea:** **Aggregate Technical and Commercial** — technical losses plus theft and unpaid bills.
+', '**Answer: (A) Aggregate Technical and Commercial losses.**
+
+### The idea, as a story
+APDCL buys **100** units. On the way 12 get lost as heat in wires and transformers: **technical**. 5 are stolen with hooks, or the meter is wrong. Bills are sent for 83 units. But only 95% of the money comes in: 79 paid. So of 100 units 21 brought nothing. This whole loss, **heat + theft + unpaid bills**, is one number: **AT&C** loss.
+
+### This question
+→ **Aggregate Technical and Commercial**. Option **(A)**. *Aggregate* = all added together.
+
+### Why not the others
+- **(B) Average Transmission and Conversion** is the main trap: the T looks like transmission.
+- **(C) Capital**, **(D) Transformer and Cable**: only technical things; but the C is about **money**.
+
+```formula
+$$\text{AT\&C} = 1 - (\text{billing efficiency}\times\text{collection efficiency})$$
+```
+
+Here: $1 - 0.83\times0.95 = 21\%$. This sum is asked in papers on power!
+
+### AT&C or T&D?
+**T&D** loss: only what''s not **billed** (17%). It hides unpaid bills. So since about 2001 one uses AT&C.
+
+### What helps?
+smart prepaid meters, separate feeders for farms, thicker wires, higher voltage (HVDS), insulated cables (ABC) against hooks. The scheme for it is **RDSS**: goal 12 to 15% for the whole country.
+
+```remember
+Heat + hooks + unpaid = **A**ggregate **T**echnical **& C**ommercial.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-118', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In the power sector, AT&C losses stands for:'), stem_md = 'In the power sector, AT&C losses stands for:
-', solution_md = '**Idea:** **Aggregate Technical and Commercial** — technical losses plus theft and unpaid bills.
+', solution_md = '**Answer: (A) Aggregate Technical and Commercial losses.**
+
+### The idea, as a story
+APDCL buys **100** units. On the way 12 get lost as heat in wires and transformers: **technical**. 5 are stolen with hooks, or the meter is wrong. Bills are sent for 83 units. But only 95% of the money comes in: 79 paid. So of 100 units 21 brought nothing. This whole loss, **heat + theft + unpaid bills**, is one number: **AT&C** loss.
+
+### This question
+→ **Aggregate Technical and Commercial**. Option **(A)**. *Aggregate* = all added together.
+
+### Why not the others
+- **(B) Average Transmission and Conversion** is the main trap: the T looks like transmission.
+- **(C) Capital**, **(D) Transformer and Cable**: only technical things; but the C is about **money**.
+
+```formula
+$$\text{AT\&C} = 1 - (\text{billing efficiency}\times\text{collection efficiency})$$
+```
+
+Here: $1 - 0.83\times0.95 = 21\%$. This sum is asked in papers on power!
+
+### AT&C or T&D?
+**T&D** loss: only what''s not **billed** (17%). It hides unpaid bills. So since about 2001 one uses AT&C.
+
+### What helps?
+smart prepaid meters, separate feeders for farms, thicker wires, higher voltage (HVDS), insulated cables (ABC) against hooks. The scheme for it is **RDSS**: goal 12 to 15% for the whole country.
+
+```remember
+Heat + hooks + unpaid = **A**ggregate **T**echnical **& C**ommercial.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-118', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102483,11 +107667,57 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Grid-India, which runs India''s load despatch centres, was earlier called:', 'Grid-India, which runs India''s load despatch centres, was earlier called:
-', '**Idea:** **POSOCO** (Power System Operation Corporation) became **Grid Controller of India** (Grid-India). **PGCIL** owns the transmission lines.
+', '**Answer: (D) POSOCO.**
+
+### The idea, as a story
+On **30 and 31 July 2012** the northern grid fell, then half of India: 600 million people in the dark. Who keeps the balance, second by second, between what is made and what is used? The **load despatch centres**. They belonged to PowerGrid, the owner of the lines. But the policeman on the crossing shouldn''t belong to a bus company! So **POSOCO** (*Power System Operation Corporation*) was separated, since 2017 it stands alone. In **November 2022** it got a new name: **Grid Controller of India**, short **Grid-India**.
+
+### This question
+→ **POSOCO**. Option **(D)**.
+
+### Why not the others
+- **(A) PGCIL** (PowerGrid) is the main trap: its **mother**. It owns and builds the lines.
+- **(B) CEA**: Central Electricity Authority: advises and plans.
+- **(C) NLDC**: the national control room itself, a **part** of Grid-India.
+
+### Who controls whom?
+**NLDC** (Delhi) → 5 **RLDC** → **SLDC** in each state
+
+North-East: **NERLDC**, Shillong. Assam: SLDC at **Kahilipara**, Guwahati (under AEGCL).
+
+### Its tools
+frequency 49.90 to 50.05 Hz, primary, secondary and tertiary reserves, blackstart. You know: too much load → frequency falls.
+
+```remember
+**Owner** of lines: PowerGrid. **Policeman**: POSOCO = **Grid-India** (2022).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-119', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Grid-India, which runs India''s load despatch centres, was earlier called:'), stem_md = 'Grid-India, which runs India''s load despatch centres, was earlier called:
-', solution_md = '**Idea:** **POSOCO** (Power System Operation Corporation) became **Grid Controller of India** (Grid-India). **PGCIL** owns the transmission lines.
+', solution_md = '**Answer: (D) POSOCO.**
+
+### The idea, as a story
+On **30 and 31 July 2012** the northern grid fell, then half of India: 600 million people in the dark. Who keeps the balance, second by second, between what is made and what is used? The **load despatch centres**. They belonged to PowerGrid, the owner of the lines. But the policeman on the crossing shouldn''t belong to a bus company! So **POSOCO** (*Power System Operation Corporation*) was separated, since 2017 it stands alone. In **November 2022** it got a new name: **Grid Controller of India**, short **Grid-India**.
+
+### This question
+→ **POSOCO**. Option **(D)**.
+
+### Why not the others
+- **(A) PGCIL** (PowerGrid) is the main trap: its **mother**. It owns and builds the lines.
+- **(B) CEA**: Central Electricity Authority: advises and plans.
+- **(C) NLDC**: the national control room itself, a **part** of Grid-India.
+
+### Who controls whom?
+**NLDC** (Delhi) → 5 **RLDC** → **SLDC** in each state
+
+North-East: **NERLDC**, Shillong. Assam: SLDC at **Kahilipara**, Guwahati (under AEGCL).
+
+### Its tools
+frequency 49.90 to 50.05 Hz, primary, secondary and tertiary reserves, blackstart. You know: too much load → frequency falls.
+
+```remember
+**Owner** of lines: PowerGrid. **Policeman**: POSOCO = **Grid-India** (2022).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-119', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102513,11 +107743,83 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'RDSS, the scheme for distribution companies, stands for:', 'RDSS, the scheme for distribution companies, stands for:
-', '**Idea:** **Revamped Distribution Sector Scheme** (smart meters, loss reduction). **UDAY** = Ujwal DISCOM Assurance Yojana.
+', '**Answer: (C) Revamped Distribution Sector Scheme.**
+
+### The idea
+*Revamp* = give an old thing a new form (once: a new upper on an old shoe). The old thing here is the **distribution sector**: the DISCOMs, which lose money every year. So: **R**evamped **D**istribution **S**ector **S**cheme.
+
+### This question, step by step
+1. Launched July **2021**; 3.03 lakh crore rupees in all.
+2. → **(C)**.
+
+### Why not the others
+- **(D) Rural Distribution Support Scheme** is the main trap: sounds quite official. But towns belong to it too.
+- **(A) Reformed DISCOM Subsidy Scheme**, **(B) Regional ... Smart**: built from words that fit the topic.
+
+### Its two parts
+A: **smart prepaid meters** (25 crore) and better lines. B: training.
+
+And its goals: AT&C losses down to **12 to 15%**, and the gap between cost and income (ACS − ARR) to **zero**. Money comes only against results.
+
+### The row of schemes
+| Year | Name | What |
+|---|---|---|
+| 2005 | RGGVY | villages |
+| 2014 | **DDUGJY** | rural, feeder separation |
+| 2014 | **IPDS** | towns |
+| 2015 | **UDAY** | debts of DISCOMs |
+| 2015 | UJALA | LED bulbs |
+| 2017 | **Saubhagya** | every household |
+| 2021 | **RDSS** | meters, losses |
+
+RDSS took up DDUGJY and IPDS.
+
+### At your door
+When APDCL changes your meter for a prepaid smart one: that''s RDSS.
+
+```remember
+**Revamped Distribution Sector**: 2021, smart meters, AT&C 12 to 15%.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-120', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'RDSS, the scheme for distribution companies, stands for:'), stem_md = 'RDSS, the scheme for distribution companies, stands for:
-', solution_md = '**Idea:** **Revamped Distribution Sector Scheme** (smart meters, loss reduction). **UDAY** = Ujwal DISCOM Assurance Yojana.
+', solution_md = '**Answer: (C) Revamped Distribution Sector Scheme.**
+
+### The idea
+*Revamp* = give an old thing a new form (once: a new upper on an old shoe). The old thing here is the **distribution sector**: the DISCOMs, which lose money every year. So: **R**evamped **D**istribution **S**ector **S**cheme.
+
+### This question, step by step
+1. Launched July **2021**; 3.03 lakh crore rupees in all.
+2. → **(C)**.
+
+### Why not the others
+- **(D) Rural Distribution Support Scheme** is the main trap: sounds quite official. But towns belong to it too.
+- **(A) Reformed DISCOM Subsidy Scheme**, **(B) Regional ... Smart**: built from words that fit the topic.
+
+### Its two parts
+A: **smart prepaid meters** (25 crore) and better lines. B: training.
+
+And its goals: AT&C losses down to **12 to 15%**, and the gap between cost and income (ACS − ARR) to **zero**. Money comes only against results.
+
+### The row of schemes
+| Year | Name | What |
+|---|---|---|
+| 2005 | RGGVY | villages |
+| 2014 | **DDUGJY** | rural, feeder separation |
+| 2014 | **IPDS** | towns |
+| 2015 | **UDAY** | debts of DISCOMs |
+| 2015 | UJALA | LED bulbs |
+| 2017 | **Saubhagya** | every household |
+| 2021 | **RDSS** | meters, losses |
+
+RDSS took up DDUGJY and IPDS.
+
+### At your door
+When APDCL changes your meter for a prepaid smart one: that''s RDSS.
+
+```remember
+**Revamped Distribution Sector**: 2021, smart meters, AT&C 12 to 15%.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-120', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102543,11 +107845,75 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Where is the headquarters of NEEPCO?', 'Where is the headquarters of NEEPCO?
-', '**Idea:** **NEEPCO** — North Eastern Electric Power Corporation, **Shillong**.
+', '**Answer: (B) Shillong.**
+
+### The idea, as a story
+In **1976** the North-East had plenty of water and gas and hardly any power stations. So the centre founded a company only for this region: **North Eastern Electric Power Corporation**. Its office is where the old capital of Assam was, in the cool pines: **Shillong** (Brookland Compound). Since 2020 it belongs to **NTPC**.
+
+### This question
+→ **Shillong**. Option **(B)**.
+
+### Why not the others
+- **(C) Guwahati** is the main trap: the biggest city. In Guwahati sit the **state** companies: APGCL, AEGCL, APDCL (*Bijulee Bhawan*, Paltan Bazar).
+- **(D) Itanagar**: its largest dams are in Arunachal, but not the office.
+- **(A) Kolkata**: DVC, CESC.
+
+### What does it run?
+| Plant | State | MW |
+|---|---|---|
+| **Kopili** | Assam (Dima Hasao) | 275 with Khandong |
+| Ranganadi | Arunachal | 405 |
+| **Kameng** | Arunachal | **600** |
+| Pare | Arunachal | 110 |
+| Doyang | Nagaland | 75 |
+| Tuirial | Mizoram | 60 |
+| gas: **Kathalguri** | Assam | 291 |
+| gas: Agartala | Tripura | 135 |
+
+### Don''t mix
+- **NEEPCO**: Shillong
+- **NHPC**: Faridabad (builds *Subansiri Lower*, 2,000 MW)
+- **NERLDC** and **NEC** (North Eastern Council): Shillong too
+
+```remember
+Region''s own company: **NEEPCO, Shillong, 1976**, now under NTPC.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-121', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Where is the headquarters of NEEPCO?'), stem_md = 'Where is the headquarters of NEEPCO?
-', solution_md = '**Idea:** **NEEPCO** — North Eastern Electric Power Corporation, **Shillong**.
+', solution_md = '**Answer: (B) Shillong.**
+
+### The idea, as a story
+In **1976** the North-East had plenty of water and gas and hardly any power stations. So the centre founded a company only for this region: **North Eastern Electric Power Corporation**. Its office is where the old capital of Assam was, in the cool pines: **Shillong** (Brookland Compound). Since 2020 it belongs to **NTPC**.
+
+### This question
+→ **Shillong**. Option **(B)**.
+
+### Why not the others
+- **(C) Guwahati** is the main trap: the biggest city. In Guwahati sit the **state** companies: APGCL, AEGCL, APDCL (*Bijulee Bhawan*, Paltan Bazar).
+- **(D) Itanagar**: its largest dams are in Arunachal, but not the office.
+- **(A) Kolkata**: DVC, CESC.
+
+### What does it run?
+| Plant | State | MW |
+|---|---|---|
+| **Kopili** | Assam (Dima Hasao) | 275 with Khandong |
+| Ranganadi | Arunachal | 405 |
+| **Kameng** | Arunachal | **600** |
+| Pare | Arunachal | 110 |
+| Doyang | Nagaland | 75 |
+| Tuirial | Mizoram | 60 |
+| gas: **Kathalguri** | Assam | 291 |
+| gas: Agartala | Tripura | 135 |
+
+### Don''t mix
+- **NEEPCO**: Shillong
+- **NHPC**: Faridabad (builds *Subansiri Lower*, 2,000 MW)
+- **NERLDC** and **NEC** (North Eastern Council): Shillong too
+
+```remember
+Region''s own company: **NEEPCO, Shillong, 1976**, now under NTPC.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-121', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102573,11 +107939,67 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'PAT, a scheme of the Bureau of Energy Efficiency, stands for:', 'PAT, a scheme of the Bureau of Energy Efficiency, stands for:
-', '**Idea:** **Perform, Achieve and Trade**: industries that beat their energy targets earn certificates they can sell.
+', '**Answer: (A) Perform, Achieve and Trade.**
+
+### The idea, as a story
+Two cement works must each become 5% thriftier in three years. Works A does 8%: it gets certificates for the 3% too much. Works B only does 3%: it must **buy** 2% from A, or pay a fine. So saving becomes a business: who is good earns, and the whole country saves where it''s cheapest.
+
+**P**erform → **A**chieve → **T**rade. And *a pat on the back* for the good one.
+
+### This question
+→ **Perform, Achieve and Trade**. Option **(A)**.
+
+### Why not the others
+- **(C) Plan, Act and Track** is the main trap: sounds like a manager.
+- **(B) Power Audit and Tariff**, **(D) Peak Avoidance Tariff**: words from our trade, nothing more.
+
+### The details
+- since **2012**, in rounds of three years
+- under the *National Mission for Enhanced Energy Efficiency* (one of the 8 missions of the climate plan of 2008)
+- certificate: **ESCert**; 1 ESCert = 1 tonne of oil equivalent
+- for *designated consumers*: cement, steel, fertiliser, paper, **power stations**, DISCOMs, railways
+
+### BEE
+*Bureau of Energy Efficiency*, 2002, from the **Energy Conservation Act 2001**. It also gives the **stars** on your fridge. *National Energy Conservation Day*: **14 December**.
+
+### Now comes
+the **Carbon Credit Trading Scheme** (CCTS), which takes over from PAT step by step.
+
+```remember
+Do it, reach it, sell the rest: **Perform, Achieve, Trade**: BEE, 2012.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-122', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'PAT, a scheme of the Bureau of Energy Efficiency, stands for:'), stem_md = 'PAT, a scheme of the Bureau of Energy Efficiency, stands for:
-', solution_md = '**Idea:** **Perform, Achieve and Trade**: industries that beat their energy targets earn certificates they can sell.
+', solution_md = '**Answer: (A) Perform, Achieve and Trade.**
+
+### The idea, as a story
+Two cement works must each become 5% thriftier in three years. Works A does 8%: it gets certificates for the 3% too much. Works B only does 3%: it must **buy** 2% from A, or pay a fine. So saving becomes a business: who is good earns, and the whole country saves where it''s cheapest.
+
+**P**erform → **A**chieve → **T**rade. And *a pat on the back* for the good one.
+
+### This question
+→ **Perform, Achieve and Trade**. Option **(A)**.
+
+### Why not the others
+- **(C) Plan, Act and Track** is the main trap: sounds like a manager.
+- **(B) Power Audit and Tariff**, **(D) Peak Avoidance Tariff**: words from our trade, nothing more.
+
+### The details
+- since **2012**, in rounds of three years
+- under the *National Mission for Enhanced Energy Efficiency* (one of the 8 missions of the climate plan of 2008)
+- certificate: **ESCert**; 1 ESCert = 1 tonne of oil equivalent
+- for *designated consumers*: cement, steel, fertiliser, paper, **power stations**, DISCOMs, railways
+
+### BEE
+*Bureau of Energy Efficiency*, 2002, from the **Energy Conservation Act 2001**. It also gives the **stars** on your fridge. *National Energy Conservation Day*: **14 December**.
+
+### Now comes
+the **Carbon Credit Trading Scheme** (CCTS), which takes over from PAT step by step.
+
+```remember
+Do it, reach it, sell the rest: **Perform, Achieve, Trade**: BEE, 2012.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-122', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102603,11 +108025,77 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'LASER stands for:', 'LASER stands for:
-', '**Idea:** **Stimulated** emission is the key word. RADAR = Radio Detection And Ranging; SONAR = Sound Navigation And Ranging.
+', '**Answer: (D) Light Amplification by Stimulated Emission of Radiation.**
+
+### The idea
+A lamp is like a market: everybody shouts, each something else (*spontaneous* emission). A laser is like a choir: one sings, and his tone makes the next one sing the **same** tone at the same moment: *stimulated* emission. So the light becomes strong and orderly.
+
+**L**ight **A**mplification by **S**timulated **E**mission of **R**adiation.
+
+### This question, step by step
+1. Check the S and the R: *Stimulated*, *Radiation*.
+2. Option **(D)**.
+
+### Why not the others
+- **(C) ... Spontaneous Emission** is the main trap: only one word wrong. *Spontaneous* = by itself: that''s the bulb and the LED.
+- **(A) Absorption ... Rays**: absorption swallows light.
+- **(B) Long Amplified Signal**: invented.
+
+### Who?
+**Einstein** thought of stimulated emission in 1917. Theodore **Maiman** built the first laser in 1960: a rod of ruby. People laughed: "a solution looking for a problem". Today: fibre internet, eye surgery, barcode, printer, cutting steel.
+
+### What makes laser light special?
+one colour (*monochromatic*), in step (*coherent*), in one direction.
+
+### Family
+| | |
+|---|---|
+| **MASER** | the same with **m**icrowaves (1954, before the laser) |
+| **LED** | Light Emitting Diode |
+| **RADAR** | Radio Detection And Ranging |
+| **SONAR** | Sound Navigation And Ranging |
+| **LIDAR** | Light Detection And Ranging |
+
+```remember
+A choir, not a market: **S = Stimulated**. LED = spontaneous.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-123', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'LASER stands for:'), stem_md = 'LASER stands for:
-', solution_md = '**Idea:** **Stimulated** emission is the key word. RADAR = Radio Detection And Ranging; SONAR = Sound Navigation And Ranging.
+', solution_md = '**Answer: (D) Light Amplification by Stimulated Emission of Radiation.**
+
+### The idea
+A lamp is like a market: everybody shouts, each something else (*spontaneous* emission). A laser is like a choir: one sings, and his tone makes the next one sing the **same** tone at the same moment: *stimulated* emission. So the light becomes strong and orderly.
+
+**L**ight **A**mplification by **S**timulated **E**mission of **R**adiation.
+
+### This question, step by step
+1. Check the S and the R: *Stimulated*, *Radiation*.
+2. Option **(D)**.
+
+### Why not the others
+- **(C) ... Spontaneous Emission** is the main trap: only one word wrong. *Spontaneous* = by itself: that''s the bulb and the LED.
+- **(A) Absorption ... Rays**: absorption swallows light.
+- **(B) Long Amplified Signal**: invented.
+
+### Who?
+**Einstein** thought of stimulated emission in 1917. Theodore **Maiman** built the first laser in 1960: a rod of ruby. People laughed: "a solution looking for a problem". Today: fibre internet, eye surgery, barcode, printer, cutting steel.
+
+### What makes laser light special?
+one colour (*monochromatic*), in step (*coherent*), in one direction.
+
+### Family
+| | |
+|---|---|
+| **MASER** | the same with **m**icrowaves (1954, before the laser) |
+| **LED** | Light Emitting Diode |
+| **RADAR** | Radio Detection And Ranging |
+| **SONAR** | Sound Navigation And Ranging |
+| **LIDAR** | Light Detection And Ranging |
+
+```remember
+A choir, not a market: **S = Stimulated**. LED = spontaneous.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-123', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102633,11 +108121,75 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'MUDRA, in the MUDRA loan scheme, stands for:', 'MUDRA, in the MUDRA loan scheme, stands for:
-', '**Idea:** **Micro Units Development and Refinance Agency**.
+', '**Answer: (C) Micro Units Development and Refinance Agency.**
+
+### The idea, as a story
+A woman wants to buy a second sewing machine. The bank says: "What security can you give?" None. For such people the *Pradhan Mantri **Mudra** Yojana* was begun on **8 April 2015**: small loans without security. The name plays with *mudra* = coin, money. But behind it stands an institution that lends to the **banks**, so that they can lend on: this is ***re**finance*.
+
+**M**icro **U**nits **D**evelopment and **R**efinance **A**gency.
+
+### This question
+→ **(C)**.
+
+### Why not the others
+- **(B) Micro Units Direct Refinance Agency** is the main trap: only one word: *Direct* for *Development and*. MUDRA doesn''t lend directly.
+- **(A)**, **(D)**: *Rural*: no, towns too.
+
+### The steps
+| Name | Loan up to |
+|---|---|
+| **Shishu** (baby) | ₹50,000 |
+| **Kishore** (youth) | ₹5 lakh |
+| **Tarun** (young man) | ₹10 lakh |
+| **Tarun Plus** (since 2024) | ₹20 lakh |
+
+The child grows with its business. About two thirds of the loans go to **women**.
+
+### Relatives
+- **Stand-Up India** (2016): ₹10 lakh to 1 crore for women, SC, ST
+- **PM SVANidhi** (2020): street vendors
+- **PMEGP**: subsidy for new small firms
+- Assam: *Mukhya Mantri Mahila Udyamita Abhiyan*, *Orunodoi*
+
+```remember
+Loan for the smallest: **D**evelopment **and** **R**efinance. Shishu, Kishore, Tarun.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-124', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'MUDRA, in the MUDRA loan scheme, stands for:'), stem_md = 'MUDRA, in the MUDRA loan scheme, stands for:
-', solution_md = '**Idea:** **Micro Units Development and Refinance Agency**.
+', solution_md = '**Answer: (C) Micro Units Development and Refinance Agency.**
+
+### The idea, as a story
+A woman wants to buy a second sewing machine. The bank says: "What security can you give?" None. For such people the *Pradhan Mantri **Mudra** Yojana* was begun on **8 April 2015**: small loans without security. The name plays with *mudra* = coin, money. But behind it stands an institution that lends to the **banks**, so that they can lend on: this is ***re**finance*.
+
+**M**icro **U**nits **D**evelopment and **R**efinance **A**gency.
+
+### This question
+→ **(C)**.
+
+### Why not the others
+- **(B) Micro Units Direct Refinance Agency** is the main trap: only one word: *Direct* for *Development and*. MUDRA doesn''t lend directly.
+- **(A)**, **(D)**: *Rural*: no, towns too.
+
+### The steps
+| Name | Loan up to |
+|---|---|
+| **Shishu** (baby) | ₹50,000 |
+| **Kishore** (youth) | ₹5 lakh |
+| **Tarun** (young man) | ₹10 lakh |
+| **Tarun Plus** (since 2024) | ₹20 lakh |
+
+The child grows with its business. About two thirds of the loans go to **women**.
+
+### Relatives
+- **Stand-Up India** (2016): ₹10 lakh to 1 crore for women, SC, ST
+- **PM SVANidhi** (2020): street vendors
+- **PMEGP**: subsidy for new small firms
+- Assam: *Mukhya Mantri Mahila Udyamita Abhiyan*, *Orunodoi*
+
+```remember
+Loan for the smallest: **D**evelopment **and** **R**efinance. Shishu, Kishore, Tarun.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-124', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102663,11 +108215,73 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Where is the headquarters of the International Solar Alliance?', 'Where is the headquarters of the International Solar Alliance?
-', '**Idea:** **ISA — Gurugram**. **IRENA — Abu Dhabi**. **IEA — Paris**.
+', '**Answer: (B) Gurugram, India.**
+
+### The idea, as a story
+Paris, 30 November 2015, the great climate meeting. Prime Minister Modi and President Hollande launch something of their own: an alliance of the **sunny** countries between the tropics. Many of them are poor and have the best fuel of all above their heads. The seat is given to **India**: on the campus of the *National Institute of Solar Energy* in **Gurugram** (Gwal Pahari). The first large international organisation with its seat in India.
+
+### This question
+→ **Gurugram, India**. Option **(B)**.
+
+### Why not the others
+- **(C) Paris** is the main trap: **born** there, not **living** there. In Paris is the **IEA** (*International Energy Agency*, 1974, after the oil crisis).
+- **(D) Abu Dhabi**: **IRENA** (*International Renewable Energy Agency*).
+- **(A) New York**: UN.
+
+### Three energy offices
+| | Seat | Topic |
+|---|---|---|
+| **ISA** | **Gurugram** | sun |
+| IRENA | Abu Dhabi | all renewable |
+| IEA | Paris | all energy, oil |
+| IAEA | Vienna | atom |
+| OPEC | Vienna | oil sellers |
+
+### Facts
+- goal: "Towards 1000": 1000 billion dollars, 1000 GW by 2030
+- since 2020 open for **all** UN members
+- motto: *One Sun, One World, One Grid*
+
+Others with seat in India: **CDRI** (disasters, New Delhi), **Global Biofuels Alliance** (2023), *International Big Cat Alliance*.
+
+```remember
+Born in **Paris**, lives in **Gurugram**: ISA. IRENA = Abu Dhabi.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-125', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Where is the headquarters of the International Solar Alliance?'), stem_md = 'Where is the headquarters of the International Solar Alliance?
-', solution_md = '**Idea:** **ISA — Gurugram**. **IRENA — Abu Dhabi**. **IEA — Paris**.
+', solution_md = '**Answer: (B) Gurugram, India.**
+
+### The idea, as a story
+Paris, 30 November 2015, the great climate meeting. Prime Minister Modi and President Hollande launch something of their own: an alliance of the **sunny** countries between the tropics. Many of them are poor and have the best fuel of all above their heads. The seat is given to **India**: on the campus of the *National Institute of Solar Energy* in **Gurugram** (Gwal Pahari). The first large international organisation with its seat in India.
+
+### This question
+→ **Gurugram, India**. Option **(B)**.
+
+### Why not the others
+- **(C) Paris** is the main trap: **born** there, not **living** there. In Paris is the **IEA** (*International Energy Agency*, 1974, after the oil crisis).
+- **(D) Abu Dhabi**: **IRENA** (*International Renewable Energy Agency*).
+- **(A) New York**: UN.
+
+### Three energy offices
+| | Seat | Topic |
+|---|---|---|
+| **ISA** | **Gurugram** | sun |
+| IRENA | Abu Dhabi | all renewable |
+| IEA | Paris | all energy, oil |
+| IAEA | Vienna | atom |
+| OPEC | Vienna | oil sellers |
+
+### Facts
+- goal: "Towards 1000": 1000 billion dollars, 1000 GW by 2030
+- since 2020 open for **all** UN members
+- motto: *One Sun, One World, One Grid*
+
+Others with seat in India: **CDRI** (disasters, New Delhi), **Global Biofuels Alliance** (2023), *International Big Cat Alliance*.
+
+```remember
+Born in **Paris**, lives in **Gurugram**: ISA. IRENA = Abu Dhabi.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-125', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102693,11 +108307,83 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which pair of organisation and headquarters is correct?', 'Which pair of organisation and headquarters is correct?
-', '**Idea:** **IAEA and OPEC — Vienna**. FAO — Rome; UNEP — Nairobi; UNESCO — Paris.
+', '**Answer: (A).**
+
+### The idea
+Of four pairs one is right. Put each office into its **city**:
+
+| City | Offices |
+|---|---|
+| **Vienna** | **IAEA**, OPEC, UNIDO |
+| **Rome** | FAO, WFP, IFAD: all about **food** |
+| **Geneva** | WHO, WTO, ILO, WMO, ITU, WIPO, Red Cross |
+| **Paris** | UNESCO, OECD, IEA |
+| **Nairobi** | UNEP, UN-Habitat |
+| **New York** | UN, UNICEF, UNDP |
+| **Washington** | World Bank, IMF |
+| **The Hague** | International Court of Justice |
+
+### This question, step by step
+1. **IAEA: Vienna** ✓. Option **(A)**.
+2. FAO: Rome, not Geneva ✗. UNEP: Nairobi, not New York ✗. UNESCO: Paris, not Rome ✗.
+
+### Why not the others
+- **(D) UNESCO: Rome** is the main trap: culture, old city, so Rome? It sits by the Eiffel Tower.
+- **(B) FAO: Geneva**: because so many are in Geneva.
+- **(C) UNEP: New York**: it''s the only big UN office in **Africa**.
+
+### Hooks
+- **R**ome: **R**ice (food)
+- Geneva: **health, trade, work, weather**
+- Nairobi: lions, nature = environment
+- Vienna: **atom and oil**
+
+### IAEA
+1957, "Atoms for Peace". It sends the inspectors; Nobel Peace Prize 2005. **Homi Bhabha** led its first big conference in 1955.
+
+```remember
+Think in **cities**: Rome eats, Geneva heals and trades, Vienna: atom.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-126', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which pair of organisation and headquarters is correct?'), stem_md = 'Which pair of organisation and headquarters is correct?
-', solution_md = '**Idea:** **IAEA and OPEC — Vienna**. FAO — Rome; UNEP — Nairobi; UNESCO — Paris.
+', solution_md = '**Answer: (A).**
+
+### The idea
+Of four pairs one is right. Put each office into its **city**:
+
+| City | Offices |
+|---|---|
+| **Vienna** | **IAEA**, OPEC, UNIDO |
+| **Rome** | FAO, WFP, IFAD: all about **food** |
+| **Geneva** | WHO, WTO, ILO, WMO, ITU, WIPO, Red Cross |
+| **Paris** | UNESCO, OECD, IEA |
+| **Nairobi** | UNEP, UN-Habitat |
+| **New York** | UN, UNICEF, UNDP |
+| **Washington** | World Bank, IMF |
+| **The Hague** | International Court of Justice |
+
+### This question, step by step
+1. **IAEA: Vienna** ✓. Option **(A)**.
+2. FAO: Rome, not Geneva ✗. UNEP: Nairobi, not New York ✗. UNESCO: Paris, not Rome ✗.
+
+### Why not the others
+- **(D) UNESCO: Rome** is the main trap: culture, old city, so Rome? It sits by the Eiffel Tower.
+- **(B) FAO: Geneva**: because so many are in Geneva.
+- **(C) UNEP: New York**: it''s the only big UN office in **Africa**.
+
+### Hooks
+- **R**ome: **R**ice (food)
+- Geneva: **health, trade, work, weather**
+- Nairobi: lions, nature = environment
+- Vienna: **atom and oil**
+
+### IAEA
+1957, "Atoms for Peace". It sends the inspectors; Nobel Peace Prize 2005. **Homi Bhabha** led its first big conference in 1955.
+
+```remember
+Think in **cities**: Rome eats, Geneva heals and trades, Vienna: atom.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-126', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102723,11 +108409,67 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'The BIMSTEC secretariat is in:', 'The BIMSTEC secretariat is in:
-', '**Idea:** BIMSTEC — **Dhaka**; SAARC — Kathmandu; ASEAN — Jakarta.
+', '**Answer: (D) Dhaka.**
+
+### The idea, as a story
+Look at the map: the **Bay of Bengal** is like a village pond, and round it live the neighbours: Bangladesh, India, Myanmar, Sri Lanka, Thailand; Nepal and Bhutan lie behind and have joined. **1997** in Bangkok. The name got longer with each member: **B**ay of **B**engal **I**nitiative for **M**ulti-**S**ectoral **T**echnical and **E**conomic **C**ooperation: seven countries.
+
+Who sits in the middle of the pond''s edge? Bangladesh. So the office is in **Dhaka** (since 2014).
+
+### This question
+→ **Dhaka**. Option **(D)**.
+
+### Why not the others
+- **(A) Kathmandu** is the main trap: **SAARC** (1985, eight members).
+- **(B) Jakarta**: **ASEAN** (1967, Bangkok Declaration).
+- **(C) Colombo**: sent the first Secretary General, not the office.
+
+### SAARC or BIMSTEC?
+| | SAARC | BIMSTEC |
+|---|---|---|
+| Pakistan, Afghanistan, Maldives | yes | **no** |
+| Myanmar, Thailand | no | **yes** |
+| in both | India, Bangladesh, Nepal, Bhutan, Sri Lanka | |
+
+As SAARC has stood still since 2014, India puts its hope on BIMSTEC. For Assam it''s important: the road from here to Thailand (*Trilateral Highway*: Moreh to Mae Sot) goes through these countries: **Act East**.
+
+*BBIN*: Bangladesh, Bhutan, India, Nepal: motor vehicles.
+
+```remember
+Bay → **BIMSTEC → Dhaka**. SAARC → Kathmandu. ASEAN → Jakarta.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-127', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The BIMSTEC secretariat is in:'), stem_md = 'The BIMSTEC secretariat is in:
-', solution_md = '**Idea:** BIMSTEC — **Dhaka**; SAARC — Kathmandu; ASEAN — Jakarta.
+', solution_md = '**Answer: (D) Dhaka.**
+
+### The idea, as a story
+Look at the map: the **Bay of Bengal** is like a village pond, and round it live the neighbours: Bangladesh, India, Myanmar, Sri Lanka, Thailand; Nepal and Bhutan lie behind and have joined. **1997** in Bangkok. The name got longer with each member: **B**ay of **B**engal **I**nitiative for **M**ulti-**S**ectoral **T**echnical and **E**conomic **C**ooperation: seven countries.
+
+Who sits in the middle of the pond''s edge? Bangladesh. So the office is in **Dhaka** (since 2014).
+
+### This question
+→ **Dhaka**. Option **(D)**.
+
+### Why not the others
+- **(A) Kathmandu** is the main trap: **SAARC** (1985, eight members).
+- **(B) Jakarta**: **ASEAN** (1967, Bangkok Declaration).
+- **(C) Colombo**: sent the first Secretary General, not the office.
+
+### SAARC or BIMSTEC?
+| | SAARC | BIMSTEC |
+|---|---|---|
+| Pakistan, Afghanistan, Maldives | yes | **no** |
+| Myanmar, Thailand | no | **yes** |
+| in both | India, Bangladesh, Nepal, Bhutan, Sri Lanka | |
+
+As SAARC has stood still since 2014, India puts its hope on BIMSTEC. For Assam it''s important: the road from here to Thailand (*Trilateral Highway*: Moreh to Mae Sot) goes through these countries: **Act East**.
+
+*BBIN*: Bangladesh, Bhutan, India, Nepal: motor vehicles.
+
+```remember
+Bay → **BIMSTEC → Dhaka**. SAARC → Kathmandu. ASEAN → Jakarta.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-127', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102753,11 +108495,77 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'India''s oldest working oil refinery (1901) is at:', 'India''s oldest working oil refinery (1901) is at:
-', '**Idea:** **Digboi**. Oil India Ltd has its headquarters at **Duliajan**.
+', '**Answer: (C) Digboi, Assam.**
+
+### The idea, as a story
+1880s, jungle of upper Assam. A railway is built. Elephants come home with black, oily feet. The English engineer calls to the boy: "**Dig, boy, dig!**" So they say **Digboi** got its name. In 1889 oil flowed there: Asia''s first drilled well with success. In **1901** the refinery was opened: the oldest in **Asia** still at work.
+
+### This question
+→ **Digboi, Assam**. Option **(C)**.
+
+### Why not the others
+- **(D) Numaligarh** is the main trap: also Assam, but young: **2000**, a fruit of the *Assam Accord*. At present it''s being enlarged from 3 to 9 million tonnes.
+- **(A) Barauni**: 1964, with Soviet help; gets crude from Assam and overseas.
+- **(B) Mumbai**: 1950s.
+
+### Assam''s four refineries
+| Refinery | Year |
+|---|---|
+| **Digboi** | **1901** |
+| Guwahati (Noonmati) | 1962: first **public** one |
+| Bongaigaon | 1970s |
+| Numaligarh | 2000 |
+
+### Who sits where?
+- **Oil India Ltd**: **Duliajan**
+- Assam Oil Company: 1899
+- today Digboi belongs to **Indian Oil** (IOC, since 1981)
+
+### The dark side
+*Baghjan*, 2020: a gas well of Oil India burnt for five months next to the Maguri beel.
+
+Digboi is small (0.65 million tonnes), but known for its **wax**.
+
+```remember
+"**Dig, boy!**" 1889 oil, **1901** refinery. First public: Guwahati 1962.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-128', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'India''s oldest working oil refinery (1901) is at:'), stem_md = 'India''s oldest working oil refinery (1901) is at:
-', solution_md = '**Idea:** **Digboi**. Oil India Ltd has its headquarters at **Duliajan**.
+', solution_md = '**Answer: (C) Digboi, Assam.**
+
+### The idea, as a story
+1880s, jungle of upper Assam. A railway is built. Elephants come home with black, oily feet. The English engineer calls to the boy: "**Dig, boy, dig!**" So they say **Digboi** got its name. In 1889 oil flowed there: Asia''s first drilled well with success. In **1901** the refinery was opened: the oldest in **Asia** still at work.
+
+### This question
+→ **Digboi, Assam**. Option **(C)**.
+
+### Why not the others
+- **(D) Numaligarh** is the main trap: also Assam, but young: **2000**, a fruit of the *Assam Accord*. At present it''s being enlarged from 3 to 9 million tonnes.
+- **(A) Barauni**: 1964, with Soviet help; gets crude from Assam and overseas.
+- **(B) Mumbai**: 1950s.
+
+### Assam''s four refineries
+| Refinery | Year |
+|---|---|
+| **Digboi** | **1901** |
+| Guwahati (Noonmati) | 1962: first **public** one |
+| Bongaigaon | 1970s |
+| Numaligarh | 2000 |
+
+### Who sits where?
+- **Oil India Ltd**: **Duliajan**
+- Assam Oil Company: 1899
+- today Digboi belongs to **Indian Oil** (IOC, since 1981)
+
+### The dark side
+*Baghjan*, 2020: a gas well of Oil India burnt for five months next to the Maguri beel.
+
+Digboi is small (0.65 million tonnes), but known for its **wax**.
+
+```remember
+"**Dig, boy!**" 1889 oil, **1901** refinery. First public: Guwahati 1962.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-128', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102783,11 +108591,71 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who is the Chairman of ISRO (December 2026)?', 'Who is the Chairman of ISRO (December 2026)?
-', '**Idea:** **V. Narayanan** since **January 2025**. S. Somanath (2022–25) was chairman at the time of Chandrayaan-3.
+', '**Answer: (B) V. Narayanan.**
+
+### The idea, as a story
+A boy from a village near Kanniyakumari joined ISRO in 1984 and worked on **rocket engines**: that''s **V. Narayanan**. He was the head behind the **cryogenic** engine: hydrogen at −253 °C, which other countries hadn''t wanted to give us. In **January 2025** he became Chairman.
+
+### This question
+December 2026 → **V. Narayanan**. Option **(B)**.
+
+### Why not the others
+The others were his predecessors:
+
+| Chairman | Years | Remember |
+|---|---|---|
+| A. S. Kiran Kumar (A) | 2015 to 2018 | 104 satellites at once |
+| K. Sivan (D) | 2018 to 2022 | Chandrayaan-2, tears |
+| S. Somanath (C) | 2022 to 2025 | **Chandrayaan-3**, Aditya-L1 |
+| **V. Narayanan** | **2025 →** | cryogenic engine |
+
+- **(C) S. Somanath** is the main trap: he stood before the cameras when we landed on the moon.
+
+### How to prepare "who is" questions
+Such a post can change. Check the list once in the **last week** before the exam, not months before. In the portal the date stands in the question.
+
+### ISRO''s first
+Vikram Sarabhai, then M. G. K. Menon, Satish Dhawan, U. R. Rao, Kasturirangan, Madhavan Nair (Chandrayaan-1), Radhakrishnan (Mangalyaan).
+
+Head office: **Bengaluru** (*Antariksh Bhavan*). The chairman is also Secretary of the Department of Space.
+
+```remember
+**Moon landing: Somanath. Since January 2025: Narayanan.**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-129', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who is the Chairman of ISRO (December 2026)?'), stem_md = 'Who is the Chairman of ISRO (December 2026)?
-', solution_md = '**Idea:** **V. Narayanan** since **January 2025**. S. Somanath (2022–25) was chairman at the time of Chandrayaan-3.
+', solution_md = '**Answer: (B) V. Narayanan.**
+
+### The idea, as a story
+A boy from a village near Kanniyakumari joined ISRO in 1984 and worked on **rocket engines**: that''s **V. Narayanan**. He was the head behind the **cryogenic** engine: hydrogen at −253 °C, which other countries hadn''t wanted to give us. In **January 2025** he became Chairman.
+
+### This question
+December 2026 → **V. Narayanan**. Option **(B)**.
+
+### Why not the others
+The others were his predecessors:
+
+| Chairman | Years | Remember |
+|---|---|---|
+| A. S. Kiran Kumar (A) | 2015 to 2018 | 104 satellites at once |
+| K. Sivan (D) | 2018 to 2022 | Chandrayaan-2, tears |
+| S. Somanath (C) | 2022 to 2025 | **Chandrayaan-3**, Aditya-L1 |
+| **V. Narayanan** | **2025 →** | cryogenic engine |
+
+- **(C) S. Somanath** is the main trap: he stood before the cameras when we landed on the moon.
+
+### How to prepare "who is" questions
+Such a post can change. Check the list once in the **last week** before the exam, not months before. In the portal the date stands in the question.
+
+### ISRO''s first
+Vikram Sarabhai, then M. G. K. Menon, Satish Dhawan, U. R. Rao, Kasturirangan, Madhavan Nair (Chandrayaan-1), Radhakrishnan (Mangalyaan).
+
+Head office: **Bengaluru** (*Antariksh Bhavan*). The chairman is also Secretary of the Department of Space.
+
+```remember
+**Moon landing: Somanath. Since January 2025: Narayanan.**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-129', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102813,11 +108681,67 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Who is the Union Minister of Power (December 2026)?', 'Who is the Union Minister of Power (December 2026)?
-', '**Idea:** **Manohar Lal** since June 2024. **R. K. Singh** was Power Minister before him. Pralhad Joshi holds New and Renewable Energy.
+', '**Answer: (A) Manohar Lal.**
+
+### The idea, as a story
+For nearly ten years **Manohar Lal** (Khattar) was Chief Minister of Haryana. In June 2024, with the third Modi government, he came to Delhi and got two ministries that belong together in a town: **Power** and **Housing and Urban Affairs**.
+
+### This question
+As the portal has it for December 2026 → **Manohar Lal**. Option **(A)**.
+
+### Why not the others
+- **(B) R. K. Singh**: the one before (2017 to 2024). He was a civil servant and lost his seat (Arrah) in 2024. The main trap.
+- **(C) Piyush Goyal**: Power Minister 2014 to 2017; now Commerce and Industry.
+- **(D) Pralhad Joshi**: **New and Renewable Energy**. Watch out: this is an own ministry! R. K. Singh had both; since 2024 they are separate.
+
+### For an exam in our trade
+| Office | What |
+|---|---|
+| Ministry of Power | laws, PSUs: NTPC, PowerGrid, NHPC |
+| MNRE | sun, wind; SECI |
+| Atomic energy | under the **Prime Minister** |
+| Coal | own ministry |
+
+*Electricity* stands in the **Concurrent List** of the Constitution (no. 38): centre and states both make laws. **Electricity Act 2003**.
+
+### And in Assam?
+Power belongs to a minister of the state; such names change, so look again in the last days.
+
+```remember
+**Power: Manohar Lal. Renewables: Pralhad Joshi.** Before both: R. K. Singh.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsst-p-130', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who is the Union Minister of Power (December 2026)?'), stem_md = 'Who is the Union Minister of Power (December 2026)?
-', solution_md = '**Idea:** **Manohar Lal** since June 2024. **R. K. Singh** was Power Minister before him. Pralhad Joshi holds New and Renewable Energy.
+', solution_md = '**Answer: (A) Manohar Lal.**
+
+### The idea, as a story
+For nearly ten years **Manohar Lal** (Khattar) was Chief Minister of Haryana. In June 2024, with the third Modi government, he came to Delhi and got two ministries that belong together in a town: **Power** and **Housing and Urban Affairs**.
+
+### This question
+As the portal has it for December 2026 → **Manohar Lal**. Option **(A)**.
+
+### Why not the others
+- **(B) R. K. Singh**: the one before (2017 to 2024). He was a civil servant and lost his seat (Arrah) in 2024. The main trap.
+- **(C) Piyush Goyal**: Power Minister 2014 to 2017; now Commerce and Industry.
+- **(D) Pralhad Joshi**: **New and Renewable Energy**. Watch out: this is an own ministry! R. K. Singh had both; since 2024 they are separate.
+
+### For an exam in our trade
+| Office | What |
+|---|---|
+| Ministry of Power | laws, PSUs: NTPC, PowerGrid, NHPC |
+| MNRE | sun, wind; SECI |
+| Atomic energy | under the **Prime Minister** |
+| Coal | own ministry |
+
+*Electricity* stands in the **Concurrent List** of the Constitution (no. 38): centre and states both make laws. **Electricity Act 2003**.
+
+### And in Assam?
+Power belongs to a minister of the state; such names change, so look again in the last days.
+
+```remember
+**Power: Manohar Lal. Renewables: Pralhad Joshi.** Before both: R. K. Singh.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gsst-p-130', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -102843,11 +108767,65 @@ SARANG → **South Korea**. Option **(B)**.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'CERC regulates electricity tariffs of:', 'CERC regulates electricity tariffs of:
-', '**Idea:** **CERC** — central and inter-state matters. **AERC** — Assam''s own tariffs. Nuclear safety is the **AERB**''s job.
+', '**Answer: (D) Central generating companies and inter-state transmission.**
+
+### The idea, as a story
+A shopkeeper who has the only shop in the village can ask any price. Electricity is such a shop: one can''t lay two lines to each house. So somebody must watch the price: a **regulator**, independent of the government. Since the law of 1998 there are two floors:
+
+- **CERC** (C = **Central**): everything that crosses **state borders** or belongs to the centre: NTPC, NHPC, NEEPCO, PowerGrid, trade between states.
+- **SERC** in each state; ours: **AERC**: APGCL, AEGCL, APDCL, your bill.
+
+### This question
+→ **Central generating companies and inter-state transmission**. Option **(D)**.
+
+### Why not the others
+- **(A) Only Assam''s distribution companies**: AERC. The main trap for us.
+- **(C) Nuclear safety**: **AERB** (*Atomic Energy Regulatory Board*). (The **tariff** of nuclear power is fixed by the Department of Atomic Energy.)
+- **(B) Coal mines**: Ministry of Coal.
+
+### If somebody isn''t content?
+Complaint against CERC or AERC → **APTEL** (*Appellate Tribunal for Electricity*, New Delhi) → **Supreme Court**.
+
+### CERC also makes
+the **grid code** (49.90 to 50.05 Hz), rules for open access, for deviation (DSM), and watches the power exchanges **IEX** and PXIL.
+
+### Who does what?
+CEA **plans**, CERC **fixes prices**, Grid-India **runs**, PowerGrid **owns**.
+
+```remember
+Across borders or central → **CERC**. Your bill → **AERC**. Appeal → **APTEL**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'gsst-p-131', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'CERC regulates electricity tariffs of:'), stem_md = 'CERC regulates electricity tariffs of:
-', solution_md = '**Idea:** **CERC** — central and inter-state matters. **AERC** — Assam''s own tariffs. Nuclear safety is the **AERB**''s job.
+', solution_md = '**Answer: (D) Central generating companies and inter-state transmission.**
+
+### The idea, as a story
+A shopkeeper who has the only shop in the village can ask any price. Electricity is such a shop: one can''t lay two lines to each house. So somebody must watch the price: a **regulator**, independent of the government. Since the law of 1998 there are two floors:
+
+- **CERC** (C = **Central**): everything that crosses **state borders** or belongs to the centre: NTPC, NHPC, NEEPCO, PowerGrid, trade between states.
+- **SERC** in each state; ours: **AERC**: APGCL, AEGCL, APDCL, your bill.
+
+### This question
+→ **Central generating companies and inter-state transmission**. Option **(D)**.
+
+### Why not the others
+- **(A) Only Assam''s distribution companies**: AERC. The main trap for us.
+- **(C) Nuclear safety**: **AERB** (*Atomic Energy Regulatory Board*). (The **tariff** of nuclear power is fixed by the Department of Atomic Energy.)
+- **(B) Coal mines**: Ministry of Coal.
+
+### If somebody isn''t content?
+Complaint against CERC or AERC → **APTEL** (*Appellate Tribunal for Electricity*, New Delhi) → **Supreme Court**.
+
+### CERC also makes
+the **grid code** (49.90 to 50.05 Hz), rules for open access, for deviation (DSM), and watches the power exchanges **IEX** and PXIL.
+
+### Who does what?
+CEA **plans**, CERC **fixes prices**, Grid-India **runs**, PowerGrid **owns**.
+
+```remember
+Across borders or central → **CERC**. Your bill → **AERC**. Appeal → **APTEL**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'gsst-p-131', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
