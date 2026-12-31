@@ -9607,13 +9607,26 @@ Option **(A)**.
 ', '**Answer: (A) $\tfrac{1}{3}(2\vec a_x - 2\vec a_y + \vec a_z)$.**
 
 ### The idea
-End minus start gives the way. Divided by its length: length 1.
+A **unit vector** has the length 1. It only shows a direction. Make it in two steps: the arrow from start to end, then divide by its length.
 
-### This question
-(2, −2, 1), length $\sqrt9 = 3$. The great trap is (B): start minus end.
+### This question, step by step
+1. End − start: $(3 - 1,\ 0 - 2,\ 4 - 3) = (2, -2, 1)$.
+2. Length: $\sqrt{4 + 4 + 1} = 3$.
+3. $\dfrac13(2\vec a_x - 2\vec a_y + \vec a_z)$, option **(A)**.
+
+### Why not the others
+- **(B)** start − end: just the opposite direction. This is the main trap.
+- **(C)** not divided: its length is 3.
+- **(D)** divided by 9: the root is forgotten.
+
+Test: $\left(\frac23\right)^2 + \left(\frac23\right)^2 + \left(\frac13\right)^2 = \frac{4 + 4 + 1}{9} = 1$ ✓.
+
+Useful triples with a clean length: (2, 2, 1) → 3, (2, 3, 6) → 7, (1, 4, 8) → 9, (3, 4, 0) → 5. Examiners take them again and again.
+
+What does one need it for? For forces and fields in space: Coulomb gives the size, the unit vector gives the direction. $\vec F = F\cdot\vec a$. Often one writes both together: $\dfrac{\vec R}{R^3}$ instead of $\dfrac{\vec a}{R^2}$: the same thing.
 
 ```remember
-**Goal minus start.**
+**End − start**, divided by its length.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -9621,13 +9634,26 @@ End minus start gives the way. Divided by its length: length 1.
 ', solution_md = '**Answer: (A) $\tfrac{1}{3}(2\vec a_x - 2\vec a_y + \vec a_z)$.**
 
 ### The idea
-End minus start gives the way. Divided by its length: length 1.
+A **unit vector** has the length 1. It only shows a direction. Make it in two steps: the arrow from start to end, then divide by its length.
 
-### This question
-(2, −2, 1), length $\sqrt9 = 3$. The great trap is (B): start minus end.
+### This question, step by step
+1. End − start: $(3 - 1,\ 0 - 2,\ 4 - 3) = (2, -2, 1)$.
+2. Length: $\sqrt{4 + 4 + 1} = 3$.
+3. $\dfrac13(2\vec a_x - 2\vec a_y + \vec a_z)$, option **(A)**.
+
+### Why not the others
+- **(B)** start − end: just the opposite direction. This is the main trap.
+- **(C)** not divided: its length is 3.
+- **(D)** divided by 9: the root is forgotten.
+
+Test: $\left(\frac23\right)^2 + \left(\frac23\right)^2 + \left(\frac13\right)^2 = \frac{4 + 4 + 1}{9} = 1$ ✓.
+
+Useful triples with a clean length: (2, 2, 1) → 3, (2, 3, 6) → 7, (1, 4, 8) → 9, (3, 4, 0) → 5. Examiners take them again and again.
+
+What does one need it for? For forces and fields in space: Coulomb gives the size, the unit vector gives the direction. $\vec F = F\cdot\vec a$. Often one writes both together: $\dfrac{\vec R}{R^3}$ instead of $\dfrac{\vec a}{R^2}$: the same thing.
 
 ```remember
-**Goal minus start.**
+**End − start**, divided by its length.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -9657,13 +9683,34 @@ End minus start gives the way. Divided by its length: length 1.
 ', '**Answer: (B) 2/3.**
 
 ### The idea
-At right angles: the dot product is 0.
+**Dot product**: how much do two arrows point in the same direction? The answer is a plain number.
 
-### This question
-$2+3k-4 = 0$. The great trap is (C): a sign.
+```formula
+$$\vec A\cdot\vec B = A_xB_x + A_yB_y + A_zB_z = AB\cos\theta$$
+```
+
+At right angles it is **zero**.
+
+### This question, step by step
+1. $2\times1 + 3\times k + (-1)\times4 = 0$.
+2. $3k = 2$.
+3. $k = $ **$\dfrac23$**, option **(B)**.
+
+### Why not the others
+- **(C)** $-\frac23$ loses the minus of the third part and one of the first. This is the main trap.
+- **(A) −2** takes $2 + 3k + 4 = 0$: the minus of $-\vec a_z$ overlooked.
+- **(D) 2** no base.
+
+Test: $\vec B = (1, \frac23, 4)$: $2 + 2 - 4 = 0$ ✓.
+
+If the question said **parallel**, it would be different: then the parts must have the same ratio: $\dfrac12 = \dfrac k3 = \dfrac{4}{-1}$: impossible. So these two can never be parallel, whatever k is.
+
+Why zero at right angles? If you pull a cart to the north, but it can only roll to the east, your pull does nothing. Work = force · way = 0.
+
+In the same way one tests in signals: two functions are **orthogonal** if their "dot product" (the integral of the product) is zero.
 
 ```remember
-**Dot 0: crosswise. Cross 0: parallel.**
+Perpendicular: **dot = 0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -9671,13 +9718,34 @@ $2+3k-4 = 0$. The great trap is (C): a sign.
 ', solution_md = '**Answer: (B) 2/3.**
 
 ### The idea
-At right angles: the dot product is 0.
+**Dot product**: how much do two arrows point in the same direction? The answer is a plain number.
 
-### This question
-$2+3k-4 = 0$. The great trap is (C): a sign.
+```formula
+$$\vec A\cdot\vec B = A_xB_x + A_yB_y + A_zB_z = AB\cos\theta$$
+```
+
+At right angles it is **zero**.
+
+### This question, step by step
+1. $2\times1 + 3\times k + (-1)\times4 = 0$.
+2. $3k = 2$.
+3. $k = $ **$\dfrac23$**, option **(B)**.
+
+### Why not the others
+- **(C)** $-\frac23$ loses the minus of the third part and one of the first. This is the main trap.
+- **(A) −2** takes $2 + 3k + 4 = 0$: the minus of $-\vec a_z$ overlooked.
+- **(D) 2** no base.
+
+Test: $\vec B = (1, \frac23, 4)$: $2 + 2 - 4 = 0$ ✓.
+
+If the question said **parallel**, it would be different: then the parts must have the same ratio: $\dfrac12 = \dfrac k3 = \dfrac{4}{-1}$: impossible. So these two can never be parallel, whatever k is.
+
+Why zero at right angles? If you pull a cart to the north, but it can only roll to the east, your pull does nothing. Work = force · way = 0.
+
+In the same way one tests in signals: two functions are **orthogonal** if their "dot product" (the integral of the product) is zero.
 
 ```remember
-**Dot 0: crosswise. Cross 0: parallel.**
+Perpendicular: **dot = 0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -9707,13 +9775,32 @@ $2+3k-4 = 0$. The great trap is (C): a sign.
 ', '**Answer: (A) $\vec a_y$.**
 
 ### The idea
-Go round x → y → z → x: forward gives plus.
+**Cross product**: how much do two arrows point in **different** directions? The answer is a new arrow, at right angles to both. Its size is the area between them.
 
-### This question
-z → x is forward: + y. The great trap is (B).
+```formula
+$$|\vec A\times\vec B| = AB\sin\theta$$
+```
+
+Order: x → y → z → x. In this order plus, against it minus. Parallel arrows give **zero**.
+
+### This question, step by step
+1. The circle: x → y → z → x → …
+2. From z the next is x: with the circle: plus.
+3. The third one is y: **$+\vec a_y$**, option **(A)**.
+
+### Why not the others
+- **(B)** $-\vec a_y$ is $\vec a_x\times\vec a_z$: against the circle. This is the main trap.
+- **(C) 0** would be $\vec a_z\times\vec a_z$.
+- **(D) 1** is the dot product of equal unit vectors. A cross product is always an arrow, never a number.
+
+With the right hand: fingers in the direction of the first (z, up), bend them to the second (x, forwards): the thumb shows y.
+
+Exchange the two, and the sign changes: $\vec A\times\vec B = -\vec B\times\vec A$. With the dot product the order does not matter.
+
+Where is it used? Force on a wire: $\vec F = I\,\vec l\times\vec B$. Here: current upwards (z), field in x: force in y. If one turns the current round, the force turns round. If one turns both round, it stays: that is why a series motor also runs with ac.
 
 ```remember
-**Forward +, backward −.**
+Circle **x → y → z → x**: plus. Backwards: minus.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -9721,13 +9808,32 @@ z → x is forward: + y. The great trap is (B).
 ', solution_md = '**Answer: (A) $\vec a_y$.**
 
 ### The idea
-Go round x → y → z → x: forward gives plus.
+**Cross product**: how much do two arrows point in **different** directions? The answer is a new arrow, at right angles to both. Its size is the area between them.
 
-### This question
-z → x is forward: + y. The great trap is (B).
+```formula
+$$|\vec A\times\vec B| = AB\sin\theta$$
+```
+
+Order: x → y → z → x. In this order plus, against it minus. Parallel arrows give **zero**.
+
+### This question, step by step
+1. The circle: x → y → z → x → …
+2. From z the next is x: with the circle: plus.
+3. The third one is y: **$+\vec a_y$**, option **(A)**.
+
+### Why not the others
+- **(B)** $-\vec a_y$ is $\vec a_x\times\vec a_z$: against the circle. This is the main trap.
+- **(C) 0** would be $\vec a_z\times\vec a_z$.
+- **(D) 1** is the dot product of equal unit vectors. A cross product is always an arrow, never a number.
+
+With the right hand: fingers in the direction of the first (z, up), bend them to the second (x, forwards): the thumb shows y.
+
+Exchange the two, and the sign changes: $\vec A\times\vec B = -\vec B\times\vec A$. With the dot product the order does not matter.
+
+Where is it used? Force on a wire: $\vec F = I\,\vec l\times\vec B$. Here: current upwards (z), field in x: force in y. If one turns the current round, the force turns round. If one turns both round, it stays: that is why a series motor also runs with ac.
 
 ```remember
-**Forward +, backward −.**
+Circle **x → y → z → x**: plus. Backwards: minus.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -9757,13 +9863,40 @@ z → x is forward: + y. The great trap is (B).
 ', '**Answer: (B) parallel.**
 
 ### The idea
-The cross product is the area between the two: parallel ones enclose none.
+**Cross product**: how much do two arrows point in **different** directions? The answer is a new arrow, at right angles to both. Its size is the area between them.
 
-### This question
-Parallel. The great trap is (A): there the dot product is 0.
+```formula
+$$|\vec A\times\vec B| = AB\sin\theta$$
+```
+
+Order: x → y → z → x. In this order plus, against it minus. Parallel arrows give **zero**.
+
+### This question, step by step
+1. $\sin\theta = 0$ at θ = 0° or 180°.
+2. That is **parallel** (or just opposite), option **(B)**.
+
+### Why not the others
+- **(A)** perpendicular: there the **dot** product is zero, and the cross product is largest. This is the main trap.
+- **(C)** at 45° both are $0.707AB$.
+- **(D)** equal size does not matter.
+
+By the area: two arrows make a parallelogram. If they lie on one line, it has no area ✓.
+
+In life: with a spanner you push at right angles to the handle: the largest torque. If you push along the handle, nothing turns. Torque = $\vec r\times\vec F$.
+
+A wire that lies **along** the magnetic field feels no force. A charge that flies along the field is not deflected.
+
+A small memory table:
+
+| | parallel | at 90° |
+|---|---|---|
+| dot | largest | 0 |
+| cross | 0 | largest |
+
+One of the two arrows being zero also gives zero, of course.
 
 ```remember
-**sin 0 = 0.**
+Cross zero: **parallel**. Dot zero: perpendicular.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -9771,13 +9904,40 @@ Parallel. The great trap is (A): there the dot product is 0.
 ', solution_md = '**Answer: (B) parallel.**
 
 ### The idea
-The cross product is the area between the two: parallel ones enclose none.
+**Cross product**: how much do two arrows point in **different** directions? The answer is a new arrow, at right angles to both. Its size is the area between them.
 
-### This question
-Parallel. The great trap is (A): there the dot product is 0.
+```formula
+$$|\vec A\times\vec B| = AB\sin\theta$$
+```
+
+Order: x → y → z → x. In this order plus, against it minus. Parallel arrows give **zero**.
+
+### This question, step by step
+1. $\sin\theta = 0$ at θ = 0° or 180°.
+2. That is **parallel** (or just opposite), option **(B)**.
+
+### Why not the others
+- **(A)** perpendicular: there the **dot** product is zero, and the cross product is largest. This is the main trap.
+- **(C)** at 45° both are $0.707AB$.
+- **(D)** equal size does not matter.
+
+By the area: two arrows make a parallelogram. If they lie on one line, it has no area ✓.
+
+In life: with a spanner you push at right angles to the handle: the largest torque. If you push along the handle, nothing turns. Torque = $\vec r\times\vec F$.
+
+A wire that lies **along** the magnetic field feels no force. A charge that flies along the field is not deflected.
+
+A small memory table:
+
+| | parallel | at 90° |
+|---|---|---|
+| dot | largest | 0 |
+| cross | 0 | largest |
+
+One of the two arrows being zero also gives zero, of course.
 
 ```remember
-**sin 0 = 0.**
+Cross zero: **parallel**. Dot zero: perpendicular.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -9807,13 +9967,27 @@ Parallel. The great trap is (A): there the dot product is 0.
 ', '**Answer: (C) $R^2\sin\theta\,dR\,d\theta\,d\phi$.**
 
 ### The idea
-A small box with three edges, all in metres. Angles need a radius: R for θ, R sin θ for φ.
+In spherical coordinates a point is given by the distance R and two angles. An angle alone is no length. A small step in an angle must be multiplied by the radius on which one moves.
 
-### This question
-$R\cdot R\sin\theta$. The great trap is (D): one R missing.
+### This question, step by step
+1. Outwards: $dR$.
+2. Down along a circle of longitude (radius R): $R\,d\theta$.
+3. Round the axis. Here the circle has only the radius $R\sin\theta$: $R\sin\theta\,d\phi$.
+4. Product: **$R^2\sin\theta\,dR\,d\theta\,d\phi$**, option **(C)**.
+
+### Why not the others
+- **(D)** has only one R. This is the main trap: two of the three edges contain R.
+- **(B)** is similar to the cylinder: $\rho\,d\rho\,d\phi\,dz$.
+- **(A)** no lengths at all.
+
+By units: a volume needs m³. dR gives one metre, angles have none: so $R^2$ must be there. Only (C) ✓. This test takes three seconds.
+
+The check with a whole ball: $\displaystyle\int_0^aR^2dR\int_0^\pi\sin\theta\,d\theta\int_0^{2\pi}d\phi = \dfrac{a^3}{3}\times2\times2\pi = \dfrac43\pi a^3$ ✓.
+
+Why sin θ? Near the pole the circles are small: one walk round the pole is only a few steps.
 
 ```remember
-**Test: must be m³.**
+Volume: m³, so **R²**. With sin θ.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -9821,13 +9995,27 @@ $R\cdot R\sin\theta$. The great trap is (D): one R missing.
 ', solution_md = '**Answer: (C) $R^2\sin\theta\,dR\,d\theta\,d\phi$.**
 
 ### The idea
-A small box with three edges, all in metres. Angles need a radius: R for θ, R sin θ for φ.
+In spherical coordinates a point is given by the distance R and two angles. An angle alone is no length. A small step in an angle must be multiplied by the radius on which one moves.
 
-### This question
-$R\cdot R\sin\theta$. The great trap is (D): one R missing.
+### This question, step by step
+1. Outwards: $dR$.
+2. Down along a circle of longitude (radius R): $R\,d\theta$.
+3. Round the axis. Here the circle has only the radius $R\sin\theta$: $R\sin\theta\,d\phi$.
+4. Product: **$R^2\sin\theta\,dR\,d\theta\,d\phi$**, option **(C)**.
+
+### Why not the others
+- **(D)** has only one R. This is the main trap: two of the three edges contain R.
+- **(B)** is similar to the cylinder: $\rho\,d\rho\,d\phi\,dz$.
+- **(A)** no lengths at all.
+
+By units: a volume needs m³. dR gives one metre, angles have none: so $R^2$ must be there. Only (C) ✓. This test takes three seconds.
+
+The check with a whole ball: $\displaystyle\int_0^aR^2dR\int_0^\pi\sin\theta\,d\theta\int_0^{2\pi}d\phi = \dfrac{a^3}{3}\times2\times2\pi = \dfrac43\pi a^3$ ✓.
+
+Why sin θ? Near the pole the circles are small: one walk round the pole is only a few steps.
 
 ```remember
-**Test: must be m³.**
+Volume: m³, so **R²**. With sin θ.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -9857,13 +10045,36 @@ $R\cdot R\sin\theta$. The great trap is (D): one R missing.
 ', '**Answer: (B) Divergence of a vector.**
 
 ### The idea
-Divergence: how much comes out here? A number.
+Three things one can do with ∇:
 
-### This question
-Option (B). The great trap is (A): a gradient has a direction, the steepest one.
+| | takes | gives | asks |
+|---|---|---|---|
+| gradient | scalar | **vector** | where does it rise fastest? |
+| divergence | vector | **scalar** | does a source sit here? |
+| curl | vector | **vector** | would a paddle wheel turn here? |
+
+### This question, step by step
+1. Only the **divergence** gives a scalar. Option **(B)**.
+
+### Why not the others
+- **(A)** gradient **takes** a scalar, but gives a vector. This is the main trap.
+- **(C)** curl: a vector (the axis of the turning).
+- **(D)** cross product: a vector.
+
+Compare with ordinary products. ∇ behaves like a vector:
+
+- ∇ times a number: vector (gradient)
+- ∇ **dot** a vector: number (divergence)
+- ∇ **cross** a vector: vector (curl)
+
+So whoever knows dot and cross knows this too.
+
+From this one sees also which combinations make sense: gradient of a divergence ✓, divergence of a curl ✓ (always 0), curl of a gradient ✓ (always 0). But "curl of a divergence" is nonsense: the divergence is a number. GATE has asked just that.
+
+In pictures: temperature in a room is a scalar, its gradient shows where it gets warmer. The wind is a vector field: its divergence tells whether air comes out somewhere (a leak), its curl whether it whirls.
 
 ```remember
-**grad: S → V. div: V → S. curl: V → V.**
+Divergence: **number**. Gradient and curl: **arrows**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -9871,13 +10082,36 @@ Option (B). The great trap is (A): a gradient has a direction, the steepest one.
 ', solution_md = '**Answer: (B) Divergence of a vector.**
 
 ### The idea
-Divergence: how much comes out here? A number.
+Three things one can do with ∇:
 
-### This question
-Option (B). The great trap is (A): a gradient has a direction, the steepest one.
+| | takes | gives | asks |
+|---|---|---|---|
+| gradient | scalar | **vector** | where does it rise fastest? |
+| divergence | vector | **scalar** | does a source sit here? |
+| curl | vector | **vector** | would a paddle wheel turn here? |
+
+### This question, step by step
+1. Only the **divergence** gives a scalar. Option **(B)**.
+
+### Why not the others
+- **(A)** gradient **takes** a scalar, but gives a vector. This is the main trap.
+- **(C)** curl: a vector (the axis of the turning).
+- **(D)** cross product: a vector.
+
+Compare with ordinary products. ∇ behaves like a vector:
+
+- ∇ times a number: vector (gradient)
+- ∇ **dot** a vector: number (divergence)
+- ∇ **cross** a vector: vector (curl)
+
+So whoever knows dot and cross knows this too.
+
+From this one sees also which combinations make sense: gradient of a divergence ✓, divergence of a curl ✓ (always 0), curl of a gradient ✓ (always 0). But "curl of a divergence" is nonsense: the divergence is a number. GATE has asked just that.
+
+In pictures: temperature in a room is a scalar, its gradient shows where it gets warmer. The wind is a vector field: its divergence tells whether air comes out somewhere (a leak), its curl whether it whirls.
 
 ```remember
-**grad: S → V. div: V → S. curl: V → V.**
+Divergence: **number**. Gradient and curl: **arrows**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -9907,13 +10141,37 @@ Option (B). The great trap is (A): a gradient has a direction, the steepest one.
 ', '**Answer: (A) $4\vec a_x + \vec a_y + 3\vec a_z$.**
 
 ### The idea
-How fast V rises in each direction.
+Three things one can do with ∇:
 
-### This question
-$2xy = 4$, $x^2 = 1$, 3. The great trap is (D): added to a number.
+| | takes | gives | asks |
+|---|---|---|---|
+| gradient | scalar | **vector** | where does it rise fastest? |
+| divergence | vector | **scalar** | does a source sit here? |
+| curl | vector | **vector** | would a paddle wheel turn here? |
+
+The gradient: differentiate by each variable. When you differentiate by x, y and z are treated as plain numbers.
+
+### This question, step by step
+1. $\dfrac{\partial V}{\partial x} = 2xy = 2\times1\times2 = 4$.
+2. $\dfrac{\partial V}{\partial y} = x^2 = 1$.
+3. $\dfrac{\partial V}{\partial z} = 3$.
+4. $4\vec a_x + \vec a_y + 3\vec a_z$, option **(A)**.
+
+### Why not the others
+- **(B)** has 2 instead of 4: the y = 2 forgotten. This is the main trap.
+- **(C)** loses the third part.
+- **(D) 8** adds the numbers: a gradient is an arrow.
+
+Only one part must be calculated to decide: the first: 4. Then (A) and (C) are left, and the 3 decides.
+
+What does it tell? At this point V rises fastest in the direction (4, 1, 3), by $\sqrt{16 + 1 + 9} = 5.1$ per metre. At right angles to it V does not change at all.
+
+In a certain direction, say along x + y: dot product with the unit vector: $\dfrac{4 + 1}{\sqrt2} = 3.5$. This is the **directional derivative**, asked often in GATE maths.
+
+If V were a potential, the field would be $\vec E = -(4, 1, 3)$ V/m.
 
 ```remember
-**Gradient: arrow uphill.**
+Differentiate first, **then** put in the point.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -9921,13 +10179,37 @@ $2xy = 4$, $x^2 = 1$, 3. The great trap is (D): added to a number.
 ', solution_md = '**Answer: (A) $4\vec a_x + \vec a_y + 3\vec a_z$.**
 
 ### The idea
-How fast V rises in each direction.
+Three things one can do with ∇:
 
-### This question
-$2xy = 4$, $x^2 = 1$, 3. The great trap is (D): added to a number.
+| | takes | gives | asks |
+|---|---|---|---|
+| gradient | scalar | **vector** | where does it rise fastest? |
+| divergence | vector | **scalar** | does a source sit here? |
+| curl | vector | **vector** | would a paddle wheel turn here? |
+
+The gradient: differentiate by each variable. When you differentiate by x, y and z are treated as plain numbers.
+
+### This question, step by step
+1. $\dfrac{\partial V}{\partial x} = 2xy = 2\times1\times2 = 4$.
+2. $\dfrac{\partial V}{\partial y} = x^2 = 1$.
+3. $\dfrac{\partial V}{\partial z} = 3$.
+4. $4\vec a_x + \vec a_y + 3\vec a_z$, option **(A)**.
+
+### Why not the others
+- **(B)** has 2 instead of 4: the y = 2 forgotten. This is the main trap.
+- **(C)** loses the third part.
+- **(D) 8** adds the numbers: a gradient is an arrow.
+
+Only one part must be calculated to decide: the first: 4. Then (A) and (C) are left, and the 3 decides.
+
+What does it tell? At this point V rises fastest in the direction (4, 1, 3), by $\sqrt{16 + 1 + 9} = 5.1$ per metre. At right angles to it V does not change at all.
+
+In a certain direction, say along x + y: dot product with the unit vector: $\dfrac{4 + 1}{\sqrt2} = 3.5$. This is the **directional derivative**, asked often in GATE maths.
+
+If V were a potential, the field would be $\vec E = -(4, 1, 3)$ V/m.
 
 ```remember
-**Gradient: arrow uphill.**
+Differentiate first, **then** put in the point.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -9961,13 +10243,32 @@ is
 ', '**Answer: (A) $2z\cos z^2$.**
 
 ### The idea
-Each part by its own letter.
+**Divergence**: take each part of the field, differentiate it by its **own** variable, add.
 
-### This question
-x: $-\cos xy+xy\sin xy$. y: $\cos xy-xy\sin xy$. They cancel. z: $2z\cos z^2$. The great trap is (B): a rest left over.
+```formula
+$$\nabla\cdot\vec F = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$
+```
+
+### This question, step by step
+1. By x: $-(x\cos xy + y)$: product rule: $-(\cos xy - xy\sin xy)$. The y alone vanishes.
+2. By y: $y\cos xy$: $\cos xy - xy\sin xy$.
+3. By z: $\sin z^2$: $2z\cos z^2$. $x^2 + y^2$ vanish.
+4. The first two cancel: **$2z\cos z^2$**, option **(A)**.
+
+### Why not the others
+- **(B)** and **(D)** have $\sin xy$ left: a slip in the product rule. This is the main trap.
+- **(C)** no base.
+
+The product rule: in $x\cos xy$ the x occurs twice. First x: $1\cdot\cos xy$. Then inside: $x\cdot(-\sin xy)\cdot y$.
+
+The examiner has built the first two parts so that they cancel. If at such a long expression something is left over with sin or cos of xy, look for a slip.
+
+The parts that do not contain their own variable were put in only to confuse: y in the first, $x^2 + y^2$ in the third. One may cross them out at the very beginning. What is left: $-x\cos xy$, $y\cos xy$, $\sin z^2$.
+
+Chain rule for $\sin z^2$: outside cos, inside 2z.
 
 ```remember
-**The long first two parts are made to cancel.**
+Cross out what does not contain the **own variable**.
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 Q63, the same question (option (A) printed there as "22 cos z²", a misprint of $2z\cos z^2$).
@@ -9981,13 +10282,32 @@ is
 ', solution_md = '**Answer: (A) $2z\cos z^2$.**
 
 ### The idea
-Each part by its own letter.
+**Divergence**: take each part of the field, differentiate it by its **own** variable, add.
 
-### This question
-x: $-\cos xy+xy\sin xy$. y: $\cos xy-xy\sin xy$. They cancel. z: $2z\cos z^2$. The great trap is (B): a rest left over.
+```formula
+$$\nabla\cdot\vec F = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$
+```
+
+### This question, step by step
+1. By x: $-(x\cos xy + y)$: product rule: $-(\cos xy - xy\sin xy)$. The y alone vanishes.
+2. By y: $y\cos xy$: $\cos xy - xy\sin xy$.
+3. By z: $\sin z^2$: $2z\cos z^2$. $x^2 + y^2$ vanish.
+4. The first two cancel: **$2z\cos z^2$**, option **(A)**.
+
+### Why not the others
+- **(B)** and **(D)** have $\sin xy$ left: a slip in the product rule. This is the main trap.
+- **(C)** no base.
+
+The product rule: in $x\cos xy$ the x occurs twice. First x: $1\cdot\cos xy$. Then inside: $x\cdot(-\sin xy)\cdot y$.
+
+The examiner has built the first two parts so that they cancel. If at such a long expression something is left over with sin or cos of xy, look for a slip.
+
+The parts that do not contain their own variable were put in only to confuse: y in the first, $x^2 + y^2$ in the third. One may cross them out at the very beginning. What is left: $-x\cos xy$, $y\cos xy$, $\sin z^2$.
+
+Chain rule for $\sin z^2$: outside cos, inside 2z.
 
 ```remember
-**The long first two parts are made to cancel.**
+Cross out what does not contain the **own variable**.
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 Q63, the same question (option (A) printed there as "22 cos z²", a misprint of $2z\cos z^2$).
@@ -10019,13 +10339,31 @@ x: $-\cos xy+xy\sin xy$. y: $\cos xy-xy\sin xy$. They cancel. z: $2z\cos z^2$. T
 ', '**Answer: (A) a closed line integral to a surface integral of the curl.**
 
 ### The idea
-All small whirls on a patch together give the way round its edge.
+Two great theorems connect the inside with the edge:
 
-### This question
-Option (A). The great trap is (B): Gauss''s divergence theorem.
+- **Stokes**: once round the edge of a surface = all the small whirls on the surface
+- **Gauss (divergence)**: what comes out through the skin of a body = all the sources inside
+
+```formula
+$$\oint\vec A\cdot d\vec l = \int(\nabla\times\vec A)\cdot d\vec S,\qquad \oint\vec A\cdot d\vec S = \int\nabla\cdot\vec A\,dv$$
+```
+
+### This question, step by step
+1. Stokes: closed **line** ↔ **surface**, with **curl**. Option **(A)**.
+
+### Why not the others
+- **(B)** is the divergence theorem. This is the main trap.
+- **(C)** line to volume: no theorem goes over two steps.
+- **(D)** no.
+
+How to keep them? Each goes one dimension up: line (1) → surface (2): Stokes. Surface (2) → volume (3): Gauss.
+
+Why does Stokes work? Think of a floor of tiles, on each tile a small whirl. Where two tiles meet, the flows go against each other and cancel. Only at the outer edge something is left.
+
+Its use: Ampere''s law: the current through a surface = the magnetic field once round. And Faraday: voltage in a loop = change of the flux through it.
 
 ```remember
-**Stokes: edge ↔ patch. Gauss: skin ↔ volume.**
+Stokes: **line–surface–curl**. Gauss: surface–volume–divergence.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10033,13 +10371,31 @@ Option (A). The great trap is (B): Gauss''s divergence theorem.
 ', solution_md = '**Answer: (A) a closed line integral to a surface integral of the curl.**
 
 ### The idea
-All small whirls on a patch together give the way round its edge.
+Two great theorems connect the inside with the edge:
 
-### This question
-Option (A). The great trap is (B): Gauss''s divergence theorem.
+- **Stokes**: once round the edge of a surface = all the small whirls on the surface
+- **Gauss (divergence)**: what comes out through the skin of a body = all the sources inside
+
+```formula
+$$\oint\vec A\cdot d\vec l = \int(\nabla\times\vec A)\cdot d\vec S,\qquad \oint\vec A\cdot d\vec S = \int\nabla\cdot\vec A\,dv$$
+```
+
+### This question, step by step
+1. Stokes: closed **line** ↔ **surface**, with **curl**. Option **(A)**.
+
+### Why not the others
+- **(B)** is the divergence theorem. This is the main trap.
+- **(C)** line to volume: no theorem goes over two steps.
+- **(D)** no.
+
+How to keep them? Each goes one dimension up: line (1) → surface (2): Stokes. Surface (2) → volume (3): Gauss.
+
+Why does Stokes work? Think of a floor of tiles, on each tile a small whirl. Where two tiles meet, the flows go against each other and cancel. Only at the outer edge something is left.
+
+Its use: Ampere''s law: the current through a surface = the magnetic field once round. And Faraday: voltage in a loop = change of the flux through it.
 
 ```remember
-**Stokes: edge ↔ patch. Gauss: skin ↔ volume.**
+Stokes: **line–surface–curl**. Gauss: surface–volume–divergence.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10069,13 +10425,38 @@ Option (A). The great trap is (B): Gauss''s divergence theorem.
 ', '**Answer: (C) solenoidal.**
 
 ### The idea
-No source, no sink: what goes in comes out, as in a long coil (solenoid).
+Three things one can do with ∇:
 
-### This question
-Option (C). The great trap is (B): no **whirl**.
+| | takes | gives | asks |
+|---|---|---|---|
+| gradient | scalar | **vector** | where does it rise fastest? |
+| divergence | vector | **scalar** | does a source sit here? |
+| curl | vector | **vector** | would a paddle wheel turn here? |
+
+Two properties have names:
+
+| property | names |
+|---|---|
+| divergence = 0 | **solenoidal** |
+| curl = 0 | irrotational, conservative |
+
+### This question, step by step
+1. No divergence = no beginning and no end of the lines: **solenoidal**, option **(C)**.
+
+### Why not the others
+- **(A)** conservative and **(B)** irrotational both mean curl = 0. This is the main trap. As they mean the same, both can''t be the one right answer: they fall together.
+- **(D)** harmonic: a scalar with $\nabla^2V = 0$.
+
+Where does the word come from? From the solenoid, the long coil: its magnetic lines go in at one end, out at the other, and close outside. No line ever begins or ends.
+
+So the **magnetic** field is always solenoidal: $\nabla\cdot\vec B = 0$: there are no single magnetic poles. Water that flows in a pipe as well: what goes in, comes out.
+
+The **electric** field of resting charges is conservative: curl = 0: once round costs nothing. But it is not solenoidal where charges sit.
+
+A field may have both properties: E in empty space.
 
 ```remember
-**B is always solenoidal.**
+Divergence 0: **solenoidal**. Curl 0: irrotational.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10083,13 +10464,38 @@ Option (C). The great trap is (B): no **whirl**.
 ', solution_md = '**Answer: (C) solenoidal.**
 
 ### The idea
-No source, no sink: what goes in comes out, as in a long coil (solenoid).
+Three things one can do with ∇:
 
-### This question
-Option (C). The great trap is (B): no **whirl**.
+| | takes | gives | asks |
+|---|---|---|---|
+| gradient | scalar | **vector** | where does it rise fastest? |
+| divergence | vector | **scalar** | does a source sit here? |
+| curl | vector | **vector** | would a paddle wheel turn here? |
+
+Two properties have names:
+
+| property | names |
+|---|---|
+| divergence = 0 | **solenoidal** |
+| curl = 0 | irrotational, conservative |
+
+### This question, step by step
+1. No divergence = no beginning and no end of the lines: **solenoidal**, option **(C)**.
+
+### Why not the others
+- **(A)** conservative and **(B)** irrotational both mean curl = 0. This is the main trap. As they mean the same, both can''t be the one right answer: they fall together.
+- **(D)** harmonic: a scalar with $\nabla^2V = 0$.
+
+Where does the word come from? From the solenoid, the long coil: its magnetic lines go in at one end, out at the other, and close outside. No line ever begins or ends.
+
+So the **magnetic** field is always solenoidal: $\nabla\cdot\vec B = 0$: there are no single magnetic poles. Water that flows in a pipe as well: what goes in, comes out.
+
+The **electric** field of resting charges is conservative: curl = 0: once round costs nothing. But it is not solenoidal where charges sit.
+
+A field may have both properties: E in empty space.
 
 ```remember
-**B is always solenoidal.**
+Divergence 0: **solenoidal**. Curl 0: irrotational.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10119,13 +10525,36 @@ Option (C). The great trap is (B): no **whirl**.
 ', '**Answer: (B) $a = 4,\ b = 2$.**
 
 ### The idea
-No whirl: the cross derivatives agree in pairs.
+**Conservative**: the work does not depend on the way. This is so if the curl is zero. For the curl one compares the "crossed" derivatives:
 
-### This question
-z in Fx ↔ x in Fz: a = 4. x in Fy ↔ y in Fx: b = 2. The great trap is (A): exchanged.
+```formula
+$$\frac{\partial F_x}{\partial y} = \frac{\partial F_y}{\partial x},\quad \frac{\partial F_x}{\partial z} = \frac{\partial F_z}{\partial x},\quad \frac{\partial F_y}{\partial z} = \frac{\partial F_z}{\partial y}$$
+```
+
+### This question, step by step
+1. x and z: $a = 4$.
+2. x and y: $2 = b$.
+3. y and z: $3 = 3$ ✓ by itself.
+4. $a = 4$, $b = 2$: option **(B)**.
+
+### Why not the others
+- **(A)** has the two exchanged. This is the main trap.
+- **(C)** takes the 3 for both. **(D)** no.
+
+Read it off quickly: in $F_x$ stands **a**z. Its partner is the x in $F_z$: **4**x. In $F_y$ stands **b**x. Its partner is the y in $F_x$: **2**y. The coefficients form a symmetrical table:
+
+| | x | y | z |
+|---|---|---|---|
+| F_x | 0 | 2 | a |
+| F_y | b | 0 | 3 |
+| F_z | 4 | 3 | 0 |
+
+Symmetrical to the diagonal: a = 4, b = 2 ✓. For linear fields this is the fastest way.
+
+The potential to it: $2xy + 4xz + 3yz$. Differentiate, and the field comes out.
 
 ```remember
-**Mirror pairs equal.**
+Linear field: conservative = **symmetrical table**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10133,13 +10562,36 @@ z in Fx ↔ x in Fz: a = 4. x in Fy ↔ y in Fx: b = 2. The great trap is (A): e
 ', solution_md = '**Answer: (B) $a = 4,\ b = 2$.**
 
 ### The idea
-No whirl: the cross derivatives agree in pairs.
+**Conservative**: the work does not depend on the way. This is so if the curl is zero. For the curl one compares the "crossed" derivatives:
 
-### This question
-z in Fx ↔ x in Fz: a = 4. x in Fy ↔ y in Fx: b = 2. The great trap is (A): exchanged.
+```formula
+$$\frac{\partial F_x}{\partial y} = \frac{\partial F_y}{\partial x},\quad \frac{\partial F_x}{\partial z} = \frac{\partial F_z}{\partial x},\quad \frac{\partial F_y}{\partial z} = \frac{\partial F_z}{\partial y}$$
+```
+
+### This question, step by step
+1. x and z: $a = 4$.
+2. x and y: $2 = b$.
+3. y and z: $3 = 3$ ✓ by itself.
+4. $a = 4$, $b = 2$: option **(B)**.
+
+### Why not the others
+- **(A)** has the two exchanged. This is the main trap.
+- **(C)** takes the 3 for both. **(D)** no.
+
+Read it off quickly: in $F_x$ stands **a**z. Its partner is the x in $F_z$: **4**x. In $F_y$ stands **b**x. Its partner is the y in $F_x$: **2**y. The coefficients form a symmetrical table:
+
+| | x | y | z |
+|---|---|---|---|
+| F_x | 0 | 2 | a |
+| F_y | b | 0 | 3 |
+| F_z | 4 | 3 | 0 |
+
+Symmetrical to the diagonal: a = 4, b = 2 ✓. For linear fields this is the fastest way.
+
+The potential to it: $2xy + 4xz + 3yz$. Differentiate, and the field comes out.
 
 ```remember
-**Mirror pairs equal.**
+Linear field: conservative = **symmetrical table**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10169,13 +10621,32 @@ z in Fx ↔ x in Fz: a = 4. x in Fy ↔ y in Fx: b = 2. The great trap is (A): e
 ', '**Answer: (B) 0.6 N, repulsive.**
 
 ### The idea
-Both plus: they push. The force falls with the square of the distance.
+Each charge pushes or pulls every other. The effect spreads in all directions, like light from a lamp. At twice the distance it has to cover four times the area. So it falls with $r^2$.
 
-### This question
-$\dfrac{9\cdot10^9\cdot6\cdot10^{-12}}{0.09} = 0.6$. The great trap is (C): not squared.
+```formula
+$$F = \frac{Q_1Q_2}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad E = \frac{Q}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad \frac{1}{4\pi\varepsilon_0} = 9\times10^9$$
+```
+
+### This question, step by step
+1. $9\times10^9\times2\times10^{-6}\times3\times10^{-6} = 0.054$.
+2. $r^2 = 0.3^2 = 0.09$.
+3. $\dfrac{0.054}{0.09} = 0.6$ N. Both positive: they **repel**. Option **(B)**.
+
+### Why not the others
+- **(C) 0.18** divides by 0.3 instead of 0.09. This is the main trap.
+- **(A)** right number, wrong direction.
+- **(D) 6** has a slip with the powers of ten.
+
+$0.3^2$ is 0.09, not 0.9. This slip gives 0.06.
+
+A handy form: with µC and metres: $F = \dfrac{0.009\,Q_1Q_2}{r^2}$. Here: $0.009\times\dfrac{6}{0.09} = 0.6$ ✓. (Because $10^9\times10^{-6}\times10^{-6} = 10^{-3}$.)
+
+0.6 N is the weight of about 60 g. So a few microcoulombs already make a real force. One whole coulomb at 1 m from another: 9 billion newtons. That is why nobody ever sees a free coulomb.
+
+Both feel the **same** force, although the charges are different. Newton: action = reaction.
 
 ```remember
-**F = kQ₁Q₂/r².**
+Square the **distance in metres**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10183,13 +10654,32 @@ $\dfrac{9\cdot10^9\cdot6\cdot10^{-12}}{0.09} = 0.6$. The great trap is (C): not 
 ', solution_md = '**Answer: (B) 0.6 N, repulsive.**
 
 ### The idea
-Both plus: they push. The force falls with the square of the distance.
+Each charge pushes or pulls every other. The effect spreads in all directions, like light from a lamp. At twice the distance it has to cover four times the area. So it falls with $r^2$.
 
-### This question
-$\dfrac{9\cdot10^9\cdot6\cdot10^{-12}}{0.09} = 0.6$. The great trap is (C): not squared.
+```formula
+$$F = \frac{Q_1Q_2}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad E = \frac{Q}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad \frac{1}{4\pi\varepsilon_0} = 9\times10^9$$
+```
+
+### This question, step by step
+1. $9\times10^9\times2\times10^{-6}\times3\times10^{-6} = 0.054$.
+2. $r^2 = 0.3^2 = 0.09$.
+3. $\dfrac{0.054}{0.09} = 0.6$ N. Both positive: they **repel**. Option **(B)**.
+
+### Why not the others
+- **(C) 0.18** divides by 0.3 instead of 0.09. This is the main trap.
+- **(A)** right number, wrong direction.
+- **(D) 6** has a slip with the powers of ten.
+
+$0.3^2$ is 0.09, not 0.9. This slip gives 0.06.
+
+A handy form: with µC and metres: $F = \dfrac{0.009\,Q_1Q_2}{r^2}$. Here: $0.009\times\dfrac{6}{0.09} = 0.6$ ✓. (Because $10^9\times10^{-6}\times10^{-6} = 10^{-3}$.)
+
+0.6 N is the weight of about 60 g. So a few microcoulombs already make a real force. One whole coulomb at 1 m from another: 9 billion newtons. That is why nobody ever sees a free coulomb.
+
+Both feel the **same** force, although the charges are different. Newton: action = reaction.
 
 ```remember
-**F = kQ₁Q₂/r².**
+Square the **distance in metres**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10219,13 +10709,33 @@ $\dfrac{9\cdot10^9\cdot6\cdot10^{-12}}{0.09} = 0.6$. The great trap is (C): not 
 ', '**Answer: (A) $F$.**
 
 ### The idea
-Oil weakens four times, half the distance strengthens four times.
+Each charge pushes or pulls every other. The effect spreads in all directions, like light from a lamp. At twice the distance it has to cover four times the area. So it falls with $r^2$.
 
-### This question
-Unchanged. The great trap is (B): only the oil.
+```formula
+$$F = \frac{Q_1Q_2}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad E = \frac{Q}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad \frac{1}{4\pi\varepsilon_0} = 9\times10^9$$
+```
+
+In a dielectric the molecules turn themselves in such a way that they weaken the field. So the force gets smaller by $\varepsilon_r$.
+
+### This question, step by step
+1. Oil: divided by 4.
+2. Half the distance: $\dfrac{1}{(1/2)^2} = 4$ times.
+3. Together: **F**, no change. Option **(A)**.
+
+### Why not the others
+- **(B)** F/4 only the oil. **(C)** 4F only the distance. This is the main trap: one part forgotten.
+- **(D)** F/16 lets the distance work in the wrong direction.
+
+With numbers: r = 2, F = $\dfrac14$. New: r = 1, $\varepsilon_r$ = 4: $\dfrac{1}{4\times1} = \dfrac14$ ✓.
+
+If the distance were halved **and** the charges doubled in air: $4\times4 = 16F$.
+
+Why does salt dissolve in water? Water has $\varepsilon_r = 80$: the pull between the ions falls to one eightieth. In oil (2 to 4) salt does not dissolve.
+
+A question in this style: "To what distance must one go in oil to have the same force?" $\dfrac{r}{\sqrt{\varepsilon_r}}$: here half ✓.
 
 ```remember
-**F ∝ 1/(εᵣ r²).**
+$F \propto \dfrac{1}{\varepsilon_rr^2}$: ε once, r **squared**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10233,13 +10743,33 @@ Unchanged. The great trap is (B): only the oil.
 ', solution_md = '**Answer: (A) $F$.**
 
 ### The idea
-Oil weakens four times, half the distance strengthens four times.
+Each charge pushes or pulls every other. The effect spreads in all directions, like light from a lamp. At twice the distance it has to cover four times the area. So it falls with $r^2$.
 
-### This question
-Unchanged. The great trap is (B): only the oil.
+```formula
+$$F = \frac{Q_1Q_2}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad E = \frac{Q}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad \frac{1}{4\pi\varepsilon_0} = 9\times10^9$$
+```
+
+In a dielectric the molecules turn themselves in such a way that they weaken the field. So the force gets smaller by $\varepsilon_r$.
+
+### This question, step by step
+1. Oil: divided by 4.
+2. Half the distance: $\dfrac{1}{(1/2)^2} = 4$ times.
+3. Together: **F**, no change. Option **(A)**.
+
+### Why not the others
+- **(B)** F/4 only the oil. **(C)** 4F only the distance. This is the main trap: one part forgotten.
+- **(D)** F/16 lets the distance work in the wrong direction.
+
+With numbers: r = 2, F = $\dfrac14$. New: r = 1, $\varepsilon_r$ = 4: $\dfrac{1}{4\times1} = \dfrac14$ ✓.
+
+If the distance were halved **and** the charges doubled in air: $4\times4 = 16F$.
+
+Why does salt dissolve in water? Water has $\varepsilon_r = 80$: the pull between the ions falls to one eightieth. In oil (2 to 4) salt does not dissolve.
+
+A question in this style: "To what distance must one go in oil to have the same force?" $\dfrac{r}{\sqrt{\varepsilon_r}}$: here half ✓.
 
 ```remember
-**F ∝ 1/(εᵣ r²).**
+$F \propto \dfrac{1}{\varepsilon_rr^2}$: ε once, r **squared**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10269,13 +10799,26 @@ Unchanged. The great trap is (B): only the oil.
 ', '**Answer: (D) $2.46 \times 10^{19}$.**
 
 ### The idea
-Total charge over the charge of one.
+Charge comes in packets of one electron: $1.602\times10^{-19}$ C. How many packets are needed for the given charge? Divide.
 
-### This question
-$\dfrac{3.941}{1.602} = 2.46$; power 19. The great trap: the power.
+### This question, step by step
+1. $\dfrac{3.941}{1.602} = 2.46$.
+2. Power: $\dfrac{1}{10^{-19}} = 10^{19}$.
+3. **$2.46\times10^{19}$**, option **(D)**.
+
+### Why not the others
+- **(A)** $1.628\times10^{20}$, **(B)** and **(C)** have other numbers. The main trap is to multiply instead of dividing: $3.941\times1.602 = 6.31$, near to the 6.48 of (C).
+
+Estimate: 1 C is $6.24\times10^{18}$ electrons. 4 C are about four times that: $2.5\times10^{19}$ ✓. With this one number in the head it takes five seconds.
+
+The minus sign: −3.941 C says that it is a surplus of electrons. The number of electrons itself is positive.
+
+If this charge flows in one minute: $\dfrac{3.941}{60} = 66$ mA.
+
+How heavy are they? $2.46\times10^{19}\times9.1\times10^{-31} = 2.2\times10^{-11}$ kg: nothing that a scale could feel. So a body that is charged does not get heavier.
 
 ```remember
-**1 C: 6.24 · 10¹⁸. About four of them: 25 · 10¹⁸ ✓.**
+1 C = **$6.24\times10^{18}$** electrons.
 ```
 
 **Asked before (APSC):** APSC UTO (Electrical) 2025 Q1, word for word.
@@ -10285,13 +10828,26 @@ $\dfrac{3.941}{1.602} = 2.46$; power 19. The great trap: the power.
 ', solution_md = '**Answer: (D) $2.46 \times 10^{19}$.**
 
 ### The idea
-Total charge over the charge of one.
+Charge comes in packets of one electron: $1.602\times10^{-19}$ C. How many packets are needed for the given charge? Divide.
 
-### This question
-$\dfrac{3.941}{1.602} = 2.46$; power 19. The great trap: the power.
+### This question, step by step
+1. $\dfrac{3.941}{1.602} = 2.46$.
+2. Power: $\dfrac{1}{10^{-19}} = 10^{19}$.
+3. **$2.46\times10^{19}$**, option **(D)**.
+
+### Why not the others
+- **(A)** $1.628\times10^{20}$, **(B)** and **(C)** have other numbers. The main trap is to multiply instead of dividing: $3.941\times1.602 = 6.31$, near to the 6.48 of (C).
+
+Estimate: 1 C is $6.24\times10^{18}$ electrons. 4 C are about four times that: $2.5\times10^{19}$ ✓. With this one number in the head it takes five seconds.
+
+The minus sign: −3.941 C says that it is a surplus of electrons. The number of electrons itself is positive.
+
+If this charge flows in one minute: $\dfrac{3.941}{60} = 66$ mA.
+
+How heavy are they? $2.46\times10^{19}\times9.1\times10^{-31} = 2.2\times10^{-11}$ kg: nothing that a scale could feel. So a body that is charged does not get heavier.
 
 ```remember
-**1 C: 6.24 · 10¹⁸. About four of them: 25 · 10¹⁸ ✓.**
+1 C = **$6.24\times10^{18}$** electrons.
 ```
 
 **Asked before (APSC):** APSC UTO (Electrical) 2025 Q1, word for word.
@@ -10323,13 +10879,33 @@ $\dfrac{3.941}{1.602} = 2.46$; power 19. The great trap: the power.
 ', '**Answer: (C) beyond the positive charge.**
 
 ### The idea
-Between unlike charges both fields push the same way. Outside they oppose. For balance one must be nearer to the **weaker** one.
+Each charge pushes or pulls every other. The effect spreads in all directions, like light from a lamp. At twice the distance it has to cover four times the area. So it falls with $r^2$.
 
-### This question
-+2Q is weaker: beyond it. The great trap is (A).
+```formula
+$$F = \frac{Q_1Q_2}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad E = \frac{Q}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad \frac{1}{4\pi\varepsilon_0} = 9\times10^9$$
+```
+
+At which point do the two fields cancel? They must be **opposite** and **equal**.
+
+### This question, step by step
+1. Between them: −5Q pulls to itself, +2Q pushes away from itself: both in the same direction. They add. Never zero.
+2. Outside, on the line: opposite directions ✓.
+3. Equal? One must be nearer to the **smaller** charge, so that it can keep up with the larger one. The smaller one is +2Q.
+4. **Beyond the positive charge**, option **(C)**.
+
+### Why not the others
+- **(D)** beyond the negative: there the larger one is also nearer: it always wins. This is the main trap.
+- **(A)** midway: right for two **equal** charges of the same sign.
+- **(B)** on the bisector the directions never fit.
+
+Where exactly? x behind +2Q: $\dfrac{2}{x^2} = \dfrac{5}{(x + 50)^2}$: $\dfrac{x + 50}{x} = \sqrt{2.5} = 1.58$: $x = 86$ cm.
+
+The rules: same signs: between them, nearer to the smaller. Different signs: outside, beyond the smaller. In both cases near the **smaller** one.
+
+The **potential** is zero at other places: between them, at $\dfrac27$ of the way.
 
 ```remember
-**Unlike: outside, by the weaker. Like: between.**
+Unlike charges: outside, on the side of the **smaller**.
 ```
 
 **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q14, word for word.
@@ -10339,13 +10915,33 @@ Between unlike charges both fields push the same way. Outside they oppose. For b
 ', solution_md = '**Answer: (C) beyond the positive charge.**
 
 ### The idea
-Between unlike charges both fields push the same way. Outside they oppose. For balance one must be nearer to the **weaker** one.
+Each charge pushes or pulls every other. The effect spreads in all directions, like light from a lamp. At twice the distance it has to cover four times the area. So it falls with $r^2$.
 
-### This question
-+2Q is weaker: beyond it. The great trap is (A).
+```formula
+$$F = \frac{Q_1Q_2}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad E = \frac{Q}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad \frac{1}{4\pi\varepsilon_0} = 9\times10^9$$
+```
+
+At which point do the two fields cancel? They must be **opposite** and **equal**.
+
+### This question, step by step
+1. Between them: −5Q pulls to itself, +2Q pushes away from itself: both in the same direction. They add. Never zero.
+2. Outside, on the line: opposite directions ✓.
+3. Equal? One must be nearer to the **smaller** charge, so that it can keep up with the larger one. The smaller one is +2Q.
+4. **Beyond the positive charge**, option **(C)**.
+
+### Why not the others
+- **(D)** beyond the negative: there the larger one is also nearer: it always wins. This is the main trap.
+- **(A)** midway: right for two **equal** charges of the same sign.
+- **(B)** on the bisector the directions never fit.
+
+Where exactly? x behind +2Q: $\dfrac{2}{x^2} = \dfrac{5}{(x + 50)^2}$: $\dfrac{x + 50}{x} = \sqrt{2.5} = 1.58$: $x = 86$ cm.
+
+The rules: same signs: between them, nearer to the smaller. Different signs: outside, beyond the smaller. In both cases near the **smaller** one.
+
+The **potential** is zero at other places: between them, at $\dfrac27$ of the way.
 
 ```remember
-**Unlike: outside, by the weaker. Like: between.**
+Unlike charges: outside, on the side of the **smaller**.
 ```
 
 **Asked before (APSC):** APSC Assistant Engineer (PHE) 2024 Q14, word for word.
@@ -10377,13 +10973,38 @@ Between unlike charges both fields push the same way. Outside they oppose. For b
 ', '**Answer: (B) $1/r$.**
 
 ### The idea
-The lines spread over a cylinder, whose skin grows with r.
+How fast a field gets weaker depends on the shape of the charge:
 
-### This question
-1/r. The great trap is (A): point.
+| charge | field |
+|---|---|
+| point, ball | $1/r^2$ |
+| long line, wire | $1/r$ |
+| large sheet | constant |
+
+Why 1/r for a line? Put a tube round the wire. The flux goes out only through the side, whose area is $2\pi r\,l$: it grows with r, not with r².
+
+```formula
+$$E = \frac{\rho_L}{2\pi\varepsilon_0r}$$
+```
+
+### This question, step by step
+1. Line: **1/r**, option **(B)**.
+
+### Why not the others
+- **(A)** $1/r^2$: the point charge. This is the main trap.
+- **(D)** constant: the endless sheet.
+- **(C)** ∝ r: inside a solid charged ball or cylinder.
+
+The more the charge is spread out, the slower the field falls. A lamp bulb gets weak fast with distance, a long tube slower, a whole bright ceiling hardly at all.
+
+"Infinite" is an ideal. In practice: near the middle of a long wire, at distances much smaller than its length. From very far away each wire looks like a point: $1/r^2$.
+
+The potential of a line goes with **ln r**. From this comes the ln in the capacitance of a line or cable: $C = \dfrac{2\pi\varepsilon}{\ln(b/a)}$.
+
+The magnetic field of a straight current also falls with 1/r.
 
 ```remember
-**Point 1/r², line 1/r, sheet constant.**
+Point 1/r², **line 1/r**, sheet constant.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10391,13 +11012,38 @@ The lines spread over a cylinder, whose skin grows with r.
 ', solution_md = '**Answer: (B) $1/r$.**
 
 ### The idea
-The lines spread over a cylinder, whose skin grows with r.
+How fast a field gets weaker depends on the shape of the charge:
 
-### This question
-1/r. The great trap is (A): point.
+| charge | field |
+|---|---|
+| point, ball | $1/r^2$ |
+| long line, wire | $1/r$ |
+| large sheet | constant |
+
+Why 1/r for a line? Put a tube round the wire. The flux goes out only through the side, whose area is $2\pi r\,l$: it grows with r, not with r².
+
+```formula
+$$E = \frac{\rho_L}{2\pi\varepsilon_0r}$$
+```
+
+### This question, step by step
+1. Line: **1/r**, option **(B)**.
+
+### Why not the others
+- **(A)** $1/r^2$: the point charge. This is the main trap.
+- **(D)** constant: the endless sheet.
+- **(C)** ∝ r: inside a solid charged ball or cylinder.
+
+The more the charge is spread out, the slower the field falls. A lamp bulb gets weak fast with distance, a long tube slower, a whole bright ceiling hardly at all.
+
+"Infinite" is an ideal. In practice: near the middle of a long wire, at distances much smaller than its length. From very far away each wire looks like a point: $1/r^2$.
+
+The potential of a line goes with **ln r**. From this comes the ln in the capacitance of a line or cable: $C = \dfrac{2\pi\varepsilon}{\ln(b/a)}$.
+
+The magnetic field of a straight current also falls with 1/r.
 
 ```remember
-**Point 1/r², line 1/r, sheet constant.**
+Point 1/r², **line 1/r**, sheet constant.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10427,13 +11073,29 @@ The lines spread over a cylinder, whose skin grows with r.
 ', '**Answer: (C) V/m.**
 
 ### The idea
-How many volts per metre of way.
+The electric field says two things that are the same:
 
-### This question
-V/m = N/C. The great trap is (A): D.
+- how strong is the **force** on one coulomb: N/C
+- how fast does the **voltage** change per metre: V/m
+
+### This question, step by step
+1. $E = \dfrac{V}{d}$: **V/m**, option **(C)**.
+
+### Why not the others
+- **(D)** V·m is the flux of E. This is the main trap: times instead of per.
+- **(A)** C/m² belongs to D (flux density) and to the surface charge.
+- **(B)** F/m belongs to ε.
+
+Why is N/C = V/m? A volt is a joule per coulomb, a joule is a newton metre: $\dfrac{V}{m} = \dfrac{N\,m}{C\,m} = \dfrac NC$ ✓.
+
+The whole family fits together: $D = \varepsilon E$: $\dfrac{F}{m}\times\dfrac{V}{m} = \dfrac{F\,V}{m^2} = \dfrac{C}{m^2}$ ✓.
+
+And the magnetic brothers: H in A/m, B in Wb/m² (tesla), µ in H/m. So E ↔ H (per metre), D ↔ B (per square metre).
+
+Some sizes: under a 400 kV line on the ground: up to 10 kV/m. Air breaks down at 3 MV/m. In a transistor: 100 MV/m.
 
 ```remember
-**E: V/m. D: C/m².**
+E: **V/m**. D: C/m². ε: F/m.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10441,13 +11103,29 @@ V/m = N/C. The great trap is (A): D.
 ', solution_md = '**Answer: (C) V/m.**
 
 ### The idea
-How many volts per metre of way.
+The electric field says two things that are the same:
 
-### This question
-V/m = N/C. The great trap is (A): D.
+- how strong is the **force** on one coulomb: N/C
+- how fast does the **voltage** change per metre: V/m
+
+### This question, step by step
+1. $E = \dfrac{V}{d}$: **V/m**, option **(C)**.
+
+### Why not the others
+- **(D)** V·m is the flux of E. This is the main trap: times instead of per.
+- **(A)** C/m² belongs to D (flux density) and to the surface charge.
+- **(B)** F/m belongs to ε.
+
+Why is N/C = V/m? A volt is a joule per coulomb, a joule is a newton metre: $\dfrac{V}{m} = \dfrac{N\,m}{C\,m} = \dfrac NC$ ✓.
+
+The whole family fits together: $D = \varepsilon E$: $\dfrac{F}{m}\times\dfrac{V}{m} = \dfrac{F\,V}{m^2} = \dfrac{C}{m^2}$ ✓.
+
+And the magnetic brothers: H in A/m, B in Wb/m² (tesla), µ in H/m. So E ↔ H (per metre), D ↔ B (per square metre).
+
+Some sizes: under a 400 kV line on the ground: up to 10 kV/m. Air breaks down at 3 MV/m. In a transistor: 100 MV/m.
 
 ```remember
-**E: V/m. D: C/m².**
+E: **V/m**. D: C/m². ε: F/m.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10477,13 +11155,41 @@ V/m = N/C. The great trap is (A): D.
 ', '**Answer: (C) 1 μC.**
 
 ### The idea
-Six equal faces share it.
+**Gauss**: put a closed bag round some charge. The flux that comes out through the bag is just the charge inside. Shape and size of the bag do not matter. Charges outside do not count: what they send in goes out again.
 
-### This question
-$\dfrac66$. The great trap is (A): the whole cube.
+```formula
+$$\oint\vec D\cdot d\vec S = Q_{inside}$$
+```
+
+### This question, step by step
+1. All flux: 6 µC.
+2. The charge sits in the centre: all six faces are equal.
+3. $\dfrac66 = $ **1 µC** each, option **(C)**.
+
+### Why not the others
+- **(A) 6** is the whole cube. This is the main trap.
+- **(B) 3** half.
+- **(D)** 0 would be right for a charge outside, for the **whole** cube.
+
+No integral, no field formula: only symmetry. To calculate the flux through a flat square by integrating is really hard work.
+
+Flux here means the flux of D (in coulomb). If the flux of E is asked: $\dfrac{Q}{6\varepsilon_0}$ in V·m. Look at the units of the options.
+
+Other places of the charge:
+
+| place | whole cube | |
+|---|---|---|
+| centre | Q | each face Q/6 |
+| middle of a face | Q/2 | |
+| middle of an edge | Q/4 | |
+| corner | Q/8 | three far faces Q/24 each |
+
+One thinks: how many equal cubes would be needed to wrap the charge completely?
+
+If the charge moves a bit from the centre, the whole flux stays 6 µC, but the faces no longer share equally.
 
 ```remember
-**Centre: 1/6 per face.**
+Centre of a cube: **Q/6** per face.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10491,13 +11197,41 @@ $\dfrac66$. The great trap is (A): the whole cube.
 ', solution_md = '**Answer: (C) 1 μC.**
 
 ### The idea
-Six equal faces share it.
+**Gauss**: put a closed bag round some charge. The flux that comes out through the bag is just the charge inside. Shape and size of the bag do not matter. Charges outside do not count: what they send in goes out again.
 
-### This question
-$\dfrac66$. The great trap is (A): the whole cube.
+```formula
+$$\oint\vec D\cdot d\vec S = Q_{inside}$$
+```
+
+### This question, step by step
+1. All flux: 6 µC.
+2. The charge sits in the centre: all six faces are equal.
+3. $\dfrac66 = $ **1 µC** each, option **(C)**.
+
+### Why not the others
+- **(A) 6** is the whole cube. This is the main trap.
+- **(B) 3** half.
+- **(D)** 0 would be right for a charge outside, for the **whole** cube.
+
+No integral, no field formula: only symmetry. To calculate the flux through a flat square by integrating is really hard work.
+
+Flux here means the flux of D (in coulomb). If the flux of E is asked: $\dfrac{Q}{6\varepsilon_0}$ in V·m. Look at the units of the options.
+
+Other places of the charge:
+
+| place | whole cube | |
+|---|---|---|
+| centre | Q | each face Q/6 |
+| middle of a face | Q/2 | |
+| middle of an edge | Q/4 | |
+| corner | Q/8 | three far faces Q/24 each |
+
+One thinks: how many equal cubes would be needed to wrap the charge completely?
+
+If the charge moves a bit from the centre, the whole flux stays 6 µC, but the faces no longer share equally.
 
 ```remember
-**Centre: 1/6 per face.**
+Centre of a cube: **Q/6** per face.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10527,13 +11261,31 @@ $\dfrac66$. The great trap is (A): the whole cube.
 ', '**Answer: (A) $4.4 \times 10^{-7}$ C/m².**
 
 ### The idea
-D = ε · E.
+E tells how strong the force is. D tells how much flux passes through each square metre. The material connects them:
 
-### This question
-$8.85\cdot5\cdot10^{-8} = 44\cdot10^{-8}$. The great trap is (B): the 5 forgotten.
+```formula
+$$D = \varepsilon_0\varepsilon_rE$$
+```
+
+### This question, step by step
+1. $8.85\times10^{-12}\times5 = 44.25\times10^{-12}$.
+2. $\times10^4 = 44.25\times10^{-8} = $ **$4.4\times10^{-7}$ C/m²**, option **(A)**.
+
+### Why not the others
+- **(B)** $8.85\times10^{-8}$ forgets the 5. This is the main trap.
+- **(C)** $1.77\times10^{-8}$ divides by 5.
+- **(D)** forgets the $10^4$: this is only ε.
+
+The powers: $10^{-12}\times10^4 = 10^{-8}$, and 44 = 4.4 × 10: $10^{-7}$ ✓.
+
+What does D mean here? On the plates of a capacitor with this field there are 0.44 µC on each square metre.
+
+Of this, only one fifth would be needed in air. The other four fifths only balance the turned molecules: $P = D - \varepsilon_0E = 3.54\times10^{-7}$: the polarisation. That is the reason why a dielectric lets a capacitor hold more charge at the same voltage.
+
+At a border between two materials: the upright part of D stays the same, the flat part of E stays the same.
 
 ```remember
-**ε = ε₀ · εᵣ.**
+$D = \varepsilon E$: do not forget **ε_r**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10541,13 +11293,31 @@ $8.85\cdot5\cdot10^{-8} = 44\cdot10^{-8}$. The great trap is (B): the 5 forgotte
 ', solution_md = '**Answer: (A) $4.4 \times 10^{-7}$ C/m².**
 
 ### The idea
-D = ε · E.
+E tells how strong the force is. D tells how much flux passes through each square metre. The material connects them:
 
-### This question
-$8.85\cdot5\cdot10^{-8} = 44\cdot10^{-8}$. The great trap is (B): the 5 forgotten.
+```formula
+$$D = \varepsilon_0\varepsilon_rE$$
+```
+
+### This question, step by step
+1. $8.85\times10^{-12}\times5 = 44.25\times10^{-12}$.
+2. $\times10^4 = 44.25\times10^{-8} = $ **$4.4\times10^{-7}$ C/m²**, option **(A)**.
+
+### Why not the others
+- **(B)** $8.85\times10^{-8}$ forgets the 5. This is the main trap.
+- **(C)** $1.77\times10^{-8}$ divides by 5.
+- **(D)** forgets the $10^4$: this is only ε.
+
+The powers: $10^{-12}\times10^4 = 10^{-8}$, and 44 = 4.4 × 10: $10^{-7}$ ✓.
+
+What does D mean here? On the plates of a capacitor with this field there are 0.44 µC on each square metre.
+
+Of this, only one fifth would be needed in air. The other four fifths only balance the turned molecules: $P = D - \varepsilon_0E = 3.54\times10^{-7}$: the polarisation. That is the reason why a dielectric lets a capacitor hold more charge at the same voltage.
+
+At a border between two materials: the upright part of D stays the same, the flat part of E stays the same.
 
 ```remember
-**ε = ε₀ · εᵣ.**
+$D = \varepsilon E$: do not forget **ε_r**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10577,13 +11347,36 @@ $8.85\cdot5\cdot10^{-8} = 44\cdot10^{-8}$. The great trap is (B): the 5 forgotte
 ', '**Answer: (A) 6 C/m³.**
 
 ### The idea
-What flows out of a point is made by the charge there.
+Gauss for a tiny point: how much flux comes out of a tiny box, per volume? Just the charge density in it.
 
-### This question
-$2+3+1$. The great trap is (C): ε₀ is only needed for E.
+```formula
+$$\rho_v = \nabla\cdot\vec D$$
+```
+
+**Divergence**: take each part of the field, differentiate it by its **own** variable, add.
+
+```formula
+$$\nabla\cdot\vec F = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$
+```
+
+### This question, step by step
+1. $2 + 3 + 1 = $ **6 C/m³**, option **(A)**.
+
+### Why not the others
+- **(C)** $6\varepsilon_0$: if **E** had been given. This is the main trap. Look at the letter: D has ε already inside.
+- **(D)** adds the parts without differentiating.
+- **(B) 5** forgets the third.
+
+The result has no x, y, z: the same charge density everywhere.
+
+How much is 6 C/m³? A gigantic amount: a cube of 1 m with 6 C would fly apart. It is only an exam number.
+
+The test by the big form: a cube of 1 m from 0 to 1: through x = 1 flows $2\times1$, through x = 0 nothing. y: 3, z: 1. Together 6 C = ρ × 1 m³ ✓.
+
+If the divergence came out as 0, there would be no charge: only a field that passes through. If it depends on the place, put in the point only at the end.
 
 ```remember
-**div D = ρ.**
+D given: **no ε**. E given: times ε.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10591,13 +11384,36 @@ $2+3+1$. The great trap is (C): ε₀ is only needed for E.
 ', solution_md = '**Answer: (A) 6 C/m³.**
 
 ### The idea
-What flows out of a point is made by the charge there.
+Gauss for a tiny point: how much flux comes out of a tiny box, per volume? Just the charge density in it.
 
-### This question
-$2+3+1$. The great trap is (C): ε₀ is only needed for E.
+```formula
+$$\rho_v = \nabla\cdot\vec D$$
+```
+
+**Divergence**: take each part of the field, differentiate it by its **own** variable, add.
+
+```formula
+$$\nabla\cdot\vec F = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$
+```
+
+### This question, step by step
+1. $2 + 3 + 1 = $ **6 C/m³**, option **(A)**.
+
+### Why not the others
+- **(C)** $6\varepsilon_0$: if **E** had been given. This is the main trap. Look at the letter: D has ε already inside.
+- **(D)** adds the parts without differentiating.
+- **(B) 5** forgets the third.
+
+The result has no x, y, z: the same charge density everywhere.
+
+How much is 6 C/m³? A gigantic amount: a cube of 1 m with 6 C would fly apart. It is only an exam number.
+
+The test by the big form: a cube of 1 m from 0 to 1: through x = 1 flows $2\times1$, through x = 0 nothing. y: 3, z: 1. Together 6 C = ρ × 1 m³ ✓.
+
+If the divergence came out as 0, there would be no charge: only a field that passes through. If it depends on the place, put in the point only at the end.
 
 ```remember
-**div D = ρ.**
+D given: **no ε**. E given: times ε.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10627,13 +11443,37 @@ $2+3+1$. The great trap is (C): ε₀ is only needed for E.
 ', '**Answer: (B) rises in proportion to $r$ inside and falls as $1/r^2$ outside.**
 
 ### The idea
-Inside only the inner ball counts: r³ charge over r² skin.
+**Gauss**: put a closed bag round some charge. The flux that comes out through the bag is just the charge inside. Shape and size of the bag do not matter. Charges outside do not count: what they send in goes out again.
 
-### This question
-Option (B). The great trap is (A): metal ball.
+```formula
+$$\oint\vec D\cdot d\vec S = Q_{inside}$$
+```
+
+An insulator holds the charge where it is: spread through the whole ball. As the bag grows inside, more and more charge comes in.
+
+### This question, step by step
+1. Inside: the charge in the bag ∝ r³, the area ∝ r²: $E \propto \dfrac{r^3}{r^2} = r$: rises.
+2. Outside: all charge inside the bag: like a point: $\dfrac{1}{r^2}$.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** zero inside: that is a **conducting** ball. This is the main trap. Look at the word "insulating".
+- **(C)** and **(D)** have wrong shapes. At the centre the field must be zero by symmetry: so (D) is impossible.
+
+```formula
+inside: $E = \dfrac{\rho\,r}{3\varepsilon_0}$, outside: $E = \dfrac{Q}{4\pi\varepsilon_0r^2}$
+```
+
+Both give the same at r = R ✓: the largest value is at the surface.
+
+The earth is the same with gravity: in a tunnel to the centre one gets lighter evenly, at the centre one floats. Outside $1/r^2$.
+
+The potential inside: a parabola, highest at the centre: 1.5 times the value of the surface.
+
+For a long charged cylinder: inside also ∝ r, outside 1/r. For a wire with current: H inside ∝ r as well.
 
 ```remember
-**Largest at the surface.**
+Insulator ball: **up, then 1/r²**. Conductor: 0, then 1/r².
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10641,13 +11481,37 @@ Option (B). The great trap is (A): metal ball.
 ', solution_md = '**Answer: (B) rises in proportion to $r$ inside and falls as $1/r^2$ outside.**
 
 ### The idea
-Inside only the inner ball counts: r³ charge over r² skin.
+**Gauss**: put a closed bag round some charge. The flux that comes out through the bag is just the charge inside. Shape and size of the bag do not matter. Charges outside do not count: what they send in goes out again.
 
-### This question
-Option (B). The great trap is (A): metal ball.
+```formula
+$$\oint\vec D\cdot d\vec S = Q_{inside}$$
+```
+
+An insulator holds the charge where it is: spread through the whole ball. As the bag grows inside, more and more charge comes in.
+
+### This question, step by step
+1. Inside: the charge in the bag ∝ r³, the area ∝ r²: $E \propto \dfrac{r^3}{r^2} = r$: rises.
+2. Outside: all charge inside the bag: like a point: $\dfrac{1}{r^2}$.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** zero inside: that is a **conducting** ball. This is the main trap. Look at the word "insulating".
+- **(C)** and **(D)** have wrong shapes. At the centre the field must be zero by symmetry: so (D) is impossible.
+
+```formula
+inside: $E = \dfrac{\rho\,r}{3\varepsilon_0}$, outside: $E = \dfrac{Q}{4\pi\varepsilon_0r^2}$
+```
+
+Both give the same at r = R ✓: the largest value is at the surface.
+
+The earth is the same with gravity: in a tunnel to the centre one gets lighter evenly, at the centre one floats. Outside $1/r^2$.
+
+The potential inside: a parabola, highest at the centre: 1.5 times the value of the surface.
+
+For a long charged cylinder: inside also ∝ r, outside 1/r. For a wire with current: H inside ∝ r as well.
 
 ```remember
-**Largest at the surface.**
+Insulator ball: **up, then 1/r²**. Conductor: 0, then 1/r².
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10677,13 +11541,26 @@ Option (B). The great trap is (A): metal ball.
 ', '**Answer: (B) normal to the surface.**
 
 ### The idea
-A sideways field would push the charges along until it is gone.
+In a conductor the charges can move freely. If there were a field **along** the surface, they would run, until it is gone. This takes about $10^{-18}$ s. So at rest only the part that stands **upright** on the surface is left: against it they cannot do anything, since they cannot leave the metal.
 
-### This question
-At right angles. The great trap is (A).
+### This question, step by step
+1. No part along the surface: **normal**, option **(B)**.
+
+### Why not the others
+- **(A)** parallel: just the part that cannot exist. This is the main trap.
+- **(C)** 45° would contain a parallel part.
+- **(D)** zero is the field **inside** the metal, not outside.
+
+The size: $E = \dfrac{\rho_s}{\varepsilon_0}$.
+
+Another way: the surface of a conductor has everywhere the same potential. Field lines always stand at right angles to surfaces of equal potential, as the steepest way down a hill crosses the contour lines at right angles.
+
+At a sharp point the charge sits densely: the field becomes very strong: the air glows (corona). Therefore the wires of high-voltage lines are bundled and fittings are rounded. A lightning rod uses it on purpose.
+
+With flowing current there is a small field along the wire, some mV/m. "At rest" is assumed.
 
 ```remember
-**E = ρ/ε₀, twice that of a thin sheet.**
+Conductor: inside **0**, outside **upright**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10691,13 +11568,26 @@ At right angles. The great trap is (A).
 ', solution_md = '**Answer: (B) normal to the surface.**
 
 ### The idea
-A sideways field would push the charges along until it is gone.
+In a conductor the charges can move freely. If there were a field **along** the surface, they would run, until it is gone. This takes about $10^{-18}$ s. So at rest only the part that stands **upright** on the surface is left: against it they cannot do anything, since they cannot leave the metal.
 
-### This question
-At right angles. The great trap is (A).
+### This question, step by step
+1. No part along the surface: **normal**, option **(B)**.
+
+### Why not the others
+- **(A)** parallel: just the part that cannot exist. This is the main trap.
+- **(C)** 45° would contain a parallel part.
+- **(D)** zero is the field **inside** the metal, not outside.
+
+The size: $E = \dfrac{\rho_s}{\varepsilon_0}$.
+
+Another way: the surface of a conductor has everywhere the same potential. Field lines always stand at right angles to surfaces of equal potential, as the steepest way down a hill crosses the contour lines at right angles.
+
+At a sharp point the charge sits densely: the field becomes very strong: the air glows (corona). Therefore the wires of high-voltage lines are bundled and fittings are rounded. A lightning rod uses it on purpose.
+
+With flowing current there is a small field along the wire, some mV/m. "At rest" is assumed.
 
 ```remember
-**E = ρ/ε₀, twice that of a thin sheet.**
+Conductor: inside **0**, outside **upright**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10727,13 +11617,34 @@ At right angles. The great trap is (A).
 ', '**Answer: (C) 4 μC.**
 
 ### The idea
-What stands outside sends its lines in and out again.
+**Gauss**: put a closed bag round some charge. The flux that comes out through the bag is just the charge inside. Shape and size of the bag do not matter. Charges outside do not count: what they send in goes out again.
 
-### This question
-$5-2+1$. The great trap is (A): the 10 counted.
+```formula
+$$\oint\vec D\cdot d\vec S = Q_{inside}$$
+```
+
+### This question, step by step
+1. Inside: $5 - 2 + 1 = 4$ µC, with signs.
+2. The +10 µC outside does not count.
+3. **4 µC**, option **(C)**.
+
+### Why not the others
+- **(A) 14** counts the outer one. This is the main trap.
+- **(B) 8** adds without signs.
+- **(D) 0** only if nothing (or a sum of zero) were inside.
+
+Why does the outer one not count? Its lines go in on one side of the bag and come out on the other. In and out cancel. A river that flows through a net brings no water into the net.
+
+But careful: it does change the **field** at each point of the surface. Only the sum over the whole surface stays. So one must not say "E on the surface depends only on the inner charge".
+
+And the reverse: total flux zero does not mean that there is no field. +5 and −5 inside: flux 0, but fields everywhere.
+
+What about the place of the charges inside? It does not matter. They may move, the flux stays 4.
+
+If the flux of E is wanted: $\dfrac{4\times10^{-6}}{\varepsilon_0}$.
 
 ```remember
-**Only inside, with sign.**
+Only the charge **inside**, with sign.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10741,13 +11652,34 @@ $5-2+1$. The great trap is (A): the 10 counted.
 ', solution_md = '**Answer: (C) 4 μC.**
 
 ### The idea
-What stands outside sends its lines in and out again.
+**Gauss**: put a closed bag round some charge. The flux that comes out through the bag is just the charge inside. Shape and size of the bag do not matter. Charges outside do not count: what they send in goes out again.
 
-### This question
-$5-2+1$. The great trap is (A): the 10 counted.
+```formula
+$$\oint\vec D\cdot d\vec S = Q_{inside}$$
+```
+
+### This question, step by step
+1. Inside: $5 - 2 + 1 = 4$ µC, with signs.
+2. The +10 µC outside does not count.
+3. **4 µC**, option **(C)**.
+
+### Why not the others
+- **(A) 14** counts the outer one. This is the main trap.
+- **(B) 8** adds without signs.
+- **(D) 0** only if nothing (or a sum of zero) were inside.
+
+Why does the outer one not count? Its lines go in on one side of the bag and come out on the other. In and out cancel. A river that flows through a net brings no water into the net.
+
+But careful: it does change the **field** at each point of the surface. Only the sum over the whole surface stays. So one must not say "E on the surface depends only on the inner charge".
+
+And the reverse: total flux zero does not mean that there is no field. +5 and −5 inside: flux 0, but fields everywhere.
+
+What about the place of the charges inside? It does not matter. They may move, the flux stays 4.
+
+If the flux of E is wanted: $\dfrac{4\times10^{-6}}{\varepsilon_0}$.
 
 ```remember
-**Only inside, with sign.**
+Only the charge **inside**, with sign.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10777,13 +11709,34 @@ $5-2+1$. The great trap is (A): the 10 counted.
 ', '**Answer: (B) 100 V.**
 
 ### The idea
-Potential: distance **not** squared.
+**Potential** is the energy per coulomb, like height on a map. It is a plain number, so potentials simply add. The field is the steepness, and it points downhill:
 
-### This question
-$\dfrac{9}{0.09} = 100$. The great trap is (D): squared.
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r},\qquad \vec E = -\nabla V,\qquad W = q\,(V_{end} - V_{start})$$
+```
+
+### This question, step by step
+1. $9\times10^9\times10^{-9} = 9$.
+2. $\dfrac{9}{0.09} = $ **100 V**, option **(B)**.
+
+### Why not the others
+- **(D) 1111** divides by r²: that is the field (in V/m). This is the main trap.
+- **(A) 10** and **(C) 1000** come from slips with cm.
+
+With nC and metres it is easy: $V = \dfrac{9\,Q[nC]}{r}$. At 9 cm: 100. At 90 cm: 10. At 1 m: 9 V.
+
+What does 100 V mean here? One needs 100 J to bring one coulomb from very far away to this place. For one electron: 100 eV.
+
+Zero of the height: at infinity. So a positive charge makes a hill, a negative one a hole.
+
+If there are several charges: add the volts with their signs. No directions, no angles. That is why one prefers the potential. The field comes at the end by differentiating.
+
+The field here: $\dfrac Vr = \dfrac{100}{0.09} = 1111$ V/m. So option (D) is a right number for the other question.
+
+A small ball of radius 9 cm at 100 V carries 1 nC: $C = \dfrac QV = 10$ pF = $4\pi\varepsilon_0R$ ✓.
 
 ```remember
-**V = kQ/r.**
+V with **r**, E with r².
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10791,13 +11744,34 @@ $\dfrac{9}{0.09} = 100$. The great trap is (D): squared.
 ', solution_md = '**Answer: (B) 100 V.**
 
 ### The idea
-Potential: distance **not** squared.
+**Potential** is the energy per coulomb, like height on a map. It is a plain number, so potentials simply add. The field is the steepness, and it points downhill:
 
-### This question
-$\dfrac{9}{0.09} = 100$. The great trap is (D): squared.
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r},\qquad \vec E = -\nabla V,\qquad W = q\,(V_{end} - V_{start})$$
+```
+
+### This question, step by step
+1. $9\times10^9\times10^{-9} = 9$.
+2. $\dfrac{9}{0.09} = $ **100 V**, option **(B)**.
+
+### Why not the others
+- **(D) 1111** divides by r²: that is the field (in V/m). This is the main trap.
+- **(A) 10** and **(C) 1000** come from slips with cm.
+
+With nC and metres it is easy: $V = \dfrac{9\,Q[nC]}{r}$. At 9 cm: 100. At 90 cm: 10. At 1 m: 9 V.
+
+What does 100 V mean here? One needs 100 J to bring one coulomb from very far away to this place. For one electron: 100 eV.
+
+Zero of the height: at infinity. So a positive charge makes a hill, a negative one a hole.
+
+If there are several charges: add the volts with their signs. No directions, no angles. That is why one prefers the potential. The field comes at the end by differentiating.
+
+The field here: $\dfrac Vr = \dfrac{100}{0.09} = 1111$ V/m. So option (D) is a right number for the other question.
+
+A small ball of radius 9 cm at 100 V carries 1 nC: $C = \dfrac QV = 10$ pF = $4\pi\varepsilon_0R$ ✓.
 
 ```remember
-**V = kQ/r.**
+V with **r**, E with r².
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10827,13 +11801,35 @@ $\dfrac{9}{0.09} = 100$. The great trap is (D): squared.
 ', '**Answer: (B) $-6\vec a_x - \vec a_y + 2\vec a_z$ V/m.**
 
 ### The idea
-The field points downhill: gradient with a minus.
+**Potential** is the energy per coulomb, like height on a map. It is a plain number, so potentials simply add. The field is the steepness, and it points downhill:
 
-### This question
-Gradient (6, 3−2 = 1, −2); turn all signs. The great trap is (A): the minus forgotten.
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r},\qquad \vec E = -\nabla V,\qquad W = q\,(V_{end} - V_{start})$$
+```
+
+### This question, step by step
+1. $\dfrac{\partial V}{\partial x} = 6xy = 6$.
+2. $\dfrac{\partial V}{\partial y} = 3x^2 - 2z = 3 - 2 = 1$.
+3. $\dfrac{\partial V}{\partial z} = -2y = -2$.
+4. All signs turned: $-6\vec a_x - \vec a_y + 2\vec a_z$, option **(B)**.
+
+### Why not the others
+- **(A)** forgets the minus of $-\nabla V$. This is the main trap.
+- **(C)** has −3: the −2z forgotten.
+- **(D)** turned only some of the signs.
+
+Why the minus? V is the height. A ball rolls **down**. The gradient shows uphill. So the force on a positive charge is against it.
+
+y occurs twice in V: in $3x^2y$ and in $-2yz$. Both must be differentiated. That is where most slips happen.
+
+Its size: $\sqrt{36 + 1 + 4} = 6.4$ V/m.
+
+And the charge density there: $\nabla\cdot\vec E = -\nabla^2V = -6y = -6$: $\rho = -6\varepsilon_0$. This continuation is popular.
+
+Order: first differentiate, then put in the numbers. If one puts the numbers first, V = 1 is a constant, and its derivative would be 0.
 
 ```remember
-**E = −grad V.**
+$\vec E = $ **minus** gradient.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10841,13 +11837,35 @@ Gradient (6, 3−2 = 1, −2); turn all signs. The great trap is (A): the minus 
 ', solution_md = '**Answer: (B) $-6\vec a_x - \vec a_y + 2\vec a_z$ V/m.**
 
 ### The idea
-The field points downhill: gradient with a minus.
+**Potential** is the energy per coulomb, like height on a map. It is a plain number, so potentials simply add. The field is the steepness, and it points downhill:
 
-### This question
-Gradient (6, 3−2 = 1, −2); turn all signs. The great trap is (A): the minus forgotten.
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r},\qquad \vec E = -\nabla V,\qquad W = q\,(V_{end} - V_{start})$$
+```
+
+### This question, step by step
+1. $\dfrac{\partial V}{\partial x} = 6xy = 6$.
+2. $\dfrac{\partial V}{\partial y} = 3x^2 - 2z = 3 - 2 = 1$.
+3. $\dfrac{\partial V}{\partial z} = -2y = -2$.
+4. All signs turned: $-6\vec a_x - \vec a_y + 2\vec a_z$, option **(B)**.
+
+### Why not the others
+- **(A)** forgets the minus of $-\nabla V$. This is the main trap.
+- **(C)** has −3: the −2z forgotten.
+- **(D)** turned only some of the signs.
+
+Why the minus? V is the height. A ball rolls **down**. The gradient shows uphill. So the force on a positive charge is against it.
+
+y occurs twice in V: in $3x^2y$ and in $-2yz$. Both must be differentiated. That is where most slips happen.
+
+Its size: $\sqrt{36 + 1 + 4} = 6.4$ V/m.
+
+And the charge density there: $\nabla\cdot\vec E = -\nabla^2V = -6y = -6$: $\rho = -6\varepsilon_0$. This continuation is popular.
+
+Order: first differentiate, then put in the numbers. If one puts the numbers first, V = 1 is a constant, and its derivative would be 0.
 
 ```remember
-**E = −grad V.**
+$\vec E = $ **minus** gradient.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10877,13 +11895,33 @@ Gradient (6, 3−2 = 1, −2); turn all signs. The great trap is (A): the minus 
 ', '**Answer: (B) 30 J.**
 
 ### The idea
-Charge × difference.
+**Potential** is the energy per coulomb, like height on a map. It is a plain number, so potentials simply add. The field is the steepness, and it points downhill:
 
-### This question
-$2\cdot15$. The great trap is (C): 2 · 25.
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r},\qquad \vec E = -\nabla V,\qquad W = q\,(V_{end} - V_{start})$$
+```
+
+### This question, step by step
+1. Up from 10 to 25 V: 15 V.
+2. $W = 2\times15 = $ **30 J**, option **(B)**.
+
+### Why not the others
+- **(A) 15** forgets the 2 C. This is the main trap.
+- **(C) 50** is $2\times25$: from zero.
+- **(D) 70** adds the potentials: $2\times35$.
+
+A positive charge is moved **uphill**: one has to work: +30 J. On the way back the field gives the 30 J back.
+
+For a negative charge the hill is a valley: −2 C from 10 to 25 V: −30 J: it runs there by itself.
+
+The way does not matter: straight or in a zigzag, only the two ends. As with a stone that is carried from the first to the second floor.
+
+If it takes 10 s: power 3 W, current 0.2 A: $P = VI = 15\times0.2 = 3$ ✓.
+
+Do not mix up: "work done **by the field**" is −30 J. "Work done in moving", "by an external agent": +30 J. If both signs appear among the options, read this word with care.
 
 ```remember
-**W = q · ΔV.**
+W = q × (**end − start**).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10891,13 +11929,33 @@ $2\cdot15$. The great trap is (C): 2 · 25.
 ', solution_md = '**Answer: (B) 30 J.**
 
 ### The idea
-Charge × difference.
+**Potential** is the energy per coulomb, like height on a map. It is a plain number, so potentials simply add. The field is the steepness, and it points downhill:
 
-### This question
-$2\cdot15$. The great trap is (C): 2 · 25.
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r},\qquad \vec E = -\nabla V,\qquad W = q\,(V_{end} - V_{start})$$
+```
+
+### This question, step by step
+1. Up from 10 to 25 V: 15 V.
+2. $W = 2\times15 = $ **30 J**, option **(B)**.
+
+### Why not the others
+- **(A) 15** forgets the 2 C. This is the main trap.
+- **(C) 50** is $2\times25$: from zero.
+- **(D) 70** adds the potentials: $2\times35$.
+
+A positive charge is moved **uphill**: one has to work: +30 J. On the way back the field gives the 30 J back.
+
+For a negative charge the hill is a valley: −2 C from 10 to 25 V: −30 J: it runs there by itself.
+
+The way does not matter: straight or in a zigzag, only the two ends. As with a stone that is carried from the first to the second floor.
+
+If it takes 10 s: power 3 W, current 0.2 A: $P = VI = 15\times0.2 = 3$ ✓.
+
+Do not mix up: "work done **by the field**" is −30 J. "Work done in moving", "by an external agent": +30 J. If both signs appear among the options, read this word with care.
 
 ```remember
-**W = q · ΔV.**
+W = q × (**end − start**).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10927,13 +11985,39 @@ $2\cdot15$. The great trap is (C): 2 · 25.
 ', '**Answer: (B) zero.**
 
 ### The idea
-Walking on the level: no climb, no work.
+**Potential** is the energy per coulomb, like height on a map. It is a plain number, so potentials simply add. The field is the steepness, and it points downhill:
 
-### This question
-0. The great trap is (C).
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r},\qquad \vec E = -\nabla V,\qquad W = q\,(V_{end} - V_{start})$$
+```
+
+An **equipotential surface** is a surface where V is the same everywhere: like a level path along a hillside.
+
+### This question, step by step
+1. Start and end have the same V: difference 0.
+2. $W = q\times0 = $ **0**, option **(B)**.
+
+### Why not the others
+- **(A)** maximum, **(D)** infinite: no.
+- **(C)** charge × field is the **force**, not work. This is the main trap.
+
+By the force: the field stands at right angles to such a surface. Force and way at 90°: no work. If you carry a bag on level ground, gravity costs nothing (your muscles may think otherwise).
+
+Even a way that leaves the surface and comes back to it costs nothing in total: only the ends count.
+
+Examples of equipotential surfaces:
+
+- point charge: spheres
+- long wire: cylinders
+- plate capacitor: planes parallel to the plates
+- each piece of metal at rest: its whole surface
+
+Two such surfaces never cross: a point can''t have two heights.
+
+A bird on a high-voltage wire: both feet at nearly the same potential: nothing happens to it.
 
 ```remember
-**Field lines cross equipotentials at 90°.**
+Same V: work **0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10941,13 +12025,39 @@ Walking on the level: no climb, no work.
 ', solution_md = '**Answer: (B) zero.**
 
 ### The idea
-Walking on the level: no climb, no work.
+**Potential** is the energy per coulomb, like height on a map. It is a plain number, so potentials simply add. The field is the steepness, and it points downhill:
 
-### This question
-0. The great trap is (C).
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r},\qquad \vec E = -\nabla V,\qquad W = q\,(V_{end} - V_{start})$$
+```
+
+An **equipotential surface** is a surface where V is the same everywhere: like a level path along a hillside.
+
+### This question, step by step
+1. Start and end have the same V: difference 0.
+2. $W = q\times0 = $ **0**, option **(B)**.
+
+### Why not the others
+- **(A)** maximum, **(D)** infinite: no.
+- **(C)** charge × field is the **force**, not work. This is the main trap.
+
+By the force: the field stands at right angles to such a surface. Force and way at 90°: no work. If you carry a bag on level ground, gravity costs nothing (your muscles may think otherwise).
+
+Even a way that leaves the surface and comes back to it costs nothing in total: only the ends count.
+
+Examples of equipotential surfaces:
+
+- point charge: spheres
+- long wire: cylinders
+- plate capacitor: planes parallel to the plates
+- each piece of metal at rest: its whole surface
+
+Two such surfaces never cross: a point can''t have two heights.
+
+A bird on a high-voltage wire: both feet at nearly the same potential: nothing happens to it.
 
 ```remember
-**Field lines cross equipotentials at 90°.**
+Same V: work **0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -10977,13 +12087,30 @@ Walking on the level: no climb, no work.
 ', '**Answer: (C) 50 kV/m.**
 
 ### The idea
-Volts per metre.
+Between two flat plates the field is the same everywhere. So the voltage rises evenly from one plate to the other. The field is the slope: volts per metre.
 
-### This question
-$\dfrac{200}{0.004} = 50\,000$. The great trap is (B): mm not turned.
+```formula
+$$E = \frac Vd$$
+```
+
+### This question, step by step
+1. 4 mm = 0.004 m.
+2. $\dfrac{200}{0.004} = 50\,000$ V/m = **50 kV/m**, option **(C)**.
+
+### Why not the others
+- **(B) 50 V/m** forgets the mm: 50 V per **mm**. This is the main trap.
+- **(A) 800** and **(D) 0.8** multiply.
+
+V/mm = kV/m: so 50 V/mm is 50 kV/m directly. A useful exchange.
+
+Is it dangerous? Air stands about 3000 kV/m (3 kV/mm). So here only 1.7% of it. The two plates could stand 12 kV.
+
+Bring them closer with the battery connected: at 1 mm: 200 kV/m. The voltage stays, the field grows. If the battery was removed before: the charge stays, and with it the field: $E = \dfrac{\rho_s}{\varepsilon}$: 50 kV/m, but the voltage falls to 50 V.
+
+The force on 1 µC between the plates: $10^{-6}\times50\,000 = 0.05$ N, at each point the same.
 
 ```remember
-**V/mm = kV/m.**
+**V/mm = kV/m**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -10991,13 +12118,30 @@ $\dfrac{200}{0.004} = 50\,000$. The great trap is (B): mm not turned.
 ', solution_md = '**Answer: (C) 50 kV/m.**
 
 ### The idea
-Volts per metre.
+Between two flat plates the field is the same everywhere. So the voltage rises evenly from one plate to the other. The field is the slope: volts per metre.
 
-### This question
-$\dfrac{200}{0.004} = 50\,000$. The great trap is (B): mm not turned.
+```formula
+$$E = \frac Vd$$
+```
+
+### This question, step by step
+1. 4 mm = 0.004 m.
+2. $\dfrac{200}{0.004} = 50\,000$ V/m = **50 kV/m**, option **(C)**.
+
+### Why not the others
+- **(B) 50 V/m** forgets the mm: 50 V per **mm**. This is the main trap.
+- **(A) 800** and **(D) 0.8** multiply.
+
+V/mm = kV/m: so 50 V/mm is 50 kV/m directly. A useful exchange.
+
+Is it dangerous? Air stands about 3000 kV/m (3 kV/mm). So here only 1.7% of it. The two plates could stand 12 kV.
+
+Bring them closer with the battery connected: at 1 mm: 200 kV/m. The voltage stays, the field grows. If the battery was removed before: the charge stays, and with it the field: $E = \dfrac{\rho_s}{\varepsilon}$: 50 kV/m, but the voltage falls to 50 V.
+
+The force on 1 µC between the plates: $10^{-6}\times50\,000 = 0.05$ N, at each point the same.
 
 ```remember
-**V/mm = kV/m.**
+**V/mm = kV/m**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -11027,13 +12171,27 @@ $\dfrac{200}{0.004} = 50\,000$. The great trap is (B): mm not turned.
 ', '**Answer: (B) 7.**
 
 ### The idea
-Pythagoras in three directions.
+The length of an arrow in space: Pythagoras, twice. Square each part, add, take the root.
 
-### This question
-$4+36+9 = 49$. The great trap is (C): the root forgotten.
+### This question, step by step
+1. $4 + 36 + 9 = 49$.
+2. $\sqrt{49} = $ **7**, option **(B)**.
+
+### Why not the others
+- **(C) 49** forgets the root. This is the main trap.
+- **(A) 11** adds the sizes: $2 + 6 + 3$: as if one walked along the streets, not straight.
+- **(D) −1** adds with the signs. A length is never negative.
+
+The minus of the −6 vanishes when squared: the direction does not change the length.
+
+2, 3, 6 → 7: one of the clean triples. Also: 1, 2, 2 → 3. 2, 6, 9 → 11. 4, 4, 7 → 9. If you see these numbers, you need not calculate.
+
+The unit vector in this direction: $\dfrac{2\vec a_x - 6\vec a_y + 3\vec a_z}{7}$. The angles with the axes follow from it: $\cos\alpha = \dfrac27$ and so on.
+
+A look: the length is at least as large as the largest part (6) and at most the sum (11). So (A) could only be right if the arrow lay along one axis.
 
 ```remember
-**2, 3, 6 → 7.**
+Square, add, **root**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -11041,13 +12199,27 @@ $4+36+9 = 49$. The great trap is (C): the root forgotten.
 ', solution_md = '**Answer: (B) 7.**
 
 ### The idea
-Pythagoras in three directions.
+The length of an arrow in space: Pythagoras, twice. Square each part, add, take the root.
 
-### This question
-$4+36+9 = 49$. The great trap is (C): the root forgotten.
+### This question, step by step
+1. $4 + 36 + 9 = 49$.
+2. $\sqrt{49} = $ **7**, option **(B)**.
+
+### Why not the others
+- **(C) 49** forgets the root. This is the main trap.
+- **(A) 11** adds the sizes: $2 + 6 + 3$: as if one walked along the streets, not straight.
+- **(D) −1** adds with the signs. A length is never negative.
+
+The minus of the −6 vanishes when squared: the direction does not change the length.
+
+2, 3, 6 → 7: one of the clean triples. Also: 1, 2, 2 → 3. 2, 6, 9 → 11. 4, 4, 7 → 9. If you see these numbers, you need not calculate.
+
+The unit vector in this direction: $\dfrac{2\vec a_x - 6\vec a_y + 3\vec a_z}{7}$. The angles with the axes follow from it: $\cos\alpha = \dfrac27$ and so on.
+
+A look: the length is at least as large as the largest part (6) and at most the sum (11). So (A) could only be right if the arrow lay along one axis.
 
 ```remember
-**2, 3, 6 → 7.**
+Square, add, **root**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -11077,13 +12249,37 @@ $4+36+9 = 49$. The great trap is (C): the root forgotten.
 ', '**Answer: (B) $-5\vec a_z$.**
 
 ### The idea
-First x times second y, minus the other pair.
+**Cross product**: how much do two arrows point in **different** directions? The answer is a new arrow, at right angles to both. Its size is the area between them.
 
-### This question
-$1-6 = -5$. The great trap is (A): the order.
+```formula
+$$|\vec A\times\vec B| = AB\sin\theta$$
+```
+
+Order: x → y → z → x. In this order plus, against it minus. Parallel arrows give **zero**.
+
+Both arrows lie flat in the x-y plane. So the result stands upright, in z. Only one part has to be calculated:
+
+```formula
+$$\vec A\times\vec B = (A_xB_y - A_yB_x)\,\vec a_z$$
+```
+
+### This question, step by step
+1. $1\times1 - 2\times3 = 1 - 6 = -5$.
+2. **$-5\vec a_z$**, option **(B)**.
+
+### Why not the others
+- **(A)** $+5\vec a_z$: order turned round. This is the main trap.
+- **(D) 5** without an arrow is the **dot** product: $3 + 2 = 5$. By chance the same number!
+- **(C) 7** adds: $1 + 6$.
+
+The sign by sense: A points steeply up (63°), B flatly (18°). From A to B one turns **clockwise**. By the right hand: thumb down: minus ✓.
+
+The size 5 is the area of the parallelogram. The triangle has 2.5.
+
+Dot and cross have the same size here: so the angle between them is 45°: $\tan\theta = \dfrac{|\text{cross}|}{\text{dot}} = 1$ ✓ (63° − 18° = 45°). A nice test.
 
 ```remember
-**A × B = −B × A.**
+Flat vectors: **A_x B_y − A_y B_x**, in z.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -11091,13 +12287,37 @@ $1-6 = -5$. The great trap is (A): the order.
 ', solution_md = '**Answer: (B) $-5\vec a_z$.**
 
 ### The idea
-First x times second y, minus the other pair.
+**Cross product**: how much do two arrows point in **different** directions? The answer is a new arrow, at right angles to both. Its size is the area between them.
 
-### This question
-$1-6 = -5$. The great trap is (A): the order.
+```formula
+$$|\vec A\times\vec B| = AB\sin\theta$$
+```
+
+Order: x → y → z → x. In this order plus, against it minus. Parallel arrows give **zero**.
+
+Both arrows lie flat in the x-y plane. So the result stands upright, in z. Only one part has to be calculated:
+
+```formula
+$$\vec A\times\vec B = (A_xB_y - A_yB_x)\,\vec a_z$$
+```
+
+### This question, step by step
+1. $1\times1 - 2\times3 = 1 - 6 = -5$.
+2. **$-5\vec a_z$**, option **(B)**.
+
+### Why not the others
+- **(A)** $+5\vec a_z$: order turned round. This is the main trap.
+- **(D) 5** without an arrow is the **dot** product: $3 + 2 = 5$. By chance the same number!
+- **(C) 7** adds: $1 + 6$.
+
+The sign by sense: A points steeply up (63°), B flatly (18°). From A to B one turns **clockwise**. By the right hand: thumb down: minus ✓.
+
+The size 5 is the area of the parallelogram. The triangle has 2.5.
+
+Dot and cross have the same size here: so the angle between them is 45°: $\tan\theta = \dfrac{|\text{cross}|}{\text{dot}} = 1$ ✓ (63° − 18° = 45°). A nice test.
 
 ```remember
-**A × B = −B × A.**
+Flat vectors: **A_x B_y − A_y B_x**, in z.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -11127,13 +12347,39 @@ $1-6 = -5$. The great trap is (A): the order.
 ', '**Answer: (B) zero.**
 
 ### The idea
-Walk round a hill back to the start: you are as high as before. A slope has no whirl.
+Three things one can do with ∇:
 
-### This question
-Zero. The great trap is (A): that is the divergence of the gradient.
+| | takes | gives | asks |
+|---|---|---|---|
+| gradient | scalar | **vector** | where does it rise fastest? |
+| divergence | vector | **scalar** | does a source sit here? |
+| curl | vector | **vector** | would a paddle wheel turn here? |
+
+The gradient is the steepness of a hilly land. Go once round, from a point back to the same point: ups and downs cancel. You are at the same height. So such a field has no whirl anywhere.
+
+### This question, step by step
+1. Curl of a gradient = **0**, always. Option **(B)**.
+
+### Why not the others
+- **(A)** $\nabla^2V$ is the **divergence** of the gradient: $\nabla\cdot\nabla V$. This is the main trap.
+- **(C)** and **(D)** no.
+
+By calculation: the z-part: $\dfrac{\partial}{\partial x}\dfrac{\partial V}{\partial y} - \dfrac{\partial}{\partial y}\dfrac{\partial V}{\partial x}$. The order of differentiating does not matter: 0 ✓.
+
+There are exactly two such rules. Learn them as a pair:
+
+- curl of grad = 0
+- div of curl = 0
+
+They are used in reverse:
+
+- If curl E = 0, then E can be written as a gradient: $\vec E = -\nabla V$. This is why the potential exists at all.
+- If div B = 0, then B can be written as a curl: $\vec B = \nabla\times\vec A$: the vector potential.
+
+When the magnetic field changes, curl E is no longer 0: the voltage round a loop is then not zero. A transformer lives on it.
 
 ```remember
-**curl grad = 0, div curl = 0.**
+curl grad = **0**, div curl = **0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -11141,13 +12387,39 @@ Zero. The great trap is (A): that is the divergence of the gradient.
 ', solution_md = '**Answer: (B) zero.**
 
 ### The idea
-Walk round a hill back to the start: you are as high as before. A slope has no whirl.
+Three things one can do with ∇:
 
-### This question
-Zero. The great trap is (A): that is the divergence of the gradient.
+| | takes | gives | asks |
+|---|---|---|---|
+| gradient | scalar | **vector** | where does it rise fastest? |
+| divergence | vector | **scalar** | does a source sit here? |
+| curl | vector | **vector** | would a paddle wheel turn here? |
+
+The gradient is the steepness of a hilly land. Go once round, from a point back to the same point: ups and downs cancel. You are at the same height. So such a field has no whirl anywhere.
+
+### This question, step by step
+1. Curl of a gradient = **0**, always. Option **(B)**.
+
+### Why not the others
+- **(A)** $\nabla^2V$ is the **divergence** of the gradient: $\nabla\cdot\nabla V$. This is the main trap.
+- **(C)** and **(D)** no.
+
+By calculation: the z-part: $\dfrac{\partial}{\partial x}\dfrac{\partial V}{\partial y} - \dfrac{\partial}{\partial y}\dfrac{\partial V}{\partial x}$. The order of differentiating does not matter: 0 ✓.
+
+There are exactly two such rules. Learn them as a pair:
+
+- curl of grad = 0
+- div of curl = 0
+
+They are used in reverse:
+
+- If curl E = 0, then E can be written as a gradient: $\vec E = -\nabla V$. This is why the potential exists at all.
+- If div B = 0, then B can be written as a curl: $\vec B = \nabla\times\vec A$: the vector potential.
+
+When the magnetic field changes, curl E is no longer 0: the voltage round a loop is then not zero. A transformer lives on it.
 
 ```remember
-**curl grad = 0, div curl = 0.**
+curl grad = **0**, div curl = **0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -11177,13 +12449,31 @@ Zero. The great trap is (A): that is the divergence of the gradient.
 ', '**Answer: (B) $2\pi$.**
 
 ### The idea
-Flux out = divergence over the volume.
+**Divergence**: take each part of the field, differentiate it by its **own** variable, add.
 
-### This question
-$2x+2y+1$: the first two cancel left and right. Remains the volume $\pi\cdot1\cdot2$. The great trap is (D): all cancelled.
+```formula
+$$\nabla\cdot\vec F = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$
+```
+
+The surface of the cylinder has three parts: tedious. The divergence theorem turns the flux into a volume integral.
+
+### This question, step by step
+1. Divergence: $2x + 2y + 1$.
+2. Over the volume: the cylinder is symmetrical to the z-axis. To each x there is a −x: $2x$ gives 0. The same with $2y$.
+3. The 1 is left: it gives the volume: $\pi\times1^2\times2 = $ **2π**, option **(B)**.
+
+### Why not the others
+- **(D) 0** forgets the 1. This is the main trap for those who say "all cancels".
+- **(A)** π takes the height 1. **(C)** 4π has a slip.
+
+Test on the surface: top, z = 2: $2\times\pi = 2\pi$. Bottom, z = 0: nothing. Side: $x^2\cdot x + y^2\cdot y$: odd: 0 ✓. Here it is even just as short.
+
+Symmetry is worth looking for each time: over a circle, ball or cylinder round the axis all **odd** powers of x or y give zero. $x^2$ would not vanish: $\displaystyle\int x^2dv = \dfrac{\pi r^4}{4}h$.
+
+If the cylinder were shifted (centre at x = 1), $2x$ would give $2\times1\times$ volume.
 
 ```remember
-**Odd terms vanish over a body round the axis.**
+Closed surface: **divergence × volume**. Odd terms vanish.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -11191,13 +12481,31 @@ $2x+2y+1$: the first two cancel left and right. Remains the volume $\pi\cdot1\cd
 ', solution_md = '**Answer: (B) $2\pi$.**
 
 ### The idea
-Flux out = divergence over the volume.
+**Divergence**: take each part of the field, differentiate it by its **own** variable, add.
 
-### This question
-$2x+2y+1$: the first two cancel left and right. Remains the volume $\pi\cdot1\cdot2$. The great trap is (D): all cancelled.
+```formula
+$$\nabla\cdot\vec F = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$
+```
+
+The surface of the cylinder has three parts: tedious. The divergence theorem turns the flux into a volume integral.
+
+### This question, step by step
+1. Divergence: $2x + 2y + 1$.
+2. Over the volume: the cylinder is symmetrical to the z-axis. To each x there is a −x: $2x$ gives 0. The same with $2y$.
+3. The 1 is left: it gives the volume: $\pi\times1^2\times2 = $ **2π**, option **(B)**.
+
+### Why not the others
+- **(D) 0** forgets the 1. This is the main trap for those who say "all cancels".
+- **(A)** π takes the height 1. **(C)** 4π has a slip.
+
+Test on the surface: top, z = 2: $2\times\pi = 2\pi$. Bottom, z = 0: nothing. Side: $x^2\cdot x + y^2\cdot y$: odd: 0 ✓. Here it is even just as short.
+
+Symmetry is worth looking for each time: over a circle, ball or cylinder round the axis all **odd** powers of x or y give zero. $x^2$ would not vanish: $\displaystyle\int x^2dv = \dfrac{\pi r^4}{4}h$.
+
+If the cylinder were shifted (centre at x = 1), $2x$ would give $2\times1\times$ volume.
 
 ```remember
-**Odd terms vanish over a body round the axis.**
+Closed surface: **divergence × volume**. Odd terms vanish.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -11227,13 +12535,32 @@ $2x+2y+1$: the first two cancel left and right. Remains the volume $\pi\cdot1\cd
 ', '**Answer: (B) −5.**
 
 ### The idea
-Divergence 0: own derivatives add up to nothing.
+**Solenoidal** means: divergence zero: no sources, no sinks.
 
-### This question
-$3+2+c = 0$. The great trap is (A): sign.
+**Divergence**: take each part of the field, differentiate it by its **own** variable, add.
+
+```formula
+$$\nabla\cdot\vec F = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$
+```
+
+### This question, step by step
+1. x-part by x: 3. y-part by y: 2. z-part by z: c.
+2. $3 + 2 + c = 0$.
+3. $c = $ **−5**, option **(B)**.
+
+### Why not the others
+- **(A) +5** forgets to bring it to the other side. This is the main trap.
+- **(C) −1** adds also the other coefficients ($1 - 1 + 1$).
+- **(D) 0** no.
+
+The other terms (y, −z, x) do not matter: they do not contain their own variable. They would matter for the **curl**: here $(1, -1, -1)$: not zero. So the field is solenoidal but not conservative.
+
+In the table of coefficients the divergence is the sum of the **diagonal** (the trace): $3 + 2 + c$. The curl looks at what lies beside the diagonal. So for linear fields: solenoidal = trace zero, conservative = symmetrical table.
+
+What does it mean? In x and y the field flows apart, in z it must flow together just as strongly, so that nothing piles up. Like dough: pressed flat, it goes out to the sides.
 
 ```remember
-**Only the own letters count.**
+Solenoidal: diagonal sum **= 0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -11241,13 +12568,32 @@ $3+2+c = 0$. The great trap is (A): sign.
 ', solution_md = '**Answer: (B) −5.**
 
 ### The idea
-Divergence 0: own derivatives add up to nothing.
+**Solenoidal** means: divergence zero: no sources, no sinks.
 
-### This question
-$3+2+c = 0$. The great trap is (A): sign.
+**Divergence**: take each part of the field, differentiate it by its **own** variable, add.
+
+```formula
+$$\nabla\cdot\vec F = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$$
+```
+
+### This question, step by step
+1. x-part by x: 3. y-part by y: 2. z-part by z: c.
+2. $3 + 2 + c = 0$.
+3. $c = $ **−5**, option **(B)**.
+
+### Why not the others
+- **(A) +5** forgets to bring it to the other side. This is the main trap.
+- **(C) −1** adds also the other coefficients ($1 - 1 + 1$).
+- **(D) 0** no.
+
+The other terms (y, −z, x) do not matter: they do not contain their own variable. They would matter for the **curl**: here $(1, -1, -1)$: not zero. So the field is solenoidal but not conservative.
+
+In the table of coefficients the divergence is the sum of the **diagonal** (the trace): $3 + 2 + c$. The curl looks at what lies beside the diagonal. So for linear fields: solenoidal = trace zero, conservative = symmetrical table.
+
+What does it mean? In x and y the field flows apart, in z it must flow together just as strongly, so that nothing piles up. Like dough: pressed flat, it goes out to the sides.
 
 ```remember
-**Only the own letters count.**
+Solenoidal: diagonal sum **= 0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -11277,13 +12623,33 @@ $3+2+c = 0$. The great trap is (A): sign.
 ', '**Answer: (B) 2000 V/m.**
 
 ### The idea
-Square of the distance.
+Each charge pushes or pulls every other. The effect spreads in all directions, like light from a lamp. At twice the distance it has to cover four times the area. So it falls with $r^2$.
 
-### This question
-$\dfrac{18000}{9}$. The great trap is (A): divided by 3: that is the potential.
+```formula
+$$F = \frac{Q_1Q_2}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad E = \frac{Q}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad \frac{1}{4\pi\varepsilon_0} = 9\times10^9$$
+```
+
+### This question, step by step
+1. $9\times10^9\times2\times10^{-6} = 18\,000$.
+2. $r^2 = 9$: $\dfrac{18\,000}{9} = $ **2000 V/m**, option **(B)**.
+
+### Why not the others
+- **(A) 6000** divides by 3. This is the main trap. It is a right number for something else: the **potential** at 3 m: 6000 V.
+- **(D) 18 000** is the field at 1 m.
+- **(C) 667** divides by 27.
+
+So: field with r², potential with r. $E = \dfrac Vr$ for a point charge: $\dfrac{6000}{3} = 2000$ ✓.
+
+If one knows the value at 1 m (18 000), all others follow in the head: 2 m: 4500. 3 m: 2000. 10 m: 180.
+
+What would a charge of 1 µC feel there? $F = qE = 10^{-6}\times2000 = 2$ mN.
+
+Direction: away from the positive charge.
+
+In oil with $\varepsilon_r = 2.2$: 909 V/m.
 
 ```remember
-**E: r². V: r.**
+E: **r²**. V: **r**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -11291,13 +12657,33 @@ $\dfrac{18000}{9}$. The great trap is (A): divided by 3: that is the potential.
 ', solution_md = '**Answer: (B) 2000 V/m.**
 
 ### The idea
-Square of the distance.
+Each charge pushes or pulls every other. The effect spreads in all directions, like light from a lamp. At twice the distance it has to cover four times the area. So it falls with $r^2$.
 
-### This question
-$\dfrac{18000}{9}$. The great trap is (A): divided by 3: that is the potential.
+```formula
+$$F = \frac{Q_1Q_2}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad E = \frac{Q}{4\pi\varepsilon_0\varepsilon_rr^2},\qquad \frac{1}{4\pi\varepsilon_0} = 9\times10^9$$
+```
+
+### This question, step by step
+1. $9\times10^9\times2\times10^{-6} = 18\,000$.
+2. $r^2 = 9$: $\dfrac{18\,000}{9} = $ **2000 V/m**, option **(B)**.
+
+### Why not the others
+- **(A) 6000** divides by 3. This is the main trap. It is a right number for something else: the **potential** at 3 m: 6000 V.
+- **(D) 18 000** is the field at 1 m.
+- **(C) 667** divides by 27.
+
+So: field with r², potential with r. $E = \dfrac Vr$ for a point charge: $\dfrac{6000}{3} = 2000$ ✓.
+
+If one knows the value at 1 m (18 000), all others follow in the head: 2 m: 4500. 3 m: 2000. 10 m: 180.
+
+What would a charge of 1 µC feel there? $F = qE = 10^{-6}\times2000 = 2$ mN.
+
+Direction: away from the positive charge.
+
+In oil with $\varepsilon_r = 2.2$: 909 V/m.
 
 ```remember
-**E: r². V: r.**
+E: **r²**. V: **r**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -11327,13 +12713,37 @@ $\dfrac{18000}{9}$. The great trap is (A): divided by 3: that is the potential.
 ', '**Answer: (C) does not depend on the distance from the sheet.**
 
 ### The idea
-The lines go straight away and cannot spread.
+How fast a field gets weaker depends on the shape of the charge:
 
-### This question
-Constant. The great trap is (A).
+| charge | field |
+|---|---|
+| point, ball | $1/r^2$ |
+| long line, wire | $1/r$ |
+| large sheet | constant |
+
+Why constant? Stand before a very large bright wall. Step back: each piece of the wall looks weaker, but you now see more of it. Both effects cancel exactly.
+
+```formula
+$$E = \frac{\rho_s}{2\varepsilon_0}$$
+```
+
+### This question, step by step
+1. No r in the formula: **independent of the distance**, option **(C)**.
+
+### Why not the others
+- **(A)** point charge, **(B)** line. These are the main traps.
+- **(D)** nothing gets stronger with distance here.
+
+By Gauss: a small tin with one lid on each side. Flux goes out through both lids: $2DA = \rho_sA$. However long the tin is, the same.
+
+Two sheets with opposite charges: between them the fields add: $\dfrac{\rho_s}{\varepsilon_0}$. Outside they cancel: 0. This is the plate capacitor. And because the field is constant, the voltage grows evenly with the distance: $V = Ed$.
+
+At the surface of a **conductor** it is also $\dfrac{\rho_s}{\varepsilon_0}$, without the 2: there the flux can only go outwards.
+
+"Infinite" in practice: as long as the distance is small against the size of the sheet.
 
 ```remember
-**ρ/2ε₀.**
+Sheet: **ρ/2ε₀**, whatever the distance.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -11341,13 +12751,37 @@ Constant. The great trap is (A).
 ', solution_md = '**Answer: (C) does not depend on the distance from the sheet.**
 
 ### The idea
-The lines go straight away and cannot spread.
+How fast a field gets weaker depends on the shape of the charge:
 
-### This question
-Constant. The great trap is (A).
+| charge | field |
+|---|---|
+| point, ball | $1/r^2$ |
+| long line, wire | $1/r$ |
+| large sheet | constant |
+
+Why constant? Stand before a very large bright wall. Step back: each piece of the wall looks weaker, but you now see more of it. Both effects cancel exactly.
+
+```formula
+$$E = \frac{\rho_s}{2\varepsilon_0}$$
+```
+
+### This question, step by step
+1. No r in the formula: **independent of the distance**, option **(C)**.
+
+### Why not the others
+- **(A)** point charge, **(B)** line. These are the main traps.
+- **(D)** nothing gets stronger with distance here.
+
+By Gauss: a small tin with one lid on each side. Flux goes out through both lids: $2DA = \rho_sA$. However long the tin is, the same.
+
+Two sheets with opposite charges: between them the fields add: $\dfrac{\rho_s}{\varepsilon_0}$. Outside they cancel: 0. This is the plate capacitor. And because the field is constant, the voltage grows evenly with the distance: $V = Ed$.
+
+At the surface of a **conductor** it is also $\dfrac{\rho_s}{\varepsilon_0}$, without the 2: there the flux can only go outwards.
+
+"Infinite" in practice: as long as the distance is small against the size of the sheet.
 
 ```remember
-**ρ/2ε₀.**
+Sheet: **ρ/2ε₀**, whatever the distance.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -11377,13 +12811,34 @@ Constant. The great trap is (A).
 ', '**Answer: (B) the field is zero and the potential is $\dfrac{Q}{4\pi\varepsilon_0 a}$.**
 
 ### The idea
-Field: arrows from all sides cancel. Potential: numbers, all plus, add.
+**Potential** is the energy per coulomb, like height on a map. It is a plain number, so potentials simply add. The field is the steepness, and it points downhill:
 
-### This question
-Option (B). The great trap is (A).
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r},\qquad \vec E = -\nabla V,\qquad W = q\,(V_{end} - V_{start})$$
+```
+
+At the centre of the ring each piece of charge has the same distance a. Now the difference between arrows and numbers:
+
+### This question, step by step
+1. Field (arrows): each piece pushes away from itself. The piece just opposite pushes back. All cancel: **E = 0**.
+2. Potential (numbers): all have the same sign and distance: they add: $V = \dfrac{Q}{4\pi\varepsilon_0a}$.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** "field zero, so potential zero" is the main trap. On a mountain top the slope is zero, but the height is not.
+- **(C)** just the other way round.
+- **(D)** the field is not at its maximum: that is on the axis at $\dfrac{a}{\sqrt2}$.
+
+$\vec E = -\nabla V$: the field tells how V **changes**, not how large it is. Zero field = V is flat there.
+
+Along the axis: $V = \dfrac{Q}{4\pi\varepsilon_0\sqrt{a^2 + z^2}}$: largest at the centre. And E starts at 0, rises, and falls again: far away like a point charge.
+
+For half a ring the field would not cancel. The potential would just be half.
+
+The opposite case: between +q and −q in the middle: V = 0, but E is not.
 
 ```remember
-**Arrows cancel, numbers do not.**
+Arrows **cancel**, numbers **add**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -11391,13 +12846,34 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) the field is zero and the potential is $\dfrac{Q}{4\pi\varepsilon_0 a}$.**
 
 ### The idea
-Field: arrows from all sides cancel. Potential: numbers, all plus, add.
+**Potential** is the energy per coulomb, like height on a map. It is a plain number, so potentials simply add. The field is the steepness, and it points downhill:
 
-### This question
-Option (B). The great trap is (A).
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r},\qquad \vec E = -\nabla V,\qquad W = q\,(V_{end} - V_{start})$$
+```
+
+At the centre of the ring each piece of charge has the same distance a. Now the difference between arrows and numbers:
+
+### This question, step by step
+1. Field (arrows): each piece pushes away from itself. The piece just opposite pushes back. All cancel: **E = 0**.
+2. Potential (numbers): all have the same sign and distance: they add: $V = \dfrac{Q}{4\pi\varepsilon_0a}$.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** "field zero, so potential zero" is the main trap. On a mountain top the slope is zero, but the height is not.
+- **(C)** just the other way round.
+- **(D)** the field is not at its maximum: that is on the axis at $\dfrac{a}{\sqrt2}$.
+
+$\vec E = -\nabla V$: the field tells how V **changes**, not how large it is. Zero field = V is flat there.
+
+Along the axis: $V = \dfrac{Q}{4\pi\varepsilon_0\sqrt{a^2 + z^2}}$: largest at the centre. And E starts at 0, rises, and falls again: far away like a point charge.
+
+For half a ring the field would not cancel. The potential would just be half.
+
+The opposite case: between +q and −q in the middle: V = 0, but E is not.
 
 ```remember
-**Arrows cancel, numbers do not.**
+Arrows **cancel**, numbers **add**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -11427,13 +12903,32 @@ Option (B). The great trap is (A).
 ', '**Answer: (C) $Q/8$.**
 
 ### The idea
-Eight cubes meet at one corner.
+**Gauss**: put a closed bag round some charge. The flux that comes out through the bag is just the charge inside. Shape and size of the bag do not matter. Charges outside do not count: what they send in goes out again.
 
-### This question
-An eighth. The great trap is (D): that is one face with Q at the centre.
+```formula
+$$\oint\vec D\cdot d\vec S = Q_{inside}$$
+```
+
+The charge sits at a corner. So it is not really inside the cube, only an eighth of its surroundings is.
+
+### This question, step by step
+1. How many equal cubes meet at one corner? 8 (4 below, 4 above).
+2. Together they wrap the charge completely: Q.
+3. By symmetry each gets **Q/8**, option **(C)**.
+
+### Why not the others
+- **(D)** Q/6 is one **face** with the charge in the centre. This is the main trap.
+- **(B)** Q/2: charge in the middle of a face.
+- **(A)** Q: charge inside.
+
+And through one single face? The three faces that touch the corner: the lines run **along** them: 0. The three far faces share: $\dfrac{Q}{8}\div3 = \dfrac{Q}{24}$ each. This continuation is asked very often.
+
+The trick is always the same: add equal copies until the charge is completely wrapped, then divide.
+
+For a hemisphere with the charge in the centre of the flat side: Q/2 through the curved part. For a pyramid or a large square with the charge at half the side length above it: Q/6 (the missing five faces of the cube are added in thought).
 
 ```remember
-**Corner 1/8, edge 1/4, face ½, inside 1.**
+Corner: **Q/8**. Edge: Q/4. Face: Q/2.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -11441,13 +12936,32 @@ An eighth. The great trap is (D): that is one face with Q at the centre.
 ', solution_md = '**Answer: (C) $Q/8$.**
 
 ### The idea
-Eight cubes meet at one corner.
+**Gauss**: put a closed bag round some charge. The flux that comes out through the bag is just the charge inside. Shape and size of the bag do not matter. Charges outside do not count: what they send in goes out again.
 
-### This question
-An eighth. The great trap is (D): that is one face with Q at the centre.
+```formula
+$$\oint\vec D\cdot d\vec S = Q_{inside}$$
+```
+
+The charge sits at a corner. So it is not really inside the cube, only an eighth of its surroundings is.
+
+### This question, step by step
+1. How many equal cubes meet at one corner? 8 (4 below, 4 above).
+2. Together they wrap the charge completely: Q.
+3. By symmetry each gets **Q/8**, option **(C)**.
+
+### Why not the others
+- **(D)** Q/6 is one **face** with the charge in the centre. This is the main trap.
+- **(B)** Q/2: charge in the middle of a face.
+- **(A)** Q: charge inside.
+
+And through one single face? The three faces that touch the corner: the lines run **along** them: 0. The three far faces share: $\dfrac{Q}{8}\div3 = \dfrac{Q}{24}$ each. This continuation is asked very often.
+
+The trick is always the same: add equal copies until the charge is completely wrapped, then divide.
+
+For a hemisphere with the charge in the centre of the flat side: Q/2 through the curved part. For a pyramid or a large square with the charge at half the side length above it: Q/6 (the missing five faces of the cube are added in thought).
 
 ```remember
-**Corner 1/8, edge 1/4, face ½, inside 1.**
+Corner: **Q/8**. Edge: Q/4. Face: Q/2.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -11477,13 +12991,31 @@ An eighth. The great trap is (D): that is one face with Q at the centre.
 ', '**Answer: (B) $\nabla \cdot \vec D = \rho_v$.**
 
 ### The idea
-Charge is the source of D.
+Gauss''s law exists in two forms. The large one: flux through a closed skin = charge inside. The small one: look at one point: how much does the flux spring up there? That is the divergence.
 
-### This question
-Option (B). The great trap is (D): ε missing.
+### This question, step by step
+1. Sources of D are charges: **$\nabla\cdot\vec D = \rho_v$**, option **(B)**.
+
+### Why not the others
+- **(D)** with E one needs ε: $\nabla\cdot\vec E = \dfrac{\rho_v}{\varepsilon}$. This is the main trap.
+- **(A)** curl = scalar: not possible: a curl is a vector.
+- **(C)** = 0: only where there is no charge. For **B** it is always so: $\nabla\cdot\vec B = 0$.
+
+The four Maxwell equations with one sentence each:
+
+| equation | says |
+|---|---|
+| div D = ρ | charges are the sources of D |
+| div B = 0 | no single magnetic poles |
+| curl E = −∂B/∂t | changing B makes E |
+| curl H = J + ∂D/∂t | current and changing D make H |
+
+Units: D in C/m², differentiated by metres: C/m³ = charge density ✓.
+
+With $\vec E = -\nabla V$ one gets Poisson: $\nabla^2V = -\dfrac{\rho}{\varepsilon}$. Without charge: Laplace, = 0.
 
 ```remember
-**∇·D = ρ, ∇·B = 0.**
+div **D** = ρ. div **B** = 0.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -11491,13 +13023,31 @@ Option (B). The great trap is (D): ε missing.
 ', solution_md = '**Answer: (B) $\nabla \cdot \vec D = \rho_v$.**
 
 ### The idea
-Charge is the source of D.
+Gauss''s law exists in two forms. The large one: flux through a closed skin = charge inside. The small one: look at one point: how much does the flux spring up there? That is the divergence.
 
-### This question
-Option (B). The great trap is (D): ε missing.
+### This question, step by step
+1. Sources of D are charges: **$\nabla\cdot\vec D = \rho_v$**, option **(B)**.
+
+### Why not the others
+- **(D)** with E one needs ε: $\nabla\cdot\vec E = \dfrac{\rho_v}{\varepsilon}$. This is the main trap.
+- **(A)** curl = scalar: not possible: a curl is a vector.
+- **(C)** = 0: only where there is no charge. For **B** it is always so: $\nabla\cdot\vec B = 0$.
+
+The four Maxwell equations with one sentence each:
+
+| equation | says |
+|---|---|
+| div D = ρ | charges are the sources of D |
+| div B = 0 | no single magnetic poles |
+| curl E = −∂B/∂t | changing B makes E |
+| curl H = J + ∂D/∂t | current and changing D make H |
+
+Units: D in C/m², differentiated by metres: C/m³ = charge density ✓.
+
+With $\vec E = -\nabla V$ one gets Poisson: $\nabla^2V = -\dfrac{\rho}{\varepsilon}$. Without charge: Laplace, = 0.
 
 ```remember
-**∇·D = ρ, ∇·B = 0.**
+div **D** = ρ. div **B** = 0.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -11527,13 +13077,30 @@ Option (B). The great trap is (D): ε missing.
 ', '**Answer: (C) on its outer surface.**
 
 ### The idea
-Like charges push each other as far apart as they can.
+Equal charges push each other away. In a metal they can move. So they run as far from each other as they can: to the **outer surface**.
 
-### This question
-Outside. The great trap is (B): that is for an insulator.
+### This question, step by step
+1. At rest E = 0 inside the metal (otherwise the charges would still be moving).
+2. Bag just below the surface: no field, no flux: no charge inside.
+3. All of it on the surface: option **(C)**.
+
+### Why not the others
+- **(B)** through the volume: an **insulating** ball. This is the main trap.
+- **(A)** the centre is the worst place: nearest to all others.
+- **(D)** no.
+
+So a solid and a hollow metal ball behave the same. One can save the inside: the same capacitance $4\pi\varepsilon_0R$.
+
+A **Faraday cage**: inside a closed metal box there is no field, whatever happens outside. In a car you are safe from lightning. The mobile phone has no signal in a lift.
+
+On a ball the charge spreads evenly. On other shapes it gathers at the points and edges.
+
+If a charge +q is put into the **hollow** of a metal ball (without touching), −q appears on the inner wall and +q on the outer one. The word "solid" and "extra charge" exclude this here.
+
+For ac at high frequency the current also goes to the surface (skin effect), but for another reason.
 
 ```remember
-**Inside metal: no charge, no field.**
+Metal: charge on the **outside**, field inside 0.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -11541,13 +13108,30 @@ Outside. The great trap is (B): that is for an insulator.
 ', solution_md = '**Answer: (C) on its outer surface.**
 
 ### The idea
-Like charges push each other as far apart as they can.
+Equal charges push each other away. In a metal they can move. So they run as far from each other as they can: to the **outer surface**.
 
-### This question
-Outside. The great trap is (B): that is for an insulator.
+### This question, step by step
+1. At rest E = 0 inside the metal (otherwise the charges would still be moving).
+2. Bag just below the surface: no field, no flux: no charge inside.
+3. All of it on the surface: option **(C)**.
+
+### Why not the others
+- **(B)** through the volume: an **insulating** ball. This is the main trap.
+- **(A)** the centre is the worst place: nearest to all others.
+- **(D)** no.
+
+So a solid and a hollow metal ball behave the same. One can save the inside: the same capacitance $4\pi\varepsilon_0R$.
+
+A **Faraday cage**: inside a closed metal box there is no field, whatever happens outside. In a car you are safe from lightning. The mobile phone has no signal in a lift.
+
+On a ball the charge spreads evenly. On other shapes it gathers at the points and edges.
+
+If a charge +q is put into the **hollow** of a metal ball (without touching), −q appears on the inner wall and +q on the outer one. The word "solid" and "extra charge" exclude this here.
+
+For ac at high frequency the current also goes to the surface (skin effect), but for another reason.
 
 ```remember
-**Inside metal: no charge, no field.**
+Metal: charge on the **outside**, field inside 0.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -11577,13 +13161,30 @@ Outside. The great trap is (B): that is for an insulator.
 ', '**Answer: (A) 15 mJ.**
 
 ### The idea
-Only start and end count.
+**Potential** is the energy per coulomb, like height on a map. It is a plain number, so potentials simply add. The field is the steepness, and it points downhill:
 
-### This question
-Potential: 3000 V at 6 m, 6000 V at 3 m. $5\,\mu\cdot3000 = 15$ mJ. The great trap is (B): the end alone.
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r},\qquad \vec E = -\nabla V,\qquad W = q\,(V_{end} - V_{start})$$
+```
+
+### This question, step by step
+1. V at 6 m: $\dfrac{9\times10^9\times2\times10^{-6}}{6} = 3000$ V. At 3 m: 6000 V.
+2. Uphill by 3000 V.
+3. $W = 5\times10^{-6}\times3000 = $ **15 mJ**, option **(A)**.
+
+### Why not the others
+- **(B) 30** takes the 6000 V at the end: as if it came from infinity. This is the main trap.
+- **(D)** depends on the path: no: only the ends count. The question even says "any path".
+- **(C) 5** has a slip.
+
+Force × way does not work here simply: the force grows on the way from 2.5 mN (at 6 m) to 10 mN (at 3 m). The mean over the way is 5 mN × 3 m = 15 mJ ✓. (The right mean here is the geometric one: $\sqrt{2.5\times10} = 5$.)
+
+Both positive: one has to push: positive work. If it is let go at 3 m, it flies away and at 6 m it has 15 mJ of motion.
+
+The next 1.5 m closer (from 3 to 1.5 m) would cost 30 mJ: twice as much for half the way. The hill becomes steeper and steeper.
 
 ```remember
-**Path does not matter.**
+Two potentials, **subtract**, times q.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -11591,13 +13192,30 @@ Potential: 3000 V at 6 m, 6000 V at 3 m. $5\,\mu\cdot3000 = 15$ mJ. The great tr
 ', solution_md = '**Answer: (A) 15 mJ.**
 
 ### The idea
-Only start and end count.
+**Potential** is the energy per coulomb, like height on a map. It is a plain number, so potentials simply add. The field is the steepness, and it points downhill:
 
-### This question
-Potential: 3000 V at 6 m, 6000 V at 3 m. $5\,\mu\cdot3000 = 15$ mJ. The great trap is (B): the end alone.
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r},\qquad \vec E = -\nabla V,\qquad W = q\,(V_{end} - V_{start})$$
+```
+
+### This question, step by step
+1. V at 6 m: $\dfrac{9\times10^9\times2\times10^{-6}}{6} = 3000$ V. At 3 m: 6000 V.
+2. Uphill by 3000 V.
+3. $W = 5\times10^{-6}\times3000 = $ **15 mJ**, option **(A)**.
+
+### Why not the others
+- **(B) 30** takes the 6000 V at the end: as if it came from infinity. This is the main trap.
+- **(D)** depends on the path: no: only the ends count. The question even says "any path".
+- **(C) 5** has a slip.
+
+Force × way does not work here simply: the force grows on the way from 2.5 mN (at 6 m) to 10 mN (at 3 m). The mean over the way is 5 mN × 3 m = 15 mJ ✓. (The right mean here is the geometric one: $\sqrt{2.5\times10} = 5$.)
+
+Both positive: one has to push: positive work. If it is let go at 3 m, it flies away and at 6 m it has 15 mJ of motion.
+
+The next 1.5 m closer (from 3 to 1.5 m) would cost 30 mJ: twice as much for half the way. The hill becomes steeper and steeper.
 
 ```remember
-**Path does not matter.**
+Two potentials, **subtract**, times q.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -11627,13 +13245,28 @@ Potential: 3000 V at 6 m, 6000 V at 3 m. $5\,\mu\cdot3000 = 15$ mJ. The great tr
 ', '**Answer: (B) $\vec E = -\nabla V$.**
 
 ### The idea
-The gradient points uphill, the field downhill.
+V is the height, E is the slope. A positive charge rolls downhill: from + to −. The gradient, however, points uphill, to where V grows. So one needs a minus.
 
-### This question
-With a minus. The great trap is (A).
+### This question, step by step
+1. **$\vec E = -\nabla V$**, option **(B)**.
+
+### Why not the others
+- **(A)** forgets the minus. This is the main trap.
+- **(C)** curl of V: not possible: V is a number, the curl needs a vector.
+- **(D)** $-\nabla^2V$ is $\dfrac{\rho}{\varepsilon}$: a number, no vector.
+
+So the kinds alone (scalar or vector) leave only (A) and (B).
+
+A test with a point charge: $V = \dfrac{kQ}{r}$. Derivative: $-\dfrac{kQ}{r^2}$. Minus this: $+\dfrac{kQ}{r^2}$: outwards ✓.
+
+And the other direction: $V = -\displaystyle\int\vec E\cdot d\vec l$.
+
+What does it say in practice? Where the voltage changes much on a short way, the field is strong: at edges, in thin insulation. Where V is constant, there is no field: inside metal, in a car during a thunderstorm.
+
+If the magnetic field changes with time, an additional part appears: $\vec E = -\nabla V - \dfrac{\partial\vec A}{\partial t}$. This is the voltage in a transformer.
 
 ```remember
-**Plus charge rolls down.**
+E goes **downhill**: minus.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ef1-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -11641,13 +13274,28 @@ With a minus. The great trap is (A).
 ', solution_md = '**Answer: (B) $\vec E = -\nabla V$.**
 
 ### The idea
-The gradient points uphill, the field downhill.
+V is the height, E is the slope. A positive charge rolls downhill: from + to −. The gradient, however, points uphill, to where V grows. So one needs a minus.
 
-### This question
-With a minus. The great trap is (A).
+### This question, step by step
+1. **$\vec E = -\nabla V$**, option **(B)**.
+
+### Why not the others
+- **(A)** forgets the minus. This is the main trap.
+- **(C)** curl of V: not possible: V is a number, the curl needs a vector.
+- **(D)** $-\nabla^2V$ is $\dfrac{\rho}{\varepsilon}$: a number, no vector.
+
+So the kinds alone (scalar or vector) leave only (A) and (B).
+
+A test with a point charge: $V = \dfrac{kQ}{r}$. Derivative: $-\dfrac{kQ}{r^2}$. Minus this: $+\dfrac{kQ}{r^2}$: outwards ✓.
+
+And the other direction: $V = -\displaystyle\int\vec E\cdot d\vec l$.
+
+What does it say in practice? Where the voltage changes much on a short way, the field is strong: at edges, in thin insulation. Where V is constant, there is no field: inside metal, in a car during a thunderstorm.
+
+If the magnetic field changes with time, an additional part appears: $\vec E = -\nabla V - \dfrac{\partial\vec A}{\partial t}$. This is the voltage in a transformer.
 
 ```remember
-**Plus charge rolls down.**
+E goes **downhill**: minus.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ef1-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -11677,13 +13325,34 @@ With a minus. The great trap is (A).
 ', '**Answer: (C) the potential is zero but the field is not.**
 
 ### The idea
-Numbers +V and −V cancel. The arrows both point from + to −.
+**Potential** is the energy per coulomb, like height on a map. It is a plain number, so potentials simply add. The field is the steepness, and it points downhill:
 
-### This question
-Option (C). The great trap is (B): that is for two **equal** charges.
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r},\qquad \vec E = -\nabla V,\qquad W = q\,(V_{end} - V_{start})$$
+```
+
+### This question, step by step
+1. Potential (numbers): $+\dfrac{kq}{d} - \dfrac{kq}{d} = $ **0**.
+2. Field (arrows): +q pushes the test charge to the right, −q pulls it to the right too. They **add**: not zero.
+3. Option **(C)**.
+
+### Why not the others
+- **(B)** is the case of two **equal** charges +q, +q: there the fields cancel and the potentials add. This is the main trap.
+- **(A)** "all cancels" by opposite signs. **(D)** no.
+
+The two cases together:
+
+| | field in the middle | potential |
+|---|---|---|
+| +q, +q | 0 | 2kq/d |
+| +q, −q | 2kq/d² | 0 |
+
+A slope between a hill and a hole: in the middle the height is just zero, but it is steep there ✓. Between two hills: a flat saddle, high above zero.
+
+The whole plane in the middle between +q and −q has V = 0. So one could put a metal plate there, and nothing would change. This is the trick of **images**: a charge above the ground behaves as if −q stood at the same distance below. With it one calculates the capacitance of a line above the earth.
 
 ```remember
-**Like: E = 0. Unlike: V = 0.**
+Unlike: V = 0, **E not**. Like: E = 0, V not.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ef1-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -11691,13 +13360,34 @@ Option (C). The great trap is (B): that is for two **equal** charges.
 ', solution_md = '**Answer: (C) the potential is zero but the field is not.**
 
 ### The idea
-Numbers +V and −V cancel. The arrows both point from + to −.
+**Potential** is the energy per coulomb, like height on a map. It is a plain number, so potentials simply add. The field is the steepness, and it points downhill:
 
-### This question
-Option (C). The great trap is (B): that is for two **equal** charges.
+```formula
+$$V = \frac{Q}{4\pi\varepsilon_0r},\qquad \vec E = -\nabla V,\qquad W = q\,(V_{end} - V_{start})$$
+```
+
+### This question, step by step
+1. Potential (numbers): $+\dfrac{kq}{d} - \dfrac{kq}{d} = $ **0**.
+2. Field (arrows): +q pushes the test charge to the right, −q pulls it to the right too. They **add**: not zero.
+3. Option **(C)**.
+
+### Why not the others
+- **(B)** is the case of two **equal** charges +q, +q: there the fields cancel and the potentials add. This is the main trap.
+- **(A)** "all cancels" by opposite signs. **(D)** no.
+
+The two cases together:
+
+| | field in the middle | potential |
+|---|---|---|
+| +q, +q | 0 | 2kq/d |
+| +q, −q | 2kq/d² | 0 |
+
+A slope between a hill and a hole: in the middle the height is just zero, but it is steep there ✓. Between two hills: a flat saddle, high above zero.
+
+The whole plane in the middle between +q and −q has V = 0. So one could put a metal plate there, and nothing would change. This is the trick of **images**: a charge above the ground behaves as if −q stood at the same distance below. With it one calculates the capacitance of a line above the earth.
 
 ```remember
-**Like: E = 0. Unlike: V = 0.**
+Unlike: V = 0, **E not**. Like: E = 0, V not.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ef1-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14609,6 +16299,8 @@ A number can never equal an arrow. So (C) is wrong, even if you have forgotten a
 ```remember
 Dot = number. Cross = arrow. $\mathbf D$ and $\mathbf B$ have the **dot**, $\mathbf E$ and $\mathbf H$ have the **cross**.
 ```
+
+**Asked before (APSC):** AE PHE 2024 Q15 (identify Maxwell''s equation: $\nabla\cdot\mathbf D = \rho_v$)
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-50', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following expressions is not Maxwell''s equation for time-varying fields?'), stem_md = 'Which of the following expressions is not Maxwell''s equation for time-varying fields?
@@ -14648,6 +16340,8 @@ A number can never equal an arrow. So (C) is wrong, even if you have forgotten a
 ```remember
 Dot = number. Cross = arrow. $\mathbf D$ and $\mathbf B$ have the **dot**, $\mathbf E$ and $\mathbf H$ have the **cross**.
 ```
+
+**Asked before (APSC):** AE PHE 2024 Q15 (identify Maxwell''s equation: $\nabla\cdot\mathbf D = \rho_v$)
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-50', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '50', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

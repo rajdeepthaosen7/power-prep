@@ -19617,13 +19617,28 @@ Why the bottom and not the top? The bottom, set to zero, is the characteristic e
 ', '**Answer: (C) Electric toaster working on a timer.**
 
 ### The idea
-Open loop: nobody looks at the result. The toaster stops by the clock, even if the bread is burnt.
+- **Open loop**: give an order and do not look at the result. Example: a fan regulator, a washing machine with a timer.
+- **Closed loop**: look at the result, compare it with the wish, correct. Example: a refrigerator, a driver on the road.
 
-### This question
-The others all measure: temperature, voltage, speed. The great trap: "automatic" does not mean closed loop.
+### This question, step by step
+1. The question for each: does it **measure** its result?
+2. Heater with thermostat: measures the temperature ✓. Voltage regulator: voltage ✓. Governor: speed ✓. All closed.
+3. Toaster: runs for a fixed time, whatever the bread looks like: **open loop**, option **(C)**.
+
+### Why not the others
+- **(A)** is the main trap for those who think of simple household things as open loop. The thermostat is the feedback.
+- **(B)** and **(D)** are the two great control loops of each power station.
+
+What if the bread is thicker or already warm? The toaster does not notice: burnt or pale. That is the weakness of open loop: it cannot react to what was not foreseen.
+
+Its strength: simple, cheap, and it can never swing.
+
+If you stand beside the toaster and press the button when the bread is brown, you close the loop yourself: eye, brain, hand.
+
+A traffic light with fixed times: open. With sensors in the road: closed.
 
 ```remember
-**Ask: is the output measured and compared?**
+No measurement of the result: **open loop**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19631,13 +19646,28 @@ The others all measure: temperature, voltage, speed. The great trap: "automatic"
 ', solution_md = '**Answer: (C) Electric toaster working on a timer.**
 
 ### The idea
-Open loop: nobody looks at the result. The toaster stops by the clock, even if the bread is burnt.
+- **Open loop**: give an order and do not look at the result. Example: a fan regulator, a washing machine with a timer.
+- **Closed loop**: look at the result, compare it with the wish, correct. Example: a refrigerator, a driver on the road.
 
-### This question
-The others all measure: temperature, voltage, speed. The great trap: "automatic" does not mean closed loop.
+### This question, step by step
+1. The question for each: does it **measure** its result?
+2. Heater with thermostat: measures the temperature ✓. Voltage regulator: voltage ✓. Governor: speed ✓. All closed.
+3. Toaster: runs for a fixed time, whatever the bread looks like: **open loop**, option **(C)**.
+
+### Why not the others
+- **(A)** is the main trap for those who think of simple household things as open loop. The thermostat is the feedback.
+- **(B)** and **(D)** are the two great control loops of each power station.
+
+What if the bread is thicker or already warm? The toaster does not notice: burnt or pale. That is the weakness of open loop: it cannot react to what was not foreseen.
+
+Its strength: simple, cheap, and it can never swing.
+
+If you stand beside the toaster and press the button when the bread is brown, you close the loop yourself: eye, brain, hand.
+
+A traffic light with fixed times: open. With sensors in the road: closed.
 
 ```remember
-**Ask: is the output measured and compared?**
+No measurement of the result: **open loop**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19667,13 +19697,33 @@ The others all measure: temperature, voltage, speed. The great trap: "automatic"
 ', '**Answer: (B) more accurate but may become unstable.**
 
 ### The idea
-Looking and correcting makes it exact. But who corrects too strongly and too late, starts to swing.
+- **Open loop**: give an order and do not look at the result. Example: a fan regulator, a washing machine with a timer.
+- **Closed loop**: look at the result, compare it with the wish, correct. Example: a refrigerator, a driver on the road.
 
-### This question
-Option (B). The great trap is (C): feedback can also spoil stability.
+### This question, step by step
+1. It looks and corrects: more accurate ✓.
+2. But a correction that comes too late or too strong pushes to the other side, then back again: it may swing: unstable ✓.
+3. Option **(B)**.
+
+### Why not the others
+- **(C)** always stable: this is the main trap: feedback can **make** a stable system unstable.
+- **(D)** more sensitive: just the opposite.
+- **(A)** both wrong: it costs more (sensor), and is more exact.
+
+You know the swinging from the shower: too cold, turn to hot, nothing happens, turn more, suddenly too hot, turn back … The delay in the pipe is the culprit.
+
+| | open | closed |
+|---|---|---|
+| accuracy | low | high |
+| disturbance | full effect | reduced |
+| cost | low | higher |
+| gain | G | G/(1 + GH) |
+| can swing? | no (if G is stable) | yes |
+
+So the whole subject of control engineering has two tasks: to get the accuracy, and to keep away from the swinging.
 
 ```remember
-**Like steering a car: too hasty, and it snakes.**
+Feedback: **exact, but may swing**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19681,13 +19731,33 @@ Option (B). The great trap is (C): feedback can also spoil stability.
 ', solution_md = '**Answer: (B) more accurate but may become unstable.**
 
 ### The idea
-Looking and correcting makes it exact. But who corrects too strongly and too late, starts to swing.
+- **Open loop**: give an order and do not look at the result. Example: a fan regulator, a washing machine with a timer.
+- **Closed loop**: look at the result, compare it with the wish, correct. Example: a refrigerator, a driver on the road.
 
-### This question
-Option (B). The great trap is (C): feedback can also spoil stability.
+### This question, step by step
+1. It looks and corrects: more accurate ✓.
+2. But a correction that comes too late or too strong pushes to the other side, then back again: it may swing: unstable ✓.
+3. Option **(B)**.
+
+### Why not the others
+- **(C)** always stable: this is the main trap: feedback can **make** a stable system unstable.
+- **(D)** more sensitive: just the opposite.
+- **(A)** both wrong: it costs more (sensor), and is more exact.
+
+You know the swinging from the shower: too cold, turn to hot, nothing happens, turn more, suddenly too hot, turn back … The delay in the pipe is the culprit.
+
+| | open | closed |
+|---|---|---|
+| accuracy | low | high |
+| disturbance | full effect | reduced |
+| cost | low | higher |
+| gain | G | G/(1 + GH) |
+| can swing? | no (if G is stable) | yes |
+
+So the whole subject of control engineering has two tasks: to get the accuracy, and to keep away from the swinging.
 
 ```remember
-**Like steering a car: too hasty, and it snakes.**
+Feedback: **exact, but may swing**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19717,13 +19787,32 @@ Option (B). The great trap is (C): feedback can also spoil stability.
 ', '**Answer: (B) servomechanism.**
 
 ### The idea
-The output is a **position** and it must **follow**: robot arm, radar dish, power steering.
+Two kinds of tasks for a closed loop:
 
-### This question
-Servomechanism. The great trap is the regulator: it holds one fixed value.
+- **regulator**: hold something **constant**, against disturbances. Voltage 11 kV, speed 1500 rpm, 24 °C.
+- **servo**: **follow** a wish that changes all the time.
+
+### This question, step by step
+1. Mechanical position, changing reference: **servomechanism**, option **(B)**.
+
+### Why not the others
+- **(A)** regulator is the main trap. There the reference stays, and the load changes.
+- **(C)** process controller: temperature, flow, pressure, level in a factory: mostly regulating too.
+- **(D)** it has feedback.
+
+Examples of servos: the arm of a robot, power steering in a car, the head of a hard disk, an antenna that follows a satellite, a radio-controlled model aeroplane.
+
+"Servus" means servant: it does what the master shows, with more strength.
+
+What matters for each?
+
+- servo: how fast, how little overshoot, error at a ramp (velocity error constant)
+- regulator: how little it is disturbed
+
+The motor of a servo has little inertia and a high resistance of the rotor, so that it follows quickly and its torque falls with the speed.
 
 ```remember
-**Follow: servo. Hold: regulator.**
+Follows a position: **servo**. Holds constant: regulator.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19731,13 +19820,32 @@ Servomechanism. The great trap is the regulator: it holds one fixed value.
 ', solution_md = '**Answer: (B) servomechanism.**
 
 ### The idea
-The output is a **position** and it must **follow**: robot arm, radar dish, power steering.
+Two kinds of tasks for a closed loop:
 
-### This question
-Servomechanism. The great trap is the regulator: it holds one fixed value.
+- **regulator**: hold something **constant**, against disturbances. Voltage 11 kV, speed 1500 rpm, 24 °C.
+- **servo**: **follow** a wish that changes all the time.
+
+### This question, step by step
+1. Mechanical position, changing reference: **servomechanism**, option **(B)**.
+
+### Why not the others
+- **(A)** regulator is the main trap. There the reference stays, and the load changes.
+- **(C)** process controller: temperature, flow, pressure, level in a factory: mostly regulating too.
+- **(D)** it has feedback.
+
+Examples of servos: the arm of a robot, power steering in a car, the head of a hard disk, an antenna that follows a satellite, a radio-controlled model aeroplane.
+
+"Servus" means servant: it does what the master shows, with more strength.
+
+What matters for each?
+
+- servo: how fast, how little overshoot, error at a ramp (velocity error constant)
+- regulator: how little it is disturbed
+
+The motor of a servo has little inertia and a high resistance of the rotor, so that it follows quickly and its torque falls with the speed.
 
 ```remember
-**Follow: servo. Hold: regulator.**
+Follows a position: **servo**. Holds constant: regulator.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19767,13 +19875,33 @@ Servomechanism. The great trap is the regulator: it holds one fixed value.
 ', '**Answer: (C) error (difference between reference and fed-back output).**
 
 ### The idea
-The controller does not ask "what is wanted?" but "how much is missing?"
+- **Open loop**: give an order and do not look at the result. Example: a fan regulator, a washing machine with a timer.
+- **Closed loop**: look at the result, compare it with the wish, correct. Example: a refrigerator, a driver on the road.
 
-### This question
-Wanted − is = error. The great trap is (A): the reference alone is open loop.
+The controller should not act on the wish alone, nor on the result alone, but on what is **missing**.
+
+```formula
+$$e = r - c$$
+```
+
+### This question, step by step
+1. Error = wish − result. This goes into the controller. Option **(C)**.
+
+### Why not the others
+- **(A)** reference alone: that is open loop. This is the main trap.
+- **(B)** output alone: it would not know what is wanted.
+- **(D)** disturbance: comes from outside. If one measures it and reacts directly, it is called **feedforward**: a good addition.
+
+If the error is zero, the controller has nothing to do (or keeps its last value, if it has an integrator).
+
+You drive a car: wish 60, meter shows 50: error +10: press the pedal. At 60: hold. At 65: error −5: let go.
+
+If the sensor does not have the gain 1, one subtracts H·c. Then it is called the "actuating signal", and only for H = 1 it is the true error. GATE makes this difference sometimes.
+
+A sensor that lies cannot be corrected: the loop then follows the lie.
 
 ```remember
-**Error 0: the controller rests.**
+Controller acts on **r − c**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19781,13 +19909,33 @@ Wanted − is = error. The great trap is (A): the reference alone is open loop.
 ', solution_md = '**Answer: (C) error (difference between reference and fed-back output).**
 
 ### The idea
-The controller does not ask "what is wanted?" but "how much is missing?"
+- **Open loop**: give an order and do not look at the result. Example: a fan regulator, a washing machine with a timer.
+- **Closed loop**: look at the result, compare it with the wish, correct. Example: a refrigerator, a driver on the road.
 
-### This question
-Wanted − is = error. The great trap is (A): the reference alone is open loop.
+The controller should not act on the wish alone, nor on the result alone, but on what is **missing**.
+
+```formula
+$$e = r - c$$
+```
+
+### This question, step by step
+1. Error = wish − result. This goes into the controller. Option **(C)**.
+
+### Why not the others
+- **(A)** reference alone: that is open loop. This is the main trap.
+- **(B)** output alone: it would not know what is wanted.
+- **(D)** disturbance: comes from outside. If one measures it and reacts directly, it is called **feedforward**: a good addition.
+
+If the error is zero, the controller has nothing to do (or keeps its last value, if it has an integrator).
+
+You drive a car: wish 60, meter shows 50: error +10: press the pedal. At 60: hold. At 65: error −5: let go.
+
+If the sensor does not have the gain 1, one subtracts H·c. Then it is called the "actuating signal", and only for H = 1 it is the true error. GATE makes this difference sometimes.
+
+A sensor that lies cannot be corrected: the loop then follows the lie.
 
 ```remember
-**Error 0: the controller rests.**
+Controller acts on **r − c**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19817,13 +19965,38 @@ Wanted − is = error. The great trap is (A): the reference alone is open loop.
 ', '**Answer: (B) $\dfrac{1}{s^2}$.**
 
 ### The idea
-Each integration in time is one division by s. Impulse 1, step 1/s, ramp 1/s².
+| f(t), from t = 0 | F(s) |
+|---|---|
+| impulse | 1 |
+| step | 1/s |
+| ramp t | 1/s² |
+| $e^{-at}$ | 1/(s + a) |
+| sin ωt | ω/(s² + ω²) |
+| cos ωt | s/(s² + ω²) |
 
-### This question
-Option (B). The great trap is (A): the step.
+A factor $e^{-at}$ in time: replace s by **s + a**.
+
+### This question, step by step
+1. The ramp is the integral of the step. Integrating = dividing by s.
+2. $\dfrac1s\div s = $ **$\dfrac{1}{s^2}$**, option **(B)**.
+
+### Why not the others
+- **(A)** $\dfrac1s$: the step. This is the main trap.
+- **(D)** 1: the impulse.
+- **(C)** s: the derivative of the impulse.
+
+A ladder: impulse 1 → step 1/s → ramp 1/s² → t²/2: 1/s³. Each step an integration.
+
+In general: $t^n \to \dfrac{n!}{s^{n+1}}$: t²: $\dfrac{2}{s^3}$. The factorial is often forgotten.
+
+Why so? By the integral: $\displaystyle\int_0^\infty te^{-st}dt$: area of a hump which is lower and narrower the larger s is: $\dfrac{1}{s^2}$.
+
+With a shift: a ramp that begins at t = 3: $(t - 3)u(t - 3) \to \dfrac{e^{-3s}}{s^2}$. But $t\,u(t - 3)$ is something else: at 3 it jumps to 3: $e^{-3s}\left(\dfrac{1}{s^2} + \dfrac3s\right)$. This difference is an exam favourite.
+
+In control the ramp tests how well a system follows a steady movement.
 
 ```remember
-**1, 1/s, 1/s², 2/s³.**
+Ramp: **1/s²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19831,13 +20004,38 @@ Option (B). The great trap is (A): the step.
 ', solution_md = '**Answer: (B) $\dfrac{1}{s^2}$.**
 
 ### The idea
-Each integration in time is one division by s. Impulse 1, step 1/s, ramp 1/s².
+| f(t), from t = 0 | F(s) |
+|---|---|
+| impulse | 1 |
+| step | 1/s |
+| ramp t | 1/s² |
+| $e^{-at}$ | 1/(s + a) |
+| sin ωt | ω/(s² + ω²) |
+| cos ωt | s/(s² + ω²) |
 
-### This question
-Option (B). The great trap is (A): the step.
+A factor $e^{-at}$ in time: replace s by **s + a**.
+
+### This question, step by step
+1. The ramp is the integral of the step. Integrating = dividing by s.
+2. $\dfrac1s\div s = $ **$\dfrac{1}{s^2}$**, option **(B)**.
+
+### Why not the others
+- **(A)** $\dfrac1s$: the step. This is the main trap.
+- **(D)** 1: the impulse.
+- **(C)** s: the derivative of the impulse.
+
+A ladder: impulse 1 → step 1/s → ramp 1/s² → t²/2: 1/s³. Each step an integration.
+
+In general: $t^n \to \dfrac{n!}{s^{n+1}}$: t²: $\dfrac{2}{s^3}$. The factorial is often forgotten.
+
+Why so? By the integral: $\displaystyle\int_0^\infty te^{-st}dt$: area of a hump which is lower and narrower the larger s is: $\dfrac{1}{s^2}$.
+
+With a shift: a ramp that begins at t = 3: $(t - 3)u(t - 3) \to \dfrac{e^{-3s}}{s^2}$. But $t\,u(t - 3)$ is something else: at 3 it jumps to 3: $e^{-3s}\left(\dfrac{1}{s^2} + \dfrac3s\right)$. This difference is an exam favourite.
+
+In control the ramp tests how well a system follows a steady movement.
 
 ```remember
-**1, 1/s, 1/s², 2/s³.**
+Ramp: **1/s²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19867,13 +20065,38 @@ Option (B). The great trap is (A): the step.
 ', '**Answer: (B) $\dfrac{1}{s + 3}$.**
 
 ### The idea
-A decay e^(−3t) has its pole at −3. So the bottom is 0 at s = −3.
+| f(t), from t = 0 | F(s) |
+|---|---|
+| impulse | 1 |
+| step | 1/s |
+| ramp t | 1/s² |
+| $e^{-at}$ | 1/(s + a) |
+| sin ωt | ω/(s² + ω²) |
+| cos ωt | s/(s² + ω²) |
 
-### This question
-$s+3$. The great trap is (A): that grows.
+A factor $e^{-at}$ in time: replace s by **s + a**.
+
+### This question, step by step
+1. $e^{-at} \to \dfrac{1}{s + a}$ with a = 3.
+2. **$\dfrac{1}{s + 3}$**, option **(B)**.
+
+### Why not the others
+- **(A)** $\dfrac{1}{s - 3}$: this belongs to $e^{+3t}$: a growing one. This is the main trap: the sign turns.
+- **(C)** $\dfrac3s$: a step of 3.
+- **(D)** $\dfrac{s}{s + 3}$: the derivative of it: contains an impulse.
+
+Test with s = 0: that is the area under the curve: $\dfrac13$ ✓ (height 1 × time constant ⅓). In (A) it would be −⅓: impossible for a positive curve.
+
+The pole is at −3: left half: dies out ✓. So the picture and the formula tell the same. One can see the behaviour in time without going back.
+
+Why s + a? $\displaystyle\int_0^\infty e^{-at}e^{-st}dt = \int_0^\infty e^{-(s + a)t}dt = \dfrac{1}{s + a}$ ✓.
+
+This is the most important pair of all: with partial fractions each transfer function is cut into such pieces.
+
+Initial value: $s\cdot\dfrac{1}{s + 3} \to 1$ for s → ∞ ✓ ($e^0$).
 
 ```remember
-**The sign turns over: e^(−at) → s + a.**
+$e^{-at}$: **s + a**. The sign turns.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19881,13 +20104,38 @@ $s+3$. The great trap is (A): that grows.
 ', solution_md = '**Answer: (B) $\dfrac{1}{s + 3}$.**
 
 ### The idea
-A decay e^(−3t) has its pole at −3. So the bottom is 0 at s = −3.
+| f(t), from t = 0 | F(s) |
+|---|---|
+| impulse | 1 |
+| step | 1/s |
+| ramp t | 1/s² |
+| $e^{-at}$ | 1/(s + a) |
+| sin ωt | ω/(s² + ω²) |
+| cos ωt | s/(s² + ω²) |
 
-### This question
-$s+3$. The great trap is (A): that grows.
+A factor $e^{-at}$ in time: replace s by **s + a**.
+
+### This question, step by step
+1. $e^{-at} \to \dfrac{1}{s + a}$ with a = 3.
+2. **$\dfrac{1}{s + 3}$**, option **(B)**.
+
+### Why not the others
+- **(A)** $\dfrac{1}{s - 3}$: this belongs to $e^{+3t}$: a growing one. This is the main trap: the sign turns.
+- **(C)** $\dfrac3s$: a step of 3.
+- **(D)** $\dfrac{s}{s + 3}$: the derivative of it: contains an impulse.
+
+Test with s = 0: that is the area under the curve: $\dfrac13$ ✓ (height 1 × time constant ⅓). In (A) it would be −⅓: impossible for a positive curve.
+
+The pole is at −3: left half: dies out ✓. So the picture and the formula tell the same. One can see the behaviour in time without going back.
+
+Why s + a? $\displaystyle\int_0^\infty e^{-at}e^{-st}dt = \int_0^\infty e^{-(s + a)t}dt = \dfrac{1}{s + a}$ ✓.
+
+This is the most important pair of all: with partial fractions each transfer function is cut into such pieces.
+
+Initial value: $s\cdot\dfrac{1}{s + 3} \to 1$ for s → ∞ ✓ ($e^0$).
 
 ```remember
-**The sign turns over: e^(−at) → s + a.**
+$e^{-at}$: **s + a**. The sign turns.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19917,13 +20165,36 @@ $s+3$. The great trap is (A): that grows.
 ', '**Answer: (B) $\dfrac{s}{s^2 + 16}$.**
 
 ### The idea
-Cosine starts at 1: so s on top. Sine starts at 0: ω on top.
+| f(t), from t = 0 | F(s) |
+|---|---|
+| impulse | 1 |
+| step | 1/s |
+| ramp t | 1/s² |
+| $e^{-at}$ | 1/(s + a) |
+| sin ωt | ω/(s² + ω²) |
+| cos ωt | s/(s² + ω²) |
 
-### This question
-$4^2 = 16$. The great trap is (C): 4 not squared.
+A factor $e^{-at}$ in time: replace s by **s + a**.
+
+### This question, step by step
+1. Cosine: s above. ω = 4: ω² = 16 below, plus.
+2. **$\dfrac{s}{s^2 + 16}$**, option **(B)**.
+
+### Why not the others
+- **(A)** with 4 above: the **sine**. This is the main trap.
+- **(C)** 4 instead of 16: the square forgotten.
+- **(D)** minus: cosh 4t: grows.
+
+How do you keep sine and cosine apart? Initial value: cos 0 = 1. $s\cdot\dfrac{s}{s^2 + 16} \to 1$ for large s ✓. For the sine: $\dfrac{4s}{s^2 + 16} \to 0$ ✓ (sin 0 = 0). So: starts at 1 → s above.
+
+Poles: ±j4: on the axis: goes on for ever ✓.
+
+The two are connected: the derivative of sin 4t is 4 cos 4t: $s\cdot\dfrac{4}{s^2 + 16} = 4\cdot\dfrac{s}{s^2 + 16}$ ✓.
+
+With damping: $e^{-2t}\cos4t$: replace every s by s + 2: $\dfrac{s + 2}{(s + 2)^2 + 16}$: also the s above!
 
 ```remember
-**cos: s on top. sin: ω on top.**
+cos: **s** above. sin: **ω** above. Below: s² **+ ω²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19931,13 +20202,36 @@ $4^2 = 16$. The great trap is (C): 4 not squared.
 ', solution_md = '**Answer: (B) $\dfrac{s}{s^2 + 16}$.**
 
 ### The idea
-Cosine starts at 1: so s on top. Sine starts at 0: ω on top.
+| f(t), from t = 0 | F(s) |
+|---|---|
+| impulse | 1 |
+| step | 1/s |
+| ramp t | 1/s² |
+| $e^{-at}$ | 1/(s + a) |
+| sin ωt | ω/(s² + ω²) |
+| cos ωt | s/(s² + ω²) |
 
-### This question
-$4^2 = 16$. The great trap is (C): 4 not squared.
+A factor $e^{-at}$ in time: replace s by **s + a**.
+
+### This question, step by step
+1. Cosine: s above. ω = 4: ω² = 16 below, plus.
+2. **$\dfrac{s}{s^2 + 16}$**, option **(B)**.
+
+### Why not the others
+- **(A)** with 4 above: the **sine**. This is the main trap.
+- **(C)** 4 instead of 16: the square forgotten.
+- **(D)** minus: cosh 4t: grows.
+
+How do you keep sine and cosine apart? Initial value: cos 0 = 1. $s\cdot\dfrac{s}{s^2 + 16} \to 1$ for large s ✓. For the sine: $\dfrac{4s}{s^2 + 16} \to 0$ ✓ (sin 0 = 0). So: starts at 1 → s above.
+
+Poles: ±j4: on the axis: goes on for ever ✓.
+
+The two are connected: the derivative of sin 4t is 4 cos 4t: $s\cdot\dfrac{4}{s^2 + 16} = 4\cdot\dfrac{s}{s^2 + 16}$ ✓.
+
+With damping: $e^{-2t}\cos4t$: replace every s by s + 2: $\dfrac{s + 2}{(s + 2)^2 + 16}$: also the s above!
 
 ```remember
-**cos: s on top. sin: ω on top.**
+cos: **s** above. sin: **ω** above. Below: s² **+ ω²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19967,13 +20261,32 @@ $4^2 = 16$. The great trap is (C): 4 not squared.
 ', '**Answer: (B) 2.**
 
 ### The idea
-What is left after a long time? $sY(s)$ at s = 0.
+**Final value theorem**: where does y end? One need not go back into the time world.
 
-### This question
-$\dfrac{10}{5} = 2$. The great trap is (D): forgetting the 5.
+```formula
+$$y(\infty) = \lim_{s\to0}s\,Y(s)$$
+```
+
+It is allowed only if y really comes to rest: all poles of sY(s) in the left half.
+
+### This question, step by step
+1. $s\,Y = \dfrac{10}{s + 5}$. Pole at −5: allowed ✓.
+2. s = 0: $\dfrac{10}{5} = $ **2**, option **(B)**.
+
+### Why not the others
+- **(D) 10** and **(C) 5** just take numbers from the text.
+- **(A) 0** is the **initial** value: $s \to \infty$. This is the main trap.
+
+In time: $y = 2(1 - e^{-5t})$: from 0 to 2 ✓.
+
+The meaning: Y = step (1/s) × system $\dfrac{10}{s + 5}$: dc gain 2. So a step of 1 ends at 2.
+
+When does the theorem lie? For $Y = \dfrac{1}{s^2 + 1}$: it gives 0, but sin t never stops. For $\dfrac{1}{s(s - 1)}$: −1, but it runs to infinity. GATE offers such cases: first look at the poles, then calculate.
+
+After how long is it there? 4 × ⅕ = 0.8 s (2%).
 
 ```remember
-**Only if all other poles are on the left. Here −5 ✓.**
+s·Y(s) at **s = 0**, if the poles are left.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -19981,13 +20294,32 @@ $\dfrac{10}{5} = 2$. The great trap is (D): forgetting the 5.
 ', solution_md = '**Answer: (B) 2.**
 
 ### The idea
-What is left after a long time? $sY(s)$ at s = 0.
+**Final value theorem**: where does y end? One need not go back into the time world.
 
-### This question
-$\dfrac{10}{5} = 2$. The great trap is (D): forgetting the 5.
+```formula
+$$y(\infty) = \lim_{s\to0}s\,Y(s)$$
+```
+
+It is allowed only if y really comes to rest: all poles of sY(s) in the left half.
+
+### This question, step by step
+1. $s\,Y = \dfrac{10}{s + 5}$. Pole at −5: allowed ✓.
+2. s = 0: $\dfrac{10}{5} = $ **2**, option **(B)**.
+
+### Why not the others
+- **(D) 10** and **(C) 5** just take numbers from the text.
+- **(A) 0** is the **initial** value: $s \to \infty$. This is the main trap.
+
+In time: $y = 2(1 - e^{-5t})$: from 0 to 2 ✓.
+
+The meaning: Y = step (1/s) × system $\dfrac{10}{s + 5}$: dc gain 2. So a step of 1 ends at 2.
+
+When does the theorem lie? For $Y = \dfrac{1}{s^2 + 1}$: it gives 0, but sin t never stops. For $\dfrac{1}{s(s - 1)}$: −1, but it runs to infinity. GATE offers such cases: first look at the poles, then calculate.
+
+After how long is it there? 4 × ⅕ = 0.8 s (2%).
 
 ```remember
-**Only if all other poles are on the left. Here −5 ✓.**
+s·Y(s) at **s = 0**, if the poles are left.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20017,13 +20349,30 @@ $\dfrac{10}{5} = 2$. The great trap is (D): forgetting the 5.
 ', '**Answer: (B) an integrator.**
 
 ### The idea
-A tap fills a tank: the level is the sum of what flowed in. In the s-world: division by s.
+In the s-world calculus becomes simple arithmetic:
 
-### This question
-Option (B). The great trap is (A): that is s.
+- differentiate: **times** s
+- integrate: **divided by** s
+- delay by T: times $e^{-sT}$
+
+### This question, step by step
+1. $\dfrac1s$: **integrator**, option **(B)**.
+
+### Why not the others
+- **(A)** differentiator: s. This is the main trap.
+- **(C)** delay: $e^{-sT}$.
+- **(D)** constant: a plain number K.
+
+What does it do? A constant input 1 gives an output that rises steadily: 1 per second. A tank with an inflow. A motor whose speed is the input and whose angle is the output.
+
+Its frequency behaviour: $\dfrac{1}{j\omega}$: slow signals large, fast ones small, always −90°. In the Bode plot: −20 dB per decade.
+
+Why do control engineers love it? As long as there is an error, however small, its output keeps growing. It does not rest before the error is **zero**. So one integrator in the loop removes the steady error at a step (type 1).
+
+Built with an op-amp: $-\dfrac{1}{sRC}$. In a simulation program all systems are built from integrators, not from differentiators: these would blow up each noise.
 
 ```remember
-**1/s sums up, s looks at the change, e^(−sT) waits.**
+**1/s** adds up. **s** gives the slope.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20031,13 +20380,30 @@ Option (B). The great trap is (A): that is s.
 ', solution_md = '**Answer: (B) an integrator.**
 
 ### The idea
-A tap fills a tank: the level is the sum of what flowed in. In the s-world: division by s.
+In the s-world calculus becomes simple arithmetic:
 
-### This question
-Option (B). The great trap is (A): that is s.
+- differentiate: **times** s
+- integrate: **divided by** s
+- delay by T: times $e^{-sT}$
+
+### This question, step by step
+1. $\dfrac1s$: **integrator**, option **(B)**.
+
+### Why not the others
+- **(A)** differentiator: s. This is the main trap.
+- **(C)** delay: $e^{-sT}$.
+- **(D)** constant: a plain number K.
+
+What does it do? A constant input 1 gives an output that rises steadily: 1 per second. A tank with an inflow. A motor whose speed is the input and whose angle is the output.
+
+Its frequency behaviour: $\dfrac{1}{j\omega}$: slow signals large, fast ones small, always −90°. In the Bode plot: −20 dB per decade.
+
+Why do control engineers love it? As long as there is an error, however small, its output keeps growing. It does not rest before the error is **zero**. So one integrator in the loop removes the steady error at a step (type 1).
+
+Built with an op-amp: $-\dfrac{1}{sRC}$. In a simulation program all systems are built from integrators, not from differentiators: these would blow up each noise.
 
 ```remember
-**1/s sums up, s looks at the change, e^(−sT) waits.**
+**1/s** adds up. **s** gives the slope.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20067,13 +20433,32 @@ Option (B). The great trap is (A): that is s.
 ', '**Answer: (C) impulse response.**
 
 ### The idea
-An impulse has the transform 1: it adds nothing of its own. So what comes out is the system itself.
+**Transfer function**: output ÷ input in the s-world, for a system that starts from rest. Each derivative becomes a factor s.
 
-### This question
-$C = G\cdot1$. The great trap is (A): step gives G/s.
+- **poles**: zeros of the denominator. They decide how the system moves by itself.
+- **zeros**: zeros of the numerator.
+
+C = G · R. Which input has R = 1? The impulse. Then the output **is** G.
+
+### This question, step by step
+1. Input δ(t): R(s) = 1: C(s) = G(s).
+2. So G is the transform of the **impulse response**. Option **(C)**.
+
+### Why not the others
+- **(A)** the step response has $\dfrac{G}{s}$. This is the main trap, because in the laboratory one mostly takes steps.
+- **(B)** ramp: $\dfrac{G}{s^2}$.
+- **(D)** sine: gives G(jω) for one frequency.
+
+How to get from one to the other: impulse response = derivative of the step response. So if a step gives $1 - e^{-2t}$, the impulse gives $2e^{-2t}$ and $G = \dfrac{2}{s + 2}$ ✓.
+
+Why is a single kick enough to know everything? The impulse contains all frequencies in equal strength. Knock on a glass: from the sound you know whether it has a crack.
+
+With h(t) one gets the output for each input by convolution: $y = h * x$. In the s-world this is just a multiplication: G·X.
+
+A bridge is tested in this way: a hammer blow and a sensor.
 
 ```remember
-**Hit it once and listen: that is its voice.**
+**G(s) = L{h(t)}**: the impulse response.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20081,13 +20466,32 @@ $C = G\cdot1$. The great trap is (A): step gives G/s.
 ', solution_md = '**Answer: (C) impulse response.**
 
 ### The idea
-An impulse has the transform 1: it adds nothing of its own. So what comes out is the system itself.
+**Transfer function**: output ÷ input in the s-world, for a system that starts from rest. Each derivative becomes a factor s.
 
-### This question
-$C = G\cdot1$. The great trap is (A): step gives G/s.
+- **poles**: zeros of the denominator. They decide how the system moves by itself.
+- **zeros**: zeros of the numerator.
+
+C = G · R. Which input has R = 1? The impulse. Then the output **is** G.
+
+### This question, step by step
+1. Input δ(t): R(s) = 1: C(s) = G(s).
+2. So G is the transform of the **impulse response**. Option **(C)**.
+
+### Why not the others
+- **(A)** the step response has $\dfrac{G}{s}$. This is the main trap, because in the laboratory one mostly takes steps.
+- **(B)** ramp: $\dfrac{G}{s^2}$.
+- **(D)** sine: gives G(jω) for one frequency.
+
+How to get from one to the other: impulse response = derivative of the step response. So if a step gives $1 - e^{-2t}$, the impulse gives $2e^{-2t}$ and $G = \dfrac{2}{s + 2}$ ✓.
+
+Why is a single kick enough to know everything? The impulse contains all frequencies in equal strength. Knock on a glass: from the sound you know whether it has a crack.
+
+With h(t) one gets the output for each input by convolution: $y = h * x$. In the s-world this is just a multiplication: G·X.
+
+A bridge is tested in this way: a hammer blow and a sensor.
 
 ```remember
-**Hit it once and listen: that is its voice.**
+**G(s) = L{h(t)}**: the impulse response.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20117,13 +20521,36 @@ $C = G\cdot1$. The great trap is (A): step gives G/s.
 ', '**Answer: (A) type 1, order 3.**
 
 ### The idea
-Type: how many poles sit at 0 (pure integrators). Order: how many poles in all.
+Two numbers describe an open-loop function:
 
-### This question
-One s alone; three poles. The great trap is (B): swapped.
+- **type**: how many poles at the origin (s = 0): so how many integrators
+- **order**: how many poles in total: the highest power of s below
+
+### This question, step by step
+1. At the origin: one s: type 1.
+2. Poles: 0, −1, −4: three: order 3.
+3. Option **(A)**.
+
+### Why not the others
+- **(B)** has the two exchanged. This is the main trap.
+- **(C)** order 1: only the pole at the origin counted.
+- **(D)** type 0: the s overlooked.
+
+The zero (s + 3) does not count for either of them.
+
+What does one need them for?
+
+- type: the steady error. Type 1: step → 0, ramp → finite, parabola → ∞.
+- order: how many initial values, how complicated the movement.
+
+Here: $K_v = \lim sG = \dfrac{5\times3}{4} = 3.75$: ramp error 0.27.
+
+The type is always read from the **open** loop G·H. The closed loop has no pole at the origin any more.
+
+If a zero at the origin cancels a pole, for example $\dfrac{5s}{s^2(s + 1)}$: type 1. So first cancel.
 
 ```remember
-**The type decides the lasting error.**
+Type: **s** below. Order: **all** poles.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20131,13 +20558,36 @@ One s alone; three poles. The great trap is (B): swapped.
 ', solution_md = '**Answer: (A) type 1, order 3.**
 
 ### The idea
-Type: how many poles sit at 0 (pure integrators). Order: how many poles in all.
+Two numbers describe an open-loop function:
 
-### This question
-One s alone; three poles. The great trap is (B): swapped.
+- **type**: how many poles at the origin (s = 0): so how many integrators
+- **order**: how many poles in total: the highest power of s below
+
+### This question, step by step
+1. At the origin: one s: type 1.
+2. Poles: 0, −1, −4: three: order 3.
+3. Option **(A)**.
+
+### Why not the others
+- **(B)** has the two exchanged. This is the main trap.
+- **(C)** order 1: only the pole at the origin counted.
+- **(D)** type 0: the s overlooked.
+
+The zero (s + 3) does not count for either of them.
+
+What does one need them for?
+
+- type: the steady error. Type 1: step → 0, ramp → finite, parabola → ∞.
+- order: how many initial values, how complicated the movement.
+
+Here: $K_v = \lim sG = \dfrac{5\times3}{4} = 3.75$: ramp error 0.27.
+
+The type is always read from the **open** loop G·H. The closed loop has no pole at the origin any more.
+
+If a zero at the origin cancels a pole, for example $\dfrac{5s}{s^2(s + 1)}$: type 1. So first cancel.
 
 ```remember
-**The type decides the lasting error.**
+Type: **s** below. Order: **all** poles.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20167,13 +20617,33 @@ One s alone; three poles. The great trap is (B): swapped.
 ', '**Answer: (A) $\dfrac{3}{(s + 2)(s + 3)}$.**
 
 ### The idea
-Each slope becomes an s. Then output ÷ input.
+**Transfer function**: output ÷ input in the s-world, for a system that starts from rest. Each derivative becomes a factor s.
 
-### This question
-$s^2+5s+6 = (s+2)(s+3)$; 3 on top. The great trap is (B): signs of the roots.
+- **poles**: zeros of the denominator. They decide how the system moves by itself.
+- **zeros**: zeros of the numerator.
+
+### This question, step by step
+1. $s^2Y + 5sY + 6Y = 3X$.
+2. $\dfrac YX = \dfrac{3}{s^2 + 5s + 6}$.
+3. Sum 5, product 6: 2 and 3: **$\dfrac{3}{(s + 2)(s + 3)}$**, option **(A)**.
+
+### Why not the others
+- **(B)** poles at +2 and +3: signs turned. This is the main trap. Multiplied out this gives −5s.
+- **(C)** forgets the 3 of the input.
+- **(D)** would be for $3\dfrac{dx}{dt}$.
+
+What stands with y goes below, what stands with x goes above.
+
+What can one read at once? Poles −2 and −3: stable, no swinging. Dc gain: $\dfrac36 = 0.5$: a steady input of 1 gives 0.5. Test in the equation: at rest $6y = 3$ ✓.
+
+Its own movement: $Ae^{-2t} + Be^{-3t}$.
+
+"Zero initial conditions" is needed: else terms like $sy(0)$ would appear, which have nothing to do with the system itself.
+
+The way back works too: from $\dfrac{3}{s^2 + 5s + 6}$ one writes the equation by reading s² as second derivative.
 
 ```remember
-**Plus signs in the equation: poles on the left.**
+y-side **below**, x-side **above**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20181,13 +20651,33 @@ $s^2+5s+6 = (s+2)(s+3)$; 3 on top. The great trap is (B): signs of the roots.
 ', solution_md = '**Answer: (A) $\dfrac{3}{(s + 2)(s + 3)}$.**
 
 ### The idea
-Each slope becomes an s. Then output ÷ input.
+**Transfer function**: output ÷ input in the s-world, for a system that starts from rest. Each derivative becomes a factor s.
 
-### This question
-$s^2+5s+6 = (s+2)(s+3)$; 3 on top. The great trap is (B): signs of the roots.
+- **poles**: zeros of the denominator. They decide how the system moves by itself.
+- **zeros**: zeros of the numerator.
+
+### This question, step by step
+1. $s^2Y + 5sY + 6Y = 3X$.
+2. $\dfrac YX = \dfrac{3}{s^2 + 5s + 6}$.
+3. Sum 5, product 6: 2 and 3: **$\dfrac{3}{(s + 2)(s + 3)}$**, option **(A)**.
+
+### Why not the others
+- **(B)** poles at +2 and +3: signs turned. This is the main trap. Multiplied out this gives −5s.
+- **(C)** forgets the 3 of the input.
+- **(D)** would be for $3\dfrac{dx}{dt}$.
+
+What stands with y goes below, what stands with x goes above.
+
+What can one read at once? Poles −2 and −3: stable, no swinging. Dc gain: $\dfrac36 = 0.5$: a steady input of 1 gives 0.5. Test in the equation: at rest $6y = 3$ ✓.
+
+Its own movement: $Ae^{-2t} + Be^{-3t}$.
+
+"Zero initial conditions" is needed: else terms like $sy(0)$ would appear, which have nothing to do with the system itself.
+
+The way back works too: from $\dfrac{3}{s^2 + 5s + 6}$ one writes the equation by reading s² as second derivative.
 
 ```remember
-**Plus signs in the equation: poles on the left.**
+y-side **below**, x-side **above**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20217,13 +20707,34 @@ $s^2+5s+6 = (s+2)(s+3)$; 3 on top. The great trap is (B): signs of the roots.
 ', '**Answer: (B) $\dfrac{8}{s + 4}$.**
 
 ### The idea
-The step was 1/s. So G = s · Y. Or take the slope of the step answer: the impulse answer.
+**Transfer function**: output ÷ input in the s-world, for a system that starts from rest. Each derivative becomes a factor s.
 
-### This question
-Slope: $8e^{-4t}$: $\dfrac{8}{s+4}$. The great trap is (C): Y itself.
+- **poles**: zeros of the denominator. They decide how the system moves by itself.
+- **zeros**: zeros of the numerator.
+
+From the step response: $Y = \dfrac{G}{s}$. So $G = s\,Y$: differentiate.
+
+### This question, step by step
+1. Derivative of $2 - 2e^{-4t}$: $8e^{-4t}$: this is the impulse response.
+2. Transform: **$\dfrac{8}{s + 4}$**, option **(B)**.
+
+### Why not the others
+- **(C)** $\dfrac{8}{s(s + 4)}$ is Y(s): the output, not G. This is the main trap.
+- **(A)** $\dfrac{2}{s + 4}$: final value would be 0.5 ✗.
+- **(D)** both.
+
+Test with the final value: G(0) = $\dfrac84 = 2$ ✓: the step ends at 2.
+
+By reading: first order: $K(1 - e^{-t/\tau})$ always gives $\dfrac{K}{1 + s\tau}$: K = 2, τ = ¼: $\dfrac{2}{1 + s/4} = \dfrac{8}{s + 4}$ ✓. This is the fastest way.
+
+So a simple measurement is enough to know a first-order system: give a step, read the final value (K), and the time to 63% (τ).
+
+Initial slope: 8 per second: $\dfrac K\tau$ ✓.
+
+"Initially at rest" is needed, so that everything in the output comes from the input.
 
 ```remember
-**Test: G(0) = 2, the final value ✓.**
+$K(1 - e^{-t/\tau})$ ↔ **$\dfrac{K}{1 + s\tau}$**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20231,13 +20742,34 @@ Slope: $8e^{-4t}$: $\dfrac{8}{s+4}$. The great trap is (C): Y itself.
 ', solution_md = '**Answer: (B) $\dfrac{8}{s + 4}$.**
 
 ### The idea
-The step was 1/s. So G = s · Y. Or take the slope of the step answer: the impulse answer.
+**Transfer function**: output ÷ input in the s-world, for a system that starts from rest. Each derivative becomes a factor s.
 
-### This question
-Slope: $8e^{-4t}$: $\dfrac{8}{s+4}$. The great trap is (C): Y itself.
+- **poles**: zeros of the denominator. They decide how the system moves by itself.
+- **zeros**: zeros of the numerator.
+
+From the step response: $Y = \dfrac{G}{s}$. So $G = s\,Y$: differentiate.
+
+### This question, step by step
+1. Derivative of $2 - 2e^{-4t}$: $8e^{-4t}$: this is the impulse response.
+2. Transform: **$\dfrac{8}{s + 4}$**, option **(B)**.
+
+### Why not the others
+- **(C)** $\dfrac{8}{s(s + 4)}$ is Y(s): the output, not G. This is the main trap.
+- **(A)** $\dfrac{2}{s + 4}$: final value would be 0.5 ✗.
+- **(D)** both.
+
+Test with the final value: G(0) = $\dfrac84 = 2$ ✓: the step ends at 2.
+
+By reading: first order: $K(1 - e^{-t/\tau})$ always gives $\dfrac{K}{1 + s\tau}$: K = 2, τ = ¼: $\dfrac{2}{1 + s/4} = \dfrac{8}{s + 4}$ ✓. This is the fastest way.
+
+So a simple measurement is enough to know a first-order system: give a step, read the final value (K), and the time to 63% (τ).
+
+Initial slope: 8 per second: $\dfrac K\tau$ ✓.
+
+"Initially at rest" is needed, so that everything in the output comes from the input.
 
 ```remember
-**Test: G(0) = 2, the final value ✓.**
+$K(1 - e^{-t/\tau})$ ↔ **$\dfrac{K}{1 + s\tau}$**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20267,13 +20799,34 @@ Slope: $8e^{-4t}$: $\dfrac{8}{s+4}$. The great trap is (C): Y itself.
 ', '**Answer: (A) poles −1, −3; zero −2.**
 
 ### The idea
-Zero: top is 0. Poles: bottom is 0.
+**Transfer function**: output ÷ input in the s-world, for a system that starts from rest. Each derivative becomes a factor s.
 
-### This question
-$(s+1)(s+3)$; $s+2$. The great trap is (B): signs.
+- **poles**: zeros of the denominator. They decide how the system moves by itself.
+- **zeros**: zeros of the numerator.
+
+### This question, step by step
+1. Above: s + 2 = 0: zero at −2.
+2. Below: $s^2 + 4s + 3 = (s + 1)(s + 3)$: poles −1 and −3.
+3. Option **(A)**.
+
+### Why not the others
+- **(B)** all signs turned. This is the main trap: s + 2 = 0 gives **minus** 2.
+- **(C)** poles and zeros exchanged.
+- **(D)** wrong splitting: $(s + 1)(s + 2)$ would be $s^2 + 3s + 2$.
+
+What do they mean?
+
+- pole: at this s the function becomes infinite. The system moves by itself with $e^{-t}$ and $e^{-3t}$.
+- zero: at this s the output is zero: an input $e^{-2t}$ does not come through (after the own movement is gone).
+
+The zero lies between the poles on the real axis: such a pattern (pole, zero, pole) belongs to an RC or RL network.
+
+Drawing: poles as ×, zeros as ○. From this picture alone (and the gain) one can read stability, speed and frequency response.
+
+Is there an equal pole and zero? Then they cancel, and a part of the system becomes invisible from outside.
 
 ```remember
-**Pole below, zero above.**
+Zeros **above**, poles **below**, signs turned.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20281,13 +20834,34 @@ $(s+1)(s+3)$; $s+2$. The great trap is (B): signs.
 ', solution_md = '**Answer: (A) poles −1, −3; zero −2.**
 
 ### The idea
-Zero: top is 0. Poles: bottom is 0.
+**Transfer function**: output ÷ input in the s-world, for a system that starts from rest. Each derivative becomes a factor s.
 
-### This question
-$(s+1)(s+3)$; $s+2$. The great trap is (B): signs.
+- **poles**: zeros of the denominator. They decide how the system moves by itself.
+- **zeros**: zeros of the numerator.
+
+### This question, step by step
+1. Above: s + 2 = 0: zero at −2.
+2. Below: $s^2 + 4s + 3 = (s + 1)(s + 3)$: poles −1 and −3.
+3. Option **(A)**.
+
+### Why not the others
+- **(B)** all signs turned. This is the main trap: s + 2 = 0 gives **minus** 2.
+- **(C)** poles and zeros exchanged.
+- **(D)** wrong splitting: $(s + 1)(s + 2)$ would be $s^2 + 3s + 2$.
+
+What do they mean?
+
+- pole: at this s the function becomes infinite. The system moves by itself with $e^{-t}$ and $e^{-3t}$.
+- zero: at this s the output is zero: an input $e^{-2t}$ does not come through (after the own movement is gone).
+
+The zero lies between the poles on the real axis: such a pattern (pole, zero, pole) belongs to an RC or RL network.
+
+Drawing: poles as ×, zeros as ○. From this picture alone (and the gain) one can read stability, speed and frequency response.
+
+Is there an equal pole and zero? Then they cancel, and a part of the system becomes invisible from outside.
 
 ```remember
-**Pole below, zero above.**
+Zeros **above**, poles **below**, signs turned.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20317,13 +20891,35 @@ $(s+1)(s+3)$; $s+2$. The great trap is (B): signs.
 ', '**Answer: (B) not stable.**
 
 ### The idea
-For a stable system all powers must be there, all with the same sign.
+Where is the pole?
 
-### This question
-The s term is missing. The great trap: "all plus, so stable".
+| place | own movement |
+|---|---|
+| left half | dies out: stable |
+| on the axis | stays: marginal |
+| right half | grows: unstable |
+
+The real part tells how fast, the imaginary part the frequency.
+
+One need not solve the equation. A quick test first: for a stable system **all** powers of s must be there, and all with the same sign.
+
+### This question, step by step
+1. $s^3 + 2s^2 + 0\cdot s + 5$: the s-term is missing.
+2. So **not stable**, option **(B)**.
+
+### Why not the others
+- **(C)** poles at the origin: then the constant would be missing, not the s-term. This is the main trap.
+- **(A)** stable: no.
+- **(D)** stability does not depend on the input in linear systems.
+
+Why must all be there? A stable system has factors like $(s + a)$ and $(s^2 + bs + c)$ with positive numbers. Multiplying positive numbers never gives a zero or a minus.
+
+Is it unstable or only marginal? Routh: rows: 1, 0 / 2, 5 / $\dfrac{0 - 5}{2} = -2.5$ / 5: two changes of sign: **two poles in the right half**: unstable. (The poles: −2.69 and $0.35 \pm j1.32$.)
+
+The reverse is not true: all terms there and positive does not prove stability (from order 3 on): $s^3 + s^2 + s + 5$: $1\times1 < 5$: unstable. Only for order 1 and 2 the quick test is enough.
 
 ```remember
-**A gap or a sign change: not stable. No gap: test further.**
+A power **missing**: not stable.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20331,13 +20927,35 @@ The s term is missing. The great trap: "all plus, so stable".
 ', solution_md = '**Answer: (B) not stable.**
 
 ### The idea
-For a stable system all powers must be there, all with the same sign.
+Where is the pole?
 
-### This question
-The s term is missing. The great trap: "all plus, so stable".
+| place | own movement |
+|---|---|
+| left half | dies out: stable |
+| on the axis | stays: marginal |
+| right half | grows: unstable |
+
+The real part tells how fast, the imaginary part the frequency.
+
+One need not solve the equation. A quick test first: for a stable system **all** powers of s must be there, and all with the same sign.
+
+### This question, step by step
+1. $s^3 + 2s^2 + 0\cdot s + 5$: the s-term is missing.
+2. So **not stable**, option **(B)**.
+
+### Why not the others
+- **(C)** poles at the origin: then the constant would be missing, not the s-term. This is the main trap.
+- **(A)** stable: no.
+- **(D)** stability does not depend on the input in linear systems.
+
+Why must all be there? A stable system has factors like $(s + a)$ and $(s^2 + bs + c)$ with positive numbers. Multiplying positive numbers never gives a zero or a minus.
+
+Is it unstable or only marginal? Routh: rows: 1, 0 / 2, 5 / $\dfrac{0 - 5}{2} = -2.5$ / 5: two changes of sign: **two poles in the right half**: unstable. (The poles: −2.69 and $0.35 \pm j1.32$.)
+
+The reverse is not true: all terms there and positive does not prove stability (from order 3 on): $s^3 + s^2 + s + 5$: $1\times1 < 5$: unstable. Only for order 1 and 2 the quick test is enough.
 
 ```remember
-**A gap or a sign change: not stable. No gap: test further.**
+A power **missing**: not stable.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20367,13 +20985,37 @@ The s term is missing. The great trap: "all plus, so stable".
 ', '**Answer: (C) stable and non-minimum phase.**
 
 ### The idea
-Poles decide stability. Zeros on the right decide "minimum phase".
+Where is the pole?
 
-### This question
-Poles −1, −5: stable. Zero +3: not minimum phase. The great trap is (D): a zero never makes it unstable.
+| place | own movement |
+|---|---|
+| left half | dies out: stable |
+| on the axis | stays: marginal |
+| right half | grows: unstable |
+
+The real part tells how fast, the imaginary part the frequency.
+
+- **stable?** asks only for the **poles**
+- **minimum phase?** all poles **and zeros** in the left half
+
+### This question, step by step
+1. Poles −1, −5: left: **stable**.
+2. Zero at +3: right half: **non-minimum phase**.
+3. Option **(C)**.
+
+### Why not the others
+- **(D)** unstable: because something lies in the right half. This is the main trap: a zero there does not make it unstable.
+- **(B)** overlooks the zero.
+- **(A)** a contradiction for an open function.
+
+How does such a system behave? It first goes in the **wrong direction**. Dc gain: $\dfrac{-3}{5} = -0.6$, but the first movement goes up. You know it: a car that parks backwards: the front swings to the other side first. A steam boiler: more cold water, and the level first seems to rise.
+
+Why "minimum phase"? There are systems with the same gain plot, but $(s + 3)$ instead of $(s - 3)$. This one turns the phase much less.
+
+It is hard to control: with much gain in the loop the closed-loop poles walk into the zeros: into the right half. So the gain must stay small.
 
 ```remember
-**A right-hand zero: it first starts off in the wrong direction.**
+Poles: stability. Right **zero**: non-minimum phase.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20381,13 +21023,37 @@ Poles −1, −5: stable. Zero +3: not minimum phase. The great trap is (D): a z
 ', solution_md = '**Answer: (C) stable and non-minimum phase.**
 
 ### The idea
-Poles decide stability. Zeros on the right decide "minimum phase".
+Where is the pole?
 
-### This question
-Poles −1, −5: stable. Zero +3: not minimum phase. The great trap is (D): a zero never makes it unstable.
+| place | own movement |
+|---|---|
+| left half | dies out: stable |
+| on the axis | stays: marginal |
+| right half | grows: unstable |
+
+The real part tells how fast, the imaginary part the frequency.
+
+- **stable?** asks only for the **poles**
+- **minimum phase?** all poles **and zeros** in the left half
+
+### This question, step by step
+1. Poles −1, −5: left: **stable**.
+2. Zero at +3: right half: **non-minimum phase**.
+3. Option **(C)**.
+
+### Why not the others
+- **(D)** unstable: because something lies in the right half. This is the main trap: a zero there does not make it unstable.
+- **(B)** overlooks the zero.
+- **(A)** a contradiction for an open function.
+
+How does such a system behave? It first goes in the **wrong direction**. Dc gain: $\dfrac{-3}{5} = -0.6$, but the first movement goes up. You know it: a car that parks backwards: the front swings to the other side first. A steam boiler: more cold water, and the level first seems to rise.
+
+Why "minimum phase"? There are systems with the same gain plot, but $(s + 3)$ instead of $(s - 3)$. This one turns the phase much less.
+
+It is hard to control: with much gain in the loop the closed-loop poles walk into the zeros: into the right half. So the gain must stay small.
 
 ```remember
-**A right-hand zero: it first starts off in the wrong direction.**
+Poles: stability. Right **zero**: non-minimum phase.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20417,13 +21083,31 @@ Poles −1, −5: stable. Zero +3: not minimum phase. The great trap is (D): a z
 ', '**Answer: (B) 2.**
 
 ### The idea
-DC = nothing changes = s = 0.
+**Dc gain**: how much comes out for a constant input, when everything has come to rest? Constant means frequency zero: s = 0.
 
-### This question
-$\dfrac{12}{6} = 2$. The great trap is (D): only the top.
+```formula
+$$\text{dc gain} = G(0)$$
+```
+
+### This question, step by step
+1. $\dfrac{12}{2\times3} = $ **2**, option **(B)**.
+
+### Why not the others
+- **(D) 12** takes the number above. This is the main trap: in this form it is not the gain.
+- **(C) 6** is the product below. **(A) 1** no.
+
+Write it in the **time constant form**: $\dfrac{12}{2\cdot3\,(1 + s/2)(1 + s/3)} = \dfrac{2}{(1 + 0.5s)(1 + 0.33s)}$: here the 2 stands in front ✓. This form is needed for Bode plots: 20 log 2 = 6 dB at the beginning.
+
+A step of 5 at the input: ends at 10.
+
+With an s below (an integrator) G(0) is infinite: a constant input makes the output grow for ever. With an s above G(0) = 0: dc is blocked.
+
+In a unity loop: steady error at a step: $\dfrac{1}{1 + 2} = 33\%$: $K_p$ is just this dc gain.
+
+It holds only for stable systems: an unstable one never comes to rest.
 
 ```remember
-**DC gain = G(0).**
+Put **s = 0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20431,13 +21115,31 @@ $\dfrac{12}{6} = 2$. The great trap is (D): only the top.
 ', solution_md = '**Answer: (B) 2.**
 
 ### The idea
-DC = nothing changes = s = 0.
+**Dc gain**: how much comes out for a constant input, when everything has come to rest? Constant means frequency zero: s = 0.
 
-### This question
-$\dfrac{12}{6} = 2$. The great trap is (D): only the top.
+```formula
+$$\text{dc gain} = G(0)$$
+```
+
+### This question, step by step
+1. $\dfrac{12}{2\times3} = $ **2**, option **(B)**.
+
+### Why not the others
+- **(D) 12** takes the number above. This is the main trap: in this form it is not the gain.
+- **(C) 6** is the product below. **(A) 1** no.
+
+Write it in the **time constant form**: $\dfrac{12}{2\cdot3\,(1 + s/2)(1 + s/3)} = \dfrac{2}{(1 + 0.5s)(1 + 0.33s)}$: here the 2 stands in front ✓. This form is needed for Bode plots: 20 log 2 = 6 dB at the beginning.
+
+A step of 5 at the input: ends at 10.
+
+With an s below (an integrator) G(0) is infinite: a constant input makes the output grow for ever. With an s above G(0) = 0: dc is blocked.
+
+In a unity loop: steady error at a step: $\dfrac{1}{1 + 2} = 33\%$: $K_p$ is just this dc gain.
+
+It holds only for stable systems: an unstable one never comes to rest.
 
 ```remember
-**DC gain = G(0).**
+Put **s = 0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20467,13 +21169,31 @@ $\dfrac{12}{6} = 2$. The great trap is (D): only the top.
 ', '**Answer: (A) $\dfrac{6}{s(s + 1)}$.**
 
 ### The idea
-One after the other: gains multiply.
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-$2\cdot3$ over $s(s+1)$. The great trap is (B): that is side by side.
+In words: forward path ÷ (1 + everything once round the loop).
+
+### This question, step by step
+1. Cascade = series: multiply.
+2. $\dfrac{2}{s + 1}\times\dfrac3s = $ **$\dfrac{6}{s(s + 1)}$**, option **(A)**.
+
+### Why not the others
+- **(B)** is the sum: parallel. This is the main trap.
+- **(C)** adds below: $s + 1 + s$: no such rule.
+- **(D)** divides instead of multiplying.
+
+Why multiply? The first one makes 2 times as much, the second makes 3 times as much of **that**: 6 times.
+
+The order does not matter for the result: first integrate, then filter, or the other way round. (In a real circuit the order can matter because of limits.)
+
+A condition: the second block must not **load** the first. Two RC networks one behind the other: not simply the product, since the second takes current from the first. With an op-amp follower between them it is right. This is a classic in GATE: the loaded one has $s^2R^2C^2 + 3sRC + 1$, the other one $2sRC$.
+
+In decibels multiplying becomes adding: Bode plots of blocks in series are simply added. That is why one uses dB.
 
 ```remember
-**Series ×, parallel +.**
+Series: **times**. Parallel: plus.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20481,13 +21201,31 @@ $2\cdot3$ over $s(s+1)$. The great trap is (B): that is side by side.
 ', solution_md = '**Answer: (A) $\dfrac{6}{s(s + 1)}$.**
 
 ### The idea
-One after the other: gains multiply.
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-$2\cdot3$ over $s(s+1)$. The great trap is (B): that is side by side.
+In words: forward path ÷ (1 + everything once round the loop).
+
+### This question, step by step
+1. Cascade = series: multiply.
+2. $\dfrac{2}{s + 1}\times\dfrac3s = $ **$\dfrac{6}{s(s + 1)}$**, option **(A)**.
+
+### Why not the others
+- **(B)** is the sum: parallel. This is the main trap.
+- **(C)** adds below: $s + 1 + s$: no such rule.
+- **(D)** divides instead of multiplying.
+
+Why multiply? The first one makes 2 times as much, the second makes 3 times as much of **that**: 6 times.
+
+The order does not matter for the result: first integrate, then filter, or the other way round. (In a real circuit the order can matter because of limits.)
+
+A condition: the second block must not **load** the first. Two RC networks one behind the other: not simply the product, since the second takes current from the first. With an op-amp follower between them it is right. This is a classic in GATE: the loaded one has $s^2R^2C^2 + 3sRC + 1$, the other one $2sRC$.
+
+In decibels multiplying becomes adding: Bode plots of blocks in series are simply added. That is why one uses dB.
 
 ```remember
-**Series ×, parallel +.**
+Series: **times**. Parallel: plus.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20517,13 +21255,35 @@ $2\cdot3$ over $s(s+1)$. The great trap is (B): that is side by side.
 ', '**Answer: (A) $\dfrac{4}{s^2 + 2s + 4}$.**
 
 ### The idea
-With unity feedback: top ÷ (bottom + top).
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-$s^2+2s+4$. The great traps: (B) open loop, (C) positive feedback.
+In words: forward path ÷ (1 + everything once round the loop).
+
+With H = 1: $\dfrac{G}{1 + G}$. If $G = \dfrac ND$: $T = \dfrac{N}{D + N}$. This short form saves the double fraction.
+
+### This question, step by step
+1. N = 4, D = $s^2 + 2s$.
+2. $T = $ **$\dfrac{4}{s^2 + 2s + 4}$**, option **(A)**.
+
+### Why not the others
+- **(B)** the open loop: the +4 below is missing.
+- **(C)** −4: positive feedback. This is the main trap of sign.
+- **(D)** is the error function $\dfrac ER = \dfrac{D}{D + N}$.
+
+Test: T + E/R = 1: $\dfrac{4 + s^2 + 2s}{s^2 + 2s + 4} = 1$ ✓.
+
+Dc gain: $\dfrac44 = 1$: follows a step without error ✓ (there is an integrator in G).
+
+Compare with the standard form: $\omega_n^2 = 4$: ω_n = 2. $2\zeta\omega_n = 2$: ζ = 0.5. Overshoot 16%. So from this simple G one gets the whole behaviour.
+
+Peak time: $\dfrac{\pi}{2\sqrt{0.75}} = 1.8$ s. Settling: $\dfrac{4}{1} = 4$ s.
+
+(C) would have a pole in the right half (1.24): unstable.
 
 ```remember
-**N/(D + N).**
+$T = \dfrac{N}{N + D}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20531,13 +21291,35 @@ $s^2+2s+4$. The great traps: (B) open loop, (C) positive feedback.
 ', solution_md = '**Answer: (A) $\dfrac{4}{s^2 + 2s + 4}$.**
 
 ### The idea
-With unity feedback: top ÷ (bottom + top).
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-$s^2+2s+4$. The great traps: (B) open loop, (C) positive feedback.
+In words: forward path ÷ (1 + everything once round the loop).
+
+With H = 1: $\dfrac{G}{1 + G}$. If $G = \dfrac ND$: $T = \dfrac{N}{D + N}$. This short form saves the double fraction.
+
+### This question, step by step
+1. N = 4, D = $s^2 + 2s$.
+2. $T = $ **$\dfrac{4}{s^2 + 2s + 4}$**, option **(A)**.
+
+### Why not the others
+- **(B)** the open loop: the +4 below is missing.
+- **(C)** −4: positive feedback. This is the main trap of sign.
+- **(D)** is the error function $\dfrac ER = \dfrac{D}{D + N}$.
+
+Test: T + E/R = 1: $\dfrac{4 + s^2 + 2s}{s^2 + 2s + 4} = 1$ ✓.
+
+Dc gain: $\dfrac44 = 1$: follows a step without error ✓ (there is an integrator in G).
+
+Compare with the standard form: $\omega_n^2 = 4$: ω_n = 2. $2\zeta\omega_n = 2$: ζ = 0.5. Overshoot 16%. So from this simple G one gets the whole behaviour.
+
+Peak time: $\dfrac{\pi}{2\sqrt{0.75}} = 1.8$ s. Settling: $\dfrac{4}{1} = 4$ s.
+
+(C) would have a pole in the right half (1.24): unstable.
 
 ```remember
-**N/(D + N).**
+$T = \dfrac{N}{N + D}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20567,13 +21349,34 @@ $s^2+2s+4$. The great traps: (B) open loop, (C) positive feedback.
 ', '**Answer: (B) $\dfrac1G$.**
 
 ### The idea
-Before the move the other signal did not go through G. Now it will. So undo that beforehand.
+When a point is moved past a block G, the signals must stay the same as before. So ask: does the moved line now get a G **too much** or **too little**? Too much: put in 1/G. Too little: put in G.
 
-### This question
-$\dfrac1G\cdot G = 1$. The great trap is (A).
+### This question, step by step
+1. Before: the other signal X was added **after** G. It does not pass through G.
+2. After the move: it is added **before** G. So it now goes through G: one G too much.
+3. Cancel it: put **$\dfrac1G$** into its line. Option **(B)**.
+
+### Why not the others
+- **(A)** G: right for the move in the other direction (from the input to the output side). This is the main trap.
+- **(C)** and **(D)** do not occur.
+
+Test: before: $C = GR + X$. After: $C = G\left(R + \dfrac XG\right) = GR + X$ ✓. Always write these two lines: then no rule has to be learned.
+
+All four moves:
+
+| move | put in |
+|---|---|
+| summing point: output → input | 1/G |
+| summing point: input → output | G |
+| take-off: input → output | 1/G |
+| take-off: output → input | G |
+
+So towards the input: summing 1/G, take-off G.
+
+Two summing points beside each other may be exchanged freely, two take-off points as well. But a summing point and a take-off point must **not** simply change places.
 
 ```remember
-**Moves through G: give it 1/G. No longer goes through G: give it G.**
+Too much G: **1/G**. Write before and after.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20581,13 +21384,34 @@ $\dfrac1G\cdot G = 1$. The great trap is (A).
 ', solution_md = '**Answer: (B) $\dfrac1G$.**
 
 ### The idea
-Before the move the other signal did not go through G. Now it will. So undo that beforehand.
+When a point is moved past a block G, the signals must stay the same as before. So ask: does the moved line now get a G **too much** or **too little**? Too much: put in 1/G. Too little: put in G.
 
-### This question
-$\dfrac1G\cdot G = 1$. The great trap is (A).
+### This question, step by step
+1. Before: the other signal X was added **after** G. It does not pass through G.
+2. After the move: it is added **before** G. So it now goes through G: one G too much.
+3. Cancel it: put **$\dfrac1G$** into its line. Option **(B)**.
+
+### Why not the others
+- **(A)** G: right for the move in the other direction (from the input to the output side). This is the main trap.
+- **(C)** and **(D)** do not occur.
+
+Test: before: $C = GR + X$. After: $C = G\left(R + \dfrac XG\right) = GR + X$ ✓. Always write these two lines: then no rule has to be learned.
+
+All four moves:
+
+| move | put in |
+|---|---|
+| summing point: output → input | 1/G |
+| summing point: input → output | G |
+| take-off: input → output | 1/G |
+| take-off: output → input | G |
+
+So towards the input: summing 1/G, take-off G.
+
+Two summing points beside each other may be exchanged freely, two take-off points as well. But a summing point and a take-off point must **not** simply change places.
 
 ```remember
-**Moves through G: give it 1/G. No longer goes through G: give it G.**
+Too much G: **1/G**. Write before and after.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20617,13 +21441,34 @@ $\dfrac1G\cdot G = 1$. The great trap is (A).
 ', '**Answer: (B) $\dfrac{1}{1 + GH}$.**
 
 ### The idea
-The error goes round the loop and comes back as GH · E, subtracted.
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-$E = R-GHE$. The great trap is (A): that is the output.
+In words: forward path ÷ (1 + everything once round the loop).
+
+### This question, step by step
+1. $E = R - H\,C$ and $C = G\,E$.
+2. $E = R - GH\,E$, so $E(1 + GH) = R$.
+3. $\dfrac ER = $ **$\dfrac{1}{1 + GH}$**, option **(B)**.
+
+### Why not the others
+- **(A)** is C/R: the output. This is the main trap.
+- **(D)** is the fed-back signal B/R.
+- **(C)** no.
+
+The denominator is always the same: 1 + GH. Only the numerator changes: the **forward path** from R to the place in question. From R to E: directly: 1. From R to C: G. From R to B: GH ✓. This is a small Mason rule.
+
+A large GH makes the error small: GH = 99: 1%.
+
+E and B together give R: $\dfrac{1}{1 + GH} + \dfrac{GH}{1 + GH} = 1$ ✓.
+
+The steady error: $e_{ss} = \lim_{s\to0}\dfrac{sR(s)}{1 + G(s)H(s)}$: from this one formula come $K_p$, $K_v$ and $K_a$.
+
+The same $\dfrac{1}{1 + GH}$ is also the sensitivity to G. So small error and small sensitivity go together.
 
 ```remember
-**Big loop gain: small error.**
+Numerator: **path to the point**. Denominator: 1 + GH.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20631,13 +21476,34 @@ $E = R-GHE$. The great trap is (A): that is the output.
 ', solution_md = '**Answer: (B) $\dfrac{1}{1 + GH}$.**
 
 ### The idea
-The error goes round the loop and comes back as GH · E, subtracted.
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-$E = R-GHE$. The great trap is (A): that is the output.
+In words: forward path ÷ (1 + everything once round the loop).
+
+### This question, step by step
+1. $E = R - H\,C$ and $C = G\,E$.
+2. $E = R - GH\,E$, so $E(1 + GH) = R$.
+3. $\dfrac ER = $ **$\dfrac{1}{1 + GH}$**, option **(B)**.
+
+### Why not the others
+- **(A)** is C/R: the output. This is the main trap.
+- **(D)** is the fed-back signal B/R.
+- **(C)** no.
+
+The denominator is always the same: 1 + GH. Only the numerator changes: the **forward path** from R to the place in question. From R to E: directly: 1. From R to C: G. From R to B: GH ✓. This is a small Mason rule.
+
+A large GH makes the error small: GH = 99: 1%.
+
+E and B together give R: $\dfrac{1}{1 + GH} + \dfrac{GH}{1 + GH} = 1$ ✓.
+
+The steady error: $e_{ss} = \lim_{s\to0}\dfrac{sR(s)}{1 + G(s)H(s)}$: from this one formula come $K_p$, $K_v$ and $K_a$.
+
+The same $\dfrac{1}{1 + GH}$ is also the sensitivity to G. So small error and small sensitivity go together.
 
 ```remember
-**Big loop gain: small error.**
+Numerator: **path to the point**. Denominator: 1 + GH.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20667,13 +21533,31 @@ $E = R-GHE$. The great trap is (A): that is the output.
 ', '**Answer: (B) 10.**
 
 ### The idea
-Positive feedback pushes: the bottom gets smaller.
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-$\dfrac{5}{1-0.5} = 10$. The great trap is (A): plus instead of minus.
+In words: forward path ÷ (1 + everything once round the loop).
+
+### This question, step by step
+1. Positive: $\dfrac{G}{1 - GH}$.
+2. GH = 0.5.
+3. $\dfrac{5}{0.5} = $ **10**, option **(B)**.
+
+### Why not the others
+- **(A) 3.33** is negative feedback: $\dfrac{5}{1.5}$. This is the main trap.
+- **(C) 5.5** adds once: $5\times1.1$. **(D) 2.5** no.
+
+What happens? Input 1 → 5. Of it a tenth comes back: 0.5, amplified: 2.5. Then 1.25, 0.625 … Sum: $5(1 + 0.5 + 0.25 + \ldots) = 10$ ✓.
+
+So positive feedback makes the gain larger: here double. If GH comes near 1, it grows beyond all bounds: GH = 0.9: 50. At GH = 1: an output without any input: an **oscillator**. Above 1: runs to the limit.
+
+It also makes everything worse: a change of G by 10% changes the result by 20% (sensitivity $\dfrac{1}{1 - GH} = 2$). That is why nobody uses it for precise amplifiers. But it is used for oscillators, flip-flops and Schmitt triggers.
+
+Money at interest is positive feedback too.
 
 ```remember
-**At GH = 1: it runs away.**
+Positive: **1 − GH** below: more gain.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20681,13 +21565,31 @@ $\dfrac{5}{1-0.5} = 10$. The great trap is (A): plus instead of minus.
 ', solution_md = '**Answer: (B) 10.**
 
 ### The idea
-Positive feedback pushes: the bottom gets smaller.
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-$\dfrac{5}{1-0.5} = 10$. The great trap is (A): plus instead of minus.
+In words: forward path ÷ (1 + everything once round the loop).
+
+### This question, step by step
+1. Positive: $\dfrac{G}{1 - GH}$.
+2. GH = 0.5.
+3. $\dfrac{5}{0.5} = $ **10**, option **(B)**.
+
+### Why not the others
+- **(A) 3.33** is negative feedback: $\dfrac{5}{1.5}$. This is the main trap.
+- **(C) 5.5** adds once: $5\times1.1$. **(D) 2.5** no.
+
+What happens? Input 1 → 5. Of it a tenth comes back: 0.5, amplified: 2.5. Then 1.25, 0.625 … Sum: $5(1 + 0.5 + 0.25 + \ldots) = 10$ ✓.
+
+So positive feedback makes the gain larger: here double. If GH comes near 1, it grows beyond all bounds: GH = 0.9: 50. At GH = 1: an output without any input: an **oscillator**. Above 1: runs to the limit.
+
+It also makes everything worse: a change of G by 10% changes the result by 20% (sensitivity $\dfrac{1}{1 - GH} = 2$). That is why nobody uses it for precise amplifiers. But it is used for oscillators, flip-flops and Schmitt triggers.
+
+Money at interest is positive feedback too.
 
 ```remember
-**At GH = 1: it runs away.**
+Positive: **1 − GH** below: more gain.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20717,13 +21619,32 @@ $\dfrac{5}{1-0.5} = 10$. The great trap is (A): plus instead of minus.
 ', '**Answer: (B) $\dfrac{G_2}{1 + G_1G_2}D$.**
 
 ### The idea
-Way from the entry to the output, divided by 1 + whole loop.
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-D passes only $G_2$. The great trap is (A): the way of the reference.
+In words: forward path ÷ (1 + everything once round the loop).
+
+Two inputs: with superposition one looks at each alone. For D set R = 0.
+
+### This question, step by step
+1. Forward path from D to C: only $G_2$.
+2. Once round the loop: $G_1G_2$, as before.
+3. **$\dfrac{G_2}{1 + G_1G_2}D$**, option **(B)**.
+
+### Why not the others
+- **(A)** is the answer to R. This is the main trap.
+- **(D)** without feedback.
+- **(C)** the wrong block.
+
+What does it teach? With large gain: $\dfrac{G_2}{G_1G_2} = \dfrac{1}{G_1}$. So a large gain **before** the disturbance makes it small. The gain behind does not help. That is why the controller (with an integrator!) belongs before the place where the disturbance enters: then a constant disturbance is removed completely.
+
+An example: a dc motor: $G_1$ = amplifier, D = load torque, $G_2$ = motor. With $G_1 = 100$, $G_2 = 2$: without feedback D has the effect 2, with feedback $\dfrac{2}{201} = 0.01$: 200 times less.
+
+The whole output: $C = \dfrac{G_1G_2R + G_2D}{1 + G_1G_2}$: the same denominator for both ✓.
 
 ```remember
-**A strong G₁ in front of the disturbance weakens it.**
+Path **from the disturbance** ÷ (1 + loop).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'ct1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20731,13 +21652,32 @@ D passes only $G_2$. The great trap is (A): the way of the reference.
 ', solution_md = '**Answer: (B) $\dfrac{G_2}{1 + G_1G_2}D$.**
 
 ### The idea
-Way from the entry to the output, divided by 1 + whole loop.
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-D passes only $G_2$. The great trap is (A): the way of the reference.
+In words: forward path ÷ (1 + everything once round the loop).
+
+Two inputs: with superposition one looks at each alone. For D set R = 0.
+
+### This question, step by step
+1. Forward path from D to C: only $G_2$.
+2. Once round the loop: $G_1G_2$, as before.
+3. **$\dfrac{G_2}{1 + G_1G_2}D$**, option **(B)**.
+
+### Why not the others
+- **(A)** is the answer to R. This is the main trap.
+- **(D)** without feedback.
+- **(C)** the wrong block.
+
+What does it teach? With large gain: $\dfrac{G_2}{G_1G_2} = \dfrac{1}{G_1}$. So a large gain **before** the disturbance makes it small. The gain behind does not help. That is why the controller (with an integrator!) belongs before the place where the disturbance enters: then a constant disturbance is removed completely.
+
+An example: a dc motor: $G_1$ = amplifier, D = load torque, $G_2$ = motor. With $G_1 = 100$, $G_2 = 2$: without feedback D has the effect 2, with feedback $\dfrac{2}{201} = 0.01$: 200 times less.
+
+The whole output: $C = \dfrac{G_1G_2R + G_2D}{1 + G_1G_2}$: the same denominator for both ✓.
 
 ```remember
-**A strong G₁ in front of the disturbance weakens it.**
+Path **from the disturbance** ÷ (1 + loop).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'ct1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20767,13 +21707,27 @@ D passes only $G_2$. The great trap is (A): the way of the reference.
 ', '**Answer: (B) the sum of all incoming signals.**
 
 ### The idea
-A node is a meeting point: all that flows in is added. What goes out takes nothing away.
+A **signal flow graph** is a block diagram in short form. Each **node** is a signal, each **branch** an arrow with a gain.
 
-### This question
-Option (B). The great trap is (C).
+### This question, step by step
+1. A node adds up everything that comes **in**.
+2. Option **(B)**.
+
+### Why not the others
+- **(C)** outgoing: they only read the value of the node. However many go out, the node keeps its value. This is the main trap.
+- **(A)** product: along a **path** the gains are multiplied, but at a node one adds.
+- **(D)** no.
+
+So a node is a summing point and a take-off point at the same time. Example: $x_3 = 2x_1 + 5x_2$: two arrows go into $x_3$, with 2 and 5.
+
+A minus belongs to the gain of the branch: −H, not to the node. That is a difference from the block diagram, where the minus stands at the summing point.
+
+KCL would be: in = out. Here that is **not** so! A signal is not used up when it is read. Ten people may look at the same thermometer.
+
+From a set of equations one draws the graph directly: each equation gives the arrows into one node.
 
 ```remember
-**Out-branches only pass on a copy.**
+Node = **sum of what comes in**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20781,13 +21735,27 @@ Option (B). The great trap is (C).
 ', solution_md = '**Answer: (B) the sum of all incoming signals.**
 
 ### The idea
-A node is a meeting point: all that flows in is added. What goes out takes nothing away.
+A **signal flow graph** is a block diagram in short form. Each **node** is a signal, each **branch** an arrow with a gain.
 
-### This question
-Option (B). The great trap is (C).
+### This question, step by step
+1. A node adds up everything that comes **in**.
+2. Option **(B)**.
+
+### Why not the others
+- **(C)** outgoing: they only read the value of the node. However many go out, the node keeps its value. This is the main trap.
+- **(A)** product: along a **path** the gains are multiplied, but at a node one adds.
+- **(D)** no.
+
+So a node is a summing point and a take-off point at the same time. Example: $x_3 = 2x_1 + 5x_2$: two arrows go into $x_3$, with 2 and 5.
+
+A minus belongs to the gain of the branch: −H, not to the node. That is a difference from the block diagram, where the minus stands at the summing point.
+
+KCL would be: in = out. Here that is **not** so! A signal is not used up when it is read. Ten people may look at the same thermometer.
+
+From a set of equations one draws the graph directly: each equation gives the arrows into one node.
 
 ```remember
-**Out-branches only pass on a copy.**
+Node = **sum of what comes in**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20817,13 +21785,33 @@ Option (B). The great trap is (C).
 ', '**Answer: (B) have no common node.**
 
 ### The idea
-To touch, one shared point is enough.
+**Mason**: a formula for any signal flow graph, without redrawing.
 
-### This question
-Option (B). The great trap is (A): no shared branch, but a shared node: they touch.
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta},\qquad \Delta = 1 - \sum L + \sum(\text{products of 2 loops that do not touch}) - \ldots$$
+```
+
+$\Delta_k$: Δ with only those loops that do **not** touch the path k.
+
+Two loops **touch** if they have at least one node (signal) in common. Then they influence each other.
+
+### This question, step by step
+1. Not touching: **no common node**, option **(B)**.
+
+### Why not the others
+- **(A)** no common branch: this is the main trap. Two loops may share a single node without sharing a branch, like the figure 8. They touch!
+- **(C)** and **(D)** gains and signs do not matter.
+
+If they have no common node, they have no common branch either. The reverse is not true. So "node" is the stronger condition.
+
+What is it needed for? In Mason''s Δ the **products** of loops that do not touch are added. If one treats touching loops as if they did not touch, one gets a wrong term.
+
+Why these products? Two independent loops behave like two separate systems in a row: $(1 - L_1)(1 - L_2) = 1 - L_1 - L_2 + L_1L_2$ ✓. If they touch, the last term is missing.
+
+In practice: write for each loop the numbers of its nodes: $L_1$: 2-3, $L_2$: 4-5: no common number: not touching. $L_1$: 2-3, $L_2$: 3-4: 3 is common: touching.
 
 ```remember
-**Node, not branch.**
+No common **node**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20831,13 +21819,33 @@ Option (B). The great trap is (A): no shared branch, but a shared node: they tou
 ', solution_md = '**Answer: (B) have no common node.**
 
 ### The idea
-To touch, one shared point is enough.
+**Mason**: a formula for any signal flow graph, without redrawing.
 
-### This question
-Option (B). The great trap is (A): no shared branch, but a shared node: they touch.
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta},\qquad \Delta = 1 - \sum L + \sum(\text{products of 2 loops that do not touch}) - \ldots$$
+```
+
+$\Delta_k$: Δ with only those loops that do **not** touch the path k.
+
+Two loops **touch** if they have at least one node (signal) in common. Then they influence each other.
+
+### This question, step by step
+1. Not touching: **no common node**, option **(B)**.
+
+### Why not the others
+- **(A)** no common branch: this is the main trap. Two loops may share a single node without sharing a branch, like the figure 8. They touch!
+- **(C)** and **(D)** gains and signs do not matter.
+
+If they have no common node, they have no common branch either. The reverse is not true. So "node" is the stronger condition.
+
+What is it needed for? In Mason''s Δ the **products** of loops that do not touch are added. If one treats touching loops as if they did not touch, one gets a wrong term.
+
+Why these products? Two independent loops behave like two separate systems in a row: $(1 - L_1)(1 - L_2) = 1 - L_1 - L_2 + L_1L_2$ ✓. If they touch, the last term is missing.
+
+In practice: write for each loop the numbers of its nodes: $L_1$: 2-3, $L_2$: 4-5: no common number: not touching. $L_1$: 2-3, $L_2$: 3-4: 3 is common: touching.
 
 ```remember
-**Node, not branch.**
+No common **node**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20867,13 +21875,33 @@ Option (B). The great trap is (A): no shared branch, but a shared node: they tou
 ', '**Answer: (A) 10/6.**
 
 ### The idea
-Mason: path ÷ (1 − sum of the loops).
+**Mason**: a formula for any signal flow graph, without redrawing.
 
-### This question
-$1+2+3 = 6$. The great trap is (C) 12: with + 6 for loops that do not touch.
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta},\qquad \Delta = 1 - \sum L + \sum(\text{products of 2 loops that do not touch}) - \ldots$$
+```
+
+$\Delta_k$: Δ with only those loops that do **not** touch the path k.
+
+### This question, step by step
+1. Loops touch: no products. $\Delta = 1 - (-2 - 3) = 1 + 5 = 6$.
+2. The path touches all loops: $\Delta_1 = 1$.
+3. $T = $ **$\dfrac{10}{6}$**, option **(A)**.
+
+### Why not the others
+- **(C)** $\dfrac{10}{12}$ adds the product $(-2)(-3) = 6$: only for loops that do not touch. This is the main trap.
+- **(B)** and **(D)** $1 - 5 = -4$: the signs wrong: "1 minus" the loops which are themselves negative gives plus.
+
+A fast rule: negative loops: $\Delta = 1 + $ sizes. So $1 + 2 + 3$ ✓.
+
+Think of it as one loop with two feedbacks added: $\dfrac{G}{1 + GH_1 + GH_2}$: the usual picture of an amplifier with two feedback lines.
+
+If the two loops did not touch each other (but the path): 12 below. The gain would be halved. So before calculating: which nodes belong to which loop?
+
+The answer 1.67 is a sixth of the 10 of the open path.
 
 ```remember
-**Negative loops add in the bottom.**
+Touching: Δ = **1 + sizes** (for negative loops).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20881,13 +21909,33 @@ $1+2+3 = 6$. The great trap is (C) 12: with + 6 for loops that do not touch.
 ', solution_md = '**Answer: (A) 10/6.**
 
 ### The idea
-Mason: path ÷ (1 − sum of the loops).
+**Mason**: a formula for any signal flow graph, without redrawing.
 
-### This question
-$1+2+3 = 6$. The great trap is (C) 12: with + 6 for loops that do not touch.
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta},\qquad \Delta = 1 - \sum L + \sum(\text{products of 2 loops that do not touch}) - \ldots$$
+```
+
+$\Delta_k$: Δ with only those loops that do **not** touch the path k.
+
+### This question, step by step
+1. Loops touch: no products. $\Delta = 1 - (-2 - 3) = 1 + 5 = 6$.
+2. The path touches all loops: $\Delta_1 = 1$.
+3. $T = $ **$\dfrac{10}{6}$**, option **(A)**.
+
+### Why not the others
+- **(C)** $\dfrac{10}{12}$ adds the product $(-2)(-3) = 6$: only for loops that do not touch. This is the main trap.
+- **(B)** and **(D)** $1 - 5 = -4$: the signs wrong: "1 minus" the loops which are themselves negative gives plus.
+
+A fast rule: negative loops: $\Delta = 1 + $ sizes. So $1 + 2 + 3$ ✓.
+
+Think of it as one loop with two feedbacks added: $\dfrac{G}{1 + GH_1 + GH_2}$: the usual picture of an amplifier with two feedback lines.
+
+If the two loops did not touch each other (but the path): 12 below. The gain would be halved. So before calculating: which nodes belong to which loop?
+
+The answer 1.67 is a sixth of the 10 of the open path.
 
 ```remember
-**Negative loops add in the bottom.**
+Touching: Δ = **1 + sizes** (for negative loops).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20917,13 +21965,33 @@ $1+2+3 = 6$. The great trap is (C) 12: with + 6 for loops that do not touch.
 ', '**Answer: (D) 2.**
 
 ### The idea
-Loops that do not touch: also add their product.
+**Mason**: a formula for any signal flow graph, without redrawing.
 
-### This question
-$1+1+2+1\cdot2 = 6$; $\dfrac{12}{6} = 2$. The great trap: 12/4 = 3, the product left out (not listed).
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta},\qquad \Delta = 1 - \sum L + \sum(\text{products of 2 loops that do not touch}) - \ldots$$
+```
+
+$\Delta_k$: Δ with only those loops that do **not** touch the path k.
+
+### This question, step by step
+1. Sum of the loops: −3.
+2. They do not touch: product $(-1)(-2) = +2$.
+3. $\Delta = 1 + 3 + 2 = 6$.
+4. $T = \dfrac{12}{6} = $ **2**, option **(D)**.
+
+### Why not the others
+- **(C) 2.4** divides by 5; **(A) 4** by 3; **(B)** by 7. The main trap is to forget the product: then $\Delta = 4$, T = 3 (not offered).
+
+As a product: $(1 - L_1)(1 - L_2) = 2\times3 = 6$ ✓. If two loops do not touch, Δ is always this product. This is easier than the long formula.
+
+It looks like two amplifiers one behind the other, each with its own feedback: $\dfrac{P_a}{1 + 1}\times\dfrac{P_b}{1 + 2} = \dfrac{12}{6}$ ✓.
+
+With three loops of which only 1 and 3 do not touch: $1 - (L_1 + L_2 + L_3) + L_1L_3$.
+
+If one of the loops did not touch the **path** either, say $L_2$: then $\Delta_1 = 1 - L_2 = 3$, and $T = \dfrac{12\times3}{6} = 6$: as if this loop were not there. That is sensible: it hangs outside.
 
 ```remember
-**Same as (1 + 1)(1 + 2) = 6.**
+Not touching: Δ = **(1 − L₁)(1 − L₂)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'ct1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20931,13 +21999,33 @@ $1+1+2+1\cdot2 = 6$; $\dfrac{12}{6} = 2$. The great trap: 12/4 = 3, the product 
 ', solution_md = '**Answer: (D) 2.**
 
 ### The idea
-Loops that do not touch: also add their product.
+**Mason**: a formula for any signal flow graph, without redrawing.
 
-### This question
-$1+1+2+1\cdot2 = 6$; $\dfrac{12}{6} = 2$. The great trap: 12/4 = 3, the product left out (not listed).
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta},\qquad \Delta = 1 - \sum L + \sum(\text{products of 2 loops that do not touch}) - \ldots$$
+```
+
+$\Delta_k$: Δ with only those loops that do **not** touch the path k.
+
+### This question, step by step
+1. Sum of the loops: −3.
+2. They do not touch: product $(-1)(-2) = +2$.
+3. $\Delta = 1 + 3 + 2 = 6$.
+4. $T = \dfrac{12}{6} = $ **2**, option **(D)**.
+
+### Why not the others
+- **(C) 2.4** divides by 5; **(A) 4** by 3; **(B)** by 7. The main trap is to forget the product: then $\Delta = 4$, T = 3 (not offered).
+
+As a product: $(1 - L_1)(1 - L_2) = 2\times3 = 6$ ✓. If two loops do not touch, Δ is always this product. This is easier than the long formula.
+
+It looks like two amplifiers one behind the other, each with its own feedback: $\dfrac{P_a}{1 + 1}\times\dfrac{P_b}{1 + 2} = \dfrac{12}{6}$ ✓.
+
+With three loops of which only 1 and 3 do not touch: $1 - (L_1 + L_2 + L_3) + L_1L_3$.
+
+If one of the loops did not touch the **path** either, say $L_2$: then $\Delta_1 = 1 - L_2 = 3$, and $T = \dfrac{12\times3}{6} = 6$: as if this loop were not there. That is sensible: it hangs outside.
 
 ```remember
-**Same as (1 + 1)(1 + 2) = 6.**
+Not touching: Δ = **(1 − L₁)(1 − L₂)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'ct1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20967,13 +22055,32 @@ $1+1+2+1\cdot2 = 6$; $\dfrac{12}{6} = 2$. The great trap: 12/4 = 3, the product 
 ', '**Answer: (B) increases the bandwidth.**
 
 ### The idea
-Feedback trades gain for speed and calm.
+Negative feedback gives away gain. In return it makes everything steadier, by the factor $1 + GH$: less sensitive, wider bandwidth, less influence of disturbances.
 
-### This question
-Gain down, sensitivity down, bandwidth up. The great trap is (D): "always" is wrong.
+```formula
+$$S_G^T = \frac{1}{1 + GH}$$
+```
+
+### This question, step by step
+1. Gain × bandwidth stays about the same. Gain falls, so the **bandwidth rises**. Option **(B)**.
+
+### Why not the others
+- **(A)** gain rises: only with positive feedback. This is the main trap.
+- **(C)** sensitivity falls.
+- **(D)** "always": no: often it even saves an unstable system.
+
+An example: $G = \dfrac{100}{1 + 0.1s}$: gain 100, corner 10 rad/s. With H = 0.09: $T = \dfrac{100}{10 + 0.1s} = \dfrac{10}{1 + 0.01s}$: gain 10, corner 100 rad/s. Both by the factor 10 = 1 + GH ✓. Product: 1000 before and after.
+
+Wider bandwidth = faster answer: time constant from 0.1 s to 0.01 s.
+
+So one exchanges gain, which is cheap (one more transistor), for speed, accuracy and steadiness, which are dear.
+
+What else gets better? Distortion, noise from inside, influence of disturbances. The input resistance of an amplifier rises, its output resistance falls (voltage-series type).
+
+What gets worse? Cost, and the danger of swinging in systems with much phase lag.
 
 ```remember
-**Gain × bandwidth stays about the same.**
+Gain ÷ (1+GH), bandwidth **× (1+GH)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20981,13 +22088,32 @@ Gain down, sensitivity down, bandwidth up. The great trap is (D): "always" is wr
 ', solution_md = '**Answer: (B) increases the bandwidth.**
 
 ### The idea
-Feedback trades gain for speed and calm.
+Negative feedback gives away gain. In return it makes everything steadier, by the factor $1 + GH$: less sensitive, wider bandwidth, less influence of disturbances.
 
-### This question
-Gain down, sensitivity down, bandwidth up. The great trap is (D): "always" is wrong.
+```formula
+$$S_G^T = \frac{1}{1 + GH}$$
+```
+
+### This question, step by step
+1. Gain × bandwidth stays about the same. Gain falls, so the **bandwidth rises**. Option **(B)**.
+
+### Why not the others
+- **(A)** gain rises: only with positive feedback. This is the main trap.
+- **(C)** sensitivity falls.
+- **(D)** "always": no: often it even saves an unstable system.
+
+An example: $G = \dfrac{100}{1 + 0.1s}$: gain 100, corner 10 rad/s. With H = 0.09: $T = \dfrac{100}{10 + 0.1s} = \dfrac{10}{1 + 0.01s}$: gain 10, corner 100 rad/s. Both by the factor 10 = 1 + GH ✓. Product: 1000 before and after.
+
+Wider bandwidth = faster answer: time constant from 0.1 s to 0.01 s.
+
+So one exchanges gain, which is cheap (one more transistor), for speed, accuracy and steadiness, which are dear.
+
+What else gets better? Distortion, noise from inside, influence of disturbances. The input resistance of an amplifier rises, its output resistance falls (voltage-series type).
+
+What gets worse? Cost, and the danger of swinging in systems with much phase lag.
 
 ```remember
-**Gain × bandwidth stays about the same.**
+Gain ÷ (1+GH), bandwidth **× (1+GH)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21017,13 +22143,34 @@ Gain down, sensitivity down, bandwidth up. The great trap is (D): "always" is wr
 ', '**Answer: (B) 0.1.**
 
 ### The idea
-How much of a change in G reaches the output? One part in 1 + GH.
+Negative feedback gives away gain. In return it makes everything steadier, by the factor $1 + GH$: less sensitive, wider bandwidth, less influence of disturbances.
 
-### This question
-$\dfrac{1}{1+9} = 0.1$. The great trap is (D): GH.
+```formula
+$$S_G^T = \frac{1}{1 + GH}$$
+```
+
+**Sensitivity** S: if G changes by 1%, by how many percent does the whole change?
+
+### This question, step by step
+1. $GH = 50\times0.18 = 9$.
+2. $S = \dfrac{1}{1 + 9} = $ **0.1**, option **(B)**.
+
+### Why not the others
+- **(A) 1** is without feedback. This is the main trap.
+- **(D) 9** is GH. **(C) 0.18** is H.
+
+So if G falls by 10%, T falls only by about 1%. Test: G = 45: $\dfrac{45}{1 + 8.1} = 4.945$ against $\dfrac{50}{10} = 5$: −1.1% ✓.
+
+Where does it come from? $S = \dfrac{\partial T}{\partial G}\cdot\dfrac GT$. Worked out: $\dfrac{1}{1 + GH}$.
+
+And to H? $S_H = -\dfrac{GH}{1 + GH} = -0.9$: nearly 1. So a change of H by 10% changes T by 9%. The feedback part must be exact, the amplifier may be sloppy. This is why the gain of an op-amp circuit is set by two good resistors: they form H.
+
+T here: 5, roughly $\dfrac1H = 5.56$.
+
+With GH = 99: S = 0.01.
 
 ```remember
-**10% change in G: only 1% outside.**
+$S_G = \dfrac{1}{1 + GH}$, $S_H \approx -1$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21031,13 +22178,34 @@ $\dfrac{1}{1+9} = 0.1$. The great trap is (D): GH.
 ', solution_md = '**Answer: (B) 0.1.**
 
 ### The idea
-How much of a change in G reaches the output? One part in 1 + GH.
+Negative feedback gives away gain. In return it makes everything steadier, by the factor $1 + GH$: less sensitive, wider bandwidth, less influence of disturbances.
 
-### This question
-$\dfrac{1}{1+9} = 0.1$. The great trap is (D): GH.
+```formula
+$$S_G^T = \frac{1}{1 + GH}$$
+```
+
+**Sensitivity** S: if G changes by 1%, by how many percent does the whole change?
+
+### This question, step by step
+1. $GH = 50\times0.18 = 9$.
+2. $S = \dfrac{1}{1 + 9} = $ **0.1**, option **(B)**.
+
+### Why not the others
+- **(A) 1** is without feedback. This is the main trap.
+- **(D) 9** is GH. **(C) 0.18** is H.
+
+So if G falls by 10%, T falls only by about 1%. Test: G = 45: $\dfrac{45}{1 + 8.1} = 4.945$ against $\dfrac{50}{10} = 5$: −1.1% ✓.
+
+Where does it come from? $S = \dfrac{\partial T}{\partial G}\cdot\dfrac GT$. Worked out: $\dfrac{1}{1 + GH}$.
+
+And to H? $S_H = -\dfrac{GH}{1 + GH} = -0.9$: nearly 1. So a change of H by 10% changes T by 9%. The feedback part must be exact, the amplifier may be sloppy. This is why the gain of an op-amp circuit is set by two good resistors: they form H.
+
+T here: 5, roughly $\dfrac1H = 5.56$.
+
+With GH = 99: S = 0.01.
 
 ```remember
-**10% change in G: only 1% outside.**
+$S_G = \dfrac{1}{1 + GH}$, $S_H \approx -1$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21067,13 +22235,32 @@ $\dfrac{1}{1+9} = 0.1$. The great trap is (D): GH.
 ', '**Answer: (B) feedback path elements.**
 
 ### The idea
-With large GH the gain is just 1/H. So G hardly matters, H fully.
+Negative feedback gives away gain. In return it makes everything steadier, by the factor $1 + GH$: less sensitive, wider bandwidth, less influence of disturbances.
 
-### This question
-Option (B). The great trap is (A).
+```formula
+$$S_G^T = \frac{1}{1 + GH}$$
+```
+
+With a large loop gain: $T = \dfrac{G}{1 + GH} \approx \dfrac{1}{H}$. G has vanished from the formula. Only H is left.
+
+### This question, step by step
+1. So the result depends on H: **feedback path**, option **(B)**.
+
+### Why not the others
+- **(A)** forward path is the main trap: "the amplifier does the work". It does, but its exact value does not matter.
+- **(C)** the reference is an input, not part of T.
+- **(D)** the disturbance is made small.
+
+With numbers: G = 1000, H = 0.1: T = 9.90. G = 500: 9.80: hardly changed. H = 0.11: 9.01: changed by 9%.
+
+In practice: the **sensor** must be good. A room thermostat that shows 2° too little will heat the room 2° too much, however good the heater is. The loop trusts the sensor blindly.
+
+In an op-amp circuit: $1 + \dfrac{R_f}{R_1}$: only resistors. The op-amp may have a gain of 100 000 or 300 000: nobody notices.
+
+A person who weighs himself every day and eats accordingly: the scale must be right. Whether he has much or little willpower matters less (as long as he has enough).
 
 ```remember
-**A cheap amplifier, but good feedback resistors.**
+Large loop gain: **T ≈ 1/H**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21081,13 +22268,32 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) feedback path elements.**
 
 ### The idea
-With large GH the gain is just 1/H. So G hardly matters, H fully.
+Negative feedback gives away gain. In return it makes everything steadier, by the factor $1 + GH$: less sensitive, wider bandwidth, less influence of disturbances.
 
-### This question
-Option (B). The great trap is (A).
+```formula
+$$S_G^T = \frac{1}{1 + GH}$$
+```
+
+With a large loop gain: $T = \dfrac{G}{1 + GH} \approx \dfrac{1}{H}$. G has vanished from the formula. Only H is left.
+
+### This question, step by step
+1. So the result depends on H: **feedback path**, option **(B)**.
+
+### Why not the others
+- **(A)** forward path is the main trap: "the amplifier does the work". It does, but its exact value does not matter.
+- **(C)** the reference is an input, not part of T.
+- **(D)** the disturbance is made small.
+
+With numbers: G = 1000, H = 0.1: T = 9.90. G = 500: 9.80: hardly changed. H = 0.11: 9.01: changed by 9%.
+
+In practice: the **sensor** must be good. A room thermostat that shows 2° too little will heat the room 2° too much, however good the heater is. The loop trusts the sensor blindly.
+
+In an op-amp circuit: $1 + \dfrac{R_f}{R_1}$: only resistors. The op-amp may have a gain of 100 000 or 300 000: nobody notices.
+
+A person who weighs himself every day and eats accordingly: the scale must be right. Whether he has much or little willpower matters less (as long as he has enough).
 
 ```remember
-**A cheap amplifier, but good feedback resistors.**
+Large loop gain: **T ≈ 1/H**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21117,13 +22323,33 @@ Option (B). The great trap is (A).
 ', '**Answer: (B) $s = -22$.**
 
 ### The idea
-Bottom + top.
+Negative feedback gives away gain. In return it makes everything steadier, by the factor $1 + GH$: less sensitive, wider bandwidth, less influence of disturbances.
 
-### This question
-$s+2+20$: −22. The great trap is (A): the open-loop pole. It is 11 times faster now.
+```formula
+$$S_G^T = \frac{1}{1 + GH}$$
+```
+
+### This question, step by step
+1. $T = \dfrac{N}{D + N} = \dfrac{20}{s + 2 + 20}$.
+2. Pole: **−22**, option **(B)**.
+
+### Why not the others
+- **(A) −2** is the pole without feedback. This is the main trap.
+- **(C) −20** forgets the 2.
+- **(D) −10** is the dc gain with a minus.
+
+What changes? Time constant: from 0.5 s to $\dfrac{1}{22} = 0.045$ s: 11 times faster. Dc gain: from 10 to $\dfrac{20}{22} = 0.91$: 11 times smaller. $1 + G(0) = 11$ ✓: one factor for everything.
+
+So the same thing in three languages: pole further left, bandwidth larger, faster answer.
+
+With K instead of 20: pole at −(2 + K): the larger the gain, the faster. For a first-order system without any danger: it can never become unstable. (From third order on it would.)
+
+Where is the limit in reality? The motor or amplifier would have to deliver a huge push at the first moment: at some point it is at its limit. And unseen small delays make a higher order out of it.
+
+Steady error at a step: $\dfrac{1}{11} = 9\%$.
 
 ```remember
-**Feedback makes it fast.**
+New pole: **−(a + K)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21131,13 +22357,33 @@ $s+2+20$: −22. The great trap is (A): the open-loop pole. It is 11 times faste
 ', solution_md = '**Answer: (B) $s = -22$.**
 
 ### The idea
-Bottom + top.
+Negative feedback gives away gain. In return it makes everything steadier, by the factor $1 + GH$: less sensitive, wider bandwidth, less influence of disturbances.
 
-### This question
-$s+2+20$: −22. The great trap is (A): the open-loop pole. It is 11 times faster now.
+```formula
+$$S_G^T = \frac{1}{1 + GH}$$
+```
+
+### This question, step by step
+1. $T = \dfrac{N}{D + N} = \dfrac{20}{s + 2 + 20}$.
+2. Pole: **−22**, option **(B)**.
+
+### Why not the others
+- **(A) −2** is the pole without feedback. This is the main trap.
+- **(C) −20** forgets the 2.
+- **(D) −10** is the dc gain with a minus.
+
+What changes? Time constant: from 0.5 s to $\dfrac{1}{22} = 0.045$ s: 11 times faster. Dc gain: from 10 to $\dfrac{20}{22} = 0.91$: 11 times smaller. $1 + G(0) = 11$ ✓: one factor for everything.
+
+So the same thing in three languages: pole further left, bandwidth larger, faster answer.
+
+With K instead of 20: pole at −(2 + K): the larger the gain, the faster. For a first-order system without any danger: it can never become unstable. (From third order on it would.)
+
+Where is the limit in reality? The motor or amplifier would have to deliver a huge push at the first moment: at some point it is at its limit. And unseen small delays make a higher order out of it.
+
+Steady error at a step: $\dfrac{1}{11} = 9\%$.
 
 ```remember
-**Feedback makes it fast.**
+New pole: **−(a + K)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21167,13 +22413,35 @@ $s+2+20$: −22. The great trap is (A): the open-loop pole. It is 11 times faste
 ', '**Answer: (B) inductance.**
 
 ### The idea
-Mass resists a change of speed. A coil resists a change of current. If force is like voltage, speed is like current.
+Mechanical and electrical systems follow the same equations.
 
-### This question
-So mass is L. The great trap is (A): that is the other analogy (force like current).
+| mechanical | force–voltage | force–current |
+|---|---|---|
+| force F | V | I |
+| velocity | I | V |
+| mass M | **L** | **C** |
+| damper B | R | 1/R |
+| spring K | 1/C | 1/L |
+
+### This question, step by step
+1. Mass: $F = M\dfrac{dv}{dt}$. Coil: $V = L\dfrac{di}{dt}$. Same form: force ↔ voltage, velocity ↔ current.
+2. So mass ↔ **inductance**, option **(B)**.
+
+### Why not the others
+- **(A)** capacitance: in the force–**current** analogy. This is the main trap.
+- **(C)** resistance ↔ damper.
+- **(D)** conductance ↔ damper in the other analogy.
+
+Both are lazy: the mass does not want to change its speed, the coil not its current. Energy: $\frac12Mv^2$ ↔ $\frac12Li^2$ ✓.
+
+If you keep only this one line, the rest follows: $F = M\dfrac{dv}{dt} + Bv + K\int v\,dt$ and $V = L\dfrac{di}{dt} + Ri + \dfrac1C\int i\,dt$: compare term by term.
+
+What is it good for? Building a car with other springs costs months. Changing a capacitor takes a minute. So one builds the electrical double and measures. Today a computer does it, but the equations are the same.
+
+For rotation: torque ↔ voltage, J ↔ L, angular speed ↔ current.
 
 ```remember
-**Force-voltage: M → L, B → R, K → 1/C.**
+F–V: **M ↔ L**, B ↔ R, K ↔ 1/C.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21181,13 +22449,35 @@ So mass is L. The great trap is (A): that is the other analogy (force like curre
 ', solution_md = '**Answer: (B) inductance.**
 
 ### The idea
-Mass resists a change of speed. A coil resists a change of current. If force is like voltage, speed is like current.
+Mechanical and electrical systems follow the same equations.
 
-### This question
-So mass is L. The great trap is (A): that is the other analogy (force like current).
+| mechanical | force–voltage | force–current |
+|---|---|---|
+| force F | V | I |
+| velocity | I | V |
+| mass M | **L** | **C** |
+| damper B | R | 1/R |
+| spring K | 1/C | 1/L |
+
+### This question, step by step
+1. Mass: $F = M\dfrac{dv}{dt}$. Coil: $V = L\dfrac{di}{dt}$. Same form: force ↔ voltage, velocity ↔ current.
+2. So mass ↔ **inductance**, option **(B)**.
+
+### Why not the others
+- **(A)** capacitance: in the force–**current** analogy. This is the main trap.
+- **(C)** resistance ↔ damper.
+- **(D)** conductance ↔ damper in the other analogy.
+
+Both are lazy: the mass does not want to change its speed, the coil not its current. Energy: $\frac12Mv^2$ ↔ $\frac12Li^2$ ✓.
+
+If you keep only this one line, the rest follows: $F = M\dfrac{dv}{dt} + Bv + K\int v\,dt$ and $V = L\dfrac{di}{dt} + Ri + \dfrac1C\int i\,dt$: compare term by term.
+
+What is it good for? Building a car with other springs costs months. Changing a capacitor takes a minute. So one builds the electrical double and measures. Today a computer does it, but the equations are the same.
+
+For rotation: torque ↔ voltage, J ↔ L, angular speed ↔ current.
 
 ```remember
-**Force-voltage: M → L, B → R, K → 1/C.**
+F–V: **M ↔ L**, B ↔ R, K ↔ 1/C.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21217,13 +22507,35 @@ So mass is L. The great trap is (A): that is the other analogy (force like curre
 ', '**Answer: (B) $\dfrac1L$.**
 
 ### The idea
-Force like current, speed like voltage. A spring''s force grows with the way (∫ speed). A coil''s current grows with ∫ voltage, times 1/L.
+Mechanical and electrical systems follow the same equations.
 
-### This question
-K ↔ 1/L. The great trap is (C): the force-voltage analogy.
+| mechanical | force–voltage | force–current |
+|---|---|---|
+| force F | V | I |
+| velocity | I | V |
+| mass M | **L** | **C** |
+| damper B | R | 1/R |
+| spring K | 1/C | 1/L |
+
+### This question, step by step
+1. Spring: $F = K\int v\,dt$. In the force–current analogy: F ↔ i, v ↔ V.
+2. Coil: $i = \dfrac1L\int V\,dt$. Same form.
+3. K ↔ **$\dfrac1L$**, option **(B)**.
+
+### Why not the others
+- **(C)** $\dfrac1C$: the force–**voltage** analogy. This is the main trap.
+- **(A)** C ↔ mass here. **(D)** R: here B ↔ $\dfrac1R$.
+
+By energy: a spring stores $\dfrac{F^2}{2K}$. A coil stores $\dfrac{Li^2}{2}$. With F ↔ i: L ↔ $\dfrac1K$ ✓.
+
+Why is there a second analogy at all? It keeps the **shape** of the drawing: parts which are side by side in mechanics are also in parallel in the circuit. The force divides at a point like a current (forces at a node: sum zero = KCL). The velocity is measured **across** a part, like a voltage. So one can draw the circuit directly from the picture of the machine.
+
+With force–voltage one gets the dual circuit: series instead of parallel.
+
+A stiff spring (large K) = a small coil.
 
 ```remember
-**Force-current: M → C, B → 1/R, K → 1/L.**
+F–I: M ↔ C, B ↔ 1/R, **K ↔ 1/L**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21231,13 +22543,35 @@ K ↔ 1/L. The great trap is (C): the force-voltage analogy.
 ', solution_md = '**Answer: (B) $\dfrac1L$.**
 
 ### The idea
-Force like current, speed like voltage. A spring''s force grows with the way (∫ speed). A coil''s current grows with ∫ voltage, times 1/L.
+Mechanical and electrical systems follow the same equations.
 
-### This question
-K ↔ 1/L. The great trap is (C): the force-voltage analogy.
+| mechanical | force–voltage | force–current |
+|---|---|---|
+| force F | V | I |
+| velocity | I | V |
+| mass M | **L** | **C** |
+| damper B | R | 1/R |
+| spring K | 1/C | 1/L |
+
+### This question, step by step
+1. Spring: $F = K\int v\,dt$. In the force–current analogy: F ↔ i, v ↔ V.
+2. Coil: $i = \dfrac1L\int V\,dt$. Same form.
+3. K ↔ **$\dfrac1L$**, option **(B)**.
+
+### Why not the others
+- **(C)** $\dfrac1C$: the force–**voltage** analogy. This is the main trap.
+- **(A)** C ↔ mass here. **(D)** R: here B ↔ $\dfrac1R$.
+
+By energy: a spring stores $\dfrac{F^2}{2K}$. A coil stores $\dfrac{Li^2}{2}$. With F ↔ i: L ↔ $\dfrac1K$ ✓.
+
+Why is there a second analogy at all? It keeps the **shape** of the drawing: parts which are side by side in mechanics are also in parallel in the circuit. The force divides at a point like a current (forces at a node: sum zero = KCL). The velocity is measured **across** a part, like a voltage. So one can draw the circuit directly from the picture of the machine.
+
+With force–voltage one gets the dual circuit: series instead of parallel.
+
+A stiff spring (large K) = a small coil.
 
 ```remember
-**Force-current: M → C, B → 1/R, K → 1/L.**
+F–I: M ↔ C, B ↔ 1/R, **K ↔ 1/L**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21267,13 +22601,41 @@ K ↔ 1/L. The great trap is (C): the force-voltage analogy.
 ', '**Answer: (C) current.**
 
 ### The idea
-The way ↔ charge. How fast it changes: speed ↔ current.
+Mechanical and electrical systems follow the same equations.
 
-### This question
-Current. The great trap is (B): that is the displacement.
+| mechanical | force–voltage | force–current |
+|---|---|---|
+| force F | V | I |
+| velocity | I | V |
+| mass M | **L** | **C** |
+| damper B | R | 1/R |
+| spring K | 1/C | 1/L |
+
+### This question, step by step
+1. Force ↔ voltage.
+2. The product force × velocity = power. The product voltage × current = power.
+3. So velocity ↔ **current**, option **(C)**.
+
+### Why not the others
+- **(B)** charge ↔ **displacement**: velocity is its derivative, as current is the derivative of charge. This is the main trap.
+- **(A)** voltage: in the other analogy.
+- **(D)** flux linkage ↔ momentum (Mv ↔ Li).
+
+So power is the key: it must be the same on both sides. This holds for all analogies: heat, water, rotation.
+
+| | "push" | "flow" |
+|---|---|---|
+| electrical | voltage | current |
+| mechanical | force | velocity |
+| rotation | torque | angular speed |
+| water | pressure | flow rate |
+
+A picture: a heavy cart (L) with friction (R) on a spring (1/C). One pushes with F (V). How fast it moves is the current.
+
+If one is asked for the displacement X(s) one divides the velocity by s, as charge = current/s.
 
 ```remember
-**Way, speed ↔ charge, current.**
+F–V: velocity ↔ **current**, displacement ↔ charge.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21281,13 +22643,41 @@ Current. The great trap is (B): that is the displacement.
 ', solution_md = '**Answer: (C) current.**
 
 ### The idea
-The way ↔ charge. How fast it changes: speed ↔ current.
+Mechanical and electrical systems follow the same equations.
 
-### This question
-Current. The great trap is (B): that is the displacement.
+| mechanical | force–voltage | force–current |
+|---|---|---|
+| force F | V | I |
+| velocity | I | V |
+| mass M | **L** | **C** |
+| damper B | R | 1/R |
+| spring K | 1/C | 1/L |
+
+### This question, step by step
+1. Force ↔ voltage.
+2. The product force × velocity = power. The product voltage × current = power.
+3. So velocity ↔ **current**, option **(C)**.
+
+### Why not the others
+- **(B)** charge ↔ **displacement**: velocity is its derivative, as current is the derivative of charge. This is the main trap.
+- **(A)** voltage: in the other analogy.
+- **(D)** flux linkage ↔ momentum (Mv ↔ Li).
+
+So power is the key: it must be the same on both sides. This holds for all analogies: heat, water, rotation.
+
+| | "push" | "flow" |
+|---|---|---|
+| electrical | voltage | current |
+| mechanical | force | velocity |
+| rotation | torque | angular speed |
+| water | pressure | flow rate |
+
+A picture: a heavy cart (L) with friction (R) on a spring (1/C). One pushes with F (V). How fast it moves is the current.
+
+If one is asked for the displacement X(s) one divides the velocity by s, as charge = current/s.
 
 ```remember
-**Way, speed ↔ charge, current.**
+F–V: velocity ↔ **current**, displacement ↔ charge.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21317,13 +22707,33 @@ Current. The great trap is (B): that is the displacement.
 ', '**Answer: (A) $\dfrac{1}{s^2 + 3s + 2}$.**
 
 ### The idea
-The force has three jobs: speed up the mass (s²), beat the damper (s), press the spring.
+Newton: the force must do three things: speed up the mass, overcome the friction, stretch the spring.
 
-### This question
-$1s^2+3s+2$. The great trap is (B): B and K swapped.
+```formula
+$$F = M\ddot x + B\dot x + Kx\ \Rightarrow\ \frac XF = \frac{1}{Ms^2 + Bs + K}$$
+```
+
+### This question, step by step
+1. M = 1, B = 3, K = 2.
+2. **$\dfrac{1}{s^2 + 3s + 2}$**, option **(A)**.
+
+### Why not the others
+- **(B)** B and K exchanged. This is the main trap.
+- **(C)** with s above: this is **velocity** ÷ force.
+- **(D)** turned round: F/X.
+
+Order to keep: M with s² (acceleration), B with s (velocity), K alone (position).
+
+$(s + 1)(s + 2)$: poles −1 and −2: it does not swing: overdamped: $\zeta = \dfrac{3}{2\sqrt2} = 1.06$. With B = 1 it would swing.
+
+At rest: s = 0: $\dfrac12$: with 1 N it moves 0.5 m: just the spring: $\dfrac FK$ ✓.
+
+In general: $\omega_n = \sqrt{\dfrac KM}$, $\zeta = \dfrac{B}{2\sqrt{KM}}$. The electrical brother: $\omega_n = \dfrac{1}{\sqrt{LC}}$, $\zeta = \dfrac R2\sqrt{\dfrac CL}$ ✓.
+
+If gravity acts too, it only shifts the rest position.
 
 ```remember
-**M s² + B s + K.**
+**M s² + B s + K** below.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21331,13 +22741,33 @@ $1s^2+3s+2$. The great trap is (B): B and K swapped.
 ', solution_md = '**Answer: (A) $\dfrac{1}{s^2 + 3s + 2}$.**
 
 ### The idea
-The force has three jobs: speed up the mass (s²), beat the damper (s), press the spring.
+Newton: the force must do three things: speed up the mass, overcome the friction, stretch the spring.
 
-### This question
-$1s^2+3s+2$. The great trap is (B): B and K swapped.
+```formula
+$$F = M\ddot x + B\dot x + Kx\ \Rightarrow\ \frac XF = \frac{1}{Ms^2 + Bs + K}$$
+```
+
+### This question, step by step
+1. M = 1, B = 3, K = 2.
+2. **$\dfrac{1}{s^2 + 3s + 2}$**, option **(A)**.
+
+### Why not the others
+- **(B)** B and K exchanged. This is the main trap.
+- **(C)** with s above: this is **velocity** ÷ force.
+- **(D)** turned round: F/X.
+
+Order to keep: M with s² (acceleration), B with s (velocity), K alone (position).
+
+$(s + 1)(s + 2)$: poles −1 and −2: it does not swing: overdamped: $\zeta = \dfrac{3}{2\sqrt2} = 1.06$. With B = 1 it would swing.
+
+At rest: s = 0: $\dfrac12$: with 1 N it moves 0.5 m: just the spring: $\dfrac FK$ ✓.
+
+In general: $\omega_n = \sqrt{\dfrac KM}$, $\zeta = \dfrac{B}{2\sqrt{KM}}$. The electrical brother: $\omega_n = \dfrac{1}{\sqrt{LC}}$, $\zeta = \dfrac R2\sqrt{\dfrac CL}$ ✓.
+
+If gravity acts too, it only shifts the rest position.
 
 ```remember
-**M s² + B s + K.**
+**M s² + B s + K** below.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21367,13 +22797,34 @@ $1s^2+3s+2$. The great trap is (B): B and K swapped.
 ', '**Answer: (B) a capacitance.**
 
 ### The idea
-A tank stores water, and its level rises as it fills. A capacitor stores charge, and its voltage rises.
+Water and electricity:
 
-### This question
-Capacitance. The great trap is (A): that is the valve.
+| water | electrical |
+|---|---|
+| level (height) | voltage |
+| flow | current |
+| amount | charge |
+| **tank** | **capacitor** |
+| valve, narrow pipe | resistor |
+
+### This question, step by step
+1. A tank stores: capacitance, option **(B)**.
+
+### Why not the others
+- **(A)** resistance: the valve at the outlet. This is the main trap, since both belong to the same picture.
+- **(C)** inductance: the inertia of the water in a long pipe (if one shuts a tap fast, it bangs).
+- **(D)** voltage source: a lake whose level never changes.
+
+Its size: the **area** of the tank: a wide tank rises slowly for the same inflow. $q = A\dfrac{dh}{dt}$ ↔ $i = C\dfrac{dv}{dt}$ ✓.
+
+With a valve R at the bottom: $\dfrac{H}{Q} = \dfrac{R}{1 + sRA}$: first order, time constant R·A: exactly an RC circuit.
+
+Two tanks one behind the other: if the first falls freely into the second, they do not load each other: product of two first-order systems. If they are joined at the bottom by a pipe, they do: as with two RC networks.
+
+Heat works alike: temperature ↔ voltage, a pot of water ↔ capacitor, insulation ↔ resistor.
 
 ```remember
-**Level ↔ voltage, flow ↔ current, valve ↔ R.**
+Stores: **C**. Hinders: R. Inertia: L.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21381,13 +22832,34 @@ Capacitance. The great trap is (A): that is the valve.
 ', solution_md = '**Answer: (B) a capacitance.**
 
 ### The idea
-A tank stores water, and its level rises as it fills. A capacitor stores charge, and its voltage rises.
+Water and electricity:
 
-### This question
-Capacitance. The great trap is (A): that is the valve.
+| water | electrical |
+|---|---|
+| level (height) | voltage |
+| flow | current |
+| amount | charge |
+| **tank** | **capacitor** |
+| valve, narrow pipe | resistor |
+
+### This question, step by step
+1. A tank stores: capacitance, option **(B)**.
+
+### Why not the others
+- **(A)** resistance: the valve at the outlet. This is the main trap, since both belong to the same picture.
+- **(C)** inductance: the inertia of the water in a long pipe (if one shuts a tap fast, it bangs).
+- **(D)** voltage source: a lake whose level never changes.
+
+Its size: the **area** of the tank: a wide tank rises slowly for the same inflow. $q = A\dfrac{dh}{dt}$ ↔ $i = C\dfrac{dv}{dt}$ ✓.
+
+With a valve R at the bottom: $\dfrac{H}{Q} = \dfrac{R}{1 + sRA}$: first order, time constant R·A: exactly an RC circuit.
+
+Two tanks one behind the other: if the first falls freely into the second, they do not load each other: product of two first-order systems. If they are joined at the bottom by a pipe, they do: as with two RC networks.
+
+Heat works alike: temperature ↔ voltage, a pot of water ↔ capacitor, insulation ↔ resistor.
 
 ```remember
-**Level ↔ voltage, flow ↔ current, valve ↔ R.**
+Stores: **C**. Hinders: R. Inertia: L.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21417,13 +22889,29 @@ Capacitance. The great trap is (A): that is the valve.
 ', '**Answer: (B) possibility of instability (oscillation).**
 
 ### The idea
-Feedback gives accuracy, less disturbance, more bandwidth. The price: it can over-correct.
+- **Open loop**: give an order and do not look at the result. Example: a fan regulator, a washing machine with a timer.
+- **Closed loop**: look at the result, compare it with the wish, correct. Example: a refrigerator, a driver on the road.
 
-### This question
-Option (B). The others are weak points of the **open** loop: the great trap.
+### This question, step by step
+1. What can go wrong with feedback that cannot go wrong without? It may correct too strongly or too late, and **swing**. Option **(B)**.
+
+### Why not the others
+- **(A)** accuracy gets better.
+- **(C)** disturbances: gets better.
+- **(D)** bandwidth: gets larger. This is the main trap for those who only learned "gain falls".
+
+So three of the options are advantages turned round. Whoever knows the advantages finds the answer by crossing out.
+
+When does it swing? If the signal comes back after one turn with the **opposite** phase (180° more) and is at least as large as before. Then "minus" has become "plus": it feeds itself. This is what Nyquist and Bode test: gain margin and phase margin say how far one is away from it.
+
+A microphone near the loudspeaker: the howl is such an instability.
+
+Other disadvantages: more parts, higher cost, needs a sensor, lower gain.
+
+Can feedback also save an unstable system? Yes: a broomstick on the palm of the hand, a rocket, a segway. Without looking they fall at once.
 
 ```remember
-**Good feedback needs the right gain.**
+The price of feedback: it **may swing**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21431,13 +22919,29 @@ Option (B). The others are weak points of the **open** loop: the great trap.
 ', solution_md = '**Answer: (B) possibility of instability (oscillation).**
 
 ### The idea
-Feedback gives accuracy, less disturbance, more bandwidth. The price: it can over-correct.
+- **Open loop**: give an order and do not look at the result. Example: a fan regulator, a washing machine with a timer.
+- **Closed loop**: look at the result, compare it with the wish, correct. Example: a refrigerator, a driver on the road.
 
-### This question
-Option (B). The others are weak points of the **open** loop: the great trap.
+### This question, step by step
+1. What can go wrong with feedback that cannot go wrong without? It may correct too strongly or too late, and **swing**. Option **(B)**.
+
+### Why not the others
+- **(A)** accuracy gets better.
+- **(C)** disturbances: gets better.
+- **(D)** bandwidth: gets larger. This is the main trap for those who only learned "gain falls".
+
+So three of the options are advantages turned round. Whoever knows the advantages finds the answer by crossing out.
+
+When does it swing? If the signal comes back after one turn with the **opposite** phase (180° more) and is at least as large as before. Then "minus" has become "plus": it feeds itself. This is what Nyquist and Bode test: gain margin and phase margin say how far one is away from it.
+
+A microphone near the loudspeaker: the howl is such an instability.
+
+Other disadvantages: more parts, higher cost, needs a sensor, lower gain.
+
+Can feedback also save an unstable system? Yes: a broomstick on the palm of the hand, a rocket, a segway. Without looking they fall at once.
 
 ```remember
-**Good feedback needs the right gain.**
+The price of feedback: it **may swing**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21467,13 +22971,39 @@ Option (B). The others are weak points of the **open** loop: the great trap.
 ', '**Answer: (A) $\dfrac{2}{(s + 1)^2 + 4}$.**
 
 ### The idea
-The factor $e^{-t}$ moves everything: write s + 1 instead of s.
+| f(t), from t = 0 | F(s) |
+|---|---|
+| impulse | 1 |
+| step | 1/s |
+| ramp t | 1/s² |
+| $e^{-at}$ | 1/(s + a) |
+| sin ωt | ω/(s² + ω²) |
+| cos ωt | s/(s² + ω²) |
 
-### This question
-Sine: $\dfrac{2}{s^2+4}$, moved: option (A). The great traps: (B) is the cosine, (D) grows.
+A factor $e^{-at}$ in time: replace s by **s + a**.
+
+### This question, step by step
+1. $\sin2t \to \dfrac{2}{s^2 + 4}$.
+2. Factor $e^{-t}$: replace s by s + 1.
+3. **$\dfrac{2}{(s + 1)^2 + 4}$**, option **(A)**.
+
+### Why not the others
+- **(B)** s + 1 above: the damped **cosine**. This is the main trap.
+- **(C)** the damping forgotten.
+- **(D)** s − 1: a growing sine.
+
+Multiplied out: $\dfrac{2}{s^2 + 2s + 5}$. In exams one mostly meets this form and must go backwards: complete the square: $s^2 + 2s + 5 = (s + 1)^2 + 4$: so damping 1, frequency 2.
+
+Poles: −1 ± j2: real part = damping, imaginary part = frequency ✓.
+
+As a system of second order: $\omega_n = \sqrt5$, $\zeta = \dfrac{1}{\sqrt5} = 0.45$.
+
+If a number does not fit: $\dfrac{6}{s^2 + 2s + 5} = 3\times\dfrac{2}{\ldots}$: so $3e^{-t}\sin2t$.
+
+And with $\dfrac{s + 3}{s^2 + 2s + 5}$: write s + 3 = (s + 1) + 2: cosine + sine: $e^{-t}(\cos2t + \sin2t)$. This trick is needed every year.
 
 ```remember
-**e^(−at) in time: s → s + a.**
+$e^{-at}$: every **s → s + a**, above and below.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21481,13 +23011,39 @@ Sine: $\dfrac{2}{s^2+4}$, moved: option (A). The great traps: (B) is the cosine,
 ', solution_md = '**Answer: (A) $\dfrac{2}{(s + 1)^2 + 4}$.**
 
 ### The idea
-The factor $e^{-t}$ moves everything: write s + 1 instead of s.
+| f(t), from t = 0 | F(s) |
+|---|---|
+| impulse | 1 |
+| step | 1/s |
+| ramp t | 1/s² |
+| $e^{-at}$ | 1/(s + a) |
+| sin ωt | ω/(s² + ω²) |
+| cos ωt | s/(s² + ω²) |
 
-### This question
-Sine: $\dfrac{2}{s^2+4}$, moved: option (A). The great traps: (B) is the cosine, (D) grows.
+A factor $e^{-at}$ in time: replace s by **s + a**.
+
+### This question, step by step
+1. $\sin2t \to \dfrac{2}{s^2 + 4}$.
+2. Factor $e^{-t}$: replace s by s + 1.
+3. **$\dfrac{2}{(s + 1)^2 + 4}$**, option **(A)**.
+
+### Why not the others
+- **(B)** s + 1 above: the damped **cosine**. This is the main trap.
+- **(C)** the damping forgotten.
+- **(D)** s − 1: a growing sine.
+
+Multiplied out: $\dfrac{2}{s^2 + 2s + 5}$. In exams one mostly meets this form and must go backwards: complete the square: $s^2 + 2s + 5 = (s + 1)^2 + 4$: so damping 1, frequency 2.
+
+Poles: −1 ± j2: real part = damping, imaginary part = frequency ✓.
+
+As a system of second order: $\omega_n = \sqrt5$, $\zeta = \dfrac{1}{\sqrt5} = 0.45$.
+
+If a number does not fit: $\dfrac{6}{s^2 + 2s + 5} = 3\times\dfrac{2}{\ldots}$: so $3e^{-t}\sin2t$.
+
+And with $\dfrac{s + 3}{s^2 + 2s + 5}$: write s + 3 = (s + 1) + 2: cosine + sine: $e^{-t}(\cos2t + \sin2t)$. This trick is needed every year.
 
 ```remember
-**e^(−at) in time: s → s + a.**
+$e^{-at}$: every **s → s + a**, above and below.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21517,13 +23073,31 @@ Sine: $\dfrac{2}{s^2+4}$, moved: option (A). The great traps: (B) is the cosine,
 ', '**Answer: (C) 4.**
 
 ### The idea
-The very beginning in time = very large s.
+**Initial value theorem**: with what does f begin? Look at very large s.
 
-### This question
-$\dfrac{4s^2+s}{s^2+\dots} \to 4$. The great trap is (B) 0.2: s = 0 put into F.
+```formula
+$$f(0^+) = \lim_{s\to\infty}s\,F(s)$$
+```
+
+### This question, step by step
+1. $sF = \dfrac{4s^2 + s}{s^2 + 2s + 5}$.
+2. For large s only the highest powers count: $\dfrac{4s^2}{s^2} = $ **4**, option **(C)**.
+
+### Why not the others
+- **(B) 0.2** is F(0) = $\dfrac15$: the area. This is the main trap: s = 0 instead of ∞.
+- **(A) 0** is the **final** value (s → 0 of sF).
+- **(D)** infinite no.
+
+Large s and small times belong together, as do small s and large times. (High frequency = fast = the first moment.)
+
+A rule without calculation: is the degree above one lower than below? Then f(0⁺) = ratio of the leading numbers. Two lower: 0. Equal: there is an impulse at the start.
+
+Test in time: $\dfrac{4(s + 1) - 3}{(s + 1)^2 + 4}$: $e^{-t}(4\cos2t - 1.5\sin2t)$: at 0: 4 ✓.
+
+The slope at the beginning can be found too: $\lim s(sF - f(0))$: here −7.
 
 ```remember
-**Start: s → ∞. End: s → 0.**
+Beginning: **s → ∞**. End: s → 0.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21531,13 +23105,31 @@ $\dfrac{4s^2+s}{s^2+\dots} \to 4$. The great trap is (B) 0.2: s = 0 put into F.
 ', solution_md = '**Answer: (C) 4.**
 
 ### The idea
-The very beginning in time = very large s.
+**Initial value theorem**: with what does f begin? Look at very large s.
 
-### This question
-$\dfrac{4s^2+s}{s^2+\dots} \to 4$. The great trap is (B) 0.2: s = 0 put into F.
+```formula
+$$f(0^+) = \lim_{s\to\infty}s\,F(s)$$
+```
+
+### This question, step by step
+1. $sF = \dfrac{4s^2 + s}{s^2 + 2s + 5}$.
+2. For large s only the highest powers count: $\dfrac{4s^2}{s^2} = $ **4**, option **(C)**.
+
+### Why not the others
+- **(B) 0.2** is F(0) = $\dfrac15$: the area. This is the main trap: s = 0 instead of ∞.
+- **(A) 0** is the **final** value (s → 0 of sF).
+- **(D)** infinite no.
+
+Large s and small times belong together, as do small s and large times. (High frequency = fast = the first moment.)
+
+A rule without calculation: is the degree above one lower than below? Then f(0⁺) = ratio of the leading numbers. Two lower: 0. Equal: there is an impulse at the start.
+
+Test in time: $\dfrac{4(s + 1) - 3}{(s + 1)^2 + 4}$: $e^{-t}(4\cos2t - 1.5\sin2t)$: at 0: 4 ✓.
+
+The slope at the beginning can be found too: $\lim s(sF - f(0))$: here −7.
 
 ```remember
-**Start: s → ∞. End: s → 0.**
+Beginning: **s → ∞**. End: s → 0.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21567,13 +23159,29 @@ $\dfrac{4s^2+s}{s^2+\dots} \to 4$. The great trap is (B) 0.2: s = 0 put into F.
 ', '**Answer: (B) linear and time-invariant.**
 
 ### The idea
-Double input, double output; and tomorrow the same as today. Only then one formula describes it for all inputs.
+**Transfer function**: output ÷ input in the s-world, for a system that starts from rest. Each derivative becomes a factor s.
 
-### This question
-Option (B). The great trap is (D): unstable systems have one, too.
+- **poles**: zeros of the denominator. They decide how the system moves by itself.
+- **zeros**: zeros of the numerator.
+
+"Output ÷ input" makes sense only if this ratio is always the same: whatever the size of the input (linear) and whenever it comes (time-invariant).
+
+### This question, step by step
+1. **Linear and time-invariant**, option **(B)**.
+
+### Why not the others
+- **(A)** non-linear: with twice the input something other than twice the output comes: no fixed ratio.
+- **(C)** time-varying: today another ratio than tomorrow.
+- **(D)** unstable: this is the main trap for those who think it over: unstable systems have transfer functions too: $\dfrac{1}{s - 1}$. But the function is not defined "only" for them.
+
+A third condition: starts from rest. If the capacitor is charged, a part of the output does not come from the input.
+
+What does one do with a non-linear system, for example a pendulum or a diode? One looks at small movements around a working point. There it is nearly linear, and gets a transfer function. So one can use the methods all the same, near this point.
+
+What the transfer function does not show: inner states which are not connected with input or output. For this one needs the state-space form. It also handles several inputs and initial values.
 
 ```remember
-**LTI, start values zero.**
+Transfer function: **LTI**, from rest.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21581,13 +23189,29 @@ Option (B). The great trap is (D): unstable systems have one, too.
 ', solution_md = '**Answer: (B) linear and time-invariant.**
 
 ### The idea
-Double input, double output; and tomorrow the same as today. Only then one formula describes it for all inputs.
+**Transfer function**: output ÷ input in the s-world, for a system that starts from rest. Each derivative becomes a factor s.
 
-### This question
-Option (B). The great trap is (D): unstable systems have one, too.
+- **poles**: zeros of the denominator. They decide how the system moves by itself.
+- **zeros**: zeros of the numerator.
+
+"Output ÷ input" makes sense only if this ratio is always the same: whatever the size of the input (linear) and whenever it comes (time-invariant).
+
+### This question, step by step
+1. **Linear and time-invariant**, option **(B)**.
+
+### Why not the others
+- **(A)** non-linear: with twice the input something other than twice the output comes: no fixed ratio.
+- **(C)** time-varying: today another ratio than tomorrow.
+- **(D)** unstable: this is the main trap for those who think it over: unstable systems have transfer functions too: $\dfrac{1}{s - 1}$. But the function is not defined "only" for them.
+
+A third condition: starts from rest. If the capacitor is charged, a part of the output does not come from the input.
+
+What does one do with a non-linear system, for example a pendulum or a diode? One looks at small movements around a working point. There it is nearly linear, and gets a transfer function. So one can use the methods all the same, near this point.
+
+What the transfer function does not show: inner states which are not connected with input or output. For this one needs the state-space form. It also handles several inputs and initial values.
 
 ```remember
-**LTI, start values zero.**
+Transfer function: **LTI**, from rest.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21617,13 +23241,31 @@ Option (B). The great trap is (D): unstable systems have one, too.
 ', '**Answer: (B) $-2$ and $-3$.**
 
 ### The idea
-Closing the loop moves the poles: $1+G = 0$.
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-$s^2+5s+6 = 0$. The great trap is (A): the open-loop poles.
+In words: forward path ÷ (1 + everything once round the loop).
+
+The poles of the closed loop are the solutions of $1 + G = 0$: below plus above = 0.
+
+### This question, step by step
+1. $s(s + 5) + 6 = s^2 + 5s + 6$.
+2. $(s + 2)(s + 3)$: **−2 and −3**, option **(B)**.
+
+### Why not the others
+- **(A)** 0 and −5: the **open** loop. This is the main trap.
+- **(C)** −1 and −6: product 6, but sum 7.
+- **(D)** right half: signs.
+
+So the feedback has moved the poles: 0 → −2, −5 → −3. The integrator at 0 (only marginal) has become a stable pole. The sum stays −5: what one wins, the other loses.
+
+With other numbers instead of 6 one gets the root locus: K = 6.25: both meet at −2.5. For K above that: $-2.5 \pm j\ldots$: it swings. So with K = 6 it is just before that point: ζ slightly above 1: $\dfrac{5}{2\sqrt6} = 1.02$.
+
+$T = \dfrac{6}{s^2 + 5s + 6}$: dc gain 1: no steady error ✓ (type 1).
 
 ```remember
-**Bottom + top = 0.**
+Closed loop: **denominator + numerator = 0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21631,13 +23273,31 @@ $s^2+5s+6 = 0$. The great trap is (A): the open-loop poles.
 ', solution_md = '**Answer: (B) $-2$ and $-3$.**
 
 ### The idea
-Closing the loop moves the poles: $1+G = 0$.
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-$s^2+5s+6 = 0$. The great trap is (A): the open-loop poles.
+In words: forward path ÷ (1 + everything once round the loop).
+
+The poles of the closed loop are the solutions of $1 + G = 0$: below plus above = 0.
+
+### This question, step by step
+1. $s(s + 5) + 6 = s^2 + 5s + 6$.
+2. $(s + 2)(s + 3)$: **−2 and −3**, option **(B)**.
+
+### Why not the others
+- **(A)** 0 and −5: the **open** loop. This is the main trap.
+- **(C)** −1 and −6: product 6, but sum 7.
+- **(D)** right half: signs.
+
+So the feedback has moved the poles: 0 → −2, −5 → −3. The integrator at 0 (only marginal) has become a stable pole. The sum stays −5: what one wins, the other loses.
+
+With other numbers instead of 6 one gets the root locus: K = 6.25: both meet at −2.5. For K above that: $-2.5 \pm j\ldots$: it swings. So with K = 6 it is just before that point: ζ slightly above 1: $\dfrac{5}{2\sqrt6} = 1.02$.
+
+$T = \dfrac{6}{s^2 + 5s + 6}$: dc gain 1: no steady error ✓ (type 1).
 
 ```remember
-**Bottom + top = 0.**
+Closed loop: **denominator + numerator = 0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21667,13 +23327,38 @@ $s^2+5s+6 = 0$. The great trap is (A): the open-loop poles.
 ', '**Answer: (C) a sustained oscillation at 3 rad/s.**
 
 ### The idea
-Left: dies. Right: grows. On the axis: goes on for ever.
+Where is the pole?
 
-### This question
-ω = 3. The great trap is (B): that needs a positive real part.
+| place | own movement |
+|---|---|
+| left half | dies out: stable |
+| on the axis | stays: marginal |
+| right half | grows: unstable |
+
+The real part tells how fast, the imaginary part the frequency.
+
+### This question, step by step
+1. Poles on the imaginary axis: no real part: no damping, no growing.
+2. Frequency 3 rad/s: $A\sin(3t + \phi)$ for ever.
+3. Option **(C)**.
+
+### Why not the others
+- **(B)** growing: a pole pair in the right half, **or** a double pair on the axis. This is the main trap.
+- **(A)** decaying: left half.
+- **(D)** constant: pole at the origin.
+
+Denominator: $s^2 + 9$. An example: L and C without resistance: energy goes back and forth for ever. Or a pendulum in empty space.
+
+Marginally stable: the own movement stays limited. But in the BIBO sense it is **not** stable: if one pushes it exactly with 3 rad/s, the swing grows and grows: resonance: $t\sin3t$. Soldiers on a bridge must not march in step.
+
+How large the swing is, is decided by the start.
+
+In Routh one recognises this case by a row of zeros. In the root locus: where the branch crosses the axis: there one reads the gain at the limit and the frequency.
+
+Period: $\dfrac{2\pi}{3} = 2.1$ s.
 
 ```remember
-**Real part: dying or growing. Imaginary part: how fast it swings.**
+On the axis: **swings for ever**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21681,13 +23366,38 @@ Left: dies. Right: grows. On the axis: goes on for ever.
 ', solution_md = '**Answer: (C) a sustained oscillation at 3 rad/s.**
 
 ### The idea
-Left: dies. Right: grows. On the axis: goes on for ever.
+Where is the pole?
 
-### This question
-ω = 3. The great trap is (B): that needs a positive real part.
+| place | own movement |
+|---|---|
+| left half | dies out: stable |
+| on the axis | stays: marginal |
+| right half | grows: unstable |
+
+The real part tells how fast, the imaginary part the frequency.
+
+### This question, step by step
+1. Poles on the imaginary axis: no real part: no damping, no growing.
+2. Frequency 3 rad/s: $A\sin(3t + \phi)$ for ever.
+3. Option **(C)**.
+
+### Why not the others
+- **(B)** growing: a pole pair in the right half, **or** a double pair on the axis. This is the main trap.
+- **(A)** decaying: left half.
+- **(D)** constant: pole at the origin.
+
+Denominator: $s^2 + 9$. An example: L and C without resistance: energy goes back and forth for ever. Or a pendulum in empty space.
+
+Marginally stable: the own movement stays limited. But in the BIBO sense it is **not** stable: if one pushes it exactly with 3 rad/s, the swing grows and grows: resonance: $t\sin3t$. Soldiers on a bridge must not march in step.
+
+How large the swing is, is decided by the start.
+
+In Routh one recognises this case by a row of zeros. In the root locus: where the branch crosses the axis: there one reads the gain at the limit and the frequency.
+
+Period: $\dfrac{2\pi}{3} = 2.1$ s.
 
 ```remember
-**Real part: dying or growing. Imaginary part: how fast it swings.**
+On the axis: **swings for ever**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21717,13 +23427,33 @@ Left: dies. Right: grows. On the axis: goes on for ever.
 ', '**Answer: (B) $\dfrac{2s + 3}{(s + 1)(s + 2)}$.**
 
 ### The idea
-Side by side: add.
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-$(s+2)+(s+1) = 2s+3$. The great trap is (A): the product.
+In words: forward path ÷ (1 + everything once round the loop).
+
+### This question, step by step
+1. Parallel: add.
+2. $\dfrac{1}{s + 1} + \dfrac{1}{s + 2} = \dfrac{(s + 2) + (s + 1)}{(s + 1)(s + 2)}$.
+3. **$\dfrac{2s + 3}{(s + 1)(s + 2)}$**, option **(B)**.
+
+### Why not the others
+- **(A)** the product: series. This is the main trap.
+- **(C)** and **(D)** add below: like school children who add fractions in the wrong way.
+
+Test at s = 0: $1 + \frac12 = 1.5$. (B): $\dfrac32$ ✓. (A): 0.5. (C): 0.67. (D): 0.33. Putting in s = 0 decides everything in five seconds.
+
+What do we see? The poles stay −1 and −2. But a **zero** has appeared: at −1.5, which none of the two had. So zeros come from parallel ways: the two answers cancel each other for a certain input.
+
+In time: $e^{-t} + e^{-2t}$ ✓.
+
+If the signs differed (one path subtracted): $\dfrac{1}{(s + 1)(s + 2)}$: no zero. With other strengths the zero may even move into the right half: non-minimum phase systems are often made of two competing ways.
+
+A PID controller is three blocks in parallel: $K_p + \dfrac{K_i}{s} + K_ds$.
 
 ```remember
-**Adding brings a zero: here −1.5, between the poles.**
+Test with **s = 0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21731,13 +23461,33 @@ $(s+2)+(s+1) = 2s+3$. The great trap is (A): the product.
 ', solution_md = '**Answer: (B) $\dfrac{2s + 3}{(s + 1)(s + 2)}$.**
 
 ### The idea
-Side by side: add.
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-$(s+2)+(s+1) = 2s+3$. The great trap is (A): the product.
+In words: forward path ÷ (1 + everything once round the loop).
+
+### This question, step by step
+1. Parallel: add.
+2. $\dfrac{1}{s + 1} + \dfrac{1}{s + 2} = \dfrac{(s + 2) + (s + 1)}{(s + 1)(s + 2)}$.
+3. **$\dfrac{2s + 3}{(s + 1)(s + 2)}$**, option **(B)**.
+
+### Why not the others
+- **(A)** the product: series. This is the main trap.
+- **(C)** and **(D)** add below: like school children who add fractions in the wrong way.
+
+Test at s = 0: $1 + \frac12 = 1.5$. (B): $\dfrac32$ ✓. (A): 0.5. (C): 0.67. (D): 0.33. Putting in s = 0 decides everything in five seconds.
+
+What do we see? The poles stay −1 and −2. But a **zero** has appeared: at −1.5, which none of the two had. So zeros come from parallel ways: the two answers cancel each other for a certain input.
+
+In time: $e^{-t} + e^{-2t}$ ✓.
+
+If the signs differed (one path subtracted): $\dfrac{1}{(s + 1)(s + 2)}$: no zero. With other strengths the zero may even move into the right half: non-minimum phase systems are often made of two competing ways.
+
+A PID controller is three blocks in parallel: $K_p + \dfrac{K_i}{s} + K_ds$.
 
 ```remember
-**Adding brings a zero: here −1.5, between the poles.**
+Test with **s = 0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21767,13 +23517,30 @@ $(s+2)+(s+1) = 2s+3$. The great trap is (A): the product.
 ', '**Answer: (B) $\dfrac1G$.**
 
 ### The idea
-Behind the block the signal is G times larger. The branch wants the old one.
+When a point is moved past a block G, the signals must stay the same as before. So ask: does the moved line now get a G **too much** or **too little**? Too much: put in 1/G. Too little: put in G.
 
-### This question
-Divide by G. The great trap is (A).
+### This question, step by step
+1. Before: the line took the signal X **before** G.
+2. After: it takes G·X: one G too much.
+3. Cancel: **$\dfrac1G$**, option **(B)**.
+
+### Why not the others
+- **(A)** G: right for the other direction (output → input). This is the main trap.
+- **(D)** no change: only allowed if there is no block between.
+- **(C)** no.
+
+Test: before: X. After: $G\,X\times\dfrac1G = X$ ✓.
+
+When does one need this? If two loops cross each other: one begins inside the other. As long as they cross, no loop can be closed. So one moves a take-off or a summing point, until one loop lies completely inside the other. Then: inner loop first, then the outer one.
+
+In most exam questions one move is enough. If more are needed, Mason is faster.
+
+Which direction is better? Take the one that brings the point next to one of its own kind (take-off to take-off, summing to summing). These can then be exchanged or put together.
+
+Never carry a take-off point across a summing point: the signal there is another one.
 
 ```remember
-**Always ask: what did the branch carry before?**
+Take-off to the output side: **1/G**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21781,13 +23548,30 @@ Divide by G. The great trap is (A).
 ', solution_md = '**Answer: (B) $\dfrac1G$.**
 
 ### The idea
-Behind the block the signal is G times larger. The branch wants the old one.
+When a point is moved past a block G, the signals must stay the same as before. So ask: does the moved line now get a G **too much** or **too little**? Too much: put in 1/G. Too little: put in G.
 
-### This question
-Divide by G. The great trap is (A).
+### This question, step by step
+1. Before: the line took the signal X **before** G.
+2. After: it takes G·X: one G too much.
+3. Cancel: **$\dfrac1G$**, option **(B)**.
+
+### Why not the others
+- **(A)** G: right for the other direction (output → input). This is the main trap.
+- **(D)** no change: only allowed if there is no block between.
+- **(C)** no.
+
+Test: before: X. After: $G\,X\times\dfrac1G = X$ ✓.
+
+When does one need this? If two loops cross each other: one begins inside the other. As long as they cross, no loop can be closed. So one moves a take-off or a summing point, until one loop lies completely inside the other. Then: inner loop first, then the outer one.
+
+In most exam questions one move is enough. If more are needed, Mason is faster.
+
+Which direction is better? Take the one that brings the point next to one of its own kind (take-off to take-off, summing to summing). These can then be exchanged or put together.
+
+Never carry a take-off point across a summing point: the signal there is another one.
 
 ```remember
-**Always ask: what did the branch carry before?**
+Take-off to the output side: **1/G**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21817,13 +23601,32 @@ Divide by G. The great trap is (A).
 ', '**Answer: (A) $\dfrac{4}{s + 6}$.**
 
 ### The idea
-From the inside outwards.
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-Inner: $\dfrac{1}{s+2}$. Times 4, closed: $\dfrac{4}{s+2+4}$. The great trap is (B): the outer loop forgotten.
+In words: forward path ÷ (1 + everything once round the loop).
+
+Two loops, one inside the other. Work from the inside out.
+
+### This question, step by step
+1. Inner loop: $\dfrac{1/s}{1 + 2/s} = \dfrac{1}{s + 2}$.
+2. Times 4: $\dfrac{4}{s + 2}$.
+3. Outer: N/(D + N): **$\dfrac{4}{s + 6}$**, option **(A)**.
+
+### Why not the others
+- **(B)** $\dfrac{4}{s + 2}$ stops before the outer loop. This is the main trap.
+- **(C)** $\dfrac{4}{s + 4}$ forgets the inner one.
+- **(D)** two powers of s: there is only one integrator, so order 1.
+
+By Mason in one line: forward $\dfrac4s$, loops $-\dfrac2s$ and $-\dfrac4s$: $\dfrac{4/s}{1 + 6/s} = \dfrac{4}{s + 6}$ ✓.
+
+What did each loop do? Pole: 0 (integrator) → −2 → −6. Each negative feedback moves the pole further left: faster. Time constant from ∞ to ½ s to 0.17 s.
+
+Dc gain: $\dfrac46 = 0.67$: the inner loop has destroyed the integrating property: so now there is a steady error of 33%. Without the inner loop it would be zero. A good example that not every feedback is an advantage.
 
 ```remember
-**Each loop moves the pole further left.**
+From the **inside** out. Then N/(N + D).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'ct1-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21831,13 +23634,32 @@ Inner: $\dfrac{1}{s+2}$. Times 4, closed: $\dfrac{4}{s+2+4}$. The great trap is 
 ', solution_md = '**Answer: (A) $\dfrac{4}{s + 6}$.**
 
 ### The idea
-From the inside outwards.
+- in **series**: multiply
+- in **parallel**: add
+- **negative feedback**: $\dfrac{G}{1 + GH}$, positive: $\dfrac{G}{1 - GH}$
 
-### This question
-Inner: $\dfrac{1}{s+2}$. Times 4, closed: $\dfrac{4}{s+2+4}$. The great trap is (B): the outer loop forgotten.
+In words: forward path ÷ (1 + everything once round the loop).
+
+Two loops, one inside the other. Work from the inside out.
+
+### This question, step by step
+1. Inner loop: $\dfrac{1/s}{1 + 2/s} = \dfrac{1}{s + 2}$.
+2. Times 4: $\dfrac{4}{s + 2}$.
+3. Outer: N/(D + N): **$\dfrac{4}{s + 6}$**, option **(A)**.
+
+### Why not the others
+- **(B)** $\dfrac{4}{s + 2}$ stops before the outer loop. This is the main trap.
+- **(C)** $\dfrac{4}{s + 4}$ forgets the inner one.
+- **(D)** two powers of s: there is only one integrator, so order 1.
+
+By Mason in one line: forward $\dfrac4s$, loops $-\dfrac2s$ and $-\dfrac4s$: $\dfrac{4/s}{1 + 6/s} = \dfrac{4}{s + 6}$ ✓.
+
+What did each loop do? Pole: 0 (integrator) → −2 → −6. Each negative feedback moves the pole further left: faster. Time constant from ∞ to ½ s to 0.17 s.
+
+Dc gain: $\dfrac46 = 0.67$: the inner loop has destroyed the integrating property: so now there is a steady error of 33%. Without the inner loop it would be zero. A good example that not every feedback is an advantage.
 
 ```remember
-**Each loop moves the pole further left.**
+From the **inside** out. Then N/(N + D).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'ct1-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21867,13 +23689,34 @@ Inner: $\dfrac{1}{s+2}$. Times 4, closed: $\dfrac{4}{s+2+4}$. The great trap is 
 ', '**Answer: (A) 1.**
 
 ### The idea
-Several paths: add them on top.
+**Mason**: a formula for any signal flow graph, without redrawing.
 
-### This question
-$\dfrac{2+3}{1+4} = 1$. The great trap is (C): the loop with the wrong sign.
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta},\qquad \Delta = 1 - \sum L + \sum(\text{products of 2 loops that do not touch}) - \ldots$$
+```
+
+$\Delta_k$: Δ with only those loops that do **not** touch the path k.
+
+### This question, step by step
+1. $\Delta = 1 - (-4) = 5$.
+2. The loop touches both paths: $\Delta_1 = \Delta_2 = 1$.
+3. $T = \dfrac{2 + 3}{5} = $ **1**, option **(A)**.
+
+### Why not the others
+- **(C)** $-\dfrac53$: $\Delta = 1 - 4 = -3$: the sign of the loop wrong. This is the main trap.
+- **(B)** $\dfrac53$ the same without sign.
+- **(D) 5** forgets the loop.
+
+Two paths: two ways for the signal from the input to the output. They are added, as blocks in parallel.
+
+If the loop touched only path 1: $\Delta_2 = 1 - (-4) = 5$: $T = \dfrac{2\times1 + 3\times5}{5} = 3.4$. So one must look at each path separately.
+
+How to find all paths: start at the input, follow the arrows, never visit a node twice. How to find all loops: start at a node, come back to it, visit no other node twice.
+
+A safe order: 1. paths, 2. loops, 3. which loops do not touch each other, 4. Δ, 5. Δ_k, 6. put in.
 
 ```remember
-**Δ = 1 − L.**
+**Add** the paths, one Δ below.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21881,13 +23724,34 @@ $\dfrac{2+3}{1+4} = 1$. The great trap is (C): the loop with the wrong sign.
 ', solution_md = '**Answer: (A) 1.**
 
 ### The idea
-Several paths: add them on top.
+**Mason**: a formula for any signal flow graph, without redrawing.
 
-### This question
-$\dfrac{2+3}{1+4} = 1$. The great trap is (C): the loop with the wrong sign.
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta},\qquad \Delta = 1 - \sum L + \sum(\text{products of 2 loops that do not touch}) - \ldots$$
+```
+
+$\Delta_k$: Δ with only those loops that do **not** touch the path k.
+
+### This question, step by step
+1. $\Delta = 1 - (-4) = 5$.
+2. The loop touches both paths: $\Delta_1 = \Delta_2 = 1$.
+3. $T = \dfrac{2 + 3}{5} = $ **1**, option **(A)**.
+
+### Why not the others
+- **(C)** $-\dfrac53$: $\Delta = 1 - 4 = -3$: the sign of the loop wrong. This is the main trap.
+- **(B)** $\dfrac53$ the same without sign.
+- **(D) 5** forgets the loop.
+
+Two paths: two ways for the signal from the input to the output. They are added, as blocks in parallel.
+
+If the loop touched only path 1: $\Delta_2 = 1 - (-4) = 5$: $T = \dfrac{2\times1 + 3\times5}{5} = 3.4$. So one must look at each path separately.
+
+How to find all paths: start at the input, follow the arrows, never visit a node twice. How to find all loops: start at a node, come back to it, visit no other node twice.
+
+A safe order: 1. paths, 2. loops, 3. which loops do not touch each other, 4. Δ, 5. Δ_k, 6. put in.
 
 ```remember
-**Δ = 1 − L.**
+**Add** the paths, one Δ below.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21917,13 +23781,30 @@ $\dfrac{2+3}{1+4} = 1$. The great trap is (C): the loop with the wrong sign.
 ', '**Answer: (A) removing the loops that touch the k-th forward path.**
 
 ### The idea
-A loop that touches the path is already "used" by it. Only the others remain.
+**Mason**: a formula for any signal flow graph, without redrawing.
 
-### This question
-Option (A). The great trap is (B): just the opposite.
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta},\qquad \Delta = 1 - \sum L + \sum(\text{products of 2 loops that do not touch}) - \ldots$$
+```
+
+$\Delta_k$: Δ with only those loops that do **not** touch the path k.
+
+### This question, step by step
+1. Take Δ. Cross out every loop that **touches** the path k. What is left is $\Delta_k$.
+2. Option **(A)**.
+
+### Why not the others
+- **(B)** keeps the touching ones: just the other way round. This is the main trap.
+- **(C)** and **(D)** no.
+
+If all loops touch the path (as in most exam graphs), only the 1 is left: $\Delta_k = 1$.
+
+Why this correction? A loop that has nothing to do with a path should not weaken it. By multiplying above with the same factor that stands below, this loop cancels for this path. Example: one path, one loop, not touching: $T = \dfrac{P(1 - L)}{1 - L} = P$ ✓: the loop has no influence.
+
+An example with two paths: path 1 passes nodes 1-2-3-4, path 2 goes 1-4 directly. Loop at 2-3. It touches path 1, not path 2. $\Delta_1 = 1$, $\Delta_2 = 1 - L$. $T = \dfrac{P_1 + P_2(1 - L)}{1 - L} = \dfrac{P_1}{1 - L} + P_2$ ✓: exactly what one expects from two parallel ways.
 
 ```remember
-**All loops touch: Δₖ = 1.** The usual case.
+$\Delta_k$: only loops **away from** the path.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21931,13 +23812,30 @@ Option (A). The great trap is (B): just the opposite.
 ', solution_md = '**Answer: (A) removing the loops that touch the k-th forward path.**
 
 ### The idea
-A loop that touches the path is already "used" by it. Only the others remain.
+**Mason**: a formula for any signal flow graph, without redrawing.
 
-### This question
-Option (A). The great trap is (B): just the opposite.
+```formula
+$$T = \frac{\sum P_k\Delta_k}{\Delta},\qquad \Delta = 1 - \sum L + \sum(\text{products of 2 loops that do not touch}) - \ldots$$
+```
+
+$\Delta_k$: Δ with only those loops that do **not** touch the path k.
+
+### This question, step by step
+1. Take Δ. Cross out every loop that **touches** the path k. What is left is $\Delta_k$.
+2. Option **(A)**.
+
+### Why not the others
+- **(B)** keeps the touching ones: just the other way round. This is the main trap.
+- **(C)** and **(D)** no.
+
+If all loops touch the path (as in most exam graphs), only the 1 is left: $\Delta_k = 1$.
+
+Why this correction? A loop that has nothing to do with a path should not weaken it. By multiplying above with the same factor that stands below, this loop cancels for this path. Example: one path, one loop, not touching: $T = \dfrac{P(1 - L)}{1 - L} = P$ ✓: the loop has no influence.
+
+An example with two paths: path 1 passes nodes 1-2-3-4, path 2 goes 1-4 directly. Loop at 2-3. It touches path 1, not path 2. $\Delta_1 = 1$, $\Delta_2 = 1 - L$. $T = \dfrac{P_1 + P_2(1 - L)}{1 - L} = \dfrac{P_1}{1 - L} + P_2$ ✓: exactly what one expects from two parallel ways.
 
 ```remember
-**All loops touch: Δₖ = 1.** The usual case.
+$\Delta_k$: only loops **away from** the path.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21967,13 +23865,30 @@ Option (A). The great trap is (B): just the opposite.
 ', '**Answer: (C) 2 %.**
 
 ### The idea
-Only $\dfrac{1}{1+GH}$ of the change gets through.
+Negative feedback gives away gain. In return it makes everything steadier, by the factor $1 + GH$: less sensitive, wider bandwidth, less influence of disturbances.
 
-### This question
-$\dfrac{20}{10} = 2\%$. The great trap is (A).
+```formula
+$$S_G^T = \frac{1}{1 + GH}$$
+```
+
+### This question, step by step
+1. $GH = 1000\times0.009 = 9$. $1 + GH = 10$.
+2. Ten times less: $\dfrac{20\%}{10} = $ **2%**, option **(C)**.
+
+### Why not the others
+- **(A) 20%** without feedback. This is the main trap.
+- **(D) 0.2%** takes GH = 99. **(B) 10%** no.
+
+Exactly: G = 800: $\dfrac{800}{1 + 7.2} = 97.56$ against 100: −2.44%. For such large changes the simple rule is only roughly right. "About" in the question allows it, and 2 is by far the nearest.
+
+If an exact number is asked in a GATE NAT, calculate both values directly.
+
+So one gives away gain (1000 → 100) and gets steadiness: an ageing transistor, a warm day, another supply voltage: hardly any effect. This was the idea of Harold Black in 1927: telephone lines across America needed hundreds of amplifiers in a row. Without feedback their small changes multiplied to chaos.
+
+How large must the loop gain be for 0.5%? $\dfrac{20}{0.5} = 40$: GH = 39.
 
 ```remember
-**This is why amplifiers have feedback.**
+Change ÷ **(1 + GH)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21981,13 +23896,30 @@ $\dfrac{20}{10} = 2\%$. The great trap is (A).
 ', solution_md = '**Answer: (C) 2 %.**
 
 ### The idea
-Only $\dfrac{1}{1+GH}$ of the change gets through.
+Negative feedback gives away gain. In return it makes everything steadier, by the factor $1 + GH$: less sensitive, wider bandwidth, less influence of disturbances.
 
-### This question
-$\dfrac{20}{10} = 2\%$. The great trap is (A).
+```formula
+$$S_G^T = \frac{1}{1 + GH}$$
+```
+
+### This question, step by step
+1. $GH = 1000\times0.009 = 9$. $1 + GH = 10$.
+2. Ten times less: $\dfrac{20\%}{10} = $ **2%**, option **(C)**.
+
+### Why not the others
+- **(A) 20%** without feedback. This is the main trap.
+- **(D) 0.2%** takes GH = 99. **(B) 10%** no.
+
+Exactly: G = 800: $\dfrac{800}{1 + 7.2} = 97.56$ against 100: −2.44%. For such large changes the simple rule is only roughly right. "About" in the question allows it, and 2 is by far the nearest.
+
+If an exact number is asked in a GATE NAT, calculate both values directly.
+
+So one gives away gain (1000 → 100) and gets steadiness: an ageing transistor, a warm day, another supply voltage: hardly any effect. This was the idea of Harold Black in 1927: telephone lines across America needed hundreds of amplifiers in a row. Without feedback their small changes multiplied to chaos.
+
+How large must the loop gain be for 0.5%? $\dfrac{20}{0.5} = 40$: GH = 39.
 
 ```remember
-**This is why amplifiers have feedback.**
+Change ÷ **(1 + GH)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22017,13 +23949,33 @@ $\dfrac{20}{10} = 2\%$. The great trap is (A).
 ', '**Answer: (B) 1.**
 
 ### The idea
-No feedback: G is the whole system. 5% more in G, 5% more outside.
+**Sensitivity**: percent change of the result ÷ percent change of the part.
 
-### This question
-1. The great trap is (C): that is the closed loop.
+### This question, step by step
+1. Open loop: T = G. If G changes by 5%, T changes by 5%.
+2. S = **1**, option **(B)**.
+
+### Why not the others
+- **(C)** $\dfrac{1}{1 + G}$ is the closed loop (H = 1). This is the main trap.
+- **(A) 0** would mean: G has no influence.
+- **(D)** infinite: no.
+
+With the formula: $S = \dfrac{\partial T}{\partial G}\cdot\dfrac GT = 1\times1 = 1$ ✓.
+
+So without feedback each fault of a part shows up fully in the result. If three blocks lie in series, each has S = 1: 5% in each: about 15% in all.
+
+A cook who follows the recipe without tasting: if the salt is 20% stronger, the soup is 20% saltier. A cook who tastes corrects it.
+
+Compare: positive feedback has S above 1: $\dfrac{1}{1 - GH}$: it makes faults larger.
+
+| | S |
+|---|---|
+| open | 1 |
+| negative feedback | below 1 |
+| positive | above 1 |
 
 ```remember
-**Sensitivity 1 = full share.**
+Open loop: **1 : 1**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22031,13 +23983,33 @@ No feedback: G is the whole system. 5% more in G, 5% more outside.
 ', solution_md = '**Answer: (B) 1.**
 
 ### The idea
-No feedback: G is the whole system. 5% more in G, 5% more outside.
+**Sensitivity**: percent change of the result ÷ percent change of the part.
 
-### This question
-1. The great trap is (C): that is the closed loop.
+### This question, step by step
+1. Open loop: T = G. If G changes by 5%, T changes by 5%.
+2. S = **1**, option **(B)**.
+
+### Why not the others
+- **(C)** $\dfrac{1}{1 + G}$ is the closed loop (H = 1). This is the main trap.
+- **(A) 0** would mean: G has no influence.
+- **(D)** infinite: no.
+
+With the formula: $S = \dfrac{\partial T}{\partial G}\cdot\dfrac GT = 1\times1 = 1$ ✓.
+
+So without feedback each fault of a part shows up fully in the result. If three blocks lie in series, each has S = 1: 5% in each: about 15% in all.
+
+A cook who follows the recipe without tasting: if the salt is 20% stronger, the soup is 20% saltier. A cook who tastes corrects it.
+
+Compare: positive feedback has S above 1: $\dfrac{1}{1 - GH}$: it makes faults larger.
+
+| | S |
+|---|---|
+| open | 1 |
+| negative feedback | below 1 |
+| positive | above 1 |
 
 ```remember
-**Sensitivity 1 = full share.**
+Open loop: **1 : 1**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22067,13 +24039,35 @@ No feedback: G is the whole system. 5% more in G, 5% more outside.
 ', '**Answer: (B) capacitance.**
 
 ### The idea
-Force like current: $F = M\dot v$ looks just like $i = C\dot v$.
+Mechanical and electrical systems follow the same equations.
 
-### This question
-M ↔ C. The great trap is (A): force-voltage.
+| mechanical | force–voltage | force–current |
+|---|---|---|
+| force F | V | I |
+| velocity | I | V |
+| mass M | **L** | **C** |
+| damper B | R | 1/R |
+| spring K | 1/C | 1/L |
+
+### This question, step by step
+1. Force ↔ current, velocity ↔ voltage.
+2. $F = M\dfrac{dv}{dt}$ ↔ $i = C\dfrac{dV}{dt}$.
+3. Mass ↔ **capacitance**, option **(B)**.
+
+### Why not the others
+- **(A)** inductance: force–**voltage**. This is the main trap.
+- **(D)** conductance ↔ damper B. **(C)** no.
+
+Energy: $\frac12Mv^2$ ↔ $\frac12CV^2$ ✓: velocity ↔ voltage.
+
+A nice detail: a mass always has one "foot" on the ground: its velocity is measured against the earth. So the capacitor that stands for a mass always has one end at ground. Springs and dampers can lie between two moving things: so the coil and the resistor may lie between two nodes.
+
+So the recipe to draw the circuit: each mass that can move by itself = one node. From it a capacitor M to ground. Springs (coil 1/K) and dampers (resistor 1/B) between the nodes they join. The force = a current source into its node. Then write KCL. This is safe also for two or three masses.
+
+The two analogies are dual to each other: L ↔ C, series ↔ parallel.
 
 ```remember
-**Put the two equations below each other; then nothing need be learnt.**
+F–I: **M ↔ C**, always to ground.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ct1-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22081,13 +24075,35 @@ M ↔ C. The great trap is (A): force-voltage.
 ', solution_md = '**Answer: (B) capacitance.**
 
 ### The idea
-Force like current: $F = M\dot v$ looks just like $i = C\dot v$.
+Mechanical and electrical systems follow the same equations.
 
-### This question
-M ↔ C. The great trap is (A): force-voltage.
+| mechanical | force–voltage | force–current |
+|---|---|---|
+| force F | V | I |
+| velocity | I | V |
+| mass M | **L** | **C** |
+| damper B | R | 1/R |
+| spring K | 1/C | 1/L |
+
+### This question, step by step
+1. Force ↔ current, velocity ↔ voltage.
+2. $F = M\dfrac{dv}{dt}$ ↔ $i = C\dfrac{dV}{dt}$.
+3. Mass ↔ **capacitance**, option **(B)**.
+
+### Why not the others
+- **(A)** inductance: force–**voltage**. This is the main trap.
+- **(D)** conductance ↔ damper B. **(C)** no.
+
+Energy: $\frac12Mv^2$ ↔ $\frac12CV^2$ ✓: velocity ↔ voltage.
+
+A nice detail: a mass always has one "foot" on the ground: its velocity is measured against the earth. So the capacitor that stands for a mass always has one end at ground. Springs and dampers can lie between two moving things: so the coil and the resistor may lie between two nodes.
+
+So the recipe to draw the circuit: each mass that can move by itself = one node. From it a capacitor M to ground. Springs (coil 1/K) and dampers (resistor 1/B) between the nodes they join. The force = a current source into its node. Then write KCL. This is safe also for two or three masses.
+
+The two analogies are dual to each other: L ↔ C, series ↔ parallel.
 
 ```remember
-**Put the two equations below each other; then nothing need be learnt.**
+F–I: **M ↔ C**, always to ground.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ct1-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22117,13 +24133,34 @@ M ↔ C. The great trap is (A): force-voltage.
 ', '**Answer: (B) 0.5 F.**
 
 ### The idea
-A stiff spring is like a **small** capacitor: K ↔ 1/C.
+Mechanical and electrical systems follow the same equations.
 
-### This question
-$\dfrac12 = 0.5$ F. The great trap is (A): K itself.
+| mechanical | force–voltage | force–current |
+|---|---|---|
+| force F | V | I |
+| velocity | I | V |
+| mass M | **L** | **C** |
+| damper B | R | 1/R |
+| spring K | 1/C | 1/L |
+
+### This question, step by step
+1. Force–voltage: K ↔ $\dfrac1C$.
+2. $C = \dfrac1K = \dfrac12 = $ **0.5 F**, option **(B)**.
+
+### Why not the others
+- **(A) 2 F** forgets to turn it round. This is the main trap.
+- **(C) 0.25** is $\dfrac1M$. **(D) 6** is B.
+
+The whole circuit: L = 4 H, R = 6 Ω, C = 0.5 F, all in series (one velocity = one current).
+
+Why turned round? A stiff spring (large K) gives way only a little: it "holds little". A small capacitor also takes only little charge. So stiff = small C. A soft spring = large C.
+
+Test: resonance: $\sqrt{\dfrac KM} = \sqrt{0.5} = 0.707$ rad/s. Electrical: $\dfrac{1}{\sqrt{LC}} = \dfrac{1}{\sqrt2} = 0.707$ ✓. If the two did not agree, one of the values would be wrong. This is the best check in such questions.
+
+In the force–current analogy it would be: C = 4 F, R = ⅙ Ω, L = 0.5 H, all in parallel. The number 0.5 appears again, but as an inductance.
 
 ```remember
-**Soft spring = large capacitor.**
+K ↔ **1/C**: stiff spring = small C.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ct1-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22131,13 +24168,34 @@ $\dfrac12 = 0.5$ F. The great trap is (A): K itself.
 ', solution_md = '**Answer: (B) 0.5 F.**
 
 ### The idea
-A stiff spring is like a **small** capacitor: K ↔ 1/C.
+Mechanical and electrical systems follow the same equations.
 
-### This question
-$\dfrac12 = 0.5$ F. The great trap is (A): K itself.
+| mechanical | force–voltage | force–current |
+|---|---|---|
+| force F | V | I |
+| velocity | I | V |
+| mass M | **L** | **C** |
+| damper B | R | 1/R |
+| spring K | 1/C | 1/L |
+
+### This question, step by step
+1. Force–voltage: K ↔ $\dfrac1C$.
+2. $C = \dfrac1K = \dfrac12 = $ **0.5 F**, option **(B)**.
+
+### Why not the others
+- **(A) 2 F** forgets to turn it round. This is the main trap.
+- **(C) 0.25** is $\dfrac1M$. **(D) 6** is B.
+
+The whole circuit: L = 4 H, R = 6 Ω, C = 0.5 F, all in series (one velocity = one current).
+
+Why turned round? A stiff spring (large K) gives way only a little: it "holds little". A small capacitor also takes only little charge. So stiff = small C. A soft spring = large C.
+
+Test: resonance: $\sqrt{\dfrac KM} = \sqrt{0.5} = 0.707$ rad/s. Electrical: $\dfrac{1}{\sqrt{LC}} = \dfrac{1}{\sqrt2} = 0.707$ ✓. If the two did not agree, one of the values would be wrong. This is the best check in such questions.
+
+In the force–current analogy it would be: C = 4 F, R = ⅙ Ω, L = 0.5 H, all in parallel. The number 0.5 appears again, but as an inductance.
 
 ```remember
-**Soft spring = large capacitor.**
+K ↔ **1/C**: stiff spring = small C.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ct1-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;

@@ -22791,13 +22791,34 @@ Mean square: square wave → $I_m^2$; sine → $\dfrac{I_m^2}{2}$; triangle or r
 ', '**Answer: (A) only at discrete (separate) instants of time.**
 
 ### The idea
-Like the temperature noted once a day: in between there is no entry.
+Two separate questions about a signal:
 
-### This question
-Discrete is about **time**. The great trap is (C): 0 and 1 is about the values: digital.
+- **When** does it have a value? At every moment: continuous-time. Only at certain moments: discrete-time.
+- **Which** values can it have? Any: analog. Only fixed steps: digital.
+
+### This question, step by step
+1. Discrete is about the **time**: values only at separate moments. Option **(A)**.
+
+### Why not the others
+- **(C)** only 0 and 1: that is **digital**, a statement about the values. This is the main trap.
+- **(D)** at every moment: continuous-time.
+- **(B)** only positive time: causal.
+
+Both can be mixed freely:
+
+| | any value | fixed steps |
+|---|---|---|
+| all times | voice at a microphone | output of a gate |
+| separate times | sampled voltage | file on a CD |
+
+An everyday example: the temperature is there all the time (continuous). The nurse writes it down each morning (discrete). If she rounds to full degrees, it is also digital.
+
+One writes $x(t)$ with round brackets for continuous, $x[n]$ with square ones for discrete. n is a counter: 0, 1, 2 … Between two numbers there is **nothing**, not zero. That is important: x[1.5] does not exist.
+
+How does one get from x(t) to x[n]? By sampling: $x[n] = x(nT_s)$.
 
 ```remember
-**Discrete: time. Digital: values.**
+Discrete: **time** in steps. Digital: **values** in steps.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22805,13 +22826,34 @@ Discrete is about **time**. The great trap is (C): 0 and 1 is about the values: 
 ', solution_md = '**Answer: (A) only at discrete (separate) instants of time.**
 
 ### The idea
-Like the temperature noted once a day: in between there is no entry.
+Two separate questions about a signal:
 
-### This question
-Discrete is about **time**. The great trap is (C): 0 and 1 is about the values: digital.
+- **When** does it have a value? At every moment: continuous-time. Only at certain moments: discrete-time.
+- **Which** values can it have? Any: analog. Only fixed steps: digital.
+
+### This question, step by step
+1. Discrete is about the **time**: values only at separate moments. Option **(A)**.
+
+### Why not the others
+- **(C)** only 0 and 1: that is **digital**, a statement about the values. This is the main trap.
+- **(D)** at every moment: continuous-time.
+- **(B)** only positive time: causal.
+
+Both can be mixed freely:
+
+| | any value | fixed steps |
+|---|---|---|
+| all times | voice at a microphone | output of a gate |
+| separate times | sampled voltage | file on a CD |
+
+An everyday example: the temperature is there all the time (continuous). The nurse writes it down each morning (discrete). If she rounds to full degrees, it is also digital.
+
+One writes $x(t)$ with round brackets for continuous, $x[n]$ with square ones for discrete. n is a counter: 0, 1, 2 … Between two numbers there is **nothing**, not zero. That is important: x[1.5] does not exist.
+
+How does one get from x(t) to x[n]? By sampling: $x[n] = x(nT_s)$.
 
 ```remember
-**Discrete: time. Digital: values.**
+Discrete: **time** in steps. Digital: **values** in steps.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22841,13 +22883,30 @@ Discrete is about **time**. The great trap is (C): 0 and 1 is about the values: 
 ', '**Answer: (C) 7.07.**
 
 ### The idea
-Put the moment into the formula. The first sample is n = 0.
+**Sampling**: one looks at the signal only at the moments $0, T_s, 2T_s, \ldots$ and writes down the values.
 
-### This question
-$10\sin(0.25\pi) = 7.07$. The great trap is (A): x[0].
+```formula
+$$x[n] = x(nT_s)$$
+```
+
+### This question, step by step
+1. x[0] is the first sample, x[1] the second. $t = 2.5$ ms.
+2. Angle: $100\pi\times0.0025 = \dfrac{\pi}{4}$ = 45°.
+3. $10\sin45^\circ = $ **7.07**, option **(C)**.
+
+### Why not the others
+- **(A) 0** is x[0], the first one. This is the main trap: counting starts at zero.
+- **(D) 10** is x[2] (90°).
+- **(B) 5** would be 30°.
+
+The whole row: 0, 7.07, 10, 7.07, 0, −7.07, −10, −7.07, then again. So 8 samples per period: 20 ms ÷ 2.5 ms ✓. The sampled signal has the period 8.
+
+Is it sampled fast enough? 400 samples per second for a 50 Hz wave. At least 100 would be needed (twice the frequency). ✓
+
+Your calculator must be in **radians** if you type 0.25π directly. If it is in degrees, take 45°.
 
 ```remember
-**x[n] = x(nT).**
+$x[n] = x(nT_s)$, counting from **0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22855,13 +22914,30 @@ $10\sin(0.25\pi) = 7.07$. The great trap is (A): x[0].
 ', solution_md = '**Answer: (C) 7.07.**
 
 ### The idea
-Put the moment into the formula. The first sample is n = 0.
+**Sampling**: one looks at the signal only at the moments $0, T_s, 2T_s, \ldots$ and writes down the values.
 
-### This question
-$10\sin(0.25\pi) = 7.07$. The great trap is (A): x[0].
+```formula
+$$x[n] = x(nT_s)$$
+```
+
+### This question, step by step
+1. x[0] is the first sample, x[1] the second. $t = 2.5$ ms.
+2. Angle: $100\pi\times0.0025 = \dfrac{\pi}{4}$ = 45°.
+3. $10\sin45^\circ = $ **7.07**, option **(C)**.
+
+### Why not the others
+- **(A) 0** is x[0], the first one. This is the main trap: counting starts at zero.
+- **(D) 10** is x[2] (90°).
+- **(B) 5** would be 30°.
+
+The whole row: 0, 7.07, 10, 7.07, 0, −7.07, −10, −7.07, then again. So 8 samples per period: 20 ms ÷ 2.5 ms ✓. The sampled signal has the period 8.
+
+Is it sampled fast enough? 400 samples per second for a 50 Hz wave. At least 100 would be needed (twice the frequency). ✓
+
+Your calculator must be in **radians** if you type 0.25π directly. If it is in degrees, take 45°.
 
 ```remember
-**x[n] = x(nT).**
+$x[n] = x(nT_s)$, counting from **0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22891,13 +22967,35 @@ $10\sin(0.25\pi) = 7.07$. The great trap is (A): x[0].
 ', '**Answer: (B) $x(-t) = x(t)$.**
 
 ### The idea
-Left and right alike, as in a mirror.
+- **even**: left side = mirror image of the right side. $x(-t) = x(t)$. Example: cos, t².
+- **odd**: left side = mirror image, **and** turned upside down. $x(-t) = -x(t)$. Example: sin, t.
 
-### This question
-Option (B). The great trap is (A): odd.
+Multiplied like signs: even = plus, odd = minus. So odd × even = odd, odd × odd = even.
+
+### This question, step by step
+1. Even: $x(-t) = x(t)$, option **(B)**.
+
+### Why not the others
+- **(A)** is **odd**. This is the main trap.
+- **(C)** periodic: repeats after T.
+- **(D)** causal: nothing before zero.
+
+The name comes from the powers: $t^2, t^4$ (even exponent) are even, $t, t^3$ are odd. A constant is $t^0$: even.
+
+Fold the paper along the vertical axis: if both sides lie on each other, it is even. For odd one turns the paper by 180° about the origin: the picture looks the same.
+
+What is it good for?
+
+- integral of an even signal from −a to a: twice the right half
+- of an odd one: zero
+- Fourier series: even: only cosines (and dc). Odd: only sines. So half of the work is saved.
+
+Each signal can be split into both: even part $\dfrac{x(t) + x(-t)}{2}$, odd part $\dfrac{x(t) - x(-t)}{2}$.
+
+The signal which is even **and** odd: only zero.
 
 ```remember
-**cos even, sin odd.**
+Even: **mirror**. Odd: mirror and upside down.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22905,13 +23003,35 @@ Option (B). The great trap is (A): odd.
 ', solution_md = '**Answer: (B) $x(-t) = x(t)$.**
 
 ### The idea
-Left and right alike, as in a mirror.
+- **even**: left side = mirror image of the right side. $x(-t) = x(t)$. Example: cos, t².
+- **odd**: left side = mirror image, **and** turned upside down. $x(-t) = -x(t)$. Example: sin, t.
 
-### This question
-Option (B). The great trap is (A): odd.
+Multiplied like signs: even = plus, odd = minus. So odd × even = odd, odd × odd = even.
+
+### This question, step by step
+1. Even: $x(-t) = x(t)$, option **(B)**.
+
+### Why not the others
+- **(A)** is **odd**. This is the main trap.
+- **(C)** periodic: repeats after T.
+- **(D)** causal: nothing before zero.
+
+The name comes from the powers: $t^2, t^4$ (even exponent) are even, $t, t^3$ are odd. A constant is $t^0$: even.
+
+Fold the paper along the vertical axis: if both sides lie on each other, it is even. For odd one turns the paper by 180° about the origin: the picture looks the same.
+
+What is it good for?
+
+- integral of an even signal from −a to a: twice the right half
+- of an odd one: zero
+- Fourier series: even: only cosines (and dc). Odd: only sines. So half of the work is saved.
+
+Each signal can be split into both: even part $\dfrac{x(t) + x(-t)}{2}$, odd part $\dfrac{x(t) - x(-t)}{2}$.
+
+The signal which is even **and** odd: only zero.
 
 ```remember
-**cos even, sin odd.**
+Even: **mirror**. Odd: mirror and upside down.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22941,13 +23061,29 @@ Option (B). The great trap is (A): odd.
 ', '**Answer: (C) $t\cos t$.**
 
 ### The idea
-Odd times even is odd.
+- **even**: left side = mirror image of the right side. $x(-t) = x(t)$. Example: cos, t².
+- **odd**: left side = mirror image, **and** turned upside down. $x(-t) = -x(t)$. Example: sin, t.
 
-### This question
-t odd, cos even. The great trap is (D): u(t) is neither.
+Multiplied like signs: even = plus, odd = minus. So odd × even = odd, odd × odd = even.
+
+### This question, step by step
+1. (A) cos: even. (B) t²: even. (D) u(t): 0 on the left, 1 on the right: neither of both.
+2. (C) $t\cos t$: odd × even = **odd** ✓. Option **(C)**.
+
+### Why not the others
+- **(D)** is the main trap: the step is not even and not odd. (Its odd part is $\frac12\text{sgn}(t)$, its even part $\frac12$.)
+- **(A)** some believe that the 5 changes something. No.
+
+Test with a number: t = 1: $\cos1 = 0.54$. t = −1: $-1\times0.54 = -0.54$ ✓.
+
+A second quick test: an odd signal must be **zero at t = 0**. cos: 1 ✗. u(t): jumps ✗. t²: 0, but even. t cos t: 0 ✓. This test alone throws out two.
+
+More products: $t\sin t$: odd × odd = even. $t^2\sin t$: odd. $\sin t\cos t$: odd (it is $\frac12\sin2t$ ✓). $|t|\,\sin t$: odd.
+
+And sums: even + even = even, odd + odd = odd, mixed = neither.
 
 ```remember
-**Test: put −t in.**
+Like signs: **− × + = −**: odd.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22955,13 +23091,29 @@ t odd, cos even. The great trap is (D): u(t) is neither.
 ', solution_md = '**Answer: (C) $t\cos t$.**
 
 ### The idea
-Odd times even is odd.
+- **even**: left side = mirror image of the right side. $x(-t) = x(t)$. Example: cos, t².
+- **odd**: left side = mirror image, **and** turned upside down. $x(-t) = -x(t)$. Example: sin, t.
 
-### This question
-t odd, cos even. The great trap is (D): u(t) is neither.
+Multiplied like signs: even = plus, odd = minus. So odd × even = odd, odd × odd = even.
+
+### This question, step by step
+1. (A) cos: even. (B) t²: even. (D) u(t): 0 on the left, 1 on the right: neither of both.
+2. (C) $t\cos t$: odd × even = **odd** ✓. Option **(C)**.
+
+### Why not the others
+- **(D)** is the main trap: the step is not even and not odd. (Its odd part is $\frac12\text{sgn}(t)$, its even part $\frac12$.)
+- **(A)** some believe that the 5 changes something. No.
+
+Test with a number: t = 1: $\cos1 = 0.54$. t = −1: $-1\times0.54 = -0.54$ ✓.
+
+A second quick test: an odd signal must be **zero at t = 0**. cos: 1 ✗. u(t): jumps ✗. t²: 0, but even. t cos t: 0 ✓. This test alone throws out two.
+
+More products: $t\sin t$: odd × odd = even. $t^2\sin t$: odd. $\sin t\cos t$: odd (it is $\frac12\sin2t$ ✓). $|t|\,\sin t$: odd.
+
+And sums: even + even = even, odd + odd = odd, mixed = neither.
 
 ```remember
-**Test: put −t in.**
+Like signs: **− × + = −**: odd.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22988,30 +23140,74 @@ t odd, cos even. The great trap is (D): u(t) is neither.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The even part of $x(t) = e^{-t}u(t)$ is', 'The even part of $x(t) = e^{-t}u(t)$ is
-', '**Answer: (A) $\tfrac12 e^{-|t|}$.**
+', '**Answer: (A).**
 
 ### The idea
-Signal plus its mirror image, halved.
+- **even**: left side = mirror image of the right side. $x(-t) = x(t)$. Example: cos, t².
+- **odd**: left side = mirror image, **and** turned upside down. $x(-t) = -x(t)$. Example: sin, t.
 
-### This question
-Right half, left half, each times ½. The great trap is (B): the half forgotten.
+Multiplied like signs: even = plus, odd = minus. So odd × even = odd, odd × odd = even.
+
+Every signal has an even part: the average of itself and its mirror image.
+
+```formula
+$$x_e(t) = \frac{x(t) + x(-t)}{2}$$
+```
+
+### This question, step by step
+1. x lies only on the right. Its mirror image only on the left. They do not overlap.
+2. So on each side there is half: right $\frac12e^{-t}$, left $\frac12e^{t}$.
+3. Together: **$\frac12e^{-|t|}$**, option **(A)**.
+
+### Why not the others
+- **(B)** forgets the ½. This is the main trap.
+- **(C)** $\frac12e^{-t}$ for all t: grows endlessly on the left: not even.
+- **(D)** with sgn: that is the **odd** part: $\frac12e^{-|t|}\text{sgn}(t)$.
+
+Test: even + odd: right: ½ + ½ = 1 ✓. Left: ½ − ½ = 0 ✓. So the original comes back.
+
+At once by the property "even": only (A) and (B) are even at all. At t = 0⁺: x = 1, its image 0: the average is ½ ✓.
+
+In general for a causal signal: even part = half of it, laid out to both sides. So if one knows the even part, one can get the whole causal signal back: twice the right half. This fact is used in GATE: from the real part of the spectrum follows everything.
 
 ```remember
-**Even part: ½[x(t) + x(−t)].**
+Even part of a causal signal: **half**, mirrored.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The even part of $x(t) = e^{-t}u(t)$ is'), stem_md = 'The even part of $x(t) = e^{-t}u(t)$ is
-', solution_md = '**Answer: (A) $\tfrac12 e^{-|t|}$.**
+', solution_md = '**Answer: (A).**
 
 ### The idea
-Signal plus its mirror image, halved.
+- **even**: left side = mirror image of the right side. $x(-t) = x(t)$. Example: cos, t².
+- **odd**: left side = mirror image, **and** turned upside down. $x(-t) = -x(t)$. Example: sin, t.
 
-### This question
-Right half, left half, each times ½. The great trap is (B): the half forgotten.
+Multiplied like signs: even = plus, odd = minus. So odd × even = odd, odd × odd = even.
+
+Every signal has an even part: the average of itself and its mirror image.
+
+```formula
+$$x_e(t) = \frac{x(t) + x(-t)}{2}$$
+```
+
+### This question, step by step
+1. x lies only on the right. Its mirror image only on the left. They do not overlap.
+2. So on each side there is half: right $\frac12e^{-t}$, left $\frac12e^{t}$.
+3. Together: **$\frac12e^{-|t|}$**, option **(A)**.
+
+### Why not the others
+- **(B)** forgets the ½. This is the main trap.
+- **(C)** $\frac12e^{-t}$ for all t: grows endlessly on the left: not even.
+- **(D)** with sgn: that is the **odd** part: $\frac12e^{-|t|}\text{sgn}(t)$.
+
+Test: even + odd: right: ½ + ½ = 1 ✓. Left: ½ − ½ = 0 ✓. So the original comes back.
+
+At once by the property "even": only (A) and (B) are even at all. At t = 0⁺: x = 1, its image 0: the average is ½ ✓.
+
+In general for a causal signal: even part = half of it, laid out to both sides. So if one knows the even part, one can get the whole causal signal back: twice the right half. This fact is used in GATE: from the real part of the spectrum follows everything.
 
 ```remember
-**Even part: ½[x(t) + x(−t)].**
+Even part of a causal signal: **half**, mirrored.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23041,13 +23237,31 @@ Right half, left half, each times ½. The great trap is (B): the half forgotten.
 ', '**Answer: (A) 0.**
 
 ### The idea
-Odd: what is above on the right is below on the left.
+- **even**: left side = mirror image of the right side. $x(-t) = x(t)$. Example: cos, t².
+- **odd**: left side = mirror image, **and** turned upside down. $x(-t) = -x(t)$. Example: sin, t.
 
-### This question
-Both terms odd: 0. The great trap is (D): twice the right side: for even ones.
+Multiplied like signs: even = plus, odd = minus. So odd × even = odd, odd × odd = even.
+
+An odd signal: what is above on the right, is below on the left. The areas cancel, if the range is **symmetrical**.
+
+### This question, step by step
+1. $t^3$ odd, $4t$ odd: the sum is odd.
+2. From −2 to 2: symmetrical.
+3. **0**, option **(A)**.
+
+### Why not the others
+- **(B) 8**, **(C) 16**, **(D) 24**: values of half the range: $\displaystyle\int_0^2(t^3 + 4t)dt = 4 + 8 = 12$, twice this 24. (D) is the main trap: treated as if it were even.
+
+Two conditions are needed: odd function **and** symmetrical limits. From −1 to 2 it would not be zero.
+
+If there were a constant in it, for example $t^3 + 4t + 5$: only the 5 stays: $5\times4 = 20$.
+
+So before each integral from −a to a: split into even and odd. Throw away the odd part, double the even part. This saves much time: $\displaystyle\int_{-\pi}^{\pi}t^5\cos t\,dt = 0$ without a stroke of work.
+
+The other version in GATE: $\displaystyle\int_{-1}^{1}\left(x^2 + \sin x\right)dx = 2\times\frac13$.
 
 ```remember
-**Odd, equal limits: 0. No sums.**
+Odd, symmetrical range: **0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23055,13 +23269,31 @@ Both terms odd: 0. The great trap is (D): twice the right side: for even ones.
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-Odd: what is above on the right is below on the left.
+- **even**: left side = mirror image of the right side. $x(-t) = x(t)$. Example: cos, t².
+- **odd**: left side = mirror image, **and** turned upside down. $x(-t) = -x(t)$. Example: sin, t.
 
-### This question
-Both terms odd: 0. The great trap is (D): twice the right side: for even ones.
+Multiplied like signs: even = plus, odd = minus. So odd × even = odd, odd × odd = even.
+
+An odd signal: what is above on the right, is below on the left. The areas cancel, if the range is **symmetrical**.
+
+### This question, step by step
+1. $t^3$ odd, $4t$ odd: the sum is odd.
+2. From −2 to 2: symmetrical.
+3. **0**, option **(A)**.
+
+### Why not the others
+- **(B) 8**, **(C) 16**, **(D) 24**: values of half the range: $\displaystyle\int_0^2(t^3 + 4t)dt = 4 + 8 = 12$, twice this 24. (D) is the main trap: treated as if it were even.
+
+Two conditions are needed: odd function **and** symmetrical limits. From −1 to 2 it would not be zero.
+
+If there were a constant in it, for example $t^3 + 4t + 5$: only the 5 stays: $5\times4 = 20$.
+
+So before each integral from −a to a: split into even and odd. Throw away the odd part, double the even part. This saves much time: $\displaystyle\int_{-\pi}^{\pi}t^5\cos t\,dt = 0$ without a stroke of work.
+
+The other version in GATE: $\displaystyle\int_{-1}^{1}\left(x^2 + \sin x\right)dx = 2\times\frac13$.
 
 ```remember
-**Odd, equal limits: 0. No sums.**
+Odd, symmetrical range: **0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23091,13 +23323,30 @@ Both terms odd: 0. The great trap is (D): twice the right side: for even ones.
 ', '**Answer: (B) 10 ms.**
 
 ### The idea
-2πf = 200π: 100 swings a second.
+A sine turns through 2π in one period. ω says how many radians it makes per second.
 
-### This question
-10 ms. The great trap is (C): 50 Hz.
+```formula
+$$T_0 = \frac{2\pi}{\omega}$$
+```
+
+### This question, step by step
+1. $\dfrac{2\pi}{200\pi} = \dfrac{1}{100}$ s = **10 ms**, option **(B)**.
+
+### Why not the others
+- **(C) 20 ms** is 50 Hz: out of habit. This is the main trap.
+- **(A) 5 ms** is half: 200 taken as frequency in Hz.
+- **(D) 100 ms** has a slip: 100 is the frequency.
+
+$200\pi = 2\pi\times100$: so 100 Hz. The best habit: always split off **2π**: what stands beside it is f.
+
+The 4 (height) and the 30° (start) do not change the period. A swing does not swing more slowly when it is pushed at another time.
+
+A constant added would not change it either. But a square would: $\cos^2$ has half the period: 5 ms.
+
+By how much is it shifted? 30° of 360°: a twelfth of 10 ms: 0.83 ms earlier.
 
 ```remember
-**Amplitude and phase do not matter.**
+$\omega = 2\pi f$: split off **2π**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23105,13 +23354,30 @@ Both terms odd: 0. The great trap is (D): twice the right side: for even ones.
 ', solution_md = '**Answer: (B) 10 ms.**
 
 ### The idea
-2πf = 200π: 100 swings a second.
+A sine turns through 2π in one period. ω says how many radians it makes per second.
 
-### This question
-10 ms. The great trap is (C): 50 Hz.
+```formula
+$$T_0 = \frac{2\pi}{\omega}$$
+```
+
+### This question, step by step
+1. $\dfrac{2\pi}{200\pi} = \dfrac{1}{100}$ s = **10 ms**, option **(B)**.
+
+### Why not the others
+- **(C) 20 ms** is 50 Hz: out of habit. This is the main trap.
+- **(A) 5 ms** is half: 200 taken as frequency in Hz.
+- **(D) 100 ms** has a slip: 100 is the frequency.
+
+$200\pi = 2\pi\times100$: so 100 Hz. The best habit: always split off **2π**: what stands beside it is f.
+
+The 4 (height) and the 30° (start) do not change the period. A swing does not swing more slowly when it is pushed at another time.
+
+A constant added would not change it either. But a square would: $\cos^2$ has half the period: 5 ms.
+
+By how much is it shifted? 30° of 360°: a twelfth of 10 ms: 0.83 ms earlier.
 
 ```remember
-**Amplitude and phase do not matter.**
+$\omega = 2\pi f$: split off **2π**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23141,13 +23407,35 @@ Both terms odd: 0. The great trap is (D): twice the right side: for even ones.
 ', '**Answer: (C) $\pi$ s.**
 
 ### The idea
-When do both start anew together? The common base frequency is the largest number in both.
+A signal is **periodic** if it repeats exactly after a time T. For a sum: after one common period every part must have done a whole number of turns.
 
-### This question
-4 and 6: 2. $\dfrac{2\pi}{2}$. The great trap is (A): only one of them.
+```formula
+$\omega_0$ = highest common factor of the frequencies, $T_0 = \dfrac{2\pi}{\omega_0}$
+```
+
+If the ratio of two frequencies is no fraction (π, √2), they never meet again.
+
+### This question, step by step
+1. Frequencies 4 and 6: ratio $\dfrac23$: a fraction, so periodic.
+2. HCF(4, 6) = 2.
+3. $T_0 = \dfrac{2\pi}{2} = $ **π s**, option **(C)**.
+
+### Why not the others
+- **(A)** $\dfrac\pi2$ is only sin 4t, **(B)** $\dfrac\pi3$ only cos 6t.
+- **(D)** 2π: after this time it also repeats, but it is not the **first** time. This is the main trap: fundamental = smallest.
+
+Test: in π seconds: 4π rad = 2 turns, 6π rad = 3 turns ✓. 2 and 3 have no common factor: so it is the smallest.
+
+Over the periods: LCM of $\dfrac\pi2$ and $\dfrac\pi3$: π ✓. HCF of the frequencies is easier than LCM of fractions.
+
+Two runners on a round track: one needs ½ hour, one ⅓ hour. They meet at the start for the first time after 1 hour.
+
+In the Fourier series of this signal: $\omega_0 = 2$: the first harmonic is missing, only the 2nd and 3rd are there. That is quite allowed.
+
+Decimal numbers: 0.4 and 0.6: HCF 0.2.
 
 ```remember
-**HCF of the ω, then 2π over it.**
+HCF of the **frequencies**, then 2π over it.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23155,13 +23443,35 @@ When do both start anew together? The common base frequency is the largest numbe
 ', solution_md = '**Answer: (C) $\pi$ s.**
 
 ### The idea
-When do both start anew together? The common base frequency is the largest number in both.
+A signal is **periodic** if it repeats exactly after a time T. For a sum: after one common period every part must have done a whole number of turns.
 
-### This question
-4 and 6: 2. $\dfrac{2\pi}{2}$. The great trap is (A): only one of them.
+```formula
+$\omega_0$ = highest common factor of the frequencies, $T_0 = \dfrac{2\pi}{\omega_0}$
+```
+
+If the ratio of two frequencies is no fraction (π, √2), they never meet again.
+
+### This question, step by step
+1. Frequencies 4 and 6: ratio $\dfrac23$: a fraction, so periodic.
+2. HCF(4, 6) = 2.
+3. $T_0 = \dfrac{2\pi}{2} = $ **π s**, option **(C)**.
+
+### Why not the others
+- **(A)** $\dfrac\pi2$ is only sin 4t, **(B)** $\dfrac\pi3$ only cos 6t.
+- **(D)** 2π: after this time it also repeats, but it is not the **first** time. This is the main trap: fundamental = smallest.
+
+Test: in π seconds: 4π rad = 2 turns, 6π rad = 3 turns ✓. 2 and 3 have no common factor: so it is the smallest.
+
+Over the periods: LCM of $\dfrac\pi2$ and $\dfrac\pi3$: π ✓. HCF of the frequencies is easier than LCM of fractions.
+
+Two runners on a round track: one needs ½ hour, one ⅓ hour. They meet at the start for the first time after 1 hour.
+
+In the Fourier series of this signal: $\omega_0 = 2$: the first harmonic is missing, only the 2nd and 3rd are there. That is quite allowed.
+
+Decimal numbers: 0.4 and 0.6: HCF 0.2.
 
 ```remember
-**HCF of the ω, then 2π over it.**
+HCF of the **frequencies**, then 2π over it.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23191,13 +23501,34 @@ When do both start anew together? The common base frequency is the largest numbe
 ', '**Answer: (B) $\cos t + \sin \pi t$.**
 
 ### The idea
-Two clocks whose ratio is no fraction never meet again.
+A signal is **periodic** if it repeats exactly after a time T. For a sum: after one common period every part must have done a whole number of turns.
 
-### This question
-Ratio π. The great trap is (A): 2 : 3 is fine.
+```formula
+$\omega_0$ = highest common factor of the frequencies, $T_0 = \dfrac{2\pi}{\omega_0}$
+```
+
+If the ratio of two frequencies is no fraction (π, √2), they never meet again.
+
+### This question, step by step
+1. (A) $\dfrac23$ ✓ periodic. (C) $\frac12 + \frac12\cos2t$ ✓. (D) a turning arrow, period $\dfrac{2\pi}{4}$ ✓.
+2. (B) frequencies 1 and π: ratio π: no fraction. **Not periodic**, option **(B)**.
+
+### Why not the others
+- **(D)** is the main trap: "e to the power" looks like growing or dying. But the exponent is imaginary: it only turns. $e^{4t}$ would not be periodic.
+- **(C)** a square is still periodic (with half the period).
+
+The sign to look for: **one frequency with π and one without**. Then never. Both with π, or both without: fine, if the numbers are fractions.
+
+$\cos t + \sin\sqrt2t$: also not periodic.
+
+What does it look like? Nearly periodic: it comes close to its old values again and again, but never exactly.
+
+What about its power? It still has one: $\frac12 + \frac12 = 1$. One need not have a period to have an average.
+
+If one clock ticks each second and another each π seconds, they start together and never tick together again.
 
 ```remember
-**One with π, one without: not periodic.**
+One with **π**, one without: never.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23205,13 +23536,34 @@ Ratio π. The great trap is (A): 2 : 3 is fine.
 ', solution_md = '**Answer: (B) $\cos t + \sin \pi t$.**
 
 ### The idea
-Two clocks whose ratio is no fraction never meet again.
+A signal is **periodic** if it repeats exactly after a time T. For a sum: after one common period every part must have done a whole number of turns.
 
-### This question
-Ratio π. The great trap is (A): 2 : 3 is fine.
+```formula
+$\omega_0$ = highest common factor of the frequencies, $T_0 = \dfrac{2\pi}{\omega_0}$
+```
+
+If the ratio of two frequencies is no fraction (π, √2), they never meet again.
+
+### This question, step by step
+1. (A) $\dfrac23$ ✓ periodic. (C) $\frac12 + \frac12\cos2t$ ✓. (D) a turning arrow, period $\dfrac{2\pi}{4}$ ✓.
+2. (B) frequencies 1 and π: ratio π: no fraction. **Not periodic**, option **(B)**.
+
+### Why not the others
+- **(D)** is the main trap: "e to the power" looks like growing or dying. But the exponent is imaginary: it only turns. $e^{4t}$ would not be periodic.
+- **(C)** a square is still periodic (with half the period).
+
+The sign to look for: **one frequency with π and one without**. Then never. Both with π, or both without: fine, if the numbers are fractions.
+
+$\cos t + \sin\sqrt2t$: also not periodic.
+
+What does it look like? Nearly periodic: it comes close to its old values again and again, but never exactly.
+
+What about its power? It still has one: $\frac12 + \frac12 = 1$. One need not have a period to have an average.
+
+If one clock ticks each second and another each π seconds, they start together and never tick together again.
 
 ```remember
-**One with π, one without: not periodic.**
+One with **π**, one without: never.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23241,13 +23593,37 @@ Ratio π. The great trap is (A): 2 : 3 is fine.
 ', '**Answer: (B) 12.**
 
 ### The idea
-How many steps make a full turn of 2π?
+In discrete time one may only step in whole numbers. After N steps the angle must be a whole number of turns.
 
-### This question
-$\dfrac{2\pi}{\pi/6} = 12$. The great trap is (A).
+```formula
+$$\frac{\Omega_0}{2\pi} = \frac mN\ \text{(in lowest terms)}\ \Rightarrow\ \text{period } N$$
+```
+
+If this is no fraction, the signal never repeats.
+
+### This question, step by step
+1. $\dfrac{\pi/6}{2\pi} = \dfrac{1}{12}$.
+2. Lowest terms: N = **12**, option **(B)**.
+
+### Why not the others
+- **(C)** $12\pi$ cannot be: a number of samples is a whole number. 
+- **(A) 6** is only half a turn: $\cos\pi = -1$. This is the main trap.
+- **(D)** it is periodic: with π in the angle it always is (if the rest is a fraction).
+
+Test: after 12 steps: $12\times\dfrac\pi6 = 2\pi$ ✓.
+
+A clock face: each step is one hour. After 12 steps you are at the top again.
+
+A step more difficult: $\cos\left(\dfrac{5\pi n}{6}\right)$: $\dfrac{5}{12}$: N = 12 too, but it goes round 5 times. The numerator m tells the number of turns.
+
+And $\cos\left(\dfrac{2\pi n}{5}\right)$: $\dfrac15$: N = 5.
+
+For a sum: the LCM of the N: 12 and 5: 60.
+
+A constant angle does not matter.
 
 ```remember
-**N must be a whole number.**
+Angle ÷ 2π = **m/N**. Period N.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23255,13 +23631,37 @@ $\dfrac{2\pi}{\pi/6} = 12$. The great trap is (A).
 ', solution_md = '**Answer: (B) 12.**
 
 ### The idea
-How many steps make a full turn of 2π?
+In discrete time one may only step in whole numbers. After N steps the angle must be a whole number of turns.
 
-### This question
-$\dfrac{2\pi}{\pi/6} = 12$. The great trap is (A).
+```formula
+$$\frac{\Omega_0}{2\pi} = \frac mN\ \text{(in lowest terms)}\ \Rightarrow\ \text{period } N$$
+```
+
+If this is no fraction, the signal never repeats.
+
+### This question, step by step
+1. $\dfrac{\pi/6}{2\pi} = \dfrac{1}{12}$.
+2. Lowest terms: N = **12**, option **(B)**.
+
+### Why not the others
+- **(C)** $12\pi$ cannot be: a number of samples is a whole number. 
+- **(A) 6** is only half a turn: $\cos\pi = -1$. This is the main trap.
+- **(D)** it is periodic: with π in the angle it always is (if the rest is a fraction).
+
+Test: after 12 steps: $12\times\dfrac\pi6 = 2\pi$ ✓.
+
+A clock face: each step is one hour. After 12 steps you are at the top again.
+
+A step more difficult: $\cos\left(\dfrac{5\pi n}{6}\right)$: $\dfrac{5}{12}$: N = 12 too, but it goes round 5 times. The numerator m tells the number of turns.
+
+And $\cos\left(\dfrac{2\pi n}{5}\right)$: $\dfrac15$: N = 5.
+
+For a sum: the LCM of the N: 12 and 5: 60.
+
+A constant angle does not matter.
 
 ```remember
-**N must be a whole number.**
+Angle ÷ 2π = **m/N**. Period N.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23291,13 +23691,37 @@ $\dfrac{2\pi}{\pi/6} = 12$. The great trap is (A).
 ', '**Answer: (D) not periodic.**
 
 ### The idea
-Steps of 2 radians never land exactly on a full turn.
+In discrete time one may only step in whole numbers. After N steps the angle must be a whole number of turns.
 
-### This question
-$\dfrac{2\pi}{2} = \pi$ steps: no whole number. The great trap is (A).
+```formula
+$$\frac{\Omega_0}{2\pi} = \frac mN\ \text{(in lowest terms)}\ \Rightarrow\ \text{period } N$$
+```
+
+If this is no fraction, the signal never repeats.
+
+### This question, step by step
+1. $\dfrac{2}{2\pi} = \dfrac1\pi$: no fraction.
+2. **Not periodic**, option **(D)**.
+
+### Why not the others
+- **(A)** π is the period of the **continuous** cos 2t. This is the main trap. In discrete time one can''t make a step of 3.14 samples.
+- **(B)** and **(C)** after 2 or 1 steps the angle is 4 or 2 rad: no full turn.
+
+So the two worlds differ:
+
+| | continuous | discrete |
+|---|---|---|
+| cos(2t), cos(2n) | period π | never |
+| cos(2πt), cos(2πn) | 1 | 1 (always the value 1) |
+
+The rule for the eye: is there a **π** in the angle of a discrete signal? With π (times a fraction): periodic. Without: never.
+
+A clock whose hand jumps by 2 radians (114.6°) each time never hits exactly the same place again. It comes near: after 22 steps: 44 rad = 7.003 turns.
+
+A second special thing in discrete time: frequencies which differ by 2π are the same: $\cos(2n) = \cos((2 + 2\pi)n)$.
 
 ```remember
-**Discrete: needs a π in it.**
+Discrete: no **π** in the angle, no period.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23305,13 +23729,37 @@ $\dfrac{2\pi}{2} = \pi$ steps: no whole number. The great trap is (A).
 ', solution_md = '**Answer: (D) not periodic.**
 
 ### The idea
-Steps of 2 radians never land exactly on a full turn.
+In discrete time one may only step in whole numbers. After N steps the angle must be a whole number of turns.
 
-### This question
-$\dfrac{2\pi}{2} = \pi$ steps: no whole number. The great trap is (A).
+```formula
+$$\frac{\Omega_0}{2\pi} = \frac mN\ \text{(in lowest terms)}\ \Rightarrow\ \text{period } N$$
+```
+
+If this is no fraction, the signal never repeats.
+
+### This question, step by step
+1. $\dfrac{2}{2\pi} = \dfrac1\pi$: no fraction.
+2. **Not periodic**, option **(D)**.
+
+### Why not the others
+- **(A)** π is the period of the **continuous** cos 2t. This is the main trap. In discrete time one can''t make a step of 3.14 samples.
+- **(B)** and **(C)** after 2 or 1 steps the angle is 4 or 2 rad: no full turn.
+
+So the two worlds differ:
+
+| | continuous | discrete |
+|---|---|---|
+| cos(2t), cos(2n) | period π | never |
+| cos(2πt), cos(2πn) | 1 | 1 (always the value 1) |
+
+The rule for the eye: is there a **π** in the angle of a discrete signal? With π (times a fraction): periodic. Without: never.
+
+A clock whose hand jumps by 2 radians (114.6°) each time never hits exactly the same place again. It comes near: after 22 steps: 44 rad = 7.003 turns.
+
+A second special thing in discrete time: frequencies which differ by 2π are the same: $\cos(2n) = \cos((2 + 2\pi)n)$.
 
 ```remember
-**Discrete: needs a π in it.**
+Discrete: no **π** in the angle, no period.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23341,13 +23789,24 @@ $\dfrac{2\pi}{2} = \pi$ steps: no whole number. The great trap is (A).
 ', '**Answer: (A) causal signal.**
 
 ### The idea
-Nothing before the start.
+**Causal** comes from cause. A system that is switched on at t = 0 cannot answer before. So its answer is zero for all negative times. Such signals are called causal.
 
-### This question
-Causal. The great trap is (B): nothing **after** 0.
+### This question, step by step
+1. Zero before 0: **causal**, option **(A)**.
+
+### Why not the others
+- **(B)** anti-causal: zero **after** 0, lives only on the negative side. This is the main trap.
+- **(C)** periodic: goes on in both directions, so never causal.
+- **(D)** odd: has a left half too.
+
+How do you recognise it? A factor **u(t)**: $e^{-2t}u(t)$ is causal. $e^{-2t}$ alone is not (it even grows to the left). $u(t + 1)$ begins at −1: not causal. $u(t - 1)$: causal.
+
+For a system the same word is used: causal if its **impulse response** h(t) is zero for t < 0. Each real circuit is causal. A filter on stored data (a picture, a recording) need not be: there "the future" lies already in the memory.
+
+In the Laplace world: causal signals have a region of convergence to the right of the rightmost pole. In the z-world: outside a circle.
 
 ```remember
-**… · u(t): causal.**
+Zero for t < 0: **causal**. Look for u(t).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23355,13 +23814,24 @@ Causal. The great trap is (B): nothing **after** 0.
 ', solution_md = '**Answer: (A) causal signal.**
 
 ### The idea
-Nothing before the start.
+**Causal** comes from cause. A system that is switched on at t = 0 cannot answer before. So its answer is zero for all negative times. Such signals are called causal.
 
-### This question
-Causal. The great trap is (B): nothing **after** 0.
+### This question, step by step
+1. Zero before 0: **causal**, option **(A)**.
+
+### Why not the others
+- **(B)** anti-causal: zero **after** 0, lives only on the negative side. This is the main trap.
+- **(C)** periodic: goes on in both directions, so never causal.
+- **(D)** odd: has a left half too.
+
+How do you recognise it? A factor **u(t)**: $e^{-2t}u(t)$ is causal. $e^{-2t}$ alone is not (it even grows to the left). $u(t + 1)$ begins at −1: not causal. $u(t - 1)$: causal.
+
+For a system the same word is used: causal if its **impulse response** h(t) is zero for t < 0. Each real circuit is causal. A filter on stored data (a picture, a recording) need not be: there "the future" lies already in the memory.
+
+In the Laplace world: causal signals have a region of convergence to the right of the rightmost pole. In the z-world: outside a circle.
 
 ```remember
-**… · u(t): causal.**
+Zero for t < 0: **causal**. Look for u(t).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23391,13 +23861,42 @@ Causal. The great trap is (B): nothing **after** 0.
 ', '**Answer: (B) the unit step $u(t)$.**
 
 ### The idea
-A slope of 1, starting at 0.
+A family of signals. Each one is the **derivative** of the one before:
 
-### This question
-Step. The great trap is (A): one further.
+```formula
+ramp $r(t)$ → step $u(t)$ → impulse $\delta(t)$
+```
+
+- ramp: rises with slope 1 from t = 0
+- step: 0 before, 1 after
+- impulse: only at one moment, but with the area 1
+
+### This question, step by step
+1. The ramp has the slope 0 before, 1 after t = 0.
+2. That is the **step**, option **(B)**.
+
+### Why not the others
+- **(A)** impulse: two steps further. This is the main trap.
+- **(D)** $\dfrac{t^2}{2}$ is the **integral**: the other direction.
+- **(C)** signum: −1 and +1: the slope of |t|.
+
+Think of a car: position = ramp means constant speed = step. The acceleration: a sudden kick at t = 0 = impulse.
+
+In the Laplace world each derivative multiplies by s:
+
+| | X(s) |
+|---|---|
+| parabola | 1/s³ |
+| ramp | 1/s² |
+| step | 1/s |
+| impulse | 1 |
+
+✓. For linear systems the same holds for the answers: the answer to a step, differentiated, is the answer to an impulse. So from one measurement one gets all others. Such questions come each year in GATE.
+
+In discrete time: difference instead of derivative: $u[n] - u[n - 1] = \delta[n]$.
 
 ```remember
-**ramp → step → impulse: each the slope of the one before.**
+Ramp → **step** → impulse (each time differentiate).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23405,13 +23904,42 @@ Step. The great trap is (A): one further.
 ', solution_md = '**Answer: (B) the unit step $u(t)$.**
 
 ### The idea
-A slope of 1, starting at 0.
+A family of signals. Each one is the **derivative** of the one before:
 
-### This question
-Step. The great trap is (A): one further.
+```formula
+ramp $r(t)$ → step $u(t)$ → impulse $\delta(t)$
+```
+
+- ramp: rises with slope 1 from t = 0
+- step: 0 before, 1 after
+- impulse: only at one moment, but with the area 1
+
+### This question, step by step
+1. The ramp has the slope 0 before, 1 after t = 0.
+2. That is the **step**, option **(B)**.
+
+### Why not the others
+- **(A)** impulse: two steps further. This is the main trap.
+- **(D)** $\dfrac{t^2}{2}$ is the **integral**: the other direction.
+- **(C)** signum: −1 and +1: the slope of |t|.
+
+Think of a car: position = ramp means constant speed = step. The acceleration: a sudden kick at t = 0 = impulse.
+
+In the Laplace world each derivative multiplies by s:
+
+| | X(s) |
+|---|---|
+| parabola | 1/s³ |
+| ramp | 1/s² |
+| step | 1/s |
+| impulse | 1 |
+
+✓. For linear systems the same holds for the answers: the answer to a step, differentiated, is the answer to an impulse. So from one measurement one gets all others. Such questions come each year in GATE.
+
+In discrete time: difference instead of derivative: $u[n] - u[n - 1] = \delta[n]$.
 
 ```remember
-**ramp → step → impulse: each the slope of the one before.**
+Ramp → **step** → impulse (each time differentiate).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23441,13 +23969,35 @@ Step. The great trap is (A): one further.
 ', '**Answer: (C) 15.**
 
 ### The idea
-The impulse picks out one value: at t = 3.
+The impulse is zero everywhere except at one moment. So under an integral it picks out the value of the other function at this moment.
 
-### This question
-$9+6$. The great trap is (B): half of it.
+```formula
+$$\int x(t)\,\delta(t - t_0)\,dt = x(t_0),\qquad \delta(at) = \frac{1}{|a|}\delta(t)$$
+```
+
+### This question, step by step
+1. The impulse sits at t = 3. It lies inside the limits.
+2. Put 3 into the function: $9 + 6 = $ **15**, option **(C)**.
+
+### Why not the others
+- **(B) 9** forgets the 2t. **(D) 3** is only the place. This is the main trap: the function must be calculated, not the time.
+- **(A) 0** would be right if the impulse lay outside the limits.
+
+One does not integrate at all. The integral with an impulse is a plain "look up the value".
+
+Two checks each time:
+
+- where is the impulse? Bracket = 0.
+- is this place within the limits?
+
+And a third one: is there a factor before t? $\delta(2t - 6)$ would halve the result: 7.5.
+
+A picture: a very short, very high flash of light in a dark room. You see only what stands there at that moment. The rest does not matter.
+
+With the derivative of the impulse: $\displaystyle\int x(t)\,\delta''(t - 3)dt = -x''(3) = -8$. This is the continuation in harder questions.
 
 ```remember
-**Just put t₀ in.**
+Impulse: **put in its place**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23455,13 +24005,35 @@ $9+6$. The great trap is (B): half of it.
 ', solution_md = '**Answer: (C) 15.**
 
 ### The idea
-The impulse picks out one value: at t = 3.
+The impulse is zero everywhere except at one moment. So under an integral it picks out the value of the other function at this moment.
 
-### This question
-$9+6$. The great trap is (B): half of it.
+```formula
+$$\int x(t)\,\delta(t - t_0)\,dt = x(t_0),\qquad \delta(at) = \frac{1}{|a|}\delta(t)$$
+```
+
+### This question, step by step
+1. The impulse sits at t = 3. It lies inside the limits.
+2. Put 3 into the function: $9 + 6 = $ **15**, option **(C)**.
+
+### Why not the others
+- **(B) 9** forgets the 2t. **(D) 3** is only the place. This is the main trap: the function must be calculated, not the time.
+- **(A) 0** would be right if the impulse lay outside the limits.
+
+One does not integrate at all. The integral with an impulse is a plain "look up the value".
+
+Two checks each time:
+
+- where is the impulse? Bracket = 0.
+- is this place within the limits?
+
+And a third one: is there a factor before t? $\delta(2t - 6)$ would halve the result: 7.5.
+
+A picture: a very short, very high flash of light in a dark room. You see only what stands there at that moment. The rest does not matter.
+
+With the derivative of the impulse: $\displaystyle\int x(t)\,\delta''(t - 3)dt = -x''(3) = -8$. This is the continuation in harder questions.
 
 ```remember
-**Just put t₀ in.**
+Impulse: **put in its place**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23491,13 +24063,31 @@ $9+6$. The great trap is (B): half of it.
 ', '**Answer: (C) 0.**
 
 ### The idea
-First ask: does the impulse stand between the limits?
+The impulse is zero everywhere except at one moment. So under an integral it picks out the value of the other function at this moment.
 
-### This question
-At −2: outside. The great trap is (A): cos 2π.
+```formula
+$$\int x(t)\,\delta(t - t_0)\,dt = x(t_0),\qquad \delta(at) = \frac{1}{|a|}\delta(t)$$
+```
+
+### This question, step by step
+1. Where is it? $t + 2 = 0$: t = **−2**.
+2. The limits: 0 to 5. −2 is outside.
+3. The integral never meets it: **0**, option **(C)**.
+
+### Why not the others
+- **(A) 1** is $\cos(-2\pi)$: right if the limits went to −∞. This is the main trap, and the reason why the examiner put the limits there.
+- **(B) −1** and **(D) 2** no.
+
+If the option "0" is offered at an impulse question, look at the limits first.
+
+Plus in the bracket means **left**: t + 2 → −2. The sign is always turned.
+
+When the impulse sits exactly **on** a limit: one has to know how it is meant: $0^-$ means "just before 0": the impulse at 0 counts. $0^+$: it does not. This is why the Laplace transform begins at $0^-$: so that δ(t) gives 1.
+
+A postman comes at 8 in the morning. If you only watch the street from 10 to 12, you see no postman.
 
 ```remember
-**Outside the limits: 0.**
+First: is the impulse **inside** the limits?
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23505,13 +24095,31 @@ At −2: outside. The great trap is (A): cos 2π.
 ', solution_md = '**Answer: (C) 0.**
 
 ### The idea
-First ask: does the impulse stand between the limits?
+The impulse is zero everywhere except at one moment. So under an integral it picks out the value of the other function at this moment.
 
-### This question
-At −2: outside. The great trap is (A): cos 2π.
+```formula
+$$\int x(t)\,\delta(t - t_0)\,dt = x(t_0),\qquad \delta(at) = \frac{1}{|a|}\delta(t)$$
+```
+
+### This question, step by step
+1. Where is it? $t + 2 = 0$: t = **−2**.
+2. The limits: 0 to 5. −2 is outside.
+3. The integral never meets it: **0**, option **(C)**.
+
+### Why not the others
+- **(A) 1** is $\cos(-2\pi)$: right if the limits went to −∞. This is the main trap, and the reason why the examiner put the limits there.
+- **(B) −1** and **(D) 2** no.
+
+If the option "0" is offered at an impulse question, look at the limits first.
+
+Plus in the bracket means **left**: t + 2 → −2. The sign is always turned.
+
+When the impulse sits exactly **on** a limit: one has to know how it is meant: $0^-$ means "just before 0": the impulse at 0 counts. $0^+$: it does not. This is why the Laplace transform begins at $0^-$: so that δ(t) gives 1.
+
+A postman comes at 8 in the morning. If you only watch the street from 10 to 12, you see no postman.
 
 ```remember
-**Outside the limits: 0.**
+First: is the impulse **inside** the limits?
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23541,13 +24149,34 @@ At −2: outside. The great trap is (A): cos 2π.
 ', '**Answer: (C) $\tfrac14\delta(t)$.**
 
 ### The idea
-Squeezed to a quarter of the width: a quarter of the area.
+The impulse is zero everywhere except at one moment. So under an integral it picks out the value of the other function at this moment.
 
-### This question
-¼. The great trap is (A).
+```formula
+$$\int x(t)\,\delta(t - t_0)\,dt = x(t_0),\qquad \delta(at) = \frac{1}{|a|}\delta(t)$$
+```
+
+Why does a factor inside make it smaller? Think of the impulse as a narrow box: width w, height 1/w, area 1. With 4t everything runs four times faster: the box is only a quarter as wide, but as high as before. The area is a quarter.
+
+### This question, step by step
+1. **$\frac14\delta(t)$**, option **(C)**.
+
+### Why not the others
+- **(A)** $4\delta(t)$: the wrong way round. This is the main trap.
+- **(B)** ignores the 4.
+- **(D)** confuses 4t with t − 4.
+
+By calculation: $\displaystyle\int\delta(4t)dt$, with $s = 4t$: $\dfrac14\displaystyle\int\delta(s)ds = \dfrac14$ ✓.
+
+With a minus: $\delta(-4t) = \frac14\delta(t)$ too: the size |a| counts. So the impulse is even.
+
+With a shift: $\delta(4t - 8) = \frac14\delta(t - 2)$: first take the 4 out.
+
+In **discrete** time it is different: $\delta[4n] = \delta[n]$: 1 at n = 0, without any factor. There is no area there. This difference is a nasty trap.
+
+$\delta(\omega)$ and $\delta(f)$: $\delta(2\pi f) = \dfrac{1}{2\pi}\delta(f)$: from here come the 2π in the Fourier tables.
 
 ```remember
-**δ(at) = δ(t)/|a|.**
+$\delta(at) = \dfrac{\delta(t)}{|a|}$: faster = **smaller** area.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23555,13 +24184,34 @@ Squeezed to a quarter of the width: a quarter of the area.
 ', solution_md = '**Answer: (C) $\tfrac14\delta(t)$.**
 
 ### The idea
-Squeezed to a quarter of the width: a quarter of the area.
+The impulse is zero everywhere except at one moment. So under an integral it picks out the value of the other function at this moment.
 
-### This question
-¼. The great trap is (A).
+```formula
+$$\int x(t)\,\delta(t - t_0)\,dt = x(t_0),\qquad \delta(at) = \frac{1}{|a|}\delta(t)$$
+```
+
+Why does a factor inside make it smaller? Think of the impulse as a narrow box: width w, height 1/w, area 1. With 4t everything runs four times faster: the box is only a quarter as wide, but as high as before. The area is a quarter.
+
+### This question, step by step
+1. **$\frac14\delta(t)$**, option **(C)**.
+
+### Why not the others
+- **(A)** $4\delta(t)$: the wrong way round. This is the main trap.
+- **(B)** ignores the 4.
+- **(D)** confuses 4t with t − 4.
+
+By calculation: $\displaystyle\int\delta(4t)dt$, with $s = 4t$: $\dfrac14\displaystyle\int\delta(s)ds = \dfrac14$ ✓.
+
+With a minus: $\delta(-4t) = \frac14\delta(t)$ too: the size |a| counts. So the impulse is even.
+
+With a shift: $\delta(4t - 8) = \frac14\delta(t - 2)$: first take the 4 out.
+
+In **discrete** time it is different: $\delta[4n] = \delta[n]$: 1 at n = 0, without any factor. There is no area there. This difference is a nasty trap.
+
+$\delta(\omega)$ and $\delta(f)$: $\delta(2\pi f) = \dfrac{1}{2\pi}\delta(f)$: from here come the 2π in the Fourier tables.
 
 ```remember
-**δ(at) = δ(t)/|a|.**
+$\delta(at) = \dfrac{\delta(t)}{|a|}$: faster = **smaller** area.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23591,13 +24241,26 @@ Squeezed to a quarter of the width: a quarter of the area.
 ', '**Answer: (B) $2u(t) - 1$.**
 
 ### The idea
-Step 0 to 1; stretch to 0 to 2; lower by 1: −1 to +1.
+**Signum** only tells the sign: −1 for negative, +1 for positive times. The step is 0 and 1. How does one get from (0, 1) to (−1, 1)? Stretch to double the height: (0, 2). Then shift down by one: (−1, 1).
 
-### This question
-Option (B). The great trap is (D): not lowered.
+### This question, step by step
+1. **$2u(t) - 1$**, option **(B)**.
+
+### Why not the others
+- **(A)** $u(t) - 1$: (−1, 0). This is the main trap: the stretching forgotten.
+- **(C)** $u(t) + u(-t)$: always 1. With a **minus** it would be right: $u(t) - u(-t)$.
+- **(D)** (0, 2).
+
+Test with two numbers: t = 5: $2 - 1 = 1$ ✓. t = −5: $0 - 1 = -1$ ✓. Testing the options is faster than deriving.
+
+Turned round: $u(t) = \dfrac{1 + \text{sgn}(t)}{2}$. This is the split of the step into its even part (½) and its odd part (½ sgn).
+
+From here comes a well-known spectrum: ½ gives $\pi\delta(\omega)$, ½ sgn gives $\dfrac{1}{j\omega}$. Together: the Fourier transform of the step ✓.
+
+The derivative of sgn is 2δ(t): the jump has the height 2.
 
 ```remember
-**Test one point left, one right.**
+sgn = **2u − 1**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23605,13 +24268,26 @@ Option (B). The great trap is (D): not lowered.
 ', solution_md = '**Answer: (B) $2u(t) - 1$.**
 
 ### The idea
-Step 0 to 1; stretch to 0 to 2; lower by 1: −1 to +1.
+**Signum** only tells the sign: −1 for negative, +1 for positive times. The step is 0 and 1. How does one get from (0, 1) to (−1, 1)? Stretch to double the height: (0, 2). Then shift down by one: (−1, 1).
 
-### This question
-Option (B). The great trap is (D): not lowered.
+### This question, step by step
+1. **$2u(t) - 1$**, option **(B)**.
+
+### Why not the others
+- **(A)** $u(t) - 1$: (−1, 0). This is the main trap: the stretching forgotten.
+- **(C)** $u(t) + u(-t)$: always 1. With a **minus** it would be right: $u(t) - u(-t)$.
+- **(D)** (0, 2).
+
+Test with two numbers: t = 5: $2 - 1 = 1$ ✓. t = −5: $0 - 1 = -1$ ✓. Testing the options is faster than deriving.
+
+Turned round: $u(t) = \dfrac{1 + \text{sgn}(t)}{2}$. This is the split of the step into its even part (½) and its odd part (½ sgn).
+
+From here comes a well-known spectrum: ½ gives $\pi\delta(\omega)$, ½ sgn gives $\dfrac{1}{j\omega}$. Together: the Fourier transform of the step ✓.
+
+The derivative of sgn is 2δ(t): the jump has the height 2.
 
 ```remember
-**Test one point left, one right.**
+sgn = **2u − 1**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23641,13 +24317,27 @@ Option (B). The great trap is (D): not lowered.
 ', '**Answer: (B) $u[n] - u[n - 1]$.**
 
 ### The idea
-The steps cancel everywhere except in the first place.
+In discrete time the "derivative" is the difference of two neighbours. The step is 0, 0, 1, 1, 1 … Where does it change? Only at n = 0.
 
-### This question
-Option (B). The great trap is (C): two places.
+### This question, step by step
+1. $u[n] - u[n - 1]$: the second one starts one step later. From n = 1 on they cancel.
+2. Only at n = 0: $1 - 0 = 1$. This is **δ[n]**, option **(B)**.
+
+### Why not the others
+- **(C)** $u[n + 1] - u[n - 1]$: is 1 at −1 and at 0: two samples. This is the main trap.
+- **(A)** a sum: 0, 1, 2, 2, 2 …
+- **(D)** $u[n]\,u[-n - 1]$: right side times left side: no common place: always 0. ($u[n]u[-n]$ would be right!)
+
+The way back: the step is the running sum of the impulse: $u[n] = \displaystyle\sum_{k=-\infty}^{n}\delta[k]$. As in continuous time with integral and derivative.
+
+In the z-world: $U(z)(1 - z^{-1}) = \dfrac{1}{1 - z^{-1}}(1 - z^{-1}) = 1$ ✓.
+
+For systems: impulse response = step response minus the step response shifted by one: $h[n] = s[n] - s[n - 1]$.
+
+And unlike δ(t), the discrete δ[n] is a harmless number: simply 1.
 
 ```remember
-**δ: the difference of the step.**
+δ[n] = **u[n] − u[n−1]**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23655,13 +24345,27 @@ Option (B). The great trap is (C): two places.
 ', solution_md = '**Answer: (B) $u[n] - u[n - 1]$.**
 
 ### The idea
-The steps cancel everywhere except in the first place.
+In discrete time the "derivative" is the difference of two neighbours. The step is 0, 0, 1, 1, 1 … Where does it change? Only at n = 0.
 
-### This question
-Option (B). The great trap is (C): two places.
+### This question, step by step
+1. $u[n] - u[n - 1]$: the second one starts one step later. From n = 1 on they cancel.
+2. Only at n = 0: $1 - 0 = 1$. This is **δ[n]**, option **(B)**.
+
+### Why not the others
+- **(C)** $u[n + 1] - u[n - 1]$: is 1 at −1 and at 0: two samples. This is the main trap.
+- **(A)** a sum: 0, 1, 2, 2, 2 …
+- **(D)** $u[n]\,u[-n - 1]$: right side times left side: no common place: always 0. ($u[n]u[-n]$ would be right!)
+
+The way back: the step is the running sum of the impulse: $u[n] = \displaystyle\sum_{k=-\infty}^{n}\delta[k]$. As in continuous time with integral and derivative.
+
+In the z-world: $U(z)(1 - z^{-1}) = \dfrac{1}{1 - z^{-1}}(1 - z^{-1}) = 1$ ✓.
+
+For systems: impulse response = step response minus the step response shifted by one: $h[n] = s[n] - s[n - 1]$.
+
+And unlike δ(t), the discrete δ[n] is a harmless number: simply 1.
 
 ```remember
-**δ: the difference of the step.**
+δ[n] = **u[n] − u[n−1]**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23691,13 +24395,31 @@ Option (B). The great trap is (C): two places.
 ', '**Answer: (A) $3[u(t - 2) - u(t - 5)]$.**
 
 ### The idea
-Switch on at 2, switch off at 5.
+A pulse is made with two switches: at the beginning a step up, at the end a step down of the same height.
 
-### This question
-Option (A). The great trap is (B): at −2.
+```formula
+pulse = height × [ u(t − start) − u(t − end) ]
+```
+
+### This question, step by step
+1. Start 2, end 5, height 3.
+2. **$3[u(t - 2) - u(t - 5)]$**, option **(A)**.
+
+### Why not the others
+- **(B)** with plus: it lies at −5 to −2. This is the main trap: later means **minus** in the bracket.
+- **(C)** the two exchanged: a pulse downwards.
+- **(D)** heights not equal: after 5 there is −2, not 0.
+
+Test at three times: t = 1: 0 − 0 ✓. t = 3: 3(1 − 0) = 3 ✓. t = 6: 3(1 − 1) = 0 ✓. This works for every signal of this kind.
+
+Its area: 3 × 3 = 9. Its energy: 9 × 3 = 27.
+
+Laplace: $\dfrac{3}{s}\left(e^{-2s} - e^{-5s}\right)$: each step gives $\dfrac{e^{-as}}{s}$. So whoever can write a signal with steps has its Laplace transform for free.
+
+The derivative: 3δ(t − 2) − 3δ(t − 5).
 
 ```remember
-**On minus off.**
+On at the **start**, off at the **end**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23705,13 +24427,31 @@ Option (A). The great trap is (B): at −2.
 ', solution_md = '**Answer: (A) $3[u(t - 2) - u(t - 5)]$.**
 
 ### The idea
-Switch on at 2, switch off at 5.
+A pulse is made with two switches: at the beginning a step up, at the end a step down of the same height.
 
-### This question
-Option (A). The great trap is (B): at −2.
+```formula
+pulse = height × [ u(t − start) − u(t − end) ]
+```
+
+### This question, step by step
+1. Start 2, end 5, height 3.
+2. **$3[u(t - 2) - u(t - 5)]$**, option **(A)**.
+
+### Why not the others
+- **(B)** with plus: it lies at −5 to −2. This is the main trap: later means **minus** in the bracket.
+- **(C)** the two exchanged: a pulse downwards.
+- **(D)** heights not equal: after 5 there is −2, not 0.
+
+Test at three times: t = 1: 0 − 0 ✓. t = 3: 3(1 − 0) = 3 ✓. t = 6: 3(1 − 1) = 0 ✓. This works for every signal of this kind.
+
+Its area: 3 × 3 = 9. Its energy: 9 × 3 = 27.
+
+Laplace: $\dfrac{3}{s}\left(e^{-2s} - e^{-5s}\right)$: each step gives $\dfrac{e^{-as}}{s}$. So whoever can write a signal with steps has its Laplace transform for free.
+
+The derivative: 3δ(t − 2) − 3δ(t − 5).
 
 ```remember
-**On minus off.**
+On at the **start**, off at the **end**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23741,13 +24481,38 @@ Option (A). The great trap is (B): at −2.
 ', '**Answer: (B) 0.5.**
 
 ### The idea
-Only ramps that have started count.
+A family of signals. Each one is the **derivative** of the one before:
 
-### This question
-$1.5-2\cdot0.5+0$. The great trap is (D): only the first.
+```formula
+ramp $r(t)$ → step $u(t)$ → impulse $\delta(t)$
+```
+
+- ramp: rises with slope 1 from t = 0
+- step: 0 before, 1 after
+- impulse: only at one moment, but with the area 1
+
+A ramp that is not yet started is 0. So put the time in and count only those that have started.
+
+### This question, step by step
+1. $r(1.5) = 1.5$.
+2. $-2r(0.5) = -1$.
+3. $r(-0.5) = 0$: not started yet.
+4. **0.5**, option **(B)**.
+
+### Why not the others
+- **(D) 1.5** only the first. **(C) 1** is the value at the top, t = 1.
+- **(A) 0**: takes $r(-0.5) = -0.5$: a ramp never becomes negative. This is the main trap.
+
+What does the signal look like? Add up the slopes: from 0: slope 1. From 1: slope 1 − 2 = −1. From 2: −1 + 1 = 0. So a triangle: up to 1, down to 0, then flat ✓. At 1.5: half way down: 0.5 ✓.
+
+This way (slopes) is the best for drawing: each ramp **changes** the slope by its factor.
+
+After t = 2: $t - 2(t - 1) + (t - 2) = 0$ ✓: it ends cleanly. If the coefficients did not add up to zero, it would go on rising for ever.
+
+Its derivative: a pulse +1, then −1. Its area: 1.
 
 ```remember
-**A triangle: up to 1, down to 2.**
+Each ramp **changes the slope**. Not started: 0.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23755,13 +24520,38 @@ $1.5-2\cdot0.5+0$. The great trap is (D): only the first.
 ', solution_md = '**Answer: (B) 0.5.**
 
 ### The idea
-Only ramps that have started count.
+A family of signals. Each one is the **derivative** of the one before:
 
-### This question
-$1.5-2\cdot0.5+0$. The great trap is (D): only the first.
+```formula
+ramp $r(t)$ → step $u(t)$ → impulse $\delta(t)$
+```
+
+- ramp: rises with slope 1 from t = 0
+- step: 0 before, 1 after
+- impulse: only at one moment, but with the area 1
+
+A ramp that is not yet started is 0. So put the time in and count only those that have started.
+
+### This question, step by step
+1. $r(1.5) = 1.5$.
+2. $-2r(0.5) = -1$.
+3. $r(-0.5) = 0$: not started yet.
+4. **0.5**, option **(B)**.
+
+### Why not the others
+- **(D) 1.5** only the first. **(C) 1** is the value at the top, t = 1.
+- **(A) 0**: takes $r(-0.5) = -0.5$: a ramp never becomes negative. This is the main trap.
+
+What does the signal look like? Add up the slopes: from 0: slope 1. From 1: slope 1 − 2 = −1. From 2: −1 + 1 = 0. So a triangle: up to 1, down to 0, then flat ✓. At 1.5: half way down: 0.5 ✓.
+
+This way (slopes) is the best for drawing: each ramp **changes** the slope by its factor.
+
+After t = 2: $t - 2(t - 1) + (t - 2) = 0$ ✓: it ends cleanly. If the coefficients did not add up to zero, it would go on rising for ever.
+
+Its derivative: a pulse +1, then −1. Its area: 1.
 
 ```remember
-**A triangle: up to 1, down to 2.**
+Each ramp **changes the slope**. Not started: 0.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23791,13 +24581,30 @@ $1.5-2\cdot0.5+0$. The great trap is (D): only the first.
 ', '**Answer: (A) $\dfrac{e^{j\omega t} + e^{-j\omega t}}{2}$.**
 
 ### The idea
-Two arrows turning opposite ways: the up-and-down cancels, twice the cosine remains.
+$e^{j\omega t}$ is an arrow that turns to the left. $e^{-j\omega t}$ turns to the right. Add both: the up and down parts cancel, only the part to the side is left: twice the cosine.
 
-### This question
-Option (A). The great trap is (C): the sine.
+```formula
+$$\cos\omega t = \frac{e^{j\omega t} + e^{-j\omega t}}{2},\qquad \sin\omega t = \frac{e^{j\omega t} - e^{-j\omega t}}{2j}$$
+```
+
+### This question, step by step
+1. Cosine: **plus, divided by 2**, option **(A)**.
+
+### Why not the others
+- **(C)** is the **sine**. This is the main trap.
+- **(B)** is j sin ωt: the j is missing below.
+- **(D)** is 2 cos ωt.
+
+Test at t = 0: cos 0 = 1. (A): $\frac{1 + 1}{2} = 1$ ✓. (B): 0. (C): 0. (D): 2. So one second is enough.
+
+What does it mean? A real cosine contains **two** frequencies: +ω and −ω, each with half the size. That is why the spectrum of a cosine shows two lines: at ω and at −ω.
+
+In the Fourier series the same: $c_1 = c_{-1} = \frac12$.
+
+The power: $\left(\frac12\right)^2 + \left(\frac12\right)^2 = \frac12$ ✓: as $\dfrac{A^2}{2}$.
 
 ```remember
-**cos: + and /2. sin: − and /2j.**
+cos: **+, /2**. sin: −, /2j.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23805,13 +24612,30 @@ Option (A). The great trap is (C): the sine.
 ', solution_md = '**Answer: (A) $\dfrac{e^{j\omega t} + e^{-j\omega t}}{2}$.**
 
 ### The idea
-Two arrows turning opposite ways: the up-and-down cancels, twice the cosine remains.
+$e^{j\omega t}$ is an arrow that turns to the left. $e^{-j\omega t}$ turns to the right. Add both: the up and down parts cancel, only the part to the side is left: twice the cosine.
 
-### This question
-Option (A). The great trap is (C): the sine.
+```formula
+$$\cos\omega t = \frac{e^{j\omega t} + e^{-j\omega t}}{2},\qquad \sin\omega t = \frac{e^{j\omega t} - e^{-j\omega t}}{2j}$$
+```
+
+### This question, step by step
+1. Cosine: **plus, divided by 2**, option **(A)**.
+
+### Why not the others
+- **(C)** is the **sine**. This is the main trap.
+- **(B)** is j sin ωt: the j is missing below.
+- **(D)** is 2 cos ωt.
+
+Test at t = 0: cos 0 = 1. (A): $\frac{1 + 1}{2} = 1$ ✓. (B): 0. (C): 0. (D): 2. So one second is enough.
+
+What does it mean? A real cosine contains **two** frequencies: +ω and −ω, each with half the size. That is why the spectrum of a cosine shows two lines: at ω and at −ω.
+
+In the Fourier series the same: $c_1 = c_{-1} = \frac12$.
+
+The power: $\left(\frac12\right)^2 + \left(\frac12\right)^2 = \frac12$ ✓: as $\dfrac{A^2}{2}$.
 
 ```remember
-**cos: + and /2. sin: − and /2j.**
+cos: **+, /2**. sin: −, /2j.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23841,13 +24665,33 @@ Option (A). The great trap is (C): the sine.
 ', '**Answer: (B) delaying it by 4 s.**
 
 ### The idea
-What x did at 0 happens now at 4: later.
+What happens at which moment? Set the **bracket** equal to the old time and solve for the new t.
 
-### This question
-Delay. The great trap is (A).
+- $x(t - a)$: later (to the right). $x(t + a)$: earlier.
+- $x(at)$, a > 1: faster (squeezed). a < 1: slower (stretched).
+- $x(-t)$: mirrored.
+
+### This question, step by step
+1. Bracket = 0: $t - 4 = 0$: t = 4. What happened at 0, now happens at 4.
+2. Later: **delay** by 4 s, to the right. Option **(B)**.
+
+### Why not the others
+- **(A)** advance: the minus tempts to think "earlier". This is the main trap.
+- **(C)** squeezed: x(4t).
+- **(D)** mirrored about 4: x(8 − t).
+
+Why does minus mean later? The new signal at time t shows what the old one showed 4 s **ago**. Like a live programme with a delay: at 20:04 you see what happened at 20:00.
+
+If you are not sure, take a special point: x has its peak at t = 1. Where is it in x(t − 4)? $t - 4 = 1$: t = 5: to the right ✓.
+
+x(t + 4): to the left: earlier. A real circuit cannot do that (it would have to know the future).
+
+In the Laplace world a delay is a factor $e^{-4s}$, in the Fourier world a phase −4ω that changes no sizes.
+
+Energy, height and shape stay the same. Only the clock is changed.
 
 ```remember
-**Minus: later, to the right.**
+**t − 4**: right, later.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23855,13 +24699,33 @@ Delay. The great trap is (A).
 ', solution_md = '**Answer: (B) delaying it by 4 s.**
 
 ### The idea
-What x did at 0 happens now at 4: later.
+What happens at which moment? Set the **bracket** equal to the old time and solve for the new t.
 
-### This question
-Delay. The great trap is (A).
+- $x(t - a)$: later (to the right). $x(t + a)$: earlier.
+- $x(at)$, a > 1: faster (squeezed). a < 1: slower (stretched).
+- $x(-t)$: mirrored.
+
+### This question, step by step
+1. Bracket = 0: $t - 4 = 0$: t = 4. What happened at 0, now happens at 4.
+2. Later: **delay** by 4 s, to the right. Option **(B)**.
+
+### Why not the others
+- **(A)** advance: the minus tempts to think "earlier". This is the main trap.
+- **(C)** squeezed: x(4t).
+- **(D)** mirrored about 4: x(8 − t).
+
+Why does minus mean later? The new signal at time t shows what the old one showed 4 s **ago**. Like a live programme with a delay: at 20:04 you see what happened at 20:00.
+
+If you are not sure, take a special point: x has its peak at t = 1. Where is it in x(t − 4)? $t - 4 = 1$: t = 5: to the right ✓.
+
+x(t + 4): to the left: earlier. A real circuit cannot do that (it would have to know the future).
+
+In the Laplace world a delay is a factor $e^{-4s}$, in the Fourier world a phase −4ω that changes no sizes.
+
+Energy, height and shape stay the same. Only the clock is changed.
 
 ```remember
-**Minus: later, to the right.**
+**t − 4**: right, later.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23891,13 +24755,33 @@ Delay. The great trap is (A).
 ', '**Answer: (A) $0 < t < 2$.**
 
 ### The idea
-Three times as fast: over in a third of the time.
+What happens at which moment? Set the **bracket** equal to the old time and solve for the new t.
 
-### This question
-$\dfrac63 = 2$. The great trap is (B).
+- $x(t - a)$: later (to the right). $x(t + a)$: earlier.
+- $x(at)$, a > 1: faster (squeezed). a < 1: slower (stretched).
+- $x(-t)$: mirrored.
+
+### This question, step by step
+1. Bracket at the old ends: $3t = 0$: t = 0. $3t = 6$: t = 2.
+2. **0 < t < 2**, option **(A)**.
+
+### Why not the others
+- **(B)** 0 to 18: multiplied. This is the main trap: a 3 before t makes it **shorter**.
+- **(C)** 3 to 9: shifted: x(t − 3).
+- **(D)** −3 to 3: x(t + 3).
+
+A video at triple speed: a film of 6 minutes is over after 2.
+
+What changes else? The height stays. The area and the energy fall to a third. The frequencies in it become three times as high: voices sound like cartoon characters. So: short in time = wide in frequency.
+
+The zero point stays: 0 × 3 = 0. A signal from 3 to 6 would go to 1 to 2: it also moves towards zero.
+
+$x(t/3)$: from 0 to 18: option (B) belongs to it.
+
+In discrete time x[3n] is not harmless: only every third sample is kept, the others are lost.
 
 ```remember
-**x(3t): shorter.**
+Ends: **divide** by the number before t.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23905,13 +24789,33 @@ $\dfrac63 = 2$. The great trap is (B).
 ', solution_md = '**Answer: (A) $0 < t < 2$.**
 
 ### The idea
-Three times as fast: over in a third of the time.
+What happens at which moment? Set the **bracket** equal to the old time and solve for the new t.
 
-### This question
-$\dfrac63 = 2$. The great trap is (B).
+- $x(t - a)$: later (to the right). $x(t + a)$: earlier.
+- $x(at)$, a > 1: faster (squeezed). a < 1: slower (stretched).
+- $x(-t)$: mirrored.
+
+### This question, step by step
+1. Bracket at the old ends: $3t = 0$: t = 0. $3t = 6$: t = 2.
+2. **0 < t < 2**, option **(A)**.
+
+### Why not the others
+- **(B)** 0 to 18: multiplied. This is the main trap: a 3 before t makes it **shorter**.
+- **(C)** 3 to 9: shifted: x(t − 3).
+- **(D)** −3 to 3: x(t + 3).
+
+A video at triple speed: a film of 6 minutes is over after 2.
+
+What changes else? The height stays. The area and the energy fall to a third. The frequencies in it become three times as high: voices sound like cartoon characters. So: short in time = wide in frequency.
+
+The zero point stays: 0 × 3 = 0. A signal from 3 to 6 would go to 1 to 2: it also moves towards zero.
+
+$x(t/3)$: from 0 to 18: option (B) belongs to it.
+
+In discrete time x[3n] is not harmless: only every third sample is kept, the others are lost.
 
 ```remember
-**x(3t): shorter.**
+Ends: **divide** by the number before t.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23941,13 +24845,33 @@ $\dfrac63 = 2$. The great trap is (B).
 ', '**Answer: (B) $0 < t < 3$.**
 
 ### The idea
-The bracket must lie between −1 and 2.
+What happens at which moment? Set the **bracket** equal to the old time and solve for the new t.
 
-### This question
-$2-t = 2$: 0. $2-t = -1$: 3. The great trap is (C): shift only.
+- $x(t - a)$: later (to the right). $x(t + a)$: earlier.
+- $x(at)$, a > 1: faster (squeezed). a < 1: slower (stretched).
+- $x(-t)$: mirrored.
+
+Mirrored **and** shifted: it is safest to take the ends one by one.
+
+### This question, step by step
+1. Old end −1: $2 - t = -1$: t = 3.
+2. Old end 2: $2 - t = 2$: t = 0.
+3. **0 < t < 3**, option **(B)**.
+
+### Why not the others
+- **(D)** −4 to −1: mirrored, then shifted by 2 to the **left**. This is the main trap: $x(-t - 2)$.
+- **(A)** no change. **(C)** 1 to 4: only shifted: x(t − 2).
+
+The length: before 3, after 3 ✓. A mirror changes no length.
+
+The order of the ends has turned: what was the beginning is now the end ✓.
+
+By two operations: $x(2 - t) = x(-(t - 2))$: first mirror: −2 to 1. Then replace t by t − 2: to the **right** by 2: 0 to 3 ✓. The other order: first shift x(t + 2): −3 to 0. Then mirror: 0 to 3 ✓. Both work, but one has to be careful. Two small equations are safer.
+
+This is just what happens in the **convolution**: $h(t - \tau)$ as a function of τ is mirrored and pushed.
 
 ```remember
-**Set the bracket equal to the ends.**
+Two ends, two **small equations**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -23955,13 +24879,33 @@ $2-t = 2$: 0. $2-t = -1$: 3. The great trap is (C): shift only.
 ', solution_md = '**Answer: (B) $0 < t < 3$.**
 
 ### The idea
-The bracket must lie between −1 and 2.
+What happens at which moment? Set the **bracket** equal to the old time and solve for the new t.
 
-### This question
-$2-t = 2$: 0. $2-t = -1$: 3. The great trap is (C): shift only.
+- $x(t - a)$: later (to the right). $x(t + a)$: earlier.
+- $x(at)$, a > 1: faster (squeezed). a < 1: slower (stretched).
+- $x(-t)$: mirrored.
+
+Mirrored **and** shifted: it is safest to take the ends one by one.
+
+### This question, step by step
+1. Old end −1: $2 - t = -1$: t = 3.
+2. Old end 2: $2 - t = 2$: t = 0.
+3. **0 < t < 3**, option **(B)**.
+
+### Why not the others
+- **(D)** −4 to −1: mirrored, then shifted by 2 to the **left**. This is the main trap: $x(-t - 2)$.
+- **(A)** no change. **(C)** 1 to 4: only shifted: x(t − 2).
+
+The length: before 3, after 3 ✓. A mirror changes no length.
+
+The order of the ends has turned: what was the beginning is now the end ✓.
+
+By two operations: $x(2 - t) = x(-(t - 2))$: first mirror: −2 to 1. Then replace t by t − 2: to the **right** by 2: 0 to 3 ✓. The other order: first shift x(t + 2): −3 to 0. Then mirror: 0 to 3 ✓. Both work, but one has to be careful. Two small equations are safer.
+
+This is just what happens in the **convolution**: $h(t - \tau)$ as a function of τ is mirrored and pushed.
 
 ```remember
-**Set the bracket equal to the ends.**
+Two ends, two **small equations**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -23991,13 +24935,25 @@ $2-t = 2$: 0. $2-t = -1$: 3. The great trap is (C): shift only.
 ', '**Answer: (B) decimation, and every second sample of $x[n]$ is lost.**
 
 ### The idea
-Only 0, 2, 4 … are read.
+$y[n] = x[2n]$: put the numbers in: $y[0] = x[0]$, $y[1] = x[2]$, $y[2] = x[4]$. Only the even ones are taken.
 
-### This question
-Option (B). The great trap is (A): x[n/2].
+### This question, step by step
+1. Every second sample is thrown away: **decimation**, option **(B)**.
+
+### Why not the others
+- **(A)** interpolation is the reverse: more samples: $x[n/2]$ with zeros (or estimated values) between. Nothing is lost there. This is the main trap.
+- **(C)** reversal: x[−n]. **(D)** delay: x[n − 2].
+
+In continuous time x(2t) loses nothing: one can slow it down again. In discrete time the odd samples are gone for ever. That is the great difference.
+
+When is it allowed? If the signal was sampled much too fast, one can do without half of the samples. Before that one must filter away the high frequencies, or aliasing occurs: they would come back at wrong places.
+
+An example: a CD recording at 88.2 kHz becomes 44.1 kHz.
+
+As a system: linear ✓, but not time-invariant: shift the input by 1, and the output shows the **other** samples. And not causal: y[1] = x[2] needs the future.
 
 ```remember
-**In continuous time nothing is lost, here it is.**
+x[2n]: every second one **lost**: decimation.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24005,13 +24961,25 @@ Option (B). The great trap is (A): x[n/2].
 ', solution_md = '**Answer: (B) decimation, and every second sample of $x[n]$ is lost.**
 
 ### The idea
-Only 0, 2, 4 … are read.
+$y[n] = x[2n]$: put the numbers in: $y[0] = x[0]$, $y[1] = x[2]$, $y[2] = x[4]$. Only the even ones are taken.
 
-### This question
-Option (B). The great trap is (A): x[n/2].
+### This question, step by step
+1. Every second sample is thrown away: **decimation**, option **(B)**.
+
+### Why not the others
+- **(A)** interpolation is the reverse: more samples: $x[n/2]$ with zeros (or estimated values) between. Nothing is lost there. This is the main trap.
+- **(C)** reversal: x[−n]. **(D)** delay: x[n − 2].
+
+In continuous time x(2t) loses nothing: one can slow it down again. In discrete time the odd samples are gone for ever. That is the great difference.
+
+When is it allowed? If the signal was sampled much too fast, one can do without half of the samples. Before that one must filter away the high frequencies, or aliasing occurs: they would come back at wrong places.
+
+An example: a CD recording at 88.2 kHz becomes 44.1 kHz.
+
+As a system: linear ✓, but not time-invariant: shift the input by 1, and the output shows the **other** samples. And not causal: y[1] = x[2] needs the future.
 
 ```remember
-**In continuous time nothing is lost, here it is.**
+x[2n]: every second one **lost**: decimation.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24041,13 +25009,41 @@ Option (B). The great trap is (A): x[n/2].
 ', '**Answer: (C) 8 J.**
 
 ### The idea
-Height squared times width.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-$16\cdot0.5$. The great trap is (A): not squared.
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+### This question, step by step
+1. Square of the height: $4^2 = 16$ W at 1 Ω.
+2. For 0.5 s: $16\times0.5 = $ **8 J**, option **(C)**.
+
+### Why not the others
+- **(A) 2** forgets the square: this is the area. This is the main trap.
+- **(D) 16** forgets the time.
+- **(B) 4** is just the height.
+
+Power × time, as with a heater: 4 V at 1 Ω: 4 A: 16 W. Half a second: 8 J ✓.
+
+At another resistance, say 8 Ω: 1 J. In signal theory one always takes 1 Ω, and calls it "normalised".
+
+What changes the energy?
+
+- height × 2: energy × 4
+- length × 2: energy × 2
+- shift, mirror, sign: nothing
+
+So a short high pulse can have the same energy as a long low one: 8 V for 0.125 s: 8 J.
+
+The **average power** over all time is 0: a single pulse is an energy signal. If the pulse is repeated every 2 s, it becomes a power signal: $P = \dfrac82 = 4$ W.
 
 ```remember
-**E = A²T.**
+Pulse: **A²T**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24055,13 +25051,41 @@ $16\cdot0.5$. The great trap is (A): not squared.
 ', solution_md = '**Answer: (C) 8 J.**
 
 ### The idea
-Height squared times width.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-$16\cdot0.5$. The great trap is (A): not squared.
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+### This question, step by step
+1. Square of the height: $4^2 = 16$ W at 1 Ω.
+2. For 0.5 s: $16\times0.5 = $ **8 J**, option **(C)**.
+
+### Why not the others
+- **(A) 2** forgets the square: this is the area. This is the main trap.
+- **(D) 16** forgets the time.
+- **(B) 4** is just the height.
+
+Power × time, as with a heater: 4 V at 1 Ω: 4 A: 16 W. Half a second: 8 J ✓.
+
+At another resistance, say 8 Ω: 1 J. In signal theory one always takes 1 Ω, and calls it "normalised".
+
+What changes the energy?
+
+- height × 2: energy × 4
+- length × 2: energy × 2
+- shift, mirror, sign: nothing
+
+So a short high pulse can have the same energy as a long low one: 8 V for 0.125 s: 8 J.
+
+The **average power** over all time is 0: a single pulse is an energy signal. If the pulse is repeated every 2 s, it becomes a power signal: $P = \dfrac82 = 4$ W.
 
 ```remember
-**E = A²T.**
+Pulse: **A²T**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24091,13 +25115,39 @@ $16\cdot0.5$. The great trap is (A): not squared.
 ', '**Answer: (C) 4.5.**
 
 ### The idea
-Squared: 9e⁻²ᵗ; its area is 9/2.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-4.5. The great trap is (B): area of x itself.
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+```formula
+$e^{-at}u(t)$: $E = \dfrac{1}{2a}$. With a factor A: $\dfrac{A^2}{2a}$
+```
+
+### This question, step by step
+1. Squared: $9e^{-2t}$.
+2. Its area: $\dfrac92 = $ **4.5**, option **(C)**.
+
+### Why not the others
+- **(D) 9** forgets the 2 of $2a$: takes the area of $9e^{-t}$. This is the main trap: when squaring, the exponent **doubles**.
+- **(A) 1.5** does not square the 3.
+- **(B) 3** is the area of the signal itself.
+
+The area of an exponential: height × time constant. Here height 9, time constant ½ s: 4.5 ✓. This rule replaces the integral.
+
+Where is the energy? 86% of it comes in the first second (one time constant of the signal: $1 - e^{-2}$).
+
+With Parseval: $\dfrac{1}{2\pi}\displaystyle\int\dfrac{9}{1 + \omega^2}d\omega = \dfrac{9\pi}{2\pi} = 4.5$ ✓. So the energy can be calculated in time or in frequency. GATE likes to give the hard side and expects the easy one.
+
+A real example: a capacitor discharges over a resistor: energy $\frac12CV^2$: the ½ is the same one.
 
 ```remember
-**A²/2a.**
+Square: height², **double** the exponent.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24105,13 +25155,39 @@ Squared: 9e⁻²ᵗ; its area is 9/2.
 ', solution_md = '**Answer: (C) 4.5.**
 
 ### The idea
-Squared: 9e⁻²ᵗ; its area is 9/2.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-4.5. The great trap is (B): area of x itself.
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+```formula
+$e^{-at}u(t)$: $E = \dfrac{1}{2a}$. With a factor A: $\dfrac{A^2}{2a}$
+```
+
+### This question, step by step
+1. Squared: $9e^{-2t}$.
+2. Its area: $\dfrac92 = $ **4.5**, option **(C)**.
+
+### Why not the others
+- **(D) 9** forgets the 2 of $2a$: takes the area of $9e^{-t}$. This is the main trap: when squaring, the exponent **doubles**.
+- **(A) 1.5** does not square the 3.
+- **(B) 3** is the area of the signal itself.
+
+The area of an exponential: height × time constant. Here height 9, time constant ½ s: 4.5 ✓. This rule replaces the integral.
+
+Where is the energy? 86% of it comes in the first second (one time constant of the signal: $1 - e^{-2}$).
+
+With Parseval: $\dfrac{1}{2\pi}\displaystyle\int\dfrac{9}{1 + \omega^2}d\omega = \dfrac{9\pi}{2\pi} = 4.5$ ✓. So the energy can be calculated in time or in frequency. GATE likes to give the hard side and expects the easy one.
+
+A real example: a capacitor discharges over a resistor: energy $\frac12CV^2$: the ½ is the same one.
 
 ```remember
-**A²/2a.**
+Square: height², **double** the exponent.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24141,13 +25217,42 @@ Squared: 9e⁻²ᵗ; its area is 9/2.
 ', '**Answer: (B) 50 W.**
 
 ### The idea
-Half the peak squared.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-$\dfrac{100}{2}$. The great trap is (C).
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+The square of a cosine swings between 0 and 1. On average it is ½.
+
+```formula
+$$P = \frac{A^2}{2}$$
+```
+
+### This question, step by step
+1. $\dfrac{10^2}{2} = $ **50 W**, option **(B)**.
+
+### Why not the others
+- **(C) 100** is the peak power. This is the main trap.
+- **(D) 70.7** divides by √2.
+- **(A) 10** no square.
+
+By the effective value: $\dfrac{10}{\sqrt2} = 7.07$ V. Squared: 50 ✓.
+
+The 50 in the bracket is the frequency (in rad/s), the 20° the start. Both do not matter for the power. The equal number 50 is pure chance (or a trap).
+
+Exception: frequency **zero**. A dc of 10 V has 100 W, not 50. For a constant the ½ does not hold.
+
+Several frequencies together: the powers add: $10\cos50t + 6\cos70t$: $50 + 18 = 68$ W. The same frequency twice: first combine as arrows.
+
+For the complex signal $10e^{j50t}$: |x|² = 100 always: P = 100 W. An arrow never gets shorter.
 
 ```remember
-**A²/2.**
+Sine: **A²/2**. Constant: A².
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24155,13 +25260,42 @@ $\dfrac{100}{2}$. The great trap is (C).
 ', solution_md = '**Answer: (B) 50 W.**
 
 ### The idea
-Half the peak squared.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-$\dfrac{100}{2}$. The great trap is (C).
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+The square of a cosine swings between 0 and 1. On average it is ½.
+
+```formula
+$$P = \frac{A^2}{2}$$
+```
+
+### This question, step by step
+1. $\dfrac{10^2}{2} = $ **50 W**, option **(B)**.
+
+### Why not the others
+- **(C) 100** is the peak power. This is the main trap.
+- **(D) 70.7** divides by √2.
+- **(A) 10** no square.
+
+By the effective value: $\dfrac{10}{\sqrt2} = 7.07$ V. Squared: 50 ✓.
+
+The 50 in the bracket is the frequency (in rad/s), the 20° the start. Both do not matter for the power. The equal number 50 is pure chance (or a trap).
+
+Exception: frequency **zero**. A dc of 10 V has 100 W, not 50. For a constant the ½ does not hold.
+
+Several frequencies together: the powers add: $10\cos50t + 6\cos70t$: $50 + 18 = 68$ W. The same frequency twice: first combine as arrows.
+
+For the complex signal $10e^{j50t}$: |x|² = 100 always: P = 100 W. An arrow never gets shorter.
 
 ```remember
-**A²/2.**
+Sine: **A²/2**. Constant: A².
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24191,13 +25325,37 @@ $\dfrac{100}{2}$. The great trap is (C).
 ', '**Answer: (B) a power signal with power 0.5.**
 
 ### The idea
-On for half of all time.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-½. The great trap is (C).
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+The step never ends, so its energy is endless. The power is the average of the square over **all** time, from −∞ to ∞.
+
+### This question, step by step
+1. In half of the time (left) it is 0, in the other half 1.
+2. Average of the square: **0.5**, option **(B)**.
+
+### Why not the others
+- **(C) 1** forgets the left half. This is the main trap. A constant 1 for all times would have P = 1.
+- **(A)** energy signal: the energy grows and grows.
+- **(D)** neither: that is the ramp.
+
+By the formula: $\displaystyle\lim_{T\to\infty}\dfrac{1}{2T}\int_0^T1\,dt = \dfrac{T}{2T} = \dfrac12$ ✓.
+
+In the same way for other signals that start at 0: $A\cos(\omega t)u(t)$: half of $\dfrac{A^2}{2}$: $\dfrac{A^2}{4}$. $5u(t)$: 12.5. And $e^{-t}u(t) + 2u(t)$: only what stays counts: $\dfrac{4}{2} = 2$. All that dies out adds nothing to the power.
+
+Its rms value: $\dfrac{1}{\sqrt2}$. Its average: ½.
+
+In discrete time u[n]: also ½.
 
 ```remember
-**Never ends: energy ∞, power finite.**
+Only on the right half: **half** the power.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24205,13 +25363,37 @@ On for half of all time.
 ', solution_md = '**Answer: (B) a power signal with power 0.5.**
 
 ### The idea
-On for half of all time.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-½. The great trap is (C).
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+The step never ends, so its energy is endless. The power is the average of the square over **all** time, from −∞ to ∞.
+
+### This question, step by step
+1. In half of the time (left) it is 0, in the other half 1.
+2. Average of the square: **0.5**, option **(B)**.
+
+### Why not the others
+- **(C) 1** forgets the left half. This is the main trap. A constant 1 for all times would have P = 1.
+- **(A)** energy signal: the energy grows and grows.
+- **(D)** neither: that is the ramp.
+
+By the formula: $\displaystyle\lim_{T\to\infty}\dfrac{1}{2T}\int_0^T1\,dt = \dfrac{T}{2T} = \dfrac12$ ✓.
+
+In the same way for other signals that start at 0: $A\cos(\omega t)u(t)$: half of $\dfrac{A^2}{2}$: $\dfrac{A^2}{4}$. $5u(t)$: 12.5. And $e^{-t}u(t) + 2u(t)$: only what stays counts: $\dfrac{4}{2} = 2$. All that dies out adds nothing to the power.
+
+Its rms value: $\dfrac{1}{\sqrt2}$. Its average: ½.
+
+In discrete time u[n]: also ½.
 
 ```remember
-**Never ends: energy ∞, power finite.**
+Only on the right half: **half** the power.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24241,13 +25423,43 @@ On for half of all time.
 ', '**Answer: (B) zero.**
 
 ### The idea
-A finite heap spread over endless time.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-0. The great trap is (C).
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+### This question, step by step
+1. Finite energy, spread over an endless time.
+2. $\dfrac{\text{finite}}{\infty} = $ **0**, option **(B)**.
+
+### Why not the others
+- **(A)** infinite: this is the **energy of a power signal**. This is the main trap: the two are mirror images.
+- **(C)** and **(D)** no.
+
+The two together:
+
+| | energy | power |
+|---|---|---|
+| energy signal | finite | 0 |
+| power signal | ∞ | finite |
+
+So no signal can be both. And some are neither (ramp, $e^{t}$).
+
+Somebody who earns 1000 rupees once in his life and lives for ever has an average income of zero.
+
+"Power zero" does not mean that it does nothing: a flash of lightning has an enormous power at its moment. But averaged over all time nothing is left.
+
+What about a pulse that repeats? Each single pulse is an energy signal, the endless row of them a power signal: $P = \dfrac{E_{pulse}}{T}$.
+
+In practice: signals that end: energy. Signals that go on (mains voltage, noise): power.
 
 ```remember
-**Energy finite → power 0. Power finite → energy ∞.**
+Energy signal: **P = 0**. Power signal: E = ∞.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24255,13 +25467,43 @@ A finite heap spread over endless time.
 ', solution_md = '**Answer: (B) zero.**
 
 ### The idea
-A finite heap spread over endless time.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-0. The great trap is (C).
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+### This question, step by step
+1. Finite energy, spread over an endless time.
+2. $\dfrac{\text{finite}}{\infty} = $ **0**, option **(B)**.
+
+### Why not the others
+- **(A)** infinite: this is the **energy of a power signal**. This is the main trap: the two are mirror images.
+- **(C)** and **(D)** no.
+
+The two together:
+
+| | energy | power |
+|---|---|---|
+| energy signal | finite | 0 |
+| power signal | ∞ | finite |
+
+So no signal can be both. And some are neither (ramp, $e^{t}$).
+
+Somebody who earns 1000 rupees once in his life and lives for ever has an average income of zero.
+
+"Power zero" does not mean that it does nothing: a flash of lightning has an enormous power at its moment. But averaged over all time nothing is left.
+
+What about a pulse that repeats? Each single pulse is an energy signal, the endless row of them a power signal: $P = \dfrac{E_{pulse}}{T}$.
+
+In practice: signals that end: energy. Signals that go on (mains voltage, noise): power.
 
 ```remember
-**Energy finite → power 0. Power finite → energy ∞.**
+Energy signal: **P = 0**. Power signal: E = ∞.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24288,30 +25530,78 @@ A finite heap spread over endless time.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'Which one of the following is an energy signal?', 'Which one of the following is an energy signal?
-', '**Answer: (B) $e^{-3|t|}$.**
+', '**Answer: (B).**
 
 ### The idea
-Must die out on both sides.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-Option (B). The great trap is (D): that is the constant 1.
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+An energy signal must get small on **both** sides, fast enough.
+
+### This question, step by step
+1. (A) sine: goes on for ever: power signal.
+2. (B) $e^{-3|t|}$: falls left and right ✓. $E = 2\times\dfrac{1}{6} = \dfrac13$.
+3. (C) ramp: grows: neither.
+4. (D) $u(t) + u(-t) = 1$: a constant: power signal.
+5. Option **(B)**.
+
+### Why not the others
+- **(D)** is the main trap: it looks complicated, but is simply 1.
+- Without the bars, $e^{-3t}$ would grow endlessly on the left: neither.
+
+So look first at the far left and at the far right. Does it go to zero on both sides? Only then calculate.
+
+Is "goes to zero" enough? Nearly. $\dfrac{1}{\sqrt t}$ goes to zero too slowly: the square is $\dfrac1t$, whose area is endless. $\dfrac1t$ (from 1 on): square $\dfrac{1}{t^2}$: area 1: energy signal ✓. So it must fall faster than $\dfrac{1}{\sqrt t}$.
+
+The sinc function also is an energy signal: its square falls with 1/t².
 
 ```remember
-**With |t|: both sides.**
+Zero on **both** sides: energy signal.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which one of the following is an energy signal?'), stem_md = 'Which one of the following is an energy signal?
-', solution_md = '**Answer: (B) $e^{-3|t|}$.**
+', solution_md = '**Answer: (B).**
 
 ### The idea
-Must die out on both sides.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-Option (B). The great trap is (D): that is the constant 1.
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+An energy signal must get small on **both** sides, fast enough.
+
+### This question, step by step
+1. (A) sine: goes on for ever: power signal.
+2. (B) $e^{-3|t|}$: falls left and right ✓. $E = 2\times\dfrac{1}{6} = \dfrac13$.
+3. (C) ramp: grows: neither.
+4. (D) $u(t) + u(-t) = 1$: a constant: power signal.
+5. Option **(B)**.
+
+### Why not the others
+- **(D)** is the main trap: it looks complicated, but is simply 1.
+- Without the bars, $e^{-3t}$ would grow endlessly on the left: neither.
+
+So look first at the far left and at the far right. Does it go to zero on both sides? Only then calculate.
+
+Is "goes to zero" enough? Nearly. $\dfrac{1}{\sqrt t}$ goes to zero too slowly: the square is $\dfrac1t$, whose area is endless. $\dfrac1t$ (from 1 on): square $\dfrac{1}{t^2}$: area 1: energy signal ✓. So it must fall faster than $\dfrac{1}{\sqrt t}$.
+
+The sinc function also is an energy signal: its square falls with 1/t².
 
 ```remember
-**With |t|: both sides.**
+Zero on **both** sides: energy signal.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24341,13 +25631,40 @@ Option (B). The great trap is (D): that is the constant 1.
 ', '**Answer: (D) 180 J.**
 
 ### The idea
-Three times as high: 9 times. Twice as long: 2 times.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-$10\cdot18$. The great trap is (B): half as long.
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+What do height and time do to the energy?
+
+- height × A: energy × A²
+- time stretched × k: energy × k
+
+### This question, step by step
+1. $t/2$: stretched to double: energy × 2: 20 J.
+2. Height × 3: energy × 9: **180 J**, option **(D)**.
+
+### Why not the others
+- **(B) 45** squeezes: $\dfrac{90}{2}$. This is the main trap: t/2 is **slower**, so longer.
+- **(C) 90** forgets the time.
+- **(A) 15** no square: $\dfrac{3\times10}{2}$.
+
+Formula: $\dfrac{A^2}{|a|}E$ with $a = \dfrac12$: $\dfrac{9}{1/2}\times10 = 180$ ✓.
+
+Test with a simple pulse: height 1, length 10: E = 10. New: height 3, length 20: $9\times20 = 180$ ✓. Always think of a pulse, then no formula is needed.
+
+A shift, e.g. $3x\left(\frac t2 - 7\right)$, would change nothing more.
+
+What about the **power** of a periodic signal? There stretching changes nothing: $P$ only × 9. Because the average does not care how fast it goes. This difference between energy and power is asked.
 
 ```remember
-**A²/|a|.**
+Height: **square**. Time: × length.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24355,13 +25672,40 @@ $10\cdot18$. The great trap is (B): half as long.
 ', solution_md = '**Answer: (D) 180 J.**
 
 ### The idea
-Three times as high: 9 times. Twice as long: 2 times.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-$10\cdot18$. The great trap is (B): half as long.
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+What do height and time do to the energy?
+
+- height × A: energy × A²
+- time stretched × k: energy × k
+
+### This question, step by step
+1. $t/2$: stretched to double: energy × 2: 20 J.
+2. Height × 3: energy × 9: **180 J**, option **(D)**.
+
+### Why not the others
+- **(B) 45** squeezes: $\dfrac{90}{2}$. This is the main trap: t/2 is **slower**, so longer.
+- **(C) 90** forgets the time.
+- **(A) 15** no square: $\dfrac{3\times10}{2}$.
+
+Formula: $\dfrac{A^2}{|a|}E$ with $a = \dfrac12$: $\dfrac{9}{1/2}\times10 = 180$ ✓.
+
+Test with a simple pulse: height 1, length 10: E = 10. New: height 3, length 20: $9\times20 = 180$ ✓. Always think of a pulse, then no formula is needed.
+
+A shift, e.g. $3x\left(\frac t2 - 7\right)$, would change nothing more.
+
+What about the **power** of a periodic signal? There stretching changes nothing: $P$ only × 9. Because the average does not care how fast it goes. This difference between energy and power is asked.
 
 ```remember
-**A²/|a|.**
+Height: **square**. Time: × length.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24391,13 +25735,38 @@ $10\cdot18$. The great trap is (B): half as long.
 ', '**Answer: (C) 10.**
 
 ### The idea
-Square each, then add.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-$1+4+4+1$. The great trap is (A): plain sum.
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+In discrete time the integral becomes a sum: square each sample and add.
+
+### This question, step by step
+1. $1 + 4 + 4 + 1 = $ **10**, option **(C)**.
+
+### Why not the others
+- **(A) 2** adds the values themselves: $1 - 2 + 2 + 1$. This is the main trap.
+- **(B) 6** adds the sizes.
+- **(D) 4** is the number of samples.
+
+The minus vanishes in the square.
+
+If it were one period of a **periodic** signal, one would want the power: $\dfrac{10}{4} = 2.5$. So look: "zero elsewhere" → energy; "period 4" → power.
+
+Parseval in discrete time: $\dfrac{1}{2\pi}\displaystyle\int_{2\pi}|X|^2d\omega = 10$ too. A favourite GATE question gives the samples and asks for $\displaystyle\int_{-\pi}^{\pi}|X(e^{j\omega})|^2d\omega$: simply $2\pi\times10$. For the DFT: $\sum|X[k]|^2 = N\times10 = 40$.
+
+And the value 2 (the plain sum) is $X(e^{j0})$: the spectrum at frequency zero. So (A) is a right number for another question.
+
+Autocorrelation at zero: also 10.
 
 ```remember
-**Squares have no minus.**
+Discrete energy: sum of **squares**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24405,13 +25774,38 @@ $1+4+4+1$. The great trap is (A): plain sum.
 ', solution_md = '**Answer: (C) 10.**
 
 ### The idea
-Square each, then add.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-$1+4+4+1$. The great trap is (A): plain sum.
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+In discrete time the integral becomes a sum: square each sample and add.
+
+### This question, step by step
+1. $1 + 4 + 4 + 1 = $ **10**, option **(C)**.
+
+### Why not the others
+- **(A) 2** adds the values themselves: $1 - 2 + 2 + 1$. This is the main trap.
+- **(B) 6** adds the sizes.
+- **(D) 4** is the number of samples.
+
+The minus vanishes in the square.
+
+If it were one period of a **periodic** signal, one would want the power: $\dfrac{10}{4} = 2.5$. So look: "zero elsewhere" → energy; "period 4" → power.
+
+Parseval in discrete time: $\dfrac{1}{2\pi}\displaystyle\int_{2\pi}|X|^2d\omega = 10$ too. A favourite GATE question gives the samples and asks for $\displaystyle\int_{-\pi}^{\pi}|X(e^{j\omega})|^2d\omega$: simply $2\pi\times10$. For the DFT: $\sum|X[k]|^2 = N\times10 = 40$.
+
+And the value 2 (the plain sum) is $X(e^{j0})$: the spectrum at frequency zero. So (A) is a right number for another question.
+
+Autocorrelation at zero: also 10.
 
 ```remember
-**Squares have no minus.**
+Discrete energy: sum of **squares**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24441,13 +25835,37 @@ $1+4+4+1$. The great trap is (A): plain sum.
 ', '**Answer: (C) 220 V.**
 
 ### The idea
-Peak over √2.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-220: the mains. The great trap is (B): mean of the rectified one.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+### This question, step by step
+1. $\dfrac{311}{\sqrt2} = 311\times0.707 = $ **220 V**, option **(C)**.
+
+### Why not the others
+- **(B) 198** is $\dfrac{2V_m}{\pi}$: the average of the rectified sine. This is the main trap.
+- **(A) 155** is half. **(D) 440** multiplies by √2.
+
+So our socket (220 to 230 V) has peaks of 311 to 325 V, 100 times in a second. An insulation or a diode must stand the **peak**, not the 220 V. A capacitor behind a rectifier charges up to 311 V.
+
+And what a person feels, is also near the peak.
+
+Between the highest and the lowest point: 622 V (peak to peak). The oscilloscope shows this.
+
+Why √2? The average of sin² is ½, the root of it 0.707.
+
+This holds only for the sine. A square wave with the peak 311 has an rms of 311, a triangle 180.
+
+The three numbers for a sine: 1 : 0.707 : 0.637 = peak : rms : average (rectified).
 
 ```remember
-**220 ↔ 311, 230 ↔ 325.**
+Sine: rms = **0.707 × peak**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24455,13 +25873,37 @@ Peak over √2.
 ', solution_md = '**Answer: (C) 220 V.**
 
 ### The idea
-Peak over √2.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-220: the mains. The great trap is (B): mean of the rectified one.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+### This question, step by step
+1. $\dfrac{311}{\sqrt2} = 311\times0.707 = $ **220 V**, option **(C)**.
+
+### Why not the others
+- **(B) 198** is $\dfrac{2V_m}{\pi}$: the average of the rectified sine. This is the main trap.
+- **(A) 155** is half. **(D) 440** multiplies by √2.
+
+So our socket (220 to 230 V) has peaks of 311 to 325 V, 100 times in a second. An insulation or a diode must stand the **peak**, not the 220 V. A capacitor behind a rectifier charges up to 311 V.
+
+And what a person feels, is also near the peak.
+
+Between the highest and the lowest point: 622 V (peak to peak). The oscilloscope shows this.
+
+Why √2? The average of sin² is ½, the root of it 0.707.
+
+This holds only for the sine. A square wave with the peak 311 has an rms of 311, a triangle 180.
+
+The three numbers for a sine: 1 : 0.707 : 0.637 = peak : rms : average (rectified).
 
 ```remember
-**220 ↔ 311, 230 ↔ 325.**
+Sine: rms = **0.707 × peak**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24491,13 +25933,38 @@ Peak over √2.
 ', '**Answer: (A) $V_m/\pi$.**
 
 ### The idea
-A hump has the area 2 over a length of 2π.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$\dfrac{2}{2\pi}$. The great trap is (B): both humps.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+One hump of a sine has the area $2V_m$ (over an angle of π). In the half wave there is one such hump in 2π.
+
+### This question, step by step
+1. $\dfrac{2V_m}{2\pi} = $ **$\dfrac{V_m}{\pi}$**, option **(A)**.
+
+### Why not the others
+- **(B)** $\dfrac{2V_m}{\pi}$: full wave: two humps. This is the main trap.
+- **(C)** $\dfrac{V_m}{2}$: the **rms** of the half wave.
+- **(D)** the rms of the sine.
+
+The number behind all: area of a hump = 2. Worth knowing: $\displaystyle\int_0^\pi\sin\theta\,d\theta = 2$.
+
+With 325 V peak: 103 V on average. So a single diode on the mains gives about 103 V dc, a bridge 207 V.
+
+A dc meter (PMMC) shows the average, so 103.
+
+With a thyristor that starts at the angle α the hump is cut: $\dfrac{V_m}{2\pi}(1 + \cos\alpha)$. For α = 0: $\dfrac{V_m}{\pi}$ ✓.
+
+Form factor: $\dfrac{V_m/2}{V_m/\pi} = \dfrac\pi2 = 1.57$. Ripple factor: $\sqrt{1.57^2 - 1} = 1.21$: more ripple than dc.
 
 ```remember
-**Half: mean 1/π, rms ½.**
+One hump: area **2**. Divide by 2π or π.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24505,13 +25972,38 @@ $\dfrac{2}{2\pi}$. The great trap is (B): both humps.
 ', solution_md = '**Answer: (A) $V_m/\pi$.**
 
 ### The idea
-A hump has the area 2 over a length of 2π.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$\dfrac{2}{2\pi}$. The great trap is (B): both humps.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+One hump of a sine has the area $2V_m$ (over an angle of π). In the half wave there is one such hump in 2π.
+
+### This question, step by step
+1. $\dfrac{2V_m}{2\pi} = $ **$\dfrac{V_m}{\pi}$**, option **(A)**.
+
+### Why not the others
+- **(B)** $\dfrac{2V_m}{\pi}$: full wave: two humps. This is the main trap.
+- **(C)** $\dfrac{V_m}{2}$: the **rms** of the half wave.
+- **(D)** the rms of the sine.
+
+The number behind all: area of a hump = 2. Worth knowing: $\displaystyle\int_0^\pi\sin\theta\,d\theta = 2$.
+
+With 325 V peak: 103 V on average. So a single diode on the mains gives about 103 V dc, a bridge 207 V.
+
+A dc meter (PMMC) shows the average, so 103.
+
+With a thyristor that starts at the angle α the hump is cut: $\dfrac{V_m}{2\pi}(1 + \cos\alpha)$. For α = 0: $\dfrac{V_m}{\pi}$ ✓.
+
+Form factor: $\dfrac{V_m/2}{V_m/\pi} = \dfrac\pi2 = 1.57$. Ripple factor: $\sqrt{1.57^2 - 1} = 1.21$: more ripple than dc.
 
 ```remember
-**Half: mean 1/π, rms ½.**
+One hump: area **2**. Divide by 2π or π.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24541,13 +26033,36 @@ $\dfrac{2}{2\pi}$. The great trap is (B): both humps.
 ', '**Answer: (B) $3\sqrt3$ V.**
 
 ### The idea
-Sawtooth: peak over √3.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$\dfrac{9}{\sqrt3} = 5.2$. The great trap is (A): the mean.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+### This question, step by step
+1. Sawtooth from 0 to A: $\dfrac{A}{\sqrt3} = \dfrac{9}{\sqrt3} = 3\sqrt3 = 5.2$ V, option **(B)**.
+
+### Why not the others
+- **(A) 4.5** is the average. This is the main trap.
+- **(D)** $\dfrac{9}{\sqrt2}$: the factor of the sine.
+- **(C) 9** the peak.
+
+Where does the 3 come from? Square: a parabola, its average is ⅓ of the top: $\dfrac{81}{3} = 27$. Root: 5.2 ✓.
+
+By sense: rms must be larger than the average (4.5) and smaller than the peak: only 5.2 and 6.36. The sine has a fatter shape than the triangle, so its factor (0.707) is larger than 0.577.
+
+The ac part alone: $\sqrt{27 - 20.25} = 2.6$ V. In general: $\text{rms}^2 = \text{average}^2 + \text{ac}^2$.
+
+A triangle wave from −A to A also has $\dfrac{A}{\sqrt3}$. And the average is then 0.
+
+If the sawtooth begins at 3 and ends at 9: $\sqrt{\dfrac{9 + 27 + 81}{3}} = 6.24$.
 
 ```remember
-**Sine √2, triangle √3, square 1.**
+Straight lines from 0 to A: **A/√3**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24555,13 +26070,36 @@ $\dfrac{9}{\sqrt3} = 5.2$. The great trap is (A): the mean.
 ', solution_md = '**Answer: (B) $3\sqrt3$ V.**
 
 ### The idea
-Sawtooth: peak over √3.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$\dfrac{9}{\sqrt3} = 5.2$. The great trap is (A): the mean.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+### This question, step by step
+1. Sawtooth from 0 to A: $\dfrac{A}{\sqrt3} = \dfrac{9}{\sqrt3} = 3\sqrt3 = 5.2$ V, option **(B)**.
+
+### Why not the others
+- **(A) 4.5** is the average. This is the main trap.
+- **(D)** $\dfrac{9}{\sqrt2}$: the factor of the sine.
+- **(C) 9** the peak.
+
+Where does the 3 come from? Square: a parabola, its average is ⅓ of the top: $\dfrac{81}{3} = 27$. Root: 5.2 ✓.
+
+By sense: rms must be larger than the average (4.5) and smaller than the peak: only 5.2 and 6.36. The sine has a fatter shape than the triangle, so its factor (0.707) is larger than 0.577.
+
+The ac part alone: $\sqrt{27 - 20.25} = 2.6$ V. In general: $\text{rms}^2 = \text{average}^2 + \text{ac}^2$.
+
+A triangle wave from −A to A also has $\dfrac{A}{\sqrt3}$. And the average is then 0.
+
+If the sawtooth begins at 3 and ends at 9: $\sqrt{\dfrac{9 + 27 + 81}{3}} = 6.24$.
 
 ```remember
-**Sine √2, triangle √3, square 1.**
+Straight lines from 0 to A: **A/√3**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24591,13 +26129,41 @@ $\dfrac{9}{\sqrt3} = 5.2$. The great trap is (A): the mean.
 ', '**Answer: (B) 10 V.**
 
 ### The idea
-Mean: · D. rms: · √D.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$20\cdot\tfrac12$. The great trap is (A): the mean.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+The pulses are on for a quarter of the time. In this time the heat is full, else zero. So the heat is a quarter.
+
+### This question, step by step
+1. Average of the square: $400\times\dfrac14 = 100$.
+2. Root: **10 V**, option **(B)**.
+
+### Why not the others
+- **(A) 5** is the average: $20\times\dfrac14$. This is the main trap.
+- **(C) 14.1** is $\dfrac{20}{\sqrt2}$: the sine, or D = ½.
+- **(D) 20** the peak.
+
+```formula
+average = A·D, rms = A·√D
+```
+
+rms is always larger than the average, since √D > D for D below 1 ✓.
+
+A lamp dimmed in this way (PWM) at D = ¼ gets a quarter of the power. The motor of an e-bike: its speed follows the **average** (5 V), its heat the rms.
+
+If the pulses are not zero between but −20 V: rms 20, average −10.
+
+Form factor: $\dfrac{10}{5} = 2 = \dfrac{1}{\sqrt D}$. The shorter the pulses, the more heat for the same average: that is why currents in pulses need thicker wires.
 
 ```remember
-**A√D.**
+Pulses: **AD** and **A√D**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24605,13 +26171,41 @@ $20\cdot\tfrac12$. The great trap is (A): the mean.
 ', solution_md = '**Answer: (B) 10 V.**
 
 ### The idea
-Mean: · D. rms: · √D.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$20\cdot\tfrac12$. The great trap is (A): the mean.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+The pulses are on for a quarter of the time. In this time the heat is full, else zero. So the heat is a quarter.
+
+### This question, step by step
+1. Average of the square: $400\times\dfrac14 = 100$.
+2. Root: **10 V**, option **(B)**.
+
+### Why not the others
+- **(A) 5** is the average: $20\times\dfrac14$. This is the main trap.
+- **(C) 14.1** is $\dfrac{20}{\sqrt2}$: the sine, or D = ½.
+- **(D) 20** the peak.
+
+```formula
+average = A·D, rms = A·√D
+```
+
+rms is always larger than the average, since √D > D for D below 1 ✓.
+
+A lamp dimmed in this way (PWM) at D = ¼ gets a quarter of the power. The motor of an e-bike: its speed follows the **average** (5 V), its heat the rms.
+
+If the pulses are not zero between but −20 V: rms 20, average −10.
+
+Form factor: $\dfrac{10}{5} = 2 = \dfrac{1}{\sqrt D}$. The shorter the pulses, the more heat for the same average: that is why currents in pulses need thicker wires.
 
 ```remember
-**A√D.**
+Pulses: **AD** and **A√D**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24641,13 +26235,41 @@ $20\cdot\tfrac12$. The great trap is (A): the mean.
 ', '**Answer: (C) $\sqrt{68}$ V.**
 
 ### The idea
-Squares add, the sine''s halved.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$36+32$. The great trap is (A): $\sqrt{36+64}$.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+dc and ac: their heats add, not their volts.
+
+```formula
+$$V_{rms}^2 = V_0^2 + \frac{V_m^2}{2}$$
+```
+
+### This question, step by step
+1. $36 + \dfrac{64}{2} = 36 + 32 = 68$.
+2. **$\sqrt{68}$ V** = 8.25 V, option **(C)**.
+
+### Why not the others
+- **(A) 10** is $\sqrt{36 + 64}$: the ½ forgotten. This is the main trap, and 6-8-10 invites it.
+- **(B) 14** adds the peaks.
+- **(D) 11.66** adds dc and rms: $6 + 5.66$.
+
+If the text said "6 V dc and 8 V **rms** ac", then 10 would be right. So look: is it a formula with a sine (peak) or a value in rms?
+
+Test by sense: larger than each part (6 and 5.66), smaller than their sum ✓.
+
+What do instruments show? PMMC: 6. Moving iron: 8.25. An ac voltmeter with a capacitor in front: 5.66.
+
+Several sines: add $\dfrac{V_m^2}{2}$ for each.
 
 ```remember
-**8 is a peak.**
+Formula given = **peaks**: ½ needed.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24655,13 +26277,41 @@ $36+32$. The great trap is (A): $\sqrt{36+64}$.
 ', solution_md = '**Answer: (C) $\sqrt{68}$ V.**
 
 ### The idea
-Squares add, the sine''s halved.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$36+32$. The great trap is (A): $\sqrt{36+64}$.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+dc and ac: their heats add, not their volts.
+
+```formula
+$$V_{rms}^2 = V_0^2 + \frac{V_m^2}{2}$$
+```
+
+### This question, step by step
+1. $36 + \dfrac{64}{2} = 36 + 32 = 68$.
+2. **$\sqrt{68}$ V** = 8.25 V, option **(C)**.
+
+### Why not the others
+- **(A) 10** is $\sqrt{36 + 64}$: the ½ forgotten. This is the main trap, and 6-8-10 invites it.
+- **(B) 14** adds the peaks.
+- **(D) 11.66** adds dc and rms: $6 + 5.66$.
+
+If the text said "6 V dc and 8 V **rms** ac", then 10 would be right. So look: is it a formula with a sine (peak) or a value in rms?
+
+Test by sense: larger than each part (6 and 5.66), smaller than their sum ✓.
+
+What do instruments show? PMMC: 6. Moving iron: 8.25. An ac voltmeter with a capacitor in front: 5.66.
+
+Several sines: add $\dfrac{V_m^2}{2}$ for each.
 
 ```remember
-**8 is a peak.**
+Formula given = **peaks**: ½ needed.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24691,13 +26341,38 @@ $36+32$. The great trap is (A): $\sqrt{36+64}$.
 ', '**Answer: (B) −1 A and 3 A.**
 
 ### The idea
-Mean: with sign. rms: without.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$1-2 = -1$; always 9: 3. The great trap is (A): equal times assumed.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+### This question, step by step
+1. Average: $3\times\dfrac13 - 3\times\dfrac23 = 1 - 2 = $ **−1 A**.
+2. Square: always 9. Root: **3 A**.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** average 0: only for equal times. This is the main trap.
+- **(C)** +1: the sign lost: it is longer negative.
+- **(D)** rms 1: the average taken once more.
+
+For a wave with only two values ±A the rms is always A, whatever the times. A resistor does not care about the direction.
+
+The average moves with the times: half and half: 0. Two thirds negative: −1. This is used to drive motors: with an H-bridge and ±V one gets each dc value between −V and V: average = V(2D − 1). Here $D = \frac13$: $3\left(\frac23 - 1\right) = -1$ ✓.
+
+But the heat in the wires stays at 3² R all the time in a pure resistor: a drawback.
+
+The ac part: $\sqrt{9 - 1} = 2.83$ A.
+
+A moving-coil meter: −1 A. Moving iron: 3 A.
 
 ```remember
-**±A: rms always A.**
+Two values ±A: rms = **A**, average by **time shares**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24705,13 +26380,38 @@ $1-2 = -1$; always 9: 3. The great trap is (A): equal times assumed.
 ', solution_md = '**Answer: (B) −1 A and 3 A.**
 
 ### The idea
-Mean: with sign. rms: without.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$1-2 = -1$; always 9: 3. The great trap is (A): equal times assumed.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+### This question, step by step
+1. Average: $3\times\dfrac13 - 3\times\dfrac23 = 1 - 2 = $ **−1 A**.
+2. Square: always 9. Root: **3 A**.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** average 0: only for equal times. This is the main trap.
+- **(C)** +1: the sign lost: it is longer negative.
+- **(D)** rms 1: the average taken once more.
+
+For a wave with only two values ±A the rms is always A, whatever the times. A resistor does not care about the direction.
+
+The average moves with the times: half and half: 0. Two thirds negative: −1. This is used to drive motors: with an H-bridge and ±V one gets each dc value between −V and V: average = V(2D − 1). Here $D = \frac13$: $3\left(\frac23 - 1\right) = -1$ ✓.
+
+But the heat in the wires stays at 3² R all the time in a pure resistor: a drawback.
+
+The ac part: $\sqrt{9 - 1} = 2.83$ A.
+
+A moving-coil meter: −1 A. Moving iron: 3 A.
 
 ```remember
-**±A: rms always A.**
+Two values ±A: rms = **A**, average by **time shares**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24741,13 +26441,40 @@ $1-2 = -1$; always 9: 3. The great trap is (A): equal times assumed.
 ', '**Answer: (B) 1.11.**
 
 ### The idea
-rms over mean.
+Two numbers for the shape:
 
-### This question
-$\dfrac{0.707}{0.637}$. The great trap is (A): peak factor.
+```formula
+form factor $= \dfrac{\text{RMS}}{\text{average}}$, crest factor $= \dfrac{\text{peak}}{\text{RMS}}$
+```
+
+For the sine the average of the rectified wave is meant (otherwise it would be zero).
+
+### This question, step by step
+1. $\dfrac{0.707}{0.637} = $ **1.11**, option **(B)**.
+
+### Why not the others
+- **(A) 1.414** is the crest (peak) factor. This is the main trap.
+- **(C) 0.707** rms ÷ peak. **(D) 0.637** average ÷ peak.
+
+So all four are true numbers of the sine. One must know the names.
+
+| wave | form | crest |
+|---|---|---|
+| square | 1 | 1 |
+| sine | 1.11 | 1.414 |
+| triangle | 1.155 | 1.732 |
+| half wave | 1.57 | 2 |
+
+Both are never below 1. The more pointed the wave, the larger.
+
+Exactly: $\dfrac{\pi}{2\sqrt2} = 1.1107$.
+
+It hides in the well-known formula of the transformer: $E = 4.44fN\phi_m$: 4.44 = 4 × 1.11. For a square wave it would be 4.
+
+Cheap ac meters use it: they measure the average and multiply by 1.11.
 
 ```remember
-**Form 1.11, crest 1.414.**
+**Form 1.11**, crest 1.414.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24755,13 +26482,40 @@ $\dfrac{0.707}{0.637}$. The great trap is (A): peak factor.
 ', solution_md = '**Answer: (B) 1.11.**
 
 ### The idea
-rms over mean.
+Two numbers for the shape:
 
-### This question
-$\dfrac{0.707}{0.637}$. The great trap is (A): peak factor.
+```formula
+form factor $= \dfrac{\text{RMS}}{\text{average}}$, crest factor $= \dfrac{\text{peak}}{\text{RMS}}$
+```
+
+For the sine the average of the rectified wave is meant (otherwise it would be zero).
+
+### This question, step by step
+1. $\dfrac{0.707}{0.637} = $ **1.11**, option **(B)**.
+
+### Why not the others
+- **(A) 1.414** is the crest (peak) factor. This is the main trap.
+- **(C) 0.707** rms ÷ peak. **(D) 0.637** average ÷ peak.
+
+So all four are true numbers of the sine. One must know the names.
+
+| wave | form | crest |
+|---|---|---|
+| square | 1 | 1 |
+| sine | 1.11 | 1.414 |
+| triangle | 1.155 | 1.732 |
+| half wave | 1.57 | 2 |
+
+Both are never below 1. The more pointed the wave, the larger.
+
+Exactly: $\dfrac{\pi}{2\sqrt2} = 1.1107$.
+
+It hides in the well-known formula of the transformer: $E = 4.44fN\phi_m$: 4.44 = 4 × 1.11. For a square wave it would be 4.
+
+Cheap ac meters use it: they measure the average and multiply by 1.11.
 
 ```remember
-**Form 1.11, crest 1.414.**
+**Form 1.11**, crest 1.414.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24791,13 +26545,38 @@ $\dfrac{0.707}{0.637}$. The great trap is (A): peak factor.
 ', '**Answer: (B) 10 V.**
 
 ### The idea
-Later is no smaller; turned over heats just the same.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$2\cdot5$. The great trap is (A).
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+What changes the rms value? Only the height. Later, earlier, upside down, faster: the heat is the same.
+
+### This question, step by step
+1. Shift by 3: nothing.
+2. Factor −2: the size doubles, the sign vanishes in the square.
+3. $2\times5 = $ **10 V**, option **(B)**.
+
+### Why not the others
+- **(A) −10** is impossible: a root of squares is never negative. This is the main trap.
+- **(C) 5** forgets the 2.
+- **(D) 7** no base.
+
+And the power? × 4: from 25 to 100.
+
+What about $x(2t)$? For a periodic signal rms stays: it only repeats faster. For the energy of a single pulse it would halve.
+
+What about **adding** a constant: $x + 3$? This depends on the average of x: with average 0: $\sqrt{25 + 9} = 5.83$. So adding is not as simple as multiplying.
+
+If two signals are added: only for different frequencies $\sqrt{a^2 + b^2}$. For two equal ones: double.
 
 ```remember
-**rms is never negative.**
+rms(kx) = **|k|** rms(x).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24805,13 +26584,38 @@ $2\cdot5$. The great trap is (A).
 ', solution_md = '**Answer: (B) 10 V.**
 
 ### The idea
-Later is no smaller; turned over heats just the same.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$2\cdot5$. The great trap is (A).
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+What changes the rms value? Only the height. Later, earlier, upside down, faster: the heat is the same.
+
+### This question, step by step
+1. Shift by 3: nothing.
+2. Factor −2: the size doubles, the sign vanishes in the square.
+3. $2\times5 = $ **10 V**, option **(B)**.
+
+### Why not the others
+- **(A) −10** is impossible: a root of squares is never negative. This is the main trap.
+- **(C) 5** forgets the 2.
+- **(D) 7** no base.
+
+And the power? × 4: from 25 to 100.
+
+What about $x(2t)$? For a periodic signal rms stays: it only repeats faster. For the energy of a single pulse it would halve.
+
+What about **adding** a constant: $x + 3$? This depends on the average of x: with average 0: $\sqrt{25 + 9} = 5.83$. So adding is not as simple as multiplying.
+
+If two signals are added: only for different frequencies $\sqrt{a^2 + b^2}$. For two equal ones: double.
 
 ```remember
-**rms is never negative.**
+rms(kx) = **|k|** rms(x).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24841,13 +26645,42 @@ $2\cdot5$. The great trap is (A).
 ', '**Answer: (B) a causal system.**
 
 ### The idea
-No crystal ball.
+Five questions to a system:
 
-### This question
-Causal. The great trap is (D): present only.
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Present and past, no future: **causal**, option **(B)**.
+
+### Why not the others
+- **(D)** memoryless: only the **present**. This is the main trap. A memoryless system is always causal, but not the other way round.
+- **(A)** stable: about limits.
+- **(C)** linear: about proportion.
+
+Every circuit on the table is causal: it cannot answer before the switch is pressed.
+
+Examples:
+
+| system | causal? |
+|---|---|
+| x(t − 2) | ✓ past |
+| x(t) + x(t − 1) | ✓ |
+| x(t + 1) | ✗ |
+| x(−t) | ✗ for negative t |
+| x(2t) | ✗ (at t = 1: x(2)) |
+
+The test: put in a number for t and compare the time inside the bracket with it. Is it ever larger? Then not causal. Try a negative t too.
+
+For LTI systems: h(t) = 0 for t < 0.
+
+Non-causal systems are useful all the same: when smoothing a stored picture one looks at the pixels on both sides.
 
 ```remember
-**All memoryless systems are causal, not the reverse.**
+No **future**: causal. Only the present: memoryless.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24855,13 +26688,42 @@ Causal. The great trap is (D): present only.
 ', solution_md = '**Answer: (B) a causal system.**
 
 ### The idea
-No crystal ball.
+Five questions to a system:
 
-### This question
-Causal. The great trap is (D): present only.
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Present and past, no future: **causal**, option **(B)**.
+
+### Why not the others
+- **(D)** memoryless: only the **present**. This is the main trap. A memoryless system is always causal, but not the other way round.
+- **(A)** stable: about limits.
+- **(C)** linear: about proportion.
+
+Every circuit on the table is causal: it cannot answer before the switch is pressed.
+
+Examples:
+
+| system | causal? |
+|---|---|
+| x(t − 2) | ✓ past |
+| x(t) + x(t − 1) | ✓ |
+| x(t + 1) | ✗ |
+| x(−t) | ✗ for negative t |
+| x(2t) | ✗ (at t = 1: x(2)) |
+
+The test: put in a number for t and compare the time inside the bracket with it. Is it ever larger? Then not causal. Try a negative t too.
+
+For LTI systems: h(t) = 0 for t < 0.
+
+Non-causal systems are useful all the same: when smoothing a stored picture one looks at the pixels on both sides.
 
 ```remember
-**All memoryless systems are causal, not the reverse.**
+No **future**: causal. Only the present: memoryless.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24891,13 +26753,34 @@ Causal. The great trap is (D): present only.
 ', '**Answer: (B) $y(t) = 3x^2(t)$.**
 
 ### The idea
-Asks only: what is the input **now**?
+Five questions to a system:
 
-### This question
-Option (B). The great trap: squared is non-linear, but no memory.
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. (A) needs x one second ago ✗. (C) needs all the past ✗. (D) needs the sample before ✗.
+2. (B) $3x^2(t)$: only the present ✓. Option **(B)**.
+
+### Why not the others
+- **(B)** makes some doubt because of the square: but this makes it **non-linear**, not one with memory. These are two different questions. This is the main trap.
+- **(C)** an integral always has memory: it sums up what was.
+
+In circuits: a resistor is memoryless: v = iR at each moment. A capacitor has memory: its voltage depends on all the current that came before. A coil too. So: L and C = memory. That is also why flip-flops are called memory, and gates are not.
+
+Is t allowed? $y = t\,x(t)$: memoryless ✓ (but time-varying).
+
+x(2t)? At t = 1 it uses x(2): not the same moment: not memoryless.
+
+$x(t)^2 + \cos t$: memoryless.
+
+An LTI system without memory can only be $y = K\,x$: its impulse response is Kδ(t).
 
 ```remember
-**Resistor: none. C, L: memory.**
+Bracket exactly **t**: memoryless.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24905,13 +26788,34 @@ Option (B). The great trap: squared is non-linear, but no memory.
 ', solution_md = '**Answer: (B) $y(t) = 3x^2(t)$.**
 
 ### The idea
-Asks only: what is the input **now**?
+Five questions to a system:
 
-### This question
-Option (B). The great trap: squared is non-linear, but no memory.
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. (A) needs x one second ago ✗. (C) needs all the past ✗. (D) needs the sample before ✗.
+2. (B) $3x^2(t)$: only the present ✓. Option **(B)**.
+
+### Why not the others
+- **(B)** makes some doubt because of the square: but this makes it **non-linear**, not one with memory. These are two different questions. This is the main trap.
+- **(C)** an integral always has memory: it sums up what was.
+
+In circuits: a resistor is memoryless: v = iR at each moment. A capacitor has memory: its voltage depends on all the current that came before. A coil too. So: L and C = memory. That is also why flip-flops are called memory, and gates are not.
+
+Is t allowed? $y = t\,x(t)$: memoryless ✓ (but time-varying).
+
+x(2t)? At t = 1 it uses x(2): not the same moment: not memoryless.
+
+$x(t)^2 + \cos t$: memoryless.
+
+An LTI system without memory can only be $y = K\,x$: its impulse response is Kδ(t).
 
 ```remember
-**Resistor: none. C, L: memory.**
+Bracket exactly **t**: memoryless.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24941,13 +26845,33 @@ Option (B). The great trap: squared is non-linear, but no memory.
 ', '**Answer: (B) non-linear and time-invariant.**
 
 ### The idea
-Nothing in must give nothing out.
+Five questions to a system:
 
-### This question
-Gives 2. The great trap is (A): straight line, but not through 0.
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Zero in: $y = 2$. Not zero out: **not linear**.
+2. No bare t, bracket is t: **time-invariant**.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** linear: this is the main trap. $5x + 2$ is a straight line in school. But "linear" for systems means: through zero.
+- **(C)**, **(D)** time-varying: nothing depends on the clock.
+
+Test: x = 1: 7. x = 2: 12. Double would be 14 ✗.
+
+Such a system is called **affine** or incrementally linear: **changes** are transmitted in proportion: Δy = 5Δx. In amplifiers one has just this: a dc working point (2 V) plus the amplified signal. For the small signals one leaves out the constant, and then everything is linear. This is the whole idea of the small-signal model.
+
+An example from life: a taxi: 2 rupees basic charge and 5 per km. Twice the way does not cost twice as much.
+
+It is stable, causal, memoryless and invertible: $x = \dfrac{y - 2}{5}$.
 
 ```remember
-**Offset: non-linear.**
+Zero in, **zero out**? If not: not linear.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -24955,13 +26879,33 @@ Gives 2. The great trap is (A): straight line, but not through 0.
 ', solution_md = '**Answer: (B) non-linear and time-invariant.**
 
 ### The idea
-Nothing in must give nothing out.
+Five questions to a system:
 
-### This question
-Gives 2. The great trap is (A): straight line, but not through 0.
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Zero in: $y = 2$. Not zero out: **not linear**.
+2. No bare t, bracket is t: **time-invariant**.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** linear: this is the main trap. $5x + 2$ is a straight line in school. But "linear" for systems means: through zero.
+- **(C)**, **(D)** time-varying: nothing depends on the clock.
+
+Test: x = 1: 7. x = 2: 12. Double would be 14 ✗.
+
+Such a system is called **affine** or incrementally linear: **changes** are transmitted in proportion: Δy = 5Δx. In amplifiers one has just this: a dc working point (2 V) plus the amplified signal. For the small signals one leaves out the constant, and then everything is linear. This is the whole idea of the small-signal model.
+
+An example from life: a taxi: 2 rupees basic charge and 5 per km. Twice the way does not cost twice as much.
+
+It is stable, causal, memoryless and invertible: $x = \dfrac{y - 2}{5}$.
 
 ```remember
-**Offset: non-linear.**
+Zero in, **zero out**? If not: not linear.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -24991,13 +26935,35 @@ Gives 2. The great trap is (A): straight line, but not through 0.
 ', '**Answer: (B) linear, time-varying and unstable.**
 
 ### The idea
-Its gain grows with the clock.
+Five questions to a system:
 
-### This question
-Twice in, twice out: linear. Changes with t. A steady 1 gives t: endless. The great trap is (D).
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Linear? $t\cdot(2x) = 2(t\,x)$ ✓. x occurs only to the first power.
+2. Time-invariant? A bare **t** beside x: the amplification grows with the clock ✗.
+3. Stable? Input 1: output t: grows without end ✗.
+4. **Linear, time-varying, unstable**, option **(B)**.
+
+### Why not the others
+- **(D)** says stable. This is the main trap: one forgets that t itself grows.
+- **(A)** overlooks the t.
+- **(C)** non-linear: t is not the signal. For linearity only x matters.
+
+With another factor: $y = \cos t\cdot x(t)$: linear, time-varying, **stable** (cos stays within 1). This is a mixer in a radio. $y = e^{-t}u(t)\,x(t)$: stable too.
+
+So the factor decides: is it limited for all times?
+
+Test of time-invariance: input x(t − 1): output $t\,x(t - 1)$. Old output shifted: $(t - 1)x(t - 1)$. Different ✗.
+
+It is memoryless and causal.
 
 ```remember
-**t outside x: varying.**
+Bare **t** beside x: linear, but **time-varying**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25005,13 +26971,35 @@ Twice in, twice out: linear. Changes with t. A steady 1 gives t: endless. The gr
 ', solution_md = '**Answer: (B) linear, time-varying and unstable.**
 
 ### The idea
-Its gain grows with the clock.
+Five questions to a system:
 
-### This question
-Twice in, twice out: linear. Changes with t. A steady 1 gives t: endless. The great trap is (D).
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Linear? $t\cdot(2x) = 2(t\,x)$ ✓. x occurs only to the first power.
+2. Time-invariant? A bare **t** beside x: the amplification grows with the clock ✗.
+3. Stable? Input 1: output t: grows without end ✗.
+4. **Linear, time-varying, unstable**, option **(B)**.
+
+### Why not the others
+- **(D)** says stable. This is the main trap: one forgets that t itself grows.
+- **(A)** overlooks the t.
+- **(C)** non-linear: t is not the signal. For linearity only x matters.
+
+With another factor: $y = \cos t\cdot x(t)$: linear, time-varying, **stable** (cos stays within 1). This is a mixer in a radio. $y = e^{-t}u(t)\,x(t)$: stable too.
+
+So the factor decides: is it limited for all times?
+
+Test of time-invariance: input x(t − 1): output $t\,x(t - 1)$. Old output shifted: $(t - 1)x(t - 1)$. Different ✗.
+
+It is memoryless and causal.
 
 ```remember
-**t outside x: varying.**
+Bare **t** beside x: linear, but **time-varying**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25041,13 +27029,34 @@ Twice in, twice out: linear. Changes with t. A steady 1 gives t: endless. The gr
 ', '**Answer: (B) non-causal and time-varying.**
 
 ### The idea
-At t = −2 it wants x(2): the future.
+Five questions to a system:
 
-### This question
-Option (B). The great trap is (D): only t > 0 tested.
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Causal? At t = −2: $y = x(2)$: the future ✗.
+2. Time-invariant? The bracket is −t, not t + constant ✗.
+3. **Non-causal and time-varying**, option **(B)**.
+
+### Why not the others
+- **(D)** causal: for positive t it looks fine: y(3) = x(−3), the past. One must also try a **negative** t. This is the main trap.
+- **(C)** time-invariant: test: shift the input by 1 to the right: the mirrored one moves to the **left** ✗.
+- **(A)** both wrong.
+
+Before a mirror: if you step to the right, the image in the mirror about t = 0 steps to the left ✓.
+
+It is linear, stable (nothing gets larger) and invertible: mirror once more.
+
+The rule for the bracket: only $t$ or $t \pm$ constant is time-invariant. All else is not: −t, 2t, t², sin t.
+
+Where does it occur? Playing a recording backwards. In a filter program one runs the data once forwards and once backwards: so the phase errors cancel. Only possible with stored data.
 
 ```remember
-**Always test a negative time too.**
+x(−t): try **negative t** too.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25055,13 +27064,34 @@ Option (B). The great trap is (D): only t > 0 tested.
 ', solution_md = '**Answer: (B) non-causal and time-varying.**
 
 ### The idea
-At t = −2 it wants x(2): the future.
+Five questions to a system:
 
-### This question
-Option (B). The great trap is (D): only t > 0 tested.
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Causal? At t = −2: $y = x(2)$: the future ✗.
+2. Time-invariant? The bracket is −t, not t + constant ✗.
+3. **Non-causal and time-varying**, option **(B)**.
+
+### Why not the others
+- **(D)** causal: for positive t it looks fine: y(3) = x(−3), the past. One must also try a **negative** t. This is the main trap.
+- **(C)** time-invariant: test: shift the input by 1 to the right: the mirrored one moves to the **left** ✗.
+- **(A)** both wrong.
+
+Before a mirror: if you step to the right, the image in the mirror about t = 0 steps to the left ✓.
+
+It is linear, stable (nothing gets larger) and invertible: mirror once more.
+
+The rule for the bracket: only $t$ or $t \pm$ constant is time-invariant. All else is not: −t, 2t, t², sin t.
+
+Where does it occur? Playing a recording backwards. In a filter program one runs the data once forwards and once backwards: so the phase errors cancel. Only possible with stored data.
 
 ```remember
-**Always test a negative time too.**
+x(−t): try **negative t** too.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25091,13 +27121,36 @@ Option (B). The great trap is (D): only t > 0 tested.
 ', '**Answer: (B) non-causal and time-invariant.**
 
 ### The idea
-Always looks two steps ahead: always in the same way.
+Five questions to a system:
 
-### This question
-Option (B). The great trap is (C).
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. y[0] = x[2]: needs the future: **not causal**.
+2. Bracket n + constant, no bare n: **time-invariant**.
+3. Option **(B)**.
+
+### Why not the others
+- **(C)** time-varying: this is the main trap: a shift is not a dependence on the clock. It is always 2 steps, today and tomorrow.
+- **(A)** causal: n + 2 is always later than n.
+- **(D)** memoryless: it uses another moment.
+
+So a pure shift is always LTI: linear ✓, time-invariant ✓. Its impulse response: δ[n + 2]: a single sample at n = −2: to the left of zero: not causal ✓.
+
+In the z-world: a factor $z^2$. A positive power of z = future. $z^{-2}$ = delay = causal.
+
+Together with a delay of 2 it becomes a plain wire: $z^2\cdot z^{-2} = 1$.
+
+Can one build it? In real time no. With stored data yes: one waits two samples. The price is a delay. All "non-causal" filters are made in this way: one shifts them until they are causal.
+
+Stable: ✓.
 
 ```remember
-**n + number: invariant.**
+Shift: always LTI. **n + 2**: not causal.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25105,13 +27158,36 @@ Option (B). The great trap is (C).
 ', solution_md = '**Answer: (B) non-causal and time-invariant.**
 
 ### The idea
-Always looks two steps ahead: always in the same way.
+Five questions to a system:
 
-### This question
-Option (B). The great trap is (C).
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. y[0] = x[2]: needs the future: **not causal**.
+2. Bracket n + constant, no bare n: **time-invariant**.
+3. Option **(B)**.
+
+### Why not the others
+- **(C)** time-varying: this is the main trap: a shift is not a dependence on the clock. It is always 2 steps, today and tomorrow.
+- **(A)** causal: n + 2 is always later than n.
+- **(D)** memoryless: it uses another moment.
+
+So a pure shift is always LTI: linear ✓, time-invariant ✓. Its impulse response: δ[n + 2]: a single sample at n = −2: to the left of zero: not causal ✓.
+
+In the z-world: a factor $z^2$. A positive power of z = future. $z^{-2}$ = delay = causal.
+
+Together with a delay of 2 it becomes a plain wire: $z^2\cdot z^{-2} = 1$.
+
+Can one build it? In real time no. With stored data yes: one waits two samples. The price is a delay. All "non-causal" filters are made in this way: one shifts them until they are causal.
+
+Stable: ✓.
 
 ```remember
-**n + number: invariant.**
+Shift: always LTI. **n + 2**: not causal.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25141,13 +27217,33 @@ Option (B). The great trap is (C).
 ', '**Answer: (B) BIBO unstable.**
 
 ### The idea
-A tap left open: the bucket fills without end.
+Five questions to a system:
 
-### This question
-Step in, ramp out. The great trap is (A).
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Take the limited input 1 (from t = 0 on).
+2. The integrator adds up and up: output t: no limit.
+3. One such input is enough: **unstable**, option **(B)**.
+
+### Why not the others
+- **(A)** is the main trap: "for a sine it gives a sine, so it is stable". True for the sine. But **every** limited input must be good.
+- **(C)** it is linear. **(D)** it only uses the past: causal.
+
+A bath tub with the tap open: a small, constant inflow. At some time it overflows.
+
+By the impulse response: h(t) = u(t). Its area is endless: ∫|h| = ∞: not BIBO stable ✓. By the pole: at s = 0, on the axis: only **marginally** stable. In BIBO sense this counts as unstable.
+
+In practice: an op-amp integrator with a tiny offset runs slowly into saturation. So one puts a large resistor beside the capacitor.
+
+With feedback around it the integrator becomes stable: $\dfrac{1}{s + 1}$. That is why integrators in control loops do no harm.
 
 ```remember
-**Integrator: pole at 0.**
+Integrator: constant in, **ramp** out: unstable.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25155,13 +27251,33 @@ Step in, ramp out. The great trap is (A).
 ', solution_md = '**Answer: (B) BIBO unstable.**
 
 ### The idea
-A tap left open: the bucket fills without end.
+Five questions to a system:
 
-### This question
-Step in, ramp out. The great trap is (A).
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Take the limited input 1 (from t = 0 on).
+2. The integrator adds up and up: output t: no limit.
+3. One such input is enough: **unstable**, option **(B)**.
+
+### Why not the others
+- **(A)** is the main trap: "for a sine it gives a sine, so it is stable". True for the sine. But **every** limited input must be good.
+- **(C)** it is linear. **(D)** it only uses the past: causal.
+
+A bath tub with the tap open: a small, constant inflow. At some time it overflows.
+
+By the impulse response: h(t) = u(t). Its area is endless: ∫|h| = ∞: not BIBO stable ✓. By the pole: at s = 0, on the axis: only **marginally** stable. In BIBO sense this counts as unstable.
+
+In practice: an op-amp integrator with a tiny offset runs slowly into saturation. So one puts a large resistor beside the capacitor.
+
+With feedback around it the integrator becomes stable: $\dfrac{1}{s + 1}$. That is why integrators in control loops do no harm.
 
 ```remember
-**Integrator: pole at 0.**
+Integrator: constant in, **ramp** out: unstable.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25191,13 +27307,28 @@ Step in, ramp out. The great trap is (A).
 ', '**Answer: (C) $y(t) = x^2(t)$.**
 
 ### The idea
-Can one go back? From 9: was it 3 or −3?
+**Invertible**: from the output one can get the input back, without doubt. If two different inputs give the same output, the information is lost.
 
-### This question
-Option (C). The great trap is (D): just subtract 1.
+### This question, step by step
+1. (C) $x^2$: 3 and −3 both give 9. Which one was it? Lost. **Not invertible**, option **(C)**.
+
+### Why not the others
+- **(A)** 4x: divide by 4 ✓.
+- **(B)** delay: advance by 3 ✓ (as a mathematical system).
+- **(D)** x + 1: subtract 1 ✓. This is the main trap: it is non-linear, but that is another question.
+
+More that cannot be undone: differentiating (the constant is lost), x[2n] (samples lost), |x|, rounding, a clipping amplifier, multiplying by u(t).
+
+More that can: integrating (differentiate), x(2t), x(−t), $x^3$ (cube root).
+
+Is it important? In telephony the line distorts the voice. An **equaliser** is the inverse system: it takes the distortion back. It works only if the line is invertible.
+
+For LTI: $H(s)\cdot H_{inv}(s) = 1$. Zeros become poles. So if H has a zero in the right half plane, the stable inverse does not exist.
+
+A test for a function: does every horizontal line cut the curve only once?
 
 ```remember
-**Two ways in, one way out: no way back.**
+Two inputs, one output: **not** invertible.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25205,13 +27336,28 @@ Option (C). The great trap is (D): just subtract 1.
 ', solution_md = '**Answer: (C) $y(t) = x^2(t)$.**
 
 ### The idea
-Can one go back? From 9: was it 3 or −3?
+**Invertible**: from the output one can get the input back, without doubt. If two different inputs give the same output, the information is lost.
 
-### This question
-Option (C). The great trap is (D): just subtract 1.
+### This question, step by step
+1. (C) $x^2$: 3 and −3 both give 9. Which one was it? Lost. **Not invertible**, option **(C)**.
+
+### Why not the others
+- **(A)** 4x: divide by 4 ✓.
+- **(B)** delay: advance by 3 ✓ (as a mathematical system).
+- **(D)** x + 1: subtract 1 ✓. This is the main trap: it is non-linear, but that is another question.
+
+More that cannot be undone: differentiating (the constant is lost), x[2n] (samples lost), |x|, rounding, a clipping amplifier, multiplying by u(t).
+
+More that can: integrating (differentiate), x(2t), x(−t), $x^3$ (cube root).
+
+Is it important? In telephony the line distorts the voice. An **equaliser** is the inverse system: it takes the distortion back. It works only if the line is invertible.
+
+For LTI: $H(s)\cdot H_{inv}(s) = 1$. Zeros become poles. So if H has a zero in the right half plane, the stable inverse does not exist.
+
+A test for a function: does every horizontal line cut the curve only once?
 
 ```remember
-**Two ways in, one way out: no way back.**
+Two inputs, one output: **not** invertible.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25241,13 +27387,45 @@ Option (C). The great trap is (D): just subtract 1.
 ', '**Answer: (A) linear and time-invariant.**
 
 ### The idea
-Fixed numbers, first powers, starts at rest.
+Five questions to a system:
 
-### This question
-LTI. The great trap is (B): needs a t in the coefficients.
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+A differential equation describes an LTI system if:
+
+- y and x only to the first power, no products
+- the numbers before them are constant
+- it starts from rest
+
+### This question, step by step
+1. $y'' + 2y = x$: all three ✓. **Linear and time-invariant**, option **(A)**.
+
+### Why not the others
+- **(B)** time-varying: that would need a t before y: $y'' + t\,y = x$. This is the main trap in the other versions.
+- **(C)** non-linear: $y'' + 2y^2 = x$.
+- **(D)** both.
+
+What system is it? An RC circuit: time constant ½ s. $H(s) = \dfrac{1}{s + 2}$. Impulse response $e^{-2t}u(t)$. Pole at −2: stable.
+
+Why "initially at rest"? If the capacitor is already charged, there is an output with zero input: not linear (strictly).
+
+With a constant added: $y'' + 2y = x + 5$: not linear: zero in gives 2.5 out.
+
+A small table:
+
+| equation | linear | time-inv. |
+|---|---|---|
+| y'''' + 3y'' + y = x | ✓ | ✓ |
+| t y'' + y = x | ✓ | ✗ |
+| y'' + y² = x | ✗ | ✓ |
+| y y'' = x | ✗ | ✓ |
 
 ```remember
-**An RC circuit.**
+Constant numbers, first powers: **LTI**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25255,13 +27433,45 @@ LTI. The great trap is (B): needs a t in the coefficients.
 ', solution_md = '**Answer: (A) linear and time-invariant.**
 
 ### The idea
-Fixed numbers, first powers, starts at rest.
+Five questions to a system:
 
-### This question
-LTI. The great trap is (B): needs a t in the coefficients.
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+A differential equation describes an LTI system if:
+
+- y and x only to the first power, no products
+- the numbers before them are constant
+- it starts from rest
+
+### This question, step by step
+1. $y'' + 2y = x$: all three ✓. **Linear and time-invariant**, option **(A)**.
+
+### Why not the others
+- **(B)** time-varying: that would need a t before y: $y'' + t\,y = x$. This is the main trap in the other versions.
+- **(C)** non-linear: $y'' + 2y^2 = x$.
+- **(D)** both.
+
+What system is it? An RC circuit: time constant ½ s. $H(s) = \dfrac{1}{s + 2}$. Impulse response $e^{-2t}u(t)$. Pole at −2: stable.
+
+Why "initially at rest"? If the capacitor is already charged, there is an output with zero input: not linear (strictly).
+
+With a constant added: $y'' + 2y = x + 5$: not linear: zero in gives 2.5 out.
+
+A small table:
+
+| equation | linear | time-inv. |
+|---|---|---|
+| y'''' + 3y'' + y = x | ✓ | ✓ |
+| t y'' + y = x | ✓ | ✗ |
+| y'' + y² = x | ✗ | ✓ |
+| y y'' = x | ✗ | ✓ |
 
 ```remember
-**An RC circuit.**
+Constant numbers, first powers: **LTI**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25291,13 +27501,35 @@ LTI. The great trap is (B): needs a t in the coefficients.
 ', '**Answer: (B) non-linear and stable.**
 
 ### The idea
-Never above 1, whatever goes in.
+Five questions to a system:
 
-### This question
-Stable; sin 2x is not 2 sin x. The great trap is (D).
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Linear? $\sin(2x)$ is not $2\sin x$: x = 90°: sin 180° = 0, but 2 sin 90° = 2 ✗.
+2. Stable? The sine never leaves −1 to 1, whatever goes in ✓.
+3. **Non-linear and stable**, option **(B)**.
+
+### Why not the others
+- **(D)** unstable: "non-linear sounds dangerous". The two have nothing to do with each other. This is the main trap.
+- **(A)** and **(C)** linear: zero in gives zero out ✓, but this test alone is not enough. It can only **exclude**.
+
+Do not mix up: $y = \sin(t)\cdot x(t)$: here the sine is taken of the time: linear, time-varying. And $\sin[x(t)]$: of the signal: non-linear, time-invariant.
+
+So always ask: on what does the function act: on t or on x?
+
+For small signals: $\sin x \approx x$: linear. A pendulum works like this: small swings are exact in time, large ones slower.
+
+Not invertible: 0, π and 2π all give 0.
+
+$y = e^{x(t)}$: also stable! Limited x gives limited $e^x$. And non-linear.
 
 ```remember
-**Bounded function: stable.**
+Function **of x**: non-linear. Is it limited? Then stable.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25305,13 +27537,35 @@ Stable; sin 2x is not 2 sin x. The great trap is (D).
 ', solution_md = '**Answer: (B) non-linear and stable.**
 
 ### The idea
-Never above 1, whatever goes in.
+Five questions to a system:
 
-### This question
-Stable; sin 2x is not 2 sin x. The great trap is (D).
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Linear? $\sin(2x)$ is not $2\sin x$: x = 90°: sin 180° = 0, but 2 sin 90° = 2 ✗.
+2. Stable? The sine never leaves −1 to 1, whatever goes in ✓.
+3. **Non-linear and stable**, option **(B)**.
+
+### Why not the others
+- **(D)** unstable: "non-linear sounds dangerous". The two have nothing to do with each other. This is the main trap.
+- **(A)** and **(C)** linear: zero in gives zero out ✓, but this test alone is not enough. It can only **exclude**.
+
+Do not mix up: $y = \sin(t)\cdot x(t)$: here the sine is taken of the time: linear, time-varying. And $\sin[x(t)]$: of the signal: non-linear, time-invariant.
+
+So always ask: on what does the function act: on t or on x?
+
+For small signals: $\sin x \approx x$: linear. A pendulum works like this: small swings are exact in time, large ones slower.
+
+Not invertible: 0, π and 2π all give 0.
+
+$y = e^{x(t)}$: also stable! Limited x gives limited $e^x$. And non-linear.
 
 ```remember
-**Bounded function: stable.**
+Function **of x**: non-linear. Is it limited? Then stable.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25341,13 +27595,34 @@ Stable; sin 2x is not 2 sin x. The great trap is (D).
 ', '**Answer: (C) discrete-time digital signal.**
 
 ### The idea
-Sampled: time in steps. Rounded: values in steps.
+Two separate questions about a signal:
 
-### This question
-Both. The great trap is (D): only sampled.
+- **When** does it have a value? At every moment: continuous-time. Only at certain moments: discrete-time.
+- **Which** values can it have? Any: analog. Only fixed steps: digital.
+
+An analog-to-digital converter does two things, one after the other.
+
+### This question, step by step
+1. **Sample**: look only at certain moments: the time becomes discrete.
+2. **Round** to the next fixed step: the values become digital.
+3. **Discrete-time digital**, option **(C)**.
+
+### Why not the others
+- **(D)** discrete-time **analog** is only half way: sampled, not yet rounded. This is the main trap.
+- **(A)** is the input.
+- **(B)** continuous-time digital: the output of a comparator, which may flip at any moment.
+
+What gets lost in each step?
+
+- sampling: nothing, if one samples more than twice as fast as the highest frequency
+- rounding: always a little: at most half a step. This error is called quantisation noise. It can never be repaired, only made smaller with more bits.
+
+With 8 bits: 256 steps. For 0 to 5 V: 20 mV each. With 12 bits: 1.2 mV.
+
+A CD: 44 100 samples per second, 16 bits. Telephone: 8000 per second, 8 bits.
 
 ```remember
-**Sample-and-hold: discrete. After the ADC: digital too.**
+Sampled = discrete. Rounded = **digital**. A/D does both.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25355,13 +27630,34 @@ Both. The great trap is (D): only sampled.
 ', solution_md = '**Answer: (C) discrete-time digital signal.**
 
 ### The idea
-Sampled: time in steps. Rounded: values in steps.
+Two separate questions about a signal:
 
-### This question
-Both. The great trap is (D): only sampled.
+- **When** does it have a value? At every moment: continuous-time. Only at certain moments: discrete-time.
+- **Which** values can it have? Any: analog. Only fixed steps: digital.
+
+An analog-to-digital converter does two things, one after the other.
+
+### This question, step by step
+1. **Sample**: look only at certain moments: the time becomes discrete.
+2. **Round** to the next fixed step: the values become digital.
+3. **Discrete-time digital**, option **(C)**.
+
+### Why not the others
+- **(D)** discrete-time **analog** is only half way: sampled, not yet rounded. This is the main trap.
+- **(A)** is the input.
+- **(B)** continuous-time digital: the output of a comparator, which may flip at any moment.
+
+What gets lost in each step?
+
+- sampling: nothing, if one samples more than twice as fast as the highest frequency
+- rounding: always a little: at most half a step. This error is called quantisation noise. It can never be repaired, only made smaller with more bits.
+
+With 8 bits: 256 steps. For 0 to 5 V: 20 mV each. With 12 bits: 1.2 mV.
+
+A CD: 44 100 samples per second, 16 bits. Telephone: 8000 per second, 8 bits.
 
 ```remember
-**Sample-and-hold: discrete. After the ADC: digital too.**
+Sampled = discrete. Rounded = **digital**. A/D does both.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25391,13 +27687,28 @@ Both. The great trap is (D): only sampled.
 ', '**Answer: (B) odd.**
 
 ### The idea
-Like plus times minus.
+- **even**: left side = mirror image of the right side. $x(-t) = x(t)$. Example: cos, t².
+- **odd**: left side = mirror image, **and** turned upside down. $x(-t) = -x(t)$. Example: sin, t.
 
-### This question
-Odd. The great trap is (D): only the **integral** is 0.
+Multiplied like signs: even = plus, odd = minus. So odd × even = odd, odd × odd = even.
+
+### This question, step by step
+1. Replace t by −t: the even one stays, the odd one changes its sign.
+2. The product changes its sign: **odd**, option **(B)**.
+
+### Why not the others
+- **(A)** even: this is even × even or odd × odd. This is the main trap: one thinks of numbers: 2 × 3 = 6 is even. Here it goes like signs, not like numbers!
+- **(C)** neither: that is for **sums** of both kinds.
+- **(D)** the product is not zero. But its **area** over a symmetrical range is.
+
+Example: $t^2\times t = t^3$: odd ✓. $\cos t\sin t = \frac12\sin2t$: odd ✓.
+
+What follows from it? In the Fourier series: $b_n = \dfrac2T\displaystyle\int x(t)\sin n\omega t\,dt$. If x is even: even × odd = odd: the integral is 0. So an even signal has no sines ✓. In this way the most-used rule of the Fourier series is just this little product.
+
+More: derivative of an even signal: odd ($t^2 \to 2t$). Derivative of an odd one: even.
 
 ```remember
-**odd · odd = even.**
+Even = **+**, odd = **−**. Multiply like signs.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25405,13 +27716,28 @@ Odd. The great trap is (D): only the **integral** is 0.
 ', solution_md = '**Answer: (B) odd.**
 
 ### The idea
-Like plus times minus.
+- **even**: left side = mirror image of the right side. $x(-t) = x(t)$. Example: cos, t².
+- **odd**: left side = mirror image, **and** turned upside down. $x(-t) = -x(t)$. Example: sin, t.
 
-### This question
-Odd. The great trap is (D): only the **integral** is 0.
+Multiplied like signs: even = plus, odd = minus. So odd × even = odd, odd × odd = even.
+
+### This question, step by step
+1. Replace t by −t: the even one stays, the odd one changes its sign.
+2. The product changes its sign: **odd**, option **(B)**.
+
+### Why not the others
+- **(A)** even: this is even × even or odd × odd. This is the main trap: one thinks of numbers: 2 × 3 = 6 is even. Here it goes like signs, not like numbers!
+- **(C)** neither: that is for **sums** of both kinds.
+- **(D)** the product is not zero. But its **area** over a symmetrical range is.
+
+Example: $t^2\times t = t^3$: odd ✓. $\cos t\sin t = \frac12\sin2t$: odd ✓.
+
+What follows from it? In the Fourier series: $b_n = \dfrac2T\displaystyle\int x(t)\sin n\omega t\,dt$. If x is even: even × odd = odd: the integral is 0. So an even signal has no sines ✓. In this way the most-used rule of the Fourier series is just this little product.
+
+More: derivative of an even signal: odd ($t^2 \to 2t$). Derivative of an odd one: even.
 
 ```remember
-**odd · odd = even.**
+Even = **+**, odd = **−**. Multiply like signs.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25441,13 +27767,37 @@ Odd. The great trap is (D): only the **integral** is 0.
 ', '**Answer: (D) 1 s.**
 
 ### The idea
-A product of two swings is the sum of two others: difference and sum of the frequencies.
+A signal is **periodic** if it repeats exactly after a time T. For a sum: after one common period every part must have done a whole number of turns.
 
-### This question
-6π and 14π: common 2π: 1 s. The great trap is (C): after 0.5 s the second factor is back at its start, but the first has made two and a half swings and is upside down.
+```formula
+$\omega_0$ = highest common factor of the frequencies, $T_0 = \dfrac{2\pi}{\omega_0}$
+```
+
+If the ratio of two frequencies is no fraction (π, √2), they never meet again.
+
+A product must first be made into a sum:
+
+```formula
+$$\cos A\cos B = \tfrac12[\cos(A - B) + \cos(A + B)]$$
+```
+
+### This question, step by step
+1. $\frac12[\cos6\pi t + \cos14\pi t]$.
+2. HCF of 6π and 14π: 2π.
+3. $T_0 = \dfrac{2\pi}{2\pi} = $ **1 s**, option **(D)**.
+
+### Why not the others
+- **(B) 0.2 s** is the period of cos 10πt, **(C) 0.5 s** of cos 4πt.
+- **(A) 0.1** no base. The main trap is to take only one of the factors.
+
+Directly with the product: HCF of 10π and 4π: also 2π: 1 s. Here the same. But not always: $\cos t\cdot\cos t$: HCF 1: 2π, true period π. So the sum form is the safe way.
+
+Test: in half a second: $\cos5\pi = -1$, $\cos2\pi = 1$: product −1. At t = 0: 1. So 0.5 is not a period ✓.
+
+What is it in practice? Amplitude modulation: a carrier (5 Hz) multiplied by a signal (2 Hz) gives the two side frequencies 3 and 7 Hz. The carrier itself disappears.
 
 ```remember
-**cos A cos B = ½[cos(A−B) + cos(A+B)].**
+Product → **sum** first, then HCF.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25455,13 +27805,37 @@ A product of two swings is the sum of two others: difference and sum of the freq
 ', solution_md = '**Answer: (D) 1 s.**
 
 ### The idea
-A product of two swings is the sum of two others: difference and sum of the frequencies.
+A signal is **periodic** if it repeats exactly after a time T. For a sum: after one common period every part must have done a whole number of turns.
 
-### This question
-6π and 14π: common 2π: 1 s. The great trap is (C): after 0.5 s the second factor is back at its start, but the first has made two and a half swings and is upside down.
+```formula
+$\omega_0$ = highest common factor of the frequencies, $T_0 = \dfrac{2\pi}{\omega_0}$
+```
+
+If the ratio of two frequencies is no fraction (π, √2), they never meet again.
+
+A product must first be made into a sum:
+
+```formula
+$$\cos A\cos B = \tfrac12[\cos(A - B) + \cos(A + B)]$$
+```
+
+### This question, step by step
+1. $\frac12[\cos6\pi t + \cos14\pi t]$.
+2. HCF of 6π and 14π: 2π.
+3. $T_0 = \dfrac{2\pi}{2\pi} = $ **1 s**, option **(D)**.
+
+### Why not the others
+- **(B) 0.2 s** is the period of cos 10πt, **(C) 0.5 s** of cos 4πt.
+- **(A) 0.1** no base. The main trap is to take only one of the factors.
+
+Directly with the product: HCF of 10π and 4π: also 2π: 1 s. Here the same. But not always: $\cos t\cdot\cos t$: HCF 1: 2π, true period π. So the sum form is the safe way.
+
+Test: in half a second: $\cos5\pi = -1$, $\cos2\pi = 1$: product −1. At t = 0: 1. So 0.5 is not a period ✓.
+
+What is it in practice? Amplitude modulation: a carrier (5 Hz) multiplied by a signal (2 Hz) gives the two side frequencies 3 and 7 Hz. The carrier itself disappears.
 
 ```remember
-**cos A cos B = ½[cos(A−B) + cos(A+B)].**
+Product → **sum** first, then HCF.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25491,13 +27865,32 @@ A product of two swings is the sum of two others: difference and sum of the freq
 ', '**Answer: (B) always 0.**
 
 ### The idea
-It must equal its own minus.
+- **even**: left side = mirror image of the right side. $x(-t) = x(t)$. Example: cos, t².
+- **odd**: left side = mirror image, **and** turned upside down. $x(-t) = -x(t)$. Example: sin, t.
 
-### This question
-Only 0 can. The great trap is (D).
+Multiplied like signs: even = plus, odd = minus. So odd × even = odd, odd × odd = even.
+
+### This question, step by step
+1. Put t = 0 into $x(-t) = -x(t)$: $x(0) = -x(0)$.
+2. Only one number is equal to its own negative: **0**. Option **(B)**.
+
+### Why not the others
+- **(D)** any value: this is true for **even** signals. This is the main trap.
+- **(A)** 1: cos 0, an even one.
+- **(C)** no.
+
+By the picture: turned by 180° about the origin an odd curve lands on itself. So it must pass through the origin.
+
+This gives a fast test: is the value at 0 not zero? Then the signal is surely not odd. (The reverse does not hold: t² is zero at 0, but even.)
+
+At a jump, as with sgn(t): −1 on the left, +1 on the right. One says the value at 0 is 0 (the middle) ✓.
+
+An odd signal has the average zero over a symmetrical time, so no dc part. That is why the odd square wave has $a_0 = 0$.
+
+The odd part of any signal: $\dfrac{x(0) - x(0)}{2} = 0$ ✓. And the even part at 0 is x(0) itself.
 
 ```remember
-**Odd: through the origin.**
+Odd: **x(0) = 0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25505,13 +27898,32 @@ Only 0 can. The great trap is (D).
 ', solution_md = '**Answer: (B) always 0.**
 
 ### The idea
-It must equal its own minus.
+- **even**: left side = mirror image of the right side. $x(-t) = x(t)$. Example: cos, t².
+- **odd**: left side = mirror image, **and** turned upside down. $x(-t) = -x(t)$. Example: sin, t.
 
-### This question
-Only 0 can. The great trap is (D).
+Multiplied like signs: even = plus, odd = minus. So odd × even = odd, odd × odd = even.
+
+### This question, step by step
+1. Put t = 0 into $x(-t) = -x(t)$: $x(0) = -x(0)$.
+2. Only one number is equal to its own negative: **0**. Option **(B)**.
+
+### Why not the others
+- **(D)** any value: this is true for **even** signals. This is the main trap.
+- **(A)** 1: cos 0, an even one.
+- **(C)** no.
+
+By the picture: turned by 180° about the origin an odd curve lands on itself. So it must pass through the origin.
+
+This gives a fast test: is the value at 0 not zero? Then the signal is surely not odd. (The reverse does not hold: t² is zero at 0, but even.)
+
+At a jump, as with sgn(t): −1 on the left, +1 on the right. One says the value at 0 is 0 (the middle) ✓.
+
+An odd signal has the average zero over a symmetrical time, so no dc part. That is why the odd square wave has $a_0 = 0$.
+
+The odd part of any signal: $\dfrac{x(0) - x(0)}{2} = 0$ ✓. And the even part at 0 is x(0) itself.
 
 ```remember
-**Odd: through the origin.**
+Odd: **x(0) = 0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25541,13 +27953,31 @@ Only 0 can. The great trap is (D).
 ', '**Answer: (B) $\tfrac13 e^{-4}$.**
 
 ### The idea
-Where is the bracket 0? And divide by the factor.
+The impulse is zero everywhere except at one moment. So under an integral it picks out the value of the other function at this moment.
 
-### This question
-t = −2: $e^{-4}$; by 3. The great trap is (A): the 3 forgotten.
+```formula
+$$\int x(t)\,\delta(t - t_0)\,dt = x(t_0),\qquad \delta(at) = \frac{1}{|a|}\delta(t)$$
+```
+
+### This question, step by step
+1. Take the 3 out: $3t + 6 = 3(t + 2)$. So $\delta = \frac13\delta(t + 2)$.
+2. The place: t = −2.
+3. $e^{2\times(-2)} = e^{-4}$.
+4. **$\frac13e^{-4}$**, option **(B)**.
+
+### Why not the others
+- **(A)** forgets the ⅓. This is the main trap.
+- **(C)** multiplies by 3.
+- **(D)** $e^{-6}$: takes −3 or the 6 directly.
+
+A safe order: 1. Bracket = 0: where? 2. Inside the limits? 3. Factor before t: divide by it. 4. Put the place in.
+
+If the bracket has more than one zero, for example $\delta(t^2 - 4)$: two impulses at ±2, each divided by the slope of the bracket there (|2t| = 4). In general: $\delta(g(t)) = \sum\dfrac{\delta(t - t_i)}{|g''(t_i)|}$. For $3t + 6$ the slope is 3 ✓: the same rule.
+
+By substitution: $s = 3t + 6$, $dt = \dfrac{ds}{3}$, $t = \dfrac{s - 6}{3}$: at s = 0: −2 ✓.
 
 ```remember
-**First place, then ÷|a|.**
+Divide by the **number before t**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25555,13 +27985,31 @@ t = −2: $e^{-4}$; by 3. The great trap is (A): the 3 forgotten.
 ', solution_md = '**Answer: (B) $\tfrac13 e^{-4}$.**
 
 ### The idea
-Where is the bracket 0? And divide by the factor.
+The impulse is zero everywhere except at one moment. So under an integral it picks out the value of the other function at this moment.
 
-### This question
-t = −2: $e^{-4}$; by 3. The great trap is (A): the 3 forgotten.
+```formula
+$$\int x(t)\,\delta(t - t_0)\,dt = x(t_0),\qquad \delta(at) = \frac{1}{|a|}\delta(t)$$
+```
+
+### This question, step by step
+1. Take the 3 out: $3t + 6 = 3(t + 2)$. So $\delta = \frac13\delta(t + 2)$.
+2. The place: t = −2.
+3. $e^{2\times(-2)} = e^{-4}$.
+4. **$\frac13e^{-4}$**, option **(B)**.
+
+### Why not the others
+- **(A)** forgets the ⅓. This is the main trap.
+- **(C)** multiplies by 3.
+- **(D)** $e^{-6}$: takes −3 or the 6 directly.
+
+A safe order: 1. Bracket = 0: where? 2. Inside the limits? 3. Factor before t: divide by it. 4. Put the place in.
+
+If the bracket has more than one zero, for example $\delta(t^2 - 4)$: two impulses at ±2, each divided by the slope of the bracket there (|2t| = 4). In general: $\delta(g(t)) = \sum\dfrac{\delta(t - t_i)}{|g''(t_i)|}$. For $3t + 6$ the slope is 3 ✓: the same rule.
+
+By substitution: $s = 3t + 6$, $dt = \dfrac{ds}{3}$, $t = \dfrac{s - 6}{3}$: at s = 0: −2 ✓.
 
 ```remember
-**First place, then ÷|a|.**
+Divide by the **number before t**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25591,13 +28039,36 @@ t = −2: $e^{-4}$; by 3. The great trap is (A): the 3 forgotten.
 ', '**Answer: (B) $x(2)\,\delta(t - 2)$.**
 
 ### The idea
-Elsewhere the impulse is 0. There x has the value x(2).
+Impulse times a function: everywhere it is zero, except at the place of the impulse. There only the value of the function at this moment matters. It gives the impulse a new strength.
 
-### This question
-An impulse of this strength. The great trap is (C): that comes only after integrating.
+```formula
+$$x(t)\,\delta(t - t_0) = x(t_0)\,\delta(t - t_0)$$
+```
+
+### This question, step by step
+1. **$x(2)\,\delta(t - 2)$**, option **(B)**.
+
+### Why not the others
+- **(C)** x(2) alone is a **number**. This is the main trap: it is the result of the **integral**, not of the product. No integral sign, so an impulse stays.
+- **(D)** $x(t - 2)$ is the **convolution** with δ(t − 2).
+- **(A)** no.
+
+Three operations with the same impulse, three results:
+
+| operation | result |
+|---|---|
+| product | x(2) δ(t − 2): an impulse |
+| integral of the product | x(2): a number |
+| convolution | x(t − 2): the whole signal, later |
+
+Whoever keeps these three apart has half of the impulse questions.
+
+Examples: $t\,\delta(t) = 0$. $\cos t\,\delta(t) = \delta(t)$. $(t^2 + 1)\delta(t - 1) = 2\delta(t - 1)$.
+
+It is the mathematical form of sampling: many impulses in a row, each gets the value of the signal.
 
 ```remember
-**Product: still an impulse.**
+Product: impulse stays. Integral: **number**. Convolution: shift.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25605,13 +28076,36 @@ An impulse of this strength. The great trap is (C): that comes only after integr
 ', solution_md = '**Answer: (B) $x(2)\,\delta(t - 2)$.**
 
 ### The idea
-Elsewhere the impulse is 0. There x has the value x(2).
+Impulse times a function: everywhere it is zero, except at the place of the impulse. There only the value of the function at this moment matters. It gives the impulse a new strength.
 
-### This question
-An impulse of this strength. The great trap is (C): that comes only after integrating.
+```formula
+$$x(t)\,\delta(t - t_0) = x(t_0)\,\delta(t - t_0)$$
+```
+
+### This question, step by step
+1. **$x(2)\,\delta(t - 2)$**, option **(B)**.
+
+### Why not the others
+- **(C)** x(2) alone is a **number**. This is the main trap: it is the result of the **integral**, not of the product. No integral sign, so an impulse stays.
+- **(D)** $x(t - 2)$ is the **convolution** with δ(t − 2).
+- **(A)** no.
+
+Three operations with the same impulse, three results:
+
+| operation | result |
+|---|---|
+| product | x(2) δ(t − 2): an impulse |
+| integral of the product | x(2): a number |
+| convolution | x(t − 2): the whole signal, later |
+
+Whoever keeps these three apart has half of the impulse questions.
+
+Examples: $t\,\delta(t) = 0$. $\cos t\,\delta(t) = \delta(t)$. $(t^2 + 1)\delta(t - 1) = 2\delta(t - 1)$.
+
+It is the mathematical form of sampling: many impulses in a row, each gets the value of the signal.
 
 ```remember
-**Product: still an impulse.**
+Product: impulse stays. Integral: **number**. Convolution: shift.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25641,13 +28135,36 @@ An impulse of this strength. The great trap is (C): that comes only after integr
 ', '**Answer: (B) $5\delta(t - 1)$.**
 
 ### The idea
-A jump has an endless slope; its size is the strength.
+A family of signals. Each one is the **derivative** of the one before:
 
-### This question
-Jump 5 at t = 1. The great trap is (D): forgets the jump.
+```formula
+ramp $r(t)$ → step $u(t)$ → impulse $\delta(t)$
+```
+
+- ramp: rises with slope 1 from t = 0
+- step: 0 before, 1 after
+- impulse: only at one moment, but with the area 1
+
+### This question, step by step
+1. The signal is flat everywhere: slope 0. Only at t = 1 it jumps by 5.
+2. A jump has an endless slope for a moment: an impulse with the area = height of the jump.
+3. **$5\delta(t - 1)$**, option **(B)**.
+
+### Why not the others
+- **(D)** 0: true everywhere except at the jump. This is the main trap.
+- **(C)** $\delta(t - 5)$: height and place exchanged.
+- **(A)** a derivative that changes nothing: only $e^t$ can do that.
+
+Rule for drawing derivatives: slopes give levels, jumps give impulses (up: positive, down: negative).
+
+Where does this happen in a circuit? If one puts a voltage jump of 5 V on a capacitor C: $i = C\dfrac{dv}{dt} = 5C\,\delta(t - 1)$: an endless current for no time, with the finite charge 5C ✓. In reality the resistance of the wire makes a short, high peak of it.
+
+Laplace: $\dfrac{5e^{-s}}{s}\times s = 5e^{-s}$ ✓.
+
+If the signal were $5t\,u(t - 1)$: product rule: $5u(t - 1) + 5\delta(t - 1)$.
 
 ```remember
-**Jump → impulse.**
+A jump differentiates to an **impulse** of its height.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25655,13 +28172,36 @@ Jump 5 at t = 1. The great trap is (D): forgets the jump.
 ', solution_md = '**Answer: (B) $5\delta(t - 1)$.**
 
 ### The idea
-A jump has an endless slope; its size is the strength.
+A family of signals. Each one is the **derivative** of the one before:
 
-### This question
-Jump 5 at t = 1. The great trap is (D): forgets the jump.
+```formula
+ramp $r(t)$ → step $u(t)$ → impulse $\delta(t)$
+```
+
+- ramp: rises with slope 1 from t = 0
+- step: 0 before, 1 after
+- impulse: only at one moment, but with the area 1
+
+### This question, step by step
+1. The signal is flat everywhere: slope 0. Only at t = 1 it jumps by 5.
+2. A jump has an endless slope for a moment: an impulse with the area = height of the jump.
+3. **$5\delta(t - 1)$**, option **(B)**.
+
+### Why not the others
+- **(D)** 0: true everywhere except at the jump. This is the main trap.
+- **(C)** $\delta(t - 5)$: height and place exchanged.
+- **(A)** a derivative that changes nothing: only $e^t$ can do that.
+
+Rule for drawing derivatives: slopes give levels, jumps give impulses (up: positive, down: negative).
+
+Where does this happen in a circuit? If one puts a voltage jump of 5 V on a capacitor C: $i = C\dfrac{dv}{dt} = 5C\,\delta(t - 1)$: an endless current for no time, with the finite charge 5C ✓. In reality the resistance of the wire makes a short, high peak of it.
+
+Laplace: $\dfrac{5e^{-s}}{s}\times s = 5e^{-s}$ ✓.
+
+If the signal were $5t\,u(t - 1)$: product rule: $5u(t - 1) + 5\delta(t - 1)$.
 
 ```remember
-**Jump → impulse.**
+A jump differentiates to an **impulse** of its height.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25691,13 +28231,30 @@ Jump 5 at t = 1. The great trap is (D): forgets the jump.
 ', '**Answer: (B) a damped (decaying) sinusoid that starts at t = 0.**
 
 ### The idea
-A swing that dies out.
+Read the product piece by piece:
 
-### This question
-Option (B). The great trap is (C): each swing is smaller, so it never repeats.
+- $\cos10t$: swings
+- $e^{-2t}$: gets smaller and smaller: the height of the swing
+- $u(t)$: nothing before 0
+
+### This question, step by step
+1. A swing that dies out, beginning at t = 0: **damped sinusoid**, option **(B)**.
+
+### Why not the others
+- **(A)** growing: would need $e^{+2t}$. This is the main trap: look at the sign.
+- **(C)** periodic: no: the second swing is smaller than the first.
+- **(D)** odd: it has no left half.
+
+How fast does it die? Time constant ½ s: after 2 s (4 time constants) only 2% is left. One swing takes $\dfrac{2\pi}{10} = 0.63$ s: so about three swings can be seen.
+
+Each swing is smaller by the factor $e^{-2\times0.63} = 0.28$.
+
+This is the typical answer of an underdamped RLC circuit, of a bell, of a car after a bump. In the s-plane: poles at $-2 \pm j10$: the real part is the damping, the imaginary part the frequency. $\omega_n = \sqrt{104} = 10.2$, $\zeta = \dfrac{2}{10.2} = 0.2$.
+
+It is an energy signal: finite energy.
 
 ```remember
-**Minus in the exponent: dies.**
+Real part **dies**, imaginary part **swings**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25705,13 +28262,30 @@ Option (B). The great trap is (C): each swing is smaller, so it never repeats.
 ', solution_md = '**Answer: (B) a damped (decaying) sinusoid that starts at t = 0.**
 
 ### The idea
-A swing that dies out.
+Read the product piece by piece:
 
-### This question
-Option (B). The great trap is (C): each swing is smaller, so it never repeats.
+- $\cos10t$: swings
+- $e^{-2t}$: gets smaller and smaller: the height of the swing
+- $u(t)$: nothing before 0
+
+### This question, step by step
+1. A swing that dies out, beginning at t = 0: **damped sinusoid**, option **(B)**.
+
+### Why not the others
+- **(A)** growing: would need $e^{+2t}$. This is the main trap: look at the sign.
+- **(C)** periodic: no: the second swing is smaller than the first.
+- **(D)** odd: it has no left half.
+
+How fast does it die? Time constant ½ s: after 2 s (4 time constants) only 2% is left. One swing takes $\dfrac{2\pi}{10} = 0.63$ s: so about three swings can be seen.
+
+Each swing is smaller by the factor $e^{-2\times0.63} = 0.28$.
+
+This is the typical answer of an underdamped RLC circuit, of a bell, of a car after a bump. In the s-plane: poles at $-2 \pm j10$: the real part is the damping, the imaginary part the frequency. $\omega_n = \sqrt{104} = 10.2$, $\zeta = \dfrac{2}{10.2} = 0.2$.
+
+It is an energy signal: finite energy.
 
 ```remember
-**Minus in the exponent: dies.**
+Real part **dies**, imaginary part **swings**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25741,13 +28315,29 @@ Option (B). The great trap is (C): each swing is smaller, so it never repeats.
 ', '**Answer: (A) $0 < t < 1$.**
 
 ### The idea
-Bracket between 2 and 4.
+What happens at which moment? Set the **bracket** equal to the old time and solve for the new t.
 
-### This question
-$2t+2 = 2$: 0; $= 4$: 1. The great trap is (D): put in the wrong way round.
+- $x(t - a)$: later (to the right). $x(t + a)$: earlier.
+- $x(at)$, a > 1: faster (squeezed). a < 1: slower (stretched).
+- $x(-t)$: mirrored.
+
+### This question, step by step
+1. Old start 2: $2t + 2 = 2$: t = 0.
+2. Old end 4: $2t + 2 = 4$: t = 1.
+3. **0 < t < 1**, option **(A)**.
+
+### Why not the others
+- **(B)** 2 to 3 and **(C)** −1 to 0: the order of shift and squeeze mixed up. (C): first halve (1 to 2), then shift by 2 to the left: −1 to 0. This is the main trap.
+- **(D)** 6 to 10: the numbers put in forwards: $2\times2 + 2$.
+
+The length: 2 → 1: half ✓. That leaves (A), (B), (C). Then one end decides.
+
+If you want to do it in steps: $x(2t + 2)$: **first** shift by 2 to the left: x(t + 2): 0 to 2. **Then** squeeze by 2: 0 to 1 ✓. Or take the 2 out: $x(2(t + 1))$: first squeeze: 1 to 2, then shift by only **1**: 0 to 1 ✓.
+
+So: squeezing first means the shift is b/a, not b. With the small equations one never has to think about it.
 
 ```remember
-**Solve for t.**
+Bracket = old end, **solve for t**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25755,13 +28345,29 @@ $2t+2 = 2$: 0; $= 4$: 1. The great trap is (D): put in the wrong way round.
 ', solution_md = '**Answer: (A) $0 < t < 1$.**
 
 ### The idea
-Bracket between 2 and 4.
+What happens at which moment? Set the **bracket** equal to the old time and solve for the new t.
 
-### This question
-$2t+2 = 2$: 0; $= 4$: 1. The great trap is (D): put in the wrong way round.
+- $x(t - a)$: later (to the right). $x(t + a)$: earlier.
+- $x(at)$, a > 1: faster (squeezed). a < 1: slower (stretched).
+- $x(-t)$: mirrored.
+
+### This question, step by step
+1. Old start 2: $2t + 2 = 2$: t = 0.
+2. Old end 4: $2t + 2 = 4$: t = 1.
+3. **0 < t < 1**, option **(A)**.
+
+### Why not the others
+- **(B)** 2 to 3 and **(C)** −1 to 0: the order of shift and squeeze mixed up. (C): first halve (1 to 2), then shift by 2 to the left: −1 to 0. This is the main trap.
+- **(D)** 6 to 10: the numbers put in forwards: $2\times2 + 2$.
+
+The length: 2 → 1: half ✓. That leaves (A), (B), (C). Then one end decides.
+
+If you want to do it in steps: $x(2t + 2)$: **first** shift by 2 to the left: x(t + 2): 0 to 2. **Then** squeeze by 2: 0 to 1 ✓. Or take the 2 out: $x(2(t + 1))$: first squeeze: 1 to 2, then shift by only **1**: 0 to 1 ✓.
+
+So: squeezing first means the shift is b/a, not b. With the small equations one never has to think about it.
 
 ```remember
-**Solve for t.**
+Bracket = old end, **solve for t**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25791,13 +28397,33 @@ $2t+2 = 2$: 0; $= 4$: 1. The great trap is (D): put in the wrong way round.
 ', '**Answer: (B) expanded (stretched) by a factor of 3.**
 
 ### The idea
-Slow motion.
+What happens at which moment? Set the **bracket** equal to the old time and solve for the new t.
 
-### This question
-Stretched. The great trap is (A).
+- $x(t - a)$: later (to the right). $x(t + a)$: earlier.
+- $x(at)$, a > 1: faster (squeezed). a < 1: slower (stretched).
+- $x(-t)$: mirrored.
+
+### This question, step by step
+1. What x does at 1, the new signal does when $\dfrac t3 = 1$: at t = 3.
+2. Everything takes three times as long: **stretched**, option **(B)**.
+
+### Why not the others
+- **(A)** compressed: x(3t). This is the main trap: dividing sounds like "smaller".
+- **(C)** delay: x(t − 3).
+- **(D)** smaller height: x(t)/3. The 3 stands **inside** the bracket: it acts on the time, not on the height.
+
+Inside the bracket: time. Outside: height. This is the most important reading rule for signals.
+
+Slow motion: the film runs at a third of its speed.
+
+What happens to the numbers? Length × 3. Area × 3. Energy × 3. A frequency of 300 Hz becomes 100 Hz.
+
+And the spectrum gets narrower by 3 and higher by 3: $x(t/3) \leftrightarrow 3X(3\omega)$.
+
+The point t = 0 stays where it is. A signal that begins at 2 now begins at 6: so it moves away from zero.
 
 ```remember
-**Inside < 1: longer.**
+t/3: **slower**. Inside: time. Outside: height.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25805,13 +28431,33 @@ Stretched. The great trap is (A).
 ', solution_md = '**Answer: (B) expanded (stretched) by a factor of 3.**
 
 ### The idea
-Slow motion.
+What happens at which moment? Set the **bracket** equal to the old time and solve for the new t.
 
-### This question
-Stretched. The great trap is (A).
+- $x(t - a)$: later (to the right). $x(t + a)$: earlier.
+- $x(at)$, a > 1: faster (squeezed). a < 1: slower (stretched).
+- $x(-t)$: mirrored.
+
+### This question, step by step
+1. What x does at 1, the new signal does when $\dfrac t3 = 1$: at t = 3.
+2. Everything takes three times as long: **stretched**, option **(B)**.
+
+### Why not the others
+- **(A)** compressed: x(3t). This is the main trap: dividing sounds like "smaller".
+- **(C)** delay: x(t − 3).
+- **(D)** smaller height: x(t)/3. The 3 stands **inside** the bracket: it acts on the time, not on the height.
+
+Inside the bracket: time. Outside: height. This is the most important reading rule for signals.
+
+Slow motion: the film runs at a third of its speed.
+
+What happens to the numbers? Length × 3. Area × 3. Energy × 3. A frequency of 300 Hz becomes 100 Hz.
+
+And the spectrum gets narrower by 3 and higher by 3: $x(t/3) \leftrightarrow 3X(3\omega)$.
+
+The point t = 0 stays where it is. A signal that begins at 2 now begins at 6: so it moves away from zero.
 
 ```remember
-**Inside < 1: longer.**
+t/3: **slower**. Inside: time. Outside: height.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25841,13 +28487,38 @@ Stretched. The great trap is (A).
 ', '**Answer: (A) 34.**
 
 ### The idea
-DC squared plus half the peak squared.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-$16+18$. The great trap is (B): the half forgotten.
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+Different frequencies do not disturb each other. Their powers add. dc is frequency zero.
+
+### This question, step by step
+1. dc: $4^2 = 16$.
+2. Sine: $\dfrac{6^2}{2} = 18$.
+3. **34**, option **(A)**.
+
+### Why not the others
+- **(B) 52** forgets the ½. This is the main trap.
+- **(C) 100** is $(4 + 6)^2$: the peak.
+- **(D) 22** has $16 + 6$: not squared.
+
+Why do they add? $(a + b)^2 = a^2 + 2ab + b^2$. The middle part $2\times4\times6\cos20t$ swings around zero: its average is 0. So only the two squares are left ✓. With two sines of **different** frequency it is the same.
+
+With the same frequency the middle part does not vanish. Then one must first add the arrows.
+
+The rms value: $\sqrt{34} = 5.83$.
+
+Which part carries more? The sine: 53%. If this were a dc supply with ripple, it would be a terrible one.
 
 ```remember
-**A₀² + A²/2.**
+dc: **A²**. Sine: **A²/2**. Add.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-062', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25855,13 +28526,38 @@ $16+18$. The great trap is (B): the half forgotten.
 ', solution_md = '**Answer: (A) 34.**
 
 ### The idea
-DC squared plus half the peak squared.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-$16+18$. The great trap is (B): the half forgotten.
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+Different frequencies do not disturb each other. Their powers add. dc is frequency zero.
+
+### This question, step by step
+1. dc: $4^2 = 16$.
+2. Sine: $\dfrac{6^2}{2} = 18$.
+3. **34**, option **(A)**.
+
+### Why not the others
+- **(B) 52** forgets the ½. This is the main trap.
+- **(C) 100** is $(4 + 6)^2$: the peak.
+- **(D) 22** has $16 + 6$: not squared.
+
+Why do they add? $(a + b)^2 = a^2 + 2ab + b^2$. The middle part $2\times4\times6\cos20t$ swings around zero: its average is 0. So only the two squares are left ✓. With two sines of **different** frequency it is the same.
+
+With the same frequency the middle part does not vanish. Then one must first add the arrows.
+
+The rms value: $\sqrt{34} = 5.83$.
+
+Which part carries more? The sine: 53%. If this were a dc supply with ripple, it would be a terrible one.
 
 ```remember
-**A₀² + A²/2.**
+dc: **A²**. Sine: **A²/2**. Add.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25891,13 +28587,43 @@ $16+18$. The great trap is (B): the half forgotten.
 ', '**Answer: (C) neither an energy signal nor a power signal.**
 
 ### The idea
-It grows without end: even the average is endless.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-Neither. The great trap is (B).
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+### This question, step by step
+1. The ramp grows for ever.
+2. Energy: area under t²: ∞.
+3. Power: $\dfrac{1}{2T}\times\dfrac{T^3}{3} = \dfrac{T^2}{6}$: also grows without end.
+4. **Neither**, option **(C)**.
+
+### Why not the others
+- **(B)** power signal: "infinite energy, so it must be a power signal". This is the main trap. The power must be **finite** too.
+- **(D)** both: impossible for any signal.
+- **(A)** no.
+
+The three groups by the behaviour at the end:
+
+- dies out: energy
+- stays limited: power
+- grows: neither
+
+More examples of "neither": $e^{t}$, $e^{-t}$ for all t (grows on the left), $t\cos t$.
+
+A border case: $\dfrac{1}{\sqrt t}u(t - 1)$: energy ∞ (very slowly), power 0: also neither. So even a signal that goes to zero can be neither.
+
+In practice nothing grows for ever: a real ramp ends at the supply voltage. The groups are about mathematics.
+
+Laplace can handle the ramp (1/s²), Fourier only with tricks.
 
 ```remember
-**Step: power. Ramp: neither.**
+Grows: **neither**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-063', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25905,13 +28631,43 @@ Neither. The great trap is (B).
 ', solution_md = '**Answer: (C) neither an energy signal nor a power signal.**
 
 ### The idea
-It grows without end: even the average is endless.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-Neither. The great trap is (B).
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+### This question, step by step
+1. The ramp grows for ever.
+2. Energy: area under t²: ∞.
+3. Power: $\dfrac{1}{2T}\times\dfrac{T^3}{3} = \dfrac{T^2}{6}$: also grows without end.
+4. **Neither**, option **(C)**.
+
+### Why not the others
+- **(B)** power signal: "infinite energy, so it must be a power signal". This is the main trap. The power must be **finite** too.
+- **(D)** both: impossible for any signal.
+- **(A)** no.
+
+The three groups by the behaviour at the end:
+
+- dies out: energy
+- stays limited: power
+- grows: neither
+
+More examples of "neither": $e^{t}$, $e^{-t}$ for all t (grows on the left), $t\cos t$.
+
+A border case: $\dfrac{1}{\sqrt t}u(t - 1)$: energy ∞ (very slowly), power 0: also neither. So even a signal that goes to zero can be neither.
+
+In practice nothing grows for ever: a real ramp ends at the supply voltage. The groups are about mathematics.
+
+Laplace can handle the ramp (1/s²), Fourier only with tricks.
 
 ```remember
-**Step: power. Ramp: neither.**
+Grows: **neither**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25941,13 +28697,32 @@ Neither. The great trap is (B).
 ', '**Answer: (B) 6 J.**
 
 ### The idea
-A slope from 0 to A: a third of A²T.
+A straight line from 0 to A: its square is a parabola. The area under a parabola is a **third** of the box around it.
 
-### This question
-$3+3$. The great trap is (D): as a rectangle.
+```formula
+ramp from 0 to A in the time T: $E = \dfrac{A^2T}{3}$
+```
+
+### This question, step by step
+1. Up: $\dfrac{9\times1}{3} = 3$ J.
+2. Down: the same by mirror: 3 J.
+3. **6 J**, option **(B)**.
+
+### Why not the others
+- **(D) 18** treats it as a box: $9\times2$. This is the main trap.
+- **(A) 3** only one half.
+- **(C) 9** takes half of the box, as for the area. The ½ holds for the signal, the ⅓ for its **square**.
+
+So the triangle has a third of the energy of the box: $\dfrac{18}{3} = 6$ ✓. This holds for each triangle, wherever its peak is.
+
+From here comes the rms value of every triangular wave: $\dfrac{A}{\sqrt3}$.
+
+A ramp that begins at a and ends at b: $\dfrac{T}{3}(a^2 + ab + b^2)$. With a = 0: ✓.
+
+Integral as a check: $\displaystyle\int_0^1(3t)^2dt = 9\times\dfrac13 = 3$ ✓.
 
 ```remember
-**A²T/3.**
+Box **1**, triangle **⅓** (squares).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-064', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -25955,13 +28730,32 @@ $3+3$. The great trap is (D): as a rectangle.
 ', solution_md = '**Answer: (B) 6 J.**
 
 ### The idea
-A slope from 0 to A: a third of A²T.
+A straight line from 0 to A: its square is a parabola. The area under a parabola is a **third** of the box around it.
 
-### This question
-$3+3$. The great trap is (D): as a rectangle.
+```formula
+ramp from 0 to A in the time T: $E = \dfrac{A^2T}{3}$
+```
+
+### This question, step by step
+1. Up: $\dfrac{9\times1}{3} = 3$ J.
+2. Down: the same by mirror: 3 J.
+3. **6 J**, option **(B)**.
+
+### Why not the others
+- **(D) 18** treats it as a box: $9\times2$. This is the main trap.
+- **(A) 3** only one half.
+- **(C) 9** takes half of the box, as for the area. The ½ holds for the signal, the ⅓ for its **square**.
+
+So the triangle has a third of the energy of the box: $\dfrac{18}{3} = 6$ ✓. This holds for each triangle, wherever its peak is.
+
+From here comes the rms value of every triangular wave: $\dfrac{A}{\sqrt3}$.
+
+A ramp that begins at a and ends at b: $\dfrac{T}{3}(a^2 + ab + b^2)$. With a = 0: ✓.
+
+Integral as a check: $\displaystyle\int_0^1(3t)^2dt = 9\times\dfrac13 = 3$ ✓.
 
 ```remember
-**A²T/3.**
+Box **1**, triangle **⅓** (squares).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -25991,13 +28785,39 @@ $3+3$. The great trap is (D): as a rectangle.
 ', '**Answer: (B) 4/3.**
 
 ### The idea
-Squares: 1, ¼, 1/16 …: ratio ¼.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-$\dfrac{1}{1-\frac14}$. The great trap is (C): not squared.
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+```formula
+$1 + r + r^2 + \ldots = \dfrac{1}{1 - r}$, if $|r| < 1$
+```
+
+### This question, step by step
+1. Squares: $\left(0.5^n\right)^2 = 0.25^n$: 1, 0.25, 0.0625, …
+2. $\dfrac{1}{1 - 0.25} = \dfrac{1}{0.75} = $ **$\dfrac43$**, option **(B)**.
+
+### Why not the others
+- **(C) 2** adds the values, not the squares: $\dfrac{1}{1 - 0.5}$. This is the main trap.
+- **(A) 1** only the first sample.
+- **(D)** infinite: "endlessly many samples". But they get small fast enough.
+
+Adding by hand: $1 + 0.25 + 0.0625 + 0.0156 = 1.328$: already near 1.333 ✓.
+
+In general: $a^nu[n]$: $E = \dfrac{1}{1 - a^2}$. For a = 1 (the step) it goes to infinity: a power signal ✓.
+
+Compare with continuous time: $\dfrac{1}{2a}$. Two different formulas, the same thought: square, then sum.
+
+For $2\times0.5^n$: factor 4: $\dfrac{16}{3}$. If the row starts at n = 1: without the first: $\dfrac13$. If it goes to both sides ($0.5^{|n|}$): $1 + 2\times\dfrac13 = \dfrac53$.
 
 ```remember
-**1/(1 − r²).**
+Square first: **r = a²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-065', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26005,13 +28825,39 @@ $\dfrac{1}{1-\frac14}$. The great trap is (C): not squared.
 ', solution_md = '**Answer: (B) 4/3.**
 
 ### The idea
-Squares: 1, ¼, 1/16 …: ratio ¼.
+Think of the signal as a voltage at 1 Ω.
 
-### This question
-$\dfrac{1}{1-\frac14}$. The great trap is (C): not squared.
+```formula
+$E = \displaystyle\int x^2dt$, $P$ = average of $x^2$
+```
+
+- **energy signal**: dies out. E finite, P = 0.
+- **power signal**: goes on for ever. P finite, E infinite.
+- grows without limit: neither.
+
+```formula
+$1 + r + r^2 + \ldots = \dfrac{1}{1 - r}$, if $|r| < 1$
+```
+
+### This question, step by step
+1. Squares: $\left(0.5^n\right)^2 = 0.25^n$: 1, 0.25, 0.0625, …
+2. $\dfrac{1}{1 - 0.25} = \dfrac{1}{0.75} = $ **$\dfrac43$**, option **(B)**.
+
+### Why not the others
+- **(C) 2** adds the values, not the squares: $\dfrac{1}{1 - 0.5}$. This is the main trap.
+- **(A) 1** only the first sample.
+- **(D)** infinite: "endlessly many samples". But they get small fast enough.
+
+Adding by hand: $1 + 0.25 + 0.0625 + 0.0156 = 1.328$: already near 1.333 ✓.
+
+In general: $a^nu[n]$: $E = \dfrac{1}{1 - a^2}$. For a = 1 (the step) it goes to infinity: a power signal ✓.
+
+Compare with continuous time: $\dfrac{1}{2a}$. Two different formulas, the same thought: square, then sum.
+
+For $2\times0.5^n$: factor 4: $\dfrac{16}{3}$. If the row starts at n = 1: without the first: $\dfrac13$. If it goes to both sides ($0.5^{|n|}$): $1 + 2\times\dfrac13 = \dfrac53$.
 
 ```remember
-**1/(1 − r²).**
+Square first: **r = a²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-065', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26041,13 +28887,38 @@ $\dfrac{1}{1-\frac14}$. The great trap is (C): not squared.
 ', '**Answer: (B) 63.7 V.**
 
 ### The idea
-2/π of the peak.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-63.7. The great trap is (A): half wave.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+One hump of the sine has the area $2V_m$ over π. In the full wave hump follows on hump.
+
+### This question, step by step
+1. $\dfrac{2\times100}{\pi} = $ **63.7 V**, option **(B)**.
+
+### Why not the others
+- **(A) 31.8** is the half wave. This is the main trap.
+- **(C) 70.7** is the rms.
+- **(D) 50** believes "half of the peak".
+
+By sense: the hump is round and full: more than half: above 50 ✓. And the average must be below the rms.
+
+So with a bridge on 230 V (peak 325): 207 V on average. Each dc motor behind a simple bridge gets this.
+
+Ripple: the ac part is $\sqrt{70.7^2 - 63.7^2} = 30.7$ V: 48% of the dc. Its frequency is **twice** the mains frequency: 100 Hz.
+
+With three phases (six pulses) the average is 0.955 of the peak: nearly smooth.
+
+In a bridge one has to subtract two diodes: 1.4 V. With a centre-tapped transformer only one.
 
 ```remember
-**2/π = 0.637.**
+Full wave: **0.637 V_m**. Half wave: 0.318.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-066', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26055,13 +28926,38 @@ $\dfrac{1}{1-\frac14}$. The great trap is (C): not squared.
 ', solution_md = '**Answer: (B) 63.7 V.**
 
 ### The idea
-2/π of the peak.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-63.7. The great trap is (A): half wave.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+One hump of the sine has the area $2V_m$ over π. In the full wave hump follows on hump.
+
+### This question, step by step
+1. $\dfrac{2\times100}{\pi} = $ **63.7 V**, option **(B)**.
+
+### Why not the others
+- **(A) 31.8** is the half wave. This is the main trap.
+- **(C) 70.7** is the rms.
+- **(D) 50** believes "half of the peak".
+
+By sense: the hump is round and full: more than half: above 50 ✓. And the average must be below the rms.
+
+So with a bridge on 230 V (peak 325): 207 V on average. Each dc motor behind a simple bridge gets this.
+
+Ripple: the ac part is $\sqrt{70.7^2 - 63.7^2} = 30.7$ V: 48% of the dc. Its frequency is **twice** the mains frequency: 100 Hz.
+
+With three phases (six pulses) the average is 0.955 of the peak: nearly smooth.
+
+In a bridge one has to subtract two diodes: 1.4 V. With a centre-tapped transformer only one.
 
 ```remember
-**2/π = 0.637.**
+Full wave: **0.637 V_m**. Half wave: 0.318.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-066', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26091,13 +28987,43 @@ $\dfrac{1}{1-\frac14}$. The great trap is (C): not squared.
 ', '**Answer: (C) $2\sqrt3$ V.**
 
 ### The idea
-Triangle: peak over √3.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$\dfrac{6}{\sqrt3} = 3.46$. The great trap is (D): √2.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+```formula
+straight line from a to b: average of the square $= \dfrac{a^2 + ab + b^2}{3}$
+```
+
+### This question, step by step
+1. From −6 to 6: $\dfrac{36 - 36 + 36}{3} = 12$.
+2. $\sqrt{12} = $ **$2\sqrt3$ V** = 3.46, option **(C)**.
+
+### Why not the others
+- **(D)** $3\sqrt2 = \dfrac{6}{\sqrt2}$: the sine. This is the main trap.
+- **(B) 3** is the average of the **size**.
+- **(A) 6** the peak: square wave.
+
+Shorter: triangle with the peak A: $\dfrac{A}{\sqrt3} = \dfrac{6}{\sqrt3} = 2\sqrt3$ ✓.
+
+Why the same as for a sawtooth from 0 to 6? The square of −6 to 0 is the same as that of 0 to 6, only mirrored ✓.
+
+Order of the same peak: square 6, sine 4.24, triangle 3.46. The fuller the shape, the more heat.
+
+Form factor: $\dfrac{3.46}{3} = 1.155$ ✓.
+
+Whether it rises fast and falls slowly does not matter: only straight lines between the same two values.
+
+With an offset, from 0 to 12: $\dfrac{12}{\sqrt3} = 6.93$; test: $\sqrt{6^2 + 12} = 6.93$ ✓.
 
 ```remember
-**Up or down, with or without minus: √3.**
+Triangle ±A: **A/√3**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-067', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26105,13 +29031,43 @@ $\dfrac{6}{\sqrt3} = 3.46$. The great trap is (D): √2.
 ', solution_md = '**Answer: (C) $2\sqrt3$ V.**
 
 ### The idea
-Triangle: peak over √3.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$\dfrac{6}{\sqrt3} = 3.46$. The great trap is (D): √2.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+```formula
+straight line from a to b: average of the square $= \dfrac{a^2 + ab + b^2}{3}$
+```
+
+### This question, step by step
+1. From −6 to 6: $\dfrac{36 - 36 + 36}{3} = 12$.
+2. $\sqrt{12} = $ **$2\sqrt3$ V** = 3.46, option **(C)**.
+
+### Why not the others
+- **(D)** $3\sqrt2 = \dfrac{6}{\sqrt2}$: the sine. This is the main trap.
+- **(B) 3** is the average of the **size**.
+- **(A) 6** the peak: square wave.
+
+Shorter: triangle with the peak A: $\dfrac{A}{\sqrt3} = \dfrac{6}{\sqrt3} = 2\sqrt3$ ✓.
+
+Why the same as for a sawtooth from 0 to 6? The square of −6 to 0 is the same as that of 0 to 6, only mirrored ✓.
+
+Order of the same peak: square 6, sine 4.24, triangle 3.46. The fuller the shape, the more heat.
+
+Form factor: $\dfrac{3.46}{3} = 1.155$ ✓.
+
+Whether it rises fast and falls slowly does not matter: only straight lines between the same two values.
+
+With an offset, from 0 to 12: $\dfrac{12}{\sqrt3} = 6.93$; test: $\sqrt{6^2 + 12} = 6.93$ ✓.
 
 ```remember
-**Up or down, with or without minus: √3.**
+Triangle ±A: **A/√3**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-067', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26141,13 +29097,37 @@ $\dfrac{6}{\sqrt3} = 3.46$. The great trap is (D): √2.
 ', '**Answer: (C) $5/\sqrt2$ A.**
 
 ### The idea
-Unequal frequencies: the squares add.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$\sqrt{\dfrac{9+16}{2}}$. The great trap is (A): peaks not turned into rms.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+Different frequencies: their heats add. Each sine brings $\dfrac{\text{peak}^2}{2}$.
+
+### This question, step by step
+1. $\dfrac{9 + 16}{2} = 12.5$.
+2. $\sqrt{12.5} = $ **$\dfrac{5}{\sqrt2}$** = 3.54 A, option **(C)**.
+
+### Why not the others
+- **(A) 5** forgets the ½. This is the main trap.
+- **(D)** $\dfrac{7}{\sqrt2}$: right only for the same frequency and the same angle.
+- **(B) 7** adds the peaks.
+
+A short way: peaks by Pythagoras: 5. Then divide once by √2.
+
+What is the highest value of this current? Not 7 necessarily: at ωt = 90°: $3 - 4 = -1$. The two tops do not come together. But the rms value does not care about that.
+
+ω and 3ω: the base and the third harmonic: the typical current of an old transformer or an LED driver. The distortion: $\dfrac43 = 133\%$: very bad here.
+
+If both had ω and 90° between them: also $\dfrac{5}{\sqrt2}$. So "different frequency" and "at right angles" give the same rule.
 
 ```remember
-**3-4-5, then ÷√2.**
+Peaks: **Pythagoras**, then /√2.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-068', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26155,13 +29135,37 @@ $\sqrt{\dfrac{9+16}{2}}$. The great trap is (A): peaks not turned into rms.
 ', solution_md = '**Answer: (C) $5/\sqrt2$ A.**
 
 ### The idea
-Unequal frequencies: the squares add.
+**Average**: area ÷ period. **RMS**: square, average, root: the dc value with the same heat.
 
-### This question
-$\sqrt{\dfrac{9+16}{2}}$. The great trap is (A): peaks not turned into rms.
+| wave (peak A) | average | RMS |
+|---|---|---|
+| sine | 0 | A/√2 |
+| full-wave | 2A/π | A/√2 |
+| half-wave | A/π | A/2 |
+| triangle, sawtooth | | A/√3 |
+| pulses, on for the part D | AD | A√D |
+
+Different frequencies: their heats add. Each sine brings $\dfrac{\text{peak}^2}{2}$.
+
+### This question, step by step
+1. $\dfrac{9 + 16}{2} = 12.5$.
+2. $\sqrt{12.5} = $ **$\dfrac{5}{\sqrt2}$** = 3.54 A, option **(C)**.
+
+### Why not the others
+- **(A) 5** forgets the ½. This is the main trap.
+- **(D)** $\dfrac{7}{\sqrt2}$: right only for the same frequency and the same angle.
+- **(B) 7** adds the peaks.
+
+A short way: peaks by Pythagoras: 5. Then divide once by √2.
+
+What is the highest value of this current? Not 7 necessarily: at ωt = 90°: $3 - 4 = -1$. The two tops do not come together. But the rms value does not care about that.
+
+ω and 3ω: the base and the third harmonic: the typical current of an old transformer or an LED driver. The distortion: $\dfrac43 = 133\%$: very bad here.
+
+If both had ω and 90° between them: also $\dfrac{5}{\sqrt2}$. So "different frequency" and "at right angles" give the same rule.
 
 ```remember
-**3-4-5, then ÷√2.**
+Peaks: **Pythagoras**, then /√2.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-068', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26191,13 +29195,32 @@ $\sqrt{\dfrac{9+16}{2}}$. The great trap is (A): peaks not turned into rms.
 ', '**Answer: (B) produces the same heat in a given resistor in the same time.**
 
 ### The idea
-A heater does not care which way the current runs.
+Ac changes all the time. Which single number should one give it? The most useful: compare the **heat**. A heater at 230 V ac (rms) gets as hot as at 230 V dc.
 
-### This question
-Option (B). The great trap is (A): mean.
+### This question, step by step
+1. Same heat, same resistor, same time: option **(B)**.
+
+### Why not the others
+- **(A)** same charge per cycle defines the **average**. This is the main trap.
+- **(C)** the peak is larger (except for square waves).
+- **(D)** no.
+
+From heat to the three steps: heat ∝ i². So: square it. Average over the period. Take the root to come back to amperes. "Root of the Mean of the Square".
+
+When does one need the average then? For charge: charging a battery, plating with metal, a dc motor''s torque. There the direction matters.
+
+| wanted | value |
+|---|---|
+| heat, wire size, fuse | rms |
+| charge, dc motor | average |
+| insulation, diode voltage | peak |
+
+A pure sine: average 0: it cannot charge a battery. But it heats very well.
+
+Another name: **effective value**.
 
 ```remember
-**rms = heat.**
+rms = the dc with the **same heat**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-069', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26205,13 +29228,32 @@ Option (B). The great trap is (A): mean.
 ', solution_md = '**Answer: (B) produces the same heat in a given resistor in the same time.**
 
 ### The idea
-A heater does not care which way the current runs.
+Ac changes all the time. Which single number should one give it? The most useful: compare the **heat**. A heater at 230 V ac (rms) gets as hot as at 230 V dc.
 
-### This question
-Option (B). The great trap is (A): mean.
+### This question, step by step
+1. Same heat, same resistor, same time: option **(B)**.
+
+### Why not the others
+- **(A)** same charge per cycle defines the **average**. This is the main trap.
+- **(C)** the peak is larger (except for square waves).
+- **(D)** no.
+
+From heat to the three steps: heat ∝ i². So: square it. Average over the period. Take the root to come back to amperes. "Root of the Mean of the Square".
+
+When does one need the average then? For charge: charging a battery, plating with metal, a dc motor''s torque. There the direction matters.
+
+| wanted | value |
+|---|---|
+| heat, wire size, fuse | rms |
+| charge, dc motor | average |
+| insulation, diode voltage | peak |
+
+A pure sine: average 0: it cannot charge a battery. But it heats very well.
+
+Another name: **effective value**.
 
 ```remember
-**rms = heat.**
+rms = the dc with the **same heat**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-069', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26241,13 +29283,37 @@ Option (B). The great trap is (A): mean.
 ', '**Answer: (B) non-linear and time-invariant.**
 
 ### The idea
-x times x: twice in, four times out.
+Five questions to a system:
 
-### This question
-Option (B). The great trap is (D): no t outside.
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Linear? Double x: $2x\cdot2x = 4$ times ✗.
+2. Time-invariant? No bare t, brackets t and t − 1 ✓.
+3. **Non-linear, time-invariant**, option **(B)**.
+
+### Why not the others
+- **(D)** time-varying: because of the t − 1. This is the main trap: a constant shift is allowed.
+- **(A)**, **(C)** linear: a **product** of two values of the signal is always like a square.
+
+The other questions: memory ✓ (uses the past), causal ✓, stable ✓ (limited × limited = limited). Invertible? x and −x give the same: ✗.
+
+Where do such products occur? In the **autocorrelation**: a signal times its shifted self, summed up. With it one finds periods in noise, and in radar the distance.
+
+Compare:
+
+- $x(t) + x(t - 1)$: linear
+- $x(t)\cdot x(t - 1)$: not
+- $t\cdot x(t - 1)$: linear, but time-varying
+
+A sum or a product: this makes the whole difference for linearity.
 
 ```remember
-**Products of x: non-linear.**
+x times x: **not linear**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-070', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26255,13 +29321,37 @@ Option (B). The great trap is (D): no t outside.
 ', solution_md = '**Answer: (B) non-linear and time-invariant.**
 
 ### The idea
-x times x: twice in, four times out.
+Five questions to a system:
 
-### This question
-Option (B). The great trap is (D): no t outside.
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Linear? Double x: $2x\cdot2x = 4$ times ✗.
+2. Time-invariant? No bare t, brackets t and t − 1 ✓.
+3. **Non-linear, time-invariant**, option **(B)**.
+
+### Why not the others
+- **(D)** time-varying: because of the t − 1. This is the main trap: a constant shift is allowed.
+- **(A)**, **(C)** linear: a **product** of two values of the signal is always like a square.
+
+The other questions: memory ✓ (uses the past), causal ✓, stable ✓ (limited × limited = limited). Invertible? x and −x give the same: ✗.
+
+Where do such products occur? In the **autocorrelation**: a signal times its shifted self, summed up. With it one finds periods in noise, and in radar the distance.
+
+Compare:
+
+- $x(t) + x(t - 1)$: linear
+- $x(t)\cdot x(t - 1)$: not
+- $t\cdot x(t - 1)$: linear, but time-varying
+
+A sum or a product: this makes the whole difference for linearity.
 
 ```remember
-**Products of x: non-linear.**
+x times x: **not linear**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-070', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26291,13 +29381,41 @@ Option (B). The great trap is (D): no t outside.
 ', '**Answer: (B) non-causal and time-varying.**
 
 ### The idea
-At t = 2 it wants x(4).
+Five questions to a system:
 
-### This question
-Option (B). The great trap is (C): t is squared, not x.
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Causal? t = 2: y = x(4): the future ✗.
+2. Time-invariant? Bracket t²: not t + constant ✗.
+3. **Non-causal, time-varying**, option **(B)**.
+
+### Why not the others
+- **(C)** non-linear is the main trap: there is a square! But it is a square of the **time**. $2x(t^2)$ is twice $x(t^2)$: linear ✓. $x^2(t)$ would be non-linear.
+- **(D)** memoryless: at t = 2 it uses 4: another moment.
+- **(A)** both wrong.
+
+For t between 0 and 1 the bracket is smaller than t: e.g. y(0.5) = x(0.25): the past. But one single moment with the future is enough.
+
+Stable ✓: the values are only taken at other times, never made larger.
+
+Invertible? Negative times of x are never seen (t² ≥ 0): lost: ✗.
+
+So the place of the square decides:
+
+| | linear | time-inv. |
+|---|---|---|
+| $x^2(t)$ | ✗ | ✓ |
+| $x(t^2)$ | ✓ | ✗ |
+
+Just the opposite in both columns.
 
 ```remember
-**What is squared? x: non-linear. t: only time-varying.**
+Square **on x**: non-linear. Square **on t**: time-varying.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-071', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26305,13 +29423,41 @@ Option (B). The great trap is (C): t is squared, not x.
 ', solution_md = '**Answer: (B) non-causal and time-varying.**
 
 ### The idea
-At t = 2 it wants x(4).
+Five questions to a system:
 
-### This question
-Option (B). The great trap is (C): t is squared, not x.
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+### This question, step by step
+1. Causal? t = 2: y = x(4): the future ✗.
+2. Time-invariant? Bracket t²: not t + constant ✗.
+3. **Non-causal, time-varying**, option **(B)**.
+
+### Why not the others
+- **(C)** non-linear is the main trap: there is a square! But it is a square of the **time**. $2x(t^2)$ is twice $x(t^2)$: linear ✓. $x^2(t)$ would be non-linear.
+- **(D)** memoryless: at t = 2 it uses 4: another moment.
+- **(A)** both wrong.
+
+For t between 0 and 1 the bracket is smaller than t: e.g. y(0.5) = x(0.25): the past. But one single moment with the future is enough.
+
+Stable ✓: the values are only taken at other times, never made larger.
+
+Invertible? Negative times of x are never seen (t² ≥ 0): lost: ✗.
+
+So the place of the square decides:
+
+| | linear | time-inv. |
+|---|---|---|
+| $x^2(t)$ | ✗ | ✓ |
+| $x(t^2)$ | ✓ | ✗ |
+
+Just the opposite in both columns.
 
 ```remember
-**What is squared? x: non-linear. t: only time-varying.**
+Square **on x**: non-linear. Square **on t**: time-varying.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-071', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26341,13 +29487,38 @@ Option (B). The great trap is (C): t is squared, not x.
 ', '**Answer: (A) linear, time-invariant, causal and unstable.**
 
 ### The idea
-A savings box: adds all, forgets nothing.
+Five questions to a system:
 
-### This question
-1 each day: endless. The great trap is (B).
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+The accumulator is a running sum: like a bank account to which something is added each day.
+
+### This question, step by step
+1. Linear ✓: a sum. Double deposits, double balance.
+2. Time-invariant ✓: it always adds up to "now".
+3. Causal ✓: only past and present.
+4. Stable? 1 rupee each day: the balance grows without end ✗.
+5. Option **(A)**.
+
+### Why not the others
+- **(B)** stable: this is the main trap.
+- **(C)** time-varying: the n at the sum sign confuses. But n is only "now", not a factor. If the sum began at **0** instead of −∞, it would really be time-varying.
+- **(D)** nonsense.
+
+By the impulse response: h[n] = u[n]: its sum is endless: unstable ✓. Pole at z = 1, on the unit circle.
+
+Written with a loop: $y[n] = y[n - 1] + x[n]$: only one memory cell and one adder.
+
+Its inverse: the difference $x[n] = y[n] - y[n - 1]$.
+
+If one forgets a little each time: $y[n] = 0.9y[n - 1] + x[n]$: then it is stable: at most 10. This "leaky" sum is the simplest digital low-pass.
 
 ```remember
-**Like the integrator.**
+Running sum = integrator: LTI, causal, **unstable**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-072', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26355,13 +29526,38 @@ A savings box: adds all, forgets nothing.
 ', solution_md = '**Answer: (A) linear, time-invariant, causal and unstable.**
 
 ### The idea
-A savings box: adds all, forgets nothing.
+Five questions to a system:
 
-### This question
-1 each day: endless. The great trap is (B).
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+The accumulator is a running sum: like a bank account to which something is added each day.
+
+### This question, step by step
+1. Linear ✓: a sum. Double deposits, double balance.
+2. Time-invariant ✓: it always adds up to "now".
+3. Causal ✓: only past and present.
+4. Stable? 1 rupee each day: the balance grows without end ✗.
+5. Option **(A)**.
+
+### Why not the others
+- **(B)** stable: this is the main trap.
+- **(C)** time-varying: the n at the sum sign confuses. But n is only "now", not a factor. If the sum began at **0** instead of −∞, it would really be time-varying.
+- **(D)** nonsense.
+
+By the impulse response: h[n] = u[n]: its sum is endless: unstable ✓. Pole at z = 1, on the unit circle.
+
+Written with a loop: $y[n] = y[n - 1] + x[n]$: only one memory cell and one adder.
+
+Its inverse: the difference $x[n] = y[n] - y[n - 1]$.
+
+If one forgets a little each time: $y[n] = 0.9y[n - 1] + x[n]$: then it is stable: at most 10. This "leaky" sum is the simplest digital low-pass.
 
 ```remember
-**Like the integrator.**
+Running sum = integrator: LTI, causal, **unstable**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-072', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26391,13 +29587,32 @@ A savings box: adds all, forgets nothing.
 ', '**Answer: (A) every bounded input produces a bounded output.**
 
 ### The idea
-Never explodes, unless one feeds it something endless.
+**BIBO**: Bounded Input, Bounded Output. "Bounded": there is some limit that it never passes. A stable system keeps its output within limits, as long as the input does.
 
-### This question
-"**Every** bounded". The great trap is (C): endless inputs are not asked for.
+### This question, step by step
+1. **Every** bounded input: bounded output. Option **(A)**.
+
+### Why not the others
+- **(B)** "some": this is the main trap. Even an integrator gives a limited output for a sine. One good example proves nothing. One bad example proves the opposite.
+- **(C)** "every input": too much: with an endlessly growing input also a plain wire has a growing output.
+- **(D)** zero in, zero out: a test for linearity.
+
+For LTI systems there is a direct test:
+
+```formula
+continuous: $\displaystyle\int|h(t)|\,dt < \infty$, discrete: $\displaystyle\sum|h[n]| < \infty$
+```
+
+And with poles: all in the left half plane, or inside the unit circle.
+
+Which input is the worst? One that always has the sign of h: then all parts add up. An ideal low-pass (sinc) fails this test: it is not BIBO stable, although its spectrum looks so harmless.
+
+Poles on the axis: marginally stable: not BIBO.
+
+A microphone too near to the loudspeaker: a small sound, an endless howl: unstable.
 
 ```remember
-**One bad example is enough for "unstable".**
+**Every** bounded input. One counterexample kills.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'sg1-p-073', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26405,13 +29620,32 @@ Never explodes, unless one feeds it something endless.
 ', solution_md = '**Answer: (A) every bounded input produces a bounded output.**
 
 ### The idea
-Never explodes, unless one feeds it something endless.
+**BIBO**: Bounded Input, Bounded Output. "Bounded": there is some limit that it never passes. A stable system keeps its output within limits, as long as the input does.
 
-### This question
-"**Every** bounded". The great trap is (C): endless inputs are not asked for.
+### This question, step by step
+1. **Every** bounded input: bounded output. Option **(A)**.
+
+### Why not the others
+- **(B)** "some": this is the main trap. Even an integrator gives a limited output for a sine. One good example proves nothing. One bad example proves the opposite.
+- **(C)** "every input": too much: with an endlessly growing input also a plain wire has a growing output.
+- **(D)** zero in, zero out: a test for linearity.
+
+For LTI systems there is a direct test:
+
+```formula
+continuous: $\displaystyle\int|h(t)|\,dt < \infty$, discrete: $\displaystyle\sum|h[n]| < \infty$
+```
+
+And with poles: all in the left half plane, or inside the unit circle.
+
+Which input is the worst? One that always has the sign of h: then all parts add up. An ideal low-pass (sinc) fails this test: it is not BIBO stable, although its spectrum looks so harmless.
+
+Poles on the axis: marginally stable: not BIBO.
+
+A microphone too near to the loudspeaker: a small sound, an endless howl: unstable.
 
 ```remember
-**One bad example is enough for "unstable".**
+**Every** bounded input. One counterexample kills.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'sg1-p-073', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -26441,13 +29675,36 @@ Never explodes, unless one feeds it something endless.
 ', '**Answer: (B) non-invertible, because a constant added to the input is lost.**
 
 ### The idea
-The speed does not tell where one started.
+Five questions to a system:
 
-### This question
-Option (B). The great trap is (A).
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+Can one get the input back from the output? From the speed alone nobody knows the position: from where did the car start?
+
+### This question, step by step
+1. x and x + 5 have the same derivative.
+2. The constant is lost: **not invertible**, option **(B)**.
+
+### Why not the others
+- **(A)** "just integrate": this is the main trap. The integral gives x only up to a constant.
+- **(C)** it is linear: derivative of a sum = sum of the derivatives.
+- **(D)** it uses only the present (and the moment just before): causal.
+
+By the transfer function: H = s. Its inverse would be 1/s. At frequency zero H = 0: dc is wiped out. What is multiplied by zero cannot be brought back ✓. In general: where H = 0, something is lost.
+
+Is the differentiator stable? No: $\sin(t^2)$ is limited, its derivative $2t\cos(t^2)$ is not. Or a step: gives an impulse.
+
+The integrator, on the other hand, is invertible: differentiate, and everything is back. So the pair is not symmetrical:
+
+- first integrate, then differentiate: x again
+- first differentiate, then integrate: x minus a constant
 
 ```remember
-**That is why integrals have a +C.**
+Derivative: the **constant** is lost.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'sg1-p-074', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -26455,13 +29712,36 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) non-invertible, because a constant added to the input is lost.**
 
 ### The idea
-The speed does not tell where one started.
+Five questions to a system:
 
-### This question
-Option (B). The great trap is (A).
+- **memoryless?** uses only x at the same moment
+- **causal?** never uses future values
+- **linear?** twice the input, twice the output; zero in, zero out
+- **time-invariant?** the same input tomorrow gives the same output tomorrow. No bare t beside x, bracket only t + constant.
+- **stable?** every limited input gives a limited output
+
+Can one get the input back from the output? From the speed alone nobody knows the position: from where did the car start?
+
+### This question, step by step
+1. x and x + 5 have the same derivative.
+2. The constant is lost: **not invertible**, option **(B)**.
+
+### Why not the others
+- **(A)** "just integrate": this is the main trap. The integral gives x only up to a constant.
+- **(C)** it is linear: derivative of a sum = sum of the derivatives.
+- **(D)** it uses only the present (and the moment just before): causal.
+
+By the transfer function: H = s. Its inverse would be 1/s. At frequency zero H = 0: dc is wiped out. What is multiplied by zero cannot be brought back ✓. In general: where H = 0, something is lost.
+
+Is the differentiator stable? No: $\sin(t^2)$ is limited, its derivative $2t\cos(t^2)$ is not. Or a step: gives an impulse.
+
+The integrator, on the other hand, is invertible: differentiate, and everything is back. So the pair is not symmetrical:
+
+- first integrate, then differentiate: x again
+- first differentiate, then integrate: x minus a constant
 
 ```remember
-**That is why integrals have a +C.**
+Derivative: the **constant** is lost.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'sg1-p-074', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;

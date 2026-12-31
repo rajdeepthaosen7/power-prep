@@ -13079,13 +13079,32 @@ $X\oplus0 = X$, $X\oplus1 = \bar X$, $X\oplus X = 0$, $X\oplus\bar X = 1$. With 
 ', '**Answer: (B) 45.**
 
 ### The idea
-Each place is worth double the one to its right: 32, 16, 8, 4, 2, 1. Add where a 1 stands.
+Each place in a number has a value. In decimal: 1, 10, 100. In binary each place is worth **twice** as much as the one to its right:
 
-### This question
-$32+8+4+1 = 45$. The great trap: 47 counts one place too many.
+| place | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|---|---|---|---|---|---|---|---|
+| value | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+
+### This question, step by step
+1. 101101: ones at 32, 8, 4, 1.
+2. $32 + 8 + 4 + 1 = $ **45**, option **(B)**.
+
+### Why not the others
+- **(C) 47** is 101111. **(A) 43** is 101011. The main trap is to slip by one place: write the values above the bits.
+- **(D) 54** is 110110.
+
+Two quick tests: the last bit is 1: odd ✓: (D) falls. Six bits, first one 1: between 32 and 63 ✓.
+
+Another way, from left to right: double and add the next bit: 1 → 2 → 5 → 11 → 22 → **45**. This needs no table and works for any length.
+
+Through octal: 101 101 = 55 (octal) = $5\times8 + 5 = 45$ ✓. Through hex: 10 1101 = 2D: $2\times16 + 13 = 45$ ✓. For long numbers this is the fastest.
+
+Back again: 45 ÷ 2 = 22 rest 1, 11 rest 0, 5 rest 1, 2 rest 1, 1 rest 0, 0 rest 1. Read from below: 101101 ✓.
+
+With a point: 101.101 = $5 + \frac12 + \frac18 = 5.625$: the same digits, divided by 8.
 
 ```remember
-**Last bit 1: the number is odd.**
+Double and add: 1, 2, 5, 11, 22, **45**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13093,13 +13112,32 @@ $32+8+4+1 = 45$. The great trap: 47 counts one place too many.
 ', solution_md = '**Answer: (B) 45.**
 
 ### The idea
-Each place is worth double the one to its right: 32, 16, 8, 4, 2, 1. Add where a 1 stands.
+Each place in a number has a value. In decimal: 1, 10, 100. In binary each place is worth **twice** as much as the one to its right:
 
-### This question
-$32+8+4+1 = 45$. The great trap: 47 counts one place too many.
+| place | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+|---|---|---|---|---|---|---|---|
+| value | 64 | 32 | 16 | 8 | 4 | 2 | 1 |
+
+### This question, step by step
+1. 101101: ones at 32, 8, 4, 1.
+2. $32 + 8 + 4 + 1 = $ **45**, option **(B)**.
+
+### Why not the others
+- **(C) 47** is 101111. **(A) 43** is 101011. The main trap is to slip by one place: write the values above the bits.
+- **(D) 54** is 110110.
+
+Two quick tests: the last bit is 1: odd ✓: (D) falls. Six bits, first one 1: between 32 and 63 ✓.
+
+Another way, from left to right: double and add the next bit: 1 → 2 → 5 → 11 → 22 → **45**. This needs no table and works for any length.
+
+Through octal: 101 101 = 55 (octal) = $5\times8 + 5 = 45$ ✓. Through hex: 10 1101 = 2D: $2\times16 + 13 = 45$ ✓. For long numbers this is the fastest.
+
+Back again: 45 ÷ 2 = 22 rest 1, 11 rest 0, 5 rest 1, 2 rest 1, 1 rest 0, 0 rest 1. Read from below: 101101 ✓.
+
+With a point: 101.101 = $5 + \frac12 + \frac18 = 5.625$: the same digits, divided by 8.
 
 ```remember
-**Last bit 1: the number is odd.**
+Double and add: 1, 2, 5, 11, 22, **45**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13129,32 +13167,68 @@ $32+8+4+1 = 45$. The great trap: 47 counts one place too many.
 ', '**Answer: (D) 0101011.**
 
 ### The idea
-2''s complement: turn every bit over, then add 1. That gives the minus of the number.
+How can a machine that only knows 0 and 1 write a negative number? By the **2''s complement**: turn all bits round and add 1.
 
-### This question
-0101010, + 1 = 0101011. The great trap is (A): the 1 forgotten.
+It works like the counter of a car: going back from 000 it shows 999: so 999 stands for −1. In binary: 1111 1111 = −1.
 
-```remember
-**Quick way: from the right, keep all up to the first 1; turn the rest over.**
-```
+- first bit 0: positive
+- first bit 1: negative: turn round, add 1, and read the size
+
+### This question, step by step
+1. Turn round: 1010101 → 0101010.
+2. Add 1: **0101011**, option **(D)**.
+
+### Why not the others
+- **(A)** only the first step: the **1''s** complement. This is the main trap.
+- **(B)** and **(C)** slips.
+
+A way without adding: from the right copy everything up to and **including** the first 1. Turn the rest round. 101010|1 → 1 stays, the others turned: 010101|1 ✓. In one line.
+
+Test: number + complement must give 1 with only zeros behind: 1010101 + 0101011 = 1|0000000 ✓.
+
+As decimal: 85, and 128 − 85 = 43 = 0101011 ✓. So the 2''s complement with n bits is $2^n$ − number.
+
+What is it good for? Subtracting becomes adding: 9 − 5 = 9 + (−5): 1001 + 1011 = 1|0100: drop the carry: 4. So the computer needs only an adder and some inverters.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q82, word for word.
+
+```remember
+From the right: copy up to the **first 1**, turn the rest.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The 2''s complement of 1010101 is'), stem_md = 'The 2''s complement of 1010101 is
 ', solution_md = '**Answer: (D) 0101011.**
 
 ### The idea
-2''s complement: turn every bit over, then add 1. That gives the minus of the number.
+How can a machine that only knows 0 and 1 write a negative number? By the **2''s complement**: turn all bits round and add 1.
 
-### This question
-0101010, + 1 = 0101011. The great trap is (A): the 1 forgotten.
+It works like the counter of a car: going back from 000 it shows 999: so 999 stands for −1. In binary: 1111 1111 = −1.
 
-```remember
-**Quick way: from the right, keep all up to the first 1; turn the rest over.**
-```
+- first bit 0: positive
+- first bit 1: negative: turn round, add 1, and read the size
+
+### This question, step by step
+1. Turn round: 1010101 → 0101010.
+2. Add 1: **0101011**, option **(D)**.
+
+### Why not the others
+- **(A)** only the first step: the **1''s** complement. This is the main trap.
+- **(B)** and **(C)** slips.
+
+A way without adding: from the right copy everything up to and **including** the first 1. Turn the rest round. 101010|1 → 1 stays, the others turned: 010101|1 ✓. In one line.
+
+Test: number + complement must give 1 with only zeros behind: 1010101 + 0101011 = 1|0000000 ✓.
+
+As decimal: 85, and 128 − 85 = 43 = 0101011 ✓. So the 2''s complement with n bits is $2^n$ − number.
+
+What is it good for? Subtracting becomes adding: 9 − 5 = 9 + (−5): 1001 + 1011 = 1|0100: drop the carry: 4. So the computer needs only an adder and some inverters.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q82, word for word.
+
+```remember
+From the right: copy up to the **first 1**, turn the rest.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13183,13 +13257,31 @@ $32+8+4+1 = 45$. The great trap: 47 counts one place too many.
 ', '**Answer: (B) −6.**
 
 ### The idea
-First bit 1: negative. Turn over and add 1 to see how large.
+How can a machine that only knows 0 and 1 write a negative number? By the **2''s complement**: turn all bits round and add 1.
 
-### This question
-00000101 + 1 = 6: so −6. The great traps: 250 (no sign), −5 (the 1 forgotten).
+It works like the counter of a car: going back from 000 it shows 999: so 999 stands for −1. In binary: 1111 1111 = −1.
+
+- first bit 0: positive
+- first bit 1: negative: turn round, add 1, and read the size
+
+### This question, step by step
+1. First bit 1: negative.
+2. Turn round: 0000 0101, add 1: 0000 0110 = 6.
+3. **−6**, option **(B)**.
+
+### Why not the others
+- **(A) 250** the same bits without a sign. This is the main trap: the bits don''t tell it: the question does ("2''s complement").
+- **(C) −5** forgets the + 1.
+- **(D) −122** takes the first bit as a mere minus sign (sign-magnitude): 111 1010 = 122.
+
+So the same eight bits mean four things: 250 (unsigned), −122 (sign-magnitude), −5 (1''s complement), −6 (2''s complement).
+
+Quicker: $250 - 256 = -6$ ✓. Or: the first place counts as **−128**: $-128 + 64 + 32 + 16 + 8 + 2 = -6$ ✓.
+
+If one needs 16 bits: put ones in front: 1111 1111 1111 1010: still −6 (sign extension). With a positive number zeros. This is a favourite: leading ones of a negative number can be left out: 11111010 = 1010 = −6 with four bits.
 
 ```remember
-**Or: 250 − 256 = −6.**
+Unsigned value **− 256**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13197,13 +13289,31 @@ First bit 1: negative. Turn over and add 1 to see how large.
 ', solution_md = '**Answer: (B) −6.**
 
 ### The idea
-First bit 1: negative. Turn over and add 1 to see how large.
+How can a machine that only knows 0 and 1 write a negative number? By the **2''s complement**: turn all bits round and add 1.
 
-### This question
-00000101 + 1 = 6: so −6. The great traps: 250 (no sign), −5 (the 1 forgotten).
+It works like the counter of a car: going back from 000 it shows 999: so 999 stands for −1. In binary: 1111 1111 = −1.
+
+- first bit 0: positive
+- first bit 1: negative: turn round, add 1, and read the size
+
+### This question, step by step
+1. First bit 1: negative.
+2. Turn round: 0000 0101, add 1: 0000 0110 = 6.
+3. **−6**, option **(B)**.
+
+### Why not the others
+- **(A) 250** the same bits without a sign. This is the main trap: the bits don''t tell it: the question does ("2''s complement").
+- **(C) −5** forgets the + 1.
+- **(D) −122** takes the first bit as a mere minus sign (sign-magnitude): 111 1010 = 122.
+
+So the same eight bits mean four things: 250 (unsigned), −122 (sign-magnitude), −5 (1''s complement), −6 (2''s complement).
+
+Quicker: $250 - 256 = -6$ ✓. Or: the first place counts as **−128**: $-128 + 64 + 32 + 16 + 8 + 2 = -6$ ✓.
+
+If one needs 16 bits: put ones in front: 1111 1111 1111 1010: still −6 (sign extension). With a positive number zeros. This is a favourite: leading ones of a negative number can be left out: 11111010 = 1010 = −6 with four bits.
 
 ```remember
-**Or: 250 − 256 = −6.**
+Unsigned value **− 256**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13233,13 +13343,26 @@ First bit 1: negative. Turn over and add 1 to see how large.
 ', '**Answer: (B) 0101 1001.**
 
 ### The idea
-BCD writes each decimal **digit** by itself in 4 bits. As on a digital clock.
+**BCD**: binary coded decimal. Not the whole number is turned into binary, but each decimal digit for itself, with four bits.
 
-### This question
-5 = 0101, 9 = 1001. The great trap is (A): plain binary of 59.
+### This question, step by step
+1. 5 = 0101, 9 = 1001.
+2. **0101 1001**, option **(B)**.
+
+### Why not the others
+- **(A)** 0011 1011 = 59 in plain binary (32 + 16 + 8 + 2 + 1). This is the main trap.
+- **(D)** 95: digits exchanged. **(C)** 73.
+
+Why does one use it? For displays: each digit goes straight to its own seven-segment display: clocks, meters, calculators. No conversion needed.
+
+The price: it wastes room: with four bits 16 codes are possible, only 10 are used. 1010 to 1111 are not allowed. With 8 bits: only up to 99 instead of 255.
+
+Adding: 5 + 9: 0101 + 1001 = 1110: not allowed: add 6: 1 0100 = 14 ✓. "If larger than 9 or a carry: add 6." 6 is the number of skipped codes. The 8085 has the instruction DAA for it.
+
+8421 code is another name. Excess-3: each digit plus 3: 59 → 1000 1100.
 
 ```remember
-**1010 to 1111 never occur in BCD.**
+BCD: **digit by digit**, 4 bits each.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13247,13 +13370,26 @@ BCD writes each decimal **digit** by itself in 4 bits. As on a digital clock.
 ', solution_md = '**Answer: (B) 0101 1001.**
 
 ### The idea
-BCD writes each decimal **digit** by itself in 4 bits. As on a digital clock.
+**BCD**: binary coded decimal. Not the whole number is turned into binary, but each decimal digit for itself, with four bits.
 
-### This question
-5 = 0101, 9 = 1001. The great trap is (A): plain binary of 59.
+### This question, step by step
+1. 5 = 0101, 9 = 1001.
+2. **0101 1001**, option **(B)**.
+
+### Why not the others
+- **(A)** 0011 1011 = 59 in plain binary (32 + 16 + 8 + 2 + 1). This is the main trap.
+- **(D)** 95: digits exchanged. **(C)** 73.
+
+Why does one use it? For displays: each digit goes straight to its own seven-segment display: clocks, meters, calculators. No conversion needed.
+
+The price: it wastes room: with four bits 16 codes are possible, only 10 are used. 1010 to 1111 are not allowed. With 8 bits: only up to 99 instead of 255.
+
+Adding: 5 + 9: 0101 + 1001 = 1110: not allowed: add 6: 1 0100 = 14 ✓. "If larger than 9 or a carry: add 6." 6 is the number of skipped codes. The 8085 has the instruction DAA for it.
+
+8421 code is another name. Excess-3: each digit plus 3: 59 → 1000 1100.
 
 ```remember
-**1010 to 1111 never occur in BCD.**
+BCD: **digit by digit**, 4 bits each.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13283,13 +13419,33 @@ BCD writes each decimal **digit** by itself in 4 bits. As on a digital clock.
 ', '**Answer: (C) FF.**
 
 ### The idea
-Hex: groups of 4 bits. 255 is eight ones.
+Hexadecimal has 16 digits: 0 to 9, then A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Each stands for exactly four bits.
 
-### This question
-1111 1111 = FF. The great trap: 100 is 256.
+### This question, step by step
+1. $255 \div 16 = 15$, rest 15.
+2. 15 = F, twice: **FF**, option **(C)**.
+
+### Why not the others
+- **(D) 100** = 256: just one more. This is the main trap.
+- **(A) EF** = 239. **(B) FE** = 254.
+
+Without dividing: 255 is the largest number with 8 bits: 1111 1111 = F F ✓.
+
+Numbers worth knowing:
+
+| hex | decimal | |
+|---|---|---|
+| F | 15 | 4 bits |
+| FF | 255 | 8 bits |
+| 3FF | 1023 | 10 bits, 1 K |
+| FFFF | 65 535 | 16 bits, 64 K |
+
+The address range of the 8085: 0000 to FFFF. A memory of 4 K: 1000 (hex) places: from 2000 to 2FFF.
+
+Why is hex used at all? It is short: a byte in two characters, and one can read the bits from it at once: A5 = 1010 0101. In decimal one could not.
 
 ```remember
-**FF = 255: the largest byte.**
+8 ones = **FF** = 255.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13297,13 +13453,33 @@ Hex: groups of 4 bits. 255 is eight ones.
 ', solution_md = '**Answer: (C) FF.**
 
 ### The idea
-Hex: groups of 4 bits. 255 is eight ones.
+Hexadecimal has 16 digits: 0 to 9, then A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Each stands for exactly four bits.
 
-### This question
-1111 1111 = FF. The great trap: 100 is 256.
+### This question, step by step
+1. $255 \div 16 = 15$, rest 15.
+2. 15 = F, twice: **FF**, option **(C)**.
+
+### Why not the others
+- **(D) 100** = 256: just one more. This is the main trap.
+- **(A) EF** = 239. **(B) FE** = 254.
+
+Without dividing: 255 is the largest number with 8 bits: 1111 1111 = F F ✓.
+
+Numbers worth knowing:
+
+| hex | decimal | |
+|---|---|---|
+| F | 15 | 4 bits |
+| FF | 255 | 8 bits |
+| 3FF | 1023 | 10 bits, 1 K |
+| FFFF | 65 535 | 16 bits, 64 K |
+
+The address range of the 8085: 0000 to FFFF. A memory of 4 K: 1000 (hex) places: from 2000 to 2FFF.
+
+Why is hex used at all? It is short: a byte in two characters, and one can read the bits from it at once: A5 = 1010 0101. In decimal one could not.
 
 ```remember
-**FF = 255: the largest byte.**
+8 ones = **FF** = 255.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13333,13 +13509,38 @@ Hex: groups of 4 bits. 255 is eight ones.
 ', '**Answer: (A) one bit only.**
 
 ### The idea
-In plain binary, 3 → 4 changes three bits (011 → 100). If they do not flip at the same moment, a wrong number shows for an instant. Gray code changes just one.
+Going from 3 to 4 in binary: 011 → 100: three bits change at the same time. In reality never exactly at the same time: for a moment there may be 111 or 000: wrong values.
 
-### This question
-Option (A). The great trap is (D): it can be any bit, not always the first.
+**Gray code**: from one number to the next only a single bit changes.
+
+### This question, step by step
+1. **One bit only**, option **(A)**.
+
+### Why not the others
+- **(D)** always the first one: then only two numbers would be possible. This is the main trap: one bit, but not always the same.
+- **(B)** and **(C)** no.
+
+| decimal | binary | Gray |
+|---|---|---|
+| 0 | 000 | 000 |
+| 1 | 001 | 001 |
+| 2 | 010 | 011 |
+| 3 | 011 | 010 |
+| 4 | 100 | 110 |
+| 5 | 101 | 111 |
+| 6 | 110 | 101 |
+| 7 | 111 | 100 |
+
+Also from 7 back to 0 only one bit: it is a ring.
+
+From binary to Gray: first bit stays, then always XOR of two neighbours: 101 → 1, 1⊕0 = 1, 0⊕1 = 1: 111 ✓.
+
+Uses: K-map (columns 00, 01, 11, 10), position discs on motor shafts (a small error is at most one step), transfer between two clocks.
+
+It has no place values: one cannot add with it.
 
 ```remember
-**Used for position discs and for the columns of a K-map.**
+Gray: neighbours differ in **1 bit**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13347,13 +13548,38 @@ Option (A). The great trap is (D): it can be any bit, not always the first.
 ', solution_md = '**Answer: (A) one bit only.**
 
 ### The idea
-In plain binary, 3 → 4 changes three bits (011 → 100). If they do not flip at the same moment, a wrong number shows for an instant. Gray code changes just one.
+Going from 3 to 4 in binary: 011 → 100: three bits change at the same time. In reality never exactly at the same time: for a moment there may be 111 or 000: wrong values.
 
-### This question
-Option (A). The great trap is (D): it can be any bit, not always the first.
+**Gray code**: from one number to the next only a single bit changes.
+
+### This question, step by step
+1. **One bit only**, option **(A)**.
+
+### Why not the others
+- **(D)** always the first one: then only two numbers would be possible. This is the main trap: one bit, but not always the same.
+- **(B)** and **(C)** no.
+
+| decimal | binary | Gray |
+|---|---|---|
+| 0 | 000 | 000 |
+| 1 | 001 | 001 |
+| 2 | 010 | 011 |
+| 3 | 011 | 010 |
+| 4 | 100 | 110 |
+| 5 | 101 | 111 |
+| 6 | 110 | 101 |
+| 7 | 111 | 100 |
+
+Also from 7 back to 0 only one bit: it is a ring.
+
+From binary to Gray: first bit stays, then always XOR of two neighbours: 101 → 1, 1⊕0 = 1, 0⊕1 = 1: 111 ✓.
+
+Uses: K-map (columns 00, 01, 11, 10), position discs on motor shafts (a small error is at most one step), transfer between two clocks.
+
+It has no place values: one cannot add with it.
 
 ```remember
-**Used for position discs and for the columns of a K-map.**
+Gray: neighbours differ in **1 bit**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13383,13 +13609,44 @@ Option (A). The great trap is (D): it can be any bit, not always the first.
 ', '**Answer: (C) −128 to +127.**
 
 ### The idea
-256 patterns. Half start with 1: negative. The zero sits among the positive ones, so there is one plus less.
+How can a machine that only knows 0 and 1 write a negative number? By the **2''s complement**: turn all bits round and add 1.
 
-### This question
-−128 to +127. The great trap is (B): 1''s complement, with two zeros.
+It works like the counter of a car: going back from 000 it shows 999: so 999 stands for −1. In binary: 1111 1111 = −1.
+
+- first bit 0: positive
+- first bit 1: negative: turn round, add 1, and read the size
+
+8 bits: 256 codes. Half of them (first bit 1) are negative: 128. The other half: 0 and 127 positive ones.
+
+```formula
+$$-2^{n-1}\ \text{ to }\ +2^{n-1} - 1$$
+```
+
+### This question, step by step
+1. **−128 to +127**, option **(C)**.
+
+### Why not the others
+- **(B) −127 to +127**: 1''s complement or sign-magnitude: there zero has two codes (+0 and −0). This is the main trap.
+- **(D)** would be 257 numbers.
+- **(A)** unsigned.
+
+Why one more on the negative side? The zero takes a place among the positives.
+
+| code | value |
+|---|---|
+| 0111 1111 | +127 |
+| 0000 0000 | 0 |
+| 1111 1111 | −1 |
+| 1000 0000 | −128 |
+
+What happens at 127 + 1? 1000 0000 = −128: **overflow**. Sign: both numbers positive, result negative. In Java: a byte jumps from 127 to −128, an int from 2 147 483 647 to −2 147 483 648: the same thing with 32 bits.
+
+Rule for overflow: carry into the first place ≠ carry out of it. Numbers with different signs never overflow.
+
+4 bits: −8 to +7. 16 bits: −32 768 to +32 767.
 
 ```remember
-**−2ⁿ⁻¹ to 2ⁿ⁻¹ − 1.**
+One more **below** zero.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13397,13 +13654,44 @@ Option (A). The great trap is (D): it can be any bit, not always the first.
 ', solution_md = '**Answer: (C) −128 to +127.**
 
 ### The idea
-256 patterns. Half start with 1: negative. The zero sits among the positive ones, so there is one plus less.
+How can a machine that only knows 0 and 1 write a negative number? By the **2''s complement**: turn all bits round and add 1.
 
-### This question
-−128 to +127. The great trap is (B): 1''s complement, with two zeros.
+It works like the counter of a car: going back from 000 it shows 999: so 999 stands for −1. In binary: 1111 1111 = −1.
+
+- first bit 0: positive
+- first bit 1: negative: turn round, add 1, and read the size
+
+8 bits: 256 codes. Half of them (first bit 1) are negative: 128. The other half: 0 and 127 positive ones.
+
+```formula
+$$-2^{n-1}\ \text{ to }\ +2^{n-1} - 1$$
+```
+
+### This question, step by step
+1. **−128 to +127**, option **(C)**.
+
+### Why not the others
+- **(B) −127 to +127**: 1''s complement or sign-magnitude: there zero has two codes (+0 and −0). This is the main trap.
+- **(D)** would be 257 numbers.
+- **(A)** unsigned.
+
+Why one more on the negative side? The zero takes a place among the positives.
+
+| code | value |
+|---|---|
+| 0111 1111 | +127 |
+| 0000 0000 | 0 |
+| 1111 1111 | −1 |
+| 1000 0000 | −128 |
+
+What happens at 127 + 1? 1000 0000 = −128: **overflow**. Sign: both numbers positive, result negative. In Java: a byte jumps from 127 to −128, an int from 2 147 483 647 to −2 147 483 648: the same thing with 32 bits.
+
+Rule for overflow: carry into the first place ≠ carry out of it. Numbers with different signs never overflow.
+
+4 bits: −8 to +7. 16 bits: −32 768 to +32 767.
 
 ```remember
-**−2ⁿ⁻¹ to 2ⁿ⁻¹ − 1.**
+One more **below** zero.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13433,32 +13721,80 @@ Option (A). The great trap is (D): it can be any bit, not always the first.
 ', '**Answer: (C) high if all of its inputs are low.**
 
 ### The idea
-OR says "at least one". NOR turns it over: "none at all".
+| A B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### This question
-Only all low gives high. The great trap is (D): one low is not enough.
+In words: AND: all. OR: at least one. XOR: different. The N in front turns the result round.
 
-```remember
-**NOR: 1 only for all 0. NAND: 0 only for all 1.**
-```
+NOR = OR with a "not" behind it. OR is 0 only when all inputs are 0. So NOR is 1 only then.
+
+### This question, step by step
+1. **High if all inputs are low**, option **(C)**.
+
+### Why not the others
+- **(A)** all high → high: that is AND. This is the main trap.
+- **(B)** all low → low: OR and AND.
+- **(D)** "one low": nearly NAND: that one is high if **at least** one is low.
+
+An everyday NOR: the lamp "all doors closed" in a car: it is on only if no door is open.
+
+By De Morgan: $\overline{A + B} = \bar A\,\bar B$: "neither A nor B": the English word **nor** says it.
+
+A single high input decides: output 0, whatever the others do. So 1 is the "controlling" value of NOR and OR. For AND and NAND it is 0.
+
+NOR is **universal**: every circuit can be built from NOR gates alone. The computer that flew to the moon (Apollo) was made of 5600 NOR gates of a single type.
+
+Unused inputs of a NOR: connect to 0. Of a NAND: to 1.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q77, word for word.
+
+```remember
+NOR = 1 only for **all zeros**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The output of a NOR gate is'), stem_md = 'The output of a NOR gate is
 ', solution_md = '**Answer: (C) high if all of its inputs are low.**
 
 ### The idea
-OR says "at least one". NOR turns it over: "none at all".
+| A B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### This question
-Only all low gives high. The great trap is (D): one low is not enough.
+In words: AND: all. OR: at least one. XOR: different. The N in front turns the result round.
 
-```remember
-**NOR: 1 only for all 0. NAND: 0 only for all 1.**
-```
+NOR = OR with a "not" behind it. OR is 0 only when all inputs are 0. So NOR is 1 only then.
+
+### This question, step by step
+1. **High if all inputs are low**, option **(C)**.
+
+### Why not the others
+- **(A)** all high → high: that is AND. This is the main trap.
+- **(B)** all low → low: OR and AND.
+- **(D)** "one low": nearly NAND: that one is high if **at least** one is low.
+
+An everyday NOR: the lamp "all doors closed" in a car: it is on only if no door is open.
+
+By De Morgan: $\overline{A + B} = \bar A\,\bar B$: "neither A nor B": the English word **nor** says it.
+
+A single high input decides: output 0, whatever the others do. So 1 is the "controlling" value of NOR and OR. For AND and NAND it is 0.
+
+NOR is **universal**: every circuit can be built from NOR gates alone. The computer that flew to the moon (Apollo) was made of 5600 NOR gates of a single type.
+
+Unused inputs of a NOR: connect to 0. Of a NAND: to 1.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q77, word for word.
+
+```remember
+NOR = 1 only for **all zeros**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13487,32 +13823,90 @@ Only all low gives high. The great trap is (D): one low is not enough.
 ', '**Answer: (C) 1, 1.**
 
 ### The idea
-XOR means "different". Output 0: the inputs are equal.
+| A B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### This question
-Only (C) has equal inputs. The great trap: (D) with X, which may also be 0.
+In words: AND: all. OR: at least one. XOR: different. The N in front turns the result round.
 
-```remember
-**XOR 0: equal. XOR 1: different.**
-```
+XOR asks: "are they different?" 0 means: no, they are equal.
+
+### This question, step by step
+1. Equal inputs: 0,0 or 1,1. In the options only **1, 1**: option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)**: different: output 1. This is the main trap.
+- **(D)** 1, X: X = unknown: could be both.
+
+0,0 would be right too, but it is not offered.
+
+Everyday: the light on a staircase with two switches: turning any of them changes the light.
+
+What is XOR used for?
+
+- half adder: the **sum** bit ($1 + 1 = 10$: sum 0)
+- comparing two bits
+- parity: errors in transmission
+- controlled inverter: $A\oplus1 = \bar A$, $A\oplus0 = A$: in an adder that can also subtract
+- secret codes: $A\oplus K\oplus K = A$
+
+$A\oplus B = \bar AB + A\bar B$. In NAND gates: 4.
+
+Useful: $A\oplus A = 0$, $A\oplus\bar A = 1$.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q80, word for word.
+
+```remember
+XOR = 0: inputs **equal**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'In exclusive OR gate, when output is zero, the inputs are'), stem_md = 'In exclusive OR gate, when output is zero, the inputs are
 ', solution_md = '**Answer: (C) 1, 1.**
 
 ### The idea
-XOR means "different". Output 0: the inputs are equal.
+| A B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### This question
-Only (C) has equal inputs. The great trap: (D) with X, which may also be 0.
+In words: AND: all. OR: at least one. XOR: different. The N in front turns the result round.
 
-```remember
-**XOR 0: equal. XOR 1: different.**
-```
+XOR asks: "are they different?" 0 means: no, they are equal.
+
+### This question, step by step
+1. Equal inputs: 0,0 or 1,1. In the options only **1, 1**: option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)**: different: output 1. This is the main trap.
+- **(D)** 1, X: X = unknown: could be both.
+
+0,0 would be right too, but it is not offered.
+
+Everyday: the light on a staircase with two switches: turning any of them changes the light.
+
+What is XOR used for?
+
+- half adder: the **sum** bit ($1 + 1 = 10$: sum 0)
+- comparing two bits
+- parity: errors in transmission
+- controlled inverter: $A\oplus1 = \bar A$, $A\oplus0 = A$: in an adder that can also subtract
+- secret codes: $A\oplus K\oplus K = A$
+
+$A\oplus B = \bar AB + A\bar B$. In NAND gates: 4.
+
+Useful: $A\oplus A = 0$, $A\oplus\bar A = 1$.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q80, word for word.
+
+```remember
+XOR = 0: inputs **equal**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13541,32 +13935,76 @@ Only (C) has equal inputs. The great trap: (D) with X, which may also be 0.
 ', '**Answer: (D) XOR.**
 
 ### The idea
-Look at the last row: 11 gives 0. And 1 whenever the two differ.
+| A B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### This question
-"Either one, but not both": XOR. The great trap is OR: the same but for the last row.
+In words: AND: all. OR: at least one. XOR: different. The N in front turns the result round.
 
-```remember
-**Compare the row 11 first.**
-```
+### This question, step by step
+1. 0 for equal inputs, 1 for different ones: **XOR**, option **(D)**.
+
+### Why not the others
+- **(A)** OR differs in only one row: 11 → 1. This is the main trap: look at the **last** row first.
+- **(B)** AND: only 11 → 1.
+- **(C)** NAND: 00 → 1. It differs in the first row.
+
+A quick way: two rows are enough here. 11 → 0: OR and AND fall. 00 → 0: NAND falls. Left: XOR.
+
+The order of the rows in the question is unusual (10 before 01): read each row for itself.
+
+By formula: sum of the rows with 1: $A\bar B + \bar AB = A\oplus B$.
+
+In an exam a table may also be hidden in **waveforms**: two inputs and one output over time. Then look for a moment in which both are high.
+
+Six gates have two inputs of the usual kind. In total there are $2^4 = 16$ possible tables for two inputs: also things like "always 0" or "just A".
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q83 (truth table given as a figure).
+
+```remember
+Rows 00 and 11 both 0, others 1: **XOR**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Consider the truth table: inputs 00 → output 0, 10 → 1, 01 → 1, 11 → 0. The logic gate represented by the truth table is'), stem_md = 'Consider the truth table: inputs 00 → output 0, 10 → 1, 01 → 1, 11 → 0. The logic gate represented by the truth table is
 ', solution_md = '**Answer: (D) XOR.**
 
 ### The idea
-Look at the last row: 11 gives 0. And 1 whenever the two differ.
+| A B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### This question
-"Either one, but not both": XOR. The great trap is OR: the same but for the last row.
+In words: AND: all. OR: at least one. XOR: different. The N in front turns the result round.
 
-```remember
-**Compare the row 11 first.**
-```
+### This question, step by step
+1. 0 for equal inputs, 1 for different ones: **XOR**, option **(D)**.
+
+### Why not the others
+- **(A)** OR differs in only one row: 11 → 1. This is the main trap: look at the **last** row first.
+- **(B)** AND: only 11 → 1.
+- **(C)** NAND: 00 → 1. It differs in the first row.
+
+A quick way: two rows are enough here. 11 → 0: OR and AND fall. 00 → 0: NAND falls. Left: XOR.
+
+The order of the rows in the question is unusual (10 before 01): read each row for itself.
+
+By formula: sum of the rows with 1: $A\bar B + \bar AB = A\oplus B$.
+
+In an exam a table may also be hidden in **waveforms**: two inputs and one output over time. Then look for a moment in which both are high.
+
+Six gates have two inputs of the usual kind. In total there are $2^4 = 16$ possible tables for two inputs: also things like "always 0" or "just A".
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q83 (truth table given as a figure).
+
+```remember
+Rows 00 and 11 both 0, others 1: **XOR**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13595,13 +14033,37 @@ Look at the last row: 11 gives 0. And 1 whenever the two differ.
 ', '**Answer: (A) connect both inputs together.**
 
 ### The idea
-NAND of A with itself: not (A and A) = not A.
+| A B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### This question
-Option (A). The great trap is (B): one input at 0 holds the output at 1 for ever.
+In words: AND: all. OR: at least one. XOR: different. The N in front turns the result round.
+
+A NAND with two equal inputs: only the rows 00 and 11 can occur. 00 → 1, 11 → 0: it turns the input round.
+
+### This question, step by step
+1. **Join both inputs**: $\overline{A\cdot A} = \bar A$. Option **(A)**.
+
+### Why not the others
+- **(B)** one input to ground (0): NAND with a 0 gives always 1. This is the main trap: one must take **1**, not 0.
+- **(C)** an open input is undefined (in TTL it acts like 1, in CMOS anything), and the output must never be grounded.
+- **(D)** it can.
+
+So two ways: join, or the second input to +5 V: $\overline{A\cdot1} = \bar A$ ✓.
+
+With a NOR: join both, or the second to **0**: $\overline{A + 0} = \bar A$.
+
+Which way is better? Joining loads the driver twice. The other way loads it once.
+
+From the NOT follows everything: AND = NAND + NOT (2 gates), OR = two NOT + NAND (3). That is why NAND is called **universal**. A chip 7400 holds four of them: often one gate is left over and can serve as an inverter: saves a chip.
+
+With an XOR: $A\oplus1 = \bar A$.
 
 ```remember
-**NAND, second input at 1: works as well.**
+NAND as NOT: join inputs, or other input = **1**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13609,13 +14071,37 @@ Option (A). The great trap is (B): one input at 0 holds the output at 1 for ever
 ', solution_md = '**Answer: (A) connect both inputs together.**
 
 ### The idea
-NAND of A with itself: not (A and A) = not A.
+| A B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### This question
-Option (A). The great trap is (B): one input at 0 holds the output at 1 for ever.
+In words: AND: all. OR: at least one. XOR: different. The N in front turns the result round.
+
+A NAND with two equal inputs: only the rows 00 and 11 can occur. 00 → 1, 11 → 0: it turns the input round.
+
+### This question, step by step
+1. **Join both inputs**: $\overline{A\cdot A} = \bar A$. Option **(A)**.
+
+### Why not the others
+- **(B)** one input to ground (0): NAND with a 0 gives always 1. This is the main trap: one must take **1**, not 0.
+- **(C)** an open input is undefined (in TTL it acts like 1, in CMOS anything), and the output must never be grounded.
+- **(D)** it can.
+
+So two ways: join, or the second input to +5 V: $\overline{A\cdot1} = \bar A$ ✓.
+
+With a NOR: join both, or the second to **0**: $\overline{A + 0} = \bar A$.
+
+Which way is better? Joining loads the driver twice. The other way loads it once.
+
+From the NOT follows everything: AND = NAND + NOT (2 gates), OR = two NOT + NAND (3). That is why NAND is called **universal**. A chip 7400 holds four of them: often one gate is left over and can serve as an inverter: saves a chip.
+
+With an XOR: $A\oplus1 = \bar A$.
 
 ```remember
-**NAND, second input at 1: works as well.**
+NAND as NOT: join inputs, or other input = **1**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13645,13 +14131,46 @@ Option (A). The great trap is (B): one input at 0 holds the output at 1 for ever
 ', '**Answer: (C) 3.**
 
 ### The idea
-De Morgan: A or B = not (not A and not B). So turn both over, then NAND.
+| A B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### This question
-Two inverters and one NAND: 3. The great trap is 2: that makes an AND.
+In words: AND: all. OR: at least one. XOR: different. The N in front turns the result round.
+
+NAND gives $\overline{XY} = \bar X + \bar Y$. This is an OR already, but of the inverted inputs. So first turn both inputs round.
+
+### This question, step by step
+1. Two NANDs as inverters: $\bar A$, $\bar B$.
+2. Third NAND: $\overline{\bar A\bar B} = A + B$.
+3. **3**, option **(C)**.
+
+### Why not the others
+- **(B) 2** is for **AND** (NAND + inverter). This is the main trap.
+- **(A) 1** no. **(D) 4** is for XOR.
+
+The table to learn:
+
+| gate | with NAND | with NOR |
+|---|---|---|
+| NOT | 1 | 1 |
+| AND | 2 | 3 |
+| OR | 3 | 2 |
+| XOR | 4 | 5 |
+| XNOR | 5 | 4 |
+| half adder | 5 | 5 |
+| full adder | 9 | 9 |
+
+It is symmetrical: what is easy for one is hard for the other.
+
+If the inverted inputs are already there (from flip-flops), one NAND is enough.
+
+For a sum of products AB + CD: also 3 NANDs: two in the first level, one in the second: NAND-NAND = AND-OR. Here the inverters take the place of the first level.
 
 ```remember
-**From NAND: NOT 1, AND 2, OR 3, XOR 4.**
+NAND: AND 2, **OR 3**, XOR 4.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13659,13 +14178,46 @@ Two inverters and one NAND: 3. The great trap is 2: that makes an AND.
 ', solution_md = '**Answer: (C) 3.**
 
 ### The idea
-De Morgan: A or B = not (not A and not B). So turn both over, then NAND.
+| A B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### This question
-Two inverters and one NAND: 3. The great trap is 2: that makes an AND.
+In words: AND: all. OR: at least one. XOR: different. The N in front turns the result round.
+
+NAND gives $\overline{XY} = \bar X + \bar Y$. This is an OR already, but of the inverted inputs. So first turn both inputs round.
+
+### This question, step by step
+1. Two NANDs as inverters: $\bar A$, $\bar B$.
+2. Third NAND: $\overline{\bar A\bar B} = A + B$.
+3. **3**, option **(C)**.
+
+### Why not the others
+- **(B) 2** is for **AND** (NAND + inverter). This is the main trap.
+- **(A) 1** no. **(D) 4** is for XOR.
+
+The table to learn:
+
+| gate | with NAND | with NOR |
+|---|---|---|
+| NOT | 1 | 1 |
+| AND | 2 | 3 |
+| OR | 3 | 2 |
+| XOR | 4 | 5 |
+| XNOR | 5 | 4 |
+| half adder | 5 | 5 |
+| full adder | 9 | 9 |
+
+It is symmetrical: what is easy for one is hard for the other.
+
+If the inverted inputs are already there (from flip-flops), one NAND is enough.
+
+For a sum of products AB + CD: also 3 NANDs: two in the first level, one in the second: NAND-NAND = AND-OR. Here the inverters take the place of the first level.
 
 ```remember
-**From NAND: NOT 1, AND 2, OR 3, XOR 4.**
+NAND: AND 2, **OR 3**, XOR 4.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13695,13 +14247,42 @@ Two inverters and one NAND: 3. The great trap is 2: that makes an AND.
 ', '**Answer: (B) an odd number of inputs are 1.**
 
 ### The idea
-Each 1 turns the output over once. After an odd number of turns it stands at 1.
+| A B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### This question
-1 or 3 ones. The great trap is (A): true, but only one of the cases.
+In words: AND: all. OR: at least one. XOR: different. The N in front turns the result round.
+
+With three inputs one does it step by step: first $A\oplus B$, then with C. Each 1 turns the result round once. Starting with 0: after an odd number of turns it is 1.
+
+### This question, step by step
+1. Output 1 for an **odd number of ones**, option **(B)**.
+
+### Why not the others
+- **(A)** all three: 3 is odd: true, but only one of four cases. This is the main trap.
+- **(D)** "exactly two": gives 0.
+- **(C)** even: just the opposite.
+
+| number of ones | output |
+|---|---|
+| 0 | 0 |
+| 1 | 1 |
+| 2 | 0 |
+| 3 | 1 |
+
+That is just the **sum** bit of a full adder: $S = A\oplus B\oplus C$: 1 + 1 + 1 = 11: sum 1 ✓.
+
+And **parity**: the sender adds a bit so that the number of ones is always even. If one bit is spoilt on the way, the receiver''s XOR shows 1.
+
+A trap in GATE: $A\odot B\odot C$ with three inputs is **the same** as $A\oplus B\oplus C$ (two "nots" cancel). Only with an even number of inputs is XNOR the inverse of XOR.
+
+In the K-map: a chess board: nothing can be simplified.
 
 ```remember
-**XOR chain = parity checker.**
+Many-input XOR: **odd** number of ones.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13709,13 +14290,42 @@ Each 1 turns the output over once. After an odd number of turns it stands at 1.
 ', solution_md = '**Answer: (B) an odd number of inputs are 1.**
 
 ### The idea
-Each 1 turns the output over once. After an odd number of turns it stands at 1.
+| A B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### This question
-1 or 3 ones. The great trap is (A): true, but only one of the cases.
+In words: AND: all. OR: at least one. XOR: different. The N in front turns the result round.
+
+With three inputs one does it step by step: first $A\oplus B$, then with C. Each 1 turns the result round once. Starting with 0: after an odd number of turns it is 1.
+
+### This question, step by step
+1. Output 1 for an **odd number of ones**, option **(B)**.
+
+### Why not the others
+- **(A)** all three: 3 is odd: true, but only one of four cases. This is the main trap.
+- **(D)** "exactly two": gives 0.
+- **(C)** even: just the opposite.
+
+| number of ones | output |
+|---|---|
+| 0 | 0 |
+| 1 | 1 |
+| 2 | 0 |
+| 3 | 1 |
+
+That is just the **sum** bit of a full adder: $S = A\oplus B\oplus C$: 1 + 1 + 1 = 11: sum 1 ✓.
+
+And **parity**: the sender adds a bit so that the number of ones is always even. If one bit is spoilt on the way, the receiver''s XOR shows 1.
+
+A trap in GATE: $A\odot B\odot C$ with three inputs is **the same** as $A\oplus B\oplus C$ (two "nots" cancel). Only with an even number of inputs is XNOR the inverse of XOR.
+
+In the K-map: a chess board: nothing can be simplified.
 
 ```remember
-**XOR chain = parity checker.**
+Many-input XOR: **odd** number of ones.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13745,32 +14355,72 @@ Each 1 turns the output over once. After an odd number of turns it stands at 1.
 ', '**Answer: (C) A.**
 
 ### The idea
-A and not A at the same time: never. So 0.
+In Boolean algebra + means "or", · means "and". There are only 0 and 1.
 
-### This question
-$0+A = A$. The great trap is (B): that would be $\bar A+A$.
+- $A + 1 = 1$, $A\cdot0 = 0$
+- $A + A = A$, $A\cdot A = A$
+- $A + \bar A = 1$, $A\cdot\bar A = 0$
+- $A + AB = A$ (absorption)
+- $A + \bar AB = A + B$
+- $\overline{A + B} = \bar A\,\bar B$, $\overline{AB} = \bar A + \bar B$ (De Morgan)
 
-```remember
-**A·Ā = 0, A + Ā = 1.**
-```
+### This question, step by step
+1. $A\cdot\bar A$: something and its opposite at the same time: never: 0.
+2. $0 + A = $ **A**, option **(C)**.
+
+### Why not the others
+- **(D) 0** stops after the first step. This is the main trap.
+- **(B) 1** would be $A + \bar A$. **(A)** no.
+
+Test with numbers: A = 1: $(1\cdot0) + 1 = 1$. A = 0: $(0\cdot1) + 0 = 0$. So always A ✓. With one variable there are only two cases: trying them is the safest way.
+
+Everyday: "It rains and does not rain, or it rains" = "it rains".
+
+The twin (dual): swap · and +, 0 and 1: $(A + \bar A)\cdot A = 1\cdot A = A$. Each law of Boolean algebra has such a twin.
+
+In a real circuit $A\cdot\bar A$ is not quite always 0: the inverter needs some nanoseconds. When A goes from 0 to 1, both inputs are 1 for a moment: a needle appears: a **hazard**. One uses it on purpose to make short pulses.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q81, word for word.
+
+```remember
+$A\bar A = 0$, $A + \bar A = 1$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In Boolean algebra, $(A \cdot \bar A) + A = $ ?'), stem_md = 'In Boolean algebra, $(A \cdot \bar A) + A = $ ?
 ', solution_md = '**Answer: (C) A.**
 
 ### The idea
-A and not A at the same time: never. So 0.
+In Boolean algebra + means "or", · means "and". There are only 0 and 1.
 
-### This question
-$0+A = A$. The great trap is (B): that would be $\bar A+A$.
+- $A + 1 = 1$, $A\cdot0 = 0$
+- $A + A = A$, $A\cdot A = A$
+- $A + \bar A = 1$, $A\cdot\bar A = 0$
+- $A + AB = A$ (absorption)
+- $A + \bar AB = A + B$
+- $\overline{A + B} = \bar A\,\bar B$, $\overline{AB} = \bar A + \bar B$ (De Morgan)
 
-```remember
-**A·Ā = 0, A + Ā = 1.**
-```
+### This question, step by step
+1. $A\cdot\bar A$: something and its opposite at the same time: never: 0.
+2. $0 + A = $ **A**, option **(C)**.
+
+### Why not the others
+- **(D) 0** stops after the first step. This is the main trap.
+- **(B) 1** would be $A + \bar A$. **(A)** no.
+
+Test with numbers: A = 1: $(1\cdot0) + 1 = 1$. A = 0: $(0\cdot1) + 0 = 0$. So always A ✓. With one variable there are only two cases: trying them is the safest way.
+
+Everyday: "It rains and does not rain, or it rains" = "it rains".
+
+The twin (dual): swap · and +, 0 and 1: $(A + \bar A)\cdot A = 1\cdot A = A$. Each law of Boolean algebra has such a twin.
+
+In a real circuit $A\cdot\bar A$ is not quite always 0: the inverter needs some nanoseconds. When A goes from 0 to 1, both inputs are 1 for a moment: a needle appears: a **hazard**. One uses it on purpose to make short pulses.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q81, word for word.
+
+```remember
+$A\bar A = 0$, $A + \bar A = 1$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -13799,13 +14449,48 @@ $0+A = A$. The great trap is (B): that would be $\bar A+A$.
 ', '**Answer: (C) $A + B$.**
 
 ### The idea
-If A is 1, all is done. If A is 0, then $\bar A$ is 1 anyway and only B matters. So $\bar A$ says nothing new.
+In Boolean algebra + means "or", · means "and". There are only 0 and 1.
 
-### This question
-$A+B$. The great trap is (A): test A = 0, B = 1.
+- $A + 1 = 1$, $A\cdot0 = 0$
+- $A + A = A$, $A\cdot A = A$
+- $A + \bar A = 1$, $A\cdot\bar A = 0$
+- $A + AB = A$ (absorption)
+- $A + \bar AB = A + B$
+- $\overline{A + B} = \bar A\,\bar B$, $\overline{AB} = \bar A + \bar B$ (De Morgan)
+
+### This question, step by step
+1. Distribute: $A + \bar AB = (A + \bar A)(A + B)$.
+2. $= 1\cdot(A + B) = $ **A + B**, option **(C)**.
+
+### Why not the others
+- **(A) A** is for $A + AB$ (without the bar). This is the main trap.
+- **(B)** and **(D)** no.
+
+By words: "I come if it is Sunday, or if it is not Sunday and you call." The "not Sunday" is unnecessary: if it were Sunday, I would come anyway. So: "Sunday or you call".
+
+By table:
+
+| A | B | A + ĀB |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 1 |
+
+= OR ✓.
+
+Similar ones:
+
+- $\bar A + AB = \bar A + B$
+- $A(\bar A + B) = AB$ (the twin)
+- $AB + \bar B = A + \bar B$
+
+They all say: next to a term X, a $\bar X$ inside another product may be crossed out.
+
+In the K-map: the group of $\bar AB$ may use the neighbouring one that already belongs to A: it doubles and loses a letter.
 
 ```remember
-$A+\bar AB = A+B$.
+Next to A, cross out **Ā**: $A + \bar AB = A + B$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13813,13 +14498,48 @@ $A+\bar AB = A+B$.
 ', solution_md = '**Answer: (C) $A + B$.**
 
 ### The idea
-If A is 1, all is done. If A is 0, then $\bar A$ is 1 anyway and only B matters. So $\bar A$ says nothing new.
+In Boolean algebra + means "or", · means "and". There are only 0 and 1.
 
-### This question
-$A+B$. The great trap is (A): test A = 0, B = 1.
+- $A + 1 = 1$, $A\cdot0 = 0$
+- $A + A = A$, $A\cdot A = A$
+- $A + \bar A = 1$, $A\cdot\bar A = 0$
+- $A + AB = A$ (absorption)
+- $A + \bar AB = A + B$
+- $\overline{A + B} = \bar A\,\bar B$, $\overline{AB} = \bar A + \bar B$ (De Morgan)
+
+### This question, step by step
+1. Distribute: $A + \bar AB = (A + \bar A)(A + B)$.
+2. $= 1\cdot(A + B) = $ **A + B**, option **(C)**.
+
+### Why not the others
+- **(A) A** is for $A + AB$ (without the bar). This is the main trap.
+- **(B)** and **(D)** no.
+
+By words: "I come if it is Sunday, or if it is not Sunday and you call." The "not Sunday" is unnecessary: if it were Sunday, I would come anyway. So: "Sunday or you call".
+
+By table:
+
+| A | B | A + ĀB |
+|---|---|---|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 1 |
+
+= OR ✓.
+
+Similar ones:
+
+- $\bar A + AB = \bar A + B$
+- $A(\bar A + B) = AB$ (the twin)
+- $AB + \bar B = A + \bar B$
+
+They all say: next to a term X, a $\bar X$ inside another product may be crossed out.
+
+In the K-map: the group of $\bar AB$ may use the neighbouring one that already belongs to A: it doubles and loses a letter.
 
 ```remember
-$A+\bar AB = A+B$.
+Next to A, cross out **Ā**: $A + \bar AB = A + B$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13849,13 +14569,37 @@ $A+\bar AB = A+B$.
 ', '**Answer: (B) $\bar A\,\bar B\,\bar C$.**
 
 ### The idea
-"Not one of them" = "A not, and B not, and C not".
+In Boolean algebra + means "or", · means "and". There are only 0 and 1.
 
-### This question
-Break the bar, turn + into ·. The great trap is (A): the sign left as it was.
+- $A + 1 = 1$, $A\cdot0 = 0$
+- $A + A = A$, $A\cdot A = A$
+- $A + \bar A = 1$, $A\cdot\bar A = 0$
+- $A + AB = A$ (absorption)
+- $A + \bar AB = A + B$
+- $\overline{A + B} = \bar A\,\bar B$, $\overline{AB} = \bar A + \bar B$ (De Morgan)
+
+De Morgan: break the bar, change the sign.
+
+### This question, step by step
+1. $\overline{A + B + C} = $ **$\bar A\,\bar B\,\bar C$**, option **(B)**.
+
+### Why not the others
+- **(A)** $\bar A + \bar B + \bar C = \overline{ABC}$: breaks the bar, but forgets to change the sign. This is the main trap.
+- **(C)** is the same as (A)! Two options with the same meaning: neither can be right.
+- **(D)** no bars.
+
+By words: "Not (tea or coffee or milk)" = "no tea **and** no coffee **and** no milk".
+
+Test: A = 1, B = C = 0: left: $\overline1 = 0$. (B): $0\cdot1\cdot1 = 0$ ✓. (A): $0 + 1 + 1 = 1$ ✗. One example is enough to rule out the wrong ones.
+
+With longer expressions: work from the outside: $\overline{AB + C} = \overline{AB}\cdot\bar C = (\bar A + \bar B)\bar C$. The most common error: forgetting the brackets.
+
+As gates: NOR = AND with inverted inputs. NAND = OR with inverted inputs.
+
+In Java: !(a || b) is the same as !a && !b.
 
 ```remember
-**Break the line, change the sign.**
+Break the bar, **change the sign**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13863,13 +14607,37 @@ Break the bar, turn + into ·. The great trap is (A): the sign left as it was.
 ', solution_md = '**Answer: (B) $\bar A\,\bar B\,\bar C$.**
 
 ### The idea
-"Not one of them" = "A not, and B not, and C not".
+In Boolean algebra + means "or", · means "and". There are only 0 and 1.
 
-### This question
-Break the bar, turn + into ·. The great trap is (A): the sign left as it was.
+- $A + 1 = 1$, $A\cdot0 = 0$
+- $A + A = A$, $A\cdot A = A$
+- $A + \bar A = 1$, $A\cdot\bar A = 0$
+- $A + AB = A$ (absorption)
+- $A + \bar AB = A + B$
+- $\overline{A + B} = \bar A\,\bar B$, $\overline{AB} = \bar A + \bar B$ (De Morgan)
+
+De Morgan: break the bar, change the sign.
+
+### This question, step by step
+1. $\overline{A + B + C} = $ **$\bar A\,\bar B\,\bar C$**, option **(B)**.
+
+### Why not the others
+- **(A)** $\bar A + \bar B + \bar C = \overline{ABC}$: breaks the bar, but forgets to change the sign. This is the main trap.
+- **(C)** is the same as (A)! Two options with the same meaning: neither can be right.
+- **(D)** no bars.
+
+By words: "Not (tea or coffee or milk)" = "no tea **and** no coffee **and** no milk".
+
+Test: A = 1, B = C = 0: left: $\overline1 = 0$. (B): $0\cdot1\cdot1 = 0$ ✓. (A): $0 + 1 + 1 = 1$ ✗. One example is enough to rule out the wrong ones.
+
+With longer expressions: work from the outside: $\overline{AB + C} = \overline{AB}\cdot\bar C = (\bar A + \bar B)\bar C$. The most common error: forgetting the brackets.
+
+As gates: NOR = AND with inverted inputs. NAND = OR with inverted inputs.
+
+In Java: !(a || b) is the same as !a && !b.
 
 ```remember
-**Break the line, change the sign.**
+Break the bar, **change the sign**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13899,13 +14667,36 @@ Break the bar, turn + into ·. The great trap is (A): the sign left as it was.
 ', '**Answer: (A) $AB\bar C$.**
 
 ### The idea
-A minterm is 1 in just one row. Write the row: 6 = 110.
+Each row of a truth table has a number: the inputs read as binary.
 
-### This question
-1 → letter, 0 → with bar: $AB\bar C$. The great trap is (C): the maxterm.
+- **minterm** m: a product that is 1 only in this row: 1 → plain, 0 → bar
+- **maxterm** M: a sum that is 0 only in this row: 0 → plain, 1 → bar
+
+So $M_i = \overline{m_i}$. A function is the sum of its minterms (rows with 1) or the product of its maxterms (rows with 0).
+
+### This question, step by step
+1. 6 = 110: A = 1, B = 1, C = 0.
+2. Minterm: 1 plain, 0 with a bar: **$AB\bar C$**, option **(A)**.
+
+### Why not the others
+- **(C)** $\bar A + \bar B + C$: the **maxterm** $M_6$. This is the main trap: a sum.
+- **(B)** $\bar A\bar BC$: 001 = $m_1$: all reversed.
+- **(D)** $A + B + \bar C$: $M_1$.
+
+First decide by the form: minterm = product: (C) and (D) fall at once.
+
+Test: put 110 in: $1\cdot1\cdot\bar0 = 1$ ✓. In any other row at least one factor is 0.
+
+De Morgan connects them: $\overline{AB\bar C} = \bar A + \bar B + C = M_6$ ✓.
+
+"A as MSB" is important: if C were the first: C = 1, B = 1, A = 0: $\bar ABC$.
+
+How many minterms are there? $2^n$: 8 for three variables. And functions: $2^8 = 256$.
+
+A decoder makes all minterms at once: 3 to 8 decoder: output 6 is 1 for 110. So with a decoder and one OR gate any function can be built.
 
 ```remember
-**Minterm: 0 gets the bar. Maxterm: 1 gets the bar.**
+Minterm: product, **1 → plain**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13913,13 +14704,36 @@ A minterm is 1 in just one row. Write the row: 6 = 110.
 ', solution_md = '**Answer: (A) $AB\bar C$.**
 
 ### The idea
-A minterm is 1 in just one row. Write the row: 6 = 110.
+Each row of a truth table has a number: the inputs read as binary.
 
-### This question
-1 → letter, 0 → with bar: $AB\bar C$. The great trap is (C): the maxterm.
+- **minterm** m: a product that is 1 only in this row: 1 → plain, 0 → bar
+- **maxterm** M: a sum that is 0 only in this row: 0 → plain, 1 → bar
+
+So $M_i = \overline{m_i}$. A function is the sum of its minterms (rows with 1) or the product of its maxterms (rows with 0).
+
+### This question, step by step
+1. 6 = 110: A = 1, B = 1, C = 0.
+2. Minterm: 1 plain, 0 with a bar: **$AB\bar C$**, option **(A)**.
+
+### Why not the others
+- **(C)** $\bar A + \bar B + C$: the **maxterm** $M_6$. This is the main trap: a sum.
+- **(B)** $\bar A\bar BC$: 001 = $m_1$: all reversed.
+- **(D)** $A + B + \bar C$: $M_1$.
+
+First decide by the form: minterm = product: (C) and (D) fall at once.
+
+Test: put 110 in: $1\cdot1\cdot\bar0 = 1$ ✓. In any other row at least one factor is 0.
+
+De Morgan connects them: $\overline{AB\bar C} = \bar A + \bar B + C = M_6$ ✓.
+
+"A as MSB" is important: if C were the first: C = 1, B = 1, A = 0: $\bar ABC$.
+
+How many minterms are there? $2^n$: 8 for three variables. And functions: $2^8 = 256$.
+
+A decoder makes all minterms at once: 3 to 8 decoder: output 6 is 1 for 110. So with a decoder and one OR gate any function can be built.
 
 ```remember
-**Minterm: 0 gets the bar. Maxterm: 1 gets the bar.**
+Minterm: product, **1 → plain**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13949,13 +14763,41 @@ A minterm is 1 in just one row. Write the row: 6 = 110.
 ', '**Answer: (B) $\prod M(1, 3, 4, 6)$.**
 
 ### The idea
-Σm lists the ones, ΠM the zeros. Together they are all rows.
+Each row of a truth table has a number: the inputs read as binary.
 
-### This question
-Missing: 1, 3, 4, 6. The great trap is (A): the same list copied.
+- **minterm** m: a product that is 1 only in this row: 1 → plain, 0 → bar
+- **maxterm** M: a sum that is 0 only in this row: 0 → plain, 1 → bar
+
+So $M_i = \overline{m_i}$. A function is the sum of its minterms (rows with 1) or the product of its maxterms (rows with 0).
+
+### This question, step by step
+1. Rows with 1: 0, 2, 5, 7.
+2. The other rows of 0 to 7 have 0: **1, 3, 4, 6**.
+3. $\prod M(1, 3, 4, 6)$, option **(B)**.
+
+### Why not the others
+- **(A)** the same numbers: that would be $\bar F$. This is the main trap.
+- **(C)** and **(D)** no.
+
+Test: together all eight numbers, none twice ✓.
+
+And the inverse function: $\bar F = \sum m(1, 3, 4, 6) = \prod M(0, 2, 5, 7)$. So four ways to write: 
+
+| | Σ m | Π M |
+|---|---|---|
+| F | 0,2,5,7 | 1,3,4,6 |
+| F̄ | 1,3,4,6 | 0,2,5,7 |
+
+What is this function in short? $m_0 + m_2 = \bar A\bar C$, $m_5 + m_7 = AC$: $F = AC + \bar A\bar C$ = A XNOR C. B plays no role.
+
+Which form is better? With few ones: Σ. With few zeros: Π.
+
+With don''t cares: they must be named in both forms separately, and belong to neither list.
+
+With 4 variables: 0 to 15. So always first ask: how many variables?
 
 ```remember
-**Same function: the other numbers.**
+Σ ↔ Π: the **missing** numbers.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13963,13 +14805,41 @@ Missing: 1, 3, 4, 6. The great trap is (A): the same list copied.
 ', solution_md = '**Answer: (B) $\prod M(1, 3, 4, 6)$.**
 
 ### The idea
-Σm lists the ones, ΠM the zeros. Together they are all rows.
+Each row of a truth table has a number: the inputs read as binary.
 
-### This question
-Missing: 1, 3, 4, 6. The great trap is (A): the same list copied.
+- **minterm** m: a product that is 1 only in this row: 1 → plain, 0 → bar
+- **maxterm** M: a sum that is 0 only in this row: 0 → plain, 1 → bar
+
+So $M_i = \overline{m_i}$. A function is the sum of its minterms (rows with 1) or the product of its maxterms (rows with 0).
+
+### This question, step by step
+1. Rows with 1: 0, 2, 5, 7.
+2. The other rows of 0 to 7 have 0: **1, 3, 4, 6**.
+3. $\prod M(1, 3, 4, 6)$, option **(B)**.
+
+### Why not the others
+- **(A)** the same numbers: that would be $\bar F$. This is the main trap.
+- **(C)** and **(D)** no.
+
+Test: together all eight numbers, none twice ✓.
+
+And the inverse function: $\bar F = \sum m(1, 3, 4, 6) = \prod M(0, 2, 5, 7)$. So four ways to write: 
+
+| | Σ m | Π M |
+|---|---|---|
+| F | 0,2,5,7 | 1,3,4,6 |
+| F̄ | 1,3,4,6 | 0,2,5,7 |
+
+What is this function in short? $m_0 + m_2 = \bar A\bar C$, $m_5 + m_7 = AC$: $F = AC + \bar A\bar C$ = A XNOR C. B plays no role.
+
+Which form is better? With few ones: Σ. With few zeros: Π.
+
+With don''t cares: they must be named in both forms separately, and belong to neither list.
+
+With 4 variables: 0 to 15. So always first ask: how many variables?
 
 ```remember
-**Same function: the other numbers.**
+Σ ↔ Π: the **missing** numbers.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13999,13 +14869,36 @@ Missing: 1, 3, 4, 6. The great trap is (A): the same list copied.
 ', '**Answer: (B) 00, 01, 11, 10.**
 
 ### The idea
-Neighbours in the map must differ in only **one** bit. Only then can they be joined.
+A K-map is a truth table, folded in such a way that neighbours differ in only **one** bit. Two neighbouring ones: this bit does not matter: it drops out.
 
-### This question
-01 → 11 → 10. The great trap is (A): counting on from 01 to 10 changes two.
+- groups of 1, 2, 4, 8, 16
+- as large as possible, over the edges too
+- a group of $2^k$ cells: k variables drop out
+
+### This question, step by step
+1. Neighbours may differ in one bit only: 00 → 01 → 11 → 10. Option **(B)**.
+
+### Why not the others
+- **(A)** normal counting: from 01 to 10 **two** bits change. This is the main trap.
+- **(C)** 10 → 01: also two. **(D)** the same as (A), backwards.
+
+This is the Gray code. Also from the last (10) back to the first (00) only one bit: so left and right edge are neighbours too: the map is rolled up like a tube; with top and bottom also: like a ring (doughnut).
+
+So the numbers of the cells in a row: 0, 1, **3, 2**. And the third row comes after the fourth: 
+
+| | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| **00** | 0 | 1 | 3 | 2 |
+| **01** | 4 | 5 | 7 | 6 |
+| **11** | 12 | 13 | 15 | 14 |
+| **10** | 8 | 9 | 11 | 10 |
+
+This picture is worth learning by filling it in ten times. Most mistakes in K-map tasks come from a wrong place, not from grouping.
+
+If one took normal order, two cells side by side could not always be joined: the whole idea would be lost.
 
 ```remember
-**Gray order. The last is a neighbour of the first, too.**
+Columns: 00, 01, **11, 10**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14013,13 +14906,36 @@ Neighbours in the map must differ in only **one** bit. Only then can they be joi
 ', solution_md = '**Answer: (B) 00, 01, 11, 10.**
 
 ### The idea
-Neighbours in the map must differ in only **one** bit. Only then can they be joined.
+A K-map is a truth table, folded in such a way that neighbours differ in only **one** bit. Two neighbouring ones: this bit does not matter: it drops out.
 
-### This question
-01 → 11 → 10. The great trap is (A): counting on from 01 to 10 changes two.
+- groups of 1, 2, 4, 8, 16
+- as large as possible, over the edges too
+- a group of $2^k$ cells: k variables drop out
+
+### This question, step by step
+1. Neighbours may differ in one bit only: 00 → 01 → 11 → 10. Option **(B)**.
+
+### Why not the others
+- **(A)** normal counting: from 01 to 10 **two** bits change. This is the main trap.
+- **(C)** 10 → 01: also two. **(D)** the same as (A), backwards.
+
+This is the Gray code. Also from the last (10) back to the first (00) only one bit: so left and right edge are neighbours too: the map is rolled up like a tube; with top and bottom also: like a ring (doughnut).
+
+So the numbers of the cells in a row: 0, 1, **3, 2**. And the third row comes after the fourth: 
+
+| | 00 | 01 | 11 | 10 |
+|---|---|---|---|---|
+| **00** | 0 | 1 | 3 | 2 |
+| **01** | 4 | 5 | 7 | 6 |
+| **11** | 12 | 13 | 15 | 14 |
+| **10** | 8 | 9 | 11 | 10 |
+
+This picture is worth learning by filling it in ten times. Most mistakes in K-map tasks come from a wrong place, not from grouping.
+
+If one took normal order, two cells side by side could not always be joined: the whole idea would be lost.
 
 ```remember
-**Gray order. The last is a neighbour of the first, too.**
+Columns: 00, 01, **11, 10**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14049,13 +14965,38 @@ Neighbours in the map must differ in only **one** bit. Only then can they be joi
 ', '**Answer: (B) C.**
 
 ### The idea
-1, 3, 5, 7: the odd numbers: the last bit is 1. Nothing else matters.
+A K-map is a truth table, folded in such a way that neighbours differ in only **one** bit. Two neighbouring ones: this bit does not matter: it drops out.
 
-### This question
-C. The great trap is (A): 4 to 7 would be A.
+- groups of 1, 2, 4, 8, 16
+- as large as possible, over the edges too
+- a group of $2^k$ cells: k variables drop out
+
+### This question, step by step
+1. In binary: 001, 011, 101, 111. The last bit is always 1. A and B take all values.
+2. So only C counts: **F = C**, option **(B)**.
+
+### Why not the others
+- **(A)** A: would be 4, 5, 6, 7. This is the main trap if one mixes up first and last letter.
+- **(C)** $\bar C$: 0, 2, 4, 6. **(D)** A + C: 1, 3, 4, 5, 6, 7: six cells.
+
+One sees it without a map: all the **odd** numbers = last bit 1.
+
+In the map: the two middle columns (01, 11): a square of four: $2^2$: two variables drop out, one is left ✓.
+
+The same for others:
+
+- 4, 5, 6, 7: A
+- 2, 3, 6, 7: B
+- 1, 3, 5, 7: C
+
+For four variables: 8 to 15: A. Odd: D. These patterns appear in each question: known by sight they save a lot of time.
+
+The cost: from four AND gates with three inputs plus an OR: to a single wire. No gate at all!
+
+By algebra: $\bar A\bar BC + \bar ABC + A\bar BC + ABC = C(\ldots) = C$.
 
 ```remember
-**First bit: weight 4. Last bit: odd or even.**
+All odd numbers: the **last** letter.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14063,13 +15004,38 @@ C. The great trap is (A): 4 to 7 would be A.
 ', solution_md = '**Answer: (B) C.**
 
 ### The idea
-1, 3, 5, 7: the odd numbers: the last bit is 1. Nothing else matters.
+A K-map is a truth table, folded in such a way that neighbours differ in only **one** bit. Two neighbouring ones: this bit does not matter: it drops out.
 
-### This question
-C. The great trap is (A): 4 to 7 would be A.
+- groups of 1, 2, 4, 8, 16
+- as large as possible, over the edges too
+- a group of $2^k$ cells: k variables drop out
+
+### This question, step by step
+1. In binary: 001, 011, 101, 111. The last bit is always 1. A and B take all values.
+2. So only C counts: **F = C**, option **(B)**.
+
+### Why not the others
+- **(A)** A: would be 4, 5, 6, 7. This is the main trap if one mixes up first and last letter.
+- **(C)** $\bar C$: 0, 2, 4, 6. **(D)** A + C: 1, 3, 4, 5, 6, 7: six cells.
+
+One sees it without a map: all the **odd** numbers = last bit 1.
+
+In the map: the two middle columns (01, 11): a square of four: $2^2$: two variables drop out, one is left ✓.
+
+The same for others:
+
+- 4, 5, 6, 7: A
+- 2, 3, 6, 7: B
+- 1, 3, 5, 7: C
+
+For four variables: 8 to 15: A. Odd: D. These patterns appear in each question: known by sight they save a lot of time.
+
+The cost: from four AND gates with three inputs plus an OR: to a single wire. No gate at all!
+
+By algebra: $\bar A\bar BC + \bar ABC + A\bar BC + ABC = C(\ldots) = C$.
 
 ```remember
-**First bit: weight 4. Last bit: odd or even.**
+All odd numbers: the **last** letter.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14099,13 +15065,41 @@ C. The great trap is (A): 4 to 7 would be A.
 ', '**Answer: (A) $\bar B\bar D$.**
 
 ### The idea
-The map is rolled up: left touches right, top touches bottom. So the four corners meet.
+A K-map is a truth table, folded in such a way that neighbours differ in only **one** bit. Two neighbouring ones: this bit does not matter: it drops out.
 
-### This question
-0000, 0010, 1000, 1010: B = 0 and D = 0 always. The great trap: leaving them as four single cells.
+- groups of 1, 2, 4, 8, 16
+- as large as possible, over the edges too
+- a group of $2^k$ cells: k variables drop out
+
+The map is like a sheet whose edges are glued together: left to right, top to bottom. Then the four corners meet in one point.
+
+### This question, step by step
+1. 0000, 0010, 1000, 1010. Which bits are the same? Second: 0. Fourth: 0.
+2. **$\bar B\bar D$**, option **(A)**.
+
+### Why not the others
+- **(C)** BD: the four in the middle (5, 7, 13, 15). This is the main trap: bars forgotten.
+- **(B)** $\bar A\bar C$: 0, 1, 4, 5. **(D)** a sum: twelve cells.
+
+If one does not see it as a group, one writes four single terms or two pairs: right, but not minimal.
+
+The rule without the picture: write the numbers in binary below each other. The columns that never change stay: 0 → bar, 1 → plain.
+
+| | A | B | C | D |
+|---|---|---|---|---|
+| 0 | 0 | **0** | 0 | **0** |
+| 2 | 0 | **0** | 1 | **0** |
+| 8 | 1 | **0** | 0 | **0** |
+| 10 | 1 | **0** | 1 | **0** |
+
+Four cells: two letters left ✓.
+
+Similar groups over the edge: 0, 2, 4, 6 ($\bar A\bar D$), 0, 1, 8, 9 ($\bar B\bar C$).
+
+$\bar B\bar D = \overline{B + D}$: a single NOR gate.
 
 ```remember
-**What stays the same in the group, remains.**
+Four corners: **$\bar B\bar D$**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14113,13 +15107,41 @@ The map is rolled up: left touches right, top touches bottom. So the four corner
 ', solution_md = '**Answer: (A) $\bar B\bar D$.**
 
 ### The idea
-The map is rolled up: left touches right, top touches bottom. So the four corners meet.
+A K-map is a truth table, folded in such a way that neighbours differ in only **one** bit. Two neighbouring ones: this bit does not matter: it drops out.
 
-### This question
-0000, 0010, 1000, 1010: B = 0 and D = 0 always. The great trap: leaving them as four single cells.
+- groups of 1, 2, 4, 8, 16
+- as large as possible, over the edges too
+- a group of $2^k$ cells: k variables drop out
+
+The map is like a sheet whose edges are glued together: left to right, top to bottom. Then the four corners meet in one point.
+
+### This question, step by step
+1. 0000, 0010, 1000, 1010. Which bits are the same? Second: 0. Fourth: 0.
+2. **$\bar B\bar D$**, option **(A)**.
+
+### Why not the others
+- **(C)** BD: the four in the middle (5, 7, 13, 15). This is the main trap: bars forgotten.
+- **(B)** $\bar A\bar C$: 0, 1, 4, 5. **(D)** a sum: twelve cells.
+
+If one does not see it as a group, one writes four single terms or two pairs: right, but not minimal.
+
+The rule without the picture: write the numbers in binary below each other. The columns that never change stay: 0 → bar, 1 → plain.
+
+| | A | B | C | D |
+|---|---|---|---|---|
+| 0 | 0 | **0** | 0 | **0** |
+| 2 | 0 | **0** | 1 | **0** |
+| 8 | 1 | **0** | 0 | **0** |
+| 10 | 1 | **0** | 1 | **0** |
+
+Four cells: two letters left ✓.
+
+Similar groups over the edge: 0, 2, 4, 6 ($\bar A\bar D$), 0, 1, 8, 9 ($\bar B\bar C$).
+
+$\bar B\bar D = \overline{B + D}$: a single NOR gate.
 
 ```remember
-**What stays the same in the group, remains.**
+Four corners: **$\bar B\bar D$**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14149,13 +15171,34 @@ The map is rolled up: left touches right, top touches bottom. So the four corner
 ', '**Answer: (C) taken as 1 only if they help make a larger group.**
 
 ### The idea
-Such an input never comes. So we may choose: whatever makes the circuit smaller.
+A K-map is a truth table, folded in such a way that neighbours differ in only **one** bit. Two neighbouring ones: this bit does not matter: it drops out.
 
-### This question
-Option (C). The great trap is (A): always taking them brings extra terms.
+- groups of 1, 2, 4, 8, 16
+- as large as possible, over the edges too
+- a group of $2^k$ cells: k variables drop out
+
+A **don''t care** (X) is a case that never occurs, or whose output nobody looks at. Example: BCD: the codes 1010 to 1111 never come.
+
+So one may choose: 0 or 1, whatever is more useful.
+
+### This question, step by step
+1. Take it as 1 if it makes a group **larger**. Otherwise leave it. Option **(C)**.
+
+### Why not the others
+- **(A)** always 1: would force extra groups. This is the main trap: one must never make a group only for X''s.
+- **(B)** always 0: gives up an advantage.
+- **(D)** no.
+
+An example: ones at 5, 7, X at 13, 15 (4 variables): with them: group of four: BD. Without: $\bar ABD$. One letter saved.
+
+Each X can be chosen for itself: one as 1, the other as 0. But in the end it **has** a value: if a forbidden code does come (disturbance), the circuit gives something. In a counter this may lead into a wrong loop: then one checks it.
+
+For POS (grouping zeros): the X may be taken as 0.
+
+Seven-segment decoders are full of them: 6 of 16 cases: the circuit becomes nearly half as large.
 
 ```remember
-**Joker cards: use them only when they help.**
+X: a **joker**: use it only if it helps.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14163,13 +15206,34 @@ Option (C). The great trap is (A): always taking them brings extra terms.
 ', solution_md = '**Answer: (C) taken as 1 only if they help make a larger group.**
 
 ### The idea
-Such an input never comes. So we may choose: whatever makes the circuit smaller.
+A K-map is a truth table, folded in such a way that neighbours differ in only **one** bit. Two neighbouring ones: this bit does not matter: it drops out.
 
-### This question
-Option (C). The great trap is (A): always taking them brings extra terms.
+- groups of 1, 2, 4, 8, 16
+- as large as possible, over the edges too
+- a group of $2^k$ cells: k variables drop out
+
+A **don''t care** (X) is a case that never occurs, or whose output nobody looks at. Example: BCD: the codes 1010 to 1111 never come.
+
+So one may choose: 0 or 1, whatever is more useful.
+
+### This question, step by step
+1. Take it as 1 if it makes a group **larger**. Otherwise leave it. Option **(C)**.
+
+### Why not the others
+- **(A)** always 1: would force extra groups. This is the main trap: one must never make a group only for X''s.
+- **(B)** always 0: gives up an advantage.
+- **(D)** no.
+
+An example: ones at 5, 7, X at 13, 15 (4 variables): with them: group of four: BD. Without: $\bar ABD$. One letter saved.
+
+Each X can be chosen for itself: one as 1, the other as 0. But in the end it **has** a value: if a forbidden code does come (disturbance), the circuit gives something. In a counter this may lead into a wrong loop: then one checks it.
+
+For POS (grouping zeros): the X may be taken as 0.
+
+Seven-segment decoders are full of them: 6 of 16 cases: the circuit becomes nearly half as large.
 
 ```remember
-**Joker cards: use them only when they help.**
+X: a **joker**: use it only if it helps.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14199,13 +15263,29 @@ Option (C). The great trap is (A): always taking them brings extra terms.
 ', '**Answer: (A) 65.**
 
 ### The idea
-One octal digit = 3 bits. Group from the right.
+8 = 2³: each octal digit stands for three bits. So cut the number in groups of three, **from the right**.
 
-### This question
-110 = 6, 101 = 5. The great trap is (B) 53: the decimal value.
+### This question, step by step
+1. 110 | 101.
+2. 6 | 5: **65**, option **(A)**.
+
+### Why not the others
+- **(B) 53** is the **decimal** value: 32 + 16 + 4 + 1. This is the main trap. Test: $6\times8 + 5 = 53$ ✓.
+- **(C) 35** is hex: 11 | 0101.
+- **(D) 56** exchanged.
+
+So all the options are real: the same number in decimal, hexadecimal, octal. Read which one is asked.
+
+If the number of bits is no multiple of three: fill with zeros on the left: 1101 → 001 101 = 15. After the point fill on the **right**: 0.11 → 0.110 = 0.6.
+
+Octal ↔ hex: always through binary: 65 → 110101 → 0011 0101 → 35.
+
+In octal there are no digits 8 and 9: a number like 189 cannot be octal. A question "smallest possible base of 357"? 8, since the largest digit is 7.
+
+In Java 065 (with a leading zero) is an octal number: 53. A famous source of errors.
 
 ```remember
-**3 bits octal, 4 bits hex.**
+Octal: groups of **3** from the point outwards.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14213,13 +15293,29 @@ One octal digit = 3 bits. Group from the right.
 ', solution_md = '**Answer: (A) 65.**
 
 ### The idea
-One octal digit = 3 bits. Group from the right.
+8 = 2³: each octal digit stands for three bits. So cut the number in groups of three, **from the right**.
 
-### This question
-110 = 6, 101 = 5. The great trap is (B) 53: the decimal value.
+### This question, step by step
+1. 110 | 101.
+2. 6 | 5: **65**, option **(A)**.
+
+### Why not the others
+- **(B) 53** is the **decimal** value: 32 + 16 + 4 + 1. This is the main trap. Test: $6\times8 + 5 = 53$ ✓.
+- **(C) 35** is hex: 11 | 0101.
+- **(D) 56** exchanged.
+
+So all the options are real: the same number in decimal, hexadecimal, octal. Read which one is asked.
+
+If the number of bits is no multiple of three: fill with zeros on the left: 1101 → 001 101 = 15. After the point fill on the **right**: 0.11 → 0.110 = 0.6.
+
+Octal ↔ hex: always through binary: 65 → 110101 → 0011 0101 → 35.
+
+In octal there are no digits 8 and 9: a number like 189 cannot be octal. A question "smallest possible base of 357"? 8, since the largest digit is 7.
+
+In Java 065 (with a leading zero) is an octal number: 53. A famous source of errors.
 
 ```remember
-**3 bits octal, 4 bits hex.**
+Octal: groups of **3** from the point outwards.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14249,13 +15345,32 @@ One octal digit = 3 bits. Group from the right.
 ', '**Answer: (B) 0.101.**
 
 ### The idea
-After the point the places are worth ½, ¼, ⅛.
+After the point the places are worth ½, ¼, ⅛, …: 0.5, 0.25, 0.125.
 
-### This question
-$0.625 = 0.5+0.125$: 1, 0, 1. The great trap is (C): 0.75.
+### This question, step by step
+1. $0.625 = 0.5 + 0.125$.
+2. So ½: 1, ¼: 0, ⅛: 1: **0.101**, option **(B)**.
+
+### Why not the others
+- **(A)** 0.011 = 0.375. **(C)** 0.110 = 0.75. **(D)** 0.111 = 0.875.
+- The main trap in the method of doubling is reading from below: here it is by chance the same from both sides.
+
+The general way: double, write down the digit before the point, go on with the rest:
+
+- 0.625 × 2 = **1**.25
+- 0.25 × 2 = **0**.5
+- 0.5 × 2 = **1**.0: done
+
+Read from **top to bottom**. (Whole numbers: divide by 2, read the rests from **bottom to top**.)
+
+As a fraction: $0.625 = \dfrac58$: 5 = 101, shifted by three places ✓.
+
+Not each fraction comes to an end: 0.1 = 0.000110011… for ever. That is why in Java 0.1 + 0.2 gives 0.30000000000000004. Only fractions with 2, 4, 8, … below end.
+
+In hex: 0.101 → 0.1010 = 0.A.
 
 ```remember
-**Times 2 again and again: the whole parts are the bits.**
+Fractions: **double**, read downwards.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14263,13 +15378,32 @@ $0.625 = 0.5+0.125$: 1, 0, 1. The great trap is (C): 0.75.
 ', solution_md = '**Answer: (B) 0.101.**
 
 ### The idea
-After the point the places are worth ½, ¼, ⅛.
+After the point the places are worth ½, ¼, ⅛, …: 0.5, 0.25, 0.125.
 
-### This question
-$0.625 = 0.5+0.125$: 1, 0, 1. The great trap is (C): 0.75.
+### This question, step by step
+1. $0.625 = 0.5 + 0.125$.
+2. So ½: 1, ¼: 0, ⅛: 1: **0.101**, option **(B)**.
+
+### Why not the others
+- **(A)** 0.011 = 0.375. **(C)** 0.110 = 0.75. **(D)** 0.111 = 0.875.
+- The main trap in the method of doubling is reading from below: here it is by chance the same from both sides.
+
+The general way: double, write down the digit before the point, go on with the rest:
+
+- 0.625 × 2 = **1**.25
+- 0.25 × 2 = **0**.5
+- 0.5 × 2 = **1**.0: done
+
+Read from **top to bottom**. (Whole numbers: divide by 2, read the rests from **bottom to top**.)
+
+As a fraction: $0.625 = \dfrac58$: 5 = 101, shifted by three places ✓.
+
+Not each fraction comes to an end: 0.1 = 0.000110011… for ever. That is why in Java 0.1 + 0.2 gives 0.30000000000000004. Only fractions with 2, 4, 8, … below end.
+
+In hex: 0.101 → 0.1010 = 0.A.
 
 ```remember
-**Times 2 again and again: the whole parts are the bits.**
+Fractions: **double**, read downwards.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14299,13 +15433,40 @@ $0.625 = 0.5+0.125$: 1, 0, 1. The great trap is (C): 0.75.
 ', '**Answer: (B) OR–AND.**
 
 ### The idea
-A NOR that is fed by NORs: the bubbles in the middle cancel, and the last gate becomes an AND.
+In Boolean algebra + means "or", · means "and". There are only 0 and 1.
 
-### This question
-First OR, then AND. The great trap is (A): that comes from NAND-NAND.
+- $A + 1 = 1$, $A\cdot0 = 0$
+- $A + A = A$, $A\cdot A = A$
+- $A + \bar A = 1$, $A\cdot\bar A = 0$
+- $A + AB = A$ (absorption)
+- $A + \bar AB = A + B$
+- $\overline{A + B} = \bar A\,\bar B$, $\overline{AB} = \bar A + \bar B$ (De Morgan)
+
+First level NOR: $\overline{A + B}$ and $\overline{C + D}$. Second level NOR of these two:
+
+### This question, step by step
+1. $\overline{\overline{A + B} + \overline{C + D}}$. De Morgan: $(A + B)(C + D)$.
+2. First OR, then AND: **OR-AND**, option **(B)**.
+
+### Why not the others
+- **(A)** AND-OR belongs to **NAND-NAND**. This is the main trap.
+- **(C)** and **(D)** no.
+
+As a picture: a bubble (inversion) at the output of the first gate and a bubble at the input of the second cancel each other. A NOR drawn in the other way is an AND with bubbles at its inputs. So the bubbles meet and disappear: OR → AND.
+
+Two pairs to learn:
+
+- NAND-NAND = AND-OR = sum of products (SOP)
+- NOR-NOR = OR-AND = product of sums (POS)
+
+So for a circuit with NAND: group the **ones** in the K-map. With NOR: group the **zeros**.
+
+A single variable that goes straight to the second level must be inverted first: AB + C with NAND: $\overline{\overline{AB}\cdot\bar C}$.
+
+Why use only one kind of gate? Cheaper and faster than AND and OR, which contain an additional inverter.
 
 ```remember
-**NAND-NAND = AND-OR (sum of products). NOR-NOR = OR-AND.**
+NAND-NAND = **AND-OR**. NOR-NOR = **OR-AND**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14313,13 +15474,40 @@ First OR, then AND. The great trap is (A): that comes from NAND-NAND.
 ', solution_md = '**Answer: (B) OR–AND.**
 
 ### The idea
-A NOR that is fed by NORs: the bubbles in the middle cancel, and the last gate becomes an AND.
+In Boolean algebra + means "or", · means "and". There are only 0 and 1.
 
-### This question
-First OR, then AND. The great trap is (A): that comes from NAND-NAND.
+- $A + 1 = 1$, $A\cdot0 = 0$
+- $A + A = A$, $A\cdot A = A$
+- $A + \bar A = 1$, $A\cdot\bar A = 0$
+- $A + AB = A$ (absorption)
+- $A + \bar AB = A + B$
+- $\overline{A + B} = \bar A\,\bar B$, $\overline{AB} = \bar A + \bar B$ (De Morgan)
+
+First level NOR: $\overline{A + B}$ and $\overline{C + D}$. Second level NOR of these two:
+
+### This question, step by step
+1. $\overline{\overline{A + B} + \overline{C + D}}$. De Morgan: $(A + B)(C + D)$.
+2. First OR, then AND: **OR-AND**, option **(B)**.
+
+### Why not the others
+- **(A)** AND-OR belongs to **NAND-NAND**. This is the main trap.
+- **(C)** and **(D)** no.
+
+As a picture: a bubble (inversion) at the output of the first gate and a bubble at the input of the second cancel each other. A NOR drawn in the other way is an AND with bubbles at its inputs. So the bubbles meet and disappear: OR → AND.
+
+Two pairs to learn:
+
+- NAND-NAND = AND-OR = sum of products (SOP)
+- NOR-NOR = OR-AND = product of sums (POS)
+
+So for a circuit with NAND: group the **ones** in the K-map. With NOR: group the **zeros**.
+
+A single variable that goes straight to the second level must be inverted first: AB + C with NAND: $\overline{\overline{AB}\cdot\bar C}$.
+
+Why use only one kind of gate? Cheaper and faster than AND and OR, which contain an additional inverter.
 
 ```remember
-**NAND-NAND = AND-OR (sum of products). NOR-NOR = OR-AND.**
+NAND-NAND = **AND-OR**. NOR-NOR = **OR-AND**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14349,13 +15537,45 @@ First OR, then AND. The great trap is (A): that comes from NAND-NAND.
 ', '**Answer: (B) $\bar A$.**
 
 ### The idea
-"Is A different from 1?" Yes if A is 0. So it turns A over.
+| A B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### This question
-$\bar A$. The great trap is (A): that is A ⊕ 0.
+In words: AND: all. OR: at least one. XOR: different. The N in front turns the result round.
+
+XOR = "different?". Compare A with 1:
+
+### This question, step by step
+1. A = 0: different: 1. A = 1: equal: 0. The output is always the opposite of A: **Ā**, option **(B)**.
+
+### Why not the others
+- **(A)** A comes from $A\oplus\mathbf0$. This is the main trap.
+- **(C)** 0: $A\oplus A$. **(D)** 1: $A\oplus\bar A$.
+
+All four in one table:
+
+| | |
+|---|---|
+| $A\oplus0$ | $A$ |
+| $A\oplus1$ | $\bar A$ |
+| $A\oplus A$ | 0 |
+| $A\oplus\bar A$ | 1 |
+
+Each option is one of them.
+
+So an XOR is an inverter that can be switched on: second input 0: passes through. 1: turns round.
+
+This is used in the **adder-subtractor**: a control line M goes to one input of each XOR and to the carry input. M = 0: A + B. M = 1: B is inverted and 1 added: 2''s complement: A − B. One circuit for both.
+
+With several: $A\oplus1\oplus1 = A$. $A\oplus B\oplus1 = \overline{A\oplus B}$ = XNOR.
+
+In Java: x ^ 1 flips the last bit.
 
 ```remember
-**XOR as a switchable inverter: used in adder-subtractors.**
+⊕ 1 **flips**, ⊕ 0 keeps.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14363,13 +15583,45 @@ $\bar A$. The great trap is (A): that is A ⊕ 0.
 ', solution_md = '**Answer: (B) $\bar A$.**
 
 ### The idea
-"Is A different from 1?" Yes if A is 0. So it turns A over.
+| A B | AND | OR | NAND | NOR | XOR | XNOR |
+|---|---|---|---|---|---|---|
+| 0 0 | 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 1 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 0 | 0 | 1 | 1 | 0 | 1 | 0 |
+| 1 1 | 1 | 1 | 0 | 0 | 0 | 1 |
 
-### This question
-$\bar A$. The great trap is (A): that is A ⊕ 0.
+In words: AND: all. OR: at least one. XOR: different. The N in front turns the result round.
+
+XOR = "different?". Compare A with 1:
+
+### This question, step by step
+1. A = 0: different: 1. A = 1: equal: 0. The output is always the opposite of A: **Ā**, option **(B)**.
+
+### Why not the others
+- **(A)** A comes from $A\oplus\mathbf0$. This is the main trap.
+- **(C)** 0: $A\oplus A$. **(D)** 1: $A\oplus\bar A$.
+
+All four in one table:
+
+| | |
+|---|---|
+| $A\oplus0$ | $A$ |
+| $A\oplus1$ | $\bar A$ |
+| $A\oplus A$ | 0 |
+| $A\oplus\bar A$ | 1 |
+
+Each option is one of them.
+
+So an XOR is an inverter that can be switched on: second input 0: passes through. 1: turns round.
+
+This is used in the **adder-subtractor**: a control line M goes to one input of each XOR and to the carry input. M = 0: A + B. M = 1: B is inverted and 1 added: 2''s complement: A − B. One circuit for both.
+
+With several: $A\oplus1\oplus1 = A$. $A\oplus B\oplus1 = \overline{A\oplus B}$ = XNOR.
+
+In Java: x ^ 1 flips the last bit.
 
 ```remember
-**XOR as a switchable inverter: used in adder-subtractors.**
+⊕ 1 **flips**, ⊕ 0 keeps.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14399,13 +15651,36 @@ $\bar A$. The great trap is (A): that is A ⊕ 0.
 ', '**Answer: (A) $XY + \bar XZ$.**
 
 ### The idea
-If Y and Z are both 1: either X is 1 (first term) or 0 (second term). So YZ is always covered.
+In Boolean algebra + means "or", · means "and". There are only 0 and 1.
 
-### This question
-YZ goes. The great trap is (B): dropping the wrong one.
+- $A + 1 = 1$, $A\cdot0 = 0$
+- $A + A = A$, $A\cdot A = A$
+- $A + \bar A = 1$, $A\cdot\bar A = 0$
+- $A + AB = A$ (absorption)
+- $A + \bar AB = A + B$
+- $\overline{A + B} = \bar A\,\bar B$, $\overline{AB} = \bar A + \bar B$ (De Morgan)
+
+$XY$ covers the cases with X = 1, $\bar XZ$ those with X = 0. The third term YZ: Y and Z both 1. Then either X = 1: XY is 1. Or X = 0: $\bar XZ$ is 1. So YZ is always covered already.
+
+### This question, step by step
+1. YZ is unnecessary: **$XY + \bar XZ$**, option **(A)**.
+
+### Why not the others
+- **(B)** drops the wrong one: X = 0, Y = 0, Z = 1: original 1, here 0. This is the main trap.
+- **(C)** and **(D)** give 1 too often: X = 1, Z = 1, Y = 0: original 0.
+
+This is the **consensus** law. How to recognise it: three terms, one variable once plain and once with a bar (X). The rest of these two terms multiplied (Y · Z) is the third: it falls.
+
+By algebra: $YZ = YZ(X + \bar X) = XYZ + \bar XYZ$: absorbed by the two others.
+
+The twin: $(X + Y)(\bar X + Z)(Y + Z) = (X + Y)(\bar X + Z)$.
+
+It is just a multiplexer: X chooses between Y and Z.
+
+In real circuits one sometimes keeps YZ on purpose: when X changes while Y = Z = 1, it prevents a short needle (hazard).
 
 ```remember
-**Consensus: the term without the switching letter is not needed.** (But it stops short glitches.)
+X with Y, X̄ with Z: then **YZ** is superfluous.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14413,13 +15688,36 @@ YZ goes. The great trap is (B): dropping the wrong one.
 ', solution_md = '**Answer: (A) $XY + \bar XZ$.**
 
 ### The idea
-If Y and Z are both 1: either X is 1 (first term) or 0 (second term). So YZ is always covered.
+In Boolean algebra + means "or", · means "and". There are only 0 and 1.
 
-### This question
-YZ goes. The great trap is (B): dropping the wrong one.
+- $A + 1 = 1$, $A\cdot0 = 0$
+- $A + A = A$, $A\cdot A = A$
+- $A + \bar A = 1$, $A\cdot\bar A = 0$
+- $A + AB = A$ (absorption)
+- $A + \bar AB = A + B$
+- $\overline{A + B} = \bar A\,\bar B$, $\overline{AB} = \bar A + \bar B$ (De Morgan)
+
+$XY$ covers the cases with X = 1, $\bar XZ$ those with X = 0. The third term YZ: Y and Z both 1. Then either X = 1: XY is 1. Or X = 0: $\bar XZ$ is 1. So YZ is always covered already.
+
+### This question, step by step
+1. YZ is unnecessary: **$XY + \bar XZ$**, option **(A)**.
+
+### Why not the others
+- **(B)** drops the wrong one: X = 0, Y = 0, Z = 1: original 1, here 0. This is the main trap.
+- **(C)** and **(D)** give 1 too often: X = 1, Z = 1, Y = 0: original 0.
+
+This is the **consensus** law. How to recognise it: three terms, one variable once plain and once with a bar (X). The rest of these two terms multiplied (Y · Z) is the third: it falls.
+
+By algebra: $YZ = YZ(X + \bar X) = XYZ + \bar XYZ$: absorbed by the two others.
+
+The twin: $(X + Y)(\bar X + Z)(Y + Z) = (X + Y)(\bar X + Z)$.
+
+It is just a multiplexer: X chooses between Y and Z.
+
+In real circuits one sometimes keeps YZ on purpose: when X changes while Y = Z = 1, it prevents a short needle (hazard).
 
 ```remember
-**Consensus: the term without the switching letter is not needed.** (But it stops short glitches.)
+X with Y, X̄ with Z: then **YZ** is superfluous.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14449,13 +15747,44 @@ YZ goes. The great trap is (B): dropping the wrong one.
 ', '**Answer: (A) A.**
 
 ### The idea
-A must be 1. Then A + B is 1 anyway.
+In Boolean algebra + means "or", · means "and". There are only 0 and 1.
 
-### This question
-A. The great trap is (C) AB.
+- $A + 1 = 1$, $A\cdot0 = 0$
+- $A + A = A$, $A\cdot A = A$
+- $A + \bar A = 1$, $A\cdot\bar A = 0$
+- $A + AB = A$ (absorption)
+- $A + \bar AB = A + B$
+- $\overline{A + B} = \bar A\,\bar B$, $\overline{AB} = \bar A + \bar B$ (De Morgan)
+
+### This question, step by step
+1. Multiply out: $AA + AB = A + AB$.
+2. $A(1 + B) = A\cdot1 = $ **A**, option **(A)**.
+
+### Why not the others
+- **(C)** AB: the main trap: multiplies only with B.
+- **(D)** A + B: is the bracket alone. **(B)** no.
+
+By words: "I take an umbrella if it rains, and (it rains or it is cold)": the second part adds nothing.
+
+Table: A = 0: 0. A = 1: $1\cdot(1 + B) = 1$. So A ✓. B has no influence.
+
+Its twin: $A + AB = A$. Both are called **absorption**: the shorter term swallows the longer one that contains it.
+
+It works with longer things too: $XY + XYZW = XY$. $(P + Q)(P + Q + R) = P + Q$.
+
+Do not mix up with:
+
+- $A(\bar A + B) = AB$
+- $A + \bar AB = A + B$
+
+There a bar is in it, and the other letter stays.
+
+In the K-map: AB lies completely inside the area of A: nothing new.
+
+For circuits: two gates can be thrown out. That is what simplifying is for: less space, less delay, less power.
 
 ```remember
-**A(A + B) = A, A + AB = A: B is swallowed.**
+The shorter **swallows** the longer: $A(A + B) = A$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ad1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14463,13 +15792,44 @@ A. The great trap is (C) AB.
 ', solution_md = '**Answer: (A) A.**
 
 ### The idea
-A must be 1. Then A + B is 1 anyway.
+In Boolean algebra + means "or", · means "and". There are only 0 and 1.
 
-### This question
-A. The great trap is (C) AB.
+- $A + 1 = 1$, $A\cdot0 = 0$
+- $A + A = A$, $A\cdot A = A$
+- $A + \bar A = 1$, $A\cdot\bar A = 0$
+- $A + AB = A$ (absorption)
+- $A + \bar AB = A + B$
+- $\overline{A + B} = \bar A\,\bar B$, $\overline{AB} = \bar A + \bar B$ (De Morgan)
+
+### This question, step by step
+1. Multiply out: $AA + AB = A + AB$.
+2. $A(1 + B) = A\cdot1 = $ **A**, option **(A)**.
+
+### Why not the others
+- **(C)** AB: the main trap: multiplies only with B.
+- **(D)** A + B: is the bracket alone. **(B)** no.
+
+By words: "I take an umbrella if it rains, and (it rains or it is cold)": the second part adds nothing.
+
+Table: A = 0: 0. A = 1: $1\cdot(1 + B) = 1$. So A ✓. B has no influence.
+
+Its twin: $A + AB = A$. Both are called **absorption**: the shorter term swallows the longer one that contains it.
+
+It works with longer things too: $XY + XYZW = XY$. $(P + Q)(P + Q + R) = P + Q$.
+
+Do not mix up with:
+
+- $A(\bar A + B) = AB$
+- $A + \bar AB = A + B$
+
+There a bar is in it, and the other letter stays.
+
+In the K-map: AB lies completely inside the area of A: nothing new.
+
+For circuits: two gates can be thrown out. That is what simplifying is for: less space, less delay, less power.
 
 ```remember
-**A(A + B) = A, A + AB = A: B is swallowed.**
+The shorter **swallows** the longer: $A(A + B) = A$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ad1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14499,13 +15859,34 @@ A. The great trap is (C) AB.
 ', '**Answer: (A) $A + \bar B + \bar C$.**
 
 ### The idea
-A maxterm is **0** in just one row: 3 = 011.
+Each row of a truth table has a number: the inputs read as binary.
 
-### This question
-0 → letter, 1 → with bar. The great trap is (B): the minterm.
+- **minterm** m: a product that is 1 only in this row: 1 → plain, 0 → bar
+- **maxterm** M: a sum that is 0 only in this row: 0 → plain, 1 → bar
+
+So $M_i = \overline{m_i}$. A function is the sum of its minterms (rows with 1) or the product of its maxterms (rows with 0).
+
+### This question, step by step
+1. 3 = 011: A = 0, B = 1, C = 1.
+2. Maxterm: sum, 0 plain, 1 with a bar: **$A + \bar B + \bar C$**, option **(A)**.
+
+### Why not the others
+- **(B)** $\bar ABC$: the **minterm** $m_3$. This is the main trap.
+- **(C)** $\bar A + B + C$: $M_4$: bars exchanged.
+- **(D)** a product again.
+
+By the form first: sum: (A) or (C). Then put 011 in: a maxterm must give **0** there: (A): $0 + 0 + 0 = 0$ ✓. (C): $1 + 1 + 1 = 1$ ✗.
+
+Why is the rule with the bars just the other way round? The minterm should be 1 in its row, the maxterm 0. To make each part 0, a 1 must be turned round.
+
+De Morgan: $\overline{\bar ABC} = A + \bar B + \bar C$ ✓.
+
+A function as POS: product of the maxterms of all rows where it is 0. If any of them is 0, the whole product is 0 ✓.
+
+Example: F is 0 only in row 3: $F = M_3 = A + \bar B + \bar C$: a single OR gate, while the sum of minterms would have seven terms.
 
 ```remember
-**Test: put in 0, 1, 1: 0 + 0 + 0 = 0 ✓.**
+Maxterm: sum, **1 → bar**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14513,13 +15894,34 @@ A maxterm is **0** in just one row: 3 = 011.
 ', solution_md = '**Answer: (A) $A + \bar B + \bar C$.**
 
 ### The idea
-A maxterm is **0** in just one row: 3 = 011.
+Each row of a truth table has a number: the inputs read as binary.
 
-### This question
-0 → letter, 1 → with bar. The great trap is (B): the minterm.
+- **minterm** m: a product that is 1 only in this row: 1 → plain, 0 → bar
+- **maxterm** M: a sum that is 0 only in this row: 0 → plain, 1 → bar
+
+So $M_i = \overline{m_i}$. A function is the sum of its minterms (rows with 1) or the product of its maxterms (rows with 0).
+
+### This question, step by step
+1. 3 = 011: A = 0, B = 1, C = 1.
+2. Maxterm: sum, 0 plain, 1 with a bar: **$A + \bar B + \bar C$**, option **(A)**.
+
+### Why not the others
+- **(B)** $\bar ABC$: the **minterm** $m_3$. This is the main trap.
+- **(C)** $\bar A + B + C$: $M_4$: bars exchanged.
+- **(D)** a product again.
+
+By the form first: sum: (A) or (C). Then put 011 in: a maxterm must give **0** there: (A): $0 + 0 + 0 = 0$ ✓. (C): $1 + 1 + 1 = 1$ ✗.
+
+Why is the rule with the bars just the other way round? The minterm should be 1 in its row, the maxterm 0. To make each part 0, a 1 must be turned round.
+
+De Morgan: $\overline{\bar ABC} = A + \bar B + \bar C$ ✓.
+
+A function as POS: product of the maxterms of all rows where it is 0. If any of them is 0, the whole product is 0 ✓.
+
+Example: F is 0 only in row 3: $F = M_3 = A + \bar B + \bar C$: a single OR gate, while the sum of minterms would have seven terms.
 
 ```remember
-**Test: put in 0, 1, 1: 0 + 0 + 0 = 0 ✓.**
+Maxterm: sum, **1 → bar**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14549,13 +15951,42 @@ A maxterm is **0** in just one row: 3 = 011.
 ', '**Answer: (B) 2.**
 
 ### The idea
-Each doubling of the group throws out one letter.
+A K-map is a truth table, folded in such a way that neighbours differ in only **one** bit. Two neighbouring ones: this bit does not matter: it drops out.
 
-### This question
-4 cells = 2 doublings: $4-2 = 2$. The great trap is (D): the size of the group.
+- groups of 1, 2, 4, 8, 16
+- as large as possible, over the edges too
+- a group of $2^k$ cells: k variables drop out
+
+### This question, step by step
+1. 4 cells = $2^2$: two variables drop out.
+2. $4 - 2 = $ **2** letters stay. Option **(B)**.
+
+### Why not the others
+- **(D) 4** takes the number of cells. This is the main trap. 4 letters belong to a single cell.
+- **(C) 3** a pair. **(A) 1** a group of eight.
+
+For four variables:
+
+| cells | letters left |
+|---|---|
+| 1 | 4 |
+| 2 | 3 |
+| 4 | 2 |
+| 8 | 1 |
+| 16 | 0 (F = 1) |
+
+The larger the group, the shorter the term. That is why one always takes the largest possible.
+
+Why only 1, 2, 4, 8? Because with each step one variable takes both its values: the number doubles. A group of 3 or 6 is not possible.
+
+In general: n variables, group of $2^k$: $n - k$ letters.
+
+It also helps to test a result: each term with 2 letters covers 4 ones, with 3 letters 2. Example: $F = \bar B\bar D + ABC$: at most 4 + 2 = 6 ones.
+
+A letter ("literal") = one input of a gate. So fewer letters: fewer wires.
 
 ```remember
-**Bigger group, shorter term.**
+Letters left = **n − k**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14563,13 +15994,42 @@ Each doubling of the group throws out one letter.
 ', solution_md = '**Answer: (B) 2.**
 
 ### The idea
-Each doubling of the group throws out one letter.
+A K-map is a truth table, folded in such a way that neighbours differ in only **one** bit. Two neighbouring ones: this bit does not matter: it drops out.
 
-### This question
-4 cells = 2 doublings: $4-2 = 2$. The great trap is (D): the size of the group.
+- groups of 1, 2, 4, 8, 16
+- as large as possible, over the edges too
+- a group of $2^k$ cells: k variables drop out
+
+### This question, step by step
+1. 4 cells = $2^2$: two variables drop out.
+2. $4 - 2 = $ **2** letters stay. Option **(B)**.
+
+### Why not the others
+- **(D) 4** takes the number of cells. This is the main trap. 4 letters belong to a single cell.
+- **(C) 3** a pair. **(A) 1** a group of eight.
+
+For four variables:
+
+| cells | letters left |
+|---|---|
+| 1 | 4 |
+| 2 | 3 |
+| 4 | 2 |
+| 8 | 1 |
+| 16 | 0 (F = 1) |
+
+The larger the group, the shorter the term. That is why one always takes the largest possible.
+
+Why only 1, 2, 4, 8? Because with each step one variable takes both its values: the number doubles. A group of 3 or 6 is not possible.
+
+In general: n variables, group of $2^k$: $n - k$ letters.
+
+It also helps to test a result: each term with 2 letters covers 4 ones, with 3 letters 2. Example: $F = \bar B\bar D + ABC$: at most 4 + 2 = 6 ones.
+
+A letter ("literal") = one input of a gate. So fewer letters: fewer wires.
 
 ```remember
-**Bigger group, shorter term.**
+Letters left = **n − k**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14599,13 +16059,34 @@ Each doubling of the group throws out one letter.
 ', '**Answer: (A) $A + B$.**
 
 ### The idea
-Group the zeros: 000 and 001. A = 0, B = 0 stay; C changes.
+A K-map is a truth table, folded in such a way that neighbours differ in only **one** bit. Two neighbouring ones: this bit does not matter: it drops out.
 
-### This question
-For a product of sums 0 is written straight: $A+B$. The great trap is (B): bars.
+- groups of 1, 2, 4, 8, 16
+- as large as possible, over the edges too
+- a group of $2^k$ cells: k variables drop out
+
+For a product of sums one groups the **zeros**. And the rule for the bars is the other way round: 0 → plain, 1 → bar.
+
+### This question, step by step
+1. Zeros at 000 and 001: A = 0, B = 0 stay, C changes: drops out.
+2. As a sum: **A + B**, option **(A)**.
+
+### Why not the others
+- **(B)** $\bar A + \bar B$: takes the bars as with minterms. This is the main trap.
+- **(D)** A + B + C is only $M_0$: not minimal. **(C)** no.
+
+Test: 000: A + B = 0 ✓. 001: 0 ✓. 010: 1 ✓. So exactly the rows 0 and 1 give 0.
+
+By algebra: $(A + B + C)(A + B + \bar C) = A + B + C\bar C = A + B$ ✓.
+
+By ones: 2 to 7: the group B (2, 3, 6, 7) and the group A (4 to 7): A + B: the same. Here SOP and POS are even identical: a single OR gate.
+
+When is it better to group zeros? When there are few of them. In an exam "minimal POS" or "with NOR gates": zeros. "Minimal SOP" or "with NAND": ones.
+
+A second way: group the zeros as if they were ones: $\bar F = \bar A\bar B$. Turn round: $F = A + B$ ✓. Many find this safer.
 
 ```remember
-**Test: the function is 0 just for A = B = 0 ✓.**
+Zeros: **0 → plain**, as a sum.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ad1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14613,13 +16094,34 @@ For a product of sums 0 is written straight: $A+B$. The great trap is (B): bars.
 ', solution_md = '**Answer: (A) $A + B$.**
 
 ### The idea
-Group the zeros: 000 and 001. A = 0, B = 0 stay; C changes.
+A K-map is a truth table, folded in such a way that neighbours differ in only **one** bit. Two neighbouring ones: this bit does not matter: it drops out.
 
-### This question
-For a product of sums 0 is written straight: $A+B$. The great trap is (B): bars.
+- groups of 1, 2, 4, 8, 16
+- as large as possible, over the edges too
+- a group of $2^k$ cells: k variables drop out
+
+For a product of sums one groups the **zeros**. And the rule for the bars is the other way round: 0 → plain, 1 → bar.
+
+### This question, step by step
+1. Zeros at 000 and 001: A = 0, B = 0 stay, C changes: drops out.
+2. As a sum: **A + B**, option **(A)**.
+
+### Why not the others
+- **(B)** $\bar A + \bar B$: takes the bars as with minterms. This is the main trap.
+- **(D)** A + B + C is only $M_0$: not minimal. **(C)** no.
+
+Test: 000: A + B = 0 ✓. 001: 0 ✓. 010: 1 ✓. So exactly the rows 0 and 1 give 0.
+
+By algebra: $(A + B + C)(A + B + \bar C) = A + B + C\bar C = A + B$ ✓.
+
+By ones: 2 to 7: the group B (2, 3, 6, 7) and the group A (4 to 7): A + B: the same. Here SOP and POS are even identical: a single OR gate.
+
+When is it better to group zeros? When there are few of them. In an exam "minimal POS" or "with NOR gates": zeros. "Minimal SOP" or "with NAND": ones.
+
+A second way: group the zeros as if they were ones: $\bar F = \bar A\bar B$. Turn round: $F = A + B$ ✓. Many find this safer.
 
 ```remember
-**Test: the function is 0 just for A = B = 0 ✓.**
+Zeros: **0 → plain**, as a sum.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ad1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -18104,6 +19606,8 @@ Without the capacitor the output side is at 0 V in the negative half, so the dio
 ```remember
 The capacitor holds $+V_m$, the source swings to $-V_m$: the diode sees the **sum**, $2V_m$.
 ```
+
+**Asked before:** MPPKVVCL JE (Electrical) 2018, the same question (some options differ).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'aegcl-2023-68', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input...'), stem_md = 'If the a.c. voltage input is 10 V r.m.s., the maximum reverse voltage that will appear across the diode of a half-wave rectifier with a capacitor input filter will be
@@ -18147,6 +19651,8 @@ Without the capacitor the output side is at 0 V in the negative half, so the dio
 ```remember
 The capacitor holds $+V_m$, the source swings to $-V_m$: the diode sees the **sum**, $2V_m$.
 ```
+
+**Asked before:** MPPKVVCL JE (Electrical) 2018, the same question (some options differ).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'aegcl-2023-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '68', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

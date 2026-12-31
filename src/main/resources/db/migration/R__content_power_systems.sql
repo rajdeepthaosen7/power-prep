@@ -32045,6 +32045,8 @@ Now multiply:
 ```remember
 Self distance $= 0.7788r$, touching strands $= 2r$, then the geometric mean. For seven strands the answer is $2.177r$ (asked in APSC Forest Ranger 2025 Q52).
 ```
+
+**Asked before (APSC):** Forest Ranger 2025 Q52 (seven identical strands: self-GMD 2.177r)
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-14', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The geometric mean radius of a conductor, having four equal strands with each strand of radius $r$ (strands touching, centres on the corners of a square), is'), stem_md = 'The geometric mean radius of a conductor, having four equal strands with each strand of radius $r$ (strands touching, centres on the corners of a square), is
@@ -32098,6 +32100,8 @@ Now multiply:
 ```remember
 Self distance $= 0.7788r$, touching strands $= 2r$, then the geometric mean. For seven strands the answer is $2.177r$ (asked in APSC Forest Ranger 2025 Q52).
 ```
+
+**Asked before (APSC):** Forest Ranger 2025 Q52 (seven identical strands: self-GMD 2.177r)
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '14', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -39867,6 +39871,8 @@ Adding the two $R$ gives $0.09 \times 0.18 = 0.0162$. That is a common slip, but
 ```remember
 Like resistors in parallel: add the $\dfrac1R$. More load → frequency **down** → minus sign.
 ```
+
+**Asked before:** Hadi Saadat, Power System Analysis (load frequency control example), the same question with different numbers.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-84', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values...'), stem_md = 'A single area consists of two generation units with speed regulation (R) values 0.1 pu and 0.08 pu. The per unit load change is 0.09 pu. All per unit values are on a common base. If there is no frequency-dependent load, the steady-state change in frequency is
@@ -39911,6 +39917,8 @@ Adding the two $R$ gives $0.09 \times 0.18 = 0.0162$. That is a common slip, but
 ```remember
 Like resistors in parallel: add the $\dfrac1R$. More load → frequency **down** → minus sign.
 ```
+
+**Asked before:** Hadi Saadat, Power System Analysis (load frequency control example), the same question with different numbers.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-84', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '84', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -44433,6 +44441,8 @@ In 1995 GATE asked it as a blank to fill: "The distance relay with inherent dire
 ```remember
 **Mho** for **long** lines (hardly disturbed by power swings), **reactance** for **short** lines (does not mind arc resistance), **impedance** for medium lines.
 ```
+
+**Asked before (APSC):** AEGCL 2023 Q37 (main relay for 90 % of line in the forward direction: mho)
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-15', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The transmission line distance protection relay having the property of being inherently directional is'), stem_md = 'The transmission line distance protection relay having the property of being inherently directional is
@@ -44464,6 +44474,8 @@ In 1995 GATE asked it as a blank to fill: "The distance relay with inherent dire
 ```remember
 **Mho** for **long** lines (hardly disturbed by power swings), **reactance** for **short** lines (does not mind arc resistance), **impedance** for medium lines.
 ```
+
+**Asked before (APSC):** AEGCL 2023 Q37 (main relay for 90 % of line in the forward direction: mho)
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2004'), '15', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
