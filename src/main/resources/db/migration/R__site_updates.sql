@@ -1376,6 +1376,7 @@ INSERT INTO site_update_link(update_key, pos, kind, label, context, href) VALUES
   ('2026-12-31-linear-algebra-why', 1, 'chapter', 'Ch 1. Linear algebra', 'Maths book', '/study/engineering-maths/c/linear-algebra'),
   ('2026-12-31-logic-converters-full', 1, 'chapter', 'Ch 4. Logic families and data converters', 'Analog & Digital', '/study/analog-digital/c/logic-families-converters'),
   ('2026-12-31-one-copy-easy-mocks', 1, 'page', 'Practise', '', '/practise'),
+  ('2026-12-31-one-copy-easy-mocks', 2, 'pr', 'Content PR #252', '', 'https://github.com/rajdeepthaosen7/power-prep/pull/252'),
   ('2026-12-31-op-amps-full', 1, 'chapter', 'Ch 7. Operational amplifiers and oscillators', 'Analog & Digital', '/study/analog-digital/c/op-amps'),
   ('2026-12-31-probability-why', 1, 'chapter', 'Ch 3. Probability and statistics', 'Maths book', '/study/engineering-maths/c/probability-statistics'),
   ('2026-12-31-sequential-full', 1, 'chapter', 'Ch 3. Flip-flops, counters and timers', 'Analog & Digital', '/study/analog-digital/c/sequential-circuits'),
