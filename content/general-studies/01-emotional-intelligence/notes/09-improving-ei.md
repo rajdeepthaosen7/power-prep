@@ -1,127 +1,98 @@
-## Can EI really be improved?
+Almost a year has gone since the door banged. Arjun shouts less. How did he do it? Was it talent? Was it a course?
 
-Most EI writers say **yes**, and this is a favourite exam idea ("EI is learned; EQ can be developed and enhanced"). The logic comes from the brain:
+There **was** a course, by the way. One day, a hall, tea and biscuits, 80 slides. Everybody understood everything. On Tuesday all was as before.
 
-- The brain changes with practice: this is **neuroplasticity**. Each time you pause before reacting, the link between the prefrontal cortex (the "manager") and the amygdala (the "alarm") gets a little stronger, like a path in grass that becomes clearer the more it is walked.
-- Emotional habits were **learned** in childhood from parents, school and friends. What was learned can be **relearned**.
-- Bar-On found that EQ scores tend to **rise with age** up to middle life: experience teaches emotional skills.
+## Why did the course not work?
 
-IQ, in contrast, is fairly stable after childhood, and personality changes only slowly. That is why Bradberry and Greaves say IQ and personality are mostly fixed, while EQ is the part of a person that can grow most.
+Can you learn to swim from slides? The top floor of the brain, the thinking one, learns from **words**. But the shout does not live on the top floor. It lives one floor below, and down there one learns only by **doing it, again and again**.
 
-This lesson covers the syllabus item **"Improving your emotional intelligence"**.
+The good news is that this floor does learn. Walk across a meadow once, and the grass stands up again. Walk every day, and there is a path. In the brain this is called **neuroplasticity**. Every time Arjun waits two seconds, the path from "Wait!" to the alarm becomes a little wider. That is why people say: IQ is nearly fixed, **EQ can grow**. Bar-On even found that it rises with the years.
 
-## Goleman's three steps
+## What Meera did instead
 
-Goleman's practical advice for building EI at work:
+She used **Goleman's** three steps, though she never called them so.
 
-1. **Assessment:** find out where you stand, ideally with a **360-degree** rating, because self-report is blind to your blind spots.
-2. **Pick the skill:** choose the one competence that most needs work (for example, listening without interrupting).
-3. **Practise with feedback:** practise it in real situations, many times, over months, with someone who tells you how you did.
+1. **Where do you stand?** Not only in your own eyes: a **360-degree** look. The linemen wrote, "He is fair, but he interrupts."
+2. **Take one thing.** Not "be a better man". Only: **do not interrupt**.
+3. **Practise, with somebody who tells you.** For months. After each meeting Dipankar held up fingers under the table: three interruptions. Two. None.
 
-Why months? Because emotional habits live in the limbic brain, which learns by **repetition and motivation**, not by reading. A one-day lecture changes knowledge (neocortex) but rarely changes behaviour. Goleman warned that much company EI training fails for this reason.
+And why did Arjun go on with it? Not because of the list of his faults. Meera had asked him once, "What kind of engineer do you want your son to see?" **Richard Boyatzis** says that this is the real beginning. First comes the picture of who I **want to be** (the **ideal self**). Then who I am now (the **real self**). Then the plan, the practice, and people who hold on to me. A dream pulls longer than a complaint pushes.
 
-## Boyatzis's intentional change theory
+## His toolbox
 
-**Richard Boyatzis** explained lasting change as five "discoveries":
+Open it. Most of the tools you have already met in the story.
 
-1. **The ideal self:** who do I want to be? (a vision that motivates)
-2. **The real self:** who am I now? (strengths and gaps, from honest feedback)
-3. **A learning agenda:** a plan to build on strengths and close gaps
-4. **Experimenting and practising** the new behaviour until it becomes natural
-5. **Trusting relationships** that support each step (coaches, mentors, friends)
+**To notice (self-awareness).**
+*"I feel bad"* is fog. *"I am ashamed, and a little envious"* is a map. When you put the right **name** on a feeling, the alarm really becomes quieter: **name it to tame it** (in books, *affect labelling*). And the body tells you early: hot ears, tight jaw. Arjun also wrote three lines every evening. After a month he saw it: *I shout on days when I did not eat.*
 
-The key insight: change starts from a positive **dream**, not from a list of faults. People keep working on what excites them.
+**To hold (self-management).**
+The hijack is over quickly. Whoever wins **a few seconds** wins. Breathe out slowly; that switches on the brake of the body. **STOP**: **S**top, **T**ake a breath, **O**bserve, **P**roceed. Then the new frame: *"She attacks me"* → *"She caught it in time."*
 
-## Skills by area
+Can one really learn to wait? In about 1970 **Walter Mischel** put a **marshmallow** before small children. *"You may eat it. But if you wait till I come back, you get two."* Some waited: they could **delay gratification**, put off a small joy now for a bigger one later. How? They did not have an iron will. They had **tricks**: they turned away, they sang, they sat on their hands. And tricks can be learnt.
 
-Here are the main ways to build each part of EI. Notice they follow Goleman's four domains.
+**Mindfulness** trains the same thing in quiet times: to see a feeling come and go, like a train that you do not have to get into. **Jon Kabat-Zinn** brought it into hospitals.
 
-### 1. Self-awareness
+**To see others (social awareness).** Listen to understand, not to answer. And before a hard talk: write down how it looks from the other chair.
 
-- **Name the emotion precisely.** "I feel bad" is vague; "I feel embarrassed and a little jealous" is precise. Research on **affect labelling** shows that simply **putting a feeling into words** calms the amygdala: "**name it to tame it**". Building a large emotion vocabulary helps.
-- **Notice the body.** Tight jaw, hot face, fast heart are early signs of anger. Catching them early gives you time.
-- **Keep a journal.** Write what happened, what you felt and what you did. Patterns appear ("I always snap on Monday mornings after the review").
-- **Ask for feedback.** Shrink the blind area of the Johari window (lesson 7).
+**To handle it together (relationship management).** "I" sentences. Repair quickly: *"I was loud. I am sorry. Shall we try again?"*
 
-### 2. Self-management
+## When it all runs by itself
 
-- **Pause before reacting.** An amygdala hijack peaks fast. Wait a few seconds, breathe slowly, or count to ten before you answer. Slow breathing activates the **parasympathetic** ("rest and digest") system, the opposite of fight-or-flight.
-- **The STOP method:** **S**top, **T**ake a breath, **O**bserve what you feel and think, **P**roceed with a choice.
-- **Reframe** (lesson 1): change the belief (B) to change the consequence (C). "My boss is attacking me" becomes "My boss is under pressure from the head office".
-- **Delay gratification.** In **Walter Mischel's marshmallow test** (Stanford, around 1970), young children could eat one marshmallow now or wait and get two. Children who could wait used tricks like looking away or singing. Goleman used this to show that **impulse control** is a learnable EI skill linked to later success.
-- **Mindfulness.** Paying calm attention to the present moment without judging it. **Jon Kabat-Zinn's** mindfulness-based stress reduction (MBSR) is the best-known programme. It trains you to observe a feeling instead of being swept away by it.
+> One night a transformer fails. Arjun works for four hours and does not look at the clock once. He hears everybody, forgets nothing, and at the end he is surprised that it is morning.
 
-### 3. Social awareness
+**Csikszentmihalyi** called this **flow**: the task is just as hard as you are good. If it is too easy, you are bored; if it is too hard, you are afraid. Goleman saw in it emotional intelligence at its best: the feelings are not held back any more, they **pull the cart**.
 
-- **Listen to understand, not to reply.** Avoid the traps of comparing, fixing, minimising and judging (lesson 7).
-- **Read non-verbal signals:** face, posture, tone, what is *not* said.
-- **Take the other's view:** before a hard conversation, write down how the situation looks from their side.
+## Why not begin in school?
 
-### 4. Relationship management
+If all this can be learnt, why wait till thirty? In many schools children now learn it like reading: **social and emotional learning**. An American group, **CASEL**, names five things: self-awareness, self-management, social awareness, relationship skills, and responsible decisions. Delhi's schools began a **Happiness Curriculum** in 2018.
 
-- Use **"I" statements** and assertive (not aggressive) language.
-- **Repair quickly** after a conflict: "I spoke harshly; I'm sorry. Can we try again?"
-- **Give specific, timely praise** and feedback.
-- Practise **collaborating** in conflict (lesson 8).
+## Now you
 
-### Motivation and flow
-
-**Mihaly Csikszentmihalyi** described **flow**: the state of being fully absorbed in a task, when the challenge matches your skill. Goleman saw flow as "emotional intelligence at its best": emotions are not just controlled but fully channelled into the task. Choosing tasks slightly above your current skill, with clear goals, makes flow more likely.
-
-## EI in schools: social and emotional learning
-
-**Social and emotional learning (SEL)** teaches EI skills in schools. The US organisation **CASEL** (Collaborative for Academic, Social, and Emotional Learning, co-founded in 1994 with Goleman's support) lists **five core competencies**: **self-awareness, self-management, social awareness, relationship skills, responsible decision-making**. In India, the **Happiness Curriculum** of Delhi government schools (2018) and NEP 2020's focus on socio-emotional learning follow the same idea.
-
-## Worked situation questions
-
-```example The irritating colleague
-Every time Nirmali presents in a meeting, her colleague Bikash interrupts. She feels her face heat up and wants to snap at him. What is the most emotionally intelligent action?
-:::given
-Rising anger (body signs), urge to snap, a repeating pattern.
-:::find
-The response with the best EI.
-:::step In the moment
-Notice the body signs (self-awareness), take a breath and finish her point calmly (self-management).
-:::step After the meeting
-Speak to Bikash privately with an "I" statement: "I feel I lose my flow when I'm interrupted. Could you hold your questions till I finish?" (relationship management).
-:::answer
-**Pause and stay calm in the meeting, then raise it privately and assertively.** Snapping in public (aggressive) and saying nothing for months (passive) are both weak options.
+```example In the meeting
+Whenever Nirmali speaks in a meeting, her colleague Bikash interrupts. Today she feels her face getting hot. (A) She snaps at him before all. (B) She says nothing, and is angry for weeks. (C) She breathes, finishes her sentence, and afterwards says to him alone, "I lose my thread when I am interrupted. Could you wait till I finish?" (D) She complains to the boss.
+:::given a hot face, and it happens again and again
+:::find the wisest step
+:::idea Two moments, two tools: **now** she must hold; **later** she must speak.
+:::step Now: she notices the heat and wins a few seconds.
+self-awareness, self-management
+:::step Later, alone, with an "I" sentence and a clear wish.
+assertive
+:::step (A) is aggressive, (B) passive, (D) goes past the man.
+✗
+:::answer **(C)**
+:::remember **Hold it now, say it later, say it with *I*.**
 ```
 
-```example A failed exam
-Dipankar fails the APSC prelims by two marks and decides "I'm just not good enough; I'll never pass." Which EI technique helps most, and what would it sound like?
-:::given
-An event (failed by two marks) and a harsh belief ("never").
-:::find
-A technique and an example of it.
-:::step Spot the problem
-The belief, not the event, is causing despair (Ellis's ABC).
-:::step Apply reframing
-"I came within two marks. My preparation works; I need to fix the weak sections."
-:::answer
-**Cognitive reframing** (with resilience, Stoltz's adversity quotient). He keeps the same event but changes its meaning.
+```example Two marks short
+Dipankar's brother misses the APSC prelims by two marks. "I am not good enough. I will never pass." What helps most?
+:::given what happened: two marks. What he believes: *never*
+:::find the tool
+:::idea Ellis's ABC. The event cannot be changed. Look for the belief.
+:::step Is *never* true?
+no; that is the black-and-white child speaking
+:::step A new frame with the same facts.
+"I was two marks away. The way is right. Two weak topics are left."
+:::answer **Cognitive reframing**
+:::remember **Do not fight the fact. Change the frame.**
 ```
 
-```example Choosing the training plan
-A company wants to raise its engineers' EI. Option P: one-day lecture on EI theory for everyone. Option Q: a 360-degree assessment, then each engineer picks one skill and practises it for three months with a coach. Which works better, and why?
-:::given
-P changes knowledge in a day. Q follows assessment, one skill, practice and feedback.
-:::find
-The better plan with the reason.
-:::step Recall how emotional habits change
-By repetition, motivation and feedback over time (Goleman, Boyatzis).
-:::answer
-**Option Q.** It follows Goleman's three steps; a lecture alone rarely changes emotional behaviour.
-```
+## The review meeting, one year later
 
-## How the exam asks it
+> "Arjun," says Meera, "the setting on feeder 7 was wrong."
+>
+> Heat rises into his face. He knows it by now. *Hello, old friend.* He breathes out. "Show me, please," he says.
+>
+> The door does not bang.
+
+## Short summary for the exam
 
 ```remember
-- EI can be learned: **neuroplasticity**; EQ rises with age (Bar-On).
-- Goleman's steps: **assessment**, pick one skill, **practice with feedback** over months.
-- Boyatzis: ideal self, real self, learning agenda, practice, supportive relationships.
-- Name it to tame it (affect labelling); pause and breathe; STOP; reframing; journaling; mindfulness (Kabat-Zinn).
-- Marshmallow test (Mischel): delay of gratification, impulse control.
-- Flow (Csikszentmihalyi): EI at its best.
-- SEL and CASEL's five competencies: self-awareness, self-management, social awareness, relationship skills, responsible decision-making.
+- EQ can grow (**neuroplasticity**), IQ hardly.
+- Goleman: assess (360), pick **one** skill, practise with feedback for months. A lecture alone changes little.
+- Boyatzis: begin with the person you want to be.
+- Name it to tame it. Pause. STOP. New frame. Mindfulness (Kabat-Zinn).
+- Marshmallow (Mischel): to wait can be learnt. Flow (Csikszentmihalyi).
+- CASEL: five skills for schools.
 ```
+
+**Typical question:** A company wants better EI in its team: (A) a one-day lecture (B) a 360-degree look, one skill each, three months of practice with a coach. Answer: (B).

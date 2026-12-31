@@ -1,72 +1,46 @@
-## Short revision: emotional intelligence in one page
+The last look before the exam. Every line belongs to a scene. If a name does not come, go back to its scene.
 
-Read the lessons first; this page is for the last days before the exam.
+## The year in one breath
 
-### Emotions and the brain
+The door bangs (**hijack**) · by the river (**amygdala**, **hippocampus**, **reframing**) · "What does Dipankar have?" (**the models**) · Bhaskar-da checks the meter (**reliable, valid**) · the two relatives (**IQ, OCEAN**) · Rupam and the night train (**autism, clusters**) · the electricity bill (**empathy**) · the storm night (**soft skills, 360, Dark Triad**) · the door does not bang (**practice**).
 
-| Idea | Remember |
+## Who said what
+
+| The scene | The name |
 |---|---|
-| Mood | low intensity, long, no clear cause (emotion = strong, short, clear cause) |
-| Basic emotions | Ekman 6 (faces); Plutchik 8 (wheel) |
-| Theories | James–Lange body first; Cannon–Bard together (thalamus); Schachter–Singer arousal + label; Lazarus appraisal |
-| Triune brain | **Paul MacLean**: reptilian, limbic (emotional), neocortex |
-| Limbic core | **amygdala** (emotional flavour, alarm) + **hippocampus** (dry facts) |
-| Amygdala hijack | Goleman's term; LeDoux's low road; strong + sudden + regret |
-| Homeostasis | steady **internal body environment** (Cannon) |
-| Threat responses | fight, flight (Cannon), freeze, **fawn** |
-| Selye GAS | alarm, resistance, exhaustion; eustress and distress |
-| Emotional mind | **categorical** (black and white) thinking |
-| Reframing | new view of the same event; ABC model (Ellis) |
-| AQ | adversity quotient, resilience, **Stoltz** (CORE) |
-| Quotient | an **amount** |
+| people skills are also cleverness, 1920 | **Thorndike** |
+| a garden of many kinds, *Frames of Mind* | **Gardner** |
+| first scientific meaning, 1990; four steps; MSCEIT | **Salovey and Mayer** |
+| *sine qua non* of leaders; performance; the hijack; peak of rage | **Goleman** |
+| me, you, pressure, change, mood; EQ-i | **Bar-On** |
+| my own picture of myself; TEIQue | **Petrides** |
+| Monday at ten, the workplace: **Genos** | **Palmer and Stough** |
+| read, gym, dive, gold | **Cooper and Sawaf** |
+| IQ + EQ + the missing piece, personality | **Bradberry and Greaves** |
+| "EI is learned"; it can be polished | **Glossop and Mitchell** |
+| body jumps first | **James and Lange** |
+| fight or flight; homeostasis | **Cannon** |
+| three floors; the limbic one feels | **MacLean** |
+| hot intelligence = emotional well-being | **Mayer** |
+| bouncing back; adversity quotient | **Stoltz** |
+| the dark house N, M, P | **Paulhus and Williams** |
 
-### Models of EI
+## What is easily mixed up
 
-| Model | People | EI is | Test |
-|---|---|---|---|
-| Ability | Mayer, Salovey, Caruso | mental ability; 4 branches: perceive, use, understand, **manage** | **MSCEIT**: right and wrong answers |
-| Trait | **Petrides** | emotional self-perceptions in personality | TEIQue (self-report) |
-| Mixed | **Goleman**, **Bar-On** | abilities + **personality traits** | ESCI (360), EQ-i |
-| Genos | **Palmer, Stough** (Swinburne) | **workplace** behaviour | Genos EI, 70 items |
-
-- EI: Salovey and Mayer **1990**; Goleman **1995**; Goleman: EI is the **sine qua non** of leadership; EI is **multifactorial** and **learned** (Glossop and Mitchell; Bar-On).
-- Goleman: self-awareness, self-regulation, motivation, empathy, social skills; 4 domains.
-- Bar-On (coined EQ): **intrapersonal, interpersonal, stress management, adaptability, general mood**.
-- Genos: authenticity, self-management, **positive influence**, self-awareness, awareness of others, emotional reasoning.
-- Cooper and Sawaf: **literacy, fitness, depth, alchemy**. Bradberry and Greaves: IQ + EQ + **personality**.
-
-### Measures and criticism
-
-- Reliable = consistent; valid = measures what it claims. **Reliable but not valid is possible.**
-- EI is measured by ability tests, self-report, 360-degree ratings; **not projective tests**.
-- Criticisms: faking, poor self-knowledge, knowledge not behaviour, conformity in consensus scoring, overlap with Big Five, little extra prediction, misuse in hiring; Locke: not an intelligence.
-
-### Intelligence and personality
-
-- IQ = MA ÷ CA × 100; fluid falls, crystallised rises (Cattell).
-- **Hot intelligence** = information about **emotional well-being** (Mayer).
-- Gardner, *Frames of Mind*: dancer = **bodily-kinesthetic**.
-- Big Five = **OCEAN**.
-
-### Disorders
-
-- DSM: **American Psychiatric Association**; latest **DSM-5-TR** (2022); WHO: ICD-11.
-- Disorder may or may not cause disability: **true**.
-- Neurodevelopmental: intellectual disability, ASD, ADHD.
-- ASD: repetitive movements, lining up toys, echolalia; **spectrum = varied presentation and severity**; not the same as intellectual disability.
-- Clusters: A odd, B dramatic, **C anxious and fearful**. Borderline: instability, fear of rejection, self-damage, emptiness.
-- **Schizophrenia** is not a personality disorder. Multiple personality = **DID**.
-
-### Relationships, work, improving
-
-- **Empathy** = feeling with; the most powerful **non-defensive listening**. Sympathy = feeling for.
-- Gottman: criticism, **contempt**, defensiveness, stonewalling.
-- **Soft skills** rely on EI. **360-degree** = feedback from all around.
-- Calming someone at the peak of rage = ultimate test of social skill: **true**.
-- Goleman's six styles: visionary, coaching, affiliative, democratic, pacesetting, commanding.
-- **Dark Triad**: narcissism, Machiavellianism, psychopathy.
-- Improving EI: assessment, one skill, practice with feedback; name it to tame it; pause; reframe; mindfulness.
+- **Mood**: low, long, no clear cause. **Emotion**: strong, short, with a cause.
+- **Amygdala**: flavour, alarm. **Hippocampus**: dry facts. Together they are the core of the limbic system.
+- Fight, flight, freeze, **fawn**. Black and white = **categorical** thinking.
+- **Ability** = right and wrong answers. **Trait** = you tick about yourself. **Mixed** = abilities + personality traits (Goleman, Bar-On).
+- EI is **multifactorial**. *Quotient* = **an amount**.
+- **Reliable but not valid** is possible. EI uses **no** projective tests.
+- Dancer = **bodily-kinesthetic**. Big Five = **OCEAN**.
+- **DSM-5-TR**, American **Psychiatric** Association. A disorder may or may not bring a disability.
+- **Neurodevelopmental**: intellectual disability, autism, ADHD. **Spectrum** = differs in signs and severity. Autism ≠ intellectual disability.
+- **A** odd, **B** dramatic, **C** anxious and fearful. **Borderline**: unstable, afraid of rejection, self-damage, empty.
+- **Schizophrenia** is not a personality disorder. Multiple personality = **dissociative identity disorder**.
+- **Empathy** = the most powerful non-defensive listening. **Soft skills** = EI. **360 degrees** = all around.
+- Genos: **positive influence, authenticity, self-management**.
 
 ```watchout
-APSC's provisional key differs from the portal on two questions: APGCL 2023 **Q55** (Bar-On domains: portal keeps the five composite scales, key says the intrapersonal subscales) and **Q71** (reliable but not valid: portal keeps "correct", key says "incorrect"). Learn the reasoning, and know both answers.
+On two APGCL 2023 questions the portal and APSC's provisional key differ. **Bar-On's domains**: portal, the five big ones; key, the list with *self-awareness, assertiveness, independence …*. **"Reliable but may not be valid"**: portal, correct; key, incorrect. Know the reason, and know both answers.
 ```

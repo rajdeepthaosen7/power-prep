@@ -1,183 +1,116 @@
-## Why disorders are in the EI syllabus
+Arjun has a temper. But he is healthy. It would be foolish, and unkind, to call every difficult person ill.
 
-The syllabus item is **"Personality disorders and individuals on the autism spectrum"**. These are the two groups of conditions that most change how a person **perceives, expresses and regulates emotion**, and so how they perform on EI tests and in relationships. APSC asked **11** questions from this lesson in 2023, more than from any other.
+Yet some people suffer for years, and good advice does not help them, because something deeper is different. APSC asked more questions from this lesson than from any other: 11 in 2023. Most of them come down to one skill: **telling neighbours apart**.
 
-A word of care before we start: a diagnosis describes a **pattern** that causes real difficulty. It is not an insult and not a judgement of a person's worth. Only trained professionals diagnose. Our aim is to understand the terms.
+A word before we begin. Such a name describes a pain. It is not an insult. Only a doctor may give it to a person.
 
-## The DSM: the rule book of diagnosis
+## First, everybody needed the same book
 
-```definition
-**DSM** = *Diagnostic and Statistical Manual of Mental Disorders*, published by the **American Psychiatric Association (APA)**. It lists every recognised mental disorder with clear criteria, so that doctors everywhere mean the same thing by the same name.
-```
+Around 1950 one doctor called a patient *nervous*, the next called him *hysterical*, the third *schizophrenic*. The same man! With such words nobody could compare or learn anything.
 
-| Edition | Year | Note |
-|---|---|---|
-| DSM-I | 1952 | first edition |
-| DSM-III | 1980 | introduced clear checklists of criteria |
-| DSM-IV | 1994 | autism was split into autistic disorder, Asperger's, PDD-NOS and others |
-| **DSM-5** | **2013** | Roman numerals dropped; these merged into one **autism spectrum disorder** |
-| **DSM-5-TR** | **2022** | **text revision**: the **latest** edition (APGCL 2023 Q57) |
+So the doctors of the mind in America wrote one common book with clear signs for each disorder: the **DSM**, *Diagnostic and Statistical Manual of Mental Disorders*. It first came out in 1952, and it is revised from time to time. In 2013 came **DSM-5**. In 2022 its **text** was **revised**, so: **DSM-5-TR**, the latest (APGCL 2023).
 
-The **World Health Organization's** equivalent is the **ICD** (*International Classification of Diseases*); the current one is **ICD-11** (in effect from 2022). India's doctors use both.
+**Who publishes it?** The **American Psychiatric Association** (AEGCL 2023). The trap is *Psychological*. Who writes a book about illness? A doctor. And psych**iatr**ist has the same *iatr* as paed**iatr**ician: **doctor**. The World Health Organization has its own book, the **ICD**.
 
-```watchout
-The DSM is published by the American **Psychiatric** Association, not the American **Psychological** Association (both are "APA"), and not the WHO (AEGCL 2023 Q37).
-```
+### Is a disorder the same as a disability?
 
-## Disorder and disability are not the same
+> Rupam's cousin has weak eyes. That is a medical condition. With glasses she drives, reads and works. Her brother has the same condition, but so badly that he cannot walk alone in the street.
 
-- A **disorder** is a **medical condition**: a pattern of symptoms that a doctor can diagnose.
-- A **disability** is a **limitation in daily life**: difficulty working, studying, moving or living independently.
+The same **disorder**. For the brother it became a **disability**, a limit on daily life; for the cousin it did not. It depends **on how severe it is**. So this statement is **true**: *a disorder is a medical condition that may or may not give rise to a disability depending on its severity* (APGCL 2023).
 
-A disorder **may or may not** cause a disability, depending on how **severe** it is and what support the person has. Mild short-sightedness is a disorder that causes no disability once you wear glasses. So the statement "a disorder is a medical condition that may or may not give rise to a disability depending on its severity" is **true** (APGCL 2023 Q58).
+## Differences that are there from the beginning
 
-## Neurodevelopmental disorders
+You remember Rupam, the operator who draws perfectly and does not look at people. His mother says, "He was like that before he could walk."
 
-```definition
-**Neurodevelopmental disorders:** conditions in which the **development of the brain** differs, so that signs appear **in early childhood**, usually before school age, and affect personal, social, school or work life.
-```
+That is the first sign of a whole group. The brain **developed** in another way, from the start. So they are called **neurodevelopmental** (*neuro*, nerve; *developmental*, while growing). In this group stand together **intellectual disability**, the **autism spectrum**, and **ADHD** (attention-deficit/hyperactivity disorder) (AEGCL 2023).
 
-DSM-5 places these in the group (AEGCL 2023 Q42): **intellectual disability**, **autism spectrum disorder (ASD)**, **attention-deficit/hyperactivity disorder (ADHD)**, communication disorders, specific learning disorder (such as dyslexia) and motor disorders (such as tic disorders).
+### Autism: what does it look like?
 
-Why are they grouped? Because they share three things: they begin in **development**, they involve how the **brain is wired**, and they often occur **together** (many autistic children also have ADHD or intellectual disability).
+Watch the small Rupam at four.
 
-## Autism spectrum disorder
+- He says little to others and seldom looks into their eyes. He cannot guess what another person is thinking.
+- He does not **play** with his cars. He puts them **in a line**, again and again.
+- He flaps his hands. He **turns** a spoon over and over.
+- You ask, "Do you want water?" He answers, "Do you want water?" He gives back the words like an **echo**: **echo**lalia.
+- If the way to school changes, his whole day breaks.
 
-### What ASD is
-
-**Autism spectrum disorder** is a lifelong neurodevelopmental condition with **two core features**:
-
-1. **Persistent difficulties in social communication and interaction:** less eye contact, difficulty reading facial expressions and tone, difficulty with back-and-forth conversation, difficulty making friends, difficulty understanding what others think (**theory of mind**: the understanding that other people have their own thoughts and feelings different from yours).
-2. **Restricted, repetitive patterns of behaviour, interests or activities:** for example
-
-| Sign | What it looks like |
-|---|---|
-| **Repetitive motor movements** | hand-flapping, rocking, spinning |
-| **Lining up toys** | arranging objects in rows instead of playing pretend |
-| **Echolalia** | **repeating** words or phrases heard from others ("echo") |
-| **Flipping objects** | turning or flicking things over and over |
-| **Insistence on sameness** | great distress at small changes in routine |
-| **Very intense, narrow interests** | knowing every train timetable |
-| **Sensory differences** | over- or under-reacting to sound, light, touch |
-
-When a question lists repetitive movements, lining up toys, echolalia and flipping objects, the answer is **autism spectrum disorder** (APGCL 2023 Q75).
+So two things: **contact with people is hard**, and **things repeat**. *Repetitive movements, lining up of toys, echolalia, flipping objects*: **autism spectrum disorder** (APGCL 2023).
 
 ### Why "spectrum"?
 
-A spectrum is a range, like the colours of a rainbow. Autism shows **very different** pictures in different people: some autistic people do not speak and need support all day; others speak fluently, work as engineers and need little support. The word **spectrum** means this **heterogeneity in the presentation and severity of symptoms** (APGCL 2023 Q60). "Uniform" or "homogeneous" symptoms is exactly wrong.
+In the next street lives a girl who is also autistic. She does not speak at all and needs help the whole day. Rupam is an operator with his own flat. How can one word fit both?
 
-DSM-5 rates support needs in **three levels**:
+**First** the doctors used several words: *autism*, *Asperger's syndrome* (no delay in speech), *PDD-NOS*. **The limit:** two doctors often gave two different names to the same child. The borders were not really there. **So** in 2013 DSM-5 made it **one** thing with many shades, like the colours of a rainbow: a **spectrum**.
 
-- **Level 1:** requiring support.
-- **Level 2:** requiring substantial support.
-- **Level 3:** requiring very substantial support.
+The word means just this: **different in its signs and in its severity from person to person**. *Heterogeneity in the presentation and severity of symptoms* (APGCL 2023). (*Hetero*, different; *homo*, same.) The options with *uniform* and *homogeneous* say the opposite. DSM-5 speaks of three levels, by how much support a person needs.
 
-### Asperger's and PDD-NOS
+### Autism is not low intelligence
 
-Before 2013 (DSM-IV), the autism family had separate names:
+Rupam reads circuit drawings better than anybody. **Intellectual disability** means that thinking and learning themselves are limited (IQ below about 70, and trouble with daily tasks). Some people have both, many have only one. So nobody may use the two words **interchangeably**: that statement is **incorrect** (APGCL 2023).
 
-- **Classic autism (autistic disorder):** social, language and behaviour difficulties, often noticed early.
-- **Asperger's syndrome** (after Hans Asperger): social difficulty and narrow interests, but **no delay in language** or intelligence.
-- **PDD-NOS** (pervasive developmental disorder not otherwise specified): some autistic features that did not fit the other labels.
+## When the personality itself becomes a prison
 
-**DSM-5 (2013) merged these into one diagnosis, autism spectrum disorder**, because doctors could not reliably tell them apart; the differences were differences of degree, which fits the idea of a spectrum.
+Now another group. Nothing was seen in childhood. But from youth on, **the way a person is** makes life hard, for himself or for others, everywhere, year after year, and he cannot bend. This is a **personality disorder**. Not a bad day. A pattern.
 
-### Autism is not intellectual disability
+DSM lists ten, in three groups. Imagine a railway compartment at night, with ten passengers.
 
-```definition
-**Intellectual disability:** significant limits in **intellectual functioning** (reasoning, learning, problem solving; an IQ roughly below 70) **and** in everyday adaptive skills, starting in childhood.
-```
+**In the first corner: the strange ones. Cluster A, odd and eccentric.**
+One is sure that everybody wants to rob him (**paranoid**). One wants to be left alone and feels nothing for company (**schizoid**). One speaks of signs and hidden powers (**schizotypal**).
 
-Some autistic people also have intellectual disability; many have average or high intelligence. The two are **separate diagnoses** that can occur together. So using "autism spectrum disorder" and "intellectual disability" as the same thing is **incorrect** (APGCL 2023 Q68).
+**In the middle: the loud ones. Cluster B, dramatic and emotional.**
+One cheats at cards and is not sorry (**antisocial**). One loves you at nine and hates you at ten (**borderline**). One acts on a stage, and all must look (**histrionic**, from a word for **actor**). One tells how great he is (**narcissistic**).
 
-### Autism and EI tests
-
-Autistic people may feel emotions strongly but read others' faces and tone differently, or find unwritten social rules hard. EI tests that assume a "typical" way of reading emotion can therefore give them low scores that do not reflect their effort, honesty or kindness (lesson 4). Many autistic adults prefer the term **neurodivergent**: a different way of thinking, not a broken one.
-
-## Personality disorders
-
-```definition
-**Personality disorder:** a **long-lasting, rigid** pattern of inner experience and behaviour that differs markedly from what the person's culture expects, is **inflexible** across situations, starts by **adolescence or early adulthood**, and causes distress or problems in life.
-```
-
-The key word is **pattern**: not one bad day, but a way of thinking and relating that has lasted for years. DSM-5 lists **ten** personality disorders in **three clusters**. The cluster names describe how the people usually come across to others.
-
-| Cluster | Described as | Disorders | One line each |
-|---|---|---|---|
-| **A** | **odd, eccentric** | **paranoid** | constant distrust and suspicion of others |
-| | | **schizoid** | detached from relationships, little emotion shown |
-| | | **schizotypal** | odd beliefs and behaviour, discomfort in close relationships |
-| **B** | **dramatic, emotional, erratic** | **antisocial** | disregard for others' rights, lying, no remorse |
-| | | **borderline** | unstable moods, self-image and relationships; fear of abandonment |
-| | | **histrionic** | excessive attention-seeking and dramatic emotion |
-| | | **narcissistic** | grandiose self-importance, need for admiration, lack of empathy |
-| **C** | **anxious, fearful** | **avoidant** | avoids people for fear of criticism or rejection; feels inadequate |
-| | | **dependent** | excessive need to be taken care of; clinging; cannot decide alone |
-| | | **obsessive-compulsive (OCPD)** | perfectionism, orderliness and control at the cost of flexibility |
+**By the door: the frightened ones. Cluster C, anxious and fearful** (APGCL 2023).
+One would love to talk but fears to be laughed at (**avoidant**). One cannot buy a cup of tea without asking his wife (**dependent**). One arranges the bags by size, and cannot sleep if one stands wrong (**obsessive-compulsive personality**).
 
 ![The three clusters of personality disorders](fig:gs1-clusters)
 
-```remember
-Memory trick: **A**, **B**, **C** = **W**eird, **W**ild, **W**orried. Cluster A odd (weird), Cluster B dramatic (wild), Cluster C **anxious and fearful** (worried) (APGCL 2023 Q63).
+**A**, **B**, **C**: **w**eird, **w**ild, **w**orried.
+
+### Look closer at borderline
+
+```example Pooja (AEGCL 2023)
+Pooja has unstable feelings with frequent changes of mood. She fears falling apart and losing control. She fears rejection. She has done dangerous, self-damaging things. For more than a year she has felt chronically empty. (dependent / avoidant / borderline / histrionic)
+:::given five signs
+:::find the disorder that explains **all** of them
+:::idea Three of the four options also fear or cling. Look for the sign that only one of them has.
+:::step Avoidant: fears rejection too, but keeps quiet and stays away.
+no dangerous acts ✗
+:::step Dependent: clings and lets others decide.
+no emptiness, no danger ✗
+:::step Histrionic: strong feelings, but as a show for others.
+does not hurt herself ✗
+:::step Borderline: everything stands on the **border** and may tip over: mood, love, the self.
+storm, fear of being left, self-damage, emptiness ✓
+:::answer **Borderline personality disorder**
+:::remember **Unstable + afraid of being left + hurts herself + empty = borderline.**
 ```
 
-### Borderline personality disorder in detail
+If you or somebody near you knows such a storm from inside, it can be treated, and a doctor is a good first step. A therapy called **DBT** was made for it. It teaches what this whole chapter teaches: to notice a feeling, to bear it, to handle it.
 
-Borderline is the disorder APSC described in a story (AEGCL 2023 Q38). Its signs:
+## The neighbours that are not personality disorders
 
-- **unstable emotions** with rapid mood changes, often within hours;
-- **intense fear of abandonment** and **rejection**;
-- unstable, intense relationships that swing between admiring and hating a person (black-and-white thinking again);
-- unstable sense of self;
-- **impulsive, risky, self-damaging** actions;
-- **chronic feelings of emptiness**;
-- intense anger; feeling of "falling apart" or losing control under stress.
+This is where the marks are lost. Three neighbours have confusing names.
 
-```example Pooja's symptoms (AEGCL 2023 Q38)
-Pooja has unstable emotions with frequent mood changes, fears falling apart and losing control, fears rejection, has done dangerous and self-damaging things, and has felt chronically empty for over a year. Dependent, avoidant, borderline or histrionic?
-:::given
-Unstable mood, fear of rejection, self-damaging risk, chronic emptiness, more than a year.
-:::find
-The matching personality disorder.
-:::step Rule out Cluster C
-Dependent (clinging, needs others to decide) and avoidant (avoids people for fear of criticism) do not explain the risky acts or the mood swings.
-:::step Compare the two Cluster B options
-Histrionic is about attention-seeking and dramatic display; it does not centre on emptiness and self-damage.
-:::step Match the key signs
-Instability + fear of abandonment + self-damaging impulsivity + chronic emptiness = borderline.
-:::answer
-**Borderline personality disorder.**
-```
+**Schizophrenia.** The person hears voices that nobody else hears, and is sure of things that are not so. He has lost the **ground of reality**. That is not a way of being; it is a **psychotic** illness. So among *dependent, schizophrenic, avoidant, histrionic*, the one that is **not** a personality disorder is the **schizophrenic** (APGCL 2023). It only sounds like *schizoid* and *schizotypal*.
 
-### What is NOT a personality disorder
+**Bipolar disorder.** Weeks on the mountain, weeks in the valley, and between them quite normal times. It comes and goes, so it is a disorder of **mood**, not of personality.
 
-| Condition | What it is | Why it is not a personality disorder |
-|---|---|---|
-| **Schizophrenia** | a **psychotic** disorder: hallucinations (hearing voices), delusions (false fixed beliefs), disorganised thinking | it involves **loss of contact with reality**, not a personality style (APGCL 2023 Q59) |
-| **Bipolar disorder** | a **mood** disorder: episodes of depression and mania | episodes come and go; personality disorders are steady patterns |
-| **OCD** (obsessive-compulsive **disorder**) | an anxiety-related disorder: unwanted thoughts (obsessions) and repeated acts (compulsions) the person **wishes to stop** | different from **OCPD**, where the person sees their perfectionism as right |
-| **Dissociative identity disorder** | two or more distinct identities in one person | a **dissociative** disorder |
+**OCD.** A man washes his hands fifty times and **hates** it; he wants to stop. That is OCD. The passenger with the bags thinks that he is **right** and the others are untidy. That is the *personality* disorder with nearly the same name.
 
-```watchout
-Schizophrenia is a different illness from **schizoid** and **schizotypal** personality disorders, though the names look alike. "Schizo" options are a favourite trap.
-```
+And one old name. In old films a person has several persons in one body: *multiple personality disorder*. Doctors found that it is not really several persons, but one self that has come apart, **dissociated**, mostly after terrible things in childhood. So the name was changed to **dissociative identity disorder** (APGCL 2023).
+
+## Short summary for the exam
 
 ```remember
-**Multiple personality disorder** is the old name. Its present name is **dissociative identity disorder (DID)** (APGCL 2023 Q70). "Split personality" is a popular, not a medical, name.
+- **DSM**: American **Psychiatric** Association. Latest: **DSM-5-TR** (2022). WHO: ICD.
+- A disorder may or may not lead to a disability: **true**.
+- **Neurodevelopmental**: intellectual disability, autism spectrum, ADHD.
+- Autism: repeated movements, toys in a line, echolalia, flipping objects. **Spectrum** = differs in signs and severity. **Not** the same as intellectual disability.
+- Clusters: **A** odd, **B** dramatic, **C** anxious and fearful.
+- **Borderline**: unstable, fears rejection, self-damage, emptiness.
+- **Schizophrenia**: psychotic, not a personality disorder.
+- Multiple personality → **dissociative identity disorder**.
 ```
 
-### Personality disorders and EI
-
-Personality disorders often involve weak **self-regulation** (borderline, antisocial), weak **empathy** (narcissistic, antisocial) or fear that blocks social skill (avoidant, dependent). That is why EI training and therapies such as **dialectical behaviour therapy (DBT)**, built for borderline personality disorder, teach the same skills: noticing emotions, tolerating distress and managing relationships. Lesson 7 shows how **borderline** and **histrionic** patterns strain personal relationships.
-
-## How the exam asks it
-
-```remember
-- DSM: **American Psychiatric Association**; latest **DSM-5-TR (2022)**; WHO uses **ICD-11**.
-- A disorder may or may not cause a disability, depending on severity: **true**.
-- Neurodevelopmental: intellectual disability, **ASD**, **ADHD**, learning and communication disorders.
-- ASD signs: repetitive movements, lining up toys, **echolalia**, flipping objects, social difficulty. **Spectrum** = varied presentation and severity. Three levels of support. Asperger's and PDD-NOS merged into ASD in DSM-5 (2013).
-- ASD and intellectual disability are **not** interchangeable.
-- Clusters: **A odd**, **B dramatic**, **C anxious and fearful**. Borderline: instability, fear of rejection, self-damage, emptiness.
-- Schizophrenia is **psychotic**, not a personality disorder. Multiple personality = **DID**.
-```
+**Typical APSC question:** Cluster C of the personality disorders is best described as (A) odd and eccentric (B) dramatic and emotional (C) anxious and fearful (D) erratic. Answer: (C). They sit by the door, frightened.

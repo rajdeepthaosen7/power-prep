@@ -84,266 +84,158 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'Awards and books 2026', 'gs-ca-awards', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'general-studies'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'current-affairs-2026'), 'Sports 2026', 'gs-ca-sports', 6) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 -- notes
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-brain'), 1, 'Emotions and the emotional brain', '## Why this chapter matters
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-brain'), 1, 'Emotions and the emotional brain', 'This chapter is one story in ten parts. It follows a young engineer called **Arjun** through one year at a substation. He is very good with relays and very bad with people. What happens to him will show you every idea that APSC asks here, and in the order in which the ideas were born.
 
-The 2026 Paper II syllabus has a block called **General Aptitude and Emotional Intelligence**. In 2023, APGCL asked **25** questions and AEGCL asked **25** questions on emotional intelligence and basic psychology. That is a quarter of the paper.
+In 2023 emotional intelligence brought about 25 of the 100 questions in Paper II of APGCL, and as many in AEGCL. There is nothing to calculate. If you can see the scene, you can answer.
 
-The good news: this part has no calculation. The questions test whether you understand a small set of ideas and the names attached to them. If you understand **why** each idea is true, you can answer even a question you have never seen, because the wrong options usually break the idea in an obvious way.
+## The evening it happened
 
-This first lesson builds the base for everything else: what an emotion is, where it happens in the brain and body, and how a feeling can be changed by changing a thought. Emotional intelligence is simply the skill of handling all this well.
+> The review meeting. Arjun''s senior, Meera, says before everyone, "Arjun, the relay setting on feeder 3 was wrong."
+>
+> Heat rushes into his face. "You always pick on me!" he shouts, and he walks out. The door bangs.
+>
+> An hour later he sits by the river. His heart is quiet again. *Why did I say that?*
+
+That is the question of this first lesson. What took hold of him, and where did it live?
 
 ## What is an emotion?
 
-Imagine you are walking home at night and a dog suddenly barks behind you. In one or two seconds, four things happen:
+Slow the scene down. In two seconds, four things happened in Arjun: his **mind judged** ("Attack!"), his **body changed** (heat, fast heart), he **felt** something (anger), and he **did** something (he shouted). That whole package is an **emotion**.
 
-1. **Your mind judges the event:** "Danger!" Psychologists call this judgement an **appraisal**.
-2. **Your body changes:** your heart beats fast, you breathe quickly, your muscles tighten.
-3. **You feel something inside:** fear.
-4. **You act or show it:** you jump, your eyes open wide, maybe you run.
+Why do we have such a thing at all? Charles Darwin asked this in 1872. An animal that first thinks about the tiger is eaten. So nature gave ready-made answers for common dangers: fear makes you run, anger makes you defend, disgust makes you spit out rotten food. **An emotion is a fast answer, prepared long ago.**
 
-An **emotion** is this whole package: a short, strong reaction to something that has just happened, with a mind part, a body part, a feeling part and an action part. Because it has a clear cause, it also has a clear end: once you see the dog is behind a gate, the fear fades in seconds or minutes.
+### The next morning is something else
 
-Why do we have emotions at all? **Charles Darwin** (*The Expression of the Emotions in Man and Animals*, 1872) argued that emotions helped animals survive: fear makes you escape, anger makes you defend, disgust stops you eating rotten food. An emotion is the body''s fast, ready-made answer to a common life problem.
+Next morning nobody shouts at Arjun. Still the whole day is grey. He is not angry **at** anything. It is only a low cloud, and it stays till evening. This is not an emotion any more. It is a **mood**.
 
-### Emotion, feeling, mood, affect, temperament
-
-These words sound alike, and APSC tests the difference. The difference is about **how strong, how long, and whether there is a clear cause**.
-
-| Word | What it is | How long | Clear cause? | Example |
-|---|---|---|---|---|
-| **Emotion** | short, strong reaction with body changes | seconds to minutes | yes | fear when the dog barks |
-| **Feeling** | your private, conscious experience of the emotion | as long as you notice it | yes | "I feel scared" |
-| **Mood** | **low-intensity** background state | **hours or days** | often **no clear immediate cause** | "I''ve been low all week" |
-| **Affect** | the umbrella word for all of the above | any | any | "positive affect" = all pleasant states |
-| **Temperament** | your inborn, lifelong tendency to react | years, a lifetime | not an event at all | a baby who is calm by nature |
-
-```remember
-APSC (AEGCL 2023 Q31) quoted: "lower intensity, generally last for longer periods, may not be associated with an immediate cause". All three clues point to **mood**. An emotion is the opposite on all three: strong, short, with a cause.
-```
-
-```example Which word fits?
-Riya has felt dull and irritable for three days. She cannot say why; nothing bad happened. Is this an emotion or a mood?
-:::given
-Low strength ("dull"), long time (three days), no clear cause.
-:::find
-Emotion, feeling, mood or affect.
-:::step Check strength
-Low, so not an emotion.
-:::step Check time
-Days, so not an emotion.
-:::step Check cause
-None she can name. This is the textbook sign of a mood.
-:::answer
-**Mood.** If she had suddenly felt angry when her phone was stolen, that would be an **emotion** (strong, short, clear cause).
-```
-
-### Basic emotions
-
-Are there a few emotions that every human has, like primary colours? Two famous answers:
-
-- **Paul Ekman** studied faces across cultures, including a remote group in Papua New Guinea that had never seen films. People everywhere recognised the same **six basic emotions** from faces: **happiness, sadness, fear, anger, surprise, disgust**. Because even isolated people knew them, these expressions must be inborn, not learned from culture.
-- **Robert Plutchik** drew a **wheel of emotions** with **eight primary emotions**: joy, trust, fear, surprise, sadness, disgust, anger, anticipation. Like colours, they mix: joy + trust = love; anticipation + joy = optimism. Each has a weak and a strong form (annoyance, anger, rage).
-
-```remember
-Ekman: **6** basic emotions, from **faces**. Plutchik: **8** primary emotions on a **wheel**, which **blend** into others.
-```
-
-## Which comes first: the body or the feeling?
-
-When the dog barks, do you tremble **because** you are afraid, or are you afraid **because** you tremble? Four theories answer this. Wrong options in APSC questions often use these names (AEGCL 2023 Q41 offered "James and Lange"), so know them.
-
-| Theory | Its claim in one line | Order |
+| | Emotion | Mood |
 |---|---|---|
-| **James–Lange** (William James, Carl Lange, 1880s) | the body reacts first; the feeling **is** our noticing of the body change. "We feel afraid because we tremble." | event, body, feeling |
-| **Cannon–Bard** (Walter Cannon, Philip Bard, 1920s) | body change and feeling happen **at the same time**; the **thalamus** sends signals to both together | event, thalamus, then body **and** feeling together |
-| **Schachter–Singer two-factor** (1962) | you feel general arousal, then you **look for a label** from the situation; emotion = arousal + label | event, arousal, label, feeling |
-| **Lazarus appraisal** (Richard Lazarus) | your **judgement** of the event decides the emotion | event, appraisal, emotion |
+| How strong? | strong | **low** |
+| How long? | seconds, minutes | **hours, days** |
+| Is there a clear cause? | yes, Meera''s sentence | **often none** |
 
-Why does Cannon disagree with James? Cannon noticed that the body changes for fear, anger and excitement are almost the same (fast heart, sweating). If the feeling were only "noticing the body", we could not tell these emotions apart. Also, body changes are slow, but feelings come fast. So, he said, the feeling cannot simply wait for the body.
+AEGCL 2023 quoted all three signs: *"lower intensity, generally last for longer periods, may not be associated with a certain immediate cause."* **Mood.**
 
-The appraisal idea is the most useful for emotional intelligence: if the emotion depends on how you judge the event, then **changing the judgement changes the emotion**. This is the root of cognitive reframing, later in this lesson.
+Two more words from the options. A **feeling** is the part that only you can notice inside. **Affect** is the big umbrella word over emotion, feeling and mood. And **temperament** is what you were born with: some babies are calm from the first day.
 
-## The emotional brain
+### Are there basic emotions, like basic colours?
 
-### The triune brain
+- **Paul Ekman** showed photographs of faces to people in a remote part of Papua New Guinea, who had never seen a film. They knew the faces at once. So these are not learnt; they are born in us: **six**: happiness, sadness, fear, anger, surprise, disgust.
+- **Robert Plutchik** said that emotions **mix** like colours. He drew a **wheel** with **eight**. Joy + trust = love.
 
-**Paul D. MacLean** described the human brain as three brains built one on top of the other during evolution (the **triune brain model**; *triune* means "three in one"):
+## Which came first, the body or the feeling?
 
-1. **Reptilian brain** (brainstem and basal ganglia): breathing, heartbeat, survival reflexes. Fast, automatic.
-2. **Paleomammalian brain** = the **limbic system** (MacLean made this name popular in 1952): emotions, memory, bonding. This is the **"emotional brain"**.
-3. **Neomammalian brain** = the **neocortex**: language, planning, logic. The "thinking brain".
+Arjun was angry and his heart raced. Which one caused the other? This question kept people busy for a hundred years. Each answer repaired a hole in the one before.
 
-Neuroscientists today say the real brain is not so neatly layered. But the model is still used to explain emotion, and APSC asks it.
+1. **James and Lange** (1880s) turned common sense round. We do not tremble because we are afraid. **We are afraid because we tremble.** The body jumps first; the feeling is only our noticing it. (James **J**umps first.)
+2. **The hole:** the heart races in fear, in anger and in love. If we only read the body, how do we know which one it is? **Cannon and Bard** (1920s) said: the message reaches the **thalamus**, a post office in the brain, and it sends two letters **at the same time**, one to the body and one to the mind.
+3. **The hole:** but the same racing heart *does* feel different in different places. **Schachter and Singer** (1962) said: first the body is stirred up, then the mind looks round for a **label**. A racing heart in an exam hall is called fear; at a wedding, joy. Emotion = **stir + label**.
+4. **Richard Lazarus** went one step further: the label comes from how you **judge** the thing. Two people hear the same sentence from Meera. One judges "attack", the other "help".
 
-### Parts of the limbic system
+Keep the last one in your pocket. If the judging makes the emotion, then **a new judgement can make a new emotion**. Arjun will need that.
 
-| Part | Job | Easy picture |
-|---|---|---|
-| **Amygdala** (Greek for "almond", its shape) | detects threat; attaches **emotional meaning** to memories; can trigger fear and anger | the **alarm** |
-| **Hippocampus** (Greek for "seahorse") | stores the **facts** of a memory: who, what, where, when | the **record keeper** |
-| **Thalamus** | relay station: passes signals from eyes, ears and skin to the rest of the brain | the **post office** |
-| **Hypothalamus** | controls hormones (through the pituitary), hunger, thirst, body temperature, the stress response | the **thermostat** |
+## Three brains under one roof
 
-The **pituitary** and **pineal** glands are glands, not the emotional core of the limbic system. That is why the AEGCL 2023 options with "pineal gland" and "pituitary gland" were wrong: the limbic core is the **amygdala and the hippocampus**.
+Where did all this happen? In the 1960s **Paul MacLean** gave a simple picture. While animals developed, nature did not throw away the old brain. It built a new floor on top. So we carry three brains in one, the **triune brain** (*tri*, three, *une*, one):
 
-```remember
-Goleman: "The hippocampus remembers the **dry facts**, the **amygdala** retains the **emotional flavour** that goes with those facts." Example: you remember that your friend''s wedding was in Tezpur (hippocampus), and you also remember how happy you felt there (amygdala).
-```
+- **Ground floor, the reptile brain:** breathing, heartbeat, staying alive.
+- **Middle floor, the limbic system:** feelings, memory, love for one''s young. This is the **emotional brain**.
+- **Top floor, the neocortex:** language, planning, logic. The thinking brain.
 
-### The amygdala hijack
+Today''s scientists say that the floors are not so neatly separated. But the picture is useful, and APSC asks it. (A **Mac** burger also has three layers, and the taste is in the middle.)
 
-Why do we sometimes shout and only later think, "Why did I say that?"
+### Who lives on the middle floor?
 
-Neuroscientist **Joseph LeDoux** found that a signal from the eyes or ears reaches the thalamus, and from there it takes **two roads**:
+Think of Arjun sitting by the river. He remembers the room, the time, Meera''s words. That is one neighbour at work. And he feels hot shame again. That is another.
 
-- The **low road**: thalamus to **amygdala**, directly. Very fast, but rough: it sees "long thin thing on the path!"
-- The **high road**: thalamus to **neocortex**, then to the amygdala. Slower, but careful: the cortex looks properly and says "It is only a rope."
+- **Hippocampus** keeps the **dry facts**: who, where, when. It is the clerk with the register.
+- **Amygdala** keeps the **emotional flavour** of those facts, and it is also the **alarm**.
+- With them live the **thalamus** (the post office) and the **hypothalamus** (it keeps temperature, hunger and hormones in order).
 
-Because the low road is faster, the amygdala can fire the whole emergency reaction **before** the thinking brain has finished looking. This saves lives with real snakes. But with an insult in a meeting, it makes us react in a way we later regret.
+So *the emotional flavour of dry facts is retained by* the **amygdala** (APGCL 2023). And the limbic system *consists of* the **amygdala and hippocampus** (AEGCL 2023): **A**mygdala, **H**ippocampus, "**Ah!**", the sound of a feeling. The *pineal* and *pituitary* in the options are glands, not feelings.
+
+## The hijack
+
+Now we can explain the shout. **Joseph LeDoux** found that a message from the ear reaches the thalamus, and from there **two roads** go on:
+
+- the **low road**, straight to the amygdala. Short, fast, careless.
+- the **high road**, through the thinking brain. Longer, slower, careful.
+
+On a dark path you see something long and thin. The low road shouts "Snake!" and you have already jumped. Half a second later the high road says, "It is a rope." If it had been a snake, the careless road would have saved your life.
 
 ![The low road and the high road: the amygdala can react before the thinking brain has looked properly](fig:gs1-hijack)
 
-**Daniel Goleman** named this an **amygdala hijack**: the emotional brain "hijacks" control from the thinking brain. It has three signs:
+But Meera''s sentence was not a snake. Arjun''s alarm rang, and his mouth had already shouted, before the thinking brain arrived. **Daniel Goleman** gave this a name: the **amygdala hijack**. The passenger has taken the wheel from the pilot. You know it by three signs: it is **strong**, it is **sudden**, and later comes **regret**.
 
-1. a **strong** emotional reaction,
-2. that comes **suddenly**, before thinking,
-3. and is often followed by **regret** once the person calms down.
+Behind the forehead sits the one who can say "Wait": the **prefrontal cortex**. It is not weak. It is only **late**. Give it a few seconds, and it wins.
 
-The part of the brain that calms the alarm is the **prefrontal cortex** (just behind the forehead). It acts like a manager that can say "wait". Much of emotional intelligence is about giving this manager enough time to act.
+## What happened in the body?
 
-```example Spot the hijack
-In a review meeting, Arjun''s senior points out a mistake in front of everyone. Arjun at once shouts back, "You always pick on me!" and walks out. One hour later he feels embarrassed. What happened, in Goleman''s words?
-:::given
-Sudden, strong reaction; no thought before it; regret afterwards.
-:::find
-The name of this event.
-:::step The three signs
-strong + sudden + regret: all present.
-:::step Which brain part fired first
-The amygdala (low road), before the prefrontal cortex could check.
-:::answer
-An **amygdala hijack**. The EI skill that prevents it is **self-regulation** (lesson 3), and the habit that builds it is the pause in lesson 9.
+A healthy body keeps its inside steady: temperature about 37 °C, blood pressure, sugar, water. It is like a voltage regulator. **Walter Cannon** called this steady **internal body environment** *homeostasis*, "staying the same". In Arjun''s outburst the heart raced, the pressure rose, the stomach stopped. The regulator lost its balance: *in an emotional upheaval homeostasis is disturbed* (AEGCL 2023).
+
+Why does the body do that? Cannon again: to get ready. All blood to the muscles, for one of two things: **fight or flight**. (A **cannon** goes off beside you: you fight or you run.)
+
+**The hole:** do we only fight or run? Watch people when the boss is furious. One argues, one leaves the room. One sits like a stone and says nothing. And one smiles and says, "Sir, you are absolutely right." So later workers added two:
+
+- **Freeze:** a deer in the headlight.
+- **Fawn:** please the danger so that it does not bite.
+
+*Fight, flight, freeze, **fawn*** (APGCL 2023). *Fumble, fix* and *forget* were made up for the options.
+
+**And if the danger never ends?** A month of angry meetings. **Hans Selye** found three stages: **alarm** (the first burst), **resistance** (you hold on), **exhaustion** (the reserve is empty and you fall ill). He also noted that a little stress is good, like the week before an exam you are ready for: **eustress**. The harmful kind is **distress**.
+
+## How an angry mind thinks
+
+By the river Arjun is still saying to himself, "She is **always** against me. She has **never** said a good word."
+
+Always? Never? Last week she praised him. But the emotional mind is like a small child. For a child a person is good or bad, nothing in between. Black or white, no grey. It puts everything in one of two **categories**, so this is **categorical thinking** (AEGCL 2023). It also believes that everything is about *me*, and that today is the same as that bad day long ago.
+
+## The same evening, seen again
+
+Then Arjun does something new. He steps back. "Feeder 3 *was* wrong. If the relay had failed, people could have been hurt. She did not attack me. She caught my mistake before the river did."
+
+Nothing has changed: not the sentence, not the meeting. Only his **view** of it. And the anger is gone.
+
+**Albert Ellis** wrote this as **ABC**. **A** is what happened. **C** is what you feel. Everybody thinks that A makes C. But between them stands **B**, your **belief**. Change B, and C changes, though A is the same. Looking at the same thing through a new frame is **cognitive reframing**.
+
+```example Sohail sees it differently (AEGCL 2023)
+Sohail is out of a long relationship and feels he will always be alone. Then he steps back, thinks about how he and his partner did not match, and sees the loss differently. This is cognitive (dissonance / confluence / pacification / reframing)?
+:::given the same loss, first with one view, then with another
+:::find the name of what he did
+:::idea Take a photo out of one frame and put it into another. The photo is the same. It looks different.
+:::step What changed?
+only his view, not the event
+:::step Is there a fight between two beliefs in him?
+no, so it is not *dissonance*
+:::step *Confluence* and *pacification*?
+made up for the options
+:::answer **Cognitive reframing**
+:::remember **Same picture, new frame.**
 ```
 
-## The body under strong emotion
+*Cognitive dissonance* (Leon Festinger) is something else: the **itch** when two things in you do not fit, like the smoker who knows that smoking kills.
 
-### Homeostasis
+## Getting up again
 
-Your body keeps its inside conditions almost constant: temperature near 37 °C, blood sugar, blood pressure, heart rate, the balance of salt and water. This steady **internal environment** is called **homeostasis** (Greek: "staying the same"). The physiologist **Walter Cannon** gave it this name.
+Two months later a big fault throws Arjun down again, and he gets up. The power to bounce back is **resilience**. **Paul Stoltz** wanted to put a number on it, and called it the **adversity quotient, AQ** (AEGCL 2023). (Good b**olts** keep the tower standing in a storm.) He looked at four things, **CORE**: how much **C**ontrol you feel, whether you take **O**wnership, how far you let it **R**each into the rest of your life, how long you think it will **E**ndure.
 
-A strong emotion pushes the body away from this balance: the heart races, blood pressure rises, stress hormones (adrenaline, cortisol) pour out, digestion stops. That is why the AEGCL 2023 question said that in an emotional upheaval "homeostasis is disturbed". Homeostasis means the **internal body environment**, not thinking, not appearance.
+**And why "quotient"?** A quotient is what you get from a division. The first IQ really was one: mental age divided by real age. The division has gone, the name has stayed. Today *quotient* only says that we have measured **an amount** (AEGCL 2023), as in IQ, EQ, AQ.
 
-### Fight, flight, freeze, fawn
-
-The same Walter Cannon described the **fight-or-flight response** (1915): when facing a threat, the body gets ready either to **fight** it or to **run** from it. The **sympathetic nervous system** and adrenaline make this happen: more blood to the muscles, faster breathing, wide pupils.
-
-Later work found two more reactions to threat:
-
-- **Freeze:** going still and silent, like a deer in headlights. It helps a prey animal avoid being seen.
-- **Fawn:** trying to **please** or **appease** the threat (agreeing, flattering, giving in), so that it will not hurt you. The therapist **Pete Walker** named this one, from people who grew up with frightening parents.
+## Short summary for the exam
 
 ```remember
-Threat responses after refining Cannon''s work: **fight, flight, freeze, fawn** (APGCL 2023 Q51). Words like *fumble*, *fix* and *forget* are made-up distractors.
+- **Mood**: low, long, no clear cause. **Emotion**: strong, short, clear cause.
+- Ekman: 6, faces. Plutchik: 8, a wheel that mixes.
+- James and Lange: body first. Cannon and Bard: both together. Schachter and Singer: stir + label. Lazarus: judgement.
+- **MacLean**: triune brain. Limbic = emotional brain = **amygdala + hippocampus**.
+- Amygdala: emotional flavour, alarm. Hippocampus: dry facts.
+- Hijack (**Goleman**): strong, sudden, regret. Low road (LeDoux).
+- **Homeostasis** = internal body environment. Fight, flight, freeze, **fawn**. Selye: alarm, resistance, exhaustion.
+- Black and white = **categorical** thinking. New view of the same event = **reframing**.
+- Resilience: **adversity quotient** (Stoltz). Quotient = **an amount**.
 ```
 
-### Stress over a long time
-
-**Hans Selye** showed that the body reacts to any long stress in three stages, the **General Adaptation Syndrome (GAS)**:
-
-1. **Alarm:** the fight-or-flight burst.
-2. **Resistance:** the body stays on high alert and copes.
-3. **Exhaustion:** if the stress never ends, the body''s reserves run out, and illness follows.
-
-Selye also gave the words **eustress** (good stress that motivates you, such as an exam you prepared for) and **distress** (bad stress that harms you).
-
-## How the emotional mind thinks
-
-Goleman describes the emotional mind as having its own "logic", very different from the rational mind:
-
-- **Quick but sloppy:** it acts first and checks later (the low road).
-- **Childlike and categorical:** it sees everything in **black and white**, with no shades of grey. A person is either "completely good" or "completely bad". This is called **categorical thinking**.
-- **Personal:** everything seems to be about me ("they did it to insult me").
-- **Past as present:** if the present situation looks a bit like a painful past one, the emotional mind reacts as if the past is happening again.
-- **Self-confirming:** it ignores facts that do not fit the feeling.
-
-```remember
-"The emotional mind is childlike; it thinks in black and white with no shades of grey." This is **categorical thinking** (AEGCL 2023 Q44). Not "sectional", "compartmental" or "biased" thinking.
-```
-
-## Changing a feeling by changing a thought
-
-Recall the appraisal idea: the emotion depends on how you **judge** the event. Psychologist **Albert Ellis** made this into the **ABC model**:
-
-- **A** = the **Activating** event (the break-up).
-- **B** = your **Belief** about it ("I will always be alone").
-- **C** = the **Consequence**, the emotion (despair).
-
-Most people think A causes C. Ellis said that **B causes C**. Change B, and C changes, even though A stays the same.
-
-**Cognitive reframing** is exactly this: looking at the same event from a new angle, so it means something different to you. It is a core tool of cognitive behavioural therapy (CBT), developed by **Aaron Beck** and Ellis.
-
-Do not confuse it with these:
-
-| Term | Meaning |
-|---|---|
-| **Cognitive reframing** | **choosing a new, more helpful view** of the same event |
-| **Cognitive dissonance** (Leon Festinger) | the **discomfort** of holding two beliefs that clash, or acting against your belief (a smoker who knows smoking kills) |
-| **Rationalisation** | a defence mechanism: inventing a good-sounding reason for something you did for another reason |
-
-```example Sohail''s break-up (AEGCL 2023 Q34)
-Sohail is out of a long relationship and feels he will always be alone. Then he steps back, thinks about the ways he and his partner did not match, and sees the loss differently. What is this?
-:::given
-Same event (the break-up). Old view: "I will always be alone". New view: "We were not a good match".
-:::find
-The name of the process.
-:::step What changed
-Not the event, only his **view** of it (the B in ABC).
-:::step Is there a clash of two beliefs?
-No, so it is not cognitive dissonance.
-:::answer
-**Cognitive reframing.** "Cognitive confluence" and "cognitive pacification" are made-up options.
-```
-
-## Resilience and the "quotients"
-
-**Resilience** is the ability to recover from hardship and **bounce back**, like a spring that returns to shape after being pressed.
-
-**Paul Stoltz** (1997) proposed the **adversity quotient (AQ)** to measure how well a person handles adversity. His four dimensions spell **CORE**:
-
-- **C**ontrol: how much control do I feel I have?
-- **O**wnership: do I take responsibility for improving it?
-- **R**each: do I let the problem spread to other parts of my life?
-- **E**ndurance: how long do I think the problem will last?
-
-### What does "quotient" mean?
-
-A **quotient** is the answer to a division. The first IQ really was a division: **mental age ÷ actual age × 100** (lesson 5). Today, an IQ or an EQ is simply a **score**: a measured **amount** of the ability compared with other people. So in EQ, "quotient" means **an amount** (AEGCL 2023 Q33), not a trait, an ability or a feeling.
-
-| Quotient | Measures | Linked name |
-|---|---|---|
-| **IQ** | intelligence (reasoning, memory, language) | Binet, Stern, Terman |
-| **EQ** | emotional intelligence | Bar-On''s EQ-i gives an EQ score |
-| **AQ** | adversity: resilience | **Paul Stoltz** |
-| **SQ** | spiritual intelligence: meaning and values | Danah Zohar and Ian Marshall |
-
-```watchout
-"Vulnerability quotient" is not a real measure. Resilience goes with the **adversity quotient** (AEGCL 2023 Q46).
-```
-
-## How the exam asks it
-
-```remember
-- Mood: low intensity, lasts long, no clear cause. Emotion: strong, short, clear cause.
-- Ekman 6 basic emotions (faces); Plutchik 8 (wheel).
-- James–Lange: body first. Cannon–Bard: together (thalamus). Schachter–Singer: arousal + label.
-- Triune brain: **Paul MacLean**. Limbic core = **amygdala + hippocampus** (with thalamus, hypothalamus).
-- Amygdala = emotional flavour, alarm, hijack. Hippocampus = dry facts.
-- Homeostasis = steady internal body environment (Cannon''s word). Fight-flight: **Walter Cannon**; later fight, flight, freeze, **fawn**.
-- Selye: alarm, resistance, exhaustion; eustress and distress.
-- Emotional mind: categorical (black and white) thinking.
-- Reframing = new view of the same event; dissonance = discomfort of two clashing beliefs (Festinger).
-- Resilience goes with the adversity quotient (Stoltz, CORE). Quotient = an amount.
-```
+**Typical APSC question:** "For three days Riya has felt dull. Nothing bad has happened." Emotion, mood, or affect? Answer: **mood**. It is low, it is long, and it has no cause she can name.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-brain') AND cs.slug = 'main'), 'gs1-hijack', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 334">
 <rect x="20" y="130" width="120" height="56" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.08" stroke-width="1.8"/>
@@ -372,159 +264,120 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="400.0" y="318.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Amygdala hijack: the low road fires the body before the high road has finished looking.</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-models'), 1, 'What EI is, and the ability model', '## What is emotional intelligence?
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-models'), 1, 'What EI is, and the ability model', '> The next week Meera calls Arjun. "In the relay test you had the best marks of all of us," she says. "And yet the linemen ask for Dipankar when there is trouble at night. Dipankar had half your marks. What does he have that you do not?"
 
-Think of two engineers with the same marks in college. One stays calm when a transformer trips at night, explains the problem kindly to an angry consumer, and gets the linemen to work together. The other knows the theory just as well but shouts, sulks and blames others. The difference is not IQ. It is how well each one handles **emotions**, their own and other people''s. This is **emotional intelligence (EI)**, also called **EQ** when we talk about a score.
+Arjun has no answer. For most of the last century psychology had none either. This lesson tells how the answer was found.
+
+## The missing piece
+
+**First there was only IQ.** From about 1905 tests could measure how well a person reasons with words and numbers. It was a great success, and for a time people thought that this **was** the whole of being clever.
+
+**Its limit** stood in every office. Some people with high marks could not get three men to work together. Some with ordinary marks could.
+
+Then the missing piece was found, bit by bit. Watch how each one takes one step further.
+
+1. **Edward Thorndike, 1920.** There is also a **social intelligence**: understanding and managing people. (Somebody full of **thorns** cannot handle people.)
+2. **Howard Gardner, 1983**, in his book *Frames of Mind*. If there are two kinds, why not many? Among his kinds were two about people: **interpersonal** (understanding others) and **intrapersonal** (understanding yourself). (A **garden**er grows many plants.) These two are the roots of our subject.
+3. **Reuven Bar-On, 1980s.** If IQ has a number, this should have one too. He spoke of an **EQ**, an emotional quotient.
+4. **Peter Salovey and John Mayer, 1990.** They gave the first scientific meaning to the words **emotional intelligence**.
+5. **Daniel Goleman, 1995.** A science journalist. His book *Emotional Intelligence: Why It Can Matter More Than IQ* carried the idea out of the university into every office.
 
 ```definition
-**Emotional intelligence:** the ability to **perceive, understand, use and manage** emotions in yourself and in others.
+**Emotional intelligence (EI):** the ability to **notice, understand, use and manage** emotions, your own and those of others.
 ```
 
-Why call it "intelligence"? Because, like IQ, it is a way of **processing information** to solve problems. The information is just of a different kind: faces, tones of voice, your own feelings. Mayer later called EI one of the **"hot" intelligences**, because it handles information that matters to us personally (lesson 5).
+### What Goleman said about leaders
 
-### Where the idea came from
+Goleman asked: what do all great leaders have in common? Some are quick, some slow; some speak well, some hardly speak. But he found no good leader **without** EI. Skill and sharp mind get you to the door; without EI you do not become a leader. He called it the *sine qua non* of leadership. This is Latin: **"without which, nothing"**, like current in a motor. (APGCL 2023. Goleman is the **goal** man, the captain, and the captain talks about leaders.)
 
-| Year | Person | Contribution |
-|---|---|---|
-| 1920 | **Edward Thorndike** | "**social intelligence**": the ability to understand and manage people |
-| 1964 | Michael Beldoch | first used the phrase "emotional intelligence" in a paper |
-| 1983 | **Howard Gardner** | *Frames of Mind*: multiple intelligences, including **interpersonal** and **intrapersonal** intelligence (the roots of EI) |
-| 1985 | Wayne Payne | a doctoral thesis on "emotional intelligence" |
-| 1988 | **Reuven Bar-On** | coined **EQ** (emotional quotient) |
-| **1990** | **Peter Salovey and John Mayer** | gave the **first scientific definition and model** of EI |
-| **1995** | **Daniel Goleman** | the best-seller *Emotional Intelligence: Why It Can Matter More Than IQ* made EI famous |
-| 1998 | Daniel Goleman | *Working with Emotional Intelligence* and the Harvard Business Review article "What Makes a Leader?" |
+### Is it one thing or many?
 
-```remember
-- **Salovey and Mayer (1990)** defined EI scientifically.
-- **Goleman (1995)** made it popular. Goleman called EI the **"sine qua non" of leadership** (APGCL 2023 Q62). *Sine qua non* is Latin for "without which, nothing": an **essential condition**. He argued that without EI, a person can have the best training and sharp ideas and still not be a great leader.
-- **Bar-On** coined the term **EQ**.
+Dipankar notices that a man is worried. He also stays calm himself. He also finds the right word. Three different skills. A person can have one and lack another. So EI is made of **many** factors: it is **multifactorial** (APGCL 2023).
+
+### Can Arjun still get it?
+
+Yes. An old line in a course book says it: *"Emotional intelligence is learned. Unlike IQ, which is essentially fixed within narrow parameters at birth, EQ can be developed and enhanced."* AEGCL 2023 asked who said this. The key says **Glossop and Mitchell**. (You can polish a thing until it has a **gloss**.) Bar-On believed the same, and that is why his name stood among the options.
+
+```watchout
+EI is not "being nice". A cheat also reads faces very well. It is a **skill**; what you use it for is another matter. And EI is not the opposite of IQ: a person can have both, or neither.
 ```
 
-### Five facts about EI that the exam likes
+## Then came the quarrel: what kind of thing is it?
 
-1. **EI is multifactorial** (APGCL 2023 Q61). It is not one single skill but a group of related abilities: noticing feelings, naming them, calming yourself, reading others, and so on. "Unifactorial" or "a single trait" is wrong.
-2. **EI can be learned and improved.** Most EI writers say that while IQ is fairly fixed, EQ can be developed with practice. AEGCL 2023 Q41 quoted the line "Emotional intelligence is learned. Unlike IQ, which is essentially fixed within narrow parameters at birth, EQ can be developed and enhanced", and APSC''s key credits it to **Glossop and Mitchell**. (Bar-On held the same view, so his name is the trap option.)
-3. **EI is different from IQ, but not opposite to it.** A person can be high in both, low in both, or high in one.
-4. **EI is different from personality.** Personality is how you usually are; EI is how well you handle emotions. Bradberry and Greaves see a complete person as **IQ + EQ + personality** (lesson 3).
-5. **EI is not the same as being nice.** A con man can read emotions very well and use them to cheat. EI is a skill; using it well is a matter of values (lesson 7).
+Everybody agreed that Dipankar has something. But **what is it?** Three answers were given, and they became three families of models. All the rest of this chapter hangs on them.
 
-## Three families of EI models
-
-Researchers agree that EI exists but disagree about **what kind of thing** it is. This gives three families of models. The syllabus names all three, so learn the **logic** that separates them.
-
-| Family | EI is... | Key people | Measured by | Score means |
-|---|---|---|---|---|
-| **Ability model** | a set of **mental abilities**, like IQ | **Mayer and Salovey** (with David Caruso) | **performance test** with **right and wrong answers**: the **MSCEIT** | how well you **can** do it |
-| **Trait model** | a set of **self-perceptions**, part of personality | **K. V. Petrides** | **self-report** questionnaire: the **TEIQue** | how good you **believe** you are |
-| **Mixed model** | **abilities mixed with personality traits** and skills | **Daniel Goleman**, **Reuven Bar-On** | self-report and **360-degree** ratings: **ESCI**, **EQ-i** | a broad profile of how you usually behave |
+- **"It is an ability, like doing sums."** Then we can test it with problems that have right answers. → **ability model**
+- **"It is a picture that you have of yourself, a part of your personality."** Then we must ask you. → **trait model**
+- **"It is a mixture of abilities and personality, all that makes a person work well with others."** → **mixed model**
 
 ![The three families of emotional intelligence models and how each is measured](fig:gs1-model-map)
 
-The easy way to tell them apart is to ask **"How is it measured?"**
+If you forget everything else, ask one question: **how do they measure it?** Right and wrong answers: ability. You describe yourself: trait. A long list with many good qualities: mixed.
 
-- If the test is like a maths exam, with **correct answers** set by research, it is the **ability** model.
-- If the person **rates themselves** ("I can usually calm myself down: agree or disagree?"), and EI is treated as part of personality, it is the **trait** model.
-- If the model lists a long mix of skills **and** personality qualities (optimism, motivation, stress tolerance), it is a **mixed** model.
-
-```example Name the model (AEGCL 2023 Q32)
-"Emotional intelligence can be measured using performance assessments that have a criterion of correctness." Which model is this?
-:::given
-Performance assessment; a criterion of correctness (right and wrong answers).
-:::find
-Ability, trait, mixed or competency model.
-:::step Who uses right and wrong answers?
-Only the ability model treats EI like IQ, so it tests EI like IQ: with tasks that have best answers.
-:::step Rule out the others
-Trait model uses self-report (no right answer about how you see yourself). Mixed models mostly use self-report and 360-degree ratings.
-:::answer
-**The ability model.**
+```example How do they measure it? (AEGCL 2023)
+"Emotional intelligence can be measured using performance assessments that have a criterion of correctness." Whose idea is this: trait model, ability model, both, neither?
+:::given *performance* and *correctness*
+:::find the family
+:::idea In a driving test you must drive. In a form you only tick "I am a good driver". Which one can be marked right or wrong?
+:::step *Performance assessment*: you must do something.
+not a form about yourself
+:::step *Criterion of correctness*: some answers are right.
+only an ability can be marked so
+:::answer **The ability model**
+:::remember **Right and wrong answers → ability.**
 ```
 
-The trait and mixed models are taught in detail in lesson 3. The rest of this lesson is the ability model.
+The other two families come in the next lesson. Now the first one.
 
-## The ability model (Mayer and Salovey)
+## The ability model of Mayer and Salovey
 
-### The idea
+Their thought was strict. If we call it an **intelligence**, it must behave like one. We do not ask a boy, "Are you good at sums?" We give him a sum.
 
-Mayer and Salovey said: if EI is truly an **intelligence**, it must behave like one. That means:
+### Four steps on a staircase
 
-- it should be a set of **abilities** to **reason** with information (here, emotional information);
-- it should be measurable with **problems that have better and worse answers**, not with opinions about yourself;
-- it should be **different from personality** and only partly linked to IQ.
+What are the sums of emotion? Follow Dipankar on a bad night.
 
-So their 1997 definition: EI is "the ability to perceive accurately, appraise, and express emotion; the ability to access and/or generate feelings when they facilitate thought; the ability to understand emotion and emotional knowledge; and the ability to regulate emotions to promote emotional and intellectual growth".
-
-### The four branches
-
-Their model has **four branches**, arranged from the most basic to the most advanced. Each branch needs the ones below it.
+1. A lineman comes in and says, "All fine, sir." Dipankar **sees** that his hands are shaking. → **Perceiving** emotions.
+2. He knows that in a frightened mood people check things twice. So he lets this man read the safety list tonight. → **Using** emotions to help thinking.
+3. He understands **why**: last year this man saw an accident. Such fear, if nobody speaks to it, grows. → **Understanding** emotions.
+4. He sits down with him, speaks quietly, and the hands stop shaking. → **Managing** emotions.
 
 ![The four branches of the ability model, from the most basic to the most advanced](fig:gs1-four-branches)
 
-1. **Perceiving emotions** (the base): noticing and naming emotions in faces, voices, pictures, music, and in your own body. Example: seeing that a colleague''s smile is forced.
-2. **Using emotions to help thinking** (facilitating thought): knowing which mood suits which task, and using it. Example: a slightly sad mood helps careful checking of a protection scheme; a happy mood helps brainstorming.
-3. **Understanding emotions:** knowing what causes emotions, how they mix and how they change over time. Example: knowing that irritation, if ignored, can grow into anger, and that frustration plus helplessness can turn into sadness.
-4. **Managing emotions** (the top, the hardest): staying open to feelings and regulating them in yourself and others to reach a good goal. Example: calming a frightened junior during a fault without lying to them.
+It is a staircase. You cannot manage what you do not understand, and you cannot understand what you did not even see. So **managing is the highest**.
 
-Why is managing the highest? Because you cannot manage what you cannot see (branch 1), cannot use (branch 2), or do not understand (branch 3). Managing **builds on all three**.
+### The test: MSCEIT
 
-```watchout
-Do not mix the ability model''s four **branches** (perceiving, using, understanding, managing) with Goleman''s five **components** (self-awareness, self-regulation, motivation, empathy, social skills) or with Bar-On''s five **composite scales**. "Motivation" and "empathy" are Goleman''s words, not branch names.
-```
+With **David Caruso** they built the **M**ayer **S**alovey **C**aruso **E**motional **I**ntelligence **T**est: 141 small tasks in 8 groups, two for each step. A face: how much fear do you see? A story: what will he feel next? What would help?
 
-### The MSCEIT
+**But who says what is right?** A sum has an answer. Has a face? They found two ways:
 
-The ability model is measured by the **Mayer–Salovey–Caruso Emotional Intelligence Test (MSCEIT)**, published in 2002. It has **141 items** in **eight tasks**, two tasks for each branch:
+- **Ask the world (consensus scoring).** If most of thousands of people see fear in this face, then "fear" is the good answer. An emotion on a face is a signal, and a signal means what people read in it.
+- **Ask the experts.** Compare with those who study emotions all their life. The two ways agree well.
 
-| Branch | Two tasks | What you do |
-|---|---|---|
-| Perceiving | **Faces**, **Pictures** | say how much of each emotion a face, landscape or design shows |
-| Using | **Facilitation**, **Sensations** | say which mood helps a task; compare emotions to sensations like colour or temperature |
-| Understanding | **Changes**, **Blends** | say how an emotion grows or changes; which simpler emotions combine to make a complex one |
-| Managing | **Emotion management**, **Emotional relationships** | rate how well each action would work in a story about yourself or about other people |
+So this is what makes the MSCEIT **unique: it has right or wrong answers** (APGCL 2023). All the other tests only ask you what you think of yourself. (Read it as "**M.Sc.** in **EI**, **T**est". An M.Sc. exam has right and wrong answers.)
 
-### How can an emotion question have a "right" answer?
+### And its own limit
 
-This is what makes the MSCEIT **unique** (APGCL 2023 Q56): unlike self-report tests, it **has right and wrong answers**. But who decides the right answer to "how much anger does this face show"? Two methods:
+A week later Arjun takes such a test. He marks, "When you are criticised, take a breath and ask a question." Right answer, full marks.
 
-- **Consensus scoring:** your answer is compared with the answers of a **large worldwide sample** of people. If 70 % of people said the face shows strong anger and you said so too, you score high. The logic: emotions are social signals, so the "correct" reading is the one most people share.
-- **Expert scoring:** your answer is compared with the answers of **emotion researchers**. The two methods give very similar results.
+The same evening he shouts again.
 
-```example Why the MSCEIT is called unique (APGCL 2023 Q56)
-Options: (A) it is a self-report test (B) it has right or wrong answers (C) it measures personality (D) it is given by a peer group. Choose the reason the MSCEIT is unique.
-:::given
-MSCEIT is the ability-model test.
-:::find
-What sets it apart from other EI tests.
-:::step What do other EI tests do?
-EQ-i, TEIQue and Genos ask you to rate yourself or ask others to rate you. Nobody can be "wrong" about a self-rating.
-:::step What does the MSCEIT do?
-Gives tasks with answers scored against consensus or experts.
-:::answer
-**(B) It has right or wrong answers.** Option (A) is the opposite of the truth.
-```
+He **knew** it. He did not **do** it. The test had measured his knowledge, not his evenings. From this hole the next two families were born.
 
-### Strengths and weaknesses of the ability model
-
-| Strengths | Weaknesses |
-|---|---|
-| treats EI as a real intelligence, separate from personality | scores may show emotional **knowledge**, not what you actually **do** under stress (knowing that you should stay calm is not the same as staying calm) |
-| no faking: you cannot simply claim to be good | consensus scoring rewards **agreeing with the majority** (conformity), not necessarily wisdom |
-| links modestly with IQ, as an intelligence should | the "right" answers may suit one culture more than another |
-
-Lesson 4 looks at these criticisms in detail.
-
-## How the exam asks it
+## Short summary for the exam
 
 ```remember
-- EI = perceive, understand, use, manage emotions. Defined by **Salovey and Mayer (1990)**; made famous by **Goleman (1995)**; EQ coined by **Bar-On**.
-- Goleman: EI is the **sine qua non** (essential condition) of leadership.
-- EI is **multifactorial** and **can be learned** ("EI is learned... EQ can be developed": Glossop and Mitchell, per APSC key).
-- Three families: **ability** (Mayer, Salovey, Caruso; MSCEIT), **trait** (Petrides; TEIQue), **mixed** (Goleman, Bar-On).
+- Thorndike 1920: social intelligence. Gardner 1983: inter- and intrapersonal. Bar-On: the term EQ. **Salovey and Mayer 1990**: first scientific definition. **Goleman 1995**: made it famous.
+- *Sine qua non* of leadership (without which, nothing): **Goleman**.
+- EI is **multifactorial**. "EI is learned … EQ can be developed": **Glossop and Mitchell**.
+- **Ability** (Mayer, Salovey, Caruso; MSCEIT) · **trait** (Petrides) · **mixed** (Goleman, Bar-On).
 - Performance test with a criterion of correctness = **ability model**.
-- Four branches: **perceiving, using, understanding, managing** (managing is the highest).
-- MSCEIT: 141 items, 8 tasks, **right and wrong answers**, consensus or expert scoring.
+- Four steps: perceive, use, understand, **manage** (highest).
+- MSCEIT is unique: **right or wrong answers**, set by consensus or experts.
 ```
+
+**Typical APSC question:** The MSCEIT is unique because (A) it is a self-report test (B) it has right or wrong answers (C) it measures personality (D) it is filled in by colleagues. Answer: (B).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-models') AND cs.slug = 'main'), 'gs1-model-map', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 326">
 <text x="400.0" y="24.0" font-size="15" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="600">What kind of thing is EI?</text>
@@ -576,175 +429,139 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="390.0" y="330.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Each branch needs the ones below it. Managing is the highest branch (Mayer and Salovey).</text>
 </svg>
 ', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-trait-mixed'), 1, 'Trait and mixed models: Goleman, Bar-On, Genos', '## Why two more models?
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-trait-mixed'), 1, 'Trait and mixed models: Goleman, Bar-On, Genos', 'Arjun knew the right answer and shouted all the same. So the ability model had left something out. What was it? Two groups of people gave two answers.
 
-Lesson 2 gave the ability model: EI as a pure mental ability with right and wrong answers. Many researchers found this too narrow. In real life, what matters is not only whether you **know** the best way to handle anger, but whether you **usually do it**, and whether you **believe** you can. Two other families grew from this:
+- *"You forgot what he **believes about himself**."* This became the trait model.
+- *"You forgot **the rest of the person**: his drive, his hope, his nerves."* This became the mixed models.
 
-- the **trait model**: EI is how you **see yourself** emotionally, a part of your personality;
-- the **mixed models**: EI is a broad **mix** of abilities, personality traits, motivation and social skills that together predict success, especially at work.
+## The trait model: the picture in the mirror
 
-The syllabus names the trait model, the mixed model, the Bar-On model and the Genos model. All are below.
+> "I am just like that," says Arjun. "I have a short temper. My father had it too."
 
-## The trait model (K. V. Petrides)
+Listen to that sentence. He believes that he **cannot** calm down. Because he believes it, he does not try. So the belief works in his life like a fact.
 
-### The idea
+**K. V. Petrides** in London (about 2001) said: feelings are private. No panel of experts can tell Arjun whether his fear is "correct". What we *can* find out is **how he sees himself**: his **emotional self-perceptions**. Such a picture of oneself is steady for years, so it belongs to **personality**. He also called it *emotional self-efficacy*, the belief "I can do this". (**P** for Petrides, **P** for **p**ersonality and self-**p**erception.)
 
-**Konstantinos Vasily Petrides** (University College London, around 2000-2001) said: emotional experiences are **personal and private**. How intense your fear feels, or how well you think you calm down, cannot be scored "right" or "wrong" by a panel, the way a maths answer can. So, he argued, EI should not be tested like IQ at all.
+How do you measure a picture in the mirror? You must ask the man who looks into it. So the test is a **self-report**: the **TEIQue** (Trait EI Questionnaire). 153 sentences such as "I can usually calm myself down: agree or not?" They give 15 small traits in four groups: **well-being, self-control, emotionality, sociability**.
 
-Instead, **trait EI** is "a constellation of **emotional self-perceptions** located at the **lower levels of personality**". In plain words: trait EI is **your own picture of your emotional abilities**, and it sits inside your personality, next to traits like extraversion.
+| | Ability model | Trait model |
+|---|---|---|
+| Asks | *Can* you do it? | *Do you think* you can? |
+| Like | a driving test | a form about your driving |
+| EI is near to | IQ | personality |
 
-Petrides also called it **trait emotional self-efficacy**. *Self-efficacy* (a word from Albert Bandura) means your **belief that you can do something**. A person who believes "I can usually calm myself down" acts differently from one who believes "I always lose control", whatever their real ability.
+## The mixed models: the whole person
 
-### The TEIQue
+> When the storm came, Dipankar was calm. But he was also **hopeful**, he wanted the work to be good **for its own sake**, and he did not break under pressure. Are these "abilities with emotions"? Not really. Did they help? Very much.
 
-Because trait EI is a self-perception, it is measured with **self-report**: the person rates statements about themselves. Petrides''s test is the **Trait Emotional Intelligence Questionnaire (TEIQue)**: **153 items** (short form 30 items; a child form exists). It scores **15 facets**, grouped into **4 factors**:
+So others said: do not split hairs. Put **mental abilities and personality traits** into one basket (APGCL 2023: mixed models combine mental capacity with **personality traits**). Companies loved it, for it describes the colleague that everybody wants.
 
-| Factor | Facets in it (examples) |
-|---|---|
-| **Well-being** | self-esteem, trait happiness, trait optimism |
-| **Self-control** | emotion regulation, impulsiveness (low), stress management |
-| **Emotionality** | emotion perception, emotion expression, relationships, trait empathy |
-| **Sociability** | emotion management (of others), assertiveness, social awareness |
+Two people built the famous baskets. Each had his own question, and if you know the question, you know the basket.
 
-Two more facets, **adaptability** and **self-motivation**, feed the total score but no single factor.
+### Goleman asks: who performs well at work?
 
-```remember
-Trait model: **Petrides**; EI = **emotional self-perceptions** in **personality**; also called **trait emotional self-efficacy**; measured by **self-report**: the **TEIQue** (15 facets, 4 factors: well-being, self-control, emotionality, sociability). Studies of twins suggest trait EI is partly **inherited** (genetic), like other personality traits.
-```
+Goleman, the **goal** man, looks at the match and the score. So his is the **performance model**. Follow the order in which Arjun would have to learn it.
 
-```watchout
-Trait model and **mixed** model are different families. APGCL 2023 Q67 asked which two models make up the mixed model: the answer is **Bar-On''s model and Goleman''s performance model**. Options that put "trait model" inside the mixed family are wrong.
-```
-
-## Mixed models: the logic
-
-A mixed model says: success with people depends on **many things at once**: emotional abilities, but also optimism, motivation, self-confidence, stress tolerance. So it puts **mental abilities together with personality traits** (APGCL 2023 Q52: mixed models combine mental capacity with **personality traits**). These models are popular in companies because they describe a whole "emotionally competent" employee. They are usually measured with **self-report** and **360-degree ratings** (lesson 8).
-
-The two classic mixed models are **Goleman''s** and **Bar-On''s**.
-
-## Goleman''s performance model
-
-**Daniel Goleman** built his model to explain **performance at work and in leadership**, which is why it is often called the **performance model** or **competency model**.
-
-### Five components (1995, 1998)
+1. He must notice, "I am getting hot." → **Self-awareness**
+2. He must hold back the shout. → **Self-regulation**
+3. He must have a reason to go on trying, even without praise. → **Motivation**
+4. He must see that Meera is worried too. → **Empathy**
+5. He must talk with her and win the team. → **Social skills**
 
 ![Goleman''s five components of emotional intelligence](fig:gs1-goleman)
 
-| Component | Meaning | Signs at work |
-|---|---|---|
-| **1. Self-awareness** | knowing your own emotions, strengths, weak points and values, and how they affect others | honest self-assessment, self-confidence |
-| **2. Self-regulation** | managing your emotions and impulses: thinking before acting | calm under pressure, trustworthiness, comfort with change |
-| **3. Motivation** | a drive to achieve for its own sake, beyond money or status | optimism even after failure, commitment |
-| **4. Empathy** | sensing and understanding others'' feelings and viewpoints | reading the room, serving customers, valuing people from other backgrounds |
-| **5. Social skills** | managing relationships and building networks | persuading, leading teams, handling conflict |
+Three inside himself, then two towards others. It could not be the other way round: if a fire is burning in your own head, you do not see your neighbour''s face.
 
-The first three are about **yourself** (personal competence). The last two are about **others** (social competence). Why this order? You cannot regulate a feeling you have not noticed, and you cannot read others well while your own emotions are out of control, so the inner skills come first.
+Later he made the list shorter, in four boxes: **self-awareness, self-management, social awareness, relationship management**. First notice, then handle; first yourself, then others. His test is the **ESCI**, in which the people **around** you rate you.
 
-### Four domains (2002, with Boyatzis and McKee)
+### Bar-On asks: who copes with life and stays well?
 
-Later Goleman folded motivation into the others and grouped EI into **four domains** in a 2 × 2 grid:
+**Reuven Bar-On** was not looking at the office. He looked at the whole day: health, family, money, bad news. Who gets through and is still content? He called it **emotional-social intelligence**.
 
-| | **Recognition** (noticing) | **Regulation** (handling) |
-|---|---|---|
-| **Self** | **Self-awareness** | **Self-management** |
-| **Others** | **Social awareness** | **Relationship management** |
+Go through one bad day with him. Five things must hold:
 
-Goleman and **Richard Boyatzis** measure this with the **Emotional and Social Competency Inventory (ESCI)**, a **360-degree** tool with **12 competencies** (for example, emotional self-awareness, emotional self-control, adaptability, achievement orientation, positive outlook, empathy, organisational awareness, influence, coach and mentor, conflict management, teamwork, inspirational leadership).
+1. I am at peace **with myself** → **intrapersonal**
+2. I get on **with others** → **interpersonal**
+3. I bear the **pressure** → **stress management**
+4. When things **change**, I bend → **adaptability**
+5. And I can still smile → **general mood**
 
-## The Bar-On model
+(Five signal **bars on** your phone: me, you, pressure, change, mood.) His test, the **EQ-i** (1997), was the first published EI test: 133 sentences about yourself.
 
-### The idea
+Inside each of the five are smaller parts. *Intrapersonal*, for example, holds self-regard, emotional self-awareness, assertiveness, independence and self-actualization.
 
-**Reuven Bar-On**, an Israeli psychologist, coined the term **EQ** (1988) and built his model to explain **well-being** and coping with daily demands. His name for it is **emotional-social intelligence (ESI)**: "a cross-section of interrelated emotional and social competencies, skills and facilitators that determine how effectively we understand and express ourselves, understand others and relate with them, and **cope with daily demands**".
-
-He held that EQ is **learnable** and **improves with age** into middle life, and that EQ, with IQ, gives a better picture of a person''s general intelligence.
-
-### The EQ-i
-
-Bar-On''s test is the **Emotional Quotient Inventory (EQ-i, 1997)**: the first published test of EI, **133 items** on a **5-point scale**, self-report. It gives a total **EQ** score and scores on **5 composite scales** and **15 subscales**:
-
-| Composite scale (domain) | Subscales |
-|---|---|
-| **Intrapersonal** | self-regard, emotional self-awareness, assertiveness, independence, self-actualization |
-| **Interpersonal** | empathy, social responsibility, interpersonal relationship |
-| **Stress management** | stress tolerance, impulse control |
-| **Adaptability** | reality testing, flexibility, problem solving |
-| **General mood** | optimism, happiness |
-
-A revised version, the **EQ-i 2.0** (2011), regroups the same ideas as self-perception, self-expression, interpersonal, decision making and stress management. The exam uses the original five.
-
-```example Bar-On''s domains (APGCL 2023 Q55)
-The options were: (A) self-awareness, assertiveness, independence, self-regard, self-actualization (B) stress tolerance, impulse control, optimism, happiness (C) stress management, intra-personal, inter-personal, adaptability, general mood (D) intra-personal, stress tolerance, assertiveness, optimism, empathy. Which are the **domains** of the Bar-On model?
-:::given
-The question asks for **domains** (the big headings), not subscales.
-:::find
-The option that lists the five composite scales.
-:::step Check option A
-These are all subscales of one domain, intrapersonal. They are not the model''s domains.
-:::step Check options B and D
-Both mix subscales from different domains (stress tolerance, optimism, empathy are subscales).
-:::step Check option C
-Exactly the five composite scales of the EQ-i.
-:::answer
-**(C).** APSC''s provisional key gave (A), but (A) lists only the subscales of the intrapersonal domain, so the portal keeps (C).
+```example The five domains (APGCL 2023)
+The Bar-On model comprises which domains? (A) self-awareness, assertiveness, independence, self-regard, self-actualization (B) stress tolerance, impulse control, optimism, happiness (C) stress management, intra-personal, inter-personal, adaptability, general mood (D) intra-personal, stress tolerance, assertiveness, optimism, empathy
+:::given four lists; we need the five big **domains**
+:::find the list with only big headings
+:::idea Count the phone bars: me, you, pressure, change, mood. Each must be there once.
+:::step (A): self, self, self …
+only the *me* bar, cut into pieces
+:::step (B), (D)
+pieces from different bars
+:::step (C)
+me ✓ you ✓ pressure ✓ change ✓ mood ✓
+:::answer **(C)**
+APSC''s provisional key gave (A). But (A) is only what lies inside *intrapersonal*, so the portal keeps (C). Know both.
+:::remember **Me, you, pressure, change, mood.**
 ```
 
-## The Genos model
+And so: *the mixed model comprises two models*: **Bar-On''s and Goleman''s performance model** (APGCL 2023). The trait model is **not** in this basket. It is a family of its own.
 
-### The idea
+### Palmer and Stough ask: what does it look like on Monday at ten?
 
-The **Genos model** was developed by **Ben Palmer and Con Stough** at **Swinburne University** in Australia (around 2001-2002). They studied many EI tests, kept what mattered **at work**, and built a model **specifically for the workplace** (APGCL 2023 Q53). It measures how **often** a person shows emotionally intelligent **behaviour at work**, not abstract ability or personality. The test is the **Genos EI inventory**: **70 items**, available as self-rating, **multi-rater** (360-degree) and recruitment versions.
+A company does not need to know whether you are content on Sunday. It needs to know what you **do at work**. In Australia, at Swinburne University, **Ben Palmer and Con Stough** took the many tests, kept what counts in an office, and built the **Genos model**: the one made **for the workplace** (APGCL 2023). (**Palm**er shakes palms with the **st**aff.)
 
-### The competencies
+Watch a good manager for ten minutes:
 
-The present Genos model has **six competencies**:
+- She notices her own temper (**emotional self-awareness**) and a tired face at the table (**awareness of others**).
+- She says honestly, "This delay worries me" (**authenticity**).
+- She counts the fear of the team as one of the facts (**emotional reasoning**).
+- She does not let her bad morning out on them (**self-management**).
+- And when she leaves the room, people feel better than before (**positive influence**; in the version for leaders it is called *inspiring performance*).
 
-1. **Emotional self-awareness:** noticing your own emotions at work.
-2. **Awareness of others:** noticing others'' emotions.
-3. **Authenticity:** expressing your feelings openly and honestly, at the right time and place.
-4. **Emotional reasoning:** using emotional information when making decisions.
-5. **Self-management:** managing your own emotions and moods.
-6. **Positive influence:** creating a positive emotional climate in others. In the leadership version this one is called **inspiring performance**.
+AEGCL 2023 took three of the six: **positive influence, authenticity, self-management**. Wrong options had *optimism, hope, time management, wisdom*: fine things, but you cannot watch them in this list.
 
-The original version had **seven** factors (it also had emotional self-control, and used older names). Teaching material often explains each competency as a move **from an unproductive state to a productive one**, for example: reactiveness to self-control, disconnection to presence (self-awareness), insensitivity to empathy (awareness of others), guardedness to authenticity, limitation to expansiveness (reasoning), temperamentality to resilience (self-management), indifference to empowerment (influencing others).
+## Three more names on the shelf
+
+**Cooper and Sawaf** wrote for the **executive** (*Executive EQ*, 1997). They describe how a boss grows. First he learns to **read** his feelings, like letters: **literacy**. Then he trains, so that he does not break: **fitness**. Then he goes down to what he really stands for: **depth**. And at last he turns ordinary metal into gold: **alchemy**. Read, gym, dive, gold. (AEGCL 2023; *hardiness* and *flexibility* were the false ones.)
+
+**Bradberry and Greaves** (2009) asked what makes a **whole** person. **IQ** is one piece, **EQ** is one. What is the third? The way you are, calm or lively, shy or open: **personality** (AEGCL 2023). (**Greaves grieves** for the missing piece.) IQ and personality hardly move. EQ is the piece you can still shape.
+
+**Glossop and Mitchell** you know: it can be polished.
+
+## All of them at one table
+
+> Meera must decide whether Arjun can lead a shift.
+>
+> **Mayer and Salovey** say, "Give him a problem and see whether he solves it."
+> **Petrides** says, "Ask him how he sees himself."
+> **Goleman** says, "Ask his team how he performs."
+> **Bar-On** says, "Ask whether he copes and is well."
+> **Palmer and Stough** say, "Watch him on Monday at ten."
 
 ```remember
-Genos: **Palmer and Stough**, **Swinburne University** (Australia); built **for the workplace**; competencies include **authenticity, self-management, positive influence** (AEGCL 2023 Q35), with emotional self-awareness, awareness of others and emotional reasoning. Options like "optimism, resilience", "time management, hope" or "listening, wisdom" are not Genos competencies.
+| | EI is | Test | Who answers |
+|---|---|---|---|
+| **Ability**: Mayer, Salovey, Caruso | mental ability | MSCEIT | right or wrong |
+| **Trait**: Petrides | self-perception in personality | TEIQue | you |
+| **Mixed**: Goleman | performance | ESCI | people around you |
+| **Mixed**: Bar-On | coping, well-being | EQ-i | you |
+| **Genos**: Palmer, Stough | behaviour at work | Genos EI | you, or people around you |
 ```
 
-## Other EI writers the exam names
-
-| Writer | Book | Idea to remember |
-|---|---|---|
-| **Robert Cooper and Ayman Sawaf** | *Executive EQ* (1997) | **four cornerstones** of EI for executives: **emotional literacy** (knowing your feelings), **emotional fitness** (trust, resilience), **emotional depth** (commitment, integrity), **emotional alchemy** (using emotions creatively to find opportunities) |
-| **Travis Bradberry and Jean Greaves** | *Emotional Intelligence 2.0* (2009) | a complete person = **IQ + EQ + personality**; IQ and personality are fairly fixed, but EQ can be improved; their four skills match Goleman''s four domains |
-| **Glossop and Mitchell** | EI study material | "EI is learned... EQ can be developed and enhanced" (APSC key for AEGCL 2023 Q41) |
-| **Howard Gardner** | *Frames of Mind* (1983) | interpersonal and intrapersonal intelligence, the roots of EI |
-
-```watchout
-Cooper and Sawaf''s cornerstones are **literacy, fitness, depth, alchemy**. "Hardiness" and "flexibility" are distractors (AEGCL 2023 Q49).
-```
-
-## All models side by side
-
-| | Ability | Trait | Goleman | Bar-On | Genos |
-|---|---|---|---|---|---|
-| Family | ability | trait | mixed | mixed | mixed (workplace) |
-| EI is | mental ability | self-perception, personality | competencies for performance | emotional-social intelligence for well-being | workplace behaviour |
-| Parts | 4 branches | 15 facets, 4 factors | 5 components or 4 domains | 5 composites, 15 subscales | 6 (originally 7) competencies |
-| Test | MSCEIT | TEIQue | ESCI (360) | EQ-i | Genos EI (70 items) |
-| Scored by | right and wrong answers | self-report | others'' ratings | self-report | self and multi-rater |
-
-## How the exam asks it
+## Short summary for the exam
 
 ```remember
-- Trait model: Petrides, self-perceptions, TEIQue, self-report.
-- Mixed models combine abilities with **personality traits**; the two classic ones: **Bar-On''s** and **Goleman''s performance** model.
-- Goleman: self-awareness, self-regulation, motivation, empathy, social skills; later 4 domains; ESCI (360).
-- Bar-On: coined EQ; EQ-i, 133 items; domains **intrapersonal, interpersonal, stress management, adaptability, general mood**.
-- Genos: Palmer and Stough; **workplace**; authenticity, self-management, positive influence, and more.
-- Cooper and Sawaf: literacy, fitness, depth, alchemy. Bradberry and Greaves: IQ + EQ + **personality**.
+- Mixed models = mental capacity + **personality traits**. They are **Bar-On''s** and **Goleman''s performance** model.
+- Goleman: self-awareness, self-regulation, motivation, empathy, social skills.
+- Bar-On: intrapersonal, interpersonal, stress management, adaptability, general mood.
+- **Genos** = workplace: positive influence, authenticity, self-management (+ self-awareness, awareness of others, emotional reasoning).
+- Cooper and Sawaf: **literacy, fitness, depth, alchemy**. Bradberry and Greaves: IQ + EQ + **personality**.
+- Petrides: trait, self-report, TEIQue.
 ```
+
+**Typical APSC question:** Which EI model was made specially for the workplace? (A) Gregor (B) Jensen (C) Genos (D) Graham. Answer: (C).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-trait-mixed') AND cs.slug = 'main'), 'gs1-goleman', '<svg xmlns="http://www.w3.org/2000/svg" width="660" viewBox="0 0 660 322">
 <text x="160.0" y="30.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="600">about YOURSELF</text>
@@ -768,156 +585,90 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="330.0" y="310.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">social awareness and relationship management</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-criticism'), 1, 'Criticism of EI and how it is measured', '## Why criticise EI at all?
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-criticism'), 1, 'Criticism of EI and how it is measured', '> The company''s HR officer has read a book on EQ. She is full of plans. "From next month everybody takes an EQ test," she says. "Who scores low will not be promoted."
+>
+> Old Bhaskar-da, who has checked meters for thirty years, puts down his tea. "Madam," he says, "before I believe a meter, I check the meter. Who has checked this one?"
 
-By 2000, EI was everywhere: in company training, school programmes and job interviews. Some books promised that EQ "matters more than IQ". Scientists then asked hard questions: Is EI really a new thing? Can we measure it properly? Does it predict anything that IQ and personality do not already predict? The syllabus item **"Criticism of the theoretical foundation and measures of assessment of EI"** is about these questions.
+That is the whole lesson. By the year 2000 EI was in every office. Then came the careful people with Bhaskar-da''s question. They checked two things: **the meters** (the tests), and **the thing itself** (the theory).
 
-To follow the criticism, you first need the two words every test is judged by: **reliability** and **validity**.
+## How do you check a meter?
 
-## How a test is judged: reliability and validity
+Bhaskar-da asks a meter two questions.
 
-### Reliability: does the test give the same result again?
+**"Do you say the same thing every time?"** He measures the same battery five times. 12.1, 12.1, 12.1. Good. That is **reliability**: the test is **consistent**.
 
-```definition
-**Reliability:** the **consistency** of a test. A reliable test gives nearly the same score each time it measures the same thing.
-```
+**"Do you measure what you say you measure?"** A meter marked *volts* must show volts and not the temperature of the room. That is **validity**.
 
-A bathroom scale that shows 62 kg, then 70 kg, then 55 kg within a minute is **unreliable**: you cannot trust any of its readings. Kinds of reliability:
-
-| Kind | Checks | Example |
-|---|---|---|
-| **Test-retest** | same score when the same person takes it again later | EQ-i taken in March and in May |
-| **Internal consistency** | items meant to measure one thing agree with each other | all "stress tolerance" items rise and fall together |
-| **Inter-rater** | different judges give the same score | two psychologists scoring the same interview |
-
-### Validity: does the test measure what it claims?
-
-```definition
-**Validity:** whether a test measures **what it claims to measure**, and whether its scores can be used for the purpose intended.
-```
-
-| Kind | Question it asks |
-|---|---|
-| **Content validity** | do the items cover the whole idea? |
-| **Construct validity** | does the test really measure EI, and not something else such as personality or verbal IQ? |
-| **Predictive validity** | do today''s scores predict future results, such as job performance? |
-| **Incremental validity** | does the test predict **anything extra**, beyond what IQ and personality tests already predict? |
-
-### Reliable but not valid
-
-Now the classic exam point (APGCL 2023 Q71). Picture a clock that is always **10 minutes fast**. Every day it shows the same wrong time: it is perfectly **consistent** (reliable), but it does not show the **true** time (not valid).
+The second does not follow from the first. Think of a clock that is always ten minutes fast. It is wonderfully steady, every day ten minutes. And every day it is wrong. **Reliable, but not valid.**
 
 ![Reliability and validity as shots at a target: grouped shots are reliable; only shots grouped on the centre are both reliable and valid](fig:gs1-reliable-valid)
 
-So:
+Can it be the other way, valid but not reliable? A clock that jumps about like a frog cannot show the true time either. So reliability is **needed**, but it is **not enough**.
 
-- A test **can be reliable but not valid**: it measures *something* consistently, but the wrong thing. Statement "A standardized test may be reliable but may not be valid" is **correct**.
-- A test **cannot be valid without being reliable**: if the scores jump around randomly, they cannot be measuring the true thing. Reliability is **necessary but not sufficient** for validity.
-
-```example Reliable or valid? (APGCL 2023 Q71)
-"A standardized test may be reliable but may not be valid." Is this correct, incorrect, partly correct, or dependent on the variable?
-:::given
-Reliability = consistency. Validity = measuring the right thing.
-:::find
-Whether consistency can exist without accuracy.
-:::step Think of the fast clock
-Same reading every day (reliable), always wrong (not valid).
-:::step So the statement
-describes a real and common case.
-:::answer
-**Correct (A).** APSC''s provisional key said "incorrect", but in testing this is a standard fact, so the portal keeps (A).
+```example The fast clock (APGCL 2023)
+"A standardized test may be reliable but may not be valid." Correct, incorrect, partially correct, or dependent on the variable?
+:::given reliable = the same each time; valid = measures the right thing
+:::find whether the first can exist without the second
+:::idea You need only one example in real life. Is there a thing that is steady and wrong?
+:::step The fast clock.
+steady ✓, right ✗
+:::step So such a test can exist.
+the statement holds
+:::answer **Correct**
+APSC''s provisional key said *incorrect*. Every book on testing says the opposite, so the portal keeps *correct*. Know both.
+:::remember **Steady is not the same as true.**
 ```
 
-## How EI is measured
+If they ask for kinds: *test-retest* (same person, some weeks later), *inter-rater* (two judges agree); *construct validity* (is it really EI?), *predictive validity* (does it foretell how you will work?), *incremental validity* (does it tell anything **more** than IQ and personality already do?).
 
-There are three ways, and each has its own weak points.
+## The three kinds of EI meters, and where each one lies
 
-| Method | Used by | How it works | Main weakness |
-|---|---|---|---|
-| **Ability (performance) test** | MSCEIT | solve emotion problems scored against consensus or experts | measures **knowledge**, not daily behaviour |
-| **Self-report** | EQ-i, TEIQue, Genos self-form | you rate yourself on statements | **faking** and poor **self-knowledge** |
-| **360-degree (multi-rater)** | ESCI, Genos multi-rater | boss, peers, juniors rate you | raters see only part of you; office politics |
+**1. The self-report** (EQ-i, TEIQue). *"I stay calm under pressure: agree?"* Arjun wants the promotion. Of course he agrees; we all like to look good (**social desirability bias**). So it can be **faked**. And even an honest man may be wrong: whoever does not notice his own temper will write, "I never lose my temper." To fill in the form well, you already need the thing that it measures.
 
-```watchout
-EI is **not** measured with **projective tests** (Rorschach inkblots, Thematic Apperception Test). Projective tests show ambiguous pictures to bring out hidden motives, and are a tool of personality and clinical assessment. The statement "personality of children is assessed through self-report, emotional intelligence uses projective techniques" is **incorrect** (AEGCL 2023 Q36).
-```
+**2. The ability test** (MSCEIT). It cannot be faked so easily. But you saw it: Arjun got full marks and shouted the same evening. It measures what you **know**, not what you **do**. And if the right answer is what most people say, then it rewards **going with the crowd**. The one sensitive person who sees more than the others is marked wrong.
 
-## Criticism of the measures
+**3. All around you** (360 degrees). Others rate you. Better, but the others see only a part of you, and an office has its friends and its enemies.
 
-### 1. Self-report can be faked
+And the worst: put the same man on two of these meters, and they hardly agree. If two voltmeters did that, Bhaskar-da would say that at least one of them does not measure volts.
 
-Ask a job applicant "I stay calm under pressure: agree or disagree?" and almost everyone agrees. This is **social desirability bias**: people answer in the way that looks good. Self-report EI scores rise sharply when people are told the test is for a job.
+### The one that is not on the list
 
-### 2. Self-report needs self-knowledge, which is the very thing being measured
+There is another famous kind of test. You see an inkblot, or a picture that could mean anything, and you tell a story. Your hidden feelings are **projected** on it like a film on a wall: the **Rorschach** inkblots, the **TAT**. These **projective** tests are used for **personality**. **EI does not use them.**
 
-A person with **low** self-awareness may honestly believe they are very empathic. So self-report EI is partly a measure of **self-confidence** or **self-image**, not of real skill. This is a circular problem: to rate your EI correctly, you already need good EI.
+So look at AEGCL 2023: *"While personality of children is assessed through self-report measures, emotional intelligence uses projective techniques."* The second half is false. **Incorrect.**
 
-### 3. Ability tests measure knowledge, not behaviour
+## Is there such a thing at all?
 
-The MSCEIT asks what the **best** way to handle a situation would be. Knowing the answer is not the same as **doing** it when you are tired, angry or hurt. A person can score well and still lose their temper at work.
+Now they checked the thing itself.
 
-### 4. Consensus scoring rewards conformity
+- **"Is it an intelligence?"** **Edwin Locke** (2005) said no. To handle feelings is a **skill**, like riding a bicycle. We do not speak of a bicycle intelligence.
+- **"Is it new?"** People with high EQ scores are mostly calm, friendly, careful and outgoing. But these are the old, well-known traits of **personality**. Perhaps it is old rice in a new bag.
+- **"Does it tell us more?"** When you already know a man''s IQ and his personality, does EQ foretell his work any better? A **little**, mostly in jobs with many people. The famous claim that EQ decides 80 percent of success was never shown.
+- **"Is there anything that is not in the basket?"** The mixed models have hope, drive, problem solving, happiness. A box in which everything fits explains nothing.
 
-If the "right" answer is what most people say, then the test rewards thinking **like the majority**. A very sensitive person who sees something most people miss may be marked "wrong". Expert scoring has a similar problem: whose experts, from which culture?
+## Who is treated unfairly?
 
-### 5. The different tests hardly agree
+> Among the operators is Rupam. He is honest, exact, the best with drawings. He does not look people in the eye, and jokes pass by him. The EQ test gives him a very low score.
 
-The MSCEIT and the EQ-i, both called "EI tests", correlate only weakly with each other. If two thermometers disagreed this much, we would say they are not measuring the same temperature. This shows the word "EI" is being used for **different things**.
+Is Rupam cold? No. He is autistic, and he reads faces in another way. The test measured his **condition**, not his heart. The same may happen with a person in a **bipolar** episode, or with **schizophrenia**; and with **alexithymia**, "no words for feelings", in which a person feels but cannot name it. So a score is never a judgement on a human being.
 
-## Criticism of the theory
+## What Bhaskar-da would say at the end
 
-### 1. Is it really an intelligence?
+"The thing exists. I have seen it in Dipankar. It helps. But your meters are rough, so use them to **teach** people, not to **throw them out**."
 
-**Edwin Locke** (2005) argued that EI is "an invalid concept": an intelligence is the ability to grasp abstractions, and handling emotions is a **skill** applied in one area of life, not a separate intelligence. Calling everything an "intelligence" (emotional, social, spiritual) makes the word lose its meaning.
+That is also what most scientists say today: emotional skills are real and useful; the ability test is the most scientific, the mixed tests the most popular and the least exact; and EI does **not** replace IQ or personality.
 
-### 2. Is it just personality under a new name?
-
-Trait EI and mixed-model scores overlap strongly with the **Big Five** personality traits (lesson 5), especially **low neuroticism** (emotional stability), **extraversion**, **agreeableness** and **conscientiousness**. Critics say much of "EQ" is old personality psychology with a new label. This is a problem of **construct validity**.
-
-### 3. Does it predict anything extra?
-
-Early popular books claimed EQ explained up to 80 % of success in life, or "matters more than IQ". Research found much smaller effects. Once IQ and personality are taken into account, EI adds only a **little** extra prediction of job performance (weak **incremental validity**). It helps more in jobs that need a lot of emotional work, such as customer service and caring jobs.
-
-```watchout
-"EI is the best predictor of success in life" is a **popular claim**, not a scientific finding.
-```
-
-### 4. Mixed models include almost everything
-
-Bar-On''s and Goleman''s lists include optimism, motivation, problem solving, reality testing. Critics (for example, Hans Eysenck about Goleman''s book) said that a concept which includes nearly every good quality explains nothing in particular.
-
-### 5. Misuse in companies
-
-Because EI sounds scientific and useful, some companies use weak EI tests to **hire, reject or promote** people. With fakeable self-reports and weak validity, this can be unfair. EI tests are better used for **development** (training, coaching) than for selection.
-
-## People for whom EI tests can be unfair
-
-Some health conditions change how a person perceives and shows emotion. An EI test score may then reflect the **condition**, not the person''s effort or character.
-
-- **Bipolar disorder** (swings between depression and mania) and **schizophrenia** (a psychotic disorder) can distort how emotions are perceived and reported. A person tested during an episode may score very differently from their usual self.
-- **Autistic people** may read faces and tone differently, or find social conventions hard, though they may feel emotions deeply. Tests built on "typical" emotional reading can mark them low unfairly. Lesson 6 explains autism and the personality disorders in detail.
-- **Alexithymia** (Greek: "no words for emotion") is a trait in which a person finds it hard to **identify and describe** their own feelings. It lowers self-report EI almost by definition.
-
-So an EI test should never be used as a judgement of a person''s worth, and results must be read with care.
-
-## The fair conclusion
-
-Most researchers now agree on a middle view:
-
-- emotional skills are **real** and they **matter**, especially in jobs and relationships with a lot of emotional demand;
-- the **ability** model is the most scientific, the **trait** model is the most reliable to measure, and the **mixed** models are the most popular but the least precise;
-- EI adds something, but it does **not** replace IQ or personality, and the big popular claims were exaggerated.
-
-## How the exam asks it
+## Short summary for the exam
 
 ```remember
-- Reliability = consistency (test-retest, internal consistency, inter-rater). Validity = measures what it claims (content, construct, predictive, incremental).
-- **Reliable but not valid is possible** (fast clock); valid but not reliable is not.
-- EI is measured by **ability tests, self-report, 360-degree ratings**; **not** projective tests.
-- Criticisms: self-report faking and poor self-knowledge; ability tests show knowledge not behaviour; consensus scoring rewards conformity; tests disagree; overlap with Big Five; weak extra prediction; misuse in hiring.
-- Locke (2005): EI is a skill, not an intelligence.
-- Bipolar disorder, schizophrenia, autism and alexithymia can make EI test results misleading.
+- **Reliable** = the same each time. **Valid** = measures what it claims. Reliable but not valid: **possible** (the fast clock).
+- EI is measured by ability test, self-report, 360-degree rating. **Not** by projective tests (Rorschach, TAT).
+- Self-report: can be faked, needs self-knowledge. Ability test: knowledge, not behaviour; rewards the crowd.
+- Critics: Locke, a skill and not an intelligence; overlaps with personality; adds little; mixed models hold everything.
+- Autism, bipolar disorder, schizophrenia, alexithymia can make a score misleading.
 ```
+
+**Typical APSC question:** A weighing scale shows 5 kg too much every single time. It is (A) valid but not reliable (B) reliable but not valid (C) both (D) neither. Answer: (B).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-criticism') AND cs.slug = 'main'), 'gs1-reliable-valid', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 312">
 <circle cx="130.0" cy="130.0" r="90.0" stroke="currentColor" fill="none" stroke-width="1.6"/>
@@ -962,335 +713,220 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="380.0" y="296.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Reliable = shots land together (consistent). Valid = they land on the true centre.</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-intelligence'), 1, 'Intelligence, personality and tests', '## Why study IQ and personality in an EI chapter?
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-intelligence'), 1, 'Intelligence, personality and tests', 'EI has two older relatives, and people always compare it with them: **intelligence** and **personality**. "Is EQ better than IQ?" "Is EQ only personality with a new name?" You cannot judge that before you have met the two at home.
 
-EI was born as a reaction to IQ, and it is constantly compared with personality. You cannot judge the claim "EQ matters more than IQ" or the criticism "EI is just personality" without knowing what IQ and personality are. APSC asked four questions from this lesson in 2023.
+## The first relative: intelligence
 
-## Intelligence and IQ
+### It began with a kind question
 
-### What intelligence means
+Paris, about 1904. The schools have a problem: some children cannot follow. Are they lazy, or do they need another kind of help? **Alfred Binet** is asked to find out. He makes small tasks, and he notices something simple: *this boy of ten does what most children of eight can do.* So he says: his **mental age** is eight.
 
-```definition
-**Intelligence:** the general ability to learn from experience, reason, solve new problems and adapt to the world.
-```
-
-**Charles Spearman** (1904) noticed that people who do well on one kind of test (say vocabulary) tend to do well on others (say arithmetic). He explained this with one **general intelligence factor, g**, plus specific abilities (**s**) for each task: the **two-factor theory**. **Louis Thurstone** disagreed and found about **seven primary mental abilities** (verbal comprehension, word fluency, number, space, memory, perceptual speed, reasoning).
-
-### The intelligence quotient
-
-**Alfred Binet** (France, 1905) made the first practical intelligence test, to find children who needed extra help at school. He used **mental age**: the age whose typical child performs the way this child does.
-
-**William Stern** (1912) turned this into a **quotient**, and **Lewis Terman** (Stanford-Binet test, 1916) multiplied by 100:
+**The limit:** two years behind is not always the same thing. At fifteen it is little. At four it is very much. So **William Stern** divided the one by the other, and **Lewis Terman** multiplied by 100 to get rid of the decimals:
 
 ```formula
-IQ = (mental age ÷ chronological age) × 100
+IQ = (mental age ÷ real age) × 100
 ```
 
-Why it works: a 10-year-old who performs like a typical 12-year-old has IQ = 12 ÷ 10 × 100 = **120**. A child performing exactly at their age gets **100**.
+A child of 10 with a mental age of 12: 12 ÷ 10 × 100 = **120**. Exactly like its age: **100**. Here is the *quotient* that gave EQ its last letter.
 
-Why it was later changed: for adults, mental age stops rising but chronological age keeps rising, so the formula would make everyone''s IQ fall with age. **David Wechsler** (the WAIS test for adults) replaced it with a **deviation IQ**: your score is compared with others of your own age, with the **average set at 100** and a standard deviation of 15. So today IQ is a **standard score**, an amount compared with others, which is why "quotient" now simply means "an amount" (lesson 1).
+**The next limit:** take a man of forty. His mental age has stopped growing long ago, but his birthdays go on. By this formula everybody would become more stupid every year! So **David Wechsler** stopped dividing. He compared you with people **of your own age**, and called the average 100. That is today''s IQ.
 
-```example IQ by the old formula
-A child of 8 years performs like a typical 10-year-old. Find the ratio IQ.
-:::given
-Mental age 10, chronological age 8.
-:::find
-IQ.
-:::step Use IQ = MA ÷ CA × 100
-10 ÷ 8 × 100
-:::answer
-**IQ = 125.**
+### Is there one cleverness, or many?
+
+- **Charles Spearman** saw that children who are good at one school test are mostly good at the others. Behind all of them there must be one power: **g**, the general factor.
+- **Louis Thurstone** looked again and found about **seven** separate powers.
+- **Raymond Cattell** cut the cake in another way. A boy of eighteen solves a new puzzle faster than his grandfather. But the grandfather knows ten times more words. So there are two: **fluid** intelligence, quick with **new** things, best when young, then slowly falling; and **crystallised** intelligence, all that has been learnt and has settled like crystals. It grows into old age.
+- **Robert Sternberg** found three: **analytical** (exams), **creative** (new things), **practical** (life in the street).
+
+And then came the gardener.
+
+### Gardner''s garden
+
+**Howard Gardner** worked with people whose brain had been hurt. One man could no longer speak, and yet he still composed music. If there were only one intelligence, it should have gone down as a whole. So there must be **several, each growing by itself**. He described them in *Frames of Mind* (1983).
+
+Think of eight people at one wedding in Assam. The one who writes the invitation (**linguistic**). The one who counts guests and money (**logical-mathematical**). The one who decorates the pandal (**spatial**). The Bihu dancer (**bodily-kinesthetic**). The one with the dhol (**musical**). The aunt who makes two enemies sit at one table (**interpersonal**). The quiet uncle who knows himself (**intrapersonal**). The one who names every tree in the garden (**naturalist**).
+
+```example The dancer (APGCL 2023)
+According to *Frames of Mind*, what kind of intelligence does Mallika Sarabhai display? (fluid / kinesthetic / crystal / spacial)
+:::given Mallika Sarabhai is a classical dancer
+:::find the kind in Gardner''s garden
+:::idea Do not think of the stage or of the music. What does she have that others have not?
+:::step The tool of a dancer.
+her body, under perfect control
+:::step Body and movement.
+kinesthetic (*kinema*, movement, as in *cinema*)
+:::step *Fluid* and *crystal*?
+Cattell''s words, not Gardner''s
+:::answer **Kinesthetic**
+:::remember **Dancer, sportsman, surgeon: bodily-kinesthetic.**
 ```
 
-### Fluid and crystallised intelligence
+### Hot and cool
 
-**Raymond Cattell** (developed with John Horn) split intelligence into two kinds:
+Solve 17 × 6. Did your heart beat faster? No. Now a friend walks past you without a greeting. What does your head do? It works, and it is not cool at all.
 
-| Kind | Meaning | Example | With age |
-|---|---|---|---|
-| **Fluid intelligence (Gf)** | reasoning about **new** problems, without prior knowledge | solving an unfamiliar puzzle | peaks in the 20s, then **falls slowly** |
-| **Crystallised intelligence (Gc)** | **knowledge and skills** gained from learning and experience | vocabulary, general knowledge, how to wire a panel | keeps **rising** well into later life |
+So **John Mayer** said: some intelligences work on things that leave us cold: words, numbers, shapes. **Cool.** Others work on things that touch **me**: my feelings, my standing with others, my **emotional well-being**. **Hot.** Emotional, social and personal intelligence are hot (APGCL 2023). (**May**er sounds like *my*: **my** feelings.)
 
-A simple picture: fluid intelligence is the engine; crystallised intelligence is the luggage the engine has carried over the years.
+## The second relative: personality
 
-### Sternberg''s triarchic theory
+> Two engineers miss the same bus. One laughs and talks to everybody at the stop. The other is angry till evening. Next week, another bus, and it is the same again.
 
-**Robert Sternberg** said intelligence has **three** parts: **analytical** (solving problems as in exams), **creative** (dealing with new situations) and **practical** ("street smarts": adapting to everyday life).
+It is not the bus. It is **they**. The steady way in which a person thinks, feels and acts, today and in five years, is **personality**.
 
-### Hot and cool intelligences
+### How many traits are there?
 
-**John Mayer** (of the ability model) grouped intelligences by the kind of information they process:
+A dictionary has thousands of words for people: brave, tidy, shy, jealous. That is the **limit**: nobody can work with thousands. So researchers looked which words go together. Tidy people are also punctual and careful. Shy people are also quiet. Again and again, in many languages, the words fell into **five** heaps. These are the **Big Five**:
 
-- **Cool intelligences** handle **impersonal** information: words, numbers, shapes (verbal, mathematical, spatial).
-- **Hot intelligences** handle information that is **personally important** to us, tied to our **emotional well-being**: **emotional, personal and social** intelligence.
+| | Much of it | Little of it |
+|---|---|---|
+| **O**penness | loves new ideas | loves the old way |
+| **C**onscientiousness | careful, tidy, keeps his word | forgets, leaves things lying |
+| **E**xtraversion | goes to people | needs quiet |
+| **A**greeableness | kind, trusts others | hard, suspicious |
+| **N**euroticism | worries, is easily upset | calm |
 
-Why "hot"? Because this information makes us feel something: a rejection, a compliment, a threat to our self-esteem. Processing it well protects our well-being.
+Together: **OCEAN**. (APGCL 2023.) The wrong options smuggle in a stranger: *aggression, humility*. Tick the five letters, and he stands there alone.
+
+And EI? People with a high EQ score are mostly **low in N** and high in E, A and C. You see why critics say "old rice in a new bag".
+
+### How do you measure it?
+
+Mostly by a **self-report**: the person ticks sentences. Or by a **projective** test, with inkblots or unclear pictures, to bring up what he does not say. Projective is for personality, never for EI. You met that sentence in the last lesson (AEGCL 2023).
+
+## So who is right about Arjun?
+
+His **IQ** is high: he understands the relay. His **personality** is lively and a little high in N: he takes fire quickly. Both will be nearly the same in ten years. His **EQ** is low, and that is the good news, because it is the only one of the three that he can still change.
+
+## Short summary for the exam
 
 ```remember
-Hot intelligence processes information pertaining to **emotional well-being** (APGCL 2023 Q65). Emotional intelligence is a hot intelligence.
+- Binet: mental age. Stern: the quotient. Terman: × 100. Wechsler: compare with your own age, average 100.
+- Spearman: one **g**. Thurstone: seven. Sternberg: analytical, creative, practical.
+- Cattell: **fluid** (new problems, falls with age), **crystallised** (what is learnt, grows).
+- Gardner, *Frames of Mind*: many. Dancer = **bodily-kinesthetic**. Inter- and intrapersonal are the roots of EI.
+- **Hot intelligence** = emotional well-being (Mayer).
+- Big Five = **OCEAN**.
+- Projective tests (Rorschach, TAT): personality, not EI.
 ```
 
-## Gardner''s multiple intelligences
-
-**Howard Gardner** (Harvard), in *Frames of Mind* (1983), said there is not one intelligence but **several independent ones**. His evidence: brain damage can destroy one ability and leave others intact; some people (savants) are brilliant in one area and weak in others; each ability has its own development path.
-
-| Intelligence | Strong in it | Example |
-|---|---|---|
-| **Linguistic** | words and language | poet, writer, lawyer |
-| **Logical-mathematical** | numbers, logic | scientist, engineer |
-| **Spatial** | pictures and space | architect, painter, pilot |
-| **Bodily-kinesthetic** | control of the **body** and movement | **dancer** (Mallika Sarabhai), athlete, surgeon |
-| **Musical** | rhythm, pitch, melody | singer, composer |
-| **Interpersonal** | understanding **other people** | teacher, leader, counsellor |
-| **Intrapersonal** | understanding **yourself** | philosopher, therapist |
-| **Naturalist** (added 1995) | recognising living things and patterns in nature | botanist, farmer |
-
-Gardner later discussed a possible ninth, **existential** intelligence (big questions of life and death).
-
-Why does Gardner matter to EI? His **interpersonal** and **intrapersonal** intelligences are the roots of emotional intelligence: Salovey and Mayer, and later Goleman, built on them.
-
-```example A dancer''s intelligence (APGCL 2023 Q64)
-According to Gardner''s *Frames of Mind*, which kind of intelligence does a classical dancer like Mallika Sarabhai show?
-:::given
-A dancer controls body movement with great skill and expression.
-:::find
-The matching Gardner intelligence.
-:::step Match the skill
-Fine control of the body = bodily-kinesthetic.
-:::answer
-**Bodily-kinesthetic intelligence.** Musical intelligence is a tempting trap (dance has music), but the dancer''s special skill is the body''s movement.
-```
-
-## Personality
-
-```definition
-**Personality:** a person''s **stable, typical** pattern of thinking, feeling and behaving, which makes them different from others and stays fairly consistent across situations and years.
-```
-
-### The Big Five (OCEAN)
-
-The most accepted model of personality has **five broad traits**, found again and again in many languages and cultures (developed by researchers such as Paul Costa and Robert McCrae, and Lewis Goldberg). Each is a scale from low to high:
-
-| Trait | High scorer | Low scorer |
-|---|---|---|
-| **O**penness to experience | curious, imaginative, likes new ideas | practical, prefers routine |
-| **C**onscientiousness | organised, careful, dependable | careless, spontaneous |
-| **E**xtraversion | outgoing, energetic, talkative | reserved, quiet (introvert) |
-| **A**greeableness | kind, trusting, cooperative | critical, competitive |
-| **N**euroticism | anxious, moody, easily upset | calm, emotionally stable |
-
-```remember
-Big Five = **OCEAN**: openness, conscientiousness, extraversion, agreeableness, neuroticism (APGCL 2023 Q66). Words like "introversion", "intelligence", "optimism" or "emotionality" in an option make it wrong.
-```
-
-Link to EI: high trait EI goes with **low neuroticism** and high extraversion, agreeableness and conscientiousness. This overlap is the reason for the criticism "EI is just personality" (lesson 4).
-
-### How personality is measured
-
-| Method | How | Example |
-|---|---|---|
-| **Self-report inventories** | the person answers many statements about themselves | Big Five inventory (NEO-PI), MMPI, Eysenck''s EPQ |
-| **Projective tests** | the person describes **ambiguous** pictures; hidden feelings and motives are "projected" into the answer | **Rorschach inkblot test**, **Thematic Apperception Test (TAT)** |
-| **Observation and interview** | trained people watch behaviour | clinical interview |
-
-```watchout
-Personality (adults and children) is mostly measured by **self-report**. EI is measured by ability tests, self-report and 360-degree ratings. **EI does not use projective techniques**, so the statement that it does is **incorrect** (AEGCL 2023 Q36).
-```
-
-## How the exam asks it
-
-```remember
-- Spearman: g factor. Thurstone: 7 primary abilities. Sternberg: analytical, creative, practical.
-- IQ = mental age ÷ chronological age × 100 (Binet''s mental age, Stern''s quotient, Terman''s ×100); Wechsler''s deviation IQ, mean 100.
-- Fluid intelligence (new problems) falls with age; crystallised (knowledge) rises (Cattell).
-- Hot intelligences (emotional, personal, social) deal with **emotional well-being** (Mayer).
-- Gardner, *Frames of Mind* (1983): 8 intelligences; **dancer = bodily-kinesthetic**; interpersonal and intrapersonal are the roots of EI.
-- Big Five = OCEAN. Projective tests: Rorschach, TAT; not used for EI.
-```
+**Typical APSC question:** Hot intelligence processes information about (A) words (B) shapes (C) emotional well-being (D) numbers. Answer: (C).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-disorders'), 1, 'Personality disorders and the autism spectrum', '## Why disorders are in the EI syllabus
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-disorders'), 1, 'Personality disorders and the autism spectrum', 'Arjun has a temper. But he is healthy. It would be foolish, and unkind, to call every difficult person ill.
 
-The syllabus item is **"Personality disorders and individuals on the autism spectrum"**. These are the two groups of conditions that most change how a person **perceives, expresses and regulates emotion**, and so how they perform on EI tests and in relationships. APSC asked **11** questions from this lesson in 2023, more than from any other.
+Yet some people suffer for years, and good advice does not help them, because something deeper is different. APSC asked more questions from this lesson than from any other: 11 in 2023. Most of them come down to one skill: **telling neighbours apart**.
 
-A word of care before we start: a diagnosis describes a **pattern** that causes real difficulty. It is not an insult and not a judgement of a person''s worth. Only trained professionals diagnose. Our aim is to understand the terms.
+A word before we begin. Such a name describes a pain. It is not an insult. Only a doctor may give it to a person.
 
-## The DSM: the rule book of diagnosis
+## First, everybody needed the same book
 
-```definition
-**DSM** = *Diagnostic and Statistical Manual of Mental Disorders*, published by the **American Psychiatric Association (APA)**. It lists every recognised mental disorder with clear criteria, so that doctors everywhere mean the same thing by the same name.
-```
+Around 1950 one doctor called a patient *nervous*, the next called him *hysterical*, the third *schizophrenic*. The same man! With such words nobody could compare or learn anything.
 
-| Edition | Year | Note |
-|---|---|---|
-| DSM-I | 1952 | first edition |
-| DSM-III | 1980 | introduced clear checklists of criteria |
-| DSM-IV | 1994 | autism was split into autistic disorder, Asperger''s, PDD-NOS and others |
-| **DSM-5** | **2013** | Roman numerals dropped; these merged into one **autism spectrum disorder** |
-| **DSM-5-TR** | **2022** | **text revision**: the **latest** edition (APGCL 2023 Q57) |
+So the doctors of the mind in America wrote one common book with clear signs for each disorder: the **DSM**, *Diagnostic and Statistical Manual of Mental Disorders*. It first came out in 1952, and it is revised from time to time. In 2013 came **DSM-5**. In 2022 its **text** was **revised**, so: **DSM-5-TR**, the latest (APGCL 2023).
 
-The **World Health Organization''s** equivalent is the **ICD** (*International Classification of Diseases*); the current one is **ICD-11** (in effect from 2022). India''s doctors use both.
+**Who publishes it?** The **American Psychiatric Association** (AEGCL 2023). The trap is *Psychological*. Who writes a book about illness? A doctor. And psych**iatr**ist has the same *iatr* as paed**iatr**ician: **doctor**. The World Health Organization has its own book, the **ICD**.
 
-```watchout
-The DSM is published by the American **Psychiatric** Association, not the American **Psychological** Association (both are "APA"), and not the WHO (AEGCL 2023 Q37).
-```
+### Is a disorder the same as a disability?
 
-## Disorder and disability are not the same
+> Rupam''s cousin has weak eyes. That is a medical condition. With glasses she drives, reads and works. Her brother has the same condition, but so badly that he cannot walk alone in the street.
 
-- A **disorder** is a **medical condition**: a pattern of symptoms that a doctor can diagnose.
-- A **disability** is a **limitation in daily life**: difficulty working, studying, moving or living independently.
+The same **disorder**. For the brother it became a **disability**, a limit on daily life; for the cousin it did not. It depends **on how severe it is**. So this statement is **true**: *a disorder is a medical condition that may or may not give rise to a disability depending on its severity* (APGCL 2023).
 
-A disorder **may or may not** cause a disability, depending on how **severe** it is and what support the person has. Mild short-sightedness is a disorder that causes no disability once you wear glasses. So the statement "a disorder is a medical condition that may or may not give rise to a disability depending on its severity" is **true** (APGCL 2023 Q58).
+## Differences that are there from the beginning
 
-## Neurodevelopmental disorders
+You remember Rupam, the operator who draws perfectly and does not look at people. His mother says, "He was like that before he could walk."
 
-```definition
-**Neurodevelopmental disorders:** conditions in which the **development of the brain** differs, so that signs appear **in early childhood**, usually before school age, and affect personal, social, school or work life.
-```
+That is the first sign of a whole group. The brain **developed** in another way, from the start. So they are called **neurodevelopmental** (*neuro*, nerve; *developmental*, while growing). In this group stand together **intellectual disability**, the **autism spectrum**, and **ADHD** (attention-deficit/hyperactivity disorder) (AEGCL 2023).
 
-DSM-5 places these in the group (AEGCL 2023 Q42): **intellectual disability**, **autism spectrum disorder (ASD)**, **attention-deficit/hyperactivity disorder (ADHD)**, communication disorders, specific learning disorder (such as dyslexia) and motor disorders (such as tic disorders).
+### Autism: what does it look like?
 
-Why are they grouped? Because they share three things: they begin in **development**, they involve how the **brain is wired**, and they often occur **together** (many autistic children also have ADHD or intellectual disability).
+Watch the small Rupam at four.
 
-## Autism spectrum disorder
+- He says little to others and seldom looks into their eyes. He cannot guess what another person is thinking.
+- He does not **play** with his cars. He puts them **in a line**, again and again.
+- He flaps his hands. He **turns** a spoon over and over.
+- You ask, "Do you want water?" He answers, "Do you want water?" He gives back the words like an **echo**: **echo**lalia.
+- If the way to school changes, his whole day breaks.
 
-### What ASD is
-
-**Autism spectrum disorder** is a lifelong neurodevelopmental condition with **two core features**:
-
-1. **Persistent difficulties in social communication and interaction:** less eye contact, difficulty reading facial expressions and tone, difficulty with back-and-forth conversation, difficulty making friends, difficulty understanding what others think (**theory of mind**: the understanding that other people have their own thoughts and feelings different from yours).
-2. **Restricted, repetitive patterns of behaviour, interests or activities:** for example
-
-| Sign | What it looks like |
-|---|---|
-| **Repetitive motor movements** | hand-flapping, rocking, spinning |
-| **Lining up toys** | arranging objects in rows instead of playing pretend |
-| **Echolalia** | **repeating** words or phrases heard from others ("echo") |
-| **Flipping objects** | turning or flicking things over and over |
-| **Insistence on sameness** | great distress at small changes in routine |
-| **Very intense, narrow interests** | knowing every train timetable |
-| **Sensory differences** | over- or under-reacting to sound, light, touch |
-
-When a question lists repetitive movements, lining up toys, echolalia and flipping objects, the answer is **autism spectrum disorder** (APGCL 2023 Q75).
+So two things: **contact with people is hard**, and **things repeat**. *Repetitive movements, lining up of toys, echolalia, flipping objects*: **autism spectrum disorder** (APGCL 2023).
 
 ### Why "spectrum"?
 
-A spectrum is a range, like the colours of a rainbow. Autism shows **very different** pictures in different people: some autistic people do not speak and need support all day; others speak fluently, work as engineers and need little support. The word **spectrum** means this **heterogeneity in the presentation and severity of symptoms** (APGCL 2023 Q60). "Uniform" or "homogeneous" symptoms is exactly wrong.
+In the next street lives a girl who is also autistic. She does not speak at all and needs help the whole day. Rupam is an operator with his own flat. How can one word fit both?
 
-DSM-5 rates support needs in **three levels**:
+**First** the doctors used several words: *autism*, *Asperger''s syndrome* (no delay in speech), *PDD-NOS*. **The limit:** two doctors often gave two different names to the same child. The borders were not really there. **So** in 2013 DSM-5 made it **one** thing with many shades, like the colours of a rainbow: a **spectrum**.
 
-- **Level 1:** requiring support.
-- **Level 2:** requiring substantial support.
-- **Level 3:** requiring very substantial support.
+The word means just this: **different in its signs and in its severity from person to person**. *Heterogeneity in the presentation and severity of symptoms* (APGCL 2023). (*Hetero*, different; *homo*, same.) The options with *uniform* and *homogeneous* say the opposite. DSM-5 speaks of three levels, by how much support a person needs.
 
-### Asperger''s and PDD-NOS
+### Autism is not low intelligence
 
-Before 2013 (DSM-IV), the autism family had separate names:
+Rupam reads circuit drawings better than anybody. **Intellectual disability** means that thinking and learning themselves are limited (IQ below about 70, and trouble with daily tasks). Some people have both, many have only one. So nobody may use the two words **interchangeably**: that statement is **incorrect** (APGCL 2023).
 
-- **Classic autism (autistic disorder):** social, language and behaviour difficulties, often noticed early.
-- **Asperger''s syndrome** (after Hans Asperger): social difficulty and narrow interests, but **no delay in language** or intelligence.
-- **PDD-NOS** (pervasive developmental disorder not otherwise specified): some autistic features that did not fit the other labels.
+## When the personality itself becomes a prison
 
-**DSM-5 (2013) merged these into one diagnosis, autism spectrum disorder**, because doctors could not reliably tell them apart; the differences were differences of degree, which fits the idea of a spectrum.
+Now another group. Nothing was seen in childhood. But from youth on, **the way a person is** makes life hard, for himself or for others, everywhere, year after year, and he cannot bend. This is a **personality disorder**. Not a bad day. A pattern.
 
-### Autism is not intellectual disability
+DSM lists ten, in three groups. Imagine a railway compartment at night, with ten passengers.
 
-```definition
-**Intellectual disability:** significant limits in **intellectual functioning** (reasoning, learning, problem solving; an IQ roughly below 70) **and** in everyday adaptive skills, starting in childhood.
-```
+**In the first corner: the strange ones. Cluster A, odd and eccentric.**
+One is sure that everybody wants to rob him (**paranoid**). One wants to be left alone and feels nothing for company (**schizoid**). One speaks of signs and hidden powers (**schizotypal**).
 
-Some autistic people also have intellectual disability; many have average or high intelligence. The two are **separate diagnoses** that can occur together. So using "autism spectrum disorder" and "intellectual disability" as the same thing is **incorrect** (APGCL 2023 Q68).
+**In the middle: the loud ones. Cluster B, dramatic and emotional.**
+One cheats at cards and is not sorry (**antisocial**). One loves you at nine and hates you at ten (**borderline**). One acts on a stage, and all must look (**histrionic**, from a word for **actor**). One tells how great he is (**narcissistic**).
 
-### Autism and EI tests
-
-Autistic people may feel emotions strongly but read others'' faces and tone differently, or find unwritten social rules hard. EI tests that assume a "typical" way of reading emotion can therefore give them low scores that do not reflect their effort, honesty or kindness (lesson 4). Many autistic adults prefer the term **neurodivergent**: a different way of thinking, not a broken one.
-
-## Personality disorders
-
-```definition
-**Personality disorder:** a **long-lasting, rigid** pattern of inner experience and behaviour that differs markedly from what the person''s culture expects, is **inflexible** across situations, starts by **adolescence or early adulthood**, and causes distress or problems in life.
-```
-
-The key word is **pattern**: not one bad day, but a way of thinking and relating that has lasted for years. DSM-5 lists **ten** personality disorders in **three clusters**. The cluster names describe how the people usually come across to others.
-
-| Cluster | Described as | Disorders | One line each |
-|---|---|---|---|
-| **A** | **odd, eccentric** | **paranoid** | constant distrust and suspicion of others |
-| | | **schizoid** | detached from relationships, little emotion shown |
-| | | **schizotypal** | odd beliefs and behaviour, discomfort in close relationships |
-| **B** | **dramatic, emotional, erratic** | **antisocial** | disregard for others'' rights, lying, no remorse |
-| | | **borderline** | unstable moods, self-image and relationships; fear of abandonment |
-| | | **histrionic** | excessive attention-seeking and dramatic emotion |
-| | | **narcissistic** | grandiose self-importance, need for admiration, lack of empathy |
-| **C** | **anxious, fearful** | **avoidant** | avoids people for fear of criticism or rejection; feels inadequate |
-| | | **dependent** | excessive need to be taken care of; clinging; cannot decide alone |
-| | | **obsessive-compulsive (OCPD)** | perfectionism, orderliness and control at the cost of flexibility |
+**By the door: the frightened ones. Cluster C, anxious and fearful** (APGCL 2023).
+One would love to talk but fears to be laughed at (**avoidant**). One cannot buy a cup of tea without asking his wife (**dependent**). One arranges the bags by size, and cannot sleep if one stands wrong (**obsessive-compulsive personality**).
 
 ![The three clusters of personality disorders](fig:gs1-clusters)
 
-```remember
-Memory trick: **A**, **B**, **C** = **W**eird, **W**ild, **W**orried. Cluster A odd (weird), Cluster B dramatic (wild), Cluster C **anxious and fearful** (worried) (APGCL 2023 Q63).
+**A**, **B**, **C**: **w**eird, **w**ild, **w**orried.
+
+### Look closer at borderline
+
+```example Pooja (AEGCL 2023)
+Pooja has unstable feelings with frequent changes of mood. She fears falling apart and losing control. She fears rejection. She has done dangerous, self-damaging things. For more than a year she has felt chronically empty. (dependent / avoidant / borderline / histrionic)
+:::given five signs
+:::find the disorder that explains **all** of them
+:::idea Three of the four options also fear or cling. Look for the sign that only one of them has.
+:::step Avoidant: fears rejection too, but keeps quiet and stays away.
+no dangerous acts ✗
+:::step Dependent: clings and lets others decide.
+no emptiness, no danger ✗
+:::step Histrionic: strong feelings, but as a show for others.
+does not hurt herself ✗
+:::step Borderline: everything stands on the **border** and may tip over: mood, love, the self.
+storm, fear of being left, self-damage, emptiness ✓
+:::answer **Borderline personality disorder**
+:::remember **Unstable + afraid of being left + hurts herself + empty = borderline.**
 ```
 
-### Borderline personality disorder in detail
+If you or somebody near you knows such a storm from inside, it can be treated, and a doctor is a good first step. A therapy called **DBT** was made for it. It teaches what this whole chapter teaches: to notice a feeling, to bear it, to handle it.
 
-Borderline is the disorder APSC described in a story (AEGCL 2023 Q38). Its signs:
+## The neighbours that are not personality disorders
 
-- **unstable emotions** with rapid mood changes, often within hours;
-- **intense fear of abandonment** and **rejection**;
-- unstable, intense relationships that swing between admiring and hating a person (black-and-white thinking again);
-- unstable sense of self;
-- **impulsive, risky, self-damaging** actions;
-- **chronic feelings of emptiness**;
-- intense anger; feeling of "falling apart" or losing control under stress.
+This is where the marks are lost. Three neighbours have confusing names.
 
-```example Pooja''s symptoms (AEGCL 2023 Q38)
-Pooja has unstable emotions with frequent mood changes, fears falling apart and losing control, fears rejection, has done dangerous and self-damaging things, and has felt chronically empty for over a year. Dependent, avoidant, borderline or histrionic?
-:::given
-Unstable mood, fear of rejection, self-damaging risk, chronic emptiness, more than a year.
-:::find
-The matching personality disorder.
-:::step Rule out Cluster C
-Dependent (clinging, needs others to decide) and avoidant (avoids people for fear of criticism) do not explain the risky acts or the mood swings.
-:::step Compare the two Cluster B options
-Histrionic is about attention-seeking and dramatic display; it does not centre on emptiness and self-damage.
-:::step Match the key signs
-Instability + fear of abandonment + self-damaging impulsivity + chronic emptiness = borderline.
-:::answer
-**Borderline personality disorder.**
-```
+**Schizophrenia.** The person hears voices that nobody else hears, and is sure of things that are not so. He has lost the **ground of reality**. That is not a way of being; it is a **psychotic** illness. So among *dependent, schizophrenic, avoidant, histrionic*, the one that is **not** a personality disorder is the **schizophrenic** (APGCL 2023). It only sounds like *schizoid* and *schizotypal*.
 
-### What is NOT a personality disorder
+**Bipolar disorder.** Weeks on the mountain, weeks in the valley, and between them quite normal times. It comes and goes, so it is a disorder of **mood**, not of personality.
 
-| Condition | What it is | Why it is not a personality disorder |
-|---|---|---|
-| **Schizophrenia** | a **psychotic** disorder: hallucinations (hearing voices), delusions (false fixed beliefs), disorganised thinking | it involves **loss of contact with reality**, not a personality style (APGCL 2023 Q59) |
-| **Bipolar disorder** | a **mood** disorder: episodes of depression and mania | episodes come and go; personality disorders are steady patterns |
-| **OCD** (obsessive-compulsive **disorder**) | an anxiety-related disorder: unwanted thoughts (obsessions) and repeated acts (compulsions) the person **wishes to stop** | different from **OCPD**, where the person sees their perfectionism as right |
-| **Dissociative identity disorder** | two or more distinct identities in one person | a **dissociative** disorder |
+**OCD.** A man washes his hands fifty times and **hates** it; he wants to stop. That is OCD. The passenger with the bags thinks that he is **right** and the others are untidy. That is the *personality* disorder with nearly the same name.
 
-```watchout
-Schizophrenia is a different illness from **schizoid** and **schizotypal** personality disorders, though the names look alike. "Schizo" options are a favourite trap.
-```
+And one old name. In old films a person has several persons in one body: *multiple personality disorder*. Doctors found that it is not really several persons, but one self that has come apart, **dissociated**, mostly after terrible things in childhood. So the name was changed to **dissociative identity disorder** (APGCL 2023).
+
+## Short summary for the exam
 
 ```remember
-**Multiple personality disorder** is the old name. Its present name is **dissociative identity disorder (DID)** (APGCL 2023 Q70). "Split personality" is a popular, not a medical, name.
+- **DSM**: American **Psychiatric** Association. Latest: **DSM-5-TR** (2022). WHO: ICD.
+- A disorder may or may not lead to a disability: **true**.
+- **Neurodevelopmental**: intellectual disability, autism spectrum, ADHD.
+- Autism: repeated movements, toys in a line, echolalia, flipping objects. **Spectrum** = differs in signs and severity. **Not** the same as intellectual disability.
+- Clusters: **A** odd, **B** dramatic, **C** anxious and fearful.
+- **Borderline**: unstable, fears rejection, self-damage, emptiness.
+- **Schizophrenia**: psychotic, not a personality disorder.
+- Multiple personality → **dissociative identity disorder**.
 ```
 
-### Personality disorders and EI
-
-Personality disorders often involve weak **self-regulation** (borderline, antisocial), weak **empathy** (narcissistic, antisocial) or fear that blocks social skill (avoidant, dependent). That is why EI training and therapies such as **dialectical behaviour therapy (DBT)**, built for borderline personality disorder, teach the same skills: noticing emotions, tolerating distress and managing relationships. Lesson 7 shows how **borderline** and **histrionic** patterns strain personal relationships.
-
-## How the exam asks it
-
-```remember
-- DSM: **American Psychiatric Association**; latest **DSM-5-TR (2022)**; WHO uses **ICD-11**.
-- A disorder may or may not cause a disability, depending on severity: **true**.
-- Neurodevelopmental: intellectual disability, **ASD**, **ADHD**, learning and communication disorders.
-- ASD signs: repetitive movements, lining up toys, **echolalia**, flipping objects, social difficulty. **Spectrum** = varied presentation and severity. Three levels of support. Asperger''s and PDD-NOS merged into ASD in DSM-5 (2013).
-- ASD and intellectual disability are **not** interchangeable.
-- Clusters: **A odd**, **B dramatic**, **C anxious and fearful**. Borderline: instability, fear of rejection, self-damage, emptiness.
-- Schizophrenia is **psychotic**, not a personality disorder. Multiple personality = **DID**.
-```
+**Typical APSC question:** Cluster C of the personality disorders is best described as (A) odd and eccentric (B) dramatic and emotional (C) anxious and fearful (D) erratic. Answer: (C). They sit by the door, frightened.
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-disorders') AND cs.slug = 'main'), 'gs1-clusters', '<svg xmlns="http://www.w3.org/2000/svg" width="800" viewBox="0 0 800 292">
 <rect x="30" y="20" width="220" height="230" rx="10" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.08" stroke-width="1.8"/>
@@ -1318,261 +954,198 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="400.0" y="276.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Not personality disorders: schizophrenia (psychotic), bipolar (mood), OCD, dissociative identity disorder</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-relationships'), 1, 'EQ and personal relationships', '## Why EQ decides how relationships go
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-relationships'), 1, 'EQ and personal relationships', '> Arjun comes home at nine. His wife Rima says, "You forgot the electricity bill. **Again.**"
+>
+> "I work the whole day!" he shouts. "And you? Can you not pay one bill?" Rima says nothing. She goes into the other room and shuts the door.
 
-Most quarrels between friends, couples, parents and children are not about the topic they seem to be about. A fight over who forgot to pay the electricity bill is really about feeling **unheard** or **taken for granted**. People with good EQ can see the feeling under the words, say their own feeling without attacking, and calm things down. That is why the syllabus has an item **"EQ and personal relationships"**.
+An engineer in the electricity company, and his own light may be cut. It is almost funny. But look: was this quarrel about a **bill**?
 
-## Start with yourself: intrapersonal EQ
+Hardly ever is a quarrel about what it seems to be about. Rima''s sentence meant, *"I feel alone with everything."* Arjun heard, *"You are a bad husband."* And his shout meant, *"I am so tired."* Three feelings were in the room, and nobody said one of them aloud.
 
-Your first relationship is with **yourself**. Gardner called this **intrapersonal intelligence**; Bar-On made **intrapersonal** his first composite scale (self-regard, emotional self-awareness, assertiveness, independence, self-actualization).
+## The first person you must understand is yourself
 
-Why does it come first? Because:
+Why did Arjun not say, "I am tired"? He did not know it. He only felt the heat. So the road to others begins **inside**: *intrapersonal*, as Gardner and Bar-On called it. If you do not notice that you are hurt, you will show anger, and the other person answers the anger.
 
-- if you do not notice that you are hurt, you may show it as anger, and your partner reacts to the anger, not the hurt;
-- if you have low self-regard, you may cling to people (fear of losing them) or push them away (fear of being found out);
-- if you cannot calm yourself, every small conflict grows.
+### What the others see and you do not
 
-So **self-awareness and self-regulation** are the base of every relationship skill, exactly as in Goleman''s order.
+Everybody in the house knows that Arjun is hungry when he shouts. Only Arjun does not. **Joe Luft and Harry Ingham** drew this as a window with four panes, the **Johari window** (**Jo** + **Hari**):
 
-## The Johari window: what others see
-
-**Joseph Luft and Harrington Ingham** (1955) drew the **Johari window** (from their first names, Joe + Harry) to show how self-knowledge and trust grow in a relationship:
-
-| | Known to self | Not known to self |
+| | I know it | I do not know it |
 |---|---|---|
-| **Known to others** | **Open** area (both see it) | **Blind** area (others see, you do not) |
-| **Not known to others** | **Hidden** area (you keep it private) | **Unknown** area (nobody sees it yet) |
+| **Others know it** | **open** | **blind** |
+| **Others do not know it** | **hidden** | **unknown** |
 
-Good relationships make the **open** area bigger in two ways: **self-disclosure** (sharing feelings shrinks the hidden area) and **feedback** (listening to how others see you shrinks the blind area). An EI-poor person has a large blind area: "I am not angry!", said loudly.
+"I am NOT angry!", he shouts. That is the blind pane. Between two people who trust each other, the **open** pane grows. From one side I **tell** something of myself. From the other side I **listen** when you tell me how I am.
 
-## Listening: empathy, sympathy and the traps
+## Listening without a shield
+
+When Rima speaks, Arjun already prepares his answer. He listens like a man in court: *where is the charge, where is my defence?* So he does not hear her.
+
+To listen **without defending yourself** is called **non-defensive listening**. And what makes it strong? Praise? Encouragement? They are good, but they are still *my* words. The strongest is to leave my chair for a moment and sit in yours: **empathy** (AEGCL 2023). If I really see it from your side, I have nothing left to defend.
 
 ```definition
-**Empathy:** understanding and sharing another person''s feelings **from their point of view**: feeling **with** them.
-**Sympathy:** feeling **for** someone, such as pity or concern, from **your own** position.
+**Empathy:** feeling **with** you, from your side. **Sympathy:** feeling sorry **for** you, from my side.
 ```
 
-Psychologists speak of three kinds of empathy: **cognitive** (I understand what you feel), **emotional** (I feel some of it with you) and **compassionate** (I am moved to help).
+What usually comes instead sounds kind:
 
-**Non-defensive listening** means listening without preparing a counter-attack or a defence. Goleman calls **empathy** its most powerful form (AEGCL 2023 Q30): when you truly try to see the other person''s view, you stop defending yourself, and they feel heard. Appreciation and encouragement are good, but they come from your side, not from entering theirs.
+- *"Oh, I know, with me it was even worse …"*: now we speak about **me**.
+- *"Just make a list!"*: a **repair**, before the hurt was heard.
+- *"It is not so bad."*: your feeling is **wrong**.
+- *"You should have …"*: a **judge**.
 
-Common listening traps that **feel** kind but are **not** empathy:
-
-| Trap | Sounds like | Why it fails |
-|---|---|---|
-| **Comparing** | "I know exactly how you feel; the same happened to me..." | turns the talk to **yourself** |
-| **Fixing** | "Just do this and it''ll be fine." | skips the feeling and rushes to advice |
-| **Minimising** | "It''s not a big deal." | tells them their feeling is wrong |
-| **Judging** | "You shouldn''t feel that way." | makes them defend themselves |
-
-Empathic listening sounds like: "That sounds really unfair. You were counting on that transfer." It **names the feeling** and the reason, and lets them continue.
-
-```example Which reply is empathy?
-Your friend says: "I failed the interview again. I''m useless." Choose the most empathic reply: (A) "Don''t worry, you''ll get the next one." (B) "I failed three interviews before I got my job." (C) "You sound really discouraged after working so hard for this." (D) "You should have prepared more."
-:::given
-Four replies: reassurance, comparison, naming the feeling, judgement.
-:::find
-The reply that understands the feeling from his point of view.
-:::step Remove the traps
-(A) minimises, (B) compares, (D) judges.
-:::step Check (C)
-It names his feeling (discouraged) and its reason (hard work). He feels understood.
-:::answer
-**(C).** Reassurance can come later, once he feels heard.
+```example Which answer is empathy?
+A friend says, "I failed the interview again. I am useless." (A) "Don''t worry, next time!" (B) "I failed three before I got mine." (C) "You worked so hard for this. You must be really down." (D) "You should have prepared more."
+:::given four kind or useful answers
+:::find the one that sits in his chair
+:::idea Ask of each sentence: about whom is it? And does it name what **he** feels?
+:::step (A) hurries past the feeling. (B) speaks about me. (D) judges.
+three doors shut
+:::step (C) names his feeling and its reason.
+the door is open
+:::answer **(C)**
+Comfort may come later, when he has been heard.
+:::remember **Name the feeling first. Advice can wait.**
 ```
 
-## Saying what you feel: assertiveness
+## Saying it so that it can be heard
 
-There are three ways to express a need:
+There are three ways to say what you need.
 
-| Style | Looks like | Result |
-|---|---|---|
-| **Passive** | stay quiet, give in, hint | resentment builds inside |
-| **Aggressive** | blame, shout, demand | the other person defends or attacks back |
-| **Assertive** | say your feeling and need **clearly and respectfully** | problem gets solved, respect stays |
+- **Passive:** Rima says nothing and shuts the door. The hurt stays inside and grows.
+- **Aggressive:** Arjun shouts. The other shouts back.
+- **Assertive:** clear **and** respectful.
 
-A simple assertive tool is the **"I" statement**: "**I feel** worried **when** you drive home late without calling, **because** I don''t know if you''re safe. **Could you** text me?" Compare "**You** never think about anyone!" The "you" sentence attacks the person; the "I" sentence describes your feeling and asks for an action.
+A small tool helps: begin with **I**, not with **you**. *"**You** never think of anything!"* is a stone. *"**I** feel alone when the bills are left to me. Could you take the electricity one?"* is a door.
 
-**Assertiveness** is a Bar-On subscale (intrapersonal). It is not aggression.
+Assertive is not half aggressive. It is a different road.
 
-## What destroys relationships: Gottman''s Four Horsemen
+## Four riders that end a marriage
 
-**John Gottman**, after studying thousands of couples in his "love lab", could predict divorce with high accuracy from four ways of fighting. He called them the **Four Horsemen**:
+**John Gottman** invited thousands of couples to a small flat with cameras and let them quarrel. After some years he looked: who is still together? He could tell it from four things, and called them the **Four Horsemen**, after the riders who bring the end of the world. They mostly come in this order:
 
-| Horseman | Means | Antidote |
-|---|---|---|
-| **Criticism** | attacking the person''s character ("You are so lazy") instead of the behaviour | complain gently with an "I" statement about the behaviour |
-| **Contempt** | mocking, eye-rolling, sneering: acting superior. Gottman''s **strongest predictor** of divorce | build a culture of appreciation and respect |
-| **Defensiveness** | making excuses, counter-blaming | accept responsibility for your part |
-| **Stonewalling** | shutting down, going silent, walking away | take a break to calm down (about 20 minutes), then come back |
+1. **Criticism.** Not "the bill was forgotten" but "**you are** careless".
+2. **Contempt.** The rolling eyes, the mocking smile. *I stand above you.* This is **the worst** of the four.
+3. **Defensiveness.** "And you? What about you?"
+4. **Stonewalling.** The shut door. Nobody answers any more.
 
-Notice that each antidote is an EI skill: self-regulation, empathy, honest self-awareness.
+Each has a cure, and you know them already: speak of the thing, not of the person; respect; "yes, that was my fault"; and for the stone wall, twenty minutes of quiet, **then come back**.
 
-Gottman also found that stable couples have about **five positive interactions for every negative one** during conflict (the **5:1 ratio**), and that they respond to each other''s small **"bids"** for attention ("Look at that bird!") instead of ignoring them.
+Good couples also quarrel. But for each bad moment they have about **five good ones**.
 
-## Compatibility and EQ
+## A sharp knife
 
-Two people can be compatible in different EQ areas:
+One more visitor comes to the house, a cousin. He is charming. He sees at once what everybody feels, and by evening he has borrowed money from three people.
 
-- **Self-awareness:** both can say what they feel and why.
-- **Self-management:** both can cool down before reacting.
-- **Social awareness:** both notice the other''s mood.
-- **Relationship management:** both can repair after a fight ("I''m sorry I shouted; can we try again?").
+He has a high EQ! So EQ is like a **knife**. It cuts bread, and it can cut a hand. When someone uses this skill to **manipulate**, to make you doubt your own memory (**gaslighting**), it is not love. So do not only ask, "How well does he understand me?" Ask also, "**What for?**"
 
-When one partner is high in an area and the other low, friction appears there: the high-awareness partner feels lonely ("you never notice when I''m upset"). EQ can be developed, so such gaps can be worked on (lesson 9).
+## What happens at Arjun''s house
 
-## Charm, charisma and the ethics of EQ
+After twenty minutes he knocks. "I forgot it. That was my fault," he says. "And I think you are tired of carrying this alone." There is a long silence. Then Rima says, "Did you eat something?"
 
-**Charm** (making people feel liked and at ease) and **charisma** (drawing and inspiring people) are partly **EQ skills**: reading what others feel and responding warmly. But EQ itself is **neutral**, like a knife. The same skill can be used to comfort or to **manipulate**.
-
-People high in the **Dark Triad** (narcissism, Machiavellianism, psychopathy; lesson 8) may read emotions well and use this to exploit others: flattery to get favours, guilt-tripping, **gaslighting** (making someone doubt their own memory). So in relationships we must ask not only "How well does this person read me?" but also "**Why** do they use that skill?" Good EQ in a relationship goes with **honest motives**, respect and **consent**.
-
-## When patterns make relationships hard
-
-Some personality patterns (lesson 6) show clearly in relationships:
-
-- **Borderline** pattern: intense fear of abandonment, idealising a partner then suddenly devaluing them, rapid mood swings: an example of **limited self-regulation**.
-- **Histrionic** pattern: constant need for attention, dramatic but shallow emotion, treating relationships as closer than they are.
-- **Dependent** pattern: clinging, cannot make decisions without the partner.
-- **Avoidant** pattern: wants closeness but avoids it for fear of rejection.
-
-Attachment research (**John Bowlby**, then Mary Ainsworth) adds that early bonds with caregivers shape our adult style: **secure**, **anxious**, **avoidant**. Secure attachment goes with higher EQ in relationships.
-
-## How the exam asks it
+## Short summary for the exam
 
 ```remember
-- Intrapersonal EQ (self-awareness, self-regard, self-regulation) is the base of relationships.
-- Johari window (Luft and Ingham): open, blind, hidden, unknown; grow the open area by disclosure and feedback.
-- Empathy = feeling **with**; sympathy = feeling **for**. Empathy is the most powerful form of **non-defensive listening**.
-- Comparing, fixing, minimising and judging are not empathy.
-- Assertive (clear and respectful) is not aggressive; use "I" statements.
-- Gottman''s Four Horsemen: criticism, **contempt** (worst), defensiveness, stonewalling; 5:1 positive to negative.
-- EQ is neutral: charm can serve manipulation (Dark Triad, gaslighting).
-- Borderline and histrionic patterns show limited self-regulation in relationships.
+- **Empathy** = the most powerful non-defensive listening. Feeling **with**; sympathy = feeling **for**.
+- Intrapersonal first: know your own feeling.
+- **Johari window** (Luft, Ingham): open, blind, hidden, unknown.
+- Assertive = clear and respectful; "I" sentences.
+- Gottman''s four: criticism, **contempt** (worst), defensiveness, stonewalling. Five good moments for each bad one.
+- EQ is a skill; it can also serve manipulation.
 ```
+
+**Typical APSC question:** The most powerful form of non-defensive listening is (A) empathy (B) appreciation (C) encouragement (D) none. Answer: (A).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-work'), 1, 'EI at work', '## Why EI matters at work
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-work'), 1, 'EI at work', '> Storm night. Four feeders are down. Two crews shout at each other over the radio. At the gate a man screams that his mother needs her oxygen machine. And in the control room sit two engineers with the same degree: Arjun and Dipankar.
 
-A power company runs on people as much as on machines: shift teams at a substation, linemen on poles in the rain, engineers meeting angry consumers after a long outage, officers coordinating with contractors and seniors. Goleman''s 1998 study of competency models in many organisations found that, for jobs at all levels, **emotional competencies** mattered more than pure technical skill or IQ in separating **star performers** from average ones, and the gap was widest in **leadership** roles. This lesson covers the syllabus item **"EI in the workplace"**.
+Everything that night needs relays and cables, and nothing that night is **only** about relays and cables. This lesson walks through the shift.
 
-## Hard skills, soft skills and competence
+## What the certificate shows, and what it does not
 
-```definition
-- **Hard skills:** technical, measurable skills that can be taught and tested: drawing a single-line diagram, relay setting, accounting, coding. They rely mainly on **IQ** and training.
-- **Soft skills:** people skills: communication, teamwork, empathy, conflict handling, leadership, adaptability. They rely much more on **emotional intelligence** (APGCL 2023 Q72).
-- **Competence:** the ability to do a job well: knowledge + skill + attitude, shown in action.
-```
+Both men know how to set a relay. That is a **hard skill**: you can learn it from a book and test it in an exam. It rests on IQ and training.
 
-A common saying in HR: hard skills get you the interview; soft skills get you the job and the promotion. The logic: once everyone in a group is technically qualified (all passed the same exam), technical skill no longer separates people. What separates them is how they work **with** people.
+But to calm the crews, to find a word for the man at the gate, to make tired people go out once more: these are **soft skills**. They rest much more on **emotional intelligence** (APGCL 2023).
 
-Goleman defined an **emotional competence** as "a learned capability based on emotional intelligence that results in outstanding performance at work". The word **learned** matters: competences are built on EI, and both can be developed.
+Why do they count so much at work? Because **everyone in that room has passed the same exam**. In hard skills they are all alike. What still separates them is the other thing. Goleman looked into many companies and found just that: the higher the post, the more it is EI that separates the stars from the others.
 
-## The 360-degree rating
+## The man at the gate
 
-```definition
-**360-degree rating (multi-rater feedback):** a rating of a person by **everyone around them** in the organisation: the boss above, colleagues beside, juniors below, sometimes customers outside, and the person themselves.
-```
+Dipankar goes out. The man is at the **peak of his rage**. In him the alarm is ringing, the low road is open; no argument can reach him now.
 
-Why "360 degrees"? Because the feedback comes from **all directions**, a full circle (AEGCL 2023 Q43). It is not done "every day of the year" and does not have "360 components".
+First Dipankar keeps **himself** calm. Then he says, "Your mother. Of course. How many hours does the battery last?" The man stops. Somebody has heard him. Only after that comes the plan: a small generator from the store.
 
-Why use it for EI? Because self-report can be faked or blind (lesson 4). Your juniors know better than you whether you lose your temper. Goleman and Boyatzis''s **ESCI** and the **Genos** multi-rater form both use it.
+Goleman wrote: *"If the test of social skill is the ability to calm distressing emotions in others, then handling someone at the peak of rage is perhaps the ultimate measure of mastery."* **True** (AEGCL 2023). For it needs all the skills at once.
+
+## Which voice does a leader need?
+
+Meera arrives. Watch how she changes her voice in one night. Goleman described six **leadership styles**:
+
+- **11 PM.** *"Crew one, feeder 2. Crew two, feeder 4. Now."* → **Commanding.** In a fire nobody wants a discussion.
+- **2 AM.** *"By sunrise the hospital line stands. Come with me."* → **Visionary.** Show where we are going.
+- **4 AM.** *"I climb this one myself. Keep up."* → **Pacesetting.** Good with a few strong people, tiring for the rest.
+- **7 AM.** Tea for all. *"You were great. Sit down."* → **Affiliative.** People first.
+- **Next day.** *"What do **you** think we should change?"* → **Democratic.**
+- **Next week, alone with Arjun.** *"Let us look at how you spoke on the radio."* → **Coaching.**
+
+No style is good or bad in itself. But if somebody **commands** or **races** every day, the air in the room becomes thick. The best leaders **change** their voice, and to know when, you need EI.
+
+## How do we find out how Arjun really is?
+
+On the form Arjun wrote, "I stay calm." You know him. So they ask the people **all around** him: Meera above, Dipankar beside, the linemen below, the consumers outside, and himself. A full circle has **360 degrees**. So this is a **360-degree rating** (AEGCL 2023). It has nothing to do with 360 days or 360 questions.
 
 ![A 360-degree rating gathers feedback from all around the person](fig:gs1-360)
 
-## Goleman''s six leadership styles
+## The smile that is part of the salary
 
-In "Leadership That Gets Results" (Harvard Business Review, 2000) and *Primal Leadership* (2002), Goleman described six styles. Each uses different EI competences and suits a different situation.
+At the complaint window sits Nirmali. From ten to five people shout at her, and she smiles. The sociologist **Arlie Hochschild** saw the same with air hostesses: they are not only paid to bring tea. They are paid to **feel friendly**, or to look so. She called it **emotional labour**.
 
-| Style | In one line | Works best when | EI it draws on | Effect on climate |
-|---|---|---|---|---|
-| **Visionary (authoritative)** | "Come with me." | a new direction is needed | self-confidence, empathy | most strongly **positive** |
-| **Coaching** | "Try this." | helping people grow | developing others, empathy | positive |
-| **Affiliative** | "People come first." | healing rifts, motivating in stress | empathy, building bonds | positive |
-| **Democratic** | "What do you think?" | building agreement, getting ideas | teamwork, communication | positive |
-| **Pacesetting** | "Do as I do, now." | a highly skilled team needs quick results | drive to achieve | often **negative** if overused |
-| **Commanding (coercive)** | "Do what I tell you." | a crisis, a turnaround | drive, self-control | **negative** if overused |
+There are two ways to do it. You can put the smile on like a mask: **surface acting**. It costs strength, every hour. Or you can look for something that makes it true, "this old man is frightened, not bad": **deep acting**. That costs less.
 
-Goleman''s point: the best leaders are not stuck in one style; they **switch** as the situation needs, which itself needs self-awareness and empathy.
+If the mask stays on too long, there comes **burnout**. **Christina Maslach** found three signs: you are empty (**emotional exhaustion**), people become things to you (**depersonalisation**), and "nothing I do is of use" (**reduced accomplishment**).
 
-```example The right style in a crisis
-A major grid disturbance has blacked out half the district at midnight. Crews are confused and arguing about what to restore first. Which style should the shift-in-charge use for the next hour, and which style later when the team is upset about the night''s mistakes?
-:::given
-First: an emergency needing quick, clear orders. Later: hurt feelings and blame in the team.
-:::find
-A style for each moment.
-:::step During the emergency
-Clear, quick direction is needed: **commanding** works in a real crisis.
-:::step Afterwards
-People feel blamed and tired: **affiliative** (people first) heals the rift; then **coaching** to learn from mistakes.
-:::answer
-**Commanding** in the crisis, **affiliative** afterwards. Using commanding every day would kill morale.
+## A quarrel in the crew room
+
+Crew one and crew two both want the new truck. Five ways:
+
+*I take it* (**competing**). *All right, you take it* (**accommodating**). *Let us not talk about it* (**avoiding**). *One week you, one week we* (**compromising**). *What do you need it for? The ladder? We need only the winch!* (**collaborating**): they talk about the need behind the wish, and both are content. It takes the most EI.
+
+## Three dark rooms
+
+Not everyone is only clumsy, like Arjun. In the office there is one who takes Dipankar''s report and puts his own name on it, spreads small lies between two friends, and sleeps very well.
+
+**Paulhus and Williams** found that three dark traits often live in one house, the **Dark Triad** (AEGCL 2023). (**Paul''s house**, a dark house with three rooms, **N, M, P**.)
+
+- **Narcissism:** *I am the greatest.* From Narcissus, who fell in love with his own picture in the water.
+- **Machiavellianism:** *People are chess pieces.* After Machiavelli, who wrote for princes how to keep power.
+- **Psychopathy:** *You cry? Why should I care?* No pity, no guilt.
+
+Some add a fourth room, **sadism**, joy in another''s pain. Then it is the **Dark Tetrad** (*tetra*, four).
+
+```example Traits or acts? (AEGCL 2023)
+The Dark Triad traits include (A) narcissism, psychopathy and Machiavellianism (B) mistrust, masochism and depression (C) gaslighting, manipulation and aggression (D) pathological lying, secretive and apathy.
+:::given three *traits*
+:::find the right three
+:::idea (C) looks good, for such people do these things. But is *manipulation* what somebody **is**, or what he **does**?
+:::step Things that they do.
+gaslighting, manipulation, aggression ✗
+:::step What they are: the three rooms.
+N, M, P ✓
+:::answer **(A)**
+:::remember **Paul''s house: N, M, P.**
 ```
 
-## Social skill at its peak
-
-Goleman wrote: "If the test of social skill is the ability to calm distressing emotions in others, then handling someone at the peak of rage is perhaps the ultimate measure of mastery." This statement is **true** (AEGCL 2023 Q40). Why the "ultimate" test? Because an enraged person is in an amygdala hijack: logic does not reach them. You must first stay calm yourself (self-regulation), then show you understand (empathy), and only then lead them back to reason (social skill). All EI skills are needed at once.
-
-Goleman also notes that small acts like **remembering people''s names**, listening fully and smiling back are **empathy in action**: they tell the other person "you matter".
-
-## Emotional labour
-
-Sociologist **Arlie Hochschild** (*The Managed Heart*, 1983) noticed that flight attendants are paid not only to serve drinks but to **show cheerful emotions** whatever they feel. She called this **emotional labour**: managing your feelings and expressions as **part of the job**. Two ways to do it:
-
-- **Surface acting:** faking the expected emotion (a forced smile) while feeling something else. Over time it leads to stress and **burnout**.
-- **Deep acting:** trying to actually feel the expected emotion, for example by seeing the situation from the customer''s side. Less draining.
-
-**Burnout** (Christina Maslach) has three signs: **emotional exhaustion**, **depersonalisation** (cynicism, treating people as objects) and a feeling of **reduced accomplishment**. Higher EI protects against burnout, because people who understand and regulate their feelings cope with emotional labour better.
+## Short summary for the exam
 
 ```remember
-EI and **well-being** are positively linked (Zeidner and others): people with higher EI tend to report better mental health, life satisfaction and lower stress.
+- **Soft skills** rest on EI. Hard skills on IQ and training.
+- **360-degree rating** = feedback from all around the person.
+- Calming someone at the peak of rage = the ultimate measure of social skill: **true** (Goleman).
+- Six styles: visionary, coaching, affiliative, democratic; pacesetting and commanding only now and then.
+- Emotional labour (Hochschild): surface acting, deep acting. Too long: burnout.
+- **Dark Triad**: narcissism, Machiavellianism, psychopathy.
 ```
 
-## Conflict at work
-
-The **Thomas-Kilmann** model gives five ways to handle conflict, based on how much you care about your own goal (assertiveness) and about the other''s (cooperativeness):
-
-| Style | Your goal | Their goal | Example |
-|---|---|---|---|
-| **Competing** | high | low | "We do it my way." |
-| **Accommodating** | low | high | "Fine, do it your way." |
-| **Avoiding** | low | low | "Let''s not discuss it." |
-| **Compromising** | medium | medium | "Let''s split the difference." |
-| **Collaborating** | high | high | "Let''s find a way that meets both our needs." |
-
-**Collaborating** needs the most EI: you must understand the other''s real need (empathy) and stay calm long enough to find a solution that works for both.
-
-## Toxic traits at work: the Dark Triad
-
-```definition
-**Dark Triad** (Delroy Paulhus and Kevin Williams, 2002): three socially harmful personality traits:
-- **Narcissism:** grandiose self-love, need for admiration, sense of entitlement.
-- **Machiavellianism** (after Niccolò Machiavelli, *The Prince*): cold **manipulation**, cynicism, "the end justifies the means".
-- **Psychopathy:** lack of empathy and guilt, impulsivity, thrill-seeking.
-```
-
-These traits can be **toxic** in the workplace: taking credit for others'' work, bullying, manipulation, unethical risks (AEGCL 2023 Q48). Adding **everyday sadism** (enjoying others'' pain) gives the **Dark Tetrad**.
-
-```watchout
-Gaslighting, manipulation and aggression are **behaviours**, not the names of the three traits. The Dark Triad is exactly **narcissism, Machiavellianism, psychopathy**.
-```
-
-A person high in the Dark Triad can still score high on some EI measures (reading others), which shows again that EI is a **skill** whose value depends on **motives** (lesson 7).
-
-## EI in teams
-
-Vanessa Druskat and Steven Wolff found that teams, like people, have **group emotional intelligence**: norms of trust, a sense of group identity, and belief in the team''s effectiveness. A team of individually bright people with poor group norms often performs worse than a team of average people who trust one another.
-
-## How the exam asks it
-
-```remember
-- Soft skills rely on **EI**; hard skills on IQ and training.
-- Emotional competence = a **learned** capability based on EI that gives outstanding work performance (Goleman).
-- **360-degree rating** = feedback from **all around** the person (boss, peers, juniors, customers).
-- Goleman''s six styles: visionary, coaching, affiliative, democratic (positive); pacesetting, commanding (negative if overused).
-- Calming someone at the peak of rage = the **ultimate test of social skill** (true).
-- Emotional labour (Hochschild): surface and deep acting; burnout (Maslach).
-- Dark Triad: **narcissism, Machiavellianism, psychopathy**; plus sadism = Dark Tetrad.
-```
+**Typical APSC question:** A 360-degree rating is (A) used every day of the year (B) made of 360 parts (C) feedback from everyone around the person (D) an arithmetic scale. Answer: (C).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-work') AND cs.slug = 'main'), 'gs1-360', '<svg xmlns="http://www.w3.org/2000/svg" width="760" viewBox="0 0 760 412">
 <rect x="310" y="172" width="140" height="56" rx="10" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.08" stroke-width="1.8"/>
@@ -1605,205 +1178,150 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <text x="380.0" y="396.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">360-degree rating: feedback from every side of the person, not only from the boss</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-improving'), 1, 'Improving your emotional intelligence', '## Can EI really be improved?
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-improving'), 1, 'Improving your emotional intelligence', 'Almost a year has gone since the door banged. Arjun shouts less. How did he do it? Was it talent? Was it a course?
 
-Most EI writers say **yes**, and this is a favourite exam idea ("EI is learned; EQ can be developed and enhanced"). The logic comes from the brain:
+There **was** a course, by the way. One day, a hall, tea and biscuits, 80 slides. Everybody understood everything. On Tuesday all was as before.
 
-- The brain changes with practice: this is **neuroplasticity**. Each time you pause before reacting, the link between the prefrontal cortex (the "manager") and the amygdala (the "alarm") gets a little stronger, like a path in grass that becomes clearer the more it is walked.
-- Emotional habits were **learned** in childhood from parents, school and friends. What was learned can be **relearned**.
-- Bar-On found that EQ scores tend to **rise with age** up to middle life: experience teaches emotional skills.
+## Why did the course not work?
 
-IQ, in contrast, is fairly stable after childhood, and personality changes only slowly. That is why Bradberry and Greaves say IQ and personality are mostly fixed, while EQ is the part of a person that can grow most.
+Can you learn to swim from slides? The top floor of the brain, the thinking one, learns from **words**. But the shout does not live on the top floor. It lives one floor below, and down there one learns only by **doing it, again and again**.
 
-This lesson covers the syllabus item **"Improving your emotional intelligence"**.
+The good news is that this floor does learn. Walk across a meadow once, and the grass stands up again. Walk every day, and there is a path. In the brain this is called **neuroplasticity**. Every time Arjun waits two seconds, the path from "Wait!" to the alarm becomes a little wider. That is why people say: IQ is nearly fixed, **EQ can grow**. Bar-On even found that it rises with the years.
 
-## Goleman''s three steps
+## What Meera did instead
 
-Goleman''s practical advice for building EI at work:
+She used **Goleman''s** three steps, though she never called them so.
 
-1. **Assessment:** find out where you stand, ideally with a **360-degree** rating, because self-report is blind to your blind spots.
-2. **Pick the skill:** choose the one competence that most needs work (for example, listening without interrupting).
-3. **Practise with feedback:** practise it in real situations, many times, over months, with someone who tells you how you did.
+1. **Where do you stand?** Not only in your own eyes: a **360-degree** look. The linemen wrote, "He is fair, but he interrupts."
+2. **Take one thing.** Not "be a better man". Only: **do not interrupt**.
+3. **Practise, with somebody who tells you.** For months. After each meeting Dipankar held up fingers under the table: three interruptions. Two. None.
 
-Why months? Because emotional habits live in the limbic brain, which learns by **repetition and motivation**, not by reading. A one-day lecture changes knowledge (neocortex) but rarely changes behaviour. Goleman warned that much company EI training fails for this reason.
+And why did Arjun go on with it? Not because of the list of his faults. Meera had asked him once, "What kind of engineer do you want your son to see?" **Richard Boyatzis** says that this is the real beginning. First comes the picture of who I **want to be** (the **ideal self**). Then who I am now (the **real self**). Then the plan, the practice, and people who hold on to me. A dream pulls longer than a complaint pushes.
 
-## Boyatzis''s intentional change theory
+## His toolbox
 
-**Richard Boyatzis** explained lasting change as five "discoveries":
+Open it. Most of the tools you have already met in the story.
 
-1. **The ideal self:** who do I want to be? (a vision that motivates)
-2. **The real self:** who am I now? (strengths and gaps, from honest feedback)
-3. **A learning agenda:** a plan to build on strengths and close gaps
-4. **Experimenting and practising** the new behaviour until it becomes natural
-5. **Trusting relationships** that support each step (coaches, mentors, friends)
+**To notice (self-awareness).**
+*"I feel bad"* is fog. *"I am ashamed, and a little envious"* is a map. When you put the right **name** on a feeling, the alarm really becomes quieter: **name it to tame it** (in books, *affect labelling*). And the body tells you early: hot ears, tight jaw. Arjun also wrote three lines every evening. After a month he saw it: *I shout on days when I did not eat.*
 
-The key insight: change starts from a positive **dream**, not from a list of faults. People keep working on what excites them.
+**To hold (self-management).**
+The hijack is over quickly. Whoever wins **a few seconds** wins. Breathe out slowly; that switches on the brake of the body. **STOP**: **S**top, **T**ake a breath, **O**bserve, **P**roceed. Then the new frame: *"She attacks me"* → *"She caught it in time."*
 
-## Skills by area
+Can one really learn to wait? In about 1970 **Walter Mischel** put a **marshmallow** before small children. *"You may eat it. But if you wait till I come back, you get two."* Some waited: they could **delay gratification**, put off a small joy now for a bigger one later. How? They did not have an iron will. They had **tricks**: they turned away, they sang, they sat on their hands. And tricks can be learnt.
 
-Here are the main ways to build each part of EI. Notice they follow Goleman''s four domains.
+**Mindfulness** trains the same thing in quiet times: to see a feeling come and go, like a train that you do not have to get into. **Jon Kabat-Zinn** brought it into hospitals.
 
-### 1. Self-awareness
+**To see others (social awareness).** Listen to understand, not to answer. And before a hard talk: write down how it looks from the other chair.
 
-- **Name the emotion precisely.** "I feel bad" is vague; "I feel embarrassed and a little jealous" is precise. Research on **affect labelling** shows that simply **putting a feeling into words** calms the amygdala: "**name it to tame it**". Building a large emotion vocabulary helps.
-- **Notice the body.** Tight jaw, hot face, fast heart are early signs of anger. Catching them early gives you time.
-- **Keep a journal.** Write what happened, what you felt and what you did. Patterns appear ("I always snap on Monday mornings after the review").
-- **Ask for feedback.** Shrink the blind area of the Johari window (lesson 7).
+**To handle it together (relationship management).** "I" sentences. Repair quickly: *"I was loud. I am sorry. Shall we try again?"*
 
-### 2. Self-management
+## When it all runs by itself
 
-- **Pause before reacting.** An amygdala hijack peaks fast. Wait a few seconds, breathe slowly, or count to ten before you answer. Slow breathing activates the **parasympathetic** ("rest and digest") system, the opposite of fight-or-flight.
-- **The STOP method:** **S**top, **T**ake a breath, **O**bserve what you feel and think, **P**roceed with a choice.
-- **Reframe** (lesson 1): change the belief (B) to change the consequence (C). "My boss is attacking me" becomes "My boss is under pressure from the head office".
-- **Delay gratification.** In **Walter Mischel''s marshmallow test** (Stanford, around 1970), young children could eat one marshmallow now or wait and get two. Children who could wait used tricks like looking away or singing. Goleman used this to show that **impulse control** is a learnable EI skill linked to later success.
-- **Mindfulness.** Paying calm attention to the present moment without judging it. **Jon Kabat-Zinn''s** mindfulness-based stress reduction (MBSR) is the best-known programme. It trains you to observe a feeling instead of being swept away by it.
+> One night a transformer fails. Arjun works for four hours and does not look at the clock once. He hears everybody, forgets nothing, and at the end he is surprised that it is morning.
 
-### 3. Social awareness
+**Csikszentmihalyi** called this **flow**: the task is just as hard as you are good. If it is too easy, you are bored; if it is too hard, you are afraid. Goleman saw in it emotional intelligence at its best: the feelings are not held back any more, they **pull the cart**.
 
-- **Listen to understand, not to reply.** Avoid the traps of comparing, fixing, minimising and judging (lesson 7).
-- **Read non-verbal signals:** face, posture, tone, what is *not* said.
-- **Take the other''s view:** before a hard conversation, write down how the situation looks from their side.
+## Why not begin in school?
 
-### 4. Relationship management
+If all this can be learnt, why wait till thirty? In many schools children now learn it like reading: **social and emotional learning**. An American group, **CASEL**, names five things: self-awareness, self-management, social awareness, relationship skills, and responsible decisions. Delhi''s schools began a **Happiness Curriculum** in 2018.
 
-- Use **"I" statements** and assertive (not aggressive) language.
-- **Repair quickly** after a conflict: "I spoke harshly; I''m sorry. Can we try again?"
-- **Give specific, timely praise** and feedback.
-- Practise **collaborating** in conflict (lesson 8).
+## Now you
 
-### Motivation and flow
-
-**Mihaly Csikszentmihalyi** described **flow**: the state of being fully absorbed in a task, when the challenge matches your skill. Goleman saw flow as "emotional intelligence at its best": emotions are not just controlled but fully channelled into the task. Choosing tasks slightly above your current skill, with clear goals, makes flow more likely.
-
-## EI in schools: social and emotional learning
-
-**Social and emotional learning (SEL)** teaches EI skills in schools. The US organisation **CASEL** (Collaborative for Academic, Social, and Emotional Learning, co-founded in 1994 with Goleman''s support) lists **five core competencies**: **self-awareness, self-management, social awareness, relationship skills, responsible decision-making**. In India, the **Happiness Curriculum** of Delhi government schools (2018) and NEP 2020''s focus on socio-emotional learning follow the same idea.
-
-## Worked situation questions
-
-```example The irritating colleague
-Every time Nirmali presents in a meeting, her colleague Bikash interrupts. She feels her face heat up and wants to snap at him. What is the most emotionally intelligent action?
-:::given
-Rising anger (body signs), urge to snap, a repeating pattern.
-:::find
-The response with the best EI.
-:::step In the moment
-Notice the body signs (self-awareness), take a breath and finish her point calmly (self-management).
-:::step After the meeting
-Speak to Bikash privately with an "I" statement: "I feel I lose my flow when I''m interrupted. Could you hold your questions till I finish?" (relationship management).
-:::answer
-**Pause and stay calm in the meeting, then raise it privately and assertively.** Snapping in public (aggressive) and saying nothing for months (passive) are both weak options.
+```example In the meeting
+Whenever Nirmali speaks in a meeting, her colleague Bikash interrupts. Today she feels her face getting hot. (A) She snaps at him before all. (B) She says nothing, and is angry for weeks. (C) She breathes, finishes her sentence, and afterwards says to him alone, "I lose my thread when I am interrupted. Could you wait till I finish?" (D) She complains to the boss.
+:::given a hot face, and it happens again and again
+:::find the wisest step
+:::idea Two moments, two tools: **now** she must hold; **later** she must speak.
+:::step Now: she notices the heat and wins a few seconds.
+self-awareness, self-management
+:::step Later, alone, with an "I" sentence and a clear wish.
+assertive
+:::step (A) is aggressive, (B) passive, (D) goes past the man.
+✗
+:::answer **(C)**
+:::remember **Hold it now, say it later, say it with *I*.**
 ```
 
-```example A failed exam
-Dipankar fails the APSC prelims by two marks and decides "I''m just not good enough; I''ll never pass." Which EI technique helps most, and what would it sound like?
-:::given
-An event (failed by two marks) and a harsh belief ("never").
-:::find
-A technique and an example of it.
-:::step Spot the problem
-The belief, not the event, is causing despair (Ellis''s ABC).
-:::step Apply reframing
-"I came within two marks. My preparation works; I need to fix the weak sections."
-:::answer
-**Cognitive reframing** (with resilience, Stoltz''s adversity quotient). He keeps the same event but changes its meaning.
+```example Two marks short
+Dipankar''s brother misses the APSC prelims by two marks. "I am not good enough. I will never pass." What helps most?
+:::given what happened: two marks. What he believes: *never*
+:::find the tool
+:::idea Ellis''s ABC. The event cannot be changed. Look for the belief.
+:::step Is *never* true?
+no; that is the black-and-white child speaking
+:::step A new frame with the same facts.
+"I was two marks away. The way is right. Two weak topics are left."
+:::answer **Cognitive reframing**
+:::remember **Do not fight the fact. Change the frame.**
 ```
 
-```example Choosing the training plan
-A company wants to raise its engineers'' EI. Option P: one-day lecture on EI theory for everyone. Option Q: a 360-degree assessment, then each engineer picks one skill and practises it for three months with a coach. Which works better, and why?
-:::given
-P changes knowledge in a day. Q follows assessment, one skill, practice and feedback.
-:::find
-The better plan with the reason.
-:::step Recall how emotional habits change
-By repetition, motivation and feedback over time (Goleman, Boyatzis).
-:::answer
-**Option Q.** It follows Goleman''s three steps; a lecture alone rarely changes emotional behaviour.
-```
+## The review meeting, one year later
 
-## How the exam asks it
+> "Arjun," says Meera, "the setting on feeder 7 was wrong."
+>
+> Heat rises into his face. He knows it by now. *Hello, old friend.* He breathes out. "Show me, please," he says.
+>
+> The door does not bang.
+
+## Short summary for the exam
 
 ```remember
-- EI can be learned: **neuroplasticity**; EQ rises with age (Bar-On).
-- Goleman''s steps: **assessment**, pick one skill, **practice with feedback** over months.
-- Boyatzis: ideal self, real self, learning agenda, practice, supportive relationships.
-- Name it to tame it (affect labelling); pause and breathe; STOP; reframing; journaling; mindfulness (Kabat-Zinn).
-- Marshmallow test (Mischel): delay of gratification, impulse control.
-- Flow (Csikszentmihalyi): EI at its best.
-- SEL and CASEL''s five competencies: self-awareness, self-management, social awareness, relationship skills, responsible decision-making.
+- EQ can grow (**neuroplasticity**), IQ hardly.
+- Goleman: assess (360), pick **one** skill, practise with feedback for months. A lecture alone changes little.
+- Boyatzis: begin with the person you want to be.
+- Name it to tame it. Pause. STOP. New frame. Mindfulness (Kabat-Zinn).
+- Marshmallow (Mischel): to wait can be learnt. Flow (Csikszentmihalyi).
+- CASEL: five skills for schools.
 ```
+
+**Typical question:** A company wants better EI in its team: (A) a one-day lecture (B) a 360-degree look, one skill each, three months of practice with a coach. Answer: (B).
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-chapter-summary'), 1, 'Short revision: emotional intelligence', '## Short revision: emotional intelligence in one page
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ei-chapter-summary'), 1, 'Short revision: emotional intelligence', 'The last look before the exam. Every line belongs to a scene. If a name does not come, go back to its scene.
 
-Read the lessons first; this page is for the last days before the exam.
+## The year in one breath
 
-### Emotions and the brain
+The door bangs (**hijack**) · by the river (**amygdala**, **hippocampus**, **reframing**) · "What does Dipankar have?" (**the models**) · Bhaskar-da checks the meter (**reliable, valid**) · the two relatives (**IQ, OCEAN**) · Rupam and the night train (**autism, clusters**) · the electricity bill (**empathy**) · the storm night (**soft skills, 360, Dark Triad**) · the door does not bang (**practice**).
 
-| Idea | Remember |
+## Who said what
+
+| The scene | The name |
 |---|---|
-| Mood | low intensity, long, no clear cause (emotion = strong, short, clear cause) |
-| Basic emotions | Ekman 6 (faces); Plutchik 8 (wheel) |
-| Theories | James–Lange body first; Cannon–Bard together (thalamus); Schachter–Singer arousal + label; Lazarus appraisal |
-| Triune brain | **Paul MacLean**: reptilian, limbic (emotional), neocortex |
-| Limbic core | **amygdala** (emotional flavour, alarm) + **hippocampus** (dry facts) |
-| Amygdala hijack | Goleman''s term; LeDoux''s low road; strong + sudden + regret |
-| Homeostasis | steady **internal body environment** (Cannon) |
-| Threat responses | fight, flight (Cannon), freeze, **fawn** |
-| Selye GAS | alarm, resistance, exhaustion; eustress and distress |
-| Emotional mind | **categorical** (black and white) thinking |
-| Reframing | new view of the same event; ABC model (Ellis) |
-| AQ | adversity quotient, resilience, **Stoltz** (CORE) |
-| Quotient | an **amount** |
+| people skills are also cleverness, 1920 | **Thorndike** |
+| a garden of many kinds, *Frames of Mind* | **Gardner** |
+| first scientific meaning, 1990; four steps; MSCEIT | **Salovey and Mayer** |
+| *sine qua non* of leaders; performance; the hijack; peak of rage | **Goleman** |
+| me, you, pressure, change, mood; EQ-i | **Bar-On** |
+| my own picture of myself; TEIQue | **Petrides** |
+| Monday at ten, the workplace: **Genos** | **Palmer and Stough** |
+| read, gym, dive, gold | **Cooper and Sawaf** |
+| IQ + EQ + the missing piece, personality | **Bradberry and Greaves** |
+| "EI is learned"; it can be polished | **Glossop and Mitchell** |
+| body jumps first | **James and Lange** |
+| fight or flight; homeostasis | **Cannon** |
+| three floors; the limbic one feels | **MacLean** |
+| hot intelligence = emotional well-being | **Mayer** |
+| bouncing back; adversity quotient | **Stoltz** |
+| the dark house N, M, P | **Paulhus and Williams** |
 
-### Models of EI
+## What is easily mixed up
 
-| Model | People | EI is | Test |
-|---|---|---|---|
-| Ability | Mayer, Salovey, Caruso | mental ability; 4 branches: perceive, use, understand, **manage** | **MSCEIT**: right and wrong answers |
-| Trait | **Petrides** | emotional self-perceptions in personality | TEIQue (self-report) |
-| Mixed | **Goleman**, **Bar-On** | abilities + **personality traits** | ESCI (360), EQ-i |
-| Genos | **Palmer, Stough** (Swinburne) | **workplace** behaviour | Genos EI, 70 items |
-
-- EI: Salovey and Mayer **1990**; Goleman **1995**; Goleman: EI is the **sine qua non** of leadership; EI is **multifactorial** and **learned** (Glossop and Mitchell; Bar-On).
-- Goleman: self-awareness, self-regulation, motivation, empathy, social skills; 4 domains.
-- Bar-On (coined EQ): **intrapersonal, interpersonal, stress management, adaptability, general mood**.
-- Genos: authenticity, self-management, **positive influence**, self-awareness, awareness of others, emotional reasoning.
-- Cooper and Sawaf: **literacy, fitness, depth, alchemy**. Bradberry and Greaves: IQ + EQ + **personality**.
-
-### Measures and criticism
-
-- Reliable = consistent; valid = measures what it claims. **Reliable but not valid is possible.**
-- EI is measured by ability tests, self-report, 360-degree ratings; **not projective tests**.
-- Criticisms: faking, poor self-knowledge, knowledge not behaviour, conformity in consensus scoring, overlap with Big Five, little extra prediction, misuse in hiring; Locke: not an intelligence.
-
-### Intelligence and personality
-
-- IQ = MA ÷ CA × 100; fluid falls, crystallised rises (Cattell).
-- **Hot intelligence** = information about **emotional well-being** (Mayer).
-- Gardner, *Frames of Mind*: dancer = **bodily-kinesthetic**.
-- Big Five = **OCEAN**.
-
-### Disorders
-
-- DSM: **American Psychiatric Association**; latest **DSM-5-TR** (2022); WHO: ICD-11.
-- Disorder may or may not cause disability: **true**.
-- Neurodevelopmental: intellectual disability, ASD, ADHD.
-- ASD: repetitive movements, lining up toys, echolalia; **spectrum = varied presentation and severity**; not the same as intellectual disability.
-- Clusters: A odd, B dramatic, **C anxious and fearful**. Borderline: instability, fear of rejection, self-damage, emptiness.
-- **Schizophrenia** is not a personality disorder. Multiple personality = **DID**.
-
-### Relationships, work, improving
-
-- **Empathy** = feeling with; the most powerful **non-defensive listening**. Sympathy = feeling for.
-- Gottman: criticism, **contempt**, defensiveness, stonewalling.
-- **Soft skills** rely on EI. **360-degree** = feedback from all around.
-- Calming someone at the peak of rage = ultimate test of social skill: **true**.
-- Goleman''s six styles: visionary, coaching, affiliative, democratic, pacesetting, commanding.
-- **Dark Triad**: narcissism, Machiavellianism, psychopathy.
-- Improving EI: assessment, one skill, practice with feedback; name it to tame it; pause; reframe; mindfulness.
+- **Mood**: low, long, no clear cause. **Emotion**: strong, short, with a cause.
+- **Amygdala**: flavour, alarm. **Hippocampus**: dry facts. Together they are the core of the limbic system.
+- Fight, flight, freeze, **fawn**. Black and white = **categorical** thinking.
+- **Ability** = right and wrong answers. **Trait** = you tick about yourself. **Mixed** = abilities + personality traits (Goleman, Bar-On).
+- EI is **multifactorial**. *Quotient* = **an amount**.
+- **Reliable but not valid** is possible. EI uses **no** projective tests.
+- Dancer = **bodily-kinesthetic**. Big Five = **OCEAN**.
+- **DSM-5-TR**, American **Psychiatric** Association. A disorder may or may not bring a disability.
+- **Neurodevelopmental**: intellectual disability, autism, ADHD. **Spectrum** = differs in signs and severity. Autism ≠ intellectual disability.
+- **A** odd, **B** dramatic, **C** anxious and fearful. **Borderline**: unstable, afraid of rejection, self-damage, empty.
+- **Schizophrenia** is not a personality disorder. Multiple personality = **dissociative identity disorder**.
+- **Empathy** = the most powerful non-defensive listening. **Soft skills** = EI. **360 degrees** = all around.
+- Genos: **positive influence, authenticity, self-management**.
 
 ```watchout
-APSC''s provisional key differs from the portal on two questions: APGCL 2023 **Q55** (Bar-On domains: portal keeps the five composite scales, key says the intrapersonal subscales) and **Q71** (reliable but not valid: portal keeps "correct", key says "incorrect"). Learn the reasoning, and know both answers.
+On two APGCL 2023 questions the portal and APSC''s provisional key differ. **Bar-On''s domains**: portal, the five big ones; key, the list with *self-awareness, assertiveness, independence …*. **"Reliable but may not be valid"**: portal, correct; key, incorrect. Know the reason, and know both answers.
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-en-agreement-tense'), 1, 'Subject-verb agreement and tenses', 'It is two in the morning. Mridul is alone at a small substation by the river, and he must phone the control room in Guwahati. It is raining and the line crackles. Every second word is lost.

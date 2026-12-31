@@ -1,145 +1,97 @@
-## Why study IQ and personality in an EI chapter?
+EI has two older relatives, and people always compare it with them: **intelligence** and **personality**. "Is EQ better than IQ?" "Is EQ only personality with a new name?" You cannot judge that before you have met the two at home.
 
-EI was born as a reaction to IQ, and it is constantly compared with personality. You cannot judge the claim "EQ matters more than IQ" or the criticism "EI is just personality" without knowing what IQ and personality are. APSC asked four questions from this lesson in 2023.
+## The first relative: intelligence
 
-## Intelligence and IQ
+### It began with a kind question
 
-### What intelligence means
+Paris, about 1904. The schools have a problem: some children cannot follow. Are they lazy, or do they need another kind of help? **Alfred Binet** is asked to find out. He makes small tasks, and he notices something simple: *this boy of ten does what most children of eight can do.* So he says: his **mental age** is eight.
 
-```definition
-**Intelligence:** the general ability to learn from experience, reason, solve new problems and adapt to the world.
-```
-
-**Charles Spearman** (1904) noticed that people who do well on one kind of test (say vocabulary) tend to do well on others (say arithmetic). He explained this with one **general intelligence factor, g**, plus specific abilities (**s**) for each task: the **two-factor theory**. **Louis Thurstone** disagreed and found about **seven primary mental abilities** (verbal comprehension, word fluency, number, space, memory, perceptual speed, reasoning).
-
-### The intelligence quotient
-
-**Alfred Binet** (France, 1905) made the first practical intelligence test, to find children who needed extra help at school. He used **mental age**: the age whose typical child performs the way this child does.
-
-**William Stern** (1912) turned this into a **quotient**, and **Lewis Terman** (Stanford-Binet test, 1916) multiplied by 100:
+**The limit:** two years behind is not always the same thing. At fifteen it is little. At four it is very much. So **William Stern** divided the one by the other, and **Lewis Terman** multiplied by 100 to get rid of the decimals:
 
 ```formula
-IQ = (mental age ÷ chronological age) × 100
+IQ = (mental age ÷ real age) × 100
 ```
 
-Why it works: a 10-year-old who performs like a typical 12-year-old has IQ = 12 ÷ 10 × 100 = **120**. A child performing exactly at their age gets **100**.
+A child of 10 with a mental age of 12: 12 ÷ 10 × 100 = **120**. Exactly like its age: **100**. Here is the *quotient* that gave EQ its last letter.
 
-Why it was later changed: for adults, mental age stops rising but chronological age keeps rising, so the formula would make everyone's IQ fall with age. **David Wechsler** (the WAIS test for adults) replaced it with a **deviation IQ**: your score is compared with others of your own age, with the **average set at 100** and a standard deviation of 15. So today IQ is a **standard score**, an amount compared with others, which is why "quotient" now simply means "an amount" (lesson 1).
+**The next limit:** take a man of forty. His mental age has stopped growing long ago, but his birthdays go on. By this formula everybody would become more stupid every year! So **David Wechsler** stopped dividing. He compared you with people **of your own age**, and called the average 100. That is today's IQ.
 
-```example IQ by the old formula
-A child of 8 years performs like a typical 10-year-old. Find the ratio IQ.
-:::given
-Mental age 10, chronological age 8.
-:::find
-IQ.
-:::step Use IQ = MA ÷ CA × 100
-10 ÷ 8 × 100
-:::answer
-**IQ = 125.**
+### Is there one cleverness, or many?
+
+- **Charles Spearman** saw that children who are good at one school test are mostly good at the others. Behind all of them there must be one power: **g**, the general factor.
+- **Louis Thurstone** looked again and found about **seven** separate powers.
+- **Raymond Cattell** cut the cake in another way. A boy of eighteen solves a new puzzle faster than his grandfather. But the grandfather knows ten times more words. So there are two: **fluid** intelligence, quick with **new** things, best when young, then slowly falling; and **crystallised** intelligence, all that has been learnt and has settled like crystals. It grows into old age.
+- **Robert Sternberg** found three: **analytical** (exams), **creative** (new things), **practical** (life in the street).
+
+And then came the gardener.
+
+### Gardner's garden
+
+**Howard Gardner** worked with people whose brain had been hurt. One man could no longer speak, and yet he still composed music. If there were only one intelligence, it should have gone down as a whole. So there must be **several, each growing by itself**. He described them in *Frames of Mind* (1983).
+
+Think of eight people at one wedding in Assam. The one who writes the invitation (**linguistic**). The one who counts guests and money (**logical-mathematical**). The one who decorates the pandal (**spatial**). The Bihu dancer (**bodily-kinesthetic**). The one with the dhol (**musical**). The aunt who makes two enemies sit at one table (**interpersonal**). The quiet uncle who knows himself (**intrapersonal**). The one who names every tree in the garden (**naturalist**).
+
+```example The dancer (APGCL 2023)
+According to *Frames of Mind*, what kind of intelligence does Mallika Sarabhai display? (fluid / kinesthetic / crystal / spacial)
+:::given Mallika Sarabhai is a classical dancer
+:::find the kind in Gardner's garden
+:::idea Do not think of the stage or of the music. What does she have that others have not?
+:::step The tool of a dancer.
+her body, under perfect control
+:::step Body and movement.
+kinesthetic (*kinema*, movement, as in *cinema*)
+:::step *Fluid* and *crystal*?
+Cattell's words, not Gardner's
+:::answer **Kinesthetic**
+:::remember **Dancer, sportsman, surgeon: bodily-kinesthetic.**
 ```
 
-### Fluid and crystallised intelligence
+### Hot and cool
 
-**Raymond Cattell** (developed with John Horn) split intelligence into two kinds:
+Solve 17 × 6. Did your heart beat faster? No. Now a friend walks past you without a greeting. What does your head do? It works, and it is not cool at all.
 
-| Kind | Meaning | Example | With age |
-|---|---|---|---|
-| **Fluid intelligence (Gf)** | reasoning about **new** problems, without prior knowledge | solving an unfamiliar puzzle | peaks in the 20s, then **falls slowly** |
-| **Crystallised intelligence (Gc)** | **knowledge and skills** gained from learning and experience | vocabulary, general knowledge, how to wire a panel | keeps **rising** well into later life |
+So **John Mayer** said: some intelligences work on things that leave us cold: words, numbers, shapes. **Cool.** Others work on things that touch **me**: my feelings, my standing with others, my **emotional well-being**. **Hot.** Emotional, social and personal intelligence are hot (APGCL 2023). (**May**er sounds like *my*: **my** feelings.)
 
-A simple picture: fluid intelligence is the engine; crystallised intelligence is the luggage the engine has carried over the years.
+## The second relative: personality
 
-### Sternberg's triarchic theory
+> Two engineers miss the same bus. One laughs and talks to everybody at the stop. The other is angry till evening. Next week, another bus, and it is the same again.
 
-**Robert Sternberg** said intelligence has **three** parts: **analytical** (solving problems as in exams), **creative** (dealing with new situations) and **practical** ("street smarts": adapting to everyday life).
+It is not the bus. It is **they**. The steady way in which a person thinks, feels and acts, today and in five years, is **personality**.
 
-### Hot and cool intelligences
+### How many traits are there?
 
-**John Mayer** (of the ability model) grouped intelligences by the kind of information they process:
+A dictionary has thousands of words for people: brave, tidy, shy, jealous. That is the **limit**: nobody can work with thousands. So researchers looked which words go together. Tidy people are also punctual and careful. Shy people are also quiet. Again and again, in many languages, the words fell into **five** heaps. These are the **Big Five**:
 
-- **Cool intelligences** handle **impersonal** information: words, numbers, shapes (verbal, mathematical, spatial).
-- **Hot intelligences** handle information that is **personally important** to us, tied to our **emotional well-being**: **emotional, personal and social** intelligence.
+| | Much of it | Little of it |
+|---|---|---|
+| **O**penness | loves new ideas | loves the old way |
+| **C**onscientiousness | careful, tidy, keeps his word | forgets, leaves things lying |
+| **E**xtraversion | goes to people | needs quiet |
+| **A**greeableness | kind, trusts others | hard, suspicious |
+| **N**euroticism | worries, is easily upset | calm |
 
-Why "hot"? Because this information makes us feel something: a rejection, a compliment, a threat to our self-esteem. Processing it well protects our well-being.
+Together: **OCEAN**. (APGCL 2023.) The wrong options smuggle in a stranger: *aggression, humility*. Tick the five letters, and he stands there alone.
+
+And EI? People with a high EQ score are mostly **low in N** and high in E, A and C. You see why critics say "old rice in a new bag".
+
+### How do you measure it?
+
+Mostly by a **self-report**: the person ticks sentences. Or by a **projective** test, with inkblots or unclear pictures, to bring up what he does not say. Projective is for personality, never for EI. You met that sentence in the last lesson (AEGCL 2023).
+
+## So who is right about Arjun?
+
+His **IQ** is high: he understands the relay. His **personality** is lively and a little high in N: he takes fire quickly. Both will be nearly the same in ten years. His **EQ** is low, and that is the good news, because it is the only one of the three that he can still change.
+
+## Short summary for the exam
 
 ```remember
-Hot intelligence processes information pertaining to **emotional well-being** (APGCL 2023 Q65). Emotional intelligence is a hot intelligence.
+- Binet: mental age. Stern: the quotient. Terman: × 100. Wechsler: compare with your own age, average 100.
+- Spearman: one **g**. Thurstone: seven. Sternberg: analytical, creative, practical.
+- Cattell: **fluid** (new problems, falls with age), **crystallised** (what is learnt, grows).
+- Gardner, *Frames of Mind*: many. Dancer = **bodily-kinesthetic**. Inter- and intrapersonal are the roots of EI.
+- **Hot intelligence** = emotional well-being (Mayer).
+- Big Five = **OCEAN**.
+- Projective tests (Rorschach, TAT): personality, not EI.
 ```
 
-## Gardner's multiple intelligences
-
-**Howard Gardner** (Harvard), in *Frames of Mind* (1983), said there is not one intelligence but **several independent ones**. His evidence: brain damage can destroy one ability and leave others intact; some people (savants) are brilliant in one area and weak in others; each ability has its own development path.
-
-| Intelligence | Strong in it | Example |
-|---|---|---|
-| **Linguistic** | words and language | poet, writer, lawyer |
-| **Logical-mathematical** | numbers, logic | scientist, engineer |
-| **Spatial** | pictures and space | architect, painter, pilot |
-| **Bodily-kinesthetic** | control of the **body** and movement | **dancer** (Mallika Sarabhai), athlete, surgeon |
-| **Musical** | rhythm, pitch, melody | singer, composer |
-| **Interpersonal** | understanding **other people** | teacher, leader, counsellor |
-| **Intrapersonal** | understanding **yourself** | philosopher, therapist |
-| **Naturalist** (added 1995) | recognising living things and patterns in nature | botanist, farmer |
-
-Gardner later discussed a possible ninth, **existential** intelligence (big questions of life and death).
-
-Why does Gardner matter to EI? His **interpersonal** and **intrapersonal** intelligences are the roots of emotional intelligence: Salovey and Mayer, and later Goleman, built on them.
-
-```example A dancer's intelligence (APGCL 2023 Q64)
-According to Gardner's *Frames of Mind*, which kind of intelligence does a classical dancer like Mallika Sarabhai show?
-:::given
-A dancer controls body movement with great skill and expression.
-:::find
-The matching Gardner intelligence.
-:::step Match the skill
-Fine control of the body = bodily-kinesthetic.
-:::answer
-**Bodily-kinesthetic intelligence.** Musical intelligence is a tempting trap (dance has music), but the dancer's special skill is the body's movement.
-```
-
-## Personality
-
-```definition
-**Personality:** a person's **stable, typical** pattern of thinking, feeling and behaving, which makes them different from others and stays fairly consistent across situations and years.
-```
-
-### The Big Five (OCEAN)
-
-The most accepted model of personality has **five broad traits**, found again and again in many languages and cultures (developed by researchers such as Paul Costa and Robert McCrae, and Lewis Goldberg). Each is a scale from low to high:
-
-| Trait | High scorer | Low scorer |
-|---|---|---|
-| **O**penness to experience | curious, imaginative, likes new ideas | practical, prefers routine |
-| **C**onscientiousness | organised, careful, dependable | careless, spontaneous |
-| **E**xtraversion | outgoing, energetic, talkative | reserved, quiet (introvert) |
-| **A**greeableness | kind, trusting, cooperative | critical, competitive |
-| **N**euroticism | anxious, moody, easily upset | calm, emotionally stable |
-
-```remember
-Big Five = **OCEAN**: openness, conscientiousness, extraversion, agreeableness, neuroticism (APGCL 2023 Q66). Words like "introversion", "intelligence", "optimism" or "emotionality" in an option make it wrong.
-```
-
-Link to EI: high trait EI goes with **low neuroticism** and high extraversion, agreeableness and conscientiousness. This overlap is the reason for the criticism "EI is just personality" (lesson 4).
-
-### How personality is measured
-
-| Method | How | Example |
-|---|---|---|
-| **Self-report inventories** | the person answers many statements about themselves | Big Five inventory (NEO-PI), MMPI, Eysenck's EPQ |
-| **Projective tests** | the person describes **ambiguous** pictures; hidden feelings and motives are "projected" into the answer | **Rorschach inkblot test**, **Thematic Apperception Test (TAT)** |
-| **Observation and interview** | trained people watch behaviour | clinical interview |
-
-```watchout
-Personality (adults and children) is mostly measured by **self-report**. EI is measured by ability tests, self-report and 360-degree ratings. **EI does not use projective techniques**, so the statement that it does is **incorrect** (AEGCL 2023 Q36).
-```
-
-## How the exam asks it
-
-```remember
-- Spearman: g factor. Thurstone: 7 primary abilities. Sternberg: analytical, creative, practical.
-- IQ = mental age ÷ chronological age × 100 (Binet's mental age, Stern's quotient, Terman's ×100); Wechsler's deviation IQ, mean 100.
-- Fluid intelligence (new problems) falls with age; crystallised (knowledge) rises (Cattell).
-- Hot intelligences (emotional, personal, social) deal with **emotional well-being** (Mayer).
-- Gardner, *Frames of Mind* (1983): 8 intelligences; **dancer = bodily-kinesthetic**; interpersonal and intrapersonal are the roots of EI.
-- Big Five = OCEAN. Projective tests: Rorschach, TAT; not used for EI.
-```
+**Typical APSC question:** Hot intelligence processes information about (A) words (B) shapes (C) emotional well-being (D) numbers. Answer: (C).
