@@ -100,6 +100,20 @@ $0.4 - 0.2 = 0.2$ J
 :::step Average force = work ÷ distance
 $0.2 \div 0.01 = 20$ N
 :::answer $\ans{0.4\ \text{J in};\ 0.2\ \text{J stored};\ 0.2\ \text{J of work};\ F = 20\ \text{N}}$. Sense check: exactly half and half, as the half-and-half rule says ✓.
+:::more **A father pays two bills with one note:** half goes to the work, half into the savings box.
+
+**Wrong turns**
+- Work = rise of stored energy, "since energy comes from the field": right in size, wrong in sign: the field's energy goes **up**, not down.
+- F = 0.2/1.
+- Energy in = ½.
+
+**Second way:** F = ½i² dL/dx = ½ · 4 · 10 = 20 N ✓ (0.1 H per 0.01 m = 10 H/m).
+
+**If instead the flux were constant** (quick movement, or coil shorted): no electrical energy comes in; the work is taken from the field: F = −dW_f/dx at constant λ. The force at the same moment is the same: it cannot know what you will do later.
+
+**Fifty-fifty** holds only for straight (linear) iron. With saturation: areas between the curves: "co-energy" larger than energy, work = change of co-energy.
+
+**What closes a relay so quickly?** The gap falls, L rises, the pull rises further: ends with a click. Therefore it holds with a much smaller current than it needs to pull in.
 :::remember **Constant i: work = ½ of the energy taken in.**
 ```
 
@@ -130,6 +144,23 @@ $3 \times 3 = 9$
 :::step Multiply
 $\frac12 \times 9 \times 2 = 9$ N
 :::answer $\ans{9\ \text{N}}$, pulling the plunger further in (towards higher $L$). Sense check: the answer does not depend on $x$, because $L$ rises at the same rate everywhere.
+:::more **A slide with the same slope everywhere:** the push down it does not depend on where you sit.
+
+**Wrong turns**
+- L itself put in: ½ · 9 · 0.2.
+- ½ lost: 18 N.
+- i not squared.
+- 2 mH: unit.
+
+**ac current:** with 3 A rms the average pull is 9 N too, beating between 0 and 18 N at 100 Hz: chatter; cured by the copper shading ring.
+
+**Direction:** always toward larger L, whichever way the current flows (i²): a solenoid never pushes.
+
+**A real plunger:** L = N²µ₀A/(gap): dL/dx grows as 1/gap²: weak far away, violent near the end.
+
+**Pull of a surface directly:** F = B²A/(2µ₀): at 1 T: 40 N on each cm²: 4 bar. A lifting magnet question in one line; it follows from the same energy thought.
+
+**Change one thing:** 6 A: 36 N.
 :::remember **F = ½i² dL/dx.**
 ```
 
@@ -186,6 +217,29 @@ $2 \times 2 = 4$
 :::step Multiply
 $\frac12 \times 4 \times (-0.1) = -0.2$ N·m
 :::answer $\ans{T = -0.2\ \text{N·m}}$. The minus sign means it pulls $\theta$ **back towards 0°**, where $L$ is largest. Sense check with the formula: $L_d = 0.15$, $L_q = 0.05$, $\frac12 \times 4 \times 0.1 = 0.2$ ✓.
+:::more **A compass of plain iron:** no poles of its own, yet it lines up.
+
+**Wrong turns**
+- −0.05 sin 2θ: inner derivative 2 forgotten.
+- 2θ put into degrees and then derivative in degrees.
+- "Torque largest at 0, where L is largest": there it is zero: flat top of L.
+
+**Positions**
+
+| θ | L | T |
+|---|---|---|
+| 0° | 0.15 | 0, stable |
+| 45° | 0.10 | −0.2 (largest) |
+| 90° | 0.05 | 0, unstable |
+| 135° | 0.10 | +0.2 |
+
+**Twice per turn the same:** 2θ: iron does not know north from south: a period of 180° ✓.
+
+**If it is to turn steadily** the current must run in step with it: P_s/ω: reluctance motor in clocks; speed synchronous.
+
+**In the salient synchronous machine** this is the second term with sin 2δ: the same physics.
+
+**Stepper motors:** switch the coils one after another, and the iron steps along.
 :::remember **T = ½i² dL/dθ. Minus = back to 0°.**
 ```
 
@@ -202,6 +256,20 @@ $3 \times 3 = 9$
 $0.5 \times 9 = 4.5$
 $4.5 \times 0.3 = 1.35$ N·m
 :::answer $\ans{T_{max} = 1.35\ \text{N·m at } \theta = 45°}$. With 3 A rms AC the **average** torque is the same 1.35 N·m, because the average of $i^2$ is $I_{rms}^2$.
+:::more **A door with a spring that pulls hardest at half open.**
+
+**Wrong turns**
+- ½ · 9 · (0.5 + 0.2).
+- ¼ · I_m²: with peak 4.24 A: ¼ · 18 · 0.3 = 1.35 ✓ same thing; but ½ · 18 is double.
+- 90° as the best angle: that is for two coils.
+
+**With turning rotor and ac:** the average torque at synchronous speed: ⅛ I_m²(L_d − L_q) sin 2δ: only half of the value here, since the pull changes its sign during the turn and only the part in step remains. If the question says "running at synchronous speed", use the ⅛.
+
+**How to make it stronger?** L_d/L_q large: flux barriers cut into the rotor: ratios up to 10: modern "synchronous reluctance" motors with IE4 efficiency: no copper in the rotor, no magnets.
+
+**Weak side:** poor power factor, about 0.7, because it magnetises only from the stator.
+
+**Power at 1500 rpm** of this toy: 157 · 1.35 = 212 W at most.
 :::remember **T_max = ½i²(L_d − L_q).**
 ```
 
@@ -268,6 +336,24 @@ $50 \times (-0.0693) = -3.46$ N·m
 :::step Largest torque at $\theta = 90°$, where $\sin\theta = 1$
 $50 \times 0.08 = 4$ N·m
 :::answer $\ans{T = -3.46\ \text{N·m at } 60°;\ T_{max} = 4\ \text{N·m at } 90°}$. The minus sign pulls the rotor coil back towards line-up with the stator coil.
+:::more **Two magnets on a table:** they fight hardest at right angles.
+
+**Wrong turns**
+- ½ · i₁i₂: the ½ belongs to the self terms.
+- cos 60° used: 2 N·m: derivative forgotten.
+- 0° for the largest torque.
+
+**With salient rotor:** T = ½i₁² dL₁/dθ + ½i₂² dL₂/dθ + i₁i₂ dM/dθ: here the first two vanish.
+
+**All ordinary motors live from this term:** dc motor: the commutator **keeps** the angle at 90°: always best torque: T = kφI. Synchronous motor: angle δ. Induction motor: i₂ comes by induction.
+
+**Stable place:** 0°; at 180° balance, but tipping.
+
+**Sign:** if one current is reversed: +3.46: wants to turn to 180°.
+
+**Moving-coil instrument:** radial field makes dM/dθ constant: T proportional to i: an even scale ✓ measurements chapter.
+
+**With ac in both** (same frequency, phase γ): average T = I₁I₂ cos γ dM/dθ: the wattmeter!
 :::remember **T = i₁i₂ dM/dθ, largest at 90°.**
 ```
 
@@ -321,6 +407,24 @@ $60 \times 4 = 240$
 :::step Divide
 $48\,000 \div 240 = 200$ V
 :::answer $\ans{E = 200\ \text{V}}$. Sense check: each conductor gives $P\phi N/60 = 4 \times 0.025 \times 1000 \div 60 = 1.67$ V, and $480 \div 4 = 120$ conductors in series give $120 \times 1.67 = 200$ V ✓.
+:::more **120 little cells in one row, four rows side by side.**
+
+**Wrong turns**
+- A = 2: that is wave: 400 V.
+- 60 forgotten.
+- T instead of Z: 240 turns.
+
+**Wave winding with the same conductors:** 400 V, but half the current: same power: only another way to connect.
+
+**Constant K:** E = Kφω: K = PZ/(2πA) = 76.4: φω = 0.025 · 104.7 = 2.618: 200 ✓. The same K gives torque: T = 76.4 · 0.025 · I_a = 1.91 I_a: E I_a = Tω ✓.
+
+**Change one thing:** speed 1200: 240 V; flux 0.02: 160 V.
+
+**Why dc?** Inside it is ac at 33.3 Hz (f = PN/120); the commutator turns it over.
+
+**Compare with an ac winding** of the same conductors: 4.44 · f · φ · T is the same law in other clothes: all emf formulas say "flux cut per second".
+
+**As motor:** at 200 V supply the no-load speed is just 1000 rpm.
 :::remember **E = φZNP/(60A). Lap: A = P.**
 ```
 

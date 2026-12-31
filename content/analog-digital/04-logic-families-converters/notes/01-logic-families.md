@@ -26,6 +26,29 @@ Two npn transistors have grounded emitters and joined collectors. A 1 kΩ resist
 :::step Both low: nobody pulls down, the resistor pulls up.
 1
 :::answer $\ans{\text{NOR}}$
+:::more **Two people hold the same door shut:** it opens only when both let go.
+
+**Wrong turns**
+- OR: the resistor's work looked at, not the transistor's: a high input makes the output **low**.
+- NAND: that needs the two one behind the other.
+- "Two outputs shorted": here allowed, since only a resistor pulls up.
+
+**Table**
+
+| V₁ | V₂ | out |
+|---|---|---|
+| 0 | 0 | 5 V |
+| 0 | 1 | 0.2 V |
+| 1 | 0 | 0.2 V |
+| 1 | 1 | 0.1 V |
+
+**General way for all switch pictures:** write the condition for "path to ground", then put a bar over it: V₁ + V₂ → NOR ✓. Series = AND, parallel = OR, bar at the end.
+
+**Current at output 0:** (5 − 0.2)/1000 = 4.8 mA; so 24 mW burn as long as it is low.
+
+**With resistors at the bases** this is RTL, the family of the Apollo computer: built only of NOR gates.
+
+**Base left open:** counts as 0 here (no base current); in TTL an open input counts as 1.
 :::remember **Side by side to ground: NOR.**
 ```
 
@@ -39,6 +62,22 @@ $\bar X_1$
 :::step Two side by side: NOR of $\bar X_1$ and $X_2$.
 $Q = \overline{\bar X_1 + X_2} = X_1\bar X_2$
 :::answer $\ans{Q = X_1\bar X_2}$
+:::more **Whispering through a chain:** count how often the message is turned round.
+
+**Wrong turns**
+- Q = (X₁ + X₂)′: the first stage overlooked.
+- X₁′X₂: bars exchanged.
+- X₁ + X₂′: De Morgan half done.
+
+**Test with a row:** X₁ = 1, X₂ = 0: node 0 → second transistor off; third off: nobody pulls: Q = 1 ✓. Any other: X₂ = 1 pulls; X₁ = 0 → node 1 → pulls: 0 ✓. Only one row gives 1: so one product term.
+
+**How to save time:** go from the output backward: "Q is 1 if both transistors are off: X₂ = 0 and the node 0, so X₁ = 1." No algebra.
+
+**Load transistor:** in NMOS the resistor is itself a transistor (depletion type) always on: smaller on the chip than a resistor.
+
+**Name of this function:** inhibition: "X₁ but not X₂": e.g. start button and not stop.
+
+**In CMOS** it would need the double number of transistors but no steady current.
 :::remember **Don't overlook the inverter in front.**
 ```
 
@@ -52,6 +91,29 @@ $\text{OUT} = \overline{AB + \bar C} = \overline{AB}\cdot C$
 :::step Power flows in a branch only when its lower end is pulled down. Both are for A = B = C = 1.
 $25/5 + 25/10 = 5 + 2.5$ mW
 :::answer $\ans{\text{OUT} = \overline{AB}\,C,\quad P_{max} = 7.5\ \text{mW}}$
+:::more **A lamp that burns only while the answer is "no":** power is spent for zeros.
+
+**Wrong turns**
+- 25/5 + 25/10 counted for each input: only when the switch pulls.
+- C counted as "third switch": it is its inverse.
+- AB + C.
+- 25/15: resistors in series.
+
+**All states of power**
+
+| state | 5 kΩ | 10 kΩ | sum |
+|---|---|---|---|
+| C = 0 | 5 mW (third switch on) | 0 | 5 |
+| C = 1, AB = 0 | 0 | 2.5 | 2.5 |
+| C = 1, AB = 1 | 5 | 2.5 | 7.5 ✓ |
+
+So it is never zero: smallest 2.5 mW.
+
+**Mean, all inputs equally likely:** ½ · 5 + ⅜ · 2.5 + ⅛ · 7.5 = 4.4 mW.
+
+**A million such gates:** 4 kW on one chip: that is why the world went to CMOS: there the pull-up is a switch too, and only one of the two is ever on.
+
+**Speed against power:** smaller resistor charges the wire faster but burns more: the product "power × delay" stays.
 :::remember **A resistor pull-up eats power whenever the output is 0.** This is the fault that CMOS cures.
 ```
 
@@ -63,6 +125,29 @@ A transistor with input $X$ pulls $Z$ down. A diode with its anode at $Z$ and it
 :::step $Z$ is 1 only if nobody pulls: $X = 0$ and $Y = 1$.
 $Z = \bar XY$
 :::answer $\ans{Z = \bar XY}$
+:::more **Two hands can pull the rope down:** one directly, one by a string (the diode).
+
+**Wrong turns**
+- Z = X′ + Y.
+- Diode read as pulling **up**: with Y = 1 it is reversed and does nothing.
+- (XY)′.
+
+**Table**
+
+| X | Y | Z |
+|---|---|---|
+| 0 | 0 | 0 (0.7 V through the diode) |
+| 0 | 1 | 1 |
+| 1 | 0 | 0 |
+| 1 | 1 | 0 |
+
+**If the diode were turned round** (anode at Y, cathode at Z): it could pull up: with X = 0 Z is up anyway; with X = 1, Y = 1 a fight: diode against transistor: short circuit: bad circuit.
+
+**Rule for diode logic:** cathodes at the inputs + pull-up = AND; anodes at the inputs + pull-down = OR ✓. Here an AND of X′ (from the transistor) and Y.
+
+**This is DTL,** the parent of TTL: in TTL the diodes became the emitters of one transistor.
+
+**A real 0** here is 0.7 V: still below 0.8 V: just enough for TTL.
 :::remember **Diode pointing to the input: a low input pulls.**
 ```
 
@@ -97,6 +182,23 @@ $2.4 - 2.0 = 0.4$ V and $0.8 - 0.4 = 0.4$ V
 :::step Low and high fan-out.
 $16/1.6 = 10$ and $400/40 = 10$
 :::answer $\ans{0.4\ \text{V both},\ \text{fan-out } 10}$
+:::more **A bridge promised for 10 tons and lorries that weigh 1 ton.**
+
+**Wrong turns**
+- 2.4 − 0.4 = 2.0: swing, not margin.
+- 0.8 − 2.0.
+- 16/0.4 = 40: high and low currents mixed.
+- 20: both added.
+
+**What is a margin?** The noise that may add on the way without making an error: a 0.4 V spike is allowed.
+
+**Why is the low current larger?** At a low input the emitter current of the input transistor flows **out** (1.6 mA) and the driver must sink it.
+
+**When the numbers differ:** LS-TTL: I_OL 8 mA, I_IL 0.4: 20; I_OH 400, I_IH 20: 20. A standard gate driving LS: 40.
+
+**CMOS at 5 V:** margins about 1.5 V; fan-out in dc nearly endless, but each input is a 5 to 10 pF capacitor: more inputs, slower.
+
+**TTL to CMOS:** 2.4 V is not high enough for 3.5 V: needs a pull-up resistor ✓ a frequent question. CMOS to TTL: works for one or two.
 :::remember **Take the smaller of the two fan-outs.**
 ```
 
@@ -136,6 +238,24 @@ $Y = \overline{PQ}\cdot\overline{RS}$
 :::step De Morgan.
 $Y = \overline{PQ + RS}$
 :::answer $\ans{Y = \overline{PQ + RS}}$
+:::more **One rope, two people who may pull it down.**
+
+**Wrong turns**
+- Sum: PQ + RS without the bar.
+- "Short circuit": true for totem-pole outputs; forbidden there: one pushes 5 V, the other 0: some 50 mA and an undefined level.
+- (PQ)′ + (RS)′: OR.
+
+**Function's name:** AND-OR-INVERT: two product terms in one step, without a third gate: this is why the trick was loved.
+
+**With active-low view:** "any of them may report an alarm": the interrupt line of a computer: many devices on one wire: each can pull it down.
+
+**I²C bus** in sensors and phones: just this: two wires with pull-ups.
+
+**Size of the resistor:** too large: slow rise (RC); too small: the output transistor must sink too much: 5 V/16 mA ≈ 300 Ω at least; usual 1 to 10 kΩ.
+
+**Three-state output:** the modern way for buses: each may switch itself off totally; only one speaks at a time.
+
+**With NOR gates joined:** (P + Q + R + S)′: a bigger NOR.
 :::remember **Join the outputs = AND of the outputs.**
 ```
 
@@ -151,6 +271,22 @@ base of $Q_1$ at 1.4 V
 :::step So in $Q_1$ the base-collector diode conducts and the base-emitter diode blocks: turned round. $Q_2$ gets a strong base current.
 $Q_1$ reverse active, $Q_2$ saturated
 :::answer $\ans{Q_1\ \text{reverse active},\ Q_2\ \text{saturated}}$
+:::more **Water takes the lower of two exits.**
+
+**Wrong turns**
+- Q₁ saturated: "since its base is at 5 V".
+- Q₁ off: "both its diodes are shut": only one is.
+- Q₂ active.
+
+**Numbers:** base of Q₁ at 1.4 V: current (5 − 1.4)/4 kΩ = 0.9 mA: flows out of Q₁'s collector into Q₂'s base; plus a tiny input current β_R · 0.9 from the emitter: therefore I_IH = 40 µA ✓ (made small on purpose).
+
+**With V_i = 0.2 V:** emitter exit at 0.9 V: base at 0.9: Q₁ saturated, its collector at 0.3 V: Q₂ off ✓: output high. In this moment Q₁ sucks the charge out of Q₂'s base: that is why TTL is fast compared to DTL.
+
+**Threshold:** when both exits are equal: V_i ≈ 0.7 V (with the output stage 1.4 V).
+
+**Open input:** like high: Q₂ on. Never leave inputs open in practice: noise.
+
+**Four regions of a transistor:** cut-off, active, saturation, reverse active ✓ this is the only common circuit that uses the last.
 :::remember **Input high: Q₁ works backwards and turns Q₂ on.**
 ```
 
@@ -180,6 +316,24 @@ $(3.3/5)^2 = 0.436$ and $1.5$
 :::step Multiply.
 $10\times0.436\times1.5$
 :::answer $\ans{P_2 = 6.5\ \text{W}}$
+:::more **A smaller bucket lifted less high:** the height counts twice, the number of trips once.
+
+**Wrong turns**
+- 10 · 0.66 · 1.5 = 9.9: V not squared.
+- 10 · 0.436 = 4.4: frequency forgotten.
+- 1/1.5.
+
+**Why V²?** Each cycle fills C with CV² (half burns while filling, half while emptying): P = αCV²f ✓.
+
+**C from the data:** 10/(25 · 10⁸) = 4 nF switched in each cycle.
+
+**Same speed as before (100 MHz):** 4.4 W: more than half saved: this is why voltages went from 5 to 3.3, 1.8, 1.0 V in thirty years.
+
+**The limit:** lower voltage → slower transistors, and leakage current grows: today a third of the power is lost while nothing happens.
+
+**In your phone:** "dynamic voltage and frequency scaling": reading a page: low f and low V: P falls almost with f³.
+
+**Energy per operation** ~ V² only.
 :::remember **P ∝ V²f.**
 ```
 

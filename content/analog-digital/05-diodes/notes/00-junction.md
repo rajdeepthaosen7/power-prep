@@ -31,6 +31,22 @@ A voltmeter is joined to a diode lying on the table. The wall inside is 0.7 V. W
 :::step At each metal contact there is another small step of voltage, the other way round.
 the sum around the loop is 0
 :::answer $\ans{0\ \text{V}}$
+:::more **A dam between two lakes that stand at rest:** the dam is high, yet no water flows, and you cannot drive a mill with it.
+
+**Wrong turns**
+- 0.7 V: then a diode would be a free battery: against the law of energy.
+- 0.3 V for germanium.
+- −0.7.
+
+**Where does the rest come from?** The contacts metal to p and metal to n have their own steps, together just as large as the wall. If all is equally warm: sum 0 ✓.
+
+**If one side is heated:** a small voltage does appear: thermocouple. If **light** falls in: solar cell: about 0.6 V: now energy comes from outside ✓.
+
+**What is the wall good for then?** It decides where the forward current sets in, and how wide the layer is.
+
+**Size:** V_T ln(N_AN_D/n_i²): with 10¹⁶ and 10¹⁶: 0.026 · ln(10³²/2.25 × 10²⁰) = 0.70 V ✓.
+
+**Warmer:** the wall falls (about 2 mV per degree), as the forward voltage does.
 :::remember **The wall is real, but it is no battery.**
 ```
 
@@ -70,6 +86,25 @@ $1 - e^{-x} = 0.948$
 :::step Solve.
 $e^{-x} = 0.052,\ x = 2.96\approx3$
 :::answer $\ans{V_2 = -3\times0.03 = -0.09\ \text{V}}$
+:::more **A room filling with people through a door:** at first quickly, then it is full: saturated.
+
+**Wrong turns**
+- Linear: −0.045 V.
+- V_T = 26 mV without η: x other.
+- Forward formula without the "−1": in this region the 1 counts most.
+- 1.5 · (−0.03).
+
+**Exact:** e^(−x) = 1 − 1.5 · 0.632 = 0.0518: x = 2.96: −88.8 mV: "−0.09" ✓.
+
+**Signs:** I = I_S(e^(V/ηV_T) − 1): both negative: ratio positive ✓.
+
+**The RC twin:** charging curve 63, 86, 95% ✓: the same mathematics.
+
+**Largest possible ratio:** 1/0.632 = 1.58: for 1.6 there would be no answer! A good check: 1.5 is just possible.
+
+**When is a diode "in saturation"?** From about −0.1 V on: the reverse current no longer depends on the voltage, only on temperature: doubles each 10 °C.
+
+**The strange 15/13** is chosen to give 30 mV: a sign to look for easy numbers.
 :::remember **63, 86, 95 %: one, two, three steps, as in an RC circuit.**
 ```
 
@@ -81,6 +116,34 @@ A silicon diode ($\eta = 1$) has 0.65 V at 1 mA. What has it at 100 mA?
 :::step 100 is two factors of ten.
 $2\times60 = 120$ mV
 :::answer $\ans{V = 0.77\ \text{V}}$
+:::more **A volume knob in decibels:** equal turns, equal factors.
+
+**Wrong turns**
+- 65 V or 6.5 V: proportional.
+- 0.65 + 0.06 = 0.71: one decade.
+- 26 · 2 = 52 mV: natural log mixed with the decade.
+
+**Exactly:** 26 mV · ln 100 = 119.7 mV ✓ 0.77.
+
+**Table for the same diode**
+
+| I | V |
+|---|---|
+| 1 µA | 0.47 |
+| 1 mA | 0.65 |
+| 10 mA | 0.71 |
+| 100 mA | 0.77 |
+| 1 A | 0.83 |
+
+So "0.7 V" is a fair word for all ordinary currents ✓.
+
+**With η = 2:** 120 mV per decade.
+
+**In reality at 1 A** the ohmic part (0.1 Ω: 0.1 V) is added.
+
+**Two diodes with different currents:** difference 60 mV per decade **at 27 °C**, proportional to absolute temperature: electronic thermometers are built on it.
+
+**Logarithmic amplifier:** a diode in the feedback of an op-amp ✓ next chapter.
 :::remember **Hundred times the current, only 0.12 V more.**
 ```
 
@@ -108,6 +171,26 @@ $26/2 = 13\ \Omega$
 :::step Current.
 $5/13$ mA
 :::answer $\ans{i = 0.38\ \text{mA}}$
+:::more **A hill road:** for a small step you may take the slope as straight.
+
+**Wrong turns**
+- R = 0.65/2 mA = 325 Ω: dc resistance.
+- 26/2 = 13 kΩ.
+- 26 · 2.
+
+**Is 5 mV small?** Compared with 26 mV: yes, roughly (error 2 to 10%).
+
+**At other currents:** 0.1 mA: 260 Ω; 1 mA: 26; 10 mA: 2.6 Ω: a resistor steered by a current: used for volume control.
+
+**Whole current:** between 1.62 and 2.38 mA.
+
+**η = 2:** 26 Ω, 0.19 mA.
+
+**Where does the formula come from?** dI/dV = I/(ηV_T) ✓ the derivative of an exponential is itself.
+
+**For the transistor:** r_e = 26 mV/I_E, g_m = I_C/26 mV: the same number carries the whole amplifier chapter ✓.
+
+**Two resistances of a diode:** dc: line to the origin; ac: slope at the point: always smaller.
 :::remember **r = 26 mV over the dc current.**
 ```
 

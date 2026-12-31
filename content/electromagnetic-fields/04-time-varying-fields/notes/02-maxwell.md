@@ -52,6 +52,20 @@ In air $E = 10\sin(10^6t)$ V/m. Find the peak displacement current density.
 :::step $J_d = \omega\varepsilon_0E_m$.
 $10^6\times8.85\times10^{-12}\times10$
 :::answer $\ans{J_d = 88.5\ \mu\text{A/m}^2}$, tiny
+:::more **A crowd that sways on the spot:** nobody travels far, yet at each moment something passes the line.
+
+**Wrong turns**
+- ω = 2π × 10⁶: the 10⁶ in the sine is already ω.
+- ε₀ forgotten.
+- 88.5 mA: power of ten.
+
+**Compare with copper:** the same 10 V/m would drive σE = 5.8 × 10⁸ A/m². In copper displacement current is without meaning; in air conduction is.
+
+**Who wins in between?** The ratio σ/(ωε), the "loss tangent": sea water (4 S/m, ε_r 80): equal at 900 MHz: below that a conductor, above an insulator. GATE asks "at which frequency are both equal?": ω = σ/ε.
+
+**Phase:** J_d leads E by 90°, as in a capacitor; J_c in phase as in a resistor.
+
+**Why did Maxwell need it?** Between the plates of a capacitor no charge flows, yet the magnetic field goes on around the gap. His missing term closed the law, and from it came waves: radio 25 years later.
 :::remember **$J_d = \omega\varepsilon E$: it grows with the frequency.**
 ```
 
@@ -65,6 +79,24 @@ $dv/dt = 2\times10^6\cos10^4t$
 :::step Multiply with $C$.
 $10^{-10}\times2\times10^6 = 2\times10^{-4}$
 :::answer $\ans{i_d = 0.2\cos(10^4t)\ \text{mA}}$
+:::more **A procession stops at the river, but the drumming goes on across it:** the field carries it over the gap.
+
+**Wrong turns**
+- 200 · 10⁴ forgotten: C · v.
+- 0.2 A: 10⁻⁴ A = 0.1 mA.
+- A sine given: differentiate: cosine.
+
+**Second way:** I_m = V_m ωC = 200 · 10⁻⁶ = 0.2 mA ✓ plain ac circuit.
+
+**By the field:** J_d = ε₀ dE/dt, E = v/d, times area: ε₀A/d = C ✓ same thing.
+
+**With a dielectric that conducts a little:** i = C dv/dt + v/R: both add; the angle between them gives tan δ: measured by the Schering bridge.
+
+**Magnetic field in the gap** at radius r inside the plates: H = J_d r/2: grows outward just as in a wire. Typical GATE follow-up.
+
+**dc:** dv/dt = 0: no current: capacitor blocks ✓.
+
+**Triangle voltage** in: square current out.
 :::remember **Displacement current in the gap = current in the wire.**
 ```
 
@@ -101,6 +133,28 @@ impossible
 :::step The right law has a curl.
 $\nabla\times\vec E = -\partial\vec B/\partial t$
 :::answer $\ans{\text{(B)}}$
+:::more **Apples and arrows:** a price cannot be equal to a direction.
+
+**Wrong turns**
+- (D) chosen since "∂D/∂t looks strange": it is Maxwell's own addition.
+- (A) chosen: with E instead of D it would need ε.
+
+**The four as short stories**
+
+| law | in words |
+|---|---|
+| div D = ρ | charges are springs of the field |
+| div B = 0 | there are no magnetic charges |
+| curl E = −∂B/∂t | a changing B makes whirls of E |
+| curl H = J + ∂D/∂t | current and changing D make whirls of H |
+
+**For steady fields:** curl E = 0, curl H = J: a favourite option "valid for static fields".
+
+**In space without charges:** ρ = 0, J = 0: symmetrical: whirls make whirls: the wave.
+
+**Other quick tests:** div of a curl is always 0, curl of a grad always 0; units on both sides.
+
+**The integral forms** are asked in the same style: "∮E·dl = 0 always?" Only for static fields.
 :::remember **Number = number, arrow = arrow. This test costs two seconds.**
 ```
 
@@ -114,6 +168,19 @@ true
 :::step (3): Maxwell's divergence equations are for $\vec D$ and $\vec B$.
 not true
 :::answer $\ans{1, 2\ \text{and}\ 4}$
+:::more **A water tank:** what runs out is missing inside.
+
+**Wrong turns**
+- (3) thought true because it has a divergence.
+- (2) thought false because of the minus sign: the sign says just "falls".
+
+**How does it follow from Maxwell?** Take the divergence of curl H = J + ∂D/∂t: left 0; right div J + ∂ρ/∂t ✓. Without Maxwell's extra term one would get div J = 0 always: wrong for a charging capacitor: this was the crack he saw.
+
+**For dc:** div J = 0: this is Kirchhoff's current law at each point.
+
+**What happens to a charge put inside a metal?** ρ = ρ₀ e^(−t/T) with T = ε/σ: copper 1.5 × 10⁻¹⁹ s; glass: hours. That is why charge sits only on the surface of conductors. Often asked.
+
+**The style:** "which statements are true" now comes as MSQ: no negative marks, but all must be right: judge each alone.
 :::remember **Continuity is not one of the four. But it follows from them.**
 ```
 

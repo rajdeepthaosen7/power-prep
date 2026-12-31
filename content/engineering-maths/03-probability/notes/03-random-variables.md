@@ -156,7 +156,7 @@ $E = \dfrac{0 + 10}{2}$
 
 **With uneven gaps:** buses at 0, 5, 20 (gaps 5 and 15): you hit the long gap with ¾: wait = ¼ · 2.5 + ¾ · 7.5 = 6.25: more than half of the mean gap (5): "the bus is always late" has a mathematical reason ✓.
 
-**The GATE version (2006/2017 type):** red 2 min, green 1 min: wait = P(red) · half the red: (2/3) · 1 = 0.67 min.
+**The traffic light version:** red 2 min, green 1 min: wait = P(red) · half the red: (2/3) · 1 = 0.67 min.
 
 **Chance to wait more than 7 min:** 0.3.
 

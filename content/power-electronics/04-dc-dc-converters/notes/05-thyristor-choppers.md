@@ -31,6 +31,25 @@ works, but it slams a large reverse voltage on the thyristor, puts up to $2V_s$ 
 the thyristor's current is brought to zero gently by a resonant pulse, it sees only a diode drop in reverse, the load sees no voltage spike, and the capacitor is always left charged the right way
 :::answer
 **Current commutation.** (No official key exists for this old question; current commutation is the usual textbook answer because of the reasons above.)
+:::more **A heavy door that only falls shut when the wind stops:** on dc the wind never stops, so you must make a gust against it.
+
+**Wrong turns**
+- Supply (line) commutation: for ac: rectifiers.
+- Load commutation: needs a load that rings: used at high frequency induction heating.
+- Voltage commutation "since simplest".
+
+**The old classes:** A load resonance, B LC across, C complementary, D auxiliary thyristor (voltage), E external pulse, F line. Questions like "impulse commutation = class D".
+
+**Compare**
+
+| | voltage | current |
+|---|---|---|
+| reverse voltage on SCR | large V_s | 1 V (diode) |
+| turn-off time | falls with load | nearly fixed |
+| load voltage spike | up to 2V_s | no |
+| commutation | quick | safe |
+
+**Today** IGBTs and MOSFETs need none of this. But GATE and APSC still like the arithmetic: CV/I, π√LC, V√(C/L). For these three formulas the lesson is worth it.
 :::remember **Current commutation: safe up to the load current, inductor in the pulse.**
 ```
 
@@ -79,6 +98,22 @@ $V_s = 200$ V
 $t_c = CV_s/I_o = 2\times10^{-6} \times 200/10$
 :::answer
 $t_c = 40$ **µs**. (The frequency, the duty cycle and the inductor do not enter.)
+:::more **A tank of fixed size, a steady outflow:** time = content/flow.
+
+**Wrong turns**
+- π√(LC) = 140 µs: that is the ringing time.
+- D · T = 1.25 ms.
+- 2CV/I = 80 µs: whole recharge from −V to +V.
+
+**Is 40 µs enough?** Inverter grade SCR: 10 to 25 µs ✓; converter grade (50 to 100 µs): no.
+
+**When is it worst?** At the largest load current: 20 A: 20 µs. So C is chosen for the overload: C = I_max t_q/V.
+
+**When is it a nuisance?** At light load: 1 A: 400 µs for each swing: the recharge takes so long that the smallest output voltage goes up: at no load it does not commute at all.
+
+**Units:** µF · V/A = µs ✓: 2 · 200/10.
+
+**Change one thing:** supply falls to 150 V: 30 µs: low voltage and high current together are the danger.
 :::remember **t_c = CV/I.**
 ```
 
@@ -94,6 +129,22 @@ the capacitor is across $Th_M$ in reverse; the 10 A load current flows through i
 $t_c = 10\times10^{-6} \times 50/10$
 :::answer
 **50 µs.** (25 µs is the $CV/2I$ slip.)
+:::more **The same tank with another filling.**
+
+**Wrong turns**
+- 25: with a factor ½.
+- 100 µs: whole swing.
+- ln: an exponential: only with a resistor as load; here the current is constant.
+
+**With a resistive load of 5 Ω instead:** v = −50 + 100(1 − e^(−t/RC)): zero at t = RC ln 2 = 34.7 µs ✓ shorter, since the first current is double (100 V on 5 Ω). Both kinds can be asked, "constant current" or "resistive": look at the load.
+
+**Polarity:** plate at the anode of Th_M negative: reverse biased ✓.
+
+**After 50 µs:** Th_M gets forward voltage again; it must have recovered by then. After 100 µs C is full with the other sign.
+
+**What brings the charge back?** L with a diode when Th_M is fired next: example 5.
+
+**10 µF for 10 A:** generous.
 :::remember **Large load current: less time.**
 ```
 
@@ -118,6 +169,22 @@ $I_o/C_1$
 $C_1 = 10/(50\times10^6)$
 :::answer
 $C_1 = 0.2$ **µF**.
+:::more **A flood gate must not open too quickly,** or the lock behind springs open again.
+
+**Wrong turns**
+- 12.5 A (100/8): switch thinking with 100 V.
+- 0.8 · 10.
+- 50 V/s.
+
+**Why does fast rising voltage fire an SCR?** Its middle junction is a small capacitor: i = C_j dv/dt acts like a gate current ✓ first chapter.
+
+**Turn-off time** with 0.2 µF: 0.2 · 100/10 = 2 µs: far too short! So the dv/dt condition alone is not the real limit: for t_q = 20 µs one needs 2 µF; then dv/dt = 5 V/µs. "Theoretical minimum" in the text says just this.
+
+**At light load** dv/dt is smaller: harmless.
+
+**Snubber** R-C does the same job for ordinary SCRs.
+
+**Units:** A/(V/µs) = µF: 10/50 = 0.2 ✓.
 :::remember **dv/dt = I/C.**
 ```
 
@@ -151,6 +218,21 @@ half an L-C cycle
 $\pi\sqrt{2\times10^{-3} \times 1\times10^{-6}} = \pi \times 44.7$ µs
 :::answer
 **140 µs.** (280 µs is the full cycle.)
+:::more **A swing must reach the other side before you can use its push.**
+
+**Wrong turns**
+- 280: full.
+- 70: quarter: C is just empty.
+- √LC = 44.7.
+- 10 A worked in.
+
+**What happens if M is turned off too early?** The capacitor is not yet ready reversed: the next commutation fails: M conducts on: the motor gets full 250 V: runaway: only the fuse helps.
+
+**Smallest duty:** 0.14 at 1 kHz: output cannot be brought below about 47 V (example 8): so such choppers cannot start a motor softly: the frequency is lowered for starting.
+
+**Shorter?** Smaller L: 0.5 mH: 70 µs; but the ring current doubles: 250√(1/500) = 11.2 A. A compromise.
+
+**In your head:** √(2 × 10⁻⁹) = 44.7 × 10⁻⁶ ✓: √20 = 4.47.
 :::remember **t_on,min = π√(LC).**
 ```
 
@@ -168,6 +250,22 @@ $10 + 2 = 12$ A
 only the load current while C recharges: 10 A
 :::answer
 $i_{M,max} = 12$ **A** and $i_{A,max} = 10$ **A**.
+:::more **On the bridge two streams walk together,** on the side path only one.
+
+**Wrong turns**
+- 2 A or 10 A for M.
+- 12 A for A too.
+- √(L/C) = 100 taken as factor: 20,000: it is an impedance: V/100 = 2 ✓: second way: surge impedance 100 Ω.
+
+**When is M's peak?** A quarter of the ringing after firing: 15.7 µs.
+
+**Design:** ring current should be below the load current; C from t_q, then L from the wished peak: L ≥ C(V/I)²: 0.1 µ · 400 = 40 µH at least for 10 A.
+
+**Turn-off time here:** 0.1 · 200/10 = 2 µs: too small in practice: numbers of a school example.
+
+**A's mean current is tiny:** 10 A for 4 µs of 2000: so it may be a small thyristor.
+
+**The diode in the ring** stops the swing after half a cycle: else the charge would come back.
 :::remember **I_M = I + V√(C/L); I_A = I.**
 ```
 
@@ -183,6 +281,24 @@ $200\sqrt{2\times10^{-6}/200\times10^{-6}} = 200 \times 0.1 = 20$ A
 $20 + 20$
 :::answer
 **40 A.** (The duty ratio does not enter.)
+:::more **Same bridge, larger second stream.**
+
+**Wrong turns**
+- 20 · 0.5.
+- C in nF.
+- 0.1 · 20.
+
+**Surge impedance:** √(200/2) = 10 Ω: 200/10 = 20 A ✓.
+
+**Compare the last one:** C 20 times, L ⅕: peak √100 = 10 times: 2 → 20 ✓.
+
+**Turn-off time:** 2 · 200/20 = 20 µs. **Ring half cycle:** π · 20 = 62.8 µs.
+
+**A full set of answers** for any such circuit: t_c = CV/I; I_p = V√(C/L); t_on,min = π√(LC); V_o,min; dv/dt = I/C: 10 V/µs. If you can fill this table from the same data, the topic is finished.
+
+**Doubling the peak rating** of S1 just for the commutation: money: the reason why current sources (class E) or later GTOs were welcome.
+
+**di/dt at firing:** V/L = 1 A/µs: fine (limit 50 to 100).
 :::remember **I_p = V√(C/L).**
 ```
 
@@ -217,6 +333,22 @@ $2t_c = 2 \times 10^{-6} \times 250/10 = 50$ µs; the load voltage falls from 50
 $(35 + 12.5)\times10^{-3}/10^{-3}$
 :::answer
 **47.5 V.** (35 V forgets the commutation interval.)
+:::more **A tap that cannot be shut faster than its own spring allows:** a minimum always runs.
+
+**Wrong turns**
+- 35.
+- 250 · (0.14 + 0.05) = 47.5 ✓ surprisingly the same: since the triangle of height 500 has the same area as a rectangle of 250: short formula.
+- Triangle of 250: 41.25.
+
+**Why 500 V at the start?** C (250 V) stands in series with the source.
+
+**General output:** V_o = V_s · D + 2CV_s² f/I: the second part grows at small load: at 5 A: 12.5 → 25 V ✓. So light load raises the voltage.
+
+**Lower minimum:** lower f: at 200 Hz 9.5 V; but then more current ripple.
+
+**The motor feels** spikes of 500 V: its insulation and commutator suffer: a weakness of voltage commutation.
+
+**Units:** 250 V · 190 µs/1000 µs ✓.
 :::remember **V_o = V·f·(t_on + 2CV/I).**
 ```
 
@@ -254,6 +386,22 @@ the current goes through $Th_{AUX}$ and reverses the capacitor; $Th_M$ still car
 the current flows back through $Th_M$; $Th_M$'s current $10 - 145\sin\omega t'$ reaches zero after $t' = 15.9 \times \sin^{-1}(10/145) = 1.1$ µs
 :::answer
 At about 51 µs, so **between 50 µs and 75 µs**.
+:::more **A boomerang:** first it flies away, only on the return does it hit.
+
+**Wrong turns**
+- 0 to 25 µs: "commutation acts at once".
+- 25 to 50.
+- Exactly 50.
+
+**Turn-off of Th_M:** at 51 µs; then the diode across it carries the rest of the ring current for the time until this falls to 10 A again: 50 − 2 · 1.1 = 47.8 µs: this is the turn-off time offered: large and nearly independent of the load ✓ the strength of this method.
+
+**x = I_p/I_o = 14.5** here: usual designs take 1.5 to 3: 145 A is wasteful: C = 10 µF is far too large.
+
+**What if I_o > I_p?** sin⁻¹ of more than 1: no commutation: chopper "fails to turn off" at overload.
+
+**Formulas:** t_c = [π − 2 sin⁻¹(1/x)]√(LC); C = xI_ot_c/(V(π − 2 sin⁻¹(1/x))).
+
+**The odd 25.28 µH** is chosen to give just 50 µs: sign that times are asked.
 :::remember **After T/2 + a bit more.**
 ```
 

@@ -5947,6 +5947,25 @@ $0.393/\sqrt2 = 0.278$ V
 :::step Power.
 $0.278^2/0.4 = 0.193$ W
 :::answer $\ans{P \approx 0.19\ \text{W}}$
+:::more **A toaster without a plug:** the field alone heats the wire.
+
+**Wrong turns**
+- Peak used: 0.393²/0.4 = 0.386 W: twice too much.
+- cm² not turned into m²: 50 instead of 0.005.
+- ω = 50.
+- Flux divided by R: no: only the **change** makes voltage.
+
+**Second way:** P = (ωBA)²/(2R) = 0.1542/0.8 = 0.193 ✓ in one line.
+
+**Change one thing**
+- 100 Hz: four times: 0.77 W. Induction cookers use 25 kHz for that reason.
+- Two turns of the same wire: voltage double, resistance double: P doubled.
+- Loop turned by 60°: flux half, power a quarter.
+- Loop in the plane of the field: nothing.
+
+**In bulk metal** this is the eddy current loss: P ~ f²B²: from here comes the square law; and cutting the plate into thin sheets (small A for each path) is the cure.
+
+**The loop''s own field** is neglected (its inductance about 0.2 µH: 60 µΩ: fine).
 :::remember **$e_m = \omega BA$, then divide by √2, then $E^2/R$.**
 ```
 
@@ -5962,6 +5981,23 @@ rms $= \omega na_2$
 :::step Different frequencies: add the squares.
 $E^2 = \dfrac{\omega^2m^2a_1^2}{4} + \omega^2n^2a_2^2$
 :::answer $\ans{E_{rms} = \dfrac{\omega}{2}\sqrt{m^2a_1^2 + 4n^2a_2^2}}$
+:::more **Two choirs singing different notes into one microphone:** loudness adds by squares.
+
+**Wrong turns**
+- x and y parts counted: a flat loop does not catch them: m instead of m/√2.
+- Voltages added straight: ωma₁/2 + ωna₂.
+- 2ω forgotten: na₂/2.
+- The phase π/4 used: with different frequencies it does not matter.
+
+**Slowly for region 1:** flux = (m/√2) a₁ sin ωt; voltage peak ω m a₁/√2; rms: once more ÷ √2: ωma₁/2 ✓. Two √2 with different meaning: one from the direction (45° slanted field), one from rms.
+
+**Check with n = 0:** only ωma₁/2 ✓. With equal m a₁ = n a₂ = 1: the second part is twice the first: √(¼ + 1) = 1.12 ω.
+
+**If both had the same frequency:** phasors first: then the sign and π/4 count. A likely variant next time.
+
+**The minus sign** in front of n: turned direction: no influence on the rms.
+
+**Link:** rms of a sum of harmonics, ac-power lesson: same rule √(sum of squares).
 :::remember **Twice the frequency, twice the voltage.**
 ```
 
@@ -5973,6 +6009,22 @@ A rod of 0.5 m moves with 10 m/s at right angles to a field of 0.2 T. Find the v
 :::step Multiply.
 $0.2\times0.5\times10 = 1$
 :::answer $\ans{e = 1\ \text{V}}$
+:::more **A comb drawn through hair:** the more hairs per second it cuts, the greater the pull.
+
+**Wrong turns**
+- 0.5 ÷ 0.2 or cm for m.
+- A current thought to flow: an open rod has only voltage.
+- sin and cos exchanged when the motion is slanted: e = Blu sin(angle between u and B).
+
+**Second way, flux:** with rails: area grows 0.5 · 10 = 5 m² each second, × 0.2 T = 1 Wb/s = 1 V ✓.
+
+**With rails and 0.5 Ω:** I = 2 A; brake force BIl = 0.2 N; mechanical power 0.2 · 10 = 2 W = I²R ✓: the birth of the generator: what you push in comes out.
+
+**Which end is plus?** u × B: thumb rule of the right hand.
+
+**An aeroplane** with 60 m wings at 250 m/s in the earth''s vertical field of 40 µT: 0.6 V. Not usable: the measuring wire on board has the same voltage.
+
+**Along the field or along itself:** nothing.
 :::remember **Only the part of the motion across the field counts.**
 ```
 
@@ -5988,6 +6040,25 @@ $\omega l/2 = 78.5$ m/s
 :::step $Blu$.
 $0.1\times1\times78.5$
 :::answer $\ans{e = 7.85\ \text{V}}$
+:::more **Clock hand:** tip fast, middle half, centre at rest.
+
+**Wrong turns**
+- Tip speed for all: 15.7 V.
+- 1500 put in as rad/s: 75 V.
+- Speed at the centre: 0.
+
+**Second way:** area swept per turn π · 1² = 3.14 m², 25 turns a second, × 0.1 T = 7.85 V ✓: needs no integral.
+
+**By integral:** ∫Bωr dr = ½Bωl² ✓.
+
+**Change one thing**
+- Rod held at its middle, both ends equal: between the ends 0; between middle and end ½Bω(l/2)² = 1.96 V.
+- Many spokes (a wheel): same 7.85 V: in parallel: current adds, not voltage.
+- Length doubled: 4 times.
+
+**Faraday''s disc of 1831:** the first generator: low voltage, high current, pure dc without commutator: "homopolar". Used for welding of rails and railguns.
+
+**Trap:** no change of flux through any visible loop: yet there is voltage: motion emf.
 :::remember **Turning rod or disc: $e = \tfrac12B\omega l^2$.**
 ```
 
@@ -6001,6 +6072,24 @@ $\dfrac{\mu_0I}{2\pi x}au$ and $\dfrac{\mu_0I}{2\pi(x + a)}au$
 :::step Subtract.
 $\dfrac{\mu_0Iau}{2\pi}\left(\dfrac1x - \dfrac{1}{x + a}\right)$
 :::answer $\ans{e = \dfrac{\mu_0Ia^2u}{2\pi x(x + a)}}$. The current runs so that it holds up the falling flux.
+:::more **Two rowers in opposite directions, one a bit stronger.**
+
+**Wrong turns**
+- Only the near side.
+- All four sides: the two that point away from the wire move along themselves: cut nothing.
+- u in the wrong place: moving **along** the wire: no voltage at all: the flux stays.
+
+**Second way:** Φ = (µ₀Ia/2π) ln((x + a)/x): differentiate with dx/dt = u: the same ✓. This works also when I changes: then an extra M dI/dt.
+
+**Numbers:** 100 A, a = 0.1 m, x = 0.1 m, u = 10 m/s: 2 × 10⁻⁵ · 0.1 · 10 · (10 − 5) = 0.1 mV: tiny.
+
+**Far away** (x ≫ a): falls with 1/x².
+
+**Direction:** flux into the page falls → current clockwise → the near side is pulled to the wire: the force **brakes** the going away ✓ Lenz: nature wants everything to stay.
+
+**If it comes nearer:** all reversed: pushed away: again a brake.
+
+**Use:** energy meter disc, magnetic brake of trains.
 :::remember **In a uniform field the two sides would cancel: no voltage. It needs a field that changes from place to place.**
 ```
 
@@ -6184,6 +6273,20 @@ In air $E = 10\sin(10^6t)$ V/m. Find the peak displacement current density.
 :::step $J_d = \omega\varepsilon_0E_m$.
 $10^6\times8.85\times10^{-12}\times10$
 :::answer $\ans{J_d = 88.5\ \mu\text{A/m}^2}$, tiny
+:::more **A crowd that sways on the spot:** nobody travels far, yet at each moment something passes the line.
+
+**Wrong turns**
+- ω = 2π × 10⁶: the 10⁶ in the sine is already ω.
+- ε₀ forgotten.
+- 88.5 mA: power of ten.
+
+**Compare with copper:** the same 10 V/m would drive σE = 5.8 × 10⁸ A/m². In copper displacement current is without meaning; in air conduction is.
+
+**Who wins in between?** The ratio σ/(ωε), the "loss tangent": sea water (4 S/m, ε_r 80): equal at 900 MHz: below that a conductor, above an insulator. GATE asks "at which frequency are both equal?": ω = σ/ε.
+
+**Phase:** J_d leads E by 90°, as in a capacitor; J_c in phase as in a resistor.
+
+**Why did Maxwell need it?** Between the plates of a capacitor no charge flows, yet the magnetic field goes on around the gap. His missing term closed the law, and from it came waves: radio 25 years later.
 :::remember **$J_d = \omega\varepsilon E$: it grows with the frequency.**
 ```
 
@@ -6197,6 +6300,24 @@ $dv/dt = 2\times10^6\cos10^4t$
 :::step Multiply with $C$.
 $10^{-10}\times2\times10^6 = 2\times10^{-4}$
 :::answer $\ans{i_d = 0.2\cos(10^4t)\ \text{mA}}$
+:::more **A procession stops at the river, but the drumming goes on across it:** the field carries it over the gap.
+
+**Wrong turns**
+- 200 · 10⁴ forgotten: C · v.
+- 0.2 A: 10⁻⁴ A = 0.1 mA.
+- A sine given: differentiate: cosine.
+
+**Second way:** I_m = V_m ωC = 200 · 10⁻⁶ = 0.2 mA ✓ plain ac circuit.
+
+**By the field:** J_d = ε₀ dE/dt, E = v/d, times area: ε₀A/d = C ✓ same thing.
+
+**With a dielectric that conducts a little:** i = C dv/dt + v/R: both add; the angle between them gives tan δ: measured by the Schering bridge.
+
+**Magnetic field in the gap** at radius r inside the plates: H = J_d r/2: grows outward just as in a wire. Typical GATE follow-up.
+
+**dc:** dv/dt = 0: no current: capacitor blocks ✓.
+
+**Triangle voltage** in: square current out.
 :::remember **Displacement current in the gap = current in the wire.**
 ```
 
@@ -6233,6 +6354,28 @@ impossible
 :::step The right law has a curl.
 $\nabla\times\vec E = -\partial\vec B/\partial t$
 :::answer $\ans{\text{(B)}}$
+:::more **Apples and arrows:** a price cannot be equal to a direction.
+
+**Wrong turns**
+- (D) chosen since "∂D/∂t looks strange": it is Maxwell''s own addition.
+- (A) chosen: with E instead of D it would need ε.
+
+**The four as short stories**
+
+| law | in words |
+|---|---|
+| div D = ρ | charges are springs of the field |
+| div B = 0 | there are no magnetic charges |
+| curl E = −∂B/∂t | a changing B makes whirls of E |
+| curl H = J + ∂D/∂t | current and changing D make whirls of H |
+
+**For steady fields:** curl E = 0, curl H = J: a favourite option "valid for static fields".
+
+**In space without charges:** ρ = 0, J = 0: symmetrical: whirls make whirls: the wave.
+
+**Other quick tests:** div of a curl is always 0, curl of a grad always 0; units on both sides.
+
+**The integral forms** are asked in the same style: "∮E·dl = 0 always?" Only for static fields.
 :::remember **Number = number, arrow = arrow. This test costs two seconds.**
 ```
 
@@ -6246,6 +6389,19 @@ true
 :::step (3): Maxwell''s divergence equations are for $\vec D$ and $\vec B$.
 not true
 :::answer $\ans{1, 2\ \text{and}\ 4}$
+:::more **A water tank:** what runs out is missing inside.
+
+**Wrong turns**
+- (3) thought true because it has a divergence.
+- (2) thought false because of the minus sign: the sign says just "falls".
+
+**How does it follow from Maxwell?** Take the divergence of curl H = J + ∂D/∂t: left 0; right div J + ∂ρ/∂t ✓. Without Maxwell''s extra term one would get div J = 0 always: wrong for a charging capacitor: this was the crack he saw.
+
+**For dc:** div J = 0: this is Kirchhoff''s current law at each point.
+
+**What happens to a charge put inside a metal?** ρ = ρ₀ e^(−t/T) with T = ε/σ: copper 1.5 × 10⁻¹⁹ s; glass: hours. That is why charge sits only on the surface of conductors. Often asked.
+
+**The style:** "which statements are true" now comes as MSQ: no negative marks, but all must be right: judge each alone.
 :::remember **Continuity is not one of the four. But it follows from them.**
 ```
 
@@ -6352,6 +6508,26 @@ $377/377 = 1$ A/m
 :::step The average of $\cos^2$ is one half.
 $\tfrac12\times377\times1$
 :::answer $\ans{H_0 = 1\ \text{A/m},\ P_{avg} = 188.5\ \text{W/m}^2}$
+:::more **Two sisters who always go out together, one 377 times taller.**
+
+**Wrong turns**
+- H = 377 · 377.
+- P = 377 W/m²: the peak value; average is half.
+- With E_rms given: P = E²/377 without ½.
+
+**Three equal forms:** ½EH = E²/(2η) = ½ηH² = 188.5 ✓.
+
+**What is 377?** √(µ₀/ε₀) = 120π.
+
+**Compare sunshine:** 1000 W/m²: E peak = √(2 · 377 · 1000) = 868 V/m. A mobile tower''s limit in India is far below: about 1 W/m² or less: around 20 V/m.
+
+**In glass (ε_r = 4):** η = 188.5 Ω: the same E would have double H.
+
+**Direction:** E × H = way of travel: E along x, H along y → z. Often asked with signs: wave along +z, E along y: H along −x.
+
+**Power through a tilted window:** × cos.
+
+**Both equally strong:** ½ε₀E² = ½µ₀H²: the energy is shared half and half ✓.
 :::remember **E/H = 377 Ω in air.**
 ```
 
@@ -6367,6 +6543,25 @@ $v = f\lambda = 1.5\times10^8$ m/s
 :::step Compare with $c$.
 $\sqrt{\varepsilon_r} = 3/1.5 = 2$
 :::answer $\ans{f = 300\ \text{MHz},\ \lambda = 0.5\ \text{m},\ \varepsilon_r = 4}$
+:::more **A person''s walk tells the ground:** half speed means heavy soil.
+
+**Wrong turns**
+- f = 6π × 10⁸: ω and f mixed.
+- ε_r = 2: root not squared.
+- λ = 1 m: value in air.
+- 377 Ω used for H: η = 377/2 = 188.5: H = 0.265 A/m.
+
+**Second way in one line:** √ε_r = βc/ω = 4π · 3 × 10⁸/(6π × 10⁸) = 2 ✓.
+
+**Which way?** (ωt − βx): +x; (ωt + βx): −x. H then along +z (y × z = x ✓).
+
+**What changes when it goes from air into this?** Frequency never; speed and wavelength half.
+
+**Power:** 50²/(2 · 188.5) = 6.6 W/m².
+
+**If µ_r is not 1:** β gives the product µ_rε_r = 4; the ratio E/H gives the quotient: two measurements for two unknowns: the harder GATE type.
+
+**Where?** Coaxial cable with polyethylene: v = 0.66c: 5 ns per metre.
 :::remember **$v = \omega/\beta$. Minus sign: the wave goes to $+x$.**
 ```
 
@@ -6408,6 +6603,27 @@ $\pi\times50\times4\pi\times10^{-7}\times5.8\times10^7 = 11450$
 :::step One over the root.
 $1/107$
 :::answer $\ans{\delta = 9.3\ \text{mm}}$
+:::more **The crowd at the edge of the road:** at high frequency everybody walks on the outer strip.
+
+**Wrong turns**
+- δ = 9.3 cm or µm: check: 1/107 m = 9.3 mm.
+- ω instead of πf: 6.6 mm. (With ω the form is √(2/ωµσ).)
+- Root forgotten.
+
+**A number to keep:** copper: 66/√f in mm with f in Hz: 50 Hz: 9.3 ✓; 10 kHz: 0.66; 1 MHz: 0.066 mm.
+
+**After one δ** 37% is left, after five less than 1%.
+
+**Meaning at 50 Hz**
+- Wires thinner than about 18 mm: hardly any skin effect.
+- Bars of a generator (several cm): must be divided and twisted (Roebel bar).
+- Large conductors: hollow or steel core: aluminium outside carries the current: ACSR loses nothing.
+
+**Steel:** µ_r = 1000 makes δ under 1 mm: tank walls shield, and heat up.
+
+**Deep-bar motor:** uses it: high rotor resistance at start, low when running ✓ machines.
+
+**Aluminium:** σ 0.61 of copper: δ = 11.9 mm.
 :::remember **δ goes with $1/\sqrt f$: 100 times the frequency, one tenth of the depth.**
 ```
 

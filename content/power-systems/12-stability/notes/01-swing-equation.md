@@ -61,6 +61,33 @@ $9\times20 = 180$ MJ
 :::step Meaning: at full 20 MVA, this lasts
 $180\div20 = 9$ s
 :::answer $\ans{180\ \text{MJ}}$
+:::more **A flywheel as a savings account,** measured in seconds of full spending.
+
+**Wrong turns**
+- 9/20.
+- 180 kJ: MVA · s = MJ.
+- MW rating used instead of MVA.
+
+**Unit chain:** kW·s/kVA = MJ/MVA = s ✓ three names, one number.
+
+**J from it:** ½Jω² with 3000 rpm: J = 2 · 180 × 10⁶/314² = 3650 kg m².
+
+**M in the other form:** M = HS/(180f) = 0.02 MJ·s per electrical degree ✓ GATE sometimes asks M.
+
+**Typical H**
+
+| machine | H (s) |
+|---|---|
+| turbo-generator | 4 to 9 |
+| hydro | 2 to 4 |
+| synchronous motor | 2 |
+| wind behind a converter | about 0 |
+
+**180 MJ in daily words:** 50 kWh: a small house for a week; a car of 1 t at 2160 km/h.
+
+**Number of poles** plays no part if H is given.
+
+**At 49 Hz** 4% less: 173 MJ: that is what the grid gets when f falls.
 :::remember **KE = H·S in MJ.**
 ```
 
@@ -82,6 +109,22 @@ $3500$ MJ
 :::step Divide by the base
 $3500\div100 = 35$
 :::answer $\ans{H_{eq} = 35\ \text{MJ/MVA}}$ on 100 MVA
+:::more **Two weights on one cart:** in kilos you may add, in "kilos per own size" not.
+
+**Wrong turns**
+- 5 + 5 = 10.
+- 5: "same, so same": right on **their own total** of 700 MVA! ✓ On 100 MVA: 35.
+- 5 · 700/200.
+
+**Changing the base:** H_new = H · S_own/S_base: bigger base, smaller H: just the other way than reactance ✓ (X_new = X · S_base/S_own).
+
+**When do they not swing together?** Two machines far apart against each other: H = H₁H₂/(H₁ + H₂), like masses joined by a spring: 25 and 10 → 7.14 s on 100 MVA: the second GATE form: read "swing together" or "against each other".
+
+**"Infinite bus":** H → ∞: leaves H₁ alone ✓.
+
+**Check with M:** M adds for coherent machines.
+
+**With different speeds** (3000 and 125 rpm): no matter: H contains it.
 :::remember **H_eq = ΣH·S/S_base.**
 ```
 
@@ -132,6 +175,23 @@ $1080$ elec. deg/s²
 :::step Starting from rest (relative to the reference), angle $= \tfrac12 a t^2 = \tfrac12\times1080\times0.1^2$
 $5.4°$
 :::answer $\ans{1080\ \text{elec. deg/s}^2}$; about 5.4° gained in the first 0.1 s
+:::more **The car with the brake released on a slope:** first slowly, then faster and faster.
+
+**Wrong turns**
+- 1.0 or 0.4 as the accelerating power.
+- H and 2H mixed. In radians: πf/H · P_a = 31.4 · 0.6 = 18.85 rad/s² = 1080 °/s² ✓.
+- Angle 1080 · 0.01 = 10.8: ½ forgotten.
+- Mechanical degrees: for 4 poles half.
+
+**Speed gained in 0.1 s:** 108 el. deg/s: 0.3 Hz above synchronous: 50.3 Hz ✓ (108/360).
+
+**After 0.2 s:** 21.6°; the square law makes each further cycle costly: the breaker's speed is all.
+
+**When P_e rises with δ** during the fault: not constant: small steps (point-by-point method) as in the old exams.
+
+**With three-phase fault at the terminals:** P_e = 0: 1800 °/s²: 9° in 0.1 s.
+
+**Damping** neglected: safe side.
 :::remember **d²δ/dt² = 180f·P_a/H in degrees.**
 ```
 
@@ -166,6 +226,25 @@ $7.38$ rad/s
 :::step $f_n = 7.38/2\pi$
 $1.17$ Hz (one swing about every 0.85 s)
 :::answer $\ans{f_n \approx 1.17\ \text{Hz}}$
+:::more **A ship that rocks after a wave:** calmly once per second.
+
+**Wrong turns**
+- P_max = 2 as stiffness: at δ₀ = 0 only.
+- 50 instead of 314.
+- H in place of 2H: 10.4 rad/s.
+- 7.38 given as Hz.
+
+**At 60° load angle:** P_s = 1: 0.89 Hz; at 90°: 0: no spring: falls over ✓ limit of steady-state stability. So the period lets one feel how near the limit is.
+
+**Longer line (P_max less):** softer, slower.
+
+**Real grids:** local swings 1 to 2 Hz; between regions 0.2 to 0.8 Hz: weakly damped: power system stabiliser (PSS): gives the excitation a little push in the right phase ✓.
+
+**What does one see?** Lamps do not flicker; the tie-line power waves up and down.
+
+**Damping term D:** ω_d slightly lower.
+
+**The mechanical twin:** ω = √(k/m) ✓ m = 2H/ω_s = 0.0318, k = 1.732.
 :::remember **ω_n = √(ω_s P_s/2H), P_s = P_max cos δ₀.** About 1 Hz.
 ```
 

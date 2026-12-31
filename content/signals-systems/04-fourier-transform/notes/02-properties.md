@@ -53,6 +53,24 @@ $t_0 = 1$
 $\ans{X(\omega) = e^{-j\omega}\dfrac{2\sin\omega}{\omega}}$
 :::answer
 Same magnitude $\left|\dfrac{2\sin\omega}{\omega}\right|$ as the centred pulse, extra phase $-\omega$. Check: $X(0) = 2$ = area ✓.
+:::more **The same song, begun a second later:** the notes are the same, only their moment differs.
+
+**Wrong turns**
+- e^(+jω).
+- Shift 2 (width) instead of 1 (move of the middle).
+- 2 sin ω/ω alone: that would be the centred pulse.
+
+**Direct check:** ∫₀² e^(−jωt)dt = (1 − e^(−j2ω))/(jω) = e^(−jω)(e^(jω) − e^(−jω))/(jω) ✓: the trick "take out half of the exponent" is worth practice: it makes each such bracket a sine.
+
+**What does phase −ω mean?** Each tone comes 1 s later: tone ω turns ω · 1 rad back. A straight phase line = pure delay.
+
+**Group delay:** 1 s ✓ for all.
+
+**Zero at** ω = π: unchanged.
+
+**Shift to the left:** e^(+jωt₀): a non-causal signal.
+
+**In Laplace:** e^(−st₀); in z: z^(−n₀): the same rule in three dresses.
 :::remember **e^(−jωt₀); the size stays.**
 ```
 
@@ -122,6 +140,29 @@ real and odd, so $F$ is imaginary and odd
 $-j\,\dfrac{1 - \cos(\omega T/2)}{\omega}$
 :::answer
 $F(\omega) = -j\,\dfrac{1 - \cos(\omega T/2)}{\omega}$: **imaginary and odd** (change $\omega$ to $-\omega$ and it changes sign) ✓.
+:::more **A see-saw:** left down, right up: made of sines only.
+
+**Wrong turns**
+- Real and even: for the centred box.
+- "Complex": it is purely imaginary.
+- F(0) = T/2: the areas cancel: 0 ✓.
+
+**Four-line table**
+
+| x real and | X |
+|---|---|
+| even | real, even |
+| odd | imaginary, odd |
+| neither | even size, odd angle |
+| x imaginary, even | imaginary, even |
+
+**F(0) by the formula:** (1 − cos)/ω → 0 ✓.
+
+**Another form:** −2j sin²(ωT/4)/ω.
+
+**By derivative:** df/dt = −½δ(t + T/2) + δ(t) − ½δ(t − T/2) ↔ 1 − cos(ωT/2); divide by jω: −j(1 − cos)/ω ✓: with step-shaped signals this is the fastest way: write jumps, transform, divide.
+
+**Use:** this wave is the "Haar wavelet" and the Manchester code of network cables: no dc part, so it passes transformers.
 :::remember **Odd ↔ imaginary, odd.**
 ```
 
@@ -141,6 +182,20 @@ $x_2(t) = x_1^*(t)$
 $x_1x_2 = x_1x_1^* = |x_1(t)|^2$
 :::answer
 $x_1$ and $x_2$ are complex, but their product $|x_1|^2$ is **real** (and never negative).
+:::more **A face that is not symmetrical** cannot be that of a real signal; but together with its mirror image it can.
+
+**Wrong turns**
+- "X is real, so x is real": exchanged: X real ↔ x has x(−t) = x*(t).
+- "Product of complex signals is complex".
+- x₂ = x₁(−t): also true? X₁(−ω) ↔ x₁(−t) ✓ and since X₁ is real, x₁(−t) = x₁*(t) ✓ both.
+
+**Small example:** X₁ = 2πδ(ω − 3): x₁ = e^(j3t); X₂ at −3: e^(−j3t); product 1 ✓ real.
+
+**And the sum?** x₁ + x₂ = 2Re x₁: real too ✓; spectrum X₁(ω) + X₁(−ω): mirror-symmetric.
+
+**In radio:** single-sideband signals have such one-sided pictures; they are described by complex "baseband" signals I + jQ.
+
+**Test for reality in one look:** size a mirror image, angle turned mirror image. GATE gives a picture with one hump at the right: complex.
 :::remember **x₂ = x₁*, and x·x* = |x|² is real.**
 ```
 
@@ -158,6 +213,22 @@ $\dfrac{1 - e^{j\omega}}{-j\omega} = \dfrac{e^{j\omega} - 1}{j\omega}$
 $\dfrac{e^{j\omega} - e^{-j\omega}}{j\omega} = \dfrac{2j\sin\omega}{j\omega}$
 :::answer
 $Y(\omega) = \dfrac{2\sin\omega}{\omega}$. Sense check: $x(t) + x(-t)$ is just the centred pulse $|t| < 1$, whose transform we found in topic 1 ✓. It is real because $y$ is even.
+:::more **Unfold a sheet of paper:** half becomes whole, and it is symmetrical.
+
+**Wrong turns**
+- 2X(ω).
+- X(−ω) = −X(ω).
+- X*(ω): right for real x: then the sum = 2 Re X = 2 sin ω/ω ✓ second way!
+
+**Real part directly:** X = (sin ω)/ω − j(1 − cos ω)/ω: twice the real part ✓.
+
+**Rule:** even part of x ↔ real part of X; odd part ↔ j · imaginary part. So from Re X alone a **causal** signal can be fully found: x(t) = 2x_e(t) for t > 0.
+
+**At t = 0** the value is 2 at one point: no meaning: no area.
+
+**Change one thing:** x(t) − x(−t): −2j(1 − cos ω)/ω: the odd pulse of example 2 with other numbers ✓.
+
+**Reversal without conjugate:** for complex x keep X(−ω); X* only for real x.
 :::remember **x(−t) ↔ X(−ω).**
 ```
 
@@ -194,6 +265,26 @@ $\dfrac13\cdot\dfrac{18}{9 + \omega^2}$
 $\ans{\dfrac{6}{9 + \omega^2}}$
 :::answer
 $\dfrac{6}{9 + \omega^2}$, the same as Pair 3 with $a = 3$: $\dfrac{2a}{a^2 + \omega^2}$ ✓.
+:::more **A record played three times as fast:** all tones three times higher, and shorter.
+
+**Wrong turns**
+- 3X(3ω).
+- ⅓ forgotten: 18/(9 + ω²): X(0) = 2, but the area is ⅔.
+- X(3ω).
+
+**Area as guard:** e^(−3|t|) has area ⅔ = 6/9 ✓: catches all three slips.
+
+**Width × width = constant:** duration goes down by 3, bandwidth up by 3: one cannot have both small: Heisenberg's uncertainty in physics is this line.
+
+**a = −1:** reversal ✓ special case.
+
+**Shift and scale together:** x(3t − 6) = x(3(t − 2)): scale by 3, then delay **2**, not 6: ⅓X(ω/3)e^(−j2ω). A constant source of slips.
+
+**Energy:** becomes ⅓.
+
+**For δ:** δ(3t) = ⅓δ(t) ✓ same factor.
+
+**In MRI and radar:** short pulses to see fine details: bandwidth costs.
 :::remember **x(at) ↔ (1/|a|)X(ω/a).**
 ```
 
@@ -221,6 +312,22 @@ $\dfrac{2\sin\omega}{\omega}$
 $\ans{X(\omega) = \dfrac{2\sin(\omega - 10)}{\omega - 10}}$
 :::answer
 A sinc centred at $\omega = 10$ instead of 0, with peak 2 there. Sense check: the burst "contains" mostly the frequency 10 rad/s ✓.
+:::more **A word whispered or sung at a high pitch:** same shape, moved up.
+
+**Wrong turns**
+- sin ω/(ω − 10): only one place changed.
+- ω + 10.
+- Copies at ±10: that is for a cosine.
+
+**With cos 10t instead:** ½ at each side: sin(ω − 10)/(ω − 10) + sin(ω + 10)/(ω + 10).
+
+**What does one see?** A burst of 2 s of a tone is not a needle but a hill 2π wide (zeros at 10 ± π). The longer the burst, the thinner the hill. To tell 440 from 441 Hz one must listen for about 1 s.
+
+**In FFT practice** this widening is called leakage; windows (Hann, Hamming) reduce the side lobes.
+
+**Dual of the time shift:** shift in time → factor e in frequency; factor e in time → shift in frequency ✓.
+
+**X(0)** here: 2 sin 10/10 = −0.109: area of the burst, not zero since it does not hold whole periods.
 :::remember **e^(jω₀t)x ↔ X(ω − ω₀).**
 ```
 
@@ -252,6 +359,24 @@ carrier $f_0 = 1$ kHz
 $1 - 5 = -4$ to $1 + 5 = 6$ kHz
 :::answer
 **6 kHz**. Sense check: the highest frequency after modulation is the carrier plus the highest frequency of the signal.
+:::more **Two copies of a map laid left and right,** so wide that they overlap.
+
+**Wrong turns**
+- 1 + 5 = 6 ✓, but some give 5 (nothing changes) or 7.
+- 2000π = 2000 Hz: 7 kHz.
+- 4 kHz: difference only.
+
+**Overlap:** the copies cover −4..6 and −6..4: in the middle both lie on each other: the signal cannot be got back simply. For proper AM the carrier must be above the band: f_c > 5 kHz.
+
+**Heights:** each copy half.
+
+**What sampling rate afterwards?** More than 12 kHz: often the second half of the question ✓.
+
+**Squaring x(t):** convolution with itself: band up to 10 kHz. Product of two signals: bands add ✓ same thought: cosine has "band" 1.
+
+**In the kitchen of radio:** 1 MHz carrier, 5 kHz speech: 995 to 1005 kHz: channel 10 kHz.
+
+**Multiplying again** with the same cosine brings it back: demodulation.
 :::remember **Highest = carrier + band.**
 ```
 
@@ -285,6 +410,18 @@ $e^{j\omega} - e^{-j\omega}$
 $2j\sin\omega$
 :::answer
 Both ways give $2j\sin\omega$ ✓. (The same check on the step: $j\omega\left[\pi\delta(\omega) + \dfrac{1}{j\omega}\right] = 0 + 1 = 1$, the transform of $\delta(t) = du/dt$ ✓, because $\omega\delta(\omega) = 0$.)
+:::more **Kicks at the start and the stop:** between them nothing changes.
+
+**Wrong turns**
+- 2 sin ω: j lost.
+- δ(t − 1) − δ(t + 1): signs exchanged.
+- Dividing back: X = 2j sin ω/(jω) ✓ fine since the area of the derivative is 0; otherwise a δ is missing.
+
+**The careful rule for integrals:** ∫x ↔ X/(jω) + πX(0)δ(ω). For the step: 1/(jω) + πδ(ω). Whoever forgets this gets a step without its mean value ½.
+
+**Use as a tool:** any picture made of straight lines: differentiate until only impulses remain, then divide by (jω)ⁿ. Triangle: twice: δ(t + 1) − 2δ(t) + δ(t − 1) → (2 cos ω − 2)/(−ω²) = 4 sin²(ω/2)/ω² ✓.
+
+**High tones are lifted** by differentiation: noise gets worse: therefore a D controller always has a filter.
 :::remember **Jumps become impulses.**
 ```
 
@@ -300,6 +437,29 @@ $X(\omega)$ real and even
 $Y(\omega)$ imaginary
 :::answer
 $X$ is real, $Y$ is imaginary (and odd). It agrees with symmetry: the derivative of an even signal is odd.
+:::more **A hill and its slope:** the hill is the same on both sides, the slope is up on one, down on the other.
+
+**Wrong turns**
+- Both real.
+- Y real "since jω is only a factor".
+- "Y even".
+
+**Example:** x = cos t: X real at ±1; y = −sin t: imaginary ✓.
+
+**Second derivative:** (jω)² = −ω²: real and even again ✓.
+
+**Integral of an even signal** (area zero): imaginary, odd.
+
+**Multiplying by t:** also turns even into odd: j dX/dω: imaginary ✓ dual.
+
+**Table for quick answers**
+
+| operation | even real → |
+|---|---|
+| d/dt, × t, × sgn | odd, imaginary |
+| d²/dt², × t², convolution with even | even, real |
+
+**In GATE** such questions are pure gifts: no integral, 20 seconds. The key word is always "real and even".
 :::remember **Derivative turns even into odd.**
 ```
 
@@ -332,6 +492,24 @@ $j\cdot(-j)(a + j\omega)^{-2}$
 $\ans{\dfrac{1}{(a + j\omega)^2}}$
 :::answer
 $t\,e^{-at}u(t) \leftrightarrow \dfrac{1}{(a + j\omega)^2}$. Check: $X(0) = 1/a^2$, and the area $\int_0^\infty te^{-at}dt = 1/a^2$ ✓.
+:::more **A splash that rises first and then dies.**
+
+**Wrong turns**
+- −1/(a + jω)²: sign.
+- j/(a + jω)².
+- 1/(a + jω) · t.
+
+**Second way:** convolution of e^(−at)u with itself: ∫₀ᵗ e^(−aτ)e^(−a(t − τ))dτ = te^(−at) ✓ → product (1/(a + jω))². So two equal RC stages (with buffer) have this impulse answer.
+
+**Next in the row:** t²e^(−at)/2 ↔ 1/(a + jω)³.
+
+**Peak** at t = 1/a, height 1/(ae).
+
+**From Laplace** 1/(s + a)²: repeated root: critical damping: same curve as the critically damped answer of an RLC circuit.
+
+**Size at ω = a:** ½ · 1/a²; angle −90°: twice −45° ✓.
+
+**Energy:** 1/(4a³).
 :::remember **te^(−at)u ↔ 1/(a + jω)².**
 ```
 
@@ -349,6 +527,22 @@ $x(1) = 1\times e^{-10}$
 $\ln e^{-10} = -10$
 :::answer
 $\ln x(1) = -10$.
+:::more **Read the footprint, name the animal.**
+
+**Wrong turns**
+- x(1) = e^(−10) with the t forgotten: by luck the same here since t = 1. At t = 2: ln(2e^(−20)) = −19.3.
+- log₁₀: −4.34.
+- 10.
+
+**Tip:** when a question asks for ln, the exponent is the answer: −10 + ln 1.
+
+**Variants:** X = 1/(10 + jω): −10 as well; X = e^(−j2ω)/(10 + jω)²: delayed by 2: at t = 1 still zero: ln undefined ✓ a trap with u(t).
+
+**X = 1/((1 + jω)(2 + jω)):** partial fractions: e^(−t) − e^(−2t).
+
+**jω/(10 + jω)²:** derivative: (1 − 10t)e^(−10t).
+
+**A small table of footprints** (first order, square, delay, sinc, Gaussian, δ's) covers nearly each question of this kind in the last ten years.
 :::remember **ln(te^(−10t)) at 1 = −10.**
 ```
 
@@ -364,6 +558,22 @@ $x(t)$ is even
 the integral is 0
 :::answer
 **0.0**. No need to find $X(\omega)$ (it has no simple form): symmetry settles it.
+:::more **The top of a round hill is flat,** whatever stone it is made of.
+
+**Wrong turns**
+- Trying the integral of e^(−t⁴): no closed form: time trap.
+- −j · something.
+- 1: x(0).
+
+**Rule:** X(ω) of a real even signal is even; an even smooth curve has slope 0 at 0 ✓ no formula at all.
+
+**When not?** If x were e^(−t⁴) sin t: odd: slope = −j∫t x dt ≠ 0.
+
+**Moments:** X(0) = area; X′(0) = −j · first moment; X″(0) = −second moment. In probability: characteristic function gives mean and variance ✓ the same trick.
+
+**Similar questions:** "∫X dω", "X(0)", "slope at 0", "∫|X|²": each needs only one simple property. When a signal looks horrible, look for symmetry: the horror is the hint.
+
+**NAT entry:** 0 or 0.0.
 :::remember **Even x → slope 0.**
 ```
 
@@ -381,6 +591,24 @@ $\displaystyle\int_{-\infty}^{\infty}e^{-\omega^2/2}d\omega = \sqrt{2\pi} = 2.50
 $2.507/6.283 = 0.399$
 :::answer
 $f(0) = \dfrac{1}{\sqrt{2\pi}} \approx 0.4$, which is **less than 1**.
+:::more **The bell keeps its shape in both worlds.**
+
+**Wrong turns**
+- f(0) = F(0) = 1.
+- 1/2π = 0.159.
+- √2π = 2.5.
+
+**The differential equation:** dF/F = −ω dω: ln F = −ω²/2 ✓ solved by separation.
+
+**f itself:** e^(−t²/2)/√(2π): exactly the normal density ✓ (with t). So the bell with σ = 1 in time has the bell with σ = 1 in frequency: e^(−t²/2) ↔ √(2π)e^(−ω²/2).
+
+**In general** σ_t · σ_ω = 1 in this measure: the smallest possible product: no other signal is as compact in both.
+
+**Why was "even" given?** So that the answer is real, and to show that −jt f ↔ F′ fits: f′ = −t f.
+
+**Options** were like "f(0) < 1, = 1, > 1": 0.4 < 1 ✓.
+
+**Used in** Bluetooth and GSM: Gaussian filtered pulses.
 :::remember **f(0) = area of F/2π.**
 ```
 
@@ -417,6 +645,22 @@ $X(\omega)\cdot X(\omega)$
 $\ans{\dfrac{4\sin^2\omega}{\omega^2}}$
 :::answer
 Triangle ↔ $\dfrac{4\sin^2\omega}{\omega^2}$. Check: at $\omega = 0$ it is 4, and the triangle's area is $\tfrac12\times4\times2 = 4$ ✓. It is never negative: a sinc squared.
+:::more **Slide one box over another:** the overlap grows and shrinks in straight lines.
+
+**Wrong turns**
+- 2 sin ω/ω · 2.
+- Triangle height 1.
+- Base from −1 to 1: widths add: 2 + 2 = 4 ✓.
+
+**General unit triangle** (height 1, base −c to c): c · [sin(cω/2)/(cω/2)]²: for c = 2 and height 2: 2 · 2 · (sin ω/ω)² ✓.
+
+**Falls with 1/ω²** (corners, no jumps) ✓ smoother than the box: smaller side lobes: (0.217)² = 4.7%.
+
+**Never negative:** therefore the inverse (sinc² in time) is used as a pulse without sign change.
+
+**In electrical life:** current in a coil with square voltage is a triangle: its harmonics fall as 1/n², those of the square as 1/n ✓ inverter chapter.
+
+**Two different boxes** give a trapezoid: product of two different sincs: next example.
 :::remember **Convolution in time = product in frequency.**
 ```
 
@@ -434,6 +678,20 @@ $\dfrac{2\sin2\omega}{\omega}$
 $\ans{\dfrac{4}{\omega^2}\sin\dfrac\omega2\sin2\omega}$
 :::answer
 $Y(\omega) = \dfrac{4}{\omega^2}\sin\left(\dfrac\omega2\right)\sin(2\omega)$. Check: $x(2t)$ has area 1 and $x(t/2)$ has area 4, so $Y(0)$ should be $1\times4 = 4$; and $\dfrac{4}{\omega^2}\cdot\dfrac{\omega}{2}\cdot2\omega = 4$ ✓.
+:::more **Two brushes, one narrow, one broad,** painted over each other.
+
+**Wrong turns**
+- x(2t) thought wider.
+- Factors ½ and 2 forgotten or exchanged: they cancel only in the product! (½ · 2 = 1), so a slip in both stays unseen.
+- sin(2ω) and sin(ω/2) for the wrong ones: product the same.
+
+**The picture:** boxes with half widths ½ and 2: trapezoid: top 1 (overlap = narrow width · 1 · 1), flat from −1.5 to 1.5, zero at ±2.5; area ½(3 + 5) · 1 = 4 ✓ Y(0).
+
+**General:** boxes of half widths a and b: 4 sin(aω) sin(bω)/ω² ✓ the quick way: no scaling rule needed.
+
+**Zeros:** at ω = π/2, π, 3π/2 from the broad one; at 2π from the narrow one.
+
+**Meaning:** a digital pulse after a line with averaging: finite rise time 1 s: spectrum falls faster.
 :::remember **Check at ω = 0: areas multiply.**
 ```
 
@@ -475,6 +733,29 @@ $2\pi e^{-|-\omega|}$
 $\ans{2\pi e^{-|\omega|}}$
 :::answer
 $\dfrac{2}{1 + t^2} \leftrightarrow 2\pi e^{-|\omega|}$. Check: area under $\dfrac{2}{1 + t^2}$ is $2\pi$ (using $\int\dfrac{dt}{1 + t^2} = \pi$), and the spectrum at $\omega = 0$ is $2\pi$ ✓.
+:::more **Change of roles on the stage:** the same two actors, the costumes exchanged.
+
+**Wrong turns**
+- 2π missing.
+- e^(−|ω|)/2π.
+- |t| kept.
+
+**A favourite use:** ∫ of awkward functions. "∫ 2cos(3t)/(1 + t²) dt?" = X at ω = 3: 2πe^(−3) = 0.313 ✓ in one line.
+
+**More pairs by duality**
+
+| known | new |
+|---|---|
+| box ↔ sinc | sinc ↔ box |
+| δ(t) ↔ 1 | 1 ↔ 2πδ(ω) |
+| δ(t − 2) ↔ e^(−j2ω) | e^(j2t) ↔ 2πδ(ω − 2) |
+| sgn t ↔ 2/(jω) | 1/(πt) ↔ −j sgn ω |
+
+The last is the Hilbert transform: turns each tone by 90°.
+
+**With general a:** 2a/(a² + t²) ↔ 2πe^(−a|ω|).
+
+**In hertz:** simply exchange, with one sign turned: no 2π: elegant.
 :::remember **X(t) ↔ 2πx(−ω).**
 ```
 
@@ -501,6 +782,29 @@ $x(0) = 1$
 $2\pi\times1 = 2\pi$
 :::answer
 $2\pi \approx 6.28$. No need to find $X(\omega)$ at all.
+:::more **The whole orchestra summed gives only the loudness at one moment.**
+
+**Wrong turns**
+- X(ω) worked out: 5 minutes.
+- 4: area of the pulse = X(0).
+- 2π · 4.
+- If t = 0 lies outside the pulse: 0.
+- If it lies just on the edge: mean ½: π.
+
+**Two sister rules**
+
+| | = |
+|---|---|
+| ∫x dt | X(0) |
+| ∫X dω | 2πx(0) |
+| ∫X e^(j2ω) dω | 2πx(2) |
+| energy in time | 1/2π × area under the squared spectrum |
+
+Here: X(0) = 4, area under the squared spectrum 2π · 4 = 8π, ∫Xe^(j2ω) = 0 (t = 2 is outside) ✓. GATE takes one picture and asks all four.
+
+**Angle of X:** middle of the pulse at −1: +ω ✓ also asked: "phase of X(ω)".
+
+**Do it by the picture,** not by the formula: that is the purpose of these questions.
 :::remember **∫X dω = 2πx(0).**
 ```
 
@@ -520,6 +824,22 @@ $A = \tfrac12$, on $|t| < 3$ and on $|t| < 1$
 $h(0) = \tfrac12 + \tfrac12$
 :::answer
 $h(0) = 1$. Second way: each term has area $\pi$ (a standard integral, $\int\frac{\sin c\omega}{\omega}d\omega = \pi$), so $h(0) = \dfrac{\pi + \pi}{2\pi} = 1$ ✓.
+:::more **Two drums hidden in one sound:** unmix, then listen to each.
+
+**Wrong turns**
+- h(0) = H(0) = 4: exchanged: H(0) is the area of h: 3 + 1 = 4 ✓.
+- Boxes of height 1.
+- sin 3ω − sin ω.
+
+**Second way (convolution and shift):** 2 sin 2ω/ω is the box |t| < 2; cos ω = ½(e^(jω) + e^(−jω)) moves it by ±1 with half height: boxes −3..1 and −1..3 of height ½: at 0 both: 1 ✓, and outside |t| > 1 only ½: the same staircase ✓.
+
+**h(2)?** Only the wide one: ½. **h(4) = 0.**
+
+**Energy:** ∫h² = 2 · 1 + 4 · ¼ = 3.
+
+**What makes such a filter?** Not causal as it stands; shifted by 3 it is a moving average with weights.
+
+**sin aω/ω:** box |t| < a, height ½: learn this short form ✓.
 :::remember **At t = 0 add the heights.**
 ```
 
@@ -563,6 +883,24 @@ $\dfrac1a\cdot\dfrac{\pi}{2}$
 $\dfrac{1}{4a}$
 :::answer
 $E = \dfrac{1}{2a}$ both ways, and the band below $\omega = a$ holds $\dfrac{1}{4a}$, which is **half** the energy.
+:::more **Counting money by coins or by notes:** the sum is the same.
+
+**Wrong turns**
+- 1/a: square of the exponent forgotten.
+- 2π forgotten: π/a.
+- |X|² = 1/(a + jω)².
+
+**Half the energy below ω = a** ✓ just at the 3 dB point: for this signal; not a general law.
+
+**95%?** (2/π)tan⁻¹(W/a) = 0.95: W = 12.7a: long tail since x jumps at 0.
+
+**With numbers:** a = 1000 (RC = 1 ms): 95% needs 2 kHz bandwidth.
+
+**After an RC low-pass with the same a:** output te^(−at) · a: energy a² · 1/(4a³) = 1/(4a): half ✓ (|H|² weights).
+
+**Energy or power signal?** Finite: energy signal. A steady cosine: power.
+
+**Name:** Parseval (series), Plancherel/Rayleigh (transform). In ac technique: V² = ΣV_n².
 :::remember **∫|x|²dt = (1/2π)∫|X|²dω.**
 ```
 
@@ -578,6 +916,24 @@ $2W = 200\pi$
 $E = \dfrac{200\pi}{2\pi} = 100$
 :::answer
 $E = W/\pi = 100$. The time integral of $\dfrac{\sin^2Wt}{\pi^2t^2}$ is hard; in frequency it is one multiplication.
+:::more **A mountain hard to climb from the south is a walk from the north.**
+
+**Wrong turns**
+- 2W = 200π without 1/2π.
+- W²/π²: x(0)².
+- Height W/π put on the box.
+
+**The integral as gift:** ∫sin²(Wt)/t² dt = π²E = πW ✓: standard: ∫(sin t/t)² dt = π.
+
+**And ∫ sin t/t dt = π** too (area rule): both have the value π: remember.
+
+**Twice W, twice the energy.**
+
+**Sum of two tones or sincs:** signals with separate bands: energies add; "orthogonal": ∫sinc(t) sinc(t − n) = 0: base of sampling and of OFDM (mobile phones).
+
+**Band-pass version:** x(t) · 2cos ω₀t: spectrum two boxes: energy 200.
+
+**When to change the side?** Look which side is a box, a line or an impulse: there you work.
 :::remember **E = W/π.**
 ```
 

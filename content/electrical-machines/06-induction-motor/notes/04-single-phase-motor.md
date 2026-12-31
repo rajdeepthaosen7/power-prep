@@ -71,6 +71,22 @@ $0.04\times50 = 2$ Hz
 :::step Backward-field rotor frequency $= (2 - s)f$
 $1.96 \times 50 = 98$ Hz
 :::answer $\ans{s = 0.04,\ s_b = 1.96;\ 2\ \text{Hz and}\ 98\ \text{Hz}}$. Sense check: the two frequencies add up to $2f = 100$ Hz, always.
+:::more **One man between two escalators, one up, one down.**
+
+**Wrong turns**
+- s_b = −0.04 or 1.04.
+- 50 Hz for the backward.
+- N_b = +1000.
+
+**Slip from the backward field:** (−1000 − 960)/(−1000) = 1.96 ✓.
+
+**Consequences:** the 98 Hz currents: extra heat, a hum with 100 Hz, torque that beats. Therefore a single-phase motor is about 1.5 times larger than the three-phase one of the same power, with efficiency 60 to 70%.
+
+**At standstill:** both slips 1: both pulls equal: no start ✓. A push by hand in **either** direction decides which way it runs: try it with an old fan (with care).
+
+**At synchronous speed:** forward 0, backward still brakes: so it can never reach even no-load near 1000: a bit lower than three-phase.
+
+**Which theory?** "Double revolving field": beating = two halves turning opposite ✓ cos · cos.
 :::remember **Forward s, backward 2 − s.**
 ```
 
@@ -112,6 +128,23 @@ $0.06$ N·m
 :::step $T_{net} = 2.29 - 0.06$
 $2.23$ N·m
 :::answer $\ans{T_f = 2.29,\ T_b = 0.06,\ T_{net} = 2.23\ \text{N·m}}$. The backward torque is small when running, but its rotor currents (at 98 Hz) still cause extra copper loss.
+:::more **A strong rower and a lame one facing backward.**
+
+**Wrong turns**
+- R₂/s = 80 Ω without the 2: twice too much.
+- s_b = 0.95.
+- Torques added.
+- ω with the rotor's speed.
+
+**Output:** (P_f − P_b)(1 − s) = 350.8 · 0.95 = 333 W; T · ω = 2.23 · 149.2 = 333 ✓.
+
+**Rotor copper:** sP_f + (2 − s)P_b = 18 + 18 = 36 W: the weak backward field makes as much heat as the forward one! ✓ (equal I and equal R/2.)
+
+**The same current in both?** In the full circuit the magnetising branch splits it a bit: the forward impedance is much larger, so most of the voltage lies there: this is why the backward field is squeezed when running.
+
+**At start:** both 2 Ω: 18 W each: net 0 ✓.
+
+**GATE** gives sometimes only impedances Z_f and Z_b: then P_f = I² · Re Z_f.
 :::remember **T_net = (P_f − P_b)/ω_s.**
 ```
 
@@ -184,6 +217,29 @@ $0.423$
 :::step Divide
 $0.996 \div 0.423 = 2.36$
 :::answer $\ans{\text{about } 2.4 \text{ times}}$. (In real motors the capacitor also allows a larger auxiliary current, so the gain is even bigger: capacitor-start motors give 3 to 4.5 times full-load torque at start.)
+:::more **Pushing a merry-go-round:** two helpers side by side at the same moment only shake it; one after the other they turn it.
+
+**Wrong turns**
+- 85/25 = 3.4.
+- cos.
+- 60° difference: sin 60 = 0.866.
+
+**Table of types**
+
+| type | α | T_st/T_fl | used in |
+|---|---|---|---|
+| shaded pole | small | 0.3 to 0.5 | small fans |
+| split phase | 25° | 1.5 | grinders, blowers |
+| capacitor start | 80 to 90° | 3 to 4.5 | pumps, compressors |
+| permanent capacitor | about 90° running | 0.5 to 1 | ceiling fans |
+
+**At exactly 90° and equal ampere-turns:** a true round field: quiet as a three-phase motor.
+
+**The winding's space angle** is 90° electrical anyway; α is the **time** angle.
+
+**Turning it round:** exchange the ends of **one** winding.
+
+**If the centrifugal switch stays closed:** the start winding burns; if it stays open: the motor only hums.
 :::remember **T_st ∝ sin α.**
 ```
 
@@ -203,6 +259,21 @@ $314.16\times20.77 = 6525$
 :::step $C = 1 \div 6525$
 $153\times10^{-6}$ F
 :::answer $\ans{C \approx 153\ \mu\text{F}}$. Starting capacitors are large (often 100 to 400 µF), so a cheap electrolytic type rated for short duty is used.
+:::more **One comes an hour late, so the other must come early** to keep the distance.
+
+**Wrong turns**
+- Branch in resonance (X_C = 15): 0° to the voltage: only 60° apart: 212 µF.
+- X_C = 5.77 alone: 552 µF.
+- 90° lead aimed at: impossible with R.
+- tan 60°.
+
+**Check:** Z = 10 − j5.77: angle −30°: current +30° ✓; 30 + 60 = 90.
+
+**With 230 V:** I_a = 230/11.55 = 19.9 A; capacitor voltage 19.9 · 20.77 = 413 V: above the supply: rating!
+
+**Greatest torque per ampere of the line** is a different condition (a bit larger C): Nagrath and GATE have both: read what is wanted: "90° apart" or "maximum torque".
+
+**With half of the C** (76 µF): X_C = 41.5: angle 69°: 129° apart: sin = 0.78, and less current: weak: the well-known sign of an old, dried-out capacitor: the fan must be pushed by hand.
 :::remember **X_C = X_L + R tan 30°.**
 ```
 

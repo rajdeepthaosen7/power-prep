@@ -4546,6 +4546,29 @@ Two npn transistors have grounded emitters and joined collectors. A 1 kΩ resist
 :::step Both low: nobody pulls down, the resistor pulls up.
 1
 :::answer $\ans{\text{NOR}}$
+:::more **Two people hold the same door shut:** it opens only when both let go.
+
+**Wrong turns**
+- OR: the resistor''s work looked at, not the transistor''s: a high input makes the output **low**.
+- NAND: that needs the two one behind the other.
+- "Two outputs shorted": here allowed, since only a resistor pulls up.
+
+**Table**
+
+| V₁ | V₂ | out |
+|---|---|---|
+| 0 | 0 | 5 V |
+| 0 | 1 | 0.2 V |
+| 1 | 0 | 0.2 V |
+| 1 | 1 | 0.1 V |
+
+**General way for all switch pictures:** write the condition for "path to ground", then put a bar over it: V₁ + V₂ → NOR ✓. Series = AND, parallel = OR, bar at the end.
+
+**Current at output 0:** (5 − 0.2)/1000 = 4.8 mA; so 24 mW burn as long as it is low.
+
+**With resistors at the bases** this is RTL, the family of the Apollo computer: built only of NOR gates.
+
+**Base left open:** counts as 0 here (no base current); in TTL an open input counts as 1.
 :::remember **Side by side to ground: NOR.**
 ```
 
@@ -4559,6 +4582,22 @@ $\bar X_1$
 :::step Two side by side: NOR of $\bar X_1$ and $X_2$.
 $Q = \overline{\bar X_1 + X_2} = X_1\bar X_2$
 :::answer $\ans{Q = X_1\bar X_2}$
+:::more **Whispering through a chain:** count how often the message is turned round.
+
+**Wrong turns**
+- Q = (X₁ + X₂)′: the first stage overlooked.
+- X₁′X₂: bars exchanged.
+- X₁ + X₂′: De Morgan half done.
+
+**Test with a row:** X₁ = 1, X₂ = 0: node 0 → second transistor off; third off: nobody pulls: Q = 1 ✓. Any other: X₂ = 1 pulls; X₁ = 0 → node 1 → pulls: 0 ✓. Only one row gives 1: so one product term.
+
+**How to save time:** go from the output backward: "Q is 1 if both transistors are off: X₂ = 0 and the node 0, so X₁ = 1." No algebra.
+
+**Load transistor:** in NMOS the resistor is itself a transistor (depletion type) always on: smaller on the chip than a resistor.
+
+**Name of this function:** inhibition: "X₁ but not X₂": e.g. start button and not stop.
+
+**In CMOS** it would need the double number of transistors but no steady current.
 :::remember **Don''t overlook the inverter in front.**
 ```
 
@@ -4572,6 +4611,29 @@ $\text{OUT} = \overline{AB + \bar C} = \overline{AB}\cdot C$
 :::step Power flows in a branch only when its lower end is pulled down. Both are for A = B = C = 1.
 $25/5 + 25/10 = 5 + 2.5$ mW
 :::answer $\ans{\text{OUT} = \overline{AB}\,C,\quad P_{max} = 7.5\ \text{mW}}$
+:::more **A lamp that burns only while the answer is "no":** power is spent for zeros.
+
+**Wrong turns**
+- 25/5 + 25/10 counted for each input: only when the switch pulls.
+- C counted as "third switch": it is its inverse.
+- AB + C.
+- 25/15: resistors in series.
+
+**All states of power**
+
+| state | 5 kΩ | 10 kΩ | sum |
+|---|---|---|---|
+| C = 0 | 5 mW (third switch on) | 0 | 5 |
+| C = 1, AB = 0 | 0 | 2.5 | 2.5 |
+| C = 1, AB = 1 | 5 | 2.5 | 7.5 ✓ |
+
+So it is never zero: smallest 2.5 mW.
+
+**Mean, all inputs equally likely:** ½ · 5 + ⅜ · 2.5 + ⅛ · 7.5 = 4.4 mW.
+
+**A million such gates:** 4 kW on one chip: that is why the world went to CMOS: there the pull-up is a switch too, and only one of the two is ever on.
+
+**Speed against power:** smaller resistor charges the wire faster but burns more: the product "power × delay" stays.
 :::remember **A resistor pull-up eats power whenever the output is 0.** This is the fault that CMOS cures.
 ```
 
@@ -4583,6 +4645,29 @@ A transistor with input $X$ pulls $Z$ down. A diode with its anode at $Z$ and it
 :::step $Z$ is 1 only if nobody pulls: $X = 0$ and $Y = 1$.
 $Z = \bar XY$
 :::answer $\ans{Z = \bar XY}$
+:::more **Two hands can pull the rope down:** one directly, one by a string (the diode).
+
+**Wrong turns**
+- Z = X′ + Y.
+- Diode read as pulling **up**: with Y = 1 it is reversed and does nothing.
+- (XY)′.
+
+**Table**
+
+| X | Y | Z |
+|---|---|---|
+| 0 | 0 | 0 (0.7 V through the diode) |
+| 0 | 1 | 1 |
+| 1 | 0 | 0 |
+| 1 | 1 | 0 |
+
+**If the diode were turned round** (anode at Y, cathode at Z): it could pull up: with X = 0 Z is up anyway; with X = 1, Y = 1 a fight: diode against transistor: short circuit: bad circuit.
+
+**Rule for diode logic:** cathodes at the inputs + pull-up = AND; anodes at the inputs + pull-down = OR ✓. Here an AND of X′ (from the transistor) and Y.
+
+**This is DTL,** the parent of TTL: in TTL the diodes became the emitters of one transistor.
+
+**A real 0** here is 0.7 V: still below 0.8 V: just enough for TTL.
 :::remember **Diode pointing to the input: a low input pulls.**
 ```
 
@@ -4617,6 +4702,23 @@ $2.4 - 2.0 = 0.4$ V and $0.8 - 0.4 = 0.4$ V
 :::step Low and high fan-out.
 $16/1.6 = 10$ and $400/40 = 10$
 :::answer $\ans{0.4\ \text{V both},\ \text{fan-out } 10}$
+:::more **A bridge promised for 10 tons and lorries that weigh 1 ton.**
+
+**Wrong turns**
+- 2.4 − 0.4 = 2.0: swing, not margin.
+- 0.8 − 2.0.
+- 16/0.4 = 40: high and low currents mixed.
+- 20: both added.
+
+**What is a margin?** The noise that may add on the way without making an error: a 0.4 V spike is allowed.
+
+**Why is the low current larger?** At a low input the emitter current of the input transistor flows **out** (1.6 mA) and the driver must sink it.
+
+**When the numbers differ:** LS-TTL: I_OL 8 mA, I_IL 0.4: 20; I_OH 400, I_IH 20: 20. A standard gate driving LS: 40.
+
+**CMOS at 5 V:** margins about 1.5 V; fan-out in dc nearly endless, but each input is a 5 to 10 pF capacitor: more inputs, slower.
+
+**TTL to CMOS:** 2.4 V is not high enough for 3.5 V: needs a pull-up resistor ✓ a frequent question. CMOS to TTL: works for one or two.
 :::remember **Take the smaller of the two fan-outs.**
 ```
 
@@ -4656,6 +4758,24 @@ $Y = \overline{PQ}\cdot\overline{RS}$
 :::step De Morgan.
 $Y = \overline{PQ + RS}$
 :::answer $\ans{Y = \overline{PQ + RS}}$
+:::more **One rope, two people who may pull it down.**
+
+**Wrong turns**
+- Sum: PQ + RS without the bar.
+- "Short circuit": true for totem-pole outputs; forbidden there: one pushes 5 V, the other 0: some 50 mA and an undefined level.
+- (PQ)′ + (RS)′: OR.
+
+**Function''s name:** AND-OR-INVERT: two product terms in one step, without a third gate: this is why the trick was loved.
+
+**With active-low view:** "any of them may report an alarm": the interrupt line of a computer: many devices on one wire: each can pull it down.
+
+**I²C bus** in sensors and phones: just this: two wires with pull-ups.
+
+**Size of the resistor:** too large: slow rise (RC); too small: the output transistor must sink too much: 5 V/16 mA ≈ 300 Ω at least; usual 1 to 10 kΩ.
+
+**Three-state output:** the modern way for buses: each may switch itself off totally; only one speaks at a time.
+
+**With NOR gates joined:** (P + Q + R + S)′: a bigger NOR.
 :::remember **Join the outputs = AND of the outputs.**
 ```
 
@@ -4671,6 +4791,22 @@ base of $Q_1$ at 1.4 V
 :::step So in $Q_1$ the base-collector diode conducts and the base-emitter diode blocks: turned round. $Q_2$ gets a strong base current.
 $Q_1$ reverse active, $Q_2$ saturated
 :::answer $\ans{Q_1\ \text{reverse active},\ Q_2\ \text{saturated}}$
+:::more **Water takes the lower of two exits.**
+
+**Wrong turns**
+- Q₁ saturated: "since its base is at 5 V".
+- Q₁ off: "both its diodes are shut": only one is.
+- Q₂ active.
+
+**Numbers:** base of Q₁ at 1.4 V: current (5 − 1.4)/4 kΩ = 0.9 mA: flows out of Q₁''s collector into Q₂''s base; plus a tiny input current β_R · 0.9 from the emitter: therefore I_IH = 40 µA ✓ (made small on purpose).
+
+**With V_i = 0.2 V:** emitter exit at 0.9 V: base at 0.9: Q₁ saturated, its collector at 0.3 V: Q₂ off ✓: output high. In this moment Q₁ sucks the charge out of Q₂''s base: that is why TTL is fast compared to DTL.
+
+**Threshold:** when both exits are equal: V_i ≈ 0.7 V (with the output stage 1.4 V).
+
+**Open input:** like high: Q₂ on. Never leave inputs open in practice: noise.
+
+**Four regions of a transistor:** cut-off, active, saturation, reverse active ✓ this is the only common circuit that uses the last.
 :::remember **Input high: Q₁ works backwards and turns Q₂ on.**
 ```
 
@@ -4700,6 +4836,24 @@ $(3.3/5)^2 = 0.436$ and $1.5$
 :::step Multiply.
 $10\times0.436\times1.5$
 :::answer $\ans{P_2 = 6.5\ \text{W}}$
+:::more **A smaller bucket lifted less high:** the height counts twice, the number of trips once.
+
+**Wrong turns**
+- 10 · 0.66 · 1.5 = 9.9: V not squared.
+- 10 · 0.436 = 4.4: frequency forgotten.
+- 1/1.5.
+
+**Why V²?** Each cycle fills C with CV² (half burns while filling, half while emptying): P = αCV²f ✓.
+
+**C from the data:** 10/(25 · 10⁸) = 4 nF switched in each cycle.
+
+**Same speed as before (100 MHz):** 4.4 W: more than half saved: this is why voltages went from 5 to 3.3, 1.8, 1.0 V in thirty years.
+
+**The limit:** lower voltage → slower transistors, and leakage current grows: today a third of the power is lost while nothing happens.
+
+**In your phone:** "dynamic voltage and frequency scaling": reading a page: low f and low V: P falls almost with f³.
+
+**Energy per operation** ~ V² only.
 :::remember **P ∝ V²f.**
 ```
 
@@ -4863,6 +5017,26 @@ $8 + 2 + 1 = 11$
 :::step Times the step.
 $11\times0.5$
 :::answer $\ans{V_o = 5.5\ \text{V}}$
+:::more **Climbing stairs with a number in the hand.**
+
+**Wrong turns**
+- 1011 read as 1101 = 13: 6.5 V.
+- 8 V (full scale) · 11/15 = 5.87.
+- 0.5/11.
+
+**Parts:** weights 4, 2, 1, 0.5 V: 4 + 0 + 1 + 0.5 = 5.5 ✓ second way.
+
+**Largest output:** 15 · 0.5 = 7.5 V: one step less than 16 · 0.5 = 8 V: "full scale" in books means sometimes 7.5, sometimes 8: read.
+
+**Resolution in per cent:** 1/15 = 6.67% (or 1/16 = 6.25%).
+
+**A good DAC''s error** is less than ½ step: 0.25 V.
+
+**Circuit with an R-2R ladder:** V_ref = 8 V gives this step: V_o = V_ref · N/16.
+
+**Test signals:** count 0 to 15 again and again: a staircase, smoothed: saw tooth: the easiest function generator.
+
+**If one switch is stuck at 0** (bit 1): outputs 1010 → 8: e.g. 11 shows 9: 4.5 V.
 :::remember **V = number × step.**
 ```
 
@@ -4876,6 +5050,33 @@ $3.5/0.014 = 250$
 :::step Nearest $2^n - 1$.
 $255 = 2^8 - 1$
 :::answer $\ans{n = 8}$
+:::more **How many marks must the ruler have?**
+
+**Wrong turns**
+- log₂(3.5/14).
+- 250 → 7 bits: 127 is too few.
+- 14 V.
+
+**Exactly:** 3.5/255 = 13.7 mV ✓ "about 14"; 7 bits: 27.6; 9 bits: 6.8.
+
+**Ladder to know**
+
+| bits | steps | in 10 V |
+|---|---|---|
+| 8 | 256 | 39 mV |
+| 10 | 1024 | 9.8 |
+| 12 | 4096 | 2.4 |
+| 16 | 65,536 | 0.15 |
+
+**Temperature example:** 95/0.1 = 950 → 1024 ✓ 10.
+
+**"Resolution better than 0.1%":** 1000 steps: 10 bits.
+
+**Accuracy is not resolution:** a 16-bit converter with a bad reference tells wrong values very finely.
+
+**In audio:** 16 bits: 98 dB; in weighing scales 24 bits.
+
+**Digital meters:** "3½ digits": 2000 counts ≈ 11 bits ✓ measurements link.
 :::remember **Range ÷ step, then up to the next power of 2.** GATE 2016: $-40$ to $55$ °C in steps of 0.1: 950 steps, so 10 bits.
 ```
 
@@ -4889,6 +5090,31 @@ the bits are in reverse order
 :::step 7, 5, 2, 0 look the same from both sides, so they are right.
 fits
 :::answer $\ans{\text{highest and lowest wire are swapped}}$
+:::more **A word read in a mirror:** the letters are all there, only backward.
+
+**Wrong turns**
+- "Counter counts wrong": no, all values occur once.
+- "A bit stuck at 0": then e.g. 7 would never be seen.
+- "Middle bit".
+
+**Mirror table**
+
+| in | bits | mirrored |
+|---|---|---|
+| 6 | 110 | 011 = 3 |
+| 5 | 101 | 101 = 5 |
+| 4 | 100 | 001 = 1 |
+| 3 | 011 | 110 = 6 |
+| 1 | 001 | 100 = 4 ✓ |
+
+**Other faults and their faces**
+- middle and lowest exchanged: 7, 5, 6, 4, 3, 1, 2, 0.
+- highest stuck at 0: 3, 2, 1, 0, 3, 2, 1, 0.
+- lowest stuck at 1: 7, 7, 5, 5, 3, 3, 1, 1.
+
+**Method:** never guess; write bits under bits and look at columns: each column of the output is equal to one input column ✓.
+
+**In the lab** the first thing one checks: ribbon cable plugged in turned round.
 :::remember **All values appear, only in another order: wires are swapped. A value is missing: a bit is stuck.**
 ```
 
@@ -4912,6 +5138,24 @@ $0, 1, 0, 1$
 :::step So $B_0 = 1$ for 001 and 111: $X_0 = 1$, and $X_2$ and $X_1$ are equal.
 $B_0 = X_0(\overline{X_2\oplus X_1})$
 :::answer $\ans{B_0 = X_0\,\overline{X_2\oplus X_1}}$
+:::more **A thermometer:** the mercury never leaves a gap below.
+
+**Wrong turns**
+- B₀ = X₀ ⊕ X₁ ⊕ X₂: gives 1, 0, 1 for 1, 2, 3 marks: also right! ✓ parity of the count: another correct form. Compare with the options.
+- B₀ = X₀.
+- X₀X₂ only.
+
+**Check of the given form:** 001: X₀ = 1, X₂ = X₁ = 0: equal: 1 ✓; 011: X₁ ≠ X₂: 0 ✓; 111: 1 ✓.
+
+**B₁** = X₁ ✓ simply the middle mark.
+
+**Don''t-cares** make several forms equal: therefore GATE accepts only options that match in the four real cases: test each option with four rows: 30 seconds.
+
+**Size:** n bits: 2ⁿ − 1 comparators: 8 bits: 255: fast (GHz) but big and hot: scopes.
+
+**Half-flash:** 4 + 4 bits: 30 comparators, two steps.
+
+**Bubble errors** (010) come in reality from noise: good encoders look at three neighbours.
 :::remember **Other patterns, like 010, cannot come: a higher mark is never passed before a lower one.**
 ```
 
@@ -4937,6 +5181,25 @@ above 3.5: off, 0
 :::step Try $2.5 + 0.625 = 3.125$.
 below 3.5: keep, 1
 :::answer $\ans{1010\,0000}$
+:::more **Weighing with a set of weights:** the largest first; too heavy: take it off again.
+
+**Wrong turns**
+- 11000000: 2.5 + 1.25 kept.
+- 101 written at the low end: 00000101.
+- 10110011: the final answer: asked is only after three.
+- Trial bit still in: 10110000 after the 4th setting.
+
+**To the end:** 3.5/5 · 256 = 179.2: 179 = 10110011 ✓ first three bits 101: second way: calculate the final code, take the first bits.
+
+**Time:** 8 clocks for 8 bits (plus one or two), the same for each input.
+
+**The input must stand still** meanwhile: sample-and-hold in front: otherwise wrong decisions.
+
+**Error:** 179 · 19.53 mV = 3.496: 4 mV short: always from below.
+
+**Guessing game:** find a number from 1 to 256 with 8 yes-no questions: the same plan: "binary search".
+
+**In microcontrollers** (Arduino: 10 bits, 100 µs) it is the standard type.
 :::remember **One bit for each clock, highest first.**
 ```
 
@@ -4965,6 +5228,30 @@ $1/2.05\ \text{ms} = 488$
 :::step Half of it.
 $244$ Hz
 :::answer $\ans{\approx 250\ \text{Hz}}$
+:::more **A slow painter:** a moving model gives only a blur.
+
+**Wrong turns**
+- 488: Nyquist forgotten.
+- 1024 µs: only one slope: 488 Hz.
+- 10 clocks (SAR): 50 kHz.
+- 1 MHz/2.
+
+**Compare for 10 bits and 1 MHz**
+
+| type | clocks | signals up to |
+|---|---|---|
+| flash | 1 | 500 kHz |
+| SAR | 10 | 50 kHz |
+| counter | up to 1023 | 490 Hz |
+| dual slope | up to 2047 | 244 Hz |
+
+**Why is the slowest one loved?** It takes the mean over the up time: choose 20 ms: all 50 Hz hum disappears ✓; and R, C, clock errors cancel. So: digital multimeters.
+
+**Without rush:** a battery voltage does not change in 100 ms.
+
+**"≈ 250 Hz":** 2 · 1000 clocks: rounding by the exam.
+
+**Anti-alias filter** at 244 Hz is needed too.
 :::remember **Dual slope: up to $2\times2^n$ clocks. Then divide by 2 for Nyquist.**
 ```
 
@@ -4987,6 +5274,24 @@ $T_A/2$
 :::step SAR.
 $T_B$
 :::answer $\ans{T_A/2\ \text{and}\ T_B}$
+:::more **A climber and a guesser:** a lower hill is climbed sooner; the guesser asks his 8 questions anyway.
+
+**Wrong turns**
+- Both halved.
+- SAR T_B/2.
+- Slope T_A/4.
+
+**In numbers:** 8 bits, 1 MHz: slope: 255 → 128 µs; SAR 8 → 8 µs.
+
+**Dual slope:** up time fixed, down time ∝ input: T = T₁(1 + V/V_ref): from 2T₁ to 1.5T₁: falls to three quarters ✓ the third variant.
+
+**Flash:** no change.
+
+**Tracking (up-down) counter:** time depends on the **change** of the input, not its size: good for slow signals; loses contact when the input jumps.
+
+**Worst case counts** when the sampling rate is chosen: so for a slope type always full scale.
+
+**Exam key:** "conversion time independent of the input": flash and SAR.
 :::remember **Slope: time follows the input. SAR: fixed.**
 ```
 
@@ -5011,6 +5316,22 @@ $6.02\times8 + 1.76 = 50$ dB
 :::step Decades.
 $50/20 = 2.5$
 :::answer $\ans{50\ \text{dB},\ 2.5\ \text{decades}}$
+:::more **Two languages: bits and decibels:** 1 bit = 6 dB, 1 decade of first order = 20 dB.
+
+**Wrong turns**
+- 48 dB: 1.76 forgotten: 2.4 decades: also marked near.
+- 5 decades: 10 dB per decade.
+- 2.5 octaves.
+
+**Why 1.76?** Sine with full swing: power (2ⁿ⁻¹)²/2 steps²; noise 1/12: ratio 1.5 · 2²ⁿ: 10 log 1.5 = 1.76 ✓.
+
+**Meaning of 2.5 decades:** 10^2.5 = 316 = about 2⁸ · 1.22: disturbance falls below the noise of the converter only 316 times above the corner: with a 1 kHz corner at 316 kHz: so sampling at more than 320 kHz: a first-order filter is a poor guard.
+
+**Second order:** 1.25 decades: 18 times. That is why higher filters or oversampling are used.
+
+**Effective number of bits:** measured SNR 44 dB: (44 − 1.76)/6.02 = 7 bits ✓ data sheets.
+
+**Half the amplitude:** −6 dB: one bit lost: use the full range!
 :::remember **6 dB for each bit.**
 ```
 
@@ -5225,6 +5546,22 @@ A voltmeter is joined to a diode lying on the table. The wall inside is 0.7 V. W
 :::step At each metal contact there is another small step of voltage, the other way round.
 the sum around the loop is 0
 :::answer $\ans{0\ \text{V}}$
+:::more **A dam between two lakes that stand at rest:** the dam is high, yet no water flows, and you cannot drive a mill with it.
+
+**Wrong turns**
+- 0.7 V: then a diode would be a free battery: against the law of energy.
+- 0.3 V for germanium.
+- −0.7.
+
+**Where does the rest come from?** The contacts metal to p and metal to n have their own steps, together just as large as the wall. If all is equally warm: sum 0 ✓.
+
+**If one side is heated:** a small voltage does appear: thermocouple. If **light** falls in: solar cell: about 0.6 V: now energy comes from outside ✓.
+
+**What is the wall good for then?** It decides where the forward current sets in, and how wide the layer is.
+
+**Size:** V_T ln(N_AN_D/n_i²): with 10¹⁶ and 10¹⁶: 0.026 · ln(10³²/2.25 × 10²⁰) = 0.70 V ✓.
+
+**Warmer:** the wall falls (about 2 mV per degree), as the forward voltage does.
 :::remember **The wall is real, but it is no battery.**
 ```
 
@@ -5264,6 +5601,25 @@ $1 - e^{-x} = 0.948$
 :::step Solve.
 $e^{-x} = 0.052,\ x = 2.96\approx3$
 :::answer $\ans{V_2 = -3\times0.03 = -0.09\ \text{V}}$
+:::more **A room filling with people through a door:** at first quickly, then it is full: saturated.
+
+**Wrong turns**
+- Linear: −0.045 V.
+- V_T = 26 mV without η: x other.
+- Forward formula without the "−1": in this region the 1 counts most.
+- 1.5 · (−0.03).
+
+**Exact:** e^(−x) = 1 − 1.5 · 0.632 = 0.0518: x = 2.96: −88.8 mV: "−0.09" ✓.
+
+**Signs:** I = I_S(e^(V/ηV_T) − 1): both negative: ratio positive ✓.
+
+**The RC twin:** charging curve 63, 86, 95% ✓: the same mathematics.
+
+**Largest possible ratio:** 1/0.632 = 1.58: for 1.6 there would be no answer! A good check: 1.5 is just possible.
+
+**When is a diode "in saturation"?** From about −0.1 V on: the reverse current no longer depends on the voltage, only on temperature: doubles each 10 °C.
+
+**The strange 15/13** is chosen to give 30 mV: a sign to look for easy numbers.
 :::remember **63, 86, 95 %: one, two, three steps, as in an RC circuit.**
 ```
 
@@ -5275,6 +5631,34 @@ A silicon diode ($\eta = 1$) has 0.65 V at 1 mA. What has it at 100 mA?
 :::step 100 is two factors of ten.
 $2\times60 = 120$ mV
 :::answer $\ans{V = 0.77\ \text{V}}$
+:::more **A volume knob in decibels:** equal turns, equal factors.
+
+**Wrong turns**
+- 65 V or 6.5 V: proportional.
+- 0.65 + 0.06 = 0.71: one decade.
+- 26 · 2 = 52 mV: natural log mixed with the decade.
+
+**Exactly:** 26 mV · ln 100 = 119.7 mV ✓ 0.77.
+
+**Table for the same diode**
+
+| I | V |
+|---|---|
+| 1 µA | 0.47 |
+| 1 mA | 0.65 |
+| 10 mA | 0.71 |
+| 100 mA | 0.77 |
+| 1 A | 0.83 |
+
+So "0.7 V" is a fair word for all ordinary currents ✓.
+
+**With η = 2:** 120 mV per decade.
+
+**In reality at 1 A** the ohmic part (0.1 Ω: 0.1 V) is added.
+
+**Two diodes with different currents:** difference 60 mV per decade **at 27 °C**, proportional to absolute temperature: electronic thermometers are built on it.
+
+**Logarithmic amplifier:** a diode in the feedback of an op-amp ✓ next chapter.
 :::remember **Hundred times the current, only 0.12 V more.**
 ```
 
@@ -5302,6 +5686,26 @@ $26/2 = 13\ \Omega$
 :::step Current.
 $5/13$ mA
 :::answer $\ans{i = 0.38\ \text{mA}}$
+:::more **A hill road:** for a small step you may take the slope as straight.
+
+**Wrong turns**
+- R = 0.65/2 mA = 325 Ω: dc resistance.
+- 26/2 = 13 kΩ.
+- 26 · 2.
+
+**Is 5 mV small?** Compared with 26 mV: yes, roughly (error 2 to 10%).
+
+**At other currents:** 0.1 mA: 260 Ω; 1 mA: 26; 10 mA: 2.6 Ω: a resistor steered by a current: used for volume control.
+
+**Whole current:** between 1.62 and 2.38 mA.
+
+**η = 2:** 26 Ω, 0.19 mA.
+
+**Where does the formula come from?** dI/dV = I/(ηV_T) ✓ the derivative of an exponential is itself.
+
+**For the transistor:** r_e = 26 mV/I_E, g_m = I_C/26 mV: the same number carries the whole amplifier chapter ✓.
+
+**Two resistances of a diode:** dc: line to the origin; ac: slope at the point: always smaller.
 :::remember **r = 26 mV over the dc current.**
 ```
 
@@ -5437,6 +5841,26 @@ $10 - 0.7 = 9.3$ V
 :::step Ohm.
 $9.3/1500$
 :::answer $\ans{i = 6.2\ \text{mA}}$
+:::more **A toll of 0.7 at the gate, then a road with two stretches.**
+
+**Wrong turns**
+- 10/1.5 = 6.67: toll forgotten.
+- 9.3 mA: 500 Ω forgotten.
+- 10/1.5 − 0.7.
+
+**Reading the formula:** i = (v − 0.7)/500 means v = 0.7 + 500i ✓: battery + resistor. Such translation is asked often: also for Zeners and solar cells.
+
+**Diode voltage:** 0.7 + 3.1 = 3.8 V; resistor 6.2 V ✓ 10.
+
+**Power in the diode:** 3.8 · 6.2 = 23.6 mW.
+
+**Load line view:** line from (10 V, 0) to (0, 10 mA) meets the diode''s line at (3.8 V, 6.2 mA) ✓ graphical way.
+
+**500 Ω is far too much for a real diode** (1 to 20 Ω): the exam''s exaggeration.
+
+**With −10 V:** current 0, the diode bears the full 10 V.
+
+**Small change of the source by 1 V:** Δi = 1/1500 = 0.67 mA: only resistances count.
 :::remember **I = (V − 0.7)/(R + r).**
 ```
 
@@ -5460,6 +5884,26 @@ against its arrow: guess wrong
 :::step $D_1$ off: one loop, $13$ V over 2 kΩ. X is at $5 - 6.5$.
 $-1.5$ V: $D_1$ is shut, test passed
 :::answer $\ans{I_{D1} = 0}$
+:::more **A detective who tests his suspicion:** if the facts do not fit, he drops it without regret.
+
+**Wrong turns**
+- 5 mA: "D₁ takes all".
+- −3 mA or 3 mA.
+- X = 0 kept.
+
+**The two tests**
+- Diode guessed **on**: current must be along the arrow.
+- Diode guessed **off**: voltage must be against the arrow.
+
+**Final picture:** I = 13/2 = 6.5 mA from +5 to −8, X = −1.5 V: D₁ (from X to ground) sees −1.5 V: off ✓; D₂: 6.5 mA along ✓.
+
+**When would D₁ conduct?** If X without it were above 0: lower resistor R: X = 5 − 13/(1 + R) > 0 → R > 1.6 kΩ. With 2 kΩ: 5 − 4 = 1 mA in D₁ ✓.
+
+**Number of cases:** two diodes: 4; three: 8: a good first guess saves time: ask which end is pulled up strongly.
+
+**With 0.7 V drops** the method is the same.
+
+**This is the pattern of diode gates** in DTL.
 :::remember **A negative diode current is not an answer. It is a message: guess again.**
 ```
 
@@ -5475,6 +5919,24 @@ $(5 - 3)/1.5 = 1.33$ mA
 :::step $D_1$ gives the rest. Both are positive: guess right.
 $3 - 1.33$
 :::answer $\ans{I_{D1} = 1.67\ \text{mA}}$
+:::more **Two brothers feed one stove:** what one does not bring, the other must.
+
+**Wrong turns**
+- Left side with 1 kΩ only: 2 mA, so D₁ 1 mA: Thevenin''s 0.5 kΩ forgotten.
+- 10 V straight.
+- 3 mA all from D₁.
+
+**Test both:** D₁ +1.67 ✓; D₂ +1.33 ✓.
+
+**If D₁ were off:** N = 5 · 1/2.5 = 2 V < 3 V: so D₁ must open ✓ second way to be sure.
+
+**When does D₁ stop?** If the left side alone lifts N to 3 V: source 15 V: 7.5 · 1/2.5 = 3.
+
+**Two-supply switchover:** this is how a device with adapter and battery works: the higher voltage feeds, the other diode shuts: no flicker at a power cut ✓.
+
+**KCL at N:** 1.33 + 1.67 = 3 ✓.
+
+**Divider''s middle** is then at 3 + 1.33 = 4.33 V: current from 10 V: 5.67 mA, through the lower 1 kΩ 4.33 ✓.
 :::remember **Don''t forget the 0.5 kΩ inside the divider.**
 ```
 
@@ -5490,6 +5952,23 @@ both shut
 :::step $D_1$ carries 10 A from the source and 2.5 A from B.
 12.5 A down the arrow: right
 :::answer $\ans{D_1\ \text{on},\ D_2\ \text{off},\ D_3\ \text{off}}$
+:::more **Find the strongest man first;** the others follow.
+
+**Wrong turns**
+- All on, "10 V pushes everything".
+- D₂ on: A at 0 is below B.
+- D₃ on: it points up to B, which is at +2.5.
+- D₁''s current 10 only.
+
+**Check B:** 2.5/1 + 2.5/1 = 5 A ✓.
+
+**D₁:** from the source 10/1 = 10 A, plus 2.5 from B = 12.5 ✓.
+
+**If the 5 A were drawn out of B instead:** B = −2.5 V: then D₂ (0 → −2.5) and D₃ (0 → −2.5) both want to open: B at 0: they share 5 A: in an ideal model the split is undetermined.
+
+**8 cases,** one guess: experience: a diode from a strongly fed node directly to ground is on; its node becomes 0; then everything falls apart into easy pieces ✓.
+
+**Marks:** such a 2-mark question takes 1 minute with a good start, 6 without.
 :::remember **Begin with the diode that has the most push.**
 ```
 
@@ -5534,6 +6013,32 @@ $10\sqrt2 = 14.14$ V
 :::step From top to bottom.
 $2\times14.14$
 :::answer $\ans{\text{PIV} = 28.3\ \text{V}}$
+:::more **A man on a tower and one in a well:** the distance is tower plus well.
+
+**Wrong turns**
+- 14.1: right without a capacitor.
+- 20 V: rms doubled.
+- 10√2 · √2.
+
+**When?** At the negative peak: anode −14.1, cathode held at +14.1 ✓.
+
+**Table of PIV**
+
+| circuit | bare | with C |
+|---|---|---|
+| half wave | V_m | 2V_m |
+| centre tap | 2V_m | 2V_m |
+| bridge | V_m | V_m |
+
+V_m: from the centre to one end for the centre tap ✓.
+
+**Which diode to buy?** 1N4001 has 50 V: enough; for 230 V half wave: 650 V: 1N4007 (1000 V).
+
+**Load:** nearly no influence if ripple is small.
+
+**A battery as load** (charger): V_m + E: 14.1 + 12 = 26 V: same thought.
+
+**Also watch:** the switch-on current: empty capacitor = short: a few ohms or an NTC in series.
 :::remember **With capacitor: 2Vm.**
 ```
 
@@ -5547,6 +6052,27 @@ $230\times1.2 = 276$ V
 :::step Peak.
 $276\sqrt2$
 :::answer $\ans{390.3\ \text{V}}$
+:::more **Build the bridge for the flood year,** not for the mean year.
+
+**Wrong turns**
+- 325 V: nominal.
+- 780: doubled.
+- 230 · 0.8.
+- 276.
+
+**Why does the bridge need only once?** Two diodes share the way: when two conduct, each of the other two lies directly across the dc voltage ✓.
+
+**With drops:** 390.3 − 0.7 = 389.6: ignored.
+
+**In practice** one takes twice: 800 V, since lightning and switching bring spikes of kV; a varistor cuts them.
+
+**Capacitor:** must bear 390 V too: 400 V types are tight: 450 V.
+
+**Indian mains:** 230 ± 10% officially; ±20% in villages is real.
+
+**Three-phase bridge:** PIV = √3V_m(phase) = 1.05 V_dc.
+
+**GATE NAT:** range about 389 to 391: keep √2 with four digits.
 :::remember **Bridge once, centre tap twice.**
 ```
 
@@ -5568,6 +6094,26 @@ $0.5\times0.01 = 5$ mC
 :::step Over $C$.
 $5/1$
 :::answer $\ans{\Delta V = 5\ \text{V peak to peak}}$
+:::more **A water tank between two deliveries:** what is drunk until the next lorry comes lowers the level.
+
+**Wrong turns**
+- 20 ms: half wave: 10 V.
+- µF typed as mF.
+- 2.5: peak instead of peak to peak.
+
+**Is 5 V much?** With a 20 V peak: 25%: too much. For 1 V: 5000 µF.
+
+**Rule of thumb for phones and radios:** 2000 µF per ampere gives 5 V ✓; or choose a regulator behind it that swallows the ripple.
+
+**The truth is a bit better:** the capacitor is loaded a few ms before the peak: discharge only about 7 to 8 ms.
+
+**dc value:** V_m − ΔV/2.
+
+**rms of the ripple:** ΔV/(2√3) = 1.44 V (triangle) ✓.
+
+**Diode current:** short pulses, 5 to 10 times the load current: heats transformer and diodes, spoils the mains with harmonics.
+
+**At 100 kHz** (SMPS) the same job needs 2.5 µF ✓: the reason for small chargers.
 :::remember **ΔV = I·t/C.**
 ```
 
@@ -5583,6 +6129,22 @@ $v_1$: $-\pi/\pi = -1$ V, $v_2$: 0
 :::step Add.
 $v_1 = 0.5 - 1$, $v_2 = 0.5 + 0$
 :::answer $\ans{-0.5\ \text{V and}\ 0.5\ \text{V}}$
+:::more **A different story in each half,** then the mean of both.
+
+**Wrong turns**
+- D₁ and D₂ thought to rectify: back to back in parallel = a wire for both directions ✓.
+- V₂ negative too.
+- Mean of a half wave = V_m/2.
+
+**Finished:** v₂: +0.5 V; negative half: 0: mean 0.5. v₁: +0.5 from the positive half, −(π)/π = −1 from the negative: −0.5 V ✓. Sum v₁ + v₂ = 0 = mean of the source ✓: the best check.
+
+**Why does a circuit without a dc source have dc voltage?** The diode treats the halves differently.
+
+**Reading trick:** the amplitude π is chosen since the mean of a half sine is V_m/π: gives 1.
+
+**With real diodes** of 0.7 V: numbers change, method not.
+
+**General plan for all "find the average" questions:** (1) which diodes in each half; (2) draw; (3) area; (4) ÷ full period.
 :::remember **Sine circuits with diodes: one half at a time.**
 ```
 
@@ -5608,6 +6170,24 @@ $V_{max} = +4$ V
 :::step Output goes below $-4$: branch 1 opens. Now $-10$ and $-4$ are joined by two equal resistors.
 $(-10 - 4)/2$
 :::answer $\ans{+4\ \text{V and}\ -7\ \text{V}}$
+:::more **A wall of concrete and a wall of rubber.**
+
+**Wrong turns**
+- V_min = −4: rubber taken as concrete.
+- V_max as a divider: no resistor stands in that branch.
+- −10.
+
+**Finished:** V_min = (−10 − 4)/2 = −7 V.
+
+**Between −4 and +4:** output = input (no current, no drop over 10 kΩ) ✓.
+
+**Transfer picture:** slope ½ below −4, slope 1 in the middle, 0 above +4: GATE likes to show this line and ask for the circuit: slope = R₂/(R₁ + R₂); 0 means "no resistor".
+
+**Input for V_max:** from +4 V on.
+
+**Meaning:** protection of an ADC input: hard limit at the supply; soft one for rounding the sound of a guitar ("overdrive").
+
+**Another resistor in the lower branch, 5 kΩ:** (−10 · 5 − 4 · 10)/15 = −6 V.
 :::remember **Two equal resistors: the middle.**
 ```
 
@@ -5621,6 +6201,24 @@ $v_o = v_i/2$
 :::step So the input is twice as much.
 between $-4$ and $-2$ V
 :::answer $\ans{-4\ \text{V} < v_i < -2\ \text{V}}$
+:::more **The fence stands in the garden, but you are asked where the ball was thrown from.**
+
+**Wrong turns**
+- −2 to −1: output.
+- −1 to −0.5: divided.
+- Positive range: both fences are negative.
+
+**What happens outside?** v_i > −2: the upper diode holds −1; v_i < −4: the lower holds −2. For v_i = 0 the output is −1 V!: a surprise: the "limiter" is active even at zero input.
+
+**The middle:** v_i = −3 → −1.5 ✓ slope ½.
+
+**Without the load** the range would be −2 to −1.
+
+**With load R_L:** factor (10 + R_L)/R_L.
+
+**Thevenin** first: v_i/2 behind 5 kΩ: then an ordinary clipper with fences −2, −1: ✓ always reduce first.
+
+**Two batteries of the same sign:** the band does not contain zero: allowed.
 :::remember **The fence stands at the output. The question may ask for the input.**
 ```
 
@@ -5634,6 +6232,28 @@ $V_i$ comes through 1 kΩ. Across the output: a 10 V Zener (cathode on top), and
 :::step Going down: the Zener works as a plain diode.
 $-0.7$ V
 :::answer $\ans{\text{from}\ -0.7\ \text{to}\ 5.7\ \text{V}}$
+:::more **Two security guards at one door:** the one who stands nearer acts first.
+
+**Wrong turns**
+- 10 V as the upper limit.
+- 10.7.
+- −10: Zener thought to break in both directions.
+- −0.7 for 5 V diode: it is far reversed: silent.
+
+**Table**
+
+| v_o wants to be | who | limit |
+|---|---|---|
+| above 5.7 | diode + 5 V | 5.7 |
+| below −0.7 | Zener forward | −0.7 |
+
+**When would the Zener work as a Zener?** If the 5 V were above 9.3 V.
+
+**Input 20 V:** current (20 − 5.7)/1 = 14.3 mA into the 5 V source: it must be able to **take** current: ordinary supplies cannot: a weak point in practice.
+
+**This is a logic level protector:** −0.7 to 5.7 V: inside each chip such diodes sit at each pin ✓.
+
+**Two Zeners back to back:** ±(V_Z + 0.7): symmetrical clipper.
 :::remember **The first one to open rules. The Zener never sees 10 V.**
 ```
 
@@ -5661,6 +6281,29 @@ output = input − 10
 :::step Limits.
 $10 - 10$ and $-10 - 10$
 :::answer $\ans{0\ \text{and}\ -20\ \text{V}}$
+:::more **A lift that moves the whole house down,** without changing its height.
+
+**Wrong turns**
+- 0 and −10.
+- −10 and +10: capacitor forgotten.
+- 0 and +20: arrow up.
+- Half wave: "diode cuts": it only adjusts once.
+
+**Rule:** the diode''s arrow shows where the wave is pushed: down → all below 0; up → all above ✓.
+
+**With a real diode:** +0.7 to −19.3.
+
+**With a battery of 3 V in series** (arrow down): top at 3: from 3 to −17.
+
+**Condition:** RC ≫ T, else the wave sags.
+
+**First quarter:** the capacitor must first fill: the clamp works from the first peak on.
+
+**PIV:** 20 V.
+
+**Where?** Television: "dc restorer"; the front of a voltage doubler ✓ next example; the bootstrap that drives upper MOSFETs.
+
+**The mean** goes from 0 to −10 ✓ = −V_C.
 :::remember **Peak to peak stays 20 V.**
 ```
 
@@ -5678,6 +6321,26 @@ $v_{C1} = 5$ V
 :::step The clamped wave runs from 0 to $-10$ V. $D_2$ passes on its lowest value.
 $v_{C2} = -10$ V
 :::answer $\ans{5\ \text{V},\ -10\ \text{V}}$
+:::more **Two buckets, one lifted on top of the other.**
+
+**Wrong turns**
+- +10: arrow of the second diode not seen.
+- C₂ = −5: only one step.
+- C₁ = −5: marks not read.
+
+**Doubler:** clamp + peak detector: 2V_m ✓.
+
+**With load:** voltage drops: it falls with I/(fC), so only for small currents.
+
+**More stages:** Cockcroft-Walton: each adds 2V_m: with it the first atom was split by machine in 1932; today in TV sets, X-ray devices, mosquito bats (400 V from 1.5 V battery + transformer).
+
+**PIV of each diode:** 2V_m = 10 V.
+
+**Both diodes turned:** +10.
+
+**How long until ready?** Several periods: C₂ gets half of the rest each time: −5, −7.5, −8.75 (for equal capacitors) ✓ without load it reaches 10.
+
+**Exam trap** is always the sign: draw the arrow, ask which plate it feeds.
 :::remember **Size is easy. Watch the arrow for the sign.**
 ```
 
@@ -5901,6 +6564,24 @@ $3.5 - 3.3 = 0.2$ V
 :::step Ohm.
 $0.2/0.1$
 :::answer $\ans{I_Z = 2\ \text{mA}}$
+:::more **A rubber floor:** it holds, but gives a little.
+
+**Wrong turns**
+- 3.5/0.1 = 35 mA.
+- 0.2/100 Ω typed as 0.1: 2 A.
+- Rest of the circuit worked through: time lost.
+
+**Units:** V/kΩ = mA ✓.
+
+**Reverse:** at 10 mA: 3.3 + 1 = 4.3 V: a poor regulator! Real R_Z: 5 to 30 Ω.
+
+**What does R_Z do to regulation?** Ripple of the input is divided by R_s/R_Z: with 1 kΩ and 10 Ω: to 1%.
+
+**Power:** 7 mW.
+
+**3.3 V Zeners** are the true Zener effect (tunnel); above 6 V avalanche; around 5.6 V both, and the temperature drift is zero ✓ a well-known MCQ.
+
+**Data given as "3.3 V at 5 mA":** first find the battery part: 3.3 − 5 · 0.1.
 :::remember **Use the voltage across it. The rest of the circuit is not needed.**
 ```
 
@@ -5940,6 +6621,29 @@ $25/1 = 25$ mA
 :::step Zener current and power.
 $15$ mA, $5\times15$
 :::answer $\ans{R_s = 1\ \text{k}\Omega,\ P_Z = 75\ \text{mW}}$
+:::more **A canal and a mill:** enough water in the dry month, no flood in the wet one.
+
+**Wrong turns**
+- 25/10 = 2.5 kΩ: flood data for R: in the dry month the load gets only 6 mA.
+- P = 5 · 25 = 125 mW: load current overlooked: if the load may be taken away, **this** is right: here it never falls below 10.
+- 15/10.
+
+**Table**
+
+| V_in | I_L | I_R | I_Z |
+|---|---|---|---|
+| 20 | 15 | 15 | 0 |
+| 20 | 10 | 15 | 5 |
+| 30 | 15 | 25 | 10 |
+| 30 | 10 | 25 | 15 ✓ |
+
+**Resistor power:** 25 · 25 = 625 mW: far more than the Zener.
+
+**Efficiency** at 30 V: 5 · 15/(30 · 25) = 10%: only for small currents.
+
+**With knee 2 mA:** R = 15/17 = 882 Ω.
+
+**Upper bound here, lower bound in the "save the Zener" example:** each condition gives one side.
 :::remember **Two ends, two questions.**
 ```
 
@@ -5955,6 +6659,25 @@ $R_L = 5/0.04 = 125\ \Omega$
 :::step No load: all 50 mA go into the Zener.
 $5\times50 = 250$ mW
 :::answer $\ans{125\ \Omega,\ 250\ \text{mW}}$
+:::more **A pocket with 50 rupees each day:** 10 are the Zener''s wages, 40 may be spent.
+
+**Wrong turns**
+- 5/50 = 100 Ω: wages forgotten.
+- 5 · 40 = 200 mW.
+- 5 · 10 = 50 mW: that is its smallest.
+- 10/100.
+
+**What happens at 100 Ω?** Divider: just 5 V, Zener current 0: below its knee: regulation lost. At 50 Ω: 3.33 V.
+
+**Test always:** voltage without the Zener ≥ V_Z? At 125 Ω: 10 · 125/225 = 5.56 ✓.
+
+**Next standard Zener:** 0.4 or 0.5 W.
+
+**If the input rises to 12 V:** I = 70 mA: no load: 350 mW.
+
+**Load range:** 125 Ω to ∞ ✓: current 0 to 40.
+
+**Same pair of questions** each year: "min R_L" ↔ "min Zener current"; "power" ↔ "no load".
 :::remember **Full load for R, no load for the power.**
 ```
 
@@ -5970,6 +6693,26 @@ $5/0.167 = 30\ \Omega$
 :::step Check the flooded end: 8 V, no load.
 $3/6 = 0.5$ A, $2.5$ W: just allowed
 :::answer $\ans{R_{L,min} = 30\ \Omega}$
+:::more **The narrowest day decides what the family may spend.**
+
+**Wrong turns**
+- 8 V: 0.5 A: 10 Ω.
+- 2.5 W used first: that only belongs to the flood end.
+- 6/0.167 = 36.
+
+**Second way:** divider at 6 V: 6R/(R + 6) = 5: R = 30 ✓.
+
+**At 8 V with 30 Ω:** load 0.167, Zener 0.333 A: 1.67 W ✓.
+
+**Is R_s well chosen?** Smallest allowed: 3/0.5 = 6 Ω ✓ just.
+
+**Ideal Zener:** knee 0.
+
+**The efficiency** at 6 V: 83%: good since the input is close to the output: the ratio V_o/V_in rules for every linear regulator ✓ example 7.
+
+**If the load might be shorted:** Zener safe, but R_s: 64/6 = 10.7 W: burns.
+
+**Which data are for which question?** Lowest V_in + largest load: R_L; highest V_in + no load: P_Z.
 :::remember **R = V_Z over the smallest current that comes in.**
 ```
 
@@ -5985,6 +6728,24 @@ $20 - 5 = 15$ V
 :::step Ohm.
 $15/0.05$
 :::answer $\ans{R_s = 300\ \Omega}$
+:::more **Think of the lonely evening:** all guests are gone, and the host must eat everything.
+
+**Wrong turns**
+- 20/√2 = 14.1 V: 9.1/0.05 = 182 Ω: rms used: capacitor holds the **peak**.
+- Load current taken off.
+- 0.25/20.
+
+**Power of R_s:** 15² /300 = 0.75 W: take 1 W.
+
+**Largest load current** then: 50 mA: R_L ≥ 100 Ω for regulation. "May be anything" concerns the safety, not the regulation.
+
+**With bridge drops 1.4 V:** 13.6/0.05 = 272 Ω.
+
+**With mains +10%:** peak 22: 340 Ω: practice takes 390.
+
+**The word "smallest R_s"** ↔ largest current ↔ flood ✓; "largest R_s" ↔ dry end.
+
+**Better for larger currents:** put a transistor behind the Zener ✓ next example.
 :::remember **"All values of R_L" means: think of no load.**
 ```
 
@@ -6021,6 +6782,26 @@ $10 - 6 = 4$ V
 :::step Power.
 $4\times0.6$
 :::answer $\ans{P_T = 2.4\ \text{W}}$
+:::more **A strong servant holds the voltage,** and sweats for it.
+
+**Wrong turns**
+- 6.6 V as the output: 0.66 A.
+- 10 · 0.6 = 6 W: total from the source.
+- 7.2 V.
+
+**Balance:** 6 W in = 3.6 + 2.4 ✓.
+
+**What has been gained?** Zener needs to give only the base current: 0.6/50 = 12 mA instead of 0.6 A.
+
+**V_in = 12 V:** 3.6 W: each volt more is pure heat: 0.6 W.
+
+**Heat sink:** 2.4 W without one: 60 °C/W · 2.4 = 144 °C above the room: dead. With a heat sink of 10 °C/W: 24 °C above it ✓.
+
+**Smallest V_in:** about 6.6 + 1 to 2 V ("drop-out").
+
+**Short circuit of the load:** 10 V and all the current: dies in ms: therefore current limiting: example 8.
+
+**7805** is just this with an amplifier: error divided by thousands.
 :::remember **3.6 W is the load. The transistor gets the rest.**
 ```
 
@@ -6032,6 +6813,26 @@ $V_{in} = 10$ V, base held at 5.4 V, $V_{BE} = 0.6$ V. Ignore the small currents
 :::step Output.
 $5.4 - 0.6 = 4.8$ V
 :::answer $\ans{\eta = 48\ \%}$
+:::more **Twenty rupees for a ten-rupee meal:** the rest is thrown away.
+
+**Wrong turns**
+- 54%.
+- 5.4 + 0.6 = 6 V: 60%: sign of V_BE.
+- (4.8/10)² = 23%.
+
+**Why just the ratio?** The same current goes in and out: P_o/P_in = V_oI/(V_inI) ✓.
+
+**The rest** 52% is heat in the transistor.
+
+**"Highest":** the base and Zener currents only make it worse.
+
+**How to improve?** V_in nearer to V_o: 6 V: 80%; or a buck converter: 90 to 95% at any ratio ✓ PE chapter.
+
+**When is linear still right?** Small power, quiet supply for sensors and audio: no switching noise.
+
+**A phone''s 1.8 V from 3.7:** linear 49%, buck 92%: hours of battery.
+
+**Compare rectifier efficiency** (81.2%): other definition: dc power over ac power.
 :::remember **Out over in, in volts.**
 ```
 
@@ -6047,6 +6848,22 @@ $100\times2.5 = 250$ mA
 :::step Test: drop over 10 Ω.
 $2.5$ V, below 5: Zener off, right
 :::answer $\ans{250\ \text{mA}}$
+:::more **An emergency brake that has not yet been pulled:** test before you calculate with it.
+
+**Wrong turns**
+- 0.5 A: brake taken as active.
+- 25/30 = 0.83 A: transistor saturated? Test: collector 25, base at 7.5: active ✓.
+- 7000 + 30 without the factor 100.
+
+**Finished:** test 2.5 V < 5 V: Zener off ✓: current in 20 Ω: 0.25 A.
+
+**V_CE:** 25 − 7.5 = 17.5 V: active ✓; heat 4.3 W.
+
+**When does the Zener open?** at 500 mA I_B must be 5 mA, but the base resistor could bring only (25 − 0.5 · 30)/7 kΩ = 1.43 mA: too little: with this base resistor the limit is never reached except at a short: load 0: I_B = 25/(7000 + 1000) = 3.1 mA: 0.31 A: still off.
+
+**So the 7 kΩ itself is the limiter.** Lesson: GATE hides a part that does nothing: a test costs 10 seconds.
+
+**Lift of a resistor by (β + 1)** ✓ from emitter to base.
 :::remember **Never believe a Zener without a test.**
 ```
 
@@ -6069,6 +6886,24 @@ A varactor has $C\propto1/\sqrt{V}$ (reverse voltage with the wall included). It
 :::step Ratio.
 $\sqrt{4/16} = 1/2$
 :::answer $\ans{C = 20\ \text{pF}}$
+:::more **Pulling the plates of a capacitor apart by voltage.**
+
+**Wrong turns**
+- 10 pF: C ∝ 1/V.
+- 80.
+- 16/4 forgotten root.
+
+**Why the root?** Abrupt junction: width ∝ √V; graded junction: cube root: 40/1.587 = 25.2 pF; "hyper-abrupt": even stronger than 1/V: for TV tuners ✓.
+
+**With the wall given apart:** use V + 0.7: V = 3.3 and 15.3 V outside.
+
+**Use:** tunes a radio without moving parts: f ∝ 1/√C ∝ V^¼: C halved → frequency × 1.41 ✓ a typical combined question.
+
+**Always reversed:** no current, only charge.
+
+**Not to be confused:** diffusion capacitance: in forward direction, much larger (nF), proportional to the current.
+
+**It also explains** why each diode is slow: C_j must be charged; and why an SCR fires at high dv/dt.
 :::remember **Wider layer, smaller capacitor.**
 ```
 

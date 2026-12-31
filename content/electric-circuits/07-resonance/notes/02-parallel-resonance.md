@@ -137,6 +137,23 @@ $10$ ✓
 :::step $BW = 1/(RC) = 1/(1000\times10^{-6})$
 $1000$ rad/s
 :::answer $\ans{\omega_0 = 10^4\ \text{rad/s},\ V = 10\ \text{V},\ I_C = I_L = 100\ \text{mA},\ Q = 10,\ BW = 1000\ \text{rad/s}}$. A 10 mA supply keeps 100 mA swinging in the tank. Check: $\omega_0/BW = 10^4/1000 = 10 = Q$ ✓.
+:::more **Two children throwing a ball to each other:** nobody else has to supply balls, only replace the lost ones.
+
+**Wrong turns**
+- V = 10 mA × (R ∥ X_L ∥ X_C): X_L ∥ X_C is infinite at resonance, not 50 Ω.
+- Q = ω₀L/R = 0.1: the series formula. In parallel it is upside down.
+- I = 10 + 100 + 100 = 210 mA.
+- BW = R/L = 10⁵.
+
+**Which Q formula?** Think: is a large R good here? In parallel yes, since it takes little current: R must stand on top. In series R must be small: below.
+
+**Energy:** ½ · 10⁻⁶ · 14.14² = 0.1 mJ stored; loss per radian: 0.1 W/10⁴ = 0.01 mJ: Q = 10 ✓.
+
+**Change one thing:** R = 2 kΩ: V = 20 V, Q = 20, band 500. R taken away: with a true current source the voltage would grow without end.
+
+**Fed by a voltage source** instead: V fixed, and at resonance the line current is the **smallest**: 10 mA. "Rejector circuit".
+
+**Where it is met:** induction heating: the tank carries 1000 A, the inverter only 50.
 :::remember **Parallel: currents are magnified. Q = R√(C/L).**
 ```
 
@@ -149,6 +166,24 @@ $f_0 = 150\,000$ Hz
 :::step $Q = f_0/BW = 150\,000/600$
 $250$
 :::answer $\ans{Q = 250}$. A very narrow band (0.4 % of $f_0$), so a very selective circuit. The trap is dividing 150 by 600 and getting 0.25.
+:::more **How many slices fit into the cake?**
+
+**Wrong turns**
+- 0.25: 150/600.
+- 0.004: turned round: that is 1/Q.
+- 2π put in: both in Hz, so it cancels.
+
+**The edges:** 149.7 and 150.3 kHz.
+
+**What would it need?** Coil of 100 µH at 150 kHz: X = 94 Ω; series resistance 94/250 = 0.38 Ω: thick or stranded (Litz) wire.
+
+**Is Q the same for series and parallel?** The definition f₀/BW holds for each resonant thing: circuit, antenna, bridge, quartz (Q = 100,000), pendulum clock. That is why the question does not say which network it is.
+
+**How long does it ring?** About Q swings: 250 periods, 1.7 ms.
+
+**Change one thing:** a second loss source with Q = 250: total 125 and band 1200 Hz.
+
+**One mark, ten seconds:** just the units decide.
 :::remember **kHz into Hz before dividing.**
 ```
 
@@ -197,6 +232,25 @@ $100\ \Omega$
 :::step $Z = \dfrac{j100}{1 - 10} = \dfrac{j100}{-9}$
 $-j11.1\ \Omega$ (capacitive)
 :::answer $\ans{\omega_0 \approx 31\,600\ \text{rad/s};\ Z = +j11.1\ \Omega \text{ below},\ -j11.1\ \Omega \text{ above}}$. Below $\omega_0$ inductive, above capacitive, just as the curve shows ✓. (The two sizes match because $10^4$ and $10^5$ are the same factor, about 3.16, either side of $\omega_0$.)
+:::more **Two doors side by side:** the crowd goes through the easier one, and the circuit gets its character.
+
+**Wrong turns**
+- Series thinking: Z = j10 − j100 = −j90.
+- The sign of 1 − ω²LC ignored: +j11.1 both times.
+- At ω₀ Z = 0: no: infinite.
+
+**Second way, at 10⁴:** X_L = 10, X_C = 100. Coil current 10 times the capacitor's; the difference is 9 parts of 10: Z a little **larger** than 10: 11.1 ✓. Surprise: the second door makes it harder, since its current runs backwards and is taken off.
+
+**At very low and high frequency:** coil = short, capacitor = short: Z goes to 0 at both ends and to infinity in the middle.
+
+**Table to remember**
+
+| | below ω₀ | above ω₀ |
+|---|---|---|
+| series | capacitive | inductive |
+| parallel | inductive | capacitive |
+
+**Where it is met:** power systems: capacitor bank and transformer form such a tank. If ω₀ lies on the 5th or 7th harmonic, a small harmonic current makes a large voltage.
 :::remember **Parallel: below inductive, above capacitive. The reverse of series.**
 ```
 
@@ -263,6 +317,22 @@ $\dfrac{0.25\times10^{-3}}{10^{-9}} = 2.5\times10^5\ \Omega$
 :::step Check by $Q^2R$: $Q = \omega_0L/R = 6.32\times10^6\times0.25\times10^{-3}/10$
 $Q = 1581/10 = 158$, and $158^2\times10 \approx 250\,000\ \Omega$ ✓
 :::answer $\ans{f_0 \approx 1\ \text{MHz},\ Z_D = 250\ \text{k}\Omega}$. A coil of only 10 Ω resistance makes a tank that looks like a quarter of a megohm to the supply at 1 MHz.
+:::more **A poor little 10 Ω that plays a quarter of a megohm.**
+
+**Wrong turns**
+- Z_D = R = 10 Ω: at resonance only R stays: true in series.
+- C = 100 pF typed as 10⁻¹¹.
+- Z = √(L/C) = 1581 Ω: that is the reactance of each branch.
+
+**Ladder of three numbers:** R = 10, X = 1581, Z_D = 250,000: each is Q = 158 times the one before ✓. That is the best way to hold it: X = QR, Z_D = QX.
+
+**Band:** f₀/Q = 6.4 kHz: just right for one medium wave station (about 9 to 10 kHz apart).
+
+**Change one thing:** C to 400 pF: f₀ halves to 0.5 MHz, Z_D falls to 62.5 kΩ. The usual tuning capacitor sweeps just this range: 500 to 1500 kHz.
+
+**Loaded** by the next stage with 250 kΩ: Z = 125 kΩ, Q = 79, band 12.7 kHz: selectivity lost. Therefore input stages have a high resistance.
+
+**When may R²/L² be left out?** Q > 10: error below 0.5%.
 :::remember **Z_D = L/CR.**
 ```
 
@@ -287,6 +357,22 @@ $0.0866$ A
 :::step Magnification $I_C/I = 0.0866/0.05$
 $1.73$, and the coil's $Q = \omega_0L/R = 86.6/50 = 1.73$ ✓
 :::answer $\ans{\omega_0 = 8660\ \text{rad/s},\ Z_D = 200\ \Omega,\ I = 50\ \text{mA},\ I_C = 86.6\ \text{mA}}$. The resistance pulled $\omega_0$ down by 13 %. Check that resonance is possible: $\sqrt{L/C} = \sqrt{0.01/10^{-6}} = 100\ \Omega$, and $R = 50\ \Omega$ is below it ✓.
+:::more **A lame swing:** it moves slower, and it magnifies little.
+
+**Wrong turns**
+- ω₀ = 10⁴: only for good coils.
+- Z_D = L/CR with ω₀ = 10⁴ put somewhere: Z_D has no ω in it, always exact.
+- I_L = I_C: not here: coil current = 10/|50 + j86.6| = 0.1 A.
+
+**Triangle of currents:** coil 100 mA at −60°: across part 100 · sin 60° = 86.6 = I_C ✓, in-phase part 50 mA = line ✓. "Resonance" in parallel means just this: the across parts cancel.
+
+**Limit:** R > √(L/C) = 100 Ω: root negative: no resonance at any frequency; the circuit is always capacitive in its upper part. A likely question: "for which R is resonance impossible?"
+
+**Special case:** resistances in **both** branches equal to √(L/C): Z = √(L/C) at every frequency: resonant always. A famous MCQ.
+
+**Is this also the frequency of the largest Z?** Not exactly: for low Q the maximum lies a little higher; exam: unity pf is the definition.
+
+**Series twin** with the same parts: ω₀ = 10⁴ exactly, Q = 2.
 :::remember **ω₀² = 1/LC − R²/L².**
 ```
 

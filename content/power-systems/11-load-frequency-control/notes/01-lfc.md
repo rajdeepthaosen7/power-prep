@@ -36,6 +36,29 @@ $-0.1 \times 50 \div 10 = -0.5$ Hz/s
 :::step With $H = 2.5$ s
 $-0.1 \times 50 \div 5 = -1.0$ Hz/s
 :::answer $\ans{0.5\ \text{Hz/s, and twice as fast (1 Hz/s) with half the inertia}}$
+:::more **A cyclist who loses a pedal for a moment:** the bicycle rolls on, a little slower each second: heavy wheels help.
+
+**Wrong turns**
+- 0.1 · 50/5 = 1 Hz/s for H = 5: the 2 in 2H forgotten.
+- 10% of 50 = 5 Hz.
+- H of the lost machines also counted: after the loss only the remaining inertia is there.
+
+**Where does it come from?** Energy HS = ½Jω²; power = dE/dt = 2HS · (df/dt)/f ✓.
+
+**What follows in time**
+
+| after | who helps |
+|---|---|
+| 0 to 2 s | rotating masses |
+| 2 to 30 s | governors (primary) |
+| 30 s to 10 min | AGC (secondary) |
+| 10 min on | new units (tertiary) |
+
+**At 0.5 Hz/s** the first load-shedding step (49.4 Hz in India) comes after 1.2 s if no governor acts.
+
+**Solar and wind** bring no inertia by themselves: therefore the worry about small H, and "synthetic inertia" from batteries.
+
+**Surplus:** same formula, + sign: a big load trips: frequency up.
 :::remember **df/dt = ΔP·f/(2H).**
 ```
 
@@ -79,6 +102,24 @@ $50 - 49.25 = 0.75$ Hz
 :::step Extra output $= 0.75\times40$
 $30$ MW
 :::answer $\ans{130\ \text{MW}}$
+:::more **A spring balance:** so many kilos for each centimetre.
+
+**Wrong turns**
+- 110 + 30 = 140: counted from the second point with the whole fall.
+- 40 · 0.5 = 20 → 120: only from 49.75.  (From there: 110 + 20 = 130 ✓ correct if begun with 110.)
+- 0.25/10.
+
+**Second way:** 0.75 is three times 0.25: three times 10 ✓.
+
+**Droop in per cent:** if the unit is rated 200 MW: 0.25 Hz = 0.5% for 5%: full range at 10%: R = 10%. The rating is needed for that.
+
+**No-load frequency:** 50 + 100/40 = 52.5 Hz.
+
+**What if the speed changer is moved?** The whole line shifts in parallel: same slope: at 49.25 Hz another output. So the droop says how it **reacts**, the changer how much it **should** give ✓.
+
+**Limits:** if the unit can give only 120 MW, the line ends there.
+
+**In India** the grid code asks large thermal units to take part with a droop of 3 to 6%.
 :::remember **Count from the 50 Hz point.**
 ```
 
@@ -109,6 +150,24 @@ $-0.004$ pu $= -0.2$ Hz
 :::step Shares $\Delta P_i = 0.004/R_i$
 $0.004 \times 10 = 0.04$ pu; $0.004 \times 12.5 = 0.05$ pu
 :::answer $\ans{\Delta f = -0.2\ \text{Hz; unit 1 takes 0.04 pu, unit 2 takes 0.05 pu}}$
+:::more **Two men carry a beam;** the one with the stiffer back takes more.
+
+**Wrong turns**
+- Share ∝ R: turned round: 0.05 and 0.04.
+- R's added: 0.18 · 0.09.
+- Δf = −0.004 Hz: pu left.
+
+**As parallel resistors:** ΔP as current, Δf as voltage, R as resistance ✓: R_parallel = 0.0444; 0.09 · 0.0444 = 0.004.
+
+**With different ratings** first change R to the common base: R_new = R_old · S_base/S_unit: a small unit has a large R on the common base.
+
+**If both have equal droop in pu of their own rating** they share by rating: this is the reason for a standard value ✓.
+
+**With D = 1:** −0.09/23.5 = −0.00383: 0.19 Hz.
+
+**R = 0** for one of them (isochronous): it takes everything, f stays; two isochronous units together fight: never.
+
+**After that** the frequency stays low by 0.2 Hz until the secondary control acts.
 :::remember **Δf = −ΔP/(D + Σ1/R), share ∝ 1/R.**
 ```
 
@@ -130,6 +189,23 @@ $95.2$ MW
 :::step Load relief: $40 \times 0.119$
 $4.8$ MW (95.2 + 4.8 = 100 ✓)
 :::answer $\ans{\Delta f = -0.119\ \text{Hz; governors give 95.2 MW, the load drops 4.8 MW}}$
+:::more **When the bus is late, the driver presses the pedal, and a few passengers also get out and push:** both help.
+
+**Wrong turns**
+- 1/R = 2000/0.05 = 40,000 MW/Hz: divide by 50.
+- D = 1 MW/Hz.
+- −0.125: damping forgotten: near.
+- 95.2 + 4.8 as error.
+
+**In pu:** 1/R = 20, D = 1: β = 21; ΔP = 0.05: Δf = 0.00238 pu = 0.119 Hz ✓ shorter.
+
+**What does D = 1 mean?** 1% lower frequency: 1% less load: motors, pumps, fans turn slower; lamps and heaters do not care.
+
+**If half the units run at their limit** (no reserve): 1/R = 400: β = 440: −0.227 Hz: reserve is what counts, not size ✓ a frequent trap: "only 1000 MW take part".
+
+**In a grid of 200,000 MW** (India) β is above 10,000 MW/Hz: 100 MW move the frequency by less than 0.01 Hz: large grids are stiff.
+
+**Without governors:** 100/40 = 2.5 Hz: shows their worth.
 :::remember **β = 1/R + D in MW/Hz.**
 ```
 
@@ -147,6 +223,26 @@ $500\times\tfrac25 = 200$ MW and $300$ MW
 :::step Limits?
 $200 < 250$ and $300 < 400$ ✓
 :::answer $\ans{P_1 = 200\ \text{MW}}$
+:::more **Two porters of different strength bend their knees equally deep.**
+
+**Wrong turns**
+- 192.3: by rating.
+- 6 : 6.4 straight.
+- 250.
+
+**The common fall:** 200/41.67 = 4.8% ✓ and 300/62.5 = 4.8%: check.
+
+**Frequency:** if no-load is 50 Hz: 47.6: the numbers are for study; in practice the speed changers lift it back.
+
+**In MW/Hz:** the same ratio.
+
+**Load 600 MW:** 240 and 360 ✓ both below; 650: 260 > 250: unit 1 is full at 250, unit 2 takes 400: also full: just enough. For 640: by droop 256: over: so 250 and 390 ✓ limit case: a likely new variant.
+
+**If the no-load frequencies differ:** write lines: next example.
+
+**What does "6.4%, no load to full load" mean?** f falls by 6.4% of rated.
+
+**Equal per-unit loading** only for equal droop.
 :::remember **MW per per cent = rating ÷ droop.** Sharing by rating alone (192 MW) is the trap.
 ```
 
@@ -160,6 +256,22 @@ $(51.5 - f) + (51 - f) = 2.5$
 :::step Solve
 $2f = 100$
 :::answer $\ans{f = 50\ \text{Hz}}$ (1.5 MW and 1 MW)
+:::more **Two wells of different depth, one common water level.**
+
+**Wrong turns**
+- 1.25 each.
+- Mean 51.25 − 2.5 = 48.75: slope of two in parallel is ½: 51.25 − 1.25 = 50 ✓ second way: mean start, half slope.
+- 1 Hz/MW read as MW/Hz: same number here: luck.
+
+**Check:** 1.5 + 1.0 = 2.5 ✓.
+
+**When would unit 2 give nothing?** f = 51: unit 1 gives 0.5 MW: for loads below 0.5 MW unit 2 would even be driven as a motor (reverse power relay!).
+
+**How to share equally?** Raise unit 2's speed changer by 0.5 Hz: both 51.5: f = 50.25, 1.25 each.
+
+**Two diesel sets of a hospital** behave just so: the operator turns the "speed" knob and the load moves from one to the other, though the speed hardly changes ✓ the same with the field: moves kVAR.
+
+**Different slopes:** solve the two lines in the same way.
 :::remember **Write each output from its own no-load point, then add.**
 ```
 
@@ -177,6 +289,22 @@ $2.5/15 = 0.167$ Hz per MW
 :::step 0.5 MW less than the 12 MW at 50 Hz
 $+0.5\times0.167 = +0.083$ Hz
 :::answer $\ans{f = 50.083\ \text{Hz}}$
+:::more **First count the chairs, then arrange the seating.**
+
+**Wrong turns**
+- 15.5 put into the droop: 49.42 Hz: more than the unit can give.
+- 47.5: end of the droop line: no: at 15 MW it is 49.5 Hz (from the 12 MW point 3 · 0.167 lower).
+- 50 Hz.
+
+**The course of events:** load on → frequency slides below 48 → relay throws off 4 MW → too much power → up → settles at 50.083 ✓.
+
+**No-load frequency:** 50 + 12 · 0.167 = 52 Hz; full load 49.5 ✓ 5% = 2.5 Hz.
+
+**Load shedding by frequency:** real grids: steps at 49.4, 49.2, 49.0, 48.8 Hz: always some feeders: so that the rest lives. The blackout of July 2012: too little was thrown off, too late.
+
+**If the 3.5 MW load itself had the relay:** back to 12 MW: 50 Hz.
+
+**Exam habit:** compare with the maximum before any formula.
 :::remember **First: is there enough power? Then the droop.**
 ```
 
@@ -233,6 +361,30 @@ $50 + 840 \times (-0.0595) = 50 - 50 = 0$
 :::step $ACE_2$ (area 2 imports 50 MW)
 $-50 - 50 = -100$ MW
 :::answer $\ans{ACE_1 = 0:\ \text{area 1 does nothing; } ACE_2 = -100:\ \text{area 2 raises 100 MW}}$
+:::more **A neighbour helps to put out the fire,** but whose house it was must rebuild it.
+
+**Wrong turns**
+- Both correct 50 MW.
+- ACE₁ = 50.
+- Sign of the tie flow: export plus.
+- β of one area only: −0.119.
+
+**Table**
+
+| | primary | after secondary |
+|---|---|---|
+| Δf | −0.0595 | 0 |
+| area 1 | +50 | 0 |
+| area 2 | +50 | +100 |
+| tie | 50 to area 2 | 0 ✓ |
+
+**Why B = β?** Only then the innocent area sees exactly zero. B too large: it helps longer; too small: it takes its help back too early.
+
+**Two strategies of old:** flat frequency (one regulates all), flat tie line: both unfair: "tie-line bias" is the answer to them.
+
+**Real life:** India's five regions run as one grid since 2013; the AGC works on such errors every 4 seconds.
+
+**With areas of unequal size:** help in proportion to β.
 :::remember **ACE = ΔP_tie + BΔf: tells whose fault it is.**
 ```
 

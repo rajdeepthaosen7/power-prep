@@ -6800,6 +6800,30 @@ a pulse train: $V_s$ for $DT$, 0 for $(1 - D)T$
 $V_o = V_s\,DT/T = DV_s$
 :::answer
 $V_o/V_s = D$. (A boost gives $1/(1 - D)$; a buck-boost gives $D/(1 - D)$.)
+:::more **A tap opened for a quarter of each second:** the bucket fills as if a small stream ran all the time.
+
+**Wrong turns**
+- V_s(1 − D): that is the switch''s own mean voltage.
+- √D V_s: rms of the bare pulses.
+- V_s/(1 − D): boost.
+
+**Second way, from the coil:** (V_s − V_o)D = V_o(1 − D) → V_o = DV_s ✓. This balance works for all three converters; learn it instead of three formulas.
+
+**Second fact at once:** no loss, so I_s = D · I_o: voltage down, current up: a "dc transformer" with ratio D.
+
+**When is it not true?** In discontinuous conduction: then V_o lies above DV_s and depends on the load.
+
+**Range:** 0 to V_s, never above and never negative.
+
+**Compare**
+
+| type | V_o/V_s | at D = 0.5 |
+|---|---|---|
+| buck | D | 0.5 |
+| boost | 1/(1 − D) | 2 |
+| buck-boost | D/(1 − D) | 1 |
+
+**Where it is met:** each laptop makes its 1 V for the processor from 12 V in this way: D = 0.083.
 :::remember **V_o = D·V_s.**
 ```
 
@@ -6815,6 +6839,22 @@ $220 - 2 = 218$ V
 $V_o = D \times 218 = 0.5 \times 218 = 109$ V
 :::answer
 **109 V.** (The frequency and the 10 Ω do not change the average.)
+:::more **A gatekeeper who keeps 2 rupees of each note that passes.**
+
+**Wrong turns**
+- 0.5 · 220 − 2 = 108 V: the drop taken off the average; but it exists only while the switch is on.
+- 110: drop forgotten.
+- 1 kHz worked in.
+
+**rms at the load:** 218 · √0.5 = 154.1 V: power 2376 W. For a bare resistor always use rms.
+
+**Loss in the switch:** 2 V · 21.8 A · 0.5 = 21.8 W; input 220 · 21.8 · 0.5 = 2398 W; efficiency 2376/2398 = 99.1% = 218/220 ✓ second way: just the ratio of the voltages.
+
+**With a diode drop as well** (inductive load, 1 V): V_o = 218 · 0.5 − 1 · 0.5 = 108.5 V.
+
+**This is a GATE evergreen:** same numbers with "find rms and efficiency". Keep the three results together: 109 V, 154 V, 99.1%.
+
+**At low voltage** the same 2 V would be a disaster: on 12 V 17% lost: there MOSFETs with 0.05 V are used, not transistors.
 :::remember **(V_s − drop)·D.**
 ```
 
@@ -6832,6 +6872,28 @@ it has no average voltage, so the resistor gets the average of the pulses, $DV_{
 throw A is the transistor, throw B is the freewheeling diode
 :::answer
 A **step-down chopper (buck converter)**. A boost would have its inductor on the input side.
+:::more **A see-saw switch and a heavy flywheel behind it.**
+
+**Wrong turns**
+- Boost, "since there is an L".
+- Inverter: the pole gives only + and 0, never minus.
+- "The resistor gets pulses": no: L holds the current steady.
+
+**A picture that sorts all three:** a pole, a coil, and where the coil''s other end goes.
+
+| coil sits between pole and | converter |
+|---|---|
+| load | buck |
+| source | boost |
+| common line | buck-boost |
+
+✓ One switch cell, three connections. Turn the buck round (source and load exchanged) and it is a boost: so a two-transistor leg works both ways: electric cars drive and brake with it.
+
+**Which real part is which throw?** The throw that must be **commanded** is the transistor; the one that closes by itself to keep the coil''s current is the diode.
+
+**A capacitor** at the output is not needed for the name; it only makes the voltage smoother.
+
+**If P rested in the middle for a while:** the coil''s current would have no path: voltage spike: therefore the diode.
 :::remember **Coil at the output: buck. At the input: boost.**
 ```
 
@@ -6879,6 +6941,22 @@ $50D = 20$
 off: $v_L = -V_o$, so $V_o = 20$ V; on: $V_s - V_o = 30$, so $V_s = 50$ V; $20/50 = 0.4$
 :::answer
 $D = $ **0.4**.
+:::more **Climbing with 30 steps a minute and going down with 20:** to end at the same height you climb 0.4 of the time.
+
+**Wrong turns**
+- 30/50 = 0.6: turned round.
+- 20/30.
+- D = 0.5.
+
+**Quick rule:** D = (off voltage)/(sum of both) ✓ 20/50. True for all converters.
+
+**What else is hidden in the picture?** V_o = 20 V, V_s = 50 V, no other data necessary.
+
+**If the two numbers were from a boost:** +V_s = 30; −(V_o − V_s) = −20: V_o = 50, D = 0.4 too ✓: same D, other meaning. From a buck-boost: 30 and 20 directly: V_o = 20 = 30 · 0.4/0.6 ✓. So the question must name the converter if it asks for the voltages.
+
+**Ripple** with 10 kHz and 1 mH: 30 · 0.4 · 10⁻⁴/10⁻³ = 1.2 A.
+
+**If up and down areas are not equal:** the current grows from cycle to cycle: start-up, or a fault: the core saturates.
 :::remember **V_on·D = V_off·(1 − D).**
 ```
 
@@ -6898,6 +6976,25 @@ $V_o = 0.25 \times 48 = 12$ V (smooth, because of the L and C)
 $12^2/24 = 6$ W
 :::answer
 **6 W.** (Here $V_o$ is smooth, so $V_o^2/R$ is right. With a bare resistor and no filter the load would take $DV_s^2/R = 24$ W; the official GATE 2019 key accepts either 6 W or 24 W, because the question does not show the circuit.)
+:::more **Two answers, because a picture is missing.** Such a question shows what the filter does.
+
+**Wrong turns**
+- T = 250 ms.
+- D = 1/3: on time over off time.
+- 48²/24 = 96 W.
+
+**Smooth or not?**
+- With filter: 12 V steady: 144/24 = 6 W.
+- Bare: 48 V for a quarter of the time: 96 · 0.25 = 24 W.
+Same average voltage, four times the power: heat follows rms, not mean ✓ (rms 24 V = 48√0.25).
+
+**Which one in the exam?** "Buck converter in continuous conduction" means coil and capacitor: 6 W. "Chopper with resistive load": 24 W.
+
+**Average input current:** 6/48 = 0.125 A.
+
+**Change one thing:** 500 Hz with the same 1 ms: D = 0.5: 24 V, 24 W.
+
+**Is 250 Hz real?** Very low: the coil would have to be huge: ΔI = 36 · 1 ms/L: for 0.1 A ripple 0.36 H. Real ones use 100 kHz and more: thousand times smaller.
 :::remember **D = T_on/T.**
 ```
 
@@ -6927,6 +7024,20 @@ $0.4 \times 20 = 8$ V
 $(8 - 5)/3 = 1$ A
 :::answer
 **1 A.** (Forgetting the battery gives $8/3 = 2.67$ A.)
+:::more **Pushing water uphill into a tank already 5 m high:** only the extra height drives.
+
+**Wrong turns**
+- 20 − 5 = 15 V: 15/3 · 0.4 = 2 A: battery subtracted from the source.
+- 8/3.
+- 0.4 · (8 − 5)/3.
+
+**Second way, energy:** out of the capacitor 8 V · 1 A = 8 W = 5 W into the battery + 3 W in the 3 Ω ✓. From the source: 8/20 = 0.4 A.
+
+**Without the filter** the mean current would still be (DV_s − E)/R as long as the current never stops (inductance large) ✓. With a bare resistor and no L: (20 − 5)/3 · 0.4 = 2 A: since in the off time nothing flows back: there the "wrong" answer is right! So look for the L.
+
+**Smallest D for charging:** 5/20 = 0.25: below no current.
+
+**A motor instead of the battery:** E = kφω: the same formula: (DV_s − E)/R_a: the dc drive chapter starts here.
 :::remember **(DV_s − E)/R.**
 ```
 
@@ -6944,6 +7055,22 @@ $(10 \times 0.2 + 5 \times 0.3)/0.5 = 3.5/0.5$
 $V_o = $ the node''s average
 :::answer
 $V_o = $ **7 V**. (The node never falls to 0, so the answer lies between 5 V and 10 V.)
+:::more **A tap with two pipes, warm and hot, in turns:** the bath feels only the mix.
+
+**Wrong turns**
+- 10 · 0.4 = 4 V: S2 forgotten.
+- 15/2 = 7.5: equal times.
+- 10 · 0.2 + 5 · 0.3 = 3.5: not divided by the period.
+
+**Coil check:** on S1: 10 − 7 = +3 V for 0.2 ms: 0.6; on S2: 5 − 7 = −2 V for 0.3 ms: −0.6 ✓ balance.
+
+**Each source''s current** with 7 Ω load: 1 A: S1 gives 0.4 A mean (4 W), S2 0.6 A (3 W): 7 W ✓.
+
+**Why the series diodes?** If both switches overlapped, 10 V would drive a short circuit current into the 5 V source.
+
+**The general rule:** output = area under the node voltage/T, whatever the pattern: staircase, three sources, ramps. GATE changes the picture each year; the rule never.
+
+**Used in** solar panel + battery systems: two inputs, one coil.
 :::remember **Area under the node voltage ÷ T.**
 ```
 
@@ -6961,6 +7088,22 @@ $50/1 = 50$ A, so each inductor carries 25 A on average
 $0.5 \times 25$
 :::answer
 **12.5 A.** (The two converters are simply switched half a period apart, which cuts the ripple.)
+:::more **Two workers on alternate shifts:** each carries half of the wall, and works half of the day.
+
+**Wrong turns**
+- 25 A: coil, not switch.
+- 50 · 0.5 = 25: load not shared.
+- D = 1, "since together they cover all the time": V_o would be 100 V: no: each coil only sees its own node.
+
+**Check by power:** input 100 V · (12.5 + 12.5) = 2500 W = 50²/1 ✓.
+
+**Why shifted?** The two ripples are opposite at D = 0.5: up in one is down in the other: their sum is exactly smooth ✓. The capacitor has nothing to do. At other D the ripple is partly cancelled and has twice the frequency.
+
+**In life:** the processor in your computer is fed by 6 to 12 such phases: 100 A at 1 V: each carries its share, small coils, quick reaction.
+
+**rms of each switch:** 25√0.5 = 17.7 A.
+
+**Each diode:** 12.5 A too.
 :::remember **I_sw = D·I_L.**
 ```
 
@@ -6993,6 +7136,26 @@ $0.8 \times 100 = 80$ V; $80/10 = 8$ A
 $(1 - 0.8) \times 8$
 :::answer
 **1.6 A.** (6.4 A is the switch''s average.)
+:::more **Day shift and night shift share one job of 8 A.**
+
+**Wrong turns**
+- 6.4 A: switch.
+- 100/10 · 0.2 = 2 A: current from the source voltage.
+- 0.
+
+**Check:** 6.4 + 1.6 = 8 ✓ node.
+
+**Power:** 100 · 6.4 = 640 = 80 · 8 ✓.
+
+**rms values** (for heating of MOSFETs): switch 8√0.8 = 7.16; diode 8√0.2 = 3.58 A: squares add to 64 ✓.
+
+**When does the diode have the hard life?** Small D: at 5 V → 1 V it carries 80%: so there a second MOSFET takes its place ("synchronous rectifier"): 0.05 V instead of 0.5 V.
+
+**Peak reverse voltage** of the diode: 100 V = V_s. Switch: also 100 V.
+
+**If the diode failed open:** at the first switching off L di/dt would destroy the transistor.
+
+**Change one thing:** D = 0.5: 5 A load, 2.5 A diode; the diode''s mean is largest at D = 0.5: D(1 − D)! ✓ a neat question.
 :::remember **I_D = (1 − D)·I.**
 ```
 
@@ -7010,6 +7173,25 @@ $I_0 + \Delta I/2 = 5 + 0.8$
 its peak is the inductor''s peak
 :::answer
 **5.8 A.**
+:::more **A lake with waves:** the mean depth goes to the load, the waves stay in the capacitor.
+
+**Wrong turns**
+- 5 + 1.6 = 6.6.
+- 5 A.
+- 0.8.
+- D · 5.
+
+**Why Δi_L = Δi_C?** i_L = i_C + I_o, and I_o is steady: so the swing is the same.
+
+**Coil from it:** V_o = 12, off time 5 µs: L = 12 · 5 µs/1.6 = 37.5 µH.
+
+**Voltage ripple:** ΔV = ΔI/(8fC): with 47 µF: 1.6/(8 · 10⁵ · 47 × 10⁻⁶) = 43 mV. Where does the 8 come from? The charge is a triangle: ½ · T/2 · ΔI/2 = ΔI T/8 ✓.
+
+**Lowest switch current** in the on time: 4.2 A.
+
+**What is the peak good for?** To choose the transistor and to be sure the core does not saturate: B follows the peak.
+
+**rms of the coil:** √(25 + 1.6²/12) = 5.02: ripple hardly heats.
 :::remember **Peak = I + ΔI/2.**
 ```
 
@@ -7049,6 +7231,24 @@ $V_o = 0.5 \times 100 = 50$ V
 $\Delta I = (100 - 50) \times 0.05\times10^{-3}/10^{-3}$
 :::answer
 **2.5 A.**
+:::more **Reading the pulse by looking at its mirror:** the diode is on when its voltage is zero.
+
+**Wrong turns**
+- 100 V taken as "diode conducts".
+- 100 · 0.05/1 = 5 A: V_o not subtracted.
+- Off interval: 50 · 0.05 = 2.5 ✓ second way.
+
+**Units trick:** volts × ms ÷ mH = ampere: 50 · 0.05/1 = 2.5: no powers of ten.
+
+**The mean of v_D** is V_o ✓: 50 V: since the coil has none.
+
+**With 5 Ω:** I = 10 A: current swings from 8.75 to 11.25 A.
+
+**Border:** I_o = 1.25 A, R = 40 Ω.
+
+**Change one thing:** D = 0.25: 75 · 0.025 = 1.875 A.
+
+**Which pictures does GATE give?** v_D, v_L, i_C, v_switch: each hides D and V_s. Practice: write under each picture which part is conducting; the rest is one line.
 :::remember **ΔI = (V_s − V_o)DT/L.**
 ```
 
@@ -7062,6 +7262,21 @@ How the load current ripple changes.
 0.1875 at 0.25, 0.25 at 0.5, 0.1875 at 0.75
 :::answer
 It **rises to a maximum at 50%**, then falls.
+:::more **A road closed never or always makes no traffic wave;** half and half makes the largest.
+
+**Wrong turns**
+- "Rises all the way": thinking of the output voltage.
+- "Falls": thinking of V_o(1 − D) with fixed V_o: true if the **output** is held fixed and V_s changes. Here V_s is fixed.
+
+**Largest value:** V_sT/(4L) = V_s/(4fL): the formula for choosing L in dc drives ✓ since D varies there from 0 to 1.
+
+**Symmetry:** 0.25 and 0.75 give the same ripple; 0.1 and 0.9 too.
+
+**Second case, V_o fixed** (regulated supply): ΔI = V_o(1 − D)T/L: largest at the smallest D, that is at the highest input voltage. Two different "worst cases": read what is fixed.
+
+**Exact with R-L:** ripple = (V_s/R)(1 − e^(−DT/τ))(1 − e^(−(1−D)T/τ))/(1 − e^(−T/τ)): also symmetrical about ½ ✓.
+
+**In a motor** the ripple makes torque ripple and heat: so choppers run at several kHz.
 :::remember **ΔI ∝ D(1 − D).**
 ```
 
@@ -7094,6 +7309,22 @@ $\Delta I = 0.1 - (-0.1) = 0.2$ A
 $L = (30 - 18) \times 30\times10^{-6}/0.2$
 :::answer
 $L = 1.8$ **mH**.
+:::more **Looking at the waves to find the size of the lake.**
+
+**Wrong turns**
+- ΔI = 0.1.
+- 30 V over 30 µs: 4.5 mH.
+- The zero crossing (15 µs) taken as switching moment.
+
+**Check with the off time:** 18 V · 20 µs/0.2 = 1.8 mH ✓.
+
+**Why no load current in the data?** i_C has the average 0: the load part is filtered out. So nothing is said about the load, except that it is above 0.1 A (else discontinuous).
+
+**Capacitor''s voltage ripple:** charge = area above zero: ½ · 25 µs · 0.1 = 1.25 µC; with 10 µF 0.125 V.
+
+**When is v_C highest?** Not at 30 µs, but when i_C crosses zero from + to −: at 40 µs. A question for understanding.
+
+**Units:** V · µs/A = µH: 12 · 30/0.2 = 1800 µH ✓.
 :::remember **L = (V_s − V_o)DT/ΔI.**
 ```
 
@@ -7129,6 +7360,22 @@ $I_o = \Delta I/2 = 0.0144$ A
 $R = 36/0.0144$
 :::answer
 $R = 2500$ **Ω**. (Same as $2L/((1 - D)T) = 0.01/(0.4\times10^{-5})$.)
+:::more **A bouncing ball that just touches the floor.**
+
+**Wrong turns**
+- I_o = ΔI: R = 1250.
+- D instead of 1 − D: 1667.
+- V_s for V_o.
+
+**Which side is continuous?** Smaller R (more current): continuous; larger R: discontinuous ✓. 2500 Ω is the **largest** R.
+
+**What happens beyond?** V_o rises above 36 V toward 60 V: with no load at all to V_s: a supply without feedback is dangerous for the empty output: so a small base load or control.
+
+**In discontinuous mode:** V_o/V_s = 2/(1 + √(1 + 8L/(RTD²))): test at R = 2500: 8L/(RT) = 1.6; ÷ 0.36 = 4.44; √5.44 = 2.333; 2/3.333 = 0.6 ✓ both formulas meet.
+
+**Change one thing:** 10 times the frequency: R = 25,000. So a higher frequency widens the good range, or allows a smaller L.
+
+**Practice:** choose L so that the border lies at 10% of full load.
 :::remember **I = ΔI/2; R = 2L/((1 − D)T).**
 ```
 
@@ -7144,6 +7391,27 @@ $\dfrac{V_o}{R} = \dfrac{V_o(1 - D)T}{2L}$
 $1 - D = \dfrac{2L}{RT}$
 :::answer
 $D = 1 - \dfrac{2L}{RT}$.
+:::more **The same border, asked from the other side.**
+
+**Wrong turns**
+- D = 2L/RT.
+- D = 1 − L/RT: half of the ripple forgotten.
+
+**Is that a sensible answer?** For RT < 2L, D would be negative: then it is always continuous, whatever D ✓: large coil, heavy load.
+
+**Example:** L = 1 mH, R = 25 Ω, T = 0.1 ms: 2L/(RT) = 0.8: D = 0.2: for D **above** 0.2 continuous, below discontinuous ✓: small pulses leave long gaps in which the current dies.
+
+**Dimensionless number** K = 2L/(RT): border values: buck 1 − D; boost D(1 − D)²; buck-boost (1 − D)². One table for all three:
+
+| type | K at the border |
+|---|---|
+| buck | 1 − D |
+| boost | D(1 − D)² |
+| buck-boost | (1 − D)² |
+
+K larger: continuous. The hardest D for the boost is ⅓ (K = 0.148).
+
+**Letters in the options:** test with numbers: put D = 0.2 back: ✓.
 :::remember **1 − D = 2L/(RT).**
 ```
 
@@ -7174,6 +7442,24 @@ The duty cycle that removes the 3rd harmonic from the output.
 $\sin(3\pi D) = 0$, so $3\pi D = \pi$ or $2\pi$
 :::answer
 $D = 1/3$ (or $2/3$). $D = 1/2$ removes the even harmonics, not the 3rd.
+:::more **Three waves exactly under one bridge:** what the first half lifts, the second presses down.
+
+**Wrong turns**
+- D = 0.5: kills 2, 4, 6.
+- 3D = 1 found, but ⅔ forgotten.
+- 1/6.
+
+**Why?** The nth harmonic has the peak 2V_s sin(nπD)/(nπ). At D = ⅓ the pulse is just one full period of the third wave: area zero ✓.
+
+**What dies too at ⅓:** 6th, 9th, all multiples of three.
+
+**First harmonic at ⅓:** 2 · 0.866/π = 0.55V_s.
+
+**How would you kill a non-multiple, say the 5th?** D = 0.2, 0.4, 0.6, 0.8.
+
+**Parallel in windings:** short pitch by 180°/n; parallel in inverters: pulse width 120° removes the third: all the same thought: a window as long as the wave.
+
+**Useful?** Seldom: D is needed for the voltage. For filtering one relies on L and C; the lowest harmonic is the switching frequency itself.
 :::remember **sin nπD = 0 → D = 1/n.**
 ```
 
@@ -7194,6 +7480,20 @@ $V_o$ must stay constant
 as $V_s$ fluctuates, it sets $D = V_o/V_s$
 :::answer
 The **input may fluctuate, and the output is kept constant by adjusting the duty ratio**. (Changing $D$ with a fixed input to vary the output is a variable-voltage drive, not a regulated supply.)
+:::more **A driver holds 60 km/h uphill and downhill:** the road changes, the pedal answers.
+
+**Wrong turns**
+- "Input fixed, output varied": a speed drive for a motor.
+- "D fixed": then the output would follow each wobble of the input.
+- "Frequency varied": possible in some types, but not the standard answer.
+
+**In numbers:** 12 V out from a car battery: 14.4 V (running): D = 0.83; 13: 0.92; below 12 V: impossible: buck cannot lift: then a buck-boost.
+
+**Against load changes:** ideal: none necessary; real: the drop in R_L and the switch grows: D goes up a little.
+
+**The loop:** measure V_o, compare with a reference (2.5 V Zener type), the error sets D by comparing with a sawtooth: PWM. It is a control system with its own Bode plot; the L-C gives the 180° which must be tamed.
+
+**Linear regulator** does the same with a resistor-like transistor: from 24 to 12 V: only 50% efficiency.
 :::remember **V_o fixed, D = V_o/V_s moves.**
 ```
 
@@ -7207,6 +7507,26 @@ Its use.
 the output is dc, held at a set value
 :::answer
 Obtaining a **controlled dc power supply**. It does not give ac and it does not store power.
+:::more **The small light charger in your pocket:** forty years ago it was an iron block.
+
+**Wrong turns**
+- "ac supply": inverter.
+- "Storage": battery.
+- "Converts ac to dc": only its first part does; the point is the **controlled** dc.
+
+**Why small?** Transformer emf = 4.44 f φ N: at 100 kHz instead of 50 Hz the flux may be 2000 times smaller: ferrite core of a thumb''s size.
+
+**Inside:** mains → rectifier → 325 V dc → switch at 100 kHz → tiny transformer → rectifier → filter → feedback by an optocoupler.
+
+**Good and bad**
+
+| + | − |
+|---|---|
+| 85 to 95% efficiency | radio noise: filter needed |
+| works from 90 to 270 V | harmonics in the mains current |
+| light | more parts |
+
+**Types:** flyback (up to 100 W), forward, half bridge, full bridge (kW). "UPS" is something else: it does store.
 :::remember **SMPS: steady DC, small and light.**
 ```
 
@@ -7467,6 +7787,22 @@ $V_o/V_s$.
 $V_sD = (V_o - V_s)(1 - D)$
 :::answer
 $V_o/V_s = \dfrac{1}{1 - D}$.
+:::more **A hammer man:** he lifts the hammer slowly and lets it strike: the blow is stronger than his arm.
+
+**Wrong turns**
+- 1/D: on and off time exchanged.
+- 1 + D.
+- D/(1 − D).
+
+**Second way:** node of the switch: mean voltage must equal V_s (coil has none): node = V_o during the off time: V_o(1 − D) = V_s ✓: so a boost is a buck read backward.
+
+**Table:** D = 0.5: 2; 0.75: 4; 0.9: 10; 1: infinite: in theory.
+
+**In reality** the coil''s resistance r stops it: V_o/V_s = (1 − D)/((1 − D)² + r/R): largest at 1 − D = √(r/R); for r/R = 1%: only 5 times. Beyond this the output **falls**: more than 4 to 5 times is hardly built.
+
+**D = 0:** V_o = V_s: it can never give less; and a short at the output cannot be switched off, since source, coil and diode lie in line.
+
+**Where:** solar panel to inverter, LED torch from 1.5 V.
 :::remember **V_o = V_s/(1 − D).**
 ```
 
@@ -7482,6 +7818,22 @@ $T = 20 \times 400/250 = 32$ µs
 $f = 1/(32\times10^{-6})$
 :::answer
 **31.25 kHz.**
+:::more **From the length of the pause to the length of the bar.**
+
+**Wrong turns**
+- 1/20 µs = 50 kHz: pause taken as the period.
+- 20 · 250/400 = 12.5 µs.
+- D = 250/400 = 0.625: that is 1 − D.
+
+**By D:** 1 − D = 0.625, D = 0.375; T = 20/0.625 = 32 ✓; T_on = 12 µs.
+
+**Check by the coil:** 250 · 12 = 3000; 150 · 20 = 3000 V·µs ✓ always do this: 5 seconds.
+
+**Coil:** for 10% ripple at 16 A input: 250 · 12 µs/1.6 = 1.9 mH.
+
+**Where such numbers occur:** power factor correction at the input of every large supply: 400 V dc bus from the mains.
+
+**Change one thing:** input 200 V, same pause: T = 40 µs, 25 kHz: with constant off time the frequency moves: "constant off-time control".
 :::remember **T = T_off·V_o/V_s.**
 ```
 
@@ -7497,6 +7849,24 @@ $100 \times 3 = 300$ µs
 $T_{on} = 300 - 100$
 :::answer
 **200 µs.**
+:::more **Pause 1 part, whole 3 parts, so work 2 parts.**
+
+**Wrong turns**
+- 300 µs: the period.
+- 100 · 100/300 = 33.
+- D = ⅓: 50 µs.
+
+**Check:** 100 V · 200 = 20,000 = (300 − 100) · 100 ✓.
+
+**D = ⅔, f = 3.33 kHz.**
+
+**Quick mental rule:** T_on/T_off = (V_o − V_s)/V_s = 2 ✓ straight.
+
+**"Thyristor" in the text** only tells the age of the question: with a thyristor one needs a commutation circuit; the ratio is the same.
+
+**The follow-up** (GATE and Bimbhra): "pulse width halved at constant frequency: new output?" T_on = 100, T = 300: V_o = 100/(1 − ⅓) = 150 V: next example of the same family.
+
+**Units:** the answer has the unit of the given time; no conversion needed.
 :::remember **T_on = T − T_off.**
 ```
 
@@ -7514,6 +7884,22 @@ $600 = 200/(1 - D)$, so $D = 2/3$ and $T = 200/(2/3) = 300$ µs
 $200/(1 - 1/3) = 200 \times 1.5$
 :::answer
 **300 V** (not 400 V, which assumes the output falls in proportion).
+:::more **Half the run-up does not give half the jump.**
+
+**Wrong turns**
+- 400 V: proportional part (600 − 200 halved, 200 + 200).
+- 300 by halving 600: right by accident!
+- D = ⅔ kept.
+
+**Why not proportional?** V_o = V_sT/(T − T_on): T_on stands below: a curve that becomes steeper: from D ⅓ to ⅔ +300 V; from ⅔ to 0.83 +600 V.
+
+**Check:** 200 · 100 = 20,000; (300 − 200) · 200 = 20,000 ✓.
+
+**What if the off time was kept instead** (200 → 100 on, 100 off)? T = 200: V_o = 400 V: then the "wrong" option is right. So "frequency fixed" is the key phrase.
+
+**Pattern:** always find T and D from the first state, change what is told, keep what is told, calculate anew.
+
+**Current:** at the same 10 Ω: from 60 A to 30 A output; input from 180 to 45 A.
 :::remember **½ the pulse, D ⅔ → ⅓.**
 ```
 
@@ -7531,6 +7917,24 @@ $60D = 45$
 on: $V_{in} = 15$ V; off: $15 - V_o = -45$, so $V_o = 60$ V $= 15/(1 - 0.75)$
 :::answer
 $D = $ **0.75**.
+:::more **Three steps down cost as much time as one step up is long.**
+
+**Wrong turns**
+- 15/60 = 0.25.
+- 45/15 = 3.
+- V_o = 45: that is V_o − V_s.
+
+**Short:** D = 45/(15 + 45) ✓ off voltage over the sum.
+
+**Which converter fits the same picture?** Buck: V_o = 45, V_s = 60, D = 0.75 ✓ also possible. The statement "boost" gives V_s = 15, V_o = 60.
+
+**Input : output = 1 : 4**, currents 4 : 1.
+
+**Ripple** at 25 kHz, 0.5 mH: 15 · 30 µs/0.5 mH = 0.9 A.
+
+**If the off voltage in the picture is not flat** but falls: capacitor too small: the balance is done with areas.
+
+**A picture with a third part at 0 V:** discontinuous: 15 t₁ = 45 t₂, rest zero: D cannot be found from the ratio alone: one needs times.
 :::remember **15D = 45(1 − D).**
 ```
 
@@ -7546,6 +7950,29 @@ steady state, so its average voltage is **0**
 it is across the output: $V_{dc}/(1 - \delta)$
 :::answer
 $V_L = 0$ and $V_C = \dfrac{V_{dc}}{1 - \delta}$.
+:::more **A pendulum has no mean speed, a tank no mean inflow:** otherwise they would run away or overflow.
+
+**Wrong turns**
+- V_L = δV_dc.
+- V_C = V_dc.
+- V_C = 0, "since it is symmetrical to L": for C the **current** has the mean 0.
+
+**Two laws for every converter in steady state**
+
+| part | mean is zero |
+|---|---|
+| L | voltage |
+| C | current |
+
+They solve half of all questions here.
+
+**Why?** V_L average ≠ 0 would mean that the current ends each period higher than it began.
+
+**Consequence:** around a loop only the averages of switch and source remain: mean of v_switch = V_dc ✓; mean diode voltage = V_o − V_dc.
+
+**Consequence for C:** mean diode current = load current ✓ next example.
+
+**In transformers** the same law: no dc voltage on a winding: "volt-second balance", flux reset.
 :::remember **V_L = 0, V_C = V_o.**
 ```
 
@@ -7580,6 +8007,24 @@ $V_o = 20/(1 - 0.5) = 40$ V
 it carries 4 A for half of each period: $0.5 \times 4 = 2$ A
 :::answer
 **40 V and 2 A.**
+:::more **A postman who comes only every second day brings double on that day.**
+
+**Wrong turns**
+- 4 A: coil.
+- D and 1 − D equal here, so a slip stays hidden: with D = 0.4 it would show.
+- I_o = 40/R unknown: not needed: I_o = I_D = 2 A, R = 20 Ω.
+
+**Power:** 20 · 4 = 80 = 40 · 2 ✓.
+
+**The switch:** 2 A mean, 2.83 A rms, blocks 40 V.
+
+**Capacitor current:** +2 A in the off time (4 − 2), −2 A in the on time ✓ mean 0; rms 2 A: much: boosts need good capacitors: in the buck the coil sits at the output and the capacitor has an easy life.
+
+**Ripple:** ΔV = I_oDT/C.
+
+**Change one thing:** D = 0.75 with the same coil current: 80 V and 1 A: same power.
+
+**Remember the sides:** buck: smooth output, pulsing input; boost: smooth input, pulsing output; buck-boost: both pulsing.
 :::remember **I_o = I_D = (1 − D)I_L.**
 ```
 
@@ -7597,6 +8042,22 @@ $20^2/20 = 20$ W
 $20/12$
 :::answer
 $5/3$ **A**.
+:::more **The bill at the entrance equals the meals inside:** no loss.
+
+**Wrong turns**
+- I_o = 1 A given.
+- 1 · 0.6 = 0.6 A: turned round.
+- 100 µH and 470 µF worked in: decoys, but they allow the check that the current is continuous.
+
+**Is it continuous?** ΔI/2 = 0.096 A (example 12) < 1.67 ✓. One should test that when L is small or R large.
+
+**Second way:** R_in = 0.6² · 20 = 7.2 Ω: 12/7.2 = 1.667 ✓.
+
+**Border resistance:** K = D(1 − D)² = 0.144 = 2L/(RT): R = 200 µ/(0.144 · 4 µ) = 347 Ω.
+
+**With efficiency 90%:** 1.85 A.
+
+**Answer form:** "5/3" or 1.67: numerical answers accept a range: give 1.67.
 :::remember **I_s = P_o/V_s.**
 ```
 
@@ -7612,6 +8073,20 @@ $0.4^2 \times 10$
 $V_o = 37.5$ V, $P = 140.6$ W, $I_s = 9.375$ A, $15/9.375 = 1.6$
 :::answer
 $R_{in} = $ **1.6 Ω**.
+:::more **A strong man behind a lever seems weaker to the one who pushes:** the lever changes the feeling.
+
+**Wrong turns**
+- 10 · 0.4 = 4.
+- 10/0.16 = 62.5.
+- D² · R = 3.6.
+
+**As a transformer:** ratio n = 1/(1 − D) = 2.5: resistance seen from the input R/n² ✓ the same rule.
+
+**For the others:** buck R/D²; buck-boost R(1 − D)²/D².
+
+**Best use: solar panel:** it gives its maximum power only at one resistance; by moving D the load is "adjusted": MPPT. With a boost one can only make it smaller (0 to R); with a buck only larger: so the choice depends on the panel ✓ a frequent GATE question: "which converter can always track the maximum?": buck-boost.
+
+**Example:** panel best at 1.6 Ω: D = 0.6 here is just right; at 4 Ω: D = 0.37.
 :::remember **R_in = (1 − D)²R.**
 ```
 
@@ -7629,6 +8104,28 @@ $4000/360 = 11.1$ A
 $11.1 \times \sqrt{0.1}$
 :::answer
 About **3.51 A**. (11.1 A is the inductor current, 1.11 A the switch average.)
+:::more **A short but strong rain:** the mean says little, the gutter must bear the strength.
+
+**Wrong turns**
+- 10 A (output current) · √0.1.
+- 11.1 · 0.1 = 1.11.
+- √0.9: diode: 10.5 A.
+
+**Check:** 3.51² + 10.54² = 123.4 = 11.11² ✓.
+
+**MOSFET loss** with 0.1 Ω: 1.23 W: tiny; the diode with 1 V: 10 W: here the diode is the hot one. This is typical when V_s is near V_o.
+
+**When V_s = 200 V** (D = 0.5): 20 · 0.707 = 14.1 A: 16 times the loss: low input is the hard case.
+
+**Where the numbers come from:** the front stage of a 4 kW charger.
+
+**Rule for the three quantities**
+
+| | mean | rms |
+|---|---|---|
+| coil | I | I |
+| switch | DI | √D I |
+| diode | (1 − D)I | √(1 − D) I |
 :::remember **I_rms = I_s√D.**
 ```
 
@@ -7646,6 +8143,22 @@ $(1 - 0.4) \times 15 = 9$ V
 $9 \times 10$
 :::answer
 **90 W**, all of it into the battery. (Using $D$ instead of $1 - D$ gives 60 W.) This is the output half of a boost: the switch shorts the source during $DT$.
+:::more **A stubborn stream:** it flows always with 10; work is only done when it falls from a height.
+
+**Wrong turns**
+- 10 · 15 = 150: always off.
+- 60 W.
+- 0: "steady current makes no power".
+
+**Mean current into the battery:** 6 A: 6 · 15 = 90 ✓.
+
+**What is the current source?** The coil of a boost with large L. V_s would then be 9 V: 15/9 = 1/(1 − 0.4) ✓.
+
+**Danger:** with a current source the switch may never stand open without the diode path; with a voltage source a switch may never short it. Two twin laws of power electronics.
+
+**Change one thing:** duty 0.8: 30 W: more "on" gives **less** power here: opposite to the buck.
+
+**Current source inverter** works by the same rule: always two switches closed.
 :::remember **P = I·V·(1 − D).**
 ```
 
@@ -7675,6 +8188,26 @@ $0.4/250\,000 = 1.6$ µs
 $\Delta I = 12 \times 1.6\times10^{-6}/(100\times10^{-6})$
 :::answer
 **0.192 A.** (The source current is the inductor current.)
+:::more **While the hammer is lifted:** the whole source pulls at the coil.
+
+**Wrong turns**
+- V_o = 20 V used.
+- Off time: (20 − 12) · 2.4 µs/100 µH = 0.192 ✓ second way.
+- 250 Hz.
+
+**Relative:** 0.192/1.667 = 11.5%.
+
+**Peak and valley:** 1.763 and 1.571 A.
+
+**Units:** V · µs/µH = A: 12 · 1.6/100 ✓ no powers of ten.
+
+**Largest ripple at which D?** For fixed V_o: V_oD(1 − D)T/L: at D = ½.
+
+**Why does the source like the boost?** Its current is never cut: small ripple, small input filter: therefore the boost is taken for power factor correction and fuel cells.
+
+**Output ripple:** ΔV = 1 · 1.6 µs/470 µF = 3.4 mV.
+
+**Change one thing:** L halved: 0.384 A.
 :::remember **ΔI = V_s·DT/L.**
 ```
 
@@ -7694,6 +8227,22 @@ $\Delta I = 20 \times 0.5 \times 2\times10^{-3}/(2\times10^{-3}) = 10$ A
 $8 + 10/2$
 :::answer
 **13 A.**
+:::more **High waves on a moderate sea:** here the waves are larger than the sea is deep, almost.
+
+**Wrong turns**
+- 8 or 18: whole ripple added.
+- 4 + 5 = 9: load current as the mean.
+- T = 0.5 ms (2 kHz).
+
+**Lowest:** 8 − 5 = 3 A > 0: continuous ✓ must be checked, since ΔI is so big. At R above 16 Ω it would be discontinuous.
+
+**Does the iron bear it?** Flux follows the peak: L I_p = 26 mWb-turns.
+
+**A better design:** 5 kHz: ΔI = 1 A, peak 8.5 A: the same work with half of the iron.
+
+**rms of the coil:** √(64 + 100/12) = 8.5 A.
+
+**Pattern for all "peak" questions:** (1) D; (2) mean coil current from the load; (3) ripple from the on time; (4) add half.
 :::remember **I_L = I_o/(1 − D), peak = I_L + ΔI/2.**
 ```
 
@@ -7726,6 +8275,22 @@ $\Delta I = 2I_L = 10$ A
 $24 \times 0.5 \times 20\times10^{-6}/10$
 :::answer
 $L = 24$ **µH**.
+:::more **The ball just touches the ground at each jump.**
+
+**Wrong turns**
+- I_L = 120/48 = 2.5 A: 48 µH.
+- ΔI = 5: 48 µH: half.
+- T = 50 µs.
+
+**Peak:** 10 A; the switch closes at zero current and the diode dies out by itself: no reverse recovery loss: "critical conduction mode": popular in small supplies up to 300 W.
+
+**By the K-table:** D(1 − D)² = 0.125 = 2L/(RT); R = 48²/120 = 19.2: L = 0.125 · 19.2 · 20/2 = 24 µH ✓.
+
+**Larger L:** continuous; smaller: discontinuous: V_o would rise if D stayed.
+
+**Half the load (60 W):** border at 48 µH: so light load wants the larger coil: design for the lightest load that should still be continuous.
+
+**Change one thing:** 100 kHz: 12 µH.
 :::remember **ΔI = 2I_L, L = V_sDT/ΔI.**
 ```
 
@@ -7745,6 +8310,22 @@ $V_{dc} \times 3 = (2V_{dc})^2/10$
 $30 = 4V_{dc}$
 :::answer
 $V_{dc} = $ **7.5 V**.
+:::more **A saw blade without gaps:** its mean is half of its tooth.
+
+**Wrong turns**
+- 6 A as the mean.
+- V_dc · 3 = V_dc²/10.
+- D = 10/10 = 1.
+
+**Second way:** I_o = (1 − D) · 3 = 1.5 A: V_o = 15 V; V_dc = 7.5 ✓ faster.
+
+**The coil:** 7.5 · 10 µs/6 = 12.5 µH.
+
+**C = 500 µF** only says "output smooth".
+
+**If there were a gap** (falls to 0 at 15 µs, rest till 20): then V_o = V_dc(1 + 10/5) = 3V_dc; mean current ½ · 6 · 15/20 = 2.25 A; V_dc · 2.25 = 9V_dc²/10: 2.5 V. So look at the time axis exactly.
+
+**What the question tests:** reading: rise time = on; fall time = off; touching zero = border; power balance.
 :::remember **At the border: I_s = peak/2, D from the times.**
 ```
 
@@ -7776,6 +8357,22 @@ $\dfrac12 \times 0.8 \times 120/200 = 0.24$ A
 $50 \times 0.24 = 12$ W (check: B2 gets $150 \times \tfrac12 \times 0.8 \times 40/200 = 12$ W)
 :::answer
 **12 W.**
+:::more **Pumping by the bucket:** each bucket is emptied completely, then a rest.
+
+**Wrong turns**
+- "V_o = V_s/(1 − D) = 83 V": does not fit with 150: a sign that it is discontinuous ✓ quickest test: for continuous D would have to be ⅔.
+- Mean ½ · 0.8 = 0.4 A: 20 W.
+- Only the on part: 0.16 A · 50 = 8 W.
+
+**Energy per bucket:** ½ L I² = ½ · 5 mH · 0.64 = 1.6 mJ; at 5 kHz 8 W come **out of the coil**; while it empties B1 pushes along and gives 4 W more ✓ 12 W.
+
+**B2''s current:** 0.08 A.
+
+**D ⅔:** then just continuous? 50 · 133 = 100 · 67 ✓: border and any mean current possible: with two batteries D above ⅔ lets the current grow without limit: only r stops it.
+
+**D doubled to 0.8:** beyond. For D < ⅔ power ~ D²: D = 0.2: 3 W.
+
+**Used:** battery balancing in electric cars.
 :::remember **Discontinuous: I = ½·I_p·(T_on + T_fall)/T.**
 ```
 
@@ -7966,6 +8563,24 @@ $48/80 = 3/5$
 $48/120 = 2/5$
 :::answer
 $2/5 \le D \le 3/5$. (A higher input needs a smaller $D$.)
+:::more **One tap for all water levels:** opened more when the pressure is low.
+
+**Wrong turns**
+- V_o/V_s = 48/32 = 1.5.
+- D = V_s/(V_s + V_o): 0.4 for 32: exchanged.
+- "D from 0.5 up": below ½ it steps down.
+
+**Second way:** D/(1 − D) = 1.5: D = 0.6; = ⅔: 0.4 ✓.
+
+**At 48 V input:** exactly 0.5 ✓ middle.
+
+**Which D is hardest for the parts?** D = 0.6: coil current I_o/(1 − D) = 2.5 I_o. Switch voltage at 72 V: 120 V: so the worst current and the worst voltage come at different ends: design for both.
+
+**Why not a buck or boost?** 32 to 72 V lies on both sides of 48.
+
+**The minus sign:** output below common: for a positive output: four-switch or SEPIC converter.
+
+**Range symmetrical (0.4, 0.6)** because 32 · 72 = 48² ✓.
 :::remember **D = V_o/(V_s + V_o). D = ½: equal.**
 ```
 
@@ -8002,6 +8617,24 @@ $60/10 = 6$ A
 $6/(1 - 0.75)$
 :::answer
 **24 A.** (Check: $I_s = 0.75 \times 24 = 18$ A, $20 \times 18 = 360$ W $= 60 \times 6$.)
+:::more **A carrier who may walk only one quarter of the day must take four times the load.**
+
+**Wrong turns**
+- 6 A.
+- 6/0.75 = 8.
+- 18 A: source current.
+
+**I_L = I_s + I_o = 18 + 6 = 24 ✓** the coil''s current goes in turns to source and load.
+
+**Ripple:** 20 · 0.75 · 40 µs/1 mH = 0.6 A: continuous ✓.
+
+**Compare three ways to get 60 V from 20 V, 6 A:** boost: coil 18 A, switch blocks 60 V; buck-boost: 24 A and 80 V. So for pure step-up the boost is always the better; the buck-boost pays for its freedom.
+
+**Loss in the coil** with 0.05 Ω: 29 W of 360: such high D are not built gladly.
+
+**Output ripple:** 6 · 30 µs/100 µF = 1.8 V: too much: 1000 µF.
+
+**Change one thing:** D = 0.5: 20 V, 2 A, I_L = 4 A.
 :::remember **I_L = I_o/(1 − D) = I_s + I_o.**
 ```
 
@@ -8019,6 +8652,30 @@ $24 + 36$
 $I_o = 2$ A, $D = 36/60 = 0.6$, $\Delta V = 2 \times 0.6/(20\,000 \times 10^{-3}) = 0.06$ V: no
 :::answer
 **60 V.**
+:::more **Standing between a cellar and an attic:** the height difference is both together.
+
+**Wrong turns**
+- 36: boost thinking.
+- 24: buck thinking.
+- 12: difference: sign of the output overlooked.
+
+**The diode** sees the same 60 V while the switch is on ✓.
+
+**Table of blocking voltages**
+
+| type | switch and diode |
+|---|---|
+| buck | V_s |
+| boost | V_o |
+| buck-boost | V_s + V_o |
+
+**Data not needed:** 72 W, 20 kHz, 2 mH, 1000 µF: a test of calm. (Ripple check as in the text: 0.06 V.)
+
+**Peak current,** likely the second part: I_L = 2/0.4 = 5 A; ripple 24 · 30 µs/2 mH = 0.36: 5.18 A.
+
+**Which MOSFET?** 100 V type: reserve for the spike from stray inductance.
+
+**The flyback** is this converter with two windings: there V_s + V_o/n: isolation, and the sign can be chosen.
 :::remember **V_sw = V_s + |V_o|.**
 ```
 
@@ -8038,6 +8695,26 @@ $\Delta I = 50 \times 0.6 \times 10^{-4}/(0.6\times10^{-3}) = 5$ A
 $37.5 + 2.5$
 :::answer
 **40.0 A.**
+:::more **Mean and half the wave,** once more, with a larger lever.
+
+**Wrong turns**
+- 15 + 2.5: load current as mean.
+- 37.5 + 5.
+- 22.5 A: mean source current (0.6 · 37.5).
+
+**Check by power:** 50 · 22.5 = 1125 = 75²/5 ✓.
+
+**Lowest coil current** 35 A.
+
+**The source current''s shape:** zero for 40%, then a trapezoid from 35 to 40 A: hard for the source and its wires: an input capacitor is a must.
+
+**rms of the source current:** ≈ 37.5√0.6 = 29 A.
+
+**Units:** 50 V · 60 µs/0.6 mH = 5 A ✓.
+
+**Change one thing:** L = 6 mH: 37.75 A: ten times the iron for 6% less peak: not worth it. Good designs live with 10 to 30% ripple.
+
+**Same four steps** as in the boost: D, mean, ripple, add half.
 :::remember **ΔI = V_sDT/L.**
 ```
 
@@ -8067,6 +8744,23 @@ $I_o = (1 - D)I_L = 0.6 \times 14 = 8.4$ A
 $C = I_oT_{on}/\Delta V_o = 8.4 \times 20\times10^{-6}/1$
 :::answer
 $C = 168$ **µF**.
+:::more **While the shop is closed the store must feed the customers.**
+
+**Wrong turns**
+- I_o = 14 A: 280 µF.
+- Time 30 µs: 252.
+- Mean 12 or 16.
+- ΔI/(8fC): buck formula.
+
+**Why not the off time?** Then the capacitor is loaded with i_L − I_o = 5.6 A on average for 30 µs = 168 µC ✓ same charge: second way.
+
+**Same for the boost:** C = I_oDT/ΔV: both have a pulsing output current.
+
+**V_s and V_o unknown?** From L: with L = 100 µH: V_s = 4/20 µs · 100 µ = 20 V, V_o = 13.3 V ✓ ratio 0.667 = 0.4/0.6.
+
+**Practice:** the capacitor''s inner resistance (ESR) adds: 16 A · 0.02 Ω = 0.32 V: often more than the calculated ripple: several capacitors in parallel.
+
+**Double the frequency:** half of C.
 :::remember **C = I_oDT/ΔV.**
 ```
 
@@ -8103,6 +8797,22 @@ $0.3 - 0.2 = 0.1$ A; the current never reaches zero, so after 10 cycles $i = 1$ 
 $\dfrac12 \times 10\times10^{-3} \times 1^2 = 5\times10^{-3}$ J
 :::answer
 **5.00 mJ.** (Balance would need $D = 0.5$; at $D = 0.6$ the current climbs by 0.1 A every cycle. Reading the battery the wrong way round gives $v_L = +50$ V in both states and 125 mJ.)
+:::more **A child on stairs: three up, two down:** after ten rounds ten steps higher.
+
+**Wrong turns**
+- Steady state assumed: "D = 0.6, V_o = 75": the battery fixes 50 V.
+- Peak of the last cycle, 1.2 A: 7.2 mJ: energy asked at the **end**.
+- 10 · ½L(0.1)² = 0.5 mJ: squares do not add like that.
+
+**Net voltage view:** mean coil voltage 50(0.6 − 0.4) = 10 V for 1 ms: 10 · 1 ms/10 mH = 1 A ✓ one line.
+
+**For how long does it go on?** Until resistance or saturation: 1 A per ms: dangerous: a real circuit needs current control.
+
+**With D = 0.5:** balance; with 0.4: starts at 0 each time: discontinuous.
+
+**Energy given to the battery meanwhile:** each cycle mean current in the off time × 50 V · 40 µs: sum: starts 0.3 → 0.1 and so on: about 13 mJ.
+
+**Lesson:** V-s balance is a **result** of steady state, not a law.
 :::remember **Net per cycle: (V_onT_on − V_offT_off)/L; energy ½LI².**
 ```
 
@@ -8324,6 +9034,29 @@ that is quadrant III
 A: I only; C: I and II; D: I and IV; E: all four
 :::answer
 **Type E.**
+:::more **A car on a road:** forward driving, forward braking, reverse driving, reverse braking: four squares.
+
+**Wrong turns**
+- C: two quadrants, but I and II: current turns round, voltage stays.
+- D: I and IV: voltage turns round, current stays.
+- B alone: II.
+
+**With a motor in mind**
+
+| quadrant | V | I | car |
+|---|---|---|---|
+| I | + | + | drives forward |
+| II | + | − | brakes forward |
+| III | − | − | drives backward |
+| IV | − | + | brakes backward |
+
+**Which for what?** A: pump or fan; C: metro train or e-rickshaw with recovery of energy; D: a lifting magnet (quick switching off); E: lift, robot, CNC axis.
+
+**E is an H bridge:** four transistors, four diodes; half of it is C.
+
+**Memory:** "C for current changes".
+
+**Controlled rectifiers:** full converter: I and IV like D; dual converter: all four like E.
 :::remember **A: I. B: II. C: I, II. D: I, IV. E: all four.**
 ```
 
@@ -8354,6 +9087,19 @@ the current freewheels through $D_2$: 0 V ($S_2$''s gate pulse changes nothing)
 $20 \times 3/10$
 :::answer
 **6 V.**
+:::more **The current is the boss, the gate only a request.**
+
+**Wrong turns**
+- (20 · 3)/10 with S₂ "pulls to 0 only from 5 to 8 µs": and between 3 and 5 "half voltage" 10 V: 8 V: wrong: the 5 A must flow somewhere: through D₂.
+- 20 · 0.8.
+
+**Which part carries what?** S₁: 1.5 A mean; D₂: 3.5 A; S₂ and D₁: nothing at all, although S₂ gets its gate pulse.
+
+**If the source pushed 5 A into the point instead:** S₂ or D₁ carry: S₂ on 5 to 8: 0 V; the rest D₁: 20 V: mean 14 V ✓. With the same gate signals another voltage: this is the "dead time" error of inverters: in the gaps the direction of the current decides.
+
+**Power taken from the 20 V:** 1.5 · 20 = 30 W = 6 · 5 ✓.
+
+**Why dead time at all?** Both switches on for even 1 µs short the source.
 :::remember **The leg: top part → V, bottom part → 0.**
 ```
 
@@ -8448,6 +9194,25 @@ works, but it slams a large reverse voltage on the thyristor, puts up to $2V_s$ 
 the thyristor''s current is brought to zero gently by a resonant pulse, it sees only a diode drop in reverse, the load sees no voltage spike, and the capacitor is always left charged the right way
 :::answer
 **Current commutation.** (No official key exists for this old question; current commutation is the usual textbook answer because of the reasons above.)
+:::more **A heavy door that only falls shut when the wind stops:** on dc the wind never stops, so you must make a gust against it.
+
+**Wrong turns**
+- Supply (line) commutation: for ac: rectifiers.
+- Load commutation: needs a load that rings: used at high frequency induction heating.
+- Voltage commutation "since simplest".
+
+**The old classes:** A load resonance, B LC across, C complementary, D auxiliary thyristor (voltage), E external pulse, F line. Questions like "impulse commutation = class D".
+
+**Compare**
+
+| | voltage | current |
+|---|---|---|
+| reverse voltage on SCR | large V_s | 1 V (diode) |
+| turn-off time | falls with load | nearly fixed |
+| load voltage spike | up to 2V_s | no |
+| commutation | quick | safe |
+
+**Today** IGBTs and MOSFETs need none of this. But GATE and APSC still like the arithmetic: CV/I, π√LC, V√(C/L). For these three formulas the lesson is worth it.
 :::remember **Current commutation: safe up to the load current, inductor in the pulse.**
 ```
 
@@ -8496,6 +9261,22 @@ $V_s = 200$ V
 $t_c = CV_s/I_o = 2\times10^{-6} \times 200/10$
 :::answer
 $t_c = 40$ **µs**. (The frequency, the duty cycle and the inductor do not enter.)
+:::more **A tank of fixed size, a steady outflow:** time = content/flow.
+
+**Wrong turns**
+- π√(LC) = 140 µs: that is the ringing time.
+- D · T = 1.25 ms.
+- 2CV/I = 80 µs: whole recharge from −V to +V.
+
+**Is 40 µs enough?** Inverter grade SCR: 10 to 25 µs ✓; converter grade (50 to 100 µs): no.
+
+**When is it worst?** At the largest load current: 20 A: 20 µs. So C is chosen for the overload: C = I_max t_q/V.
+
+**When is it a nuisance?** At light load: 1 A: 400 µs for each swing: the recharge takes so long that the smallest output voltage goes up: at no load it does not commute at all.
+
+**Units:** µF · V/A = µs ✓: 2 · 200/10.
+
+**Change one thing:** supply falls to 150 V: 30 µs: low voltage and high current together are the danger.
 :::remember **t_c = CV/I.**
 ```
 
@@ -8511,6 +9292,22 @@ the capacitor is across $Th_M$ in reverse; the 10 A load current flows through i
 $t_c = 10\times10^{-6} \times 50/10$
 :::answer
 **50 µs.** (25 µs is the $CV/2I$ slip.)
+:::more **The same tank with another filling.**
+
+**Wrong turns**
+- 25: with a factor ½.
+- 100 µs: whole swing.
+- ln: an exponential: only with a resistor as load; here the current is constant.
+
+**With a resistive load of 5 Ω instead:** v = −50 + 100(1 − e^(−t/RC)): zero at t = RC ln 2 = 34.7 µs ✓ shorter, since the first current is double (100 V on 5 Ω). Both kinds can be asked, "constant current" or "resistive": look at the load.
+
+**Polarity:** plate at the anode of Th_M negative: reverse biased ✓.
+
+**After 50 µs:** Th_M gets forward voltage again; it must have recovered by then. After 100 µs C is full with the other sign.
+
+**What brings the charge back?** L with a diode when Th_M is fired next: example 5.
+
+**10 µF for 10 A:** generous.
 :::remember **Large load current: less time.**
 ```
 
@@ -8535,6 +9332,22 @@ $I_o/C_1$
 $C_1 = 10/(50\times10^6)$
 :::answer
 $C_1 = 0.2$ **µF**.
+:::more **A flood gate must not open too quickly,** or the lock behind springs open again.
+
+**Wrong turns**
+- 12.5 A (100/8): switch thinking with 100 V.
+- 0.8 · 10.
+- 50 V/s.
+
+**Why does fast rising voltage fire an SCR?** Its middle junction is a small capacitor: i = C_j dv/dt acts like a gate current ✓ first chapter.
+
+**Turn-off time** with 0.2 µF: 0.2 · 100/10 = 2 µs: far too short! So the dv/dt condition alone is not the real limit: for t_q = 20 µs one needs 2 µF; then dv/dt = 5 V/µs. "Theoretical minimum" in the text says just this.
+
+**At light load** dv/dt is smaller: harmless.
+
+**Snubber** R-C does the same job for ordinary SCRs.
+
+**Units:** A/(V/µs) = µF: 10/50 = 0.2 ✓.
 :::remember **dv/dt = I/C.**
 ```
 
@@ -8568,6 +9381,21 @@ half an L-C cycle
 $\pi\sqrt{2\times10^{-3} \times 1\times10^{-6}} = \pi \times 44.7$ µs
 :::answer
 **140 µs.** (280 µs is the full cycle.)
+:::more **A swing must reach the other side before you can use its push.**
+
+**Wrong turns**
+- 280: full.
+- 70: quarter: C is just empty.
+- √LC = 44.7.
+- 10 A worked in.
+
+**What happens if M is turned off too early?** The capacitor is not yet ready reversed: the next commutation fails: M conducts on: the motor gets full 250 V: runaway: only the fuse helps.
+
+**Smallest duty:** 0.14 at 1 kHz: output cannot be brought below about 47 V (example 8): so such choppers cannot start a motor softly: the frequency is lowered for starting.
+
+**Shorter?** Smaller L: 0.5 mH: 70 µs; but the ring current doubles: 250√(1/500) = 11.2 A. A compromise.
+
+**In your head:** √(2 × 10⁻⁹) = 44.7 × 10⁻⁶ ✓: √20 = 4.47.
 :::remember **t_on,min = π√(LC).**
 ```
 
@@ -8585,6 +9413,22 @@ $10 + 2 = 12$ A
 only the load current while C recharges: 10 A
 :::answer
 $i_{M,max} = 12$ **A** and $i_{A,max} = 10$ **A**.
+:::more **On the bridge two streams walk together,** on the side path only one.
+
+**Wrong turns**
+- 2 A or 10 A for M.
+- 12 A for A too.
+- √(L/C) = 100 taken as factor: 20,000: it is an impedance: V/100 = 2 ✓: second way: surge impedance 100 Ω.
+
+**When is M''s peak?** A quarter of the ringing after firing: 15.7 µs.
+
+**Design:** ring current should be below the load current; C from t_q, then L from the wished peak: L ≥ C(V/I)²: 0.1 µ · 400 = 40 µH at least for 10 A.
+
+**Turn-off time here:** 0.1 · 200/10 = 2 µs: too small in practice: numbers of a school example.
+
+**A''s mean current is tiny:** 10 A for 4 µs of 2000: so it may be a small thyristor.
+
+**The diode in the ring** stops the swing after half a cycle: else the charge would come back.
 :::remember **I_M = I + V√(C/L); I_A = I.**
 ```
 
@@ -8600,6 +9444,24 @@ $200\sqrt{2\times10^{-6}/200\times10^{-6}} = 200 \times 0.1 = 20$ A
 $20 + 20$
 :::answer
 **40 A.** (The duty ratio does not enter.)
+:::more **Same bridge, larger second stream.**
+
+**Wrong turns**
+- 20 · 0.5.
+- C in nF.
+- 0.1 · 20.
+
+**Surge impedance:** √(200/2) = 10 Ω: 200/10 = 20 A ✓.
+
+**Compare the last one:** C 20 times, L ⅕: peak √100 = 10 times: 2 → 20 ✓.
+
+**Turn-off time:** 2 · 200/20 = 20 µs. **Ring half cycle:** π · 20 = 62.8 µs.
+
+**A full set of answers** for any such circuit: t_c = CV/I; I_p = V√(C/L); t_on,min = π√(LC); V_o,min; dv/dt = I/C: 10 V/µs. If you can fill this table from the same data, the topic is finished.
+
+**Doubling the peak rating** of S1 just for the commutation: money: the reason why current sources (class E) or later GTOs were welcome.
+
+**di/dt at firing:** V/L = 1 A/µs: fine (limit 50 to 100).
 :::remember **I_p = V√(C/L).**
 ```
 
@@ -8634,6 +9496,22 @@ $2t_c = 2 \times 10^{-6} \times 250/10 = 50$ µs; the load voltage falls from 50
 $(35 + 12.5)\times10^{-3}/10^{-3}$
 :::answer
 **47.5 V.** (35 V forgets the commutation interval.)
+:::more **A tap that cannot be shut faster than its own spring allows:** a minimum always runs.
+
+**Wrong turns**
+- 35.
+- 250 · (0.14 + 0.05) = 47.5 ✓ surprisingly the same: since the triangle of height 500 has the same area as a rectangle of 250: short formula.
+- Triangle of 250: 41.25.
+
+**Why 500 V at the start?** C (250 V) stands in series with the source.
+
+**General output:** V_o = V_s · D + 2CV_s² f/I: the second part grows at small load: at 5 A: 12.5 → 25 V ✓. So light load raises the voltage.
+
+**Lower minimum:** lower f: at 200 Hz 9.5 V; but then more current ripple.
+
+**The motor feels** spikes of 500 V: its insulation and commutator suffer: a weakness of voltage commutation.
+
+**Units:** 250 V · 190 µs/1000 µs ✓.
 :::remember **V_o = V·f·(t_on + 2CV/I).**
 ```
 
@@ -8671,6 +9549,22 @@ the current goes through $Th_{AUX}$ and reverses the capacitor; $Th_M$ still car
 the current flows back through $Th_M$; $Th_M$''s current $10 - 145\sin\omega t''$ reaches zero after $t'' = 15.9 \times \sin^{-1}(10/145) = 1.1$ µs
 :::answer
 At about 51 µs, so **between 50 µs and 75 µs**.
+:::more **A boomerang:** first it flies away, only on the return does it hit.
+
+**Wrong turns**
+- 0 to 25 µs: "commutation acts at once".
+- 25 to 50.
+- Exactly 50.
+
+**Turn-off of Th_M:** at 51 µs; then the diode across it carries the rest of the ring current for the time until this falls to 10 A again: 50 − 2 · 1.1 = 47.8 µs: this is the turn-off time offered: large and nearly independent of the load ✓ the strength of this method.
+
+**x = I_p/I_o = 14.5** here: usual designs take 1.5 to 3: 145 A is wasteful: C = 10 µF is far too large.
+
+**What if I_o > I_p?** sin⁻¹ of more than 1: no commutation: chopper "fails to turn off" at overload.
+
+**Formulas:** t_c = [π − 2 sin⁻¹(1/x)]√(LC); C = xI_ot_c/(V(π − 2 sin⁻¹(1/x))).
+
+**The odd 25.28 µH** is chosen to give just 50 µs: sign that times are asked.
 :::remember **After T/2 + a bit more.**
 ```
 

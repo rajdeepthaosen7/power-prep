@@ -68,6 +68,25 @@ $0.393/\sqrt2 = 0.278$ V
 :::step Power.
 $0.278^2/0.4 = 0.193$ W
 :::answer $\ans{P \approx 0.19\ \text{W}}$
+:::more **A toaster without a plug:** the field alone heats the wire.
+
+**Wrong turns**
+- Peak used: 0.393²/0.4 = 0.386 W: twice too much.
+- cm² not turned into m²: 50 instead of 0.005.
+- ω = 50.
+- Flux divided by R: no: only the **change** makes voltage.
+
+**Second way:** P = (ωBA)²/(2R) = 0.1542/0.8 = 0.193 ✓ in one line.
+
+**Change one thing**
+- 100 Hz: four times: 0.77 W. Induction cookers use 25 kHz for that reason.
+- Two turns of the same wire: voltage double, resistance double: P doubled.
+- Loop turned by 60°: flux half, power a quarter.
+- Loop in the plane of the field: nothing.
+
+**In bulk metal** this is the eddy current loss: P ~ f²B²: from here comes the square law; and cutting the plate into thin sheets (small A for each path) is the cure.
+
+**The loop's own field** is neglected (its inductance about 0.2 µH: 60 µΩ: fine).
 :::remember **$e_m = \omega BA$, then divide by √2, then $E^2/R$.**
 ```
 
@@ -83,6 +102,23 @@ rms $= \omega na_2$
 :::step Different frequencies: add the squares.
 $E^2 = \dfrac{\omega^2m^2a_1^2}{4} + \omega^2n^2a_2^2$
 :::answer $\ans{E_{rms} = \dfrac{\omega}{2}\sqrt{m^2a_1^2 + 4n^2a_2^2}}$
+:::more **Two choirs singing different notes into one microphone:** loudness adds by squares.
+
+**Wrong turns**
+- x and y parts counted: a flat loop does not catch them: m instead of m/√2.
+- Voltages added straight: ωma₁/2 + ωna₂.
+- 2ω forgotten: na₂/2.
+- The phase π/4 used: with different frequencies it does not matter.
+
+**Slowly for region 1:** flux = (m/√2) a₁ sin ωt; voltage peak ω m a₁/√2; rms: once more ÷ √2: ωma₁/2 ✓. Two √2 with different meaning: one from the direction (45° slanted field), one from rms.
+
+**Check with n = 0:** only ωma₁/2 ✓. With equal m a₁ = n a₂ = 1: the second part is twice the first: √(¼ + 1) = 1.12 ω.
+
+**If both had the same frequency:** phasors first: then the sign and π/4 count. A likely variant next time.
+
+**The minus sign** in front of n: turned direction: no influence on the rms.
+
+**Link:** rms of a sum of harmonics, ac-power lesson: same rule √(sum of squares).
 :::remember **Twice the frequency, twice the voltage.**
 ```
 
@@ -94,6 +130,22 @@ A rod of 0.5 m moves with 10 m/s at right angles to a field of 0.2 T. Find the v
 :::step Multiply.
 $0.2\times0.5\times10 = 1$
 :::answer $\ans{e = 1\ \text{V}}$
+:::more **A comb drawn through hair:** the more hairs per second it cuts, the greater the pull.
+
+**Wrong turns**
+- 0.5 ÷ 0.2 or cm for m.
+- A current thought to flow: an open rod has only voltage.
+- sin and cos exchanged when the motion is slanted: e = Blu sin(angle between u and B).
+
+**Second way, flux:** with rails: area grows 0.5 · 10 = 5 m² each second, × 0.2 T = 1 Wb/s = 1 V ✓.
+
+**With rails and 0.5 Ω:** I = 2 A; brake force BIl = 0.2 N; mechanical power 0.2 · 10 = 2 W = I²R ✓: the birth of the generator: what you push in comes out.
+
+**Which end is plus?** u × B: thumb rule of the right hand.
+
+**An aeroplane** with 60 m wings at 250 m/s in the earth's vertical field of 40 µT: 0.6 V. Not usable: the measuring wire on board has the same voltage.
+
+**Along the field or along itself:** nothing.
 :::remember **Only the part of the motion across the field counts.**
 ```
 
@@ -109,6 +161,25 @@ $\omega l/2 = 78.5$ m/s
 :::step $Blu$.
 $0.1\times1\times78.5$
 :::answer $\ans{e = 7.85\ \text{V}}$
+:::more **Clock hand:** tip fast, middle half, centre at rest.
+
+**Wrong turns**
+- Tip speed for all: 15.7 V.
+- 1500 put in as rad/s: 75 V.
+- Speed at the centre: 0.
+
+**Second way:** area swept per turn π · 1² = 3.14 m², 25 turns a second, × 0.1 T = 7.85 V ✓: needs no integral.
+
+**By integral:** ∫Bωr dr = ½Bωl² ✓.
+
+**Change one thing**
+- Rod held at its middle, both ends equal: between the ends 0; between middle and end ½Bω(l/2)² = 1.96 V.
+- Many spokes (a wheel): same 7.85 V: in parallel: current adds, not voltage.
+- Length doubled: 4 times.
+
+**Faraday's disc of 1831:** the first generator: low voltage, high current, pure dc without commutator: "homopolar". Used for welding of rails and railguns.
+
+**Trap:** no change of flux through any visible loop: yet there is voltage: motion emf.
 :::remember **Turning rod or disc: $e = \tfrac12B\omega l^2$.**
 ```
 
@@ -122,6 +193,24 @@ $\dfrac{\mu_0I}{2\pi x}au$ and $\dfrac{\mu_0I}{2\pi(x + a)}au$
 :::step Subtract.
 $\dfrac{\mu_0Iau}{2\pi}\left(\dfrac1x - \dfrac{1}{x + a}\right)$
 :::answer $\ans{e = \dfrac{\mu_0Ia^2u}{2\pi x(x + a)}}$. The current runs so that it holds up the falling flux.
+:::more **Two rowers in opposite directions, one a bit stronger.**
+
+**Wrong turns**
+- Only the near side.
+- All four sides: the two that point away from the wire move along themselves: cut nothing.
+- u in the wrong place: moving **along** the wire: no voltage at all: the flux stays.
+
+**Second way:** Φ = (µ₀Ia/2π) ln((x + a)/x): differentiate with dx/dt = u: the same ✓. This works also when I changes: then an extra M dI/dt.
+
+**Numbers:** 100 A, a = 0.1 m, x = 0.1 m, u = 10 m/s: 2 × 10⁻⁵ · 0.1 · 10 · (10 − 5) = 0.1 mV: tiny.
+
+**Far away** (x ≫ a): falls with 1/x².
+
+**Direction:** flux into the page falls → current clockwise → the near side is pulled to the wire: the force **brakes** the going away ✓ Lenz: nature wants everything to stay.
+
+**If it comes nearer:** all reversed: pushed away: again a brake.
+
+**Use:** energy meter disc, magnetic brake of trains.
 :::remember **In a uniform field the two sides would cancel: no voltage. It needs a field that changes from place to place.**
 ```
 

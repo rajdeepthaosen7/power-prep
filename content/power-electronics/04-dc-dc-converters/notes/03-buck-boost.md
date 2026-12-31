@@ -40,6 +40,24 @@ $48/80 = 3/5$
 $48/120 = 2/5$
 :::answer
 $2/5 \le D \le 3/5$. (A higher input needs a smaller $D$.)
+:::more **One tap for all water levels:** opened more when the pressure is low.
+
+**Wrong turns**
+- V_o/V_s = 48/32 = 1.5.
+- D = V_s/(V_s + V_o): 0.4 for 32: exchanged.
+- "D from 0.5 up": below ½ it steps down.
+
+**Second way:** D/(1 − D) = 1.5: D = 0.6; = ⅔: 0.4 ✓.
+
+**At 48 V input:** exactly 0.5 ✓ middle.
+
+**Which D is hardest for the parts?** D = 0.6: coil current I_o/(1 − D) = 2.5 I_o. Switch voltage at 72 V: 120 V: so the worst current and the worst voltage come at different ends: design for both.
+
+**Why not a buck or boost?** 32 to 72 V lies on both sides of 48.
+
+**The minus sign:** output below common: for a positive output: four-switch or SEPIC converter.
+
+**Range symmetrical (0.4, 0.6)** because 32 · 72 = 48² ✓.
 :::remember **D = V_o/(V_s + V_o). D = ½: equal.**
 ```
 
@@ -76,6 +94,24 @@ $60/10 = 6$ A
 $6/(1 - 0.75)$
 :::answer
 **24 A.** (Check: $I_s = 0.75 \times 24 = 18$ A, $20 \times 18 = 360$ W $= 60 \times 6$.)
+:::more **A carrier who may walk only one quarter of the day must take four times the load.**
+
+**Wrong turns**
+- 6 A.
+- 6/0.75 = 8.
+- 18 A: source current.
+
+**I_L = I_s + I_o = 18 + 6 = 24 ✓** the coil's current goes in turns to source and load.
+
+**Ripple:** 20 · 0.75 · 40 µs/1 mH = 0.6 A: continuous ✓.
+
+**Compare three ways to get 60 V from 20 V, 6 A:** boost: coil 18 A, switch blocks 60 V; buck-boost: 24 A and 80 V. So for pure step-up the boost is always the better; the buck-boost pays for its freedom.
+
+**Loss in the coil** with 0.05 Ω: 29 W of 360: such high D are not built gladly.
+
+**Output ripple:** 6 · 30 µs/100 µF = 1.8 V: too much: 1000 µF.
+
+**Change one thing:** D = 0.5: 20 V, 2 A, I_L = 4 A.
 :::remember **I_L = I_o/(1 − D) = I_s + I_o.**
 ```
 
@@ -93,6 +129,30 @@ $24 + 36$
 $I_o = 2$ A, $D = 36/60 = 0.6$, $\Delta V = 2 \times 0.6/(20\,000 \times 10^{-3}) = 0.06$ V: no
 :::answer
 **60 V.**
+:::more **Standing between a cellar and an attic:** the height difference is both together.
+
+**Wrong turns**
+- 36: boost thinking.
+- 24: buck thinking.
+- 12: difference: sign of the output overlooked.
+
+**The diode** sees the same 60 V while the switch is on ✓.
+
+**Table of blocking voltages**
+
+| type | switch and diode |
+|---|---|
+| buck | V_s |
+| boost | V_o |
+| buck-boost | V_s + V_o |
+
+**Data not needed:** 72 W, 20 kHz, 2 mH, 1000 µF: a test of calm. (Ripple check as in the text: 0.06 V.)
+
+**Peak current,** likely the second part: I_L = 2/0.4 = 5 A; ripple 24 · 30 µs/2 mH = 0.36: 5.18 A.
+
+**Which MOSFET?** 100 V type: reserve for the spike from stray inductance.
+
+**The flyback** is this converter with two windings: there V_s + V_o/n: isolation, and the sign can be chosen.
 :::remember **V_sw = V_s + |V_o|.**
 ```
 
@@ -112,6 +172,26 @@ $\Delta I = 50 \times 0.6 \times 10^{-4}/(0.6\times10^{-3}) = 5$ A
 $37.5 + 2.5$
 :::answer
 **40.0 A.**
+:::more **Mean and half the wave,** once more, with a larger lever.
+
+**Wrong turns**
+- 15 + 2.5: load current as mean.
+- 37.5 + 5.
+- 22.5 A: mean source current (0.6 · 37.5).
+
+**Check by power:** 50 · 22.5 = 1125 = 75²/5 ✓.
+
+**Lowest coil current** 35 A.
+
+**The source current's shape:** zero for 40%, then a trapezoid from 35 to 40 A: hard for the source and its wires: an input capacitor is a must.
+
+**rms of the source current:** ≈ 37.5√0.6 = 29 A.
+
+**Units:** 50 V · 60 µs/0.6 mH = 5 A ✓.
+
+**Change one thing:** L = 6 mH: 37.75 A: ten times the iron for 6% less peak: not worth it. Good designs live with 10 to 30% ripple.
+
+**Same four steps** as in the boost: D, mean, ripple, add half.
 :::remember **ΔI = V_sDT/L.**
 ```
 
@@ -141,6 +221,23 @@ $I_o = (1 - D)I_L = 0.6 \times 14 = 8.4$ A
 $C = I_oT_{on}/\Delta V_o = 8.4 \times 20\times10^{-6}/1$
 :::answer
 $C = 168$ **µF**.
+:::more **While the shop is closed the store must feed the customers.**
+
+**Wrong turns**
+- I_o = 14 A: 280 µF.
+- Time 30 µs: 252.
+- Mean 12 or 16.
+- ΔI/(8fC): buck formula.
+
+**Why not the off time?** Then the capacitor is loaded with i_L − I_o = 5.6 A on average for 30 µs = 168 µC ✓ same charge: second way.
+
+**Same for the boost:** C = I_oDT/ΔV: both have a pulsing output current.
+
+**V_s and V_o unknown?** From L: with L = 100 µH: V_s = 4/20 µs · 100 µ = 20 V, V_o = 13.3 V ✓ ratio 0.667 = 0.4/0.6.
+
+**Practice:** the capacitor's inner resistance (ESR) adds: 16 A · 0.02 Ω = 0.32 V: often more than the calculated ripple: several capacitors in parallel.
+
+**Double the frequency:** half of C.
 :::remember **C = I_oDT/ΔV.**
 ```
 
@@ -177,6 +274,22 @@ $0.3 - 0.2 = 0.1$ A; the current never reaches zero, so after 10 cycles $i = 1$ 
 $\dfrac12 \times 10\times10^{-3} \times 1^2 = 5\times10^{-3}$ J
 :::answer
 **5.00 mJ.** (Balance would need $D = 0.5$; at $D = 0.6$ the current climbs by 0.1 A every cycle. Reading the battery the wrong way round gives $v_L = +50$ V in both states and 125 mJ.)
+:::more **A child on stairs: three up, two down:** after ten rounds ten steps higher.
+
+**Wrong turns**
+- Steady state assumed: "D = 0.6, V_o = 75": the battery fixes 50 V.
+- Peak of the last cycle, 1.2 A: 7.2 mJ: energy asked at the **end**.
+- 10 · ½L(0.1)² = 0.5 mJ: squares do not add like that.
+
+**Net voltage view:** mean coil voltage 50(0.6 − 0.4) = 10 V for 1 ms: 10 · 1 ms/10 mH = 1 A ✓ one line.
+
+**For how long does it go on?** Until resistance or saturation: 1 A per ms: dangerous: a real circuit needs current control.
+
+**With D = 0.5:** balance; with 0.4: starts at 0 each time: discontinuous.
+
+**Energy given to the battery meanwhile:** each cycle mean current in the off time × 50 V · 40 µs: sum: starts 0.3 → 0.1 and so on: about 13 mJ.
+
+**Lesson:** V-s balance is a **result** of steady state, not a law.
 :::remember **Net per cycle: (V_onT_on − V_offT_off)/L; energy ½LI².**
 ```
 

@@ -16016,6 +16016,22 @@ $6000 \div 10 = 600$ rpm
 $12 \times 600 = 7200$
 $7200 \div 120 = 60$ Hz ✓
 :::answer $\ans{\text{Motor 10 poles, generator 12 poles (both at 600 rpm)}}$. Sense check: to get a **higher** frequency at the same speed, the generator needs **more** poles than the motor.
+:::more **Two gears on one shaft:** the shaft turns once, but the wheel with more teeth gives more clicks. The clicks are the cycles, the teeth the pole pairs.
+
+**Wrong turns**
+- 5 and 6 poles: poles come in pairs, N and S.
+- Motor 12, generator 10: turned round: gives 41.7 Hz.
+- "Any generator at 3600 rpm": the 50 Hz motor cannot run at 3600.
+
+**What else would fit?** 20 : 24 at 300 rpm, 30 : 36 at 200. Always multiples of 10 : 12. So the highest possible speed is 600 rpm: also asked in this form ✓.
+
+**From 50 to 25 Hz (old railways):** 2 : 1, so 4 : 2 at 1500 rpm: much easier.
+
+**From 50 to 16⅔ Hz:** 3 : 1: 6 : 2 at 1000 rpm.
+
+**With an induction motor as drive** the speed would be a little low, 582 rpm, and the output 58.2 Hz. Therefore a synchronous motor.
+
+**Today:** a converter with IGBTs does it without moving parts, but the big old sets have one good side: their heavy rotor keeps the frequency steady for a second when the grid stumbles.
 :::remember **Poles in the ratio of the frequencies, both even.**
 ```
 
@@ -16053,6 +16069,23 @@ $2 \times 15 = 30°$ ✓
 :::step Slots per pole per phase $\fx{m = \text{slots per pole} / 3}$
 $6 \div 3 = 2$
 :::answer $\ans{6 \text{ slots per pole},\ \beta = 30°,\ m = 2}$. The two-way check (30° both ways) shows the slot angle really is an electrical angle.
+:::more **A cake for four guests, with 24 candles.**
+
+**Wrong turns**
+- β = 360/24 = 15°: mechanical.
+- m = 24/3 = 8: that is slots per phase; over 4 poles: 2 ✓.
+- "Slots per pole" and "per pole pair" mixed: 12.
+
+**What one can read off now**
+- Full pitch: 6 slots: coil from slot 1 to 7.
+- Phase belt: 2 slots = 60° ✓ always 60° for three phases.
+- Phase B starts 120° = 4 slots later: slot 5; C in slot 9.
+- k_d = sin 30°/(2 sin 15°) = 0.966.
+- Order in the slots: A A C′ C′ B B A′ A′ C C B′ B′.
+
+**Change one thing:** the same 24 slots with 2 poles: 12 per pole, 15° electrical, m = 4. With 8 poles: 3 per pole, 60°, m = 1: "concentrated": k_d = 1.
+
+**If m is no whole number** (e.g. 27 slots, 4 poles: 2.25): fractional-slot winding: used in large slow machines, since it smooths the wave.
 :::remember **β = 180°/(slots per pole). m = slots/(poles · 3).**
 ```
 
@@ -16134,6 +16167,24 @@ $180 - 25.7 = 154.3°$ electrical
 $25.7 \div 2 = 12.86°$
 $\cos 12.86° = 0.975$
 :::answer $\ans{\alpha = 25.7°,\ \text{span} = 154.3°,\ k_p = 0.975}$. Sense check: a smaller short pitch than for the 5th (36°), so the fundamental loses even less (2.5 %).
+:::more **Scissors that cut off exactly one wave length of the unwanted ripple.**
+
+**Wrong turns**
+- Span = 25.7°.
+- α = 180/7 used as pitch factor cos 25.7° = 0.90: half angle forgotten.
+- 7 taken as "seventh part of 360".
+
+**Why zero?** k_p7 = cos(7 · 25.7°/2) = cos 90° = 0 ✓. In words: over a span of 6/7 of a pole the 7th wave has exactly three full lengths; both coil sides see the same value and cancel.
+
+**Span as a fraction:** 6/7. For the 5th: 4/5. For the 3rd: 2/3: (n − 1)/n ✓ easiest memory.
+
+**Can one build it?** Only if the slots per pole are a multiple of 7. With 9 slots per pole one takes 8/9 (20°), or 7/9 (40°). So the real choice is limited.
+
+**What of the 5th here?** cos(64.3°) = 0.434: also lowered.
+
+**Why is the 3rd not chosen?** In a star winding it cancels in the line voltage by itself.
+
+**Second gain:** shorter end turns: less copper, less loss.
 :::remember **α = 180°/n.** Little loss for the fundamental.
 ```
 
@@ -16151,6 +16202,22 @@ $\cos75° = 0.259$
 $7 \times 30 = 210$, $210 \div 2 = 105$
 $\cos105° = -0.259$ (size 0.259; the minus only means the 7th comes out reversed)
 :::answer $\ans{0.966,\ 0.259,\ 0.259}$. Both the 5th and the 7th drop to about a quarter, for only a 3.4 % loss of fundamental. That is why 5/6 pitch is so common.
+:::more **A compromise between two noisy neighbours:** neither is silenced, both are quiet.
+
+**Wrong turns**
+- α = 5/6 · 180 = 150: that is the span.
+- 5th: cos 15° · 5.
+- −0.259 as a mistake: the sign only turns the harmonic.
+
+**Second way with the span:** k_pn = sin(n · 150°/2): n = 1: sin 75° = 0.966 ✓; n = 5: sin 375° = sin 15° = 0.259 ✓.
+
+**What comes out in volts?** If the field has 10% of 5th: phase emf 10% · 0.259/0.966 = 2.7% (before the distribution factor); with distribution 0.2 more: below 0.6%: practically a sine.
+
+**3rd here:** cos 45° = 0.707: hardly touched: needs the star.
+
+**11th and 13th:** cos 165° = −0.966, cos 195°: not weakened at all: "slot harmonics": they survive each short pitch by a whole number of slots. Cure: skewed slots or fractional m.
+
+**5/6 is possible** if slots per pole are 6, 12, 18: 10 of 12 slots: most common design.
 :::remember **k_pn = cos(nα/2), 5/6: α = 30°.**
 ```
 
@@ -16222,6 +16289,24 @@ $\cos10° = 0.985$
 :::step $\fx{k_w = k_p k_d}$
 $0.985 \times 0.960 = 0.945$
 :::answer $\ans{k_d = 0.960,\ k_p = 0.985,\ k_w = 0.945}$. Sense check: both factors are a little below 1, so the winding keeps about 94 % of the "perfect" emf.
+:::more **Three singers a little out of step:** together 2.88 times as loud as one, not 3.
+
+**Wrong turns**
+- β = 360/36 = 10°.
+- m β/2 in the denominator too.
+- Calculator in radian.
+- k_p = cos 20°.
+- k_w = 0.96 + 0.985.
+
+**Second way for k_d, by arrows:** three arrows at −20°, 0°, 20°: sum 1 + 2 cos 20° = 2.879; ÷ 3 = 0.960 ✓. For m = 2: cos(β/2). Quicker than the formula for small m.
+
+**Limit:** many slots: k_d → 3/π = 0.955. So for three phases it always lies between 0.955 and 1: a result of 0.8 is wrong.
+
+**Single-phase machine** filling all slots (180° spread): 2/π = 0.637: that is why single-phase machines leave a third of the slots empty: (120°): 0.827.
+
+**Change one thing:** short by 2 slots: k_p = cos 20° = 0.940; k_w = 0.902.
+
+**This result (0.945)** comes back in example 7: do such factors once and carefully.
 :::remember **k_w = k_p · k_d.**
 ```
 
@@ -16239,6 +16324,24 @@ $3 \times \sin50° = 3 \times 0.766 = 2.298$
 :::step Divide
 $0.5 \div 2.298 = 0.218$
 :::answer $\ans{k_{d5} \approx 0.22}$, against $0.96$ for the fundamental. Distribution, too, cuts harmonics far more than the fundamental.
+:::more **Marching in step:** the slow drum hides the little delays; the fast drum shows them.
+
+**Wrong turns**
+- n only above or only below.
+- sin 150° taken as −0.5.
+- k_d1 raised to the 5th power.
+
+**By arrows:** angle between arrows 100°: 1 + 2 cos 100° = 0.653; ÷ 3 = 0.218 ✓.
+
+**Together with the short pitch (20°):** k_p5 = cos 50° = 0.643: k_w5 = 0.14. The fundamental 0.945. A 5th of 20% in the flux wave leaves 20 · 0.14/0.945 = 3%.
+
+**The 7th:** 1 + 2 cos 140° = −0.532: 0.177.
+
+**The slot harmonics:** n = 2S/P ± 1 = 17 and 19: angle 340° = −20°: k_d = 0.96: fully there! ✓ no winding trick helps.
+
+**Why do we care?** Harmonics in the voltage heat motors, disturb telephones, and in the motor''s own field the 5th and 7th make crawling: chapter 6.
+
+**GATE takes** the fundamental mostly; the harmonic as the 2-mark version: only write n into each angle.
 :::remember **k_dn: put n in front of every β.**
 ```
 
@@ -16287,6 +16390,23 @@ $266.4 \times 0.945 = 251.7$ V
 :::step Star connection: line emf $= \sqrt3 \times$ phase emf
 $1.732 \times 251.7 = 435.9$ V
 :::answer $\ans{E_{ph} \approx 252\ \text{V},\ E_{line} \approx 436\ \text{V}}$. Sense check: without the winding factor it would be 266 V; the winding keeps about 94.5 % of it.
+:::more **A chain of small shops, each with its own little loss.**
+
+**Wrong turns**
+- T = 288 or 96: conductors taken as turns: 503 V.
+- k_w forgotten: 266 V: 5% high.
+- √3 for delta.
+- Divided by 2 for "4 poles, 2 parallel paths": only when it is said.
+
+**Where does 4.44 come from?** One conductor cuts 2φ in each half cycle: mean emf 2fφ; per turn 4fφ; form factor 1.11: 4.44 ✓.
+
+**Speed inside:** f = PN/120: at 1500 rpm. At 1200 rpm E falls to 201 V.
+
+**Backward:** wanted 11 kV line: E_ph = 6351: T = 6351/(4.44 · 50 · 0.025 · 0.945) = 1211 turns: for so many turns the slots are too few: so a big machine has a larger flux.
+
+**With a flux wave that has harmonics:** E = √(E₁² + E₃² + E₅²) per phase; in the line without the 3rd.
+
+**Typical data given instead:** "sinusoidal B, peak 0.9 T, D and L": first the flux per pole = average B × pole area πDL/P, and the average is 2/π × peak. Together φ = 2B·D·L/P.
 :::remember **E_ph = 4.44 f φ T k_w. Star: × √3.**
 ```
 
@@ -16357,6 +16477,23 @@ $0.866\cos120° + 0.866\cos60° = -0.433 + 0.433 = 0$
 :::step Vertical parts
 $0.866\sin120° + 0.866\sin60° = 0.75 + 0.75 = 1.5$
 :::answer $\ans{1.5F_m \text{ along } 90°}$. Sense check: the field points along $\theta = \omega t = 90°$ and has the same size, $1.5F_m$, as at every other instant ✓.
+:::more **Three friends pull a ring with ropes, each getting stronger and weaker in turn:** the ring goes round in a circle.
+
+**Wrong turns**
+- 0.866 + 0.866 = 1.73: added without direction.
+- C drawn at 240° with a negative value forgotten: then the sum is 0.866 at 180°.
+- "F_m along A".
+
+**Second way:** rule: the crest lies on the axis of the phase whose current is at its peak at that moment, and it has turned as far as ωt: 90° ✓. At 0°: on A.
+
+**Always 1.5:** for q phases: q/2. With two phases at 90°: 1.0.
+
+**Change one thing**
+- Two currents exchanged: turns the other way.
+- One phase open: the two others carry equal and opposite current: field only beats: "single phasing": motor hums and does not start.
+- All three currents equal and in phase (zero sequence): sum zero: 1 + 1 + 1 at 120° ✓ no field.
+
+**A GATE classic:** at the moment i_A = I_m, i_B = i_C = −I_m/2: 1.5 F_m along A.
 :::remember **1.5 F_m, turning with ωt.**
 ```
 
@@ -16377,6 +16514,24 @@ $7200 \times 0.001 = 7.2°$ mechanical
 :::step Electrical: $\fx{\theta_e = (P/2)\theta_m}$
 $3 \times 7.2 = 21.6°$ electrical
 :::answer $\ans{N_s = 1200\ \text{rpm};\ 7.2° \text{ mechanical} = 21.6° \text{ electrical in 1 ms}}$. Sense check: $\omega t = 360 \times 60 \times 0.001 = 21.6°$, and the crest moves exactly with $\omega t$ ✓.
+:::more **A big clock whose hand must pass three pairs of marks for one cycle-turn.**
+
+**Wrong turns**
+- 60 · 60/3 = 1200 ✓, but 120 · 60/3 = 2400: poles and pairs mixed.
+- 7.2° called electrical.
+- 50 Hz by habit: 1000 rpm.
+
+**Second way:** in electrical degrees every machine is the same: 360° per cycle: 1 ms of 16.67 ms = 21.6° ✓; mechanical = that ÷ 3.
+
+**Speed at the bore:** diameter 0.3 m: 0.3 · π · 20 = 18.8 m/s.
+
+**In a linear motor** the same field runs straight: v = 2 · pole pitch · f: with 10 cm pitch and 60 Hz 12 m/s: metro trains, magnetic levitation.
+
+**When harmonics exist:** the 5th runs at N_s/5 backward, the 7th at N_s/7 forward.
+
+**An observer on the rotor** (slip 4%) sees only 0.86° electrical per ms.
+
+**Question often added:** how long for one full turn? 50 ms.
 :::remember **N_s = 120f/P. Electrical = pole pairs × mechanical.**
 ```
 
@@ -16844,6 +16999,20 @@ $0.4 - 0.2 = 0.2$ J
 :::step Average force = work ÷ distance
 $0.2 \div 0.01 = 20$ N
 :::answer $\ans{0.4\ \text{J in};\ 0.2\ \text{J stored};\ 0.2\ \text{J of work};\ F = 20\ \text{N}}$. Sense check: exactly half and half, as the half-and-half rule says ✓.
+:::more **A father pays two bills with one note:** half goes to the work, half into the savings box.
+
+**Wrong turns**
+- Work = rise of stored energy, "since energy comes from the field": right in size, wrong in sign: the field''s energy goes **up**, not down.
+- F = 0.2/1.
+- Energy in = ½.
+
+**Second way:** F = ½i² dL/dx = ½ · 4 · 10 = 20 N ✓ (0.1 H per 0.01 m = 10 H/m).
+
+**If instead the flux were constant** (quick movement, or coil shorted): no electrical energy comes in; the work is taken from the field: F = −dW_f/dx at constant λ. The force at the same moment is the same: it cannot know what you will do later.
+
+**Fifty-fifty** holds only for straight (linear) iron. With saturation: areas between the curves: "co-energy" larger than energy, work = change of co-energy.
+
+**What closes a relay so quickly?** The gap falls, L rises, the pull rises further: ends with a click. Therefore it holds with a much smaller current than it needs to pull in.
 :::remember **Constant i: work = ½ of the energy taken in.**
 ```
 
@@ -16874,6 +17043,23 @@ $3 \times 3 = 9$
 :::step Multiply
 $\frac12 \times 9 \times 2 = 9$ N
 :::answer $\ans{9\ \text{N}}$, pulling the plunger further in (towards higher $L$). Sense check: the answer does not depend on $x$, because $L$ rises at the same rate everywhere.
+:::more **A slide with the same slope everywhere:** the push down it does not depend on where you sit.
+
+**Wrong turns**
+- L itself put in: ½ · 9 · 0.2.
+- ½ lost: 18 N.
+- i not squared.
+- 2 mH: unit.
+
+**ac current:** with 3 A rms the average pull is 9 N too, beating between 0 and 18 N at 100 Hz: chatter; cured by the copper shading ring.
+
+**Direction:** always toward larger L, whichever way the current flows (i²): a solenoid never pushes.
+
+**A real plunger:** L = N²µ₀A/(gap): dL/dx grows as 1/gap²: weak far away, violent near the end.
+
+**Pull of a surface directly:** F = B²A/(2µ₀): at 1 T: 40 N on each cm²: 4 bar. A lifting magnet question in one line; it follows from the same energy thought.
+
+**Change one thing:** 6 A: 36 N.
 :::remember **F = ½i² dL/dx.**
 ```
 
@@ -16930,6 +17116,29 @@ $2 \times 2 = 4$
 :::step Multiply
 $\frac12 \times 4 \times (-0.1) = -0.2$ N·m
 :::answer $\ans{T = -0.2\ \text{N·m}}$. The minus sign means it pulls $\theta$ **back towards 0°**, where $L$ is largest. Sense check with the formula: $L_d = 0.15$, $L_q = 0.05$, $\frac12 \times 4 \times 0.1 = 0.2$ ✓.
+:::more **A compass of plain iron:** no poles of its own, yet it lines up.
+
+**Wrong turns**
+- −0.05 sin 2θ: inner derivative 2 forgotten.
+- 2θ put into degrees and then derivative in degrees.
+- "Torque largest at 0, where L is largest": there it is zero: flat top of L.
+
+**Positions**
+
+| θ | L | T |
+|---|---|---|
+| 0° | 0.15 | 0, stable |
+| 45° | 0.10 | −0.2 (largest) |
+| 90° | 0.05 | 0, unstable |
+| 135° | 0.10 | +0.2 |
+
+**Twice per turn the same:** 2θ: iron does not know north from south: a period of 180° ✓.
+
+**If it is to turn steadily** the current must run in step with it: P_s/ω: reluctance motor in clocks; speed synchronous.
+
+**In the salient synchronous machine** this is the second term with sin 2δ: the same physics.
+
+**Stepper motors:** switch the coils one after another, and the iron steps along.
 :::remember **T = ½i² dL/dθ. Minus = back to 0°.**
 ```
 
@@ -16946,6 +17155,20 @@ $3 \times 3 = 9$
 $0.5 \times 9 = 4.5$
 $4.5 \times 0.3 = 1.35$ N·m
 :::answer $\ans{T_{max} = 1.35\ \text{N·m at } \theta = 45°}$. With 3 A rms AC the **average** torque is the same 1.35 N·m, because the average of $i^2$ is $I_{rms}^2$.
+:::more **A door with a spring that pulls hardest at half open.**
+
+**Wrong turns**
+- ½ · 9 · (0.5 + 0.2).
+- ¼ · I_m²: with peak 4.24 A: ¼ · 18 · 0.3 = 1.35 ✓ same thing; but ½ · 18 is double.
+- 90° as the best angle: that is for two coils.
+
+**With turning rotor and ac:** the average torque at synchronous speed: ⅛ I_m²(L_d − L_q) sin 2δ: only half of the value here, since the pull changes its sign during the turn and only the part in step remains. If the question says "running at synchronous speed", use the ⅛.
+
+**How to make it stronger?** L_d/L_q large: flux barriers cut into the rotor: ratios up to 10: modern "synchronous reluctance" motors with IE4 efficiency: no copper in the rotor, no magnets.
+
+**Weak side:** poor power factor, about 0.7, because it magnetises only from the stator.
+
+**Power at 1500 rpm** of this toy: 157 · 1.35 = 212 W at most.
 :::remember **T_max = ½i²(L_d − L_q).**
 ```
 
@@ -17012,6 +17235,24 @@ $50 \times (-0.0693) = -3.46$ N·m
 :::step Largest torque at $\theta = 90°$, where $\sin\theta = 1$
 $50 \times 0.08 = 4$ N·m
 :::answer $\ans{T = -3.46\ \text{N·m at } 60°;\ T_{max} = 4\ \text{N·m at } 90°}$. The minus sign pulls the rotor coil back towards line-up with the stator coil.
+:::more **Two magnets on a table:** they fight hardest at right angles.
+
+**Wrong turns**
+- ½ · i₁i₂: the ½ belongs to the self terms.
+- cos 60° used: 2 N·m: derivative forgotten.
+- 0° for the largest torque.
+
+**With salient rotor:** T = ½i₁² dL₁/dθ + ½i₂² dL₂/dθ + i₁i₂ dM/dθ: here the first two vanish.
+
+**All ordinary motors live from this term:** dc motor: the commutator **keeps** the angle at 90°: always best torque: T = kφI. Synchronous motor: angle δ. Induction motor: i₂ comes by induction.
+
+**Stable place:** 0°; at 180° balance, but tipping.
+
+**Sign:** if one current is reversed: +3.46: wants to turn to 180°.
+
+**Moving-coil instrument:** radial field makes dM/dθ constant: T proportional to i: an even scale ✓ measurements chapter.
+
+**With ac in both** (same frequency, phase γ): average T = I₁I₂ cos γ dM/dθ: the wattmeter!
 :::remember **T = i₁i₂ dM/dθ, largest at 90°.**
 ```
 
@@ -17065,6 +17306,24 @@ $60 \times 4 = 240$
 :::step Divide
 $48\,000 \div 240 = 200$ V
 :::answer $\ans{E = 200\ \text{V}}$. Sense check: each conductor gives $P\phi N/60 = 4 \times 0.025 \times 1000 \div 60 = 1.67$ V, and $480 \div 4 = 120$ conductors in series give $120 \times 1.67 = 200$ V ✓.
+:::more **120 little cells in one row, four rows side by side.**
+
+**Wrong turns**
+- A = 2: that is wave: 400 V.
+- 60 forgotten.
+- T instead of Z: 240 turns.
+
+**Wave winding with the same conductors:** 400 V, but half the current: same power: only another way to connect.
+
+**Constant K:** E = Kφω: K = PZ/(2πA) = 76.4: φω = 0.025 · 104.7 = 2.618: 200 ✓. The same K gives torque: T = 76.4 · 0.025 · I_a = 1.91 I_a: E I_a = Tω ✓.
+
+**Change one thing:** speed 1200: 240 V; flux 0.02: 160 V.
+
+**Why dc?** Inside it is ac at 33.3 Hz (f = PN/120); the commutator turns it over.
+
+**Compare with an ac winding** of the same conductors: 4.44 · f · φ · T is the same law in other clothes: all emf formulas say "flux cut per second".
+
+**As motor:** at 200 V supply the no-load speed is just 1000 rpm.
 :::remember **E = φZNP/(60A). Lap: A = P.**
 ```
 
@@ -17302,6 +17561,22 @@ $239$ A-turns
 :::step Gap mmf for 1 mm: $477\,500\times0.001$
 $477$ A-turns
 :::answer $\ans{239\ \text{and}\ 477\ \text{A-turns}}$. Doubling the gap doubles the magnetising current. The motor draws more lagging current for the same flux, so its power factor (mainly at light load) becomes worse.
+:::more **A river with a short ferry in it:** kilometres of good road count little; the ferry costs the time. The iron is the road, the gap the ferry.
+
+**Wrong turns**
+- The gap counted once for a flux that crosses it twice (north and south): for a whole magnetic loop double: 478 for 0.5 mm. Read "across a gap".
+- µ_r of iron put in.
+- mm not turned into m.
+
+**Compare with the iron:** 30 cm of path at 0.6 T in steel: about 100 A/m · 0.3 = 30 A-turns: a tenth.
+
+**In the motor:** this is why it takes 30 to 50% of rated current at no load, a transformer only 2 to 5%: no gap there.
+
+**Then why not a smaller gap?** The rotor must not touch the stator: 0.3 to 2 mm for bearing wear and bending. Also the losses in the tooth surfaces grow.
+
+**Synchronous machine:** the opposite wish: a **large** gap makes X_s small and stability better; it can afford it because the rotor winding (dc) gives the ampere-turns.
+
+**Pull on the surface:** B²/2µ₀ = 143 kN/m²: if the rotor sits off-centre it is drawn further to that side.
 :::remember **mmf = B·g/μ₀. So small gaps.**
 ```
 
@@ -17388,6 +17663,21 @@ $6000 \div 6 = 1000$ rpm
 :::step 8 poles
 $6000 \div 8 = 750$ rpm
 :::answer $\ans{3000,\ 1500,\ 1000,\ 750\ \text{rpm}}$. Learn these by heart; half the numericals start here. At 60 Hz they become 3600, 1800, 1200, 900 rpm.
+:::more **One table that opens half the chapter.**
+
+**Wrong turns**
+- 60f/P: pole pairs and poles mixed: 1500 for 2 poles.
+- "8 poles: 1500/8".
+
+**Reading backwards:** a name plate says 1440 rpm: next higher in the table: 1500: 4 poles, slip 4% ✓. 960: 6 poles. 720: 8 poles. 2880: 2 poles. No calculation needed.
+
+**Further:** 10 poles 600, 12 poles 500, 16 poles 375 rpm.
+
+**Is there a motor for 2000 rpm at 50 Hz?** Not directly: poles are even. Only by a drive (e.g. 4 poles with 67 Hz) or gears.
+
+**Power, torque and size:** the same kW at half speed needs double torque: a larger machine. An 8-pole motor is about three times as heavy as a 2-pole one: therefore fast motors with gears.
+
+**Highest speed at 50 Hz:** 3000 rpm: turbo-generators run just at this.
 :::remember **3000, 1500, 1000, 750 rpm at 50 Hz.**
 ```
 
@@ -17450,6 +17740,28 @@ $960 + 40 = 1000$ rpm
 :::step Convert rpm to rad/s by multiplying by $2\pi/60$
 $1000 \times 2\pi \div 60 = 104.7$ rad/s
 :::answer $\ans{104.7\ \text{rad/s}}$, which is $N_s$. The trap answer is the rotor''s own speed, 960 rpm $= 100.5$ rad/s.
+:::more **Walking backward or forward in a train:** what counts for the man on the platform is the sum.
+
+**Wrong turns**
+- 100.5 rad/s: rotor''s body.
+- 4.19 rad/s: only the 40 rpm.
+- 314 rad/s: electrical: divide by 3.
+
+**All views in one table**
+
+| who looks at | from the stator | from the rotor |
+|---|---|---|
+| stator field | 1000 | 40 |
+| rotor field | 1000 | 40 |
+| rotor | 960 | 0 |
+
+So the two fields stand still to each other: only then they make a steady torque ✓. This is true for **every** machine that gives an average torque.
+
+**Relative speed of rotor field to stator field:** 0: the MCQ''s favourite.
+
+**At standstill:** 1000 and 1000. In generator action (1040 rpm): rotor field runs backward on the rotor with 40: again 1000.
+
+**Rotor currents:** 2 Hz in 6 poles: 120 · 2/6 = 40 rpm ✓ second way.
 :::remember **N + sN_s = N_s, always.**
 ```
 
@@ -17493,6 +17805,20 @@ $1500 \div 7 = 214.3$ rpm
 :::step Direction: $7 = 6(1) + 1$
 forward
 :::answer $\ans{5\text{th}: 300\ \text{rpm backward};\ 7\text{th}: 214.3\ \text{rpm forward}}$
+:::more **Smaller wheels in the clock:** the finer the pattern, the slower it creeps.
+
+**Wrong turns**
+- 5 × 1500 = 7500: time harmonic and space harmonic mixed: a **time** 5th (250 Hz in the supply) turns at 7500 rpm backward.
+- Both forward.
+- 3rd asked: triplen: the three phases cancel: no field.
+
+**Crawling:** below 214 rpm the 7th pulls like a little motor of its own: a loaded motor can hang at about 214 rpm (slip 0.857) and never reach full speed. The 5th brakes, then crosses at −300.
+
+**Slip with respect to the harmonics at 1440 rpm:** 5th: (−300 − 1440)/(−300) = 5.8; 7th: (214 − 1440)/214 = −5.7: works as generator = brake.
+
+**Cures:** 5/6 pitch, distribution, skewed rotor bars, good slot numbers.
+
+**Memory line:** 5, 11, 17 against; 7, 13, 19 with; 3, 9, 15 none.
 :::remember **N_s/n; 6k − 1 back, 6k + 1 forward.**
 ```
 
@@ -17893,6 +18219,29 @@ $(1500 - 1470) \div 1500 = 30 \div 1500 = 0.02$
 :::step $\fx{f_r = sf}$
 $0.02 \times 50 = 1$ Hz
 :::answer $\ans{s = 0.02,\ f_r = 1\ \text{Hz}}$. Sense check: a full-load rotor frequency of 1 to 3 Hz is normal.
+:::more **A runner a little behind the pacemaker:** what you feel is only the gap.
+
+**Wrong turns**
+- s = 30/1470 = 0.0204: divided by rotor speed.
+- f_r = 49 Hz.
+- s = 2 rpm: no unit.
+
+**Second way:** 30 rpm behind with 2 pole pairs: 30/60 · 2 = 1 cycle per second ✓.
+
+**Range**
+
+| state | s | f_r |
+|---|---|---|
+| standstill | 1 | 50 |
+| full load | 0.02 to 0.05 | 1 to 2.5 |
+| no load | 0.001 | 0.05 |
+| synchronous | 0 | 0: no torque |
+
+**Can one see it?** Yes: a needle ammeter in a slip-ring rotor swings slowly: count the swings: 60 per minute here: old way to measure slip.
+
+**Iron loss in the rotor** at 1 Hz: nothing: therefore only the stator core counts at running.
+
+**Doubling the load:** slip about double: 0.04, 1440 rpm.
 :::remember **s = (N_s − N)/N_s, f_r = sf.**
 ```
 
@@ -17910,6 +18259,22 @@ $1.2 \div 30 = 0.04$
 :::step $\fx{N = N_s(1 - s)}$
 $600 \times 0.96 = 576$ rpm
 :::answer $\ans{576\ \text{rpm}}$. Sense check: a little below 600 rpm, as it must be.
+:::more **A new clock in the factory:** the old times no longer hold.
+
+**Wrong turns**
+- s = 1.2/50 = 0.024: 586 rpm.
+- N = 1000 · 0.96.
+- 1.2 Hz subtracted from the speed directly: 598.8.
+
+**Second way:** rotor turns with (30 − 1.2) = 28.8 Hz electrical: 120 · 28.8/6 = 576 ✓: the neatest path: f_mech = f − f_r.
+
+**With constant V/f** the slip **speed** (24 rpm) for a given torque stays the same at every frequency: at 50 Hz: 976 rpm, at 30: 576, at 10: 176. So speed curves are parallel: basis of drives.
+
+**Efficiency limit:** 1 − 0.04 = 96%; with 10 Hz: 1.2/10 = 12% slip: 88%: slow running is less efficient.
+
+**Voltage at 30 Hz:** 415 · 0.6 = 249 V.
+
+**Regenerative:** the drive lowers f to 27 Hz: the rotor (576) is suddenly faster than the field (540): s = −0.067: brakes and gives power back.
 :::remember **s = f_r/f with the actual f.**
 ```
 
@@ -17949,6 +18314,22 @@ $19.6$ A
 :::step $\cos\phi_2 = 0.2 \div 0.204$
 $0.98$
 :::answer $\ans{(a)\ 98\ \text{A at pf } 0.20;\ (b)\ 19.6\ \text{A at pf } 0.98}$. At start: five times the current, almost all of it lagging. Running: a modest current, nearly in phase with its emf.
+:::more **Cycling up from standstill in top gear:** much effort, little drive.
+
+**Wrong turns**
+- X₂ = 1 Ω also at s = 0.04.
+- E₂ not multiplied by s: 490 A.
+- pf at start "good, since the current is large".
+
+**(b) finished:** Z = 0.204 Ω, I = 19.6 A, pf 0.98.
+
+**Second way:** divide all by s: I = E₂/√((R₂/s)² + X₂²) = 100/√(25 + 1) = 19.6 ✓: this trick makes the equivalent circuit.
+
+**Torque compare:** I² R₂/s: start 98² · 0.2 = 1921; running 19.6² · 5 = 1923: equal! Five times the current for the same torque: this is the whole weakness of the cage motor''s start.
+
+**With 0.8 Ω added:** start: I = 100/√(1 + 1) = 70.7 A, 70.7² · 1 = 5000: more torque with less current ✓ slip rings.
+
+**Best torque** at R₂ = X₂: exactly this point.
 :::remember **I₂ = sE₂/√(R₂² + (sX₂)²).**
 ```
 
@@ -17991,6 +18372,24 @@ $s = 1.96$
 :::step $\fx{f_r = sf}$
 $1.96\times50 = 98$ Hz
 :::answer $\ans{s = 1.96,\ f_r = 98\ \text{Hz}}$. Between 1 and 2, so braking. The rotor currents are huge, so plugging is used only for short, sharp stops.
+:::more **Jumping on a belt that suddenly runs backward.**
+
+**Wrong turns**
+- s = 0.96 or 0.04.
+- s = −1.96.
+- 48 Hz.
+
+**Quick:** 2 − 0.04 = 1.96 ✓.
+
+**Rotor voltage:** 1.96 · E₂: twice the standstill value: insulation of slip-ring rotors is stressed.
+
+**Where does the energy go?** Air-gap power comes in from the grid **and** the kinetic energy of the shaft: both end in the rotor copper: P_cu2 = sP_g. Stopping by plugging heats the rotor with **three times** the stored energy; dc braking only once. Three starts or stops by plugging in a row can burn a cage.
+
+**Do not forget to switch off** at zero speed, or it runs up backward: a zero-speed relay.
+
+**In crane practice:** lowering a heavy load with s > 1 and large rotor resistance: also "plugging", but steady.
+
+**Compare names:** s < 0 generator, 0 to 1 motor, > 1 brake.
 :::remember **Plugging: s = 2 − s_old.**
 ```
 
@@ -18010,6 +18409,24 @@ $s = -0.04$
 :::step $\fx{N = N_s(1 - s)}$, and $1 - (-0.04) = 1.04$
 $1000 \times 1.04 = 1040$ rpm
 :::answer $\ans{1040\ \text{rpm}}$ (above synchronous speed, as a generator must be). The rotor frequency alone only gives the **size** of the slip; the word "generator" gives its sign.
+:::more **A child running down a hill faster than the escort:** now it pulls the escort.
+
+**Wrong turns**
+- 960: motor.
+- N_s taken as 1040.
+- "Frequency 52 Hz": the grid keeps 50.
+
+**Power directions:** shaft gives P_m; P_g = P_m/(1 − s) = P_m/1.04 goes to the stator; the difference (0.04 P_g) heats the rotor.
+
+**Example with 100 kW at the shaft:** P_g = 96.2 kW, rotor loss 3.85 kW.
+
+**What does it need?** Magnetising VARs from the grid or capacitors: it cannot make its own. Alone on an island it needs a capacitor bank ("self-excited").
+
+**Wind turbines:** first types were just this: cage machine at 1010 to 1020 rpm. Later the DFIG: rotor fed with slip frequency: speed free by ±30%.
+
+**The word decides:** "generator", "driven by a turbine", "above synchronous": all mean minus.
+
+**If the text said only "f_r = 2 Hz"**: two answers: 960 and 1040.
 :::remember **N = N_s(1 + |s|).**
 ```
 
@@ -18083,6 +18500,22 @@ $75 \div 1500 = 0.05$
 :::step Input = air-gap power (no stator loss); output = $P_m$ (no rotational loss). So $\fx{\eta = P_m/P_g = 1 - s}$
 $1 - 0.05 = 0.95$
 :::answer $\ans{95\ \%}$
+:::more **A toll at the gate:** of each 100 rupees the rotor keeps 5.
+
+**Wrong turns**
+- 1425/1500 not seen: the ratio is directly the answer ✓.
+- 5%.
+- 1/(1 + s) = 95.2%.
+
+**So for every real motor:** η < N/N_s: a seller who promises 97% at 1425 rpm lies.
+
+**What follows for design?** High efficiency = small slip = small rotor resistance; but then the starting torque is weak: deep bars and double cage give both.
+
+**Slip control by rotor resistance** at half speed: at most 50%: half the power in the resistors: why it died out in favour of inverters.
+
+**The same law elsewhere:** fluid coupling, eddy current clutch, car clutch while slipping: η = output speed/input speed. Torque goes through, the speed difference becomes heat.
+
+**With other losses:** e.g. stator 5%, friction 1%: 0.95 · 0.95 · 0.99 = 89%.
 :::remember **η can never be above 1 − s.**
 ```
 
@@ -18108,6 +18541,24 @@ $157.08$ rad/s
 :::step $\fx{T = P_g/\omega_s}$
 $24\,000 \div 157.08 = 152.8$ N·m
 :::answer $\ans{\eta = 90.2\ \%,\ T = 152.8\ \text{N·m}}$. Check the torque the other way: $P_m/\omega = 23\,040 \div (1440\times2\pi\div60) = 23\,040 \div 150.80 = 152.8$ N·m. The same, as it must be.
+:::more **A walk down the stairs with a basket of 25 apples:** on each step a few fall out.
+
+**Wrong turns**
+- Slip taken of the 25 kW: 1 kW.
+- T with rotor speed and P_g: 159.2.
+- Friction taken off before the rotor copper.
+
+**Second way for T:** P_m/ω = 23,040/150.8 = 152.8 ✓: always equal to P_g/ω_s: a good check.
+
+**Shaft torque:** 22,540/150.8 = 149.5 N·m: 3.3 lost by friction. Read the word: "developed" or "shaft".
+
+**The order in one line:** P_g : P_cu2 : P_m = 1 : s : (1 − s) = 24 : 0.96 : 23.04 ✓.
+
+**Where is the core loss?** Within the "stator losses".
+
+**Current:** at pf 0.85: 25,000/(1.732 · 415 · 0.85) = 40.9 A.
+
+**Temperature:** 2.46 kW of heat must go out through the frame: like two room heaters: the fan is not decoration.
 :::remember **P_g : P_cu2 : P_m = 1 : s : 1 − s. T = P_g/ω_s.**
 ```
 
@@ -18129,6 +18580,21 @@ $100.53$ rad/s
 :::step $\fx{P = T\omega}$
 $100 \times 100.53 = 10\,053$ W
 :::answer $\ans{10.05\ \text{kW}}$. With **shaft** torque, use the **rotor** speed, not $N_s$. (Using $N_s$ would give $100\times104.72 = 10.47$ kW, the trap answer.)
+:::more **A shaft knows only its own speed.**
+
+**Wrong turns**
+- 10.47 kW: N_s.
+- 120 cycles taken as Hz.
+- Slip = 120/1000.
+
+**When which speed?**
+- Air-gap power with **developed** torque: ω_s.
+- Mechanical power (developed or shaft) with torque: ω of the rotor.
+Both exist because the torque is the same on both sides of the gap, but the speeds are not: difference = rotor heat.
+
+**Continue:** with friction torque 2 N·m: developed 102 N·m: P_g = 102 · 104.72 = 10.68 kW; rotor copper 0.427 kW. With stator losses 0.8 kW: input 11.48 kW, η = 87.6%: this is the full classical question (Nagrath).
+
+**"Cycles per minute"** is an old exam costume for slip frequency. Others: "the ammeter needle makes 40 swings in 30 s"; "a stroboscope shows the rotor going back 40 turns a minute" = slip speed 40 rpm ✓.
 :::remember **P_out = T_shaft · ω, not ω_s.**
 ```
 
@@ -18154,6 +18620,22 @@ $995 - 960 = 35$ rpm
 :::step $\fx{(N_{nl} - N_{fl})/N_{fl} \times 100}$
 $35 \div 960 \times 100 = 3.65\ \%$
 :::answer $\ans{3.65\ \%}$. Divide by the **full-load** speed, not the no-load speed (that would give 3.52 %).
+:::more **How much does the horse slow down when the cart is loaded?**
+
+**Wrong turns**
+- 3.5%: difference of slips: near, but not asked.
+- Divided by 1000.
+- 995 forgotten: 40/960 = 4.17%.
+
+**Second way:** (s_fl − s_nl)/(1 − s_fl) = 0.035/0.96 = 3.65% ✓.
+
+**What is good?** Small for pumps, lathes; but a **large** one (8 to 13%) is wanted with a flywheel: presses, rolling mills: the motor yields at the blow and lets the flywheel work.
+
+**Compare:** synchronous motor 0%; dc shunt 5 to 10%; dc series: extremely large.
+
+**Always over full load:** also in voltage regulation of alternators and transformers: (no load − full load)/full load ✓ one definition for all.
+
+**Rotor resistance doubled:** both slips double: 1% and 8%: regulation 7.6%.
 :::remember **Below = full-load speed.**
 ```
 
@@ -18379,6 +18861,24 @@ $0.5 \div 0.04 = 12.5\ \Omega$
 :::step Share lost in copper $= R_2'' \div (R_2''/s)$
 $0.5 \div 12.5 = 0.04$
 :::answer $\ans{12\ \Omega;\ 4\ \%}$ of the air-gap power is rotor copper loss, which is just $s$, as expected.
+:::more **An actor plays the load:** a resistor that warms up exactly as much as the shaft would work.
+
+**Wrong turns**
+- 0.5/0.04 = 12.5 called the load.
+- R₂(1 − s) = 0.48.
+- 0.5 added twice.
+
+**Check:** 12 + 0.5 = 12.5 ✓.
+
+**At other slips:** s = 1: load resistance 0: short circuit: starting; s = 0.5: 0.5 Ω; s → 0: infinite: open: no load. So the one resistor tells the motor''s whole life.
+
+**Negative slip:** −0.04: −13 Ω: a negative resistor gives power: generator ✓.
+
+**Plugging 1.96:** −0.245 Ω: takes shaft power, turns it to heat.
+
+**Watt with 17.4 A:** per phase: 151 W copper, 3633 W load.
+
+**Same as a transformer** with a resistive load: therefore its test methods, its regulation and its phasor diagram carry over. That is the reason for this trick.
 :::remember **R₂(1 − s)/s = load, R₂ = copper, together R₂/s.**
 ```
 
@@ -18456,6 +18956,25 @@ $230.9$ V
 :::step $X_m = V_{ph}/I_m$
 $230.9 \div 5.94 = 38.9\ \Omega$
 :::answer $\ans{396\ \text{W};\ 0.144\ \text{lagging};\ 38.9\ \Omega}$. Sense check: a no-load pf of about 0.1 to 0.2 is exactly what the air gap leads us to expect.
+:::more **A car on the stand with running engine:** what it drinks, it drinks for itself.
+
+**Wrong turns**
+- V/√3 forgotten in X_m.
+- 36 · 0.5 = 18 W: for one phase.
+- Friction left inside "core loss": 546 W.
+- pf cosine used for X_m: need the across part.
+
+**Finished:** I_m = 6 · 0.99 = 5.94 A: X_m = 230.9/5.94 = 38.9 Ω.
+
+**How is friction separated?** Lower the voltage step by step, plot P against V², draw the line back to V = 0: what is left there is friction ✓.
+
+**Compare with a transformer:** 6 A of 20 A = 30%; transformer 3%: the gap.
+
+**The pf of 0.144** is why empty running motors are bad for the factory''s bill.
+
+**Rotor copper at no load:** none (s ≈ 0).
+
+**More exact:** voltage behind X₁: X_m = 38.9 − 1.35 = 37.5: books differ; GATE usually says which.
 :::remember **Core = P₀ − copper − friction.** pf 0.1 to 0.2.
 ```
 
@@ -18479,6 +18998,25 @@ $7.333$
 :::step $X_1 + X_2'' = \sqrt{7.333}$
 $2.708\ \Omega$
 :::answer $\ans{R_2'' = 0.5\ \Omega,\ X_1 + X_2'' = 2.708\ \Omega}$ (so $X_1 = X_2'' = 1.354\ \Omega$). We use this motor again below.
+:::more **Hold the wheel and feel how hard the engine pushes.**
+
+**Wrong turns**
+- 100/20 = 5 Ω.
+- P/I² = 3 Ω: three phases at once.
+- R₂′ = 1 Ω: R₁ not taken off.
+- X = Z − R = 1.89.
+
+**In delta** the phase values: V = 100, I = 11.55: Z = 8.66 = 3 × 2.887 ✓: star value is a third: torque and powers are the same if one keeps to one picture.
+
+**What may be neglected?** The magnetising branch (39 Ω beside 1.4) and core loss at 100 V.
+
+**At full voltage:** 80 A = 4 times: example 9 ✓.
+
+**Small trap in practice:** the rotor at 50 Hz shows a higher resistance than at 2 Hz (skin effect in bars): so the test is often made at a lower frequency (15 Hz).
+
+**Split of X:** class A, D and wound: half and half; B: 0.4 : 0.6; C: 0.3 : 0.7.
+
+**Order:** dc test (R₁), no load, blocked rotor: the three together give the whole circuit.
 :::remember **R = P/3I², Z = V/I, X by Pythagoras.** Phase voltage!
 ```
 
@@ -18542,6 +19080,23 @@ $157.08$ rad/s
 :::step $T = P_g/\omega_s$
 $11\,340 \div 157.08 = 72.2$ N·m
 :::answer $\ans{I_2'' = 17.4\ \text{A},\ T = 72.2\ \text{N·m}}$. Sense check: mechanical output $= (1 - s)P_g = 0.96\times11.34 = 10.9$ kW, a sensible rating for a motor drawing about 20 A at 400 V.
+:::more **One loop, one current, and the watts that cross the air.**
+
+**Wrong turns**
+- 400 V used: 30 A.
+- P with 0.5 Ω instead of 12.5: only copper.
+- 3 forgotten.
+- ω = 150.8.
+
+**Compact formula:** T = 3V²(R₂/s)/(ω_s[(R₁ + R₂/s)² + X²]) = 3 · 53,315 · 12.5/(157.08 · 176.33) = 72.2 ✓.
+
+**For small slips roughly:** X and R₁ left out: T ≈ 3V²s/(ω_sR₂) = 81: 13% too high: good as a rough check; shows T ~ s in the working part.
+
+**The line current** also has the magnetising 5.9 A: |17.4∠−11.8° + 5.94∠−90°| = 19.5 A: pf 0.87.
+
+**Efficiency:** in: 11.34 + stator copper 3 · 19.5² · 0.5 = 0.57 + core 0.4 = 12.31; out 10.89 − 0.15 = 10.74: 87% ✓ a normal 10 kW motor.
+
+**The thread** through examples 2 to 9: one machine, all questions.
 :::remember **T = 3I²(R₂/s)/ω_s.**
 ```
 
@@ -18639,6 +19194,24 @@ $24\,577$ W (this is the largest air-gap power)
 :::step Divide by $\omega_s$
 $24\,577 \div 157.08 = 156.5$ N·m
 :::answer $\ans{s_m = 0.18,\ T_{max} = 156.5\ \text{N·m}}$, about 2.2 times the torque at $s = 0.04$ (72.2 N·m). A breakdown torque of 2 to 2.5 times full-load torque is typical.
+:::more **Tuning again:** the best power goes to the load that equals what stands before it.
+
+**Wrong turns**
+- s_m = R₂/X₂ with 1.354: 0.37: stator left out.
+- T_max formula 3V²/(2ω_sX) = 188: stator resistance ignored: 20% too much.
+- R₂ put into T_max.
+
+**Maximum power transfer theorem:** R₂/s = |Z₁| ✓: the same as "resistive load on a complex source": ac-power lesson.
+
+**If R₂ is doubled:** s_m = 0.36, T_max the same 156.5; only the place moves ✓ the most asked fact about this machine.
+
+**Speed at breakdown:** 1500 · 0.818 = 1228 rpm.
+
+**As generator:** T_max = 3V²/(2ω_s(Z₁ − R₁)) = 226: larger: because R₁ changes side.
+
+**Frequency lower with V/f constant:** X shrinks, R₁ stays: T_max falls at low speed: therefore the "voltage boost" in drives.
+
+**V²:** at 90% voltage: 127 N·m.
 :::remember **s_m = R₂/√(R₁² + X²). T_max does not contain R₂.**
 ```
 
@@ -18683,6 +19256,30 @@ $1.04$
 :::step Divide
 $0.4 \div 1.04 = 0.385$
 :::answer $\ans{s_m = 0.2;\ T_{st} = 38.5\ \%\ \text{of}\ T_{max}}$. For maximum torque at start, make the rotor resistance equal $X_2 = 0.5\ \Omega$: add $0.4\ \Omega$ externally (slip-ring motor only).
+:::more **One number, the whole curve:** as a face can be drawn from a few lines.
+
+**Wrong turns**
+- T_st/T_max = s_m = 0.2.
+- 2 · 0.2/(1 + 0.2).
+- Added resistance 0.5: total, not extra: extra 0.4 ✓.
+
+**From the ratio back to s_m:** T_st = ½T_max: s_m² − 4s_m + 1 = 0: 0.268: a frequent exam question ("the smaller root").
+
+**Table**
+
+| s_m | T_st/T_max |
+|---|---|
+| 0.1 | 0.198 |
+| 0.2 | 0.385 |
+| 0.5 | 0.8 |
+| 1 | 1 |
+| 2 | 0.8 |
+
+So too much rotor resistance makes it worse again ✓.
+
+**When is it valid?** Stator impedance neglected. With it: factor from the full formula.
+
+**Lift and crane motors:** started with s_m = 1: full pull from the first moment, resistances cut out step by step.
 :::remember **T_st/T_max = 2s_m/(1 + s_m²).**
 ```
 
@@ -18698,6 +19295,21 @@ $0.0025 + 0.04 = 0.0425$
 :::step Divide
 $0.02 \div 0.0425 = 0.47$
 :::answer $\ans{T_{fl} = 0.47\,T_{max}}$, so the motor can take a sudden overload of about twice full-load torque before it stalls.
+:::more **A rope that can carry double:** the reserve before it breaks.
+
+**Wrong turns**
+- 0.05/0.2 = 0.25: the straight line drawn to the top: too steep? No: the line at the origin has the slope 2/s_m: gives 0.5 ✓ a quick estimate.
+- T_max/T_fl = 0.47.
+
+**Second way:** s/s_m = ¼: 2/(¼ + 4) = 0.47 ✓.
+
+**Overload capacity:** 2.1. Standards ask for at least 1.6.
+
+**The other slip with the same torque:** s = s_m²/s = 0.8: on the unstable side: 200 rpm (for N_s = 1000): the motor could balance there, but not stay.
+
+**Starting torque in full-load units:** 0.385/0.47 = 0.82: not enough to start at full load: needs more rotor resistance or a double cage.
+
+**With voltage 80%:** T_max 0.64: still above 0.47: it survives; slip rises to about 0.09: more current, hotter.
 :::remember **T/T_max = 2/(s/s_m + s_m/s).**
 ```
 
@@ -18713,6 +19325,22 @@ $0.64 \times 250 = 160$ N·m
 :::step $s_m = R_2/X_2$ has no $V$ in it
 unchanged
 :::answer $\ans{160\ \text{N·m}}$; the slip at maximum torque stays the same.
+:::more **A swimmer in thinner water:** less grip and less push at once.
+
+**Wrong turns**
+- 200 N·m: V instead of V².
+- 50 or 0.04 · 250.
+- s_m smaller.
+
+**What does the load say?** If full load is 120 N·m: margin was 2.08, now 1.33. At a dip to 69% (0.48): stall. So: V_min = √(120/250) = 0.69: a favourite follow-up.
+
+**Slip under the same load:** in the straight part s ∝ 1/V²: 0.04 → 0.0625; rotor current 1/V: +25%; rotor copper +56%: motors burn at **low** voltage, not only at high.
+
+**With frequency down too (V/f constant):** T_max stays.
+
+**Star instead of delta:** V/√3: torque a third ✓ the same rule.
+
+**In the grid:** at a dip all motors slow down, then draw more current together to recover: the voltage stays down: "voltage collapse" in summers with many air conditioners.
 :::remember **T ∝ V²; s_m unchanged.**
 ```
 
@@ -18751,6 +19379,31 @@ $9600$ W
 :::step $T_{st} = 9600 \div 157.08$
 $61.1$ N·m
 :::answer $\ans{I_{st} = 80\ \text{A},\ T_{st} = 61.1\ \text{N·m}}$. Compared with example 4, the motor takes $80/17.4 = 4.6$ times the running current but gives less torque (61 against 72 N·m): most of the starting current is lagging and does little useful work.
+:::more **A shout without result:** 80 A for less push than at full speed.
+
+**Wrong turns**
+- T with s = 0.04.
+- (R₁ + R₂) in the torque: 122.
+- 400 V: 139 A.
+
+**Compare with T_max:** 61.1/156.5 = 0.39; short formula with s_m = 0.182: 2 · 0.182/(1.033) = 0.352: a little off since R₁ is there.
+
+**Ways to start it**
+
+| way | line current | torque |
+|---|---|---|
+| direct | 80 A | 61 |
+| star-delta (delta motor) | ⅓ | ⅓ |
+| autotransformer 70% | 49% | 49% |
+| stator resistor to 70% | 70% | 49% |
+
+So the autotransformer is better than the resistor: current falls with the square, too ✓.
+
+**With slip rings:** 2.25 Ω added: torque at the maximum (156), current down to 55 A.
+
+**pf at start:** 1/2.887 = 0.35.
+
+**Duration matters:** a fan with great inertia: 10 s of 80 A: fuse and relay must bear it.
 :::remember **Start: I = V/Z, T = 3I²R₂/ω_s.**
 ```
 
@@ -19157,6 +19810,22 @@ $0.04\times50 = 2$ Hz
 :::step Backward-field rotor frequency $= (2 - s)f$
 $1.96 \times 50 = 98$ Hz
 :::answer $\ans{s = 0.04,\ s_b = 1.96;\ 2\ \text{Hz and}\ 98\ \text{Hz}}$. Sense check: the two frequencies add up to $2f = 100$ Hz, always.
+:::more **One man between two escalators, one up, one down.**
+
+**Wrong turns**
+- s_b = −0.04 or 1.04.
+- 50 Hz for the backward.
+- N_b = +1000.
+
+**Slip from the backward field:** (−1000 − 960)/(−1000) = 1.96 ✓.
+
+**Consequences:** the 98 Hz currents: extra heat, a hum with 100 Hz, torque that beats. Therefore a single-phase motor is about 1.5 times larger than the three-phase one of the same power, with efficiency 60 to 70%.
+
+**At standstill:** both slips 1: both pulls equal: no start ✓. A push by hand in **either** direction decides which way it runs: try it with an old fan (with care).
+
+**At synchronous speed:** forward 0, backward still brakes: so it can never reach even no-load near 1000: a bit lower than three-phase.
+
+**Which theory?** "Double revolving field": beating = two halves turning opposite ✓ cos · cos.
 :::remember **Forward s, backward 2 − s.**
 ```
 
@@ -19198,6 +19867,23 @@ $0.06$ N·m
 :::step $T_{net} = 2.29 - 0.06$
 $2.23$ N·m
 :::answer $\ans{T_f = 2.29,\ T_b = 0.06,\ T_{net} = 2.23\ \text{N·m}}$. The backward torque is small when running, but its rotor currents (at 98 Hz) still cause extra copper loss.
+:::more **A strong rower and a lame one facing backward.**
+
+**Wrong turns**
+- R₂/s = 80 Ω without the 2: twice too much.
+- s_b = 0.95.
+- Torques added.
+- ω with the rotor''s speed.
+
+**Output:** (P_f − P_b)(1 − s) = 350.8 · 0.95 = 333 W; T · ω = 2.23 · 149.2 = 333 ✓.
+
+**Rotor copper:** sP_f + (2 − s)P_b = 18 + 18 = 36 W: the weak backward field makes as much heat as the forward one! ✓ (equal I and equal R/2.)
+
+**The same current in both?** In the full circuit the magnetising branch splits it a bit: the forward impedance is much larger, so most of the voltage lies there: this is why the backward field is squeezed when running.
+
+**At start:** both 2 Ω: 18 W each: net 0 ✓.
+
+**GATE** gives sometimes only impedances Z_f and Z_b: then P_f = I² · Re Z_f.
 :::remember **T_net = (P_f − P_b)/ω_s.**
 ```
 
@@ -19270,6 +19956,29 @@ $0.423$
 :::step Divide
 $0.996 \div 0.423 = 2.36$
 :::answer $\ans{\text{about } 2.4 \text{ times}}$. (In real motors the capacitor also allows a larger auxiliary current, so the gain is even bigger: capacitor-start motors give 3 to 4.5 times full-load torque at start.)
+:::more **Pushing a merry-go-round:** two helpers side by side at the same moment only shake it; one after the other they turn it.
+
+**Wrong turns**
+- 85/25 = 3.4.
+- cos.
+- 60° difference: sin 60 = 0.866.
+
+**Table of types**
+
+| type | α | T_st/T_fl | used in |
+|---|---|---|---|
+| shaded pole | small | 0.3 to 0.5 | small fans |
+| split phase | 25° | 1.5 | grinders, blowers |
+| capacitor start | 80 to 90° | 3 to 4.5 | pumps, compressors |
+| permanent capacitor | about 90° running | 0.5 to 1 | ceiling fans |
+
+**At exactly 90° and equal ampere-turns:** a true round field: quiet as a three-phase motor.
+
+**The winding''s space angle** is 90° electrical anyway; α is the **time** angle.
+
+**Turning it round:** exchange the ends of **one** winding.
+
+**If the centrifugal switch stays closed:** the start winding burns; if it stays open: the motor only hums.
 :::remember **T_st ∝ sin α.**
 ```
 
@@ -19289,6 +19998,21 @@ $314.16\times20.77 = 6525$
 :::step $C = 1 \div 6525$
 $153\times10^{-6}$ F
 :::answer $\ans{C \approx 153\ \mu\text{F}}$. Starting capacitors are large (often 100 to 400 µF), so a cheap electrolytic type rated for short duty is used.
+:::more **One comes an hour late, so the other must come early** to keep the distance.
+
+**Wrong turns**
+- Branch in resonance (X_C = 15): 0° to the voltage: only 60° apart: 212 µF.
+- X_C = 5.77 alone: 552 µF.
+- 90° lead aimed at: impossible with R.
+- tan 60°.
+
+**Check:** Z = 10 − j5.77: angle −30°: current +30° ✓; 30 + 60 = 90.
+
+**With 230 V:** I_a = 230/11.55 = 19.9 A; capacitor voltage 19.9 · 20.77 = 413 V: above the supply: rating!
+
+**Greatest torque per ampere of the line** is a different condition (a bit larger C): Nagrath and GATE have both: read what is wanted: "90° apart" or "maximum torque".
+
+**With half of the C** (76 µF): X_C = 41.5: angle 69°: 129° apart: sin = 0.78, and less current: weak: the well-known sign of an old, dried-out capacitor: the fan must be pushed by hand.
 :::remember **X_C = X_L + R tan 30°.**
 ```
 

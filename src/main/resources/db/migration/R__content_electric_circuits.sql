@@ -15926,7 +15926,7 @@ $10\sqrt2/\sqrt2 = 10\ \text{A}$
 
 **Rules for turning:** −cos x = cos(x ± 180°); −sin x = cos(x + 90°); sin x = cos(x − 90°).
 
-**Choose either** sine or cosine as the base, but only one per question: GATE 2011 mixed them on purpose.
+**Choose either** sine or cosine as the base, but only one per question: questions mix them on purpose.
 
 **With sine as reference:** v = 100√2 sin(ωt + 90°): V = 100∠90°, I = 10∠45°: again 45° behind ✓: the difference is what counts.
 :::remember **sin x = cos(x − 90°). Phasor length = rms.**
@@ -17528,6 +17528,24 @@ $\omega_0 = 1/10^{-3} = 1000$ rad/s
 :::step $f_0 = \omega_0/2\pi = 1000/6.283$
 $f_0 = 159.2$ Hz
 :::answer $\ans{\omega_0 = 1000\ \text{rad/s},\ f_0 \approx 159\ \text{Hz}}$. Sense check: at 1000 rad/s, $X_L = 1000\times0.1 = 100\ \Omega$ and $X_C = 1/(1000\times10^{-5}) = 100\ \Omega$, equal ✓. $R = 10\ \Omega$ played no part.
+:::more **A child on a swing:** the swing itself decides the rhythm, not how hard the air brakes it.
+
+**Wrong turns**
+- R put into the formula: R changes only how high the peak is.
+- 1/LC = 10⁶ given as ω₀: the root is missing.
+- 1000 Hz: rad/s and Hz mixed up.
+- 10 µF typed as 10 × 10⁻³: 5 Hz.
+
+**Second way, by equal reactances:** ωL = 1/(ωC). Put in 1000: 100 Ω and 100 Ω ✓. This is also the quickest test of a finished answer.
+
+**Change one thing**
+- C four times: ω₀ half (root!).
+- L and C both doubled: ω₀ half.
+- R doubled: no change of ω₀; Q goes from 10 to 5.
+
+**Quick form for the exam:** f₀ = 159/√(LC) with L in mH and C in mF, or f₀ = 5033/√(LC) with mH and µF: √(100 × 10) = 31.6, 5033/31.6 = 159 ✓.
+
+**Where it is met:** a radio is tuned by turning C; a filter for the 5th harmonic is an L and a C chosen for 250 Hz.
 :::remember **ω₀ = 1/√(LC).** R does not matter for it.
 ```
 
@@ -17546,6 +17564,20 @@ $9869.6$
 :::step $C = 1/9869.6$
 $1.013\times10^{-4}$ F
 :::answer $\ans{C \approx 101\ \mu\text{F}}$. Sense check: $X_L = 314.16\times0.1 = 31.4\ \Omega$ and $X_C = 1/(314.16\times101.3\times10^{-6}) = 31.4\ \Omega$ ✓.
+:::more **Tuning a guitar string:** the note is given, so you turn the peg until it fits.
+
+**Wrong turns**
+- ω = 50 put in: C = 4000 µF. Always 2πf first.
+- C = 1/(ωL) = 31.8 mF: the square is forgotten.
+- 101 mF: the power of ten in 10⁻⁴ read wrongly: 1.013 × 10⁻⁴ = 101 µF.
+
+**Second way:** X_L = 31.4 Ω. The capacitor needs the same: C = 1/(314 × 31.4) = 101 µF ✓. Many find this easier, since each step has a meaning.
+
+**A number worth keeping:** at 50 Hz, LC = 1/98,696 = 10.13 × 10⁻⁶. So L in henry times C in µF is always about 10.13. For 0.1 H: 101 µF; for 1 H: 10.1 µF. One line in the exam.
+
+**Change one thing:** at 60 Hz C falls to 70 µF (÷ 1.44). At 100 Hz to 25 µF.
+
+**Where it is met:** series compensation of long lines must stay far away from this value; otherwise the line resonates with the generator.
 :::remember **C = 1/(ω²L).**
 ```
 
@@ -17636,6 +17668,20 @@ $10$
 :::step Check with $Q = \frac1R\sqrt{L/C}$: $L/C = 0.1/10^{-5}$
 $10^4$, $\sqrt{10^4} = 100$, $100/10 = 10$ ✓
 :::answer $\ans{I_0 = 1\ \text{A},\ V_L = V_C = 100\ \text{V},\ Q = 10}$. A 10 V supply puts 100 V across the coil and 100 V across the capacitor, ten times the supply, and still $V_R = 1\times10 = 10$ V $= V$ ✓.
+:::more **Two strong men pulling a rope against each other:** the rope hardly moves, but the pull in it is huge.
+
+**Wrong turns**
+- 10 V shared: V_L = 3.3 V. In ac the parts need not be smaller than the whole.
+- V_L + V_C = 200 V: they are opposite, so the sum is 0.
+- Z = 10 + 100 + 100 = 210 Ω.
+
+**Second way:** V_L = Q · V = 10 × 10 = 100 V: once Q is known, one step.
+
+**Energy view:** the coil stores ½ · 0.1 · (1.414)² = 0.1 J at most; per period the resistor takes 1² · 10 · 6.28 ms = 0.063 J. 2π · 0.1/0.063 = 10 = Q ✓. This is the meaning of Q: stored against lost.
+
+**Change one thing:** R = 5 Ω: I = 2 A, both voltages 200 V. The better the circuit, the more dangerous.
+
+**On 230 V:** the capacitor would see 2300 V. A meter reads across L and C together 0 V, and a hand on the middle point gets the 2300 V. Therefore the voltage rating is chosen with Q, not with the supply.
 :::remember **V_L = V_C = Q·V.** Dangerous for the capacitor.
 ```
 
@@ -17654,6 +17700,22 @@ $22\,600$, so $|Z| = 150.3\ \Omega$
 :::step $I = V/|Z| = 10/150.3$
 $0.0665$ A
 :::answer $\ans{I \approx 0.067\ \text{A, capacitive}}$, about one fifteenth of the 1 A at resonance. Halving the frequency cut the current by a factor of 15: that is how sharply a $Q = 10$ circuit picks its own rhythm.
+:::more **Pushing a swing at the wrong moments:** much effort, little movement.
+
+**Wrong turns**
+- I = 0.5 A: "half the frequency, half the current".
+- |Z| = 10 + 150 = 160 Ω: must be added at right angles.
+- X_C = 50 Ω too: when f falls, X_C **grows**.
+
+**Second way, by Q:** |Z|/R = √(1 + Q²(ω/ω₀ − ω₀/ω)²) = √(1 + 100 · 1.5²) = 15.03 ✓. This one formula gives every point of the curve.
+
+**The mirror point:** at ω = 2000 (double) X = 200 − 50 = +150 Ω: the same current, but inductive. The curve is symmetrical in ratios (½ and 2), not in distances (500 and 1500).
+
+**The angle:** tan⁻¹(150/10) = 86°, current leads.
+
+**A lower Q:** with R = 100 Ω the current would fall only from 0.1 A to 0.055 A: a flat hill picks badly.
+
+**In a radio:** this fall is what silences the neighbouring station.
 :::remember **Below: capacitive. Above: inductive.**
 ```
 
@@ -17743,6 +17805,20 @@ $15.9$ Hz
 :::step Check the geometric mean: $\omega_1\omega_2 = (a - b)(a + b) = a^2 - b^2$
 $1\,002\,500 - 2500 = 1\,000\,000 = \omega_0^2$ ✓
 :::answer $\ans{\omega_1 = 951\ \text{rad/s},\ \omega_2 = 1051\ \text{rad/s},\ BW = 100\ \text{rad/s} = 15.9\ \text{Hz}}$. Also $Q = \omega_0/BW = 1000/100 = 10$, the same as $\omega_0L/R$ ✓. The arithmetic mean $(951.25 + 1051.25)/2 = 1001.25$ is within 0.13 % of $\omega_0$, because $Q$ is high.
+:::more **The width of a mountain, measured where the power is half:** 70.7% of the current.
+
+**Wrong turns**
+- Measured at half of the **current**: wider: 173 rad/s.
+- BW = 100 Hz: it is rad/s; divide by 2π.
+- ω₁ = 950, ω₂ = 1050 exactly: good enough for Q = 10, but wrong for Q = 1.
+
+**Second way:** at the edges |X| = R. At 951: X = 95.1 − 105.1 = −10 Ω ✓. So "half-power" simply means "reactance equals resistance", the angle there is 45°, the pf 0.707.
+
+**For low Q (R = 100 Ω, Q = 1):** edges at 618 and 1618: far from symmetrical, but their product is still 10⁶ ✓.
+
+**Change one thing:** only C changed: BW stays R/L, though ω₀ moves. GATE asks this in words.
+
+**Energy view:** a circuit that loses little takes long to build up its swing and is choosy about the rhythm: long time and narrow band go together. The time constant of the swing is 2L/R = 20 ms.
 :::remember **BW = ω₀/Q = R/L.**
 ```
 
@@ -17755,6 +17831,22 @@ $20$
 :::step $V_L = QV = 20\times10$
 $200$ V
 :::answer $\ans{V_L = 200\ \text{V}}$, twenty times the supply. Sense check: a narrow 5 Hz band out of 100 Hz means a sharp, high-Q circuit, so a large magnification is expected ✓.
+:::more **From the slimness of the peak to its height.**
+
+**Wrong turns**
+- Q = 5/100.
+- V_L = 200/√2: the 10 V is already rms and so is the answer.
+- V_L = 10 V, "at resonance L and C cancel": they cancel each other, not themselves.
+
+**Do we need L, R, C?** No. The question gives only the two things that make Q. Whoever starts looking for L loses two minutes.
+
+**The edges:** about 97.5 and 102.5 Hz.
+
+**Change one thing:** the same coil with R doubled: band 10 Hz, Q = 10, V_L = 100 V.
+
+**If the question gave** V_L = 200 V and 10 V, f₀ = 100 Hz and asked the band: 100/20 = 5 Hz: the same line backwards.
+
+**How are such data measured?** With a signal generator and a voltmeter over R: find the top, go down on both sides to 0.707, read two frequencies. This is the "Q-meter" of the measurements paper: its voltmeter over C is marked directly in Q.
 :::remember **Q = f₀/BW, V_L = Q·V.**
 ```
 
@@ -17799,6 +17891,25 @@ $\dfrac{5}{240}$
 :::step Invert: $Q = 240/5$
 $48$
 :::answer $\ans{Q = 48}$. Sense check: 48 is below the smaller value 60 ✓. Adding the Q values (300) or averaging them (150) is the trap.
+:::more **Two leaks in one bucket:** the water runs out faster than through either alone.
+
+**Wrong turns**
+- 300: added.
+- 150: the mean.
+- 60: "the coil decides": nearly, but not the answer.
+- 120: root of the product.
+
+**Second way:** as parallel resistors: 60 · 240/300 = 48 ✓: the product over the sum.
+
+**Why do the losses add?** Same current I in both. Coil: R_L = X/60, capacitor: R_C = X/240, with the same X at resonance. Total R = X(1/60 + 1/240), so Q = X/R = 48 ✓.
+
+**In numbers:** X = 240 Ω: 4 Ω + 1 Ω = 5 Ω: 240/5 = 48.
+
+**What improves most?** A better coil: Q_L = 120 gives 80; a perfect capacitor gives only 60. Coils are nearly always the weak part: copper resistance and core losses.
+
+**With a load on top:** a third term, the "loaded Q": 1/Q = 1/48 + 1/Q_load.
+
+**In parallel circuits** the same rule holds.
 :::remember **1/Q = 1/Q_L + 1/Q_C: less than the smaller.**
 ```
 
@@ -17841,6 +17952,22 @@ $0.9375$, and $\sqrt{0.9375} = 0.9682$
 :::step $V_{C,\max} = QV/0.9682 = 20/0.9682$
 $20.66$ V
 :::answer $\ans{\omega_C \approx 935\ \text{rad/s},\ V_{C,\max} \approx 20.7\ \text{V}}$, against $QV = 20$ V at $\omega_0$. Also $\omega_L = 1000/0.9354 = 1069$ rad/s. With $Q = 2$ the shift is visible; with $Q = 10$ it would be only about 0.25 %.
+:::more **The echo is loudest slightly before the note itself:** two effects compete.
+
+**Wrong turns**
+- V_C max at ω₀: 20 V.
+- ω_C above ω₀: that is the coil''s voltage.
+- 1/(2Q²) = 0.25: Q not squared.
+
+**Why below?** V_C = I/(ωC). At ω₀ the current is at its flat top: a small step down costs almost no current, but 1/ω grows at once. So the product still rises a little. For the coil, V_L = IωL, the same thought goes upwards.
+
+**Check:** ω_C · ω_L = 935.4 · 1069 = 10⁶ = ω₀² ✓.
+
+**When does the peak vanish?** 1 − 1/(2Q²) = 0: Q = 0.707. Below this V_C falls right from dc: the flat "Butterworth" filter.
+
+**The control system twin:** ζ = 1/(2Q) = 0.25: resonant peak at ω_n√(1 − 2ζ²) = 935 and height 1/(2ζ√(1 − ζ²)) = 2.066 ✓: the very same formulas in the frequency-response chapter. Learn them once.
+
+**In practice** Q > 10: ignore the shift.
 :::remember **V_C peaks below ω₀, V_L above.**
 ```
 
@@ -18228,6 +18355,23 @@ $10$ ✓
 :::step $BW = 1/(RC) = 1/(1000\times10^{-6})$
 $1000$ rad/s
 :::answer $\ans{\omega_0 = 10^4\ \text{rad/s},\ V = 10\ \text{V},\ I_C = I_L = 100\ \text{mA},\ Q = 10,\ BW = 1000\ \text{rad/s}}$. A 10 mA supply keeps 100 mA swinging in the tank. Check: $\omega_0/BW = 10^4/1000 = 10 = Q$ ✓.
+:::more **Two children throwing a ball to each other:** nobody else has to supply balls, only replace the lost ones.
+
+**Wrong turns**
+- V = 10 mA × (R ∥ X_L ∥ X_C): X_L ∥ X_C is infinite at resonance, not 50 Ω.
+- Q = ω₀L/R = 0.1: the series formula. In parallel it is upside down.
+- I = 10 + 100 + 100 = 210 mA.
+- BW = R/L = 10⁵.
+
+**Which Q formula?** Think: is a large R good here? In parallel yes, since it takes little current: R must stand on top. In series R must be small: below.
+
+**Energy:** ½ · 10⁻⁶ · 14.14² = 0.1 mJ stored; loss per radian: 0.1 W/10⁴ = 0.01 mJ: Q = 10 ✓.
+
+**Change one thing:** R = 2 kΩ: V = 20 V, Q = 20, band 500. R taken away: with a true current source the voltage would grow without end.
+
+**Fed by a voltage source** instead: V fixed, and at resonance the line current is the **smallest**: 10 mA. "Rejector circuit".
+
+**Where it is met:** induction heating: the tank carries 1000 A, the inverter only 50.
 :::remember **Parallel: currents are magnified. Q = R√(C/L).**
 ```
 
@@ -18240,6 +18384,24 @@ $f_0 = 150\,000$ Hz
 :::step $Q = f_0/BW = 150\,000/600$
 $250$
 :::answer $\ans{Q = 250}$. A very narrow band (0.4 % of $f_0$), so a very selective circuit. The trap is dividing 150 by 600 and getting 0.25.
+:::more **How many slices fit into the cake?**
+
+**Wrong turns**
+- 0.25: 150/600.
+- 0.004: turned round: that is 1/Q.
+- 2π put in: both in Hz, so it cancels.
+
+**The edges:** 149.7 and 150.3 kHz.
+
+**What would it need?** Coil of 100 µH at 150 kHz: X = 94 Ω; series resistance 94/250 = 0.38 Ω: thick or stranded (Litz) wire.
+
+**Is Q the same for series and parallel?** The definition f₀/BW holds for each resonant thing: circuit, antenna, bridge, quartz (Q = 100,000), pendulum clock. That is why the question does not say which network it is.
+
+**How long does it ring?** About Q swings: 250 periods, 1.7 ms.
+
+**Change one thing:** a second loss source with Q = 250: total 125 and band 1200 Hz.
+
+**One mark, ten seconds:** just the units decide.
 :::remember **kHz into Hz before dividing.**
 ```
 
@@ -18288,6 +18450,25 @@ $100\ \Omega$
 :::step $Z = \dfrac{j100}{1 - 10} = \dfrac{j100}{-9}$
 $-j11.1\ \Omega$ (capacitive)
 :::answer $\ans{\omega_0 \approx 31\,600\ \text{rad/s};\ Z = +j11.1\ \Omega \text{ below},\ -j11.1\ \Omega \text{ above}}$. Below $\omega_0$ inductive, above capacitive, just as the curve shows ✓. (The two sizes match because $10^4$ and $10^5$ are the same factor, about 3.16, either side of $\omega_0$.)
+:::more **Two doors side by side:** the crowd goes through the easier one, and the circuit gets its character.
+
+**Wrong turns**
+- Series thinking: Z = j10 − j100 = −j90.
+- The sign of 1 − ω²LC ignored: +j11.1 both times.
+- At ω₀ Z = 0: no: infinite.
+
+**Second way, at 10⁴:** X_L = 10, X_C = 100. Coil current 10 times the capacitor''s; the difference is 9 parts of 10: Z a little **larger** than 10: 11.1 ✓. Surprise: the second door makes it harder, since its current runs backwards and is taken off.
+
+**At very low and high frequency:** coil = short, capacitor = short: Z goes to 0 at both ends and to infinity in the middle.
+
+**Table to remember**
+
+| | below ω₀ | above ω₀ |
+|---|---|---|
+| series | capacitive | inductive |
+| parallel | inductive | capacitive |
+
+**Where it is met:** power systems: capacitor bank and transformer form such a tank. If ω₀ lies on the 5th or 7th harmonic, a small harmonic current makes a large voltage.
 :::remember **Parallel: below inductive, above capacitive. The reverse of series.**
 ```
 
@@ -18354,6 +18535,22 @@ $\dfrac{0.25\times10^{-3}}{10^{-9}} = 2.5\times10^5\ \Omega$
 :::step Check by $Q^2R$: $Q = \omega_0L/R = 6.32\times10^6\times0.25\times10^{-3}/10$
 $Q = 1581/10 = 158$, and $158^2\times10 \approx 250\,000\ \Omega$ ✓
 :::answer $\ans{f_0 \approx 1\ \text{MHz},\ Z_D = 250\ \text{k}\Omega}$. A coil of only 10 Ω resistance makes a tank that looks like a quarter of a megohm to the supply at 1 MHz.
+:::more **A poor little 10 Ω that plays a quarter of a megohm.**
+
+**Wrong turns**
+- Z_D = R = 10 Ω: at resonance only R stays: true in series.
+- C = 100 pF typed as 10⁻¹¹.
+- Z = √(L/C) = 1581 Ω: that is the reactance of each branch.
+
+**Ladder of three numbers:** R = 10, X = 1581, Z_D = 250,000: each is Q = 158 times the one before ✓. That is the best way to hold it: X = QR, Z_D = QX.
+
+**Band:** f₀/Q = 6.4 kHz: just right for one medium wave station (about 9 to 10 kHz apart).
+
+**Change one thing:** C to 400 pF: f₀ halves to 0.5 MHz, Z_D falls to 62.5 kΩ. The usual tuning capacitor sweeps just this range: 500 to 1500 kHz.
+
+**Loaded** by the next stage with 250 kΩ: Z = 125 kΩ, Q = 79, band 12.7 kHz: selectivity lost. Therefore input stages have a high resistance.
+
+**When may R²/L² be left out?** Q > 10: error below 0.5%.
 :::remember **Z_D = L/CR.**
 ```
 
@@ -18378,6 +18575,22 @@ $0.0866$ A
 :::step Magnification $I_C/I = 0.0866/0.05$
 $1.73$, and the coil''s $Q = \omega_0L/R = 86.6/50 = 1.73$ ✓
 :::answer $\ans{\omega_0 = 8660\ \text{rad/s},\ Z_D = 200\ \Omega,\ I = 50\ \text{mA},\ I_C = 86.6\ \text{mA}}$. The resistance pulled $\omega_0$ down by 13 %. Check that resonance is possible: $\sqrt{L/C} = \sqrt{0.01/10^{-6}} = 100\ \Omega$, and $R = 50\ \Omega$ is below it ✓.
+:::more **A lame swing:** it moves slower, and it magnifies little.
+
+**Wrong turns**
+- ω₀ = 10⁴: only for good coils.
+- Z_D = L/CR with ω₀ = 10⁴ put somewhere: Z_D has no ω in it, always exact.
+- I_L = I_C: not here: coil current = 10/|50 + j86.6| = 0.1 A.
+
+**Triangle of currents:** coil 100 mA at −60°: across part 100 · sin 60° = 86.6 = I_C ✓, in-phase part 50 mA = line ✓. "Resonance" in parallel means just this: the across parts cancel.
+
+**Limit:** R > √(L/C) = 100 Ω: root negative: no resonance at any frequency; the circuit is always capacitive in its upper part. A likely question: "for which R is resonance impossible?"
+
+**Special case:** resistances in **both** branches equal to √(L/C): Z = √(L/C) at every frequency: resonant always. A famous MCQ.
+
+**Is this also the frequency of the largest Z?** Not exactly: for low Q the maximum lies a little higher; exam: unity pf is the definition.
+
+**Series twin** with the same parts: ω₀ = 10⁴ exactly, Q = 2.
 :::remember **ω₀² = 1/LC − R²/L².**
 ```
 
@@ -18705,6 +18918,24 @@ $325.3\times0.7071 = 230$ V
 :::answer
 $\ans{V_m \approx 325\text{ V}}$; at 45° the instant value happens to equal the RMS value, 230 V.
 Sense check: an insulator on a 230 V circuit must stand 325 V, not 230 V, because it sees the peak twice in every cycle.
+:::more **A person of "average mood" also has peaks.**
+
+**Wrong turns**
+- 230 taken as the peak: v = 163 V.
+- 45° read, but the calculator in radian mode with 45: 0.85.
+- 2.5 ms seen as a quarter period: that is 5 ms.
+
+**Second way:** 2.5 ms is ⅛ of 20 ms: 360°/8 = 45° ✓ without ω.
+
+**Why rms at 45°?** sin² is ½ there: the moment when the heating is just average.
+
+**Line to line:** 400 V rms: peak 566 V. Peak to peak of 230 V: 650 V.
+
+**Average over a half wave:** 0.9 × 230 = 207 V; over the whole period: 0.
+
+**Where the peak counts:** insulation, diode ratings (PIV), the dc behind a rectifier with capacitor: 325 V in every phone charger. Where rms counts: heat, fuses, cable size.
+
+**Change one thing:** v at 6 ms: 108°: 309 V. After 10 ms negative.
 :::remember **At 45° the sine is just at its rms value.**
 ```
 
@@ -18780,6 +19011,26 @@ $48/4 = 12$ W
 :::answer
 $\ans{V = 6.93\text{ V},\ V_{av} = 6\text{ V},\ \text{FF} = 1.155,\ P = 12\text{ W}}$.
 Sense check: 6.93 V lies between the average (6 V) and the peak (12 V), as an RMS value always does for such a wave ✓.
+:::more **A tent, a dome and a box of the same height:** the tent holds least, the box most.
+
+**Wrong turns**
+- 12/√2 = 8.49: sine formula.
+- 6²/4 = 9 W: the average used for power.
+- Average over the full period = 0: form factor endless: for the symmetrical wave the half cycle is meant.
+
+**Where does √3 come from?** The mean of x² from 0 to 1 is ⅓: ∫x²dx. The same ⅓ as for the sawtooth: the slope does not matter, only how evenly the values are visited ✓.
+
+**Table**
+
+| wave | rms | average | form factor | peak factor |
+|---|---|---|---|---|
+| sine | 0.707 | 0.637 | 1.11 | 1.414 |
+| triangle | 0.577 | 0.5 | 1.155 | 1.732 |
+| square | 1 | 1 | 1 | 1 |
+
+**A rectifier meter** (scaled with 1.11 for sine) shows here 6.66 V instead of 6.93: 3.9% low. GATE likes exactly this link.
+
+**Energy in 1 minute:** 720 J.
 :::remember **Sine √2, triangle √3, square 1.**
 ```
 
@@ -18795,6 +19046,22 @@ $10\times\sqrt{0.25} = 10\times0.5 = 5$ V
 $0.25\times10 = 2.5$ V
 :::answer
 $\ans{V = 5\text{ V},\ V_{av} = 2.5\text{ V}}$. The RMS is twice the average: short tall pulses heat far more than their average suggests.
+:::more **A cook who works one hour in four, but at full fire.**
+
+**Wrong turns**
+- rms = 2.5 V: mean taken.
+- 10/√2.
+- rms = D · V.
+
+**By heat:** in 1 Ω: 100 W for a quarter of the time: 25 W on average = 5²/1 ✓.
+
+**Form factor** 2 = 1/√D. For D = 1%: rms = 0.1, mean 0.01: factor 10: short pulses heat wires strongly in relation to the useful dc: the problem of rectifiers with large capacitors.
+
+**With a floor:** 10 V for 25% and 2 V for the rest: √(0.25 · 100 + 0.75 · 4) = √28 = 5.29 V: each part: value² × share of time, add, root. This "staircase" recipe solves all exam figures with steps.
+
+**Ripple (ac part):** √(25 − 6.25) = 4.33 V.
+
+**Where it is met:** choppers and PWM: output D·V_s, rms √D·V_s. The heater sees √D, the motor sees D.
 :::remember **rms = V√D, mean = V·D.**
 ```
 
@@ -18846,6 +19113,22 @@ $\sqrt{9 + 16} = \sqrt{25} = 5$ A
 $25\times2 = 50$ W
 :::answer
 $\ans{I = 5\text{ A},\ P = 50\text{ W}}$. Not $3 + 4 = 7$ A: the DC and the sine do not add directly.
+:::more **East and north steps:** 3 and 4 give 5, not 7.
+
+**Wrong turns**
+- 3 + 4 = 7 A: 98 W.
+- √(3² + 5.66²) = 6.4 A: peak left in.
+- 3 + 5.66 = 8.66 A: the highest instant value: right for the insulation, not for heat.
+
+**Why do they not mix?** In (3 + s)² the middle term 6s has the average zero ✓. The same for two sines of different frequency.
+
+**When does it fail?** Two sines of the **same** frequency: add as phasors first, then square.
+
+**Meters:** moving coil: 3 A (mean); moving iron or thermal: 5 A; rectifier type through a capacitor: 4 A. Three meters in series in one wire, three readings: a favourite GATE question.
+
+**Power split:** dc 18 W, ac 32 W ✓ 50.
+
+**Change one thing:** a further 5th harmonic of 2 A rms: √29 = 5.39 A.
 :::remember **√(DC² + rms²).** Turn the peak into rms first.
 ```
 
@@ -18867,6 +19150,20 @@ $0$ W
 $20 + 40 + 0 = 60$ W
 :::answer
 $\ans{P = 60\text{ W}}$. The third-harmonic current adds heating in the wires (it raises the RMS current) but carries no average power from this source.
+:::more **Dance partners:** only those of the same rhythm can dance together.
+
+**Wrong turns**
+- V_rms · I_rms: √500 · √(4 + 16 + 1.125) = 22.4 · 4.6 = 103 VA: that is S.
+- 2 + 4√2 taken with peaks: 80 W for the ac part (needs ½).
+- Third harmonic: 20 × 1.06.
+
+**Power factor here:** 60/103 = 0.58, although cos 60° = 0.5 and dc is "1": with harmonics pf is always P/S, not a cosine.
+
+**Why zero for different frequencies?** sin ωt · sin 3ωt is as often positive as negative over a period: area 0 ✓.
+
+**Rectifier link:** clean mains voltage, dirty current: only the first harmonic of the current brings power: P = V · I₁ · cos φ₁: the most used line of the power electronics chapter.
+
+**If the voltage had** a third harmonic of 2 V rms in phase: + 2 · 1.06 = 2.1 W more.
 :::remember **Pair them: DC with DC, 1st with 1st.**
 ```
 
@@ -18938,6 +19235,22 @@ $344 - 600 = -256$ W
 :::answer
 $\ans{P = 344\text{ W}}$. For part of each cycle $p$ is negative (down to −256 W): the load sends energy back.
 Sense check: forgetting the ½ gives 688 W, one of the wrong options.
+:::more **A tide with a net flow:** in and out, but on the whole more in.
+
+**Wrong turns**
+- 35° (45 − 10): the minus sign lost: 491 W.
+- 688 W: no ½.
+- One a sine, one a cosine: convert first. Not here.
+
+**Who lags?** Current −10°, voltage 45°: current is 55° behind: inductive.
+
+**Q:** 600 · sin 55° = 491 VAR. (The wrong 35° gives just this number for P: a planted option.)
+
+**How long is p negative?** For 55° of each 180°: 31% of the time.
+
+**The rhythm of p:** 100 Hz, twice the mains: therefore a single-phase motor hums and shakes. In three phases the three ripples cancel: constant power: the reason for three-phase machines.
+
+**The impedance:** 12 Ω at 55° = 6.88 + j9.83 Ω: P = ½ · 100 · 6.88 = 344 ✓ second way.
 :::remember **φ = difference of the two angles.**
 ```
 
@@ -18962,6 +19275,23 @@ $62.5\times0.8 = 50$ W
 :::answer
 $\ans{P = 50\text{ W}}$. The phase "100" of the current does not matter.
 Traps: $I^2|Z| = 62.5$ W uses the whole $Z$; $I_m^2R = 100$ W uses the peak.
+:::more **The spring and the brake:** only the brake gets warm.
+
+**Wrong turns**
+- 62.5 W: |Z|.
+- 100 W: peak².
+- 12.5 W: ½ · 25 · (4 − 3).
+- cos of 100: a decoy; it is even in radians, without a unit.
+
+**Q:** −½ · 25 · 3 = −37.5 VAR (capacitive); S = 62.5 ✓ 3-4-5 triangle.
+
+**From the voltage:** V_m = 25: P = ½ · 25² · 4/25 = 50 ✓: with V²: P = V²R/|Z|², not V²/R. This is the most common slip when voltage is given instead of current.
+
+**What is −j3 at ω = 314?** C = 1061 µF.
+
+**Change one thing:** −j3 replaced by +j3 or taken away while the current stays the same: P stays 50 W. If the **voltage** stays the same: 50 → 78 W when X is removed.
+
+**Rule:** series circuit → use I²R; parallel circuit → V²/R.
 :::remember **P = ½I_m²R.** The phase of the current does not matter.
 ```
 
@@ -19023,6 +19353,24 @@ $0.5\times0.03183\times529 = 8.42$ J
 $2\times314.16\times8.42 = 5290$ VAR ✓
 :::answer
 $\ans{I = 23\text{ A},\ P = 0,\ Q = 5290\text{ VAR}}$. 23 A flows in the wires and heats them, yet the coil uses no energy at all.
+:::more **Lending a book each week and getting it back:** nothing is used up, but the postman walks.
+
+**Wrong turns**
+- P = 5290 W.
+- Q = V · I · cos φ.
+- Energy ½LI² with the rms current: 8.42 J is the **average** stored; the peak is 16.8 J.
+
+**Three ways to Q:** VI = 5290, I²X = 5290, V²/X = 5290 ✓.
+
+**The bill:** a home meter counts only P: zero. A factory pays also for kVA or poor pf.
+
+**In the cable** with 0.2 Ω: 529 × 0.2 = 106 W lost for nothing.
+
+**A real coil** of 1 Ω: P = 529 W, pf 0.1.
+
+**With a capacitor of −j10 Ω in parallel:** both 23 A, line current 0: the lending goes on between the two neighbours, the postman stays at home ✓ parallel resonance.
+
+**Frequency 60 Hz:** X = 12 Ω, Q = 4408 VAR: falls.
 :::remember **Q = I²X. pf 0.**
 ```
 
@@ -19053,6 +19401,32 @@ $30/42.43 = 0.707$
 :::answer
 $\ans{0.707\text{ lagging}}$ (VAR lagging means an inductive load). The 230 V and 50 Hz are not needed.
 Sense check: $P = Q$ means a 45° triangle, and $\cos45^\circ = 0.707$ ✓.
+:::more **A square cut along its diagonal.**
+
+**Wrong turns**
+- pf = 30/60 = 0.5: P and Q added as plain numbers.
+- 1: "they are equal".
+- 0.707 leading.
+- Trying to use 230 V: gives the current 0.184 A, not needed.
+
+**Second way:** tan φ = Q/P = 1: 45° ✓ quickest.
+
+**Ladder of Q/P**
+
+| Q/P | φ | pf |
+|---|---|---|
+| 0 | 0° | 1 |
+| 0.33 | 18° | 0.95 |
+| 0.48 | 26° | 0.9 |
+| 0.75 | 37° | 0.8 |
+| 1 | 45° | 0.707 |
+| 1.33 | 53° | 0.6 |
+
+Two of these (0.75 and 1.33) come in almost every paper: 3-4-5 triangle.
+
+**What is such a load?** A tube light with its old choke: about 40 W at 0.5 to 0.6.
+
+**Capacitor for unity:** 30 VAR: 1.8 µF.
 :::remember **P = Q: pf 0.707.**
 ```
 
@@ -19070,6 +19444,22 @@ $1000/200 = 5$ A
 $600/1000 = 0.6$
 :::answer
 $\ans{I = 5\text{ A at pf } 0.6\text{ lagging}}$ (Q is positive).
+:::more **The froth on the beer:** the glass (S) must hold both.
+
+**Wrong turns**
+- 1400/200 = 7 A.
+- 600/200 = 3 A: only the useful part of the current.
+- pf 0.75.
+
+**Parts of the current:** 3 A in phase, 4 A across: 5 A ✓ the same triangle divided by 200.
+
+**The load:** Z = 200/5 = 40 Ω at 53.1°: 24 + j32 Ω: 25 · 24 = 600 ✓.
+
+**After a capacitor of 800 VAR:** 3 A: the wire loss falls to 9/25 = 36%.
+
+**Rating:** transformers, cables, alternators are bought in kVA, since the current makes the heat: a 1000 VA transformer is full here with only 600 W.
+
+**Known triples:** 3-4-5, 6-8-10, 5-12-13, 8-15-17: when two numbers fit, write the third without the calculator.
 :::remember **6-8-10 triangle.**
 ```
 
@@ -19130,6 +19520,25 @@ $\dfrac{10000(6 + j8)}{36 + 64} = 100(6 + j8) = 600 + j800$ VA
 :::answer
 $\ans{\mathbf S = 600 + j800\text{ VA}}$: 600 W, 800 VAR absorbed (inductive), 1000 VA, pf 0.6 lagging.
 Trap: $V^2/Z = 10000/(6 + j8) = 600 - j800$, which gets the sign of $Q$ wrong.
+:::more **Three roads to the same village.**
+
+**Wrong turns**
+- V · I without the star: 600 − j800: Q with the wrong sign: load would look capacitive.
+- V²/Z: same mistake.
+- I² taken as the square of the complex number: (6 − j8)² = −28 − j96: I² means |I|² = 100.
+
+**Which road when?**
+- Current known: I²Z.
+- Voltage across the part known: V²/Z*.
+- Both as phasors: VI*.
+
+**Why the star?** With V at angle 50° and I at 20° the product has 70°, but the load only knows the **difference** 30°. The star turns the plus into a minus ✓.
+
+**Some old books** use V*I: then Q is negative for coils. GATE follows VI*.
+
+**Test on a pure coil:** Z = j8: S = I² · j8: + j: absorbs ✓.
+
+**Units:** W, VAR, VA: same thing physically, three names to keep the meaning.
 :::remember **S = V·I\*. +Q: inductive.**
 ```
 
@@ -19159,6 +19568,27 @@ $866 + j500$
 :::answer
 $\ans{\text{The load absorbs both: } 866\text{ W and } 500\text{ VAR}}$ (an inductive load).
 Trap: using $10\angle-150^\circ$ as it is gives $1000\angle210^\circ = -866 - j500$, "delivers both", which is wrong.
+:::more **Money written in the wrong column of the bank book.**
+
+**Wrong turns**
+- "Delivers both": current not turned round.
+- Star forgotten after turning: 1000∠90°: only Q.
+- 60 − 150 = −90°.
+
+**A second look without calculation:** current into the load at 30°, voltage at 60°: current lags by 30°: a normal inductive consumer ✓.
+
+**Table of the four fields**
+
+| angle of S | P | Q | who |
+|---|---|---|---|
+| 0 to 90° | + | + | motor, coil load |
+| −90 to 0° | + | − | capacitor with R |
+| 90 to 180° | − | + | delivers P, takes Q: induction generator (wind) |
+| 180 to 270° | − | − | generator, over-excited |
+
+**The source:** gives 866 W and 500 VAR: what one takes the other gives ✓.
+
+**For exam figures:** first draw the arrow into the box at its + mark; only then write S.
 :::remember **P > 0 and Q > 0: load takes both.**
 ```
 
@@ -19206,6 +19636,24 @@ $6 - j8 + j5 = 6 - j3$ A
 $600 + j300$ VA ✓
 :::answer
 $\ans{\mathbf S = 600 + j300\text{ VA}}$ both ways. Apparent powers: branch 1 has 1000 VA and branch 2 has 500 VA, but the source gives only $\sqrt{600^2 + 300^2} = 671$ VA, not 1500 VA. The capacitor supplied 500 of the coil''s 800 VAR locally.
+:::more **Neighbours who lend each other sugar:** the shop sees only the rest.
+
+**Wrong turns**
+- 1000 + 500 = 1500 VA.
+- 600 + j1300.
+- 10 + 5 = 15 A: the source gives |6 − j3| = 6.71 A.
+
+**Tellegen''s theorem** stands behind: energy cannot vanish, so P balances; that Q balances too is less obvious but true for the same reason (it holds for phasors V and I*).
+
+**Pf:** from 0.6 (without the capacitor) to 600/671 = 0.894 ✓ correction.
+
+**Exact unity** would need 800 VAR: X_C = 12.5 Ω.
+
+**Use as a check:** after each network calculation: ΣI²R = P of the source. If not: a slip somewhere. Takes 20 seconds.
+
+**Two sources:** one may absorb: then its P counts negative.
+
+**Harmonics:** Q balance fails for "distortion VA": then only P is sure.
 :::remember **Never add VA.**
 ```
 
@@ -19228,6 +19676,28 @@ $(10 + 8) + j(-7.5 + 6) = 18 - j1.5$ kVA
 :::answer
 $\ans{\mathbf S = 18 - j1.5\text{ kVA}}$: slightly leading overall, pf $= 18/\sqrt{18^2 + 1.5^2} = 18/18.06 = 0.997$.
 Trap: one load is given in kW and the other in kVA; treating both as kW gives $20 \pm j1.5$.
+:::more **Two farmers, one gives his harvest in weight, the other in sacks.**
+
+**Wrong turns**
+- P = 20: both as kW.
+- +7.5: leading taken as lagging: 18 + j13.5: pf 0.8 lagging.
+- Pf averaged: "0.8 leading and 0.8 lagging give 1".
+
+**Order that never fails:** table with columns P and Q; for each load one row; then sum.
+
+| load | P | Q |
+|---|---|---|
+| 1 | 10 | −7.5 |
+| 2 | 8 | +6 |
+| sum | 18 | −1.5 |
+
+**Current:** 18,060/230 = 78.5 A; separately 54.3 A and 43.5 A: sum 97.8 A: lower together, since they help each other.
+
+**What kind of load is leading?** An over-excited synchronous motor: this is how a factory corrects its induction motors.
+
+**If load 1 were 10 kVA:** exactly 16 + j0: unity.
+
+**Horse power given?** Divide by efficiency first: motor input counts.
 :::remember **Leading: Q negative.**
 ```
 
@@ -19276,6 +19746,20 @@ $0.2\times5250 = 1050$ W
 $1050/378 = 2.78$, and $1/0.6^2 = 1/0.36 = 2.78$ ✓
 :::answer
 $\ans{43.5\text{ A and } 378\text{ W at pf 1};\ 72.5\text{ A and } 1050\text{ W at pf 0.6}}$. The same useful 10 kW costs almost three times the cable loss.
+:::more **Carrying water in a leaking bucket:** more trips for the same water.
+
+**Wrong turns**
+- Loss up by 1/0.6 = 1.67: current only.
+- 0.4 Ω taken: it is already go and return.
+- pf 0.6 thought to change the 10 kW.
+
+**In money:** 672 W more, 10 hours a day, 300 days: 2016 units; at ₹7 about ₹14,000 a year for one small load. The capacitor pays back in months.
+
+**Voltage drop:** 72.5 · 0.2 · 0.6 = 8.7 V: the same as 43.5 · 0.2 · 1 for a purely resistive cable; with reactance the poor pf is far worse.
+
+**Who suffers?** Generator, transformer and line all must be larger by 1.67: therefore the penalty in the tariff (below 0.9 or 0.85).
+
+**For a source of fixed kVA:** a 100 kVA transformer feeds 100 kW at 1, but 60 kW at 0.6: other side of the same coin.
 :::remember **pf 0.6: loss 1/0.6² = 2.8 times.**
 ```
 
@@ -19320,6 +19804,23 @@ $16.62\times10^6$
 $802\times10^{-6}$ F
 :::answer
 $\ans{C \approx 802\ \mu\text{F}}$. The line current falls from 72.5 A to 43.5 A.
+:::more **Buying a cow instead of fetching milk from the town.**
+
+**Wrong turns**
+- Q_C = S · sin φ with S = 10: 8 kVAR: 10 is kW, S = 16.7.
+- kVAR not turned into VAR: 0.8 µF.
+- In **series**: would change the motor''s voltage; correction is always in parallel.
+- 50 instead of 314.
+
+**Check:** X_C = 230²/13,330 = 3.97 Ω; I_C = 58 A = 72.5 · 0.8 ✓.
+
+**What does not change:** the motor itself: still 72.5 A at 0.6 in its own wires. Only the part of the line before the capacitor is relieved. So put it near the motor.
+
+**Three-phase:** the same kVAR in delta needs a third of the C of star, since V² is three times larger: capacitors are mostly connected in delta.
+
+**Why not always unity?** At light load it would be over-corrected; and the last part costs most: next example.
+
+**Rating:** peak 325 V, plus harmonics: 440 V types are used.
 :::remember **Unity: Q_C = P tan φ₁.**
 ```
 
@@ -19342,6 +19843,22 @@ $48.3$ A
 :::answer
 $\ans{C \approx 511\ \mu\text{F},\ I = 48.3\text{ A}}$.
 Compare: 511 µF (64% of the full capacitor) already cuts the current from 72.5 A to 48.3 A. The remaining 291 µF only takes it from 48.3 A to 43.5 A. This is why industry usually corrects to about 0.9 to 0.95, not to unity.
+:::more **The last steps to the summit are the dearest.**
+
+**Wrong turns**
+- (0.9 − 0.6) × something: pf''s are not subtracted, tangents are.
+- Q_C = 10(1.333 + 0.484): plus only if the end is **leading**.
+- S subtracted: 16.7 − 11.1 = 5.6.
+
+**Per 100 µF:** to 0.9: current falls 4.7 A per 100 µF; from there on 1.6 A.
+
+**Tangents to know:** 0.6: 1.333; 0.7: 1.02; 0.8: 0.75; 0.9: 0.484; 0.95: 0.329; 1: 0.
+
+**Loss in the 0.2 Ω cable:** 1050 → 467 W → 378 W at unity: 87% of all saving is reached.
+
+**The best pf in theory:** cos φ₂ = √(1 − (b/a)²), b = yearly cost per kVAR, a = per kVA: e.g. 10/60: 0.986. The power system chapter has this formula; it comes from exactly this picture.
+
+**GATE form:** "kVAR per phase in delta at 400 V": divide by 3, then C = Q/(ωV²).
 :::remember **Q_C = P(tan φ₁ − tan φ₂).**
 ```
 
@@ -19367,6 +19884,22 @@ $4.47$ kVA
 $0.894$ **leading**
 :::answer
 $\ans{\text{(a) } 0.970\text{ lagging};\ \text{(b) } 0.894\text{ leading}}$. Too much capacitor overshoots: the pf gets worse again, now on the leading side.
+:::more **Too much sugar in the tea to cure too little.**
+
+**Wrong turns**
+- pf + something.
+- (b) 0.894 lagging: sign of Q not looked at.
+- S₁ − 2 = 5 − 2 = 3 kVA: S''s never subtract.
+
+**The currents at 230 V:** before 21.7 A; (a) 17.9; (b) 19.4: more than with the smaller bank.
+
+**The best bank:** 3 kVAR: 17.4 A.
+
+**What is bad about leading?** The voltage rises (Ferranti, also at night with switched-on banks), generators run under-excited, near their stability limit. An induction motor with too large a capacitor on it may excite itself when switched off: over-voltage. Rule: bank below 90% of the no-load kVAR of the motor.
+
+**Therefore:** banks in steps with a relay: 2, 2 and 5 kVAR, switched as the load changes.
+
+**Equal pf twice:** Q = +2 and −2 give both 0.894: one lagging, one leading ✓ typical trick question: "two capacitors give the same pf": 1 and 5 kVAR.
 :::remember **Too much capacitor: leading, and worse again.**
 ```
 
@@ -19438,6 +19971,25 @@ $22.2$ W
 :::answer
 $\ans{\text{(a) } Z_L = 4 - j3\ \Omega,\ 25\text{ W};\ \text{(b) } R_L = 5\ \Omega,\ 22.2\text{ W}}$.
 Sense check: the resistive load cannot cancel the $j3$, so it must get less than 25 W ✓. If the 20 V were a peak value, (a) would give $20^2/(8\times4) = 12.5$ W.
+:::more **A tailored suit and one off the rack.**
+
+**Wrong turns**
+- Z_L = 4 + j3: not turned: total 8 + j6: 16 W.
+- (b) R_L = 4 Ω: I = 20/|8 + j3| = 2.34: 21.9 W: close, but less than 22.2 ✓.
+- (b) 7 Ω: added.
+- Power in R_th counted: 50 W.
+
+**Efficiency** at (a): 50%: for signals fine, for power lines a scandal: a grid never works at maximum power.
+
+**Third case, R_L fixed, X_L free:** X_L = −3 always; then P = V²R_L/(4 + R_L)².
+
+**Fourth case, Z_L with a fixed angle:** again |Z_L| = 5.
+
+**All in one rule:** what you may choose, choose to cancel X; if only the size is free, sizes equal.
+
+**With peak values given:** V_m²/(8R): 12.5 W: read the text for "peak" or "cos".
+
+**A transformer as tailor:** a = √(R_L/|Z_th|): matches a 4 Ω speaker to a high-resistance amplifier: (b) again.
 :::remember **3-4-5: |4 + j3| = 5.**
 ```
 
