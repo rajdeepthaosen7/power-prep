@@ -28621,13 +28621,27 @@ Why is one resistor as small as a rice grain and another as big as a pencil? Bot
 ', '**Answer: (C) its physical size is very small compared with the wavelength of the signals.**
 
 ### The idea
-KCL and KVL pretend that everything happens everywhere at once. That holds if the wave crosses the circuit in no time compared with one period.
+KCL and KVL say: what goes in at one end comes out at the other **at the same moment**. But a signal needs time to travel, at most $3\times10^8$ m/s. As long as the circuit is tiny compared with one **wavelength**, this delay does not matter. Then each part may be treated as a point ("lumped").
 
-### This question
-Small against the wavelength. The great trap is (A): non-linear circuits obey KCL and KVL as well.
+```formula
+$$\lambda = \frac{c}{f}$$
+```
+
+### This question, step by step
+1. At 50 Hz: $\lambda = \dfrac{3\times10^8}{50} = 6000$ km. A room, a factory, even a town is tiny against this.
+2. So the condition is the **size compared with the wavelength**, option **(C)**.
+
+### Why not the others
+- **(A)** linear: KCL and KVL also hold for diodes. They only speak of charge and energy, not of the kind of element. This is the main trap, since linearity **is** needed for superposition and Thevenin.
+- **(B)** dc: they hold for ac too, at each moment.
+- **(D)** no storage: RLC circuits are solved with KVL every day.
+
+Where does it fail? At 3 GHz the wavelength is 10 cm. A circuit board of 10 cm is then a full wave long: at one end the voltage is at its top, at the other at its bottom, in the same wire. There one needs line theory. The same happens on a power line of 600 km at 50 Hz (a tenth of a wave).
+
+A thumb rule: below one tenth of the wavelength the lumped model is good enough.
 
 ```remember
-**50 Hz: 6000 km. 1 GHz: 30 cm, there a board is already "long".**
+KCL, KVL: circuit **much smaller than λ**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28635,13 +28649,27 @@ Small against the wavelength. The great trap is (A): non-linear circuits obey KC
 ', solution_md = '**Answer: (C) its physical size is very small compared with the wavelength of the signals.**
 
 ### The idea
-KCL and KVL pretend that everything happens everywhere at once. That holds if the wave crosses the circuit in no time compared with one period.
+KCL and KVL say: what goes in at one end comes out at the other **at the same moment**. But a signal needs time to travel, at most $3\times10^8$ m/s. As long as the circuit is tiny compared with one **wavelength**, this delay does not matter. Then each part may be treated as a point ("lumped").
 
-### This question
-Small against the wavelength. The great trap is (A): non-linear circuits obey KCL and KVL as well.
+```formula
+$$\lambda = \frac{c}{f}$$
+```
+
+### This question, step by step
+1. At 50 Hz: $\lambda = \dfrac{3\times10^8}{50} = 6000$ km. A room, a factory, even a town is tiny against this.
+2. So the condition is the **size compared with the wavelength**, option **(C)**.
+
+### Why not the others
+- **(A)** linear: KCL and KVL also hold for diodes. They only speak of charge and energy, not of the kind of element. This is the main trap, since linearity **is** needed for superposition and Thevenin.
+- **(B)** dc: they hold for ac too, at each moment.
+- **(D)** no storage: RLC circuits are solved with KVL every day.
+
+Where does it fail? At 3 GHz the wavelength is 10 cm. A circuit board of 10 cm is then a full wave long: at one end the voltage is at its top, at the other at its bottom, in the same wire. There one needs line theory. The same happens on a power line of 600 km at 50 Hz (a tenth of a wave).
+
+A thumb rule: below one tenth of the wavelength the lumped model is good enough.
 
 ```remember
-**50 Hz: 6000 km. 1 GHz: 30 cm, there a board is already "long".**
+KCL, KVL: circuit **much smaller than λ**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28671,13 +28699,29 @@ Small against the wavelength. The great trap is (A): non-linear circuits obey KC
 ', '**Answer: (B) 1.2 C.**
 
 ### The idea
-Current is charge per **second**.
+Current is the **speed at which charge flows**: how many coulombs pass a point each second.
 
-### This question
-$0.004\cdot300 = 1.2$ C. The great trap is (A): 5 minutes taken as 5 seconds.
+- steady current: $q = I\,t$
+- changing current: $i = \dfrac{dq}{dt}$, the slope of the charge curve
+- the other way round: q is the **area** under the current curve
+
+### This question, step by step
+1. The formula wants seconds: 5 minutes = 300 s.
+2. $q = 4\times10^{-3}\times300 = $ **1.2 C**, option **(B)**.
+
+### Why not the others
+- **(A) 0.02** uses 5 instead of 300. This is the main trap.
+- **(C) 20** multiplies 4 by 5 and forgets both units.
+- **(D) 1200** is the value in mC.
+
+Feel the size: 1.2 C are about $7.5\times10^{18}$ electrons. A small LED current for five minutes, and already such a number.
+
+A useful comparison: a mobile phone battery of 4000 mAh holds $4\text{ A}\times3600\text{ s} = 14\,400$ C. So "mAh" is a charge too: current times time, only with hours. The 4 mA here for 5 minutes are 0.33 mAh.
+
+So whenever you see A × s, A × h or mA × h: it is charge, not energy. Energy needs the voltage in addition.
 
 ```remember
-**First minutes into seconds.**
+Minutes to **seconds** first, then $q = It$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28685,13 +28729,29 @@ $0.004\cdot300 = 1.2$ C. The great trap is (A): 5 minutes taken as 5 seconds.
 ', solution_md = '**Answer: (B) 1.2 C.**
 
 ### The idea
-Current is charge per **second**.
+Current is the **speed at which charge flows**: how many coulombs pass a point each second.
 
-### This question
-$0.004\cdot300 = 1.2$ C. The great trap is (A): 5 minutes taken as 5 seconds.
+- steady current: $q = I\,t$
+- changing current: $i = \dfrac{dq}{dt}$, the slope of the charge curve
+- the other way round: q is the **area** under the current curve
+
+### This question, step by step
+1. The formula wants seconds: 5 minutes = 300 s.
+2. $q = 4\times10^{-3}\times300 = $ **1.2 C**, option **(B)**.
+
+### Why not the others
+- **(A) 0.02** uses 5 instead of 300. This is the main trap.
+- **(C) 20** multiplies 4 by 5 and forgets both units.
+- **(D) 1200** is the value in mC.
+
+Feel the size: 1.2 C are about $7.5\times10^{18}$ electrons. A small LED current for five minutes, and already such a number.
+
+A useful comparison: a mobile phone battery of 4000 mAh holds $4\text{ A}\times3600\text{ s} = 14\,400$ C. So "mAh" is a charge too: current times time, only with hours. The 4 mA here for 5 minutes are 0.33 mAh.
+
+So whenever you see A × s, A × h or mA × h: it is charge, not energy. Energy needs the voltage in addition.
 
 ```remember
-**First minutes into seconds.**
+Minutes to **seconds** first, then $q = It$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28721,13 +28781,31 @@ $0.004\cdot300 = 1.2$ C. The great trap is (A): 5 minutes taken as 5 seconds.
 ', '**Answer: (A) $10^{16}$.**
 
 ### The idea
-How many electron charges fit into the charge of one second?
+Current is the **speed at which charge flows**: how many coulombs pass a point each second.
 
-### This question
-$\dfrac{1.6\cdot10^{-3}}{1.6\cdot10^{-19}} = 10^{16}$. The great trap is (B): the "milli" forgotten.
+- steady current: $q = I\,t$
+- changing current: $i = \dfrac{dq}{dt}$, the slope of the charge curve
+- the other way round: q is the **area** under the current curve
+
+Each electron carries $1.6\times10^{-19}$ C. So divide the charge per second by the charge of one electron, like counting coins from the total sum.
+
+### This question, step by step
+1. Charge per second: $1.6\times10^{-3}$ C.
+2. $n = \dfrac{1.6\times10^{-3}}{1.6\times10^{-19}} = 10^{-3 + 19} = $ **$10^{16}$**, option **(A)**.
+
+### Why not the others
+- **(B)** $10^{19}$ forgets the "milli". This is the main trap: it would be the number for 1.6 A.
+- **(C)** $10^{22}$ takes milli the wrong way (kilo).
+- **(D)** $10^{13}$ takes micro instead of milli.
+
+So all four options are the same calculation with different prefixes. Only the exponent has to be right: $-3 - (-19) = 16$.
+
+One ampere is $6.25\times10^{18}$ electrons per second. Worth knowing.
+
+Strange but true: although so many pass, each one moves very slowly, often less than a millimetre per second. There are simply so many of them. The lamp lights at once, because the **push** travels at nearly the speed of light, as in a full water pipe.
 
 ```remember
-**1 A = 6.25 · 10¹⁸ electrons per second.**
+Electrons per second: $n = \dfrac Ie$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28735,13 +28813,31 @@ $\dfrac{1.6\cdot10^{-3}}{1.6\cdot10^{-19}} = 10^{16}$. The great trap is (B): th
 ', solution_md = '**Answer: (A) $10^{16}$.**
 
 ### The idea
-How many electron charges fit into the charge of one second?
+Current is the **speed at which charge flows**: how many coulombs pass a point each second.
 
-### This question
-$\dfrac{1.6\cdot10^{-3}}{1.6\cdot10^{-19}} = 10^{16}$. The great trap is (B): the "milli" forgotten.
+- steady current: $q = I\,t$
+- changing current: $i = \dfrac{dq}{dt}$, the slope of the charge curve
+- the other way round: q is the **area** under the current curve
+
+Each electron carries $1.6\times10^{-19}$ C. So divide the charge per second by the charge of one electron, like counting coins from the total sum.
+
+### This question, step by step
+1. Charge per second: $1.6\times10^{-3}$ C.
+2. $n = \dfrac{1.6\times10^{-3}}{1.6\times10^{-19}} = 10^{-3 + 19} = $ **$10^{16}$**, option **(A)**.
+
+### Why not the others
+- **(B)** $10^{19}$ forgets the "milli". This is the main trap: it would be the number for 1.6 A.
+- **(C)** $10^{22}$ takes milli the wrong way (kilo).
+- **(D)** $10^{13}$ takes micro instead of milli.
+
+So all four options are the same calculation with different prefixes. Only the exponent has to be right: $-3 - (-19) = 16$.
+
+One ampere is $6.25\times10^{18}$ electrons per second. Worth knowing.
+
+Strange but true: although so many pass, each one moves very slowly, often less than a millimetre per second. There are simply so many of them. The lamp lights at once, because the **push** travels at nearly the speed of light, as in a full water pipe.
 
 ```remember
-**1 A = 6.25 · 10¹⁸ electrons per second.**
+Electrons per second: $n = \dfrac Ie$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28771,13 +28867,26 @@ $\dfrac{1.6\cdot10^{-3}}{1.6\cdot10^{-19}} = 10^{16}$. The great trap is (B): th
 ', '**Answer: (B) opposite to the direction in which the electrons move.**
 
 ### The idea
-The direction was fixed before anyone knew electrons: as if plus charges flowed. Later it turned out that in a wire the minus ones move.
+The direction of current was fixed long before anyone knew the electron. People agreed: current flows from + to −, as if **positive** charges were moving. Later it turned out that in metals the **negative** electrons move, from − to +.
 
-### This question
-Opposite. The great trap is (A).
+### This question, step by step
+1. Conventional current: from + to −.
+2. Electrons: from − to +.
+3. So they are **opposite**, option **(B)**.
+
+### Why not the others
+- **(A)** same direction is the main trap: "current is the flow of electrons". The flow yes, the direction no.
+- **(C)** at right angles: this happens to the **force** in a magnetic field, not to the current.
+- **(D)** in ac both turn round 100 times a second, but always together, so they stay opposite.
+
+Does it matter for calculations? No. A negative charge moving to the left has the same effect as a positive one moving to the right. All rules (Ohm, KCL, right-hand rule) use the conventional direction.
+
+In a liquid (a battery, a plating bath) both kinds move: positive ions with the current, negative ones against it. In a p-type semiconductor the holes move with the current.
+
+The arrow of a diode shows the conventional current as well.
 
 ```remember
-**Outside the battery: current + to −, electrons − to +.**
+Current: **+ to −**. Electrons: **− to +**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28785,13 +28894,26 @@ Opposite. The great trap is (A).
 ', solution_md = '**Answer: (B) opposite to the direction in which the electrons move.**
 
 ### The idea
-The direction was fixed before anyone knew electrons: as if plus charges flowed. Later it turned out that in a wire the minus ones move.
+The direction of current was fixed long before anyone knew the electron. People agreed: current flows from + to −, as if **positive** charges were moving. Later it turned out that in metals the **negative** electrons move, from − to +.
 
-### This question
-Opposite. The great trap is (A).
+### This question, step by step
+1. Conventional current: from + to −.
+2. Electrons: from − to +.
+3. So they are **opposite**, option **(B)**.
+
+### Why not the others
+- **(A)** same direction is the main trap: "current is the flow of electrons". The flow yes, the direction no.
+- **(C)** at right angles: this happens to the **force** in a magnetic field, not to the current.
+- **(D)** in ac both turn round 100 times a second, but always together, so they stay opposite.
+
+Does it matter for calculations? No. A negative charge moving to the left has the same effect as a positive one moving to the right. All rules (Ohm, KCL, right-hand rule) use the conventional direction.
+
+In a liquid (a battery, a plating bath) both kinds move: positive ions with the current, negative ones against it. In a p-type semiconductor the holes move with the current.
+
+The arrow of a diode shows the conventional current as well.
 
 ```remember
-**Outside the battery: current + to −, electrons − to +.**
+Current: **+ to −**. Electrons: **− to +**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28821,13 +28943,30 @@ Opposite. The great trap is (A).
 ', '**Answer: (C) 12 V.**
 
 ### The idea
-Voltage = work for each coulomb.
+**Voltage is energy per charge**: how many joules each coulomb gets or gives on its way. 12 V means 12 J for each coulomb.
 
-### This question
-$\dfrac{60}{5} = 12$. The great trap is (D): multiplied.
+```formula
+$$V = \frac Wq$$
+```
+
+### This question, step by step
+1. $V = \dfrac{60}{5} = $ **12 V**, option **(C)**.
+
+### Why not the others
+- **(D) 300** multiplies: 60 × 5. This is the main trap.
+- **(A) 0.083** is upside down: 5/60.
+- **(B) 5 V** is just the charge.
+
+If you forget the formula, say the sentence: "60 joules shared by 5 coulombs: how much for each?" 12. The division comes by itself.
+
+The unit helps as well: volt = joule per coulomb. "Per" means divide.
+
+A picture: a lift carries 5 boxes up a tower and needs 60 J. Each box needs 12 J. The height of the tower is the voltage, the boxes are the charge. For 10 boxes 120 J would be needed, but the height is still the same. So the voltage does not depend on how much charge is moved.
+
+And the way does not matter either: whether the lift goes straight or by a detour, only the height counts. This is the idea behind KVL: once round and back to the start, the total height is zero.
 
 ```remember
-**1 V = 1 J per C.**
+Volt = joule **per** coulomb.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28835,13 +28974,30 @@ $\dfrac{60}{5} = 12$. The great trap is (D): multiplied.
 ', solution_md = '**Answer: (C) 12 V.**
 
 ### The idea
-Voltage = work for each coulomb.
+**Voltage is energy per charge**: how many joules each coulomb gets or gives on its way. 12 V means 12 J for each coulomb.
 
-### This question
-$\dfrac{60}{5} = 12$. The great trap is (D): multiplied.
+```formula
+$$V = \frac Wq$$
+```
+
+### This question, step by step
+1. $V = \dfrac{60}{5} = $ **12 V**, option **(C)**.
+
+### Why not the others
+- **(D) 300** multiplies: 60 × 5. This is the main trap.
+- **(A) 0.083** is upside down: 5/60.
+- **(B) 5 V** is just the charge.
+
+If you forget the formula, say the sentence: "60 joules shared by 5 coulombs: how much for each?" 12. The division comes by itself.
+
+The unit helps as well: volt = joule per coulomb. "Per" means divide.
+
+A picture: a lift carries 5 boxes up a tower and needs 60 J. Each box needs 12 J. The height of the tower is the voltage, the boxes are the charge. For 10 boxes 120 J would be needed, but the height is still the same. So the voltage does not depend on how much charge is moved.
+
+And the way does not matter either: whether the lift goes straight or by a detour, only the height counts. This is the idea behind KVL: once round and back to the start, the total height is zero.
 
 ```remember
-**1 V = 1 J per C.**
+Volt = joule **per** coulomb.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28871,13 +29027,29 @@ $\dfrac{60}{5} = 12$. The great trap is (D): multiplied.
 ', '**Answer: (A) 8 mA.**
 
 ### The idea
-Current is how fast the charge changes: the slope.
+Current is the **speed at which charge flows**: how many coulombs pass a point each second.
 
-### This question
-$10t-2 = 8$. The great trap is (B) 3: the charge at that moment.
+- steady current: $q = I\,t$
+- changing current: $i = \dfrac{dq}{dt}$, the slope of the charge curve
+- the other way round: q is the **area** under the current curve
+
+### This question, step by step
+1. Differentiate: $i = \dfrac{d}{dt}(5t^2 - 2t) = 10t - 2$ mA.
+2. At t = 1: $10 - 2 = $ **8 mA**, option **(A)**.
+
+### Why not the others
+- **(B) 3** puts t = 1 into q itself: that is the charge, 3 mC. This is the main trap.
+- **(C) 10** forgets the −2.
+- **(D) 13** has no clear base ($5 + 10 - 2$).
+
+Think of a car: q is the position, i the speed. To know the speed at one moment it is of no use to know where the car is. One needs how fast the position changes.
+
+What does the element do at the beginning? At t = 0: $i = -2$ mA: charge flows **out**. At t = 0.2 s the current is zero: there the charge has its lowest value. After that it flows in, faster and faster. So the sign of the current tells the direction.
+
+The unit: mC per second = mA. So nothing has to be converted.
 
 ```remember
-**Charge: how much. Current: how fast.**
+**Differentiate first**, then put in the time.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28885,13 +29057,29 @@ $10t-2 = 8$. The great trap is (B) 3: the charge at that moment.
 ', solution_md = '**Answer: (A) 8 mA.**
 
 ### The idea
-Current is how fast the charge changes: the slope.
+Current is the **speed at which charge flows**: how many coulombs pass a point each second.
 
-### This question
-$10t-2 = 8$. The great trap is (B) 3: the charge at that moment.
+- steady current: $q = I\,t$
+- changing current: $i = \dfrac{dq}{dt}$, the slope of the charge curve
+- the other way round: q is the **area** under the current curve
+
+### This question, step by step
+1. Differentiate: $i = \dfrac{d}{dt}(5t^2 - 2t) = 10t - 2$ mA.
+2. At t = 1: $10 - 2 = $ **8 mA**, option **(A)**.
+
+### Why not the others
+- **(B) 3** puts t = 1 into q itself: that is the charge, 3 mC. This is the main trap.
+- **(C) 10** forgets the −2.
+- **(D) 13** has no clear base ($5 + 10 - 2$).
+
+Think of a car: q is the position, i the speed. To know the speed at one moment it is of no use to know where the car is. One needs how fast the position changes.
+
+What does the element do at the beginning? At t = 0: $i = -2$ mA: charge flows **out**. At t = 0.2 s the current is zero: there the charge has its lowest value. After that it flows in, faster and faster. So the sign of the current tells the direction.
+
+The unit: mC per second = mA. So nothing has to be converted.
 
 ```remember
-**Charge: how much. Current: how fast.**
+**Differentiate first**, then put in the time.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28921,13 +29109,35 @@ $10t-2 = 8$. The great trap is (B) 3: the charge at that moment.
 ', '**Answer: (C) 1.84 kWh.**
 
 ### The idea
-Power, then times hours.
+Voltage: joules per coulomb. Current: coulombs per second. Multiplied: joules per second. That is **power**.
 
-### This question
-$0.92\cdot2$. The great trap is (B): only one hour.
+```formula
+$$P = VI,\qquad W = P\,t$$
+```
+
+1 kWh ("one unit") $= 1000\text{ W}\times3600\text{ s} = 3.6$ MJ.
+
+### This question, step by step
+1. $P = 230\times4 = 920$ W $= 0.92$ kW.
+2. $W = 0.92\times2 = $ **1.84 kWh**, option **(C)**.
+
+### Why not the others
+- **(B) 0.92** is one hour only. This is the main trap.
+- **(A) 0.46** divides by 2.
+- **(D) 3.68** takes 4 hours.
+
+The unit shows the way: kilowatt **times** hour. Not kilowatt per hour. People often say "kW per hour": this is wrong.
+
+In money: at ₹7 per unit about ₹13 for the evening. A 10 W LED lamp could burn for 184 hours with it. So what makes heat is dear, what makes light is cheap.
+
+In joules: $1.84\times3.6 = 6.6$ MJ.
+
+And the resistance of the heater: $\dfrac{230}{4} = 57.5$ Ω. If the voltage in the evening falls to 207 V (10% less), the power falls by 19%, to 745 W. So the room gets warm more slowly.
+
+Power and energy are easily mixed up: power is how **fast**, energy is how **much**. The meter at the door counts energy.
 
 ```remember
-**kW · h = units on the bill.**
+kW **×** h. First the power, then the time.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28935,13 +29145,35 @@ $0.92\cdot2$. The great trap is (B): only one hour.
 ', solution_md = '**Answer: (C) 1.84 kWh.**
 
 ### The idea
-Power, then times hours.
+Voltage: joules per coulomb. Current: coulombs per second. Multiplied: joules per second. That is **power**.
 
-### This question
-$0.92\cdot2$. The great trap is (B): only one hour.
+```formula
+$$P = VI,\qquad W = P\,t$$
+```
+
+1 kWh ("one unit") $= 1000\text{ W}\times3600\text{ s} = 3.6$ MJ.
+
+### This question, step by step
+1. $P = 230\times4 = 920$ W $= 0.92$ kW.
+2. $W = 0.92\times2 = $ **1.84 kWh**, option **(C)**.
+
+### Why not the others
+- **(B) 0.92** is one hour only. This is the main trap.
+- **(A) 0.46** divides by 2.
+- **(D) 3.68** takes 4 hours.
+
+The unit shows the way: kilowatt **times** hour. Not kilowatt per hour. People often say "kW per hour": this is wrong.
+
+In money: at ₹7 per unit about ₹13 for the evening. A 10 W LED lamp could burn for 184 hours with it. So what makes heat is dear, what makes light is cheap.
+
+In joules: $1.84\times3.6 = 6.6$ MJ.
+
+And the resistance of the heater: $\dfrac{230}{4} = 57.5$ Ω. If the voltage in the evening falls to 207 V (10% less), the power falls by 19%, to 745 W. So the room gets warm more slowly.
+
+Power and energy are easily mixed up: power is how **fast**, energy is how **much**. The meter at the door counts energy.
 
 ```remember
-**kW · h = units on the bill.**
+kW **×** h. First the power, then the time.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28971,13 +29203,28 @@ $0.92\cdot2$. The great trap is (B): only one hour.
 ', '**Answer: (D) delivers 30 W.**
 
 ### The idea
-Current into plus: takes power (charging). Into minus and out of plus: gives power, as a battery does.
+Current **into the + terminal**: the element takes energy (like a resistor, or a battery being charged). Current **out of the + terminal**: it gives energy (like a battery at work).
 
-### This question
-In at Q, the lower one: out at plus: gives 30 W. The great trap is (A).
+### This question, step by step
+1. P is +, Q is −.
+2. The current goes in at Q (−). So it comes out at P (+).
+3. Out of the plus: it **delivers**.
+4. $10\times3 = 30$ W. Option **(D)**.
+
+### Why not the others
+- **(A)** absorbs 30 W: the right number, the wrong direction. This is the main trap: one multiplies and forgets to look where the current enters.
+- **(B)** and **(C)** add 10 and 3. Volts and amperes can never be added.
+
+Think of a torch: inside the battery the current goes from − to + (it is lifted up). Outside, in the lamp, from + to − (it falls down). Lifting costs energy, and the battery pays.
+
+With the formula: absorbed power = +vi, if i enters at +. Here it enters at −, so the absorbed power is −30 W. "Absorbs −30 W" and "delivers 30 W" are the same.
+
+Is it surely a source? A resistor could never do this. A charged capacitor or coil could, for a short time.
+
+A rechargeable battery can do both: in the torch it delivers, in the charger it absorbs. Only the current turns round.
 
 ```remember
-**Current leaves at +: source.**
+Out of the **+**: delivers. Into the **+**: absorbs.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28985,13 +29232,28 @@ In at Q, the lower one: out at plus: gives 30 W. The great trap is (A).
 ', solution_md = '**Answer: (D) delivers 30 W.**
 
 ### The idea
-Current into plus: takes power (charging). Into minus and out of plus: gives power, as a battery does.
+Current **into the + terminal**: the element takes energy (like a resistor, or a battery being charged). Current **out of the + terminal**: it gives energy (like a battery at work).
 
-### This question
-In at Q, the lower one: out at plus: gives 30 W. The great trap is (A).
+### This question, step by step
+1. P is +, Q is −.
+2. The current goes in at Q (−). So it comes out at P (+).
+3. Out of the plus: it **delivers**.
+4. $10\times3 = 30$ W. Option **(D)**.
+
+### Why not the others
+- **(A)** absorbs 30 W: the right number, the wrong direction. This is the main trap: one multiplies and forgets to look where the current enters.
+- **(B)** and **(C)** add 10 and 3. Volts and amperes can never be added.
+
+Think of a torch: inside the battery the current goes from − to + (it is lifted up). Outside, in the lamp, from + to − (it falls down). Lifting costs energy, and the battery pays.
+
+With the formula: absorbed power = +vi, if i enters at +. Here it enters at −, so the absorbed power is −30 W. "Absorbs −30 W" and "delivers 30 W" are the same.
+
+Is it surely a source? A resistor could never do this. A charged capacitor or coil could, for a short time.
+
+A rechargeable battery can do both: in the torch it delivers, in the charger it absorbs. Only the current turns round.
 
 ```remember
-**Current leaves at +: source.**
+Out of the **+**: delivers. Into the **+**: absorbs.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29021,13 +29283,26 @@ In at Q, the lower one: out at plus: gives 30 W. The great trap is (A).
 ', '**Answer: (B) absorbs 8 W.**
 
 ### The idea
-What is given must be taken: the bill comes out even.
+Energy cannot get lost and cannot appear from nothing. So in each circuit, at each moment: all power delivered = all power absorbed. Like the accounts of a household.
 
-### This question
-$50 = 30+12+8$. The great trap is (A).
+### This question, step by step
+1. Delivered: 50 W.
+2. Absorbed so far: $30 + 12 = 42$ W.
+3. 8 W are left over. Somebody must take them: element 4 **absorbs 8 W**. Option **(B)**.
+
+### Why not the others
+- **(A)** delivers 8 W: right number, wrong direction. This is the main trap. Test: then 58 W would be delivered and only 42 absorbed ✗.
+- **(C)** 92 is the sum of all numbers: $50 + 30 + 12$.
+- **(D)** likewise, turned round.
+
+With signs: absorbed counts plus, delivered minus: $-50 + 30 + 12 + p_4 = 0$, so $p_4 = +8$. The plus says: absorbed ✓. This way is safer when there are many elements.
+
+What could element 4 be? A resistor, or a battery that is being charged. The balance does not say.
+
+In exams this balance is the best **check** for a solved circuit: add up all powers with their signs. If the sum is not zero, there is an error somewhere, mostly a sign.
 
 ```remember
-**The sum of all powers is zero.** A good check for any answer.
+Sum of all powers = **0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29035,13 +29310,26 @@ $50 = 30+12+8$. The great trap is (A).
 ', solution_md = '**Answer: (B) absorbs 8 W.**
 
 ### The idea
-What is given must be taken: the bill comes out even.
+Energy cannot get lost and cannot appear from nothing. So in each circuit, at each moment: all power delivered = all power absorbed. Like the accounts of a household.
 
-### This question
-$50 = 30+12+8$. The great trap is (A).
+### This question, step by step
+1. Delivered: 50 W.
+2. Absorbed so far: $30 + 12 = 42$ W.
+3. 8 W are left over. Somebody must take them: element 4 **absorbs 8 W**. Option **(B)**.
+
+### Why not the others
+- **(A)** delivers 8 W: right number, wrong direction. This is the main trap. Test: then 58 W would be delivered and only 42 absorbed ✗.
+- **(C)** 92 is the sum of all numbers: $50 + 30 + 12$.
+- **(D)** likewise, turned round.
+
+With signs: absorbed counts plus, delivered minus: $-50 + 30 + 12 + p_4 = 0$, so $p_4 = +8$. The plus says: absorbed ✓. This way is safer when there are many elements.
+
+What could element 4 be? A resistor, or a battery that is being charged. The balance does not say.
+
+In exams this balance is the best **check** for a solved circuit: add up all powers with their signs. If the sum is not zero, there is an error somewhere, mostly a sign.
 
 ```remember
-**The sum of all powers is zero.** A good check for any answer.
+Sum of all powers = **0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29071,13 +29359,33 @@ $50 = 30+12+8$. The great trap is (A).
 ', '**Answer: (C) ₹108.**
 
 ### The idea
-Watts → kilowatts → hours → units → money.
+Voltage: joules per coulomb. Current: coulombs per second. Multiplied: joules per second. That is **power**.
 
-### This question
-$0.1\cdot180 = 18$ units; · 6 = 108. The great trap is (A): the units.
+```formula
+$$P = VI,\qquad W = P\,t$$
+```
+
+1 kWh ("one unit") $= 1000\text{ W}\times3600\text{ s} = 3.6$ MJ.
+
+### This question, step by step
+1. Power: $5\times20 = 100$ W $= 0.1$ kW.
+2. Time: $6\times30 = 180$ h.
+3. Energy: $0.1\times180 = 18$ kWh = 18 units.
+4. Cost: $18\times6 = $ **₹108**, option **(C)**.
+
+### Why not the others
+- **(A) ₹18** stops at the number of units. This is the main trap.
+- **(D) ₹180** is the number of hours.
+- **(B) ₹54** is half: 3 hours a day or ₹3 per unit.
+
+A quick way for the head: 100 W for 10 hours is one unit. 180 hours: 18 units.
+
+What did it cost with old bulbs? A 20 W LED gives as much light as a bulb of about 150 W. Then: 135 units, ₹810 a month. This is why the LED pays for itself within a few weeks.
+
+A second thought: in this question there are four numbers (5, 20, 6, 30) and one price. Write them in a row, multiply, and divide by 1000 **once**: $\dfrac{5\times20\times6\times30}{1000}\times6 = 108$. Fewer steps, fewer errors.
 
 ```remember
-**100 W for 10 hours = 1 unit.**
+100 W for 10 h = **1 unit**. Then times the price.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29085,13 +29393,33 @@ $0.1\cdot180 = 18$ units; · 6 = 108. The great trap is (A): the units.
 ', solution_md = '**Answer: (C) ₹108.**
 
 ### The idea
-Watts → kilowatts → hours → units → money.
+Voltage: joules per coulomb. Current: coulombs per second. Multiplied: joules per second. That is **power**.
 
-### This question
-$0.1\cdot180 = 18$ units; · 6 = 108. The great trap is (A): the units.
+```formula
+$$P = VI,\qquad W = P\,t$$
+```
+
+1 kWh ("one unit") $= 1000\text{ W}\times3600\text{ s} = 3.6$ MJ.
+
+### This question, step by step
+1. Power: $5\times20 = 100$ W $= 0.1$ kW.
+2. Time: $6\times30 = 180$ h.
+3. Energy: $0.1\times180 = 18$ kWh = 18 units.
+4. Cost: $18\times6 = $ **₹108**, option **(C)**.
+
+### Why not the others
+- **(A) ₹18** stops at the number of units. This is the main trap.
+- **(D) ₹180** is the number of hours.
+- **(B) ₹54** is half: 3 hours a day or ₹3 per unit.
+
+A quick way for the head: 100 W for 10 hours is one unit. 180 hours: 18 units.
+
+What did it cost with old bulbs? A 20 W LED gives as much light as a bulb of about 150 W. Then: 135 units, ₹810 a month. This is why the LED pays for itself within a few weeks.
+
+A second thought: in this question there are four numbers (5, 20, 6, 30) and one price. Write them in a row, multiply, and divide by 1000 **once**: $\dfrac{5\times20\times6\times30}{1000}\times6 = 108$. Fewer steps, fewer errors.
 
 ```remember
-**100 W for 10 hours = 1 unit.**
+100 W for 10 h = **1 unit**. Then times the price.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29121,13 +29449,28 @@ $0.1\cdot180 = 18$ units; · 6 = 108. The great trap is (A): the units.
 ', '**Answer: (A) both homogeneity (scaling) and additivity, that is, superposition.**
 
 ### The idea
-Double in, double out. And two causes together give the sum of their effects. Both are needed.
+Linear means: the element answers in proportion, and it treats several inputs **independently** of each other. Two rules:
 
-### This question
-Option (A). The great trap is (B): half of it.
+- **scaling**: three times the input, three times the output
+- **adding**: the answer to two inputs together is the sum of the single answers
+
+Both together are called superposition.
+
+### This question, step by step
+1. Both rules are needed: option **(A)**.
+
+### Why not the others
+- **(B)** only scaling, **(C)** only adding: each is half of the truth. This is the main trap.
+- **(D)** Ohm''s law describes one single linear element, the resistor. A coil ($v = L\,di/dt$) does not obey it, but is linear as well.
+
+Test the rule with $v = 2i$: 3 A give 6 V, 5 A give 10 V, 8 A give 16 V ✓. Now $v = i^2$: 9, 25, but 8 A give 64, not 34 ✗.
+
+Why is this property so precious? Only for linear circuits one may use superposition, Thevenin, Norton, Laplace and phasors. One solves a difficult circuit in small pieces and adds them up. With a diode inside all this is no longer allowed.
+
+A trap that comes often: $v = 2i + 1$ is a straight line, but **not** linear: it does not pass through zero.
 
 ```remember
-**Linear = superposition holds.**
+Linear = **scaling + adding** = superposition.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29135,13 +29478,28 @@ Option (A). The great trap is (B): half of it.
 ', solution_md = '**Answer: (A) both homogeneity (scaling) and additivity, that is, superposition.**
 
 ### The idea
-Double in, double out. And two causes together give the sum of their effects. Both are needed.
+Linear means: the element answers in proportion, and it treats several inputs **independently** of each other. Two rules:
 
-### This question
-Option (A). The great trap is (B): half of it.
+- **scaling**: three times the input, three times the output
+- **adding**: the answer to two inputs together is the sum of the single answers
+
+Both together are called superposition.
+
+### This question, step by step
+1. Both rules are needed: option **(A)**.
+
+### Why not the others
+- **(B)** only scaling, **(C)** only adding: each is half of the truth. This is the main trap.
+- **(D)** Ohm''s law describes one single linear element, the resistor. A coil ($v = L\,di/dt$) does not obey it, but is linear as well.
+
+Test the rule with $v = 2i$: 3 A give 6 V, 5 A give 10 V, 8 A give 16 V ✓. Now $v = i^2$: 9, 25, but 8 A give 64, not 34 ✗.
+
+Why is this property so precious? Only for linear circuits one may use superposition, Thevenin, Norton, Laplace and phasors. One solves a difficult circuit in small pieces and adds them up. With a diode inside all this is no longer allowed.
+
+A trap that comes often: $v = 2i + 1$ is a straight line, but **not** linear: it does not pass through zero.
 
 ```remember
-**Linear = superposition holds.**
+Linear = **scaling + adding** = superposition.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29171,13 +29529,25 @@ Option (A). The great trap is (B): half of it.
 ', '**Answer: (C) $v = 4\,\dfrac{di}{dt}$.**
 
 ### The idea
-Test: double i. Does v double?
+Test for "linear": double the current. Does the voltage double exactly?
 
-### This question
-A coil: yes. The great trap is (A): a straight line, but not through 0: the "+1" does not double.
+### This question, step by step
+1. (A) $2i + 1$: i = 1: 3. i = 2: 5, not 6 ✗.
+2. (B) $3i^2$: 3 and 12 ✗.
+3. (C) $4\dfrac{di}{dt}$: a current twice as large also changes twice as fast. v doubles ✓.
+4. (D) $i|i|$: 1 and 4 ✗.
+5. Option **(C)**.
+
+### Why not the others
+- **(A)** is the main trap: a straight line! But it starts at 1, not at zero. With zero current there would already be 1 V. Such an element is a resistor of 2 Ω with a small battery of 1 V. The battery disturbs the proportion.
+- **(D)** looks like $i^2$ with a sign. Such a law belongs to the friction of water in a pipe.
+
+(C) is a coil of 4 H. Its v-i picture is not a line at all, it even draws an ellipse for a sine. So "linear" does **not** mean "the picture is a straight line". It means scaling and adding.
+
+The same holds for $v = \dfrac1C\displaystyle\int i\,dt$. Differentiating and integrating are linear operations. Squares, products and constants added are not.
 
 ```remember
-**Linear means: through the origin.**
+Test: **double it**. A constant added spoils it.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29185,13 +29555,25 @@ A coil: yes. The great trap is (A): a straight line, but not through 0: the "+1"
 ', solution_md = '**Answer: (C) $v = 4\,\dfrac{di}{dt}$.**
 
 ### The idea
-Test: double i. Does v double?
+Test for "linear": double the current. Does the voltage double exactly?
 
-### This question
-A coil: yes. The great trap is (A): a straight line, but not through 0: the "+1" does not double.
+### This question, step by step
+1. (A) $2i + 1$: i = 1: 3. i = 2: 5, not 6 ✗.
+2. (B) $3i^2$: 3 and 12 ✗.
+3. (C) $4\dfrac{di}{dt}$: a current twice as large also changes twice as fast. v doubles ✓.
+4. (D) $i|i|$: 1 and 4 ✗.
+5. Option **(C)**.
+
+### Why not the others
+- **(A)** is the main trap: a straight line! But it starts at 1, not at zero. With zero current there would already be 1 V. Such an element is a resistor of 2 Ω with a small battery of 1 V. The battery disturbs the proportion.
+- **(D)** looks like $i^2$ with a sign. Such a law belongs to the friction of water in a pipe.
+
+(C) is a coil of 4 H. Its v-i picture is not a line at all, it even draws an ellipse for a sine. So "linear" does **not** mean "the picture is a straight line". It means scaling and adding.
+
+The same holds for $v = \dfrac1C\displaystyle\int i\,dt$. Differentiating and integrating are linear operations. Squares, products and constants added are not.
 
 ```remember
-**Linear means: through the origin.**
+Test: **double it**. A constant added spoils it.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29221,13 +29603,26 @@ A coil: yes. The great trap is (A): a straight line, but not through 0: the "+1"
 ', '**Answer: (D) Diode.**
 
 ### The idea
-Unilateral: one direction is not like the other. A one-way street.
+**Bilateral**: you may turn the element round, and nothing changes. **Unilateral**: it has a front and a back.
 
-### This question
-Diode. R, L and C can be turned round, nothing changes: the great trap is to think of an electrolytic capacitor.
+### This question, step by step
+1. Resistor, capacitor, coil: turned round, they work the same.
+2. Diode: conducts in the direction of its arrow, blocks in the other. It is **unilateral**, option **(D)**.
+
+### Why not the others
+- **(B)** capacitor is the main trap: many capacitors have + and − printed on them. That is because of their construction (electrolytic). The ideal capacitor of circuit theory has no direction.
+- **(C)** a coil has dots only when it is coupled with another one.
+
+The drawing tells it: the symbols of R, L and C look the same from both sides. The diode has an arrow.
+
+A water picture: a pipe (bilateral) and a pipe with a flap valve (unilateral). The flap opens only one way.
+
+What is it good for? One turns ac into dc with it: only one half of the wave gets through.
+
+Unilateral elements are always non-linear as well: if one reverses the current, the voltage should only change its sign. With the diode it jumps to a very high value. The reverse is not true: $v = i^3$ is non-linear but bilateral.
 
 ```remember
-**Diode, transistor: one way.**
+Does it matter which way round? Yes: **unilateral**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29235,13 +29630,26 @@ Diode. R, L and C can be turned round, nothing changes: the great trap is to thi
 ', solution_md = '**Answer: (D) Diode.**
 
 ### The idea
-Unilateral: one direction is not like the other. A one-way street.
+**Bilateral**: you may turn the element round, and nothing changes. **Unilateral**: it has a front and a back.
 
-### This question
-Diode. R, L and C can be turned round, nothing changes: the great trap is to think of an electrolytic capacitor.
+### This question, step by step
+1. Resistor, capacitor, coil: turned round, they work the same.
+2. Diode: conducts in the direction of its arrow, blocks in the other. It is **unilateral**, option **(D)**.
+
+### Why not the others
+- **(B)** capacitor is the main trap: many capacitors have + and − printed on them. That is because of their construction (electrolytic). The ideal capacitor of circuit theory has no direction.
+- **(C)** a coil has dots only when it is coupled with another one.
+
+The drawing tells it: the symbols of R, L and C look the same from both sides. The diode has an arrow.
+
+A water picture: a pipe (bilateral) and a pipe with a flap valve (unilateral). The flap opens only one way.
+
+What is it good for? One turns ac into dc with it: only one half of the wave gets through.
+
+Unilateral elements are always non-linear as well: if one reverses the current, the voltage should only change its sign. With the diode it jumps to a very high value. The reverse is not true: $v = i^3$ is non-linear but bilateral.
 
 ```remember
-**Diode, transistor: one way.**
+Does it matter which way round? Yes: **unilateral**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29271,13 +29679,26 @@ Diode. R, L and C can be turned round, nothing changes: the great trap is to thi
 ', '**Answer: (B) Ideal current source.**
 
 ### The idea
-Active: can give energy without end. L and C only give back what they took.
+**Active**: can deliver energy for ever, from outside the circuit. **Passive**: can only use up energy, or give back what it got before.
 
-### This question
-The source. The great trap is (A)/(C): "stores energy, so active". No.
+### This question, step by step
+1. R turns energy into heat: passive.
+2. L and C store and give back: passive.
+3. The current source feeds the circuit: **active**, option **(B)**.
+
+### Why not the others
+- **(A)** coil and **(C)** capacitor are the main trap: they can deliver power, for a moment. But only their savings. They are like a bank account, not like a salary.
+
+A capacitor charged to 100 V can light a flash lamp, once. After that it is empty. A source would go on.
+
+Is a source always delivering? No: a battery in the charger absorbs. It is still called active, because it **can** deliver.
+
+A transistor is active too: a small signal comes in, a large one goes out. It takes the energy from the dc supply. In circuit theory it is modelled with a **dependent source**, and that is an active element as well.
+
+A transformer? Passive: more voltage, less current, never more power.
 
 ```remember
-**Purse (C, L) and income (source).**
+Active = **salary**. L and C = savings account. R = spending.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29285,13 +29706,26 @@ The source. The great trap is (A)/(C): "stores energy, so active". No.
 ', solution_md = '**Answer: (B) Ideal current source.**
 
 ### The idea
-Active: can give energy without end. L and C only give back what they took.
+**Active**: can deliver energy for ever, from outside the circuit. **Passive**: can only use up energy, or give back what it got before.
 
-### This question
-The source. The great trap is (A)/(C): "stores energy, so active". No.
+### This question, step by step
+1. R turns energy into heat: passive.
+2. L and C store and give back: passive.
+3. The current source feeds the circuit: **active**, option **(B)**.
+
+### Why not the others
+- **(A)** coil and **(C)** capacitor are the main trap: they can deliver power, for a moment. But only their savings. They are like a bank account, not like a salary.
+
+A capacitor charged to 100 V can light a flash lamp, once. After that it is empty. A source would go on.
+
+Is a source always delivering? No: a battery in the charger absorbs. It is still called active, because it **can** deliver.
+
+A transistor is active too: a small signal comes in, a large one goes out. It takes the energy from the dc supply. In circuit theory it is modelled with a **dependent source**, and that is an active element as well.
+
+A transformer? Passive: more voltage, less current, never more power.
 
 ```remember
-**Purse (C, L) and income (source).**
+Active = **salary**. L and C = savings account. R = spending.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29318,30 +29752,60 @@ The source. The great trap is (A)/(C): "stores energy, so active". No.
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'An element is called passive if', 'An element is called **passive** if
-', '**Answer: (A) the total energy delivered to it, up to any time, is never negative.**
+', '**Answer: (A).**
 
 ### The idea
-It can never have given more than it got.
+Keep an account for the element: write down all energy that went in, and subtract what came out. If the balance is **never below zero**, it is passive.
 
-### This question
-Option (A). The great trap is (B): L and C store, and are still passive.
+```formula
+$$W(t) = \int_{-\infty}^{t}v\,i\,dt \ge 0$$
+```
+
+### This question, step by step
+1. This is exactly option **(A)**.
+
+### Why not the others
+- **(B)** "never stores" is the main trap: L and C store, and are passive all the same. They never give out more than they got.
+- **(C)** a straight line: that is the question of linear or not. A diode is curved but passive.
+- **(D)** a coil without resistance is passive too.
+
+Look at the words "**total** energy, up to any time". At a single moment the power of a capacitor may well be negative: it is giving back. But the balance over the whole time stays at zero or above.
+
+Test with a battery: a fresh one has given out energy, though nothing was put in while in the circuit: the balance is negative: active ✓.
+
+An element with a negative resistance would also be active: $p = i^2R$ is always negative. Such a thing can only be built with a transistor or an op-amp and a supply.
 
 ```remember
-**Passive: never overdrawn.**
+Passive: energy account **never negative**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'An element is called passive if'), stem_md = 'An element is called **passive** if
-', solution_md = '**Answer: (A) the total energy delivered to it, up to any time, is never negative.**
+', solution_md = '**Answer: (A).**
 
 ### The idea
-It can never have given more than it got.
+Keep an account for the element: write down all energy that went in, and subtract what came out. If the balance is **never below zero**, it is passive.
 
-### This question
-Option (A). The great trap is (B): L and C store, and are still passive.
+```formula
+$$W(t) = \int_{-\infty}^{t}v\,i\,dt \ge 0$$
+```
+
+### This question, step by step
+1. This is exactly option **(A)**.
+
+### Why not the others
+- **(B)** "never stores" is the main trap: L and C store, and are passive all the same. They never give out more than they got.
+- **(C)** a straight line: that is the question of linear or not. A diode is curved but passive.
+- **(D)** a coil without resistance is passive too.
+
+Look at the words "**total** energy, up to any time". At a single moment the power of a capacitor may well be negative: it is giving back. But the balance over the whole time stays at zero or above.
+
+Test with a battery: a fresh one has given out energy, though nothing was put in while in the circuit: the balance is negative: active ✓.
+
+An element with a negative resistance would also be active: $p = i^2R$ is always negative. Such a thing can only be built with a transistor or an op-amp and a supply.
 
 ```remember
-**Passive: never overdrawn.**
+Passive: energy account **never negative**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29371,13 +29835,32 @@ Option (A). The great trap is (B): L and C store, and are still passive.
 ', '**Answer: (B) linear and time-varying.**
 
 ### The idea
-Two separate questions: does it depend on the **current**? Does it depend on the **time**?
+Four separate questions sort every element:
 
-### This question
-Current no: linear. Time yes: varying. The great trap is (D): "changes, so non-linear".
+- **linear?** Twice the current gives twice the voltage. The curve is a straight line through zero.
+- **bilateral?** Works the same in both directions.
+- **passive?** Never gives more energy than it got before.
+- **time-invariant?** Its value stays the same tomorrow.
+
+Two independent questions are asked here. Answer them one by one.
+
+### This question, step by step
+1. Linear? At a fixed moment, say R = 6 Ω: 1 A gives 6 V, 2 A give 12 V. Proportional ✓. R depends on the **time**, not on the current.
+2. Time-invariant? R swings between 3 and 7 Ω ✗. It is **time-varying**.
+3. Option **(B)**.
+
+### Why not the others
+- **(D)** is the main trap: "R changes, so it is non-linear". It would be non-linear if R changed **with the current**, such as in a lamp that gets hot.
+- **(A)** overlooks the sin t. **(C)** has both wrong.
+
+An example from life: a volume knob that somebody turns slowly. At each position it works in proportion. But the same input gives today another output than tomorrow.
+
+What may one still use? KCL, KVL and superposition: yes. Phasors and Laplace impedance: no, because they need constant values. A sine of 50 Hz sent through such a resistor gives a voltage with new frequencies in it.
+
+That is even used: a carbon microphone changes its resistance with the sound.
 
 ```remember
-**Example: the volume knob while someone turns it.**
+Depends on **i or v**: non-linear. Depends on **t**: time-varying.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29385,13 +29868,32 @@ Current no: linear. Time yes: varying. The great trap is (D): "changes, so non-l
 ', solution_md = '**Answer: (B) linear and time-varying.**
 
 ### The idea
-Two separate questions: does it depend on the **current**? Does it depend on the **time**?
+Four separate questions sort every element:
 
-### This question
-Current no: linear. Time yes: varying. The great trap is (D): "changes, so non-linear".
+- **linear?** Twice the current gives twice the voltage. The curve is a straight line through zero.
+- **bilateral?** Works the same in both directions.
+- **passive?** Never gives more energy than it got before.
+- **time-invariant?** Its value stays the same tomorrow.
+
+Two independent questions are asked here. Answer them one by one.
+
+### This question, step by step
+1. Linear? At a fixed moment, say R = 6 Ω: 1 A gives 6 V, 2 A give 12 V. Proportional ✓. R depends on the **time**, not on the current.
+2. Time-invariant? R swings between 3 and 7 Ω ✗. It is **time-varying**.
+3. Option **(B)**.
+
+### Why not the others
+- **(D)** is the main trap: "R changes, so it is non-linear". It would be non-linear if R changed **with the current**, such as in a lamp that gets hot.
+- **(A)** overlooks the sin t. **(C)** has both wrong.
+
+An example from life: a volume knob that somebody turns slowly. At each position it works in proportion. But the same input gives today another output than tomorrow.
+
+What may one still use? KCL, KVL and superposition: yes. Phasors and Laplace impedance: no, because they need constant values. A sine of 50 Hz sent through such a resistor gives a voltage with new frequencies in it.
+
+That is even used: a carbon microphone changes its resistance with the sound.
 
 ```remember
-**Example: the volume knob while someone turns it.**
+Depends on **i or v**: non-linear. Depends on **t**: time-varying.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29421,13 +29923,33 @@ Current no: linear. Time yes: varying. The great trap is (D): "changes, so non-l
 ', '**Answer: (D) 11 V.**
 
 ### The idea
-Milli times kilo cancel.
+Ohm''s law: the voltage pushes, the resistance brakes, the current is what comes through.
 
-### This question
-$5\cdot2.2 = 11$. The great trap is (C): divided.
+```formula
+$$V = I\,R$$
+```
+
+### This question, step by step
+1. mA × kΩ = V, because $10^{-3}\times10^3 = 1$.
+2. $5\times2.2 = $ **11 V**, option **(D)**.
+
+### Why not the others
+- **(A) 110** and **(B) 1.1** are off by a factor of ten. This is the main trap: too many powers of ten in the head. With mA and kΩ there are none.
+- **(C) 0.44** divides: 2.2 / 5.
+
+These pairs are worth knowing, since they save half the work in electronics:
+
+- mA × kΩ = V
+- V ÷ kΩ = mA
+- mA × V = mW
+- kΩ × µF = ms
+
+The power here: $11\times5 = 55$ mW. A normal small resistor stands 250 mW. So it stays cool.
+
+A sensible look before the calculation: 1 mA through 1 kΩ gives 1 V. Here 5 times the current and about twice the resistance: about 10 V ✓. Only 11 is near.
 
 ```remember
-**mA · kΩ = V.**
+**mA × kΩ = V**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29435,13 +29957,33 @@ $5\cdot2.2 = 11$. The great trap is (C): divided.
 ', solution_md = '**Answer: (D) 11 V.**
 
 ### The idea
-Milli times kilo cancel.
+Ohm''s law: the voltage pushes, the resistance brakes, the current is what comes through.
 
-### This question
-$5\cdot2.2 = 11$. The great trap is (C): divided.
+```formula
+$$V = I\,R$$
+```
+
+### This question, step by step
+1. mA × kΩ = V, because $10^{-3}\times10^3 = 1$.
+2. $5\times2.2 = $ **11 V**, option **(D)**.
+
+### Why not the others
+- **(A) 110** and **(B) 1.1** are off by a factor of ten. This is the main trap: too many powers of ten in the head. With mA and kΩ there are none.
+- **(C) 0.44** divides: 2.2 / 5.
+
+These pairs are worth knowing, since they save half the work in electronics:
+
+- mA × kΩ = V
+- V ÷ kΩ = mA
+- mA × V = mW
+- kΩ × µF = ms
+
+The power here: $11\times5 = 55$ mW. A normal small resistor stands 250 mW. So it stays cool.
+
+A sensible look before the calculation: 1 mA through 1 kΩ gives 1 V. Here 5 times the current and about twice the resistance: about 10 V ✓. Only 11 is near.
 
 ```remember
-**mA · kΩ = V.**
+**mA × kΩ = V**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29471,13 +30013,35 @@ $5\cdot2.2 = 11$. The great trap is (C): divided.
 ', '**Answer: (D) 16 Ω.**
 
 ### The idea
-Twice as long: and as the copper stays the same, half as thick. Both raise the resistance.
+Think of a pipe: long and thin is hard to pass, short and wide is easy.
 
-### This question
-$2\cdot2 = 4$ times. The great trap is (B): only the length.
+```formula
+$$R = \rho\,\frac{l}{A}$$
+```
+
+Drawing a wire is like pulling chewing gum: it gets longer **and** thinner. The amount of material stays the same.
+
+### This question, step by step
+1. Length: × 2.
+2. Volume = l × A stays. So the area: ÷ 2.
+3. R: $\dfrac{2}{1/2} = 4$ times.
+4. $4\times4 = $ **16 Ω**, option **(D)**.
+
+### Why not the others
+- **(B) 8** only counts the length. This is the main trap.
+- **(A) 4** says nothing changes.
+- **(C) 12** adds 4 × 2 and 4.
+
+The general rule: drawn to n times the length: $R\times n^2$. To three times: 9 times. By 10% longer: 1.21 times.
+
+If the **diameter** is given instead: half the diameter: a quarter of the area, four times the length: R × 16. So $R \propto \dfrac{1}{d^4}$. This version is asked too.
+
+Do not confuse it with: "a second wire of the same thickness, twice as long". There the area stays, and R only doubles. The words "drawn out", "stretched" or "volume does not change" are the sign for the square.
+
+A strain gauge uses this: stretched by a tiny amount, its resistance rises by about twice this percentage.
 
 ```remember
-**Drawn out n times: n².**
+Stretched **n** times: **n²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29485,13 +30049,35 @@ $2\cdot2 = 4$ times. The great trap is (B): only the length.
 ', solution_md = '**Answer: (D) 16 Ω.**
 
 ### The idea
-Twice as long: and as the copper stays the same, half as thick. Both raise the resistance.
+Think of a pipe: long and thin is hard to pass, short and wide is easy.
 
-### This question
-$2\cdot2 = 4$ times. The great trap is (B): only the length.
+```formula
+$$R = \rho\,\frac{l}{A}$$
+```
+
+Drawing a wire is like pulling chewing gum: it gets longer **and** thinner. The amount of material stays the same.
+
+### This question, step by step
+1. Length: × 2.
+2. Volume = l × A stays. So the area: ÷ 2.
+3. R: $\dfrac{2}{1/2} = 4$ times.
+4. $4\times4 = $ **16 Ω**, option **(D)**.
+
+### Why not the others
+- **(B) 8** only counts the length. This is the main trap.
+- **(A) 4** says nothing changes.
+- **(C) 12** adds 4 × 2 and 4.
+
+The general rule: drawn to n times the length: $R\times n^2$. To three times: 9 times. By 10% longer: 1.21 times.
+
+If the **diameter** is given instead: half the diameter: a quarter of the area, four times the length: R × 16. So $R \propto \dfrac{1}{d^4}$. This version is asked too.
+
+Do not confuse it with: "a second wire of the same thickness, twice as long". There the area stays, and R only doubles. The words "drawn out", "stretched" or "volume does not change" are the sign for the square.
+
+A strain gauge uses this: stretched by a tiny amount, its resistance rises by about twice this percentage.
 
 ```remember
-**Drawn out n times: n².**
+Stretched **n** times: **n²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29521,13 +30107,33 @@ $2\cdot2 = 4$ times. The great trap is (B): only the length.
 ', '**Answer: (B) 24 Ω.**
 
 ### The idea
-Warm metal resists more: 0.4% for each degree.
+In a hot metal the atoms shake more. The electrons bump into them more often. So the resistance rises, nearly in a straight line with the temperature.
 
-### This question
-50 degrees: 20%: 24. The great trap is (C)/(D): 70 degrees taken.
+```formula
+$$R_2 = R_1\left[1 + \alpha_1(T_2 - T_1)\right]$$
+```
+
+α tells by which part it rises per degree. It belongs to the starting temperature.
+
+### This question, step by step
+1. Difference: $70 - 20 = 50$ degrees.
+2. $0.004\times50 = 0.2$: 20% more.
+3. $20\times1.2 = $ **24 Ω**, option **(B)**.
+
+### Why not the others
+- **(C) 25.6** uses 70 instead of the **difference** 50: $20\times1.28$. This is the main trap.
+- **(A) 22** has half the rise. **(D) 28** twice.
+
+For copper remember: about **4% for each 10 degrees**.
+
+It is used in the other direction: measure the resistance of a motor winding cold and hot, and you know its temperature inside, where no thermometer can go. For copper: $\dfrac{R_2}{R_1} = \dfrac{234.5 + T_2}{234.5 + T_1}$. Here: $\dfrac{304.5}{254.5} = 1.196$ ✓.
+
+A lamp is the extreme: its filament has about 10 to 15 times the resistance when it glows. That is why lamps mostly burn out at the moment of switching on.
+
+In semiconductors it is the other way round: hot means less resistance.
 
 ```remember
-**The difference of temperature counts.**
+Only the **difference** of temperatures counts.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29535,13 +30141,33 @@ Warm metal resists more: 0.4% for each degree.
 ', solution_md = '**Answer: (B) 24 Ω.**
 
 ### The idea
-Warm metal resists more: 0.4% for each degree.
+In a hot metal the atoms shake more. The electrons bump into them more often. So the resistance rises, nearly in a straight line with the temperature.
 
-### This question
-50 degrees: 20%: 24. The great trap is (C)/(D): 70 degrees taken.
+```formula
+$$R_2 = R_1\left[1 + \alpha_1(T_2 - T_1)\right]$$
+```
+
+α tells by which part it rises per degree. It belongs to the starting temperature.
+
+### This question, step by step
+1. Difference: $70 - 20 = 50$ degrees.
+2. $0.004\times50 = 0.2$: 20% more.
+3. $20\times1.2 = $ **24 Ω**, option **(B)**.
+
+### Why not the others
+- **(C) 25.6** uses 70 instead of the **difference** 50: $20\times1.28$. This is the main trap.
+- **(A) 22** has half the rise. **(D) 28** twice.
+
+For copper remember: about **4% for each 10 degrees**.
+
+It is used in the other direction: measure the resistance of a motor winding cold and hot, and you know its temperature inside, where no thermometer can go. For copper: $\dfrac{R_2}{R_1} = \dfrac{234.5 + T_2}{234.5 + T_1}$. Here: $\dfrac{304.5}{254.5} = 1.196$ ✓.
+
+A lamp is the extreme: its filament has about 10 to 15 times the resistance when it glows. That is why lamps mostly burn out at the moment of switching on.
+
+In semiconductors it is the other way round: hot means less resistance.
 
 ```remember
-**The difference of temperature counts.**
+Only the **difference** of temperatures counts.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29571,13 +30197,31 @@ Warm metal resists more: 0.4% for each degree.
 ', '**Answer: (A) 25 W.**
 
 ### The idea
-Half the voltage: half the current as well. Power is their product.
+The rating tells the resistance: at its rated voltage it takes its rated power. $R = \dfrac{V^2}{P}$. This resistance goes with the lamp wherever you connect it.
 
-### This question
-$\tfrac14\cdot100$. The great trap is (B).
+- same **voltage** (parallel): $P = \dfrac{V^2}{R}$, smaller R takes more
+- same **current** (series): $P = I^2R$, larger R takes more
+
+### This question, step by step
+1. Half the voltage pushes half the current.
+2. Half the voltage **times** half the current: a quarter of the power.
+3. $\dfrac{100}{4} = $ **25 W**, option **(A)**.
+
+### Why not the others
+- **(B) 50** only takes one half. This is the main trap.
+- **(D) 100** believes the rating always holds. "100 W" is only true at 200 V.
+- **(C) 75** subtracts a quarter.
+
+With numbers: $R = \dfrac{200^2}{100} = 400$ Ω. $P = \dfrac{100^2}{400} = 25$ ✓. The resistance is not needed, the ratio is enough.
+
+"Take its resistance as unchanged": in reality the filament is cooler at 100 V, its resistance is lower, and it takes more than 25 W, perhaps 35. That is why the question says this sentence.
+
+The other way round is dangerous: a lamp for 110 V (from America) at 220 V: four times the power. It lights very brightly, for a second.
+
+The same with small deviations: 10% less voltage: $0.9^2 = 0.81$: 19% less power. So a heater suffers noticeably from low voltage.
 
 ```remember
-**P goes with V².**
+R fixed: $P \propto$ **V²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29585,13 +30229,31 @@ $\tfrac14\cdot100$. The great trap is (B).
 ', solution_md = '**Answer: (A) 25 W.**
 
 ### The idea
-Half the voltage: half the current as well. Power is their product.
+The rating tells the resistance: at its rated voltage it takes its rated power. $R = \dfrac{V^2}{P}$. This resistance goes with the lamp wherever you connect it.
 
-### This question
-$\tfrac14\cdot100$. The great trap is (B).
+- same **voltage** (parallel): $P = \dfrac{V^2}{R}$, smaller R takes more
+- same **current** (series): $P = I^2R$, larger R takes more
+
+### This question, step by step
+1. Half the voltage pushes half the current.
+2. Half the voltage **times** half the current: a quarter of the power.
+3. $\dfrac{100}{4} = $ **25 W**, option **(A)**.
+
+### Why not the others
+- **(B) 50** only takes one half. This is the main trap.
+- **(D) 100** believes the rating always holds. "100 W" is only true at 200 V.
+- **(C) 75** subtracts a quarter.
+
+With numbers: $R = \dfrac{200^2}{100} = 400$ Ω. $P = \dfrac{100^2}{400} = 25$ ✓. The resistance is not needed, the ratio is enough.
+
+"Take its resistance as unchanged": in reality the filament is cooler at 100 V, its resistance is lower, and it takes more than 25 W, perhaps 35. That is why the question says this sentence.
+
+The other way round is dangerous: a lamp for 110 V (from America) at 220 V: four times the power. It lights very brightly, for a second.
+
+The same with small deviations: 10% less voltage: $0.9^2 = 0.81$: 19% less power. So a heater suffers noticeably from low voltage.
 
 ```remember
-**P goes with V².**
+R fixed: $P \propto$ **V²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29621,13 +30283,29 @@ $\tfrac14\cdot100$. The great trap is (B).
 ', '**Answer: (C) the 60 W lamp glows brighter.**
 
 ### The idea
-In series the current is the same: the larger resistance gets more power. The weaker lamp has the larger resistance.
+The rating tells the resistance: at its rated voltage it takes its rated power. $R = \dfrac{V^2}{P}$. This resistance goes with the lamp wherever you connect it.
 
-### This question
-The 60 W lamp. The great trap is (B): true at home, where lamps are in parallel.
+- same **voltage** (parallel): $P = \dfrac{V^2}{R}$, smaller R takes more
+- same **current** (series): $P = I^2R$, larger R takes more
+
+### This question, step by step
+1. Resistances: $R = \dfrac{220^2}{P}$: the smaller the rating, the larger R. The 60 W lamp has 807 Ω, the 100 W lamp 484 Ω.
+2. In series the current is the same: $P = I^2R$. The larger R takes more.
+3. The **60 W lamp** is brighter, option **(C)**.
+
+### Why not the others
+- **(B)** is the main trap: 100 is more than 60. That is true side by side at the full voltage, as in every house. In series it is turned round.
+- **(A)** only for equal lamps.
+- **(D)** both glow, but weakly.
+
+How much? Current: $\dfrac{220}{1291} = 0.17$ A. 60 W lamp: 23.4 W. 100 W lamp: 14 W. Together 37.5 W. A nice formula: $\dfrac{60\times100}{60 + 100} = 37.5$: powers in series combine like resistors in parallel.
+
+Voltage: 137 V at the small lamp, 83 V at the large one. So the small one gets the larger share.
+
+The extreme case: a 5 W lamp and a 1000 W heater in series: the lamp burns almost normally, the heater stays cold. It is nearly a piece of wire for the lamp. Electricians use such a series lamp to test for short circuits.
 
 ```remember
-**Series: the weaker lamp is brighter.**
+Series: the **small** rating shines brighter.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29635,13 +30313,29 @@ The 60 W lamp. The great trap is (B): true at home, where lamps are in parallel.
 ', solution_md = '**Answer: (C) the 60 W lamp glows brighter.**
 
 ### The idea
-In series the current is the same: the larger resistance gets more power. The weaker lamp has the larger resistance.
+The rating tells the resistance: at its rated voltage it takes its rated power. $R = \dfrac{V^2}{P}$. This resistance goes with the lamp wherever you connect it.
 
-### This question
-The 60 W lamp. The great trap is (B): true at home, where lamps are in parallel.
+- same **voltage** (parallel): $P = \dfrac{V^2}{R}$, smaller R takes more
+- same **current** (series): $P = I^2R$, larger R takes more
+
+### This question, step by step
+1. Resistances: $R = \dfrac{220^2}{P}$: the smaller the rating, the larger R. The 60 W lamp has 807 Ω, the 100 W lamp 484 Ω.
+2. In series the current is the same: $P = I^2R$. The larger R takes more.
+3. The **60 W lamp** is brighter, option **(C)**.
+
+### Why not the others
+- **(B)** is the main trap: 100 is more than 60. That is true side by side at the full voltage, as in every house. In series it is turned round.
+- **(A)** only for equal lamps.
+- **(D)** both glow, but weakly.
+
+How much? Current: $\dfrac{220}{1291} = 0.17$ A. 60 W lamp: 23.4 W. 100 W lamp: 14 W. Together 37.5 W. A nice formula: $\dfrac{60\times100}{60 + 100} = 37.5$: powers in series combine like resistors in parallel.
+
+Voltage: 137 V at the small lamp, 83 V at the large one. So the small one gets the larger share.
+
+The extreme case: a 5 W lamp and a 1000 W heater in series: the lamp burns almost normally, the heater stays cold. It is nearly a piece of wire for the lamp. Electricians use such a series lamp to test for short circuits.
 
 ```remember
-**Series: the weaker lamp is brighter.**
+Series: the **small** rating shines brighter.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29671,13 +30365,29 @@ The 60 W lamp. The great trap is (B): true at home, where lamps are in parallel.
 ', '**Answer: (D) 40 W.**
 
 ### The idea
-A sine heats half as much as its peak would.
+The current changes all the time, so the heat does too: $p = i^2R$. We want the average. The average of $\sin^2$ over a full wave is exactly **½** (it swings evenly between 0 and 1).
 
-### This question
-$\dfrac{16\cdot5}{2} = 40$. The great trap is (A): the peak.
+```formula
+$$P = \frac{I_m^2R}{2} = I_{rms}^2R$$
+```
+
+### This question, step by step
+1. Largest power: $4^2\times5 = 80$ W.
+2. Average: half: **40 W**, option **(D)**.
+
+### Why not the others
+- **(A) 80** is the peak. This is the main trap.
+- **(B) 56.6** divides by √2 instead of 2: $80/1.414$. The √2 belongs to the current, and is squared.
+- **(C) 20** halves twice.
+
+With the effective value: $I_{rms} = \dfrac{4}{\sqrt2} = 2.83$ A. $2.83^2 = 8$. $8\times5 = 40$ ✓.
+
+What does "effective value" mean? The direct current that would make the same heat. 2.83 A dc in 5 Ω also gives 40 W.
+
+Does the frequency matter? No, ω does not appear. At 50 Hz or 5 kHz it is the same heat. And the heat pulsates with 100 Hz at 50 Hz: twice in each period the current is large, in both directions.
 
 ```remember
-**½ · peak² · R.**
+Peak given: **divide by 2** once. RMS given: do not.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29685,13 +30395,29 @@ $\dfrac{16\cdot5}{2} = 40$. The great trap is (A): the peak.
 ', solution_md = '**Answer: (D) 40 W.**
 
 ### The idea
-A sine heats half as much as its peak would.
+The current changes all the time, so the heat does too: $p = i^2R$. We want the average. The average of $\sin^2$ over a full wave is exactly **½** (it swings evenly between 0 and 1).
 
-### This question
-$\dfrac{16\cdot5}{2} = 40$. The great trap is (A): the peak.
+```formula
+$$P = \frac{I_m^2R}{2} = I_{rms}^2R$$
+```
+
+### This question, step by step
+1. Largest power: $4^2\times5 = 80$ W.
+2. Average: half: **40 W**, option **(D)**.
+
+### Why not the others
+- **(A) 80** is the peak. This is the main trap.
+- **(B) 56.6** divides by √2 instead of 2: $80/1.414$. The √2 belongs to the current, and is squared.
+- **(C) 20** halves twice.
+
+With the effective value: $I_{rms} = \dfrac{4}{\sqrt2} = 2.83$ A. $2.83^2 = 8$. $8\times5 = 40$ ✓.
+
+What does "effective value" mean? The direct current that would make the same heat. 2.83 A dc in 5 Ω also gives 40 W.
+
+Does the frequency matter? No, ω does not appear. At 50 Hz or 5 kHz it is the same heat. And the heat pulsates with 100 Hz at 50 Hz: twice in each period the current is large, in both directions.
 
 ```remember
-**½ · peak² · R.**
+Peak given: **divide by 2** once. RMS given: do not.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29721,13 +30447,30 @@ $\dfrac{16\cdot5}{2} = 40$. The great trap is (A): the peak.
 ', '**Answer: (A) 200 MΩ.**
 
 ### The idea
-The leak current goes **across** the insulation. A longer cable has more places to leak: they lie side by side.
+Two different ways of the current in a cable:
 
-### This question
-$\dfrac{600}{3} = 200$. The great trap is (C): as with the conductor.
+- **along** the copper: a longer way, more resistance. The metres are in series.
+- **through** the insulation, from the core to the outside: each additional metre is one more leak. The metres are in **parallel**.
+
+### This question, step by step
+1. 3 km are three leaks of 600 MΩ side by side.
+2. $\dfrac{600}{3} = $ **200 MΩ**, option **(A)**.
+
+### Why not the others
+- **(C) 1800** treats it like copper. This is the main trap.
+- **(B) 600** thinks it does not depend on the length.
+- **(D) 67** divides by 9.
+
+A garden hose with tiny holes: twice as long, twice as many holes, twice as much water lost. So the "tightness" gets worse with the length.
+
+Therefore the value in tables is given in **MΩ·km** (a product), but the copper in **Ω/km** (a quotient). The unit already tells how it depends on the length.
+
+In practice: measured with a megger of 500 V or more. If the value of a cable falls from year to year, moisture is coming in.
+
+The capacitance of a cable behaves like the leak: proportional to the length. The capacitive reactance therefore falls with the length.
 
 ```remember
-**Conductor: longer, more. Insulation: longer, less.**
+Insulation: longer = **less** resistance.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29735,13 +30478,30 @@ $\dfrac{600}{3} = 200$. The great trap is (C): as with the conductor.
 ', solution_md = '**Answer: (A) 200 MΩ.**
 
 ### The idea
-The leak current goes **across** the insulation. A longer cable has more places to leak: they lie side by side.
+Two different ways of the current in a cable:
 
-### This question
-$\dfrac{600}{3} = 200$. The great trap is (C): as with the conductor.
+- **along** the copper: a longer way, more resistance. The metres are in series.
+- **through** the insulation, from the core to the outside: each additional metre is one more leak. The metres are in **parallel**.
+
+### This question, step by step
+1. 3 km are three leaks of 600 MΩ side by side.
+2. $\dfrac{600}{3} = $ **200 MΩ**, option **(A)**.
+
+### Why not the others
+- **(C) 1800** treats it like copper. This is the main trap.
+- **(B) 600** thinks it does not depend on the length.
+- **(D) 67** divides by 9.
+
+A garden hose with tiny holes: twice as long, twice as many holes, twice as much water lost. So the "tightness" gets worse with the length.
+
+Therefore the value in tables is given in **MΩ·km** (a product), but the copper in **Ω/km** (a quotient). The unit already tells how it depends on the length.
+
+In practice: measured with a megger of 500 V or more. If the value of a cable falls from year to year, moisture is coming in.
+
+The capacitance of a cable behaves like the leak: proportional to the length. The capacitive reactance therefore falls with the length.
 
 ```remember
-**Conductor: longer, more. Insulation: longer, less.**
+Insulation: longer = **less** resistance.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29771,13 +30531,26 @@ $\dfrac{600}{3} = 200$. The great trap is (C): as with the conductor.
 ', '**Answer: (B) 1.5 A.**
 
 ### The idea
-The voltages must add to 6. Test the options.
+The element does not obey Ohm''s law, but KVL is always true. So: sum of the voltages = supply. Put the law of the element in, and an ordinary equation comes out.
 
-### This question
-$2\cdot2.25+1.5 = 6$ ✓. The great trap is (C): $8+2 = 10$.
+### This question, step by step
+1. $2I^2 + 1\cdot I = 6$.
+2. Try the options: I = 1: 3. **I = 1.5**: $4.5 + 1.5 = 6$ ✓. Option **(B)**.
+
+### Why not the others
+- **(C) 2**: $8 + 2 = 10$ ✗. **(D) 3**: $18 + 3 = 21$ ✗.
+- **(D)** also comes if one takes the 2 as an ordinary resistance and adds wrongly. $\dfrac{6}{2 + 1} = 2$ is the main trap: treating it like 2 Ω.
+
+By formula: $2I^2 + I - 6 = (2I - 3)(I + 2) = 0$: 1.5 or −2. The negative one has no sense here: the source pushes in the positive direction.
+
+Trying the options is quicker than solving, and safe, since the left side only grows with I: there is exactly one positive solution.
+
+What resistance does the element have now? $V = 4.5$ V at 1.5 A: 3 Ω. For small changes: $\dfrac{dV}{dI} = 4I = 6$ Ω. Two different values: **static** and **dynamic** resistance. For a real resistor they would be equal.
+
+A picture works too: draw the curve and the line $V = 6 - I$. They cross at the answer.
 
 ```remember
-**Non-linear: KVL holds, superposition does not.**
+KVL always holds. Then **test the options**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29785,13 +30558,26 @@ $2\cdot2.25+1.5 = 6$ ✓. The great trap is (C): $8+2 = 10$.
 ', solution_md = '**Answer: (B) 1.5 A.**
 
 ### The idea
-The voltages must add to 6. Test the options.
+The element does not obey Ohm''s law, but KVL is always true. So: sum of the voltages = supply. Put the law of the element in, and an ordinary equation comes out.
 
-### This question
-$2\cdot2.25+1.5 = 6$ ✓. The great trap is (C): $8+2 = 10$.
+### This question, step by step
+1. $2I^2 + 1\cdot I = 6$.
+2. Try the options: I = 1: 3. **I = 1.5**: $4.5 + 1.5 = 6$ ✓. Option **(B)**.
+
+### Why not the others
+- **(C) 2**: $8 + 2 = 10$ ✗. **(D) 3**: $18 + 3 = 21$ ✗.
+- **(D)** also comes if one takes the 2 as an ordinary resistance and adds wrongly. $\dfrac{6}{2 + 1} = 2$ is the main trap: treating it like 2 Ω.
+
+By formula: $2I^2 + I - 6 = (2I - 3)(I + 2) = 0$: 1.5 or −2. The negative one has no sense here: the source pushes in the positive direction.
+
+Trying the options is quicker than solving, and safe, since the left side only grows with I: there is exactly one positive solution.
+
+What resistance does the element have now? $V = 4.5$ V at 1.5 A: 3 Ω. For small changes: $\dfrac{dV}{dI} = 4I = 6$ Ω. Two different values: **static** and **dynamic** resistance. For a real resistor they would be equal.
+
+A picture works too: draw the curve and the line $V = 6 - I$. They cross at the answer.
 
 ```remember
-**Non-linear: KVL holds, superposition does not.**
+KVL always holds. Then **test the options**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29821,13 +30607,26 @@ $2\cdot2.25+1.5 = 6$ ✓. The great trap is (C): $8+2 = 10$.
 ', '**Answer: (A) 9 Ω.**
 
 ### The idea
-First the pair, then add.
+- one behind the other: the ways **add up**
+- side by side: more ways, so less resistance. Two equal ones: **half**
 
-### This question
-$3+6 = 9$. The great trap is (B): the other way (two in series, then parallel).
+### This question, step by step
+1. The pair: $\dfrac62 = 3$ Ω.
+2. In series with the third: $3 + 6 = $ **9 Ω**, option **(A)**.
+
+### Why not the others
+- **(B) 4** is the other arrangement: two in series (12), the third beside them: $\dfrac{12\times6}{18} = 4$. This is the main trap: "series" and "parallel" exchanged in reading.
+- **(D) 18** all three in series.
+- **(C) 12** adds the pair as 6.
+
+With three equal resistors R exactly four values are possible: R/3, 2R/3, 3R/2 and 3R. Here: 2, 4, 9, 18. It is a well-known question: "how many different values?"
+
+A test by sense: the third resistor alone is 6 Ω. Something in series must make it **larger** than 6. Something smaller than one more 6. So between 6 and 12: only 9 fits.
+
+If 18 V are connected: 2 A flow. The pair gets 6 V, each of the two 1 A. The third gets 12 V and takes 24 W, the two others 6 W each. So the single one gets hottest.
 
 ```remember
-**Three equal ones: 3R, R/3, 1.5R, ⅔R.**
+Three equal R: **R/3, 2R/3, 3R/2, 3R**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29835,13 +30634,26 @@ $3+6 = 9$. The great trap is (B): the other way (two in series, then parallel).
 ', solution_md = '**Answer: (A) 9 Ω.**
 
 ### The idea
-First the pair, then add.
+- one behind the other: the ways **add up**
+- side by side: more ways, so less resistance. Two equal ones: **half**
 
-### This question
-$3+6 = 9$. The great trap is (B): the other way (two in series, then parallel).
+### This question, step by step
+1. The pair: $\dfrac62 = 3$ Ω.
+2. In series with the third: $3 + 6 = $ **9 Ω**, option **(A)**.
+
+### Why not the others
+- **(B) 4** is the other arrangement: two in series (12), the third beside them: $\dfrac{12\times6}{18} = 4$. This is the main trap: "series" and "parallel" exchanged in reading.
+- **(D) 18** all three in series.
+- **(C) 12** adds the pair as 6.
+
+With three equal resistors R exactly four values are possible: R/3, 2R/3, 3R/2 and 3R. Here: 2, 4, 9, 18. It is a well-known question: "how many different values?"
+
+A test by sense: the third resistor alone is 6 Ω. Something in series must make it **larger** than 6. Something smaller than one more 6. So between 6 and 12: only 9 fits.
+
+If 18 V are connected: 2 A flow. The pair gets 6 V, each of the two 1 A. The third gets 12 V and takes 24 W, the two others 6 W each. So the single one gets hottest.
 
 ```remember
-**Three equal ones: 3R, R/3, 1.5R, ⅔R.**
+Three equal R: **R/3, 2R/3, 3R/2, 3R**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29871,13 +30683,31 @@ $3+6 = 9$. The great trap is (B): the other way (two in series, then parallel).
 ', '**Answer: (C) 25 mA.**
 
 ### The idea
-The capacitor''s current goes with the **speed** of the voltage.
+A capacitor collects charge like a tank collects water. The voltage is the level: $V = \dfrac QC$. The current is the inflow. So the level can only rise while something flows in.
 
-### This question
-5 V per ms · 5 µF = 25 mA. The great trap is (D): 5 · 20.
+```formula
+$$i = C\frac{dv}{dt}$$
+```
+
+### This question, step by step
+1. Slope: 20 V in 4 ms: 5 V per ms.
+2. $i = 5\times5 = 25$. Unit: µF × V/ms = mA.
+3. **25 mA**, option **(C)**.
+
+### Why not the others
+- **(D) 100** is C × V: the charge in µC ($5\times20$), not divided by the time. This is the main trap.
+- **(A) 0.4** and **(B) 2.5** come from slips with the units or the division.
+
+Over the charge: at the end $Q = 5\times20 = 100$ µC. It came in 4 ms: $\dfrac{100}{4} = 25$ mA ✓. This way needs no derivative.
+
+A steady rise needs a **steady** current. The current does not grow with the voltage. A tank with a tap that is open the same all the time fills evenly.
+
+What if the voltage rises five times as fast? 125 mA. And in no time (a step)? An endlessly large current. So the voltage of a capacitor cannot jump. This is the rule behind every switching problem.
+
+When the 20 V are reached and stay: slope 0, current 0.
 
 ```remember
-**µF · V/ms = mA.**
+µF × (V/ms) = **mA**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29885,13 +30715,31 @@ The capacitor''s current goes with the **speed** of the voltage.
 ', solution_md = '**Answer: (C) 25 mA.**
 
 ### The idea
-The capacitor''s current goes with the **speed** of the voltage.
+A capacitor collects charge like a tank collects water. The voltage is the level: $V = \dfrac QC$. The current is the inflow. So the level can only rise while something flows in.
 
-### This question
-5 V per ms · 5 µF = 25 mA. The great trap is (D): 5 · 20.
+```formula
+$$i = C\frac{dv}{dt}$$
+```
+
+### This question, step by step
+1. Slope: 20 V in 4 ms: 5 V per ms.
+2. $i = 5\times5 = 25$. Unit: µF × V/ms = mA.
+3. **25 mA**, option **(C)**.
+
+### Why not the others
+- **(D) 100** is C × V: the charge in µC ($5\times20$), not divided by the time. This is the main trap.
+- **(A) 0.4** and **(B) 2.5** come from slips with the units or the division.
+
+Over the charge: at the end $Q = 5\times20 = 100$ µC. It came in 4 ms: $\dfrac{100}{4} = 25$ mA ✓. This way needs no derivative.
+
+A steady rise needs a **steady** current. The current does not grow with the voltage. A tank with a tap that is open the same all the time fills evenly.
+
+What if the voltage rises five times as fast? 125 mA. And in no time (a step)? An endlessly large current. So the voltage of a capacitor cannot jump. This is the rule behind every switching problem.
+
+When the 20 V are reached and stay: slope 0, current 0.
 
 ```remember
-**µF · V/ms = mA.**
+µF × (V/ms) = **mA**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29921,13 +30769,30 @@ The capacitor''s current goes with the **speed** of the voltage.
 ', '**Answer: (D) 2 V.**
 
 ### The idea
-Current × time = charge; charge ÷ C = voltage.
+A capacitor collects charge like a tank collects water. The voltage is the level: $V = \dfrac QC$. The current is the inflow. So the level can only rise while something flows in.
 
-### This question
-$\dfrac{12}{6} = 2$. The great trap is (C): upside down.
+```formula
+$$i = C\frac{dv}{dt}$$
+```
+
+### This question, step by step
+1. Charge that flows in: $3\text{ mA}\times4\text{ ms} = 12$ µC.
+2. Level: $\dfrac{12\text{ µC}}{6\text{ µF}} = $ **2 V**, option **(D)**.
+
+### Why not the others
+- **(A) 8** is $\dfrac{6\times4}{3}$: a wrong combination. **(B) 4.5** is $\dfrac{6\times3}{4}$.
+- **(C) 0.5** turns the division round: $\dfrac{6}{12}$. This is the main trap.
+
+Always go the way over the charge: current × time gives the amount, amount ÷ capacitance gives the level.
+
+The voltage rises in a straight line, 0.5 V in each ms. After 8 ms: 4 V. With a constant current it would go up for ever, until something breaks through. With a voltage source and a resistor it is different: there the current gets smaller and smaller, and the curve bends (exponential).
+
+A constant current source and a capacitor make a clean **ramp**: the time base of an oscilloscope works like this.
+
+Units that fit together: mA × ms = µC, µC ÷ µF = V. Then no power of ten is needed.
 
 ```remember
-**mA · ms = µC.**
+$V = \dfrac{I\,t}{C}$: first the **charge**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29935,13 +30800,30 @@ $\dfrac{12}{6} = 2$. The great trap is (C): upside down.
 ', solution_md = '**Answer: (D) 2 V.**
 
 ### The idea
-Current × time = charge; charge ÷ C = voltage.
+A capacitor collects charge like a tank collects water. The voltage is the level: $V = \dfrac QC$. The current is the inflow. So the level can only rise while something flows in.
 
-### This question
-$\dfrac{12}{6} = 2$. The great trap is (C): upside down.
+```formula
+$$i = C\frac{dv}{dt}$$
+```
+
+### This question, step by step
+1. Charge that flows in: $3\text{ mA}\times4\text{ ms} = 12$ µC.
+2. Level: $\dfrac{12\text{ µC}}{6\text{ µF}} = $ **2 V**, option **(D)**.
+
+### Why not the others
+- **(A) 8** is $\dfrac{6\times4}{3}$: a wrong combination. **(B) 4.5** is $\dfrac{6\times3}{4}$.
+- **(C) 0.5** turns the division round: $\dfrac{6}{12}$. This is the main trap.
+
+Always go the way over the charge: current × time gives the amount, amount ÷ capacitance gives the level.
+
+The voltage rises in a straight line, 0.5 V in each ms. After 8 ms: 4 V. With a constant current it would go up for ever, until something breaks through. With a voltage source and a resistor it is different: there the current gets smaller and smaller, and the curve bends (exponential).
+
+A constant current source and a capacitor make a clean **ramp**: the time base of an oscilloscope works like this.
+
+Units that fit together: mA × ms = µC, µC ÷ µF = V. Then no power of ten is needed.
 
 ```remember
-**mA · ms = µC.**
+$V = \dfrac{I\,t}{C}$: first the **charge**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29971,13 +30853,37 @@ $\dfrac{12}{6} = 2$. The great trap is (C): upside down.
 ', '**Answer: (B) an open circuit.**
 
 ### The idea
-Once full, nothing flows in any more.
+A capacitor collects charge like a tank collects water. The voltage is the level: $V = \dfrac QC$. The current is the inflow. So the level can only rise while something flows in.
 
-### This question
-No current: open. The great trap is (A): that is the very **first** moment of an empty one.
+```formula
+$$i = C\frac{dv}{dt}$$
+```
+
+### This question, step by step
+1. Steady state with dc: nothing changes any more. $\dfrac{dv}{dt} = 0$.
+2. So $i = 0$, though there is a voltage.
+3. Voltage without current: an **open circuit**, option **(B)**.
+
+### Why not the others
+- **(A)** short circuit is the main trap: this is the **coil** in dc steady state. And it is the uncharged capacitor in the very **first** moment.
+- **(C)** no heat, no resistor.
+- **(D)** at the first moment after switching a charged capacitor acts like a **voltage** source.
+
+By its construction it is clear: two metal plates with an insulator between them. No electron ever goes across. During charging they only collect on the plates. When the plates are full (at this voltage), nothing moves.
+
+All in one table:
+
+| | first moment | dc after a long time |
+|---|---|---|
+| capacitor (empty) | wire | open |
+| coil (without current) | open | wire |
+
+With this table most switching problems can be solved at both ends. The way between is $e^{-t/\tau}$.
+
+In practice this is used to block dc and let the signal through (coupling capacitor in an amplifier).
 
 ```remember
-**C: first a wire, at last a gap. L: just the reverse.**
+Dc, long time: C **open**, L **wire**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29985,13 +30891,37 @@ No current: open. The great trap is (A): that is the very **first** moment of an
 ', solution_md = '**Answer: (B) an open circuit.**
 
 ### The idea
-Once full, nothing flows in any more.
+A capacitor collects charge like a tank collects water. The voltage is the level: $V = \dfrac QC$. The current is the inflow. So the level can only rise while something flows in.
 
-### This question
-No current: open. The great trap is (A): that is the very **first** moment of an empty one.
+```formula
+$$i = C\frac{dv}{dt}$$
+```
+
+### This question, step by step
+1. Steady state with dc: nothing changes any more. $\dfrac{dv}{dt} = 0$.
+2. So $i = 0$, though there is a voltage.
+3. Voltage without current: an **open circuit**, option **(B)**.
+
+### Why not the others
+- **(A)** short circuit is the main trap: this is the **coil** in dc steady state. And it is the uncharged capacitor in the very **first** moment.
+- **(C)** no heat, no resistor.
+- **(D)** at the first moment after switching a charged capacitor acts like a **voltage** source.
+
+By its construction it is clear: two metal plates with an insulator between them. No electron ever goes across. During charging they only collect on the plates. When the plates are full (at this voltage), nothing moves.
+
+All in one table:
+
+| | first moment | dc after a long time |
+|---|---|---|
+| capacitor (empty) | wire | open |
+| coil (without current) | open | wire |
+
+With this table most switching problems can be solved at both ends. The way between is $e^{-t/\tau}$.
+
+In practice this is used to block dc and let the signal through (coupling capacitor in an amplifier).
 
 ```remember
-**C: first a wire, at last a gap. L: just the reverse.**
+Dc, long time: C **open**, L **wire**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30021,13 +30951,33 @@ No current: open. The great trap is (A): that is the very **first** moment of an
 ', '**Answer: (A) 0.1 J.**
 
 ### The idea
-Half of charge times voltage, as the voltage grew from 0.
+To charge it, one pushes charge against a voltage that grows from 0 to V. On average that is half of V. So the energy is half of QV:
 
-### This question
-$\tfrac12\cdot20\cdot10^{-6}\cdot10^4$. The great trap is (B): the half forgotten.
+```formula
+$$W = \tfrac12QV = \tfrac12CV^2$$
+```
+
+### This question, step by step
+1. $V^2 = 100^2 = 10^4$.
+2. $W = \frac12\times20\times10^{-6}\times10^4 = 10\times10^{-2} = $ **0.1 J**, option **(A)**.
+
+### Why not the others
+- **(B) 0.2** forgets the ½. This is the main trap.
+- **(C) 1** has a slip in the powers.
+- **(D) 2 mJ** does not square the voltage: $20\times10^{-6}\times100$: this is the charge, 2 mC.
+
+How much is 0.1 J? Very little: it lifts an apple by 10 cm. A battery of the same size holds ten thousand times more. But a capacitor gives it back in a flash: in 10 µs this would be 10 kW! That is why it is used in flash lamps and defibrillators: not much energy, but fast.
+
+Double the voltage: four times the energy. So high voltage pays more than large capacitance.
+
+Where does the energy sit? In the electric field between the plates.
+
+The same shape is found everywhere: $\frac12LI^2$ in a coil, $\frac12mv^2$ in motion, $\frac12J\omega^2$ in a wheel.
+
+And a warning: it stays charged when the supply is switched off. Discharge it before you touch it.
 
 ```remember
-**½CV².**
+$\frac12CV^2$: do not forget **½** and **square**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30035,13 +30985,33 @@ $\tfrac12\cdot20\cdot10^{-6}\cdot10^4$. The great trap is (B): the half forgotte
 ', solution_md = '**Answer: (A) 0.1 J.**
 
 ### The idea
-Half of charge times voltage, as the voltage grew from 0.
+To charge it, one pushes charge against a voltage that grows from 0 to V. On average that is half of V. So the energy is half of QV:
 
-### This question
-$\tfrac12\cdot20\cdot10^{-6}\cdot10^4$. The great trap is (B): the half forgotten.
+```formula
+$$W = \tfrac12QV = \tfrac12CV^2$$
+```
+
+### This question, step by step
+1. $V^2 = 100^2 = 10^4$.
+2. $W = \frac12\times20\times10^{-6}\times10^4 = 10\times10^{-2} = $ **0.1 J**, option **(A)**.
+
+### Why not the others
+- **(B) 0.2** forgets the ½. This is the main trap.
+- **(C) 1** has a slip in the powers.
+- **(D) 2 mJ** does not square the voltage: $20\times10^{-6}\times100$: this is the charge, 2 mC.
+
+How much is 0.1 J? Very little: it lifts an apple by 10 cm. A battery of the same size holds ten thousand times more. But a capacitor gives it back in a flash: in 10 µs this would be 10 kW! That is why it is used in flash lamps and defibrillators: not much energy, but fast.
+
+Double the voltage: four times the energy. So high voltage pays more than large capacitance.
+
+Where does the energy sit? In the electric field between the plates.
+
+The same shape is found everywhere: $\frac12LI^2$ in a coil, $\frac12mv^2$ in motion, $\frac12J\omega^2$ in a wheel.
+
+And a warning: it stays charged when the supply is switched off. Discharge it before you touch it.
 
 ```remember
-**½CV².**
+$\frac12CV^2$: do not forget **½** and **square**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30071,13 +31041,33 @@ $\tfrac12\cdot20\cdot10^{-6}\cdot10^4$. The great trap is (B): the half forgotte
 ', '**Answer: (C) 12.5 J.**
 
 ### The idea
-The source always pushes with full voltage, but the capacitor fills from 0. The difference is lost as heat: just half.
+To charge it, one pushes charge against a voltage that grows from 0 to V. On average that is half of V. So the energy is half of QV:
 
-### This question
-Half of 25. The great trap is (B): R only sets how fast, not how much.
+```formula
+$$W = \tfrac12QV = \tfrac12CV^2$$
+```
+
+The source gives each coulomb the full voltage V: together QV. The capacitor keeps only $\frac12QV$. The other half becomes heat.
+
+### This question, step by step
+1. Source: 25 J.
+2. Capacitor: half: **12.5 J**, option **(C)**.
+
+### Why not the others
+- **(B)** "depends on R" is the main trap. It sounds sensible: a small resistor should lose less. But then the current is larger. The two effects cancel exactly. R only decides how **long** it takes.
+- **(A) 25** forgets the loss.
+- **(D) 6.25** halves twice.
+
+Test: $C = \dfrac{25}{50^2} = 10$ mF. $\frac12\times0.01\times2500 = 12.5$ ✓. The final voltage is 50 V.
+
+Why is so much lost? At the beginning the source gives 50 V, but the capacitor has 0 V. The whole difference falls on R. Later the difference gets smaller. On average half.
+
+Can one do better? Yes: raise the voltage slowly, in small steps: with two steps only a quarter is lost, with many steps nearly nothing. Or charge through a coil, as every switching power supply does.
+
+In digital chips each switching loses this energy: $CV^2f$. So processors run with 1 V instead of 5 V.
 
 ```remember
-**Charging from DC: 50% lost, for any R.**
+Dc source charging C: always **half** becomes heat.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30085,13 +31075,33 @@ Half of 25. The great trap is (B): R only sets how fast, not how much.
 ', solution_md = '**Answer: (C) 12.5 J.**
 
 ### The idea
-The source always pushes with full voltage, but the capacitor fills from 0. The difference is lost as heat: just half.
+To charge it, one pushes charge against a voltage that grows from 0 to V. On average that is half of V. So the energy is half of QV:
 
-### This question
-Half of 25. The great trap is (B): R only sets how fast, not how much.
+```formula
+$$W = \tfrac12QV = \tfrac12CV^2$$
+```
+
+The source gives each coulomb the full voltage V: together QV. The capacitor keeps only $\frac12QV$. The other half becomes heat.
+
+### This question, step by step
+1. Source: 25 J.
+2. Capacitor: half: **12.5 J**, option **(C)**.
+
+### Why not the others
+- **(B)** "depends on R" is the main trap. It sounds sensible: a small resistor should lose less. But then the current is larger. The two effects cancel exactly. R only decides how **long** it takes.
+- **(A) 25** forgets the loss.
+- **(D) 6.25** halves twice.
+
+Test: $C = \dfrac{25}{50^2} = 10$ mF. $\frac12\times0.01\times2500 = 12.5$ ✓. The final voltage is 50 V.
+
+Why is so much lost? At the beginning the source gives 50 V, but the capacitor has 0 V. The whole difference falls on R. Later the difference gets smaller. On average half.
+
+Can one do better? Yes: raise the voltage slowly, in small steps: with two steps only a quarter is lost, with many steps nearly nothing. Or charge through a coil, as every switching power supply does.
+
+In digital chips each switching loses this energy: $CV^2f$. So processors run with 1 V instead of 5 V.
 
 ```remember
-**Charging from DC: 50% lost, for any R.**
+Dc source charging C: always **half** becomes heat.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30121,13 +31131,26 @@ Half of 25. The great trap is (B): R only sets how fast, not how much.
 ', '**Answer: (D) 40 V.**
 
 ### The idea
-The charge spreads over both.
+When two capacitors are joined, charge flows from the fuller one to the emptier one, until both have the same voltage. No charge is lost. It is only shared out. Two tanks joined by a pipe do the same.
 
-### This question
-$\dfrac{240}{6} = 40$. The great trap is (B): half, as for equal ones.
+### This question, step by step
+1. Charge at the beginning: $4\times60 = 240$ µC.
+2. Together they have $4 + 2 = 6$ µF.
+3. Common voltage: $\dfrac{240}{6} = $ **40 V**, option **(D)**.
+
+### Why not the others
+- **(B) 30** takes the average of 60 and 0. This is the main trap: only right for equal capacitors.
+- **(C) 20** is what the voltage falls by, or the 2 : 4 exchanged.
+- **(A) 60** ignores the second one.
+
+By sense: the larger one was full, so the common level lies nearer to 60 than to 0: 40 ✓.
+
+What about the energy? Before: $\frac12\times4\times3600 = 7.2$ mJ. After: $\frac12\times6\times1600 = 4.8$ mJ. One third is gone! Where? Heat in the wires and a small spark, however good the wires are. So here one must **not** calculate with the energy. That is the second trap: energy conservation would give 49 V.
+
+The lost part: $\dfrac{C_2}{C_1 + C_2}$ of the energy.
 
 ```remember
-**Charge stays, energy does not.**
+Sharing: the **charge** stays, not the energy.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30135,13 +31158,26 @@ $\dfrac{240}{6} = 40$. The great trap is (B): half, as for equal ones.
 ', solution_md = '**Answer: (D) 40 V.**
 
 ### The idea
-The charge spreads over both.
+When two capacitors are joined, charge flows from the fuller one to the emptier one, until both have the same voltage. No charge is lost. It is only shared out. Two tanks joined by a pipe do the same.
 
-### This question
-$\dfrac{240}{6} = 40$. The great trap is (B): half, as for equal ones.
+### This question, step by step
+1. Charge at the beginning: $4\times60 = 240$ µC.
+2. Together they have $4 + 2 = 6$ µF.
+3. Common voltage: $\dfrac{240}{6} = $ **40 V**, option **(D)**.
+
+### Why not the others
+- **(B) 30** takes the average of 60 and 0. This is the main trap: only right for equal capacitors.
+- **(C) 20** is what the voltage falls by, or the 2 : 4 exchanged.
+- **(A) 60** ignores the second one.
+
+By sense: the larger one was full, so the common level lies nearer to 60 than to 0: 40 ✓.
+
+What about the energy? Before: $\frac12\times4\times3600 = 7.2$ mJ. After: $\frac12\times6\times1600 = 4.8$ mJ. One third is gone! Where? Heat in the wires and a small spark, however good the wires are. So here one must **not** calculate with the energy. That is the second trap: energy conservation would give 49 V.
+
+The lost part: $\dfrac{C_2}{C_1 + C_2}$ of the energy.
 
 ```remember
-**Charge stays, energy does not.**
+Sharing: the **charge** stays, not the energy.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30171,13 +31207,27 @@ $\dfrac{240}{6} = 40$. The great trap is (B): half, as for equal ones.
 ', '**Answer: (C) 60 V.**
 
 ### The idea
-In series each has the same charge. The small one needs more voltage for it.
+In series there is only one way. The charge that goes onto the first plate pushes the same amount off the next. So all of them have the **same charge**. Then $V = \dfrac QC$: the small one gets the large voltage.
 
-### This question
-2 : 1 → 60 and 30. The great trap is (A): as with resistors.
+### This question, step by step
+1. Ratio of the voltages = turned round: $V_3 : V_6 = 6 : 3 = 2 : 1$.
+2. $V_3 = \dfrac23\times90 = $ **60 V**, option **(C)**.
+
+### Why not the others
+- **(A) 30** is the voltage at the 6 µF. This is the main trap: one divides as with resistors.
+- **(B) 45** equal parts: only for equal capacitors.
+- **(D) 90** the whole voltage.
+
+With numbers: $C = \dfrac{3\times6}{9} = 2$ µF, $Q = 180$ µC, $\dfrac{180}{3} = 60$ ✓.
+
+A narrow and a wide glass, the same amount of water in each: in the narrow one the level is higher.
+
+In practice this is important: two capacitors rated 50 V in series do not simply stand 100 V. If one of them is smaller, it gets more than its share and breaks through, and then the other as well. So one puts equal resistors beside them.
+
+The same happens in insulators of a line: the unit nearest to the wire gets most of the voltage.
 
 ```remember
-**Small capacitor, large voltage.**
+Series: V goes **inversely** to C.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30185,13 +31235,27 @@ In series each has the same charge. The small one needs more voltage for it.
 ', solution_md = '**Answer: (C) 60 V.**
 
 ### The idea
-In series each has the same charge. The small one needs more voltage for it.
+In series there is only one way. The charge that goes onto the first plate pushes the same amount off the next. So all of them have the **same charge**. Then $V = \dfrac QC$: the small one gets the large voltage.
 
-### This question
-2 : 1 → 60 and 30. The great trap is (A): as with resistors.
+### This question, step by step
+1. Ratio of the voltages = turned round: $V_3 : V_6 = 6 : 3 = 2 : 1$.
+2. $V_3 = \dfrac23\times90 = $ **60 V**, option **(C)**.
+
+### Why not the others
+- **(A) 30** is the voltage at the 6 µF. This is the main trap: one divides as with resistors.
+- **(B) 45** equal parts: only for equal capacitors.
+- **(D) 90** the whole voltage.
+
+With numbers: $C = \dfrac{3\times6}{9} = 2$ µF, $Q = 180$ µC, $\dfrac{180}{3} = 60$ ✓.
+
+A narrow and a wide glass, the same amount of water in each: in the narrow one the level is higher.
+
+In practice this is important: two capacitors rated 50 V in series do not simply stand 100 V. If one of them is smaller, it gets more than its share and breaks through, and then the other as well. So one puts equal resistors beside them.
+
+The same happens in insulators of a line: the unit nearest to the wire gets most of the voltage.
 
 ```remember
-**Small capacitor, large voltage.**
+Series: V goes **inversely** to C.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30221,13 +31285,26 @@ In series each has the same charge. The small one needs more voltage for it.
 ', '**Answer: (A) 150 V.**
 
 ### The idea
-The smaller one takes twice as much. So it reaches 100 V first.
+In series both have the same charge, so the **smaller** one gets the larger voltage. It reaches its limit first. As soon as one is at its limit, the whole group is at its limit.
 
-### This question
-$100+50 = 150$. The great trap is (B): 100 + 100.
+### This question, step by step
+1. Voltages = turned round: $V_2 : V_4 = 4 : 2 = 2 : 1$.
+2. Give the 2 µF its full 100 V. Then the 4 µF has 50 V.
+3. Together: **150 V**, option **(A)**.
+
+### Why not the others
+- **(B) 200** adds the ratings. This is the main trap: it would be right for equal capacitors. At 200 V the 2 µF would get 133 V and break down.
+- **(C) 100** too careful.
+- **(D) 300** starts with the wrong one at 100 V: then the other would have 200 V.
+
+Another way, over the charge: largest charge of each: $2\times100 = 200$ µC and $4\times100 = 400$ µC. The smaller one counts: 200 µC. $C = \dfrac{2\times4}{6} = \dfrac43$ µF. $V = \dfrac{200}{4/3} = 150$ ✓. This way also works for three and more with different ratings.
+
+A chain breaks at its weakest link. And if one breaks through, the other gets everything and breaks too.
+
+In **parallel** it is simpler: all have the same voltage, so the lowest rating is the limit.
 
 ```remember
-**First find the one that fills up first.**
+Series group: the **smallest Q = C·V_max** decides.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30235,13 +31312,26 @@ $100+50 = 150$. The great trap is (B): 100 + 100.
 ', solution_md = '**Answer: (A) 150 V.**
 
 ### The idea
-The smaller one takes twice as much. So it reaches 100 V first.
+In series both have the same charge, so the **smaller** one gets the larger voltage. It reaches its limit first. As soon as one is at its limit, the whole group is at its limit.
 
-### This question
-$100+50 = 150$. The great trap is (B): 100 + 100.
+### This question, step by step
+1. Voltages = turned round: $V_2 : V_4 = 4 : 2 = 2 : 1$.
+2. Give the 2 µF its full 100 V. Then the 4 µF has 50 V.
+3. Together: **150 V**, option **(A)**.
+
+### Why not the others
+- **(B) 200** adds the ratings. This is the main trap: it would be right for equal capacitors. At 200 V the 2 µF would get 133 V and break down.
+- **(C) 100** too careful.
+- **(D) 300** starts with the wrong one at 100 V: then the other would have 200 V.
+
+Another way, over the charge: largest charge of each: $2\times100 = 200$ µC and $4\times100 = 400$ µC. The smaller one counts: 200 µC. $C = \dfrac{2\times4}{6} = \dfrac43$ µF. $V = \dfrac{200}{4/3} = 150$ ✓. This way also works for three and more with different ratings.
+
+A chain breaks at its weakest link. And if one breaks through, the other gets everything and breaks too.
+
+In **parallel** it is simpler: all have the same voltage, so the lowest rating is the limit.
 
 ```remember
-**First find the one that fills up first.**
+Series group: the **smallest Q = C·V_max** decides.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30271,13 +31361,32 @@ $100+50 = 150$. The great trap is (B): 100 + 100.
 ', '**Answer: (D) 6 times.**
 
 ### The idea
-Closer plates and a better filling: both help.
+Two plates, an insulator between them. Larger plates: more room for charge. Plates nearer together: the opposite charges pull on each other more strongly, so more of them stay. A good dielectric helps in the same way.
 
-### This question
-$2\cdot3$. The great trap is (A): the gap the wrong way.
+```formula
+$$C = \frac{\varepsilon_0\varepsilon_rA}{d}$$
+```
+
+### This question, step by step
+1. d half: C twice.
+2. $\varepsilon_r$ = 3 instead of 1: C three times.
+3. Together: $2\times3 = $ **6 times**, option **(D)**.
+
+### Why not the others
+- **(A) 1.5** takes half the gap as half the capacitance: $\dfrac32$. This is the main trap.
+- **(B) 3** only the dielectric.
+- **(C) 12** squares the 2.
+
+Changes that act on the same formula are multiplied, never added (2 + 3 = 5 would be wrong).
+
+What if the capacitor is charged and then disconnected from the battery? The charge stays, C becomes 6 times, so the voltage falls to one sixth. If it stays connected: V stays, the charge becomes 6 times. This continuation is a favourite of the examiners.
+
+"Completely filled" is important. If only half of the gap were filled, it would be two capacitors in series.
+
+How do makers use it? The foil between the plates is only some thousandths of a millimetre thick (small d), the plates are rolled up (large A). In electrolytic capacitors the insulator is a layer of oxide thinner than a thousandth of a millimetre: this gives thousands of µF.
 
 ```remember
-**C = εA/d.**
+$C \propto \dfrac{\varepsilon_rA}{d}$: **multiply** the changes.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30285,13 +31394,32 @@ $2\cdot3$. The great trap is (A): the gap the wrong way.
 ', solution_md = '**Answer: (D) 6 times.**
 
 ### The idea
-Closer plates and a better filling: both help.
+Two plates, an insulator between them. Larger plates: more room for charge. Plates nearer together: the opposite charges pull on each other more strongly, so more of them stay. A good dielectric helps in the same way.
 
-### This question
-$2\cdot3$. The great trap is (A): the gap the wrong way.
+```formula
+$$C = \frac{\varepsilon_0\varepsilon_rA}{d}$$
+```
+
+### This question, step by step
+1. d half: C twice.
+2. $\varepsilon_r$ = 3 instead of 1: C three times.
+3. Together: $2\times3 = $ **6 times**, option **(D)**.
+
+### Why not the others
+- **(A) 1.5** takes half the gap as half the capacitance: $\dfrac32$. This is the main trap.
+- **(B) 3** only the dielectric.
+- **(C) 12** squares the 2.
+
+Changes that act on the same formula are multiplied, never added (2 + 3 = 5 would be wrong).
+
+What if the capacitor is charged and then disconnected from the battery? The charge stays, C becomes 6 times, so the voltage falls to one sixth. If it stays connected: V stays, the charge becomes 6 times. This continuation is a favourite of the examiners.
+
+"Completely filled" is important. If only half of the gap were filled, it would be two capacitors in series.
+
+How do makers use it? The foil between the plates is only some thousandths of a millimetre thick (small d), the plates are rolled up (large A). In electrolytic capacitors the insulator is a layer of oxide thinner than a thousandth of a millimetre: this gives thousands of µF.
 
 ```remember
-**C = εA/d.**
+$C \propto \dfrac{\varepsilon_rA}{d}$: **multiply** the changes.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30321,13 +31449,27 @@ $2\cdot3$. The great trap is (A): the gap the wrong way.
 ', '**Answer: (A) 10 V.**
 
 ### The idea
-A tank cannot fill in no time. The voltage cannot jump.
+The voltage of a capacitor is the level in a tank. A level cannot jump: water needs time to flow. For a jump in no time an endlessly large current would be needed: $i = C\dfrac{dv}{dt} = \infty$.
 
-### This question
-10 V. The great trap is (D): no need to know the rest.
+### This question, step by step
+1. Infinite current is excluded.
+2. So just after = just before: **10 V**, option **(A)**.
+
+### Why not the others
+- **(D)** is the main trap: "one has to know the rest". The rest decides how the voltage goes **on**. The value at the first moment is already fixed.
+- **(B) 0** mixes it up with the current or with an empty capacitor.
+- **(C) 5** no reason.
+
+So at the first moment one may replace a charged capacitor by a **battery** of 10 V. With this picture all other currents and voltages at $0^+$ can be found with simple dc methods.
+
+What can jump? The current of the capacitor. And every voltage across a resistor.
+
+For a coil it is the reverse: its current stays, its voltage may jump.
+
+When is an infinite current possible? If one connects two capacitors with different voltages directly with a wire, or a capacitor to an ideal battery. There the voltage does jump. The question therefore says "if no impulse current can flow".
 
 ```remember
-**C: voltage steady. L: current steady.**
+$v_C(0^+) = v_C(0^-)$. $i_L(0^+) = i_L(0^-)$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30335,13 +31477,27 @@ A tank cannot fill in no time. The voltage cannot jump.
 ', solution_md = '**Answer: (A) 10 V.**
 
 ### The idea
-A tank cannot fill in no time. The voltage cannot jump.
+The voltage of a capacitor is the level in a tank. A level cannot jump: water needs time to flow. For a jump in no time an endlessly large current would be needed: $i = C\dfrac{dv}{dt} = \infty$.
 
-### This question
-10 V. The great trap is (D): no need to know the rest.
+### This question, step by step
+1. Infinite current is excluded.
+2. So just after = just before: **10 V**, option **(A)**.
+
+### Why not the others
+- **(D)** is the main trap: "one has to know the rest". The rest decides how the voltage goes **on**. The value at the first moment is already fixed.
+- **(B) 0** mixes it up with the current or with an empty capacitor.
+- **(C) 5** no reason.
+
+So at the first moment one may replace a charged capacitor by a **battery** of 10 V. With this picture all other currents and voltages at $0^+$ can be found with simple dc methods.
+
+What can jump? The current of the capacitor. And every voltage across a resistor.
+
+For a coil it is the reverse: its current stays, its voltage may jump.
+
+When is an infinite current possible? If one connects two capacitors with different voltages directly with a wire, or a capacitor to an ideal battery. There the voltage does jump. The question therefore says "if no impulse current can flow".
 
 ```remember
-**C: voltage steady. L: current steady.**
+$v_C(0^+) = v_C(0^-)$. $i_L(0^+) = i_L(0^-)$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30371,13 +31527,32 @@ A tank cannot fill in no time. The voltage cannot jump.
 ', '**Answer: (B) 10 V.**
 
 ### The idea
-A coil answers to the speed of the current''s change.
+A coil dislikes any **change** of its current, like a heavy flywheel dislikes any change of speed. To change it, one needs a voltage. The faster the change, the more voltage.
 
-### This question
-$0.05\cdot200 = 10$. The great trap is (A): the slope alone.
+```formula
+$$v = L\frac{di}{dt}$$
+```
+
+### This question, step by step
+1. Change: 4 A in 20 ms: 0.2 A per ms.
+2. $50\text{ mH}\times0.2 = $ **10 V**, option **(B)**.
+
+### Why not the others
+- **(A) 200** is $L\times I$ in mWb (50 × 4): the time is forgotten. This is the main trap.
+- **(D) 1** and **(C) 4** are slips.
+
+With basic units: $0.05\times\dfrac{4}{0.02} = 0.05\times200 = 10$ ✓.
+
+The sign: the current falls, so the voltage turns round. The coil now acts like a source, which tries to keep the current going.
+
+What if one simply opens a switch? The current goes to zero within perhaps 10 µs: $0.05\times\dfrac{4}{10^{-5}} = 20\,000$ V! This makes a spark at the switch. In an old car this is wanted: the ignition coil. In a relay with a transistor it is a danger: one puts a diode beside the coil, so that the current can die out slowly.
+
+Which energy is set free? $\frac12\times0.05\times16 = 0.4$ J.
+
+A steady fall gives a steady voltage. If the current falls exponentially, the voltage does too.
 
 ```remember
-**Switch off faster: higher voltage. So the spark.**
+mH × (A/ms) = **V**. Faster change: more volts.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30385,13 +31560,32 @@ $0.05\cdot200 = 10$. The great trap is (A): the slope alone.
 ', solution_md = '**Answer: (B) 10 V.**
 
 ### The idea
-A coil answers to the speed of the current''s change.
+A coil dislikes any **change** of its current, like a heavy flywheel dislikes any change of speed. To change it, one needs a voltage. The faster the change, the more voltage.
 
-### This question
-$0.05\cdot200 = 10$. The great trap is (A): the slope alone.
+```formula
+$$v = L\frac{di}{dt}$$
+```
+
+### This question, step by step
+1. Change: 4 A in 20 ms: 0.2 A per ms.
+2. $50\text{ mH}\times0.2 = $ **10 V**, option **(B)**.
+
+### Why not the others
+- **(A) 200** is $L\times I$ in mWb (50 × 4): the time is forgotten. This is the main trap.
+- **(D) 1** and **(C) 4** are slips.
+
+With basic units: $0.05\times\dfrac{4}{0.02} = 0.05\times200 = 10$ ✓.
+
+The sign: the current falls, so the voltage turns round. The coil now acts like a source, which tries to keep the current going.
+
+What if one simply opens a switch? The current goes to zero within perhaps 10 µs: $0.05\times\dfrac{4}{10^{-5}} = 20\,000$ V! This makes a spark at the switch. In an old car this is wanted: the ignition coil. In a relay with a transistor it is a danger: one puts a diode beside the coil, so that the current can die out slowly.
+
+Which energy is set free? $\frac12\times0.05\times16 = 0.4$ J.
+
+A steady fall gives a steady voltage. If the current falls exponentially, the voltage does too.
 
 ```remember
-**Switch off faster: higher voltage. So the spark.**
+mH × (A/ms) = **V**. Faster change: more volts.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30421,13 +31615,33 @@ $0.05\cdot200 = 10$. The great trap is (A): the slope alone.
 ', '**Answer: (C) 9 A.**
 
 ### The idea
-Constant voltage: the current climbs evenly.
+A coil dislikes any **change** of its current, like a heavy flywheel dislikes any change of speed. To change it, one needs a voltage. The faster the change, the more voltage.
 
-### This question
-3 A per second, 3 s. The great trap is (D): multiplied by L.
+```formula
+$$v = L\frac{di}{dt}$$
+```
+
+Read the other way round: with a **fixed** voltage the current grows by the same amount each second: $\dfrac{di}{dt} = \dfrac VL$.
+
+### This question, step by step
+1. $\dfrac62 = 3$ A per second.
+2. After 3 s: $3\times3 = $ **9 A**, option **(C)**.
+
+### Why not the others
+- **(D) 36** multiplies everything: $6\times2\times3$. This is the main trap.
+- **(A) 1** is $\dfrac{6}{2\times3}$.
+- **(B) 4** is $\dfrac{2\times6}{3}$.
+
+Will it go on for ever? For an ideal coil yes: 12 A after 4 s, 300 A after 100 s. A real coil has a resistance. With 1 Ω the current would stop at 6 A. That is why a coil must never be left on a dc supply without thinking of its resistance.
+
+The product 6 V × 3 s = 18 **volt-seconds** is the flux. Divided by L: the current. This quantity is the key to all switching power supplies: in the steady state the volt-seconds up must be equal to the volt-seconds down.
+
+Compare with the capacitor: there a fixed **current** makes the voltage grow in a straight line. The two are mirror images.
+
+Energy at the end: $\frac12\times2\times81 = 81$ J.
 
 ```remember
-**i = V·t/L.**
+$i = \dfrac{V\,t}{L}$, a straight line.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30435,13 +31649,33 @@ Constant voltage: the current climbs evenly.
 ', solution_md = '**Answer: (C) 9 A.**
 
 ### The idea
-Constant voltage: the current climbs evenly.
+A coil dislikes any **change** of its current, like a heavy flywheel dislikes any change of speed. To change it, one needs a voltage. The faster the change, the more voltage.
 
-### This question
-3 A per second, 3 s. The great trap is (D): multiplied by L.
+```formula
+$$v = L\frac{di}{dt}$$
+```
+
+Read the other way round: with a **fixed** voltage the current grows by the same amount each second: $\dfrac{di}{dt} = \dfrac VL$.
+
+### This question, step by step
+1. $\dfrac62 = 3$ A per second.
+2. After 3 s: $3\times3 = $ **9 A**, option **(C)**.
+
+### Why not the others
+- **(D) 36** multiplies everything: $6\times2\times3$. This is the main trap.
+- **(A) 1** is $\dfrac{6}{2\times3}$.
+- **(B) 4** is $\dfrac{2\times6}{3}$.
+
+Will it go on for ever? For an ideal coil yes: 12 A after 4 s, 300 A after 100 s. A real coil has a resistance. With 1 Ω the current would stop at 6 A. That is why a coil must never be left on a dc supply without thinking of its resistance.
+
+The product 6 V × 3 s = 18 **volt-seconds** is the flux. Divided by L: the current. This quantity is the key to all switching power supplies: in the steady state the volt-seconds up must be equal to the volt-seconds down.
+
+Compare with the capacitor: there a fixed **current** makes the voltage grow in a straight line. The two are mirror images.
+
+Energy at the end: $\frac12\times2\times81 = 81$ J.
 
 ```remember
-**i = V·t/L.**
+$i = \dfrac{V\,t}{L}$, a straight line.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30471,13 +31705,31 @@ Constant voltage: the current climbs evenly.
 ', '**Answer: (D) 30 V.**
 
 ### The idea
-A real coil: wire resistance and inductance in series.
+A real coil is made of wire, and wire has resistance. So it acts like two things in series: R (needs voltage for the **current**) and L (needs voltage for the **change** of the current).
 
-### This question
-$20+10$. The great traps: only one of them.
+```formula
+$$v = R\,i + L\frac{di}{dt}$$
+```
+
+### This question, step by step
+1. R: $4\times5 = 20$ V.
+2. L: $0.5\times20 = 10$ V.
+3. Together: **30 V**, option **(D)**.
+
+### Why not the others
+- **(B) 20** only the resistance, **(A) 10** only the inductance. This is the main trap: one part is forgotten.
+- **(C) 50** has another wrong sum.
+
+What would change if the current were **falling** at 20 A/s? Then $20 - 10 = 10$ V. And at a steady 5 A: just 20 V.
+
+Think of pushing a cart: friction (R) needs force at any speed. To make it faster, one needs an extra push (L). When it slows down, it helps.
+
+The power at this moment: $30\times5 = 150$ W: 100 W become heat, 50 W go into the magnetic field.
+
+Here one may add the volts simply, because it is one moment. For effective values at ac one may not: there it is $\sqrt{V_R^2 + V_L^2}$.
 
 ```remember
-**Steady current: only R. Changing: L too.**
+Real coil: **Ri + L di/dt**, both.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30485,13 +31737,31 @@ $20+10$. The great traps: only one of them.
 ', solution_md = '**Answer: (D) 30 V.**
 
 ### The idea
-A real coil: wire resistance and inductance in series.
+A real coil is made of wire, and wire has resistance. So it acts like two things in series: R (needs voltage for the **current**) and L (needs voltage for the **change** of the current).
 
-### This question
-$20+10$. The great traps: only one of them.
+```formula
+$$v = R\,i + L\frac{di}{dt}$$
+```
+
+### This question, step by step
+1. R: $4\times5 = 20$ V.
+2. L: $0.5\times20 = 10$ V.
+3. Together: **30 V**, option **(D)**.
+
+### Why not the others
+- **(B) 20** only the resistance, **(A) 10** only the inductance. This is the main trap: one part is forgotten.
+- **(C) 50** has another wrong sum.
+
+What would change if the current were **falling** at 20 A/s? Then $20 - 10 = 10$ V. And at a steady 5 A: just 20 V.
+
+Think of pushing a cart: friction (R) needs force at any speed. To make it faster, one needs an extra push (L). When it slows down, it helps.
+
+The power at this moment: $30\times5 = 150$ W: 100 W become heat, 50 W go into the magnetic field.
+
+Here one may add the volts simply, because it is one moment. For effective values at ac one may not: there it is $\sqrt{V_R^2 + V_L^2}$.
 
 ```remember
-**Steady current: only R. Changing: L too.**
+Real coil: **Ri + L di/dt**, both.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30521,13 +31791,32 @@ $20+10$. The great traps: only one of them.
 ', '**Answer: (A) 5 J.**
 
 ### The idea
-Like ½mv²: L is the inertia, i the speed.
+To bring the current up from 0 to I, one has to push against the voltage of the coil. This work stays in the magnetic field and comes back when the current falls.
 
-### This question
-$\tfrac12\cdot0.4\cdot25 = 5$. The great trap is (B): no half.
+```formula
+$$W = \tfrac12LI^2$$
+```
+
+### This question, step by step
+1. $I^2 = 25$.
+2. $\frac12\times0.4\times25 = 0.2\times25 = $ **5 J**, option **(A)**.
+
+### Why not the others
+- **(B) 10** forgets the ½. This is the main trap.
+- **(C) 2** is $L\times I$: the flux, 2 Wb. **(D) 1** forgets the square: $\frac12\times0.4\times5$.
+
+So each wrong option is one forgotten piece of the formula: the ½, the square, or both.
+
+Compare with a moving body: L is like the mass, I like the speed: $\frac12mv^2$. A heavy cart that rolls has energy. To stop it, the energy must go somewhere. The coil is the same: if one opens the switch, the 5 J must go somewhere: into a spark.
+
+To hold the current costs nothing in an ideal coil (voltage zero). In a real one the resistance makes heat all the time, although the stored energy stays at 5 J.
+
+Double the current: 20 J. Double L: only 10 J.
+
+With the flux linkage: $W = \frac12\lambda I = \frac12\times2\times5 = 5$ ✓.
 
 ```remember
-**½LI².**
+$\frac12LI^2$: **half** and **square**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30535,13 +31824,32 @@ $\tfrac12\cdot0.4\cdot25 = 5$. The great trap is (B): no half.
 ', solution_md = '**Answer: (A) 5 J.**
 
 ### The idea
-Like ½mv²: L is the inertia, i the speed.
+To bring the current up from 0 to I, one has to push against the voltage of the coil. This work stays in the magnetic field and comes back when the current falls.
 
-### This question
-$\tfrac12\cdot0.4\cdot25 = 5$. The great trap is (B): no half.
+```formula
+$$W = \tfrac12LI^2$$
+```
+
+### This question, step by step
+1. $I^2 = 25$.
+2. $\frac12\times0.4\times25 = 0.2\times25 = $ **5 J**, option **(A)**.
+
+### Why not the others
+- **(B) 10** forgets the ½. This is the main trap.
+- **(C) 2** is $L\times I$: the flux, 2 Wb. **(D) 1** forgets the square: $\frac12\times0.4\times5$.
+
+So each wrong option is one forgotten piece of the formula: the ½, the square, or both.
+
+Compare with a moving body: L is like the mass, I like the speed: $\frac12mv^2$. A heavy cart that rolls has energy. To stop it, the energy must go somewhere. The coil is the same: if one opens the switch, the 5 J must go somewhere: into a spark.
+
+To hold the current costs nothing in an ideal coil (voltage zero). In a real one the resistance makes heat all the time, although the stored energy stays at 5 J.
+
+Double the current: 20 J. Double L: only 10 J.
+
+With the flux linkage: $W = \frac12\lambda I = \frac12\times2\times5 = 5$ ✓.
 
 ```remember
-**½LI².**
+$\frac12LI^2$: **half** and **square**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30571,13 +31879,32 @@ $\tfrac12\cdot0.4\cdot25 = 5$. The great trap is (B): no half.
 ', '**Answer: (B) an inductor of 4 H.**
 
 ### The idea
-Steady voltage, rising current: a coil.
+Each element shows its nature by the pair of curves:
 
-### This question
-$\dfrac{10}{2.5} = 4$ H. The great trap is (C): upside down.
+| if v is constant, then i is | element |
+|---|---|
+| constant | resistor |
+| zero | capacitor |
+| rising in a straight line | **coil** |
+
+### This question, step by step
+1. v constant, i a ramp: a coil.
+2. $\dfrac{di}{dt} = \dfrac52 = 2.5$ A/s.
+3. $L = \dfrac{10}{2.5} = $ **4 H**, option **(B)**.
+
+### Why not the others
+- **(C) 0.25 H** turns the division round. This is the main trap.
+- **(D) 2 Ω** is $\dfrac{10}{5}$: true only for the very last moment. After 1 s it would be 4 Ω. A resistor has only one value.
+- **(A)** a capacitor with constant voltage takes no current at all.
+
+If the picture were the other way round (current constant, voltage a ramp), it would be a capacitor.
+
+Test with the energy: power = v × i rises from 0 to 50 W in 2 s: area 50 J. $\frac12\times4\times25 = 50$ ✓.
+
+In exams the curves are often made of pieces: a ramp up, flat, a ramp down. For a coil the voltage is then: a positive block, zero, a negative block.
 
 ```remember
-**Current flat, voltage rising: capacitor.**
+Voltage follows the **slope** of the current: coil.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30585,13 +31912,32 @@ $\dfrac{10}{2.5} = 4$ H. The great trap is (C): upside down.
 ', solution_md = '**Answer: (B) an inductor of 4 H.**
 
 ### The idea
-Steady voltage, rising current: a coil.
+Each element shows its nature by the pair of curves:
 
-### This question
-$\dfrac{10}{2.5} = 4$ H. The great trap is (C): upside down.
+| if v is constant, then i is | element |
+|---|---|
+| constant | resistor |
+| zero | capacitor |
+| rising in a straight line | **coil** |
+
+### This question, step by step
+1. v constant, i a ramp: a coil.
+2. $\dfrac{di}{dt} = \dfrac52 = 2.5$ A/s.
+3. $L = \dfrac{10}{2.5} = $ **4 H**, option **(B)**.
+
+### Why not the others
+- **(C) 0.25 H** turns the division round. This is the main trap.
+- **(D) 2 Ω** is $\dfrac{10}{5}$: true only for the very last moment. After 1 s it would be 4 Ω. A resistor has only one value.
+- **(A)** a capacitor with constant voltage takes no current at all.
+
+If the picture were the other way round (current constant, voltage a ramp), it would be a capacitor.
+
+Test with the energy: power = v × i rises from 0 to 50 W in 2 s: area 50 J. $\frac12\times4\times25 = 50$ ✓.
+
+In exams the curves are often made of pieces: a ramp up, flat, a ramp down. For a coil the voltage is then: a positive block, zero, a negative block.
 
 ```remember
-**Current flat, voltage rising: capacitor.**
+Voltage follows the **slope** of the current: coil.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30621,13 +31967,28 @@ $\dfrac{10}{2.5} = 4$ H. The great trap is (C): upside down.
 ', '**Answer: (A) 2 mH.**
 
 ### The idea
-Coils combine like resistors.
+Coils (not coupled) combine just like resistors: in series they add, in parallel product by sum. The reason: the voltage is proportional to L, as it is to R.
 
-### This question
-$\dfrac{18}{9} = 2$. The great trap is (C): series.
+### This question, step by step
+1. $\dfrac{6\times3}{6 + 3} = \dfrac{18}{9} = $ **2 mH**, option **(A)**.
+
+### Why not the others
+- **(C) 9** is series. This is the main trap.
+- **(B) 4.5** is the average.
+- **(D) 18** only the product.
+
+The test "smaller than the smallest": below 3: only 2 remains. So no calculation at all.
+
+Capacitors go the other way round: in parallel they add. So: R and L together, C alone on the other side.
+
+How does the current divide between the two? The smaller coil takes more: $3\text{ mH}: \dfrac23$, $6\text{ mH}: \dfrac13$. Again as with resistors.
+
+"With no magnetic coupling" is needed. If they stood close together, M would come in: $\dfrac{L_1L_2 - M^2}{L_1 + L_2 \mp 2M}$. With M = 0 it is again product by sum ✓.
+
+The well-known pair 3 ∥ 6 = 2 helps here too.
 
 ```remember
-**L like R, C the other way round.**
+L like R. C the **other way round**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30635,13 +31996,28 @@ $\dfrac{18}{9} = 2$. The great trap is (C): series.
 ', solution_md = '**Answer: (A) 2 mH.**
 
 ### The idea
-Coils combine like resistors.
+Coils (not coupled) combine just like resistors: in series they add, in parallel product by sum. The reason: the voltage is proportional to L, as it is to R.
 
-### This question
-$\dfrac{18}{9} = 2$. The great trap is (C): series.
+### This question, step by step
+1. $\dfrac{6\times3}{6 + 3} = \dfrac{18}{9} = $ **2 mH**, option **(A)**.
+
+### Why not the others
+- **(C) 9** is series. This is the main trap.
+- **(B) 4.5** is the average.
+- **(D) 18** only the product.
+
+The test "smaller than the smallest": below 3: only 2 remains. So no calculation at all.
+
+Capacitors go the other way round: in parallel they add. So: R and L together, C alone on the other side.
+
+How does the current divide between the two? The smaller coil takes more: $3\text{ mH}: \dfrac23$, $6\text{ mH}: \dfrac13$. Again as with resistors.
+
+"With no magnetic coupling" is needed. If they stood close together, M would come in: $\dfrac{L_1L_2 - M^2}{L_1 + L_2 \mp 2M}$. With M = 0 it is again product by sum ✓.
+
+The well-known pair 3 ∥ 6 = 2 helps here too.
 
 ```remember
-**L like R, C the other way round.**
+L like R. C the **other way round**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30671,13 +32047,27 @@ $\dfrac{18}{9} = 2$. The great trap is (C): series.
 ', '**Answer: (B) 180 J.**
 
 ### The idea
-The field is already built; it needs nothing more. Only the wire goes on heating.
+A real coil takes energy for two things: heat in its resistance (all the time), and the magnetic field (only while the current is **growing**).
 
-### This question
-$9\cdot2\cdot10 = 180$. The great trap is (C): the stored 4.5 J counted again.
+### This question, step by step
+1. Current steady: the field does not change. Nothing more goes into it.
+2. Heat: $I^2Rt = 9\times2\times10 = $ **180 J**, option **(B)**.
+
+### Why not the others
+- **(C) 184.5** adds $\frac12\times1\times9 = 4.5$ J. This is the main trap. This energy is there, but it was paid **before** these ten seconds began.
+- **(A) 4.5** only the stored energy.
+- **(D)** zero would be right for an ideal coil with R = 0.
+
+Read the words carefully: "current already built up", "during the **next** 10 s". If the question said "from switching on", one would have to add the 4.5 J (and calculate the heat during the rise).
+
+A flywheel that runs at constant speed: the motor only has to cover the friction. The energy inside was needed once, for starting.
+
+The voltage at the coil: $2\times3 = 6$ V. Power: 18 W. In 10 s: 180 J ✓.
+
+What happens to the 4.5 J at the end? When the supply is removed, they come out as heat or as a spark.
 
 ```remember
-**Energy in the field: paid once.**
+Steady current: field energy **does not change**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30685,13 +32075,27 @@ $9\cdot2\cdot10 = 180$. The great trap is (C): the stored 4.5 J counted again.
 ', solution_md = '**Answer: (B) 180 J.**
 
 ### The idea
-The field is already built; it needs nothing more. Only the wire goes on heating.
+A real coil takes energy for two things: heat in its resistance (all the time), and the magnetic field (only while the current is **growing**).
 
-### This question
-$9\cdot2\cdot10 = 180$. The great trap is (C): the stored 4.5 J counted again.
+### This question, step by step
+1. Current steady: the field does not change. Nothing more goes into it.
+2. Heat: $I^2Rt = 9\times2\times10 = $ **180 J**, option **(B)**.
+
+### Why not the others
+- **(C) 184.5** adds $\frac12\times1\times9 = 4.5$ J. This is the main trap. This energy is there, but it was paid **before** these ten seconds began.
+- **(A) 4.5** only the stored energy.
+- **(D)** zero would be right for an ideal coil with R = 0.
+
+Read the words carefully: "current already built up", "during the **next** 10 s". If the question said "from switching on", one would have to add the 4.5 J (and calculate the heat during the rise).
+
+A flywheel that runs at constant speed: the motor only has to cover the friction. The energy inside was needed once, for starting.
+
+The voltage at the coil: $2\times3 = 6$ V. Power: 18 W. In 10 s: 180 J ✓.
+
+What happens to the 4.5 J at the end? When the supply is removed, they come out as heat or as a spark.
 
 ```remember
-**Energy in the field: paid once.**
+Steady current: field energy **does not change**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30721,13 +32125,32 @@ $9\cdot2\cdot10 = 180$. The great trap is (C): the stored 4.5 J counted again.
 ', '**Answer: (A) a short circuit.**
 
 ### The idea
-Steady current: nothing for the coil to resist: no voltage.
+A coil dislikes any **change** of its current, like a heavy flywheel dislikes any change of speed. To change it, one needs a voltage. The faster the change, the more voltage.
 
-### This question
-Just a wire. The great trap is (B): that is the first moment.
+```formula
+$$v = L\frac{di}{dt}$$
+```
+
+### This question, step by step
+1. Steady state with dc: the current does not change: $\dfrac{di}{dt} = 0$.
+2. So $v = 0$, though a current flows.
+3. Current without voltage: a plain wire: **short circuit**, option **(A)**.
+
+### Why not the others
+- **(B)** open circuit is the main trap: that is the **capacitor** after a long time, or the coil in the very first moment.
+- **(D)** current source: only for the first moment after a switch, if a current flowed before: then the coil keeps it.
+- **(C)** there is no such 1 Ω. An ideal coil has no resistance.
+
+By its construction it is obvious: a coil is a piece of wire, wound up. For dc the winding does not matter.
+
+For a real coil its wire resistance is left. That is why a coil made for ac burns if one puts it on dc of the same voltage: the reactance is gone. A transformer connected to a battery: a short circuit!
+
+At what time has it "reached steady state"? After about five time constants, $5\dfrac LR$.
+
+With frequency zero: $X_L = \omega L = 0$ ✓, $X_C = \dfrac{1}{\omega C} = \infty$ ✓.
 
 ```remember
-**DC, long after: L wire, C gap.**
+Dc: **L wire, C open**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30735,13 +32158,32 @@ Just a wire. The great trap is (B): that is the first moment.
 ', solution_md = '**Answer: (A) a short circuit.**
 
 ### The idea
-Steady current: nothing for the coil to resist: no voltage.
+A coil dislikes any **change** of its current, like a heavy flywheel dislikes any change of speed. To change it, one needs a voltage. The faster the change, the more voltage.
 
-### This question
-Just a wire. The great trap is (B): that is the first moment.
+```formula
+$$v = L\frac{di}{dt}$$
+```
+
+### This question, step by step
+1. Steady state with dc: the current does not change: $\dfrac{di}{dt} = 0$.
+2. So $v = 0$, though a current flows.
+3. Current without voltage: a plain wire: **short circuit**, option **(A)**.
+
+### Why not the others
+- **(B)** open circuit is the main trap: that is the **capacitor** after a long time, or the coil in the very first moment.
+- **(D)** current source: only for the first moment after a switch, if a current flowed before: then the coil keeps it.
+- **(C)** there is no such 1 Ω. An ideal coil has no resistance.
+
+By its construction it is obvious: a coil is a piece of wire, wound up. For dc the winding does not matter.
+
+For a real coil its wire resistance is left. That is why a coil made for ac burns if one puts it on dc of the same voltage: the reactance is gone. A transformer connected to a battery: a short circuit!
+
+At what time has it "reached steady state"? After about five time constants, $5\dfrac LR$.
+
+With frequency zero: $X_L = \omega L = 0$ ✓, $X_C = \dfrac{1}{\omega C} = \infty$ ✓.
 
 ```remember
-**DC, long after: L wire, C gap.**
+Dc: **L wire, C open**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30771,13 +32213,30 @@ Just a wire. The great trap is (B): that is the first moment.
 ', '**Answer: (B) the current through an inductor cannot change instantly.**
 
 ### The idea
-Duality: swap voltage and current, C and L.
+**Duality**: coil and capacitor follow the same equations, if one exchanges the names:
 
-### This question
-Option (B). The great trap is (A): only half swapped.
+| capacitor | coil |
+|---|---|
+| voltage | current |
+| C | L |
+| charge | flux |
+| open at dc | wire at dc |
+| $i = C\dfrac{dv}{dt}$ | $v = L\dfrac{di}{dt}$ |
+
+### This question, step by step
+1. "Voltage across a capacitor cannot jump" → "**current** through a coil cannot jump". Option **(B)**.
+
+### Why not the others
+- **(A)** changes only the element and not the quantity. This is the main trap. And it is false: the voltage of a coil does jump, at each switching.
+- **(C)** the energy is $\frac12LI^2$.
+- **(D)** a coil is a **wire** at dc.
+
+Why so? A jump of the current would need an endlessly large voltage. If you open the switch of a coil by force, the coil makes this voltage nearly by itself: an arc burns until the current has died out. It really refuses to jump.
+
+Duality saves half of the learning: whatever you know about C, you know about L. Series becomes parallel, KVL becomes KCL, Thevenin becomes Norton.
 
 ```remember
-**The coil''s voltage may jump, its current not.**
+C: **voltage** stays. L: **current** stays.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30785,13 +32244,30 @@ Option (B). The great trap is (A): only half swapped.
 ', solution_md = '**Answer: (B) the current through an inductor cannot change instantly.**
 
 ### The idea
-Duality: swap voltage and current, C and L.
+**Duality**: coil and capacitor follow the same equations, if one exchanges the names:
 
-### This question
-Option (B). The great trap is (A): only half swapped.
+| capacitor | coil |
+|---|---|
+| voltage | current |
+| C | L |
+| charge | flux |
+| open at dc | wire at dc |
+| $i = C\dfrac{dv}{dt}$ | $v = L\dfrac{di}{dt}$ |
+
+### This question, step by step
+1. "Voltage across a capacitor cannot jump" → "**current** through a coil cannot jump". Option **(B)**.
+
+### Why not the others
+- **(A)** changes only the element and not the quantity. This is the main trap. And it is false: the voltage of a coil does jump, at each switching.
+- **(C)** the energy is $\frac12LI^2$.
+- **(D)** a coil is a **wire** at dc.
+
+Why so? A jump of the current would need an endlessly large voltage. If you open the switch of a coil by force, the coil makes this voltage nearly by itself: an arc burns until the current has died out. It really refuses to jump.
+
+Duality saves half of the learning: whatever you know about C, you know about L. Series becomes parallel, KVL becomes KCL, Thevenin becomes Norton.
 
 ```remember
-**The coil''s voltage may jump, its current not.**
+C: **voltage** stays. L: **current** stays.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30821,13 +32297,31 @@ Option (B). The great trap is (A): only half swapped.
 ', '**Answer: (D) 3 mH.**
 
 ### The idea
-The most possible is the root of the product. k says which part of it.
+A changing current in coil 1 makes a changing flux. A part of it also passes through coil 2 and makes a voltage there. How much is told by the **mutual inductance** M. k tells which part is shared: 0 = nothing, 1 = everything.
 
-### This question
-$0.5\cdot6 = 3$. The great trap is (B): the mean of the two.
+```formula
+$$M = k\sqrt{L_1L_2}$$
+```
+
+### This question, step by step
+1. $\sqrt{4\times9} = \sqrt{36} = 6$ mH: this would be the most possible.
+2. Half of it: **3 mH**, option **(D)**.
+
+### Why not the others
+- **(B) 6.5** takes the average of 4 and 9. **(A) 13** the sum.
+- **(C) 1.5** halves twice.
+- With k = 1 one would get 6: not offered. The main trap is the average instead of the root.
+
+What does M = 3 mH say? If the current in coil 1 changes by 1 A per ms, 3 V appear in coil 2. And the other way round exactly the same: $M_{12} = M_{21}$, although the coils are different.
+
+Why the root? The inductances go with the square of the turns: 4 and 9 mH mean turns in the ratio 2 : 3. The mutual one has to do with the product of both turns: $2\times3 = 6$ ✓.
+
+Can M be larger than one of the two inductances? Yes: with k = 1 it is 6, larger than 4. It can never be larger than the root of the product. This is asked as a true/false question.
+
+k = 0.5 is loose: such as two coils in air. An iron core brings k to 0.98 and more.
 
 ```remember
-**M = k√(L₁L₂).**
+$M = k\sqrt{L_1L_2}$: **root of the product**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30835,13 +32329,31 @@ $0.5\cdot6 = 3$. The great trap is (B): the mean of the two.
 ', solution_md = '**Answer: (D) 3 mH.**
 
 ### The idea
-The most possible is the root of the product. k says which part of it.
+A changing current in coil 1 makes a changing flux. A part of it also passes through coil 2 and makes a voltage there. How much is told by the **mutual inductance** M. k tells which part is shared: 0 = nothing, 1 = everything.
 
-### This question
-$0.5\cdot6 = 3$. The great trap is (B): the mean of the two.
+```formula
+$$M = k\sqrt{L_1L_2}$$
+```
+
+### This question, step by step
+1. $\sqrt{4\times9} = \sqrt{36} = 6$ mH: this would be the most possible.
+2. Half of it: **3 mH**, option **(D)**.
+
+### Why not the others
+- **(B) 6.5** takes the average of 4 and 9. **(A) 13** the sum.
+- **(C) 1.5** halves twice.
+- With k = 1 one would get 6: not offered. The main trap is the average instead of the root.
+
+What does M = 3 mH say? If the current in coil 1 changes by 1 A per ms, 3 V appear in coil 2. And the other way round exactly the same: $M_{12} = M_{21}$, although the coils are different.
+
+Why the root? The inductances go with the square of the turns: 4 and 9 mH mean turns in the ratio 2 : 3. The mutual one has to do with the product of both turns: $2\times3 = 6$ ✓.
+
+Can M be larger than one of the two inductances? Yes: with k = 1 it is 6, larger than 4. It can never be larger than the root of the product. This is asked as a true/false question.
+
+k = 0.5 is loose: such as two coils in air. An iron core brings k to 0.98 and more.
 
 ```remember
-**M = k√(L₁L₂).**
+$M = k\sqrt{L_1L_2}$: **root of the product**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30871,13 +32383,36 @@ $0.5\cdot6 = 3$. The great trap is (B): the mean of the two.
 ', '**Answer: (C) 4 mH.**
 
 ### The idea
-Opposing: each coil takes M away from the other: twice.
+Two coupled coils in series: the same current flows through both. Each coil feels its own flux **and** a part of the other''s. So M counts twice.
 
-### This question
-$8-4 = 4$. The great trap is (D): only once.
+```formula
+$$L = L_1 + L_2 \pm 2M$$
+```
+
+- current enters both dots (or leaves both): fluxes help each other: **+** (aiding)
+- enters one dot, leaves the other: **−** (opposing)
+
+### This question, step by step
+1. Opposing: minus.
+2. $5 + 3 - 2\times2 = $ **4 mH**, option **(C)**.
+
+### Why not the others
+- **(D) 6** subtracts M only once. This is the main trap.
+- **(A) 12** is aiding: plus.
+- **(B) 10** adds M once.
+
+Why twice? Coil 1 loses M because of coil 2, and coil 2 loses M because of coil 1.
+
+A picture: two people push the same cart. If they push in the same direction, more comes out than from each alone. If they push against each other, a part is lost.
+
+Could the total become negative? No: M is at most $\sqrt{5\times3} = 3.87$. Then $8 - 7.75 = 0.25$: still positive. This is a safe test: a negative total means an error in the task or in the calculation.
+
+The way to use it: a resistor made of wire should have no inductance. One folds the wire in the middle and winds it double (bifilar). Then the two halves oppose each other with k nearly 1, and L is nearly zero.
+
+And if both ways are measured, M follows: (12 − 4)/4 = 2 ✓.
 
 ```remember
-**±2M.**
+Opposing: **−2M**, not −M.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30885,13 +32420,36 @@ $8-4 = 4$. The great trap is (D): only once.
 ', solution_md = '**Answer: (C) 4 mH.**
 
 ### The idea
-Opposing: each coil takes M away from the other: twice.
+Two coupled coils in series: the same current flows through both. Each coil feels its own flux **and** a part of the other''s. So M counts twice.
 
-### This question
-$8-4 = 4$. The great trap is (D): only once.
+```formula
+$$L = L_1 + L_2 \pm 2M$$
+```
+
+- current enters both dots (or leaves both): fluxes help each other: **+** (aiding)
+- enters one dot, leaves the other: **−** (opposing)
+
+### This question, step by step
+1. Opposing: minus.
+2. $5 + 3 - 2\times2 = $ **4 mH**, option **(C)**.
+
+### Why not the others
+- **(D) 6** subtracts M only once. This is the main trap.
+- **(A) 12** is aiding: plus.
+- **(B) 10** adds M once.
+
+Why twice? Coil 1 loses M because of coil 2, and coil 2 loses M because of coil 1.
+
+A picture: two people push the same cart. If they push in the same direction, more comes out than from each alone. If they push against each other, a part is lost.
+
+Could the total become negative? No: M is at most $\sqrt{5\times3} = 3.87$. Then $8 - 7.75 = 0.25$: still positive. This is a safe test: a negative total means an error in the task or in the calculation.
+
+The way to use it: a resistor made of wire should have no inductance. One folds the wire in the middle and winds it double (bifilar). Then the two halves oppose each other with k nearly 1, and L is nearly zero.
+
+And if both ways are measured, M follows: (12 − 4)/4 = 2 ✓.
 
 ```remember
-**±2M.**
+Opposing: **−2M**, not −M.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30921,13 +32479,37 @@ $8-4 = 4$. The great trap is (D): only once.
 ', '**Answer: (D) 2 mH.**
 
 ### The idea
-From −2M to +2M are **4M**.
+Two coupled coils in series: the same current flows through both. Each coil feels its own flux **and** a part of the other''s. So M counts twice.
 
-### This question
-$\dfrac{8}{4} = 2$. The great trap is (B): divided by 2.
+```formula
+$$L = L_1 + L_2 \pm 2M$$
+```
+
+- current enters both dots (or leaves both): fluxes help each other: **+** (aiding)
+- enters one dot, leaves the other: **−** (opposing)
+
+Both ways have the same $L_1 + L_2$. If one subtracts, it falls out, and only M is left.
+
+### This question, step by step
+1. $16 = L_1 + L_2 + 2M$.
+2. $8 = L_1 + L_2 - 2M$.
+3. Difference: $8 = 4M$: $M = $ **2 mH**, option **(D)**.
+
+### Why not the others
+- **(B) 4** divides by 2. This is the main trap: from +2M to −2M it is **4M**.
+- **(A) 8** is the plain difference.
+- **(C) 12** is the average: this is $L_1 + L_2$.
+
+This is the usual way to measure M in the laboratory: connect the two coils in series, measure. Exchange the two ends of **one** coil, measure again. No other meter is needed. The larger value is aiding. So one also finds the dots.
+
+What cannot be found in this way? The single values $L_1$ and $L_2$. Only their sum: 12 mH. One has to measure one of them alone.
+
+If they are equal (6 and 6): $k = \dfrac{2}{6} = 0.33$.
+
+Test: $12 + 4 = 16$ ✓, $12 - 4 = 8$ ✓.
 
 ```remember
-**This is how M is measured.**
+$M = \dfrac{L_{aid} - L_{opp}}{4}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30935,13 +32517,37 @@ $\dfrac{8}{4} = 2$. The great trap is (B): divided by 2.
 ', solution_md = '**Answer: (D) 2 mH.**
 
 ### The idea
-From −2M to +2M are **4M**.
+Two coupled coils in series: the same current flows through both. Each coil feels its own flux **and** a part of the other''s. So M counts twice.
 
-### This question
-$\dfrac{8}{4} = 2$. The great trap is (B): divided by 2.
+```formula
+$$L = L_1 + L_2 \pm 2M$$
+```
+
+- current enters both dots (or leaves both): fluxes help each other: **+** (aiding)
+- enters one dot, leaves the other: **−** (opposing)
+
+Both ways have the same $L_1 + L_2$. If one subtracts, it falls out, and only M is left.
+
+### This question, step by step
+1. $16 = L_1 + L_2 + 2M$.
+2. $8 = L_1 + L_2 - 2M$.
+3. Difference: $8 = 4M$: $M = $ **2 mH**, option **(D)**.
+
+### Why not the others
+- **(B) 4** divides by 2. This is the main trap: from +2M to −2M it is **4M**.
+- **(A) 8** is the plain difference.
+- **(C) 12** is the average: this is $L_1 + L_2$.
+
+This is the usual way to measure M in the laboratory: connect the two coils in series, measure. Exchange the two ends of **one** coil, measure again. No other meter is needed. The larger value is aiding. So one also finds the dots.
+
+What cannot be found in this way? The single values $L_1$ and $L_2$. Only their sum: 12 mH. One has to measure one of them alone.
+
+If they are equal (6 and 6): $k = \dfrac{2}{6} = 0.33$.
+
+Test: $12 + 4 = 16$ ✓, $12 - 4 = 8$ ✓.
 
 ```remember
-**This is how M is measured.**
+$M = \dfrac{L_{aid} - L_{opp}}{4}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30971,13 +32577,27 @@ $\dfrac{8}{4} = 2$. The great trap is (B): divided by 2.
 ', '**Answer: (A) positive at the dotted terminal of coil 2.**
 
 ### The idea
-In at the dot here → plus at the dot there.
+The dots tell which ends of two coils "belong together": they are at the same polarity at each moment.
 
-### This question
-Option (A). The great trap is (B): that holds for current going **out** at the dot.
+**Rule**: current goes **into** a dot and grows → the dot of the other coil becomes **positive**.
+
+### This question, step by step
+1. The current enters the dot of coil 1 and grows.
+2. So coil 2 is **positive at its dot**, option **(A)**.
+
+### Why not the others
+- **(B)** is the main trap for those who think of Lenz: "it opposes". It does: if coil 2 is closed, its current flows **out** of the dot and works against the flux. Just because the dot is positive, the current comes out there. So both fit together.
+- **(C)** no wire is needed: the flux connects them.
+- **(D)** the voltage is $M\dfrac{di}{dt}$: proportional to M.
+
+When would it be negative? If the current enters the dot but **falls**. Or if it grows, but comes out of the dot.
+
+Compare with coil 1 itself: a growing current into its dot also makes the dot of coil 1 positive ($L_1\,di/dt$). So both dots are plus at the same time. That is all one has to keep.
+
+In a transformer: current **into** the dot on one side, **out of** the dot on the other.
 
 ```remember
-**Dots swing together.**
+Into the dot, growing: the other dot is **+**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30985,13 +32605,27 @@ Option (A). The great trap is (B): that holds for current going **out** at the d
 ', solution_md = '**Answer: (A) positive at the dotted terminal of coil 2.**
 
 ### The idea
-In at the dot here → plus at the dot there.
+The dots tell which ends of two coils "belong together": they are at the same polarity at each moment.
 
-### This question
-Option (A). The great trap is (B): that holds for current going **out** at the dot.
+**Rule**: current goes **into** a dot and grows → the dot of the other coil becomes **positive**.
+
+### This question, step by step
+1. The current enters the dot of coil 1 and grows.
+2. So coil 2 is **positive at its dot**, option **(A)**.
+
+### Why not the others
+- **(B)** is the main trap for those who think of Lenz: "it opposes". It does: if coil 2 is closed, its current flows **out** of the dot and works against the flux. Just because the dot is positive, the current comes out there. So both fit together.
+- **(C)** no wire is needed: the flux connects them.
+- **(D)** the voltage is $M\dfrac{di}{dt}$: proportional to M.
+
+When would it be negative? If the current enters the dot but **falls**. Or if it grows, but comes out of the dot.
+
+Compare with coil 1 itself: a growing current into its dot also makes the dot of coil 1 positive ($L_1\,di/dt$). So both dots are plus at the same time. That is all one has to keep.
+
+In a transformer: current **into** the dot on one side, **out of** the dot on the other.
 
 ```remember
-**Dots swing together.**
+Into the dot, growing: the other dot is **+**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31021,13 +32655,31 @@ Option (A). The great trap is (B): that holds for current going **out** at the d
 ', '**Answer: (C) zero and infinite.**
 
 ### The idea
-Voltage source: nothing may be lost inside, so 0 Ω in series. Current source: nothing may leak past, so ∞ Ω in parallel.
+- **Ideal voltage source**: always the same voltage, whatever flows. No loss inside: resistance **0** in series.
+- **Ideal current source**: always the same current, whatever the voltage. Nothing leaks inside: resistance **infinite** in parallel.
 
-### This question
-Option (C). The great trap is (A): turned round.
+### This question, step by step
+1. Voltage source: **zero**. Current source: **infinite**. Option **(C)**.
+
+### Why not the others
+- **(A)** the two exchanged. This is the main trap.
+- **(B)** and **(D)** treat them alike.
+
+Where does it come from? A real battery: $V = E - I\,r$. For V to stay the same at every current, r must be 0. A real current source: a part of the current leaks through the resistance beside it: $i = I - \dfrac Vr$. For no leak r must be infinite.
+
+This is why, for superposition or Thevenin, one "switches off":
+
+- a voltage source → a **wire** (0 V, resistance 0)
+- a current source → an **open** (0 A, resistance ∞)
+
+The same numbers in another dress. If you forget one, think of the other.
+
+Real things: a car battery has about 0.01 Ω: nearly ideal. A small button cell has 10 Ω or more. A solar cell in bright light is nearly a current source.
+
+And the meters: an ideal **ammeter** has 0, an ideal **voltmeter** infinite resistance. Do not mix it with the sources: there it is a different reason.
 
 ```remember
-**Kill a V source: wire. Kill an I source: gap.**
+V source: **0**, I source: **∞**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31035,13 +32687,31 @@ Option (C). The great trap is (A): turned round.
 ', solution_md = '**Answer: (C) zero and infinite.**
 
 ### The idea
-Voltage source: nothing may be lost inside, so 0 Ω in series. Current source: nothing may leak past, so ∞ Ω in parallel.
+- **Ideal voltage source**: always the same voltage, whatever flows. No loss inside: resistance **0** in series.
+- **Ideal current source**: always the same current, whatever the voltage. Nothing leaks inside: resistance **infinite** in parallel.
 
-### This question
-Option (C). The great trap is (A): turned round.
+### This question, step by step
+1. Voltage source: **zero**. Current source: **infinite**. Option **(C)**.
+
+### Why not the others
+- **(A)** the two exchanged. This is the main trap.
+- **(B)** and **(D)** treat them alike.
+
+Where does it come from? A real battery: $V = E - I\,r$. For V to stay the same at every current, r must be 0. A real current source: a part of the current leaks through the resistance beside it: $i = I - \dfrac Vr$. For no leak r must be infinite.
+
+This is why, for superposition or Thevenin, one "switches off":
+
+- a voltage source → a **wire** (0 V, resistance 0)
+- a current source → an **open** (0 A, resistance ∞)
+
+The same numbers in another dress. If you forget one, think of the other.
+
+Real things: a car battery has about 0.01 Ω: nearly ideal. A small button cell has 10 Ω or more. A solar cell in bright light is nearly a current source.
+
+And the meters: an ideal **ammeter** has 0, an ideal **voltmeter** infinite resistance. Do not mix it with the sources: there it is a different reason.
 
 ```remember
-**Kill a V source: wire. Kill an I source: gap.**
+V source: **0**, I source: **∞**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31071,13 +32741,28 @@ Option (C). The great trap is (A): turned round.
 ', '**Answer: (B) A 2 A and a 3 A ideal current source in series.**
 
 ### The idea
-In series there is only one current. Two sources that insist on different ones: a contradiction.
+- **Ideal voltage source**: always the same voltage, whatever flows. No loss inside: resistance **0** in series.
+- **Ideal current source**: always the same current, whatever the voltage. Nothing leaks inside: resistance **infinite** in parallel.
 
-### This question
-2 = 3 is impossible. The great trap is (A): two **equal** 5 V sources do agree.
+A connection is forbidden if it makes a contradiction:
+
+- **series**: one current for all. So two current sources must have the same value.
+- **parallel**: one voltage for all. So two voltage sources must have the same value.
+
+### This question, step by step
+1. (B): 2 A and 3 A in one wire: impossible. **Not allowed**. Option **(B)**.
+
+### Why not the others
+- **(A)** 5 V beside 5 V: no contradiction, allowed. This is the main trap: one remembers "voltage sources never in parallel". Only **unequal** ones are forbidden.
+- **(C)** voltage in series with current source: the current is 2 A, the voltage source adds its 5 V. Fine.
+- **(D)** 2 A beside 2 A: together 4 A. Fine, even if they were unequal.
+
+What would happen in reality with unequal ones? Two car batteries of 12 V and 13 V side by side: a very large current flows from one to the other, limited only by the small resistances. There is no contradiction, because real batteries are not ideal. But it can become dangerous.
+
+The contradiction shows only that the ideal model is not good enough there.
 
 ```remember
-**Unequal V in parallel, unequal I in series: forbidden.**
+Current sources in **series**, voltage sources in **parallel**: only if equal.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31085,13 +32770,28 @@ In series there is only one current. Two sources that insist on different ones: 
 ', solution_md = '**Answer: (B) A 2 A and a 3 A ideal current source in series.**
 
 ### The idea
-In series there is only one current. Two sources that insist on different ones: a contradiction.
+- **Ideal voltage source**: always the same voltage, whatever flows. No loss inside: resistance **0** in series.
+- **Ideal current source**: always the same current, whatever the voltage. Nothing leaks inside: resistance **infinite** in parallel.
 
-### This question
-2 = 3 is impossible. The great trap is (A): two **equal** 5 V sources do agree.
+A connection is forbidden if it makes a contradiction:
+
+- **series**: one current for all. So two current sources must have the same value.
+- **parallel**: one voltage for all. So two voltage sources must have the same value.
+
+### This question, step by step
+1. (B): 2 A and 3 A in one wire: impossible. **Not allowed**. Option **(B)**.
+
+### Why not the others
+- **(A)** 5 V beside 5 V: no contradiction, allowed. This is the main trap: one remembers "voltage sources never in parallel". Only **unequal** ones are forbidden.
+- **(C)** voltage in series with current source: the current is 2 A, the voltage source adds its 5 V. Fine.
+- **(D)** 2 A beside 2 A: together 4 A. Fine, even if they were unequal.
+
+What would happen in reality with unequal ones? Two car batteries of 12 V and 13 V side by side: a very large current flows from one to the other, limited only by the small resistances. There is no contradiction, because real batteries are not ideal. But it can become dangerous.
+
+The contradiction shows only that the ideal model is not good enough there.
 
 ```remember
-**Unequal V in parallel, unequal I in series: forbidden.**
+Current sources in **series**, voltage sources in **parallel**: only if equal.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31121,13 +32821,33 @@ In series there is only one current. Two sources that insist on different ones: 
 ', '**Answer: (D) 4 A in parallel with 3 Ω.**
 
 ### The idea
-Same short-circuit current, same internal resistance.
+A real source can be drawn in two ways. Outside nobody can tell the difference.
 
-### This question
-$\dfrac{12}{3} = 4$ A. The great trap is (B): "series".
+```formula
+$$E\text{ in series with }r\ \Leftrightarrow\ I = \frac Er\text{ in parallel with }r$$
+```
+
+The value of the current is what flows if one joins the terminals by a wire (short circuit). The resistance stays the same, only its place changes.
+
+### This question, step by step
+1. $\dfrac{12}{3} = 4$ A.
+2. 3 Ω in **parallel**. Option **(D)**.
+
+### Why not the others
+- **(B)** 4 A in **series** with 3 Ω. This is the main trap: a resistor in series with a current source has no effect outside at all.
+- **(A)** multiplies: 36.
+- **(C)** divides the wrong way.
+
+Test at both ends. Open terminals: 4 A flow through 3 Ω: 12 V ✓. Short circuit: all 4 A go through the wire ✓. If two points of a straight line agree, all do.
+
+Test with a load of 3 Ω: on the left $\dfrac{12}{6} = 2$ A. On the right: 4 A divide evenly: 2 A ✓.
+
+**Only outside** they are equal. Inside not: with open terminals the voltage source uses no power, but the current source burns $16\times3 = 48$ W in its resistor. So do not ask for the loss "inside" after a transformation.
+
+An ideal source (r = 0) cannot be changed at all.
 
 ```remember
-**V: in series. I: in parallel. The R stays.**
+Same r, but from **series to parallel**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31135,13 +32855,33 @@ $\dfrac{12}{3} = 4$ A. The great trap is (B): "series".
 ', solution_md = '**Answer: (D) 4 A in parallel with 3 Ω.**
 
 ### The idea
-Same short-circuit current, same internal resistance.
+A real source can be drawn in two ways. Outside nobody can tell the difference.
 
-### This question
-$\dfrac{12}{3} = 4$ A. The great trap is (B): "series".
+```formula
+$$E\text{ in series with }r\ \Leftrightarrow\ I = \frac Er\text{ in parallel with }r$$
+```
+
+The value of the current is what flows if one joins the terminals by a wire (short circuit). The resistance stays the same, only its place changes.
+
+### This question, step by step
+1. $\dfrac{12}{3} = 4$ A.
+2. 3 Ω in **parallel**. Option **(D)**.
+
+### Why not the others
+- **(B)** 4 A in **series** with 3 Ω. This is the main trap: a resistor in series with a current source has no effect outside at all.
+- **(A)** multiplies: 36.
+- **(C)** divides the wrong way.
+
+Test at both ends. Open terminals: 4 A flow through 3 Ω: 12 V ✓. Short circuit: all 4 A go through the wire ✓. If two points of a straight line agree, all do.
+
+Test with a load of 3 Ω: on the left $\dfrac{12}{6} = 2$ A. On the right: 4 A divide evenly: 2 A ✓.
+
+**Only outside** they are equal. Inside not: with open terminals the voltage source uses no power, but the current source burns $16\times3 = 48$ W in its resistor. So do not ask for the loss "inside" after a transformation.
+
+An ideal source (r = 0) cannot be changed at all.
 
 ```remember
-**V: in series. I: in parallel. The R stays.**
+Same r, but from **series to parallel**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31171,13 +32911,28 @@ $\dfrac{12}{3} = 4$ A. The great trap is (B): "series".
 ', '**Answer: (A) a constant-voltage source.**
 
 ### The idea
-Only 1% of the voltage is lost inside. So the load sees almost the full voltage, whatever it draws.
+A real source has a resistance inside. What is constant, depends on who is larger:
 
-### This question
-Constant voltage. The great trap is (B): that needs a **large** inner resistance.
+- $r \ll R_L$: nearly the whole voltage reaches the load: **constant voltage**
+- $r \gg R_L$: the load hardly matters for the current: **constant current**
+
+### This question, step by step
+1. 0.5 Ω against 50 Ω: a hundred times smaller.
+2. **Constant voltage**, option **(A)**.
+
+### Why not the others
+- **(B)** is the main trap: the two rules exchanged.
+- **(C)** cannot be both: at another load at least one changes.
+- **(D)** no.
+
+Test: E = 10 V. At 50 Ω: 9.90 V. At 100 Ω: 9.95 V. The voltage hardly changes (0.5%), but the current halves. So the voltage is constant ✓.
+
+The same source with a load of 0.005 Ω would be a constant-current source! So it is not a property of the source alone. The question says "**with this load**".
+
+Our socket at home: about 0.5 Ω inside, loads from 20 Ω up. So voltage stays at about 230 V, whether one switches on a lamp or a heater. When the light gets a bit weaker as the heater starts, one sees the 0.5 Ω.
 
 ```remember
-**r small: voltage source. r large: current source.**
+r small: **voltage** constant. r large: **current** constant.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31185,13 +32940,28 @@ Constant voltage. The great trap is (B): that needs a **large** inner resistance
 ', solution_md = '**Answer: (A) a constant-voltage source.**
 
 ### The idea
-Only 1% of the voltage is lost inside. So the load sees almost the full voltage, whatever it draws.
+A real source has a resistance inside. What is constant, depends on who is larger:
 
-### This question
-Constant voltage. The great trap is (B): that needs a **large** inner resistance.
+- $r \ll R_L$: nearly the whole voltage reaches the load: **constant voltage**
+- $r \gg R_L$: the load hardly matters for the current: **constant current**
+
+### This question, step by step
+1. 0.5 Ω against 50 Ω: a hundred times smaller.
+2. **Constant voltage**, option **(A)**.
+
+### Why not the others
+- **(B)** is the main trap: the two rules exchanged.
+- **(C)** cannot be both: at another load at least one changes.
+- **(D)** no.
+
+Test: E = 10 V. At 50 Ω: 9.90 V. At 100 Ω: 9.95 V. The voltage hardly changes (0.5%), but the current halves. So the voltage is constant ✓.
+
+The same source with a load of 0.005 Ω would be a constant-current source! So it is not a property of the source alone. The question says "**with this load**".
+
+Our socket at home: about 0.5 Ω inside, loads from 20 Ω up. So voltage stays at about 230 V, whether one switches on a lamp or a heater. When the light gets a bit weaker as the heater starts, one sees the 0.5 Ω.
 
 ```remember
-**r small: voltage source. r large: current source.**
+r small: **voltage** constant. r large: **current** constant.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31221,13 +32991,28 @@ Constant voltage. The great trap is (B): that needs a **large** inner resistance
 ', '**Answer: (B) 20 V and 5 A.**
 
 ### The idea
-Open: i = 0. Short: v = 0.
+The equation is a straight line: the more current is drawn, the less voltage is left. Its two ends:
 
-### This question
-20 V; $\dfrac{20}{4} = 5$ A. The great trap is (A): the 4 is the resistance.
+- nothing connected: $i = 0$: open-circuit voltage
+- joined by a wire: $v = 0$: short-circuit current
+
+### This question, step by step
+1. i = 0: $v = 20$ V.
+2. v = 0: $20 = 4i$: $i = 5$ A.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** takes the 4 from the equation as current. This is the main trap: 4 is the **resistance** inside.
+- **(C)** and **(D)** exchange volts and amperes.
+
+Compare with $v = E - r\,i$: E = 20 V, r = 4 Ω. And $\dfrac{20\text{ V}}{5\text{ A}} = 4$ Ω ✓. So each two of the three values give the third.
+
+In the laboratory: measure at two different loads, draw the line, read off the ends. A real short circuit is not needed (and often dangerous).
+
+The most power comes out in the **middle** of the line: 10 V and 2.5 A: 25 W. This is at a load of $\dfrac{10}{2.5} = 4$ Ω = r ✓. So the whole theory of maximum power sits in this one line.
 
 ```remember
-**v = E − r·i.**
+Ends of the line: **i = 0** and **v = 0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31235,13 +33020,28 @@ Open: i = 0. Short: v = 0.
 ', solution_md = '**Answer: (B) 20 V and 5 A.**
 
 ### The idea
-Open: i = 0. Short: v = 0.
+The equation is a straight line: the more current is drawn, the less voltage is left. Its two ends:
 
-### This question
-20 V; $\dfrac{20}{4} = 5$ A. The great trap is (A): the 4 is the resistance.
+- nothing connected: $i = 0$: open-circuit voltage
+- joined by a wire: $v = 0$: short-circuit current
+
+### This question, step by step
+1. i = 0: $v = 20$ V.
+2. v = 0: $20 = 4i$: $i = 5$ A.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** takes the 4 from the equation as current. This is the main trap: 4 is the **resistance** inside.
+- **(C)** and **(D)** exchange volts and amperes.
+
+Compare with $v = E - r\,i$: E = 20 V, r = 4 Ω. And $\dfrac{20\text{ V}}{5\text{ A}} = 4$ Ω ✓. So each two of the three values give the third.
+
+In the laboratory: measure at two different loads, draw the line, read off the ends. A real short circuit is not needed (and often dangerous).
+
+The most power comes out in the **middle** of the line: 10 V and 2.5 A: 25 W. This is at a load of $\dfrac{10}{2.5} = 4$ Ω = r ✓. So the whole theory of maximum power sits in this one line.
 
 ```remember
-**v = E − r·i.**
+Ends of the line: **i = 0** and **v = 0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31271,13 +33071,29 @@ Open: i = 0. Short: v = 0.
 ', '**Answer: (C) 5 W.**
 
 ### The idea
-Most power when the load equals the inner resistance: then half the voltage is on it.
+A very small load gets much current but hardly any voltage. A very large one gets the voltage but no current. In between, at $R_L = r$, the product is largest.
 
-### This question
-$\dfrac{5^2}{5} = 5$ W. The great trap is (B): the whole power, half of which stays inside.
+```formula
+$$P_{max} = \frac{E^2}{4r}$$
+```
+
+### This question, step by step
+1. $R_L = 5$ Ω. Total 10 Ω: 1 A.
+2. $1^2\times5 = $ **5 W**, option **(C)**.
+
+### Why not the others
+- **(A) 20** forgets the 4: $\dfrac{100}{5}$. This is the main trap. It is the power that burns **inside** at a short circuit.
+- **(B) 10** is what the source gives in total: half goes to the load.
+- **(D) 2.5** halves once more.
+
+Where does the 4 come from? At equal resistances the voltage halves: $\dfrac E2$. Squared: $\dfrac{E^2}{4}$. Divided by r ✓.
+
+Test with neighbours: $R_L = 4$: $\left(\dfrac{10}{9}\right)^2\times4 = 4.94$. $R_L = 6$: $4.96$. Both a little less ✓. The top is flat: a load of double the size (10 Ω) still gets 4.44 W. So it need not be exact.
+
+If the **source** resistance were the variable one, the answer would be different: then r = 0 is best. This is a favourite trap.
 
 ```remember
-**E²/4r.**
+$\dfrac{E^2}{4r}$, at $R_L = r$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31285,13 +33101,29 @@ $\dfrac{5^2}{5} = 5$ W. The great trap is (B): the whole power, half of which st
 ', solution_md = '**Answer: (C) 5 W.**
 
 ### The idea
-Most power when the load equals the inner resistance: then half the voltage is on it.
+A very small load gets much current but hardly any voltage. A very large one gets the voltage but no current. In between, at $R_L = r$, the product is largest.
 
-### This question
-$\dfrac{5^2}{5} = 5$ W. The great trap is (B): the whole power, half of which stays inside.
+```formula
+$$P_{max} = \frac{E^2}{4r}$$
+```
+
+### This question, step by step
+1. $R_L = 5$ Ω. Total 10 Ω: 1 A.
+2. $1^2\times5 = $ **5 W**, option **(C)**.
+
+### Why not the others
+- **(A) 20** forgets the 4: $\dfrac{100}{5}$. This is the main trap. It is the power that burns **inside** at a short circuit.
+- **(B) 10** is what the source gives in total: half goes to the load.
+- **(D) 2.5** halves once more.
+
+Where does the 4 come from? At equal resistances the voltage halves: $\dfrac E2$. Squared: $\dfrac{E^2}{4}$. Divided by r ✓.
+
+Test with neighbours: $R_L = 4$: $\left(\dfrac{10}{9}\right)^2\times4 = 4.94$. $R_L = 6$: $4.96$. Both a little less ✓. The top is flat: a load of double the size (10 Ω) still gets 4.44 W. So it need not be exact.
+
+If the **source** resistance were the variable one, the answer would be different: then r = 0 is best. This is a favourite trap.
 
 ```remember
-**E²/4r.**
+$\dfrac{E^2}{4r}$, at $R_L = r$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31321,13 +33153,31 @@ $\dfrac{5^2}{5} = 5$ W. The great trap is (B): the whole power, half of which st
 ', '**Answer: (B) 10 V and 20 W.**
 
 ### The idea
-The source fixes the current; the resistor answers with the voltage.
+- **Ideal voltage source**: always the same voltage, whatever flows. No loss inside: resistance **0** in series.
+- **Ideal current source**: always the same current, whatever the voltage. Nothing leaks inside: resistance **infinite** in parallel.
 
-### This question
-$2\cdot5 = 10$; $10\cdot2 = 20$. The great trap is (C).
+So the current is fixed, and the load decides the voltage.
+
+### This question, step by step
+1. $V = 2\times5 = 10$ V.
+2. $P = 10\times2 = 20$ W.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** divides: 2.5 V. This is the main trap.
+- **(C)** right voltage, but $P = 10$ W: only half or the current forgotten.
+- **(D)** 2/5 = 0.4.
+
+Test: $I^2R = 4\times5 = 20$ ✓.
+
+It feels strange because we know batteries: there the voltage is fixed and the load decides the current. Here it is turned round. A larger resistor takes **more** power: with 10 Ω: 20 V, 40 W. With a battery it would take less.
+
+What if the terminals are left open? Then the voltage would have to become infinite, to push the 2 A through the air. So an ideal current source must never be left **open**, as an ideal voltage source must never be shorted.
+
+A current transformer behaves in this way: its secondary side must never be opened while current flows on the primary side. Dangerous high voltages would arise. Now you know why.
 
 ```remember
-**I source: ask for the voltage.**
+Current source: **V = I × load**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31335,13 +33185,31 @@ $2\cdot5 = 10$; $10\cdot2 = 20$. The great trap is (C).
 ', solution_md = '**Answer: (B) 10 V and 20 W.**
 
 ### The idea
-The source fixes the current; the resistor answers with the voltage.
+- **Ideal voltage source**: always the same voltage, whatever flows. No loss inside: resistance **0** in series.
+- **Ideal current source**: always the same current, whatever the voltage. Nothing leaks inside: resistance **infinite** in parallel.
 
-### This question
-$2\cdot5 = 10$; $10\cdot2 = 20$. The great trap is (C).
+So the current is fixed, and the load decides the voltage.
+
+### This question, step by step
+1. $V = 2\times5 = 10$ V.
+2. $P = 10\times2 = 20$ W.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** divides: 2.5 V. This is the main trap.
+- **(C)** right voltage, but $P = 10$ W: only half or the current forgotten.
+- **(D)** 2/5 = 0.4.
+
+Test: $I^2R = 4\times5 = 20$ ✓.
+
+It feels strange because we know batteries: there the voltage is fixed and the load decides the current. Here it is turned round. A larger resistor takes **more** power: with 10 Ω: 20 V, 40 W. With a battery it would take less.
+
+What if the terminals are left open? Then the voltage would have to become infinite, to push the 2 A through the air. So an ideal current source must never be left **open**, as an ideal voltage source must never be shorted.
+
+A current transformer behaves in this way: its secondary side must never be opened while current flows on the primary side. Dangerous high voltages would arise. Now you know why.
 
 ```remember
-**I source: ask for the voltage.**
+Current source: **V = I × load**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31371,13 +33239,32 @@ $2\cdot5 = 10$; $10\cdot2 = 20$. The great trap is (C).
 ', '**Answer: (D) siemens.**
 
 ### The idea
-What comes out divided by what controls: ampere per volt.
+A **dependent source** gets its value from a voltage or a current somewhere else in the circuit. It is the model of an amplifier: a small signal here controls a large one there. Unit of the gain = (what comes out) ÷ (what controls).
 
-### This question
-A/V = S. The great trap is (A): ohm is for a voltage controlled by a current.
+### This question, step by step
+1. Comes out: a current (ampere). Controls: a voltage (volt).
+2. Ampere per volt = **siemens**, option **(D)**.
+
+### Why not the others
+- **(A)** ohm is volt per ampere: the CCVS. This is the main trap.
+- **(B)** no unit: if the same kind controls and comes out (VCVS, CCCS).
+- **(C)** volt is the unit of $v_x$.
+
+All four in one table:
+
+| source | gain | unit |
+|---|---|---|
+| VCVS | voltage gain | none |
+| CCCS | current gain β | none |
+| VCCS | transconductance g | siemens |
+| CCVS | transresistance r | ohm |
+
+"Trans" means across: the voltage is **here**, the current **there**. For an ordinary conductance both are at the same place.
+
+A MOSFET is a VCCS: the gate voltage controls the drain current. Its $g_m$ of, say, 5 mS means: 1 mV more at the gate gives 5 µA more current. With a load of 10 kΩ: 50 mV. So the amplification is $g_mR = 50$.
 
 ```remember
-**V→I: S. I→V: Ω. Same to same: no unit.**
+Unit = **out ÷ control**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31385,13 +33272,32 @@ A/V = S. The great trap is (A): ohm is for a voltage controlled by a current.
 ', solution_md = '**Answer: (D) siemens.**
 
 ### The idea
-What comes out divided by what controls: ampere per volt.
+A **dependent source** gets its value from a voltage or a current somewhere else in the circuit. It is the model of an amplifier: a small signal here controls a large one there. Unit of the gain = (what comes out) ÷ (what controls).
 
-### This question
-A/V = S. The great trap is (A): ohm is for a voltage controlled by a current.
+### This question, step by step
+1. Comes out: a current (ampere). Controls: a voltage (volt).
+2. Ampere per volt = **siemens**, option **(D)**.
+
+### Why not the others
+- **(A)** ohm is volt per ampere: the CCVS. This is the main trap.
+- **(B)** no unit: if the same kind controls and comes out (VCVS, CCCS).
+- **(C)** volt is the unit of $v_x$.
+
+All four in one table:
+
+| source | gain | unit |
+|---|---|---|
+| VCVS | voltage gain | none |
+| CCCS | current gain β | none |
+| VCCS | transconductance g | siemens |
+| CCVS | transresistance r | ohm |
+
+"Trans" means across: the voltage is **here**, the current **there**. For an ordinary conductance both are at the same place.
+
+A MOSFET is a VCCS: the gate voltage controls the drain current. Its $g_m$ of, say, 5 mS means: 1 mV more at the gate gives 5 µA more current. With a load of 10 kΩ: 50 mV. So the amplification is $g_mR = 50$.
 
 ```remember
-**V→I: S. I→V: Ω. Same to same: no unit.**
+Unit = **out ÷ control**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31421,13 +33327,24 @@ A/V = S. The great trap is (A): ohm is for a voltage controlled by a current.
 ', '**Answer: (A) They are used to model devices such as transistors and op-amps.**
 
 ### The idea
-A small current at the base controls a large one: a controlled source shows just that.
+A **dependent source** gets its value from a voltage or a current somewhere else in the circuit. It is the model of an amplifier: a small signal here controls a large one there. Unit of the gain = (what comes out) ÷ (what controls).
 
-### This question
-Option (A). The great trap is (B): in superposition only the **independent** ones are switched off.
+### This question, step by step
+1. (A) model of transistors and op-amps: **true**. Option **(A)**.
+
+### Why not the others
+- **(B)** is the main trap, and an important rule: with superposition, Thevenin and so on, only the **independent** sources are switched off. A dependent source is no input from outside. It is a property of the circuit, like a resistor. It stays in.
+- **(C)** they can deliver: an amplifier gives more signal power than it gets. The energy really comes from the dc supply, which is not drawn in the model.
+- **(D)** a fixed value: that is just what "independent" means.
+
+An example: a transistor with β = 100: the collector current is $100\,i_b$. No base current, no collector current. The source has no life of its own.
+
+What does this mean for calculations? For the Thevenin resistance one may not simply combine resistors, if a dependent source is there. One puts a test source of 1 V at the terminals and calculates the current. It can even turn out **negative**: then the dependent source feeds energy to the outside.
+
+With dependent sources the circuit is still linear, but reciprocity is lost ($z_{12} \ne z_{21}$).
 
 ```remember
-**A controlled source stays while its controller lives.**
+Superposition: dependent sources **stay in**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31435,13 +33352,24 @@ Option (A). The great trap is (B): in superposition only the **independent** one
 ', solution_md = '**Answer: (A) They are used to model devices such as transistors and op-amps.**
 
 ### The idea
-A small current at the base controls a large one: a controlled source shows just that.
+A **dependent source** gets its value from a voltage or a current somewhere else in the circuit. It is the model of an amplifier: a small signal here controls a large one there. Unit of the gain = (what comes out) ÷ (what controls).
 
-### This question
-Option (A). The great trap is (B): in superposition only the **independent** ones are switched off.
+### This question, step by step
+1. (A) model of transistors and op-amps: **true**. Option **(A)**.
+
+### Why not the others
+- **(B)** is the main trap, and an important rule: with superposition, Thevenin and so on, only the **independent** sources are switched off. A dependent source is no input from outside. It is a property of the circuit, like a resistor. It stays in.
+- **(C)** they can deliver: an amplifier gives more signal power than it gets. The energy really comes from the dc supply, which is not drawn in the model.
+- **(D)** a fixed value: that is just what "independent" means.
+
+An example: a transistor with β = 100: the collector current is $100\,i_b$. No base current, no collector current. The source has no life of its own.
+
+What does this mean for calculations? For the Thevenin resistance one may not simply combine resistors, if a dependent source is there. One puts a test source of 1 V at the terminals and calculates the current. It can even turn out **negative**: then the dependent source feeds energy to the outside.
+
+With dependent sources the circuit is still linear, but reciprocity is lost ($z_{12} \ne z_{21}$).
 
 ```remember
-**A controlled source stays while its controller lives.**
+Superposition: dependent sources **stay in**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31471,13 +33399,28 @@ Option (A). The great trap is (B): in superposition only the **independent** one
 ', '**Answer: (C) absorbs 24 W.**
 
 ### The idea
-First its voltage now, then the rule: into plus means takes.
+Current **into the + terminal**: the element takes energy (like a resistor, or a battery being charged). Current **out of the + terminal**: it gives energy (like a battery at work).
 
-### This question
-$4\cdot2 = 8$ V; $8\cdot3 = 24$. The great trap is (B): direction.
+First find the present value of the source. Then treat it like any other element.
+
+### This question, step by step
+1. $v = 4\times2 = 8$ V.
+2. 3 A enter at +: it **absorbs**.
+3. $8\times3 = $ **24 W**, option **(C)**.
+
+### Why not the others
+- **(B)** delivers 24 W: the right number, wrong direction. This is the main trap: "a source always delivers". Not true: look at the current.
+- **(D) 6** multiplies the two currents: $2\times3$.
+- **(A) 32** multiplies 4 × 8.
+
+There are two currents in the text. $i_x = 2$ A flows **somewhere else** and only sets the voltage. The 3 A flow through the source itself. For the power only the 3 A count. This distinction is the whole question.
+
+Everyday picture: a dimmer. Your finger turns it (control), but the energy for the lamp flows through other wires.
+
+Can a source in a circuit absorb? Yes: a battery in the charger does. And in a real transistor the "source" between collector and emitter always absorbs: it is what makes the transistor hot.
 
 ```remember
-**The controlling current (2 A) is not its own (3 A).**
+Power: its **own** v times its **own** i. The control only sets the value.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31485,13 +33428,28 @@ $4\cdot2 = 8$ V; $8\cdot3 = 24$. The great trap is (B): direction.
 ', solution_md = '**Answer: (C) absorbs 24 W.**
 
 ### The idea
-First its voltage now, then the rule: into plus means takes.
+Current **into the + terminal**: the element takes energy (like a resistor, or a battery being charged). Current **out of the + terminal**: it gives energy (like a battery at work).
 
-### This question
-$4\cdot2 = 8$ V; $8\cdot3 = 24$. The great trap is (B): direction.
+First find the present value of the source. Then treat it like any other element.
+
+### This question, step by step
+1. $v = 4\times2 = 8$ V.
+2. 3 A enter at +: it **absorbs**.
+3. $8\times3 = $ **24 W**, option **(C)**.
+
+### Why not the others
+- **(B)** delivers 24 W: the right number, wrong direction. This is the main trap: "a source always delivers". Not true: look at the current.
+- **(D) 6** multiplies the two currents: $2\times3$.
+- **(A) 32** multiplies 4 × 8.
+
+There are two currents in the text. $i_x = 2$ A flows **somewhere else** and only sets the voltage. The 3 A flow through the source itself. For the power only the 3 A count. This distinction is the whole question.
+
+Everyday picture: a dimmer. Your finger turns it (control), but the energy for the lamp flows through other wires.
+
+Can a source in a circuit absorb? Yes: a battery in the charger does. And in a real transistor the "source" between collector and emitter always absorbs: it is what makes the transistor hot.
 
 ```remember
-**The controlling current (2 A) is not its own (3 A).**
+Power: its **own** v times its **own** i. The control only sets the value.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31521,13 +33479,28 @@ $4\cdot2 = 8$ V; $8\cdot3 = 24$. The great trap is (B): direction.
 ', '**Answer: (D) 2 A out of the node.**
 
 ### The idea
-What comes in must go out: nothing piles up at a joint.
+A junction cannot store charge. So what flows in must flow out at the same moment (**KCL**).
 
-### This question
-$8-6 = 2$ out. The great trap is (A): direction.
+### This question, step by step
+1. In: $5 + 3 = 8$ A.
+2. Out so far: 6 A.
+3. 2 A are left. They must go **out**. Option **(D)**.
+
+### Why not the others
+- **(A)** 2 A **into**: right number, wrong direction. This is the main trap. Test: $5 + 3 + 2 = 10$ in, 6 out ✗.
+- **(C) 14** adds everything.
+- **(B) 8** forgets the 6.
+
+A road crossing without parking: 8 cars per minute come, 6 leave on one road. So 2 leave on the other.
+
+With signs: in = plus, out = minus: $5 + 3 - 6 + i = 0$, $i = -2$: minus means out ✓. If there are many branches, this way is safer.
+
+KCL holds at every moment, for dc and ac, for linear and non-linear parts. For ac one adds the phasors (with angles), or the momentary values, never the plain effective values: 5 A and 3 A with 90° between them give 5.8 A.
+
+It also holds for a whole part of a circuit: cut a circle round it: what goes in comes out. This is often the short way through a complicated drawing (supernode).
 
 ```remember
-**In = out.**
+In = out. Then ask: which **direction** is missing?
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31535,13 +33508,28 @@ $8-6 = 2$ out. The great trap is (A): direction.
 ', solution_md = '**Answer: (D) 2 A out of the node.**
 
 ### The idea
-What comes in must go out: nothing piles up at a joint.
+A junction cannot store charge. So what flows in must flow out at the same moment (**KCL**).
 
-### This question
-$8-6 = 2$ out. The great trap is (A): direction.
+### This question, step by step
+1. In: $5 + 3 = 8$ A.
+2. Out so far: 6 A.
+3. 2 A are left. They must go **out**. Option **(D)**.
+
+### Why not the others
+- **(A)** 2 A **into**: right number, wrong direction. This is the main trap. Test: $5 + 3 + 2 = 10$ in, 6 out ✗.
+- **(C) 14** adds everything.
+- **(B) 8** forgets the 6.
+
+A road crossing without parking: 8 cars per minute come, 6 leave on one road. So 2 leave on the other.
+
+With signs: in = plus, out = minus: $5 + 3 - 6 + i = 0$, $i = -2$: minus means out ✓. If there are many branches, this way is safer.
+
+KCL holds at every moment, for dc and ac, for linear and non-linear parts. For ac one adds the phasors (with angles), or the momentary values, never the plain effective values: 5 A and 3 A with 90° between them give 5.8 A.
+
+It also holds for a whole part of a circuit: cut a circle round it: what goes in comes out. This is often the short way through a complicated drawing (supernode).
 
 ```remember
-**In = out.**
+In = out. Then ask: which **direction** is missing?
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31571,13 +33559,30 @@ $8-6 = 2$ out. The great trap is (A): direction.
 ', '**Answer: (C) 8 V.**
 
 ### The idea
-What the source lifts, the elements take down.
+Voltage is like height. Go once round a loop and you are back at the starting height. So all ups and downs together are zero (**KVL**).
 
-### This question
-$24-16$. The great trap is (A): the sum of the two.
+### This question, step by step
+1. Up: 24 V.
+2. Down so far: $10 + 6 = 16$ V.
+3. Left: $24 - 16 = $ **8 V**, option **(C)**.
+
+### Why not the others
+- **(A) 16** is what the other two take. This is the main trap.
+- **(B) 40** adds all.
+- **(D) 4** is the difference $10 - 6$.
+
+A hill: you climb 24 m, go down 10 m and 6 m. To be back at the start 8 m are still missing.
+
+What are the elements? It does not matter: resistor, diode, motor. KVL only asks for the heights.
+
+If all three are resistors, they stand in the ratio 10 : 6 : 8, since the same current flows. If the current is 2 A: 5, 3 and 4 Ω. Total 12 Ω ✓ ($24/2$).
+
+And the powers share in the same way: 20, 12, 16 W: together 48 W = $24\times2$ ✓.
+
+The law holds for each closed way through the circuit, also for one that you only think of, across the air. So one can find the voltage between any two points: walk from one to the other and add up.
 
 ```remember
-**Climb up a hill, come down again: 0.**
+Ups = downs.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31585,13 +33590,30 @@ $24-16$. The great trap is (A): the sum of the two.
 ', solution_md = '**Answer: (C) 8 V.**
 
 ### The idea
-What the source lifts, the elements take down.
+Voltage is like height. Go once round a loop and you are back at the starting height. So all ups and downs together are zero (**KVL**).
 
-### This question
-$24-16$. The great trap is (A): the sum of the two.
+### This question, step by step
+1. Up: 24 V.
+2. Down so far: $10 + 6 = 16$ V.
+3. Left: $24 - 16 = $ **8 V**, option **(C)**.
+
+### Why not the others
+- **(A) 16** is what the other two take. This is the main trap.
+- **(B) 40** adds all.
+- **(D) 4** is the difference $10 - 6$.
+
+A hill: you climb 24 m, go down 10 m and 6 m. To be back at the start 8 m are still missing.
+
+What are the elements? It does not matter: resistor, diode, motor. KVL only asks for the heights.
+
+If all three are resistors, they stand in the ratio 10 : 6 : 8, since the same current flows. If the current is 2 A: 5, 3 and 4 Ω. Total 12 Ω ✓ ($24/2$).
+
+And the powers share in the same way: 20, 12, 16 W: together 48 W = $24\times2$ ✓.
+
+The law holds for each closed way through the circuit, also for one that you only think of, across the air. So one can find the voltage between any two points: walk from one to the other and add up.
 
 ```remember
-**Climb up a hill, come down again: 0.**
+Ups = downs.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31621,13 +33643,30 @@ $24-16$. The great trap is (A): the sum of the two.
 ', '**Answer: (B) 2 A.**
 
 ### The idea
-In a loop there is one current, and the current source fixes it.
+- **Ideal voltage source**: always the same voltage, whatever flows. No loss inside: resistance **0** in series.
+- **Ideal current source**: always the same current, whatever the voltage. Nothing leaks inside: resistance **infinite** in parallel.
 
-### This question
-2 A. The great trap is (A): 10/3, the current source overlooked.
+In a single loop there is only one current. If a current source sits in it, this current is decided. Nobody can argue.
+
+### This question, step by step
+1. The loop current is 2 A.
+2. The resistor carries it: **2 A**, option **(B)**.
+
+### Why not the others
+- **(A) 3.33** is $\dfrac{10}{3}$: the current source is ignored. This is the main trap.
+- **(C) 5.33** adds both.
+- **(D)** it can be found, in one second.
+
+What does the voltage source do then? It has no influence on the current, only on the voltage at the current source: the resistor needs 6 V. If the 10 V help: the current source has $6 - 10 = -4$ V: it even absorbs 8 W. If they work against it: 16 V, it delivers 32 W.
+
+So for the **power** the direction would matter, for the current not. The question asks only the current. That is why no direction is given.
+
+The rule for simplifying: whatever is in **series** with a current source may be left out, for everything outside. Whatever is **parallel** to a voltage source likewise.
+
+Use it the other way: if you see a current source in a mesh, write down this mesh current at once. One equation saved.
 
 ```remember
-**The voltage source only changes the voltage on the current source.**
+Current source in the loop: **it decides**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31635,13 +33674,30 @@ In a loop there is one current, and the current source fixes it.
 ', solution_md = '**Answer: (B) 2 A.**
 
 ### The idea
-In a loop there is one current, and the current source fixes it.
+- **Ideal voltage source**: always the same voltage, whatever flows. No loss inside: resistance **0** in series.
+- **Ideal current source**: always the same current, whatever the voltage. Nothing leaks inside: resistance **infinite** in parallel.
 
-### This question
-2 A. The great trap is (A): 10/3, the current source overlooked.
+In a single loop there is only one current. If a current source sits in it, this current is decided. Nobody can argue.
+
+### This question, step by step
+1. The loop current is 2 A.
+2. The resistor carries it: **2 A**, option **(B)**.
+
+### Why not the others
+- **(A) 3.33** is $\dfrac{10}{3}$: the current source is ignored. This is the main trap.
+- **(C) 5.33** adds both.
+- **(D)** it can be found, in one second.
+
+What does the voltage source do then? It has no influence on the current, only on the voltage at the current source: the resistor needs 6 V. If the 10 V help: the current source has $6 - 10 = -4$ V: it even absorbs 8 W. If they work against it: 16 V, it delivers 32 W.
+
+So for the **power** the direction would matter, for the current not. The question asks only the current. That is why no direction is given.
+
+The rule for simplifying: whatever is in **series** with a current source may be left out, for everything outside. Whatever is **parallel** to a voltage source likewise.
+
+Use it the other way: if you see a current source in a mesh, write down this mesh current at once. One equation saved.
 
 ```remember
-**The voltage source only changes the voltage on the current source.**
+Current source in the loop: **it decides**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31671,13 +33727,32 @@ In a loop there is one current, and the current source fixes it.
 ', '**Answer: (A) 54 W.**
 
 ### The idea
-Each has the full 12 V.
+In parallel each resistor has the full 12 V. The source has to feed both.
 
-### This question
-$36+18 = 54$. The great trap is (D): the two taken in series.
+```formula
+$$P = \frac{V^2}{R_1} + \frac{V^2}{R_2}$$
+```
+
+### This question, step by step
+1. $\dfrac{144}{4} = 36$ W, $\dfrac{144}{8} = 18$ W.
+2. Together: **54 W**, option **(A)**.
+
+### Why not the others
+- **(B) 36** and **(C) 18** are only one of them.
+- **(D) 12** takes them in series: $\dfrac{144}{12}$. This is the main trap.
+
+Test over the current: $3 + 1.5 = 4.5$ A. $12\times4.5 = 54$ ✓. Or with one resistor: $4 \parallel 8 = \dfrac{8}{3}$ Ω: $\dfrac{144\times3}{8} = 54$ ✓.
+
+The smaller resistor takes more: in parallel $P \propto \dfrac1R$. In series it would be the other way.
+
+Each additional load at home makes the total power larger, not smaller. The meter runs faster with each switch. In series each additional lamp would make all of them darker.
+
+$V^2 = 144$ is needed twice: calculate it once and write it down.
+
+An "ideal" source: its voltage stays 12 V, whether one or both are connected. So each one works as if it were alone.
 
 ```remember
-**Powers always add, in series and in parallel.**
+Parallel: powers **add**, each with the full V.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-p-062', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31685,13 +33760,32 @@ $36+18 = 54$. The great trap is (D): the two taken in series.
 ', solution_md = '**Answer: (A) 54 W.**
 
 ### The idea
-Each has the full 12 V.
+In parallel each resistor has the full 12 V. The source has to feed both.
 
-### This question
-$36+18 = 54$. The great trap is (D): the two taken in series.
+```formula
+$$P = \frac{V^2}{R_1} + \frac{V^2}{R_2}$$
+```
+
+### This question, step by step
+1. $\dfrac{144}{4} = 36$ W, $\dfrac{144}{8} = 18$ W.
+2. Together: **54 W**, option **(A)**.
+
+### Why not the others
+- **(B) 36** and **(C) 18** are only one of them.
+- **(D) 12** takes them in series: $\dfrac{144}{12}$. This is the main trap.
+
+Test over the current: $3 + 1.5 = 4.5$ A. $12\times4.5 = 54$ ✓. Or with one resistor: $4 \parallel 8 = \dfrac{8}{3}$ Ω: $\dfrac{144\times3}{8} = 54$ ✓.
+
+The smaller resistor takes more: in parallel $P \propto \dfrac1R$. In series it would be the other way.
+
+Each additional load at home makes the total power larger, not smaller. The meter runs faster with each switch. In series each additional lamp would make all of them darker.
+
+$V^2 = 144$ is needed twice: calculate it once and write it down.
+
+An "ideal" source: its voltage stays 12 V, whether one or both are connected. So each one works as if it were alone.
 
 ```remember
-**Powers always add, in series and in parallel.**
+Parallel: powers **add**, each with the full V.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31721,13 +33815,29 @@ $36+18 = 54$. The great trap is (D): the two taken in series.
 ', '**Answer: (B) 12 V.**
 
 ### The idea
-At each moment the voltages add, with their signs.
+Voltage is like height. Go once round a loop and you are back at the starting height. So all ups and downs together are zero (**KVL**).
 
-### This question
-$6+8-2 = 12$. The great trap is (C): $\sqrt{6^2+8^2}$: that is for phasors.
+This is true at **every single moment**, also in ac circuits. One only has to take the signs along.
+
+### This question, step by step
+1. $v = 6 + 8 + (-2) = $ **12 V**, option **(B)**.
+
+### Why not the others
+- **(A) 16** adds the sizes and ignores the minus. This is the main trap.
+- **(C) 10** is $\sqrt{6^2 + 8^2}$: the way for effective values. Not here: these are momentary values.
+- **(D) 14** forgets the capacitor.
+
+When which rule?
+
+- momentary values: simply **add** with their sign
+- effective values: as arrows, $\sqrt{V_R^2 + (V_L - V_C)^2}$
+
+Why is $v_C$ negative here while $v_L$ is positive? In a series circuit coil and capacitor are always in opposite phase (180°). For a pure sine current: $v_L$ and $v_C$ always have opposite signs ✓. The data fit.
+
+And their ratio stays the same all the time: 8 : 2 here. So $X_L = 4X_C$: the circuit is inductive, above its resonance.
 
 ```remember
-**Moment: plain sum. RMS: as arrows.**
+One moment: add with **signs**. Effective values: with **angles**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-p-063', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31735,13 +33845,29 @@ $6+8-2 = 12$. The great trap is (C): $\sqrt{6^2+8^2}$: that is for phasors.
 ', solution_md = '**Answer: (B) 12 V.**
 
 ### The idea
-At each moment the voltages add, with their signs.
+Voltage is like height. Go once round a loop and you are back at the starting height. So all ups and downs together are zero (**KVL**).
 
-### This question
-$6+8-2 = 12$. The great trap is (C): $\sqrt{6^2+8^2}$: that is for phasors.
+This is true at **every single moment**, also in ac circuits. One only has to take the signs along.
+
+### This question, step by step
+1. $v = 6 + 8 + (-2) = $ **12 V**, option **(B)**.
+
+### Why not the others
+- **(A) 16** adds the sizes and ignores the minus. This is the main trap.
+- **(C) 10** is $\sqrt{6^2 + 8^2}$: the way for effective values. Not here: these are momentary values.
+- **(D) 14** forgets the capacitor.
+
+When which rule?
+
+- momentary values: simply **add** with their sign
+- effective values: as arrows, $\sqrt{V_R^2 + (V_L - V_C)^2}$
+
+Why is $v_C$ negative here while $v_L$ is positive? In a series circuit coil and capacitor are always in opposite phase (180°). For a pure sine current: $v_L$ and $v_C$ always have opposite signs ✓. The data fit.
+
+And their ratio stays the same all the time: 8 : 2 here. So $X_L = 4X_C$: the circuit is inductive, above its resonance.
 
 ```remember
-**Moment: plain sum. RMS: as arrows.**
+One moment: add with **signs**. Effective values: with **angles**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31771,13 +33897,34 @@ $6+8-2 = 12$. The great trap is (C): $\sqrt{6^2+8^2}$: that is for phasors.
 ', '**Answer: (B) its length is a noticeable fraction of the wavelength at 50 Hz.**
 
 ### The idea
-50 Hz has a wavelength of 6000 km. 400 km is a fifteenth: the voltage is not the same all along the line.
+KCL and KVL say: what goes in at one end comes out at the other **at the same moment**. But a signal needs time to travel, at most $3\times10^8$ m/s. As long as the circuit is tiny compared with one **wavelength**, this delay does not matter. Then each part may be treated as a point ("lumped").
 
-### This question
-So L and C must be spread along it. The great trap is (C): a short AC line is treated as lumped.
+```formula
+$$\lambda = \frac{c}{f}$$
+```
+
+### This question, step by step
+1. At 50 Hz: $\lambda = 6000$ km.
+2. 400 km is $\dfrac{1}{15}$ of a wave. Not tiny any more.
+3. So the voltage and the current are noticeably different along the line. R, L and C are treated as spread over the length. Option **(B)**.
+
+### Why not the others
+- **(C)** "because of ac" is the main trap. A kettle also runs with ac, and is a lumped circuit. Ac **and** length together make the difference.
+- **(A)** the conductors are ordinary metal: linear.
+- **(D)** just the opposite: the capacitance is large on a long line. It is what makes the voltage rise at no load (Ferranti effect).
+
+The usual groups for power lines at 50 Hz:
+
+| length | model |
+|---|---|
+| up to 80 km | short: only R and L |
+| 80 to 250 km | medium: C added in lumps (π or T) |
+| above 250 km | long: distributed |
+
+The angle on the way: $360^\circ\times\dfrac{400}{6000} = 24^\circ$. So at the far end the wave is 24° behind. That can no longer be ignored.
 
 ```remember
-**Lines: short to 80 km, medium to 250, long above.**
+Long line: length is a **noticeable part of λ**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31785,13 +33932,34 @@ So L and C must be spread along it. The great trap is (C): a short AC line is tr
 ', solution_md = '**Answer: (B) its length is a noticeable fraction of the wavelength at 50 Hz.**
 
 ### The idea
-50 Hz has a wavelength of 6000 km. 400 km is a fifteenth: the voltage is not the same all along the line.
+KCL and KVL say: what goes in at one end comes out at the other **at the same moment**. But a signal needs time to travel, at most $3\times10^8$ m/s. As long as the circuit is tiny compared with one **wavelength**, this delay does not matter. Then each part may be treated as a point ("lumped").
 
-### This question
-So L and C must be spread along it. The great trap is (C): a short AC line is treated as lumped.
+```formula
+$$\lambda = \frac{c}{f}$$
+```
+
+### This question, step by step
+1. At 50 Hz: $\lambda = 6000$ km.
+2. 400 km is $\dfrac{1}{15}$ of a wave. Not tiny any more.
+3. So the voltage and the current are noticeably different along the line. R, L and C are treated as spread over the length. Option **(B)**.
+
+### Why not the others
+- **(C)** "because of ac" is the main trap. A kettle also runs with ac, and is a lumped circuit. Ac **and** length together make the difference.
+- **(A)** the conductors are ordinary metal: linear.
+- **(D)** just the opposite: the capacitance is large on a long line. It is what makes the voltage rise at no load (Ferranti effect).
+
+The usual groups for power lines at 50 Hz:
+
+| length | model |
+|---|---|
+| up to 80 km | short: only R and L |
+| 80 to 250 km | medium: C added in lumps (π or T) |
+| above 250 km | long: distributed |
+
+The angle on the way: $360^\circ\times\dfrac{400}{6000} = 24^\circ$. So at the far end the wave is 24° behind. That can no longer be ignored.
 
 ```remember
-**Lines: short to 80 km, medium to 250, long above.**
+Long line: length is a **noticeable part of λ**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31821,13 +33989,32 @@ So L and C must be spread along it. The great trap is (C): a short AC line is tr
 ', '**Answer: (C) 16 mC.**
 
 ### The idea
-Charge = area under the current curve.
+Current is the **speed at which charge flows**: how many coulombs pass a point each second.
 
-### This question
-Triangle 4 + rectangle 12. The great traps: (B) 20 (no ramp), (A) only the flat part.
+- steady current: $q = I\,t$
+- changing current: $i = \dfrac{dq}{dt}$, the slope of the charge curve
+- the other way round: q is the **area** under the current curve
+
+The current is given as a picture. So the charge is the **area** below it.
+
+### This question, step by step
+1. First 2 s: a triangle: $\frac12\times2\times4 = 4$ mC.
+2. Next 3 s: a rectangle: $3\times4 = 12$ mC.
+3. Total: **16 mC**, option **(C)**.
+
+### Why not the others
+- **(B) 20** takes 4 mA for all 5 seconds. This is the main trap.
+- **(A) 12** forgets the ramp.
+- **(D) 8** is the first part as a rectangle: 2 × 4.
+
+A test with the mean value: in the ramp the average current is 2 mA, over 2 s: 4 mC ✓.
+
+A water tap shows it: you open it slowly for two seconds, then it is fully open. What is in the bucket? Less than if it had been fully open from the start (20), more than only the last part (12). So the answer must lie between 12 and 20. Only 16 does!
+
+If this current flows into a capacitor, the voltage first rises like a parabola (slowly, then faster), and then in a straight line.
 
 ```remember
-**mA · s = mC.**
+Charge = **area** under i. Ramp: half.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-q-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31835,13 +34022,32 @@ Triangle 4 + rectangle 12. The great traps: (B) 20 (no ramp), (A) only the flat 
 ', solution_md = '**Answer: (C) 16 mC.**
 
 ### The idea
-Charge = area under the current curve.
+Current is the **speed at which charge flows**: how many coulombs pass a point each second.
 
-### This question
-Triangle 4 + rectangle 12. The great traps: (B) 20 (no ramp), (A) only the flat part.
+- steady current: $q = I\,t$
+- changing current: $i = \dfrac{dq}{dt}$, the slope of the charge curve
+- the other way round: q is the **area** under the current curve
+
+The current is given as a picture. So the charge is the **area** below it.
+
+### This question, step by step
+1. First 2 s: a triangle: $\frac12\times2\times4 = 4$ mC.
+2. Next 3 s: a rectangle: $3\times4 = 12$ mC.
+3. Total: **16 mC**, option **(C)**.
+
+### Why not the others
+- **(B) 20** takes 4 mA for all 5 seconds. This is the main trap.
+- **(A) 12** forgets the ramp.
+- **(D) 8** is the first part as a rectangle: 2 × 4.
+
+A test with the mean value: in the ramp the average current is 2 mA, over 2 s: 4 mC ✓.
+
+A water tap shows it: you open it slowly for two seconds, then it is fully open. What is in the bucket? Less than if it had been fully open from the start (20), more than only the last part (12). So the answer must lie between 12 and 20. Only 16 does!
+
+If this current flows into a capacitor, the voltage first rises like a parabola (slowly, then faster), and then in a straight line.
 
 ```remember
-**mA · s = mC.**
+Charge = **area** under i. Ramp: half.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-q-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31871,13 +34077,29 @@ Triangle 4 + rectangle 12. The great traps: (B) 20 (no ramp), (A) only the flat 
 ', '**Answer: (A) 0.8 C.**
 
 ### The idea
-Number × charge of one.
+Charge comes in small equal packets: each electron carries $e = 1.6\times10^{-19}$ C. There are no half electrons. So the total charge is the number times the size of one packet.
 
-### This question
-$5\cdot1.6 = 8$; $10^{18-19}$: 0.8. The great trap is (C): the power of ten.
+```formula
+$$q = n\,e$$
+```
+
+### This question, step by step
+1. $5\times10^{18}\times1.6\times10^{-19}$.
+2. Numbers: $5\times1.6 = 8$. Powers: $10^{18 - 19} = 10^{-1}$.
+3. **0.8 C**, option **(A)**.
+
+### Why not the others
+- **(C) 8** loses the $10^{-1}$. This is the main trap.
+- **(B) 3.2** and **(D) 0.32** come from $1.6\times2$ or from dividing: $\dfrac{1.6}{5} = 0.32$.
+
+A test: one coulomb is $6.25\times10^{18}$ electrons. Here there are a little fewer: so a little less than 1 C ✓. With this one number in mind the options (B) and (C) fall at once.
+
+The sign: the charge of electrons is negative, so strictly −0.8 C. "Total charge carried" asks for the size.
+
+If they pass in one second, the current is 0.8 A. If it takes 10 s, 0.08 A. So the count alone says nothing about the current.
 
 ```remember
-**6.25 · 10¹⁸ make 1 C; here a bit fewer ✓.**
+1 C = **$6.25\times10^{18}$** electrons.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31885,13 +34107,29 @@ $5\cdot1.6 = 8$; $10^{18-19}$: 0.8. The great trap is (C): the power of ten.
 ', solution_md = '**Answer: (A) 0.8 C.**
 
 ### The idea
-Number × charge of one.
+Charge comes in small equal packets: each electron carries $e = 1.6\times10^{-19}$ C. There are no half electrons. So the total charge is the number times the size of one packet.
 
-### This question
-$5\cdot1.6 = 8$; $10^{18-19}$: 0.8. The great trap is (C): the power of ten.
+```formula
+$$q = n\,e$$
+```
+
+### This question, step by step
+1. $5\times10^{18}\times1.6\times10^{-19}$.
+2. Numbers: $5\times1.6 = 8$. Powers: $10^{18 - 19} = 10^{-1}$.
+3. **0.8 C**, option **(A)**.
+
+### Why not the others
+- **(C) 8** loses the $10^{-1}$. This is the main trap.
+- **(B) 3.2** and **(D) 0.32** come from $1.6\times2$ or from dividing: $\dfrac{1.6}{5} = 0.32$.
+
+A test: one coulomb is $6.25\times10^{18}$ electrons. Here there are a little fewer: so a little less than 1 C ✓. With this one number in mind the options (B) and (C) fall at once.
+
+The sign: the charge of electrons is negative, so strictly −0.8 C. "Total charge carried" asks for the size.
+
+If they pass in one second, the current is 0.8 A. If it takes 10 s, 0.08 A. So the count alone says nothing about the current.
 
 ```remember
-**6.25 · 10¹⁸ make 1 C; here a bit fewer ✓.**
+1 C = **$6.25\times10^{18}$** electrons.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31921,13 +34159,31 @@ $5\cdot1.6 = 8$; $10^{18-19}$: 0.8. The great trap is (C): the power of ten.
 ', '**Answer: (D) 200 mA.**
 
 ### The idea
-At t = 0 the charge is zero, but there it changes fastest.
+Current is the **speed at which charge flows**: how many coulombs pass a point each second.
 
-### This question
-$2\cdot100\cos0 = 200$. The great trap is (A): the charge, not the current.
+- steady current: $q = I\,t$
+- changing current: $i = \dfrac{dq}{dt}$, the slope of the charge curve
+- the other way round: q is the **area** under the current curve
+
+### This question, step by step
+1. $i = \dfrac{d}{dt}(2\sin100t) = 2\times100\cos100t = 200\cos100t$ mA.
+2. At t = 0: cos 0 = 1: **200 mA**, option **(D)**.
+
+### Why not the others
+- **(A) 0** is the **charge** at t = 0. This is the main trap.
+- **(B) 2** forgets the factor 100 from the inside.
+- **(C) 20** has lost a zero.
+
+Look at a swing: at its lowest point (position zero) it is fastest. At the highest point (position largest) it stands still for a moment. The same here: charge zero, current largest. A quarter turn later: charge 2 mC, current zero.
+
+This is exactly why the current in a capacitor is **90° ahead** of the voltage. The voltage goes with the charge, the current with its slope.
+
+The factor 100 is ω. So the faster the swing, the larger the current, for the same charge. That is why a capacitor lets high frequencies pass easily.
+
+And the unit: mC × rad/s = mA ✓.
 
 ```remember
-**Slope of sin at 0: the largest.**
+$\dfrac{d}{dt}\sin\omega t = \omega\cos\omega t$: do not lose the **ω**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-q-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31935,13 +34191,31 @@ $2\cdot100\cos0 = 200$. The great trap is (A): the charge, not the current.
 ', solution_md = '**Answer: (D) 200 mA.**
 
 ### The idea
-At t = 0 the charge is zero, but there it changes fastest.
+Current is the **speed at which charge flows**: how many coulombs pass a point each second.
 
-### This question
-$2\cdot100\cos0 = 200$. The great trap is (A): the charge, not the current.
+- steady current: $q = I\,t$
+- changing current: $i = \dfrac{dq}{dt}$, the slope of the charge curve
+- the other way round: q is the **area** under the current curve
+
+### This question, step by step
+1. $i = \dfrac{d}{dt}(2\sin100t) = 2\times100\cos100t = 200\cos100t$ mA.
+2. At t = 0: cos 0 = 1: **200 mA**, option **(D)**.
+
+### Why not the others
+- **(A) 0** is the **charge** at t = 0. This is the main trap.
+- **(B) 2** forgets the factor 100 from the inside.
+- **(C) 20** has lost a zero.
+
+Look at a swing: at its lowest point (position zero) it is fastest. At the highest point (position largest) it stands still for a moment. The same here: charge zero, current largest. A quarter turn later: charge 2 mC, current zero.
+
+This is exactly why the current in a capacitor is **90° ahead** of the voltage. The voltage goes with the charge, the current with its slope.
+
+The factor 100 is ω. So the faster the swing, the larger the current, for the same charge. That is why a capacitor lets high frequencies pass easily.
+
+And the unit: mC × rad/s = mA ✓.
 
 ```remember
-**Slope of sin at 0: the largest.**
+$\dfrac{d}{dt}\sin\omega t = \omega\cos\omega t$: do not lose the **ω**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-q-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31971,13 +34245,32 @@ $2\cdot100\cos0 = 200$. The great trap is (A): the charge, not the current.
 ', '**Answer: (B) 110 J.**
 
 ### The idea
-Each coulomb costs 220 J.
+**Voltage is energy per charge**: how many joules each coulomb gets or gives on its way. 12 V means 12 J for each coulomb.
 
-### This question
-Half a coulomb: 110. The great trap is (A): divided.
+```formula
+$$V = \frac Wq$$
+```
+
+Turned round: energy = charge × voltage.
+
+### This question, step by step
+1. $W = qV = 0.5\times220 = $ **110 J**, option **(B)**.
+
+### Why not the others
+- **(A) 440** divides: 220 / 0.5. This is the main trap.
+- **(D) 2.27 mJ** is upside down: 0.5 / 220.
+- **(C) 220** would be for a full coulomb.
+
+Test by sense: 1 coulomb through 220 V: 220 J. Half a coulomb: half of it ✓.
+
+How much is 110 J? To lift a school bag of 5 kg about 2.2 m high. Or a 100 W lamp for one second.
+
+How long does it take in practice? With a current of 0.5 A: one second. Then the power is $220\times0.5 = 110$ W ✓. With 5 A: a tenth of a second. The energy is the same, only the power is different.
+
+For a single electron one uses the same formula: moved through 1 V it gets $1.6\times10^{-19}$ J. This tiny amount is called one **electron-volt**. So "eV" is an energy, not a voltage.
 
 ```remember
-**W = q · V.**
+$W = qV$. One coulomb, one volt: **one joule**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31985,13 +34278,32 @@ Half a coulomb: 110. The great trap is (A): divided.
 ', solution_md = '**Answer: (B) 110 J.**
 
 ### The idea
-Each coulomb costs 220 J.
+**Voltage is energy per charge**: how many joules each coulomb gets or gives on its way. 12 V means 12 J for each coulomb.
 
-### This question
-Half a coulomb: 110. The great trap is (A): divided.
+```formula
+$$V = \frac Wq$$
+```
+
+Turned round: energy = charge × voltage.
+
+### This question, step by step
+1. $W = qV = 0.5\times220 = $ **110 J**, option **(B)**.
+
+### Why not the others
+- **(A) 440** divides: 220 / 0.5. This is the main trap.
+- **(D) 2.27 mJ** is upside down: 0.5 / 220.
+- **(C) 220** would be for a full coulomb.
+
+Test by sense: 1 coulomb through 220 V: 220 J. Half a coulomb: half of it ✓.
+
+How much is 110 J? To lift a school bag of 5 kg about 2.2 m high. Or a 100 W lamp for one second.
+
+How long does it take in practice? With a current of 0.5 A: one second. Then the power is $220\times0.5 = 110$ W ✓. With 5 A: a tenth of a second. The energy is the same, only the power is different.
+
+For a single electron one uses the same formula: moved through 1 V it gets $1.6\times10^{-19}$ J. This tiny amount is called one **electron-volt**. So "eV" is an energy, not a voltage.
 
 ```remember
-**W = q · V.**
+$W = qV$. One coulomb, one volt: **one joule**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32021,13 +34333,33 @@ Half a coulomb: 110. The great trap is (A): divided.
 ', '**Answer: (C) 1.8 MJ.**
 
 ### The idea
-Joule = watt × **second**.
+Voltage: joules per coulomb. Current: coulombs per second. Multiplied: joules per second. That is **power**.
 
-### This question
-$2000\cdot900 = 1.8$ million. The great trap is (A): 0.5 is in kWh.
+```formula
+$$P = VI,\qquad W = P\,t$$
+```
+
+1 kWh ("one unit") $= 1000\text{ W}\times3600\text{ s} = 3.6$ MJ.
+
+The answer is wanted in megajoules. Joules need watts and **seconds**.
+
+### This question, step by step
+1. 15 minutes = 900 s.
+2. $W = 2000\times900 = 1\,800\,000$ J $= $ **1.8 MJ**, option **(C)**.
+
+### Why not the others
+- **(A) 0.5** is the value in kWh. This is the main trap.
+- **(B) 30** is $2\times15$, kilowatt times minutes: no known unit.
+- **(D) 7.2** is for a full hour: $2\times3.6$.
+
+The other way: a quarter of an hour: $2\times0.25 = 0.5$ kWh. $0.5\times3.6 = 1.8$ ✓.
+
+What can one do with 1.8 MJ? Heat water: 1 litre by 1 degree needs 4.2 kJ. So $\dfrac{1800}{4.2} = 430$ litre-degrees: about 5 litres from 20 °C to boiling. That agrees with the feeling: a strong heater, a quarter of an hour, a small bucket.
+
+The factor 3.6 comes from 1000 (kilo) × 3600 (seconds). So 1 kWh is a lot of energy: enough to lift a small car of one ton 367 m high. And it costs only a few rupees.
 
 ```remember
-**1 kWh = 3.6 MJ.**
+1 kWh = **3.6 MJ**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32035,13 +34367,33 @@ $2000\cdot900 = 1.8$ million. The great trap is (A): 0.5 is in kWh.
 ', solution_md = '**Answer: (C) 1.8 MJ.**
 
 ### The idea
-Joule = watt × **second**.
+Voltage: joules per coulomb. Current: coulombs per second. Multiplied: joules per second. That is **power**.
 
-### This question
-$2000\cdot900 = 1.8$ million. The great trap is (A): 0.5 is in kWh.
+```formula
+$$P = VI,\qquad W = P\,t$$
+```
+
+1 kWh ("one unit") $= 1000\text{ W}\times3600\text{ s} = 3.6$ MJ.
+
+The answer is wanted in megajoules. Joules need watts and **seconds**.
+
+### This question, step by step
+1. 15 minutes = 900 s.
+2. $W = 2000\times900 = 1\,800\,000$ J $= $ **1.8 MJ**, option **(C)**.
+
+### Why not the others
+- **(A) 0.5** is the value in kWh. This is the main trap.
+- **(B) 30** is $2\times15$, kilowatt times minutes: no known unit.
+- **(D) 7.2** is for a full hour: $2\times3.6$.
+
+The other way: a quarter of an hour: $2\times0.25 = 0.5$ kWh. $0.5\times3.6 = 1.8$ ✓.
+
+What can one do with 1.8 MJ? Heat water: 1 litre by 1 degree needs 4.2 kJ. So $\dfrac{1800}{4.2} = 430$ litre-degrees: about 5 litres from 20 °C to boiling. That agrees with the feeling: a strong heater, a quarter of an hour, a small bucket.
+
+The factor 3.6 comes from 1000 (kilo) × 3600 (seconds). So 1 kWh is a lot of energy: enough to lift a small car of one ton 367 m high. And it costs only a few rupees.
 
 ```remember
-**1 kWh = 3.6 MJ.**
+1 kWh = **3.6 MJ**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32071,13 +34423,34 @@ $2000\cdot900 = 1.8$ million. The great trap is (A): 0.5 is in kWh.
 ', '**Answer: (A) linear, bilateral and passive.**
 
 ### The idea
-Double in, double out; both directions alike; no energy of their own.
+Four separate questions sort every element:
 
-### This question
-Option (A). The great trap is (D): L and C are not active.
+- **linear?** Twice the current gives twice the voltage. The curve is a straight line through zero.
+- **bilateral?** Works the same in both directions.
+- **passive?** Never gives more energy than it got before.
+- **time-invariant?** Its value stays the same tomorrow.
+
+### This question, step by step
+1. R, L and C each: doubling works ✓ linear.
+2. Turned round: the same ✓ bilateral.
+3. They never give more than they got ✓ passive.
+4. A network of such parts keeps all three properties. Option **(A)**.
+
+### Why not the others
+- **(D)** active: this is the main trap for those who think of the energy that L and C give back. It is only borrowed.
+- **(B)** unilateral would need a diode.
+- **(C)** non-linear and active: a transistor circuit.
+
+Can a network of passive parts be active? No: if each account is not below zero, the sum is not either.
+
+"Fixed" is important: if the resistor depended on the temperature and so on the current, it would be non-linear.
+
+What follows for such a network? The reciprocity theorem holds: exchange source and ammeter, and the reading stays the same. And for the two-port parameters: $z_{12} = z_{21}$. This is asked again and again in GATE. It needs: linear, bilateral, no dependent sources.
+
+And all its poles lie in the left half plane or on the axis: it can never swing up by itself.
 
 ```remember
-**R, L, C: linear, bilateral, passive.**
+RLC: **linear, bilateral, passive**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32085,13 +34458,34 @@ Option (A). The great trap is (D): L and C are not active.
 ', solution_md = '**Answer: (A) linear, bilateral and passive.**
 
 ### The idea
-Double in, double out; both directions alike; no energy of their own.
+Four separate questions sort every element:
 
-### This question
-Option (A). The great trap is (D): L and C are not active.
+- **linear?** Twice the current gives twice the voltage. The curve is a straight line through zero.
+- **bilateral?** Works the same in both directions.
+- **passive?** Never gives more energy than it got before.
+- **time-invariant?** Its value stays the same tomorrow.
+
+### This question, step by step
+1. R, L and C each: doubling works ✓ linear.
+2. Turned round: the same ✓ bilateral.
+3. They never give more than they got ✓ passive.
+4. A network of such parts keeps all three properties. Option **(A)**.
+
+### Why not the others
+- **(D)** active: this is the main trap for those who think of the energy that L and C give back. It is only borrowed.
+- **(B)** unilateral would need a diode.
+- **(C)** non-linear and active: a transistor circuit.
+
+Can a network of passive parts be active? No: if each account is not below zero, the sum is not either.
+
+"Fixed" is important: if the resistor depended on the temperature and so on the current, it would be non-linear.
+
+What follows for such a network? The reciprocity theorem holds: exchange source and ammeter, and the reading stays the same. And for the two-port parameters: $z_{12} = z_{21}$. This is asked again and again in GATE. It needs: linear, bilateral, no dependent sources.
+
+And all its poles lie in the left half plane or on the axis: it can never swing up by itself.
 
 ```remember
-**R, L, C: linear, bilateral, passive.**
+RLC: **linear, bilateral, passive**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32121,13 +34515,31 @@ Option (A). The great trap is (D): L and C are not active.
 ', '**Answer: (D) non-linear, unilateral and passive.**
 
 ### The idea
-A bent curve, one way only, and it only takes energy.
+Four separate questions sort every element:
 
-### This question
-Option (D). The great trap is (C) "active": it gives no energy.
+- **linear?** Twice the current gives twice the voltage. The curve is a straight line through zero.
+- **bilateral?** Works the same in both directions.
+- **passive?** Never gives more energy than it got before.
+- **time-invariant?** Its value stays the same tomorrow.
+
+### This question, step by step
+1. Curve: nearly nothing up to 0.6 V, then very steep. Not proportional: **non-linear**.
+2. Turned round it blocks: **unilateral**.
+3. It only takes energy (0.7 V × current, as heat): **passive**.
+4. Option **(D)**.
+
+### Why not the others
+- **(C)** active is the main trap: "semiconductors are active". A transistor is, because it can amplify. A diode cannot make a signal larger.
+- **(B)** and **(A)** say bilateral: the arrow in the symbol speaks against it.
+
+One look is enough: unilateral leaves (C) and (D). Linear or not decides.
+
+Is there an exception? A **solar cell** is a diode too, but light falls on it: then it delivers energy. A **tunnel diode** has a part of its curve where the voltage rises and the current falls. In this region it can help an oscillator, together with a battery. The ordinary diode does nothing of this.
+
+Because it is non-linear, superposition is forbidden. In a circuit with a diode one assumes "conducts" or "blocks", solves the now linear circuit and checks the assumption.
 
 ```remember
-**Just the opposite of R in two points, the same in one.**
+Diode: curve, arrow, only takes: **non-linear, unilateral, passive**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32135,13 +34547,31 @@ Option (D). The great trap is (C) "active": it gives no energy.
 ', solution_md = '**Answer: (D) non-linear, unilateral and passive.**
 
 ### The idea
-A bent curve, one way only, and it only takes energy.
+Four separate questions sort every element:
 
-### This question
-Option (D). The great trap is (C) "active": it gives no energy.
+- **linear?** Twice the current gives twice the voltage. The curve is a straight line through zero.
+- **bilateral?** Works the same in both directions.
+- **passive?** Never gives more energy than it got before.
+- **time-invariant?** Its value stays the same tomorrow.
+
+### This question, step by step
+1. Curve: nearly nothing up to 0.6 V, then very steep. Not proportional: **non-linear**.
+2. Turned round it blocks: **unilateral**.
+3. It only takes energy (0.7 V × current, as heat): **passive**.
+4. Option **(D)**.
+
+### Why not the others
+- **(C)** active is the main trap: "semiconductors are active". A transistor is, because it can amplify. A diode cannot make a signal larger.
+- **(B)** and **(A)** say bilateral: the arrow in the symbol speaks against it.
+
+One look is enough: unilateral leaves (C) and (D). Linear or not decides.
+
+Is there an exception? A **solar cell** is a diode too, but light falls on it: then it delivers energy. A **tunnel diode** has a part of its curve where the voltage rises and the current falls. In this region it can help an oscillator, together with a battery. The ordinary diode does nothing of this.
+
+Because it is non-linear, superposition is forbidden. In a circuit with a diode one assumes "conducts" or "blocks", solves the now linear circuit and checks the assumption.
 
 ```remember
-**Just the opposite of R in two points, the same in one.**
+Diode: curve, arrow, only takes: **non-linear, unilateral, passive**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32171,13 +34601,31 @@ Option (D). The great trap is (C) "active": it gives no energy.
 ', '**Answer: (B) 0.04 S.**
 
 ### The idea
-Conductance: how easily it lets current through: 1/R.
+Resistance says how hard it is for the current to pass. **Conductance** says how easy it is. One is the reciprocal of the other.
 
-### This question
-$\dfrac1{25} = 0.04$. The great trap is (A): the place of the point.
+```formula
+$$G = \frac1R,\qquad I = G\,V$$
+```
+
+The unit is siemens (S), older name mho (ohm written backwards).
+
+### This question, step by step
+1. $\dfrac{1}{25} = \dfrac{4}{100} = $ **0.04 S**, option **(B)**.
+
+### Why not the others
+- **(A) 0.4** and **(D) 4** have the decimal point in the wrong place. This is the main trap.
+- **(C) 25** just changes the unit.
+
+What does 0.04 S mean? Each volt pushes 0.04 A through. At 100 V: 4 A ✓ ($100/25$).
+
+Why have a second word for the same thing? Because in **parallel** circuits conductances simply add: three resistors of 25 Ω side by side: 0.12 S, so 8.33 Ω. In series the resistances add, in parallel the conductances.
+
+In nodal analysis one works with G all the time: the sum of the conductances at a node stands on the diagonal of the matrix. In power systems it is called the Y-bus.
+
+With ac: impedance Z and admittance Y, in the same way. There $G$ is **not** simply 1/R if a reactance is in series: $G = \dfrac{R}{R^2 + X^2}$.
 
 ```remember
-**In parallel conductances add.**
+Siemens = **1/ohm**. In parallel, G adds.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32185,13 +34633,31 @@ $\dfrac1{25} = 0.04$. The great trap is (A): the place of the point.
 ', solution_md = '**Answer: (B) 0.04 S.**
 
 ### The idea
-Conductance: how easily it lets current through: 1/R.
+Resistance says how hard it is for the current to pass. **Conductance** says how easy it is. One is the reciprocal of the other.
 
-### This question
-$\dfrac1{25} = 0.04$. The great trap is (A): the place of the point.
+```formula
+$$G = \frac1R,\qquad I = G\,V$$
+```
+
+The unit is siemens (S), older name mho (ohm written backwards).
+
+### This question, step by step
+1. $\dfrac{1}{25} = \dfrac{4}{100} = $ **0.04 S**, option **(B)**.
+
+### Why not the others
+- **(A) 0.4** and **(D) 4** have the decimal point in the wrong place. This is the main trap.
+- **(C) 25** just changes the unit.
+
+What does 0.04 S mean? Each volt pushes 0.04 A through. At 100 V: 4 A ✓ ($100/25$).
+
+Why have a second word for the same thing? Because in **parallel** circuits conductances simply add: three resistors of 25 Ω side by side: 0.12 S, so 8.33 Ω. In series the resistances add, in parallel the conductances.
+
+In nodal analysis one works with G all the time: the sum of the conductances at a node stands on the diagonal of the matrix. In power systems it is called the Y-bus.
+
+With ac: impedance Z and admittance Y, in the same way. There $G$ is **not** simply 1/R if a reactance is in series: $G = \dfrac{R}{R^2 + X^2}$.
 
 ```remember
-**In parallel conductances add.**
+Siemens = **1/ohm**. In parallel, G adds.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32221,13 +34687,32 @@ $\dfrac1{25} = 0.04$. The great trap is (A): the place of the point.
 ', '**Answer: (C) 8 : 1.**
 
 ### The idea
-Half the diameter: a quarter of the area.
+Think of a pipe: long and thin is hard to pass, short and wide is easy.
 
-### This question
-$2\cdot4 = 8$. The great trap is (B)/(D): area taken like the diameter.
+```formula
+$$R = \rho\,\frac{l}{A}$$
+```
+
+The area grows with the **square** of the diameter: $A = \dfrac{\pi d^2}{4}$. So half the diameter is a quarter of the area.
+
+### This question, step by step
+1. Length: A is twice as long: factor 2.
+2. Area: A has a quarter: factor 4.
+3. Together: $2\times4 = 8$. Ratio **8 : 1**, option **(C)**.
+
+### Why not the others
+- **(B) 4 : 1** takes half the area for half the diameter: $2\times2$. This is the main trap.
+- **(D) 2 : 1** counts only the length.
+- **(A) 1 : 1** thinks one makes up for the other.
+
+A picture: a pizza with half the diameter is not half a pizza, only a quarter.
+
+Here the wires are two different ones. A is not made by drawing B: then the volume would be the same. Test: length 2, area ¼: volume half. So less material. In the question with "drawn out" one must not mix the two cases.
+
+If both are connected in series: the voltage divides 8 : 1, the thin one also takes 8 times the heat. In parallel the thick one carries 8 times the current. The reason why a fuse is a **thin** piece of wire: in series, it gets hot first.
 
 ```remember
-**R ∝ length ÷ diameter².**
+$R \propto \dfrac{l}{d^2}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-q-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32235,13 +34720,32 @@ $2\cdot4 = 8$. The great trap is (B)/(D): area taken like the diameter.
 ', solution_md = '**Answer: (C) 8 : 1.**
 
 ### The idea
-Half the diameter: a quarter of the area.
+Think of a pipe: long and thin is hard to pass, short and wide is easy.
 
-### This question
-$2\cdot4 = 8$. The great trap is (B)/(D): area taken like the diameter.
+```formula
+$$R = \rho\,\frac{l}{A}$$
+```
+
+The area grows with the **square** of the diameter: $A = \dfrac{\pi d^2}{4}$. So half the diameter is a quarter of the area.
+
+### This question, step by step
+1. Length: A is twice as long: factor 2.
+2. Area: A has a quarter: factor 4.
+3. Together: $2\times4 = 8$. Ratio **8 : 1**, option **(C)**.
+
+### Why not the others
+- **(B) 4 : 1** takes half the area for half the diameter: $2\times2$. This is the main trap.
+- **(D) 2 : 1** counts only the length.
+- **(A) 1 : 1** thinks one makes up for the other.
+
+A picture: a pizza with half the diameter is not half a pizza, only a quarter.
+
+Here the wires are two different ones. A is not made by drawing B: then the volume would be the same. Test: length 2, area ¼: volume half. So less material. In the question with "drawn out" one must not mix the two cases.
+
+If both are connected in series: the voltage divides 8 : 1, the thin one also takes 8 times the heat. In parallel the thick one carries 8 times the current. The reason why a fuse is a **thin** piece of wire: in series, it gets hot first.
 
 ```remember
-**R ∝ length ÷ diameter².**
+$R \propto \dfrac{l}{d^2}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-q-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32271,13 +34775,29 @@ $2\cdot4 = 8$. The great trap is (B)/(D): area taken like the diameter.
 ', '**Answer: (D) 1 Ω.**
 
 ### The idea
-In parallel add the conductances.
+Side by side: each resistor is one more way for the current. So the conductances add, and the total resistance is **smaller than the smallest one**.
 
-### This question
-$\tfrac12+\tfrac13+\tfrac16 = 1$. The great trap is (A): added like in series.
+```formula
+$$\frac1R = \frac1{R_1} + \frac1{R_2} + \frac1{R_3}$$
+```
+
+### This question, step by step
+1. In sixths: $\dfrac36 + \dfrac26 + \dfrac16 = \dfrac66 = 1$.
+2. R = **1 Ω**, option **(D)**.
+
+### Why not the others
+- **(A) 11** is the sum: series. This is the main trap.
+- **(B) 3.67** is the average.
+- **(C) 0.5** has no base, but it passes the first test (smaller than 2). So the calculation is needed.
+
+In two steps: 3 and 6 in parallel: $\dfrac{18}{9} = 2$. Then 2 and 2: 1 ✓. Worth knowing: **3 ∥ 6 = 2**, **6 ∥ 12 = 4**, **4 ∥ 12 = 3**. These pairs come in every second GATE circuit.
+
+A warning: the formula "product by sum" works for **two** only. $\dfrac{2\times3\times6}{11} = 3.27$ is wrong (and the unit would be Ω²).
+
+Another nice way: put 6 V on it: the currents are 3, 2 and 1 A: together 6 A. $\dfrac66 = 1$ Ω ✓. Choosing a voltage that divides well is often the fastest.
 
 ```remember
-**Always less than the smallest.**
+Parallel: smaller than the **smallest**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32285,13 +34805,29 @@ $\tfrac12+\tfrac13+\tfrac16 = 1$. The great trap is (A): added like in series.
 ', solution_md = '**Answer: (D) 1 Ω.**
 
 ### The idea
-In parallel add the conductances.
+Side by side: each resistor is one more way for the current. So the conductances add, and the total resistance is **smaller than the smallest one**.
 
-### This question
-$\tfrac12+\tfrac13+\tfrac16 = 1$. The great trap is (A): added like in series.
+```formula
+$$\frac1R = \frac1{R_1} + \frac1{R_2} + \frac1{R_3}$$
+```
+
+### This question, step by step
+1. In sixths: $\dfrac36 + \dfrac26 + \dfrac16 = \dfrac66 = 1$.
+2. R = **1 Ω**, option **(D)**.
+
+### Why not the others
+- **(A) 11** is the sum: series. This is the main trap.
+- **(B) 3.67** is the average.
+- **(C) 0.5** has no base, but it passes the first test (smaller than 2). So the calculation is needed.
+
+In two steps: 3 and 6 in parallel: $\dfrac{18}{9} = 2$. Then 2 and 2: 1 ✓. Worth knowing: **3 ∥ 6 = 2**, **6 ∥ 12 = 4**, **4 ∥ 12 = 3**. These pairs come in every second GATE circuit.
+
+A warning: the formula "product by sum" works for **two** only. $\dfrac{2\times3\times6}{11} = 3.27$ is wrong (and the unit would be Ω²).
+
+Another nice way: put 6 V on it: the currents are 3, 2 and 1 A: together 6 A. $\dfrac66 = 1$ Ω ✓. Choosing a voltage that divides well is often the fastest.
 
 ```remember
-**Always less than the smallest.**
+Parallel: smaller than the **smallest**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32321,13 +34857,31 @@ $\tfrac12+\tfrac13+\tfrac16 = 1$. The great trap is (A): added like in series.
 ', '**Answer: (A) 2000 W.**
 
 ### The idea
-Half the length: half the resistance: twice the current at the same voltage.
+The rating tells the resistance: at its rated voltage it takes its rated power. $R = \dfrac{V^2}{P}$. This resistance goes with the lamp wherever you connect it.
 
-### This question
-Twice the power. The great trap is (B): "half the coil, half the heat". (In practice it would soon burn out.)
+- same **voltage** (parallel): $P = \dfrac{V^2}{R}$, smaller R takes more
+- same **current** (series): $P = I^2R$, larger R takes more
+
+### This question, step by step
+1. Half the wire: half the resistance.
+2. Same voltage: twice the current.
+3. $P = V\,I$: twice the power: **2000 W**, option **(A)**.
+
+### Why not the others
+- **(B) 500** is the main trap: "half the coil, half the heat". The remaining half has to carry double the current.
+- **(D) 4000** squares: that would be for double the voltage.
+- **(C)** says nothing changes.
+
+What happens to each piece of the wire? 2000 W now come from half the length. So each centimetre gives **four times** as much heat as before. It would glow white and burn through. That is why nobody should repair a broken heater coil by simply joining the ends.
+
+And if both halves are used, side by side: each 2000 W, together 4000 W. Here is option (D)!
+
+Numbers: at first $R = \dfrac{230^2}{1000} = 52.9$ Ω, 4.35 A. Then 26.5 Ω, 8.7 A.
+
+With a fixed **current** it would be the other way: half of R, half the power. So always ask first: what stays the same, V or I? At home it is V.
 
 ```remember
-**Fixed voltage: P ∝ 1/R.**
+Same V: **less R, more power**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-q-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32335,13 +34889,31 @@ Twice the power. The great trap is (B): "half the coil, half the heat". (In prac
 ', solution_md = '**Answer: (A) 2000 W.**
 
 ### The idea
-Half the length: half the resistance: twice the current at the same voltage.
+The rating tells the resistance: at its rated voltage it takes its rated power. $R = \dfrac{V^2}{P}$. This resistance goes with the lamp wherever you connect it.
 
-### This question
-Twice the power. The great trap is (B): "half the coil, half the heat". (In practice it would soon burn out.)
+- same **voltage** (parallel): $P = \dfrac{V^2}{R}$, smaller R takes more
+- same **current** (series): $P = I^2R$, larger R takes more
+
+### This question, step by step
+1. Half the wire: half the resistance.
+2. Same voltage: twice the current.
+3. $P = V\,I$: twice the power: **2000 W**, option **(A)**.
+
+### Why not the others
+- **(B) 500** is the main trap: "half the coil, half the heat". The remaining half has to carry double the current.
+- **(D) 4000** squares: that would be for double the voltage.
+- **(C)** says nothing changes.
+
+What happens to each piece of the wire? 2000 W now come from half the length. So each centimetre gives **four times** as much heat as before. It would glow white and burn through. That is why nobody should repair a broken heater coil by simply joining the ends.
+
+And if both halves are used, side by side: each 2000 W, together 4000 W. Here is option (D)!
+
+Numbers: at first $R = \dfrac{230^2}{1000} = 52.9$ Ω, 4.35 A. Then 26.5 Ω, 8.7 A.
+
+With a fixed **current** it would be the other way: half of R, half the power. So always ask first: what stays the same, V or I? At home it is V.
 
 ```remember
-**Fixed voltage: P ∝ 1/R.**
+Same V: **less R, more power**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-q-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32371,13 +34943,32 @@ Twice the power. The great trap is (B): "half the coil, half the heat". (In prac
 ', '**Answer: (C) 100 µF.**
 
 ### The idea
-Turn ½CV² round.
+To charge it, one pushes charge against a voltage that grows from 0 to V. On average that is half of V. So the energy is half of QV:
 
-### This question
-$\dfrac{1}{10^4} = 10^{-4}$ F. The great trap is (B): the 2 forgotten.
+```formula
+$$W = \tfrac12QV = \tfrac12CV^2$$
+```
+
+Here the energy is known, C is asked. Turn the formula round.
+
+### This question, step by step
+1. $C = \dfrac{2W}{V^2} = \dfrac{2\times0.5}{100^2} = \dfrac{1}{10^4}$ F.
+2. $10^{-4}$ F $= $ **100 µF**, option **(C)**.
+
+### Why not the others
+- **(B) 50** forgets the factor 2. This is the main trap.
+- **(A) 10** and **(D) 1000** have a slip in the powers of ten: $10^{-4} = 100\times10^{-6}$.
+
+Test forward: $\frac12\times10^{-4}\times10^4 = 0.5$ J ✓. This takes three seconds and catches the forgotten 2.
+
+The charge: $CV = 10$ mC. And with the charge: $W = \frac12QV = \frac12\times0.01\times100 = 0.5$ ✓.
+
+If the capacitor is discharged over 1 kΩ: $\tau = 0.1$ s. After half a second it is practically empty. The first current is 0.1 A.
+
+What voltage would be needed to store the energy of 1 kWh in it? $V = \sqrt{\dfrac{2\times3.6\times10^6}{10^{-4}}} = 268$ kV. So a capacitor is no good for storing large amounts. It is good for giving a little very fast.
 
 ```remember
-**C = 2W/V².**
+$C = \dfrac{2W}{V^2}$. Check it **forwards**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32385,13 +34976,32 @@ $\dfrac{1}{10^4} = 10^{-4}$ F. The great trap is (B): the 2 forgotten.
 ', solution_md = '**Answer: (C) 100 µF.**
 
 ### The idea
-Turn ½CV² round.
+To charge it, one pushes charge against a voltage that grows from 0 to V. On average that is half of V. So the energy is half of QV:
 
-### This question
-$\dfrac{1}{10^4} = 10^{-4}$ F. The great trap is (B): the 2 forgotten.
+```formula
+$$W = \tfrac12QV = \tfrac12CV^2$$
+```
+
+Here the energy is known, C is asked. Turn the formula round.
+
+### This question, step by step
+1. $C = \dfrac{2W}{V^2} = \dfrac{2\times0.5}{100^2} = \dfrac{1}{10^4}$ F.
+2. $10^{-4}$ F $= $ **100 µF**, option **(C)**.
+
+### Why not the others
+- **(B) 50** forgets the factor 2. This is the main trap.
+- **(A) 10** and **(D) 1000** have a slip in the powers of ten: $10^{-4} = 100\times10^{-6}$.
+
+Test forward: $\frac12\times10^{-4}\times10^4 = 0.5$ J ✓. This takes three seconds and catches the forgotten 2.
+
+The charge: $CV = 10$ mC. And with the charge: $W = \frac12QV = \frac12\times0.01\times100 = 0.5$ ✓.
+
+If the capacitor is discharged over 1 kΩ: $\tau = 0.1$ s. After half a second it is practically empty. The first current is 0.1 A.
+
+What voltage would be needed to store the energy of 1 kWh in it? $V = \sqrt{\dfrac{2\times3.6\times10^6}{10^{-4}}} = 268$ kV. So a capacitor is no good for storing large amounts. It is good for giving a little very fast.
 
 ```remember
-**C = 2W/V².**
+$C = \dfrac{2W}{V^2}$. Check it **forwards**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32421,13 +35031,28 @@ $\dfrac{1}{10^4} = 10^{-4}$ F. The great trap is (B): the 2 forgotten.
 ', '**Answer: (B) one half.**
 
 ### The idea
-Half the voltage on two capacitors: a quarter of the energy each.
+The charge spreads evenly over two equal capacitors. No charge is lost. But energy goes with the **square** of the voltage, and that makes the difference.
 
-### This question
-$2\cdot\tfrac14 = \tfrac12$. The great trap is (C): charge is kept, energy not: it goes into heat and a spark.
+### This question, step by step
+1. Each gets half the charge, so half the voltage.
+2. Each holds $\left(\dfrac12\right)^2 = \dfrac14$ of the old energy.
+3. Two of them: $2\times\dfrac14 = $ **one half**, option **(B)**.
+
+### Why not the others
+- **(A)** one quarter is only one of the two. This is the main trap.
+- **(C)** all of it: "energy is conserved". In total yes, but half of it is now heat.
+- **(D)** three quarters: no base.
+
+Where did it go? Into the resistance of the wires, and into a small spark. The surprising thing: it is **always** half, even with very good wires. A smaller resistance gives a larger current, and the loss stays the same.
+
+A picture with water: two equal tanks, one full to 2 m, the other empty. Open the pipe: both 1 m. The water has fallen on average, its centre is lower. The energy went into the flow and the friction.
+
+In mechanics it is the same: a lump of clay hits an equal one and sticks: momentum stays, half of the energy is gone.
+
+In general there remains $\dfrac{C_1}{C_1 + C_2}$ of the energy.
 
 ```remember
-**Water from a full tank into an equal empty one: the same.**
+Equal capacitors: V half, energy **half**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-q-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32435,13 +35060,28 @@ $2\cdot\tfrac14 = \tfrac12$. The great trap is (C): charge is kept, energy not: 
 ', solution_md = '**Answer: (B) one half.**
 
 ### The idea
-Half the voltage on two capacitors: a quarter of the energy each.
+The charge spreads evenly over two equal capacitors. No charge is lost. But energy goes with the **square** of the voltage, and that makes the difference.
 
-### This question
-$2\cdot\tfrac14 = \tfrac12$. The great trap is (C): charge is kept, energy not: it goes into heat and a spark.
+### This question, step by step
+1. Each gets half the charge, so half the voltage.
+2. Each holds $\left(\dfrac12\right)^2 = \dfrac14$ of the old energy.
+3. Two of them: $2\times\dfrac14 = $ **one half**, option **(B)**.
+
+### Why not the others
+- **(A)** one quarter is only one of the two. This is the main trap.
+- **(C)** all of it: "energy is conserved". In total yes, but half of it is now heat.
+- **(D)** three quarters: no base.
+
+Where did it go? Into the resistance of the wires, and into a small spark. The surprising thing: it is **always** half, even with very good wires. A smaller resistance gives a larger current, and the loss stays the same.
+
+A picture with water: two equal tanks, one full to 2 m, the other empty. Open the pipe: both 1 m. The water has fallen on average, its centre is lower. The energy went into the flow and the friction.
+
+In mechanics it is the same: a lump of clay hits an equal one and sticks: momentum stays, half of the energy is gone.
+
+In general there remains $\dfrac{C_1}{C_1 + C_2}$ of the energy.
 
 ```remember
-**Water from a full tank into an equal empty one: the same.**
+Equal capacitors: V half, energy **half**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-q-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32471,13 +35111,29 @@ $2\cdot\tfrac14 = \tfrac12$. The great trap is (C): charge is kept, energy not: 
 ', '**Answer: (D) stays the same.**
 
 ### The idea
-Area helps, distance hurts: both double: they cancel.
+Two plates, an insulator between them. Larger plates: more room for charge. Plates nearer together: the opposite charges pull on each other more strongly, so more of them stay. A good dielectric helps in the same way.
 
-### This question
-No change. The great trap is (A).
+```formula
+$$C = \frac{\varepsilon_0\varepsilon_rA}{d}$$
+```
+
+### This question, step by step
+1. Area twice: C twice.
+2. Distance twice: C half.
+3. $2\times\dfrac12 = 1$: **no change**, option **(D)**.
+
+### Why not the others
+- **(A)** 4 times: both are taken as if they helped. This is the main trap.
+- **(B)** only the area. **(C)** only the distance.
+
+By a picture: take four equal capacitors. Two in parallel (double area), and two such pairs in series (double distance): $\dfrac{2C\times2C}{4C} = C$ ✓.
+
+What has changed then, if C is the same? The capacitor now stands **twice the voltage** (the gap is twice as wide, the field may stay as strong). So it can store four times the energy. The price: four times as much insulating material (double area × double thickness). So the energy that can be stored goes with the **volume** of the dielectric. That is why capacitors for high voltage are so large.
+
+A continuation in GATE: "The plates are twice as large in **each** direction": then the area is four times!
 
 ```remember
-**A/d.**
+Same factor above and below: it **cancels**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32485,13 +35141,29 @@ No change. The great trap is (A).
 ', solution_md = '**Answer: (D) stays the same.**
 
 ### The idea
-Area helps, distance hurts: both double: they cancel.
+Two plates, an insulator between them. Larger plates: more room for charge. Plates nearer together: the opposite charges pull on each other more strongly, so more of them stay. A good dielectric helps in the same way.
 
-### This question
-No change. The great trap is (A).
+```formula
+$$C = \frac{\varepsilon_0\varepsilon_rA}{d}$$
+```
+
+### This question, step by step
+1. Area twice: C twice.
+2. Distance twice: C half.
+3. $2\times\dfrac12 = 1$: **no change**, option **(D)**.
+
+### Why not the others
+- **(A)** 4 times: both are taken as if they helped. This is the main trap.
+- **(B)** only the area. **(C)** only the distance.
+
+By a picture: take four equal capacitors. Two in parallel (double area), and two such pairs in series (double distance): $\dfrac{2C\times2C}{4C} = C$ ✓.
+
+What has changed then, if C is the same? The capacitor now stands **twice the voltage** (the gap is twice as wide, the field may stay as strong). So it can store four times the energy. The price: four times as much insulating material (double area × double thickness). So the energy that can be stored goes with the **volume** of the dielectric. That is why capacitors for high voltage are so large.
+
+A continuation in GATE: "The plates are twice as large in **each** direction": then the area is four times!
 
 ```remember
-**A/d.**
+Same factor above and below: it **cancels**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32521,13 +35193,38 @@ No change. The great trap is (A).
 ', '**Answer: (B) 0.1 A.**
 
 ### The idea
-Peak current = ωC times peak voltage.
+A capacitor collects charge like a tank collects water. The voltage is the level: $V = \dfrac QC$. The current is the inflow. So the level can only rise while something flows in.
 
-### This question
-$100\cdot10^{-5}\cdot100 = 0.1$. The great trap: the ω forgotten.
+```formula
+$$i = C\frac{dv}{dt}$$
+```
+
+For a sine: the slope of $V_m\sin\omega t$ is at most $\omega V_m$. So the largest current:
+
+```formula
+$$I_m = \omega CV_m$$
+```
+
+### This question, step by step
+1. $\omega = 100$, $C = 10^{-5}$ F, $V_m = 100$ V.
+2. $100\times10^{-5}\times100 = 10^{-1} = $ **0.1 A**, option **(B)**.
+
+### Why not the others
+- **(A) 1 mA** forgets ω: $10^{-5}\times100$. (This is the charge, 1 mC.) This is the main trap.
+- **(C)** and **(D)** have slips in the powers of ten.
+
+Over the reactance: $X_C = \dfrac{1}{\omega C} = \dfrac{1}{10^{-3}} = 1000$ Ω. $\dfrac{100}{1000} = 0.1$ ✓. This is Ohm''s law for ac.
+
+Note: in $\sin100t$ the 100 is **ω** in rad/s, not the frequency. f = 15.9 Hz. If one took it for Hz, one would get 0.63 A.
+
+When is the current largest? When the voltage passes through zero: there it changes fastest. So the current is a quarter of a period **ahead** of the voltage.
+
+The average power is zero: the capacitor takes energy during a quarter of the period and gives it back in the next one.
+
+At 50 Hz ($\omega = 314$) the same capacitor would take three times as much.
 
 ```remember
-**Faster swing, more current.**
+$I_m = \omega CV_m$: the number in the sine is **ω**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-q-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32535,13 +35232,38 @@ $100\cdot10^{-5}\cdot100 = 0.1$. The great trap: the ω forgotten.
 ', solution_md = '**Answer: (B) 0.1 A.**
 
 ### The idea
-Peak current = ωC times peak voltage.
+A capacitor collects charge like a tank collects water. The voltage is the level: $V = \dfrac QC$. The current is the inflow. So the level can only rise while something flows in.
 
-### This question
-$100\cdot10^{-5}\cdot100 = 0.1$. The great trap: the ω forgotten.
+```formula
+$$i = C\frac{dv}{dt}$$
+```
+
+For a sine: the slope of $V_m\sin\omega t$ is at most $\omega V_m$. So the largest current:
+
+```formula
+$$I_m = \omega CV_m$$
+```
+
+### This question, step by step
+1. $\omega = 100$, $C = 10^{-5}$ F, $V_m = 100$ V.
+2. $100\times10^{-5}\times100 = 10^{-1} = $ **0.1 A**, option **(B)**.
+
+### Why not the others
+- **(A) 1 mA** forgets ω: $10^{-5}\times100$. (This is the charge, 1 mC.) This is the main trap.
+- **(C)** and **(D)** have slips in the powers of ten.
+
+Over the reactance: $X_C = \dfrac{1}{\omega C} = \dfrac{1}{10^{-3}} = 1000$ Ω. $\dfrac{100}{1000} = 0.1$ ✓. This is Ohm''s law for ac.
+
+Note: in $\sin100t$ the 100 is **ω** in rad/s, not the frequency. f = 15.9 Hz. If one took it for Hz, one would get 0.63 A.
+
+When is the current largest? When the voltage passes through zero: there it changes fastest. So the current is a quarter of a period **ahead** of the voltage.
+
+The average power is zero: the capacitor takes energy during a quarter of the period and gives it back in the next one.
+
+At 50 Hz ($\omega = 314$) the same capacitor would take three times as much.
 
 ```remember
-**Faster swing, more current.**
+$I_m = \omega CV_m$: the number in the sine is **ω**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-q-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32571,13 +35293,26 @@ $100\cdot10^{-5}\cdot100 = 0.1$. The great trap: the ω forgotten.
 ', '**Answer: (A) 4 mH.**
 
 ### The idea
-As with resistors.
+Coils without coupling combine like resistors: series adds, parallel is product by sum.
 
-### This question
-12 beside 6: 4. The great trap is (B): the other arrangement.
+### This question, step by step
+1. Two in series: $6 + 6 = 12$ mH.
+2. In parallel with 6: $\dfrac{12\times6}{18} = $ **4 mH**, option **(A)**.
+
+### Why not the others
+- **(B) 9** is the other arrangement: two in parallel (3), in series with 6. This is the main trap.
+- **(C) 2** all three in parallel. **(D) 18** all three in series.
+
+So the four options are just the four possible ways to connect three equal parts: L/3, 2L/3, 3L/2, 3L. One only has to read the words correctly: "two are in **series**, and this pair in **parallel** with the third".
+
+Test: the third coil alone is 6 mH. Something beside it makes the total smaller than 6. 4 or 2. All three beside each other would give 2. Here one way is longer, so more: 4 ✓.
+
+A short rule: 2x beside x gives $\dfrac23x$. This pair comes again and again.
+
+If they were capacitors: two in series 3 µF, beside 6: 9. So the same words give the "other" number.
 
 ```remember
-**Two in series beside one: ⅔.**
+2x ∥ x = **⅔ x**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32585,13 +35320,26 @@ As with resistors.
 ', solution_md = '**Answer: (A) 4 mH.**
 
 ### The idea
-As with resistors.
+Coils without coupling combine like resistors: series adds, parallel is product by sum.
 
-### This question
-12 beside 6: 4. The great trap is (B): the other arrangement.
+### This question, step by step
+1. Two in series: $6 + 6 = 12$ mH.
+2. In parallel with 6: $\dfrac{12\times6}{18} = $ **4 mH**, option **(A)**.
+
+### Why not the others
+- **(B) 9** is the other arrangement: two in parallel (3), in series with 6. This is the main trap.
+- **(C) 2** all three in parallel. **(D) 18** all three in series.
+
+So the four options are just the four possible ways to connect three equal parts: L/3, 2L/3, 3L/2, 3L. One only has to read the words correctly: "two are in **series**, and this pair in **parallel** with the third".
+
+Test: the third coil alone is 6 mH. Something beside it makes the total smaller than 6. 4 or 2. All three beside each other would give 2. Here one way is longer, so more: 4 ✓.
+
+A short rule: 2x beside x gives $\dfrac23x$. This pair comes again and again.
+
+If they were capacitors: two in series 3 µF, beside 6: 9. So the same words give the "other" number.
 
 ```remember
-**Two in series beside one: ⅔.**
+2x ∥ x = **⅔ x**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32621,13 +35369,34 @@ As with resistors.
 ', '**Answer: (D) 12 J.**
 
 ### The idea
-Energy after minus energy before.
+To bring the current up from 0 to I, one has to push against the voltage of the coil. This work stays in the magnetic field and comes back when the current falls.
 
-### This question
-$16-4 = 12$. The great trap is (A): from the difference of the currents (2 A).
+```formula
+$$W = \tfrac12LI^2$$
+```
+
+"Extra" means: energy after minus energy before.
+
+### This question, step by step
+1. L = 2: $W = \frac12\times2\times I^2 = I^2$. Very handy.
+2. After: $4^2 = 16$ J. Before: $2^2 = 4$ J.
+3. Extra: **12 J**, option **(D)**.
+
+### Why not the others
+- **(A) 4** takes the difference of the currents first and then squares: $2^2$. This is the main trap. $4^2 - 2^2$ is not $(4 - 2)^2$.
+- **(B) 16** forgets what was already there.
+- **(C) 8** adds something wrongly.
+
+A car: from 20 to 40 km/h needs three times as much energy as from 0 to 20. Here too: the first 2 A cost 4 J, the next 2 A cost 12 J. The higher one already is, the dearer each further step.
+
+Why? To raise the current by one ampere one needs the same volt-seconds each time. But energy is voltage × current × time, and now the current is larger.
+
+With a formula: $\frac12L(I_2 - I_1)(I_2 + I_1) = 1\times2\times6 = 12$ ✓.
+
+The same holds for capacitors and for wheels.
 
 ```remember
-**Squares first, then subtract.**
+**Square first**, then subtract.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-q-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32635,13 +35404,34 @@ $16-4 = 12$. The great trap is (A): from the difference of the currents (2 A).
 ', solution_md = '**Answer: (D) 12 J.**
 
 ### The idea
-Energy after minus energy before.
+To bring the current up from 0 to I, one has to push against the voltage of the coil. This work stays in the magnetic field and comes back when the current falls.
 
-### This question
-$16-4 = 12$. The great trap is (A): from the difference of the currents (2 A).
+```formula
+$$W = \tfrac12LI^2$$
+```
+
+"Extra" means: energy after minus energy before.
+
+### This question, step by step
+1. L = 2: $W = \frac12\times2\times I^2 = I^2$. Very handy.
+2. After: $4^2 = 16$ J. Before: $2^2 = 4$ J.
+3. Extra: **12 J**, option **(D)**.
+
+### Why not the others
+- **(A) 4** takes the difference of the currents first and then squares: $2^2$. This is the main trap. $4^2 - 2^2$ is not $(4 - 2)^2$.
+- **(B) 16** forgets what was already there.
+- **(C) 8** adds something wrongly.
+
+A car: from 20 to 40 km/h needs three times as much energy as from 0 to 20. Here too: the first 2 A cost 4 J, the next 2 A cost 12 J. The higher one already is, the dearer each further step.
+
+Why? To raise the current by one ampere one needs the same volt-seconds each time. But energy is voltage × current × time, and now the current is larger.
+
+With a formula: $\frac12L(I_2 - I_1)(I_2 + I_1) = 1\times2\times6 = 12$ ✓.
+
+The same holds for capacitors and for wheels.
 
 ```remember
-**Squares first, then subtract.**
+**Square first**, then subtract.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-q-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32671,13 +35461,33 @@ $16-4 = 12$. The great trap is (A): from the difference of the currents (2 A).
 ', '**Answer: (B) 20 mH.**
 
 ### The idea
-k = 1: all the flux is shared: the largest M.
+A changing current in coil 1 makes a changing flux. A part of it also passes through coil 2 and makes a voltage there. How much is told by the **mutual inductance** M. k tells which part is shared: 0 = nothing, 1 = everything.
 
-### This question
-$\sqrt{400} = 20$. The great trap is (D): root forgotten.
+```formula
+$$M = k\sqrt{L_1L_2}$$
+```
+
+### This question, step by step
+1. k = 1: M is as large as possible.
+2. $\sqrt{16\times25} = 4\times5 = $ **20 mH**, option **(B)**.
+
+### Why not the others
+- **(D) 400** forgets the root. This is the main trap.
+- **(A) 41** is the sum, **(C) 9** the difference.
+- 20.5 would be the average: it lies near, but is not offered. The root of the product is always a little smaller than the average.
+
+The root of each number first, then multiply: that is easier than 400.
+
+M = 20 lies between 16 and 25. For k = 1 it always lies between the two values.
+
+What does perfect coupling mean? Every line of flux of one coil also passes through the other. This is an **ideal transformer** (nearly): turns ratio $\sqrt{16 : 25} = 4 : 5$. 4 V on one side give 5 V on the other.
+
+In series opposing: $16 + 25 - 40 = 1$ mH. Not zero! Only for equal coils it becomes zero.
+
+One more: with k = 1, $L_1L_2 - M^2 = 0$. So in the parallel formula the numerator would be zero: a special case which appears in GATE.
 
 ```remember
-**4 · 5: take the roots first.**
+k = 1: $M = \sqrt{L_1}\times\sqrt{L_2}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32685,13 +35495,33 @@ $\sqrt{400} = 20$. The great trap is (D): root forgotten.
 ', solution_md = '**Answer: (B) 20 mH.**
 
 ### The idea
-k = 1: all the flux is shared: the largest M.
+A changing current in coil 1 makes a changing flux. A part of it also passes through coil 2 and makes a voltage there. How much is told by the **mutual inductance** M. k tells which part is shared: 0 = nothing, 1 = everything.
 
-### This question
-$\sqrt{400} = 20$. The great trap is (D): root forgotten.
+```formula
+$$M = k\sqrt{L_1L_2}$$
+```
+
+### This question, step by step
+1. k = 1: M is as large as possible.
+2. $\sqrt{16\times25} = 4\times5 = $ **20 mH**, option **(B)**.
+
+### Why not the others
+- **(D) 400** forgets the root. This is the main trap.
+- **(A) 41** is the sum, **(C) 9** the difference.
+- 20.5 would be the average: it lies near, but is not offered. The root of the product is always a little smaller than the average.
+
+The root of each number first, then multiply: that is easier than 400.
+
+M = 20 lies between 16 and 25. For k = 1 it always lies between the two values.
+
+What does perfect coupling mean? Every line of flux of one coil also passes through the other. This is an **ideal transformer** (nearly): turns ratio $\sqrt{16 : 25} = 4 : 5$. 4 V on one side give 5 V on the other.
+
+In series opposing: $16 + 25 - 40 = 1$ mH. Not zero! Only for equal coils it becomes zero.
+
+One more: with k = 1, $L_1L_2 - M^2 = 0$. So in the parallel formula the numerator would be zero: a special case which appears in GATE.
 
 ```remember
-**4 · 5: take the roots first.**
+k = 1: $M = \sqrt{L_1}\times\sqrt{L_2}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32721,13 +35551,33 @@ $\sqrt{400} = 20$. The great trap is (D): root forgotten.
 ', '**Answer: (C) 0.5.**
 
 ### The idea
-How much of the possible M is there?
+A changing current in coil 1 makes a changing flux. A part of it also passes through coil 2 and makes a voltage there. How much is told by the **mutual inductance** M. k tells which part is shared: 0 = nothing, 1 = everything.
 
-### This question
-$\dfrac{0.2}{0.4}$. The great trap is (A): divided by one L.
+```formula
+$$M = k\sqrt{L_1L_2}$$
+```
+
+Turned round: k says how large M is compared with its largest possible value.
+
+### This question, step by step
+1. Largest: $\sqrt{0.2\times0.8} = \sqrt{0.16} = 0.4$ H.
+2. $k = \dfrac{0.2}{0.4} = $ **0.5**, option **(C)**.
+
+### Why not the others
+- **(A) 0.25** divides by $L_2$ (0.8) or squares: $k^2 = \dfrac{M^2}{L_1L_2} = 0.25$. This is the main trap: the root is forgotten.
+- **(B) 1** is $\dfrac{M}{L_1}$.
+- **(D) 0.2** is just M.
+
+The root of 0.16 is 0.4, not 0.04. Test: $0.4\times0.4 = 0.16$ ✓. With decimals this slip is frequent.
+
+If k came out larger than 1, an error would be in it: nature does not allow it.
+
+The meaning: of the flux that coil 1 makes, the part $k_1$ reaches coil 2, and of coil 2 the part $k_2$ reaches coil 1. k is $\sqrt{k_1k_2}$. For similar coils one may say: half is shared.
+
+In a wireless charger k is about 0.3 to 0.6. That is why the phone must lie well in the middle.
 
 ```remember
-**k never exceeds 1.**
+$k = \dfrac{M}{\sqrt{L_1L_2}}$, never above 1.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32735,13 +35585,33 @@ $\dfrac{0.2}{0.4}$. The great trap is (A): divided by one L.
 ', solution_md = '**Answer: (C) 0.5.**
 
 ### The idea
-How much of the possible M is there?
+A changing current in coil 1 makes a changing flux. A part of it also passes through coil 2 and makes a voltage there. How much is told by the **mutual inductance** M. k tells which part is shared: 0 = nothing, 1 = everything.
 
-### This question
-$\dfrac{0.2}{0.4}$. The great trap is (A): divided by one L.
+```formula
+$$M = k\sqrt{L_1L_2}$$
+```
+
+Turned round: k says how large M is compared with its largest possible value.
+
+### This question, step by step
+1. Largest: $\sqrt{0.2\times0.8} = \sqrt{0.16} = 0.4$ H.
+2. $k = \dfrac{0.2}{0.4} = $ **0.5**, option **(C)**.
+
+### Why not the others
+- **(A) 0.25** divides by $L_2$ (0.8) or squares: $k^2 = \dfrac{M^2}{L_1L_2} = 0.25$. This is the main trap: the root is forgotten.
+- **(B) 1** is $\dfrac{M}{L_1}$.
+- **(D) 0.2** is just M.
+
+The root of 0.16 is 0.4, not 0.04. Test: $0.4\times0.4 = 0.16$ ✓. With decimals this slip is frequent.
+
+If k came out larger than 1, an error would be in it: nature does not allow it.
+
+The meaning: of the flux that coil 1 makes, the part $k_1$ reaches coil 2, and of coil 2 the part $k_2$ reaches coil 1. k is $\sqrt{k_1k_2}$. For similar coils one may say: half is shared.
+
+In a wireless charger k is about 0.3 to 0.6. That is why the phone must lie well in the middle.
 
 ```remember
-**k never exceeds 1.**
+$k = \dfrac{M}{\sqrt{L_1L_2}}$, never above 1.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32771,13 +35641,36 @@ $\dfrac{0.2}{0.4}$. The great trap is (A): divided by one L.
 ', '**Answer: (A) 10 mH.**
 
 ### The idea
-Aiding: each helps the other: 2M more.
+Two coupled coils in series: the same current flows through both. Each coil feels its own flux **and** a part of the other''s. So M counts twice.
 
-### This question
-$8+2$. The great trap is (B): M once.
+```formula
+$$L = L_1 + L_2 \pm 2M$$
+```
+
+- current enters both dots (or leaves both): fluxes help each other: **+** (aiding)
+- enters one dot, leaves the other: **−** (opposing)
+
+### This question, step by step
+1. Aiding: plus.
+2. $3 + 5 + 2\times1 = $ **10 mH**, option **(A)**.
+
+### Why not the others
+- **(B) 9** adds M once. This is the main trap.
+- **(C) 6** is opposing.
+- **(D) 8** forgets the coupling.
+
+So each option is one possible error, or one other case. Only the "2" and the sign must be right.
+
+With the energy one sees where the 2 comes from: $W = \frac12L_1I^2 + \frac12L_2I^2 + MI^2 = \frac12(L_1 + L_2 + 2M)I^2$ ✓.
+
+A coil of N turns can be thought of as two halves in series aiding: each half has L/4 (half the turns, squared), M between them with k = 1 is also L/4. Sum: $\frac L4 + \frac L4 + 2\frac L4 = L$ ✓. This explains why inductance goes with N².
+
+k here: $\dfrac{1}{\sqrt{15}} = 0.26$: loose coupling.
+
+If you exchange the ends of one coil, the total falls from 10 to 6 mH. The difference is 4M.
 
 ```remember
-**Aiding +2M, opposing −2M.**
+Aiding: **+2M**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32785,13 +35678,36 @@ $8+2$. The great trap is (B): M once.
 ', solution_md = '**Answer: (A) 10 mH.**
 
 ### The idea
-Aiding: each helps the other: 2M more.
+Two coupled coils in series: the same current flows through both. Each coil feels its own flux **and** a part of the other''s. So M counts twice.
 
-### This question
-$8+2$. The great trap is (B): M once.
+```formula
+$$L = L_1 + L_2 \pm 2M$$
+```
+
+- current enters both dots (or leaves both): fluxes help each other: **+** (aiding)
+- enters one dot, leaves the other: **−** (opposing)
+
+### This question, step by step
+1. Aiding: plus.
+2. $3 + 5 + 2\times1 = $ **10 mH**, option **(A)**.
+
+### Why not the others
+- **(B) 9** adds M once. This is the main trap.
+- **(C) 6** is opposing.
+- **(D) 8** forgets the coupling.
+
+So each option is one possible error, or one other case. Only the "2" and the sign must be right.
+
+With the energy one sees where the 2 comes from: $W = \frac12L_1I^2 + \frac12L_2I^2 + MI^2 = \frac12(L_1 + L_2 + 2M)I^2$ ✓.
+
+A coil of N turns can be thought of as two halves in series aiding: each half has L/4 (half the turns, squared), M between them with k = 1 is also L/4. Sum: $\frac L4 + \frac L4 + 2\frac L4 = L$ ✓. This explains why inductance goes with N².
+
+k here: $\dfrac{1}{\sqrt{15}} = 0.26$: loose coupling.
+
+If you exchange the ends of one coil, the total falls from 10 to 6 mH. The difference is 4M.
 
 ```remember
-**Aiding +2M, opposing −2M.**
+Aiding: **+2M**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32821,13 +35737,33 @@ $8+2$. The great trap is (B): M once.
 ', '**Answer: (D) series aiding, $L = L_1 + L_2 + 2M$.**
 
 ### The idea
-In at both dots: both push the flux the same way: they help each other.
+Two coupled coils in series: the same current flows through both. Each coil feels its own flux **and** a part of the other''s. So M counts twice.
 
-### This question
-Each gets M from the other: 2M. The great trap is (B): sign and number both off.
+```formula
+$$L = L_1 + L_2 \pm 2M$$
+```
+
+- current enters both dots (or leaves both): fluxes help each other: **+** (aiding)
+- enters one dot, leaves the other: **−** (opposing)
+
+### This question, step by step
+1. The current enters **both** dots: the fluxes point in the same direction: **aiding**.
+2. $L = L_1 + L_2 + 2M$. Option **(D)**.
+
+### Why not the others
+- **(B)** and **(C)** have M only once and the sign of (B) does not fit "aiding". Both fall because of the missing 2.
+- **(A)** is the main trap: right formula, but for the other case.
+
+How do you see it in a drawing? Follow the current through both coils with a finger. Do you meet the dot at the **entrance** both times (or both times at the exit)? Aiding. Once at the entrance and once at the exit? Opposing.
+
+Side by side in a series circuit: dots left and left: aiding. Dots left and right: opposing.
+
+Why does the dot rule work? A dot marks the end where the current must enter, so that the flux points in one agreed direction in the core. Both dots, same direction, sum.
+
+In transformers with two equal windings this decides whether one gets 230 V or 0 V: series aiding adds the voltages, opposing cancels them.
 
 ```remember
-**Same dots: aiding, +2M.**
+Enter, enter: **aiding**. Enter, leave: opposing.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-q-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32835,13 +35771,33 @@ Each gets M from the other: 2M. The great trap is (B): sign and number both off.
 ', solution_md = '**Answer: (D) series aiding, $L = L_1 + L_2 + 2M$.**
 
 ### The idea
-In at both dots: both push the flux the same way: they help each other.
+Two coupled coils in series: the same current flows through both. Each coil feels its own flux **and** a part of the other''s. So M counts twice.
 
-### This question
-Each gets M from the other: 2M. The great trap is (B): sign and number both off.
+```formula
+$$L = L_1 + L_2 \pm 2M$$
+```
+
+- current enters both dots (or leaves both): fluxes help each other: **+** (aiding)
+- enters one dot, leaves the other: **−** (opposing)
+
+### This question, step by step
+1. The current enters **both** dots: the fluxes point in the same direction: **aiding**.
+2. $L = L_1 + L_2 + 2M$. Option **(D)**.
+
+### Why not the others
+- **(B)** and **(C)** have M only once and the sign of (B) does not fit "aiding". Both fall because of the missing 2.
+- **(A)** is the main trap: right formula, but for the other case.
+
+How do you see it in a drawing? Follow the current through both coils with a finger. Do you meet the dot at the **entrance** both times (or both times at the exit)? Aiding. Once at the entrance and once at the exit? Opposing.
+
+Side by side in a series circuit: dots left and left: aiding. Dots left and right: opposing.
+
+Why does the dot rule work? A dot marks the end where the current must enter, so that the flux points in one agreed direction in the core. Both dots, same direction, sum.
+
+In transformers with two equal windings this decides whether one gets 230 V or 0 V: series aiding adds the voltages, opposing cancels them.
 
 ```remember
-**Same dots: aiding, +2M.**
+Enter, enter: **aiding**. Enter, leave: opposing.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-q-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32871,13 +35827,33 @@ Each gets M from the other: 2M. The great trap is (B): sign and number both off.
 ', '**Answer: (C) 50 %.**
 
 ### The idea
-Load equal to the inner resistance: both get the same heat.
+Largest power needs $R_L = r$. Then the same current flows through two equal resistors: one inside, one outside. Each gets the same.
 
-### This question
-Half. The great trap is (A): "maximum power" is not "best efficiency".
+### This question, step by step
+1. Useful: $I^2R_L$. Lost: $I^2r$. Equal.
+2. Half of all is useful: **50%**, option **(C)**.
+
+### Why not the others
+- **(A)** 100% is the main trap: "maximum power" sounds like "best". But largest power and best efficiency are two different aims.
+- **(B)** and **(D)** belong to $R_L = 3r$ and $R_L = \frac r3$.
+
+```formula
+$$\eta = \frac{R_L}{R_L + r}$$
+```
+
+So the larger the load resistance, the better the efficiency, but the smaller the power.
+
+Who wants what?
+
+- radio, audio, sensors: the signal is tiny. One wants **all the power one can get**: matching.
+- power plant: nobody would throw away half. Generators are built so that r is very small. They run far away from the maximum, with 98% efficiency.
+
+If a power plant were matched: as much heat inside the generator as the whole town uses. It would melt.
+
+When asked "at maximum power", the voltage at the load is also half: $\dfrac E2$.
 
 ```remember
-**Radio: maximum power. Power station: efficiency.**
+Matching: power **largest**, efficiency only **50%**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32885,13 +35861,33 @@ Half. The great trap is (A): "maximum power" is not "best efficiency".
 ', solution_md = '**Answer: (C) 50 %.**
 
 ### The idea
-Load equal to the inner resistance: both get the same heat.
+Largest power needs $R_L = r$. Then the same current flows through two equal resistors: one inside, one outside. Each gets the same.
 
-### This question
-Half. The great trap is (A): "maximum power" is not "best efficiency".
+### This question, step by step
+1. Useful: $I^2R_L$. Lost: $I^2r$. Equal.
+2. Half of all is useful: **50%**, option **(C)**.
+
+### Why not the others
+- **(A)** 100% is the main trap: "maximum power" sounds like "best". But largest power and best efficiency are two different aims.
+- **(B)** and **(D)** belong to $R_L = 3r$ and $R_L = \frac r3$.
+
+```formula
+$$\eta = \frac{R_L}{R_L + r}$$
+```
+
+So the larger the load resistance, the better the efficiency, but the smaller the power.
+
+Who wants what?
+
+- radio, audio, sensors: the signal is tiny. One wants **all the power one can get**: matching.
+- power plant: nobody would throw away half. Generators are built so that r is very small. They run far away from the maximum, with 98% efficiency.
+
+If a power plant were matched: as much heat inside the generator as the whole town uses. It would melt.
+
+When asked "at maximum power", the voltage at the load is also half: $\dfrac E2$.
 
 ```remember
-**Radio: maximum power. Power station: efficiency.**
+Matching: power **largest**, efficiency only **50%**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32921,13 +35917,29 @@ Half. The great trap is (A): "maximum power" is not "best efficiency".
 ', '**Answer: (B) a constant-current source.**
 
 ### The idea
-The large inner resistance decides the current; the small load changes hardly anything.
+What is constant depends on the ratio of the resistance inside to the load:
 
-### This question
-Constant current. The great trap is (A).
+- inside much smaller: constant voltage
+- inside much larger: **constant current**
+
+### This question, step by step
+1. 10 kΩ against 10 Ω: a thousand times larger.
+2. **Constant current**, option **(B)**.
+
+### Why not the others
+- **(A)** is the main trap: exchanged.
+- **(C)** and **(D)** describe a load, not a source.
+
+Test with E = 100 V: at 10 Ω: $\dfrac{100}{10\,010} = 9.99$ mA. At 20 Ω: 9.98 mA. The load has doubled, the current has hardly noticed ✓. But the voltage at the load has doubled.
+
+So a simple way to build a current source: take a high voltage and a large resistor. It is a bad one, since nearly all of the power is lost inside. Better ones use a transistor.
+
+Where is it needed? To charge a battery, to feed LEDs, to measure a resistance (known current through, voltage measured: every multimeter does this in the Ω range).
+
+A useful comparison: a man pulls a heavy cart (10 kΩ), and somebody puts a book on it (10 Ω). He does not notice.
 
 ```remember
-**A cell with a huge resistor in front is a current source.**
+Inside ≫ load: the load **does not matter** for the current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32935,13 +35947,29 @@ Constant current. The great trap is (A).
 ', solution_md = '**Answer: (B) a constant-current source.**
 
 ### The idea
-The large inner resistance decides the current; the small load changes hardly anything.
+What is constant depends on the ratio of the resistance inside to the load:
 
-### This question
-Constant current. The great trap is (A).
+- inside much smaller: constant voltage
+- inside much larger: **constant current**
+
+### This question, step by step
+1. 10 kΩ against 10 Ω: a thousand times larger.
+2. **Constant current**, option **(B)**.
+
+### Why not the others
+- **(A)** is the main trap: exchanged.
+- **(C)** and **(D)** describe a load, not a source.
+
+Test with E = 100 V: at 10 Ω: $\dfrac{100}{10\,010} = 9.99$ mA. At 20 Ω: 9.98 mA. The load has doubled, the current has hardly noticed ✓. But the voltage at the load has doubled.
+
+So a simple way to build a current source: take a high voltage and a large resistor. It is a bad one, since nearly all of the power is lost inside. Better ones use a transistor.
+
+Where is it needed? To charge a battery, to feed LEDs, to measure a resistance (known current through, voltage measured: every multimeter does this in the Ω range).
+
+A useful comparison: a man pulls a heavy cart (10 kΩ), and somebody puts a book on it (10 Ω). He does not notice.
 
 ```remember
-**A cell with a huge resistor in front is a current source.**
+Inside ≫ load: the load **does not matter** for the current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32971,13 +35999,26 @@ Constant current. The great trap is (A).
 ', '**Answer: (D) no unit (it is a pure ratio).**
 
 ### The idea
-Ampere divided by ampere.
+A **dependent source** gets its value from a voltage or a current somewhere else in the circuit. It is the model of an amplifier: a small signal here controls a large one there. Unit of the gain = (what comes out) ÷ (what controls).
 
-### This question
-A pure number, as the β of a transistor. The great trap is (C).
+### This question, step by step
+1. Out: ampere. Control: ampere.
+2. Ampere ÷ ampere: **no unit**, option **(D)**.
+
+### Why not the others
+- **(A)** ohm: CCVS. **(B)** siemens: VCCS. These are the main traps for anyone who learned the list without the rule.
+- **(C)** ampere is the unit of i itself.
+
+β = 100 just says: "a hundred times as much". It is a comparison, like "twice as tall".
+
+The well-known example is the bipolar transistor: the base current (some µA) controls the collector current (some mA). A tap for water: a small turn of the hand, a large stream.
+
+β depends on the single transistor, on temperature and on current: from 50 to 300 within one type. That is why good circuits are built so that their result hardly depends on β.
+
+In the equations of the two-port the same number appears as $h_{21}$ (or $h_{fe}$): no unit as well. And $h_{12}$ is a ratio of voltages: no unit. $h_{11}$: ohm, $h_{22}$: siemens. So the h-parameters are "hybrid": mixed units.
 
 ```remember
-**β, μ: numbers. g: S. r: Ω.**
+Same kind in and out: **no unit**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32985,13 +36026,26 @@ A pure number, as the β of a transistor. The great trap is (C).
 ', solution_md = '**Answer: (D) no unit (it is a pure ratio).**
 
 ### The idea
-Ampere divided by ampere.
+A **dependent source** gets its value from a voltage or a current somewhere else in the circuit. It is the model of an amplifier: a small signal here controls a large one there. Unit of the gain = (what comes out) ÷ (what controls).
 
-### This question
-A pure number, as the β of a transistor. The great trap is (C).
+### This question, step by step
+1. Out: ampere. Control: ampere.
+2. Ampere ÷ ampere: **no unit**, option **(D)**.
+
+### Why not the others
+- **(A)** ohm: CCVS. **(B)** siemens: VCCS. These are the main traps for anyone who learned the list without the rule.
+- **(C)** ampere is the unit of i itself.
+
+β = 100 just says: "a hundred times as much". It is a comparison, like "twice as tall".
+
+The well-known example is the bipolar transistor: the base current (some µA) controls the collector current (some mA). A tap for water: a small turn of the hand, a large stream.
+
+β depends on the single transistor, on temperature and on current: from 50 to 300 within one type. That is why good circuits are built so that their result hardly depends on β.
+
+In the equations of the two-port the same number appears as $h_{21}$ (or $h_{fe}$): no unit as well. And $h_{12}$ is a ratio of voltages: no unit. $h_{11}$: ohm, $h_{22}$: siemens. So the h-parameters are "hybrid": mixed units.
 
 ```remember
-**β, μ: numbers. g: S. r: Ω.**
+Same kind in and out: **no unit**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -33021,13 +36075,28 @@ A pure number, as the β of a transistor. The great trap is (C).
 ', '**Answer: (A) delivers 20 W.**
 
 ### The idea
-Current out at plus: gives.
+Current **into the + terminal**: the element takes energy (like a resistor, or a battery being charged). Current **out of the + terminal**: it gives energy (like a battery at work).
 
-### This question
-$0.5\cdot4 = 2$ A; $2\cdot10 = 20$. The great trap is (B); (D) stops at 2.
+### This question, step by step
+1. Present value: $i = 0.5\times4 = 2$ A.
+2. The current leaves at +: it **delivers**.
+3. $10\times2 = $ **20 W**, option **(A)**.
+
+### Why not the others
+- **(B)** absorbs 20 W: direction overlooked. This is the main trap.
+- **(C) 5** takes $0.5\times10$: it uses the source''s own voltage as the control voltage.
+- **(D) 2** is only the current.
+
+Two voltages are given: 4 V somewhere else (control), 10 V at the source itself. The first gives the current, the second goes into the power. Do not mix them.
+
+How would it change if $v_x$ were −4 V? Then $i = -2$ A: the current goes in at +, and it absorbs 20 W. A dependent source can change its role at any time, as the control changes its sign.
+
+Does the control cost energy? In the ideal model no: only a voltage is measured, no current flows. So 20 W come "from nothing". In reality they come from the supply of the amplifier.
+
+In a full balance of a circuit dependent sources must be counted like all others, or the sum is not zero.
 
 ```remember
-**Controlled sources can also give power.**
+First the **value**, then the **direction**, then v × i.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-q-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -33035,13 +36104,28 @@ $0.5\cdot4 = 2$ A; $2\cdot10 = 20$. The great trap is (B); (D) stops at 2.
 ', solution_md = '**Answer: (A) delivers 20 W.**
 
 ### The idea
-Current out at plus: gives.
+Current **into the + terminal**: the element takes energy (like a resistor, or a battery being charged). Current **out of the + terminal**: it gives energy (like a battery at work).
 
-### This question
-$0.5\cdot4 = 2$ A; $2\cdot10 = 20$. The great trap is (B); (D) stops at 2.
+### This question, step by step
+1. Present value: $i = 0.5\times4 = 2$ A.
+2. The current leaves at +: it **delivers**.
+3. $10\times2 = $ **20 W**, option **(A)**.
+
+### Why not the others
+- **(B)** absorbs 20 W: direction overlooked. This is the main trap.
+- **(C) 5** takes $0.5\times10$: it uses the source''s own voltage as the control voltage.
+- **(D) 2** is only the current.
+
+Two voltages are given: 4 V somewhere else (control), 10 V at the source itself. The first gives the current, the second goes into the power. Do not mix them.
+
+How would it change if $v_x$ were −4 V? Then $i = -2$ A: the current goes in at +, and it absorbs 20 W. A dependent source can change its role at any time, as the control changes its sign.
+
+Does the control cost energy? In the ideal model no: only a voltage is measured, no current flows. So 20 W come "from nothing". In reality they come from the supply of the amplifier.
+
+In a full balance of a circuit dependent sources must be counted like all others, or the sum is not zero.
 
 ```remember
-**Controlled sources can also give power.**
+First the **value**, then the **direction**, then v × i.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-q-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -33071,13 +36155,29 @@ $0.5\cdot4 = 2$ A; $2\cdot10 = 20$. The great trap is (B); (D) stops at 2.
 ', '**Answer: (C) −5 A.**
 
 ### The idea
-Put the numbers in with their signs. Do not turn arrows.
+A junction cannot store charge. So what flows in must flow out at the same moment (**KCL**).
 
-### This question
-$2-4 = 3+i_4$ → −5. The great trap is (B): the signs lost.
+The arrows are only an **agreement**, drawn before one knows the result. A negative value says: in reality it flows against the arrow. Go strictly by the arrows and keep the signs.
+
+### This question, step by step
+1. Arrows in: $2 + (-4) = -2$.
+2. Arrows out: $3 + i_4$.
+3. Equal: $i_4 = -2 - 3 = $ **−5 A**, option **(C)**.
+
+### Why not the others
+- **(A) 9** takes −4 as +4 on the wrong side. This is the main trap.
+- **(B) 1** comes from a slip with the signs. **(D) −1** is $2 - 3$: $i_3$ forgotten.
+
+Now in words, without signs: branch 1: 2 A in. Branch 3: really 4 A **out**. Branch 2: 3 A out. So out: 7 A, in: 2 A. 5 A are missing: they come **in** by branch 4. Its arrow points out, so −5 ✓.
+
+Doing it both ways is the best test: once by the arrows, once in reality.
+
+One should never change the arrows in the middle of the calculation. A minus sign is not an error, it is an answer.
+
+In nodal analysis one draws all arrows out of the node. Then no thinking about directions is needed.
 
 ```remember
-**Minus: it really flows against the arrow.**
+Keep the **arrows**. The sign tells the truth.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-q-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -33085,13 +36185,29 @@ $2-4 = 3+i_4$ → −5. The great trap is (B): the signs lost.
 ', solution_md = '**Answer: (C) −5 A.**
 
 ### The idea
-Put the numbers in with their signs. Do not turn arrows.
+A junction cannot store charge. So what flows in must flow out at the same moment (**KCL**).
 
-### This question
-$2-4 = 3+i_4$ → −5. The great trap is (B): the signs lost.
+The arrows are only an **agreement**, drawn before one knows the result. A negative value says: in reality it flows against the arrow. Go strictly by the arrows and keep the signs.
+
+### This question, step by step
+1. Arrows in: $2 + (-4) = -2$.
+2. Arrows out: $3 + i_4$.
+3. Equal: $i_4 = -2 - 3 = $ **−5 A**, option **(C)**.
+
+### Why not the others
+- **(A) 9** takes −4 as +4 on the wrong side. This is the main trap.
+- **(B) 1** comes from a slip with the signs. **(D) −1** is $2 - 3$: $i_3$ forgotten.
+
+Now in words, without signs: branch 1: 2 A in. Branch 3: really 4 A **out**. Branch 2: 3 A out. So out: 7 A, in: 2 A. 5 A are missing: they come **in** by branch 4. Its arrow points out, so −5 ✓.
+
+Doing it both ways is the best test: once by the arrows, once in reality.
+
+One should never change the arrows in the middle of the calculation. A minus sign is not an error, it is an answer.
+
+In nodal analysis one draws all arrows out of the node. Then no thinking about directions is needed.
 
 ```remember
-**Minus: it really flows against the arrow.**
+Keep the **arrows**. The sign tells the truth.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-q-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -33121,13 +36237,30 @@ $2-4 = 3+i_4$ → −5. The great trap is (B): the signs lost.
 ', '**Answer: (B) 15 V.**
 
 ### The idea
-From 3 below the ground to 12 above it.
+Voltage is a difference of heights. $V_{ac}$ asks: how much higher is a than c? So first letter minus second.
 
-### This question
-$12+3 = 15$. The great trap is (A).
+```formula
+$$V_{ac} = V_a - V_c$$
+```
+
+### This question, step by step
+1. $12 - (-3) = 12 + 3 = $ **15 V**, option **(B)**.
+
+### Why not the others
+- **(A) 9** loses one minus: $12 - 3$. This is the main trap.
+- **(C) −15** is $V_{ca}$: the other direction.
+- **(D) −9** both.
+
+A house: the top floor is 12 m above the street, the cellar 3 m below. From the cellar to the top: 15 m. Not 9.
+
+"Ground" is only the agreed zero. If one chose c as zero, a would be at 15 V. All **differences** stay the same. So nobody ever measures "the voltage of a point", always between two points.
+
+In electronics: an op-amp with +15 V and −15 V has 30 V between its supply pins. Whoever connects a 25 V capacitor there will hear it.
+
+If a third point b lies at 5 V: $V_{ab} = 7$, $V_{bc} = 8$: together 15 = $V_{ac}$ ✓. This is KVL.
 
 ```remember
-**First letter minus second.**
+$V_{ac}$ = first **minus** second. Minus a minus is plus.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -33135,13 +36268,30 @@ $12+3 = 15$. The great trap is (A).
 ', solution_md = '**Answer: (B) 15 V.**
 
 ### The idea
-From 3 below the ground to 12 above it.
+Voltage is a difference of heights. $V_{ac}$ asks: how much higher is a than c? So first letter minus second.
 
-### This question
-$12+3 = 15$. The great trap is (A).
+```formula
+$$V_{ac} = V_a - V_c$$
+```
+
+### This question, step by step
+1. $12 - (-3) = 12 + 3 = $ **15 V**, option **(B)**.
+
+### Why not the others
+- **(A) 9** loses one minus: $12 - 3$. This is the main trap.
+- **(C) −15** is $V_{ca}$: the other direction.
+- **(D) −9** both.
+
+A house: the top floor is 12 m above the street, the cellar 3 m below. From the cellar to the top: 15 m. Not 9.
+
+"Ground" is only the agreed zero. If one chose c as zero, a would be at 15 V. All **differences** stay the same. So nobody ever measures "the voltage of a point", always between two points.
+
+In electronics: an op-amp with +15 V and −15 V has 30 V between its supply pins. Whoever connects a 25 V capacitor there will hear it.
+
+If a third point b lies at 5 V: $V_{ab} = 7$, $V_{bc} = 8$: together 15 = $V_{ac}$ ✓. This is KVL.
 
 ```remember
-**First letter minus second.**
+$V_{ac}$ = first **minus** second. Minus a minus is plus.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -33171,13 +36321,28 @@ $12+3 = 15$. The great trap is (A).
 ', '**Answer: (D) 3 A.**
 
 ### The idea
-Two people pushing against each other: the difference counts.
+Voltage is like height. Go once round a loop and you are back at the starting height. So all ups and downs together are zero (**KVL**).
 
-### This question
-$\dfrac{15}{5} = 3$. The great trap is (A): added.
+Two people push the same cart from opposite sides. Only the difference moves it, in the direction of the stronger one.
+
+### This question, step by step
+1. Net: $20 - 5 = 15$ V.
+2. $I = \dfrac{15}{5} = $ **3 A**, option **(D)**.
+
+### Why not the others
+- **(A) 5** adds: $\dfrac{25}{5}$. This is the main trap: "push in opposite directions" overlooked.
+- **(B) 4** only the 20 V. **(C) 1** only the 5 V.
+
+So all four options are possible readings. The words decide.
+
+Who does what? The current flows as the 20 V source wants. It delivers $20\times3 = 60$ W. In the 5 V source it enters at +: this one **absorbs** 15 W: it is being charged. The resistor takes $9\times5 = 45$ W. Balance: $60 = 15 + 45$ ✓.
+
+Superposition gives the same: from 20 V: 4 A, from 5 V: 1 A the other way: 3 A ✓.
+
+This is the picture of every battery charger: the charger must have a higher voltage than the battery, and the resistor limits the current. And of the dc motor: the back emf works against the supply, $I = \dfrac{V - E}{R}$.
 
 ```remember
-**Against: minus.**
+Opposing: **subtract**. The stronger one gives the direction.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec1-q-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -33185,13 +36350,28 @@ $\dfrac{15}{5} = 3$. The great trap is (A): added.
 ', solution_md = '**Answer: (D) 3 A.**
 
 ### The idea
-Two people pushing against each other: the difference counts.
+Voltage is like height. Go once round a loop and you are back at the starting height. So all ups and downs together are zero (**KVL**).
 
-### This question
-$\dfrac{15}{5} = 3$. The great trap is (A): added.
+Two people push the same cart from opposite sides. Only the difference moves it, in the direction of the stronger one.
+
+### This question, step by step
+1. Net: $20 - 5 = 15$ V.
+2. $I = \dfrac{15}{5} = $ **3 A**, option **(D)**.
+
+### Why not the others
+- **(A) 5** adds: $\dfrac{25}{5}$. This is the main trap: "push in opposite directions" overlooked.
+- **(B) 4** only the 20 V. **(C) 1** only the 5 V.
+
+So all four options are possible readings. The words decide.
+
+Who does what? The current flows as the 20 V source wants. It delivers $20\times3 = 60$ W. In the 5 V source it enters at +: this one **absorbs** 15 W: it is being charged. The resistor takes $9\times5 = 45$ W. Balance: $60 = 15 + 45$ ✓.
+
+Superposition gives the same: from 20 V: 4 A, from 5 V: 1 A the other way: 3 A ✓.
+
+This is the picture of every battery charger: the charger must have a higher voltage than the battery, and the resistor limits the current. And of the dc motor: the back emf works against the supply, $I = \dfrac{V - E}{R}$.
 
 ```remember
-**Against: minus.**
+Opposing: **subtract**. The stronger one gives the direction.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec1-q-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -33221,13 +36401,30 @@ $\dfrac{15}{5} = 3$. The great trap is (A): added.
 ', '**Answer: (A) 8 W.**
 
 ### The idea
-The battery pushes back with 4 V; 8 V are left for the resistor.
+Voltage is like height. Go once round a loop and you are back at the starting height. So all ups and downs together are zero (**KVL**).
 
-### This question
-2 A · 4 V = 8 W. The great trap is (B): the heat of the resistor.
+The battery works against the source. The difference drives the current.
+
+### This question, step by step
+1. $I = \dfrac{12 - 4}{4} = 2$ A.
+2. It enters the battery at +: the battery absorbs.
+3. $4\times2 = $ **8 W**, option **(A)**.
+
+### Why not the others
+- **(B) 16** is the heat in the resistor: $2^2\times4$. This is the main trap: battery and resistor both have a "4".
+- **(C) 24** is what the source delivers.
+- **(D) 4** forgets the current of 2 A.
+
+Balance: $24 = 16 + 8$ ✓. So of 24 W only 8 W reach the battery: an efficiency of a third. Charging over a resistor from a much too high voltage wastes most of it. A good charger uses a voltage only a little higher, or a switching converter.
+
+The part that arrives: $\dfrac{4}{12}$: just the ratio of the voltages.
+
+When the battery gets fuller, its voltage rises, say to 4.4 V: the current falls to 1.9 A. So it slows down by itself a little.
+
+If the battery were connected the wrong way round: $\dfrac{16}{4} = 4$ A, double. The battery would be discharged quickly and get hot.
 
 ```remember
-**24 = 16 heat + 8 stored ✓.**
+$I = \dfrac{V - E}{R}$, then **E × I**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec1-q-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -33235,13 +36432,30 @@ The battery pushes back with 4 V; 8 V are left for the resistor.
 ', solution_md = '**Answer: (A) 8 W.**
 
 ### The idea
-The battery pushes back with 4 V; 8 V are left for the resistor.
+Voltage is like height. Go once round a loop and you are back at the starting height. So all ups and downs together are zero (**KVL**).
 
-### This question
-2 A · 4 V = 8 W. The great trap is (B): the heat of the resistor.
+The battery works against the source. The difference drives the current.
+
+### This question, step by step
+1. $I = \dfrac{12 - 4}{4} = 2$ A.
+2. It enters the battery at +: the battery absorbs.
+3. $4\times2 = $ **8 W**, option **(A)**.
+
+### Why not the others
+- **(B) 16** is the heat in the resistor: $2^2\times4$. This is the main trap: battery and resistor both have a "4".
+- **(C) 24** is what the source delivers.
+- **(D) 4** forgets the current of 2 A.
+
+Balance: $24 = 16 + 8$ ✓. So of 24 W only 8 W reach the battery: an efficiency of a third. Charging over a resistor from a much too high voltage wastes most of it. A good charger uses a voltage only a little higher, or a switching converter.
+
+The part that arrives: $\dfrac{4}{12}$: just the ratio of the voltages.
+
+When the battery gets fuller, its voltage rises, say to 4.4 V: the current falls to 1.9 A. So it slows down by itself a little.
+
+If the battery were connected the wrong way round: $\dfrac{16}{4} = 4$ A, double. The battery would be discharged quickly and get hot.
 
 ```remember
-**24 = 16 heat + 8 stored ✓.**
+$I = \dfrac{V - E}{R}$, then **E × I**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec1-q-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -35857,13 +39071,28 @@ Do not calculate resistances: there are none given. Use only this: what goes in 
 ', '**Answer: (C) 2.**
 
 ### The idea
-A wire is one point, however long and bent.
+A **node** is not a point in the drawing. It is a whole piece of wire, with all its corners and branches, up to the next element. An ideal wire has no resistance, so no voltage gets lost along it: every point of it is at the same height.
 
-### This question
-Top wire and bottom wire: two. The great trap is (A): corners counted.
+### This question, step by step
+1. The top wire, with all its corners: one node.
+2. The bottom wire: one node.
+3. **2 nodes**, option **(C)**.
+
+### Why not the others
+- **(A) 8** counts the corners. This is the main trap.
+- **(B) 4** is the number of **branches** (source and three resistors).
+- **(D) 5** has no base.
+
+Take a coloured pencil: start anywhere on the top wire and colour everything you can reach without passing through an element. That is one node. Take another colour for the next. The number of colours is the number of nodes.
+
+What does it mean here? Only two nodes: so all four elements have the same voltage: they are all in parallel. One single equation is enough: $n - 1 = 1$.
+
+Many difficult-looking drawings in GATE become simple in this way: crossing wires, long ways round. Draw it again: each node as a dot, each element between its two dots. Often a plain parallel circuit comes out.
+
+An element with both ends on the same colour is short-circuited and may be thrown out.
 
 ```remember
-**Colour each wire: number of colours = number of nodes.**
+One node = one **colour of wire**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -35871,13 +39100,28 @@ Top wire and bottom wire: two. The great trap is (A): corners counted.
 ', solution_md = '**Answer: (C) 2.**
 
 ### The idea
-A wire is one point, however long and bent.
+A **node** is not a point in the drawing. It is a whole piece of wire, with all its corners and branches, up to the next element. An ideal wire has no resistance, so no voltage gets lost along it: every point of it is at the same height.
 
-### This question
-Top wire and bottom wire: two. The great trap is (A): corners counted.
+### This question, step by step
+1. The top wire, with all its corners: one node.
+2. The bottom wire: one node.
+3. **2 nodes**, option **(C)**.
+
+### Why not the others
+- **(A) 8** counts the corners. This is the main trap.
+- **(B) 4** is the number of **branches** (source and three resistors).
+- **(D) 5** has no base.
+
+Take a coloured pencil: start anywhere on the top wire and colour everything you can reach without passing through an element. That is one node. Take another colour for the next. The number of colours is the number of nodes.
+
+What does it mean here? Only two nodes: so all four elements have the same voltage: they are all in parallel. One single equation is enough: $n - 1 = 1$.
+
+Many difficult-looking drawings in GATE become simple in this way: crossing wires, long ways round. Draw it again: each node as a dot, each element between its two dots. Often a plain parallel circuit comes out.
+
+An element with both ends on the same colour is short-circuited and may be thrown out.
 
 ```remember
-**Colour each wire: number of colours = number of nodes.**
+One node = one **colour of wire**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -35907,13 +39151,28 @@ Top wire and bottom wire: two. The great trap is (A): corners counted.
 ', '**Answer: (D) −3 A.**
 
 ### The idea
-Arrows as given, signs into the numbers.
+A junction cannot store charge. So what flows in must flow out at the same moment (**KCL**).
 
-### This question
-$3-2 = 4+i_4$ → −3. The great trap is (B): the minus of $i_2$ lost.
+The arrows are only agreed directions. A minus says: really the other way. Go by the arrows, keep the signs.
+
+### This question, step by step
+1. Arrows in: $3 + (-2) = 1$.
+2. Arrows out: $4 + i_4$.
+3. $i_4 = 1 - 4 = $ **−3 A**, option **(D)**.
+
+### Why not the others
+- **(B) 1** is $3 + 2 - 4$: the minus ignored. This is the main trap.
+- **(C) 3** has the size, but not the direction.
+- **(A) 9** adds all.
+
+In reality: branch 1 brings 3 A. Branch 2 takes 2 A away. Branch 3 takes 4 A away. So 6 A go out and only 3 come in. 3 A are missing: branch 4 brings them **in**. Its arrow points out, so the value is negative ✓.
+
+If you have an answer with a wrong sign among the options (as here +3 and −3), always do this second check in plain words. It takes ten seconds.
+
+In computer programs all currents are counted as "leaving". Then KCL is just: sum = 0: $-3 + 2 + 4 + i_4 = 0$ ✓.
 
 ```remember
-**Never turn an arrow and a sign at once.**
+Arrows in = arrows out, **signs stay**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -35921,13 +39180,28 @@ $3-2 = 4+i_4$ → −3. The great trap is (B): the minus of $i_2$ lost.
 ', solution_md = '**Answer: (D) −3 A.**
 
 ### The idea
-Arrows as given, signs into the numbers.
+A junction cannot store charge. So what flows in must flow out at the same moment (**KCL**).
 
-### This question
-$3-2 = 4+i_4$ → −3. The great trap is (B): the minus of $i_2$ lost.
+The arrows are only agreed directions. A minus says: really the other way. Go by the arrows, keep the signs.
+
+### This question, step by step
+1. Arrows in: $3 + (-2) = 1$.
+2. Arrows out: $4 + i_4$.
+3. $i_4 = 1 - 4 = $ **−3 A**, option **(D)**.
+
+### Why not the others
+- **(B) 1** is $3 + 2 - 4$: the minus ignored. This is the main trap.
+- **(C) 3** has the size, but not the direction.
+- **(A) 9** adds all.
+
+In reality: branch 1 brings 3 A. Branch 2 takes 2 A away. Branch 3 takes 4 A away. So 6 A go out and only 3 come in. 3 A are missing: branch 4 brings them **in**. Its arrow points out, so the value is negative ✓.
+
+If you have an answer with a wrong sign among the options (as here +3 and −3), always do this second check in plain words. It takes ten seconds.
+
+In computer programs all currents are counted as "leaving". Then KCL is just: sum = 0: $-3 + 2 + 4 + i_4 = 0$ ✓.
 
 ```remember
-**Never turn an arrow and a sign at once.**
+Arrows in = arrows out, **signs stay**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -35957,13 +39231,30 @@ $3-2 = 4+i_4$ → −3. The great trap is (B): the minus of $i_2$ lost.
 ', '**Answer: (A) 3 A from network 2 to network 1.**
 
 ### The idea
-KCL also holds for a whole network in a bag.
+KCL holds not only for a point, but also for a whole part of a circuit. Draw a bag round network 1. Charge cannot collect inside. What goes out through the wires must come back in.
 
-### This question
-5 out, 2 back: 3 more must come back. The great trap is (B).
+### This question, step by step
+1. Out of the bag: 5 A. Into the bag: 2 A.
+2. 3 A are missing on the way in.
+3. Wire 3 carries **3 A from network 2 to network 1**, option **(A)**.
+
+### Why not the others
+- **(B)** right size, wrong direction. This is the main trap.
+- **(C) 7** adds instead of subtracting.
+- **(D)** zero would need equal currents in the two others.
+
+What is inside the bag does not matter at all: ten resistors or a whole town.
+
+The well-known special cases:
+
+- **two** wires between two parts: the same current in both, there and back.
+- **one** wire: no current at all. So a single wire between two circuits carries nothing. This is a trap in many drawings: a resistor in such a wire has 0 V.
+- three-phase without neutral: the three line currents add up to zero.
+
+An RCCB at home uses this: it compares the current in phase and neutral. If they differ, something flows through a person to earth: it trips.
 
 ```remember
-**Only one wire between two parts: no current in it.**
+Bag round a part: **in = out**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -35971,13 +39262,30 @@ KCL also holds for a whole network in a bag.
 ', solution_md = '**Answer: (A) 3 A from network 2 to network 1.**
 
 ### The idea
-KCL also holds for a whole network in a bag.
+KCL holds not only for a point, but also for a whole part of a circuit. Draw a bag round network 1. Charge cannot collect inside. What goes out through the wires must come back in.
 
-### This question
-5 out, 2 back: 3 more must come back. The great trap is (B).
+### This question, step by step
+1. Out of the bag: 5 A. Into the bag: 2 A.
+2. 3 A are missing on the way in.
+3. Wire 3 carries **3 A from network 2 to network 1**, option **(A)**.
+
+### Why not the others
+- **(B)** right size, wrong direction. This is the main trap.
+- **(C) 7** adds instead of subtracting.
+- **(D)** zero would need equal currents in the two others.
+
+What is inside the bag does not matter at all: ten resistors or a whole town.
+
+The well-known special cases:
+
+- **two** wires between two parts: the same current in both, there and back.
+- **one** wire: no current at all. So a single wire between two circuits carries nothing. This is a trap in many drawings: a resistor in such a wire has 0 V.
+- three-phase without neutral: the three line currents add up to zero.
+
+An RCCB at home uses this: it compares the current in phase and neutral. If they differ, something flows through a person to earth: it trips.
 
 ```remember
-**Only one wire between two parts: no current in it.**
+Bag round a part: **in = out**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36007,13 +39315,28 @@ KCL also holds for a whole network in a bag.
 ', '**Answer: (B) 10 V.**
 
 ### The idea
-The drops use up the source.
+Voltage is like height. Go once round a loop and you are back at the starting height. So all ups and downs together are zero (**KVL**).
 
-### This question
-$30-20$. The great trap is (D): the sum of the two.
+### This question, step by step
+1. Up: 30 V.
+2. Down so far: $12 + 8 = 20$ V.
+3. Left: **10 V**, option **(B)**.
+
+### Why not the others
+- **(D) 20** is what the two others take. This is the main trap.
+- **(A) 50** adds everything.
+- **(C) 4** is $12 - 8$.
+
+If the elements are resistors and the current is 2 A: 6, 4 and 5 Ω. Together 15 Ω: $\dfrac{30}{2}$ ✓.
+
+What if one of them were a battery being charged? Then its voltage also counts as "down". If it helped the source, it would count as "up", and the third element would get more: with the 12 V helping: $30 + 12 - 8 = 34$ V. So one has to know what is a drop and what is a rise. Here all are called drops.
+
+How to walk safely: choose a direction. Passing an element from + to −: down. From − to +: up. The kind of element does not matter, only the signs that one meets first.
+
+Voltmeter test: measure all four voltages. The largest is the sum of the other three.
 
 ```remember
-**Rises = drops.**
+Third drop = source − **the others**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36021,13 +39344,28 @@ $30-20$. The great trap is (D): the sum of the two.
 ', solution_md = '**Answer: (B) 10 V.**
 
 ### The idea
-The drops use up the source.
+Voltage is like height. Go once round a loop and you are back at the starting height. So all ups and downs together are zero (**KVL**).
 
-### This question
-$30-20$. The great trap is (D): the sum of the two.
+### This question, step by step
+1. Up: 30 V.
+2. Down so far: $12 + 8 = 20$ V.
+3. Left: **10 V**, option **(B)**.
+
+### Why not the others
+- **(D) 20** is what the two others take. This is the main trap.
+- **(A) 50** adds everything.
+- **(C) 4** is $12 - 8$.
+
+If the elements are resistors and the current is 2 A: 6, 4 and 5 Ω. Together 15 Ω: $\dfrac{30}{2}$ ✓.
+
+What if one of them were a battery being charged? Then its voltage also counts as "down". If it helped the source, it would count as "up", and the third element would get more: with the 12 V helping: $30 + 12 - 8 = 34$ V. So one has to know what is a drop and what is a rise. Here all are called drops.
+
+How to walk safely: choose a direction. Passing an element from + to −: down. From − to +: up. The kind of element does not matter, only the signs that one meets first.
+
+Voltmeter test: measure all four voltages. The largest is the sum of the other three.
 
 ```remember
-**Rises = drops.**
+Third drop = source − **the others**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36057,13 +39395,31 @@ $30-20$. The great trap is (D): the sum of the two.
 ', '**Answer: (D) −15 V.**
 
 ### The idea
-First letter minus second.
+$V_{QP}$ asks: how high is Q, seen from P? So first letter minus second.
 
-### This question
-$-6-9 = -15$. The great trap is (A): that is $V_{PQ}$.
+```formula
+$$V_{QP} = V_Q - V_P$$
+```
+
+### This question, step by step
+1. $-6 - 9 = $ **−15 V**, option **(D)**.
+
+### Why not the others
+- **(A) +15** is $V_{PQ}$. This is the main trap: the size is clear, the order is overlooked.
+- **(B) 3** and **(C) −3** lose the minus of the −6.
+
+A picture: P is the balcony, 9 m above the street. Q is the bottom of the well, 6 m below. From the balcony (P) the well (Q) is 15 m **lower**: −15 ✓.
+
+The words help: "Q with respect to P": P is where I stand. Q is where I look.
+
+Always: $V_{QP} = -V_{PQ}$. Turning the two leads of a voltmeter turns the sign of the display.
+
+If a resistor of 5 Ω joins the two points: the current flows from the higher to the lower: from P to Q, 3 A. And $V_{QP}$ is negative: so no current from Q to P. The sign fits ✓.
+
+Line voltages in three-phase systems follow the same rule: $V_{RY} = V_R - V_Y$. A mistake in the order turns the angle by 180°.
 
 ```remember
-**Swap the letters: swap the sign.**
+First letter **minus** second. "With respect to" = second.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36071,13 +39427,31 @@ $-6-9 = -15$. The great trap is (A): that is $V_{PQ}$.
 ', solution_md = '**Answer: (D) −15 V.**
 
 ### The idea
-First letter minus second.
+$V_{QP}$ asks: how high is Q, seen from P? So first letter minus second.
 
-### This question
-$-6-9 = -15$. The great trap is (A): that is $V_{PQ}$.
+```formula
+$$V_{QP} = V_Q - V_P$$
+```
+
+### This question, step by step
+1. $-6 - 9 = $ **−15 V**, option **(D)**.
+
+### Why not the others
+- **(A) +15** is $V_{PQ}$. This is the main trap: the size is clear, the order is overlooked.
+- **(B) 3** and **(C) −3** lose the minus of the −6.
+
+A picture: P is the balcony, 9 m above the street. Q is the bottom of the well, 6 m below. From the balcony (P) the well (Q) is 15 m **lower**: −15 ✓.
+
+The words help: "Q with respect to P": P is where I stand. Q is where I look.
+
+Always: $V_{QP} = -V_{PQ}$. Turning the two leads of a voltmeter turns the sign of the display.
+
+If a resistor of 5 Ω joins the two points: the current flows from the higher to the lower: from P to Q, 3 A. And $V_{QP}$ is negative: so no current from Q to P. The sign fits ✓.
+
+Line voltages in three-phase systems follow the same rule: $V_{RY} = V_R - V_Y$. A mistake in the order turns the angle by 180°.
 
 ```remember
-**Swap the letters: swap the sign.**
+First letter **minus** second. "With respect to" = second.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36107,13 +39481,33 @@ $-6-9 = -15$. The great trap is (A): that is $V_{PQ}$.
 ', '**Answer: (B) 3.**
 
 ### The idea
-A tree joining all nodes has n − 1 branches and no loop. Each further branch closes one loop.
+How many equations does a circuit need? With b branches and n nodes:
 
-### This question
-$6-3 = 3$. The great trap is (C): the nodes.
+```formula
+KCL: $n - 1$, KVL: $b - n + 1$, together b
+```
+
+The last node gives nothing new: if the accounts of all others are right, its account is right too.
+
+### This question, step by step
+1. $b - n + 1 = 6 - 4 + 1 = $ **3**, option **(B)**.
+
+### Why not the others
+- **(A) 2** forgets the +1. This is the main trap.
+- **(C) 4** is the number of nodes, **(D) 6** the number of branches.
+
+Here KCL also gives 3. Together 6: as many as there are unknown branch currents ✓. Always test: KCL + KVL = b.
+
+Where does $b - n + 1$ come from? Think of the nodes as towns and the branches as roads. To connect 4 towns one needs 3 roads (a **tree**). This makes no loop. Each further road closes exactly one new loop. $6 - 3 = 3$ loops.
+
+In a flat drawing it is still easier: count the **windows** (meshes). 3 windows, 3 equations.
+
+Which method is shorter? Nodes: $n - 1 = 3$ equations. Meshes: also 3. Here a tie. A Wheatstone bridge with its supply is just this case: 6 branches, 4 nodes.
+
+In GATE the same is asked with other words: "number of links", "rank of the tie-set matrix" (3), "rank of the incidence matrix" (n − 1 = 3).
 
 ```remember
-**KCL: n − 1. KVL: b − n + 1. Together b.**
+Meshes = **b − n + 1**: count the windows.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36121,13 +39515,33 @@ $6-3 = 3$. The great trap is (C): the nodes.
 ', solution_md = '**Answer: (B) 3.**
 
 ### The idea
-A tree joining all nodes has n − 1 branches and no loop. Each further branch closes one loop.
+How many equations does a circuit need? With b branches and n nodes:
 
-### This question
-$6-3 = 3$. The great trap is (C): the nodes.
+```formula
+KCL: $n - 1$, KVL: $b - n + 1$, together b
+```
+
+The last node gives nothing new: if the accounts of all others are right, its account is right too.
+
+### This question, step by step
+1. $b - n + 1 = 6 - 4 + 1 = $ **3**, option **(B)**.
+
+### Why not the others
+- **(A) 2** forgets the +1. This is the main trap.
+- **(C) 4** is the number of nodes, **(D) 6** the number of branches.
+
+Here KCL also gives 3. Together 6: as many as there are unknown branch currents ✓. Always test: KCL + KVL = b.
+
+Where does $b - n + 1$ come from? Think of the nodes as towns and the branches as roads. To connect 4 towns one needs 3 roads (a **tree**). This makes no loop. Each further road closes exactly one new loop. $6 - 3 = 3$ loops.
+
+In a flat drawing it is still easier: count the **windows** (meshes). 3 windows, 3 equations.
+
+Which method is shorter? Nodes: $n - 1 = 3$ equations. Meshes: also 3. Here a tie. A Wheatstone bridge with its supply is just this case: 6 branches, 4 nodes.
+
+In GATE the same is asked with other words: "number of links", "rank of the tie-set matrix" (3), "rank of the incidence matrix" (n − 1 = 3).
 
 ```remember
-**KCL: n − 1. KVL: b − n + 1. Together b.**
+Meshes = **b − n + 1**: count the windows.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36157,13 +39571,29 @@ $6-3 = 3$. The great trap is (C): the nodes.
 ', '**Answer: (A) 7 A.**
 
 ### The idea
-A voltage source gives as much current as is asked: add up the branches.
+An ideal voltage source gives its 10 V, whatever happens. How much current it has to deliver is decided by the loads. One finds it with KCL.
 
-### This question
-$2+5 = 7$. The great trap is (B): both in series.
+### This question, step by step
+1. $\dfrac{10}{5} = 2$ A, $\dfrac{10}{2} = 5$ A.
+2. Together: **7 A**, option **(A)**.
+
+### Why not the others
+- **(B) 1.43** is $\dfrac{10}{7}$: series. This is the main trap.
+- **(D) 2** only the 5 Ω.
+- **(C) 3.5** divides 7 by 2.
+
+Test: $5 \parallel 2 = \dfrac{10}{7}$ Ω. $\dfrac{10}{10/7} = 7$ ✓.
+
+One can never find the current of a voltage source from the source itself. There is no "V = IR" for it. This is why nodal analysis has a small problem with voltage sources: their current is an additional unknown (supernode).
+
+With a third load of 10 Ω: 1 A more, 8 A. The first two notice nothing.
+
+A real source has some resistance inside. Then each new load lowers the voltage a little for all: you see it when the fridge starts and the lamp blinks.
+
+Power: $10\times7 = 70$ W: 20 + 50 ✓.
 
 ```remember
-**V source: its current by KCL.**
+Current of a voltage source: **KCL**. Voltage of a current source: **KVL**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36171,13 +39601,29 @@ $2+5 = 7$. The great trap is (B): both in series.
 ', solution_md = '**Answer: (A) 7 A.**
 
 ### The idea
-A voltage source gives as much current as is asked: add up the branches.
+An ideal voltage source gives its 10 V, whatever happens. How much current it has to deliver is decided by the loads. One finds it with KCL.
 
-### This question
-$2+5 = 7$. The great trap is (B): both in series.
+### This question, step by step
+1. $\dfrac{10}{5} = 2$ A, $\dfrac{10}{2} = 5$ A.
+2. Together: **7 A**, option **(A)**.
+
+### Why not the others
+- **(B) 1.43** is $\dfrac{10}{7}$: series. This is the main trap.
+- **(D) 2** only the 5 Ω.
+- **(C) 3.5** divides 7 by 2.
+
+Test: $5 \parallel 2 = \dfrac{10}{7}$ Ω. $\dfrac{10}{10/7} = 7$ ✓.
+
+One can never find the current of a voltage source from the source itself. There is no "V = IR" for it. This is why nodal analysis has a small problem with voltage sources: their current is an additional unknown (supernode).
+
+With a third load of 10 Ω: 1 A more, 8 A. The first two notice nothing.
+
+A real source has some resistance inside. Then each new load lowers the voltage a little for all: you see it when the fridge starts and the lamp blinks.
+
+Power: $10\times7 = 70$ W: 20 + 50 ✓.
 
 ```remember
-**V source: its current by KCL.**
+Current of a voltage source: **KCL**. Voltage of a current source: **KVL**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36207,13 +39653,27 @@ $2+5 = 7$. The great trap is (B): both in series.
 ', '**Answer: (C) 18 V.**
 
 ### The idea
-A current source takes whatever voltage is needed.
+An ideal current source gives its 3 A, whatever happens. How much voltage it needs for this is decided by what it has to push through. One finds it with KVL.
 
-### This question
-$12+6 = 18$. The great trap is (A): the battery helping; but here the current goes into plus.
+### This question, step by step
+1. Resistor: $3\times4 = 12$ V.
+2. Battery, current in at +: it works against: 6 V.
+3. Together: $12 + 6 = $ **18 V**, option **(C)**.
+
+### Why not the others
+- **(B) 12** forgets the battery. **(A) 6** forgets the resistor.
+- **(D) 2** has no base; $12 - 6 = 6$ would be the battery turned round. The main trap is this sign: does the battery help or hinder?
+
+The test: current **into** the + means charging: the battery takes energy. So it is a load, like the resistor. Loads are added.
+
+Powers: source $18\times3 = 54$ W. Resistor 36 W. Battery 18 W. $36 + 18 = 54$ ✓.
+
+If the battery were turned round, it would help: the source needs only 6 V.
+
+This is the usual way of charging: constant current. When the battery gets fuller (say 7 V), the charger simply raises its voltage to 19 V, and the 3 A stay.
 
 ```remember
-**I source: its voltage by KVL.**
+Current source: its voltage = **all that is in the way**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36221,13 +39681,27 @@ $12+6 = 18$. The great trap is (A): the battery helping; but here the current go
 ', solution_md = '**Answer: (C) 18 V.**
 
 ### The idea
-A current source takes whatever voltage is needed.
+An ideal current source gives its 3 A, whatever happens. How much voltage it needs for this is decided by what it has to push through. One finds it with KVL.
 
-### This question
-$12+6 = 18$. The great trap is (A): the battery helping; but here the current goes into plus.
+### This question, step by step
+1. Resistor: $3\times4 = 12$ V.
+2. Battery, current in at +: it works against: 6 V.
+3. Together: $12 + 6 = $ **18 V**, option **(C)**.
+
+### Why not the others
+- **(B) 12** forgets the battery. **(A) 6** forgets the resistor.
+- **(D) 2** has no base; $12 - 6 = 6$ would be the battery turned round. The main trap is this sign: does the battery help or hinder?
+
+The test: current **into** the + means charging: the battery takes energy. So it is a load, like the resistor. Loads are added.
+
+Powers: source $18\times3 = 54$ W. Resistor 36 W. Battery 18 W. $36 + 18 = 54$ ✓.
+
+If the battery were turned round, it would help: the source needs only 6 V.
+
+This is the usual way of charging: constant current. When the battery gets fuller (say 7 V), the charger simply raises its voltage to 19 V, and the 3 A stay.
 
 ```remember
-**I source: its voltage by KVL.**
+Current source: its voltage = **all that is in the way**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36257,13 +39731,29 @@ $12+6 = 18$. The great trap is (A): the battery helping; but here the current go
 ', '**Answer: (D) 4 A.**
 
 ### The idea
-A voltage 3i that opposes i behaves just like 3 Ω.
+A **dependent source** gets its value from a voltage or a current somewhere else in the circuit. It is the model of an amplifier: a small signal here controls a large one there. Unit of the gain = (what comes out) ÷ (what controls).
 
-### This question
-$\dfrac{20}{5} = 4$. The great trap is (A): the controlled source left out.
+Here it is a voltage that grows with the current and works against it. A thing whose voltage is proportional to its own current: that is just a **resistor**.
+
+### This question, step by step
+1. KVL: $20 = 2i + 3i$.
+2. $5i = 20$: $i = $ **4 A**, option **(D)**.
+
+### Why not the others
+- **(A) 10** ignores the dependent source. This is the main trap.
+- **(B) 6.67** is $\dfrac{20}{3}$: only the dependent one.
+- **(C) 2** has a slip.
+
+So the source "3i" acts like a resistor of 3 Ω. It even absorbs: $3\times4\times4 = 48$ W. The resistor takes 32 W. Together 80 W = $20\times4$ ✓.
+
+What if it **helped** the current? Then $20 = 2i - 3i = -i$: $i = -20$ A. Like a **negative** resistance of −3 Ω. The current even turns round! Such strange results are possible only with dependent sources.
+
+The rule: treat it like a normal source when writing KVL, then replace its value by the control quantity, and bring everything with i to one side.
+
+A dc series motor behaves a bit like this: its back emf grows with the current.
 
 ```remember
-**Controlled by its own current: a resistor.**
+Voltage ∝ own current: acts as a **resistor**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36271,13 +39761,29 @@ $\dfrac{20}{5} = 4$. The great trap is (A): the controlled source left out.
 ', solution_md = '**Answer: (D) 4 A.**
 
 ### The idea
-A voltage 3i that opposes i behaves just like 3 Ω.
+A **dependent source** gets its value from a voltage or a current somewhere else in the circuit. It is the model of an amplifier: a small signal here controls a large one there. Unit of the gain = (what comes out) ÷ (what controls).
 
-### This question
-$\dfrac{20}{5} = 4$. The great trap is (A): the controlled source left out.
+Here it is a voltage that grows with the current and works against it. A thing whose voltage is proportional to its own current: that is just a **resistor**.
+
+### This question, step by step
+1. KVL: $20 = 2i + 3i$.
+2. $5i = 20$: $i = $ **4 A**, option **(D)**.
+
+### Why not the others
+- **(A) 10** ignores the dependent source. This is the main trap.
+- **(B) 6.67** is $\dfrac{20}{3}$: only the dependent one.
+- **(C) 2** has a slip.
+
+So the source "3i" acts like a resistor of 3 Ω. It even absorbs: $3\times4\times4 = 48$ W. The resistor takes 32 W. Together 80 W = $20\times4$ ✓.
+
+What if it **helped** the current? Then $20 = 2i - 3i = -i$: $i = -20$ A. Like a **negative** resistance of −3 Ω. The current even turns round! Such strange results are possible only with dependent sources.
+
+The rule: treat it like a normal source when writing KVL, then replace its value by the control quantity, and bring everything with i to one side.
+
+A dc series motor behaves a bit like this: its back emf grows with the current.
 
 ```remember
-**Controlled by its own current: a resistor.**
+Voltage ∝ own current: acts as a **resistor**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36307,13 +39813,30 @@ $\dfrac{20}{5} = 4$. The great trap is (A): the controlled source left out.
 ', '**Answer: (C) 4.71 Ω.**
 
 ### The idea
-Only the 3 has a partner. The other two stay in series.
+Look at which part is really side by side with which. The 4 Ω lies beside the 3 Ω **only**. So first this pair, then the chain.
 
-### This question
-$\dfrac{12}{7} = 1.71$; $+3$. Without a calculation: between 3 and 6 lies only (C). The great trap is (D): only the pair.
+### This question, step by step
+1. $3 \parallel 4 = \dfrac{12}{7} = 1.71$ Ω.
+2. $1 + 2 + 1.71 = $ **4.71 Ω**, option **(C)**.
+
+### Why not the others
+- **(A) 10** adds all four.
+- **(D) 1.71** stops after the pair. This is the main trap.
+- **(B) 6** is the chain without the 4 Ω.
+
+Without a calculator: before: 6 Ω. An additional way can only make it smaller. The first two stay: more than 3. So between 3 and 6: only 4.71 ✓.
+
+And if the 4 Ω were beside the **whole** chain: $6 \parallel 4 = 2.4$ Ω. The words "in parallel with the 3 Ω only" decide. In a drawing one looks at the ends: both ends of the 4 Ω must sit on the ends of the 3 Ω.
+
+Two rules that are always true:
+
+- one more resistor in **series**: the total gets larger
+- one more in **parallel**: the total gets smaller
+
+With these two alone half of the options usually fall.
 
 ```remember
-**The pair first.**
+First the pair, then the chain. **Estimate** first.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36321,13 +39844,30 @@ $\dfrac{12}{7} = 1.71$; $+3$. Without a calculation: between 3 and 6 lies only (
 ', solution_md = '**Answer: (C) 4.71 Ω.**
 
 ### The idea
-Only the 3 has a partner. The other two stay in series.
+Look at which part is really side by side with which. The 4 Ω lies beside the 3 Ω **only**. So first this pair, then the chain.
 
-### This question
-$\dfrac{12}{7} = 1.71$; $+3$. Without a calculation: between 3 and 6 lies only (C). The great trap is (D): only the pair.
+### This question, step by step
+1. $3 \parallel 4 = \dfrac{12}{7} = 1.71$ Ω.
+2. $1 + 2 + 1.71 = $ **4.71 Ω**, option **(C)**.
+
+### Why not the others
+- **(A) 10** adds all four.
+- **(D) 1.71** stops after the pair. This is the main trap.
+- **(B) 6** is the chain without the 4 Ω.
+
+Without a calculator: before: 6 Ω. An additional way can only make it smaller. The first two stay: more than 3. So between 3 and 6: only 4.71 ✓.
+
+And if the 4 Ω were beside the **whole** chain: $6 \parallel 4 = 2.4$ Ω. The words "in parallel with the 3 Ω only" decide. In a drawing one looks at the ends: both ends of the 4 Ω must sit on the ends of the 3 Ω.
+
+Two rules that are always true:
+
+- one more resistor in **series**: the total gets larger
+- one more in **parallel**: the total gets smaller
+
+With these two alone half of the options usually fall.
 
 ```remember
-**The pair first.**
+First the pair, then the chain. **Estimate** first.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36357,13 +39897,25 @@ $\dfrac{12}{7} = 1.71$; $+3$. Without a calculation: between 3 and 6 lies only (
 ', '**Answer: (A) 2.4 Ω.**
 
 ### The idea
-Each further way helps the current: the total falls below the smallest.
+Each resistor in parallel is one more way. More ways, less resistance. So the total must be **below the smallest** one: the best way alone gives 3 Ω, all others help.
 
-### This question
-Only 2.4. The great trap is (B): that would need the others to be missing.
+### This question, step by step
+1. Below 3 Ω: only 2.4. Option **(A)**.
+
+### Why not the others
+- **(B) 3** would need all others to be infinitely large. This is the main trap: "is at least as small".
+- **(C) 3.6** and **(D) 12** are above.
+
+Example for 2.4: 3 Ω beside 12 Ω: $\dfrac{36}{15} = 2.4$ ✓. So it is really possible.
+
+How far down can it go? With n resistors, of which 3 Ω is the smallest: not below $\dfrac3n$. With two: between 1.5 and 3. With three: between 1 and 3. This gives a range for each parallel circuit. If all are equal, one gets the lower end.
+
+For two resistors one can say more: the result lies between half of the smaller one and the smaller one. $3 \parallel 100$: 2.91, nearly 3. The large one hardly matters. In practice: if one resistor is ten times larger than the other, one may forget it (error below 10%).
+
+At a cash desk: a second desk opens, even a slow one: the queue gets faster, never slower.
 
 ```remember
-**Parallel: less than the smallest.**
+Parallel: **R/n ≤ total < smallest**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36371,13 +39923,25 @@ Only 2.4. The great trap is (B): that would need the others to be missing.
 ', solution_md = '**Answer: (A) 2.4 Ω.**
 
 ### The idea
-Each further way helps the current: the total falls below the smallest.
+Each resistor in parallel is one more way. More ways, less resistance. So the total must be **below the smallest** one: the best way alone gives 3 Ω, all others help.
 
-### This question
-Only 2.4. The great trap is (B): that would need the others to be missing.
+### This question, step by step
+1. Below 3 Ω: only 2.4. Option **(A)**.
+
+### Why not the others
+- **(B) 3** would need all others to be infinitely large. This is the main trap: "is at least as small".
+- **(C) 3.6** and **(D) 12** are above.
+
+Example for 2.4: 3 Ω beside 12 Ω: $\dfrac{36}{15} = 2.4$ ✓. So it is really possible.
+
+How far down can it go? With n resistors, of which 3 Ω is the smallest: not below $\dfrac3n$. With two: between 1.5 and 3. With three: between 1 and 3. This gives a range for each parallel circuit. If all are equal, one gets the lower end.
+
+For two resistors one can say more: the result lies between half of the smaller one and the smaller one. $3 \parallel 100$: 2.91, nearly 3. The large one hardly matters. In practice: if one resistor is ten times larger than the other, one may forget it (error below 10%).
+
+At a cash desk: a second desk opens, even a slow one: the queue gets faster, never slower.
 
 ```remember
-**Parallel: less than the smallest.**
+Parallel: **R/n ≤ total < smallest**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36407,13 +39971,30 @@ Only 2.4. The great trap is (B): that would need the others to be missing.
 ', '**Answer: (D) 2 Ω.**
 
 ### The idea
-Eight equal ways: an eighth.
+Eight equal ways side by side: the current divides into eight equal parts. So with the same voltage eight times as much flows: the resistance is one eighth.
 
-### This question
-$\dfrac{16}8$. The great trap is (A): series.
+```formula
+$$R_{total} = \frac Rn$$
+```
+
+### This question, step by step
+1. $\dfrac{16}{8} = $ **2 Ω**, option **(D)**.
+
+### Why not the others
+- **(A) 128** is series: 16 × 8. This is the main trap.
+- **(C) 4** divides by 4.
+- **(B) 16** no change.
+
+One can also halve again and again: 2 of them: 8 Ω. 4 of them: 4 Ω. 8: 2 Ω ✓.
+
+For what is it done? One resistor of 2 Ω that stands 8 W can be made from eight of 16 Ω with 1 W each. The heat spreads over eight parts. The same with eight in series: also eight times the power. So any way of connecting n equal resistors evenly stands n times the power.
+
+A mixed way: 4 in series, 4 such rows in parallel: $4R/4 = R$. The resistance is that of a single one, the power 16 times. A nice trick when only one value is in the drawer.
+
+Capacitors: eight of 16 µF in parallel: 128 µF.
 
 ```remember
-**R/n.**
+n equal ones: **R/n** in parallel, **nR** in series.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36421,13 +40002,30 @@ $\dfrac{16}8$. The great trap is (A): series.
 ', solution_md = '**Answer: (D) 2 Ω.**
 
 ### The idea
-Eight equal ways: an eighth.
+Eight equal ways side by side: the current divides into eight equal parts. So with the same voltage eight times as much flows: the resistance is one eighth.
 
-### This question
-$\dfrac{16}8$. The great trap is (A): series.
+```formula
+$$R_{total} = \frac Rn$$
+```
+
+### This question, step by step
+1. $\dfrac{16}{8} = $ **2 Ω**, option **(D)**.
+
+### Why not the others
+- **(A) 128** is series: 16 × 8. This is the main trap.
+- **(C) 4** divides by 4.
+- **(B) 16** no change.
+
+One can also halve again and again: 2 of them: 8 Ω. 4 of them: 4 Ω. 8: 2 Ω ✓.
+
+For what is it done? One resistor of 2 Ω that stands 8 W can be made from eight of 16 Ω with 1 W each. The heat spreads over eight parts. The same with eight in series: also eight times the power. So any way of connecting n equal resistors evenly stands n times the power.
+
+A mixed way: 4 in series, 4 such rows in parallel: $4R/4 = R$. The resistance is that of a single one, the power 16 times. A nice trick when only one value is in the drawer.
+
+Capacitors: eight of 16 µF in parallel: 128 µF.
 
 ```remember
-**R/n.**
+n equal ones: **R/n** in parallel, **nR** in series.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36457,13 +40055,27 @@ $\dfrac{16}8$. The great trap is (A): series.
 ', '**Answer: (B) 6 Ω.**
 
 ### The idea
-A bare wire beside a resistor: all the current takes the wire.
+A plain wire beside a resistor: the current has the choice between 3 Ω and 0 Ω. All of it takes the wire. The resistor has no voltage across it, so no current. It is **shorted**: as if it were not there.
 
-### This question
-Only the 6 remains. The great traps: (A) 9 and (C)/(D): the 3 counted.
+### This question, step by step
+1. $3 \parallel 0 = 0$.
+2. $6 + 0 = $ **6 Ω**, option **(B)**.
+
+### Why not the others
+- **(A) 9** ignores the wire. This is the main trap.
+- **(D) 2** is $6 \parallel 3$.
+- **(C) 8** is $6 + 2$.
+
+By colours: the wire joins X and B to one node. The 3 Ω has both ends on the same colour: throw it out.
+
+In exam drawings the wire is hidden: it runs in a wide loop round the outside. So always follow each wire before calculating. "Is there an element with both ends on the same wire?" This question should come first.
+
+The opposite is an **open** end: a resistor of which one end hangs in the air carries nothing as well. It is also thrown out. (There the voltage across the gap can be large, but across the resistor it is zero.)
+
+What happens in reality with a short circuit across the supply? Then the current is limited only by the wires: the fuse must act.
 
 ```remember
-**Both ends on one node: the element is dead.**
+Both ends on one wire: **out**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36471,13 +40083,27 @@ Only the 6 remains. The great traps: (A) 9 and (C)/(D): the 3 counted.
 ', solution_md = '**Answer: (B) 6 Ω.**
 
 ### The idea
-A bare wire beside a resistor: all the current takes the wire.
+A plain wire beside a resistor: the current has the choice between 3 Ω and 0 Ω. All of it takes the wire. The resistor has no voltage across it, so no current. It is **shorted**: as if it were not there.
 
-### This question
-Only the 6 remains. The great traps: (A) 9 and (C)/(D): the 3 counted.
+### This question, step by step
+1. $3 \parallel 0 = 0$.
+2. $6 + 0 = $ **6 Ω**, option **(B)**.
+
+### Why not the others
+- **(A) 9** ignores the wire. This is the main trap.
+- **(D) 2** is $6 \parallel 3$.
+- **(C) 8** is $6 + 2$.
+
+By colours: the wire joins X and B to one node. The 3 Ω has both ends on the same colour: throw it out.
+
+In exam drawings the wire is hidden: it runs in a wide loop round the outside. So always follow each wire before calculating. "Is there an element with both ends on the same wire?" This question should come first.
+
+The opposite is an **open** end: a resistor of which one end hangs in the air carries nothing as well. It is also thrown out. (There the voltage across the gap can be large, but across the resistor it is zero.)
+
+What happens in reality with a short circuit across the supply? Then the current is limited only by the wires: the fuse must act.
 
 ```remember
-**Both ends on one node: the element is dead.**
+Both ends on one wire: **out**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36507,13 +40133,31 @@ Only the 6 remains. The great traps: (A) 9 and (C)/(D): the 3 counted.
 ', '**Answer: (B) 6 W.**
 
 ### The idea
-Same voltage: the larger resistor lets less current through and heats less.
+- In series all share the same **current**: P = I²R, power in proportion to R.
+- In parallel all share the same **voltage**: P = V²/R, power in inverse proportion to R.
 
-### This question
-A third: 6. The great trap is (A): as in series.
+### This question, step by step
+1. Parallel: same voltage.
+2. 6 Ω is three times 2 Ω: a third of the power.
+3. $\dfrac{18}{3} = $ **6 W**, option **(B)**.
+
+### Why not the others
+- **(A) 54** multiplies by 3: this would be for series. This is the main trap.
+- **(C) 18** the same.
+- **(D) 3** has a slip.
+
+Test: $V^2 = PR = 18\times2 = 36$, V = 6 V. $\dfrac{36}{6} = 6$ W ✓. The voltage itself is not needed.
+
+By sense: the easier way (2 Ω) carries more current at the same voltage: so it works harder.
+
+The total: 24 W. From the source: $6\text{ V}\times4\text{ A} = 24$ ✓.
+
+A question behind it: if both were in series with the same source of 6 V? Current $\frac{6}{8}$ A, powers 1.125 and 3.375 W: now the 6 Ω takes more. And the total is much smaller.
+
+So with power ratios: first ask "what do they share?" Voltage: turned round. Current: straight.
 
 ```remember
-**Parallel: P ∝ 1/R.**
+Parallel: P **inverse** to R.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36521,13 +40165,31 @@ A third: 6. The great trap is (A): as in series.
 ', solution_md = '**Answer: (B) 6 W.**
 
 ### The idea
-Same voltage: the larger resistor lets less current through and heats less.
+- In series all share the same **current**: P = I²R, power in proportion to R.
+- In parallel all share the same **voltage**: P = V²/R, power in inverse proportion to R.
 
-### This question
-A third: 6. The great trap is (A): as in series.
+### This question, step by step
+1. Parallel: same voltage.
+2. 6 Ω is three times 2 Ω: a third of the power.
+3. $\dfrac{18}{3} = $ **6 W**, option **(B)**.
+
+### Why not the others
+- **(A) 54** multiplies by 3: this would be for series. This is the main trap.
+- **(C) 18** the same.
+- **(D) 3** has a slip.
+
+Test: $V^2 = PR = 18\times2 = 36$, V = 6 V. $\dfrac{36}{6} = 6$ W ✓. The voltage itself is not needed.
+
+By sense: the easier way (2 Ω) carries more current at the same voltage: so it works harder.
+
+The total: 24 W. From the source: $6\text{ V}\times4\text{ A} = 24$ ✓.
+
+A question behind it: if both were in series with the same source of 6 V? Current $\frac{6}{8}$ A, powers 1.125 and 3.375 W: now the 6 Ω takes more. And the total is much smaller.
+
+So with power ratios: first ask "what do they share?" Voltage: turned round. Current: straight.
 
 ```remember
-**Parallel: P ∝ 1/R.**
+Parallel: P **inverse** to R.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36557,13 +40219,27 @@ A third: 6. The great trap is (A): as in series.
 ', '**Answer: (A) 4 A.**
 
 ### The idea
-An ideal source holds 12 V whatever else hangs on it.
+An ideal voltage source holds its 12 V, whatever one connects to it. So each load lives its own life. A new neighbour changes nothing.
 
-### This question
-$\dfrac{12}{3} = 4$. The great trap is (D): the source''s whole current.
+### This question, step by step
+1. Load: still 12 V.
+2. $\dfrac{12}{3} = $ **4 A**, option **(A)**.
+
+### Why not the others
+- **(D) 6.4** is the total: $4 + 2.4$. This is the main trap: the **source** current has changed, not the load current.
+- **(C) 2.4** is the current of the new resistor.
+- **(B) 1.5** takes them in series: $\dfrac{12}{8}$.
+
+This leads to a very useful rule: whatever lies **directly** across an ideal voltage source may be erased, if one is only interested in the rest. In GATE such resistors are put in as distraction.
+
+The twin rule: whatever is in **series** with an ideal current source may be erased.
+
+Careful: if one is asked for the current or power of the **source**, one must count the erased one again.
+
+With a real source it would be different: 0.5 Ω inside: before: $\dfrac{12}{3.5} = 3.43$ A. After: the terminal voltage falls to 9.47 V and the load gets 3.16 A.
 
 ```remember
-**Your fan does not slow down when the neighbour switches on.**
+Across an ideal V source: **does not matter** for the others.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36571,13 +40247,27 @@ $\dfrac{12}{3} = 4$. The great trap is (D): the source''s whole current.
 ', solution_md = '**Answer: (A) 4 A.**
 
 ### The idea
-An ideal source holds 12 V whatever else hangs on it.
+An ideal voltage source holds its 12 V, whatever one connects to it. So each load lives its own life. A new neighbour changes nothing.
 
-### This question
-$\dfrac{12}{3} = 4$. The great trap is (D): the source''s whole current.
+### This question, step by step
+1. Load: still 12 V.
+2. $\dfrac{12}{3} = $ **4 A**, option **(A)**.
+
+### Why not the others
+- **(D) 6.4** is the total: $4 + 2.4$. This is the main trap: the **source** current has changed, not the load current.
+- **(C) 2.4** is the current of the new resistor.
+- **(B) 1.5** takes them in series: $\dfrac{12}{8}$.
+
+This leads to a very useful rule: whatever lies **directly** across an ideal voltage source may be erased, if one is only interested in the rest. In GATE such resistors are put in as distraction.
+
+The twin rule: whatever is in **series** with an ideal current source may be erased.
+
+Careful: if one is asked for the current or power of the **source**, one must count the erased one again.
+
+With a real source it would be different: 0.5 Ω inside: before: $\dfrac{12}{3.5} = 3.43$ A. After: the terminal voltage falls to 9.47 V and the load gets 3.16 A.
 
 ```remember
-**Your fan does not slow down when the neighbour switches on.**
+Across an ideal V source: **does not matter** for the others.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36607,13 +40297,30 @@ $\dfrac{12}{3} = 4$. The great trap is (D): the source''s whole current.
 ', '**Answer: (B) 2.5 µF.**
 
 ### The idea
-Capacitors side by side add; one behind the other share.
+Capacitors combine the other way round than resistors:
 
-### This question
-$2+3 = 5$; 5 with 5: 2.5. The great trap is (D): rules of resistors.
+- **parallel**: the plates get larger: C adds up
+- **series**: the gaps add up: product by sum
+
+### This question, step by step
+1. Parallel: $2 + 3 = 5$ µF.
+2. 5 in series with 5: half: **2.5 µF**, option **(B)**.
+
+### Why not the others
+- **(D) 6.2** is the resistor rule: $\dfrac{2\times3}{5} + 5 = 6.2$. This is the main trap.
+- **(C) 1.2** is only $\dfrac{6}{5}$.
+- **(A) 10** adds all.
+
+A test: in series the total is smaller than the smallest: below 5 ✓.
+
+How does a voltage divide? If 10 V are applied: 5 V on the pair, 5 V on the 5 µF (equal capacitances). Charges: 10 µC on the 2 µF, 15 on the 3 µF, 25 on the 5 µF ✓ ($10 + 15 = 25$). So charge behaves like current: it divides in the pair and comes together again.
+
+Energy in total: $\frac12\times2.5\times100 = 125$ µJ.
+
+If you are unsure which rule applies: think of the reactance $\dfrac{1}{\omega C}$. **It** behaves like a resistance.
 
 ```remember
-**C: the reverse of R.**
+C: parallel **adds**, series product by sum.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36621,13 +40328,30 @@ $2+3 = 5$; 5 with 5: 2.5. The great trap is (D): rules of resistors.
 ', solution_md = '**Answer: (B) 2.5 µF.**
 
 ### The idea
-Capacitors side by side add; one behind the other share.
+Capacitors combine the other way round than resistors:
 
-### This question
-$2+3 = 5$; 5 with 5: 2.5. The great trap is (D): rules of resistors.
+- **parallel**: the plates get larger: C adds up
+- **series**: the gaps add up: product by sum
+
+### This question, step by step
+1. Parallel: $2 + 3 = 5$ µF.
+2. 5 in series with 5: half: **2.5 µF**, option **(B)**.
+
+### Why not the others
+- **(D) 6.2** is the resistor rule: $\dfrac{2\times3}{5} + 5 = 6.2$. This is the main trap.
+- **(C) 1.2** is only $\dfrac{6}{5}$.
+- **(A) 10** adds all.
+
+A test: in series the total is smaller than the smallest: below 5 ✓.
+
+How does a voltage divide? If 10 V are applied: 5 V on the pair, 5 V on the 5 µF (equal capacitances). Charges: 10 µC on the 2 µF, 15 on the 3 µF, 25 on the 5 µF ✓ ($10 + 15 = 25$). So charge behaves like current: it divides in the pair and comes together again.
+
+Energy in total: $\frac12\times2.5\times100 = 125$ µJ.
+
+If you are unsure which rule applies: think of the reactance $\dfrac{1}{\omega C}$. **It** behaves like a resistance.
 
 ```remember
-**C: the reverse of R.**
+C: parallel **adds**, series product by sum.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36657,13 +40381,33 @@ $2+3 = 5$; 5 with 5: 2.5. The great trap is (D): rules of resistors.
 ', '**Answer: (A) 6 V.**
 
 ### The idea
-Each gets its share of the resistance.
+In series the voltage is shared out in proportion to the resistances: the larger one gets more.
 
-### This question
-A quarter of 24. The great trap is (B): 3/9 taken.
+```formula
+$$V_1 = V\,\frac{R_1}{R_1 + R_2}$$
+```
+
+### This question, step by step
+1. 3 kΩ out of 12 kΩ: a quarter.
+2. $\dfrac{24}{4} = $ **6 V**, option **(A)**.
+
+### Why not the others
+- **(C) 18** is the voltage at the 9 kΩ. This is the main trap.
+- **(B) 8** divides by 3: takes 3 : 9 as a third.
+- **(D) 12** half and half.
+
+Careful with ratio and part: 3 : 9 is "one to three". So **one of four** parts, not one of three.
+
+The current: $\dfrac{24}{12\text{ k}} = 2$ mA. $2\times3 = 6$ ✓.
+
+Would the answer change with 3 Ω and 9 Ω? The voltage no. But the current would be 2 A, the power 48 W. So a divider is built from large resistors, to waste little. Too large is not good either: then every load disturbs it.
+
+For what is it used? To measure high voltages with a small meter. To set the working point of a transistor. A volume knob is a divider with a movable tap.
+
+An ac divider works in the same way with reactances. With two capacitors: turned round, the smaller C gets more.
 
 ```remember
-**Own R ÷ total.**
+Part = R ÷ **sum**, not R ÷ other.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36671,13 +40415,33 @@ A quarter of 24. The great trap is (B): 3/9 taken.
 ', solution_md = '**Answer: (A) 6 V.**
 
 ### The idea
-Each gets its share of the resistance.
+In series the voltage is shared out in proportion to the resistances: the larger one gets more.
 
-### This question
-A quarter of 24. The great trap is (B): 3/9 taken.
+```formula
+$$V_1 = V\,\frac{R_1}{R_1 + R_2}$$
+```
+
+### This question, step by step
+1. 3 kΩ out of 12 kΩ: a quarter.
+2. $\dfrac{24}{4} = $ **6 V**, option **(A)**.
+
+### Why not the others
+- **(C) 18** is the voltage at the 9 kΩ. This is the main trap.
+- **(B) 8** divides by 3: takes 3 : 9 as a third.
+- **(D) 12** half and half.
+
+Careful with ratio and part: 3 : 9 is "one to three". So **one of four** parts, not one of three.
+
+The current: $\dfrac{24}{12\text{ k}} = 2$ mA. $2\times3 = 6$ ✓.
+
+Would the answer change with 3 Ω and 9 Ω? The voltage no. But the current would be 2 A, the power 48 W. So a divider is built from large resistors, to waste little. Too large is not good either: then every load disturbs it.
+
+For what is it used? To measure high voltages with a small meter. To set the working point of a transistor. A volume knob is a divider with a movable tap.
+
+An ac divider works in the same way with reactances. With two capacitors: turned round, the smaller C gets more.
 
 ```remember
-**Own R ÷ total.**
+Part = R ÷ **sum**, not R ÷ other.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36707,13 +40471,33 @@ A quarter of 24. The great trap is (B): 3/9 taken.
 ', '**Answer: (C) 9 A.**
 
 ### The idea
-The smaller resistor gets the larger part: use the **other** one on top.
+In parallel the current prefers the easier way. The smaller resistance gets more. So the **other** resistance stands on top:
 
-### This question
-$15\cdot\tfrac35 = 9$. The great trap is (A): own one on top.
+```formula
+$$I_1 = I\,\frac{R_2}{R_1 + R_2}$$
+```
+
+### This question, step by step
+1. The other is 3 Ω, the sum 5 Ω.
+2. $15\times\dfrac35 = $ **9 A**, option **(C)**.
+
+### Why not the others
+- **(A) 6** puts its own resistance on top: that is the current in the 3 Ω. This is the main trap.
+- **(B) 7.5** half and half.
+- **(D) 10** two thirds.
+
+Two quick tests: the smaller resistor must get **more** than half: above 7.5 ✓. And the voltages must agree: $9\times2 = 18$ and $6\times3 = 18$ ✓.
+
+By conductances: $\frac12 : \frac13 = 3 : 2$. So 9 and 6 A.
+
+This rule with "the other" on top only works for **two** branches. For three one uses conductances: each gets $\dfrac{G_k}{\sum G}$.
+
+On a road: two streets lead to the same place, one has three lanes, one has two. Of 15 cars 9 take the wide one.
+
+At a shunt this is used: an ammeter of 1 Ω and a thick wire of 0.001 Ω beside it: only one thousandth goes through the fine instrument.
 
 ```remember
-**Current: the other one ÷ sum.**
+Current divider: the **other** R on top.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36721,13 +40505,33 @@ $15\cdot\tfrac35 = 9$. The great trap is (A): own one on top.
 ', solution_md = '**Answer: (C) 9 A.**
 
 ### The idea
-The smaller resistor gets the larger part: use the **other** one on top.
+In parallel the current prefers the easier way. The smaller resistance gets more. So the **other** resistance stands on top:
 
-### This question
-$15\cdot\tfrac35 = 9$. The great trap is (A): own one on top.
+```formula
+$$I_1 = I\,\frac{R_2}{R_1 + R_2}$$
+```
+
+### This question, step by step
+1. The other is 3 Ω, the sum 5 Ω.
+2. $15\times\dfrac35 = $ **9 A**, option **(C)**.
+
+### Why not the others
+- **(A) 6** puts its own resistance on top: that is the current in the 3 Ω. This is the main trap.
+- **(B) 7.5** half and half.
+- **(D) 10** two thirds.
+
+Two quick tests: the smaller resistor must get **more** than half: above 7.5 ✓. And the voltages must agree: $9\times2 = 18$ and $6\times3 = 18$ ✓.
+
+By conductances: $\frac12 : \frac13 = 3 : 2$. So 9 and 6 A.
+
+This rule with "the other" on top only works for **two** branches. For three one uses conductances: each gets $\dfrac{G_k}{\sum G}$.
+
+On a road: two streets lead to the same place, one has three lanes, one has two. Of 15 cars 9 take the wide one.
+
+At a shunt this is used: an ammeter of 1 Ω and a thick wire of 0.001 Ω beside it: only one thousandth goes through the fine instrument.
 
 ```remember
-**Current: the other one ÷ sum.**
+Current divider: the **other** R on top.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36757,13 +40561,33 @@ $15\cdot\tfrac35 = 9$. The great trap is (A): own one on top.
 ', '**Answer: (B) 10 V.**
 
 ### The idea
-The load lies beside the lower resistor and halves it.
+In series the voltage is shared out in proportion to the resistances: the larger one gets more.
 
-### This question
-10 of 30 kΩ: 10 V. The great trap is (A): without load.
+```formula
+$$V_1 = V\,\frac{R_1}{R_1 + R_2}$$
+```
+
+But now something hangs on the output. The load lies beside the lower resistor and makes it smaller. So the output falls.
+
+### This question, step by step
+1. Lower part with load: $20 \parallel 20 = 10$ kΩ.
+2. $30\times\dfrac{10}{20 + 10} = $ **10 V**, option **(B)**.
+
+### Why not the others
+- **(A) 15** forgets the load. This is the main trap.
+- **(C) 7.5** halves 15 once more.
+- **(D) 20** is the voltage at the upper resistor.
+
+With Thevenin: open 15 V, inside $20 \parallel 20 = 10$ kΩ. With 20 kΩ: $15\times\dfrac{20}{30} = 10$ ✓. This way is best if several loads are asked one after the other: 10 kΩ gives 7.5 V, 100 kΩ gives 13.6 V.
+
+So the divider formula holds only if **nothing** is taken from the output. The thumb rule: the load should be at least ten times larger than the lower resistor.
+
+This is also why one should not make a supply for a motor with a divider: with each change of load the voltage changes. One needs a regulator, or a follower (op-amp) behind it.
+
+A voltmeter is a load too: a cheap one shows too little in such a circuit.
 
 ```remember
-**Load a divider: its voltage sinks.**
+Load beside the lower R: **combine first**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36771,13 +40595,33 @@ The load lies beside the lower resistor and halves it.
 ', solution_md = '**Answer: (B) 10 V.**
 
 ### The idea
-The load lies beside the lower resistor and halves it.
+In series the voltage is shared out in proportion to the resistances: the larger one gets more.
 
-### This question
-10 of 30 kΩ: 10 V. The great trap is (A): without load.
+```formula
+$$V_1 = V\,\frac{R_1}{R_1 + R_2}$$
+```
+
+But now something hangs on the output. The load lies beside the lower resistor and makes it smaller. So the output falls.
+
+### This question, step by step
+1. Lower part with load: $20 \parallel 20 = 10$ kΩ.
+2. $30\times\dfrac{10}{20 + 10} = $ **10 V**, option **(B)**.
+
+### Why not the others
+- **(A) 15** forgets the load. This is the main trap.
+- **(C) 7.5** halves 15 once more.
+- **(D) 20** is the voltage at the upper resistor.
+
+With Thevenin: open 15 V, inside $20 \parallel 20 = 10$ kΩ. With 20 kΩ: $15\times\dfrac{20}{30} = 10$ ✓. This way is best if several loads are asked one after the other: 10 kΩ gives 7.5 V, 100 kΩ gives 13.6 V.
+
+So the divider formula holds only if **nothing** is taken from the output. The thumb rule: the load should be at least ten times larger than the lower resistor.
+
+This is also why one should not make a supply for a motor with a divider: with each change of load the voltage changes. One needs a regulator, or a follower (op-amp) behind it.
+
+A voltmeter is a load too: a cheap one shows too little in such a circuit.
 
 ```remember
-**Load a divider: its voltage sinks.**
+Load beside the lower R: **combine first**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36807,13 +40651,29 @@ The load lies beside the lower resistor and halves it.
 ', '**Answer: (A) 3 Ω.**
 
 ### The idea
-Start from what is known and walk back.
+One current deep inside is known. Work backwards from there: voltage of the pair, then what is left for the front resistor, then the total current, then the unknown branch.
 
-### This question
-6 Ω · 2 A = 12 V. The other 12 V on 2 Ω: 6 A. So 4 A go through R: 3 Ω. The great trap is (D).
+### This question, step by step
+1. Pair: $2\times6 = 12$ V.
+2. Left for the 2 Ω: $24 - 12 = 12$ V. Total current: $\dfrac{12}{2} = 6$ A.
+3. Through R: $6 - 2 = 4$ A.
+4. $R = \dfrac{12}{4} = $ **3 Ω**, option **(A)**.
+
+### Why not the others
+- **(C) 6** would be right for equal currents in both: 2 and 2 A. This is the main trap.
+- **(B) 4** is the current in R, not the resistance.
+- **(D) 12** is the voltage.
+
+Test forwards: $3 \parallel 6 = 2$. Total 4 Ω. $\dfrac{24}{4} = 6$ A. 6 A divide: the 6 Ω gets a third: 2 A ✓.
+
+Notice: each step uses only one law with one unknown: Ohm, KVL, Ohm, KCL, Ohm. No system of equations.
+
+In such chains of thinking write each value directly into the drawing. Then the next one that can be found usually jumps to the eye.
+
+Or try the options: for each R calculate the current. That is slower here.
 
 ```remember
-**V, then I, then R.**
+Start at the **known** value and walk to the source.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36821,13 +40681,29 @@ Start from what is known and walk back.
 ', solution_md = '**Answer: (A) 3 Ω.**
 
 ### The idea
-Start from what is known and walk back.
+One current deep inside is known. Work backwards from there: voltage of the pair, then what is left for the front resistor, then the total current, then the unknown branch.
 
-### This question
-6 Ω · 2 A = 12 V. The other 12 V on 2 Ω: 6 A. So 4 A go through R: 3 Ω. The great trap is (D).
+### This question, step by step
+1. Pair: $2\times6 = 12$ V.
+2. Left for the 2 Ω: $24 - 12 = 12$ V. Total current: $\dfrac{12}{2} = 6$ A.
+3. Through R: $6 - 2 = 4$ A.
+4. $R = \dfrac{12}{4} = $ **3 Ω**, option **(A)**.
+
+### Why not the others
+- **(C) 6** would be right for equal currents in both: 2 and 2 A. This is the main trap.
+- **(B) 4** is the current in R, not the resistance.
+- **(D) 12** is the voltage.
+
+Test forwards: $3 \parallel 6 = 2$. Total 4 Ω. $\dfrac{24}{4} = 6$ A. 6 A divide: the 6 Ω gets a third: 2 A ✓.
+
+Notice: each step uses only one law with one unknown: Ohm, KVL, Ohm, KCL, Ohm. No system of equations.
+
+In such chains of thinking write each value directly into the drawing. Then the next one that can be found usually jumps to the eye.
+
+Or try the options: for each R calculate the current. That is slower here.
 
 ```remember
-**V, then I, then R.**
+Start at the **known** value and walk to the source.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36857,13 +40733,29 @@ Start from what is known and walk back.
 ', '**Answer: (D) 24 W.**
 
 ### The idea
-Series: same current, heat goes with R.
+- In series all share the same **current**: P = I²R, power in proportion to R.
+- In parallel all share the same **voltage**: P = V²/R, power in inverse proportion to R.
 
-### This question
-Three times 8. The great trap is (A): a third.
+### This question, step by step
+1. Series: same current.
+2. 12 is three times 4: three times the power.
+3. $3\times8 = $ **24 W**, option **(D)**.
+
+### Why not the others
+- **(A) 2.67** divides by 3: the rule for parallel. This is the main trap.
+- **(B) 8** the same power: only for equal resistors.
+- **(C) 32** is the total of both.
+
+Test: $I^2 = \dfrac84 = 2$. $2\times12 = 24$ ✓.
+
+(C) is laid as a trap for those who calculate the right thing and answer the wrong question. So read once more at the end: "the 12 Ω resistor dissipates".
+
+Where does this matter? In a long cable with a bad joint: the joint has more resistance than the metre of cable beside it. The same current flows. So the joint gets hot, not the cable. Electricians look for such places with a heat camera.
+
+The same with a fuse: a thin piece in series with thick wires. It has the largest resistance per length, so it melts first.
 
 ```remember
-**I²R.**
+Series: P **in proportion** to R.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36871,13 +40763,29 @@ Three times 8. The great trap is (A): a third.
 ', solution_md = '**Answer: (D) 24 W.**
 
 ### The idea
-Series: same current, heat goes with R.
+- In series all share the same **current**: P = I²R, power in proportion to R.
+- In parallel all share the same **voltage**: P = V²/R, power in inverse proportion to R.
 
-### This question
-Three times 8. The great trap is (A): a third.
+### This question, step by step
+1. Series: same current.
+2. 12 is three times 4: three times the power.
+3. $3\times8 = $ **24 W**, option **(D)**.
+
+### Why not the others
+- **(A) 2.67** divides by 3: the rule for parallel. This is the main trap.
+- **(B) 8** the same power: only for equal resistors.
+- **(C) 32** is the total of both.
+
+Test: $I^2 = \dfrac84 = 2$. $2\times12 = 24$ ✓.
+
+(C) is laid as a trap for those who calculate the right thing and answer the wrong question. So read once more at the end: "the 12 Ω resistor dissipates".
+
+Where does this matter? In a long cable with a bad joint: the joint has more resistance than the metre of cable beside it. The same current flows. So the joint gets hot, not the cable. Electricians look for such places with a heat camera.
+
+The same with a fuse: a thin piece in series with thick wires. It has the largest resistance per length, so it melts first.
 
 ```remember
-**I²R.**
+Series: P **in proportion** to R.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36907,13 +40815,33 @@ Three times 8. The great trap is (A): a third.
 ', '**Answer: (C) a 30 V source in series with 5 Ω.**
 
 ### The idea
-Open voltage = I · R; the R moves into series and keeps its value.
+A real source can be drawn in two ways. Outside nobody can tell the difference.
 
-### This question
-30 V. The great trap is (B): parallel.
+```formula
+$$E\text{ in series with }r\ \Leftrightarrow\ I = \frac Er\text{ in parallel with }r$$
+```
+
+Here in the other direction: from current to voltage.
+
+### This question, step by step
+1. $E = 6\times5 = 30$ V.
+2. The same 5 Ω, now in **series**. Option **(C)**.
+
+### Why not the others
+- **(B)** parallel: then the 5 Ω would do nothing at all outside (30 V would always stay). This is the main trap.
+- **(A)** divides: 1.2 V.
+- **(D)** changes the resistance to 0.2: it never changes.
+
+Test at both ends: open: all 6 A flow through 5 Ω: 30 V ✓. Short circuit: 6 A, and $\dfrac{30}{5} = 6$ ✓.
+
+The direction: the arrow of the current source points to the end which gets the + of the voltage source. If one draws it the wrong way round, all later signs are wrong.
+
+What is it good for? With several sources in one circuit one changes them step by step, until all are in the same form. Current sources in parallel can be added, voltage sources in series too. So a circuit melts down to one source and one resistor. That is Thevenin by hand.
+
+Do not transform the branch in which you look for the current: it disappears in the process.
 
 ```remember
-**I ∥ R ↔ IR in series with R.**
+$E = IR$, **series**. R stays.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36921,13 +40849,33 @@ Open voltage = I · R; the R moves into series and keeps its value.
 ', solution_md = '**Answer: (C) a 30 V source in series with 5 Ω.**
 
 ### The idea
-Open voltage = I · R; the R moves into series and keeps its value.
+A real source can be drawn in two ways. Outside nobody can tell the difference.
 
-### This question
-30 V. The great trap is (B): parallel.
+```formula
+$$E\text{ in series with }r\ \Leftrightarrow\ I = \frac Er\text{ in parallel with }r$$
+```
+
+Here in the other direction: from current to voltage.
+
+### This question, step by step
+1. $E = 6\times5 = 30$ V.
+2. The same 5 Ω, now in **series**. Option **(C)**.
+
+### Why not the others
+- **(B)** parallel: then the 5 Ω would do nothing at all outside (30 V would always stay). This is the main trap.
+- **(A)** divides: 1.2 V.
+- **(D)** changes the resistance to 0.2: it never changes.
+
+Test at both ends: open: all 6 A flow through 5 Ω: 30 V ✓. Short circuit: 6 A, and $\dfrac{30}{5} = 6$ ✓.
+
+The direction: the arrow of the current source points to the end which gets the + of the voltage source. If one draws it the wrong way round, all later signs are wrong.
+
+What is it good for? With several sources in one circuit one changes them step by step, until all are in the same form. Current sources in parallel can be added, voltage sources in series too. So a circuit melts down to one source and one resistor. That is Thevenin by hand.
+
+Do not transform the branch in which you look for the current: it disappears in the process.
 
 ```remember
-**I ∥ R ↔ IR in series with R.**
+$E = IR$, **series**. R stays.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -36957,13 +40905,30 @@ Open voltage = I · R; the R moves into series and keeps its value.
 ', '**Answer: (B) 7.5 V.**
 
 ### The idea
-Millman: total of the currents ÷ total of the conductances.
+Several branches between the same two nodes, each with a source and a resistor. Turn each into a current source: then all currents add, and all conductances add. Millman''s theorem says just this:
 
-### This question
-$4+1 = 5$; $\tfrac13+\tfrac16+\tfrac16 = \tfrac23$; 7.5. The usual slip: the third branch forgotten, which gives 10.
+```formula
+$$V = \frac{\sum E/R}{\sum 1/R}$$
+```
+
+A branch without a source counts with 0 on top, but **with** its conductance below.
+
+### This question, step by step
+1. Above: $\dfrac{12}{3} + \dfrac66 = 4 + 1 = 5$ A.
+2. Below: $\dfrac13 + \dfrac16 + \dfrac16 = \dfrac46 = \dfrac23$ S.
+3. $V = 5\times\dfrac32 = $ **7.5 V**, option **(B)**.
+
+### Why not the others
+- **(D) 5** stops at the current, or forgets the lower part.
+- **(A) 9** is the average of 12 and 6. And if the third branch is forgotten: $\dfrac{5}{1/2} = 10$. This is the main trap: a resistor alone counts too.
+- **(C) 6** no base.
+
+Test with the currents: first branch: $\dfrac{12 - 7.5}{3} = 1.5$ A in. Second: $\dfrac{6 - 7.5}{6} = -0.25$: it is being charged. Third: $\dfrac{7.5}{6} = 1.25$ A out. $1.5 - 0.25 = 1.25$ ✓.
+
+It is a **weighted average**: the source with the smaller resistance has more to say. So the result lies nearer to 12 than one might think, pulled down by the 0 V of the third branch.
 
 ```remember
-**ΣE·G ÷ ΣG. A bare resistor counts below.**
+Millman: every branch counts **below**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -36971,13 +40936,30 @@ $4+1 = 5$; $\tfrac13+\tfrac16+\tfrac16 = \tfrac23$; 7.5. The usual slip: the thi
 ', solution_md = '**Answer: (B) 7.5 V.**
 
 ### The idea
-Millman: total of the currents ÷ total of the conductances.
+Several branches between the same two nodes, each with a source and a resistor. Turn each into a current source: then all currents add, and all conductances add. Millman''s theorem says just this:
 
-### This question
-$4+1 = 5$; $\tfrac13+\tfrac16+\tfrac16 = \tfrac23$; 7.5. The usual slip: the third branch forgotten, which gives 10.
+```formula
+$$V = \frac{\sum E/R}{\sum 1/R}$$
+```
+
+A branch without a source counts with 0 on top, but **with** its conductance below.
+
+### This question, step by step
+1. Above: $\dfrac{12}{3} + \dfrac66 = 4 + 1 = 5$ A.
+2. Below: $\dfrac13 + \dfrac16 + \dfrac16 = \dfrac46 = \dfrac23$ S.
+3. $V = 5\times\dfrac32 = $ **7.5 V**, option **(B)**.
+
+### Why not the others
+- **(D) 5** stops at the current, or forgets the lower part.
+- **(A) 9** is the average of 12 and 6. And if the third branch is forgotten: $\dfrac{5}{1/2} = 10$. This is the main trap: a resistor alone counts too.
+- **(C) 6** no base.
+
+Test with the currents: first branch: $\dfrac{12 - 7.5}{3} = 1.5$ A in. Second: $\dfrac{6 - 7.5}{6} = -0.25$: it is being charged. Third: $\dfrac{7.5}{6} = 1.25$ A out. $1.5 - 0.25 = 1.25$ ✓.
+
+It is a **weighted average**: the source with the smaller resistance has more to say. So the result lies nearer to 12 than one might think, pulled down by the 0 V of the third branch.
 
 ```remember
-**ΣE·G ÷ ΣG. A bare resistor counts below.**
+Millman: every branch counts **below**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37007,13 +40989,31 @@ $4+1 = 5$; $\tfrac13+\tfrac16+\tfrac16 = \tfrac23$; 7.5. The usual slip: the thi
 ', '**Answer: (D) An ideal 10 V source with no series resistance.**
 
 ### The idea
-E/R with R = 0 has no value.
+A real source can be drawn in two ways. Outside nobody can tell the difference.
 
-### This question
-Option (D). The great trap: size: 0.5 Ω is small, but enough.
+```formula
+$$E\text{ in series with }r\ \Leftrightarrow\ I = \frac Er\text{ in parallel with }r$$
+```
+
+If r = 0, one would need $I = \dfrac E0$: an infinite current. That does not exist.
+
+### This question, step by step
+1. Only (D) has no series resistance: it **cannot** be transformed. Option **(D)**.
+
+### Why not the others
+- **(A)** 6 A beside 2 Ω ✓. **(B)** 5 mA beside 1 kΩ ✓. **(C)** 460 A beside 0.5 Ω ✓.
+- (C) is the main trap: 460 A looks impossible, but it is only the short-circuit current. It need not flow.
+
+The reason behind: an ideal voltage source has a line that is quite flat: the same voltage at each current. A current source with a resistor always has a sloping line. A flat line can never become the same as a sloping one.
+
+Likewise an ideal current source (nothing in parallel) cannot become a voltage source: $E = I\times\infty$.
+
+What does one do if such an ideal source is in the way? There is a trick: one may **shift** it: an ideal voltage source can be moved through a node into all other branches of this node. Then each copy has a resistor in series and can be transformed. (Blakesley''s theorem.)
+
+Or one simply uses nodal analysis: an ideal voltage source gives a node voltage for free.
 
 ```remember
-**No R, no transformation.**
+No resistance, **no transformation**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37021,13 +41021,31 @@ Option (D). The great trap: size: 0.5 Ω is small, but enough.
 ', solution_md = '**Answer: (D) An ideal 10 V source with no series resistance.**
 
 ### The idea
-E/R with R = 0 has no value.
+A real source can be drawn in two ways. Outside nobody can tell the difference.
 
-### This question
-Option (D). The great trap: size: 0.5 Ω is small, but enough.
+```formula
+$$E\text{ in series with }r\ \Leftrightarrow\ I = \frac Er\text{ in parallel with }r$$
+```
+
+If r = 0, one would need $I = \dfrac E0$: an infinite current. That does not exist.
+
+### This question, step by step
+1. Only (D) has no series resistance: it **cannot** be transformed. Option **(D)**.
+
+### Why not the others
+- **(A)** 6 A beside 2 Ω ✓. **(B)** 5 mA beside 1 kΩ ✓. **(C)** 460 A beside 0.5 Ω ✓.
+- (C) is the main trap: 460 A looks impossible, but it is only the short-circuit current. It need not flow.
+
+The reason behind: an ideal voltage source has a line that is quite flat: the same voltage at each current. A current source with a resistor always has a sloping line. A flat line can never become the same as a sloping one.
+
+Likewise an ideal current source (nothing in parallel) cannot become a voltage source: $E = I\times\infty$.
+
+What does one do if such an ideal source is in the way? There is a trick: one may **shift** it: an ideal voltage source can be moved through a node into all other branches of this node. Then each copy has a resistor in series and can be transformed. (Blakesley''s theorem.)
+
+Or one simply uses nodal analysis: an ideal voltage source gives a node voltage for free.
 
 ```remember
-**No R, no transformation.**
+No resistance, **no transformation**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37057,13 +41075,37 @@ Option (D). The great trap: size: 0.5 Ω is small, but enough.
 ', '**Answer: (A) 1.5 Ω.**
 
 ### The idea
-The arm at a: the two sides that touch a, multiplied, over the sum of all.
+Delta (triangle) and star are two ways to connect three terminals. From outside they can be made to look the same.
 
-### This question
-$\dfrac{36}{24} = 1.5$. The great trap is (B): $\dfrac{6\cdot12}{24}$, another corner.
+```formula
+star arm $= \dfrac{\text{product of the two delta sides at this corner}}{\text{sum of all three}}$
+```
+
+```formula
+delta side $= \dfrac{R_1R_2 + R_2R_3 + R_3R_1}{\text{the opposite star arm}}$
+```
+
+All equal: $R_\Delta = 3R_Y$. The delta values are always the larger ones.
+
+### This question, step by step
+1. Sides that touch corner a: $R_b$ (c–a) = 6 and $R_c$ (a–b) = 6.
+2. Sum of all: $12 + 6 + 6 = 24$.
+3. $\dfrac{6\times6}{24} = $ **1.5 Ω**, option **(A)**.
+
+### Why not the others
+- **(B) 3** is the arm at b or c: $\dfrac{12\times6}{24}$. This is the main trap: the wrong pair.
+- **(C) 6** and **(D) 2** have no base in the formula.
+
+The name helps: $R_a$ is the side **opposite** to a. So for the arm at a one leaves out $R_a$.
+
+Test between a and b with c open. Star: $1.5 + 3 = 4.5$. Delta: 6 beside $(6 + 12) = 18$: $\dfrac{6\times18}{24} = 4.5$ ✓. This test is worth its 20 seconds.
+
+By sense: corner a has the two small sides: so its arm must be the smallest ✓.
+
+Why does one do it? A bridge that is not balanced cannot be solved with series and parallel. Turn one of its triangles into a star: then everything becomes series and parallel.
 
 ```remember
-**Δ → Y: neighbours'' product ÷ sum.**
+Arm at a: the two sides **at a**, product by sum.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37071,13 +41113,37 @@ $\dfrac{36}{24} = 1.5$. The great trap is (B): $\dfrac{6\cdot12}{24}$, another c
 ', solution_md = '**Answer: (A) 1.5 Ω.**
 
 ### The idea
-The arm at a: the two sides that touch a, multiplied, over the sum of all.
+Delta (triangle) and star are two ways to connect three terminals. From outside they can be made to look the same.
 
-### This question
-$\dfrac{36}{24} = 1.5$. The great trap is (B): $\dfrac{6\cdot12}{24}$, another corner.
+```formula
+star arm $= \dfrac{\text{product of the two delta sides at this corner}}{\text{sum of all three}}$
+```
+
+```formula
+delta side $= \dfrac{R_1R_2 + R_2R_3 + R_3R_1}{\text{the opposite star arm}}$
+```
+
+All equal: $R_\Delta = 3R_Y$. The delta values are always the larger ones.
+
+### This question, step by step
+1. Sides that touch corner a: $R_b$ (c–a) = 6 and $R_c$ (a–b) = 6.
+2. Sum of all: $12 + 6 + 6 = 24$.
+3. $\dfrac{6\times6}{24} = $ **1.5 Ω**, option **(A)**.
+
+### Why not the others
+- **(B) 3** is the arm at b or c: $\dfrac{12\times6}{24}$. This is the main trap: the wrong pair.
+- **(C) 6** and **(D) 2** have no base in the formula.
+
+The name helps: $R_a$ is the side **opposite** to a. So for the arm at a one leaves out $R_a$.
+
+Test between a and b with c open. Star: $1.5 + 3 = 4.5$. Delta: 6 beside $(6 + 12) = 18$: $\dfrac{6\times18}{24} = 4.5$ ✓. This test is worth its 20 seconds.
+
+By sense: corner a has the two small sides: so its arm must be the smallest ✓.
+
+Why does one do it? A bridge that is not balanced cannot be solved with series and parallel. Turn one of its triangles into a star: then everything becomes series and parallel.
 
 ```remember
-**Δ → Y: neighbours'' product ÷ sum.**
+Arm at a: the two sides **at a**, product by sum.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37107,13 +41173,37 @@ $\dfrac{36}{24} = 1.5$. The great trap is (B): $\dfrac{6\cdot12}{24}$, another c
 ', '**Answer: (D) 5 Ω.**
 
 ### The idea
-Side ab: its two arms, plus their product over the third.
+Delta (triangle) and star are two ways to connect three terminals. From outside they can be made to look the same.
 
-### This question
-$2+2+\dfrac{4}{4} = 5$. The great trap is (A): divided by the wrong arm.
+```formula
+star arm $= \dfrac{\text{product of the two delta sides at this corner}}{\text{sum of all three}}$
+```
+
+```formula
+delta side $= \dfrac{R_1R_2 + R_2R_3 + R_3R_1}{\text{the opposite star arm}}$
+```
+
+All equal: $R_\Delta = 3R_Y$. The delta values are always the larger ones.
+
+### This question, step by step
+1. Products two by two: $2\times2 + 2\times4 + 4\times2 = 4 + 8 + 8 = 20$.
+2. Side a–b lies opposite to the arm at c: 4 Ω.
+3. $\dfrac{20}{4} = $ **5 Ω**, option **(D)**.
+
+### Why not the others
+- **(A) 10** divides by 2: that is the side b–c or c–a. This is the main trap: one divides by an arm that touches the side.
+- **(B) 8** is the sum of the arms, **(C) 6** has no base.
+
+A form that is easier to keep: side = the two arms **at its ends**, added, plus their product divided by the third: $2 + 2 + \dfrac{2\times2}{4} = 5$ ✓. Here no confusion is possible.
+
+Test: between a and b, c open: star: $2 + 2 = 4$. Delta: 5 beside $(10 + 10)$: $\dfrac{100}{25} = 4$ ✓.
+
+By sense: a side must be larger than its two arms together (5 > 4) ✓. Always.
+
+For impedances it works the same, with complex numbers. For capacitors one uses the admittances: then star and delta exchange their formulas.
 
 ```remember
-**R₁ + R₂ + R₁R₂/R₃.**
+Side = $R_1 + R_2 + \dfrac{R_1R_2}{R_3}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37121,13 +41211,37 @@ $2+2+\dfrac{4}{4} = 5$. The great trap is (A): divided by the wrong arm.
 ', solution_md = '**Answer: (D) 5 Ω.**
 
 ### The idea
-Side ab: its two arms, plus their product over the third.
+Delta (triangle) and star are two ways to connect three terminals. From outside they can be made to look the same.
 
-### This question
-$2+2+\dfrac{4}{4} = 5$. The great trap is (A): divided by the wrong arm.
+```formula
+star arm $= \dfrac{\text{product of the two delta sides at this corner}}{\text{sum of all three}}$
+```
+
+```formula
+delta side $= \dfrac{R_1R_2 + R_2R_3 + R_3R_1}{\text{the opposite star arm}}$
+```
+
+All equal: $R_\Delta = 3R_Y$. The delta values are always the larger ones.
+
+### This question, step by step
+1. Products two by two: $2\times2 + 2\times4 + 4\times2 = 4 + 8 + 8 = 20$.
+2. Side a–b lies opposite to the arm at c: 4 Ω.
+3. $\dfrac{20}{4} = $ **5 Ω**, option **(D)**.
+
+### Why not the others
+- **(A) 10** divides by 2: that is the side b–c or c–a. This is the main trap: one divides by an arm that touches the side.
+- **(B) 8** is the sum of the arms, **(C) 6** has no base.
+
+A form that is easier to keep: side = the two arms **at its ends**, added, plus their product divided by the third: $2 + 2 + \dfrac{2\times2}{4} = 5$ ✓. Here no confusion is possible.
+
+Test: between a and b, c open: star: $2 + 2 = 4$. Delta: 5 beside $(10 + 10)$: $\dfrac{100}{25} = 4$ ✓.
+
+By sense: a side must be larger than its two arms together (5 > 4) ✓. Always.
+
+For impedances it works the same, with complex numbers. For capacitors one uses the admittances: then star and delta exchange their formulas.
 
 ```remember
-**R₁ + R₂ + R₁R₂/R₃.**
+Side = $R_1 + R_2 + \dfrac{R_1R_2}{R_3}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37157,13 +41271,38 @@ $2+2+\dfrac{4}{4} = 5$. The great trap is (A): divided by the wrong arm.
 ', '**Answer: (C) 5 Ω.**
 
 ### The idea
-Star arms are a third.
+Delta (triangle) and star are two ways to connect three terminals. From outside they can be made to look the same.
 
-### This question
-$\dfrac{15}{3}$. The great trap is (A).
+```formula
+star arm $= \dfrac{\text{product of the two delta sides at this corner}}{\text{sum of all three}}$
+```
+
+```formula
+delta side $= \dfrac{R_1R_2 + R_2R_3 + R_3R_1}{\text{the opposite star arm}}$
+```
+
+All equal: $R_\Delta = 3R_Y$. The delta values are always the larger ones.
+
+### This question, step by step
+1. All equal: arm $= \dfrac{15\times15}{45} = \dfrac{15}{3} = $ **5 Ω**, option **(C)**.
+
+### Why not the others
+- **(A) 45** multiplies: the other direction. This is the main trap.
+- **(D) 7.5** halves.
+- **(B) 15** no change.
+
+How do you keep the direction? Test between two corners: in the star two arms in series: $2R_Y$. In the delta: R beside 2R: $\dfrac23R_\Delta$. Equal: $R_Y = \dfrac{R_\Delta}{3}$ ✓. So the star has the small values.
+
+Between two terminals here: 10 Ω in both.
+
+This is one of the most used rules in three-phase work: a load in delta is replaced by a star with a third of the impedance. Then one can calculate a single phase alone, with the phase voltage.
+
+And it explains the starting of motors: the windings in star take one third of the line current that they take in delta. The torque also falls to a third.
+
+For equal **capacitors** it is the other way: $C_Y = 3C_\Delta$, because the reactance goes with 1/C.
 
 ```remember
-**Star small, delta large: 1 : 3.**
+Delta to star: **÷ 3**. Star to delta: **× 3**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37171,13 +41310,38 @@ $\dfrac{15}{3}$. The great trap is (A).
 ', solution_md = '**Answer: (C) 5 Ω.**
 
 ### The idea
-Star arms are a third.
+Delta (triangle) and star are two ways to connect three terminals. From outside they can be made to look the same.
 
-### This question
-$\dfrac{15}{3}$. The great trap is (A).
+```formula
+star arm $= \dfrac{\text{product of the two delta sides at this corner}}{\text{sum of all three}}$
+```
+
+```formula
+delta side $= \dfrac{R_1R_2 + R_2R_3 + R_3R_1}{\text{the opposite star arm}}$
+```
+
+All equal: $R_\Delta = 3R_Y$. The delta values are always the larger ones.
+
+### This question, step by step
+1. All equal: arm $= \dfrac{15\times15}{45} = \dfrac{15}{3} = $ **5 Ω**, option **(C)**.
+
+### Why not the others
+- **(A) 45** multiplies: the other direction. This is the main trap.
+- **(D) 7.5** halves.
+- **(B) 15** no change.
+
+How do you keep the direction? Test between two corners: in the star two arms in series: $2R_Y$. In the delta: R beside 2R: $\dfrac23R_\Delta$. Equal: $R_Y = \dfrac{R_\Delta}{3}$ ✓. So the star has the small values.
+
+Between two terminals here: 10 Ω in both.
+
+This is one of the most used rules in three-phase work: a load in delta is replaced by a star with a third of the impedance. Then one can calculate a single phase alone, with the phase voltage.
+
+And it explains the starting of motors: the windings in star take one third of the line current that they take in delta. The torque also falls to a third.
+
+For equal **capacitors** it is the other way: $C_Y = 3C_\Delta$, because the reactance goes with 1/C.
 
 ```remember
-**Star small, delta large: 1 : 3.**
+Delta to star: **÷ 3**. Star to delta: **× 3**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37207,13 +41371,31 @@ $\dfrac{15}{3}$. The great trap is (A).
 ', '**Answer: (B) 12 Ω.**
 
 ### The idea
-Both sides must divide in the same ratio.
+A bridge is two voltage dividers side by side. If both divide in the same ratio, their middle points are at the same height. Then nothing flows between them: **balanced**. The middle branch may be removed, whatever its value.
 
-### This question
-4 : 8 = 6 : 12. The great trap is (A): the ratio turned.
+```formula
+$$\frac PQ = \frac RS$$
+```
+
+### This question, step by step
+1. Left side: $P : Q = 4 : 8 = 1 : 2$.
+2. Right side must be the same: $6 : S = 1 : 2$.
+3. $S = $ **12 Ω**, option **(B)**.
+
+### Why not the others
+- **(A) 3** turns the ratio round: $\dfrac{4\times6}{8}$. This is the main trap: which ones belong together? P and Q lie on the **same** way from A to B, R and S too.
+- **(C) 16** and **(D) 8** have no base.
+
+With products: "opposite sides": $P\times S = Q\times R$: $4\times12 = 48 = 8\times6$ ✓.
+
+Test with a voltage: 12 V between A and B. Left middle: $12\times\dfrac{8}{12} = 8$ V. Right middle: $12\times\dfrac{12}{18} = 8$ V ✓. No difference, no current.
+
+What is so good about a bridge? In balance the size of the supply voltage does not matter, nor how exact the meter is. It only has to show "zero". So with a simple galvanometer one can measure resistances to 0.01%.
+
+Exchange source and meter: the balance stays. This is asked too.
 
 ```remember
-**P/Q = R/S.**
+Balance: same **ratio** on both ways.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37221,13 +41403,31 @@ Both sides must divide in the same ratio.
 ', solution_md = '**Answer: (B) 12 Ω.**
 
 ### The idea
-Both sides must divide in the same ratio.
+A bridge is two voltage dividers side by side. If both divide in the same ratio, their middle points are at the same height. Then nothing flows between them: **balanced**. The middle branch may be removed, whatever its value.
 
-### This question
-4 : 8 = 6 : 12. The great trap is (A): the ratio turned.
+```formula
+$$\frac PQ = \frac RS$$
+```
+
+### This question, step by step
+1. Left side: $P : Q = 4 : 8 = 1 : 2$.
+2. Right side must be the same: $6 : S = 1 : 2$.
+3. $S = $ **12 Ω**, option **(B)**.
+
+### Why not the others
+- **(A) 3** turns the ratio round: $\dfrac{4\times6}{8}$. This is the main trap: which ones belong together? P and Q lie on the **same** way from A to B, R and S too.
+- **(C) 16** and **(D) 8** have no base.
+
+With products: "opposite sides": $P\times S = Q\times R$: $4\times12 = 48 = 8\times6$ ✓.
+
+Test with a voltage: 12 V between A and B. Left middle: $12\times\dfrac{8}{12} = 8$ V. Right middle: $12\times\dfrac{12}{18} = 8$ V ✓. No difference, no current.
+
+What is so good about a bridge? In balance the size of the supply voltage does not matter, nor how exact the meter is. It only has to show "zero". So with a simple galvanometer one can measure resistances to 0.01%.
+
+Exchange source and meter: the balance stays. This is asked too.
 
 ```remember
-**P/Q = R/S.**
+Balance: same **ratio** on both ways.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37257,13 +41457,31 @@ Both sides must divide in the same ratio.
 ', '**Answer: (A) 3.6 Ω.**
 
 ### The idea
-2 : 4 = 3 : 6: balanced. The middle one carries nothing: take it out.
+A bridge is two voltage dividers side by side. If both divide in the same ratio, their middle points are at the same height. Then nothing flows between them: **balanced**. The middle branch may be removed, whatever its value.
 
-### This question
-$\dfrac{6\cdot9}{15} = 3.6$. The great trap: going on to star and delta needlessly.
+```formula
+$$\frac PQ = \frac RS$$
+```
+
+### This question, step by step
+1. Test: $2 : 4 = 1 : 2$ and $3 : 6 = 1 : 2$ ✓ balanced.
+2. Take the 10 Ω out.
+3. $(2 + 4) \parallel (3 + 6) = 6 \parallel 9 = \dfrac{54}{15} = $ **3.6 Ω**, option **(A)**.
+
+### Why not the others
+- **(B) 15** adds 6 and 9.
+- **(C) 2.9** and **(D) 5** come from attempts to take the 10 Ω into account. This is the main trap: one begins with star-delta and loses five minutes.
+
+If C and D are at the same height, one may also join them by a wire: $2 \parallel 3 = 1.2$, $4 \parallel 6 = 2.4$: together 3.6 ✓. The same. So both ways are allowed: removing or joining.
+
+Therefore: with any five resistors in bridge form: **first test the balance**. In exams it is balanced in most cases. Only if not, use star-delta.
+
+The value 10 Ω was chosen by the examiner at will. It could be 1 Ω or 1 MΩ. When a number has no influence, it is a sign of symmetry or balance.
+
+For ac bridges the same with impedances: sizes **and** angles must fit.
 
 ```remember
-**First test for balance.**
+Five resistors: **test the balance first**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37271,13 +41489,31 @@ $\dfrac{6\cdot9}{15} = 3.6$. The great trap: going on to star and delta needless
 ', solution_md = '**Answer: (A) 3.6 Ω.**
 
 ### The idea
-2 : 4 = 3 : 6: balanced. The middle one carries nothing: take it out.
+A bridge is two voltage dividers side by side. If both divide in the same ratio, their middle points are at the same height. Then nothing flows between them: **balanced**. The middle branch may be removed, whatever its value.
 
-### This question
-$\dfrac{6\cdot9}{15} = 3.6$. The great trap: going on to star and delta needlessly.
+```formula
+$$\frac PQ = \frac RS$$
+```
+
+### This question, step by step
+1. Test: $2 : 4 = 1 : 2$ and $3 : 6 = 1 : 2$ ✓ balanced.
+2. Take the 10 Ω out.
+3. $(2 + 4) \parallel (3 + 6) = 6 \parallel 9 = \dfrac{54}{15} = $ **3.6 Ω**, option **(A)**.
+
+### Why not the others
+- **(B) 15** adds 6 and 9.
+- **(C) 2.9** and **(D) 5** come from attempts to take the 10 Ω into account. This is the main trap: one begins with star-delta and loses five minutes.
+
+If C and D are at the same height, one may also join them by a wire: $2 \parallel 3 = 1.2$, $4 \parallel 6 = 2.4$: together 3.6 ✓. The same. So both ways are allowed: removing or joining.
+
+Therefore: with any five resistors in bridge form: **first test the balance**. In exams it is balanced in most cases. Only if not, use star-delta.
+
+The value 10 Ω was chosen by the examiner at will. It could be 1 Ω or 1 MΩ. When a number has no influence, it is a sign of symmetry or balance.
+
+For ac bridges the same with impedances: sizes **and** angles must fit.
 
 ```remember
-**First test for balance.**
+Five resistors: **test the balance first**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37307,13 +41543,25 @@ $\dfrac{6\cdot9}{15} = 3.6$. The great trap: going on to star and delta needless
 ', '**Answer: (D) 4 V.**
 
 ### The idea
-Two dividers side by side: compare their middles.
+Each side is a voltage divider for itself. Find the height of each middle point, then subtract. The nearer a point lies to the + end (the less resistance above it), the higher it is.
 
-### This question
-8 and 4: 4 V apart. The great trap is (A): "2 and 4 on both sides, so balanced": but in reverse order.
+### This question, step by step
+1. Left middle: below it 4 of 6 Ω: $12\times\dfrac46 = 8$ V.
+2. Right middle: below it 2 of 6 Ω: $12\times\dfrac26 = 4$ V.
+3. Difference: **4 V**, option **(D)**.
+
+### Why not the others
+- **(A) 0** believes the bridge is balanced, because the same numbers appear on both sides. This is the main trap: 2 : 4 is not 4 : 2.
+- **(B) 2** and **(C) 6** come from slips: 6 is half of 12.
+
+The left point is higher. A meter with its + there shows +4 V.
+
+"Nothing connected between": so no current flows across, and the dividers do not disturb each other. If a resistor were put there, the difference would get smaller. How much? With Thevenin: inside $2 \parallel 4 + 4 \parallel 2 = 2.67$ Ω. With 1.33 Ω across: $\dfrac{4}{4} = 1$ A.
+
+Strain gauges use it: four sensors in a bridge, opposite ones grow, the others shrink. A tiny change becomes a voltage which starts from zero. Each bathroom scale has one inside.
 
 ```remember
-**Balance needs the same order.**
+Two dividers, then **subtract**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37321,13 +41569,25 @@ Two dividers side by side: compare their middles.
 ', solution_md = '**Answer: (D) 4 V.**
 
 ### The idea
-Two dividers side by side: compare their middles.
+Each side is a voltage divider for itself. Find the height of each middle point, then subtract. The nearer a point lies to the + end (the less resistance above it), the higher it is.
 
-### This question
-8 and 4: 4 V apart. The great trap is (A): "2 and 4 on both sides, so balanced": but in reverse order.
+### This question, step by step
+1. Left middle: below it 4 of 6 Ω: $12\times\dfrac46 = 8$ V.
+2. Right middle: below it 2 of 6 Ω: $12\times\dfrac26 = 4$ V.
+3. Difference: **4 V**, option **(D)**.
+
+### Why not the others
+- **(A) 0** believes the bridge is balanced, because the same numbers appear on both sides. This is the main trap: 2 : 4 is not 4 : 2.
+- **(B) 2** and **(C) 6** come from slips: 6 is half of 12.
+
+The left point is higher. A meter with its + there shows +4 V.
+
+"Nothing connected between": so no current flows across, and the dividers do not disturb each other. If a resistor were put there, the difference would get smaller. How much? With Thevenin: inside $2 \parallel 4 + 4 \parallel 2 = 2.67$ Ω. With 1.33 Ω across: $\dfrac{4}{4} = 1$ A.
+
+Strain gauges use it: four sensors in a bridge, opposite ones grow, the others shrink. A tiny change becomes a voltage which starts from zero. Each bathroom scale has one inside.
 
 ```remember
-**Balance needs the same order.**
+Two dividers, then **subtract**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37357,13 +41617,31 @@ Two dividers side by side: compare their middles.
 ', '**Answer: (B) 5 Ω.**
 
 ### The idea
-Current splits into 3, then 6, then 3 equal parts.
+No series, no parallel to be seen. But **symmetry**: seen from corner A the three neighbours are all alike. So they have the same voltage. Points with the same voltage may be joined by a wire: nothing changes.
 
-### This question
-$6\left(\tfrac13+\tfrac16+\tfrac13\right) = 5$. The great trap: 7/12 R (3.5) or ¾R (4.5), which are other pairs of corners.
+### This question, step by step
+1. From A: 3 edges side by side: $\dfrac R3$.
+2. From these three to the next three corners: 6 edges side by side: $\dfrac R6$.
+3. To B: 3 edges: $\dfrac R3$.
+4. Sum: $\dfrac{2 + 1 + 2}{6}R = \dfrac56R = $ **5 Ω**, option **(B)**.
+
+### Why not the others
+- **(D) 4**, **(C) 7.5** and **(A) 6** have other fractions. The cube has three famous values:
+
+| between | value |
+|---|---|
+| diagonal through the body | 5R/6 |
+| diagonal of a face | 3R/4 |
+| one edge | 7R/12 |
+
+The main trap is to take the wrong one: the face diagonal gives 4.5 Ω, the edge 3.5 Ω.
+
+By currents: 6 A go in at A: 2 A in each of three edges, then each divides in two: 1 A, then 2 A again. One way: $2 + 1 + 2 = 5$ A × R. $\dfrac{5R}{6}$ ✓. This is even shorter.
+
+A count: $3 + 6 + 3 = 12$ edges ✓.
 
 ```remember
-**Cube: edge 7/12, face ¾, space ⅚.**
+Cube: body **5/6**, face **3/4**, edge **7/12**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'ec2-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37371,13 +41649,31 @@ $6\left(\tfrac13+\tfrac16+\tfrac13\right) = 5$. The great trap: 7/12 R (3.5) or 
 ', solution_md = '**Answer: (B) 5 Ω.**
 
 ### The idea
-Current splits into 3, then 6, then 3 equal parts.
+No series, no parallel to be seen. But **symmetry**: seen from corner A the three neighbours are all alike. So they have the same voltage. Points with the same voltage may be joined by a wire: nothing changes.
 
-### This question
-$6\left(\tfrac13+\tfrac16+\tfrac13\right) = 5$. The great trap: 7/12 R (3.5) or ¾R (4.5), which are other pairs of corners.
+### This question, step by step
+1. From A: 3 edges side by side: $\dfrac R3$.
+2. From these three to the next three corners: 6 edges side by side: $\dfrac R6$.
+3. To B: 3 edges: $\dfrac R3$.
+4. Sum: $\dfrac{2 + 1 + 2}{6}R = \dfrac56R = $ **5 Ω**, option **(B)**.
+
+### Why not the others
+- **(D) 4**, **(C) 7.5** and **(A) 6** have other fractions. The cube has three famous values:
+
+| between | value |
+|---|---|
+| diagonal through the body | 5R/6 |
+| diagonal of a face | 3R/4 |
+| one edge | 7R/12 |
+
+The main trap is to take the wrong one: the face diagonal gives 4.5 Ω, the edge 3.5 Ω.
+
+By currents: 6 A go in at A: 2 A in each of three edges, then each divides in two: 1 A, then 2 A again. One way: $2 + 1 + 2 = 5$ A × R. $\dfrac{5R}{6}$ ✓. This is even shorter.
+
+A count: $3 + 6 + 3 = 12$ edges ✓.
 
 ```remember
-**Cube: edge 7/12, face ¾, space ⅚.**
+Cube: body **5/6**, face **3/4**, edge **7/12**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'ec2-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37407,13 +41703,28 @@ $6\left(\tfrac13+\tfrac16+\tfrac13\right) = 5$. The great trap: 7/12 R (3.5) or 
 ', '**Answer: (C) 6 Ω.**
 
 ### The idea
-Roll it up from the far end.
+A ladder is solved from the **far end**: combine the last two, then the next, and so on to the input. The other way it does not work.
 
-### This question
-$1+2 = 3$; $6\parallel3 = 2$; $+4 = 6$. The great trap is (A): all added.
+### This question, step by step
+1. End: $1 + 2 = 3$ Ω.
+2. Beside 6: $6 \parallel 3 = 2$ Ω.
+3. Plus 4: **6 Ω**, option **(C)**.
+
+### Why not the others
+- **(A) 13** adds all.
+- **(B) 5.5** takes $6 \parallel 2 = 1.5$ and adds $4$: the 1 Ω is forgotten or put in the wrong place. This is the main trap.
+- **(D) 4.5** has another wrong order.
+
+Why not from the front? The 4 Ω is not simply in series with the 6 Ω: behind it the way divides. Only at the far end it is clear: the 1 and the 2 Ω carry the same current.
+
+A look before: the answer must lie between 4 (if the rest were a short circuit) and 10 (if only the 6 Ω were there). ✓
+
+With 12 V at the input: 2 A. In the middle $12 - 8 = 4$ V. Through the 6 Ω 0.67 A, through the end 1.33 A. Output: 2.67 V.
+
+In transmission lines and filters many such steps are repeated. A computer does it in the same way, from the end.
 
 ```remember
-**Last one first.**
+Ladder: **from the far end** to the input.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37421,13 +41732,28 @@ $1+2 = 3$; $6\parallel3 = 2$; $+4 = 6$. The great trap is (A): all added.
 ', solution_md = '**Answer: (C) 6 Ω.**
 
 ### The idea
-Roll it up from the far end.
+A ladder is solved from the **far end**: combine the last two, then the next, and so on to the input. The other way it does not work.
 
-### This question
-$1+2 = 3$; $6\parallel3 = 2$; $+4 = 6$. The great trap is (A): all added.
+### This question, step by step
+1. End: $1 + 2 = 3$ Ω.
+2. Beside 6: $6 \parallel 3 = 2$ Ω.
+3. Plus 4: **6 Ω**, option **(C)**.
+
+### Why not the others
+- **(A) 13** adds all.
+- **(B) 5.5** takes $6 \parallel 2 = 1.5$ and adds $4$: the 1 Ω is forgotten or put in the wrong place. This is the main trap.
+- **(D) 4.5** has another wrong order.
+
+Why not from the front? The 4 Ω is not simply in series with the 6 Ω: behind it the way divides. Only at the far end it is clear: the 1 and the 2 Ω carry the same current.
+
+A look before: the answer must lie between 4 (if the rest were a short circuit) and 10 (if only the 6 Ω were there). ✓
+
+With 12 V at the input: 2 A. In the middle $12 - 8 = 4$ V. Through the 6 Ω 0.67 A, through the end 1.33 A. Output: 2.67 V.
+
+In transmission lines and filters many such steps are repeated. A computer does it in the same way, from the end.
 
 ```remember
-**Last one first.**
+Ladder: **from the far end** to the input.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37457,13 +41783,29 @@ $1+2 = 3$; $6\parallel3 = 2$; $+4 = 6$. The great trap is (A): all added.
 ', '**Answer: (A) 2 Ω.**
 
 ### The idea
-Cut one section off an endless ladder: the rest is just as endless. So it looks the same: R.
+The ladder never ends. Take away the first step: what is left is still endless, so it has the **same** resistance R. With this thought an endless task becomes one small equation.
 
-### This question
-$R = 1+(2\parallel R)$. Try 2: $1+1 = 2$ ✓. The great trap is (C): only the first section.
+```formula
+$$R = R_s + (R_p \parallel R)$$
+```
+
+### This question, step by step
+1. $R = 1 + \dfrac{2R}{2 + R}$.
+2. Try R = 2: $1 + (2 \parallel 2) = 1 + 1 = 2$ ✓. Option **(A)**.
+
+### Why not the others
+- **(B) 1**: $1 + \frac23 \ne 1$ ✗. **(D) 1.5**: $1 + 0.857$ ✗. **(C) 3**: $1 + 1.2$ ✗. (C) is the main trap: only the first step, 1 + 2.
+
+By formula: $R^2 - R - 2 = 0$: $(R - 2)(R + 1)$. The negative one has no sense.
+
+In general: $R = \dfrac{R_s + \sqrt{R_s^2 + 4R_sR_p}}{2}$. With 1 and 1: 1.618: the golden ratio.
+
+How fast does it get there? One step: 3. Two steps: $1 + (2 \parallel 3) = 2.2$. Three: 2.05. Four: 2.01. So after four steps it is practically endless.
+
+The voltage halves with each step: 1, ½, ¼ … This is the principle of the R-2R converter: each step is worth half of the one before. So digital numbers become voltages.
 
 ```remember
-**Endless: put R in place of the rest.** Then test the options.
+Endless: cut off one step, **same R** again.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37471,13 +41813,29 @@ $R = 1+(2\parallel R)$. Try 2: $1+1 = 2$ ✓. The great trap is (C): only the fi
 ', solution_md = '**Answer: (A) 2 Ω.**
 
 ### The idea
-Cut one section off an endless ladder: the rest is just as endless. So it looks the same: R.
+The ladder never ends. Take away the first step: what is left is still endless, so it has the **same** resistance R. With this thought an endless task becomes one small equation.
 
-### This question
-$R = 1+(2\parallel R)$. Try 2: $1+1 = 2$ ✓. The great trap is (C): only the first section.
+```formula
+$$R = R_s + (R_p \parallel R)$$
+```
+
+### This question, step by step
+1. $R = 1 + \dfrac{2R}{2 + R}$.
+2. Try R = 2: $1 + (2 \parallel 2) = 1 + 1 = 2$ ✓. Option **(A)**.
+
+### Why not the others
+- **(B) 1**: $1 + \frac23 \ne 1$ ✗. **(D) 1.5**: $1 + 0.857$ ✗. **(C) 3**: $1 + 1.2$ ✗. (C) is the main trap: only the first step, 1 + 2.
+
+By formula: $R^2 - R - 2 = 0$: $(R - 2)(R + 1)$. The negative one has no sense.
+
+In general: $R = \dfrac{R_s + \sqrt{R_s^2 + 4R_sR_p}}{2}$. With 1 and 1: 1.618: the golden ratio.
+
+How fast does it get there? One step: 3. Two steps: $1 + (2 \parallel 3) = 2.2$. Three: 2.05. Four: 2.01. So after four steps it is practically endless.
+
+The voltage halves with each step: 1, ½, ¼ … This is the principle of the R-2R converter: each step is worth half of the one before. So digital numbers become voltages.
 
 ```remember
-**Endless: put R in place of the rest.** Then test the options.
+Endless: cut off one step, **same R** again.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37507,13 +41865,26 @@ $R = 1+(2\parallel R)$. Try 2: $1+1 = 2$ ✓. The great trap is (C): only the fi
 ', '**Answer: (D) 4 V.**
 
 ### The idea
-Pretend there is 1 V at the far end, walk back to the source, then scale.
+For a voltage deep in a ladder: **assume** 1 V (or 1 A) at the far end and walk back to the input. See which input it needs. The circuit is linear, so scale up at the end.
 
-### This question
-End: 1 V, 0.5 A. One step back: 2 V. That shunt takes 1 A: together 1.5 A. Source: $2+3 = 5$ V. Real: 20 V, so four times: 4 V. The great trap is (B): halving at each step.
+### This question, step by step
+1. Assume 1 V at the end: 0.5 A. This flows through the series 2 Ω: 1 V. Middle: 2 V.
+2. Middle shunt: 1 A. Together 1.5 A.
+3. First series: 3 V. Input: $2 + 3 = 5$ V.
+4. Real: 20 V: four times. Output: **4 V**, option **(D)**.
+
+### Why not the others
+- **(B) 5** and **(A) 10** come from halving once or twice: "each step divides by two". This is the main trap: the second step loads the first one. So it is less than a quarter: a fifth.
+- **(C) 2** halves too much.
+
+Test from the front: $2 + 2 = 4$, $4 \parallel 2 = \frac43$, plus 2 = $\frac{10}{3}$. $\dfrac{20}{10/3} = 6$ A. Middle: $20 - 12 = 8$ V. Output half: 4 V ✓. It works, but with fractions.
+
+The backward way needs no fractions and no parallel formula. Only: volt, ampere, add. For a ladder with four or five steps it is the only pleasant way.
+
+With equal resistors the numbers are 1, 1, 2, 3, 5, 8, 13 …: the Fibonacci numbers. Here $\dfrac15$. With three steps $\dfrac1{13}$.
 
 ```remember
-**Ladder of equal R: 1, 2, 5, 13 …**
+Assume **1 V at the end**, walk back, scale.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'ec2-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37521,13 +41892,26 @@ End: 1 V, 0.5 A. One step back: 2 V. That shunt takes 1 A: together 1.5 A. Sourc
 ', solution_md = '**Answer: (D) 4 V.**
 
 ### The idea
-Pretend there is 1 V at the far end, walk back to the source, then scale.
+For a voltage deep in a ladder: **assume** 1 V (or 1 A) at the far end and walk back to the input. See which input it needs. The circuit is linear, so scale up at the end.
 
-### This question
-End: 1 V, 0.5 A. One step back: 2 V. That shunt takes 1 A: together 1.5 A. Source: $2+3 = 5$ V. Real: 20 V, so four times: 4 V. The great trap is (B): halving at each step.
+### This question, step by step
+1. Assume 1 V at the end: 0.5 A. This flows through the series 2 Ω: 1 V. Middle: 2 V.
+2. Middle shunt: 1 A. Together 1.5 A.
+3. First series: 3 V. Input: $2 + 3 = 5$ V.
+4. Real: 20 V: four times. Output: **4 V**, option **(D)**.
+
+### Why not the others
+- **(B) 5** and **(A) 10** come from halving once or twice: "each step divides by two". This is the main trap: the second step loads the first one. So it is less than a quarter: a fifth.
+- **(C) 2** halves too much.
+
+Test from the front: $2 + 2 = 4$, $4 \parallel 2 = \frac43$, plus 2 = $\frac{10}{3}$. $\dfrac{20}{10/3} = 6$ A. Middle: $20 - 12 = 8$ V. Output half: 4 V ✓. It works, but with fractions.
+
+The backward way needs no fractions and no parallel formula. Only: volt, ampere, add. For a ladder with four or five steps it is the only pleasant way.
+
+With equal resistors the numbers are 1, 1, 2, 3, 5, 8, 13 …: the Fibonacci numbers. Here $\dfrac15$. With three steps $\dfrac1{13}$.
 
 ```remember
-**Ladder of equal R: 1, 2, 5, 13 …**
+Assume **1 V at the end**, walk back, scale.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'ec2-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37557,13 +41941,25 @@ End: 1 V, 0.5 A. One step back: 2 V. That shunt takes 1 A: together 1.5 A. Sourc
 ', '**Answer: (A) form one node, whatever the length of the wire.**
 
 ### The idea
-No resistance, no drop: all points at one level.
+A **node** is not a point in the drawing. It is a whole piece of wire, with all its corners and branches, up to the next element. An ideal wire has no resistance, so no voltage gets lost along it: every point of it is at the same height.
 
-### This question
-Option (A). The great trap is (B).
+### This question, step by step
+1. No element between them: the same node.
+2. The length does not matter: option **(A)**.
+
+### Why not the others
+- **(B)** corners are only a matter of drawing. This is the main trap.
+- **(C)** in a real long wire some voltage is lost. In a circuit diagram the wire is ideal. If the loss matters, one draws a resistor for it.
+- **(D)** a wire carries current in both directions.
+
+What about the current in the wire? It can be large, although no voltage is there. Ohm''s law gives $V = I\times0 = 0$ for any I. So "no voltage" does not mean "no current". One finds the current in a wire with KCL at its ends.
+
+A useful consequence: one may stretch, shorten and bend the wires of a drawing, and slide the elements along them. Whatever hangs on the same node may be moved anywhere on this node. So one can redraw a confusing circuit until it looks simple.
+
+The opposite: an open place (no wire): there may be a voltage, but no current.
 
 ```remember
-**Wire in a circuit diagram: ideal.**
+Wire: same voltage, any current. Gap: any voltage, no current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-q-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37571,13 +41967,25 @@ Option (A). The great trap is (B).
 ', solution_md = '**Answer: (A) form one node, whatever the length of the wire.**
 
 ### The idea
-No resistance, no drop: all points at one level.
+A **node** is not a point in the drawing. It is a whole piece of wire, with all its corners and branches, up to the next element. An ideal wire has no resistance, so no voltage gets lost along it: every point of it is at the same height.
 
-### This question
-Option (A). The great trap is (B).
+### This question, step by step
+1. No element between them: the same node.
+2. The length does not matter: option **(A)**.
+
+### Why not the others
+- **(B)** corners are only a matter of drawing. This is the main trap.
+- **(C)** in a real long wire some voltage is lost. In a circuit diagram the wire is ideal. If the loss matters, one draws a resistor for it.
+- **(D)** a wire carries current in both directions.
+
+What about the current in the wire? It can be large, although no voltage is there. Ohm''s law gives $V = I\times0 = 0$ for any I. So "no voltage" does not mean "no current". One finds the current in a wire with KCL at its ends.
+
+A useful consequence: one may stretch, shorten and bend the wires of a drawing, and slide the elements along them. Whatever hangs on the same node may be moved anywhere on this node. So one can redraw a confusing circuit until it looks simple.
+
+The opposite: an open place (no wire): there may be a voltage, but no current.
 
 ```remember
-**Wire in a circuit diagram: ideal.**
+Wire: same voltage, any current. Gap: any voltage, no current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-q-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37607,13 +42015,35 @@ Option (A). The great trap is (B).
 ', '**Answer: (B) 7 A.**
 
 ### The idea
-−2 A out is 2 A in.
+A junction cannot store charge. So what flows in must flow out at the same moment (**KCL**).
 
-### This question
-$5+2 = 7$ must go out. The great trap is (A).
+Go by the arrows, keep the signs.
+
+### This question, step by step
+1. Arrows in: 5.
+2. Arrows out: $-2 + i_3$.
+3. $i_3 = 5 + 2 = $ **7 A**, option **(B)**.
+
+### Why not the others
+- **(A) 3** ignores the minus. This is the main trap.
+- **(C) −3** and **(D) −7** have the sign turned round.
+
+In plain words: $i_1$ is −2 A with an arrow out: so really 2 A come **in**. $i_2$ brings 5 A in. Together 7 A in. So 7 A must go out ✓.
+
+The arrow and the sign together give the truth:
+
+| arrow | sign | in reality |
+|---|---|---|
+| out | + | out |
+| out | − | in |
+| in | − | out |
+
+If one turns the arrow round **and** changes the sign, nothing changes. One may do that with $i_1$ at the very beginning: "2 A in". Then no minus is left, and the task is easy.
+
+But do not do half of it: turning the arrow without changing the sign is the most frequent error in nodal analysis.
 
 ```remember
-**5 = −2 + i₃.**
+Minus with arrow out = **comes in**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-q-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37621,13 +42051,35 @@ $5+2 = 7$ must go out. The great trap is (A).
 ', solution_md = '**Answer: (B) 7 A.**
 
 ### The idea
-−2 A out is 2 A in.
+A junction cannot store charge. So what flows in must flow out at the same moment (**KCL**).
 
-### This question
-$5+2 = 7$ must go out. The great trap is (A).
+Go by the arrows, keep the signs.
+
+### This question, step by step
+1. Arrows in: 5.
+2. Arrows out: $-2 + i_3$.
+3. $i_3 = 5 + 2 = $ **7 A**, option **(B)**.
+
+### Why not the others
+- **(A) 3** ignores the minus. This is the main trap.
+- **(C) −3** and **(D) −7** have the sign turned round.
+
+In plain words: $i_1$ is −2 A with an arrow out: so really 2 A come **in**. $i_2$ brings 5 A in. Together 7 A in. So 7 A must go out ✓.
+
+The arrow and the sign together give the truth:
+
+| arrow | sign | in reality |
+|---|---|---|
+| out | + | out |
+| out | − | in |
+| in | − | out |
+
+If one turns the arrow round **and** changes the sign, nothing changes. One may do that with $i_1$ at the very beginning: "2 A in". Then no minus is left, and the task is easy.
+
+But do not do half of it: turning the arrow without changing the sign is the most frequent error in nodal analysis.
 
 ```remember
-**5 = −2 + i₃.**
+Minus with arrow out = **comes in**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-q-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37657,13 +42109,30 @@ $5+2 = 7$ must go out. The great trap is (A).
 ', '**Answer: (C) 8 V.**
 
 ### The idea
-A battery on charge is a consumer: it takes 4 V.
+Voltage is like height. Go once round a loop and you are back at the starting height. So all ups and downs together are zero (**KVL**).
 
-### This question
-$15-3-4 = 8$. The great trap is (A): the battery forgotten.
+A battery that is being charged works against the current. It counts as a drop, like a resistor.
+
+### This question, step by step
+1. Up: 15 V.
+2. Down: $3 + V + 4$.
+3. $V = 15 - 7 = $ **8 V**, option **(C)**.
+
+### Why not the others
+- **(A) 12** forgets the battery. This is the main trap.
+- **(B) 22** adds 15, 3 and 4.
+- **(D) 4** is just the battery.
+
+The word "charges" is the key: the current goes into the + of the battery. If it said "a 15 V source **and** a 4 V battery drive the current together", the 4 V would count as up, and V = 16 V.
+
+The two resistors stand in the ratio 3 : 8. With 1 A: 3 Ω and 8 Ω. The current is $\dfrac{15 - 4}{11} = 1$ A ✓.
+
+Of the 15 V, only 4 V go into the battery: 27% efficiency. The rest becomes heat. For a better charger one takes a source with a voltage only a bit above the battery.
+
+What if the source fell to 4 V? No current. Below 4 V the current would turn round: the battery discharges into the source. That is why chargers have a diode in the line.
 
 ```remember
-**On charge: the battery counts as a drop.**
+Charging: battery voltage counts as a **drop**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-q-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37671,13 +42140,30 @@ $15-3-4 = 8$. The great trap is (A): the battery forgotten.
 ', solution_md = '**Answer: (C) 8 V.**
 
 ### The idea
-A battery on charge is a consumer: it takes 4 V.
+Voltage is like height. Go once round a loop and you are back at the starting height. So all ups and downs together are zero (**KVL**).
 
-### This question
-$15-3-4 = 8$. The great trap is (A): the battery forgotten.
+A battery that is being charged works against the current. It counts as a drop, like a resistor.
+
+### This question, step by step
+1. Up: 15 V.
+2. Down: $3 + V + 4$.
+3. $V = 15 - 7 = $ **8 V**, option **(C)**.
+
+### Why not the others
+- **(A) 12** forgets the battery. This is the main trap.
+- **(B) 22** adds 15, 3 and 4.
+- **(D) 4** is just the battery.
+
+The word "charges" is the key: the current goes into the + of the battery. If it said "a 15 V source **and** a 4 V battery drive the current together", the 4 V would count as up, and V = 16 V.
+
+The two resistors stand in the ratio 3 : 8. With 1 A: 3 Ω and 8 Ω. The current is $\dfrac{15 - 4}{11} = 1$ A ✓.
+
+Of the 15 V, only 4 V go into the battery: 27% efficiency. The rest becomes heat. For a better charger one takes a source with a voltage only a bit above the battery.
+
+What if the source fell to 4 V? No current. Below 4 V the current would turn round: the battery discharges into the source. That is why chargers have a diode in the line.
 
 ```remember
-**On charge: the battery counts as a drop.**
+Charging: battery voltage counts as a **drop**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-q-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37707,13 +42193,29 @@ $15-3-4 = 8$. The great trap is (A): the battery forgotten.
 ', '**Answer: (D) 10 V.**
 
 ### The idea
-Walk and add up: from − to +: up. Against the current through a resistor: up as well, as current flows downhill.
+To find the voltage between two points, take a walk from one to the other and add up the heights. $V_{AB}$ = height of A above B. So start at B and climb to A.
 
-### This question
-$6+4 = 10$. The great trap is (A): $6-4$.
+- source from − to +: up
+- resistor **against** its current: up (current flows downhill, so you walk uphill)
+
+### This question, step by step
+1. Start at B. Source: +6 V.
+2. Resistor: current from A to B, you walk from B to A: against it: $+2\times2 = +4$ V.
+3. $V_{AB} = $ **10 V**, option **(D)**.
+
+### Why not the others
+- **(A) 2** takes the resistor as a fall: $6 - 4$. This is the main trap.
+- **(B) 6** forgets the resistor.
+- **(C) −10** is $V_{BA}$.
+
+A river helps: water flows downhill. Swimming against the stream you go up. In the direction of the stream: down.
+
+Every way between the two points gives the same result. If there are two ways in the circuit, take the easier one. If your answer is important, take the other one as a test.
+
+What does the circuit do? 2 A flow out of A through the resistor into the + of the source: so the source is being charged. Something outside pushes with 10 V.
 
 ```remember
-**With the current: down. Against it: up.**
+Against the current through R: **up**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-q-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37721,13 +42223,29 @@ $6+4 = 10$. The great trap is (A): $6-4$.
 ', solution_md = '**Answer: (D) 10 V.**
 
 ### The idea
-Walk and add up: from − to +: up. Against the current through a resistor: up as well, as current flows downhill.
+To find the voltage between two points, take a walk from one to the other and add up the heights. $V_{AB}$ = height of A above B. So start at B and climb to A.
 
-### This question
-$6+4 = 10$. The great trap is (A): $6-4$.
+- source from − to +: up
+- resistor **against** its current: up (current flows downhill, so you walk uphill)
+
+### This question, step by step
+1. Start at B. Source: +6 V.
+2. Resistor: current from A to B, you walk from B to A: against it: $+2\times2 = +4$ V.
+3. $V_{AB} = $ **10 V**, option **(D)**.
+
+### Why not the others
+- **(A) 2** takes the resistor as a fall: $6 - 4$. This is the main trap.
+- **(B) 6** forgets the resistor.
+- **(C) −10** is $V_{BA}$.
+
+A river helps: water flows downhill. Swimming against the stream you go up. In the direction of the stream: down.
+
+Every way between the two points gives the same result. If there are two ways in the circuit, take the easier one. If your answer is important, take the other one as a test.
+
+What does the circuit do? 2 A flow out of A through the resistor into the + of the source: so the source is being charged. Something outside pushes with 10 V.
 
 ```remember
-**With the current: down. Against it: up.**
+Against the current through R: **up**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-q-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37757,13 +42275,34 @@ $6+4 = 10$. The great trap is (A): $6-4$.
 ', '**Answer: (A) 4.**
 
 ### The idea
-The last node only repeats what the others said.
+How many equations does a circuit need? With b branches and n nodes:
 
-### This question
-$5-1 = 4$. The great trap is (B).
+```formula
+KCL: $n - 1$, KVL: $b - n + 1$, together b
+```
+
+The last node gives nothing new: if the accounts of all others are right, its account is right too.
+
+### This question, step by step
+1. $n - 1 = 5 - 1 = $ **4**, option **(A)**.
+
+### Why not the others
+- **(B) 5** takes all nodes. This is the main trap: the fifth equation is only the sum of the other four with a minus.
+- **(D) 8** is the number of branches.
+- **(C) 3** subtracts 2.
+
+Test: KVL gives $8 - 5 + 1 = 4$. Together 8 = b ✓.
+
+Why is one node too many? Each branch leaves one node and enters another. If one adds all KCL equations, each current appears once with plus and once with minus. The sum is 0 = 0: nothing new.
+
+It is like a group of five people who lend money to each other: if you know the accounts of four of them, the fifth can be calculated.
+
+This last node is taken as ground, with 0 V. In nodal analysis there are therefore 4 unknown voltages.
+
+The number 8 is not needed here, but it is needed for the meshes. The examiner gives both, so that you have to know which one belongs where.
 
 ```remember
-**n − 1.**
+KCL: **n − 1**. One node is ground.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-q-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37771,13 +42310,34 @@ $5-1 = 4$. The great trap is (B).
 ', solution_md = '**Answer: (A) 4.**
 
 ### The idea
-The last node only repeats what the others said.
+How many equations does a circuit need? With b branches and n nodes:
 
-### This question
-$5-1 = 4$. The great trap is (B).
+```formula
+KCL: $n - 1$, KVL: $b - n + 1$, together b
+```
+
+The last node gives nothing new: if the accounts of all others are right, its account is right too.
+
+### This question, step by step
+1. $n - 1 = 5 - 1 = $ **4**, option **(A)**.
+
+### Why not the others
+- **(B) 5** takes all nodes. This is the main trap: the fifth equation is only the sum of the other four with a minus.
+- **(D) 8** is the number of branches.
+- **(C) 3** subtracts 2.
+
+Test: KVL gives $8 - 5 + 1 = 4$. Together 8 = b ✓.
+
+Why is one node too many? Each branch leaves one node and enters another. If one adds all KCL equations, each current appears once with plus and once with minus. The sum is 0 = 0: nothing new.
+
+It is like a group of five people who lend money to each other: if you know the accounts of four of them, the fifth can be calculated.
+
+This last node is taken as ground, with 0 V. In nodal analysis there are therefore 4 unknown voltages.
+
+The number 8 is not needed here, but it is needed for the meshes. The examiner gives both, so that you have to know which one belongs where.
 
 ```remember
-**n − 1.**
+KCL: **n − 1**. One node is ground.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-q-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37807,13 +42367,26 @@ $5-1 = 4$. The great trap is (B).
 ', '**Answer: (B) 3 Ω and 6 Ω.**
 
 ### The idea
-Sum 9, product = 2 · 9 = 18.
+Two numbers: their sum is known (series), and product ÷ sum is known (parallel). So the product is known too.
 
-### This question
-3 and 6. The great trap is (A): sum right, product not.
+### This question, step by step
+1. Sum: 9.
+2. $\dfrac{\text{product}}{9} = 2$: product 18.
+3. Which two numbers have sum 9 and product 18? **3 and 6**. Option **(B)**.
+
+### Why not the others
+- **(A)** $4\times5 = 20$, **(C)** 14, **(D)** 8: not 18. All have the sum 9: so only the parallel condition separates them.
+
+The main trap would be a quadratic equation: $R^2 - 9R + 18 = 0$. It gives 3 and 6 too, but trying the options takes five seconds.
+
+Is there always a solution? The parallel value can be at most a quarter of the series value (for equal resistors). $\dfrac94 = 2.25 \ge 2$ ✓. With 9 and 3 Ω it would be impossible.
+
+The well-known pair: 3 and 6. Whoever knows "3 ∥ 6 = 2" sees the answer at once.
+
+The same idea in the laboratory: two unknown resistors in a closed box, with only the two ends: from series and parallel measurement one knows both, only not which is which.
 
 ```remember
-**All four have sum 9: test only the parallel value.**
+Product = **series × parallel**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-q-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37821,13 +42394,26 @@ Sum 9, product = 2 · 9 = 18.
 ', solution_md = '**Answer: (B) 3 Ω and 6 Ω.**
 
 ### The idea
-Sum 9, product = 2 · 9 = 18.
+Two numbers: their sum is known (series), and product ÷ sum is known (parallel). So the product is known too.
 
-### This question
-3 and 6. The great trap is (A): sum right, product not.
+### This question, step by step
+1. Sum: 9.
+2. $\dfrac{\text{product}}{9} = 2$: product 18.
+3. Which two numbers have sum 9 and product 18? **3 and 6**. Option **(B)**.
+
+### Why not the others
+- **(A)** $4\times5 = 20$, **(C)** 14, **(D)** 8: not 18. All have the sum 9: so only the parallel condition separates them.
+
+The main trap would be a quadratic equation: $R^2 - 9R + 18 = 0$. It gives 3 and 6 too, but trying the options takes five seconds.
+
+Is there always a solution? The parallel value can be at most a quarter of the series value (for equal resistors). $\dfrac94 = 2.25 \ge 2$ ✓. With 9 and 3 Ω it would be impossible.
+
+The well-known pair: 3 and 6. Whoever knows "3 ∥ 6 = 2" sees the answer at once.
+
+The same idea in the laboratory: two unknown resistors in a closed box, with only the two ends: from series and parallel measurement one knows both, only not which is which.
 
 ```remember
-**All four have sum 9: test only the parallel value.**
+Product = **series × parallel**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-q-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37857,13 +42443,26 @@ Sum 9, product = 2 · 9 = 18.
 ', '**Answer: (C) 2 Ω.**
 
 ### The idea
-Below 4 it must be: that leaves (C) and (D).
+In parallel the conductances add: how easy is each way? Then turn the sum round.
 
-### This question
-$\dfrac{3+2+1}{12} = \tfrac12$ → 2. The great trap is (D).
+### This question, step by step
+1. Take twelfths: $\dfrac14 + \dfrac16 + \dfrac1{12} = \dfrac{3 + 2 + 1}{12} = \dfrac12$.
+2. Turn round: **2 Ω**, option **(C)**.
+
+### Why not the others
+- **(D) 3** and **(B) 4**: 4 is not below the smallest. 3 comes from $4 \parallel 12$: the 6 forgotten. This is the main trap.
+- **(A) 22** is series.
+
+In pairs: $4 \parallel 12 = 3$. $3 \parallel 6 = 2$ ✓. Choosing the order well keeps the numbers round.
+
+Or with a chosen voltage: 12 V: currents 3, 2 and 1 A: 6 A. $\dfrac{12}{6} = 2$ ✓. This is the safest way for three and more: take a voltage that all resistors divide.
+
+The most frequent slip: writing $\frac12$ and forgetting to turn it round. Then one would say 0.5 Ω. The test "smaller than the smallest" would not catch this! But a feeling for the size does: three resistors, the smallest is 4: the total cannot be below $\frac43$.
+
+These three (4, 6, 12) are themselves a well-known family, as are 2, 3, 6 (= 1).
 
 ```remember
-**First 6 ∥ 12 = 4, then 4 ∥ 4 = 2.**
+Sum of conductances, then **turn round**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-q-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37871,13 +42470,26 @@ $\dfrac{3+2+1}{12} = \tfrac12$ → 2. The great trap is (D).
 ', solution_md = '**Answer: (C) 2 Ω.**
 
 ### The idea
-Below 4 it must be: that leaves (C) and (D).
+In parallel the conductances add: how easy is each way? Then turn the sum round.
 
-### This question
-$\dfrac{3+2+1}{12} = \tfrac12$ → 2. The great trap is (D).
+### This question, step by step
+1. Take twelfths: $\dfrac14 + \dfrac16 + \dfrac1{12} = \dfrac{3 + 2 + 1}{12} = \dfrac12$.
+2. Turn round: **2 Ω**, option **(C)**.
+
+### Why not the others
+- **(D) 3** and **(B) 4**: 4 is not below the smallest. 3 comes from $4 \parallel 12$: the 6 forgotten. This is the main trap.
+- **(A) 22** is series.
+
+In pairs: $4 \parallel 12 = 3$. $3 \parallel 6 = 2$ ✓. Choosing the order well keeps the numbers round.
+
+Or with a chosen voltage: 12 V: currents 3, 2 and 1 A: 6 A. $\dfrac{12}{6} = 2$ ✓. This is the safest way for three and more: take a voltage that all resistors divide.
+
+The most frequent slip: writing $\frac12$ and forgetting to turn it round. Then one would say 0.5 Ω. The test "smaller than the smallest" would not catch this! But a feeling for the size does: three resistors, the smallest is 4: the total cannot be below $\frac43$.
+
+These three (4, 6, 12) are themselves a well-known family, as are 2, 3, 6 (= 1).
 
 ```remember
-**First 6 ∥ 12 = 4, then 4 ∥ 4 = 2.**
+Sum of conductances, then **turn round**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-q-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37907,13 +42519,31 @@ $\dfrac{3+2+1}{12} = \tfrac12$ → 2. The great trap is (D).
 ', '**Answer: (A) $R$.**
 
 ### The idea
-R beside n·R: n/(n+1) of R.
+Two resistors of which one is a multiple of the other: for R beside nR the result is $\dfrac{n}{n + 1}R$. Worth knowing:
 
-### This question
-¾ + ¼ = 1. The great trap is (B): the last R/4 forgotten.
+| pair | result |
+|---|---|
+| R ∥ R | R/2 |
+| R ∥ 2R | 2R/3 |
+| R ∥ 3R | 3R/4 |
+
+### This question, step by step
+1. $R \parallel 3R = \dfrac34R$.
+2. $\dfrac34R + \dfrac14R = $ **R**, option **(A)**.
+
+### Why not the others
+- **(B)** $\dfrac34R$ stops too early. This is the main trap.
+- **(D)** 4.25R adds all in series.
+- **(C)** $\dfrac R2$ takes the wrong pair.
+
+With numbers: R = 4: $4 \parallel 12 = 3$, plus 1 = 4 ✓. If letters disturb you, put in a number that divides well.
+
+The nice thing: from outside the whole network looks like a single R. So one could put it again in the place of a resistor R in a larger network, again and again. This is the idea of an endless ladder, and of attenuators: devices that make a signal smaller, but always show the same resistance to the source.
+
+Which voltage arrives at the pair? Three quarters.
 
 ```remember
-**R ∥ 2R = ⅔R, R ∥ 3R = ¾R.**
+R ∥ nR = **n/(n+1) · R**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-q-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37921,13 +42551,31 @@ R beside n·R: n/(n+1) of R.
 ', solution_md = '**Answer: (A) $R$.**
 
 ### The idea
-R beside n·R: n/(n+1) of R.
+Two resistors of which one is a multiple of the other: for R beside nR the result is $\dfrac{n}{n + 1}R$. Worth knowing:
 
-### This question
-¾ + ¼ = 1. The great trap is (B): the last R/4 forgotten.
+| pair | result |
+|---|---|
+| R ∥ R | R/2 |
+| R ∥ 2R | 2R/3 |
+| R ∥ 3R | 3R/4 |
+
+### This question, step by step
+1. $R \parallel 3R = \dfrac34R$.
+2. $\dfrac34R + \dfrac14R = $ **R**, option **(A)**.
+
+### Why not the others
+- **(B)** $\dfrac34R$ stops too early. This is the main trap.
+- **(D)** 4.25R adds all in series.
+- **(C)** $\dfrac R2$ takes the wrong pair.
+
+With numbers: R = 4: $4 \parallel 12 = 3$, plus 1 = 4 ✓. If letters disturb you, put in a number that divides well.
+
+The nice thing: from outside the whole network looks like a single R. So one could put it again in the place of a resistor R in a larger network, again and again. This is the idea of an endless ladder, and of attenuators: devices that make a signal smaller, but always show the same resistance to the source.
+
+Which voltage arrives at the pair? Three quarters.
 
 ```remember
-**R ∥ 2R = ⅔R, R ∥ 3R = ¾R.**
+R ∥ nR = **n/(n+1) · R**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-q-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -37957,13 +42605,29 @@ R beside n·R: n/(n+1) of R.
 ', '**Answer: (D) 18 W.**
 
 ### The idea
-Same current: half the resistance, half the heat.
+- In series all share the same **current**: P = I²R, power in proportion to R.
+- In parallel all share the same **voltage**: P = V²/R, power in inverse proportion to R.
 
-### This question
-$12+6$. The great trap is (B): as in parallel.
+### This question, step by step
+1. Series: same current: power in proportion to R.
+2. 3 Ω is half of 6 Ω: 6 W.
+3. Total: $12 + 6 = $ **18 W**, option **(D)**.
+
+### Why not the others
+- **(B) 36** takes 24 W for the 3 Ω: the rule for parallel. This is the main trap.
+- **(A) 24** has the 3 Ω with the same 12 W.
+- **(C) 12** forgets the other one.
+
+Directly: total resistance 9, of it 6: so 12 W are $\dfrac69$ of all: $12\times\dfrac96 = 18$ ✓. One single step.
+
+Check: $I^2 = \dfrac{12}{6} = 2$. $I^2\times9 = 18$ ✓. (The current is 1.41 A, but one never needs it: only its square.)
+
+The supply voltage: $\sqrt{18\times9} = 12.7$ V.
+
+If both were put in parallel on this supply: $\dfrac{162}{3} + \dfrac{162}{6} = 54 + 27 = 81$ W: more than four times as much. So "series" is the gentle way, "parallel" the strong one. Old electric stoves used just this to set three steps of heat with two coils.
 
 ```remember
-**Series: P ∝ R.**
+Series: total P = part × **ΣR/R**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-q-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -37971,13 +42635,29 @@ $12+6$. The great trap is (B): as in parallel.
 ', solution_md = '**Answer: (D) 18 W.**
 
 ### The idea
-Same current: half the resistance, half the heat.
+- In series all share the same **current**: P = I²R, power in proportion to R.
+- In parallel all share the same **voltage**: P = V²/R, power in inverse proportion to R.
 
-### This question
-$12+6$. The great trap is (B): as in parallel.
+### This question, step by step
+1. Series: same current: power in proportion to R.
+2. 3 Ω is half of 6 Ω: 6 W.
+3. Total: $12 + 6 = $ **18 W**, option **(D)**.
+
+### Why not the others
+- **(B) 36** takes 24 W for the 3 Ω: the rule for parallel. This is the main trap.
+- **(A) 24** has the 3 Ω with the same 12 W.
+- **(C) 12** forgets the other one.
+
+Directly: total resistance 9, of it 6: so 12 W are $\dfrac69$ of all: $12\times\dfrac96 = 18$ ✓. One single step.
+
+Check: $I^2 = \dfrac{12}{6} = 2$. $I^2\times9 = 18$ ✓. (The current is 1.41 A, but one never needs it: only its square.)
+
+The supply voltage: $\sqrt{18\times9} = 12.7$ V.
+
+If both were put in parallel on this supply: $\dfrac{162}{3} + \dfrac{162}{6} = 54 + 27 = 81$ W: more than four times as much. So "series" is the gentle way, "parallel" the strong one. Old electric stoves used just this to set three steps of heat with two coils.
 
 ```remember
-**Series: P ∝ R.**
+Series: total P = part × **ΣR/R**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-q-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -38007,13 +42687,26 @@ $12+6$. The great trap is (B): as in parallel.
 ', '**Answer: (B) 9 µF.**
 
 ### The idea
-Two in series: half. Then add the third.
+Capacitors: in series like resistors in parallel, in parallel they add.
 
-### This question
-$3+6$. The great trap is (A): resistor rules.
+### This question, step by step
+1. Two in series: $\dfrac62 = 3$ µF.
+2. Beside the third: $3 + 6 = $ **9 µF**, option **(B)**.
+
+### Why not the others
+- **(A) 4** treats them as resistors: $12 \parallel 6$. This is the main trap.
+- **(C) 18** all parallel. **(D) 2** all in series.
+
+So again the four options are the four possible values of three equal parts: C/3, 2C/3, 3C/2, 3C. Here $\frac32\times6 = 9$.
+
+A test: the third alone has 6 µF. Something beside it makes it more: above 6. So 9 or 18. Only a part comes in addition: 9 ✓.
+
+With 12 V applied: the single one has 12 V and 72 µC. The two in series have 6 V each and share one charge: $3\times12 = 36$ µC. Together 108 = $9\times12$ ✓.
+
+Energy: the single one $\frac12\times6\times144 = 432$ µJ, each of the others $\frac12\times6\times36 = 108$. The single one stores four times as much: twice the voltage, squared.
 
 ```remember
-**In parallel C grows.**
+Three equal C: series pair + one = **1.5 C**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-q-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -38021,13 +42714,26 @@ $3+6$. The great trap is (A): resistor rules.
 ', solution_md = '**Answer: (B) 9 µF.**
 
 ### The idea
-Two in series: half. Then add the third.
+Capacitors: in series like resistors in parallel, in parallel they add.
 
-### This question
-$3+6$. The great trap is (A): resistor rules.
+### This question, step by step
+1. Two in series: $\dfrac62 = 3$ µF.
+2. Beside the third: $3 + 6 = $ **9 µF**, option **(B)**.
+
+### Why not the others
+- **(A) 4** treats them as resistors: $12 \parallel 6$. This is the main trap.
+- **(C) 18** all parallel. **(D) 2** all in series.
+
+So again the four options are the four possible values of three equal parts: C/3, 2C/3, 3C/2, 3C. Here $\frac32\times6 = 9$.
+
+A test: the third alone has 6 µF. Something beside it makes it more: above 6. So 9 or 18. Only a part comes in addition: 9 ✓.
+
+With 12 V applied: the single one has 12 V and 72 µC. The two in series have 6 V each and share one charge: $3\times12 = 36$ µC. Together 108 = $9\times12$ ✓.
+
+Energy: the single one $\frac12\times6\times144 = 432$ µJ, each of the others $\frac12\times6\times36 = 108$. The single one stores four times as much: twice the voltage, squared.
 
 ```remember
-**In parallel C grows.**
+Three equal C: series pair + one = **1.5 C**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-q-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -38057,13 +42763,31 @@ $3+6$. The great trap is (A): resistor rules.
 ', '**Answer: (C) 7 A.**
 
 ### The idea
-The two 4 Ω together make 2 Ω: equal to the other.
+With three branches: how "wide" is each road? The conductance tells it. The current divides in proportion.
 
-### This question
-Half of 14. The great trap is (B): a third each.
+```formula
+$$I_k = I\,\frac{G_k}{\sum G}$$
+```
+
+### This question, step by step
+1. Conductances: 0.5, 0.25, 0.25 S. Sum 1 S.
+2. 2 Ω: half of all: **7 A**, option **(C)**.
+
+### Why not the others
+- **(A) 3.5** is the current in each 4 Ω. This is the main trap.
+- **(B) 4.67** divides by three equally.
+- **(D) 10** applies the rule for two branches wrongly.
+
+Another way: the two 4 Ω together are 2 Ω. So 2 Ω beside 2 Ω: half and half ✓. It pays to look for equal ones first.
+
+Over the voltage: $\dfrac{14}{1} = 14$ V. $\dfrac{14}{2} = 7$, $\dfrac{14}{4} = 3.5$ ✓. Sum 14 ✓. This way never fails, for any number of branches: total resistance, voltage, then each current by Ohm.
+
+The formula with "the other on top" must not be stretched to three. Many write $\dfrac{4 + 4}{10}\times14 = 11.2$: wrong.
+
+If one of the 4 Ω branches is opened: 0.75 S, and the 2 Ω gets $14\times\dfrac23 = 9.3$ A.
 
 ```remember
-**Join first, then share.**
+Three branches: share by **conductance**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-q-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -38071,13 +42795,31 @@ Half of 14. The great trap is (B): a third each.
 ', solution_md = '**Answer: (C) 7 A.**
 
 ### The idea
-The two 4 Ω together make 2 Ω: equal to the other.
+With three branches: how "wide" is each road? The conductance tells it. The current divides in proportion.
 
-### This question
-Half of 14. The great trap is (B): a third each.
+```formula
+$$I_k = I\,\frac{G_k}{\sum G}$$
+```
+
+### This question, step by step
+1. Conductances: 0.5, 0.25, 0.25 S. Sum 1 S.
+2. 2 Ω: half of all: **7 A**, option **(C)**.
+
+### Why not the others
+- **(A) 3.5** is the current in each 4 Ω. This is the main trap.
+- **(B) 4.67** divides by three equally.
+- **(D) 10** applies the rule for two branches wrongly.
+
+Another way: the two 4 Ω together are 2 Ω. So 2 Ω beside 2 Ω: half and half ✓. It pays to look for equal ones first.
+
+Over the voltage: $\dfrac{14}{1} = 14$ V. $\dfrac{14}{2} = 7$, $\dfrac{14}{4} = 3.5$ ✓. Sum 14 ✓. This way never fails, for any number of branches: total resistance, voltage, then each current by Ohm.
+
+The formula with "the other on top" must not be stretched to three. Many write $\dfrac{4 + 4}{10}\times14 = 11.2$: wrong.
+
+If one of the 4 Ω branches is opened: 0.75 S, and the 2 Ω gets $14\times\dfrac23 = 9.3$ A.
 
 ```remember
-**Join first, then share.**
+Three branches: share by **conductance**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-q-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -38107,13 +42849,27 @@ Half of 14. The great trap is (B): a third each.
 ', '**Answer: (B) 33.3 V.**
 
 ### The idea
-The meter itself is a load.
+A voltmeter also has a resistance, and it lies beside what it measures. So it changes the circuit. A good one has a very large resistance and disturbs little. This one is bad.
 
-### This question
-25 of 75: a third. The great trap is (A): the true value without the meter.
+### This question, step by step
+1. Lower resistor with meter: $50 \parallel 50 = 25$ Ω.
+2. $100\times\dfrac{25}{75} = $ **33.3 V**, option **(B)**.
+
+### Why not the others
+- **(A) 50** is the true voltage without the meter. This is the main trap.
+- **(D) 66.7** is what the upper resistor gets.
+- **(C) 25** is the resistance.
+
+So the meter shows correctly what is there now. But by its presence the voltage has fallen. This is called the **loading effect**. The error is −33%.
+
+With a meter of 10 MΩ (each digital multimeter): $50 \parallel 10^7 \approx 50$: 50 V ✓. But if the resistors themselves are some MΩ, even this meter disturbs.
+
+A meter always reads too **little** in this way, never too much. The rule for the error: $\dfrac{R_{th}}{R_{th} + R_m}$, with $R_{th} = 25$ Ω: $\dfrac{25}{75}$: a third ✓.
+
+An ammeter disturbs too: it should have nearly no resistance, since it lies in series.
 
 ```remember
-**A good voltmeter: very high resistance.**
+A meter is a **load**: put it into the drawing.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-q-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -38121,13 +42877,27 @@ The meter itself is a load.
 ', solution_md = '**Answer: (B) 33.3 V.**
 
 ### The idea
-The meter itself is a load.
+A voltmeter also has a resistance, and it lies beside what it measures. So it changes the circuit. A good one has a very large resistance and disturbs little. This one is bad.
 
-### This question
-25 of 75: a third. The great trap is (A): the true value without the meter.
+### This question, step by step
+1. Lower resistor with meter: $50 \parallel 50 = 25$ Ω.
+2. $100\times\dfrac{25}{75} = $ **33.3 V**, option **(B)**.
+
+### Why not the others
+- **(A) 50** is the true voltage without the meter. This is the main trap.
+- **(D) 66.7** is what the upper resistor gets.
+- **(C) 25** is the resistance.
+
+So the meter shows correctly what is there now. But by its presence the voltage has fallen. This is called the **loading effect**. The error is −33%.
+
+With a meter of 10 MΩ (each digital multimeter): $50 \parallel 10^7 \approx 50$: 50 V ✓. But if the resistors themselves are some MΩ, even this meter disturbs.
+
+A meter always reads too **little** in this way, never too much. The rule for the error: $\dfrac{R_{th}}{R_{th} + R_m}$, with $R_{th} = 25$ Ω: $\dfrac{25}{75}$: a third ✓.
+
+An ammeter disturbs too: it should have nearly no resistance, since it lies in series.
 
 ```remember
-**A good voltmeter: very high resistance.**
+A meter is a **load**: put it into the drawing.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-q-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -38157,13 +42927,32 @@ The meter itself is a load.
 ', '**Answer: (B) The load power is the same, but the power lost inside the source is different.**
 
 ### The idea
-Equal only as seen from **outside**.
+A real source can be drawn in two ways. Outside nobody can tell the difference.
 
-### This question
-Load 2 A: 12 W in both. Inside: 8 W and 18 W. The great trap is (A).
+```formula
+$$E\text{ in series with }r\ \Leftrightarrow\ I = \frac Er\text{ in parallel with }r$$
+```
+
+"Outside nobody can tell the difference": this is only promised for the **outside**.
+
+### This question, step by step
+1. Load in form 1: $\dfrac{10}{5} = 2$ A: 12 W. Inside: $2^2\times2 = 8$ W.
+2. Load in form 2: 5 A divide between 2 and 3 Ω: 2 A in the load: 12 W ✓ the same.
+3. Inside in form 2: 3 A through 2 Ω: $9\times2 = 18$ W. **Different**.
+4. Option **(B)**.
+
+### Why not the others
+- **(A)** is the main trap: "equivalent" sounds like "equal in everything".
+- **(C)** just the wrong way round. **(D)** the load would notice nothing.
+
+With no load the difference is largest: form 1: no current, no loss. Form 2: 5 A through 2 Ω all the time: 50 W. With a short circuit it is the reverse: form 1 burns 50 W, form 2 nothing.
+
+What does this mean for you? After a transformation (or with Thevenin and Norton) never ask for the power **inside** or for the efficiency. Go back to the original circuit for that.
+
+A comparison: two shops send you the same parcel for the same price. For you they are equal. How they are organised inside may be quite different.
 
 ```remember
-**With no load: 0 W against I²R.**
+Equivalent **outside**, not inside.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-q-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -38171,13 +42960,32 @@ Load 2 A: 12 W in both. Inside: 8 W and 18 W. The great trap is (A).
 ', solution_md = '**Answer: (B) The load power is the same, but the power lost inside the source is different.**
 
 ### The idea
-Equal only as seen from **outside**.
+A real source can be drawn in two ways. Outside nobody can tell the difference.
 
-### This question
-Load 2 A: 12 W in both. Inside: 8 W and 18 W. The great trap is (A).
+```formula
+$$E\text{ in series with }r\ \Leftrightarrow\ I = \frac Er\text{ in parallel with }r$$
+```
+
+"Outside nobody can tell the difference": this is only promised for the **outside**.
+
+### This question, step by step
+1. Load in form 1: $\dfrac{10}{5} = 2$ A: 12 W. Inside: $2^2\times2 = 8$ W.
+2. Load in form 2: 5 A divide between 2 and 3 Ω: 2 A in the load: 12 W ✓ the same.
+3. Inside in form 2: 3 A through 2 Ω: $9\times2 = 18$ W. **Different**.
+4. Option **(B)**.
+
+### Why not the others
+- **(A)** is the main trap: "equivalent" sounds like "equal in everything".
+- **(C)** just the wrong way round. **(D)** the load would notice nothing.
+
+With no load the difference is largest: form 1: no current, no loss. Form 2: 5 A through 2 Ω all the time: 50 W. With a short circuit it is the reverse: form 1 burns 50 W, form 2 nothing.
+
+What does this mean for you? After a transformation (or with Thevenin and Norton) never ask for the power **inside** or for the efficiency. Go back to the original circuit for that.
+
+A comparison: two shops send you the same parcel for the same price. For you they are equal. How they are organised inside may be quite different.
 
 ```remember
-**With no load: 0 W against I²R.**
+Equivalent **outside**, not inside.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-q-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -38207,13 +43015,36 @@ Load 2 A: 12 W in both. Inside: 8 W and 18 W. The great trap is (A).
 ', '**Answer: (D) 27 Ω.**
 
 ### The idea
-Delta sides are three times as large.
+Delta (triangle) and star are two ways to connect three terminals. From outside they can be made to look the same.
 
-### This question
-27. The great trap is (A).
+```formula
+star arm $= \dfrac{\text{product of the two delta sides at this corner}}{\text{sum of all three}}$
+```
+
+```formula
+delta side $= \dfrac{R_1R_2 + R_2R_3 + R_3R_1}{\text{the opposite star arm}}$
+```
+
+All equal: $R_\Delta = 3R_Y$. The delta values are always the larger ones.
+
+### This question, step by step
+1. All equal: $3\times9 = $ **27 Ω**, option **(D)**.
+
+### Why not the others
+- **(A) 3** divides: the other direction. This is the main trap.
+- **(C) 18** is two arms in series: the resistance between two terminals, not a side.
+- **(B) 9** no change.
+
+By the formula: $\dfrac{9\cdot9 + 9\cdot9 + 9\cdot9}{9} = 27$ ✓.
+
+Test between two terminals: star: 18. Delta: 27 beside 54: $\dfrac{27\times54}{81} = 18$ ✓. So (C) is a right number for another question.
+
+Why must the sides be larger? In the delta the current between two corners has two ways (directly, and round the third corner). To look the same as the star with its single way, each way must be harder.
+
+A change of star to delta removes the middle point. That is useful when nodes disturb: one node less, one equation less. But it adds a loop. The other direction removes a loop and adds a node. So choose by what you want to get rid of.
 
 ```remember
-**Check: two star arms 18; 27 ∥ 54 = 18 ✓.**
+Star to delta: **× 3**, the middle node vanishes.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-q-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -38221,13 +43052,36 @@ Delta sides are three times as large.
 ', solution_md = '**Answer: (D) 27 Ω.**
 
 ### The idea
-Delta sides are three times as large.
+Delta (triangle) and star are two ways to connect three terminals. From outside they can be made to look the same.
 
-### This question
-27. The great trap is (A).
+```formula
+star arm $= \dfrac{\text{product of the two delta sides at this corner}}{\text{sum of all three}}$
+```
+
+```formula
+delta side $= \dfrac{R_1R_2 + R_2R_3 + R_3R_1}{\text{the opposite star arm}}$
+```
+
+All equal: $R_\Delta = 3R_Y$. The delta values are always the larger ones.
+
+### This question, step by step
+1. All equal: $3\times9 = $ **27 Ω**, option **(D)**.
+
+### Why not the others
+- **(A) 3** divides: the other direction. This is the main trap.
+- **(C) 18** is two arms in series: the resistance between two terminals, not a side.
+- **(B) 9** no change.
+
+By the formula: $\dfrac{9\cdot9 + 9\cdot9 + 9\cdot9}{9} = 27$ ✓.
+
+Test between two terminals: star: 18. Delta: 27 beside 54: $\dfrac{27\times54}{81} = 18$ ✓. So (C) is a right number for another question.
+
+Why must the sides be larger? In the delta the current between two corners has two ways (directly, and round the third corner). To look the same as the star with its single way, each way must be harder.
+
+A change of star to delta removes the middle point. That is useful when nodes disturb: one node less, one equation less. But it adds a loop. The other direction removes a loop and adds a node. So choose by what you want to get rid of.
 
 ```remember
-**Check: two star arms 18; 27 ∥ 54 = 18 ✓.**
+Star to delta: **× 3**, the middle node vanishes.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-q-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -38257,13 +43111,28 @@ Delta sides are three times as large.
 ', '**Answer: (A) 470 Ω.**
 
 ### The idea
-R stands to S as P to Q: ten times.
+A bridge is two voltage dividers side by side. If both divide in the same ratio, their middle points are at the same height. Then nothing flows between them: **balanced**. The middle branch may be removed, whatever its value.
 
-### This question
-470. The great trap is (B): the ratio turned round.
+```formula
+$$\frac PQ = \frac RS$$
+```
+
+### This question, step by step
+1. $\dfrac PQ = \dfrac{1000}{100} = 10$.
+2. So R is ten times S: $10\times47 = $ **470 Ω**, option **(A)**.
+
+### Why not the others
+- **(B) 4.7** divides by ten. This is the main trap: the ratio turned round.
+- **(C) 47** ratio 1. **(D) 4.7 kΩ** ratio 100.
+
+P and Q are called the **ratio arms**. They are set to 1, 10, 100 … So the measuring range is chosen. S is the adjustable resistor, usually with four decades. If S can be set in steps of 1 Ω, then R is known here only in steps of 10 Ω. With the ratio 1 : 10 the other way (P = 10, Q = 100) one could read in steps of 0.1 Ω. So one chooses the ratio in such a way that S uses all its decades.
+
+For which values is this bridge good? About 1 Ω to 100 kΩ. For very small resistances the wires and contacts disturb: there one uses the Kelvin double bridge. For very large ones the leakage: megger or loss of charge.
+
+The most sensitive case: all four arms about equal.
 
 ```remember
-**The ratio arms set the decimal point.**
+$R = S\times\dfrac PQ$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'ec2-q-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -38271,13 +43140,28 @@ R stands to S as P to Q: ten times.
 ', solution_md = '**Answer: (A) 470 Ω.**
 
 ### The idea
-R stands to S as P to Q: ten times.
+A bridge is two voltage dividers side by side. If both divide in the same ratio, their middle points are at the same height. Then nothing flows between them: **balanced**. The middle branch may be removed, whatever its value.
 
-### This question
-470. The great trap is (B): the ratio turned round.
+```formula
+$$\frac PQ = \frac RS$$
+```
+
+### This question, step by step
+1. $\dfrac PQ = \dfrac{1000}{100} = 10$.
+2. So R is ten times S: $10\times47 = $ **470 Ω**, option **(A)**.
+
+### Why not the others
+- **(B) 4.7** divides by ten. This is the main trap: the ratio turned round.
+- **(C) 47** ratio 1. **(D) 4.7 kΩ** ratio 100.
+
+P and Q are called the **ratio arms**. They are set to 1, 10, 100 … So the measuring range is chosen. S is the adjustable resistor, usually with four decades. If S can be set in steps of 1 Ω, then R is known here only in steps of 10 Ω. With the ratio 1 : 10 the other way (P = 10, Q = 100) one could read in steps of 0.1 Ω. So one chooses the ratio in such a way that S uses all its decades.
+
+For which values is this bridge good? About 1 Ω to 100 kΩ. For very small resistances the wires and contacts disturb: there one uses the Kelvin double bridge. For very large ones the leakage: megger or loss of charge.
+
+The most sensitive case: all four arms about equal.
 
 ```remember
-**The ratio arms set the decimal point.**
+$R = S\times\dfrac PQ$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'ec2-q-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -38307,13 +43191,25 @@ R stands to S as P to Q: ten times.
 ', '**Answer: (C) 2 Ω.**
 
 ### The idea
-All four corners are joined in pairs. The other two corners lie just in the middle between A and B: equal potential, no current between them.
+Six resistors, four corners: each corner is joined with each other. Look from A and B: the two other corners, C and D, are placed in exactly the same way. So they are at the same voltage. Between them nothing flows.
 
-### This question
-Three ways: 4, 8, 8: $4\parallel4 = 2$. The great trap is (D): only one of the ways.
+### This question, step by step
+1. Take the resistor C–D out.
+2. A–B directly: 4 Ω. Over C: 8 Ω. Over D: 8 Ω.
+3. $8 \parallel 8 = 4$, $4 \parallel 4 = $ **2 Ω**, option **(C)**.
+
+### Why not the others
+- **(D)** $\dfrac83$ is $4 \parallel 8$: one of the ways forgotten. This is the main trap.
+- **(B) 1** and **(A) 4** no base.
+
+It is a balanced bridge in disguise: A–C–B and A–D–B are the two sides, C–D the middle branch.
+
+The general rule for n corners, all joined with each other by R: between any two: $\dfrac{2R}{n}$. For 4: $\dfrac{2\times4}{4} = 2$ ✓. For a triangle: $\dfrac{2R}{3}$ ✓. For five: $\dfrac{2R}{5}$.
+
+So "adjacent" or "opposite" makes no difference here: electrically all corners are alike. The drawing as a square with diagonals only makes it look different (a tetrahedron is the honest picture).
 
 ```remember
-**n points all joined: R_eq = 2R/n.** 4 points: R/2 ✓.
+All joined with all: **2R/n**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'ec2-q-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -38321,13 +43217,25 @@ Three ways: 4, 8, 8: $4\parallel4 = 2$. The great trap is (D): only one of the w
 ', solution_md = '**Answer: (C) 2 Ω.**
 
 ### The idea
-All four corners are joined in pairs. The other two corners lie just in the middle between A and B: equal potential, no current between them.
+Six resistors, four corners: each corner is joined with each other. Look from A and B: the two other corners, C and D, are placed in exactly the same way. So they are at the same voltage. Between them nothing flows.
 
-### This question
-Three ways: 4, 8, 8: $4\parallel4 = 2$. The great trap is (D): only one of the ways.
+### This question, step by step
+1. Take the resistor C–D out.
+2. A–B directly: 4 Ω. Over C: 8 Ω. Over D: 8 Ω.
+3. $8 \parallel 8 = 4$, $4 \parallel 4 = $ **2 Ω**, option **(C)**.
+
+### Why not the others
+- **(D)** $\dfrac83$ is $4 \parallel 8$: one of the ways forgotten. This is the main trap.
+- **(B) 1** and **(A) 4** no base.
+
+It is a balanced bridge in disguise: A–C–B and A–D–B are the two sides, C–D the middle branch.
+
+The general rule for n corners, all joined with each other by R: between any two: $\dfrac{2R}{n}$. For 4: $\dfrac{2\times4}{4} = 2$ ✓. For a triangle: $\dfrac{2R}{3}$ ✓. For five: $\dfrac{2R}{5}$.
+
+So "adjacent" or "opposite" makes no difference here: electrically all corners are alike. The drawing as a square with diagonals only makes it look different (a tetrahedron is the honest picture).
 
 ```remember
-**n points all joined: R_eq = 2R/n.** 4 points: R/2 ✓.
+All joined with all: **2R/n**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'ec2-q-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -38357,13 +43265,27 @@ Three ways: 4, 8, 8: $4\parallel4 = 2$. The great trap is (D): only one of the w
 ', '**Answer: (B) 5 Ω.**
 
 ### The idea
-Start at the far end and roll the ladder up.
+A ladder is solved from the **far end**: combine the last two, then the next, and so on to the input. The other way it does not work.
 
-### This question
-$1+2 = 3$; $6\parallel3 = 2$; $2+3 = 5$. The great trap is (A): all added.
+### This question, step by step
+1. End: $1 + 2 = 3$ Ω.
+2. $6 \parallel 3 = 2$ Ω.
+3. $3 + 2 = $ **5 Ω**, option **(B)**.
+
+### Why not the others
+- **(A) 12** adds all four.
+- **(C) 4** and **(D) 6**: slips such as $6 \parallel 2 = 1.5$ or a wrong first resistor. (D) is the answer if the first one were 4 Ω. This is the main trap: read the values once more.
+
+The look before: at least 3 (rest short-circuited), at most 9. ✓
+
+Notice the pair 6 and 3 again. Examiners love it, since it gives 2.
+
+What does the source see at 10 V? 2 A. Voltage in the middle: $10 - 6 = 4$ V. End: 1.33 A, output 2.67 V.
+
+If the last shunt were removed (open end): then the 1 Ω carries nothing: $3 + 6 = 9$ Ω. If it were short-circuited: $3 + (6 \parallel 1) = 3.86$ Ω. So the end of a ladder has only a small influence on its beginning: between 3.86 and 9. With more steps it would be smaller still. On a long line the generator hardly notices what happens at the far end.
 
 ```remember
-**From the end towards the source.**
+Last two in series, beside the next, **and so on**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'ec2-q-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -38371,13 +43293,27 @@ $1+2 = 3$; $6\parallel3 = 2$; $2+3 = 5$. The great trap is (A): all added.
 ', solution_md = '**Answer: (B) 5 Ω.**
 
 ### The idea
-Start at the far end and roll the ladder up.
+A ladder is solved from the **far end**: combine the last two, then the next, and so on to the input. The other way it does not work.
 
-### This question
-$1+2 = 3$; $6\parallel3 = 2$; $2+3 = 5$. The great trap is (A): all added.
+### This question, step by step
+1. End: $1 + 2 = 3$ Ω.
+2. $6 \parallel 3 = 2$ Ω.
+3. $3 + 2 = $ **5 Ω**, option **(B)**.
+
+### Why not the others
+- **(A) 12** adds all four.
+- **(C) 4** and **(D) 6**: slips such as $6 \parallel 2 = 1.5$ or a wrong first resistor. (D) is the answer if the first one were 4 Ω. This is the main trap: read the values once more.
+
+The look before: at least 3 (rest short-circuited), at most 9. ✓
+
+Notice the pair 6 and 3 again. Examiners love it, since it gives 2.
+
+What does the source see at 10 V? 2 A. Voltage in the middle: $10 - 6 = 4$ V. End: 1.33 A, output 2.67 V.
+
+If the last shunt were removed (open end): then the 1 Ω carries nothing: $3 + 6 = 9$ Ω. If it were short-circuited: $3 + (6 \parallel 1) = 3.86$ Ω. So the end of a ladder has only a small influence on its beginning: between 3.86 and 9. With more steps it would be smaller still. On a long line the generator hardly notices what happens at the far end.
 
 ```remember
-**From the end towards the source.**
+Last two in series, beside the next, **and so on**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'ec2-q-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -38407,13 +43343,29 @@ $1+2 = 3$; $6\parallel3 = 2$; $2+3 = 5$. The great trap is (A): all added.
 ', '**Answer: (D) 2 A.**
 
 ### The idea
-Pretend 1 A at the end and walk back.
+For a voltage deep in a ladder: **assume** 1 V (or 1 A) at the far end and walk back to the input. See which input it needs. The circuit is linear, so scale up at the end.
 
-### This question
-1 V, then 2 V; that shunt takes 2 A: 3 A; source $2+3 = 5$ V. Real 10 V: twice. The great trap is (C): halving at each step.
+### This question, step by step
+1. Assume 1 A at the end: 1 V. The series 1 Ω: 1 V more: middle 2 V.
+2. Middle shunt: 2 A. Together 3 A.
+3. First series: 3 V. Input: $2 + 3 = 5$ V.
+4. Real: 10 V: twice. So **2 A**, option **(D)**.
+
+### Why not the others
+- **(B) 5** is the assumed input voltage, or 10/2. This is the main trap.
+- **(C) 2.5** halves twice: the loading forgotten.
+- **(A) 1** forgets to scale.
+
+The assumed values were 1, 1, 2, 3, 5: Fibonacci. With all resistors equal it is always so.
+
+Total current: $3\times2 = 6$ A. Input resistance: $\dfrac{10}{6} = 1.67$ Ω. From the end: $1 + 1 = 2$, $2 \parallel 1 = 0.67$, $+1 = 1.67$ ✓.
+
+Why may one scale? The circuit is linear: twice the input, twice everything. With a diode inside this would be forbidden.
+
+Whoever is asked for several values gets all at once: middle voltage 4 V, middle current 4 A, input current 6 A. With the other way each needs an own calculation.
 
 ```remember
-**Assume, walk back, scale.**
+All resistors equal: **1, 1, 2, 3, 5, 8** backwards.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'ec2-q-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -38421,13 +43373,29 @@ Pretend 1 A at the end and walk back.
 ', solution_md = '**Answer: (D) 2 A.**
 
 ### The idea
-Pretend 1 A at the end and walk back.
+For a voltage deep in a ladder: **assume** 1 V (or 1 A) at the far end and walk back to the input. See which input it needs. The circuit is linear, so scale up at the end.
 
-### This question
-1 V, then 2 V; that shunt takes 2 A: 3 A; source $2+3 = 5$ V. Real 10 V: twice. The great trap is (C): halving at each step.
+### This question, step by step
+1. Assume 1 A at the end: 1 V. The series 1 Ω: 1 V more: middle 2 V.
+2. Middle shunt: 2 A. Together 3 A.
+3. First series: 3 V. Input: $2 + 3 = 5$ V.
+4. Real: 10 V: twice. So **2 A**, option **(D)**.
+
+### Why not the others
+- **(B) 5** is the assumed input voltage, or 10/2. This is the main trap.
+- **(C) 2.5** halves twice: the loading forgotten.
+- **(A) 1** forgets to scale.
+
+The assumed values were 1, 1, 2, 3, 5: Fibonacci. With all resistors equal it is always so.
+
+Total current: $3\times2 = 6$ A. Input resistance: $\dfrac{10}{6} = 1.67$ Ω. From the end: $1 + 1 = 2$, $2 \parallel 1 = 0.67$, $+1 = 1.67$ ✓.
+
+Why may one scale? The circuit is linear: twice the input, twice everything. With a diode inside this would be forbidden.
+
+Whoever is asked for several values gets all at once: middle voltage 4 V, middle current 4 A, input current 6 A. With the other way each needs an own calculation.
 
 ```remember
-**Assume, walk back, scale.**
+All resistors equal: **1, 1, 2, 3, 5, 8** backwards.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'ec2-q-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;

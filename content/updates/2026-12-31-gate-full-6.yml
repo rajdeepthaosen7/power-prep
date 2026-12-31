@@ -1,0 +1,7 @@
+title: "Full solutions for 546 practice questions: circuits to electronics"
+lines:
+  - "546 of our own practice questions now have full solutions: circuits, measurements, fields, signals, control, machines, power electronics and digital electronics. Each has the idea, the steps, why the other options are wrong and one line to remember"
+links:
+  - page: /practise
+    label: Practise
+prs: [223]

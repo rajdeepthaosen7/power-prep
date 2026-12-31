@@ -17695,6 +17695,8 @@ The device just fires when the charging current is 5 mA and the voltage rises at
 ```remember
 $C = \dfrac{i}{dv/dt}$, and mA ÷ (V/µs) = **nF**.
 ```
+
+**Asked before:** UGC NET Electronic Science 2022, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'aegcl-2023-77', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A thyristor can be fired with $\dfrac{dv}{dt}$ of 200 V/μs. If the forward breakover current of the device is 5 mA, the value of diffusion capacitance is...'), stem_md = 'A thyristor can be fired with $\dfrac{dv}{dt}$ of 200 V/μs. If the forward breakover current of the device is 5 mA, the value of diffusion capacitance is given by
@@ -17734,6 +17736,8 @@ The device just fires when the charging current is 5 mA and the voltage rises at
 ```remember
 $C = \dfrac{i}{dv/dt}$, and mA ÷ (V/µs) = **nF**.
 ```
+
+**Asked before:** UGC NET Electronic Science 2022, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-77', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '77', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20173,13 +20177,32 @@ The 20 A rating is only there to describe the device. Both $I_L$ and $I_H$ are i
 ', '**Answer: (B) are operated as switches, either fully ON or fully OFF.**
 
 ### The idea
-On: current, but hardly any voltage. Off: voltage, but no current. The product is small both times.
+A switch is best when it is only ever **fully on** or **fully off**.
 
-### This question
-Option (B). The great trap is (C): a small drop is always there.
+- on: large current, hardly any voltage: loss v × i small
+- off: large voltage, no current: loss small
+- in between: both large: hot
+
+So power electronics never works "half open". The average is set by the **time** the switch is on.
+
+### This question, step by step
+1. Devices as switches: option **(B)**.
+
+### Why not the others
+- **(A)** linear amplifier: the device takes the rest of the voltage: hot. Example: 100 V to 50 V at 10 A: 500 W lost: 50% efficiency. As a switch: 10 W.
+- **(C)** no drop at all: only the ideal switch. A real one has 1 to 2 V. This is the main trap.
+- **(D)** they carry up to thousands of ampere.
+
+With numbers: IGBT, 400 V, 50 A, drop 2 V. On: 100 W. Off: 400 V × 1 mA = 0.4 W. The load gets 20 000 W. So 0.5% loss.
+
+But the short moments of switching cost too: 400 V × 50 A = 20 000 W for a microsecond, thousands of times per second. So with a higher frequency the efficiency falls a little.
+
+The old way was a resistor in series: the fan regulator that got warm. The new one with a TRIAC cuts pieces out of the wave: it stays cool.
+
+Because of the chopping the output is not smooth: therefore coils and capacitors as filters.
 
 ```remember
-**Loss = v · i.** So switch quickly through the middle.
+Switch, not valve: **on or off**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20187,13 +20210,32 @@ Option (B). The great trap is (C): a small drop is always there.
 ', solution_md = '**Answer: (B) are operated as switches, either fully ON or fully OFF.**
 
 ### The idea
-On: current, but hardly any voltage. Off: voltage, but no current. The product is small both times.
+A switch is best when it is only ever **fully on** or **fully off**.
 
-### This question
-Option (B). The great trap is (C): a small drop is always there.
+- on: large current, hardly any voltage: loss v × i small
+- off: large voltage, no current: loss small
+- in between: both large: hot
+
+So power electronics never works "half open". The average is set by the **time** the switch is on.
+
+### This question, step by step
+1. Devices as switches: option **(B)**.
+
+### Why not the others
+- **(A)** linear amplifier: the device takes the rest of the voltage: hot. Example: 100 V to 50 V at 10 A: 500 W lost: 50% efficiency. As a switch: 10 W.
+- **(C)** no drop at all: only the ideal switch. A real one has 1 to 2 V. This is the main trap.
+- **(D)** they carry up to thousands of ampere.
+
+With numbers: IGBT, 400 V, 50 A, drop 2 V. On: 100 W. Off: 400 V × 1 mA = 0.4 W. The load gets 20 000 W. So 0.5% loss.
+
+But the short moments of switching cost too: 400 V × 50 A = 20 000 W for a microsecond, thousands of times per second. So with a higher frequency the efficiency falls a little.
+
+The old way was a resistor in series: the fan regulator that got warm. The new one with a TRIAC cuts pieces out of the wave: it stays cool.
+
+Because of the chopping the output is not smooth: therefore coils and capacitors as filters.
 
 ```remember
-**Loss = v · i.** So switch quickly through the middle.
+Switch, not valve: **on or off**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20223,32 +20265,56 @@ Option (B). The great trap is (C): a small drop is always there.
 ', '**Answer: (A) controlled switch.**
 
 ### The idea
-The gate says "on". There is no half-on.
+An SCR is a diode with a door: it has four layers p-n-p-n and three junctions. With forward voltage the middle one blocks. A short pulse at the gate opens it. Then it holds itself open, and the gate has nothing more to say. It closes only when the current falls below a small value.
 
-### This question
-Option (A). The great trap is (C): an amplifier would follow its input.
+### This question, step by step
+1. It knows only two states, open or closed, and the gate gives the start: **controlled switch**, option **(A)**.
 
-```remember
-**Gate: only on. Off: when the current dies.**
-```
+### Why not the others
+- **(B)** controlled transistor: a transistor can be half open. An SCR cannot. This is the main trap.
+- **(C)** and **(D)** amplifier: an amplifier has an output that follows the input. The SCR does not follow: a pulse of 50 mA releases 500 A, and it does not matter whether it is 50 or 100 mA.
+
+A picture: a mousetrap: a light touch, and it snaps. The touch decides **when**, not how hard. And it does not open by itself.
+
+Its name: **S**ilicon **C**ontrolled **R**ectifier: a rectifier (one direction) with a control.
+
+"Half controlled": on by the gate, off only by the circuit.
+
+By firing it later in each half wave one changes the average voltage: that is phase control: 0 to 100%.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q79, word for word.
+
+```remember
+SCR = **switch** with a start button.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Thyristor is nothing but a/an'), stem_md = 'Thyristor is nothing but a/an
 ', solution_md = '**Answer: (A) controlled switch.**
 
 ### The idea
-The gate says "on". There is no half-on.
+An SCR is a diode with a door: it has four layers p-n-p-n and three junctions. With forward voltage the middle one blocks. A short pulse at the gate opens it. Then it holds itself open, and the gate has nothing more to say. It closes only when the current falls below a small value.
 
-### This question
-Option (A). The great trap is (C): an amplifier would follow its input.
+### This question, step by step
+1. It knows only two states, open or closed, and the gate gives the start: **controlled switch**, option **(A)**.
 
-```remember
-**Gate: only on. Off: when the current dies.**
-```
+### Why not the others
+- **(B)** controlled transistor: a transistor can be half open. An SCR cannot. This is the main trap.
+- **(C)** and **(D)** amplifier: an amplifier has an output that follows the input. The SCR does not follow: a pulse of 50 mA releases 500 A, and it does not matter whether it is 50 or 100 mA.
+
+A picture: a mousetrap: a light touch, and it snaps. The touch decides **when**, not how hard. And it does not open by itself.
+
+Its name: **S**ilicon **C**ontrolled **R**ectifier: a rectifier (one direction) with a control.
+
+"Half controlled": on by the gate, off only by the circuit.
+
+By firing it later in each half wave one changes the average voltage: that is phase control: 0 to 100%.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q79, word for word.
+
+```remember
+SCR = **switch** with a start button.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20277,32 +20343,66 @@ Option (A). The great trap is (C): an amplifier would follow its input.
 ', '**Answer: (C) unidirectional switch.**
 
 ### The idea
-A valve in a pipe: one way only, and nobody operates it.
+A p-n junction lets current through from p to n, and blocks the other way. Nobody can tell it when: it decides by itself, by the direction of the voltage.
 
-### This question
-Option (C). The great trap is (A): no control terminal.
+### This question, step by step
+1. One direction only: **unidirectional switch**, option **(C)**.
 
-```remember
-**Diode: uncontrolled, one way.**
-```
+### Why not the others
+- **(A)** controlled: it has no control terminal. This is the main trap.
+- **(B)** bidirectional: that would be a TRIAC, or two diodes against each other in parallel.
+- **(D)** no.
+
+Like a valve in a cycle tube: air goes in, not out. No handle.
+
+What happens inside? Forward (p at plus): the carriers are pushed to the border: it becomes thin: current flows from about 0.7 V on. Reverse: they are pulled away: a layer without carriers: insulator.
+
+| | forward | reverse |
+|---|---|---|
+| layer | thin | thick |
+| current | large | µA |
+| voltage | 0.7 to 1.5 V | up to thousands |
+
+As a switch it is "uncontrolled": rectifiers from diodes always give the full voltage.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q71, word for word.
+
+```remember
+Diode: **one way, no control**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A p-n junction acts as a'), stem_md = 'A p-n junction acts as a
 ', solution_md = '**Answer: (C) unidirectional switch.**
 
 ### The idea
-A valve in a pipe: one way only, and nobody operates it.
+A p-n junction lets current through from p to n, and blocks the other way. Nobody can tell it when: it decides by itself, by the direction of the voltage.
 
-### This question
-Option (C). The great trap is (A): no control terminal.
+### This question, step by step
+1. One direction only: **unidirectional switch**, option **(C)**.
 
-```remember
-**Diode: uncontrolled, one way.**
-```
+### Why not the others
+- **(A)** controlled: it has no control terminal. This is the main trap.
+- **(B)** bidirectional: that would be a TRIAC, or two diodes against each other in parallel.
+- **(D)** no.
+
+Like a valve in a cycle tube: air goes in, not out. No handle.
+
+What happens inside? Forward (p at plus): the carriers are pushed to the border: it becomes thin: current flows from about 0.7 V on. Reverse: they are pulled away: a layer without carriers: insulator.
+
+| | forward | reverse |
+|---|---|---|
+| layer | thin | thick |
+| current | large | µA |
+| voltage | 0.7 to 1.5 V | up to thousands |
+
+As a switch it is "uncontrolled": rectifiers from diodes always give the full voltage.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q71, word for word.
+
+```remember
+Diode: **one way, no control**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20331,13 +20431,39 @@ Option (C). The great trap is (A): no control terminal.
 ', '**Answer: (D) IGBT.**
 
 ### The idea
-Fully: the gate can switch it on **and** off.
+| device | on by | off by | speed | size |
+|---|---|---|---|---|
+| diode | itself | itself | | all |
+| SCR | gate pulse | only when the current goes to zero | slow | largest: 8 kV, 5 kA |
+| TRIAC | gate pulse, both directions | as SCR | slow | small |
+| GTO | gate pulse | negative gate pulse | slow | very large |
+| BJT | base current | no base current | medium | medium |
+| IGBT | gate **voltage** | gate voltage | fast, 20 kHz | large: 6 kV |
+| MOSFET | gate **voltage** | gate voltage | fastest, 100 kHz and more | low voltage |
 
-### This question
-IGBT. The great trap is (C): like the SCR only on.
+"Fully controlled" means: the gate can switch it on **and** off.
+
+### This question, step by step
+1. IGBT: gate voltage on: conducts, off: blocks ✓. Option **(D)**.
+
+### Why not the others
+- **(B)** SCR and **(C)** TRIAC: only on: half controlled. This is the main trap.
+- **(A)** diode: neither: uncontrolled.
+
+The three groups:
+
+- uncontrolled: diode
+- half: SCR, TRIAC
+- fully: BJT, MOSFET, IGBT, GTO, IGCT
+
+Why does it matter? On a dc supply the current never goes to zero by itself. An SCR would stay on for ever. So inverters and choppers use fully controlled devices today. On ac an SCR is turned off for nothing at each zero.
+
+With a full control one can switch at 20 kHz and form any shape by the width of the pulses (PWM). With an SCR only 50 or 100 times a second.
+
+Why is the SCR not dead then? It has the lowest price per kVA, the lowest drop, and stands the largest overloads: HVDC, large rectifiers, soft starters.
 
 ```remember
-**Fully: BJT, MOSFET, IGBT, GTO.**
+Fully = on **and off** by the gate.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20345,13 +20471,39 @@ IGBT. The great trap is (C): like the SCR only on.
 ', solution_md = '**Answer: (D) IGBT.**
 
 ### The idea
-Fully: the gate can switch it on **and** off.
+| device | on by | off by | speed | size |
+|---|---|---|---|---|
+| diode | itself | itself | | all |
+| SCR | gate pulse | only when the current goes to zero | slow | largest: 8 kV, 5 kA |
+| TRIAC | gate pulse, both directions | as SCR | slow | small |
+| GTO | gate pulse | negative gate pulse | slow | very large |
+| BJT | base current | no base current | medium | medium |
+| IGBT | gate **voltage** | gate voltage | fast, 20 kHz | large: 6 kV |
+| MOSFET | gate **voltage** | gate voltage | fastest, 100 kHz and more | low voltage |
 
-### This question
-IGBT. The great trap is (C): like the SCR only on.
+"Fully controlled" means: the gate can switch it on **and** off.
+
+### This question, step by step
+1. IGBT: gate voltage on: conducts, off: blocks ✓. Option **(D)**.
+
+### Why not the others
+- **(B)** SCR and **(C)** TRIAC: only on: half controlled. This is the main trap.
+- **(A)** diode: neither: uncontrolled.
+
+The three groups:
+
+- uncontrolled: diode
+- half: SCR, TRIAC
+- fully: BJT, MOSFET, IGBT, GTO, IGCT
+
+Why does it matter? On a dc supply the current never goes to zero by itself. An SCR would stay on for ever. So inverters and choppers use fully controlled devices today. On ac an SCR is turned off for nothing at each zero.
+
+With a full control one can switch at 20 kHz and form any shape by the width of the pulses (PWM). With an SCR only 50 or 100 times a second.
+
+Why is the SCR not dead then? It has the lowest price per kVA, the lowest drop, and stands the largest overloads: HVDC, large rectifiers, soft starters.
 
 ```remember
-**Fully: BJT, MOSFET, IGBT, GTO.**
+Fully = on **and off** by the gate.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20381,32 +20533,70 @@ IGBT. The great trap is (C): like the SCR only on.
 ', '**Answer: (D) MOSFET.**
 
 ### The idea
-100 000 times a second: it must be the fastest one.
+| device | on by | off by | speed | size |
+|---|---|---|---|---|
+| diode | itself | itself | | all |
+| SCR | gate pulse | only when the current goes to zero | slow | largest: 8 kV, 5 kA |
+| TRIAC | gate pulse, both directions | as SCR | slow | small |
+| GTO | gate pulse | negative gate pulse | slow | very large |
+| BJT | base current | no base current | medium | medium |
+| IGBT | gate **voltage** | gate voltage | fast, 20 kHz | large: 6 kV |
+| MOSFET | gate **voltage** | gate voltage | fastest, 100 kHz and more | low voltage |
 
-### This question
-MOSFET. The great trap is (A): stops at about 1 kHz.
+### This question, step by step
+1. 20 to 100 kHz: only the **MOSFET** is fast enough. Option **(D)**.
 
-```remember
-**Fast and small: MOSFET. Slow and mighty: thyristor.**
-```
+### Why not the others
+- **(A)** thyristor: some hundred Hz. This is the main trap for those who take "power" = thyristor.
+- **(B)** TRIAC: 50 Hz.
+- **(C)** UJT: gives firing pulses, carries no power.
+
+Why is it so fast? It works only with majority carriers: no charge is stored that would have to be swept out. Turning off takes 20 to 100 ns.
+
+Why does a power supply want a high frequency? The transformer in it gets smaller: $E = 4.44fN\Phi$. At 100 kHz a core of the size of a sugar cube is enough for 60 W. At 50 Hz it would weigh a kilogram.
+
+The limit: its resistance when on grows quickly with the voltage: above about 600 V the IGBT is better, at up to 20 kHz. New materials (silicon carbide, gallium nitride) push this to 1700 V and to the megahertz range: that is why new phone chargers are so tiny.
 
 **Asked before (APSC):** APSC Range Forest Officer paper RF/ELCENG-26 Q85, word for word.
+
+```remember
+SMPS: high f: **MOSFET**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?'), stem_md = 'A switched-mode power supply operating at 20 kHz to 100 kHz range uses which of the following as the main switching element?
 ', solution_md = '**Answer: (D) MOSFET.**
 
 ### The idea
-100 000 times a second: it must be the fastest one.
+| device | on by | off by | speed | size |
+|---|---|---|---|---|
+| diode | itself | itself | | all |
+| SCR | gate pulse | only when the current goes to zero | slow | largest: 8 kV, 5 kA |
+| TRIAC | gate pulse, both directions | as SCR | slow | small |
+| GTO | gate pulse | negative gate pulse | slow | very large |
+| BJT | base current | no base current | medium | medium |
+| IGBT | gate **voltage** | gate voltage | fast, 20 kHz | large: 6 kV |
+| MOSFET | gate **voltage** | gate voltage | fastest, 100 kHz and more | low voltage |
 
-### This question
-MOSFET. The great trap is (A): stops at about 1 kHz.
+### This question, step by step
+1. 20 to 100 kHz: only the **MOSFET** is fast enough. Option **(D)**.
 
-```remember
-**Fast and small: MOSFET. Slow and mighty: thyristor.**
-```
+### Why not the others
+- **(A)** thyristor: some hundred Hz. This is the main trap for those who take "power" = thyristor.
+- **(B)** TRIAC: 50 Hz.
+- **(C)** UJT: gives firing pulses, carries no power.
+
+Why is it so fast? It works only with majority carriers: no charge is stored that would have to be swept out. Turning off takes 20 to 100 ns.
+
+Why does a power supply want a high frequency? The transformer in it gets smaller: $E = 4.44fN\Phi$. At 100 kHz a core of the size of a sugar cube is enough for 60 W. At 50 Hz it would weigh a kilogram.
+
+The limit: its resistance when on grows quickly with the voltage: above about 600 V the IGBT is better, at up to 20 kHz. New materials (silicon carbide, gallium nitride) push this to 1700 V and to the megahertz range: that is why new phone chargers are so tiny.
 
 **Asked before (APSC):** APSC Range Forest Officer paper RF/ELCENG-26 Q85, word for word.
+
+```remember
+SMPS: high f: **MOSFET**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20435,13 +20625,32 @@ MOSFET. The great trap is (A): stops at about 1 kHz.
 ', '**Answer: (B) a transistor with a diode in anti-parallel.**
 
 ### The idea
-Forward the transistor carries, backward the diode beside it.
+A motor is a coil. When the inverter turns the voltage round, the current goes on for a while in the old direction. It must find a way.
 
-### This question
-Option (B). The great trap is (A): that blocks both polarities and lets current one way only (CSI).
+### This question, step by step
+1. The current must be able to flow in both directions: transistor forwards, diode backwards: **anti-parallel** diode ✓.
+2. The voltage has only one polarity (dc source): the diode blocks it ✓.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** diode in **series**: one current direction, both voltage polarities: this is the switch of a **current** source inverter. This is the main trap.
+- **(C)** no backward way. **(D)** no control.
+
+Without the diode: the coil would raise the voltage until the transistor breaks through.
+
+While the diode conducts, energy flows back from the motor to the source. The capacitor on the dc side takes it.
+
+| inverter | source | switch |
+|---|---|---|
+| VSI | capacitor | transistor ∥ diode |
+| CSI | coil | transistor + diode in series |
+
+With a pure resistor as load the diodes never conduct. With a pure coil they conduct half of the time.
+
+In a MOSFET this diode is built in, in an IGBT it must be added.
 
 ```remember
-**VSI: diode beside. CSI: diode in series.**
+VSI: diode **anti-parallel**. CSI: in series.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20449,13 +20658,32 @@ Option (B). The great trap is (A): that blocks both polarities and lets current 
 ', solution_md = '**Answer: (B) a transistor with a diode in anti-parallel.**
 
 ### The idea
-Forward the transistor carries, backward the diode beside it.
+A motor is a coil. When the inverter turns the voltage round, the current goes on for a while in the old direction. It must find a way.
 
-### This question
-Option (B). The great trap is (A): that blocks both polarities and lets current one way only (CSI).
+### This question, step by step
+1. The current must be able to flow in both directions: transistor forwards, diode backwards: **anti-parallel** diode ✓.
+2. The voltage has only one polarity (dc source): the diode blocks it ✓.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** diode in **series**: one current direction, both voltage polarities: this is the switch of a **current** source inverter. This is the main trap.
+- **(C)** no backward way. **(D)** no control.
+
+Without the diode: the coil would raise the voltage until the transistor breaks through.
+
+While the diode conducts, energy flows back from the motor to the source. The capacitor on the dc side takes it.
+
+| inverter | source | switch |
+|---|---|---|
+| VSI | capacitor | transistor ∥ diode |
+| CSI | coil | transistor + diode in series |
+
+With a pure resistor as load the diodes never conduct. With a pure coil they conduct half of the time.
+
+In a MOSFET this diode is built in, in an IGBT it must be added.
 
 ```remember
-**VSI: diode beside. CSI: diode in series.**
+VSI: diode **anti-parallel**. CSI: in series.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20485,13 +20713,36 @@ Option (B). The great trap is (A): that blocks both polarities and lets current 
 ', '**Answer: (C) Thyristor.**
 
 ### The idea
-The oldest and the sturdiest: kilovolts and kiloamperes in one disc.
+| device | on by | off by | speed | size |
+|---|---|---|---|---|
+| diode | itself | itself | | all |
+| SCR | gate pulse | only when the current goes to zero | slow | largest: 8 kV, 5 kA |
+| TRIAC | gate pulse, both directions | as SCR | slow | small |
+| GTO | gate pulse | negative gate pulse | slow | very large |
+| BJT | base current | no base current | medium | medium |
+| IGBT | gate **voltage** | gate voltage | fast, 20 kHz | large: 6 kV |
+| MOSFET | gate **voltage** | gate voltage | fastest, 100 kHz and more | low voltage |
 
-### This question
-Option (C). The great trap is (B): in the newer VSC-HVDC, but not the highest rating.
+### This question, step by step
+1. Largest ratings: **thyristor**: 8.5 kV and 5 kA in one disc as large as a plate. Option **(C)**.
+
+### Why not the others
+- **(B)** IGBT: up to 6.5 kV, 1 to 3 kA. This is the main trap: newer HVDC links (VSC) do use it. But "highest" is the thyristor.
+- **(A)** MOSFET: low voltage. **(D)** BJT: out of use.
+
+In an HVDC valve about a hundred of them stand in series, for example for 500 kV. They hang in a hall as large as a church, and are fired by **light** through glass fibres: so no wire leads from the control room to the high voltage.
+
+India: ±800 kV from Biswanath Chariali (Assam!) to Agra, 1728 km, 6000 MW: with thyristors.
+
+| | thyristor HVDC (LCC) | IGBT HVDC (VSC) |
+|---|---|---|
+| power | up to 12 000 MW | up to 3000 MW |
+| loss per station | 0.7% | 1% |
+| needs a strong ac net | yes | no |
+| reactive power | needs much | can supply it |
 
 ```remember
-**LCC-HVDC: thyristor. VSC-HVDC: IGBT.**
+Largest V and I: **thyristor**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20499,13 +20750,36 @@ Option (C). The great trap is (B): in the newer VSC-HVDC, but not the highest ra
 ', solution_md = '**Answer: (C) Thyristor.**
 
 ### The idea
-The oldest and the sturdiest: kilovolts and kiloamperes in one disc.
+| device | on by | off by | speed | size |
+|---|---|---|---|---|
+| diode | itself | itself | | all |
+| SCR | gate pulse | only when the current goes to zero | slow | largest: 8 kV, 5 kA |
+| TRIAC | gate pulse, both directions | as SCR | slow | small |
+| GTO | gate pulse | negative gate pulse | slow | very large |
+| BJT | base current | no base current | medium | medium |
+| IGBT | gate **voltage** | gate voltage | fast, 20 kHz | large: 6 kV |
+| MOSFET | gate **voltage** | gate voltage | fastest, 100 kHz and more | low voltage |
 
-### This question
-Option (C). The great trap is (B): in the newer VSC-HVDC, but not the highest rating.
+### This question, step by step
+1. Largest ratings: **thyristor**: 8.5 kV and 5 kA in one disc as large as a plate. Option **(C)**.
+
+### Why not the others
+- **(B)** IGBT: up to 6.5 kV, 1 to 3 kA. This is the main trap: newer HVDC links (VSC) do use it. But "highest" is the thyristor.
+- **(A)** MOSFET: low voltage. **(D)** BJT: out of use.
+
+In an HVDC valve about a hundred of them stand in series, for example for 500 kV. They hang in a hall as large as a church, and are fired by **light** through glass fibres: so no wire leads from the control room to the high voltage.
+
+India: ±800 kV from Biswanath Chariali (Assam!) to Agra, 1728 km, 6000 MW: with thyristors.
+
+| | thyristor HVDC (LCC) | IGBT HVDC (VSC) |
+|---|---|---|
+| power | up to 12 000 MW | up to 3000 MW |
+| loss per station | 0.7% | 1% |
+| needs a strong ac net | yes | no |
+| reactive power | needs much | can supply it |
 
 ```remember
-**LCC-HVDC: thyristor. VSC-HVDC: IGBT.**
+Largest V and I: **thyristor**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20535,13 +20809,35 @@ Option (C). The great trap is (B): in the newer VSC-HVDC, but not the highest ra
 ', '**Answer: (C) 20 W.**
 
 ### The idea
-A steady step of 0.8 V and a small resistor.
+A conducting diode behaves like a small battery $V_0$ with a small resistor r in series:
 
-### This question
-$16+4$. The great trap is (A): only the step.
+```formula
+$$P = V_0I_{avg} + r\,I_{rms}^2$$
+```
+
+The battery part takes the **average**, the resistor part the **rms** value.
+
+### This question, step by step
+1. Battery part: $0.8\times20 = 16$ W.
+2. Resistor part: $20^2\times0.01 = 4$ W.
+3. **20 W**, option **(C)**.
+
+### Why not the others
+- **(A) 16** only the first. **(D) 4** only the second. This is the main trap: half of the sum.
+- **(B) 18** slip.
+
+The current is steady: average = rms = 20 A. That makes it easy. With pulses one must take both values separately.
+
+The voltage at 20 A: $0.8 + 0.2 = 1.0$ V. $1\times20 = 20$ W ✓: a quick test.
+
+At 40 A: $32 + 16 = 48$ W: more than double. At small currents the battery part rules, at large ones the resistor.
+
+20 W in a piece as large as a finger nail: without cooling it would be destroyed in seconds. With a heat sink of 2 K/W it gets 40 °C warmer than the air.
+
+A Schottky diode (0.4 V): about 12 W. That is why it is used at low voltages: at 5 V output 1 V of drop would already cost 20%.
 
 ```remember
-**V₀I + I²r.**
+$V_0I_{avg} + rI_{rms}^2$: **both parts**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20549,13 +20845,35 @@ $16+4$. The great trap is (A): only the step.
 ', solution_md = '**Answer: (C) 20 W.**
 
 ### The idea
-A steady step of 0.8 V and a small resistor.
+A conducting diode behaves like a small battery $V_0$ with a small resistor r in series:
 
-### This question
-$16+4$. The great trap is (A): only the step.
+```formula
+$$P = V_0I_{avg} + r\,I_{rms}^2$$
+```
+
+The battery part takes the **average**, the resistor part the **rms** value.
+
+### This question, step by step
+1. Battery part: $0.8\times20 = 16$ W.
+2. Resistor part: $20^2\times0.01 = 4$ W.
+3. **20 W**, option **(C)**.
+
+### Why not the others
+- **(A) 16** only the first. **(D) 4** only the second. This is the main trap: half of the sum.
+- **(B) 18** slip.
+
+The current is steady: average = rms = 20 A. That makes it easy. With pulses one must take both values separately.
+
+The voltage at 20 A: $0.8 + 0.2 = 1.0$ V. $1\times20 = 20$ W ✓: a quick test.
+
+At 40 A: $32 + 16 = 48$ W: more than double. At small currents the battery part rules, at large ones the resistor.
+
+20 W in a piece as large as a finger nail: without cooling it would be destroyed in seconds. With a heat sink of 2 K/W it gets 40 °C warmer than the air.
+
+A Schottky diode (0.4 V): about 12 W. That is why it is used at low voltages: at 5 V output 1 V of drop would already cost 20%.
 
 ```remember
-**V₀I + I²r.**
+$V_0I_{avg} + rI_{rms}^2$: **both parts**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20585,13 +20903,33 @@ $16+4$. The great trap is (A): only the step.
 ', '**Answer: (A) 40 A and 40 μC.**
 
 ### The idea
-The current runs on below zero until the stored charge is gone. That is a triangle.
+A diode does not stop at once. While it conducts, it is full of charge carriers. When the current is to go to zero, these have to be swept out first: for a short time a current flows **backwards**.
 
-### This question
-$20\cdot2 = 40$ A; $\tfrac12\cdot40\cdot2 = 40$. The great trap is (B): no half.
+```formula
+$$I_{RR} = t_{rr}\cdot\frac{di}{dt},\qquad Q_{RR} = \tfrac12I_{RR}\,t_{rr}$$
+```
+
+### This question, step by step
+1. Peak: $2\ \mu s\times20$ A/µs $= $ **40 A**.
+2. Charge = area of the triangle: $\frac12\times40\times2 = $ **40 µC**.
+3. Option **(A)**.
+
+### Why not the others
+- **(B)** 80 µC forgets the ½. This is the main trap.
+- **(C)** and **(D)** have a wrong peak.
+
+A · µs = µC: the units fit by themselves.
+
+Here the recovery is taken as "abrupt": the current rises to the peak during (nearly) the whole time and falls back at once. If there is a softness factor, the time is split: $t_a$ up, $t_b$ down, and only $t_a$ counts for the peak.
+
+Turned round (GATE likes it): Q and di/dt given: $t_{rr} = \sqrt{\dfrac{2Q}{di/dt}} = \sqrt{\dfrac{80}{20}} = 2$ µs ✓, $I_{RR} = \sqrt{2Q\,di/dt} = \sqrt{1600} = 40$ A ✓.
+
+Why is it bad? The 40 A flow on top of the load current through the switch that is just closing. And when they stop suddenly, a coil in the circuit makes a voltage peak: snubber.
+
+At 50 Hz one does not notice it. At 50 kHz it is a large part of the loss: fast diodes are needed.
 
 ```remember
-**Q = ½ · I · t.**
+Peak = **t × slope**. Charge = **½** base × height.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20599,13 +20937,33 @@ $20\cdot2 = 40$ A; $\tfrac12\cdot40\cdot2 = 40$. The great trap is (B): no half.
 ', solution_md = '**Answer: (A) 40 A and 40 μC.**
 
 ### The idea
-The current runs on below zero until the stored charge is gone. That is a triangle.
+A diode does not stop at once. While it conducts, it is full of charge carriers. When the current is to go to zero, these have to be swept out first: for a short time a current flows **backwards**.
 
-### This question
-$20\cdot2 = 40$ A; $\tfrac12\cdot40\cdot2 = 40$. The great trap is (B): no half.
+```formula
+$$I_{RR} = t_{rr}\cdot\frac{di}{dt},\qquad Q_{RR} = \tfrac12I_{RR}\,t_{rr}$$
+```
+
+### This question, step by step
+1. Peak: $2\ \mu s\times20$ A/µs $= $ **40 A**.
+2. Charge = area of the triangle: $\frac12\times40\times2 = $ **40 µC**.
+3. Option **(A)**.
+
+### Why not the others
+- **(B)** 80 µC forgets the ½. This is the main trap.
+- **(C)** and **(D)** have a wrong peak.
+
+A · µs = µC: the units fit by themselves.
+
+Here the recovery is taken as "abrupt": the current rises to the peak during (nearly) the whole time and falls back at once. If there is a softness factor, the time is split: $t_a$ up, $t_b$ down, and only $t_a$ counts for the peak.
+
+Turned round (GATE likes it): Q and di/dt given: $t_{rr} = \sqrt{\dfrac{2Q}{di/dt}} = \sqrt{\dfrac{80}{20}} = 2$ µs ✓, $I_{RR} = \sqrt{2Q\,di/dt} = \sqrt{1600} = 40$ A ✓.
+
+Why is it bad? The 40 A flow on top of the load current through the switch that is just closing. And when they stop suddenly, a coil in the circuit makes a voltage peak: snubber.
+
+At 50 Hz one does not notice it. At 50 kHz it is a large part of the loss: fast diodes are needed.
 
 ```remember
-**Q = ½ · I · t.**
+Peak = **t × slope**. Charge = **½** base × height.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20635,13 +20993,38 @@ $20\cdot2 = 40$ A; $\tfrac12\cdot40\cdot2 = 40$. The great trap is (B): no half.
 ', '**Answer: (C) Schottky diode.**
 
 ### The idea
-Metal on a semiconductor: only electrons work, nothing is stored.
+A diode does not stop at once. While it conducts, it is full of charge carriers. When the current is to go to zero, these have to be swept out first: for a short time a current flows **backwards**.
 
-### This question
-Schottky. The great trap is (D).
+```formula
+$$I_{RR} = t_{rr}\cdot\frac{di}{dt},\qquad Q_{RR} = \tfrac12I_{RR}\,t_{rr}$$
+```
+
+A **Schottky** diode is made of metal and n-silicon, not of p and n. Only electrons carry the current. They need not be swept out: it stops at once.
+
+### This question, step by step
+1. **Schottky**, option **(C)**.
+
+### Why not the others
+- **(A)** general purpose: 25 µs or more. Good for 50 Hz.
+- **(B)** Zener: for a constant voltage.
+- **(D)** avalanche: survives breakdown. The main trap: "fast" sounding names.
+
+A second advantage: only 0.3 to 0.5 V drop.
+
+Its weak side: it stands only up to 100 V (silicon), and leaks more when hot. With silicon carbide: 600 to 1700 V: used in electric cars and solar inverters.
+
+| diode | t_rr | voltage |
+|---|---|---|
+| general | 25 µs | 6 kV |
+| fast recovery | 0.1 to 5 µs | 3 kV |
+| Schottky | almost 0 | 100 V |
+
+Where do you meet it? In each computer power supply: 5 V and 12 V, at 100 kHz.
+
+In logic chips: a Schottky diode from base to collector keeps the transistor out of saturation: that made TTL (74LS) fast.
 
 ```remember
-**Also small drop (0.3 V), but only up to about 200 V.**
+No stored charge: **Schottky**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20649,13 +21032,38 @@ Schottky. The great trap is (D).
 ', solution_md = '**Answer: (C) Schottky diode.**
 
 ### The idea
-Metal on a semiconductor: only electrons work, nothing is stored.
+A diode does not stop at once. While it conducts, it is full of charge carriers. When the current is to go to zero, these have to be swept out first: for a short time a current flows **backwards**.
 
-### This question
-Schottky. The great trap is (D).
+```formula
+$$I_{RR} = t_{rr}\cdot\frac{di}{dt},\qquad Q_{RR} = \tfrac12I_{RR}\,t_{rr}$$
+```
+
+A **Schottky** diode is made of metal and n-silicon, not of p and n. Only electrons carry the current. They need not be swept out: it stops at once.
+
+### This question, step by step
+1. **Schottky**, option **(C)**.
+
+### Why not the others
+- **(A)** general purpose: 25 µs or more. Good for 50 Hz.
+- **(B)** Zener: for a constant voltage.
+- **(D)** avalanche: survives breakdown. The main trap: "fast" sounding names.
+
+A second advantage: only 0.3 to 0.5 V drop.
+
+Its weak side: it stands only up to 100 V (silicon), and leaks more when hot. With silicon carbide: 600 to 1700 V: used in electric cars and solar inverters.
+
+| diode | t_rr | voltage |
+|---|---|---|
+| general | 25 µs | 6 kV |
+| fast recovery | 0.1 to 5 µs | 3 kV |
+| Schottky | almost 0 | 100 V |
+
+Where do you meet it? In each computer power supply: 5 V and 12 V, at 100 kHz.
+
+In logic chips: a Schottky diode from base to collector keeps the transistor out of saturation: that made TTL (74LS) fast.
 
 ```remember
-**Also small drop (0.3 V), but only up to about 200 V.**
+No stored charge: **Schottky**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20685,13 +21093,25 @@ Schottky. The great trap is (D).
 ', '**Answer: (A) a thick, lightly doped drift region.**
 
 ### The idea
-High voltage needs a long way to spread over.
+How much voltage a junction can stand depends on how thick the empty layer (depletion layer) can become. Think of a dam: high water needs a thick wall.
 
-### This question
-Option (A). The great trap is (B): just the reverse.
+### This question, step by step
+1. A **power** diode has an additional thick layer with few impurities between p and n: the **drift region**. In it the field spreads over a long way: small volts per micrometre. Option **(A)**.
+
+### Why not the others
+- **(B)** heavily doped and thin: breaks through early: Zener. This is the main trap.
+- **(C)** a gate: MOSFET. **(D)** no junction, no blocking.
+
+A rule: about 100 µm for 1000 V.
+
+But few impurities means a bad conductor. Would the diode not have a huge resistance when it conducts? No: then both sides flood this layer with carriers: its resistance falls to nearly nothing: **conductivity modulation**. So it is an insulator when it blocks and a conductor when it conducts.
+
+The price: these carriers have to be swept out again at turn-off: reverse recovery.
+
+So everything hangs together: high voltage → thick layer → much charge → slow. The MOSFET has no flooding: fast, but at high voltage its resistance is large.
 
 ```remember
-**Thin, heavily doped: Zener, low voltage.**
+High voltage: **thick and lightly doped**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20699,13 +21119,25 @@ Option (A). The great trap is (B): just the reverse.
 ', solution_md = '**Answer: (A) a thick, lightly doped drift region.**
 
 ### The idea
-High voltage needs a long way to spread over.
+How much voltage a junction can stand depends on how thick the empty layer (depletion layer) can become. Think of a dam: high water needs a thick wall.
 
-### This question
-Option (A). The great trap is (B): just the reverse.
+### This question, step by step
+1. A **power** diode has an additional thick layer with few impurities between p and n: the **drift region**. In it the field spreads over a long way: small volts per micrometre. Option **(A)**.
+
+### Why not the others
+- **(B)** heavily doped and thin: breaks through early: Zener. This is the main trap.
+- **(C)** a gate: MOSFET. **(D)** no junction, no blocking.
+
+A rule: about 100 µm for 1000 V.
+
+But few impurities means a bad conductor. Would the diode not have a huge resistance when it conducts? No: then both sides flood this layer with carriers: its resistance falls to nearly nothing: **conductivity modulation**. So it is an insulator when it blocks and a conductor when it conducts.
+
+The price: these carriers have to be swept out again at turn-off: reverse recovery.
+
+So everything hangs together: high voltage → thick layer → much charge → slow. The MOSFET has no flooding: fast, but at high voltage its resistance is large.
 
 ```remember
-**Thin, heavily doped: Zener, low voltage.**
+High voltage: **thick and lightly doped**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20735,32 +21167,70 @@ Option (A). The great trap is (B): just the reverse.
 ', '**Answer: (C) holding current.**
 
 ### The idea
-Below it the thyristor falls asleep.
+- **latching** current $I_L$: must be reached before the gate pulse ends, else it falls back
+- **holding** current $I_H$: below it a conducting SCR goes out
 
-### This question
-To **keep** on: holding. The great trap is (D): to get properly **on**.
+$I_L$ is 2 to 3 times $I_H$: to start is harder than to go on.
 
-```remember
-**Latching: at the start. Holding: at the end.**
-```
+### This question, step by step
+1. "To sustain", "zero gate current": to go on: **holding current**, option **(C)**.
+
+### Why not the others
+- **(D)** latching: needed to **start**, right after the pulse. This is the main trap.
+- **(A)** and **(B)** have nothing to do with it.
+
+Lighting a fire: a match goes out if the wood has not caught yet (latching). A burning fire goes on until there is too little wood (holding).
+
+Sizes: an SCR for 100 A: $I_L$ = 200 mA, $I_H$ = 100 mA.
+
+When is it important?
+
+- load with a coil: the current rises slowly. The gate pulse must be long enough until $I_L$ is reached.
+- very small load: an LED lamp at a dimmer flickers, because the current is below the holding current.
+- when turning off: the current must go below $I_H$ and stay there for the turn-off time.
+
+Both get smaller when the SCR is hot.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q100, word for word.
+
+```remember
+**Hold** = keep on. **Latch** = catch on.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called'), stem_md = 'The minimum value of the anode current in an SCR that is required to sustain conduction in a thyristor with zero gate current is called
 ', solution_md = '**Answer: (C) holding current.**
 
 ### The idea
-Below it the thyristor falls asleep.
+- **latching** current $I_L$: must be reached before the gate pulse ends, else it falls back
+- **holding** current $I_H$: below it a conducting SCR goes out
 
-### This question
-To **keep** on: holding. The great trap is (D): to get properly **on**.
+$I_L$ is 2 to 3 times $I_H$: to start is harder than to go on.
 
-```remember
-**Latching: at the start. Holding: at the end.**
-```
+### This question, step by step
+1. "To sustain", "zero gate current": to go on: **holding current**, option **(C)**.
+
+### Why not the others
+- **(D)** latching: needed to **start**, right after the pulse. This is the main trap.
+- **(A)** and **(B)** have nothing to do with it.
+
+Lighting a fire: a match goes out if the wood has not caught yet (latching). A burning fire goes on until there is too little wood (holding).
+
+Sizes: an SCR for 100 A: $I_L$ = 200 mA, $I_H$ = 100 mA.
+
+When is it important?
+
+- load with a coil: the current rises slowly. The gate pulse must be long enough until $I_L$ is reached.
+- very small load: an LED lamp at a dimmer flickers, because the current is below the holding current.
+- when turning off: the current must go below $I_H$ and stay there for the turn-off time.
+
+Both get smaller when the SCR is hot.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q100, word for word.
+
+```remember
+**Hold** = keep on. **Latch** = catch on.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -20789,13 +21259,40 @@ To **keep** on: holding. The great trap is (D): to get properly **on**.
 ', '**Answer: (B) the two outer junctions are forward biased and the middle junction is reverse biased.**
 
 ### The idea
-p-n-p-n with + on the anode: J1 and J3 open, J2 shut.
+An SCR is a diode with a door: it has four layers p-n-p-n and three junctions. With forward voltage the middle one blocks. A short pulse at the gate opens it. Then it holds itself open, and the gate has nothing more to say. It closes only when the current falls below a small value.
 
-### This question
-Option (B). The great trap is (D): the reverse blocking state.
+Four layers: anode p, n, p, cathode n. With plus at the anode:
+
+- $J_1$ (p-n): forward
+- $J_2$ (n-p): **reverse**
+- $J_3$ (p-n): forward
+
+### This question, step by step
+1. Outer ones forward, the middle one blocks: option **(B)**.
+
+### Why not the others
+- **(A)** all forward: that is when it conducts. **(C)** no.
+- **(D)** is the case of **reverse** voltage: then $J_1$ and $J_3$ block and $J_2$ is forward. This is the main trap.
+
+The three states:
+
+| state | J1 | J2 | J3 | current |
+|---|---|---|---|---|
+| reverse blocking | rev | forw | rev | mA |
+| forward blocking | forw | **rev** | forw | mA |
+| conducting | forw | flooded | forw | large |
+
+In reverse mostly $J_1$ carries the voltage; $J_3$ stands only about 10 V, as its layers are heavily doped.
+
+How can $J_2$ be overcome?
+
+- gate pulse (normal)
+- too high voltage (breakover)
+- fast rising voltage (dv/dt)
+- heat, light
 
 ```remember
-**J2 holds the forward voltage.**
+Forward blocking: the **middle** one holds.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20803,13 +21300,40 @@ Option (B). The great trap is (D): the reverse blocking state.
 ', solution_md = '**Answer: (B) the two outer junctions are forward biased and the middle junction is reverse biased.**
 
 ### The idea
-p-n-p-n with + on the anode: J1 and J3 open, J2 shut.
+An SCR is a diode with a door: it has four layers p-n-p-n and three junctions. With forward voltage the middle one blocks. A short pulse at the gate opens it. Then it holds itself open, and the gate has nothing more to say. It closes only when the current falls below a small value.
 
-### This question
-Option (B). The great trap is (D): the reverse blocking state.
+Four layers: anode p, n, p, cathode n. With plus at the anode:
+
+- $J_1$ (p-n): forward
+- $J_2$ (n-p): **reverse**
+- $J_3$ (p-n): forward
+
+### This question, step by step
+1. Outer ones forward, the middle one blocks: option **(B)**.
+
+### Why not the others
+- **(A)** all forward: that is when it conducts. **(C)** no.
+- **(D)** is the case of **reverse** voltage: then $J_1$ and $J_3$ block and $J_2$ is forward. This is the main trap.
+
+The three states:
+
+| state | J1 | J2 | J3 | current |
+|---|---|---|---|---|
+| reverse blocking | rev | forw | rev | mA |
+| forward blocking | forw | **rev** | forw | mA |
+| conducting | forw | flooded | forw | large |
+
+In reverse mostly $J_1$ carries the voltage; $J_3$ stands only about 10 V, as its layers are heavily doped.
+
+How can $J_2$ be overcome?
+
+- gate pulse (normal)
+- too high voltage (breakover)
+- fast rising voltage (dv/dt)
+- heat, light
 
 ```remember
-**J2 holds the forward voltage.**
+Forward blocking: the **middle** one holds.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20839,13 +21363,28 @@ Option (B). The great trap is (D): the reverse blocking state.
 ', '**Answer: (B) lowers its forward breakover voltage.**
 
 ### The idea
-A push from the gate: less voltage is needed to break through.
+An SCR is a diode with a door: it has four layers p-n-p-n and three junctions. With forward voltage the middle one blocks. A short pulse at the gate opens it. Then it holds itself open, and the gate has nothing more to say. It closes only when the current falls below a small value.
 
-### This question
-Option (B). The great trap is (A).
+Without a gate current the SCR breaks over only at a very high voltage. Each bit of gate current helps to flood the middle junction. So a smaller voltage is enough.
+
+### This question, step by step
+1. More gate current: **lower** breakover voltage, option **(B)**.
+
+### Why not the others
+- **(A)** higher: the main trap: the wrong direction.
+- **(C)** holding current: not affected (if anything it falls).
+- **(D)** no effect: then one would not need a gate.
+
+On the picture: a family of curves: $I_G$ = 0: breaks over at 1000 V. $I_G$ = 20 mA: at 500 V. $I_G$ = 60 mA: behaves like a diode: at 1 to 2 V.
+
+In practice one gives always so much that it opens at once, at any voltage. Even three to five times the minimum: a hard, steep pulse: so a larger area opens immediately, and the di/dt is no danger.
+
+But not too much: average gate power is limited to about 0.5 W: therefore short pulses.
+
+After turn-on the gate current has no meaning any more: the forward drop does not change.
 
 ```remember
-**Much gate current: like a diode.**
+I_G up → **breakover voltage down**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20853,13 +21392,28 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) lowers its forward breakover voltage.**
 
 ### The idea
-A push from the gate: less voltage is needed to break through.
+An SCR is a diode with a door: it has four layers p-n-p-n and three junctions. With forward voltage the middle one blocks. A short pulse at the gate opens it. Then it holds itself open, and the gate has nothing more to say. It closes only when the current falls below a small value.
 
-### This question
-Option (B). The great trap is (A).
+Without a gate current the SCR breaks over only at a very high voltage. Each bit of gate current helps to flood the middle junction. So a smaller voltage is enough.
+
+### This question, step by step
+1. More gate current: **lower** breakover voltage, option **(B)**.
+
+### Why not the others
+- **(A)** higher: the main trap: the wrong direction.
+- **(C)** holding current: not affected (if anything it falls).
+- **(D)** no effect: then one would not need a gate.
+
+On the picture: a family of curves: $I_G$ = 0: breaks over at 1000 V. $I_G$ = 20 mA: at 500 V. $I_G$ = 60 mA: behaves like a diode: at 1 to 2 V.
+
+In practice one gives always so much that it opens at once, at any voltage. Even three to five times the minimum: a hard, steep pulse: so a larger area opens immediately, and the di/dt is no danger.
+
+But not too much: average gate power is limited to about 0.5 W: therefore short pulses.
+
+After turn-on the gate current has no meaning any more: the forward drop does not change.
 
 ```remember
-**Much gate current: like a diode.**
+I_G up → **breakover voltage down**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20889,13 +21443,37 @@ Option (B). The great trap is (A).
 ', '**Answer: (B) an RC snubber across the SCR.**
 
 ### The idea
-A capacitor does not let the voltage jump.
+An SCR has two weak points:
 
-### This question
-Option (B). The great trap is (A): against di/dt.
+- **di/dt** too high at turn-on: only a small spot near the gate conducts at first: it burns. Remedy: **inductor in series**.
+- **dv/dt** too high: the junction acts as a capacitor, its charging current opens the SCR without a gate pulse. Remedy: **RC snubber in parallel**.
+
+```formula
+$$\left(\frac{di}{dt}\right)_{max} = \frac VL,\qquad i = C_j\frac{dv}{dt}$$
+```
+
+### This question, step by step
+1. Fast rise of **voltage**: dv/dt: **RC snubber**, option **(B)**.
+
+### Why not the others
+- **(A)** series inductor: against di/dt. This is the main trap: the two are the most mixed-up pair of the chapter.
+- **(C)** a fuse: against short circuit.
+- **(D)** more gate current: does the opposite.
+
+How does it work? The voltage at a capacitor cannot jump. The capacitor lies parallel to the SCR: so its voltage rises slowly.
+
+Why the resistor? When the SCR fires, the capacitor discharges through it: without R a very large current: di/dt problem. So R limits it: e.g. 400 V, 40 Ω: 10 A.
+
+Often a diode lies across the resistor: so the charging goes fast through the diode, the discharging slowly through R.
+
+Typical: 0.1 µF and 47 Ω.
+
+Is a false turn-on dangerous? It does not destroy the SCR itself. But in a bridge two devices one above the other may conduct: short circuit of the source.
+
+A memory help: L holds the current, C holds the voltage.
 
 ```remember
-**dv/dt: C beside. di/dt: L in series.**
+dv/dt: **C parallel**. di/dt: **L series**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20903,13 +21481,37 @@ Option (B). The great trap is (A): against di/dt.
 ', solution_md = '**Answer: (B) an RC snubber across the SCR.**
 
 ### The idea
-A capacitor does not let the voltage jump.
+An SCR has two weak points:
 
-### This question
-Option (B). The great trap is (A): against di/dt.
+- **di/dt** too high at turn-on: only a small spot near the gate conducts at first: it burns. Remedy: **inductor in series**.
+- **dv/dt** too high: the junction acts as a capacitor, its charging current opens the SCR without a gate pulse. Remedy: **RC snubber in parallel**.
+
+```formula
+$$\left(\frac{di}{dt}\right)_{max} = \frac VL,\qquad i = C_j\frac{dv}{dt}$$
+```
+
+### This question, step by step
+1. Fast rise of **voltage**: dv/dt: **RC snubber**, option **(B)**.
+
+### Why not the others
+- **(A)** series inductor: against di/dt. This is the main trap: the two are the most mixed-up pair of the chapter.
+- **(C)** a fuse: against short circuit.
+- **(D)** more gate current: does the opposite.
+
+How does it work? The voltage at a capacitor cannot jump. The capacitor lies parallel to the SCR: so its voltage rises slowly.
+
+Why the resistor? When the SCR fires, the capacitor discharges through it: without R a very large current: di/dt problem. So R limits it: e.g. 400 V, 40 Ω: 10 A.
+
+Often a diode lies across the resistor: so the charging goes fast through the diode, the discharging slowly through R.
+
+Typical: 0.1 µF and 47 Ω.
+
+Is a false turn-on dangerous? It does not destroy the SCR itself. But in a bridge two devices one above the other may conduct: short circuit of the source.
+
+A memory help: L holds the current, C holds the voltage.
 
 ```remember
-**dv/dt: C beside. di/dt: L in series.**
+dv/dt: **C parallel**. di/dt: **L series**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20939,13 +21541,35 @@ Option (B). The great trap is (A): against di/dt.
 ', '**Answer: (B) 10 A/μs.**
 
 ### The idea
-At first the whole voltage is on the coil.
+An SCR has two weak points:
 
-### This question
-$\dfrac{200}{20}$. The great trap: µH and µs cancel, so no powers of ten.
+- **di/dt** too high at turn-on: only a small spot near the gate conducts at first: it burns. Remedy: **inductor in series**.
+- **dv/dt** too high: the junction acts as a capacitor, its charging current opens the SCR without a gate pulse. Remedy: **RC snubber in parallel**.
+
+```formula
+$$\left(\frac{di}{dt}\right)_{max} = \frac VL,\qquad i = C_j\frac{dv}{dt}$$
+```
+
+At the first moment the whole supply voltage lies at the inductor.
+
+### This question, step by step
+1. $\dfrac{di}{dt} = \dfrac VL = \dfrac{200\text{ V}}{20\ \mu\text{H}} = $ **10 A/µs**, option **(B)**.
+
+### Why not the others
+- **(D) 4** no. **(A) 1** and **(C) 100** powers of ten. The main trap is the unit: V/µH gives A/µs directly.
+
+What would the SCR stand? Ordinary ones 50 to 200, fast ones up to 1000 A/µs. So 10 is very safe; 2 µH would be enough for 100 A/µs.
+
+Turned round: given the allowed value, find L: $L = \dfrac{V}{di/dt}$: for 50 A/µs: 4 µH.
+
+On ac take the **peak** of the voltage: at 230 V: 325 V. If the question says "ac supply 230 V rms", this √2 is the trap.
+
+What happens without a coil? At turn-on only a spot of 1 mm² near the gate conducts. It spreads with 0.1 mm per µs. If 100 A rush through this spot, it melts: a hole in the silicon.
+
+The coil has a second use: with a steel core it holds back a short-circuit current until the fuse melts.
 
 ```remember
-**V/µH = A/µs.**
+V ÷ µH = **A/µs**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -20953,13 +21577,35 @@ $\dfrac{200}{20}$. The great trap: µH and µs cancel, so no powers of ten.
 ', solution_md = '**Answer: (B) 10 A/μs.**
 
 ### The idea
-At first the whole voltage is on the coil.
+An SCR has two weak points:
 
-### This question
-$\dfrac{200}{20}$. The great trap: µH and µs cancel, so no powers of ten.
+- **di/dt** too high at turn-on: only a small spot near the gate conducts at first: it burns. Remedy: **inductor in series**.
+- **dv/dt** too high: the junction acts as a capacitor, its charging current opens the SCR without a gate pulse. Remedy: **RC snubber in parallel**.
+
+```formula
+$$\left(\frac{di}{dt}\right)_{max} = \frac VL,\qquad i = C_j\frac{dv}{dt}$$
+```
+
+At the first moment the whole supply voltage lies at the inductor.
+
+### This question, step by step
+1. $\dfrac{di}{dt} = \dfrac VL = \dfrac{200\text{ V}}{20\ \mu\text{H}} = $ **10 A/µs**, option **(B)**.
+
+### Why not the others
+- **(D) 4** no. **(A) 1** and **(C) 100** powers of ten. The main trap is the unit: V/µH gives A/µs directly.
+
+What would the SCR stand? Ordinary ones 50 to 200, fast ones up to 1000 A/µs. So 10 is very safe; 2 µH would be enough for 100 A/µs.
+
+Turned round: given the allowed value, find L: $L = \dfrac{V}{di/dt}$: for 50 A/µs: 4 µH.
+
+On ac take the **peak** of the voltage: at 230 V: 325 V. If the question says "ac supply 230 V rms", this √2 is the trap.
+
+What happens without a coil? At turn-on only a spot of 1 mm² near the gate conducts. It spreads with 0.1 mm per µs. If 100 A rush through this spot, it melts: a hole in the silicon.
+
+The coil has a second use: with a steel core it holds back a short-circuit current until the fuse melts.
 
 ```remember
-**V/µH = A/µs.**
+V ÷ µH = **A/µs**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -20989,13 +21635,35 @@ $\dfrac{200}{20}$. The great trap: µH and µs cancel, so no powers of ten.
 ', '**Answer: (B) 250 μs.**
 
 ### The idea
-The pulse must last until the current has climbed to the latching current.
+- **latching** current $I_L$: must be reached before the gate pulse ends, else it falls back
+- **holding** current $I_H$: below it a conducting SCR goes out
 
-### This question
-$\dfrac{0.5\cdot0.05}{100} = 2.5\cdot10^{-4}$. The great trap: the power of ten.
+$I_L$ is 2 to 3 times $I_H$: to start is harder than to go on.
+
+In a coil the current starts at zero and rises slowly. The gate pulse must last until it has reached the latching current.
+
+```formula
+$$t = \frac{L\,I_L}{V}$$
+```
+
+### This question, step by step
+1. $L\,I_L = 0.5\times0.05 = 0.025$ V·s.
+2. $\dfrac{0.025}{100} = 0.00025$ s = **250 µs**, option **(B)**.
+
+### Why not the others
+- **(A) 25 µs** and **(C) 2.5 ms** powers of ten. This is the main trap: write 50 mA as 0.05 A.
+- **(D) 100** no.
+
+With the slope: 100 V at 0.5 H: 200 A per second = 0.2 mA per µs. For 50 mA: 250 µs ✓.
+
+If a resistor is in series, the rise is an exponential: $t = \dfrac LR\ln\dfrac{V}{V - RI_L}$. As $I_L$ is so small, the straight line is nearly always good enough.
+
+A trick: a resistor **parallel** to the load: through it a current flows at once: e.g. 100 V over 2 kΩ: 50 mA: then even a very short pulse is enough.
+
+That is why with motors one uses long pulses or a train of pulses, not a single needle of 20 µs.
 
 ```remember
-**t = L·I/V.**
+Pulse longer than **L·I_L / V**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21003,13 +21671,35 @@ $\dfrac{0.5\cdot0.05}{100} = 2.5\cdot10^{-4}$. The great trap: the power of ten.
 ', solution_md = '**Answer: (B) 250 μs.**
 
 ### The idea
-The pulse must last until the current has climbed to the latching current.
+- **latching** current $I_L$: must be reached before the gate pulse ends, else it falls back
+- **holding** current $I_H$: below it a conducting SCR goes out
 
-### This question
-$\dfrac{0.5\cdot0.05}{100} = 2.5\cdot10^{-4}$. The great trap: the power of ten.
+$I_L$ is 2 to 3 times $I_H$: to start is harder than to go on.
+
+In a coil the current starts at zero and rises slowly. The gate pulse must last until it has reached the latching current.
+
+```formula
+$$t = \frac{L\,I_L}{V}$$
+```
+
+### This question, step by step
+1. $L\,I_L = 0.5\times0.05 = 0.025$ V·s.
+2. $\dfrac{0.025}{100} = 0.00025$ s = **250 µs**, option **(B)**.
+
+### Why not the others
+- **(A) 25 µs** and **(C) 2.5 ms** powers of ten. This is the main trap: write 50 mA as 0.05 A.
+- **(D) 100** no.
+
+With the slope: 100 V at 0.5 H: 200 A per second = 0.2 mA per µs. For 50 mA: 250 µs ✓.
+
+If a resistor is in series, the rise is an exponential: $t = \dfrac LR\ln\dfrac{V}{V - RI_L}$. As $I_L$ is so small, the straight line is nearly always good enough.
+
+A trick: a resistor **parallel** to the load: through it a current flows at once: e.g. 100 V over 2 kΩ: 50 mA: then even a very short pulse is enough.
+
+That is why with motors one uses long pulses or a train of pulses, not a single needle of 20 µs.
 
 ```remember
-**t = L·I/V.**
+Pulse longer than **L·I_L / V**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21039,13 +21729,35 @@ $\dfrac{0.5\cdot0.05}{100} = 2.5\cdot10^{-4}$. The great trap: the power of ten.
 ', '**Answer: (C) 200 V/μs.**
 
 ### The idea
-A fast rising voltage pushes current through the junction''s capacitance.
+An SCR has two weak points:
 
-### This question
-$\dfrac{4\cdot10^{-3}}{20\cdot10^{-12}} = 2\cdot10^8$ V/s. The great trap is (D): power of ten.
+- **di/dt** too high at turn-on: only a small spot near the gate conducts at first: it burns. Remedy: **inductor in series**.
+- **dv/dt** too high: the junction acts as a capacitor, its charging current opens the SCR without a gate pulse. Remedy: **RC snubber in parallel**.
+
+```formula
+$$\left(\frac{di}{dt}\right)_{max} = \frac VL,\qquad i = C_j\frac{dv}{dt}$$
+```
+
+### This question, step by step
+1. $\dfrac{dv}{dt} = \dfrac{i}{C} = \dfrac{4\times10^{-3}}{20\times10^{-12}} = 0.2\times10^9$ V/s.
+2. In V/µs: divide by $10^6$: **200 V/µs**, option **(C)**.
+
+### Why not the others
+- **(B) 80** multiplies: 4 × 20. This is the main trap.
+- **(A)** and **(D)** powers of ten.
+
+Quick with units: mA ÷ pF = V/ns: $\dfrac{4}{20} = 0.2$ V/ns = 200 V/µs ✓.
+
+What does it mean? If the voltage at the SCR rises faster than 200 V in a microsecond, 4 mA flow through the junction as through a capacitor. For the SCR this looks like a gate current: it opens.
+
+How large must the snubber be to stay below it? With a load of 10 Ω at 400 V: $C = \dfrac{0.632\,V}{R\cdot dv/dt} = \dfrac{253}{10\times200} = 0.13$ µF.
+
+Where do such steep edges come from? From lightning, from other switches, and in ac controllers with motors: when the current ends, the voltage jumps at once to its value.
+
+Makers short the gate and the cathode with small bridges inside: that raises the limit to 1000 V/µs.
 
 ```remember
-**i = C · dv/dt.**
+**dv/dt = i/C**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21053,13 +21765,35 @@ $\dfrac{4\cdot10^{-3}}{20\cdot10^{-12}} = 2\cdot10^8$ V/s. The great trap is (D)
 ', solution_md = '**Answer: (C) 200 V/μs.**
 
 ### The idea
-A fast rising voltage pushes current through the junction''s capacitance.
+An SCR has two weak points:
 
-### This question
-$\dfrac{4\cdot10^{-3}}{20\cdot10^{-12}} = 2\cdot10^8$ V/s. The great trap is (D): power of ten.
+- **di/dt** too high at turn-on: only a small spot near the gate conducts at first: it burns. Remedy: **inductor in series**.
+- **dv/dt** too high: the junction acts as a capacitor, its charging current opens the SCR without a gate pulse. Remedy: **RC snubber in parallel**.
+
+```formula
+$$\left(\frac{di}{dt}\right)_{max} = \frac VL,\qquad i = C_j\frac{dv}{dt}$$
+```
+
+### This question, step by step
+1. $\dfrac{dv}{dt} = \dfrac{i}{C} = \dfrac{4\times10^{-3}}{20\times10^{-12}} = 0.2\times10^9$ V/s.
+2. In V/µs: divide by $10^6$: **200 V/µs**, option **(C)**.
+
+### Why not the others
+- **(B) 80** multiplies: 4 × 20. This is the main trap.
+- **(A)** and **(D)** powers of ten.
+
+Quick with units: mA ÷ pF = V/ns: $\dfrac{4}{20} = 0.2$ V/ns = 200 V/µs ✓.
+
+What does it mean? If the voltage at the SCR rises faster than 200 V in a microsecond, 4 mA flow through the junction as through a capacitor. For the SCR this looks like a gate current: it opens.
+
+How large must the snubber be to stay below it? With a load of 10 Ω at 400 V: $C = \dfrac{0.632\,V}{R\cdot dv/dt} = \dfrac{253}{10\times200} = 0.13$ µF.
+
+Where do such steep edges come from? From lightning, from other switches, and in ac controllers with motors: when the current ends, the voltage jumps at once to its value.
+
+Makers short the gate and the cathode with small bridges inside: that raises the limit to 1000 V/µs.
 
 ```remember
-**i = C · dv/dt.**
+**dv/dt = i/C**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21089,13 +21823,29 @@ $\dfrac{4\cdot10^{-3}}{20\cdot10^{-12}} = 2\cdot10^8$ V/s. The great trap is (D)
 ', '**Answer: (B) light (light-triggered thyristors).**
 
 ### The idea
-Glass fibre carries no current: 500 kV stay where they are.
+In an HVDC valve a hundred thyristors stand in series. The top one is at 500 000 V. How do you bring a gate pulse there? A wire would be a short circuit.
 
-### This question
-Light. The great trap is (C): harmful.
+### This question, step by step
+1. Through a glass fibre: **light**. Glass does not conduct. Option **(B)**.
+
+### Why not the others
+- **(A)** temperature: not controllable. **(C)** breakover and **(D)** dv/dt: these are unwanted ways to turn on. The main trap is (C): it would work, but destroys the device in time.
+
+How does light turn it on? It frees carriers in the silicon near the middle junction: like a gate current. Only 5 to 10 mW of light are needed.
+
+Two ways are used:
+
+- **LTT**: light straight onto the silicon (light-triggered thyristor)
+- **ETT**: the light goes to a small circuit beside the thyristor, which takes its energy from the voltage at the thyristor itself and gives an electric pulse
+
+All hundred get their light at the same moment, else the last one would have to take the full voltage.
+
+Fibres also bring back the message: "I am healthy".
+
+In small devices the same idea is found as **opto-coupler**: LED and photo-TRIAC in one housing: separates 5 V electronics from 230 V.
 
 ```remember
-**LASCR.**
+High voltage: **light** = isolation.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21103,13 +21853,29 @@ Light. The great trap is (C): harmful.
 ', solution_md = '**Answer: (B) light (light-triggered thyristors).**
 
 ### The idea
-Glass fibre carries no current: 500 kV stay where they are.
+In an HVDC valve a hundred thyristors stand in series. The top one is at 500 000 V. How do you bring a gate pulse there? A wire would be a short circuit.
 
-### This question
-Light. The great trap is (C): harmful.
+### This question, step by step
+1. Through a glass fibre: **light**. Glass does not conduct. Option **(B)**.
+
+### Why not the others
+- **(A)** temperature: not controllable. **(C)** breakover and **(D)** dv/dt: these are unwanted ways to turn on. The main trap is (C): it would work, but destroys the device in time.
+
+How does light turn it on? It frees carriers in the silicon near the middle junction: like a gate current. Only 5 to 10 mW of light are needed.
+
+Two ways are used:
+
+- **LTT**: light straight onto the silicon (light-triggered thyristor)
+- **ETT**: the light goes to a small circuit beside the thyristor, which takes its energy from the voltage at the thyristor itself and gives an electric pulse
+
+All hundred get their light at the same moment, else the last one would have to take the full voltage.
+
+Fibres also bring back the message: "I am healthy".
+
+In small devices the same idea is found as **opto-coupler**: LED and photo-TRIAC in one housing: separates 5 V electronics from 230 V.
 
 ```remember
-**LASCR.**
+High voltage: **light** = isolation.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21139,13 +21905,36 @@ Light. The great trap is (C): harmful.
 ', '**Answer: (B) 0.2.**
 
 ### The idea
-How much is left in reserve?
+If one device is too small for the voltage, one takes several in series. But they never share exactly. So one takes a few more than needed.
 
-### This question
-8 of 10 used: 0.8; reserve 0.2. The great trap is (A): the efficiency.
+```formula
+$$\text{string efficiency} = \frac{V_{string}}{n\,V_{one}},\qquad \text{derating} = 1 - \text{efficiency}$$
+```
+
+### This question, step by step
+1. All together could stand $10\times1 = 10$ kV. Used: 8 kV.
+2. Efficiency: 0.8. Derating: $1 - 0.8 = $ **0.2**, option **(B)**.
+
+### Why not the others
+- **(A) 0.8** the efficiency. This is the main trap.
+- **(C) 0.25** 2 divided by 8. **(D) 0.1** no.
+
+Derating = the reserve one gives up on purpose: 20%.
+
+The usual task: how many are needed? "8 kV, 1 kV each, derating 20%": $n = \dfrac{8}{1\times0.8} = 10$ ✓. Always round **up**.
+
+Why do they not share equally? No two SCRs have the same leakage current. In series the same current flows: the one with the smaller leakage takes more voltage. Remedy: equal resistors across each (steady state), and RC members (while switching).
+
+```formula
+$$R = \frac{nV_{one} - V_s}{(n-1)\,\Delta I_b}$$
+```
+
+With parallel devices the same formulas hold with currents: here coils or small resistors help to share.
+
+A comparison: ten people carry 800 kg, each could carry 100: a reserve in case one is weak.
 
 ```remember
-**DRF = 1 − efficiency.**
+Derating = **1 − efficiency**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21153,13 +21942,36 @@ How much is left in reserve?
 ', solution_md = '**Answer: (B) 0.2.**
 
 ### The idea
-How much is left in reserve?
+If one device is too small for the voltage, one takes several in series. But they never share exactly. So one takes a few more than needed.
 
-### This question
-8 of 10 used: 0.8; reserve 0.2. The great trap is (A): the efficiency.
+```formula
+$$\text{string efficiency} = \frac{V_{string}}{n\,V_{one}},\qquad \text{derating} = 1 - \text{efficiency}$$
+```
+
+### This question, step by step
+1. All together could stand $10\times1 = 10$ kV. Used: 8 kV.
+2. Efficiency: 0.8. Derating: $1 - 0.8 = $ **0.2**, option **(B)**.
+
+### Why not the others
+- **(A) 0.8** the efficiency. This is the main trap.
+- **(C) 0.25** 2 divided by 8. **(D) 0.1** no.
+
+Derating = the reserve one gives up on purpose: 20%.
+
+The usual task: how many are needed? "8 kV, 1 kV each, derating 20%": $n = \dfrac{8}{1\times0.8} = 10$ ✓. Always round **up**.
+
+Why do they not share equally? No two SCRs have the same leakage current. In series the same current flows: the one with the smaller leakage takes more voltage. Remedy: equal resistors across each (steady state), and RC members (while switching).
+
+```formula
+$$R = \frac{nV_{one} - V_s}{(n-1)\,\Delta I_b}$$
+```
+
+With parallel devices the same formulas hold with currents: here coils or small resistors help to share.
+
+A comparison: ten people carry 800 kg, each could carry 100: a reserve in case one is weak.
 
 ```remember
-**DRF = 1 − efficiency.**
+Derating = **1 − efficiency**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21189,32 +22001,74 @@ How much is left in reserve?
 ', '**Answer: (A) TRIAC.**
 
 ### The idea
-Two SCRs back to back in one case: conducts both ways.
+An SCR is a diode with a door: it has four layers p-n-p-n and three junctions. With forward voltage the middle one blocks. A short pulse at the gate opens it. Then it holds itself open, and the gate has nothing more to say. It closes only when the current falls below a small value.
 
-### This question
-TRIAC. The great trap: "two" is not in the other names.
+For ac one needs a switch for both half waves. Two SCRs side by side, one for each direction. Put on one chip with a common gate: the **TRIAC** (tri-ode for ac).
 
-```remember
-**Fan regulator, dimmer.**
-```
+### This question, step by step
+1. **TRIAC**, option **(A)**.
+
+### Why not the others
+- **(B)** MOSFET and **(C)** JFET: field effect transistors.
+- **(D)** UJT: one junction: gives firing pulses. This is the main trap: it belongs to the same chapter.
+
+Terminals: MT1, MT2, gate. No anode, no cathode, since both directions are equal.
+
+It can be fired with plus or minus at the gate, in both directions: four "quadrants". Best when gate and MT2 have the same sign.
+
+Compared with two SCRs:
+
+| | TRIAC | two SCRs |
+|---|---|---|
+| price | low | higher |
+| heat sink | one | two |
+| dv/dt | weak | strong |
+| size | up to 40 A | thousands |
+
+Uses: fan regulator, light dimmer, washing machine, soldering iron. With motors one must watch the dv/dt.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q73, word for word.
+
+```remember
+TRIAC = **two SCRs, anti-parallel**, one gate.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which semiconductor device behaves like two SCRs?'), stem_md = 'Which semiconductor device behaves like two SCRs?
 ', solution_md = '**Answer: (A) TRIAC.**
 
 ### The idea
-Two SCRs back to back in one case: conducts both ways.
+An SCR is a diode with a door: it has four layers p-n-p-n and three junctions. With forward voltage the middle one blocks. A short pulse at the gate opens it. Then it holds itself open, and the gate has nothing more to say. It closes only when the current falls below a small value.
 
-### This question
-TRIAC. The great trap: "two" is not in the other names.
+For ac one needs a switch for both half waves. Two SCRs side by side, one for each direction. Put on one chip with a common gate: the **TRIAC** (tri-ode for ac).
 
-```remember
-**Fan regulator, dimmer.**
-```
+### This question, step by step
+1. **TRIAC**, option **(A)**.
+
+### Why not the others
+- **(B)** MOSFET and **(C)** JFET: field effect transistors.
+- **(D)** UJT: one junction: gives firing pulses. This is the main trap: it belongs to the same chapter.
+
+Terminals: MT1, MT2, gate. No anode, no cathode, since both directions are equal.
+
+It can be fired with plus or minus at the gate, in both directions: four "quadrants". Best when gate and MT2 have the same sign.
+
+Compared with two SCRs:
+
+| | TRIAC | two SCRs |
+|---|---|---|
+| price | low | higher |
+| heat sink | one | two |
+| dv/dt | weak | strong |
+| size | up to 40 A | thousands |
+
+Uses: fan regulator, light dimmer, washing machine, soldering iron. With motors one must watch the dv/dt.
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q73, word for word.
+
+```remember
+TRIAC = **two SCRs, anti-parallel**, one gate.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21243,13 +22097,29 @@ TRIAC. The great trap: "two" is not in the other names.
 ', '**Answer: (B) a dc supply.**
 
 ### The idea
-AC goes through 0 by itself. DC never: someone must force the current to stop.
+To turn an SCR off, its current must go to zero, and it must see a reverse voltage for a while.
 
-### This question
-DC. The great trap is (C): on AC.
+- **line** (natural) commutation: on ac the supply does it by itself
+- **forced** commutation: on dc one needs a charged capacitor that pushes the current back
+
+### This question, step by step
+1. On **dc** the current never goes to zero by itself: it must be forced. Option **(B)**.
+
+### Why not the others
+- **(A)** ac with R: at each zero of the voltage the current is zero too: out.
+- **(C)** phase-controlled rectifier: the supply is ac: the next thyristor takes over. This is the main trap: its output is dc, but the **supply** counts.
+- **(D)** ac voltage controller: ac.
+
+How does one force it? A charged capacitor is switched across the conducting SCR with reversed polarity: it drives a current backwards, for longer than the turn-off time $t_q$ (10 to 100 µs).
+
+The classes: A: the load swings itself (resonance), B: an LC circuit, C: a second SCR turns the first off (complementary), D: auxiliary SCR (impulse), E: outside pulse, F: line.
+
+All this costs coils, capacitors, more SCRs and losses. That is why today choppers and inverters use IGBTs: their gate turns them off.
+
+A tap on a hose from a tank: water flows until somebody closes it (dc). With a pump that goes to and fro it stops by itself (ac).
 
 ```remember
-**AC: natural. DC: forced.**
+Dc supply: **forced**. Ac supply: natural.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21257,13 +22127,29 @@ DC. The great trap is (C): on AC.
 ', solution_md = '**Answer: (B) a dc supply.**
 
 ### The idea
-AC goes through 0 by itself. DC never: someone must force the current to stop.
+To turn an SCR off, its current must go to zero, and it must see a reverse voltage for a while.
 
-### This question
-DC. The great trap is (C): on AC.
+- **line** (natural) commutation: on ac the supply does it by itself
+- **forced** commutation: on dc one needs a charged capacitor that pushes the current back
+
+### This question, step by step
+1. On **dc** the current never goes to zero by itself: it must be forced. Option **(B)**.
+
+### Why not the others
+- **(A)** ac with R: at each zero of the voltage the current is zero too: out.
+- **(C)** phase-controlled rectifier: the supply is ac: the next thyristor takes over. This is the main trap: its output is dc, but the **supply** counts.
+- **(D)** ac voltage controller: ac.
+
+How does one force it? A charged capacitor is switched across the conducting SCR with reversed polarity: it drives a current backwards, for longer than the turn-off time $t_q$ (10 to 100 µs).
+
+The classes: A: the load swings itself (resonance), B: an LC circuit, C: a second SCR turns the first off (complementary), D: auxiliary SCR (impulse), E: outside pulse, F: line.
+
+All this costs coils, capacitors, more SCRs and losses. That is why today choppers and inverters use IGBTs: their gate turns them off.
+
+A tap on a hose from a tank: water flows until somebody closes it (dc). With a pump that goes to and fro it stops by itself (ac).
 
 ```remember
-**AC: natural. DC: forced.**
+Dc supply: **forced**. Ac supply: natural.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21293,32 +22179,64 @@ DC. The great trap is (C): on AC.
 ', '**Answer: (A) capacitors for their commutation.**
 
 ### The idea
-A charged capacitor is a voltage ready at hand; switched across backwards it stops the thyristor.
+To turn an SCR off, its current must go to zero, and it must see a reverse voltage for a while.
 
-### This question
-Option (A). The great trap is (C): diodes are there too, but only to keep the charge.
+- **line** (natural) commutation: on ac the supply does it by itself
+- **forced** commutation: on dc one needs a charged capacitor that pushes the current back
 
-```remember
-**ASCI: capacitors and diodes.**
-```
+A current source inverter is fed through a large coil: a constant current that never stops. One SCR carries it, the next one is to take it over. Something must push the current out of the first: a charged **capacitor**.
+
+### This question, step by step
+1. **Capacitors**, option **(A)**.
+
+### Why not the others
+- **(B)** inductors: the large coil is there, but as a source, not for the commutation. This is the main trap.
+- **(C)** diodes: they are there too (in series): they keep the charge on the capacitors. But they do not turn anything off.
+- **(D)** no.
+
+How does it go? While SCR 1 conducts, the capacitor is charged. SCR 3 is fired: the capacitor now lies in reverse across SCR 1: off. The current goes on through the capacitor and charges it the other way: ready for the next time.
+
+Known as ASCI (auto-sequential commutated inverter), used for large induction motors.
+
+A CSI does not mind a short circuit: the coil holds the current. A VSI would be destroyed.
 
 **Asked before (APSC):** APDCL 2023 Q25, word for word (that question belongs to the inverters chapter of our map; it is repeated here for the commutation idea).
+
+```remember
+To push a current out: **charged capacitor**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Force-commutated current source inverters need'), stem_md = 'Force-commutated current source inverters need
 ', solution_md = '**Answer: (A) capacitors for their commutation.**
 
 ### The idea
-A charged capacitor is a voltage ready at hand; switched across backwards it stops the thyristor.
+To turn an SCR off, its current must go to zero, and it must see a reverse voltage for a while.
 
-### This question
-Option (A). The great trap is (C): diodes are there too, but only to keep the charge.
+- **line** (natural) commutation: on ac the supply does it by itself
+- **forced** commutation: on dc one needs a charged capacitor that pushes the current back
 
-```remember
-**ASCI: capacitors and diodes.**
-```
+A current source inverter is fed through a large coil: a constant current that never stops. One SCR carries it, the next one is to take it over. Something must push the current out of the first: a charged **capacitor**.
+
+### This question, step by step
+1. **Capacitors**, option **(A)**.
+
+### Why not the others
+- **(B)** inductors: the large coil is there, but as a source, not for the commutation. This is the main trap.
+- **(C)** diodes: they are there too (in series): they keep the charge on the capacitors. But they do not turn anything off.
+- **(D)** no.
+
+How does it go? While SCR 1 conducts, the capacitor is charged. SCR 3 is fired: the capacitor now lies in reverse across SCR 1: off. The current goes on through the capacitor and charges it the other way: ready for the next time.
+
+Known as ASCI (auto-sequential commutated inverter), used for large induction motors.
+
+A CSI does not mind a short circuit: the coil holds the current. A VSI would be destroyed.
 
 **Asked before (APSC):** APDCL 2023 Q25, word for word (that question belongs to the inverters chapter of our map; it is repeated here for the commutation idea).
+
+```remember
+To push a current out: **charged capacitor**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
   DELETE FROM question_source WHERE question_id = qid;
@@ -21347,13 +22265,32 @@ Option (A). The great trap is (C): diodes are there too, but only to keep the ch
 ', '**Answer: (B) 6.28 μs.**
 
 ### The idea
-L and C swing. After half a swing the current wants to turn, and the thyristor shuts.
+L and C in series at a dc supply: the current swings like a pendulum: up, down to zero, and then it wants to go back. But the thyristor lets it go only one way: after **half a swing** it stops.
 
-### This question
-$\pi\sqrt{4} = 6.28$. The great trap is (C): the whole swing.
+```formula
+$$t = \frac T2 = \pi\sqrt{LC}$$
+```
+
+### This question, step by step
+1. $LC = 4\times10^{-12}$, root: 2 µs.
+2. $\pi\times2 = $ **6.28 µs**, option **(B)**.
+
+### Why not the others
+- **(A) 2** only the root. **(C) 12.6** the full swing. This is the main trap.
+- **(D) 4** no.
+
+What is at the end? The capacitor is charged to **twice** the supply voltage: 200 V at a 100 V source. The pendulum swings as far beyond the middle as it came from.
+
+The peak current: $V\sqrt{\dfrac CL} = 100\times0.5 = 50$ A.
+
+Then the SCR has a reverse voltage of 100 V and turns off by itself: this is class A commutation (self, by resonance).
+
+If the capacitor was already charged to $-V_0$, it ends at $2V_s + V_0$.
+
+With a resistor in series it still turns off as long as $R < 2\sqrt{\dfrac LC}$ (here 4 Ω).
 
 ```remember
-**π√(LC).**
+Half a swing: **π√(LC)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21361,13 +22298,32 @@ $\pi\sqrt{4} = 6.28$. The great trap is (C): the whole swing.
 ', solution_md = '**Answer: (B) 6.28 μs.**
 
 ### The idea
-L and C swing. After half a swing the current wants to turn, and the thyristor shuts.
+L and C in series at a dc supply: the current swings like a pendulum: up, down to zero, and then it wants to go back. But the thyristor lets it go only one way: after **half a swing** it stops.
 
-### This question
-$\pi\sqrt{4} = 6.28$. The great trap is (C): the whole swing.
+```formula
+$$t = \frac T2 = \pi\sqrt{LC}$$
+```
+
+### This question, step by step
+1. $LC = 4\times10^{-12}$, root: 2 µs.
+2. $\pi\times2 = $ **6.28 µs**, option **(B)**.
+
+### Why not the others
+- **(A) 2** only the root. **(C) 12.6** the full swing. This is the main trap.
+- **(D) 4** no.
+
+What is at the end? The capacitor is charged to **twice** the supply voltage: 200 V at a 100 V source. The pendulum swings as far beyond the middle as it came from.
+
+The peak current: $V\sqrt{\dfrac CL} = 100\times0.5 = 50$ A.
+
+Then the SCR has a reverse voltage of 100 V and turns off by itself: this is class A commutation (self, by resonance).
+
+If the capacitor was already charged to $-V_0$, it ends at $2V_s + V_0$.
+
+With a resistor in series it still turns off as long as $R < 2\sqrt{\dfrac LC}$ (here 4 Ω).
 
 ```remember
-**π√(LC).**
+Half a swing: **π√(LC)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21397,13 +22353,35 @@ $\pi\sqrt{4} = 6.28$. The great trap is (C): the whole swing.
 ', '**Answer: (B) firing one thyristor turns off another through a capacitor.**
 
 ### The idea
-Two on a seesaw: one up, the other down.
+To turn an SCR off, its current must go to zero, and it must see a reverse voltage for a while.
 
-### This question
-Option (B). The great trap is (C): class E.
+- **line** (natural) commutation: on ac the supply does it by itself
+- **forced** commutation: on dc one needs a charged capacitor that pushes the current back
+
+"Complementary": two thyristors that relieve each other, like a see-saw. Between them a capacitor.
+
+### This question, step by step
+1. While T1 conducts, C is charged through the other branch. T2 is fired: C now lies in reverse across T1: off. Later T1 turns T2 off again.
+2. Option **(B)**.
+
+### Why not the others
+- **(A)** ac supply: class F (line). **(C)** outside pulse: class E. **(D)** load resonates: class A. The main trap: all four are real classes.
+
+| class | how |
+|---|---|
+| A | load itself swings |
+| B | LC across the SCR |
+| **C** | a second **load-carrying** SCR |
+| D | an auxiliary SCR (carries no load) |
+| E | outside pulse |
+| F | ac line |
+
+The time in which T1 sees a reverse voltage: $t_c = RC\ln2 = 0.693RC$: this must be longer than the turn-off time. Example: R = 10 Ω, $t_q$ = 50 µs: C at least 7.2 µF.
+
+The peak current of T1 when it is fired: $\dfrac VR + \dfrac{2V}{R_2}$: load plus the capacitor that is charged to V in the wrong direction. This is asked in GATE.
 
 ```remember
-**A, B: ringing. C: complementary. D: auxiliary. E: pulse. F: line.**
+Class C: **one SCR turns the other off**, $t_c = 0.693RC$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21411,13 +22389,35 @@ Option (B). The great trap is (C): class E.
 ', solution_md = '**Answer: (B) firing one thyristor turns off another through a capacitor.**
 
 ### The idea
-Two on a seesaw: one up, the other down.
+To turn an SCR off, its current must go to zero, and it must see a reverse voltage for a while.
 
-### This question
-Option (B). The great trap is (C): class E.
+- **line** (natural) commutation: on ac the supply does it by itself
+- **forced** commutation: on dc one needs a charged capacitor that pushes the current back
+
+"Complementary": two thyristors that relieve each other, like a see-saw. Between them a capacitor.
+
+### This question, step by step
+1. While T1 conducts, C is charged through the other branch. T2 is fired: C now lies in reverse across T1: off. Later T1 turns T2 off again.
+2. Option **(B)**.
+
+### Why not the others
+- **(A)** ac supply: class F (line). **(C)** outside pulse: class E. **(D)** load resonates: class A. The main trap: all four are real classes.
+
+| class | how |
+|---|---|
+| A | load itself swings |
+| B | LC across the SCR |
+| **C** | a second **load-carrying** SCR |
+| D | an auxiliary SCR (carries no load) |
+| E | outside pulse |
+| F | ac line |
+
+The time in which T1 sees a reverse voltage: $t_c = RC\ln2 = 0.693RC$: this must be longer than the turn-off time. Example: R = 10 Ω, $t_q$ = 50 µs: C at least 7.2 µF.
+
+The peak current of T1 when it is fired: $\dfrac VR + \dfrac{2V}{R_2}$: load plus the capacitor that is charged to V in the wrong direction. This is asked in GATE.
 
 ```remember
-**A, B: ringing. C: complementary. D: auxiliary. E: pulse. F: line.**
+Class C: **one SCR turns the other off**, $t_c = 0.693RC$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21447,13 +22447,42 @@ Option (B). The great trap is (C): class E.
 ', '**Answer: (B) voltage-controlled, majority-carrier device.**
 
 ### The idea
-A voltage on the gate opens a channel; only one kind of carrier runs.
+| device | on by | off by | speed | size |
+|---|---|---|---|---|
+| diode | itself | itself | | all |
+| SCR | gate pulse | only when the current goes to zero | slow | largest: 8 kV, 5 kA |
+| TRIAC | gate pulse, both directions | as SCR | slow | small |
+| GTO | gate pulse | negative gate pulse | slow | very large |
+| BJT | base current | no base current | medium | medium |
+| IGBT | gate **voltage** | gate voltage | fast, 20 kHz | large: 6 kV |
+| MOSFET | gate **voltage** | gate voltage | fastest, 100 kHz and more | low voltage |
 
-### This question
-Option (B). The great trap is (D): IGBT.
+The gate of a MOSFET is separated from the rest by a layer of glass. No current can flow in. A voltage there pulls electrons to the surface and makes a conducting channel.
+
+### This question, step by step
+1. By **voltage** ✓, only electrons (**majority**) carry the current ✓: option **(B)**.
+
+### Why not the others
+- **(A)** current, minority: BJT. This is the main trap: the exact opposite.
+- **(D)** voltage, minority: IGBT.
+- **(C)** does not exist.
+
+What follows?
+
+| | MOSFET | BJT | IGBT |
+|---|---|---|---|
+| drive | easy | needs much current | easy |
+| speed | highest | medium | medium |
+| when on | resistor | 1 to 2 V | 1.5 to 3 V |
+| when hot | R grows: shares by itself | runs away | nearly neutral |
+| voltage | up to 600 V | 1200 | 6500 |
+
+Does the gate really take no current? In the steady state none. While switching it must be charged like a capacitor: some nC. At 100 kHz a driver with 1 to 2 A peaks is needed.
+
+The gate glass is so thin that 30 V destroy it: static electricity from the hand is enough.
 
 ```remember
-**So it is fast.**
+MOSFET: **voltage** controlled, **majority**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21461,13 +22490,42 @@ Option (B). The great trap is (D): IGBT.
 ', solution_md = '**Answer: (B) voltage-controlled, majority-carrier device.**
 
 ### The idea
-A voltage on the gate opens a channel; only one kind of carrier runs.
+| device | on by | off by | speed | size |
+|---|---|---|---|---|
+| diode | itself | itself | | all |
+| SCR | gate pulse | only when the current goes to zero | slow | largest: 8 kV, 5 kA |
+| TRIAC | gate pulse, both directions | as SCR | slow | small |
+| GTO | gate pulse | negative gate pulse | slow | very large |
+| BJT | base current | no base current | medium | medium |
+| IGBT | gate **voltage** | gate voltage | fast, 20 kHz | large: 6 kV |
+| MOSFET | gate **voltage** | gate voltage | fastest, 100 kHz and more | low voltage |
 
-### This question
-Option (B). The great trap is (D): IGBT.
+The gate of a MOSFET is separated from the rest by a layer of glass. No current can flow in. A voltage there pulls electrons to the surface and makes a conducting channel.
+
+### This question, step by step
+1. By **voltage** ✓, only electrons (**majority**) carry the current ✓: option **(B)**.
+
+### Why not the others
+- **(A)** current, minority: BJT. This is the main trap: the exact opposite.
+- **(D)** voltage, minority: IGBT.
+- **(C)** does not exist.
+
+What follows?
+
+| | MOSFET | BJT | IGBT |
+|---|---|---|---|
+| drive | easy | needs much current | easy |
+| speed | highest | medium | medium |
+| when on | resistor | 1 to 2 V | 1.5 to 3 V |
+| when hot | R grows: shares by itself | runs away | nearly neutral |
+| voltage | up to 600 V | 1200 | 6500 |
+
+Does the gate really take no current? In the steady state none. While switching it must be charged like a capacitor: some nC. At 100 kHz a driver with 1 to 2 A peaks is needed.
+
+The gate glass is so thin that 30 V destroy it: static electricity from the hand is enough.
 
 ```remember
-**So it is fast.**
+MOSFET: **voltage** controlled, **majority**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21497,13 +22555,31 @@ Option (B). The great trap is (D): IGBT.
 ', '**Answer: (B) 2.**
 
 ### The idea
-Needed: 2 A. Given: 4.
+A BJT as a switch should be really closed (saturated). For this it needs at least $I_{BS} = \dfrac{I_C}{\beta}$. To be sure one gives more: how many times more is the **overdrive factor**.
 
-### This question
-Twice as much. The great trap is (C): 40/4.
+```formula
+$$ODF = \frac{I_B}{I_C/\beta}$$
+```
+
+### This question, step by step
+1. Needed: $\dfrac{40}{20} = 2$ A.
+2. Given: 4 A. $\dfrac42 = $ **2**, option **(B)**.
+
+### Why not the others
+- **(C) 10** is the **forced gain** $\dfrac{I_C}{I_B}$. This is the main trap.
+- **(D) 0.5** turned round: that would mean not saturated.
+- **(A) 1** just at the border.
+
+Test: ODF × forced gain = β: $2\times10 = 20$ ✓.
+
+Is more always better? No: too much base current floods the transistor: at turning off it takes longer (storage time). So 1.5 to 3.
+
+4 A only for the control! At 5 V: 20 W lost in the base. This was the reason why the BJT disappeared from power electronics: the IGBT needs practically nothing.
+
+Total loss in the BJT: $V_{CE(sat)}I_C + V_{BE}I_B$: do not forget the second part: $1\times40 + 1.5\times4 = 46$ W.
 
 ```remember
-**ODF = given ÷ needed.**
+ODF = given ÷ **needed** base current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21511,13 +22587,31 @@ Twice as much. The great trap is (C): 40/4.
 ', solution_md = '**Answer: (B) 2.**
 
 ### The idea
-Needed: 2 A. Given: 4.
+A BJT as a switch should be really closed (saturated). For this it needs at least $I_{BS} = \dfrac{I_C}{\beta}$. To be sure one gives more: how many times more is the **overdrive factor**.
 
-### This question
-Twice as much. The great trap is (C): 40/4.
+```formula
+$$ODF = \frac{I_B}{I_C/\beta}$$
+```
+
+### This question, step by step
+1. Needed: $\dfrac{40}{20} = 2$ A.
+2. Given: 4 A. $\dfrac42 = $ **2**, option **(B)**.
+
+### Why not the others
+- **(C) 10** is the **forced gain** $\dfrac{I_C}{I_B}$. This is the main trap.
+- **(D) 0.5** turned round: that would mean not saturated.
+- **(A) 1** just at the border.
+
+Test: ODF × forced gain = β: $2\times10 = 20$ ✓.
+
+Is more always better? No: too much base current floods the transistor: at turning off it takes longer (storage time). So 1.5 to 3.
+
+4 A only for the control! At 5 V: 20 W lost in the base. This was the reason why the BJT disappeared from power electronics: the IGBT needs practically nothing.
+
+Total loss in the BJT: $V_{CE(sat)}I_C + V_{BE}I_B$: do not forget the second part: $1\times40 + 1.5\times4 = 46$ W.
 
 ```remember
-**ODF = given ÷ needed.**
+ODF = given ÷ **needed** base current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21547,13 +22641,29 @@ Twice as much. The great trap is (C): 40/4.
 ', '**Answer: (B) 10 W.**
 
 ### The idea
-When on it is a small resistor.
+A MOSFET that is on is simply a small resistor: no threshold voltage as in diodes.
 
-### This question
-$100\cdot0.1$. The great trap is (A): not squared.
+### This question, step by step
+1. $P = I^2R = 100\times0.1 = $ **10 W**, option **(B)**.
+
+### Why not the others
+- **(A) 1** forgets the square: $10\times0.1$: this is the voltage drop (1 V). This is the main trap.
+- **(C)** and **(D)** powers of ten.
+
+Test: 1 V × 10 A = 10 W ✓.
+
+At 20 A: 40 W. So at large currents the MOSFET gets worse with the square, the IGBT only in proportion: $2\times20 = 40$ W. With 0.1 Ω the border lies at 20 A.
+
+When it is hot (125 °C), the resistance is about 1.8 times that at 25 °C: 18 W. This is why data sheets give both.
+
+If it only conducts half of the time: rms² = 50: 5 W.
+
+Good ones for low voltage have 1 mΩ: 100 A give 10 W. For 600 V 0.05 to 0.5 Ω. The resistance grows about with $V^{2.5}$: that is why there are no good silicon MOSFETs above 900 V.
+
+Three in parallel: a third of the resistance: a third of the total loss.
 
 ```remember
-**I²R.**
+MOSFET on: **I²R**, with the rms current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21561,13 +22671,29 @@ $100\cdot0.1$. The great trap is (A): not squared.
 ', solution_md = '**Answer: (B) 10 W.**
 
 ### The idea
-When on it is a small resistor.
+A MOSFET that is on is simply a small resistor: no threshold voltage as in diodes.
 
-### This question
-$100\cdot0.1$. The great trap is (A): not squared.
+### This question, step by step
+1. $P = I^2R = 100\times0.1 = $ **10 W**, option **(B)**.
+
+### Why not the others
+- **(A) 1** forgets the square: $10\times0.1$: this is the voltage drop (1 V). This is the main trap.
+- **(C)** and **(D)** powers of ten.
+
+Test: 1 V × 10 A = 10 W ✓.
+
+At 20 A: 40 W. So at large currents the MOSFET gets worse with the square, the IGBT only in proportion: $2\times20 = 40$ W. With 0.1 Ω the border lies at 20 A.
+
+When it is hot (125 °C), the resistance is about 1.8 times that at 25 °C: 18 W. This is why data sheets give both.
+
+If it only conducts half of the time: rms² = 50: 5 W.
+
+Good ones for low voltage have 1 mΩ: 100 A give 10 W. For 600 V 0.05 to 0.5 Ω. The resistance grows about with $V^{2.5}$: that is why there are no good silicon MOSFETs above 900 V.
+
+Three in parallel: a third of the resistance: a third of the total loss.
 
 ```remember
-**I²R.**
+MOSFET on: **I²R**, with the rms current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21597,13 +22723,31 @@ $100\cdot0.1$. The great trap is (A): not squared.
 ', '**Answer: (B) a MOS (high-impedance) input and a bipolar output.**
 
 ### The idea
-The best of both: easy to drive like a MOSFET, small drop like a BJT.
+The **IGBT** is a marriage: from the MOSFET it has the gate, from the BJT the body.
 
-### This question
-Option (B). The great trap is (A): turned round.
+- **I**nsulated **G**ate: a voltage is enough: easy to drive
+- **B**ipolar **T**ransistor: two kinds of carriers: low drop at high voltage
+
+### This question, step by step
+1. MOS input, bipolar output: option **(B)**.
+
+### Why not the others
+- **(A)** just reversed. This is the main trap.
+- **(C)** its gate is controlled by a **voltage**.
+- **(D)** the MOSFET is faster.
+
+What did it inherit that is less good? From the bipolar part: stored charge: at turn-off the current has a **tail**: some 0.5 µs. This limits it to about 20 (to 50) kHz.
+
+Where is it used? In nearly everything between 1 kW and some MW: motor drives, solar inverters, electric cars, trains, welding sets, induction cookers, HVDC with VSC.
+
+Its terminals: gate, **collector**, **emitter**: the names of the BJT, with the gate of the MOSFET.
+
+Inside there is also a hidden thyristor: at too high a current it could latch: modern ones are safe against this.
+
+It has no built-in diode: one adds it.
 
 ```remember
-**Insulated Gate → Bipolar.**
+IGBT: **gate of MOSFET, body of BJT**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21611,13 +22755,31 @@ Option (B). The great trap is (A): turned round.
 ', solution_md = '**Answer: (B) a MOS (high-impedance) input and a bipolar output.**
 
 ### The idea
-The best of both: easy to drive like a MOSFET, small drop like a BJT.
+The **IGBT** is a marriage: from the MOSFET it has the gate, from the BJT the body.
 
-### This question
-Option (B). The great trap is (A): turned round.
+- **I**nsulated **G**ate: a voltage is enough: easy to drive
+- **B**ipolar **T**ransistor: two kinds of carriers: low drop at high voltage
+
+### This question, step by step
+1. MOS input, bipolar output: option **(B)**.
+
+### Why not the others
+- **(A)** just reversed. This is the main trap.
+- **(C)** its gate is controlled by a **voltage**.
+- **(D)** the MOSFET is faster.
+
+What did it inherit that is less good? From the bipolar part: stored charge: at turn-off the current has a **tail**: some 0.5 µs. This limits it to about 20 (to 50) kHz.
+
+Where is it used? In nearly everything between 1 kW and some MW: motor drives, solar inverters, electric cars, trains, welding sets, induction cookers, HVDC with VSC.
+
+Its terminals: gate, **collector**, **emitter**: the names of the BJT, with the gate of the MOSFET.
+
+Inside there is also a hidden thyristor: at too high a current it could latch: modern ones are safe against this.
+
+It has no built-in diode: one adds it.
 
 ```remember
-**Insulated Gate → Bipolar.**
+IGBT: **gate of MOSFET, body of BJT**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21647,13 +22809,31 @@ Option (B). The great trap is (A): turned round.
 ', '**Answer: (B) 60 A.**
 
 ### The idea
-To turn off, a fifth of the current must be pulled out through the gate.
+A GTO can be closed by its gate, but this takes effort: one has to pull out carriers. The **turn-off gain** says how many amperes one ampere at the gate can stop.
 
-### This question
-$\dfrac{300}{5}$. The great trap is (A).
+```formula
+$$\beta_{off} = \frac{I_A}{I_{G,off}}$$
+```
+
+### This question, step by step
+1. $\dfrac{300}{5} = $ **60 A**, option **(B)**.
+
+### Why not the others
+- **(A) 1500** multiplies. This is the main trap.
+- **(C) 5** the gain itself. **(D) 300** gain 1.
+
+60 A only to switch off! For a few microseconds. The driver circuit of a GTO is as large as the device. For turning **on**, 1 to 3 A are enough.
+
+Compare: an SCR has a gain of (nearly) nothing: the gate cannot do it. An IGBT needs only a voltage.
+
+That was the reason why the IGBT took over: easier drive, faster (20 kHz instead of 1), no snubber needed.
+
+A further development is the **IGCT**: here the gate takes the **whole** current for a moment (gain 1), very fast: then it turns off like a transistor. It is used at 4 to 10 kV in large drives.
+
+GTOs worked for many years in locomotives: also in Indian ones (WAP-5, WAG-9), later replaced by IGBTs.
 
 ```remember
-**GTO: off is hard work.**
+I_G,off = **I_A ÷ gain** (4 to 5).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21661,13 +22841,31 @@ $\dfrac{300}{5}$. The great trap is (A).
 ', solution_md = '**Answer: (B) 60 A.**
 
 ### The idea
-To turn off, a fifth of the current must be pulled out through the gate.
+A GTO can be closed by its gate, but this takes effort: one has to pull out carriers. The **turn-off gain** says how many amperes one ampere at the gate can stop.
 
-### This question
-$\dfrac{300}{5}$. The great trap is (A).
+```formula
+$$\beta_{off} = \frac{I_A}{I_{G,off}}$$
+```
+
+### This question, step by step
+1. $\dfrac{300}{5} = $ **60 A**, option **(B)**.
+
+### Why not the others
+- **(A) 1500** multiplies. This is the main trap.
+- **(C) 5** the gain itself. **(D) 300** gain 1.
+
+60 A only to switch off! For a few microseconds. The driver circuit of a GTO is as large as the device. For turning **on**, 1 to 3 A are enough.
+
+Compare: an SCR has a gain of (nearly) nothing: the gate cannot do it. An IGBT needs only a voltage.
+
+That was the reason why the IGBT took over: easier drive, faster (20 kHz instead of 1), no snubber needed.
+
+A further development is the **IGCT**: here the gate takes the **whole** current for a moment (gain 1), very fast: then it turns off like a transistor. It is used at 4 to 10 kV in large drives.
+
+GTOs worked for many years in locomotives: also in Indian ones (WAP-5, WAG-9), later replaced by IGBTs.
 
 ```remember
-**GTO: off is hard work.**
+I_G,off = **I_A ÷ gain** (4 to 5).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21697,13 +22895,32 @@ $\dfrac{300}{5}$. The great trap is (A).
 ', '**Answer: (C) 50 W.**
 
 ### The idea
-Joules per turn times turns per second.
+At each switching voltage and current are both large for a moment: a small portion of energy is lost. The more often one switches, the more:
 
-### This question
-$5\cdot10^{-3}\cdot10^4$. The great trap is (B)/(D): one of them, or the power of ten.
+```formula
+$$P_{sw} = (E_{on} + E_{off})\,f$$
+```
+
+### This question, step by step
+1. Per cycle: $2 + 3 = 5$ mJ.
+2. $0.005\times10\,000 = $ **50 W**, option **(C)**.
+
+### Why not the others
+- **(B) 20** only the turn-on. This is the main trap (30 would be the turn-off).
+- **(A) 5** and **(D) 500** powers of ten.
+
+mJ × kHz = W: $5\times10 = 50$: in the head.
+
+In addition comes the conduction loss: say 60 W. Total 110 W. At 20 kHz: 100 + 60 = 160. At 5 kHz: 25 + 60 = 85. So each machine has its best frequency: high: small filters, quiet (above 16 kHz nobody hears it). Low: cooler.
+
+If the data sheet gives the energy at 600 V and 100 A, but one works at 300 V and 50 A: scale: half × half: a quarter.
+
+From the times: $E = \frac12VI(t_r + t_f)$ for one switching with a resistive load a bit less ($\frac16$): read which wave is drawn.
+
+With **soft switching** (switching at zero voltage or zero current) this part nearly disappears: then 100 kHz and more are possible: that is how phone chargers got so small.
 
 ```remember
-**mJ · kHz = W.**
+**mJ × kHz = W**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21711,13 +22928,32 @@ $5\cdot10^{-3}\cdot10^4$. The great trap is (B)/(D): one of them, or the power o
 ', solution_md = '**Answer: (C) 50 W.**
 
 ### The idea
-Joules per turn times turns per second.
+At each switching voltage and current are both large for a moment: a small portion of energy is lost. The more often one switches, the more:
 
-### This question
-$5\cdot10^{-3}\cdot10^4$. The great trap is (B)/(D): one of them, or the power of ten.
+```formula
+$$P_{sw} = (E_{on} + E_{off})\,f$$
+```
+
+### This question, step by step
+1. Per cycle: $2 + 3 = 5$ mJ.
+2. $0.005\times10\,000 = $ **50 W**, option **(C)**.
+
+### Why not the others
+- **(B) 20** only the turn-on. This is the main trap (30 would be the turn-off).
+- **(A) 5** and **(D) 500** powers of ten.
+
+mJ × kHz = W: $5\times10 = 50$: in the head.
+
+In addition comes the conduction loss: say 60 W. Total 110 W. At 20 kHz: 100 + 60 = 160. At 5 kHz: 25 + 60 = 85. So each machine has its best frequency: high: small filters, quiet (above 16 kHz nobody hears it). Low: cooler.
+
+If the data sheet gives the energy at 600 V and 100 A, but one works at 300 V and 50 A: scale: half × half: a quarter.
+
+From the times: $E = \frac12VI(t_r + t_f)$ for one switching with a resistive load a bit less ($\frac16$): read which wave is drawn.
+
+With **soft switching** (switching at zero voltage or zero current) this part nearly disappears: then 100 kHz and more are possible: that is how phone chargers got so small.
 
 ```remember
-**mJ · kHz = W.**
+**mJ × kHz = W**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21747,13 +22983,30 @@ $5\cdot10^{-3}\cdot10^4$. The great trap is (B)/(D): one of them, or the power o
 ', '**Answer: (A) trigger a TRIAC.**
 
 ### The idea
-It holds until about 30 V, then lets go suddenly: a clean kick, in both directions.
+A **DIAC** has two terminals and no gate. Below about 32 V it blocks, in both directions. Above it, it breaks over suddenly.
 
-### This question
-Option (A). The great trap is (D): Zener.
+### This question, step by step
+1. In a dimmer a capacitor is charged slowly through a variable resistor. At 32 V the DIAC opens: the capacitor discharges into the gate of the **TRIAC**: a short strong pulse. Option **(A)**.
+
+### Why not the others
+- **(B)** it is tiny: 1 or 2 A for microseconds.
+- **(C)** a GTO needs a strong negative current.
+- **(D)** voltage: Zener diode. This is the main trap: both "break" at a certain voltage. But the Zener **holds** it, the DIAC **collapses**.
+
+Turn the knob: more resistance: it takes longer to reach 32 V: the TRIAC fires later: less light.
+
+Why not connect the capacitor directly to the gate? The pulse would come slowly and at different voltages in the two half waves: flicker. The DIAC makes it sharp and equal for both.
+
+| part | job |
+|---|---|
+| R and C | delay |
+| DIAC | sharp pulse, both directions |
+| TRIAC | carries the load |
+
+For an SCR (one direction) the UJT plays this role.
 
 ```remember
-**DIAC → TRIAC.**
+**DIAC fires TRIAC**. UJT fires SCR.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21761,13 +23014,30 @@ Option (A). The great trap is (D): Zener.
 ', solution_md = '**Answer: (A) trigger a TRIAC.**
 
 ### The idea
-It holds until about 30 V, then lets go suddenly: a clean kick, in both directions.
+A **DIAC** has two terminals and no gate. Below about 32 V it blocks, in both directions. Above it, it breaks over suddenly.
 
-### This question
-Option (A). The great trap is (D): Zener.
+### This question, step by step
+1. In a dimmer a capacitor is charged slowly through a variable resistor. At 32 V the DIAC opens: the capacitor discharges into the gate of the **TRIAC**: a short strong pulse. Option **(A)**.
+
+### Why not the others
+- **(B)** it is tiny: 1 or 2 A for microseconds.
+- **(C)** a GTO needs a strong negative current.
+- **(D)** voltage: Zener diode. This is the main trap: both "break" at a certain voltage. But the Zener **holds** it, the DIAC **collapses**.
+
+Turn the knob: more resistance: it takes longer to reach 32 V: the TRIAC fires later: less light.
+
+Why not connect the capacitor directly to the gate? The pulse would come slowly and at different voltages in the two half waves: flicker. The DIAC makes it sharp and equal for both.
+
+| part | job |
+|---|---|
+| R and C | delay |
+| DIAC | sharp pulse, both directions |
+| TRIAC | carries the load |
+
+For an SCR (one direction) the UJT plays this role.
 
 ```remember
-**DIAC → TRIAC.**
+**DIAC fires TRIAC**. UJT fires SCR.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21797,13 +23067,23 @@ Option (A). The great trap is (D): Zener.
 ', '**Answer: (D) SCR.**
 
 ### The idea
-A door that shuts by itself only when nobody passes any more.
+An SCR is a diode with a door: it has four layers p-n-p-n and three junctions. With forward voltage the middle one blocks. A short pulse at the gate opens it. Then it holds itself open, and the gate has nothing more to say. It closes only when the current falls below a small value.
 
-### This question
-SCR. The great trap is (C): GTO means "gate turn-off".
+### This question, step by step
+1. Gate only turns on: **SCR**, option **(D)**.
+
+### Why not the others
+- **(C)** GTO: **G**ate **T**urn-**O**ff: the name says it: a negative pulse closes it. This is the main trap: it is a thyristor too.
+- **(A)** MOSFET and **(B)** IGBT: gate voltage on and off.
+
+Why does the gate lose its power? Inside there are two transistors, each feeding the base of the other. Once both conduct, they hold each other. The gate would have to take away a current as large as the anode current itself.
+
+In a GTO the cathode is divided into many narrow fingers with the gate all round them: so it can suck the carriers out everywhere: with about a fifth of the anode current.
+
+How does an SCR go out? The current must fall below the holding current: on ac at each zero, on dc by an extra circuit. And it needs a rest of 10 to 200 µs before it may block again.
 
 ```remember
-**SCR: half controlled.**
+SCR: gate **on only**. GTO: on and off.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21811,13 +23091,23 @@ SCR. The great trap is (C): GTO means "gate turn-off".
 ', solution_md = '**Answer: (D) SCR.**
 
 ### The idea
-A door that shuts by itself only when nobody passes any more.
+An SCR is a diode with a door: it has four layers p-n-p-n and three junctions. With forward voltage the middle one blocks. A short pulse at the gate opens it. Then it holds itself open, and the gate has nothing more to say. It closes only when the current falls below a small value.
 
-### This question
-SCR. The great trap is (C): GTO means "gate turn-off".
+### This question, step by step
+1. Gate only turns on: **SCR**, option **(D)**.
+
+### Why not the others
+- **(C)** GTO: **G**ate **T**urn-**O**ff: the name says it: a negative pulse closes it. This is the main trap: it is a thyristor too.
+- **(A)** MOSFET and **(B)** IGBT: gate voltage on and off.
+
+Why does the gate lose its power? Inside there are two transistors, each feeding the base of the other. Once both conduct, they hold each other. The gate would have to take away a current as large as the anode current itself.
+
+In a GTO the cathode is divided into many narrow fingers with the gate all round them: so it can suck the carriers out everywhere: with about a fifth of the anode current.
+
+How does an SCR go out? The current must fall below the holding current: on ac at each zero, on dc by an extra circuit. And it needs a rest of 10 to 200 µs before it may block again.
 
 ```remember
-**SCR: half controlled.**
+SCR: gate **on only**. GTO: on and off.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21847,13 +23137,41 @@ SCR. The great trap is (C): GTO means "gate turn-off".
 ', '**Answer: (B) MOSFET, IGBT, GTO, SCR.**
 
 ### The idea
-The fewer stored charges, the faster. The MOSFET stores none.
+| device | on by | off by | speed | size |
+|---|---|---|---|---|
+| diode | itself | itself | | all |
+| SCR | gate pulse | only when the current goes to zero | slow | largest: 8 kV, 5 kA |
+| TRIAC | gate pulse, both directions | as SCR | slow | small |
+| GTO | gate pulse | negative gate pulse | slow | very large |
+| BJT | base current | no base current | medium | medium |
+| IGBT | gate **voltage** | gate voltage | fast, 20 kHz | large: 6 kV |
+| MOSFET | gate **voltage** | gate voltage | fastest, 100 kHz and more | low voltage |
 
-### This question
-Option (B). The great trap is (C).
+What makes a device slow? Stored charge. The more carriers flood it, the lower its drop, but the longer they take to go away.
+
+### This question, step by step
+1. MOSFET (no stored charge), IGBT (a little), GTO (much), SCR (most): option **(B)**.
+
+### Why not the others
+- **(A)** just the reverse: this is the main trap: that is the order of **size**.
+- **(C)** and **(D)** mixed.
+
+| | typical frequency |
+|---|---|
+| MOSFET | 100 kHz to 1 MHz |
+| IGBT | 5 to 50 kHz |
+| (BJT | 10 kHz) |
+| GTO | 0.5 to 1 kHz |
+| SCR | 50 to 400 Hz |
+
+So speed and power go against each other: the fastest are the smallest. Large machines (MW) switch slowly, small supplies fast.
+
+An everyday picture: a bicycle turns quickly, a lorry carries more, a ship most and takes kilometres to stop.
+
+Where does the BJT belong? Between IGBT and GTO. Today it has nearly vanished: the IGBT is better in everything.
 
 ```remember
-**100 kHz, 20 kHz, 1 kHz, below.**
+Fast → slow: **M, I, G, S**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21861,13 +23179,41 @@ Option (B). The great trap is (C).
 ', solution_md = '**Answer: (B) MOSFET, IGBT, GTO, SCR.**
 
 ### The idea
-The fewer stored charges, the faster. The MOSFET stores none.
+| device | on by | off by | speed | size |
+|---|---|---|---|---|
+| diode | itself | itself | | all |
+| SCR | gate pulse | only when the current goes to zero | slow | largest: 8 kV, 5 kA |
+| TRIAC | gate pulse, both directions | as SCR | slow | small |
+| GTO | gate pulse | negative gate pulse | slow | very large |
+| BJT | base current | no base current | medium | medium |
+| IGBT | gate **voltage** | gate voltage | fast, 20 kHz | large: 6 kV |
+| MOSFET | gate **voltage** | gate voltage | fastest, 100 kHz and more | low voltage |
 
-### This question
-Option (B). The great trap is (C).
+What makes a device slow? Stored charge. The more carriers flood it, the lower its drop, but the longer they take to go away.
+
+### This question, step by step
+1. MOSFET (no stored charge), IGBT (a little), GTO (much), SCR (most): option **(B)**.
+
+### Why not the others
+- **(A)** just the reverse: this is the main trap: that is the order of **size**.
+- **(C)** and **(D)** mixed.
+
+| | typical frequency |
+|---|---|
+| MOSFET | 100 kHz to 1 MHz |
+| IGBT | 5 to 50 kHz |
+| (BJT | 10 kHz) |
+| GTO | 0.5 to 1 kHz |
+| SCR | 50 to 400 Hz |
+
+So speed and power go against each other: the fastest are the smallest. Large machines (MW) switch slowly, small supplies fast.
+
+An everyday picture: a bicycle turns quickly, a lorry carries more, a ship most and takes kilometres to stop.
+
+Where does the BJT belong? Between IGBT and GTO. Today it has nearly vanished: the IGBT is better in everything.
 
 ```remember
-**100 kHz, 20 kHz, 1 kHz, below.**
+Fast → slow: **M, I, G, S**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21897,13 +23243,35 @@ Option (B). The great trap is (C).
 ', '**Answer: (B) the load current plus the diode''s peak reverse recovery current.**
 
 ### The idea
-For a moment the diode conducts backward, and that current comes through the switch.
+A diode does not stop at once. While it conducts, it is full of charge carriers. When the current is to go to zero, these have to be swept out first: for a short time a current flows **backwards**.
 
-### This question
-Option (B). The great trap is (A).
+```formula
+$$I_{RR} = t_{rr}\cdot\frac{di}{dt},\qquad Q_{RR} = \tfrac12I_{RR}\,t_{rr}$$
+```
+
+In a chopper the load current runs through the freewheeling diode. Now the switch closes. First it must take over the whole load current. Then, for a moment, it must also carry the reverse current of the diode: for the diode is still "open" in the wrong direction.
+
+### This question, step by step
+1. Switch current = **load + peak reverse current**, option **(B)**.
+
+### Why not the others
+- **(A)** only the load: would hold for an ideal diode. This is the main trap.
+- **(C)** no: just the opposite.
+- **(D)** no.
+
+With numbers: load 30 A, $I_{RR}$ = 20 A: the switch sees 50 A for a fraction of a microsecond. During this time it also still has the full voltage, because the diode does not block yet: this makes the largest part of the turn-on loss.
+
+What does one do against it?
+
+- fast or Schottky diode (SiC)
+- switch on a bit slower (gate resistor)
+- small coil in series
+- soft switching: close only when the current is zero
+
+In a waveform one sees it as a hump at the beginning of the current. In GATE papers this hump is drawn: then the load current is the flat part after it, the difference is $I_{RR}$.
 
 ```remember
-**So fast diodes beside fast switches.**
+Turn-on: **load + I_RR**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21911,13 +23279,35 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) the load current plus the diode''s peak reverse recovery current.**
 
 ### The idea
-For a moment the diode conducts backward, and that current comes through the switch.
+A diode does not stop at once. While it conducts, it is full of charge carriers. When the current is to go to zero, these have to be swept out first: for a short time a current flows **backwards**.
 
-### This question
-Option (B). The great trap is (A).
+```formula
+$$I_{RR} = t_{rr}\cdot\frac{di}{dt},\qquad Q_{RR} = \tfrac12I_{RR}\,t_{rr}$$
+```
+
+In a chopper the load current runs through the freewheeling diode. Now the switch closes. First it must take over the whole load current. Then, for a moment, it must also carry the reverse current of the diode: for the diode is still "open" in the wrong direction.
+
+### This question, step by step
+1. Switch current = **load + peak reverse current**, option **(B)**.
+
+### Why not the others
+- **(A)** only the load: would hold for an ideal diode. This is the main trap.
+- **(C)** no: just the opposite.
+- **(D)** no.
+
+With numbers: load 30 A, $I_{RR}$ = 20 A: the switch sees 50 A for a fraction of a microsecond. During this time it also still has the full voltage, because the diode does not block yet: this makes the largest part of the turn-on loss.
+
+What does one do against it?
+
+- fast or Schottky diode (SiC)
+- switch on a bit slower (gate resistor)
+- small coil in series
+- soft switching: close only when the current is zero
+
+In a waveform one sees it as a hump at the beginning of the current. In GATE papers this hump is drawn: then the load current is the flat part after it, the difference is $I_{RR}$.
 
 ```remember
-**So fast diodes beside fast switches.**
+Turn-on: **load + I_RR**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21947,13 +23337,34 @@ Option (B). The great trap is (A).
 ', '**Answer: (A) 14 W.**
 
 ### The idea
-The step goes with the **mean**, the resistor with the **rms**.
+A conducting diode behaves like a small battery $V_0$ with a small resistor r in series:
 
-### This question
-$1\cdot10+200\cdot0.02 = 14$. The great trap is (B): mean squared for the resistor.
+```formula
+$$P = V_0I_{avg} + r\,I_{rms}^2$$
+```
+
+The battery part takes the **average**, the resistor part the **rms** value.
+
+### This question, step by step
+1. Average: half of the time 20 A: 10 A. → $1\times10 = 10$ W.
+2. Mean square: $\dfrac{400}{2} = 200$. → $200\times0.02 = 4$ W.
+3. **14 W**, option **(A)**.
+
+### Why not the others
+- **(B) 12** takes $10^2\times0.02 = 2$ W: the average squared. This is the main trap.
+- **(C) 28** the diode conducting all the time.
+- **(D) 10** without the resistor.
+
+Another way: while it conducts: $1\times20 + 400\times0.02 = 28$ W. Half of the time: 14 W ✓. For rectangular pulses this is the quickest: loss during "on" × duty ratio.
+
+For half sine waves (peak $I_m$) this is not possible: there $I_{avg} = \dfrac{I_m}{\pi}$ and $I_{rms} = \dfrac{I_m}{2}$.
+
+Why average for the battery part? $V_0$ is constant: power = V₀ × i: average of i. For the resistor: r × i²: average of i²: that is $I_{rms}^2$.
+
+The same formula holds for SCR and IGBT. For a MOSFET only the resistor part: so it needs only rms.
 
 ```remember
-**While on: 28 W, half of the time: 14 ✓.**
+Threshold ↔ **avg**. Slope ↔ **rms²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -21961,13 +23372,34 @@ $1\cdot10+200\cdot0.02 = 14$. The great trap is (B): mean squared for the resist
 ', solution_md = '**Answer: (A) 14 W.**
 
 ### The idea
-The step goes with the **mean**, the resistor with the **rms**.
+A conducting diode behaves like a small battery $V_0$ with a small resistor r in series:
 
-### This question
-$1\cdot10+200\cdot0.02 = 14$. The great trap is (B): mean squared for the resistor.
+```formula
+$$P = V_0I_{avg} + r\,I_{rms}^2$$
+```
+
+The battery part takes the **average**, the resistor part the **rms** value.
+
+### This question, step by step
+1. Average: half of the time 20 A: 10 A. → $1\times10 = 10$ W.
+2. Mean square: $\dfrac{400}{2} = 200$. → $200\times0.02 = 4$ W.
+3. **14 W**, option **(A)**.
+
+### Why not the others
+- **(B) 12** takes $10^2\times0.02 = 2$ W: the average squared. This is the main trap.
+- **(C) 28** the diode conducting all the time.
+- **(D) 10** without the resistor.
+
+Another way: while it conducts: $1\times20 + 400\times0.02 = 28$ W. Half of the time: 14 W ✓. For rectangular pulses this is the quickest: loss during "on" × duty ratio.
+
+For half sine waves (peak $I_m$) this is not possible: there $I_{avg} = \dfrac{I_m}{\pi}$ and $I_{rms} = \dfrac{I_m}{2}$.
+
+Why average for the battery part? $V_0$ is constant: power = V₀ × i: average of i. For the resistor: r × i²: average of i²: that is $I_{rms}^2$.
+
+The same formula holds for SCR and IGBT. For a MOSFET only the resistor part: so it needs only rms.
 
 ```remember
-**While on: 28 W, half of the time: 14 ✓.**
+Threshold ↔ **avg**. Slope ↔ **rms²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -21997,13 +23429,37 @@ $1\cdot10+200\cdot0.02 = 14$. The great trap is (B): mean squared for the resist
 ', '**Answer: (B) larger than its holding current.**
 
 ### The idea
-Starting a fire needs more than keeping it.
+- **latching** current $I_L$: must be reached before the gate pulse ends, else it falls back
+- **holding** current $I_H$: below it a conducting SCR goes out
 
-### This question
-About two to three times. The great trap is (A).
+$I_L$ is 2 to 3 times $I_H$: to start is harder than to go on.
+
+### This question, step by step
+1. Latching is **larger** than holding: option **(B)**.
+
+### Why not the others
+- **(A)** smaller: the main trap: reversed.
+- **(C)** equal: no.
+- **(D)** gate current: another circuit altogether: both are **anode** currents.
+
+Why larger? At the start only a small area near the gate conducts. It needs a certain current to spread over the whole disc. Later, when everything is flooded, the two inner transistors hold each other more easily.
+
+To push a car: starting costs more than keeping it rolling.
+
+In numbers: $I_L \approx 2$ to $3\times I_H$. For a small SCR: $I_H$ 5 mA, $I_L$ 10 mA. Large: 200 and 500 mA. The gate current: 50 to 200 mA.
+
+In questions:
+
+| question | value |
+|---|---|
+| minimum width of the gate pulse | latching |
+| does it stay on after the pulse? | latching |
+| when does it turn off? | holding |
+
+Alphabet: **H** before **L**: H is the smaller one.
 
 ```remember
-**L before H, and larger.**
+**I_L > I_H**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22011,13 +23467,37 @@ About two to three times. The great trap is (A).
 ', solution_md = '**Answer: (B) larger than its holding current.**
 
 ### The idea
-Starting a fire needs more than keeping it.
+- **latching** current $I_L$: must be reached before the gate pulse ends, else it falls back
+- **holding** current $I_H$: below it a conducting SCR goes out
 
-### This question
-About two to three times. The great trap is (A).
+$I_L$ is 2 to 3 times $I_H$: to start is harder than to go on.
+
+### This question, step by step
+1. Latching is **larger** than holding: option **(B)**.
+
+### Why not the others
+- **(A)** smaller: the main trap: reversed.
+- **(C)** equal: no.
+- **(D)** gate current: another circuit altogether: both are **anode** currents.
+
+Why larger? At the start only a small area near the gate conducts. It needs a certain current to spread over the whole disc. Later, when everything is flooded, the two inner transistors hold each other more easily.
+
+To push a car: starting costs more than keeping it rolling.
+
+In numbers: $I_L \approx 2$ to $3\times I_H$. For a small SCR: $I_H$ 5 mA, $I_L$ 10 mA. Large: 200 and 500 mA. The gate current: 50 to 200 mA.
+
+In questions:
+
+| question | value |
+|---|---|
+| minimum width of the gate pulse | latching |
+| does it stay on after the pulse? | latching |
+| when does it turn off? | holding |
+
+Alphabet: **H** before **L**: H is the smaller one.
 
 ```remember
-**L before H, and larger.**
+**I_L > I_H**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22047,13 +23527,32 @@ About two to three times. The great trap is (A).
 ', '**Answer: (B) 10 V.**
 
 ### The idea
-A line through 0: just a resistor of 1000 Ω.
+The gate behaves here like a resistor of 1000 Ω: $V_g = 1000\,I_g$. The power is given.
 
-### This question
-$V^2 = 0.1\cdot1000 = 100$. The great trap is (C): root forgotten.
+### This question, step by step
+1. $P = \dfrac{V^2}{R}$: $V^2 = 0.1\times1000 = 100$.
+2. $V_g = $ **10 V**, option **(B)**.
+
+### Why not the others
+- **(C) 100** forgets the root. This is the main trap.
+- **(A)** and **(D)** powers of ten.
+
+Current: 10 mA. Test: $10\times0.01 = 0.1$ W ✓.
+
+Then usually comes: "The source has 15 V. Which series resistor?" $\dfrac{15 - 10}{0.01} = 500$ Ω.
+
+What are the limits at a real gate?
+
+- minimum voltage and current for a safe firing (e.g. 3 V, 100 mA)
+- maximum voltage (10 to 20 V), maximum current
+- maximum average power 0.5 W, peak 5 to 10 W
+
+The working point must lie inside these borders. The load line of the source must pass through this field.
+
+With pulses the peak power may be higher: $P_{peak} = \dfrac{P_{avg}}{\text{duty ratio}}$: at 0.5 W and 10%: 5 W. This is the next favourite question.
 
 ```remember
-**P = V²/R.** Check: 10 V · 10 mA ✓.
+$V = \sqrt{PR}$, here R = the slope.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22061,13 +23560,32 @@ $V^2 = 0.1\cdot1000 = 100$. The great trap is (C): root forgotten.
 ', solution_md = '**Answer: (B) 10 V.**
 
 ### The idea
-A line through 0: just a resistor of 1000 Ω.
+The gate behaves here like a resistor of 1000 Ω: $V_g = 1000\,I_g$. The power is given.
 
-### This question
-$V^2 = 0.1\cdot1000 = 100$. The great trap is (C): root forgotten.
+### This question, step by step
+1. $P = \dfrac{V^2}{R}$: $V^2 = 0.1\times1000 = 100$.
+2. $V_g = $ **10 V**, option **(B)**.
+
+### Why not the others
+- **(C) 100** forgets the root. This is the main trap.
+- **(A)** and **(D)** powers of ten.
+
+Current: 10 mA. Test: $10\times0.01 = 0.1$ W ✓.
+
+Then usually comes: "The source has 15 V. Which series resistor?" $\dfrac{15 - 10}{0.01} = 500$ Ω.
+
+What are the limits at a real gate?
+
+- minimum voltage and current for a safe firing (e.g. 3 V, 100 mA)
+- maximum voltage (10 to 20 V), maximum current
+- maximum average power 0.5 W, peak 5 to 10 W
+
+The working point must lie inside these borders. The load line of the source must pass through this field.
+
+With pulses the peak power may be higher: $P_{peak} = \dfrac{P_{avg}}{\text{duty ratio}}$: at 0.5 W and 10%: 5 W. This is the next favourite question.
 
 ```remember
-**P = V²/R.** Check: 10 V · 10 mA ✓.
+$V = \sqrt{PR}$, here R = the slope.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22097,13 +23615,30 @@ $V^2 = 0.1\cdot1000 = 100$. The great trap is (C): root forgotten.
 ', '**Answer: (A) the two-transistor (p-n-p and n-p-n) model.**
 
 ### The idea
-Each one feeds the other''s base: they lift each other up.
+Cut the four layers p-n-p-n in thought in two: a **pnp** transistor above, an **npn** below. The collector of each is the base of the other.
 
-### This question
-Option (A). The great trap: none is near.
+A gate current opens the npn. Its collector current is the base current of the pnp. That one opens and sends its collector current into the base of the npn. It opens still more … round and round. In a microsecond both are fully open.
+
+```formula
+$$I_A = \frac{\alpha_2I_G + I_{CBO1} + I_{CBO2}}{1 - (\alpha_1 + \alpha_2)}$$
+```
+
+### This question, step by step
+1. **Two-transistor model**, option **(A)**.
+
+### Why not the others
+- **(B)** Zener: breakdown at a fixed voltage. **(C)** Ohm: no latching. **(D)** Hall: voltage across a conductor in a magnetic field. The main trap: none of the three contains a feedback.
+
+When $\alpha_1 + \alpha_2$ reaches **1**, the denominator is zero: the current is only limited by the load. The α grow with the current: that is why it works.
+
+Now it is clear why the gate cannot turn it off: the npn gets its base current from the pnp.
+
+It is the same idea as with a flip-flop or a microphone near its loudspeaker: positive feedback.
+
+GATE asks: at $\alpha_1 = 0.3$, which $\alpha_2$ is needed for turn-on? 0.7.
 
 ```remember
-**On when α₁ + α₂ = 1.**
+Turn-on when **α₁ + α₂ = 1**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22111,13 +23646,30 @@ Option (A). The great trap: none is near.
 ', solution_md = '**Answer: (A) the two-transistor (p-n-p and n-p-n) model.**
 
 ### The idea
-Each one feeds the other''s base: they lift each other up.
+Cut the four layers p-n-p-n in thought in two: a **pnp** transistor above, an **npn** below. The collector of each is the base of the other.
 
-### This question
-Option (A). The great trap: none is near.
+A gate current opens the npn. Its collector current is the base current of the pnp. That one opens and sends its collector current into the base of the npn. It opens still more … round and round. In a microsecond both are fully open.
+
+```formula
+$$I_A = \frac{\alpha_2I_G + I_{CBO1} + I_{CBO2}}{1 - (\alpha_1 + \alpha_2)}$$
+```
+
+### This question, step by step
+1. **Two-transistor model**, option **(A)**.
+
+### Why not the others
+- **(B)** Zener: breakdown at a fixed voltage. **(C)** Ohm: no latching. **(D)** Hall: voltage across a conductor in a magnetic field. The main trap: none of the three contains a feedback.
+
+When $\alpha_1 + \alpha_2$ reaches **1**, the denominator is zero: the current is only limited by the load. The α grow with the current: that is why it works.
+
+Now it is clear why the gate cannot turn it off: the npn gets its base current from the pnp.
+
+It is the same idea as with a flip-flop or a microphone near its loudspeaker: positive feedback.
+
+GATE asks: at $\alpha_1 = 0.3$, which $\alpha_2$ is needed for turn-on? 0.7.
 
 ```remember
-**On when α₁ + α₂ = 1.**
+Turn-on when **α₁ + α₂ = 1**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22147,13 +23699,30 @@ Option (A). The great trap: none is near.
 ', '**Answer: (B) current-sharing reactors or small series resistors.**
 
 ### The idea
-In parallel the easier one takes more, gets hotter, takes still more.
+In **parallel** the devices have the same voltage and should share the **current**. In **series** they have the same current and should share the **voltage**.
 
-### This question
-Option (B). The great traps (A), (C): for a string in series.
+### This question, step by step
+1. Parallel: something in series with each: small resistors or coupled coils (reactors). Option **(B)**.
+
+### Why not the others
+- **(A)** resistors **across** each and **(C)** RC across each: for series strings. This is the main trap.
+- **(D)** no: they never share by themselves.
+
+Why not? The one with a slightly lower drop takes more current, gets hotter, its drop falls further (an SCR has a negative temperature coefficient): it takes still more: it runs away.
+
+With a coil whose two halves carry the two currents in opposite directions: equal currents: no flux. If one is larger, a voltage arises that brakes it and helps the other. No loss, unlike with resistors.
+
+Mount them on the same heat sink: then they are equally warm.
+
+MOSFETs are friendlier: their resistance grows with the heat: the hot one gives up current: they share by themselves.
+
+| | series | parallel |
+|---|---|---|
+| to share | voltage | current |
+| help | R and RC across | R or L in series |
 
 ```remember
-**Series: share voltage. Parallel: share current.**
+Parallel: help **in series**. Series: help **across**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22161,13 +23730,30 @@ Option (B). The great traps (A), (C): for a string in series.
 ', solution_md = '**Answer: (B) current-sharing reactors or small series resistors.**
 
 ### The idea
-In parallel the easier one takes more, gets hotter, takes still more.
+In **parallel** the devices have the same voltage and should share the **current**. In **series** they have the same current and should share the **voltage**.
 
-### This question
-Option (B). The great traps (A), (C): for a string in series.
+### This question, step by step
+1. Parallel: something in series with each: small resistors or coupled coils (reactors). Option **(B)**.
+
+### Why not the others
+- **(A)** resistors **across** each and **(C)** RC across each: for series strings. This is the main trap.
+- **(D)** no: they never share by themselves.
+
+Why not? The one with a slightly lower drop takes more current, gets hotter, its drop falls further (an SCR has a negative temperature coefficient): it takes still more: it runs away.
+
+With a coil whose two halves carry the two currents in opposite directions: equal currents: no flux. If one is larger, a voltage arises that brakes it and helps the other. No loss, unlike with resistors.
+
+Mount them on the same heat sink: then they are equally warm.
+
+MOSFETs are friendlier: their resistance grows with the heat: the hot one gives up current: they share by themselves.
+
+| | series | parallel |
+|---|---|---|
+| to share | voltage | current |
+| help | R and RC across | R or L in series |
 
 ```remember
-**Series: share voltage. Parallel: share current.**
+Parallel: help **in series**. Series: help **across**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22197,13 +23783,30 @@ Option (B). The great traps (A), (C): for a string in series.
 ', '**Answer: (B) $t_c > t_q$.**
 
 ### The idea
-The circuit must give more time than the device needs to forget.
+To turn an SCR off, its current must go to zero, and it must see a reverse voltage for a while.
 
-### This question
-Option (B). The great trap is (A): it would fire again.
+- **line** (natural) commutation: on ac the supply does it by itself
+- **forced** commutation: on dc one needs a charged capacitor that pushes the current back
+
+After the current has gone to zero, the SCR is still full of carriers. It needs a rest: the **device** turn-off time $t_q$ (10 to 200 µs, from the data sheet). During this time the **circuit** must keep a reverse voltage on it: $t_c$.
+
+### This question, step by step
+1. The circuit must wait longer than the device needs: **$t_c > t_q$**, option **(B)**.
+
+### Why not the others
+- **(A)** too short: when the forward voltage returns, the SCR opens again without a pulse: commutation failure. This is the main trap.
+- **(C)** no time at all. **(D)** no device has this.
+
+Like a door with fresh paint: it needs two hours to dry. You must keep it closed for longer than that.
+
+A safety factor: $t_c = 1.5$ to $2\times t_q$.
+
+On ac with a resistive load at 50 Hz: $t_c$ = 10 ms: more than enough. That is why cheap slow SCRs are good there ("converter grade"). For choppers one needs fast ones ("inverter grade": 5 to 50 µs).
+
+In HVDC inverters the same quantity is called extinction angle γ: at least 15 to 18° = 0.8 to 1 ms. If the ac voltage dips, γ gets too small: commutation failure.
 
 ```remember
-**Circuit gives, device needs.**
+Circuit time **>** device time.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22211,13 +23814,30 @@ Option (B). The great trap is (A): it would fire again.
 ', solution_md = '**Answer: (B) $t_c > t_q$.**
 
 ### The idea
-The circuit must give more time than the device needs to forget.
+To turn an SCR off, its current must go to zero, and it must see a reverse voltage for a while.
 
-### This question
-Option (B). The great trap is (A): it would fire again.
+- **line** (natural) commutation: on ac the supply does it by itself
+- **forced** commutation: on dc one needs a charged capacitor that pushes the current back
+
+After the current has gone to zero, the SCR is still full of carriers. It needs a rest: the **device** turn-off time $t_q$ (10 to 200 µs, from the data sheet). During this time the **circuit** must keep a reverse voltage on it: $t_c$.
+
+### This question, step by step
+1. The circuit must wait longer than the device needs: **$t_c > t_q$**, option **(B)**.
+
+### Why not the others
+- **(A)** too short: when the forward voltage returns, the SCR opens again without a pulse: commutation failure. This is the main trap.
+- **(C)** no time at all. **(D)** no device has this.
+
+Like a door with fresh paint: it needs two hours to dry. You must keep it closed for longer than that.
+
+A safety factor: $t_c = 1.5$ to $2\times t_q$.
+
+On ac with a resistive load at 50 Hz: $t_c$ = 10 ms: more than enough. That is why cheap slow SCRs are good there ("converter grade"). For choppers one needs fast ones ("inverter grade": 5 to 50 µs).
+
+In HVDC inverters the same quantity is called extinction angle γ: at least 15 to 18° = 0.8 to 1 ms. If the ac voltage dips, γ gets too small: commutation failure.
 
 ```remember
-**Circuit gives, device needs.**
+Circuit time **>** device time.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22247,13 +23867,30 @@ Option (B). The great trap is (A): it would fire again.
 ', '**Answer: (B) phase-controlled rectifiers.**
 
 ### The idea
-The mains itself turns the voltage round.
+To turn an SCR off, its current must go to zero, and it must see a reverse voltage for a while.
 
-### This question
-Option (B). The great trap is (D): from a battery.
+- **line** (natural) commutation: on ac the supply does it by itself
+- **forced** commutation: on dc one needs a charged capacitor that pushes the current back
+
+"Line" = ac mains. So look for the circuit with an ac supply.
+
+### This question, step by step
+1. **Phase-controlled rectifier**: fed from ac, option **(B)**.
+
+### Why not the others
+- **(A)** dc chopper, **(C)** dc-dc converter: supply is dc: forced.
+- **(D)** inverter from a battery: dc: forced (or transistors). This is the main trap: its **output** is ac, but the supply counts.
+
+How does it go in a rectifier? T1 conducts phase R. When phase Y is higher, one fires T2: now Y is more positive than R: T1 gets a reverse voltage: out. No additional part is needed.
+
+Natural commutation also in: ac voltage controllers, cycloconverters, HVDC converters, line-commutated inverters (rectifiers with α > 90° that feed back into the net).
+
+So this last one is an **inverter** with line commutation: possible, because there is an ac net on the other side. From a battery to an island net it is not possible.
+
+Advantage: simple, sturdy, low loss. Disadvantage: takes reactive power, makes harmonics, slow.
 
 ```remember
-**Mains there: natural.**
+Is there **ac on the supply side**? Then natural.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22261,13 +23898,30 @@ Option (B). The great trap is (D): from a battery.
 ', solution_md = '**Answer: (B) phase-controlled rectifiers.**
 
 ### The idea
-The mains itself turns the voltage round.
+To turn an SCR off, its current must go to zero, and it must see a reverse voltage for a while.
 
-### This question
-Option (B). The great trap is (D): from a battery.
+- **line** (natural) commutation: on ac the supply does it by itself
+- **forced** commutation: on dc one needs a charged capacitor that pushes the current back
+
+"Line" = ac mains. So look for the circuit with an ac supply.
+
+### This question, step by step
+1. **Phase-controlled rectifier**: fed from ac, option **(B)**.
+
+### Why not the others
+- **(A)** dc chopper, **(C)** dc-dc converter: supply is dc: forced.
+- **(D)** inverter from a battery: dc: forced (or transistors). This is the main trap: its **output** is ac, but the supply counts.
+
+How does it go in a rectifier? T1 conducts phase R. When phase Y is higher, one fires T2: now Y is more positive than R: T1 gets a reverse voltage: out. No additional part is needed.
+
+Natural commutation also in: ac voltage controllers, cycloconverters, HVDC converters, line-commutated inverters (rectifiers with α > 90° that feed back into the net).
+
+So this last one is an **inverter** with line commutation: possible, because there is an ac net on the other side. From a battery to an island net it is not possible.
+
+Advantage: simple, sturdy, low loss. Disadvantage: takes reactive power, makes harmonics, slow.
 
 ```remember
-**Mains there: natural.**
+Is there **ac on the supply side**? Then natural.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22297,13 +23951,25 @@ Option (B). The great trap is (D): from a battery.
 ', '**Answer: (C) power BJT.**
 
 ### The idea
-A hot spot draws more current and gets still hotter.
+In a BJT the current does not flow equally over the whole area. If one place is a bit warmer, it conducts better, so more current goes there: it gets hotter still. In the end all the current passes through one spot: it melts. This is the **second breakdown**.
 
-### This question
-BJT. The great trap is (A): there a hot spot resists more, so it is safe.
+(The first is the avalanche at too high a voltage: that one can be survived if the current is limited.)
+
+### This question, step by step
+1. **Power BJT**, option **(C)**.
+
+### Why not the others
+- **(A)** MOSFET: hot places conduct **worse**: the current spreads by itself. **(B)** IGBT: practically free of it. This is the main trap, since it has a bipolar part.
+- **(D)** diode: the word is not used there.
+
+In the picture of the safe operating area (SOA), the BJT has four borders: maximum current, maximum power, **second breakdown**, maximum voltage. The MOSFET has only three.
+
+It is most dangerous when switching off a coil: high voltage and high current at the same time. Remedy: snubber, negative base voltage.
+
+It is also the reason why BJTs in parallel need resistors at the emitter, MOSFETs do not.
 
 ```remember
-**MOSFET: heat raises R. BJT: heat raises I.**
+Hot spot: **BJT**. MOSFET shares by itself.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22311,13 +23977,25 @@ BJT. The great trap is (A): there a hot spot resists more, so it is safe.
 ', solution_md = '**Answer: (C) power BJT.**
 
 ### The idea
-A hot spot draws more current and gets still hotter.
+In a BJT the current does not flow equally over the whole area. If one place is a bit warmer, it conducts better, so more current goes there: it gets hotter still. In the end all the current passes through one spot: it melts. This is the **second breakdown**.
 
-### This question
-BJT. The great trap is (A): there a hot spot resists more, so it is safe.
+(The first is the avalanche at too high a voltage: that one can be survived if the current is limited.)
+
+### This question, step by step
+1. **Power BJT**, option **(C)**.
+
+### Why not the others
+- **(A)** MOSFET: hot places conduct **worse**: the current spreads by itself. **(B)** IGBT: practically free of it. This is the main trap, since it has a bipolar part.
+- **(D)** diode: the word is not used there.
+
+In the picture of the safe operating area (SOA), the BJT has four borders: maximum current, maximum power, **second breakdown**, maximum voltage. The MOSFET has only three.
+
+It is most dangerous when switching off a coil: high voltage and high current at the same time. Remedy: snubber, negative base voltage.
+
+It is also the reason why BJTs in parallel need resistors at the emitter, MOSFETs do not.
 
 ```remember
-**MOSFET: heat raises R. BJT: heat raises I.**
+Hot spot: **BJT**. MOSFET shares by itself.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22347,13 +24025,29 @@ BJT. The great trap is (A): there a hot spot resists more, so it is safe.
 ', '**Answer: (B) 20 mJ.**
 
 ### The idea
-In each part one is full and the other half on average.
+Energy = area under v × i. Divide it into pieces, in which one of the two is constant. Of the other one takes the average.
 
-### This question
-$\tfrac12\cdot400\cdot50\cdot1\,\mu = 10$ mJ, twice. The great trap is (A): one part.
+### This question, step by step
+1. First µs: average 200 V × 50 A × 1 µs = 10 mJ.
+2. Second µs: 400 V × average 25 A × 1 µs = 10 mJ.
+3. **20 mJ**, option **(B)**.
+
+### Why not the others
+- **(C) 40** takes the full values for both µs. This is the main trap.
+- **(A) 10** only one piece. **(D)** a quarter.
+
+As a picture: the power rises like a triangle to $400\times50 = 20$ kW and falls again: triangle with base 2 µs: $\frac12\times2\times20\,000 = 20$ mJ ✓. Nice: one triangle.
+
+Why does the voltage rise first, while the current stays? Because the load is a coil: the freewheeling diode takes over the current only when the switch has the **full** voltage. So one after the other: the worst case ("hard switching").
+
+With a resistor both change at the same time: only $\dfrac{VIt}{6}$: for 1 µs 3.3 mJ.
+
+At 5 kHz these 20 mJ make 100 W.
+
+A capacitor across the switch (snubber) holds the voltage low while the current falls: the loss in the switch gets much smaller.
 
 ```remember
-**Triangle: ½·V·I·t.**
+Triangle: **½ · V · I · (t₁ + t₂)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'pe1-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22361,13 +24055,29 @@ $\tfrac12\cdot400\cdot50\cdot1\,\mu = 10$ mJ, twice. The great trap is (A): one 
 ', solution_md = '**Answer: (B) 20 mJ.**
 
 ### The idea
-In each part one is full and the other half on average.
+Energy = area under v × i. Divide it into pieces, in which one of the two is constant. Of the other one takes the average.
 
-### This question
-$\tfrac12\cdot400\cdot50\cdot1\,\mu = 10$ mJ, twice. The great trap is (A): one part.
+### This question, step by step
+1. First µs: average 200 V × 50 A × 1 µs = 10 mJ.
+2. Second µs: 400 V × average 25 A × 1 µs = 10 mJ.
+3. **20 mJ**, option **(B)**.
+
+### Why not the others
+- **(C) 40** takes the full values for both µs. This is the main trap.
+- **(A) 10** only one piece. **(D)** a quarter.
+
+As a picture: the power rises like a triangle to $400\times50 = 20$ kW and falls again: triangle with base 2 µs: $\frac12\times2\times20\,000 = 20$ mJ ✓. Nice: one triangle.
+
+Why does the voltage rise first, while the current stays? Because the load is a coil: the freewheeling diode takes over the current only when the switch has the **full** voltage. So one after the other: the worst case ("hard switching").
+
+With a resistor both change at the same time: only $\dfrac{VIt}{6}$: for 1 µs 3.3 mJ.
+
+At 5 kHz these 20 mJ make 100 W.
+
+A capacitor across the switch (snubber) holds the voltage low while the current falls: the loss in the switch gets much smaller.
 
 ```remember
-**Triangle: ½·V·I·t.**
+Triangle: **½ · V · I · (t₁ + t₂)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'pe1-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -22397,13 +24107,27 @@ $\tfrac12\cdot400\cdot50\cdot1\,\mu = 10$ mJ, twice. The great trap is (A): one 
 ', '**Answer: (B) of its integral body diode, which conducts from source to drain.**
 
 ### The idea
-A diode is built in, whether wanted or not.
+Because of the way it is built, each power MOSFET contains a p-n junction between source and drain: the **body diode**. In the normal direction it blocks. With reversed voltage it simply conducts.
 
-### This question
-Option (B). The great trap is (C): true, but not the reason.
+### This question, step by step
+1. So it cannot hold any reverse voltage: **body diode**, option **(B)**.
+
+### Why not the others
+- **(A)** insulated gate: true, but no reason. **(C)** majority carriers: true too. This is the main trap: true statements that do not answer the question.
+- **(D)** no.
+
+Is it a disadvantage? Mostly an advantage: in an inverter one needs a diode in anti-parallel anyway: it is there for nothing. But it is slow (large reverse recovery): for high frequencies one adds a better one or uses SiC.
+
+If the gate is on, the channel conducts in reverse as well: with less drop than the diode: "synchronous rectification": in computer supplies 0.05 V instead of 0.7.
+
+What if reverse blocking is needed (current source inverter)? A diode in series.
+
+For ac: two MOSFETs source to source: one of them always blocks: a bidirectional switch.
+
+An IGBT without an added diode blocks about 20 V in reverse: practically nothing either. An SCR blocks fully in both directions.
 
 ```remember
-**In a VSI this diode is even useful.**
+MOSFET reversed: the **body diode** conducts.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'pe1-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -22411,13 +24135,27 @@ Option (B). The great trap is (C): true, but not the reason.
 ', solution_md = '**Answer: (B) of its integral body diode, which conducts from source to drain.**
 
 ### The idea
-A diode is built in, whether wanted or not.
+Because of the way it is built, each power MOSFET contains a p-n junction between source and drain: the **body diode**. In the normal direction it blocks. With reversed voltage it simply conducts.
 
-### This question
-Option (B). The great trap is (C): true, but not the reason.
+### This question, step by step
+1. So it cannot hold any reverse voltage: **body diode**, option **(B)**.
+
+### Why not the others
+- **(A)** insulated gate: true, but no reason. **(C)** majority carriers: true too. This is the main trap: true statements that do not answer the question.
+- **(D)** no.
+
+Is it a disadvantage? Mostly an advantage: in an inverter one needs a diode in anti-parallel anyway: it is there for nothing. But it is slow (large reverse recovery): for high frequencies one adds a better one or uses SiC.
+
+If the gate is on, the channel conducts in reverse as well: with less drop than the diode: "synchronous rectification": in computer supplies 0.05 V instead of 0.7.
+
+What if reverse blocking is needed (current source inverter)? A diode in series.
+
+For ac: two MOSFETs source to source: one of them always blocks: a bidirectional switch.
+
+An IGBT without an added diode blocks about 20 V in reverse: practically nothing either. An SCR blocks fully in both directions.
 
 ```remember
-**In a VSI this diode is even useful.**
+MOSFET reversed: the **body diode** conducts.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'pe1-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32289,6 +34027,8 @@ $$V_o = V_s\,\frac{T}{T_{off}} = \frac{V_s}{1 - D}, \qquad D = \frac{T_{on}}{T}$
 ```remember
 Boost: $V_o = V_s \times \dfrac{T}{T_{off}}$. Find $T$ first. It stays the same when the frequency is constant.
 ```
+
+**Asked before:** DFCCIL Junior Executive (Electrical) 2021 asked the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-71', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A step-up chopper is fed with 200 V. The conduction time of the thyristor is 200 µs and the required output is 600 V. If the frequency of operation is kept...'), stem_md = 'A step-up chopper is fed with 200 V. The conduction time of the thyristor is 200 µs and the required output is 600 V. If the frequency of operation is kept constant and the pulse width is halved, what will be the new output voltage?
@@ -32333,6 +34073,8 @@ $$V_o = V_s\,\frac{T}{T_{off}} = \frac{V_s}{1 - D}, \qquad D = \frac{T_{on}}{T}$
 ```remember
 Boost: $V_o = V_s \times \dfrac{T}{T_{off}}$. Find $T$ first. It stays the same when the frequency is constant.
 ```
+
+**Asked before:** DFCCIL Junior Executive (Electrical) 2021 asked the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-71', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '71', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -35416,6 +37158,8 @@ Half bridge: $\quad V_1 = 0.45\,V_{dc}$
 ```remember
 Square wave: fundamental r.m.s. $= 0.9 \times$ height. The same 0.9 appears in rectifiers.
 ```
+
+**Asked before:** HPCL Engineer (Electrical) 2022, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-23', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.'), stem_md = 'A single-phase full-bridge inverter has the d.c. voltage input of 230 V. Find the r.m.s. value of the fundamental component of output voltage.
@@ -35452,6 +37196,8 @@ Half bridge: $\quad V_1 = 0.45\,V_{dc}$
 ```remember
 Square wave: fundamental r.m.s. $= 0.9 \times$ height. The same 0.9 appears in rectifiers.
 ```
+
+**Asked before:** HPCL Engineer (Electrical) 2022, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '23', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;

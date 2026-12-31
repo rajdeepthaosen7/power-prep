@@ -26095,6 +26095,8 @@ Why does the eddy loss stay exactly the same? $Bf \propto V$, and $V$ has not ch
 ```remember
 $V$ fixed: $P_e$ does not care about $f$; $P_h \propto f^{-0.6}$. If $\dfrac Vf$ is fixed: $P_h \propto f$, $P_e \propto f^2$.
 ```
+
+**Asked before:** GATE EE 1993 (2 marks) asked about the same transformer on 220 V, 40 Hz.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'ese-2024-88', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'If a 50 Hz, 220/400 V, 50 kVA, single-phase transformer operates on 220 V, 40 Hz supply with secondary winding, then what about the core losses of the...'), stem_md = 'If a 50 Hz, 220/400 V, 50 kVA, single-phase transformer operates on 220 V, 40 Hz supply with secondary winding, then what about the core losses of the transformer?
@@ -26130,6 +26132,8 @@ Why does the eddy loss stay exactly the same? $Bf \propto V$, and $V$ has not ch
 ```remember
 $V$ fixed: $P_e$ does not care about $f$; $P_h \propto f^{-0.6}$. If $\dfrac Vf$ is fixed: $P_h \propto f$, $P_e \propto f^2$.
 ```
+
+**Asked before:** GATE EE 1993 (2 marks) asked about the same transformer on 220 V, 40 Hz.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'ese-2024-88', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'ESE-2024'), '88', qid, 2, FALSE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -28505,13 +28509,35 @@ A **permanent magnet** needs both large. A **transformer core** needs a small co
 ', '**Answer: (B) weber.**
 
 ### The idea
-Flux: how many field lines in all. Flux density: how closely packed.
+Compare a magnetic circuit with a water pipe or an electric circuit:
 
-### This question
-Weber. The great trap is (A): tesla is the density.
+| magnetic | unit | electric |
+|---|---|---|
+| MMF F = NI | ampere-turn | EMF |
+| flux Φ | weber (Wb) | current |
+| flux density B = Φ/A | tesla = Wb/m² | current per area |
+| field strength H = NI/l | A/m | volt per metre |
+| reluctance S | AT/Wb | resistance |
+| permeability µ | H/m | conductivity |
+
+### This question, step by step
+1. Flux: **weber**, option **(B)**.
+
+### Why not the others
+- **(A)** tesla: flux **density**: weber per square metre. This is the main trap.
+- **(C)** henry: inductance.
+- **(D)** ampere-turn: MMF.
+
+The difference between flux and density is that between "how much rain fell on my field" and "how many millimetres". The first depends on the size of the field.
+
+A weber is also a volt-second: if the flux through one turn changes by 1 Wb in 1 s, 1 V is induced. This helps to test formulas: $e = \dfrac{\Delta\Phi}{\Delta t}$: Wb/s = V ✓. And henry = Wb/A.
+
+Sizes: a small transformer core has about 1 mWb, a large machine 0.05 Wb per pole. So 1 Wb is very much.
+
+An older unit: maxwell (one line): 1 Wb = $10^8$ lines. For the density: 1 T = 10 000 gauss. In old APSC questions this conversion is asked.
 
 ```remember
-**Wb = V·s. T = Wb/m².**
+Flux: **Wb**. Density: Wb/m² = T.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28519,13 +28545,35 @@ Weber. The great trap is (A): tesla is the density.
 ', solution_md = '**Answer: (B) weber.**
 
 ### The idea
-Flux: how many field lines in all. Flux density: how closely packed.
+Compare a magnetic circuit with a water pipe or an electric circuit:
 
-### This question
-Weber. The great trap is (A): tesla is the density.
+| magnetic | unit | electric |
+|---|---|---|
+| MMF F = NI | ampere-turn | EMF |
+| flux Φ | weber (Wb) | current |
+| flux density B = Φ/A | tesla = Wb/m² | current per area |
+| field strength H = NI/l | A/m | volt per metre |
+| reluctance S | AT/Wb | resistance |
+| permeability µ | H/m | conductivity |
+
+### This question, step by step
+1. Flux: **weber**, option **(B)**.
+
+### Why not the others
+- **(A)** tesla: flux **density**: weber per square metre. This is the main trap.
+- **(C)** henry: inductance.
+- **(D)** ampere-turn: MMF.
+
+The difference between flux and density is that between "how much rain fell on my field" and "how many millimetres". The first depends on the size of the field.
+
+A weber is also a volt-second: if the flux through one turn changes by 1 Wb in 1 s, 1 V is induced. This helps to test formulas: $e = \dfrac{\Delta\Phi}{\Delta t}$: Wb/s = V ✓. And henry = Wb/A.
+
+Sizes: a small transformer core has about 1 mWb, a large machine 0.05 Wb per pole. So 1 Wb is very much.
+
+An older unit: maxwell (one line): 1 Wb = $10^8$ lines. For the density: 1 T = 10 000 gauss. In old APSC questions this conversion is asked.
 
 ```remember
-**Wb = V·s. T = Wb/m².**
+Flux: **Wb**. Density: Wb/m² = T.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28555,13 +28603,44 @@ Weber. The great trap is (A): tesla is the density.
 ', '**Answer: (B) 1 Wb/m².**
 
 ### The idea
-Density: flux per area.
+Compare a magnetic circuit with a water pipe or an electric circuit:
 
-### This question
-Wb/m². The great trap is (C): that is H.
+| magnetic | unit | electric |
+|---|---|---|
+| MMF F = NI | ampere-turn | EMF |
+| flux Φ | weber (Wb) | current |
+| flux density B = Φ/A | tesla = Wb/m² | current per area |
+| field strength H = NI/l | A/m | volt per metre |
+| reluctance S | AT/Wb | resistance |
+| permeability µ | H/m | conductivity |
+
+### This question, step by step
+1. Density = flux per area: $B = \dfrac\Phi A$.
+2. 1 T = **1 Wb/m²**, option **(B)**.
+
+### Why not the others
+- **(A)** Wb/m is the unit of the vector potential: per metre, not per area. This is the main trap.
+- **(C)** A/m: field strength H.
+- **(D)** H/m: permeability.
+
+Another way to see 1 tesla: a wire of 1 m with 1 A at right angles feels 1 N: $B = \dfrac{F}{Il}$: N/(A·m) ✓ the same unit.
+
+Some values:
+
+| where | B |
+|---|---|
+| earth | 0.00005 T |
+| fridge magnet | 0.01 T |
+| gap of a motor | 0.5 to 1 T |
+| transformer iron | 1.5 to 1.7 T |
+| MRI in a hospital | 1.5 to 3 T |
+
+Above about 2 T iron is full (saturated). So if you calculate 12 T for a transformer, there is a slip with cm².
+
+1 T = $10^4$ gauss.
 
 ```remember
-**B in T, H in A/m, µ in H/m.**
+Tesla = **weber per square metre**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28569,13 +28648,44 @@ Wb/m². The great trap is (C): that is H.
 ', solution_md = '**Answer: (B) 1 Wb/m².**
 
 ### The idea
-Density: flux per area.
+Compare a magnetic circuit with a water pipe or an electric circuit:
 
-### This question
-Wb/m². The great trap is (C): that is H.
+| magnetic | unit | electric |
+|---|---|---|
+| MMF F = NI | ampere-turn | EMF |
+| flux Φ | weber (Wb) | current |
+| flux density B = Φ/A | tesla = Wb/m² | current per area |
+| field strength H = NI/l | A/m | volt per metre |
+| reluctance S | AT/Wb | resistance |
+| permeability µ | H/m | conductivity |
+
+### This question, step by step
+1. Density = flux per area: $B = \dfrac\Phi A$.
+2. 1 T = **1 Wb/m²**, option **(B)**.
+
+### Why not the others
+- **(A)** Wb/m is the unit of the vector potential: per metre, not per area. This is the main trap.
+- **(C)** A/m: field strength H.
+- **(D)** H/m: permeability.
+
+Another way to see 1 tesla: a wire of 1 m with 1 A at right angles feels 1 N: $B = \dfrac{F}{Il}$: N/(A·m) ✓ the same unit.
+
+Some values:
+
+| where | B |
+|---|---|
+| earth | 0.00005 T |
+| fridge magnet | 0.01 T |
+| gap of a motor | 0.5 to 1 T |
+| transformer iron | 1.5 to 1.7 T |
+| MRI in a hospital | 1.5 to 3 T |
+
+Above about 2 T iron is full (saturated). So if you calculate 12 T for a transformer, there is a slip with cm².
+
+1 T = $10^4$ gauss.
 
 ```remember
-**B in T, H in A/m, µ in H/m.**
+Tesla = **weber per square metre**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28605,13 +28715,34 @@ Wb/m². The great trap is (C): that is H.
 ', '**Answer: (B) 1.2 T.**
 
 ### The idea
-Flux over area, with the area in m²: 1 cm² = 10⁻⁴ m².
+Compare a magnetic circuit with a water pipe or an electric circuit:
 
-### This question
-$\dfrac{2.4\cdot10^{-3}}{20\cdot10^{-4}} = 1.2$. The great trap: 10⁻² for cm².
+| magnetic | unit | electric |
+|---|---|---|
+| MMF F = NI | ampere-turn | EMF |
+| flux Φ | weber (Wb) | current |
+| flux density B = Φ/A | tesla = Wb/m² | current per area |
+| field strength H = NI/l | A/m | volt per metre |
+| reluctance S | AT/Wb | resistance |
+| permeability µ | H/m | conductivity |
+
+### This question, step by step
+1. 20 cm² = $20\times10^{-4}$ m² $= 2\times10^{-3}$ m².
+2. $B = \dfrac{2.4\times10^{-3}}{2\times10^{-3}} = $ **1.2 T**, option **(B)**.
+
+### Why not the others
+- **(A)**, **(C)** and **(D)** are powers of ten beside it. The main trap is the area: 1 cm² = $10^{-4}$ m², not $10^{-2}$.
+
+A handy unit pair: mWb ÷ (cm²/10) = T. So 20 cm² → 2, and $\dfrac{2.4}{2} = 1.2$. In the head.
+
+The sense test: iron works between 1 and 1.7 T. 1.2 fits. 12 T is impossible in iron, 0.12 T would be a waste of iron.
+
+How does a designer use it? He wants not more than 1.5 T. The flux follows from voltage and turns: $\Phi = \dfrac{E}{4.44fN}$. So the area follows: here at 1.5 T only 16 cm² would be needed.
+
+If the core is made of sheets with varnish between them, only about 90 to 95% of the area is iron (stacking factor). Then B is a bit higher. In the question nothing is said, so the area counts fully.
 
 ```remember
-**Machines work at 1 to 1.8 T: 12 T is impossible.**
+cm² → m²: **× 10⁻⁴**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-003', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28619,13 +28750,34 @@ $\dfrac{2.4\cdot10^{-3}}{20\cdot10^{-4}} = 1.2$. The great trap: 10⁻² for cm�
 ', solution_md = '**Answer: (B) 1.2 T.**
 
 ### The idea
-Flux over area, with the area in m²: 1 cm² = 10⁻⁴ m².
+Compare a magnetic circuit with a water pipe or an electric circuit:
 
-### This question
-$\dfrac{2.4\cdot10^{-3}}{20\cdot10^{-4}} = 1.2$. The great trap: 10⁻² for cm².
+| magnetic | unit | electric |
+|---|---|---|
+| MMF F = NI | ampere-turn | EMF |
+| flux Φ | weber (Wb) | current |
+| flux density B = Φ/A | tesla = Wb/m² | current per area |
+| field strength H = NI/l | A/m | volt per metre |
+| reluctance S | AT/Wb | resistance |
+| permeability µ | H/m | conductivity |
+
+### This question, step by step
+1. 20 cm² = $20\times10^{-4}$ m² $= 2\times10^{-3}$ m².
+2. $B = \dfrac{2.4\times10^{-3}}{2\times10^{-3}} = $ **1.2 T**, option **(B)**.
+
+### Why not the others
+- **(A)**, **(C)** and **(D)** are powers of ten beside it. The main trap is the area: 1 cm² = $10^{-4}$ m², not $10^{-2}$.
+
+A handy unit pair: mWb ÷ (cm²/10) = T. So 20 cm² → 2, and $\dfrac{2.4}{2} = 1.2$. In the head.
+
+The sense test: iron works between 1 and 1.7 T. 1.2 fits. 12 T is impossible in iron, 0.12 T would be a waste of iron.
+
+How does a designer use it? He wants not more than 1.5 T. The flux follows from voltage and turns: $\Phi = \dfrac{E}{4.44fN}$. So the area follows: here at 1.5 T only 16 cm² would be needed.
+
+If the core is made of sheets with varnish between them, only about 90 to 95% of the area is iron (stacking factor). Then B is a bit higher. In the question nothing is said, so the area counts fully.
 
 ```remember
-**Machines work at 1 to 1.8 T: 12 T is impossible.**
+cm² → m²: **× 10⁻⁴**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-003', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28655,13 +28807,37 @@ $\dfrac{2.4\cdot10^{-3}}{20\cdot10^{-4}} = 1.2$. The great trap: 10⁻² for cm�
 ', '**Answer: (C) 1000 A/m.**
 
 ### The idea
-Ampere-turns spread over the length of the way.
+H is the **effort** (how many ampere-turns per metre), B is the **result** (how much flux per square metre). The material decides how much result one gets for the effort:
 
-### This question
-$\dfrac{500}{0.5} = 1000$. The great trap is (A): times 0.5.
+```formula
+$$B = \mu_0\mu_rH,\qquad \mu_0 = 4\pi\times10^{-7}\text{ H/m}$$
+```
+
+The effort NI is spread over the whole length of the way.
+
+```formula
+$$H = \frac{NI}{l}$$
+```
+
+### This question, step by step
+1. $NI = 250\times2 = 500$ AT.
+2. l = 0.5 m: $\dfrac{500}{0.5} = $ **1000 A/m**, option **(C)**.
+
+### Why not the others
+- **(B) 500** forgets the length. This is the main trap.
+- **(D) 10** divides by 50: centimetres.
+- **(A) 250** no.
+
+"Mean length" of the ring: the way of a line in the middle. Inside it is a bit shorter: there H is a bit larger.
+
+What B comes out? That depends on the material: air: $4\pi\times10^{-7}\times1000 = 1.26$ mT. Iron with µ_r = 1000: 1.26 T. The effort is the same!
+
+That is why H is useful: it only asks for current and shape, not for the material.
+
+If the ring has an air gap, H is **not** the same everywhere: in the gap it is µ_r times larger than in the iron. Then one must use $H_{iron}l_{iron} + H_{gap}l_{gap} = NI$.
 
 ```remember
-**H = NI/l.**
+$H = \dfrac{NI}{l}$, l in **metres**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28669,13 +28845,37 @@ $\dfrac{500}{0.5} = 1000$. The great trap is (A): times 0.5.
 ', solution_md = '**Answer: (C) 1000 A/m.**
 
 ### The idea
-Ampere-turns spread over the length of the way.
+H is the **effort** (how many ampere-turns per metre), B is the **result** (how much flux per square metre). The material decides how much result one gets for the effort:
 
-### This question
-$\dfrac{500}{0.5} = 1000$. The great trap is (A): times 0.5.
+```formula
+$$B = \mu_0\mu_rH,\qquad \mu_0 = 4\pi\times10^{-7}\text{ H/m}$$
+```
+
+The effort NI is spread over the whole length of the way.
+
+```formula
+$$H = \frac{NI}{l}$$
+```
+
+### This question, step by step
+1. $NI = 250\times2 = 500$ AT.
+2. l = 0.5 m: $\dfrac{500}{0.5} = $ **1000 A/m**, option **(C)**.
+
+### Why not the others
+- **(B) 500** forgets the length. This is the main trap.
+- **(D) 10** divides by 50: centimetres.
+- **(A) 250** no.
+
+"Mean length" of the ring: the way of a line in the middle. Inside it is a bit shorter: there H is a bit larger.
+
+What B comes out? That depends on the material: air: $4\pi\times10^{-7}\times1000 = 1.26$ mT. Iron with µ_r = 1000: 1.26 T. The effort is the same!
+
+That is why H is useful: it only asks for current and shape, not for the material.
+
+If the ring has an air gap, H is **not** the same everywhere: in the gap it is µ_r times larger than in the iron. Then one must use $H_{iron}l_{iron} + H_{gap}l_{gap} = NI$.
 
 ```remember
-**H = NI/l.**
+$H = \dfrac{NI}{l}$, l in **metres**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28705,13 +28905,30 @@ $\dfrac{500}{0.5} = 1000$. The great trap is (A): times 0.5.
 ', '**Answer: (A) $4\pi \times 10^{-7}$ H/m.**
 
 ### The idea
-How easily empty space lets a magnetic field through.
+H is the **effort** (how many ampere-turns per metre), B is the **result** (how much flux per square metre). The material decides how much result one gets for the effort:
 
-### This question
-Option (A). The great trap is (B): that is ε₀ for the electric field.
+```formula
+$$B = \mu_0\mu_rH,\qquad \mu_0 = 4\pi\times10^{-7}\text{ H/m}$$
+```
+
+µ₀ says how much flux density one gets in empty space for 1 A/m. It is tiny: that is why one needs iron.
+
+### This question, step by step
+1. **$4\pi\times10^{-7}$ H/m**, option **(A)**.
+
+### Why not the others
+- **(B)** $8.854\times10^{-12}$ F/m is ε₀: its electric brother. This is the main trap. The unit tells: farad = electric, henry = magnetic.
+- **(D)** 1: that is the **relative** permeability, without a unit.
+- **(C)** the sign in the exponent.
+
+Numbers worth keeping: $\mu_0 = 1.257\times10^{-6}$, and turned round: $\dfrac{1}{\mu_0} = 796\,000 \approx 8\times10^5$. So for 1 T in air one needs 800 000 A/m. For 1 mm of gap: 800 ampere-turns. This last number is used in many tasks.
+
+Both brothers together give the speed of light: $\dfrac{1}{\sqrt{\mu_0\varepsilon_0}} = 3\times10^8$ m/s ✓. Maxwell noticed this and concluded that light is an electromagnetic wave.
+
+For copper and aluminium one also takes µ₀: they are hardly magnetic.
 
 ```remember
-**µ₀ = 1.257 · 10⁻⁶. 1/µ₀ ≈ 800 000.**
+µ₀: **4π·10⁻⁷ H/m**. ε₀: 8.85·10⁻¹² F/m.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28719,13 +28936,30 @@ Option (A). The great trap is (B): that is ε₀ for the electric field.
 ', solution_md = '**Answer: (A) $4\pi \times 10^{-7}$ H/m.**
 
 ### The idea
-How easily empty space lets a magnetic field through.
+H is the **effort** (how many ampere-turns per metre), B is the **result** (how much flux per square metre). The material decides how much result one gets for the effort:
 
-### This question
-Option (A). The great trap is (B): that is ε₀ for the electric field.
+```formula
+$$B = \mu_0\mu_rH,\qquad \mu_0 = 4\pi\times10^{-7}\text{ H/m}$$
+```
+
+µ₀ says how much flux density one gets in empty space for 1 A/m. It is tiny: that is why one needs iron.
+
+### This question, step by step
+1. **$4\pi\times10^{-7}$ H/m**, option **(A)**.
+
+### Why not the others
+- **(B)** $8.854\times10^{-12}$ F/m is ε₀: its electric brother. This is the main trap. The unit tells: farad = electric, henry = magnetic.
+- **(D)** 1: that is the **relative** permeability, without a unit.
+- **(C)** the sign in the exponent.
+
+Numbers worth keeping: $\mu_0 = 1.257\times10^{-6}$, and turned round: $\dfrac{1}{\mu_0} = 796\,000 \approx 8\times10^5$. So for 1 T in air one needs 800 000 A/m. For 1 mm of gap: 800 ampere-turns. This last number is used in many tasks.
+
+Both brothers together give the speed of light: $\dfrac{1}{\sqrt{\mu_0\varepsilon_0}} = 3\times10^8$ m/s ✓. Maxwell noticed this and concluded that light is an electromagnetic wave.
+
+For copper and aluminium one also takes µ₀: they are hardly magnetic.
 
 ```remember
-**µ₀ = 1.257 · 10⁻⁶. 1/µ₀ ≈ 800 000.**
+µ₀: **4π·10⁻⁷ H/m**. ε₀: 8.85·10⁻¹² F/m.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28755,13 +28989,33 @@ Option (A). The great trap is (B): that is ε₀ for the electric field.
 ', '**Answer: (C) diamagnetic.**
 
 ### The idea
-It pushes the field away a little: a bit fewer lines than air.
+| kind | µ_r | examples |
+|---|---|---|
+| **dia**magnetic | a bit below 1 | copper, bismuth, water |
+| **para**magnetic | a bit above 1 | aluminium, platinum, air |
+| **ferro**magnetic | hundreds, thousands | iron, nickel, cobalt |
 
-### This question
-Diamagnetic. The great trap is (B): there µ is a bit **above** 1.
+Susceptibility χ says how strongly the material itself becomes magnetic: $\mu_r = 1 + \chi$. Negative χ: it works a little **against** the field.
+
+### This question, step by step
+1. µ_r a bit below 1, χ negative: **diamagnetic**, option **(C)**.
+
+### Why not the others
+- **(B)** paramagnetic: a bit **above** 1, χ small and positive. This is the main trap.
+- **(A)** and **(D)** ferro- and ferrimagnetic: χ very large.
+
+What happens inside? In a diamagnetic material the electrons change their orbits by the field in such a way that (Lenz!) they weaken it. All materials do this, but in others a stronger effect hides it.
+
+So a diamagnetic thing is pushed away from a magnet, very weakly. With a very strong magnet (16 T) one can make a frog float: he is mostly water.
+
+The extreme: a **superconductor**: µ_r = 0, χ = −1: it lets no field in at all. A magnet floats above it.
+
+χ of copper: −0.00001. For the engineer: µ_r = 1.
+
+Keep: dia = against, para = beside (weakly with), ferro = iron.
 
 ```remember
-**Dia: copper, bismuth, water. Para: aluminium. Ferro: iron.**
+χ **negative**: dia. Small positive: para. Huge: ferro.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28769,13 +29023,33 @@ Diamagnetic. The great trap is (B): there µ is a bit **above** 1.
 ', solution_md = '**Answer: (C) diamagnetic.**
 
 ### The idea
-It pushes the field away a little: a bit fewer lines than air.
+| kind | µ_r | examples |
+|---|---|---|
+| **dia**magnetic | a bit below 1 | copper, bismuth, water |
+| **para**magnetic | a bit above 1 | aluminium, platinum, air |
+| **ferro**magnetic | hundreds, thousands | iron, nickel, cobalt |
 
-### This question
-Diamagnetic. The great trap is (B): there µ is a bit **above** 1.
+Susceptibility χ says how strongly the material itself becomes magnetic: $\mu_r = 1 + \chi$. Negative χ: it works a little **against** the field.
+
+### This question, step by step
+1. µ_r a bit below 1, χ negative: **diamagnetic**, option **(C)**.
+
+### Why not the others
+- **(B)** paramagnetic: a bit **above** 1, χ small and positive. This is the main trap.
+- **(A)** and **(D)** ferro- and ferrimagnetic: χ very large.
+
+What happens inside? In a diamagnetic material the electrons change their orbits by the field in such a way that (Lenz!) they weaken it. All materials do this, but in others a stronger effect hides it.
+
+So a diamagnetic thing is pushed away from a magnet, very weakly. With a very strong magnet (16 T) one can make a frog float: he is mostly water.
+
+The extreme: a **superconductor**: µ_r = 0, χ = −1: it lets no field in at all. A magnet floats above it.
+
+χ of copper: −0.00001. For the engineer: µ_r = 1.
+
+Keep: dia = against, para = beside (weakly with), ferro = iron.
 
 ```remember
-**Dia: copper, bismuth, water. Para: aluminium. Ferro: iron.**
+χ **negative**: dia. Small positive: para. Huge: ferro.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28805,13 +29079,30 @@ Diamagnetic. The great trap is (B): there µ is a bit **above** 1.
 ', '**Answer: (C) Nickel.**
 
 ### The idea
-Only three common metals are strongly pulled: iron, nickel, cobalt.
+| kind | µ_r | examples |
+|---|---|---|
+| **dia**magnetic | a bit below 1 | copper, bismuth, water |
+| **para**magnetic | a bit above 1 | aluminium, platinum, air |
+| **ferro**magnetic | hundreds, thousands | iron, nickel, cobalt |
 
-### This question
-Nickel. The great trap is (B): aluminium is only paramagnetic.
+### This question, step by step
+1. The three ferromagnetic elements at room temperature: **iron, cobalt, nickel** (they stand side by side in the periodic table: 26, 27, 28).
+2. Option **(C)**.
+
+### Why not the others
+- **(B)** aluminium: paramagnetic. This is the main trap: a metal, but a magnet does not hold it.
+- **(A)** copper and **(D)** bismuth: diamagnetic.
+
+What is special in them? Small regions (**domains**), in which all atoms point in the same direction. Normally the domains point anywhere, and nothing is seen outside. A field makes them turn into its direction: the flux is multiplied a thousand times.
+
+A test at home: a magnet sticks to it? Then ferromagnetic. An Indian coin of stainless steel: some do, some don''t: steel is not always magnetic: the austenitic kind (cooking pots) is not.
+
+There are alloys of non-magnetic metals that are ferromagnetic (Heusler alloys: copper, manganese, aluminium). And very strong magnets today are made of neodymium, iron and boron.
+
+Also gadolinium, but only below 20 °C.
 
 ```remember
-**Fe, Ni, Co.**
+Ferro: **iron, nickel, cobalt**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28819,13 +29110,30 @@ Nickel. The great trap is (B): aluminium is only paramagnetic.
 ', solution_md = '**Answer: (C) Nickel.**
 
 ### The idea
-Only three common metals are strongly pulled: iron, nickel, cobalt.
+| kind | µ_r | examples |
+|---|---|---|
+| **dia**magnetic | a bit below 1 | copper, bismuth, water |
+| **para**magnetic | a bit above 1 | aluminium, platinum, air |
+| **ferro**magnetic | hundreds, thousands | iron, nickel, cobalt |
 
-### This question
-Nickel. The great trap is (B): aluminium is only paramagnetic.
+### This question, step by step
+1. The three ferromagnetic elements at room temperature: **iron, cobalt, nickel** (they stand side by side in the periodic table: 26, 27, 28).
+2. Option **(C)**.
+
+### Why not the others
+- **(B)** aluminium: paramagnetic. This is the main trap: a metal, but a magnet does not hold it.
+- **(A)** copper and **(D)** bismuth: diamagnetic.
+
+What is special in them? Small regions (**domains**), in which all atoms point in the same direction. Normally the domains point anywhere, and nothing is seen outside. A field makes them turn into its direction: the flux is multiplied a thousand times.
+
+A test at home: a magnet sticks to it? Then ferromagnetic. An Indian coin of stainless steel: some do, some don''t: steel is not always magnetic: the austenitic kind (cooking pots) is not.
+
+There are alloys of non-magnetic metals that are ferromagnetic (Heusler alloys: copper, manganese, aluminium). And very strong magnets today are made of neodymium, iron and boron.
+
+Also gadolinium, but only below 20 °C.
 
 ```remember
-**Fe, Ni, Co.**
+Ferro: **iron, nickel, cobalt**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28855,13 +29163,37 @@ Nickel. The great trap is (B): aluminium is only paramagnetic.
 ', '**Answer: (B) paramagnetic.**
 
 ### The idea
-Heat shakes the tiny magnets until they no longer stand in line.
+| kind | µ_r | examples |
+|---|---|---|
+| **dia**magnetic | a bit below 1 | copper, bismuth, water |
+| **para**magnetic | a bit above 1 | aluminium, platinum, air |
+| **ferro**magnetic | hundreds, thousands | iron, nickel, cobalt |
 
-### This question
-Only a weak pull is left: para. The great trap is (A).
+In iron neighbouring atoms hold each other in the same direction. Heat shakes them. At a certain temperature the shaking wins, and the order breaks down: the **Curie temperature**.
+
+### This question, step by step
+1. Above it no domains any more: only the weak effect of single atoms: **paramagnetic**, option **(B)**.
+
+### Why not the others
+- **(A)** diamagnetic is the main trap: µ_r just below 1. No: the atoms are still small magnets, only without order: a bit above 1.
+- **(C)** just the opposite.
+- **(D)** superconductors need great cold.
+
+| material | Curie temperature |
+|---|---|
+| iron | 770 °C |
+| cobalt | 1120 °C |
+| nickel | 358 °C |
+| ferrite | 100 to 300 °C |
+
+When it cools down, it becomes ferromagnetic again. But a permanent magnet has lost its magnetism: the domains point anywhere. So never heat magnets.
+
+It is used: in some rice cookers and soldering irons a piece of special alloy lets go of a magnet at exactly the right temperature: a switch without electronics.
+
+In a ferrite core 200 °C may be reached if it is overloaded: then the inductance disappears suddenly.
 
 ```remember
-**Iron: 770 °C.**
+Too hot: ferro → **para**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28869,13 +29201,37 @@ Only a weak pull is left: para. The great trap is (A).
 ', solution_md = '**Answer: (B) paramagnetic.**
 
 ### The idea
-Heat shakes the tiny magnets until they no longer stand in line.
+| kind | µ_r | examples |
+|---|---|---|
+| **dia**magnetic | a bit below 1 | copper, bismuth, water |
+| **para**magnetic | a bit above 1 | aluminium, platinum, air |
+| **ferro**magnetic | hundreds, thousands | iron, nickel, cobalt |
 
-### This question
-Only a weak pull is left: para. The great trap is (A).
+In iron neighbouring atoms hold each other in the same direction. Heat shakes them. At a certain temperature the shaking wins, and the order breaks down: the **Curie temperature**.
+
+### This question, step by step
+1. Above it no domains any more: only the weak effect of single atoms: **paramagnetic**, option **(B)**.
+
+### Why not the others
+- **(A)** diamagnetic is the main trap: µ_r just below 1. No: the atoms are still small magnets, only without order: a bit above 1.
+- **(C)** just the opposite.
+- **(D)** superconductors need great cold.
+
+| material | Curie temperature |
+|---|---|
+| iron | 770 °C |
+| cobalt | 1120 °C |
+| nickel | 358 °C |
+| ferrite | 100 to 300 °C |
+
+When it cools down, it becomes ferromagnetic again. But a permanent magnet has lost its magnetism: the domains point anywhere. So never heat magnets.
+
+It is used: in some rice cookers and soldering irons a piece of special alloy lets go of a magnet at exactly the right temperature: a switch without electronics.
+
+In a ferrite core 200 °C may be reached if it is overloaded: then the inductance disappears suddenly.
 
 ```remember
-**Iron: 770 °C.**
+Too hot: ferro → **para**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28905,13 +29261,29 @@ Only a weak pull is left: para. The great trap is (A).
 ', '**Answer: (B) very high electrical resistivity.**
 
 ### The idea
-At high frequency eddy currents would boil a metal core. Ferrite is a ceramic: hardly any current.
+A changing flux also drives currents **in the core itself**: eddy currents. They heat it. The loss grows with the square of the frequency:
 
-### This question
-Resistivity. The great trap is (A): its saturation is in fact low (0.4 T).
+```formula
+$$P_e \propto \frac{B^2f^2t^2}{\rho}$$
+```
+
+### This question, step by step
+1. At 100 kHz the loss would be 4 million times larger than at 50 Hz. Thin sheets are not enough.
+2. Remedy: a material that does not conduct: **very high resistivity** ρ. Ferrite is a ceramic. Option **(B)**.
+
+### Why not the others
+- **(A)** high saturation: no: ferrite is full at 0.3 to 0.4 T, iron at 2 T. This is the main trap.
+- **(C)** low permeability would be a disadvantage.
+- **(D)** low Curie temperature: it has one, but this is a drawback.
+
+Ferrite: ρ = 1 to 10⁶ Ω·m. Iron: $10^{-7}$: ten million times smaller or more.
+
+Why go to high frequencies at all? $E = 4.44fN\Phi$: with a high f one needs only a tiny flux: a tiny core. A phone charger of 50 g replaces a transformer of 1 kg.
+
+At 50 Hz ferrite would be foolish: because of its low saturation the core would have to be five times larger.
 
 ```remember
-**50 Hz: steel sheets. kHz: ferrite.**
+High f: eddy currents: **high ρ**: ferrite.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28919,13 +29291,29 @@ Resistivity. The great trap is (A): its saturation is in fact low (0.4 T).
 ', solution_md = '**Answer: (B) very high electrical resistivity.**
 
 ### The idea
-At high frequency eddy currents would boil a metal core. Ferrite is a ceramic: hardly any current.
+A changing flux also drives currents **in the core itself**: eddy currents. They heat it. The loss grows with the square of the frequency:
 
-### This question
-Resistivity. The great trap is (A): its saturation is in fact low (0.4 T).
+```formula
+$$P_e \propto \frac{B^2f^2t^2}{\rho}$$
+```
+
+### This question, step by step
+1. At 100 kHz the loss would be 4 million times larger than at 50 Hz. Thin sheets are not enough.
+2. Remedy: a material that does not conduct: **very high resistivity** ρ. Ferrite is a ceramic. Option **(B)**.
+
+### Why not the others
+- **(A)** high saturation: no: ferrite is full at 0.3 to 0.4 T, iron at 2 T. This is the main trap.
+- **(C)** low permeability would be a disadvantage.
+- **(D)** low Curie temperature: it has one, but this is a drawback.
+
+Ferrite: ρ = 1 to 10⁶ Ω·m. Iron: $10^{-7}$: ten million times smaller or more.
+
+Why go to high frequencies at all? $E = 4.44fN\Phi$: with a high f one needs only a tiny flux: a tiny core. A phone charger of 50 g replaces a transformer of 1 kg.
+
+At 50 Hz ferrite would be foolish: because of its low saturation the core would have to be five times larger.
 
 ```remember
-**50 Hz: steel sheets. kHz: ferrite.**
+High f: eddy currents: **high ρ**: ferrite.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -28955,13 +29343,38 @@ Resistivity. The great trap is (A): its saturation is in fact low (0.4 T).
 ', '**Answer: (C) resistance.**
 
 ### The idea
-It hinders the flux, as resistance hinders current.
+Compare a magnetic circuit with a water pipe or an electric circuit:
 
-### This question
-Resistance. The great trap is (D): that is permeance.
+| magnetic | unit | electric |
+|---|---|---|
+| MMF F = NI | ampere-turn | EMF |
+| flux Φ | weber (Wb) | current |
+| flux density B = Φ/A | tesla = Wb/m² | current per area |
+| field strength H = NI/l | A/m | volt per metre |
+| reluctance S | AT/Wb | resistance |
+| permeability µ | H/m | conductivity |
+
+### This question, step by step
+1. Resistance hinders the current. **Reluctance** hinders the flux.
+2. $R = \dfrac{\text{EMF}}{I}$ ↔ $S = \dfrac{\text{MMF}}{\Phi}$. So **resistance**, option **(C)**.
+
+### Why not the others
+- **(D)** conductance ↔ **permeance**. This is the main trap: the reciprocal.
+- **(A)** current ↔ flux. **(B)** EMF ↔ MMF.
+
+Also the formulas look alike: $R = \rho\dfrac lA = \dfrac{l}{\sigma A}$ and $S = \dfrac{l}{\mu A}$ ✓. In series they add, in parallel product by sum. So everything you know from dc circuits can be used.
+
+Where does the comparison end?
+
+- A current costs energy all the time (I²R). A steady flux costs nothing.
+- There are electrical insulators, but no magnetic one: some flux always leaks through the air.
+- R is constant, S changes with saturation.
+- A current really flows. The flux does not flow, it is just there.
+
+So: good for calculating, not for believing.
 
 ```remember
-**mmf = Φ · S, like V = I · R.**
+Reluctance ↔ **resistance**, permeance ↔ conductance.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -28969,13 +29382,38 @@ Resistance. The great trap is (D): that is permeance.
 ', solution_md = '**Answer: (C) resistance.**
 
 ### The idea
-It hinders the flux, as resistance hinders current.
+Compare a magnetic circuit with a water pipe or an electric circuit:
 
-### This question
-Resistance. The great trap is (D): that is permeance.
+| magnetic | unit | electric |
+|---|---|---|
+| MMF F = NI | ampere-turn | EMF |
+| flux Φ | weber (Wb) | current |
+| flux density B = Φ/A | tesla = Wb/m² | current per area |
+| field strength H = NI/l | A/m | volt per metre |
+| reluctance S | AT/Wb | resistance |
+| permeability µ | H/m | conductivity |
+
+### This question, step by step
+1. Resistance hinders the current. **Reluctance** hinders the flux.
+2. $R = \dfrac{\text{EMF}}{I}$ ↔ $S = \dfrac{\text{MMF}}{\Phi}$. So **resistance**, option **(C)**.
+
+### Why not the others
+- **(D)** conductance ↔ **permeance**. This is the main trap: the reciprocal.
+- **(A)** current ↔ flux. **(B)** EMF ↔ MMF.
+
+Also the formulas look alike: $R = \rho\dfrac lA = \dfrac{l}{\sigma A}$ and $S = \dfrac{l}{\mu A}$ ✓. In series they add, in parallel product by sum. So everything you know from dc circuits can be used.
+
+Where does the comparison end?
+
+- A current costs energy all the time (I²R). A steady flux costs nothing.
+- There are electrical insulators, but no magnetic one: some flux always leaks through the air.
+- R is constant, S changes with saturation.
+- A current really flows. The flux does not flow, it is just there.
+
+So: good for calculating, not for believing.
 
 ```remember
-**mmf = Φ · S, like V = I · R.**
+Reluctance ↔ **resistance**, permeance ↔ conductance.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29005,13 +29443,30 @@ Resistance. The great trap is (D): that is permeance.
 ', '**Answer: (B) ampere-turn per weber.**
 
 ### The idea
-mmf over flux.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-AT/Wb. The great trap is (A): the reverse.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+### This question, step by step
+1. $S = \dfrac{\text{MMF}}{\text{flux}}$: **ampere-turn per weber**, option **(B)**.
+
+### Why not the others
+- **(A)** Wb/AT: the permeance: just turned round. This is the main trap.
+- **(C)** henry: AT/Wb is **1/henry**. From $L = \dfrac{N^2}{S}$: $S = \dfrac{N^2}{L}$: 1/H.
+- **(D)** no.
+
+So "per henry" would be right as well. It appears in some papers as $H^{-1}$.
+
+How large is it? Iron ring with 0.5 m and 10 cm², µ_r = 1000: $4\times10^5$. An air gap of 1 mm with the same area: $\dfrac{0.001}{4\pi\times10^{-7}\times10^{-3}} = 8\times10^5$: **twice** as much as half a metre of iron! So a tiny gap rules the whole circuit.
+
+The meaning: $4\times10^5$ AT/Wb: for 1 mWb one needs 400 ampere-turns.
+
+If you forget a unit, take the formula and put the units in. This never fails and takes five seconds.
 
 ```remember
-**Also 1/H, as L = N²/S.**
+Reluctance: **AT/Wb** = 1/H.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29019,13 +29474,30 @@ AT/Wb. The great trap is (A): the reverse.
 ', solution_md = '**Answer: (B) ampere-turn per weber.**
 
 ### The idea
-mmf over flux.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-AT/Wb. The great trap is (A): the reverse.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+### This question, step by step
+1. $S = \dfrac{\text{MMF}}{\text{flux}}$: **ampere-turn per weber**, option **(B)**.
+
+### Why not the others
+- **(A)** Wb/AT: the permeance: just turned round. This is the main trap.
+- **(C)** henry: AT/Wb is **1/henry**. From $L = \dfrac{N^2}{S}$: $S = \dfrac{N^2}{L}$: 1/H.
+- **(D)** no.
+
+So "per henry" would be right as well. It appears in some papers as $H^{-1}$.
+
+How large is it? Iron ring with 0.5 m and 10 cm², µ_r = 1000: $4\times10^5$. An air gap of 1 mm with the same area: $\dfrac{0.001}{4\pi\times10^{-7}\times10^{-3}} = 8\times10^5$: **twice** as much as half a metre of iron! So a tiny gap rules the whole circuit.
+
+The meaning: $4\times10^5$ AT/Wb: for 1 mWb one needs 400 ampere-turns.
+
+If you forget a unit, take the formula and put the units in. This never fails and takes five seconds.
 
 ```remember
-**Also 1/H, as L = N²/S.**
+Reluctance: **AT/Wb** = 1/H.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29055,13 +29527,29 @@ AT/Wb. The great trap is (A): the reverse.
 ', '**Answer: (B) $4 \times 10^{5}$ AT/Wb.**
 
 ### The idea
-Longer: more. Wider and better iron: less.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-$\dfrac{0.5}{1.257\cdot10^{-6}\cdot1000\cdot10^{-3}} = 4\cdot10^5$. The great trap: cm² turned wrongly.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+### This question, step by step
+1. l = 0.5 m, A = $10^{-3}$ m².
+2. $\mu_0\mu_r = 4\pi\times10^{-7}\times1000 = 1.257\times10^{-3}$.
+3. $S = \dfrac{0.5}{1.257\times10^{-3}\times10^{-3}} = \dfrac{0.5}{1.257\times10^{-6}} = $ **$4\times10^5$**, option **(B)**.
+
+### Why not the others
+- **(D)** $4\times10^8$ forgets µ_r: the same way in air. This is the main trap.
+- **(A)** and **(C)** have slips with cm².
+
+All options begin with 4: so only the power counts. In the head: $\dfrac{1}{\mu_0} = 8\times10^5$. Times $\dfrac lA = \dfrac{0.5}{10^{-3}} = 500$: $4\times10^8$. Divided by µ_r = 1000: $4\times10^5$ ✓. This is the quickest way.
+
+What does one do with it? With 200 turns and 2 A: $\Phi = \dfrac{400}{4\times10^5} = 1$ mWb: B = 1 T. The inductance: $\dfrac{N^2}{S} = \dfrac{40\,000}{4\times10^5} = 0.1$ H.
+
+An air gap of 0.5 mm would have the same reluctance as the whole iron: length ÷ µ_r = 0.5 mm ✓. "Iron length divided by µ_r" is the equivalent air length.
 
 ```remember
-**S = l/µA, like R = l/σA.**
+$\dfrac{1}{\mu_0} \approx 8\times10^5$. Then × l/A ÷ µ_r.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29069,13 +29557,29 @@ $\dfrac{0.5}{1.257\cdot10^{-6}\cdot1000\cdot10^{-3}} = 4\cdot10^5$. The great tr
 ', solution_md = '**Answer: (B) $4 \times 10^{5}$ AT/Wb.**
 
 ### The idea
-Longer: more. Wider and better iron: less.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-$\dfrac{0.5}{1.257\cdot10^{-6}\cdot1000\cdot10^{-3}} = 4\cdot10^5$. The great trap: cm² turned wrongly.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+### This question, step by step
+1. l = 0.5 m, A = $10^{-3}$ m².
+2. $\mu_0\mu_r = 4\pi\times10^{-7}\times1000 = 1.257\times10^{-3}$.
+3. $S = \dfrac{0.5}{1.257\times10^{-3}\times10^{-3}} = \dfrac{0.5}{1.257\times10^{-6}} = $ **$4\times10^5$**, option **(B)**.
+
+### Why not the others
+- **(D)** $4\times10^8$ forgets µ_r: the same way in air. This is the main trap.
+- **(A)** and **(C)** have slips with cm².
+
+All options begin with 4: so only the power counts. In the head: $\dfrac{1}{\mu_0} = 8\times10^5$. Times $\dfrac lA = \dfrac{0.5}{10^{-3}} = 500$: $4\times10^8$. Divided by µ_r = 1000: $4\times10^5$ ✓. This is the quickest way.
+
+What does one do with it? With 200 turns and 2 A: $\Phi = \dfrac{400}{4\times10^5} = 1$ mWb: B = 1 T. The inductance: $\dfrac{N^2}{S} = \dfrac{40\,000}{4\times10^5} = 0.1$ H.
+
+An air gap of 0.5 mm would have the same reluctance as the whole iron: length ÷ µ_r = 0.5 mm ✓. "Iron length divided by µ_r" is the equivalent air length.
 
 ```remember
-**S = l/µA, like R = l/σA.**
+$\dfrac{1}{\mu_0} \approx 8\times10^5$. Then × l/A ÷ µ_r.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29105,13 +29609,31 @@ $\dfrac{0.5}{1.257\cdot10^{-6}\cdot1000\cdot10^{-3}} = 4\cdot10^5$. The great tr
 ', '**Answer: (B) 1000 AT.**
 
 ### The idea
-Magnetic Ohm''s law.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-$2\cdot10^{-3}\cdot5\cdot10^5 = 1000$. The great trap is (A)/(C): dividing.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+Ohm''s law for magnets: effort = flux × reluctance.
+
+### This question, step by step
+1. $F = 2\times10^{-3}\times5\times10^5 = 10\times10^2 = $ **1000 AT**, option **(B)**.
+
+### Why not the others
+- **(A) 250** divides: $\dfrac{5\times10^5}{2\times10^{-3}}$ and slips in the powers. This is the main trap.
+- **(C)** and **(D)** slips.
+
+As with volts: V = I·R. If you know that, you know this.
+
+How does one make 1000 ampere-turns? 1000 turns with 1 A, or 100 turns with 10 A, or 10 turns with 100 A. For the magnet it is all the same. Also the weight of copper and the heat are about the same. The choice only depends on the supply: high voltage: many thin turns. Low voltage: few thick ones.
+
+The inductance with 1000 turns: $\dfrac{10^6}{5\times10^5} = 2$ H.
+
+If one wants twice the flux: twice the current. But only as long as the iron is not full. Near saturation S grows, and much more is needed.
 
 ```remember
-**mmf = Φ · S.**
+**F = Φ · S**, like V = I · R.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29119,13 +29641,31 @@ $2\cdot10^{-3}\cdot5\cdot10^5 = 1000$. The great trap is (A)/(C): dividing.
 ', solution_md = '**Answer: (B) 1000 AT.**
 
 ### The idea
-Magnetic Ohm''s law.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-$2\cdot10^{-3}\cdot5\cdot10^5 = 1000$. The great trap is (A)/(C): dividing.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+Ohm''s law for magnets: effort = flux × reluctance.
+
+### This question, step by step
+1. $F = 2\times10^{-3}\times5\times10^5 = 10\times10^2 = $ **1000 AT**, option **(B)**.
+
+### Why not the others
+- **(A) 250** divides: $\dfrac{5\times10^5}{2\times10^{-3}}$ and slips in the powers. This is the main trap.
+- **(C)** and **(D)** slips.
+
+As with volts: V = I·R. If you know that, you know this.
+
+How does one make 1000 ampere-turns? 1000 turns with 1 A, or 100 turns with 10 A, or 10 turns with 100 A. For the magnet it is all the same. Also the weight of copper and the heat are about the same. The choice only depends on the supply: high voltage: many thin turns. Low voltage: few thick ones.
+
+The inductance with 1000 turns: $\dfrac{10^6}{5\times10^5} = 2$ H.
+
+If one wants twice the flux: twice the current. But only as long as the iron is not full. Near saturation S grows, and much more is needed.
 
 ```remember
-**mmf = Φ · S.**
+**F = Φ · S**, like V = I · R.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29155,13 +29695,32 @@ $2\cdot10^{-3}\cdot5\cdot10^5 = 1000$. The great trap is (A)/(C): dividing.
 ', '**Answer: (C) 1600 AT.**
 
 ### The idea
-Each millimetre of air costs about 800 AT for 1 T.
+H is the **effort** (how many ampere-turns per metre), B is the **result** (how much flux per square metre). The material decides how much result one gets for the effort:
 
-### This question
-2 mm: 1600. The great trap is (B): one mm.
+```formula
+$$B = \mu_0\mu_rH,\qquad \mu_0 = 4\pi\times10^{-7}\text{ H/m}$$
+```
+
+"Ideal iron": the iron needs no effort. The whole effort goes into the gap.
+
+### This question, step by step
+1. In air: $H = \dfrac{B}{\mu_0} = 1\times8\times10^5 = 8\times10^5$ A/m.
+2. Times the length 0.002 m: **1600 AT**, option **(C)**.
+
+### Why not the others
+- **(B) 800** is for 1 mm. This is the main trap.
+- **(A)** and **(D)** slip in the power.
+
+The number to keep: **800 AT for each millimetre at 1 T**. For 0.5 T and 3 mm: $800\times0.5\times3 = 1200$. All such tasks in the head.
+
+Compare with iron: half a metre at 1 T needs only 100 to 400 AT. So a gap of 2 mm costs more than all the iron. That is why the gap in motors is as small as possible: 0.3 mm in small ones. In an induction motor the magnetising current comes mostly from it.
+
+Does the area matter? Not for the MMF: only B and the length. With a larger area one gets more flux for the same effort.
+
+"No fringing": the flux goes straight across. In reality it bulges out: B is a little smaller.
 
 ```remember
-**800 AT per mm and tesla.**
+Gap: **800 AT per mm per tesla**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-014', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29169,13 +29728,32 @@ Each millimetre of air costs about 800 AT for 1 T.
 ', solution_md = '**Answer: (C) 1600 AT.**
 
 ### The idea
-Each millimetre of air costs about 800 AT for 1 T.
+H is the **effort** (how many ampere-turns per metre), B is the **result** (how much flux per square metre). The material decides how much result one gets for the effort:
 
-### This question
-2 mm: 1600. The great trap is (B): one mm.
+```formula
+$$B = \mu_0\mu_rH,\qquad \mu_0 = 4\pi\times10^{-7}\text{ H/m}$$
+```
+
+"Ideal iron": the iron needs no effort. The whole effort goes into the gap.
+
+### This question, step by step
+1. In air: $H = \dfrac{B}{\mu_0} = 1\times8\times10^5 = 8\times10^5$ A/m.
+2. Times the length 0.002 m: **1600 AT**, option **(C)**.
+
+### Why not the others
+- **(B) 800** is for 1 mm. This is the main trap.
+- **(A)** and **(D)** slip in the power.
+
+The number to keep: **800 AT for each millimetre at 1 T**. For 0.5 T and 3 mm: $800\times0.5\times3 = 1200$. All such tasks in the head.
+
+Compare with iron: half a metre at 1 T needs only 100 to 400 AT. So a gap of 2 mm costs more than all the iron. That is why the gap in motors is as small as possible: 0.3 mm in small ones. In an induction motor the magnetising current comes mostly from it.
+
+Does the area matter? Not for the MMF: only B and the length. With a larger area one gets more flux for the same effort.
+
+"No fringing": the flux goes straight across. In reality it bulges out: B is a little smaller.
 
 ```remember
-**800 AT per mm and tesla.**
+Gap: **800 AT per mm per tesla**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-014', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29205,13 +29783,37 @@ Each millimetre of air costs about 800 AT for 1 T.
 ', '**Answer: (B) there is no perfect magnetic insulator.**
 
 ### The idea
-Air carries no current, but it does carry flux.
+Compare a magnetic circuit with a water pipe or an electric circuit:
 
-### This question
-So a little always escapes. The great trap is (A): that helps **against** leakage.
+| magnetic | unit | electric |
+|---|---|---|
+| MMF F = NI | ampere-turn | EMF |
+| flux Φ | weber (Wb) | current |
+| flux density B = Φ/A | tesla = Wb/m² | current per area |
+| field strength H = NI/l | A/m | volt per metre |
+| reluctance S | AT/Wb | resistance |
+| permeability µ | H/m | conductivity |
+
+An electric current stays in the copper, because air is an insulator: about $10^{20}$ times worse. For flux air is only some thousand times worse than iron.
+
+### This question, step by step
+1. So a part of the flux always takes the way through the air. There is **no magnetic insulator**. Option **(B)**.
+
+### Why not the others
+- **(A)** high permeability of the iron helps against leakage. This is the main trap: it is true, but not the reason.
+- **(C)** flux takes the **easiest** way.
+- **(D)** no.
+
+µ_r of air is 1, not 0. For a perfect insulator one would need 0. Only a superconductor has it.
+
+How large is it? **Leakage factor** = total flux ÷ useful flux: 1.1 to 1.25 in machines.
+
+What does it do in a transformer? Leakage flux links only one winding. It acts like a coil in series: the leakage reactance. It lowers the voltage under load, but it also limits the short-circuit current. So one does not want it to be zero.
+
+How to make it small: put the windings close together, one inside the other, or in alternate layers. Avoid gaps.
 
 ```remember
-**Copper wire has rubber around it; iron has nothing.**
+Even air conducts flux: **no insulator**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-015', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29219,13 +29821,37 @@ So a little always escapes. The great trap is (A): that helps **against** leakag
 ', solution_md = '**Answer: (B) there is no perfect magnetic insulator.**
 
 ### The idea
-Air carries no current, but it does carry flux.
+Compare a magnetic circuit with a water pipe or an electric circuit:
 
-### This question
-So a little always escapes. The great trap is (A): that helps **against** leakage.
+| magnetic | unit | electric |
+|---|---|---|
+| MMF F = NI | ampere-turn | EMF |
+| flux Φ | weber (Wb) | current |
+| flux density B = Φ/A | tesla = Wb/m² | current per area |
+| field strength H = NI/l | A/m | volt per metre |
+| reluctance S | AT/Wb | resistance |
+| permeability µ | H/m | conductivity |
+
+An electric current stays in the copper, because air is an insulator: about $10^{20}$ times worse. For flux air is only some thousand times worse than iron.
+
+### This question, step by step
+1. So a part of the flux always takes the way through the air. There is **no magnetic insulator**. Option **(B)**.
+
+### Why not the others
+- **(A)** high permeability of the iron helps against leakage. This is the main trap: it is true, but not the reason.
+- **(C)** flux takes the **easiest** way.
+- **(D)** no.
+
+µ_r of air is 1, not 0. For a perfect insulator one would need 0. Only a superconductor has it.
+
+How large is it? **Leakage factor** = total flux ÷ useful flux: 1.1 to 1.25 in machines.
+
+What does it do in a transformer? Leakage flux links only one winding. It acts like a coil in series: the leakage reactance. It lowers the voltage under load, but it also limits the short-circuit current. So one does not want it to be zero.
+
+How to make it small: put the windings close together, one inside the other, or in alternate layers. Avoid gaps.
 
 ```remember
-**Copper wire has rubber around it; iron has nothing.**
+Even air conducts flux: **no insulator**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-015', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29255,13 +29881,33 @@ So a little always escapes. The great trap is (A): that helps **against** leakag
 ', '**Answer: (A) increase the effective area of the gap and so reduce the gap flux density.**
 
 ### The idea
-In the gap the lines push each other apart and bulge out.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-Same flux, more area: thinner. The great trap is (D): the reluctance falls a little.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+At a gap the lines push each other apart and bulge out at the edges: **fringing**. They use more area than the iron has.
+
+### This question, step by step
+1. The effective area gets larger.
+2. The same flux on more area: B in the gap falls.
+3. Option **(A)**.
+
+### Why not the others
+- **(D)** more reluctance: no: a larger area makes it **smaller**. This is the main trap, since fringing sounds like something bad.
+- **(B)** the opposite. **(C)** the length stays.
+
+A thumb rule: add the length of the gap to each side of the cross-section: 20 × 20 mm with a gap of 1 mm: count with 21 × 21: 10% more area.
+
+So for a long gap it matters much, for a very short one hardly.
+
+Consequence: a coil with a gap has more inductance than one calculates without fringing. And the lines that bulge out go across the winding near the gap and heat the copper there: therefore in good coils the gap lies in the middle leg, or is divided into several small ones.
+
+"Neglect fringing" in a question means: area of the gap = area of the iron.
 
 ```remember
-**Rule of thumb: add the gap length to both sides.**
+Fringing: area **up**, B **down**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29269,13 +29915,33 @@ Same flux, more area: thinner. The great trap is (D): the reluctance falls a lit
 ', solution_md = '**Answer: (A) increase the effective area of the gap and so reduce the gap flux density.**
 
 ### The idea
-In the gap the lines push each other apart and bulge out.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-Same flux, more area: thinner. The great trap is (D): the reluctance falls a little.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+At a gap the lines push each other apart and bulge out at the edges: **fringing**. They use more area than the iron has.
+
+### This question, step by step
+1. The effective area gets larger.
+2. The same flux on more area: B in the gap falls.
+3. Option **(A)**.
+
+### Why not the others
+- **(D)** more reluctance: no: a larger area makes it **smaller**. This is the main trap, since fringing sounds like something bad.
+- **(B)** the opposite. **(C)** the length stays.
+
+A thumb rule: add the length of the gap to each side of the cross-section: 20 × 20 mm with a gap of 1 mm: count with 21 × 21: 10% more area.
+
+So for a long gap it matters much, for a very short one hardly.
+
+Consequence: a coil with a gap has more inductance than one calculates without fringing. And the lines that bulge out go across the winding near the gap and heat the copper there: therefore in good coils the gap lies in the middle leg, or is divided into several small ones.
+
+"Neglect fringing" in a question means: area of the gap = area of the iron.
 
 ```remember
-**Rule of thumb: add the gap length to both sides.**
+Fringing: area **up**, B **down**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29305,13 +29971,30 @@ Same flux, more area: thinner. The great trap is (D): the reluctance falls a lit
 ', '**Answer: (A) flux in both parts is the same and the reluctances add.**
 
 ### The idea
-Like two resistors in a row.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-Option (A). The great trap is (C): the density is only the same with the same area.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+One behind the other: every line that passes through the iron must also pass through the gap.
+
+### This question, step by step
+1. Same flux, reluctances add. As with resistors in series. Option **(A)**.
+
+### Why not the others
+- **(B)** same MMF, fluxes add: parallel. This is the main trap.
+- **(C)** same **density** only if the areas are equal. In a machine the iron teeth are narrower than the gap: there B is higher.
+- **(D)** smaller than the smallest: parallel again.
+
+How does the effort divide? In proportion to the reluctances. Example: iron $1\times10^5$, gap $9\times10^5$: 90% of the ampere-turns are for the gap, although it is only a few millimetres long.
+
+And H? $H = \dfrac{B}{\mu}$: in the gap µ_r times larger than in the iron. At the border B stays the same, H jumps.
+
+Three-legged core: the middle leg in series with the two outer ones, which are parallel to each other: $S = S_m + \dfrac{S_o}{2}$: exactly like resistors.
 
 ```remember
-**Series: same flux. Parallel: same mmf.**
+Series: **same flux**, add S.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29319,13 +30002,30 @@ Option (A). The great trap is (C): the density is only the same with the same ar
 ', solution_md = '**Answer: (A) flux in both parts is the same and the reluctances add.**
 
 ### The idea
-Like two resistors in a row.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-Option (A). The great trap is (C): the density is only the same with the same area.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+One behind the other: every line that passes through the iron must also pass through the gap.
+
+### This question, step by step
+1. Same flux, reluctances add. As with resistors in series. Option **(A)**.
+
+### Why not the others
+- **(B)** same MMF, fluxes add: parallel. This is the main trap.
+- **(C)** same **density** only if the areas are equal. In a machine the iron teeth are narrower than the gap: there B is higher.
+- **(D)** smaller than the smallest: parallel again.
+
+How does the effort divide? In proportion to the reluctances. Example: iron $1\times10^5$, gap $9\times10^5$: 90% of the ampere-turns are for the gap, although it is only a few millimetres long.
+
+And H? $H = \dfrac{B}{\mu}$: in the gap µ_r times larger than in the iron. At the border B stays the same, H jumps.
+
+Three-legged core: the middle leg in series with the two outer ones, which are parallel to each other: $S = S_m + \dfrac{S_o}{2}$: exactly like resistors.
 
 ```remember
-**Series: same flux. Parallel: same mmf.**
+Series: **same flux**, add S.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29355,13 +30055,29 @@ Option (A). The great trap is (C): the density is only the same with the same ar
 ', '**Answer: (B) residual flux density (retentivity).**
 
 ### The idea
-What **remains** when the push is gone.
+Iron has a memory. Switch the current off, and some flux stays: the **residual** flux density $B_r$. To remove it one needs a reverse field: the **coercive** force $H_c$. If one goes round again and again, a loop appears. Its area is the energy that becomes heat in each round.
 
-### This question
-Residual. The great trap is (A): the push needed to wipe it out.
+- **soft** (narrow loop): transformers, relays, motors
+- **hard** (wide loop): permanent magnets
+
+### This question, step by step
+1. H back to zero, and B is still there: **residual flux density** (retentivity, remanence). Option **(B)**.
+
+### Why not the others
+- **(A)** coercive force: the reverse **H** that is needed to remove it. This is the main trap: one is on the B-axis, the other on the H-axis.
+- **(C)** saturation: the most that is possible.
+- **(D)** permeance: no property of the loop.
+
+On the picture: where the loop cuts the vertical axis: $B_r$. Where it cuts the horizontal one: $H_c$.
+
+Of what use is it? A dc generator starts with it: the little flux that is left makes a few volts, these drive a current in the field winding, more flux, more volts … If the residual flux is lost, the generator does not build up. Then one gives it a short push from a battery.
+
+Of what harm? A relay may stick. And a transformer that is switched on again at a bad moment gets a very large inrush current.
+
+Values: soft iron 0.8 to 1.2 T (also much!), neodymium magnets 1.2 to 1.4 T.
 
 ```remember
-**Retain = keep. Coerce = force it out.**
+Left at H = 0: **residual B**. To remove: coercive H.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29369,13 +30085,29 @@ Residual. The great trap is (A): the push needed to wipe it out.
 ', solution_md = '**Answer: (B) residual flux density (retentivity).**
 
 ### The idea
-What **remains** when the push is gone.
+Iron has a memory. Switch the current off, and some flux stays: the **residual** flux density $B_r$. To remove it one needs a reverse field: the **coercive** force $H_c$. If one goes round again and again, a loop appears. Its area is the energy that becomes heat in each round.
 
-### This question
-Residual. The great trap is (A): the push needed to wipe it out.
+- **soft** (narrow loop): transformers, relays, motors
+- **hard** (wide loop): permanent magnets
+
+### This question, step by step
+1. H back to zero, and B is still there: **residual flux density** (retentivity, remanence). Option **(B)**.
+
+### Why not the others
+- **(A)** coercive force: the reverse **H** that is needed to remove it. This is the main trap: one is on the B-axis, the other on the H-axis.
+- **(C)** saturation: the most that is possible.
+- **(D)** permeance: no property of the loop.
+
+On the picture: where the loop cuts the vertical axis: $B_r$. Where it cuts the horizontal one: $H_c$.
+
+Of what use is it? A dc generator starts with it: the little flux that is left makes a few volts, these drive a current in the field winding, more flux, more volts … If the residual flux is lost, the generator does not build up. Then one gives it a short push from a battery.
+
+Of what harm? A relay may stick. And a transformer that is switched on again at a bad moment gets a very large inrush current.
+
+Values: soft iron 0.8 to 1.2 T (also much!), neodymium magnets 1.2 to 1.4 T.
 
 ```remember
-**Retain = keep. Coerce = force it out.**
+Left at H = 0: **residual B**. To remove: coercive H.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29405,13 +30137,30 @@ Residual. The great trap is (A): the push needed to wipe it out.
 ', '**Answer: (B) the energy lost per unit volume per cycle of magnetisation.**
 
 ### The idea
-Turning the tiny magnets round and back costs rubbing. The loop''s area is this work.
+Iron has a memory. Switch the current off, and some flux stays: the **residual** flux density $B_r$. To remove it one needs a reverse field: the **coercive** force $H_c$. If one goes round again and again, a loop appears. Its area is the energy that becomes heat in each round.
 
-### This question
-Per m³ and per cycle. The great trap is (D): eddy currents are another loss.
+- **soft** (narrow loop): transformers, relays, motors
+- **hard** (wide loop): permanent magnets
+
+Why is the area an energy? H is ampere per metre, B is volt-second per square metre. Multiplied: $\dfrac{A\,V\,s}{m^3} = \dfrac{J}{m^3}$ ✓. So the units already tell it: joule per cubic metre, for one round.
+
+### This question, step by step
+1. **Energy lost per volume and per cycle**, option **(B)**.
+
+### Why not the others
+- **(D)** eddy current loss: another mechanism (currents in the iron). A slowly measured loop does not contain it. This is the main trap.
+- **(A)** permeability: the slope. **(C)** residual flux: a point on the loop.
+
+To get the power: area × volume × frequency. Example: 200 J/m³, 0.01 m³, 50 Hz: 100 W.
+
+Steinmetz found a formula by experiment: $P_h = k_hfB_m^{1.6}$. So the area grows with $B^{1.6}$.
+
+What happens in the iron? The small domains turn round, 100 times a second. They rub against each other: heat. Bend a piece of wire to and fro: it gets hot: the same kind of loss.
+
+A narrow loop: good for transformers. A wide one: useless there, it would cook.
 
 ```remember
-**Thin loop, little heat.**
+Area of the loop = **J/m³ per cycle**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29419,13 +30168,30 @@ Per m³ and per cycle. The great trap is (D): eddy currents are another loss.
 ', solution_md = '**Answer: (B) the energy lost per unit volume per cycle of magnetisation.**
 
 ### The idea
-Turning the tiny magnets round and back costs rubbing. The loop''s area is this work.
+Iron has a memory. Switch the current off, and some flux stays: the **residual** flux density $B_r$. To remove it one needs a reverse field: the **coercive** force $H_c$. If one goes round again and again, a loop appears. Its area is the energy that becomes heat in each round.
 
-### This question
-Per m³ and per cycle. The great trap is (D): eddy currents are another loss.
+- **soft** (narrow loop): transformers, relays, motors
+- **hard** (wide loop): permanent magnets
+
+Why is the area an energy? H is ampere per metre, B is volt-second per square metre. Multiplied: $\dfrac{A\,V\,s}{m^3} = \dfrac{J}{m^3}$ ✓. So the units already tell it: joule per cubic metre, for one round.
+
+### This question, step by step
+1. **Energy lost per volume and per cycle**, option **(B)**.
+
+### Why not the others
+- **(D)** eddy current loss: another mechanism (currents in the iron). A slowly measured loop does not contain it. This is the main trap.
+- **(A)** permeability: the slope. **(C)** residual flux: a point on the loop.
+
+To get the power: area × volume × frequency. Example: 200 J/m³, 0.01 m³, 50 Hz: 100 W.
+
+Steinmetz found a formula by experiment: $P_h = k_hfB_m^{1.6}$. So the area grows with $B^{1.6}$.
+
+What happens in the iron? The small domains turn round, 100 times a second. They rub against each other: heat. Bend a piece of wire to and fro: it gets hot: the same kind of loss.
+
+A narrow loop: good for transformers. A wide one: useless there, it would cook.
 
 ```remember
-**Thin loop, little heat.**
+Area of the loop = **J/m³ per cycle**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29455,13 +30221,35 @@ Per m³ and per cycle. The great trap is (D): eddy currents are another loss.
 ', '**Answer: (B) transformer cores.**
 
 ### The idea
-A core is turned round 50 times a second: it must be easy to turn.
+Iron has a memory. Switch the current off, and some flux stays: the **residual** flux density $B_r$. To remove it one needs a reverse field: the **coercive** force $H_c$. If one goes round again and again, a loop appears. Its area is the energy that becomes heat in each round.
 
-### This question
-Cores. The great trap is (A): magnets need a **fat** loop.
+- **soft** (narrow loop): transformers, relays, motors
+- **hard** (wide loop): permanent magnets
+
+### This question, step by step
+1. A transformer runs through the loop 50 times each second, day and night. So each round should cost little: narrow loop ✓.
+2. High permeability: little current for the flux ✓.
+3. **Transformer cores**, option **(B)**.
+
+### Why not the others
+- **(A)** permanent magnets need the opposite: a wide loop. This is the main trap.
+- **(C)** shielding: high permeability is good for it, but "only" and "dc" do not fit: the best use of a narrow loop is ac.
+- **(D)** iron is no insulator.
+
+The contrast once more:
+
+| | soft | hard |
+|---|---|---|
+| loop | narrow | wide |
+| coercivity | below 100 A/m | above 10 000 A/m |
+| permeability | high | low |
+| use | cores, relays | magnets |
+| examples | silicon steel, Permalloy, ferrite | Alnico, neodymium |
+
+"Soft" once meant mechanically soft too: soft iron is easily bent. Hardened steel is also magnetically hard. Today the words are only about magnetism.
 
 ```remember
-**Soft: core. Hard: magnet.**
+Narrow loop: **ac cores**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-020', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29469,13 +30257,35 @@ Cores. The great trap is (A): magnets need a **fat** loop.
 ', solution_md = '**Answer: (B) transformer cores.**
 
 ### The idea
-A core is turned round 50 times a second: it must be easy to turn.
+Iron has a memory. Switch the current off, and some flux stays: the **residual** flux density $B_r$. To remove it one needs a reverse field: the **coercive** force $H_c$. If one goes round again and again, a loop appears. Its area is the energy that becomes heat in each round.
 
-### This question
-Cores. The great trap is (A): magnets need a **fat** loop.
+- **soft** (narrow loop): transformers, relays, motors
+- **hard** (wide loop): permanent magnets
+
+### This question, step by step
+1. A transformer runs through the loop 50 times each second, day and night. So each round should cost little: narrow loop ✓.
+2. High permeability: little current for the flux ✓.
+3. **Transformer cores**, option **(B)**.
+
+### Why not the others
+- **(A)** permanent magnets need the opposite: a wide loop. This is the main trap.
+- **(C)** shielding: high permeability is good for it, but "only" and "dc" do not fit: the best use of a narrow loop is ac.
+- **(D)** iron is no insulator.
+
+The contrast once more:
+
+| | soft | hard |
+|---|---|---|
+| loop | narrow | wide |
+| coercivity | below 100 A/m | above 10 000 A/m |
+| permeability | high | low |
+| use | cores, relays | magnets |
+| examples | silicon steel, Permalloy, ferrite | Alnico, neodymium |
+
+"Soft" once meant mechanically soft too: soft iron is easily bent. Hardened steel is also magnetically hard. Today the words are only about magnetism.
 
 ```remember
-**Soft: core. Hard: magnet.**
+Narrow loop: **ac cores**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-020', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29505,13 +30315,35 @@ Cores. The great trap is (A): magnets need a **fat** loop.
 ', '**Answer: (C) Alnico.**
 
 ### The idea
-Hard: keeps its magnetism.
+Iron has a memory. Switch the current off, and some flux stays: the **residual** flux density $B_r$. To remove it one needs a reverse field: the **coercive** force $H_c$. If one goes round again and again, a loop appears. Its area is the energy that becomes heat in each round.
 
-### This question
-Al-Ni-Co, for loudspeakers and meters. The great trap is (D): Permalloy sounds "permanent", but is very soft.
+- **soft** (narrow loop): transformers, relays, motors
+- **hard** (wide loop): permanent magnets
+
+### This question, step by step
+1. Hard = keeps its magnetism = for permanent magnets: **Alnico** (aluminium, nickel, cobalt, iron). Option **(C)**.
+
+### Why not the others
+- **(A)** silicon steel, **(B)** soft iron, **(D)** Permalloy (nickel-iron): all soft. The main trap is (B) or (D): "iron" and "alloy" sound strong.
+
+The hard ones:
+
+| material | used in |
+|---|---|
+| Alnico | meters, old loudspeakers |
+| hard ferrite | cheap: fridge magnets, loudspeakers |
+| samarium-cobalt | hot places, space |
+| neodymium-iron-boron | the strongest: hard disks, electric cars |
+| carbon steel, tungsten steel | old magnets |
+
+What counts for a magnet is the **energy product** $(BH)_{max}$: Alnico 40, neodymium 400 kJ/m³. So a magnet of a tenth of the size does the same job. That is why headphones have become so small.
+
+Weakness of neodymium: above 80 to 150 °C it loses its strength. Alnico stands 500 °C.
+
+"Hard ferrite" and "soft ferrite" are two different things: read the first word.
 
 ```remember
-**Hard: Alnico, NdFeB, ferrite magnets.**
+Hard: **Alnico**, neodymium. Soft: silicon steel, Permalloy.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-021', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29519,13 +30351,35 @@ Al-Ni-Co, for loudspeakers and meters. The great trap is (D): Permalloy sounds "
 ', solution_md = '**Answer: (C) Alnico.**
 
 ### The idea
-Hard: keeps its magnetism.
+Iron has a memory. Switch the current off, and some flux stays: the **residual** flux density $B_r$. To remove it one needs a reverse field: the **coercive** force $H_c$. If one goes round again and again, a loop appears. Its area is the energy that becomes heat in each round.
 
-### This question
-Al-Ni-Co, for loudspeakers and meters. The great trap is (D): Permalloy sounds "permanent", but is very soft.
+- **soft** (narrow loop): transformers, relays, motors
+- **hard** (wide loop): permanent magnets
+
+### This question, step by step
+1. Hard = keeps its magnetism = for permanent magnets: **Alnico** (aluminium, nickel, cobalt, iron). Option **(C)**.
+
+### Why not the others
+- **(A)** silicon steel, **(B)** soft iron, **(D)** Permalloy (nickel-iron): all soft. The main trap is (B) or (D): "iron" and "alloy" sound strong.
+
+The hard ones:
+
+| material | used in |
+|---|---|
+| Alnico | meters, old loudspeakers |
+| hard ferrite | cheap: fridge magnets, loudspeakers |
+| samarium-cobalt | hot places, space |
+| neodymium-iron-boron | the strongest: hard disks, electric cars |
+| carbon steel, tungsten steel | old magnets |
+
+What counts for a magnet is the **energy product** $(BH)_{max}$: Alnico 40, neodymium 400 kJ/m³. So a magnet of a tenth of the size does the same job. That is why headphones have become so small.
+
+Weakness of neodymium: above 80 to 150 °C it loses its strength. Alnico stands 500 °C.
+
+"Hard ferrite" and "soft ferrite" are two different things: read the first word.
 
 ```remember
-**Hard: Alnico, NdFeB, ferrite magnets.**
+Hard: **Alnico**, neodymium. Soft: silicon steel, Permalloy.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-021', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29555,13 +30409,33 @@ Al-Ni-Co, for loudspeakers and meters. The great trap is (D): Permalloy sounds "
 ', '**Answer: (B) reduce hysteresis loss and increase resistivity.**
 
 ### The idea
-A pinch of silicon helps against both losses.
+Two losses in the iron: **hysteresis** (memory) and **eddy currents** (it conducts). Silicon, 3 to 4%, helps against both.
 
-### This question
-Option (B). The great trap is (C): saturation in fact drops a little; and it gets brittle.
+### This question, step by step
+1. It makes the loop narrower: less hysteresis ✓.
+2. It makes the steel a worse conductor (4 times): less eddy current ✓.
+3. Option **(B)**.
+
+### Why not the others
+- **(C)** saturation: gets a little **lower** (2.15 → 2.0 T). This is the main trap: a disadvantage that one accepts.
+- **(A)** strength is not the aim.
+- **(D)** it becomes brittle: more than 5% can hardly be rolled into sheets.
+
+So for each loss there is a remedy:
+
+| loss | remedy |
+|---|---|
+| hysteresis | better material (silicon, grain-oriented) |
+| eddy current | thin sheets, high resistivity |
+
+Machines that turn have less silicon (1 to 2%): there the punched teeth must not break.
+
+Another advantage: silicon stops the ageing: old iron without silicon became worse over the years.
+
+A sheet of 0.27 mm with 3% silicon has today about 0.9 W per kg at 1.5 T and 50 Hz. A hundred years ago it was 8.
 
 ```remember
-**3 to 4%.**
+Silicon: **loop narrow, resistivity high**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-022', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29569,13 +30443,33 @@ Option (B). The great trap is (C): saturation in fact drops a little; and it get
 ', solution_md = '**Answer: (B) reduce hysteresis loss and increase resistivity.**
 
 ### The idea
-A pinch of silicon helps against both losses.
+Two losses in the iron: **hysteresis** (memory) and **eddy currents** (it conducts). Silicon, 3 to 4%, helps against both.
 
-### This question
-Option (B). The great trap is (C): saturation in fact drops a little; and it gets brittle.
+### This question, step by step
+1. It makes the loop narrower: less hysteresis ✓.
+2. It makes the steel a worse conductor (4 times): less eddy current ✓.
+3. Option **(B)**.
+
+### Why not the others
+- **(C)** saturation: gets a little **lower** (2.15 → 2.0 T). This is the main trap: a disadvantage that one accepts.
+- **(A)** strength is not the aim.
+- **(D)** it becomes brittle: more than 5% can hardly be rolled into sheets.
+
+So for each loss there is a remedy:
+
+| loss | remedy |
+|---|---|
+| hysteresis | better material (silicon, grain-oriented) |
+| eddy current | thin sheets, high resistivity |
+
+Machines that turn have less silicon (1 to 2%): there the punched teeth must not break.
+
+Another advantage: silicon stops the ageing: old iron without silicon became worse over the years.
+
+A sheet of 0.27 mm with 3% silicon has today about 0.9 W per kg at 1.5 T and 50 Hz. A hundred years ago it was 8.
 
 ```remember
-**3 to 4%.**
+Silicon: **loop narrow, resistivity high**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-022', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29605,13 +30499,26 @@ Option (B). The great trap is (C): saturation in fact drops a little; and it get
 ', '**Answer: (C) 100 Hz.**
 
 ### The idea
-Iron changes its length a little when magnetised, no matter in which direction. Two peaks in each cycle.
+When iron is magnetised, it changes its length a tiny bit: a few thousandths of a millimetre per metre. This is **magnetostriction**. It does not matter in which direction the flux goes: north or south, the iron gets longer in both cases.
 
-### This question
-100 Hz. The great trap is (B).
+### This question, step by step
+1. In one period of 50 Hz the flux has two maxima: one positive, one negative.
+2. So the core stretches twice per period: **100 Hz**, option **(C)**.
+
+### Why not the others
+- **(B) 50** forgets the second half wave. This is the main trap.
+- **(A)** and **(D)** no.
+
+In countries with 60 Hz transformers hum at 120 Hz: a slightly higher tone.
+
+The same doubling is found everywhere where a **square** is in the play: power of a single phase (100 Hz), force of an ac magnet (100 Hz), flicker of a lamp (100 Hz), ripple of a bridge rectifier (100 Hz).
+
+In the hum there are also 200, 300 Hz … because of saturation.
+
+How to make it quieter? Lower flux density, tightly clamped sheets, special joints (step-lap), rubber feet. A transformer that suddenly gets louder: loose sheets, or a dc part in the current.
 
 ```remember
-**Hum = 2f, called magnetostriction.**
+Hum = **2 × f**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-023', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29619,13 +30526,26 @@ Iron changes its length a little when magnetised, no matter in which direction. 
 ', solution_md = '**Answer: (C) 100 Hz.**
 
 ### The idea
-Iron changes its length a little when magnetised, no matter in which direction. Two peaks in each cycle.
+When iron is magnetised, it changes its length a tiny bit: a few thousandths of a millimetre per metre. This is **magnetostriction**. It does not matter in which direction the flux goes: north or south, the iron gets longer in both cases.
 
-### This question
-100 Hz. The great trap is (B).
+### This question, step by step
+1. In one period of 50 Hz the flux has two maxima: one positive, one negative.
+2. So the core stretches twice per period: **100 Hz**, option **(C)**.
+
+### Why not the others
+- **(B) 50** forgets the second half wave. This is the main trap.
+- **(A)** and **(D)** no.
+
+In countries with 60 Hz transformers hum at 120 Hz: a slightly higher tone.
+
+The same doubling is found everywhere where a **square** is in the play: power of a single phase (100 Hz), force of an ac magnet (100 Hz), flicker of a lamp (100 Hz), ripple of a bridge rectifier (100 Hz).
+
+In the hum there are also 200, 300 Hz … because of saturation.
+
+How to make it quieter? Lower flux density, tightly clamped sheets, special joints (step-lap), rubber feet. A transformer that suddenly gets louder: loose sheets, or a dc part in the current.
 
 ```remember
-**Hum = 2f, called magnetostriction.**
+Hum = **2 × f**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-023', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29655,13 +30575,26 @@ Iron changes its length a little when magnetised, no matter in which direction. 
 ', '**Answer: (A) needs a much larger increase in H for a small increase in B.**
 
 ### The idea
-Nearly all tiny magnets stand in line already: hardly any helpers are left.
+The magnetisation curve: first slowly, then steeply up, then it bends (the **knee**), then nearly flat. What happens inside? The field turns the small domains into its direction. When nearly all have turned, there is hardly anything left to gain: **saturation**.
 
-### This question
-Option (A). The great trap is (B): µ falls.
+### This question, step by step
+1. Beyond the knee: much more H for a little more B. Option **(A)**.
+
+### Why not the others
+- **(B)** the permeability $\dfrac{B}{H}$ **falls** there. This is the main trap.
+- **(C)** no: it stays iron. Only further growth is as slow as in air.
+- **(D)** no: the flux is at its largest.
+
+A sponge: at first it soaks up water greedily. When it is full, everything runs off.
+
+Where does one work? A transformer just at the knee (1.5 to 1.7 T): so the iron is well used, and the current is still small. If the voltage rises by 10%, the magnetising current may double, with many harmonics.
+
+A generator also: a little beyond the knee: then the voltage does not swing at each small change.
+
+Two transformers of the same power, one for 1.2 T, one for 1.7 T: the second is lighter, but louder and more sensitive to over-voltage.
 
 ```remember
-**Saturation: the sponge is full.**
+Beyond the knee: **much H, little B**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-024', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29669,13 +30602,26 @@ Option (A). The great trap is (B): µ falls.
 ', solution_md = '**Answer: (A) needs a much larger increase in H for a small increase in B.**
 
 ### The idea
-Nearly all tiny magnets stand in line already: hardly any helpers are left.
+The magnetisation curve: first slowly, then steeply up, then it bends (the **knee**), then nearly flat. What happens inside? The field turns the small domains into its direction. When nearly all have turned, there is hardly anything left to gain: **saturation**.
 
-### This question
-Option (A). The great trap is (B): µ falls.
+### This question, step by step
+1. Beyond the knee: much more H for a little more B. Option **(A)**.
+
+### Why not the others
+- **(B)** the permeability $\dfrac{B}{H}$ **falls** there. This is the main trap.
+- **(C)** no: it stays iron. Only further growth is as slow as in air.
+- **(D)** no: the flux is at its largest.
+
+A sponge: at first it soaks up water greedily. When it is full, everything runs off.
+
+Where does one work? A transformer just at the knee (1.5 to 1.7 T): so the iron is well used, and the current is still small. If the voltage rises by 10%, the magnetising current may double, with many harmonics.
+
+A generator also: a little beyond the knee: then the voltage does not swing at each small change.
+
+Two transformers of the same power, one for 1.2 T, one for 1.7 T: the second is lighter, but louder and more sensitive to over-voltage.
 
 ```remember
-**Saturation: the sponge is full.**
+Beyond the knee: **much H, little B**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-024', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29705,13 +30651,34 @@ Option (A). The great trap is (B): µ falls.
 ', '**Answer: (C) 20 V.**
 
 ### The idea
-Turns times flux change per second.
+A voltage is induced if the flux through a coil **changes**. The faster the change and the more turns, the larger.
 
-### This question
-$200\cdot\dfrac{0.004}{0.04} = 20$. The great trap: 5 mWb taken instead of the change.
+```formula
+$$e = N\frac{\Delta\Phi}{\Delta t} = L\frac{\Delta I}{\Delta t}$$
+```
+
+By Lenz it always works against the change.
+
+### This question, step by step
+1. Change: 5 − 1 = 4 mWb = 0.004 Wb.
+2. Per second: $\dfrac{0.004}{0.04} = 0.1$ Wb/s.
+3. Times 200 turns: **20 V**, option **(C)**.
+
+### Why not the others
+- **(A) 5** uses only the final 1 mWb. **(B) 10** no.
+- With the starting flux of 5: 25 V. The main trap is to take a value of the flux instead of its **change**.
+- **(D) 40** slip.
+
+If the flux went from +5 to **−1**: change 6: 30 V. If it is turned round completely, from +5 to −5: 10. This "reversed" is a favourite: twice the flux.
+
+The direction: the flux gets smaller. So the coil tries to keep it: it drives a current that makes flux in the same direction (Lenz).
+
+"Average": if the change is uniform, average and actual value are the same.
+
+The charge that flows, if the coil has 10 Ω: $q = \dfrac{N\Delta\Phi}{R} = \dfrac{0.8}{10} = 0.08$ C: without the time! A flux meter works on this.
 
 ```remember
-**Only the change counts.**
+Not the flux, but its **change**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-025', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29719,13 +30686,34 @@ $200\cdot\dfrac{0.004}{0.04} = 20$. The great trap: 5 mWb taken instead of the c
 ', solution_md = '**Answer: (C) 20 V.**
 
 ### The idea
-Turns times flux change per second.
+A voltage is induced if the flux through a coil **changes**. The faster the change and the more turns, the larger.
 
-### This question
-$200\cdot\dfrac{0.004}{0.04} = 20$. The great trap: 5 mWb taken instead of the change.
+```formula
+$$e = N\frac{\Delta\Phi}{\Delta t} = L\frac{\Delta I}{\Delta t}$$
+```
+
+By Lenz it always works against the change.
+
+### This question, step by step
+1. Change: 5 − 1 = 4 mWb = 0.004 Wb.
+2. Per second: $\dfrac{0.004}{0.04} = 0.1$ Wb/s.
+3. Times 200 turns: **20 V**, option **(C)**.
+
+### Why not the others
+- **(A) 5** uses only the final 1 mWb. **(B) 10** no.
+- With the starting flux of 5: 25 V. The main trap is to take a value of the flux instead of its **change**.
+- **(D) 40** slip.
+
+If the flux went from +5 to **−1**: change 6: 30 V. If it is turned round completely, from +5 to −5: 10. This "reversed" is a favourite: twice the flux.
+
+The direction: the flux gets smaller. So the coil tries to keep it: it drives a current that makes flux in the same direction (Lenz).
+
+"Average": if the change is uniform, average and actual value are the same.
+
+The charge that flows, if the coil has 10 Ω: $q = \dfrac{N\Delta\Phi}{R} = \dfrac{0.8}{10} = 0.08$ C: without the time! A flux meter works on this.
 
 ```remember
-**Only the change counts.**
+Not the flux, but its **change**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-025', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29755,13 +30743,30 @@ $200\cdot\dfrac{0.004}{0.04} = 20$. The great trap: 5 mWb taken instead of the c
 ', '**Answer: (C) energy.**
 
 ### The idea
-If the current helped the change, it would grow by itself: energy for nothing.
+Lenz: the induced current always works **against** its cause. Why must it be so? Imagine the opposite: you push a magnet towards a coil, and the coil pulls it in. It gets faster, induces more, is pulled more … a machine that gives energy for nothing.
 
-### This question
-Energy. The great trap is (A).
+### This question, step by step
+1. This would break the law of **energy**. Option **(C)**.
+
+### Why not the others
+- **(A)** charge: this belongs to KCL. This is the main trap, since a current is involved.
+- **(B)** momentum, **(D)** mass: no.
+
+So: if you turn a generator without a load, it runs easily. Switch the lamps on: it becomes heavy. Your extra effort is the light. The induced current brakes the shaft: that is Lenz.
+
+KVL belongs to energy as well: once round a loop no gain.
+
+More examples:
+
+- a magnet falling through a copper pipe: slow
+- the back emf of a motor: works against the supply
+- a transformer: the secondary current weakens the flux, the primary has to deliver more
+- a switch that opens a coil: a spark tries to keep the current
+
+In the formula it is the minus sign: $e = -N\dfrac{d\Phi}{dt}$.
 
 ```remember
-**Lenz: always against.** So a generator is hard to turn under load.
+Lenz: **energy**. KCL: charge.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29769,13 +30774,30 @@ Energy. The great trap is (A).
 ', solution_md = '**Answer: (C) energy.**
 
 ### The idea
-If the current helped the change, it would grow by itself: energy for nothing.
+Lenz: the induced current always works **against** its cause. Why must it be so? Imagine the opposite: you push a magnet towards a coil, and the coil pulls it in. It gets faster, induces more, is pulled more … a machine that gives energy for nothing.
 
-### This question
-Energy. The great trap is (A).
+### This question, step by step
+1. This would break the law of **energy**. Option **(C)**.
+
+### Why not the others
+- **(A)** charge: this belongs to KCL. This is the main trap, since a current is involved.
+- **(B)** momentum, **(D)** mass: no.
+
+So: if you turn a generator without a load, it runs easily. Switch the lamps on: it becomes heavy. Your extra effort is the light. The induced current brakes the shaft: that is Lenz.
+
+KVL belongs to energy as well: once round a loop no gain.
+
+More examples:
+
+- a magnet falling through a copper pipe: slow
+- the back emf of a motor: works against the supply
+- a transformer: the secondary current weakens the flux, the primary has to deliver more
+- a switch that opens a coil: a spark tries to keep the current
+
+In the formula it is the minus sign: $e = -N\dfrac{d\Phi}{dt}$.
 
 ```remember
-**Lenz: always against.** So a generator is hard to turn under load.
+Lenz: **energy**. KCL: charge.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29805,13 +30827,31 @@ Energy. The great trap is (A).
 ', '**Answer: (B) 5 V.**
 
 ### The idea
-Field × length × speed.
+A wire that moves across a field cuts through the lines. The charges in it are pushed to one end: a voltage.
 
-### This question
-$0.5\cdot0.4\cdot25 = 5$. The great trap is (C): a factor 2.
+```formula
+$$e = B\,l\,v$$
+```
+
+(all three at right angles)
+
+### This question, step by step
+1. $0.5\times0.4\times25 = $ **5 V**, option **(B)**.
+
+### Why not the others
+- **(C) 10** forgets the 0.5: $0.4\times25$. This is the main trap.
+- **(A) 2.5** halves. **(D) 50** power of ten.
+
+It is the same law as with the changing flux: in one second the wire sweeps an area of $0.4\times25 = 10$ m². With 0.5 Wb/m²: 5 Wb per second: 5 V ✓.
+
+If the wire moves at an angle θ to the field: times sin θ. **Along** the lines: nothing is cut: 0.
+
+If the ends are joined over 1 Ω: 5 A. Then the wire feels a force against its motion: $F = BIl = 0.5\times5\times0.4 = 1$ N. Power to push: $1\times25 = 25$ W. Electrical: $5\times5 = 25$ W ✓. That is a generator in its simplest form.
+
+An aeroplane with 60 m wings at 250 m/s in the earth''s field (0.00004 T): 0.6 V.
 
 ```remember
-**e = Blv.**
+**e = Blv**, all at right angles.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29819,13 +30859,31 @@ $0.5\cdot0.4\cdot25 = 5$. The great trap is (C): a factor 2.
 ', solution_md = '**Answer: (B) 5 V.**
 
 ### The idea
-Field × length × speed.
+A wire that moves across a field cuts through the lines. The charges in it are pushed to one end: a voltage.
 
-### This question
-$0.5\cdot0.4\cdot25 = 5$. The great trap is (C): a factor 2.
+```formula
+$$e = B\,l\,v$$
+```
+
+(all three at right angles)
+
+### This question, step by step
+1. $0.5\times0.4\times25 = $ **5 V**, option **(B)**.
+
+### Why not the others
+- **(C) 10** forgets the 0.5: $0.4\times25$. This is the main trap.
+- **(A) 2.5** halves. **(D) 50** power of ten.
+
+It is the same law as with the changing flux: in one second the wire sweeps an area of $0.4\times25 = 10$ m². With 0.5 Wb/m²: 5 Wb per second: 5 V ✓.
+
+If the wire moves at an angle θ to the field: times sin θ. **Along** the lines: nothing is cut: 0.
+
+If the ends are joined over 1 Ω: 5 A. Then the wire feels a force against its motion: $F = BIl = 0.5\times5\times0.4 = 1$ N. Power to push: $1\times25 = 25$ W. Electrical: $5\times5 = 25$ W ✓. That is a generator in its simplest form.
+
+An aeroplane with 60 m wings at 250 m/s in the earth''s field (0.00004 T): 0.6 V.
 
 ```remember
-**e = Blv.**
+**e = Blv**, all at right angles.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29855,13 +30913,30 @@ $0.5\cdot0.4\cdot25 = 5$. The great trap is (C): a factor 2.
 ', '**Answer: (B) Fleming''s right-hand rule.**
 
 ### The idea
-Right hand: generator. Left hand: motor.
+Fleming gave two hand rules. Thumb, first finger and middle finger at right angles:
 
-### This question
-Right. The great trap is (A).
+- thu**M**b: **M**otion
+- **F**irst finger: **F**ield
+- se**C**ond finger: **C**urrent (or EMF)
+
+**Right** hand: generator (motion makes current). **Left** hand: motor (current makes motion).
+
+### This question, step by step
+1. Generator: **right hand**, option **(B)**.
+
+### Why not the others
+- **(A)** left hand: force on a wire: motor. This is the main trap.
+- **(C)** grip rule: field round a wire or through a coil.
+- **(D)** Coulomb: forces between charges.
+
+How do you keep them apart? In India one drives on the left: **motors** drive on the **left**. So the other one is the generator.
+
+Why two hands? In a motor the current is the cause, the motion the result. In a generator the motion is the cause. By Lenz the generator''s current must brake the motion. So with the same field and the same motion the current goes the other way: the mirror image: the other hand.
+
+If you do not like hands: $\vec F = I\vec l\times\vec B$ and $\vec E = \vec v\times\vec B$: the cross product does it all.
 
 ```remember
-**In India cars (motors) drive on the left.**
+Motor **left**, generator **right**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-028', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29869,13 +30944,30 @@ Right. The great trap is (A).
 ', solution_md = '**Answer: (B) Fleming''s right-hand rule.**
 
 ### The idea
-Right hand: generator. Left hand: motor.
+Fleming gave two hand rules. Thumb, first finger and middle finger at right angles:
 
-### This question
-Right. The great trap is (A).
+- thu**M**b: **M**otion
+- **F**irst finger: **F**ield
+- se**C**ond finger: **C**urrent (or EMF)
+
+**Right** hand: generator (motion makes current). **Left** hand: motor (current makes motion).
+
+### This question, step by step
+1. Generator: **right hand**, option **(B)**.
+
+### Why not the others
+- **(A)** left hand: force on a wire: motor. This is the main trap.
+- **(C)** grip rule: field round a wire or through a coil.
+- **(D)** Coulomb: forces between charges.
+
+How do you keep them apart? In India one drives on the left: **motors** drive on the **left**. So the other one is the generator.
+
+Why two hands? In a motor the current is the cause, the motion the result. In a generator the motion is the cause. By Lenz the generator''s current must brake the motion. So with the same field and the same motion the current goes the other way: the mirror image: the other hand.
+
+If you do not like hands: $\vec F = I\vec l\times\vec B$ and $\vec E = \vec v\times\vec B$: the cross product does it all.
 
 ```remember
-**In India cars (motors) drive on the left.**
+Motor **left**, generator **right**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-028', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29905,13 +30997,34 @@ Right. The great trap is (A).
 ', '**Answer: (C) four times.**
 
 ### The idea
-Twice the turns make twice the flux, and it passes through twice the turns.
+**Inductance**: how much flux linkage one gets per ampere.
 
-### This question
-$2^2 = 4$. The great trap is (B).
+```formula
+$$L = \frac{N\Phi}{I} = \frac{N^2}{S}$$
+```
+
+N comes in twice: more turns make more flux, and each turn catches it.
+
+### This question, step by step
+1. Twice the turns: twice the flux (at the same current), and this flux passes through twice as many turns.
+2. $2\times2 = $ **4 times**, option **(C)**.
+
+### Why not the others
+- **(B)** double: the main trap: only one of the two effects.
+- **(A)** and **(D)** no.
+
+With numbers: 100 turns: 10 mH. 200 turns: 40 mH. 50 turns: 2.5 mH.
+
+Turned round: for twice the inductance one needs √2 times as many turns: 141.
+
+"Working in its linear range": the reluctance stays the same. With an iron core that gets full, S would rise and L be less than 4 times.
+
+What about the resistance? If the winding space stays the same, twice the turns need a wire of half the thickness: length × 2, area ÷ 2: R also × 4. So the time constant $\dfrac LR$ does not change! It depends only on size and material of the coil, not on the number of turns. A surprising fact.
+
+In transformers: impedances go with the square of the turns ratio: the same N².
 
 ```remember
-**L = N²/S.**
+**L ∝ N²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-029', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29919,13 +31032,34 @@ $2^2 = 4$. The great trap is (B).
 ', solution_md = '**Answer: (C) four times.**
 
 ### The idea
-Twice the turns make twice the flux, and it passes through twice the turns.
+**Inductance**: how much flux linkage one gets per ampere.
 
-### This question
-$2^2 = 4$. The great trap is (B).
+```formula
+$$L = \frac{N\Phi}{I} = \frac{N^2}{S}$$
+```
+
+N comes in twice: more turns make more flux, and each turn catches it.
+
+### This question, step by step
+1. Twice the turns: twice the flux (at the same current), and this flux passes through twice as many turns.
+2. $2\times2 = $ **4 times**, option **(C)**.
+
+### Why not the others
+- **(B)** double: the main trap: only one of the two effects.
+- **(A)** and **(D)** no.
+
+With numbers: 100 turns: 10 mH. 200 turns: 40 mH. 50 turns: 2.5 mH.
+
+Turned round: for twice the inductance one needs √2 times as many turns: 141.
+
+"Working in its linear range": the reluctance stays the same. With an iron core that gets full, S would rise and L be less than 4 times.
+
+What about the resistance? If the winding space stays the same, twice the turns need a wire of half the thickness: length × 2, area ÷ 2: R also × 4. So the time constant $\dfrac LR$ does not change! It depends only on size and material of the coil, not on the number of turns. A surprising fact.
+
+In transformers: impedances go with the square of the turns ratio: the same N².
 
 ```remember
-**L = N²/S.**
+**L ∝ N²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-029', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -29955,13 +31089,32 @@ $2^2 = 4$. The great trap is (B).
 ', '**Answer: (C) 2.5 J.**
 
 ### The idea
-½LI², like ½mv².
+To bring the current up from 0 to I, one has to push against the voltage of the coil. This work stays in the magnetic field and comes back when the current falls.
 
-### This question
-$\tfrac12\cdot0.2\cdot25$. The great trap is (D): no half.
+```formula
+$$W = \tfrac12LI^2$$
+```
+
+### This question, step by step
+1. $I^2 = 25$.
+2. $\frac12\times0.2\times25 = $ **2.5 J**, option **(C)**.
+
+### Why not the others
+- **(D) 5** forgets the ½. This is the main trap.
+- **(B) 1** is L·I: the flux linkage. **(A) 0.5** forgets the square.
+
+Where is the energy? In the magnetic field, and if there is an air gap, nearly all of it in the gap.
+
+What happens if one opens the switch? 2.5 J want to get out at once: a spark. If a capacitor of 10 µF takes it: $\frac12CV^2 = 2.5$: V = 707 V. So even a harmless 12 V coil can give a dangerous kick.
+
+How long does it take to put it in? With a 12 V supply and little resistance: $t = \dfrac{LI}{V} = \dfrac{1}{12} = 0.083$ s.
+
+A comparison: 2.5 J: a book of 1 kg, lifted 25 cm.
+
+In series with another coil with the same current: the energies add (and ± MI² if they are coupled).
 
 ```remember
-**½LI².**
+**½ L I²**: the half and the square.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-030', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -29969,13 +31122,32 @@ $\tfrac12\cdot0.2\cdot25$. The great trap is (D): no half.
 ', solution_md = '**Answer: (C) 2.5 J.**
 
 ### The idea
-½LI², like ½mv².
+To bring the current up from 0 to I, one has to push against the voltage of the coil. This work stays in the magnetic field and comes back when the current falls.
 
-### This question
-$\tfrac12\cdot0.2\cdot25$. The great trap is (D): no half.
+```formula
+$$W = \tfrac12LI^2$$
+```
+
+### This question, step by step
+1. $I^2 = 25$.
+2. $\frac12\times0.2\times25 = $ **2.5 J**, option **(C)**.
+
+### Why not the others
+- **(D) 5** forgets the ½. This is the main trap.
+- **(B) 1** is L·I: the flux linkage. **(A) 0.5** forgets the square.
+
+Where is the energy? In the magnetic field, and if there is an air gap, nearly all of it in the gap.
+
+What happens if one opens the switch? 2.5 J want to get out at once: a spark. If a capacitor of 10 µF takes it: $\frac12CV^2 = 2.5$: V = 707 V. So even a harmless 12 V coil can give a dangerous kick.
+
+How long does it take to put it in? With a 12 V supply and little resistance: $t = \dfrac{LI}{V} = \dfrac{1}{12} = 0.083$ s.
+
+A comparison: 2.5 J: a book of 1 kg, lifted 25 cm.
+
+In series with another coil with the same current: the energies add (and ± MI² if they are coupled).
 
 ```remember
-**½LI².**
+**½ L I²**: the half and the square.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-030', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30005,13 +31177,33 @@ $\tfrac12\cdot0.2\cdot25$. The great trap is (D): no half.
 ', '**Answer: (A) 0.3 H.**
 
 ### The idea
-Half of the most possible.
+A changing current in coil 1 makes a changing flux. A part of it also passes through coil 2 and makes a voltage there. How much is told by the **mutual inductance** M. k tells which part is shared: 0 = nothing, 1 = everything.
 
-### This question
-$\sqrt{0.36} = 0.6$; half: 0.3. The great trap is (B): k forgotten.
+```formula
+$$M = k\sqrt{L_1L_2}$$
+```
+
+### This question, step by step
+1. $\sqrt{0.4\times0.9} = \sqrt{0.36} = 0.6$ H.
+2. $0.5\times0.6 = $ **0.3 H**, option **(A)**.
+
+### Why not the others
+- **(B) 0.6** is for k = 1. This is the main trap.
+- **(C) 0.18** forgets the root: $0.5\times0.36$.
+- **(D) 0.65** is the average.
+
+$\sqrt{0.36} = 0.6$, not 0.06. Test: $0.6^2 = 0.36$ ✓.
+
+What does 0.3 H mean? If the current in one coil changes by 10 A per second, the other has 3 V. In both directions the same value.
+
+In series: aiding $0.4 + 0.9 + 0.6 = 1.9$ H, opposing 0.7 H. Difference 1.2 = 4M ✓.
+
+As a transformer: turns ratio $\sqrt{0.4 : 0.9} = 2 : 3$. With k = 0.5 only a part of the voltage arrives: at no load: $\dfrac{V_2}{V_1} = \dfrac{M}{L_1} = 0.75$ instead of 1.5.
+
+A good transformer has k = 0.98 to 0.999.
 
 ```remember
-**M = k√(L₁L₂).**
+First the **root**, then k.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-031', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30019,13 +31211,33 @@ $\sqrt{0.36} = 0.6$; half: 0.3. The great trap is (B): k forgotten.
 ', solution_md = '**Answer: (A) 0.3 H.**
 
 ### The idea
-Half of the most possible.
+A changing current in coil 1 makes a changing flux. A part of it also passes through coil 2 and makes a voltage there. How much is told by the **mutual inductance** M. k tells which part is shared: 0 = nothing, 1 = everything.
 
-### This question
-$\sqrt{0.36} = 0.6$; half: 0.3. The great trap is (B): k forgotten.
+```formula
+$$M = k\sqrt{L_1L_2}$$
+```
+
+### This question, step by step
+1. $\sqrt{0.4\times0.9} = \sqrt{0.36} = 0.6$ H.
+2. $0.5\times0.6 = $ **0.3 H**, option **(A)**.
+
+### Why not the others
+- **(B) 0.6** is for k = 1. This is the main trap.
+- **(C) 0.18** forgets the root: $0.5\times0.36$.
+- **(D) 0.65** is the average.
+
+$\sqrt{0.36} = 0.6$, not 0.06. Test: $0.6^2 = 0.36$ ✓.
+
+What does 0.3 H mean? If the current in one coil changes by 10 A per second, the other has 3 V. In both directions the same value.
+
+In series: aiding $0.4 + 0.9 + 0.6 = 1.9$ H, opposing 0.7 H. Difference 1.2 = 4M ✓.
+
+As a transformer: turns ratio $\sqrt{0.4 : 0.9} = 2 : 3$. With k = 0.5 only a part of the voltage arrives: at no load: $\dfrac{V_2}{V_1} = \dfrac{M}{L_1} = 0.75$ instead of 1.5.
+
+A good transformer has k = 0.98 to 0.999.
 
 ```remember
-**M = k√(L₁L₂).**
+First the **root**, then k.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-031', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30055,13 +31267,30 @@ $\sqrt{0.36} = 0.6$; half: 0.3. The great trap is (B): k forgotten.
 ', '**Answer: (B) statically (mutually) induced EMF.**
 
 ### The idea
-Nothing moves; only the flux changes.
+There are two ways to get a voltage:
 
-### This question
-Static. The great trap is (A): that is for generators.
+- **dynamically** induced: a wire moves through a field (generator)
+- **statically** induced: nothing moves, the flux itself changes
+  - by its own current: self-induced
+  - by the current of another coil: **mutually** induced
+
+### This question, step by step
+1. Transformer: nothing moves. The ac in the primary changes the flux, the secondary feels it: **static, mutual**. Option **(B)**.
+
+### Why not the others
+- **(A)** dynamic and **(D)** motional are the same thing: so neither can be the single right answer. This is a helpful thought in exams: two options with the same meaning fall together.
+- **(C)** thermo-electric: from heat at a joint of two metals.
+
+A transformer is called a "static machine". No bearings, no wear, no air friction: therefore the best efficiency of all machines: up to 99.7%.
+
+And in an induction motor? The rotor turns, but at standstill the voltage in it is also static: it is a transformer that is allowed to turn.
+
+$e_2 = M\dfrac{di_1}{dt} = N_2\dfrac{d\Phi}{dt}$.
+
+With dc: no change, no voltage: a transformer does not work.
 
 ```remember
-**Static: transformer. Dynamic: generator.**
+Nothing moves: **static**. Other coil: **mutual**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-032', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30069,13 +31298,30 @@ Static. The great trap is (A): that is for generators.
 ', solution_md = '**Answer: (B) statically (mutually) induced EMF.**
 
 ### The idea
-Nothing moves; only the flux changes.
+There are two ways to get a voltage:
 
-### This question
-Static. The great trap is (A): that is for generators.
+- **dynamically** induced: a wire moves through a field (generator)
+- **statically** induced: nothing moves, the flux itself changes
+  - by its own current: self-induced
+  - by the current of another coil: **mutually** induced
+
+### This question, step by step
+1. Transformer: nothing moves. The ac in the primary changes the flux, the secondary feels it: **static, mutual**. Option **(B)**.
+
+### Why not the others
+- **(A)** dynamic and **(D)** motional are the same thing: so neither can be the single right answer. This is a helpful thought in exams: two options with the same meaning fall together.
+- **(C)** thermo-electric: from heat at a joint of two metals.
+
+A transformer is called a "static machine". No bearings, no wear, no air friction: therefore the best efficiency of all machines: up to 99.7%.
+
+And in an induction motor? The rotor turns, but at standstill the voltage in it is also static: it is a transformer that is allowed to turn.
+
+$e_2 = M\dfrac{di_1}{dt} = N_2\dfrac{d\Phi}{dt}$.
+
+With dc: no change, no voltage: a transformer does not work.
 
 ```remember
-**Static: transformer. Dynamic: generator.**
+Nothing moves: **static**. Other coil: **mutual**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-032', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30105,13 +31351,31 @@ Static. The great trap is (A): that is for generators.
 ', '**Answer: (B) 16 N.**
 
 ### The idea
-Field × current × length.
+A wire with current in a magnetic field is pushed to the side: at right angles to the wire and to the field.
 
-### This question
-$0.8\cdot40\cdot0.5 = 16$. The great trap is (C): the length forgotten.
+```formula
+$$F = B\,I\,l$$
+```
+
+### This question, step by step
+1. $0.8\times40\times0.5 = $ **16 N**, option **(B)**.
+
+### Why not the others
+- **(C) 32** forgets the length 0.5. This is the main trap.
+- **(A) 8** halves once more. **(D) 64** slip.
+
+16 N: the weight of 1.6 kg. If this wire sits on a rotor with 0.1 m radius: 1.6 N m. With 100 such wires: 160 N m. This is how a motor gets its strength: many wires, each with a modest force.
+
+If the wire lies at an angle θ to the field: times sin θ. **Along** the field: no force.
+
+Direction: left hand (motor). Turn the current round: the force turns round. Turn the field round: also. Both: it stays.
+
+By the lines: the field of the wire strengthens the outer field on one side and weakens it on the other. The lines, like stretched rubber bands, push the wire to the weak side.
+
+If the wire moves with this force at 10 m/s: 160 W mechanical. At the same time $e = 0.8\times0.5\times10 = 4$ V is induced: $4\times40 = 160$ W ✓.
 
 ```remember
-**F = BIl.**
+**F = BIl**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30119,13 +31383,31 @@ $0.8\cdot40\cdot0.5 = 16$. The great trap is (C): the length forgotten.
 ', solution_md = '**Answer: (B) 16 N.**
 
 ### The idea
-Field × current × length.
+A wire with current in a magnetic field is pushed to the side: at right angles to the wire and to the field.
 
-### This question
-$0.8\cdot40\cdot0.5 = 16$. The great trap is (C): the length forgotten.
+```formula
+$$F = B\,I\,l$$
+```
+
+### This question, step by step
+1. $0.8\times40\times0.5 = $ **16 N**, option **(B)**.
+
+### Why not the others
+- **(C) 32** forgets the length 0.5. This is the main trap.
+- **(A) 8** halves once more. **(D) 64** slip.
+
+16 N: the weight of 1.6 kg. If this wire sits on a rotor with 0.1 m radius: 1.6 N m. With 100 such wires: 160 N m. This is how a motor gets its strength: many wires, each with a modest force.
+
+If the wire lies at an angle θ to the field: times sin θ. **Along** the field: no force.
+
+Direction: left hand (motor). Turn the current round: the force turns round. Turn the field round: also. Both: it stays.
+
+By the lines: the field of the wire strengthens the outer field on one side and weakens it on the other. The lines, like stretched rubber bands, push the wire to the weak side.
+
+If the wire moves with this force at 10 m/s: 160 W mechanical. At the same time $e = 0.8\times0.5\times10 = 4$ V is induced: $4\times40 = 160$ W ✓.
 
 ```remember
-**F = BIl.**
+**F = BIl**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30155,13 +31437,33 @@ $0.8\cdot40\cdot0.5 = 16$. The great trap is (C): the length forgotten.
 ', '**Answer: (B) direction of force on a current-carrying conductor in a magnetic field.**
 
 ### The idea
-Left hand: motor.
+Fleming''s two hands (thu**M**b Motion, **F**irst finger Field, se**C**ond finger Current):
 
-### This question
-Force. The great trap is (A): right hand.
+- **left**: motor: field and current are known, force is sought
+- **right**: generator: field and motion are known, EMF is sought
+
+### This question, step by step
+1. Left hand: **force on a wire with current**, option **(B)**.
+
+### Why not the others
+- **(A)** generator: right hand. This is the main trap.
+- **(C)** field of a straight wire: right-hand **grip** rule: thumb along the current, the fingers show the circles.
+- **(D)** polarity of a transformer: dot convention.
+
+So there are three hands for three questions:
+
+| question | rule |
+|---|---|
+| which field does a current make? | right-hand grip |
+| which force? | Fleming left |
+| which voltage? | Fleming right |
+
+A test: field from N (left) to S (right), current away from you: the force points **down**. Try it with your left hand: first finger to the right, middle finger away from you, the thumb points down ✓.
+
+Without hands: $\vec F = I\,\vec l\times\vec B$.
 
 ```remember
-**Thumb: thrust. First finger: field. Second: current.**
+**Left = motor**: force.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30169,13 +31471,33 @@ Force. The great trap is (A): right hand.
 ', solution_md = '**Answer: (B) direction of force on a current-carrying conductor in a magnetic field.**
 
 ### The idea
-Left hand: motor.
+Fleming''s two hands (thu**M**b Motion, **F**irst finger Field, se**C**ond finger Current):
 
-### This question
-Force. The great trap is (A): right hand.
+- **left**: motor: field and current are known, force is sought
+- **right**: generator: field and motion are known, EMF is sought
+
+### This question, step by step
+1. Left hand: **force on a wire with current**, option **(B)**.
+
+### Why not the others
+- **(A)** generator: right hand. This is the main trap.
+- **(C)** field of a straight wire: right-hand **grip** rule: thumb along the current, the fingers show the circles.
+- **(D)** polarity of a transformer: dot convention.
+
+So there are three hands for three questions:
+
+| question | rule |
+|---|---|
+| which field does a current make? | right-hand grip |
+| which force? | Fleming left |
+| which voltage? | Fleming right |
+
+A test: field from N (left) to S (right), current away from you: the force points **down**. Try it with your left hand: first finger to the right, middle finger away from you, the thumb points down ✓.
+
+Without hands: $\vec F = I\,\vec l\times\vec B$.
 
 ```remember
-**Thumb: thrust. First finger: field. Second: current.**
+**Left = motor**: force.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30205,13 +31527,32 @@ Force. The great trap is (A): right hand.
 ', '**Answer: (C) four times.**
 
 ### The idea
-More field on both faces: the pull goes with B².
+A magnetic field stores energy. Per cubic metre:
 
-### This question
-4. The great trap is (B).
+```formula
+$$w = \frac{B^2}{2\mu}$$
+```
+
+The pull of a magnet comes from it: $F = \dfrac{B^2A}{2\mu_0}$ for each pole face.
+
+### This question, step by step
+1. Force ∝ B².
+2. B twice: $2^2 = $ **4 times**, option **(C)**.
+
+### Why not the others
+- **(B)** twice: the main trap: as for a wire (BIl). But here the field itself pulls, and it needs both: the magnet and the magnetised armature. Both get stronger.
+- **(A)** and **(D)** no.
+
+How much is it? At 1 T: $\dfrac{1}{2\mu_0} = 400\,000$ N per m²: 40 N per cm²: 4 kg on each square centimetre. At 0.5 T: 1 kg.
+
+As long as the iron is not full: twice the current gives twice B: four times the force. Near saturation (2 T) it is at an end: 160 N per cm² is the most an iron magnet can do.
+
+If the gap is halved at the same current: B doubles, force 4 times. So a relay pulls the harder, the nearer the armature comes: it snaps shut.
+
+With ac the force is zero 100 times a second: it hums and rattles. Remedy: a copper ring round a part of the pole (shading ring): its flux comes later, so that both are never zero at the same time.
 
 ```remember
-**F = B²A/2µ₀.**
+Pull ∝ **B²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30219,13 +31560,32 @@ More field on both faces: the pull goes with B².
 ', solution_md = '**Answer: (C) four times.**
 
 ### The idea
-More field on both faces: the pull goes with B².
+A magnetic field stores energy. Per cubic metre:
 
-### This question
-4. The great trap is (B).
+```formula
+$$w = \frac{B^2}{2\mu}$$
+```
+
+The pull of a magnet comes from it: $F = \dfrac{B^2A}{2\mu_0}$ for each pole face.
+
+### This question, step by step
+1. Force ∝ B².
+2. B twice: $2^2 = $ **4 times**, option **(C)**.
+
+### Why not the others
+- **(B)** twice: the main trap: as for a wire (BIl). But here the field itself pulls, and it needs both: the magnet and the magnetised armature. Both get stronger.
+- **(A)** and **(D)** no.
+
+How much is it? At 1 T: $\dfrac{1}{2\mu_0} = 400\,000$ N per m²: 40 N per cm²: 4 kg on each square centimetre. At 0.5 T: 1 kg.
+
+As long as the iron is not full: twice the current gives twice B: four times the force. Near saturation (2 T) it is at an end: 160 N per cm² is the most an iron magnet can do.
+
+If the gap is halved at the same current: B doubles, force 4 times. So a relay pulls the harder, the nearer the armature comes: it snaps shut.
+
+With ac the force is zero 100 times a second: it hums and rattles. Remedy: a copper ring round a part of the pole (shading ring): its flux comes later, so that both are never zero at the same time.
 
 ```remember
-**F = B²A/2µ₀.**
+Pull ∝ **B²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30255,13 +31615,39 @@ More field on both faces: the pull goes with B².
 ', '**Answer: (B) air gap.**
 
 ### The idea
-Energy per m³ is B²/2µ. In iron µ is thousands of times larger, so it stores thousands of times less.
+A magnetic field stores energy. Per cubic metre:
 
-### This question
-The gap. The great trap is (A).
+```formula
+$$w = \frac{B^2}{2\mu}$$
+```
+
+The pull of a magnet comes from it: $F = \dfrac{B^2A}{2\mu_0}$ for each pole face.
+
+At the same B: the smaller µ, the more energy. Air has a µ a thousand times smaller than iron.
+
+### This question, step by step
+1. So one cubic centimetre of air holds a thousand times more than one of iron.
+2. Although the gap is small: **air gap**, option **(B)**.
+
+### Why not the others
+- **(A)** iron core is the main trap: the flux is there too, and the iron is much larger. But iron is so easy to magnetise that hardly any work is needed.
+- **(C)** and **(D)** hardly any flux.
+
+An example: iron 0.5 m long, µ_r = 5000: equal to 0.1 mm of air. Gap 1 mm: ten times as much. So 91% of the energy sits in the gap.
+
+By the circuit: energy = $\frac12\Phi^2S$: with the same flux it divides like the reluctances ✓.
+
+What follows?
+
+- a coil that is to **store** energy (choke, flyback converter) needs a gap
+- a transformer that is to **pass on** energy should have none
+
+The gap is where the energy changes from electrical to mechanical in each motor. Without a gap there would be no movement.
+
+Compare with a spring: a soft one stores more at the same force than a stiff one. Air is "soft", iron is "stiff".
 
 ```remember
-**The hard way takes the work.**
+Same B: energy ∝ **1/µ**: gap.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30269,13 +31655,39 @@ The gap. The great trap is (A).
 ', solution_md = '**Answer: (B) air gap.**
 
 ### The idea
-Energy per m³ is B²/2µ. In iron µ is thousands of times larger, so it stores thousands of times less.
+A magnetic field stores energy. Per cubic metre:
 
-### This question
-The gap. The great trap is (A).
+```formula
+$$w = \frac{B^2}{2\mu}$$
+```
+
+The pull of a magnet comes from it: $F = \dfrac{B^2A}{2\mu_0}$ for each pole face.
+
+At the same B: the smaller µ, the more energy. Air has a µ a thousand times smaller than iron.
+
+### This question, step by step
+1. So one cubic centimetre of air holds a thousand times more than one of iron.
+2. Although the gap is small: **air gap**, option **(B)**.
+
+### Why not the others
+- **(A)** iron core is the main trap: the flux is there too, and the iron is much larger. But iron is so easy to magnetise that hardly any work is needed.
+- **(C)** and **(D)** hardly any flux.
+
+An example: iron 0.5 m long, µ_r = 5000: equal to 0.1 mm of air. Gap 1 mm: ten times as much. So 91% of the energy sits in the gap.
+
+By the circuit: energy = $\frac12\Phi^2S$: with the same flux it divides like the reluctances ✓.
+
+What follows?
+
+- a coil that is to **store** energy (choke, flyback converter) needs a gap
+- a transformer that is to **pass on** energy should have none
+
+The gap is where the energy changes from electrical to mechanical in each motor. Without a gap there would be no movement.
+
+Compare with a spring: a soft one stores more at the same force than a stiff one. Air is "soft", iron is "stiff".
 
 ```remember
-**The hard way takes the work.**
+Same B: energy ∝ **1/µ**: gap.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30305,13 +31717,32 @@ The gap. The great trap is (A).
 ', '**Answer: (C) 90°.**
 
 ### The idea
-Two magnets in line only pull; crosswise they turn most.
+Two magnets, one fixed, one that can turn. If they already point in the same direction, there is no reason to turn. If they stand across, they turn with full strength.
 
-### This question
-sin 90° = 1. The great trap is (D).
+```formula
+$$T \propto F_sF_r\sin\delta$$
+```
+
+### This question, step by step
+1. sin δ is largest at **90°**, option **(C)**.
+
+### Why not the others
+- **(A)** 0°: rest position: stable. This is the main trap: here they attract most strongly, but there is no **turning** force.
+- **(D)** 180°: also zero, but unstable: the slightest touch turns it round.
+- **(B)** 45°: 71%.
+
+A compass needle: at right angles to north it is pulled most.
+
+Each machine lives on it:
+
+- **dc motor**: the commutator holds the angle always at 90°: the best torque per ampere.
+- **synchronous machine**: δ sets itself by the load. Above 90° it falls out of step.
+- **induction motor**: 90° plus the angle of the rotor. With pure resistance in the rotor it is best.
+
+Modern drives (vector control) measure the position of the rotor and set the stator field always 90° ahead: so an ac motor behaves like a dc motor.
 
 ```remember
-**T ∝ sin δ. The DC motor keeps 90° all the time.**
+Torque ∝ **sin δ**: best at 90°.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30319,13 +31750,32 @@ sin 90° = 1. The great trap is (D).
 ', solution_md = '**Answer: (C) 90°.**
 
 ### The idea
-Two magnets in line only pull; crosswise they turn most.
+Two magnets, one fixed, one that can turn. If they already point in the same direction, there is no reason to turn. If they stand across, they turn with full strength.
 
-### This question
-sin 90° = 1. The great trap is (D).
+```formula
+$$T \propto F_sF_r\sin\delta$$
+```
+
+### This question, step by step
+1. sin δ is largest at **90°**, option **(C)**.
+
+### Why not the others
+- **(A)** 0°: rest position: stable. This is the main trap: here they attract most strongly, but there is no **turning** force.
+- **(D)** 180°: also zero, but unstable: the slightest touch turns it round.
+- **(B)** 45°: 71%.
+
+A compass needle: at right angles to north it is pulled most.
+
+Each machine lives on it:
+
+- **dc motor**: the commutator holds the angle always at 90°: the best torque per ampere.
+- **synchronous machine**: δ sets itself by the load. Above 90° it falls out of step.
+- **induction motor**: 90° plus the angle of the rotor. With pure resistance in the rotor it is best.
+
+Modern drives (vector control) measure the position of the rotor and set the stator field always 90° ahead: so an ac motor behaves like a dc motor.
 
 ```remember
-**T ∝ sin δ. The DC motor keeps 90° all the time.**
+Torque ∝ **sin δ**: best at 90°.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30355,13 +31805,33 @@ sin 90° = 1. The great trap is (D).
 ', '**Answer: (C) a large current flows and the primary may burn out.**
 
 ### The idea
-What holds the current back is the induced voltage, and that needs a **changing** flux.
+A transformer is two coils on one iron core. The ac in the first makes a flux that changes all the time. This flux passes through both coils. In each **single turn** it induces the same voltage. So the voltages stand in the ratio of the turns.
 
-### This question
-Only the small wire resistance is left. The great trap is (A).
+```formula
+$$\frac{V_1}{V_2} = \frac{N_1}{N_2},\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
+```
+
+With dc the flux does not change. No voltage is induced, neither in the secondary nor in the primary itself. But this induced voltage (back emf) is what normally holds the current back.
+
+### This question, step by step
+1. No back emf: only the small winding resistance is left.
+2. $I = \dfrac VR$: very large: the winding **burns**. Option **(C)**.
+
+### Why not the others
+- **(A)** dc in the turns ratio: no: only a short kick at the moment of switching.
+- **(B)** normally: no.
+- **(D)** core loss: with steady flux it is zero! This is the main trap: something gets hot, but it is the copper.
+
+Numbers: 230 V, no-load current 0.5 A, winding resistance 2 Ω. On ac: 0.5 A. On 230 V dc: 115 A.
+
+With a small dc voltage (some volts) nothing bad happens: this is how one measures the winding resistance.
+
+A small dc part in the ac supply (from electronics) is also harmful: it pushes the core into saturation on one side: it hums and gets hot.
+
+The same holds for ac motors and relays: "230 V ac" on dc of the same voltage: smoke.
 
 ```remember
-**Never DC on a transformer.**
+Dc: no change, **no back emf**, coil burns.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30369,13 +31839,33 @@ Only the small wire resistance is left. The great trap is (A).
 ', solution_md = '**Answer: (C) a large current flows and the primary may burn out.**
 
 ### The idea
-What holds the current back is the induced voltage, and that needs a **changing** flux.
+A transformer is two coils on one iron core. The ac in the first makes a flux that changes all the time. This flux passes through both coils. In each **single turn** it induces the same voltage. So the voltages stand in the ratio of the turns.
 
-### This question
-Only the small wire resistance is left. The great trap is (A).
+```formula
+$$\frac{V_1}{V_2} = \frac{N_1}{N_2},\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
+```
+
+With dc the flux does not change. No voltage is induced, neither in the secondary nor in the primary itself. But this induced voltage (back emf) is what normally holds the current back.
+
+### This question, step by step
+1. No back emf: only the small winding resistance is left.
+2. $I = \dfrac VR$: very large: the winding **burns**. Option **(C)**.
+
+### Why not the others
+- **(A)** dc in the turns ratio: no: only a short kick at the moment of switching.
+- **(B)** normally: no.
+- **(D)** core loss: with steady flux it is zero! This is the main trap: something gets hot, but it is the copper.
+
+Numbers: 230 V, no-load current 0.5 A, winding resistance 2 Ω. On ac: 0.5 A. On 230 V dc: 115 A.
+
+With a small dc voltage (some volts) nothing bad happens: this is how one measures the winding resistance.
+
+A small dc part in the ac supply (from electronics) is also harmful: it pushes the core into saturation on one side: it hums and gets hot.
+
+The same holds for ac motors and relays: "230 V ac" on dc of the same voltage: smoke.
 
 ```remember
-**Never DC on a transformer.**
+Dc: no change, **no back emf**, coil burns.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30405,13 +31895,38 @@ Only the small wire resistance is left. The great trap is (A).
 ', '**Answer: (B) without a change of frequency.**
 
 ### The idea
-One and the same flux swings through both coils.
+A transformer is two coils on one iron core. The ac in the first makes a flux that changes all the time. This flux passes through both coils. In each **single turn** it induces the same voltage. So the voltages stand in the ratio of the turns.
 
-### This question
-Frequency stays. The great trap is (D): that is an autotransformer.
+```formula
+$$\frac{V_1}{V_2} = \frac{N_1}{N_2},\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
+```
+
+The flux swings with 50 Hz. So the voltage in the second coil does too.
+
+### This question, step by step
+1. Voltage and current change, the frequency stays: option **(B)**.
+
+### Why not the others
+- **(A)** a change of frequency needs a turning machine or electronics. This is the main trap.
+- **(C)** any power factor.
+- **(D)** no electrical connection: only magnetic. (Exception: the autotransformer.)
+
+What a transformer changes and what not:
+
+| changes | stays |
+|---|---|
+| voltage | frequency |
+| current | power (nearly) |
+| impedance | |
+
+So one can say: it is a gear box for electricity: more speed (voltage), less force (current), the same power.
+
+Why is that so important? In a line the loss goes with I². With ten times the voltage a tenth of the current: a hundredth of the loss. So from 11 kV at the generator one goes to 400 kV, and at the end down to 230 V. Without the transformer there would be a power station in each quarter of the town. That is why ac won against dc a hundred years ago.
+
+The separation also protects: isolating transformer in the bathroom.
 
 ```remember
-**V and I change, f and S do not.**
+Changes V and I, **never f**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-039', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30419,13 +31934,38 @@ Frequency stays. The great trap is (D): that is an autotransformer.
 ', solution_md = '**Answer: (B) without a change of frequency.**
 
 ### The idea
-One and the same flux swings through both coils.
+A transformer is two coils on one iron core. The ac in the first makes a flux that changes all the time. This flux passes through both coils. In each **single turn** it induces the same voltage. So the voltages stand in the ratio of the turns.
 
-### This question
-Frequency stays. The great trap is (D): that is an autotransformer.
+```formula
+$$\frac{V_1}{V_2} = \frac{N_1}{N_2},\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
+```
+
+The flux swings with 50 Hz. So the voltage in the second coil does too.
+
+### This question, step by step
+1. Voltage and current change, the frequency stays: option **(B)**.
+
+### Why not the others
+- **(A)** a change of frequency needs a turning machine or electronics. This is the main trap.
+- **(C)** any power factor.
+- **(D)** no electrical connection: only magnetic. (Exception: the autotransformer.)
+
+What a transformer changes and what not:
+
+| changes | stays |
+|---|---|
+| voltage | frequency |
+| current | power (nearly) |
+| impedance | |
+
+So one can say: it is a gear box for electricity: more speed (voltage), less force (current), the same power.
+
+Why is that so important? In a line the loss goes with I². With ten times the voltage a tenth of the current: a hundredth of the loss. So from 11 kV at the generator one goes to 400 kV, and at the end down to 230 V. Without the transformer there would be a power station in each quarter of the town. That is why ac won against dc a hundred years ago.
+
+The separation also protects: isolating transformer in the bathroom.
 
 ```remember
-**V and I change, f and S do not.**
+Changes V and I, **never f**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-039', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30455,13 +31995,28 @@ Frequency stays. The great trap is (D): that is an autotransformer.
 ', '**Answer: (B) it needs less insulation from the earthed core.**
 
 ### The idea
-The core is earthed. The lower the voltage beside it, the thinner the insulation.
+The iron core is earthed. Between it and a winding there must be insulation for the full voltage of this winding.
 
-### This question
-Option (B). The great trap is (A): LV carries the **larger** current.
+### This question, step by step
+1. Low voltage near the core: a thin layer is enough.
+2. High voltage outside: far from the iron, separated by the low-voltage winding and an oil gap.
+3. Less insulation, less space: option **(B)**.
+
+### Why not the others
+- **(A)** smaller current: wrong: the LV side carries the **larger** current. This is the main trap.
+- **(C)** more turns: it has fewer.
+- **(D)** both share the same flux.
+
+A second reason: the high-voltage winding has the taps for adjusting. Outside one can get at them more easily.
+
+And the insulation is thicker, so if the HV were inside, both windings would have to be larger: more copper.
+
+An example: 11 kV/415 V: near the core insulation for 415 V: 1 to 2 mm. Between LV and HV about 10 mm with oil.
+
+Do the windings lie side by side or one inside the other? One inside the other (concentric), on each limb both. Never primary on one limb and secondary on the other as in school drawings: then the leakage would be enormous.
 
 ```remember
-**From inside: core, LV, HV.**
+LV **inside**: less insulation to the earthed core.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-040', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30469,13 +32024,28 @@ Option (B). The great trap is (A): LV carries the **larger** current.
 ', solution_md = '**Answer: (B) it needs less insulation from the earthed core.**
 
 ### The idea
-The core is earthed. The lower the voltage beside it, the thinner the insulation.
+The iron core is earthed. Between it and a winding there must be insulation for the full voltage of this winding.
 
-### This question
-Option (B). The great trap is (A): LV carries the **larger** current.
+### This question, step by step
+1. Low voltage near the core: a thin layer is enough.
+2. High voltage outside: far from the iron, separated by the low-voltage winding and an oil gap.
+3. Less insulation, less space: option **(B)**.
+
+### Why not the others
+- **(A)** smaller current: wrong: the LV side carries the **larger** current. This is the main trap.
+- **(C)** more turns: it has fewer.
+- **(D)** both share the same flux.
+
+A second reason: the high-voltage winding has the taps for adjusting. Outside one can get at them more easily.
+
+And the insulation is thicker, so if the HV were inside, both windings would have to be larger: more copper.
+
+An example: 11 kV/415 V: near the core insulation for 415 V: 1 to 2 mm. Between LV and HV about 10 mm with oil.
+
+Do the windings lie side by side or one inside the other? One inside the other (concentric), on each limb both. Never primary on one limb and secondary on the other as in school drawings: then the leakage would be enormous.
 
 ```remember
-**From inside: core, LV, HV.**
+LV **inside**: less insulation to the earthed core.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-040', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30505,13 +32075,36 @@ Option (B). The great trap is (A): LV carries the **larger** current.
 ', '**Answer: (B) the core surrounds the windings.**
 
 ### The idea
-Shell: the iron is the shell around the coils.
+Two ways to put iron and copper together:
 
-### This question
-Option (B). The great trap is (A): core type.
+- **core type**: the windings go round the iron. Two limbs. One sees much copper.
+- **shell type**: the iron goes round the windings, like a shell round a nut. Three limbs, windings on the middle one.
+
+### This question, step by step
+1. Shell: **the core surrounds the windings**, option **(B)**.
+
+### Why not the others
+- **(A)** is the core type. This is the main trap.
+- **(C)** it does have a central limb: this carries the whole flux, the outer ones half of it each.
+- **(D)** leakage: less, since the coils are mixed in layers (sandwich).
+
+| | core type | shell type |
+|---|---|---|
+| limbs | 2 | 3 |
+| windings | cylinders | flat discs |
+| leakage | more | less |
+| repair | easier | harder |
+| cooling of windings | better | worse |
+| used for | high voltage | low voltage, large current |
+
+Small transformers in household devices are mostly of the shell type: E and I shaped sheets.
+
+For distribution and power transformers in India: core type.
+
+Short circuit: the shell type is mechanically stronger.
 
 ```remember
-**Shell: less leakage. Core: easier to repair, for HV.**
+**Shell** = iron outside.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-041', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30519,13 +32112,36 @@ Option (B). The great trap is (A): core type.
 ', solution_md = '**Answer: (B) the core surrounds the windings.**
 
 ### The idea
-Shell: the iron is the shell around the coils.
+Two ways to put iron and copper together:
 
-### This question
-Option (B). The great trap is (A): core type.
+- **core type**: the windings go round the iron. Two limbs. One sees much copper.
+- **shell type**: the iron goes round the windings, like a shell round a nut. Three limbs, windings on the middle one.
+
+### This question, step by step
+1. Shell: **the core surrounds the windings**, option **(B)**.
+
+### Why not the others
+- **(A)** is the core type. This is the main trap.
+- **(C)** it does have a central limb: this carries the whole flux, the outer ones half of it each.
+- **(D)** leakage: less, since the coils are mixed in layers (sandwich).
+
+| | core type | shell type |
+|---|---|---|
+| limbs | 2 | 3 |
+| windings | cylinders | flat discs |
+| leakage | more | less |
+| repair | easier | harder |
+| cooling of windings | better | worse |
+| used for | high voltage | low voltage, large current |
+
+Small transformers in household devices are mostly of the shell type: E and I shaped sheets.
+
+For distribution and power transformers in India: core type.
+
+Short circuit: the shell type is mechanically stronger.
 
 ```remember
-**Shell: less leakage. Core: easier to repair, for HV.**
+**Shell** = iron outside.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-041', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30555,13 +32171,36 @@ Option (B). The great trap is (A): core type.
 ', '**Answer: (B) absorb moisture from the air entering the conservator.**
 
 ### The idea
-As the oil cools it shrinks and draws in air. Water in it would spoil the oil.
+A large transformer stands in oil. The oil cools and insulates. Its helpers:
 
-### This question
-It dries the air. The great trap is (C): that is the Buchholz relay.
+- **conservator**: small tank on top: room for the oil when it gets warm
+- **breather** with silica gel: dries the air that goes in
+- **Buchholz relay**: in the pipe between them: notices gas from a fault inside
+- **bushings**: lead the wires out
+- **tap changer**: adjusts the voltage
+
+When the transformer cools down at night, the oil shrinks and air is sucked in: it "breathes". Moist air would spoil the oil: 50 parts of water in a million already halve its strength.
+
+### This question, step by step
+1. The air passes through **silica gel**, which takes the moisture. Option **(B)**.
+
+### Why not the others
+- **(C)** faults: the Buchholz relay. This is the main trap: another part with a special name.
+- **(A)** cooling: radiators, fans, pumps.
+- **(D)** hum: clamping of the core.
+
+Its colour tells the state: dry = **blue**, wet = **pink**. (The newer kind without cobalt: orange → green.) When most of it is pink, one heats it to 120 °C, and it is dry again.
+
+Small bags of it lie in shoe boxes and cameras.
+
+At the bottom of the breather there is a small cup with oil: it catches dust and closes the way when no air is moving.
+
+Good transformer oil: at least 30 kV (new: 50 to 60 kV) at a gap of 2.5 mm. This is tested each year.
+
+Sealed transformers have no conservator and no breather at all.
 
 ```remember
-**Blue: dry. Pink: change it.**
+Silica gel: **moisture**. Blue dry, pink wet.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-042', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30569,13 +32208,36 @@ It dries the air. The great trap is (C): that is the Buchholz relay.
 ', solution_md = '**Answer: (B) absorb moisture from the air entering the conservator.**
 
 ### The idea
-As the oil cools it shrinks and draws in air. Water in it would spoil the oil.
+A large transformer stands in oil. The oil cools and insulates. Its helpers:
 
-### This question
-It dries the air. The great trap is (C): that is the Buchholz relay.
+- **conservator**: small tank on top: room for the oil when it gets warm
+- **breather** with silica gel: dries the air that goes in
+- **Buchholz relay**: in the pipe between them: notices gas from a fault inside
+- **bushings**: lead the wires out
+- **tap changer**: adjusts the voltage
+
+When the transformer cools down at night, the oil shrinks and air is sucked in: it "breathes". Moist air would spoil the oil: 50 parts of water in a million already halve its strength.
+
+### This question, step by step
+1. The air passes through **silica gel**, which takes the moisture. Option **(B)**.
+
+### Why not the others
+- **(C)** faults: the Buchholz relay. This is the main trap: another part with a special name.
+- **(A)** cooling: radiators, fans, pumps.
+- **(D)** hum: clamping of the core.
+
+Its colour tells the state: dry = **blue**, wet = **pink**. (The newer kind without cobalt: orange → green.) When most of it is pink, one heats it to 120 °C, and it is dry again.
+
+Small bags of it lie in shoe boxes and cameras.
+
+At the bottom of the breather there is a small cup with oil: it catches dust and closes the way when no air is moving.
+
+Good transformer oil: at least 30 kV (new: 50 to 60 kV) at a gap of 2.5 mm. This is tested each year.
+
+Sealed transformers have no conservator and no breather at all.
 
 ```remember
-**Blue: dry. Pink: change it.**
+Silica gel: **moisture**. Blue dry, pink wet.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-042', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30605,13 +32267,33 @@ It dries the air. The great trap is (C): that is the Buchholz relay.
 ', '**Answer: (B) 444 V.**
 
 ### The idea
-E = 4.44 · f · N · Φ (largest flux).
+How much voltage per turn? It depends on how large the flux is and how fast it swings.
 
-### This question
-$4.44\cdot50\cdot500\cdot0.004 = 444$. The great trap is (D): 2π instead of 4.44, which is the peak.
+```formula
+$$E = 4.44\,f\,N\,\Phi_m = 4.44\,f\,N\,B_mA$$
+```
+
+(4.44 = 2π/√2: the slope of a sine, as an rms value.)
+
+### This question, step by step
+1. $50\times500\times0.004 = 100$.
+2. $4.44\times100 = $ **444 V**, option **(B)**.
+
+### Why not the others
+- **(D) 628** is the peak: $2\pi\times100$. This is the main trap: the word "rms" decides.
+- **(C) 314** is $\pi\times100$: half of the peak.
+- **(A) 222** halves.
+
+The flux is given as its **maximum**, the voltage wanted as rms. That is just what the formula with 4.44 does. If the flux were given as an rms value, one would use 6.28.
+
+By steps: in a quarter of a period (5 ms) the flux goes from 0 to 4 mWb: average $500\times\dfrac{0.004}{0.005} = 400$ V. Times the form factor 1.11: 444 ✓. So 4.44 = 4 × 1.11.
+
+Voltage per turn: 0.89 V. A second winding with 26 turns gives 23 V.
+
+For a voltage that is no sine (a square wave from an inverter): 4 instead of 4.44: 400 V.
 
 ```remember
-**4.44 = 2π/√2.**
+**4.44 f N Φ_m**: maximum flux, rms volts.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-043', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30619,13 +32301,33 @@ $4.44\cdot50\cdot500\cdot0.004 = 444$. The great trap is (D): 2π instead of 4.4
 ', solution_md = '**Answer: (B) 444 V.**
 
 ### The idea
-E = 4.44 · f · N · Φ (largest flux).
+How much voltage per turn? It depends on how large the flux is and how fast it swings.
 
-### This question
-$4.44\cdot50\cdot500\cdot0.004 = 444$. The great trap is (D): 2π instead of 4.44, which is the peak.
+```formula
+$$E = 4.44\,f\,N\,\Phi_m = 4.44\,f\,N\,B_mA$$
+```
+
+(4.44 = 2π/√2: the slope of a sine, as an rms value.)
+
+### This question, step by step
+1. $50\times500\times0.004 = 100$.
+2. $4.44\times100 = $ **444 V**, option **(B)**.
+
+### Why not the others
+- **(D) 628** is the peak: $2\pi\times100$. This is the main trap: the word "rms" decides.
+- **(C) 314** is $\pi\times100$: half of the peak.
+- **(A) 222** halves.
+
+The flux is given as its **maximum**, the voltage wanted as rms. That is just what the formula with 4.44 does. If the flux were given as an rms value, one would use 6.28.
+
+By steps: in a quarter of a period (5 ms) the flux goes from 0 to 4 mWb: average $500\times\dfrac{0.004}{0.005} = 400$ V. Times the form factor 1.11: 444 ✓. So 4.44 = 4 × 1.11.
+
+Voltage per turn: 0.89 V. A second winding with 26 turns gives 23 V.
+
+For a voltage that is no sine (a square wave from an inverter): 4 instead of 4.44: 400 V.
 
 ```remember
-**4.44 = 2π/√2.**
+**4.44 f N Φ_m**: maximum flux, rms volts.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-043', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30655,13 +32357,34 @@ $4.44\cdot50\cdot500\cdot0.004 = 444$. The great trap is (D): 2π instead of 4.4
 ', '**Answer: (A) 220 and 44.**
 
 ### The idea
-Each turn gives the same voltage, in both coils.
+A transformer is two coils on one iron core. The ac in the first makes a flux that changes all the time. This flux passes through both coils. In each **single turn** it induces the same voltage. So the voltages stand in the ratio of the turns.
 
-### This question
-$\dfrac{1100}{5}$, $\dfrac{220}{5}$. The great trap is (B): exchanged.
+```formula
+$$\frac{V_1}{V_2} = \frac{N_1}{N_2},\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
+```
+
+The same flux goes through each turn, whichever winding it belongs to. So the voltage per turn is one number for the whole transformer.
+
+### This question, step by step
+1. $N_1 = \dfrac{1100}{5} = 220$.
+2. $N_2 = \dfrac{220}{5} = 44$.
+3. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanged: the high-voltage side has **more** turns. This is the main trap.
+- **(C)** multiplies: 5500.
+- **(D)** 10 V per turn.
+
+Test: 220 : 44 = 5 = 1100 : 220 ✓.
+
+Which flux? $\dfrac{5}{4.44\times50} = 22.5$ mWb. At 1.2 T: 188 cm² of iron.
+
+Rule for designers: volts per turn ≈ $K\sqrt{\text{kVA}}$, with K about 0.45 for small ones up to 1: here about 25 to 100 kVA. So large transformers have few turns with many volts each: a 100 MVA one has more than 100 V per turn. Small ones: a doorbell has 0.1 V per turn: thousands of turns.
+
+The number of turns must be whole: so in practice one begins with the low-voltage side and rounds there.
 
 ```remember
-**Turns = V ÷ volts per turn.**
+N = V ÷ **(volts per turn)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-044', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30669,13 +32392,34 @@ $\dfrac{1100}{5}$, $\dfrac{220}{5}$. The great trap is (B): exchanged.
 ', solution_md = '**Answer: (A) 220 and 44.**
 
 ### The idea
-Each turn gives the same voltage, in both coils.
+A transformer is two coils on one iron core. The ac in the first makes a flux that changes all the time. This flux passes through both coils. In each **single turn** it induces the same voltage. So the voltages stand in the ratio of the turns.
 
-### This question
-$\dfrac{1100}{5}$, $\dfrac{220}{5}$. The great trap is (B): exchanged.
+```formula
+$$\frac{V_1}{V_2} = \frac{N_1}{N_2},\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
+```
+
+The same flux goes through each turn, whichever winding it belongs to. So the voltage per turn is one number for the whole transformer.
+
+### This question, step by step
+1. $N_1 = \dfrac{1100}{5} = 220$.
+2. $N_2 = \dfrac{220}{5} = 44$.
+3. Option **(A)**.
+
+### Why not the others
+- **(B)** exchanged: the high-voltage side has **more** turns. This is the main trap.
+- **(C)** multiplies: 5500.
+- **(D)** 10 V per turn.
+
+Test: 220 : 44 = 5 = 1100 : 220 ✓.
+
+Which flux? $\dfrac{5}{4.44\times50} = 22.5$ mWb. At 1.2 T: 188 cm² of iron.
+
+Rule for designers: volts per turn ≈ $K\sqrt{\text{kVA}}$, with K about 0.45 for small ones up to 1: here about 25 to 100 kVA. So large transformers have few turns with many volts each: a 100 MVA one has more than 100 V per turn. Small ones: a doorbell has 0.1 V per turn: thousands of turns.
+
+The number of turns must be whole: so in practice one begins with the low-voltage side and rounds there.
 
 ```remember
-**Turns = V ÷ volts per turn.**
+N = V ÷ **(volts per turn)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-044', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30705,13 +32449,29 @@ $\dfrac{1100}{5}$, $\dfrac{220}{5}$. The great trap is (B): exchanged.
 ', '**Answer: (B) increase by 20 %.**
 
 ### The idea
-Slower swing: the flux needs to be larger to give the same voltage.
+Turned round: $B_m \propto \dfrac Vf$. The supply decides the flux, not the load. More volts or a lower frequency: more flux: danger of saturation.
 
-### This question
-$\dfrac{60}{50} = 1.2$. The great trap is (A): the ratio turned.
+### This question, step by step
+1. V the same, f from 60 to 50.
+2. $B$ times $\dfrac{60}{50} = 1.2$: **20% more**, option **(B)**.
+
+### Why not the others
+- **(A)** −17% uses $\dfrac{50}{60}$: the wrong direction. This is the main trap.
+- **(D)** +44% squares.
+- **(C)** the same: only if V/f stays.
+
+Why more? In a longer half wave there is more time for the flux to grow. Volt × second = flux.
+
+Is it dangerous? The core was built for, say, 1.6 T. Now 1.92 T: deep in saturation: the magnetising current rises many times, it hums and overheats. So a 60 Hz device (from America) may on 50 Hz only get 83% of its voltage: 230 → 192 V.
+
+The other way round (a 50 Hz device at 60 Hz): less flux: harmless for the core. But the leakage reactance grows by 20%.
+
+What about its power? At 83% of the voltage and the same current: 83% of the kVA.
+
+Aeroplanes use 400 Hz: an eighth of the iron: light.
 
 ```remember
-**B ∝ V/f.** Lower f with full V: danger of saturation.
+Lower f at the same V: **more flux**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30719,13 +32479,29 @@ $\dfrac{60}{50} = 1.2$. The great trap is (A): the ratio turned.
 ', solution_md = '**Answer: (B) increase by 20 %.**
 
 ### The idea
-Slower swing: the flux needs to be larger to give the same voltage.
+Turned round: $B_m \propto \dfrac Vf$. The supply decides the flux, not the load. More volts or a lower frequency: more flux: danger of saturation.
 
-### This question
-$\dfrac{60}{50} = 1.2$. The great trap is (A): the ratio turned.
+### This question, step by step
+1. V the same, f from 60 to 50.
+2. $B$ times $\dfrac{60}{50} = 1.2$: **20% more**, option **(B)**.
+
+### Why not the others
+- **(A)** −17% uses $\dfrac{50}{60}$: the wrong direction. This is the main trap.
+- **(D)** +44% squares.
+- **(C)** the same: only if V/f stays.
+
+Why more? In a longer half wave there is more time for the flux to grow. Volt × second = flux.
+
+Is it dangerous? The core was built for, say, 1.6 T. Now 1.92 T: deep in saturation: the magnetising current rises many times, it hums and overheats. So a 60 Hz device (from America) may on 50 Hz only get 83% of its voltage: 230 → 192 V.
+
+The other way round (a 50 Hz device at 60 Hz): less flux: harmless for the core. But the leakage reactance grows by 20%.
+
+What about its power? At 83% of the voltage and the same current: 83% of the kVA.
+
+Aeroplanes use 400 Hz: an eighth of the iron: light.
 
 ```remember
-**B ∝ V/f.** Lower f with full V: danger of saturation.
+Lower f at the same V: **more flux**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30755,13 +32531,27 @@ $\dfrac{60}{50} = 1.2$. The great trap is (A): the ratio turned.
 ', '**Answer: (B) at its positive or negative peak.**
 
 ### The idea
-Flux lags the voltage by 90°: at the voltage''s peak the flux should be 0, and 0 it is. No jolt.
+Voltage and flux are 90° apart: when the voltage is at its top, the flux is just passing through zero.
 
-### This question
-At the peak. The great trap is (A): sounds gentle, but there the flux ought to be at its peak: it goes up to double.
+At the moment of switching on the flux in the core is zero (or the small rest).
+
+### This question, step by step
+1. Switch at the **peak** of the voltage: normal flux would be 0 now: it fits. No extra.
+2. Switch at zero: normal flux would now be at −Φ_m. But it starts at 0. So the whole curve is shifted: after half a period it reaches **2Φ_m**: far beyond saturation: a gigantic current.
+3. Best: **peak**, option **(B)**.
+
+### Why not the others
+- **(A)** zero sounds gentle, but is the worst case. This is the main trap.
+- **(C)** in between. **(D)** it does depend.
+
+How large? Up to 8 to 10 times the rated current for some tenths of a second. It dies out slowly (seconds in large ones).
+
+It is no fault. But the differential relay sees a current only on one side and would trip. So it looks for the **second harmonic**: inrush has much of it, a real fault not.
+
+In a three-phase transformer one phase is always at a bad moment. Modern breakers close each pole at its best moment.
 
 ```remember
-**Voltage 0: worst. Voltage peak: best.**
+Coil with iron: switch on at the **voltage peak**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30769,13 +32559,27 @@ At the peak. The great trap is (A): sounds gentle, but there the flux ought to b
 ', solution_md = '**Answer: (B) at its positive or negative peak.**
 
 ### The idea
-Flux lags the voltage by 90°: at the voltage''s peak the flux should be 0, and 0 it is. No jolt.
+Voltage and flux are 90° apart: when the voltage is at its top, the flux is just passing through zero.
 
-### This question
-At the peak. The great trap is (A): sounds gentle, but there the flux ought to be at its peak: it goes up to double.
+At the moment of switching on the flux in the core is zero (or the small rest).
+
+### This question, step by step
+1. Switch at the **peak** of the voltage: normal flux would be 0 now: it fits. No extra.
+2. Switch at zero: normal flux would now be at −Φ_m. But it starts at 0. So the whole curve is shifted: after half a period it reaches **2Φ_m**: far beyond saturation: a gigantic current.
+3. Best: **peak**, option **(B)**.
+
+### Why not the others
+- **(A)** zero sounds gentle, but is the worst case. This is the main trap.
+- **(C)** in between. **(D)** it does depend.
+
+How large? Up to 8 to 10 times the rated current for some tenths of a second. It dies out slowly (seconds in large ones).
+
+It is no fault. But the differential relay sees a current only on one side and would trip. So it looks for the **second harmonic**: inrush has much of it, a real fault not.
+
+In a three-phase transformer one phase is always at a bad moment. Modern breakers close each pole at its best moment.
 
 ```remember
-**Voltage 0: worst. Voltage peak: best.**
+Coil with iron: switch on at the **voltage peak**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30805,13 +32609,34 @@ At the peak. The great trap is (A): sounds gentle, but there the flux ought to b
 ', '**Answer: (B) the square of the thickness of the laminations.**
 
 ### The idea
-Thicker sheets: more voltage round the path **and** more room for the current.
+Loss in the iron:
 
-### This question
-t². The great trap is (A).
+```formula
+hysteresis: $P_h = k_hfB^{1.6}V$, eddy currents: $P_e = k_ef^2B^2t^2V$
+```
+
+With $B \propto \dfrac Vf$: at the same V/f: $P_h \propto f$, $P_e \propto f^2$. And always: **$P_e \propto V^2$**, whatever the frequency.
+
+Why the square of the thickness? A thicker sheet encloses more flux: more voltage in the circle (∝ t). And the energy goes with the voltage squared.
+
+### This question, step by step
+1. $P_e \propto$ **t²**, option **(B)**.
+
+### Why not the others
+- **(A)** t: the main trap.
+- **(C)** resistivity: the loss gets **smaller** with it: ∝ 1/ρ.
+- **(D)** root of f: no: f².
+
+So eddy loss has squares everywhere: f², B², t². Hysteresis is milder: f¹, B^1.6, no t.
+
+With numbers: 0.5 mm → 0.35 mm: $0.7^2 = 0.49$: half the loss.
+
+Why not make them endlessly thin then? Each sheet needs an insulating layer. With very thin sheets the varnish takes too much room, and cutting becomes expensive. For 50 Hz 0.23 to 0.35 mm is the best compromise.
+
+If the varnish is damaged at the edges, sheets touch: large eddy currents at that place: a hot spot that can melt the core. That is why the bolts through the core are insulated, and the core is earthed at only **one** point.
 
 ```remember
-**Eddy ∝ B² f² t².**
+Eddy: **f² B² t²**. Hysteresis: f B^1.6.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-047', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30819,13 +32644,34 @@ t². The great trap is (A).
 ', solution_md = '**Answer: (B) the square of the thickness of the laminations.**
 
 ### The idea
-Thicker sheets: more voltage round the path **and** more room for the current.
+Loss in the iron:
 
-### This question
-t². The great trap is (A).
+```formula
+hysteresis: $P_h = k_hfB^{1.6}V$, eddy currents: $P_e = k_ef^2B^2t^2V$
+```
+
+With $B \propto \dfrac Vf$: at the same V/f: $P_h \propto f$, $P_e \propto f^2$. And always: **$P_e \propto V^2$**, whatever the frequency.
+
+Why the square of the thickness? A thicker sheet encloses more flux: more voltage in the circle (∝ t). And the energy goes with the voltage squared.
+
+### This question, step by step
+1. $P_e \propto$ **t²**, option **(B)**.
+
+### Why not the others
+- **(A)** t: the main trap.
+- **(C)** resistivity: the loss gets **smaller** with it: ∝ 1/ρ.
+- **(D)** root of f: no: f².
+
+So eddy loss has squares everywhere: f², B², t². Hysteresis is milder: f¹, B^1.6, no t.
+
+With numbers: 0.5 mm → 0.35 mm: $0.7^2 = 0.49$: half the loss.
+
+Why not make them endlessly thin then? Each sheet needs an insulating layer. With very thin sheets the varnish takes too much room, and cutting becomes expensive. For 50 Hz 0.23 to 0.35 mm is the best compromise.
+
+If the varnish is damaged at the edges, sheets touch: large eddy currents at that place: a hot spot that can melt the core. That is why the bolts through the core are insulated, and the core is earthed at only **one** point.
 
 ```remember
-**Eddy ∝ B² f² t².**
+Eddy: **f² B² t²**. Hysteresis: f B^1.6.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-047', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30855,13 +32701,37 @@ t². The great trap is (A).
 ', '**Answer: (B) 900 W.**
 
 ### The idea
-With V/f fixed, B is fixed. Then hysteresis goes with f, eddy with f².
+Loss in the iron:
 
-### This question
-$450+450 = 900$. The great trap is (A): both with f.
+```formula
+hysteresis: $P_h = k_hfB^{1.6}V$, eddy currents: $P_e = k_ef^2B^2t^2V$
+```
+
+With $B \propto \dfrac Vf$: at the same V/f: $P_h \propto f$, $P_e \propto f^2$. And always: **$P_e \propto V^2$**, whatever the frequency.
+
+V/f constant: the flux density stays. Only the speed changes.
+
+### This question, step by step
+1. Hysteresis: $300\times1.5 = 450$ W (more rounds per second).
+2. Eddy: $200\times1.5^2 = 450$ W.
+3. Together: **900 W**, option **(B)**.
+
+### Why not the others
+- **(A) 750** takes 1.5 for both. **(C) 1125** takes 2.25 for both. This is the main trap: the two parts must be treated separately.
+- **(D) 500** no change.
+
+The answer must lie between (A) and (C): only 900 ✓. No calculation needed.
+
+If instead only the frequency were raised at the same voltage: B falls to ⅔: eddy: 200 (stays, since ∝ V²). Hysteresis: $300\times1.5\times\left(\frac23\right)^{1.6} = 235$. Total 435: less than before!
+
+And only the voltage × 1.5 at 50 Hz: B would be 1.5 times: impossible: saturation.
+
+So with core losses first ask: what happens to B? Then to f.
+
+This is the idea of the test that separates the two: measure at several frequencies with V/f constant.
 
 ```remember
-**Hysteresis f, eddy f².**
+V/f constant: P_h **× k**, P_e **× k²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30869,13 +32739,37 @@ $450+450 = 900$. The great trap is (A): both with f.
 ', solution_md = '**Answer: (B) 900 W.**
 
 ### The idea
-With V/f fixed, B is fixed. Then hysteresis goes with f, eddy with f².
+Loss in the iron:
 
-### This question
-$450+450 = 900$. The great trap is (A): both with f.
+```formula
+hysteresis: $P_h = k_hfB^{1.6}V$, eddy currents: $P_e = k_ef^2B^2t^2V$
+```
+
+With $B \propto \dfrac Vf$: at the same V/f: $P_h \propto f$, $P_e \propto f^2$. And always: **$P_e \propto V^2$**, whatever the frequency.
+
+V/f constant: the flux density stays. Only the speed changes.
+
+### This question, step by step
+1. Hysteresis: $300\times1.5 = 450$ W (more rounds per second).
+2. Eddy: $200\times1.5^2 = 450$ W.
+3. Together: **900 W**, option **(B)**.
+
+### Why not the others
+- **(A) 750** takes 1.5 for both. **(C) 1125** takes 2.25 for both. This is the main trap: the two parts must be treated separately.
+- **(D) 500** no change.
+
+The answer must lie between (A) and (C): only 900 ✓. No calculation needed.
+
+If instead only the frequency were raised at the same voltage: B falls to ⅔: eddy: 200 (stays, since ∝ V²). Hysteresis: $300\times1.5\times\left(\frac23\right)^{1.6} = 235$. Total 435: less than before!
+
+And only the voltage × 1.5 at 50 Hz: B would be 1.5 times: impossible: saturation.
+
+So with core losses first ask: what happens to B? Then to f.
+
+This is the idea of the test that separates the two: measure at several frequencies with V/f constant.
 
 ```remember
-**Hysteresis f, eddy f².**
+V/f constant: P_h **× k**, P_e **× k²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30905,13 +32799,30 @@ $450+450 = 900$. The great trap is (A): both with f.
 ', '**Answer: (B) 60 W.**
 
 ### The idea
-Eddy ∝ (B·f)², and B·f is just V.
+Loss in the iron:
 
-### This question
-Same V: same loss. The great trap is (D): f², but B has fallen.
+```formula
+hysteresis: $P_h = k_hfB^{1.6}V$, eddy currents: $P_e = k_ef^2B^2t^2V$
+```
+
+With $B \propto \dfrac Vf$: at the same V/f: $P_h \propto f$, $P_e \propto f^2$. And always: **$P_e \propto V^2$**, whatever the frequency.
+
+### This question, step by step
+1. The voltage stays at 230 V.
+2. $P_e \propto V^2$: no f in it. So it stays: **60 W**, option **(B)**.
+
+### Why not the others
+- **(D) 86.4** multiplies by $1.2^2$: B would have to stay. This is the main trap. But at the same voltage and higher frequency B falls to $\dfrac{1}{1.2}$. Both effects cancel exactly.
+- **(C) 72** × 1.2. **(A) 50** ÷ 1.2.
+
+Why is it so? Eddy currents are driven by the voltage per turn, which is also induced in the iron. This voltage is the same whatever the frequency: the same V at the winding. So the same currents, the same heat. A resistor at 230 V also takes the same at 50 and 60 Hz.
+
+And the hysteresis? $f\cdot\left(\dfrac Vf\right)^{1.6} = V^{1.6}f^{-0.6}$: falls by 10%. So in total a transformer at 60 Hz has a bit less core loss.
+
+GATE has asked exactly this: two voltages and two frequencies, with the question for the eddy loss. Then only the voltages are needed: at 250 V: $60\times\left(\dfrac{250}{230}\right)^2$.
 
 ```remember
-**Eddy ∝ V², whatever f.**
+Eddy loss: only **V²** counts.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30919,13 +32830,30 @@ Same V: same loss. The great trap is (D): f², but B has fallen.
 ', solution_md = '**Answer: (B) 60 W.**
 
 ### The idea
-Eddy ∝ (B·f)², and B·f is just V.
+Loss in the iron:
 
-### This question
-Same V: same loss. The great trap is (D): f², but B has fallen.
+```formula
+hysteresis: $P_h = k_hfB^{1.6}V$, eddy currents: $P_e = k_ef^2B^2t^2V$
+```
+
+With $B \propto \dfrac Vf$: at the same V/f: $P_h \propto f$, $P_e \propto f^2$. And always: **$P_e \propto V^2$**, whatever the frequency.
+
+### This question, step by step
+1. The voltage stays at 230 V.
+2. $P_e \propto V^2$: no f in it. So it stays: **60 W**, option **(B)**.
+
+### Why not the others
+- **(D) 86.4** multiplies by $1.2^2$: B would have to stay. This is the main trap. But at the same voltage and higher frequency B falls to $\dfrac{1}{1.2}$. Both effects cancel exactly.
+- **(C) 72** × 1.2. **(A) 50** ÷ 1.2.
+
+Why is it so? Eddy currents are driven by the voltage per turn, which is also induced in the iron. This voltage is the same whatever the frequency: the same V at the winding. So the same currents, the same heat. A resistor at 230 V also takes the same at 50 and 60 Hz.
+
+And the hysteresis? $f\cdot\left(\dfrac Vf\right)^{1.6} = V^{1.6}f^{-0.6}$: falls by 10%. So in total a transformer at 60 Hz has a bit less core loss.
+
+GATE has asked exactly this: two voltages and two frequencies, with the question for the eddy loss. Then only the voltages are needed: at 250 V: $60\times\left(\dfrac{250}{230}\right)^2$.
 
 ```remember
-**Eddy ∝ V², whatever f.**
+Eddy loss: only **V²** counts.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -30955,13 +32883,31 @@ Same V: same loss. The great trap is (D): f², but B has fallen.
 ', '**Answer: (C) 40 W.**
 
 ### The idea
-Joules for each m³ and each turn of the loop, times both.
+Iron has a memory. Switch the current off, and some flux stays: the **residual** flux density $B_r$. To remove it one needs a reverse field: the **coercive** force $H_c$. If one goes round again and again, a loop appears. Its area is the energy that becomes heat in each round.
 
-### This question
-$400\cdot0.002\cdot50$. The great trap is (A): one cycle only.
+- **soft** (narrow loop): transformers, relays, motors
+- **hard** (wide loop): permanent magnets
+
+### This question, step by step
+1. In one round: $400\times0.002 = 0.8$ J.
+2. 50 rounds per second: $0.8\times50 = $ **40 W**, option **(C)**.
+
+### Why not the others
+- **(A) 0.8** forgets the frequency: this is joule per cycle, not watt. This is the main trap.
+- **(D) 400** only the area. **(B) 20** no.
+
+By units: $\dfrac{J}{m^3}\times m^3\times\dfrac1s = \dfrac Js = W$ ✓. If you write the units, nothing can be forgotten.
+
+Per kilogram: 0.002 m³ of iron weigh 15.6 kg: 2.6 W/kg. That is poor by today''s standard (below 1 W/kg together with eddy loss).
+
+At 60 Hz with the same B: 48 W.
+
+If the loop is given as a drawing in cm²: area on paper × scale of B × scale of H. This is asked in APSC: e.g. 1 cm = 200 A/m, 1 cm = 0.1 T: 1 cm² = 20 J/m³.
+
+The energy is lost even if the flux swings slowly: one round per hour also costs 0.8 J. Only the power gets smaller.
 
 ```remember
-**Loop area × volume × f.**
+Area × volume **× frequency**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -30969,13 +32915,31 @@ $400\cdot0.002\cdot50$. The great trap is (A): one cycle only.
 ', solution_md = '**Answer: (C) 40 W.**
 
 ### The idea
-Joules for each m³ and each turn of the loop, times both.
+Iron has a memory. Switch the current off, and some flux stays: the **residual** flux density $B_r$. To remove it one needs a reverse field: the **coercive** force $H_c$. If one goes round again and again, a loop appears. Its area is the energy that becomes heat in each round.
 
-### This question
-$400\cdot0.002\cdot50$. The great trap is (A): one cycle only.
+- **soft** (narrow loop): transformers, relays, motors
+- **hard** (wide loop): permanent magnets
+
+### This question, step by step
+1. In one round: $400\times0.002 = 0.8$ J.
+2. 50 rounds per second: $0.8\times50 = $ **40 W**, option **(C)**.
+
+### Why not the others
+- **(A) 0.8** forgets the frequency: this is joule per cycle, not watt. This is the main trap.
+- **(D) 400** only the area. **(B) 20** no.
+
+By units: $\dfrac{J}{m^3}\times m^3\times\dfrac1s = \dfrac Js = W$ ✓. If you write the units, nothing can be forgotten.
+
+Per kilogram: 0.002 m³ of iron weigh 15.6 kg: 2.6 W/kg. That is poor by today''s standard (below 1 W/kg together with eddy loss).
+
+At 60 Hz with the same B: 48 W.
+
+If the loop is given as a drawing in cm²: area on paper × scale of B × scale of H. This is asked in APSC: e.g. 1 cm = 200 A/m, 1 cm = 0.1 T: 1 cm² = 20 J/m³.
+
+The energy is lost even if the flux swings slowly: one round per hour also costs 0.8 J. Only the power gets smaller.
 
 ```remember
-**Loop area × volume × f.**
+Area × volume **× frequency**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31005,13 +32969,34 @@ $400\cdot0.002\cdot50$. The great trap is (A): one cycle only.
 ', '**Answer: (B) 360 W.**
 
 ### The idea
-Divide by f: hysteresis gives a fixed part, eddy a part that grows with f.
+Loss in the iron:
 
-### This question
-50 Hz: 12. 25 Hz: 9.6. Halving f removed 2.4, half of the eddy part 4.8. So hysteresis 7.2 per Hz: $7.2\cdot50 = 360$. The great trap is (C): 600 − 360.
+```formula
+hysteresis: $P_h = k_hfB^{1.6}V$, eddy currents: $P_e = k_ef^2B^2t^2V$
+```
+
+With $B \propto \dfrac Vf$: at the same V/f: $P_h \propto f$, $P_e \propto f^2$. And always: **$P_e \propto V^2$**, whatever the frequency.
+
+V/f constant: $P = Af + Cf^2$. Two measurements, two unknowns. Divide by f: then it is a straight line.
+
+### This question, step by step
+1. $\dfrac{600}{50} = 12$, $\dfrac{240}{25} = 9.6$.
+2. For 25 Hz more: 2.4 more. So the eddy part of $\dfrac Pf$ at 50 Hz is 4.8, at 25 Hz 2.4.
+3. The rest: $12 - 4.8 = 7.2$: hysteresis.
+4. $7.2\times50 = $ **360 W**, option **(B)**.
+
+### Why not the others
+- **(C) 240** is the **eddy** loss at 50 Hz. This is the main trap: by chance the same number as the total at 25 Hz.
+- **(A) 200** and **(D) 480** no.
+
+Test at 25 Hz: hysteresis half: 180. Eddy a quarter: 60. Total 240 ✓.
+
+A shortcut for half the frequency: x = hysteresis, y = eddy: $x + y = 600$, $\dfrac x2 + \dfrac y4 = 240$. Multiply the second by 4: $2x + y = 960$. Subtract: x = 360 ✓.
+
+If both were only hysteresis, half the frequency would give 300. Only eddy: 150. 240 lies nearer to 300: so hysteresis is the larger part ✓.
 
 ```remember
-**P/f = A + B·f: a straight line.**
+Half f: hysteresis **½**, eddy **¼**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'em1-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31019,13 +33004,34 @@ Divide by f: hysteresis gives a fixed part, eddy a part that grows with f.
 ', solution_md = '**Answer: (B) 360 W.**
 
 ### The idea
-Divide by f: hysteresis gives a fixed part, eddy a part that grows with f.
+Loss in the iron:
 
-### This question
-50 Hz: 12. 25 Hz: 9.6. Halving f removed 2.4, half of the eddy part 4.8. So hysteresis 7.2 per Hz: $7.2\cdot50 = 360$. The great trap is (C): 600 − 360.
+```formula
+hysteresis: $P_h = k_hfB^{1.6}V$, eddy currents: $P_e = k_ef^2B^2t^2V$
+```
+
+With $B \propto \dfrac Vf$: at the same V/f: $P_h \propto f$, $P_e \propto f^2$. And always: **$P_e \propto V^2$**, whatever the frequency.
+
+V/f constant: $P = Af + Cf^2$. Two measurements, two unknowns. Divide by f: then it is a straight line.
+
+### This question, step by step
+1. $\dfrac{600}{50} = 12$, $\dfrac{240}{25} = 9.6$.
+2. For 25 Hz more: 2.4 more. So the eddy part of $\dfrac Pf$ at 50 Hz is 4.8, at 25 Hz 2.4.
+3. The rest: $12 - 4.8 = 7.2$: hysteresis.
+4. $7.2\times50 = $ **360 W**, option **(B)**.
+
+### Why not the others
+- **(C) 240** is the **eddy** loss at 50 Hz. This is the main trap: by chance the same number as the total at 25 Hz.
+- **(A) 200** and **(D) 480** no.
+
+Test at 25 Hz: hysteresis half: 180. Eddy a quarter: 60. Total 240 ✓.
+
+A shortcut for half the frequency: x = hysteresis, y = eddy: $x + y = 600$, $\dfrac x2 + \dfrac y4 = 240$. Multiply the second by 4: $2x + y = 960$. Subtract: x = 360 ✓.
+
+If both were only hysteresis, half the frequency would give 300. Only eddy: 150. 240 lies nearer to 300: so hysteresis is the larger part ✓.
 
 ```remember
-**P/f = A + B·f: a straight line.**
+Half f: hysteresis **½**, eddy **¼**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'em1-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31055,13 +33061,27 @@ Divide by f: hysteresis gives a fixed part, eddy a part that grows with f.
 ', '**Answer: (C) is practically constant at all loads.**
 
 ### The idea
-The mains voltage fixes the flux. The load does not change it.
+Turned round: $B_m \propto \dfrac Vf$. The supply decides the flux, not the load. More volts or a lower frequency: more flux: danger of saturation.
 
-### This question
-Constant. The great trap is (A): copper loss.
+### This question, step by step
+1. Supply V and f fixed: the flux is fixed.
+2. Same flux: same core loss, whether nothing is connected or full load. **Constant**, option **(C)**.
+
+### Why not the others
+- **(A)** with the square of the load: the **copper** loss. This is the main trap.
+- **(D)** zero at no load: just the opposite: at no load it is the only loss.
+- **(B)** no.
+
+Why does a large secondary current not change the flux? It would weaken it. At once the back emf in the primary falls a little, and more primary current flows: exactly so much that the ampere-turns of the secondary are balanced. The flux stays.
+
+So a distribution transformer burns its core loss 24 hours a day, also at night: 200 W × 8760 h = 1750 units a year. That is why one builds them with a low core loss: best efficiency at half load. A power transformer in a station works mostly at full load: best efficiency there.
+
+The measurement: open-circuit test at rated voltage: the wattmeter shows the core loss.
+
+Best efficiency: when copper loss = core loss.
 
 ```remember
-**Core: day and night. Copper: with the load squared.**
+Core: **constant**. Copper: ∝ I².
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31069,13 +33089,27 @@ Constant. The great trap is (A): copper loss.
 ', solution_md = '**Answer: (C) is practically constant at all loads.**
 
 ### The idea
-The mains voltage fixes the flux. The load does not change it.
+Turned round: $B_m \propto \dfrac Vf$. The supply decides the flux, not the load. More volts or a lower frequency: more flux: danger of saturation.
 
-### This question
-Constant. The great trap is (A): copper loss.
+### This question, step by step
+1. Supply V and f fixed: the flux is fixed.
+2. Same flux: same core loss, whether nothing is connected or full load. **Constant**, option **(C)**.
+
+### Why not the others
+- **(A)** with the square of the load: the **copper** loss. This is the main trap.
+- **(D)** zero at no load: just the opposite: at no load it is the only loss.
+- **(B)** no.
+
+Why does a large secondary current not change the flux? It would weaken it. At once the back emf in the primary falls a little, and more primary current flows: exactly so much that the ampere-turns of the secondary are balanced. The flux stays.
+
+So a distribution transformer burns its core loss 24 hours a day, also at night: 200 W × 8760 h = 1750 units a year. That is why one builds them with a low core loss: best efficiency at half load. A power transformer in a station works mostly at full load: best efficiency there.
+
+The measurement: open-circuit test at rated voltage: the wattmeter shows the core loss.
+
+Best efficiency: when copper loss = core loss.
 
 ```remember
-**Core: day and night. Copper: with the load squared.**
+Core: **constant**. Copper: ∝ I².
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31105,13 +33139,32 @@ Constant. The great trap is (A): copper loss.
 ', '**Answer: (B) 60 V.**
 
 ### The idea
-A quarter of the turns, a quarter of the voltage.
+A transformer is two coils on one iron core. The ac in the first makes a flux that changes all the time. This flux passes through both coils. In each **single turn** it induces the same voltage. So the voltages stand in the ratio of the turns.
 
-### This question
-60. The great trap is (A): times 4.
+```formula
+$$\frac{V_1}{V_2} = \frac{N_1}{N_2},\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
+```
+
+### This question, step by step
+1. The secondary has a quarter of the turns.
+2. A quarter of the voltage: $\dfrac{240}{4} = $ **60 V**, option **(B)**.
+
+### Why not the others
+- **(A) 960** turns the ratio round. This is the main trap. Test: fewer turns, less voltage.
+- **(C) 120** halves. **(D) 24** a tenth.
+
+Volts per turn: $\dfrac{240}{400} = 0.6$. $100\times0.6 = 60$ ✓.
+
+With a load of 6 Ω: 10 A on the secondary, 2.5 A on the primary. Power 600 W on both sides ✓.
+
+If one used it the other way round, with 240 V on the 100 turns: 960 V on the other side: in theory. In practice the 100-turn winding is made for 60 V: at 240 V the flux would be four times: deep saturation: it burns. So a transformer may be used backwards only with the voltage that belongs to each winding.
+
+At 50 Hz the flux: $\dfrac{0.6}{222} = 2.7$ mWb.
+
+"Ideal": no losses, no leakage, no magnetising current.
 
 ```remember
-**V ∝ N.**
+More turns, **more volts**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31119,13 +33172,32 @@ A quarter of the turns, a quarter of the voltage.
 ', solution_md = '**Answer: (B) 60 V.**
 
 ### The idea
-A quarter of the turns, a quarter of the voltage.
+A transformer is two coils on one iron core. The ac in the first makes a flux that changes all the time. This flux passes through both coils. In each **single turn** it induces the same voltage. So the voltages stand in the ratio of the turns.
 
-### This question
-60. The great trap is (A): times 4.
+```formula
+$$\frac{V_1}{V_2} = \frac{N_1}{N_2},\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
+```
+
+### This question, step by step
+1. The secondary has a quarter of the turns.
+2. A quarter of the voltage: $\dfrac{240}{4} = $ **60 V**, option **(B)**.
+
+### Why not the others
+- **(A) 960** turns the ratio round. This is the main trap. Test: fewer turns, less voltage.
+- **(C) 120** halves. **(D) 24** a tenth.
+
+Volts per turn: $\dfrac{240}{400} = 0.6$. $100\times0.6 = 60$ ✓.
+
+With a load of 6 Ω: 10 A on the secondary, 2.5 A on the primary. Power 600 W on both sides ✓.
+
+If one used it the other way round, with 240 V on the 100 turns: 960 V on the other side: in theory. In practice the 100-turn winding is made for 60 V: at 240 V the flux would be four times: deep saturation: it burns. So a transformer may be used backwards only with the voltage that belongs to each winding.
+
+At 50 Hz the flux: $\dfrac{0.6}{222} = 2.7$ mWb.
+
+"Ideal": no losses, no leakage, no magnetising current.
 
 ```remember
-**V ∝ N.**
+More turns, **more volts**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31155,13 +33227,33 @@ A quarter of the turns, a quarter of the voltage.
 ', '**Answer: (C) 5 A.**
 
 ### The idea
-Ten times the voltage, a tenth of the current.
+A transformer is two coils on one iron core. The ac in the first makes a flux that changes all the time. This flux passes through both coils. In each **single turn** it induces the same voltage. So the voltages stand in the ratio of the turns.
 
-### This question
-$2200\cdot5 = 220\cdot50$ ✓. The great trap is (A).
+```formula
+$$\frac{V_1}{V_2} = \frac{N_1}{N_2},\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
+```
+
+Nothing gets lost: $V_1I_1 = V_2I_2$. Ten times the voltage, a tenth of the current.
+
+### This question, step by step
+1. $I_1 = 50\times\dfrac{220}{2200} = $ **5 A**, option **(C)**.
+
+### Why not the others
+- **(A) 500** goes the wrong way. This is the main trap. Test: high voltage = thin wire = small current.
+- **(B)** the same. **(D)** a hundredth.
+
+Power: $220\times50 = 11$ kVA, $2200\times5 = 11$ kVA ✓.
+
+By ampere-turns: $N_1I_1 = N_2I_2$: the two windings balance each other in the core. If the primary has 1000 turns: 5000 AT. The secondary 100 turns: 5000 AT ✓. So the flux is hardly touched by the load.
+
+Therefore both windings have about the same amount of copper: one many thin turns, the other few thick ones.
+
+In a real transformer a small magnetising current comes in addition (1 to 3%), 90° behind.
+
+A welding transformer: 230 V, 20 A → 30 V, 150 A.
 
 ```remember
-**High voltage, thin wire.**
+V up, **I down**: the product stays.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31169,13 +33261,33 @@ $2200\cdot5 = 220\cdot50$ ✓. The great trap is (A).
 ', solution_md = '**Answer: (C) 5 A.**
 
 ### The idea
-Ten times the voltage, a tenth of the current.
+A transformer is two coils on one iron core. The ac in the first makes a flux that changes all the time. This flux passes through both coils. In each **single turn** it induces the same voltage. So the voltages stand in the ratio of the turns.
 
-### This question
-$2200\cdot5 = 220\cdot50$ ✓. The great trap is (A).
+```formula
+$$\frac{V_1}{V_2} = \frac{N_1}{N_2},\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
+```
+
+Nothing gets lost: $V_1I_1 = V_2I_2$. Ten times the voltage, a tenth of the current.
+
+### This question, step by step
+1. $I_1 = 50\times\dfrac{220}{2200} = $ **5 A**, option **(C)**.
+
+### Why not the others
+- **(A) 500** goes the wrong way. This is the main trap. Test: high voltage = thin wire = small current.
+- **(B)** the same. **(D)** a hundredth.
+
+Power: $220\times50 = 11$ kVA, $2200\times5 = 11$ kVA ✓.
+
+By ampere-turns: $N_1I_1 = N_2I_2$: the two windings balance each other in the core. If the primary has 1000 turns: 5000 AT. The secondary 100 turns: 5000 AT ✓. So the flux is hardly touched by the load.
+
+Therefore both windings have about the same amount of copper: one many thin turns, the other few thick ones.
+
+In a real transformer a small magnetising current comes in addition (1 to 3%), 90° behind.
+
+A welding transformer: 230 V, 20 A → 30 V, 150 A.
 
 ```remember
-**High voltage, thin wire.**
+V up, **I down**: the product stays.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31205,13 +33317,33 @@ $2200\cdot5 = 220\cdot50$ ✓. The great trap is (A).
 ', '**Answer: (C) 90 Ω.**
 
 ### The idea
-Voltage three times, current a third: their ratio nine times.
+An impedance looks different through a transformer. Seen from the side with more turns it looks larger, by the **square** of the turns ratio: once for the voltage, once for the current.
 
-### This question
-$9\cdot10$. The great trap is (B): only three times.
+```formula
+$$Z'' = \left(\frac{N_1}{N_2}\right)^2Z$$
+```
+
+### This question, step by step
+1. $a = 3$, $a^2 = 9$.
+2. $9\times10 = $ **90 Ω**, option **(C)**.
+
+### Why not the others
+- **(B) 30** forgets the square. This is the main trap.
+- **(D) 1.11** divides: right if one looks from the other side.
+- **(A) 3.33** divides by 3.
+
+By steps with 90 V on the primary: secondary 30 V. $\dfrac{30}{10} = 3$ A. Primary: 1 A. $\dfrac{90}{1} = 90$ Ω ✓. The primary has three times the voltage and a third of the current: 9 times the resistance.
+
+The direction: seen from the side with **more** turns it looks **larger**.
+
+The same for L (× 9) and for ωL. For a **capacitance** it is the other way: C ÷ 9, because its reactance goes with 1/C.
+
+What is it good for? One draws the whole circuit on one side: the transformer disappears, and only ordinary resistors are left. At the end one goes back with voltages × 3 and currents ÷ 3.
+
+A joke of the electricians: "a transformer turns a kettle into a toaster".
 
 ```remember
-**R goes over with a².**
+Z × **a²**: larger on the side with more turns.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31219,13 +33351,33 @@ $9\cdot10$. The great trap is (B): only three times.
 ', solution_md = '**Answer: (C) 90 Ω.**
 
 ### The idea
-Voltage three times, current a third: their ratio nine times.
+An impedance looks different through a transformer. Seen from the side with more turns it looks larger, by the **square** of the turns ratio: once for the voltage, once for the current.
 
-### This question
-$9\cdot10$. The great trap is (B): only three times.
+```formula
+$$Z'' = \left(\frac{N_1}{N_2}\right)^2Z$$
+```
+
+### This question, step by step
+1. $a = 3$, $a^2 = 9$.
+2. $9\times10 = $ **90 Ω**, option **(C)**.
+
+### Why not the others
+- **(B) 30** forgets the square. This is the main trap.
+- **(D) 1.11** divides: right if one looks from the other side.
+- **(A) 3.33** divides by 3.
+
+By steps with 90 V on the primary: secondary 30 V. $\dfrac{30}{10} = 3$ A. Primary: 1 A. $\dfrac{90}{1} = 90$ Ω ✓. The primary has three times the voltage and a third of the current: 9 times the resistance.
+
+The direction: seen from the side with **more** turns it looks **larger**.
+
+The same for L (× 9) and for ωL. For a **capacitance** it is the other way: C ÷ 9, because its reactance goes with 1/C.
+
+What is it good for? One draws the whole circuit on one side: the transformer disappears, and only ordinary resistors are left. At the end one goes back with voltages × 3 and currents ÷ 3.
+
+A joke of the electricians: "a transformer turns a kettle into a toaster".
 
 ```remember
-**R goes over with a².**
+Z × **a²**: larger on the side with more turns.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31255,13 +33407,33 @@ $9\cdot10$. The great trap is (B): only three times.
 ', '**Answer: (B) 10 : 1.**
 
 ### The idea
-The speaker should look like 400 Ω.
+An impedance looks different through a transformer. Seen from the side with more turns it looks larger, by the **square** of the turns ratio: once for the voltage, once for the current.
 
-### This question
-$a^2 = 100$, $a = 10$. The great trap is (A): root forgotten.
+```formula
+$$Z'' = \left(\frac{N_1}{N_2}\right)^2Z$$
+```
+
+Most power goes over when the load looks as large as the inner resistance of the source. A 4 Ω loudspeaker at 400 Ω gets hardly anything. The transformer makes it look like 400 Ω.
+
+### This question, step by step
+1. $a^2\times4 = 400$.
+2. $a^2 = 100$, $a = $ **10 : 1**, option **(B)**.
+
+### Why not the others
+- **(A) 100 : 1** forgets the root. This is the main trap.
+- **(C) 1 : 10** the wrong way round.
+- **(D) 20 : 1** no.
+
+How much does it help? Source 40 V. Without: $\left(\dfrac{40}{404}\right)^2\times4 = 0.04$ W. With: $\dfrac{40^2}{4\times400} = 1$ W: 25 times more.
+
+That is why old valve radios had an output transformer: valves have thousands of ohms.
+
+Today''s transistor amplifiers have an inner resistance of a few hundredths of an ohm. There one does **not** match: one wants the full voltage at the speaker and little loss inside.
+
+In aerials and high-frequency lines matching is still necessary, there also to avoid reflections: a small transformer (balun) makes 75 Ω out of 300 Ω: ratio 2 : 1.
 
 ```remember
-**a = √(Rs/RL).**
+$a = \sqrt{\dfrac{R_{source}}{R_{load}}}$: do not forget the **root**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31269,13 +33441,33 @@ $a^2 = 100$, $a = 10$. The great trap is (A): root forgotten.
 ', solution_md = '**Answer: (B) 10 : 1.**
 
 ### The idea
-The speaker should look like 400 Ω.
+An impedance looks different through a transformer. Seen from the side with more turns it looks larger, by the **square** of the turns ratio: once for the voltage, once for the current.
 
-### This question
-$a^2 = 100$, $a = 10$. The great trap is (A): root forgotten.
+```formula
+$$Z'' = \left(\frac{N_1}{N_2}\right)^2Z$$
+```
+
+Most power goes over when the load looks as large as the inner resistance of the source. A 4 Ω loudspeaker at 400 Ω gets hardly anything. The transformer makes it look like 400 Ω.
+
+### This question, step by step
+1. $a^2\times4 = 400$.
+2. $a^2 = 100$, $a = $ **10 : 1**, option **(B)**.
+
+### Why not the others
+- **(A) 100 : 1** forgets the root. This is the main trap.
+- **(C) 1 : 10** the wrong way round.
+- **(D) 20 : 1** no.
+
+How much does it help? Source 40 V. Without: $\left(\dfrac{40}{404}\right)^2\times4 = 0.04$ W. With: $\dfrac{40^2}{4\times400} = 1$ W: 25 times more.
+
+That is why old valve radios had an output transformer: valves have thousands of ohms.
+
+Today''s transistor amplifiers have an inner resistance of a few hundredths of an ohm. There one does **not** match: one wants the full voltage at the speaker and little loss inside.
+
+In aerials and high-frequency lines matching is still necessary, there also to avoid reflections: a small transformer (balun) makes 75 Ω out of 300 Ω: ratio 2 : 1.
 
 ```remember
-**a = √(Rs/RL).**
+$a = \sqrt{\dfrac{R_{source}}{R_{load}}}$: do not forget the **root**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31305,13 +33497,37 @@ $a^2 = 100$, $a = 10$. The great trap is (A): root forgotten.
 ', '**Answer: (B) the core has infinite permeability (zero reluctance).**
 
 ### The idea
-A way without hindrance needs no push.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-Option (B). The great trap: the others are also true of an ideal one, but do not cause this.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+To set up the flux one needs ampere-turns: $NI = \Phi S$. If the iron were endlessly good (µ = ∞), S would be 0. Then no current is needed.
+
+### This question, step by step
+1. Magnetising current 0 because of **infinite permeability**, option **(B)**.
+
+### Why not the others
+- **(D)** no core loss: this is the main trap: it makes the other part of the no-load current zero (the active part $I_c$), not the magnetising part $I_m$.
+- **(A)** no copper loss: no voltage drop.
+- **(C)** no leakage: no leakage reactance.
+
+All four are true for the ideal transformer. But each has its own consequence:
+
+| ideal property | then |
+|---|---|
+| R = 0 | no copper loss |
+| no leakage | X = 0 |
+| **µ = ∞** | **I_m = 0** |
+| no hysteresis, no eddy | I_c = 0, R_c = ∞ |
+
+In the equivalent circuit: the series parts become wires, the parallel parts vanish.
+
+In a real transformer: I_m about 1 to 3% of the full current: 90° behind. With an air gap in the core it would be 20 times larger. Small transformers have up to 20%.
 
 ```remember
-**I_m = Φ·S/N.**
+µ = ∞ → S = 0 → **I_m = 0**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31319,13 +33535,37 @@ Option (B). The great trap: the others are also true of an ideal one, but do not
 ', solution_md = '**Answer: (B) the core has infinite permeability (zero reluctance).**
 
 ### The idea
-A way without hindrance needs no push.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-Option (B). The great trap: the others are also true of an ideal one, but do not cause this.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+To set up the flux one needs ampere-turns: $NI = \Phi S$. If the iron were endlessly good (µ = ∞), S would be 0. Then no current is needed.
+
+### This question, step by step
+1. Magnetising current 0 because of **infinite permeability**, option **(B)**.
+
+### Why not the others
+- **(D)** no core loss: this is the main trap: it makes the other part of the no-load current zero (the active part $I_c$), not the magnetising part $I_m$.
+- **(A)** no copper loss: no voltage drop.
+- **(C)** no leakage: no leakage reactance.
+
+All four are true for the ideal transformer. But each has its own consequence:
+
+| ideal property | then |
+|---|---|
+| R = 0 | no copper loss |
+| no leakage | X = 0 |
+| **µ = ∞** | **I_m = 0** |
+| no hysteresis, no eddy | I_c = 0, R_c = ∞ |
+
+In the equivalent circuit: the series parts become wires, the parallel parts vanish.
+
+In a real transformer: I_m about 1 to 3% of the full current: 90° behind. With an air gap in the core it would be 20 times larger. Small transformers have up to 20%.
 
 ```remember
-**I_m = Φ·S/N.**
+µ = ∞ → S = 0 → **I_m = 0**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31355,13 +33595,30 @@ Option (B). The great trap: the others are also true of an ideal one, but do not
 ', '**Answer: (C) 1000.**
 
 ### The idea
-Compare with what air would give.
+H is the **effort** (how many ampere-turns per metre), B is the **result** (how much flux per square metre). The material decides how much result one gets for the effort:
 
-### This question
-Air: $500\cdot1.256\cdot10^{-6} = 0.628$ **mT**. A thousand times that. The great trap is (D): B/H read off.
+```formula
+$$B = \mu_0\mu_rH,\qquad \mu_0 = 4\pi\times10^{-7}\text{ H/m}$$
+```
+
+### This question, step by step
+1. In air 500 A/m would give: $4\pi\times10^{-7}\times500 = 6.28\times10^{-4}$ T.
+2. Here it is 0.628 T: $\dfrac{0.628}{6.28\times10^{-4}} = $ **1000** times as much. Option **(C)**.
+
+### Why not the others
+- **(D) 1256** is $\dfrac{B}{H} = 1.256\times10^{-3}$: the absolute permeability, with a shifted point. This is the main trap.
+- **(A)** and **(B)** slips.
+
+0.628 = 0.2π: the examiner lets π cancel. If you see 0.628, 1.256, 0.314 or 3.14 in magnetic tasks, look for the π and do not reach for the calculator.
+
+So µ_r answers the question: "how many times better than air?" For good transformer steel up to 40 000 at its best point, for Mumetal 100 000.
+
+It is no constant: at small H it is lower, then it rises, then falls because of saturation. At 2 T it is only about 50. So each value holds for just one working point.
+
+What would 1000 A/m give? Not surely 1.256 T: perhaps less, if the iron is getting full.
 
 ```remember
-**µᵣ: how many times better than air.**
+µ_r = B in iron ÷ B in **air** at the same H.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31369,13 +33626,30 @@ Air: $500\cdot1.256\cdot10^{-6} = 0.628$ **mT**. A thousand times that. The grea
 ', solution_md = '**Answer: (C) 1000.**
 
 ### The idea
-Compare with what air would give.
+H is the **effort** (how many ampere-turns per metre), B is the **result** (how much flux per square metre). The material decides how much result one gets for the effort:
 
-### This question
-Air: $500\cdot1.256\cdot10^{-6} = 0.628$ **mT**. A thousand times that. The great trap is (D): B/H read off.
+```formula
+$$B = \mu_0\mu_rH,\qquad \mu_0 = 4\pi\times10^{-7}\text{ H/m}$$
+```
+
+### This question, step by step
+1. In air 500 A/m would give: $4\pi\times10^{-7}\times500 = 6.28\times10^{-4}$ T.
+2. Here it is 0.628 T: $\dfrac{0.628}{6.28\times10^{-4}} = $ **1000** times as much. Option **(C)**.
+
+### Why not the others
+- **(D) 1256** is $\dfrac{B}{H} = 1.256\times10^{-3}$: the absolute permeability, with a shifted point. This is the main trap.
+- **(A)** and **(B)** slips.
+
+0.628 = 0.2π: the examiner lets π cancel. If you see 0.628, 1.256, 0.314 or 3.14 in magnetic tasks, look for the π and do not reach for the calculator.
+
+So µ_r answers the question: "how many times better than air?" For good transformer steel up to 40 000 at its best point, for Mumetal 100 000.
+
+It is no constant: at small H it is lower, then it rises, then falls because of saturation. At 2 T it is only about 50. So each value holds for just one working point.
+
+What would 1000 A/m give? Not surely 1.256 T: perhaps less, if the iron is getting full.
 
 ```remember
-**µᵣ: how many times better than air.**
+µ_r = B in iron ÷ B in **air** at the same H.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31405,13 +33679,39 @@ Air: $500\cdot1.256\cdot10^{-6} = 0.628$ **mT**. A thousand times that. The grea
 ', '**Answer: (B) a pure number with no unit.**
 
 ### The idea
-"Relative": compared with air. Units cancel.
+H is the **effort** (how many ampere-turns per metre), B is the **result** (how much flux per square metre). The material decides how much result one gets for the effort:
 
-### This question
-A number. The great trap is (A): that is µ itself.
+```formula
+$$B = \mu_0\mu_rH,\qquad \mu_0 = 4\pi\times10^{-7}\text{ H/m}$$
+```
+
+"Relative" means compared with something: how many times better than empty space?
+
+```formula
+$$\mu_r = \frac{\mu}{\mu_0}$$
+```
+
+### This question, step by step
+1. H/m ÷ H/m: the units cancel: **no unit**, option **(B)**.
+
+### Why not the others
+- **(A)** H/m is the **absolute** permeability µ. This is the main trap.
+- **(C)** tesla: B. **(D)** A/m: H.
+
+Like "twice as tall": no metres.
+
+In the same way: relative permittivity ε_r, slip, power factor, efficiency, per-unit values: all without unit, because they compare two equal things.
+
+From µ to µ_r in the example: µ = 0.00126 H/m: divided by µ₀: 1000.
+
+Susceptibility χ = µ_r − 1: also no unit: "how much **more** than empty space".
+
+Values: air 1.0000004, copper 0.99999, iron 1000 to 10 000.
+
+Why does one use µ_r at all? Because 5000 is easier to keep than 0.00628 H/m, and one sees at once what it is good for.
 
 ```remember
-**Relative = ratio.**
+**Relative** = a ratio = no unit.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31419,13 +33719,39 @@ A number. The great trap is (A): that is µ itself.
 ', solution_md = '**Answer: (B) a pure number with no unit.**
 
 ### The idea
-"Relative": compared with air. Units cancel.
+H is the **effort** (how many ampere-turns per metre), B is the **result** (how much flux per square metre). The material decides how much result one gets for the effort:
 
-### This question
-A number. The great trap is (A): that is µ itself.
+```formula
+$$B = \mu_0\mu_rH,\qquad \mu_0 = 4\pi\times10^{-7}\text{ H/m}$$
+```
+
+"Relative" means compared with something: how many times better than empty space?
+
+```formula
+$$\mu_r = \frac{\mu}{\mu_0}$$
+```
+
+### This question, step by step
+1. H/m ÷ H/m: the units cancel: **no unit**, option **(B)**.
+
+### Why not the others
+- **(A)** H/m is the **absolute** permeability µ. This is the main trap.
+- **(C)** tesla: B. **(D)** A/m: H.
+
+Like "twice as tall": no metres.
+
+In the same way: relative permittivity ε_r, slip, power factor, efficiency, per-unit values: all without unit, because they compare two equal things.
+
+From µ to µ_r in the example: µ = 0.00126 H/m: divided by µ₀: 1000.
+
+Susceptibility χ = µ_r − 1: also no unit: "how much **more** than empty space".
+
+Values: air 1.0000004, copper 0.99999, iron 1000 to 10 000.
+
+Why does one use µ_r at all? Because 5000 is easier to keep than 0.00628 H/m, and one sees at once what it is good for.
 
 ```remember
-**Relative = ratio.**
+**Relative** = a ratio = no unit.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31455,13 +33781,31 @@ A number. The great trap is (A): that is µ itself.
 ', '**Answer: (C) form closed loops and never cross one another.**
 
 ### The idea
-There is no beginning, as no single N pole exists. And two lines at one point would mean two directions there.
+Lines of force are only an aid for drawing: they show the direction in which a small compass needle would point. Outside a magnet from N to S, inside from S back to N.
 
-### This question
-Option (C). The great trap is (A).
+### This question, step by step
+1. So each line is **closed**.
+2. If two crossed, the needle would have to point in two directions at one place: impossible: they **never cross**.
+3. Option **(C)**.
+
+### Why not the others
+- **(A)** from S to N outside: wrong direction. This is the main trap: inside it is S to N, outside N to S.
+- **(B)** crossing: no.
+- **(D)** they pass through the magnet too.
+
+Difference from the electric field: electric lines begin at plus charges and end at minus charges. Magnetic ones have no beginning: there are no single magnetic poles. Break a magnet in two: two whole magnets. In formula: $\nabla\cdot\vec B = 0$.
+
+More properties:
+
+- close together: strong field
+- like rubber bands: they want to be short (N and S attract)
+- they push each other away sideways (N and N repel)
+- they prefer iron: the easier way
+
+With these one can explain nearly every force on a magnet or a wire.
 
 ```remember
-**Outside N → S, inside S → N.**
+Closed, never crossing. Outside **N → S**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31469,13 +33813,31 @@ Option (C). The great trap is (A).
 ', solution_md = '**Answer: (C) form closed loops and never cross one another.**
 
 ### The idea
-There is no beginning, as no single N pole exists. And two lines at one point would mean two directions there.
+Lines of force are only an aid for drawing: they show the direction in which a small compass needle would point. Outside a magnet from N to S, inside from S back to N.
 
-### This question
-Option (C). The great trap is (A).
+### This question, step by step
+1. So each line is **closed**.
+2. If two crossed, the needle would have to point in two directions at one place: impossible: they **never cross**.
+3. Option **(C)**.
+
+### Why not the others
+- **(A)** from S to N outside: wrong direction. This is the main trap: inside it is S to N, outside N to S.
+- **(B)** crossing: no.
+- **(D)** they pass through the magnet too.
+
+Difference from the electric field: electric lines begin at plus charges and end at minus charges. Magnetic ones have no beginning: there are no single magnetic poles. Break a magnet in two: two whole magnets. In formula: $\nabla\cdot\vec B = 0$.
+
+More properties:
+
+- close together: strong field
+- like rubber bands: they want to be short (N and S attract)
+- they push each other away sideways (N and N repel)
+- they prefer iron: the easier way
+
+With these one can explain nearly every force on a magnet or a wire.
 
 ```remember
-**Outside N → S, inside S → N.**
+Closed, never crossing. Outside **N → S**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31505,13 +33867,33 @@ Option (C). The great trap is (A).
 ', '**Answer: (B) 2 mWb.**
 
 ### The idea
-Push over hindrance.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-$\dfrac{400}{2\cdot10^5} = 2\cdot10^{-3}$. The great trap is (D): multiplied.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+### This question, step by step
+1. MMF: $400\times1 = 400$ AT.
+2. $\Phi = \dfrac{400}{2\times10^5} = 2\times10^{-3}$ Wb = **2 mWb**, option **(B)**.
+
+### Why not the others
+- **(A) 0.5** turns the division round. This is the main trap.
+- **(D) 80** multiplies. 80 Wb would be more than in any machine on earth.
+- **(C) 5** slip.
+
+Like I = V/R.
+
+Then: inductance: $\dfrac{N\Phi}{I} = 400\times0.002 = 0.8$ H. Test: $\dfrac{N^2}{S} = \dfrac{160\,000}{2\times10^5} = 0.8$ ✓. Energy: $\frac12\times0.8\times1 = 0.4$ J.
+
+If the ring has 20 cm²: B = 1 T: the iron is well used.
+
+Which current is needed for 3 mWb? 1.5 A, if the reluctance stays the same. At 1.5 T this is no longer sure.
+
+If a slit of 1 mm is sawn into the ring: additional reluctance $\dfrac{0.001}{4\pi\times10^{-7}\times0.002} = 4\times10^5$: total 6: the flux falls to a third.
 
 ```remember
-**Φ = NI/S.**
+**Φ = NI/S**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31519,13 +33901,33 @@ $\dfrac{400}{2\cdot10^5} = 2\cdot10^{-3}$. The great trap is (D): multiplied.
 ', solution_md = '**Answer: (B) 2 mWb.**
 
 ### The idea
-Push over hindrance.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-$\dfrac{400}{2\cdot10^5} = 2\cdot10^{-3}$. The great trap is (D): multiplied.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+### This question, step by step
+1. MMF: $400\times1 = 400$ AT.
+2. $\Phi = \dfrac{400}{2\times10^5} = 2\times10^{-3}$ Wb = **2 mWb**, option **(B)**.
+
+### Why not the others
+- **(A) 0.5** turns the division round. This is the main trap.
+- **(D) 80** multiplies. 80 Wb would be more than in any machine on earth.
+- **(C) 5** slip.
+
+Like I = V/R.
+
+Then: inductance: $\dfrac{N\Phi}{I} = 400\times0.002 = 0.8$ H. Test: $\dfrac{N^2}{S} = \dfrac{160\,000}{2\times10^5} = 0.8$ ✓. Energy: $\frac12\times0.8\times1 = 0.4$ J.
+
+If the ring has 20 cm²: B = 1 T: the iron is well used.
+
+Which current is needed for 3 mWb? 1.5 A, if the reluctance stays the same. At 1.5 T this is no longer sure.
+
+If a slit of 1 mm is sawn into the ring: additional reluctance $\dfrac{0.001}{4\pi\times10^{-7}\times0.002} = 4\times10^5$: total 6: the flux falls to a third.
 
 ```remember
-**Φ = NI/S.**
+**Φ = NI/S**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31555,13 +33957,29 @@ $\dfrac{400}{2\cdot10^5} = 2\cdot10^{-3}$. The great trap is (D): multiplied.
 ', '**Answer: (C) 1000 AT.**
 
 ### The idea
-In series: add the reluctances.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-$10^{-3}\cdot10^6 = 1000$. The great trap is (B): only the gap.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+### This question, step by step
+1. Series: $1\times10^5 + 9\times10^5 = 10^6$.
+2. $F = 10^{-3}\times10^6 = $ **1000 AT**, option **(C)**.
+
+### Why not the others
+- **(B) 900** only the gap. This is the main trap.
+- **(A) 100** only the iron.
+- **(D) 90** the two in parallel: $0.9\times10^5$.
+
+So 90% of the effort is spent in the gap. If the gap could be halved, 550 AT would be enough: nearly half of the current, so a quarter of the heat in the coil.
+
+Why does one put gaps into coils on purpose then? Because the gap makes the whole thing **linear**: its reluctance does not change with saturation. And it stores the energy: 90% of it sits in the gap. In a choke for a power supply this is wanted. In a transformer not: it should store as little as possible.
+
+In a relay: with the armature open the gap is large: a high current is needed. When it is closed, a small one is enough to hold it. That is why relays pull in at 8 V and let go only at 3 V.
 
 ```remember
-**The small gap needs 90%.**
+Add first, **then** times flux.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-062', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31569,13 +33987,29 @@ $10^{-3}\cdot10^6 = 1000$. The great trap is (B): only the gap.
 ', solution_md = '**Answer: (C) 1000 AT.**
 
 ### The idea
-In series: add the reluctances.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-$10^{-3}\cdot10^6 = 1000$. The great trap is (B): only the gap.
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+### This question, step by step
+1. Series: $1\times10^5 + 9\times10^5 = 10^6$.
+2. $F = 10^{-3}\times10^6 = $ **1000 AT**, option **(C)**.
+
+### Why not the others
+- **(B) 900** only the gap. This is the main trap.
+- **(A) 100** only the iron.
+- **(D) 90** the two in parallel: $0.9\times10^5$.
+
+So 90% of the effort is spent in the gap. If the gap could be halved, 550 AT would be enough: nearly half of the current, so a quarter of the heat in the coil.
+
+Why does one put gaps into coils on purpose then? Because the gap makes the whole thing **linear**: its reluctance does not change with saturation. And it stores the energy: 90% of it sits in the gap. In a choke for a power supply this is wanted. In a transformer not: it should store as little as possible.
+
+In a relay: with the armature open the gap is large: a high current is needed. When it is closed, a small one is enough to hold it. That is why relays pull in at 8 V and let go only at 3 V.
 
 ```remember
-**The small gap needs 90%.**
+Add first, **then** times flux.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31605,13 +34039,38 @@ $10^{-3}\cdot10^6 = 1000$. The great trap is (B): only the gap.
 ', '**Answer: (B) Once flux is set up, no energy is needed to keep it, unlike current in a resistive circuit.**
 
 ### The idea
-A permanent magnet holds its flux for years without a battery.
+Compare a magnetic circuit with a water pipe or an electric circuit:
 
-### This question
-Option (B). The great trap is (A): the coil''s heat is from its wire, not from the flux.
+| magnetic | unit | electric |
+|---|---|---|
+| MMF F = NI | ampere-turn | EMF |
+| flux Φ | weber (Wb) | current |
+| flux density B = Φ/A | tesla = Wb/m² | current per area |
+| field strength H = NI/l | A/m | volt per metre |
+| reluctance S | AT/Wb | resistance |
+| permeability µ | H/m | conductivity |
+
+The two circuits look alike in the formulas. But the physics is different.
+
+### This question, step by step
+1. A current in a resistor makes heat all the time. A steady flux does not: a permanent magnet holds a note on the fridge for years without a battery.
+2. Option **(B)**.
+
+### Why not the others
+- **(A)** the main trap: an electromagnet does need power. But this goes into the **copper** (I²R), not into the flux. With a superconducting coil nothing is needed.
+- **(C)** the reluctance of iron changes with saturation.
+- **(D)** there is no magnetic insulator.
+
+When does one need energy for the flux? While it is being **built up**: $\frac12LI^2$. When it is taken down, one gets it back (minus hysteresis).
+
+With **alternating** flux there is a loss in the iron all the time: hysteresis and eddy currents. But this is because it changes.
+
+An everyday comparison: to lift a stone onto a shelf costs work. That it lies there, costs nothing.
+
+These four differences are a favourite of the short questions in APSC.
 
 ```remember
-**Flux stands, current flows.**
+Steady flux: **no energy needed**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-063', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31619,13 +34078,38 @@ Option (B). The great trap is (A): the coil''s heat is from its wire, not from t
 ', solution_md = '**Answer: (B) Once flux is set up, no energy is needed to keep it, unlike current in a resistive circuit.**
 
 ### The idea
-A permanent magnet holds its flux for years without a battery.
+Compare a magnetic circuit with a water pipe or an electric circuit:
 
-### This question
-Option (B). The great trap is (A): the coil''s heat is from its wire, not from the flux.
+| magnetic | unit | electric |
+|---|---|---|
+| MMF F = NI | ampere-turn | EMF |
+| flux Φ | weber (Wb) | current |
+| flux density B = Φ/A | tesla = Wb/m² | current per area |
+| field strength H = NI/l | A/m | volt per metre |
+| reluctance S | AT/Wb | resistance |
+| permeability µ | H/m | conductivity |
+
+The two circuits look alike in the formulas. But the physics is different.
+
+### This question, step by step
+1. A current in a resistor makes heat all the time. A steady flux does not: a permanent magnet holds a note on the fridge for years without a battery.
+2. Option **(B)**.
+
+### Why not the others
+- **(A)** the main trap: an electromagnet does need power. But this goes into the **copper** (I²R), not into the flux. With a superconducting coil nothing is needed.
+- **(C)** the reluctance of iron changes with saturation.
+- **(D)** there is no magnetic insulator.
+
+When does one need energy for the flux? While it is being **built up**: $\frac12LI^2$. When it is taken down, one gets it back (minus hysteresis).
+
+With **alternating** flux there is a loss in the iron all the time: hysteresis and eddy currents. But this is because it changes.
+
+An everyday comparison: to lift a stone onto a shelf costs work. That it lies there, costs nothing.
+
+These four differences are a favourite of the short questions in APSC.
 
 ```remember
-**Flux stands, current flows.**
+Steady flux: **no energy needed**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31655,13 +34139,37 @@ Option (B). The great trap is (A): the coil''s heat is from its wire, not from t
 ', '**Answer: (B) permeance.**
 
 ### The idea
-How well it lets flux through, as conductance does for current.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-Permeance. The great trap is (A): **permittivity** is electric (ε).
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+Electric: resistance and conductance. Magnetic: reluctance and **permeance**. One says how hard, the other how easy.
+
+```formula
+$$P = \frac1S = \frac{\mu A}{l}$$
+```
+
+### This question, step by step
+1. Reciprocal of reluctance: **permeance**, option **(B)**.
+
+### Why not the others
+- **(A)** permittivity: electric (ε). This is the main trap: it sounds alike. So does perme**ability**: a property of the material.
+- **(C)** retentivity: flux that remains.
+- **(D)** susceptibility: how easily a material becomes magnetic.
+
+Keep the endings apart:
+
+- **-ance**: of a **piece** (depends on its size): resistance, conductance, reluctance, permeance, inductance
+- **-ivity**, **-ability**: of the **material**: resistivity, conductivity, permeability
+
+Unit: Wb/AT = henry. And indeed $L = N^2P$: the inductance of a single turn is the permeance. Makers of ferrite cores print this value as $A_L$ in nH per turn²: with $A_L = 1000$ nH and 100 turns: 10 mH.
+
+In parallel ways the permeances add.
 
 ```remember
-**Permeance = 1/S.**
+1/reluctance = **permeance** (piece). Permeability = material.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-064', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31669,13 +34177,37 @@ Permeance. The great trap is (A): **permittivity** is electric (ε).
 ', solution_md = '**Answer: (B) permeance.**
 
 ### The idea
-How well it lets flux through, as conductance does for current.
+**Reluctance** is the resistance of the way for the flux: long and thin is hard, good iron is easy.
 
-### This question
-Permeance. The great trap is (A): **permittivity** is electric (ε).
+```formula
+$$S = \frac{l}{\mu_0\mu_rA},\qquad \Phi = \frac{NI}{S}$$
+```
+
+Electric: resistance and conductance. Magnetic: reluctance and **permeance**. One says how hard, the other how easy.
+
+```formula
+$$P = \frac1S = \frac{\mu A}{l}$$
+```
+
+### This question, step by step
+1. Reciprocal of reluctance: **permeance**, option **(B)**.
+
+### Why not the others
+- **(A)** permittivity: electric (ε). This is the main trap: it sounds alike. So does perme**ability**: a property of the material.
+- **(C)** retentivity: flux that remains.
+- **(D)** susceptibility: how easily a material becomes magnetic.
+
+Keep the endings apart:
+
+- **-ance**: of a **piece** (depends on its size): resistance, conductance, reluctance, permeance, inductance
+- **-ivity**, **-ability**: of the **material**: resistivity, conductivity, permeability
+
+Unit: Wb/AT = henry. And indeed $L = N^2P$: the inductance of a single turn is the permeance. Makers of ferrite cores print this value as $A_L$ in nH per turn²: with $A_L = 1000$ nH and 100 turns: 10 mH.
+
+In parallel ways the permeances add.
 
 ```remember
-**Permeance = 1/S.**
+1/reluctance = **permeance** (piece). Permeability = material.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31705,13 +34237,31 @@ Permeance. The great trap is (A): **permittivity** is electric (ε).
 ', '**Answer: (B) coercive force (coercivity).**
 
 ### The idea
-The backward push that brings B down to 0.
+Iron has a memory. Switch the current off, and some flux stays: the **residual** flux density $B_r$. To remove it one needs a reverse field: the **coercive** force $H_c$. If one goes round again and again, a loop appears. Its area is the energy that becomes heat in each round.
 
-### This question
-Coercive. The great trap is (A): what was left before.
+- **soft** (narrow loop): transformers, relays, motors
+- **hard** (wide loop): permanent magnets
+
+### This question, step by step
+1. Reverse H, until B is zero: **coercive force**, option **(B)**.
+
+### Why not the others
+- **(A)** retentivity: the B that is left at H = 0. This is the main trap.
+- **(C)** reluctance: resistance for flux.
+- **(D)** saturation: iron is full.
+
+"Coerce" means to force: one has to force the iron to forget.
+
+On the loop: the cut with the horizontal axis.
+
+Values: Permalloy 1 A/m, transformer steel 10 to 50, soft iron 100, Alnico 50 000, neodymium 1 000 000 A/m. A difference of a million between soft and hard!
+
+Is the iron really without magnetism at this point? Only while the reverse field is on. If one switches it off, B jumps back to a small positive value. To remove it completely one sends an alternating current that slowly gets smaller: the loops shrink to zero. Old TV sets did that at each start ("degauss").
+
+So: $B_r$ says how strong a magnet is, $H_c$ how well it defends itself.
 
 ```remember
-**Retentivity on the B axis, coercivity on the H axis.**
+Reverse H for B = 0: **coercivity**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-065', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31719,13 +34269,31 @@ Coercive. The great trap is (A): what was left before.
 ', solution_md = '**Answer: (B) coercive force (coercivity).**
 
 ### The idea
-The backward push that brings B down to 0.
+Iron has a memory. Switch the current off, and some flux stays: the **residual** flux density $B_r$. To remove it one needs a reverse field: the **coercive** force $H_c$. If one goes round again and again, a loop appears. Its area is the energy that becomes heat in each round.
 
-### This question
-Coercive. The great trap is (A): what was left before.
+- **soft** (narrow loop): transformers, relays, motors
+- **hard** (wide loop): permanent magnets
+
+### This question, step by step
+1. Reverse H, until B is zero: **coercive force**, option **(B)**.
+
+### Why not the others
+- **(A)** retentivity: the B that is left at H = 0. This is the main trap.
+- **(C)** reluctance: resistance for flux.
+- **(D)** saturation: iron is full.
+
+"Coerce" means to force: one has to force the iron to forget.
+
+On the loop: the cut with the horizontal axis.
+
+Values: Permalloy 1 A/m, transformer steel 10 to 50, soft iron 100, Alnico 50 000, neodymium 1 000 000 A/m. A difference of a million between soft and hard!
+
+Is the iron really without magnetism at this point? Only while the reverse field is on. If one switches it off, B jumps back to a small positive value. To remove it completely one sends an alternating current that slowly gets smaller: the loops shrink to zero. Old TV sets did that at each start ("degauss").
+
+So: $B_r$ says how strong a magnet is, $H_c$ how well it defends itself.
 
 ```remember
-**Retentivity on the B axis, coercivity on the H axis.**
+Reverse H for B = 0: **coercivity**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-065', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31755,13 +34323,30 @@ Coercive. The great trap is (A): what was left before.
 ', '**Answer: (B) high retentivity and high coercivity.**
 
 ### The idea
-Strong, and hard to spoil.
+Iron has a memory. Switch the current off, and some flux stays: the **residual** flux density $B_r$. To remove it one needs a reverse field: the **coercive** force $H_c$. If one goes round again and again, a loop appears. Its area is the energy that becomes heat in each round.
 
-### This question
-Both high. The great trap is (C): strong, but soon gone.
+- **soft** (narrow loop): transformers, relays, motors
+- **hard** (wide loop): permanent magnets
+
+A good permanent magnet needs two things:
+
+- much flux that stays: high **retentivity**: strong
+- it must not be disturbed by other fields, blows or heat: high **coercivity**: stubborn
+
+### This question, step by step
+1. **Both high**, option **(B)**.
+
+### Why not the others
+- **(C)** high retentivity, low coercivity: soft iron. This is the main trap: it keeps much at first, but the slightest reverse field (even its own!) takes it away. Good for an electromagnet.
+- **(A)** both low: useless.
+- **(D)** narrow loop: transformer.
+
+Its own field? A short magnet has free poles at its ends: they make a field inside against the magnetisation. So a magnet tries to demagnetise itself. The shorter it is, the more. That is why old steel magnets had to be long or bent to a horseshoe, with a piece of iron (keeper) across the ends. Neodymium does not need this: it can be a thin disc.
+
+The best single number: $(BH)_{max}$, the largest rectangle in the second quadrant.
 
 ```remember
-**Permanent: strong and stubborn.**
+Magnet: **B_r high and H_c high**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-066', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31769,13 +34354,30 @@ Both high. The great trap is (C): strong, but soon gone.
 ', solution_md = '**Answer: (B) high retentivity and high coercivity.**
 
 ### The idea
-Strong, and hard to spoil.
+Iron has a memory. Switch the current off, and some flux stays: the **residual** flux density $B_r$. To remove it one needs a reverse field: the **coercive** force $H_c$. If one goes round again and again, a loop appears. Its area is the energy that becomes heat in each round.
 
-### This question
-Both high. The great trap is (C): strong, but soon gone.
+- **soft** (narrow loop): transformers, relays, motors
+- **hard** (wide loop): permanent magnets
+
+A good permanent magnet needs two things:
+
+- much flux that stays: high **retentivity**: strong
+- it must not be disturbed by other fields, blows or heat: high **coercivity**: stubborn
+
+### This question, step by step
+1. **Both high**, option **(B)**.
+
+### Why not the others
+- **(C)** high retentivity, low coercivity: soft iron. This is the main trap: it keeps much at first, but the slightest reverse field (even its own!) takes it away. Good for an electromagnet.
+- **(A)** both low: useless.
+- **(D)** narrow loop: transformer.
+
+Its own field? A short magnet has free poles at its ends: they make a field inside against the magnetisation. So a magnet tries to demagnetise itself. The shorter it is, the more. That is why old steel magnets had to be long or bent to a horseshoe, with a piece of iron (keeper) across the ends. Neodymium does not need this: it can be a thin disc.
+
+The best single number: $(BH)_{max}$, the largest rectangle in the second quadrant.
 
 ```remember
-**Permanent: strong and stubborn.**
+Magnet: **B_r high and H_c high**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-066', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31805,13 +34407,26 @@ Both high. The great trap is (C): strong, but soon gone.
 ', '**Answer: (A) cold rolled grain oriented steel.**
 
 ### The idea
-Rolled cold, all grains lie one way: along it the flux runs easily.
+Steel consists of many small crystals (grains). Each one is easily magnetised in one direction, badly in others. By cold rolling and heating all grains are lined up: the easy direction lies along the sheet. This is **CRGO**: **C**old **R**olled **G**rain **O**riented.
 
-### This question
-Option (A). The great trap is (D).
+### This question, step by step
+1. Option **(A)**.
+
+### Why not the others
+- The others use the same letters with invented words. The main trap is (D): "ordinary" would be the opposite: non-oriented steel is called CRNGO.
+
+What does it bring? Along the rolling direction the loss is about a third of that of ordinary steel, and the permeability many times higher. **Across** it is even worse than normal.
+
+So it is used where the flux always goes in the same direction: **transformers**. At the corners the sheets are cut at 45°, so that the flux need not go across.
+
+In motors the flux turns round: there one takes **non-oriented** steel (CRNGO), equal in all directions.
+
+Thickness 0.23 to 0.35 mm, 3% silicon, a thin insulating layer.
+
+Even better: amorphous metal: no crystals at all: a third of the loss of CRGO, but brittle and expensive. Used in small distribution transformers.
 
 ```remember
-**CRGO: transformers. CRNGO: motors, as the flux turns there.**
+CRGO: easy **along the rolling**: transformers.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-067', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31819,13 +34434,26 @@ Option (A). The great trap is (D).
 ', solution_md = '**Answer: (A) cold rolled grain oriented steel.**
 
 ### The idea
-Rolled cold, all grains lie one way: along it the flux runs easily.
+Steel consists of many small crystals (grains). Each one is easily magnetised in one direction, badly in others. By cold rolling and heating all grains are lined up: the easy direction lies along the sheet. This is **CRGO**: **C**old **R**olled **G**rain **O**riented.
 
-### This question
-Option (A). The great trap is (D).
+### This question, step by step
+1. Option **(A)**.
+
+### Why not the others
+- The others use the same letters with invented words. The main trap is (D): "ordinary" would be the opposite: non-oriented steel is called CRNGO.
+
+What does it bring? Along the rolling direction the loss is about a third of that of ordinary steel, and the permeability many times higher. **Across** it is even worse than normal.
+
+So it is used where the flux always goes in the same direction: **transformers**. At the corners the sheets are cut at 45°, so that the flux need not go across.
+
+In motors the flux turns round: there one takes **non-oriented** steel (CRNGO), equal in all directions.
+
+Thickness 0.23 to 0.35 mm, 3% silicon, a thin insulating layer.
+
+Even better: amorphous metal: no crystals at all: a third of the loss of CRGO, but brittle and expensive. Used in small distribution transformers.
 
 ```remember
-**CRGO: transformers. CRNGO: motors, as the flux turns there.**
+CRGO: easy **along the rolling**: transformers.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-067', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31855,13 +34483,34 @@ Option (A). The great trap is (D).
 ', '**Answer: (C) first rises to a maximum and then falls.**
 
 ### The idea
-At first slow, then steep, then flat: the B-H curve looks like an S.
+H is the **effort** (how many ampere-turns per metre), B is the **result** (how much flux per square metre). The material decides how much result one gets for the effort:
 
-### This question
-Up, then down. The great trap is (B).
+```formula
+$$B = \mu_0\mu_rH,\qquad \mu_0 = 4\pi\times10^{-7}\text{ H/m}$$
+```
+
+$\mu_r = \dfrac{B}{\mu_0H}$: the slope of the line from the origin to the point on the curve. Go along the curve and watch this line.
+
+### This question, step by step
+1. At the beginning the curve starts flat, then becomes steep: the line gets steeper: µ_r rises.
+2. At the knee it is steepest: maximum.
+3. Then B hardly grows, H does: it falls.
+4. **First up, then down**, option **(C)**.
+
+### Why not the others
+- **(B)** only falls: this is the main trap for those who only think of saturation.
+- **(A)** constant: air. **(D)** only rises: no.
+
+Typical: 500 at the start, 5000 at the best, 100 at deep saturation. Far beyond it goes towards 1.
+
+Why is it so small at the start? The walls between the domains stick at small faults in the crystal. A small field only bends them. A larger one tears them loose.
+
+In practice: a transformer at very low voltage has a poor permeability too: current transformers have their largest errors at small currents for this reason.
+
+GATE asks: "At which H is µ_r largest?" Draw a tangent from the origin.
 
 ```remember
-**µ is largest at the knee.**
+Tangent from the **origin**: maximum µ_r at the knee.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-068', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31869,13 +34518,34 @@ Up, then down. The great trap is (B).
 ', solution_md = '**Answer: (C) first rises to a maximum and then falls.**
 
 ### The idea
-At first slow, then steep, then flat: the B-H curve looks like an S.
+H is the **effort** (how many ampere-turns per metre), B is the **result** (how much flux per square metre). The material decides how much result one gets for the effort:
 
-### This question
-Up, then down. The great trap is (B).
+```formula
+$$B = \mu_0\mu_rH,\qquad \mu_0 = 4\pi\times10^{-7}\text{ H/m}$$
+```
+
+$\mu_r = \dfrac{B}{\mu_0H}$: the slope of the line from the origin to the point on the curve. Go along the curve and watch this line.
+
+### This question, step by step
+1. At the beginning the curve starts flat, then becomes steep: the line gets steeper: µ_r rises.
+2. At the knee it is steepest: maximum.
+3. Then B hardly grows, H does: it falls.
+4. **First up, then down**, option **(C)**.
+
+### Why not the others
+- **(B)** only falls: this is the main trap for those who only think of saturation.
+- **(A)** constant: air. **(D)** only rises: no.
+
+Typical: 500 at the start, 5000 at the best, 100 at deep saturation. Far beyond it goes towards 1.
+
+Why is it so small at the start? The walls between the domains stick at small faults in the crystal. A small field only bends them. A larger one tears them loose.
+
+In practice: a transformer at very low voltage has a poor permeability too: current transformers have their largest errors at small currents for this reason.
+
+GATE asks: "At which H is µ_r largest?" Draw a tangent from the origin.
 
 ```remember
-**µ is largest at the knee.**
+Tangent from the **origin**: maximum µ_r at the knee.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-068', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31905,13 +34575,36 @@ Up, then down. The great trap is (B).
 ', '**Answer: (B) 40 V.**
 
 ### The idea
-Inductance × change per second.
+A voltage is induced if the flux through a coil **changes**. The faster the change and the more turns, the larger.
 
-### This question
-$0.5\cdot80 = 40$. The great trap is (C): the L forgotten.
+```formula
+$$e = N\frac{\Delta\Phi}{\Delta t} = L\frac{\Delta I}{\Delta t}$$
+```
+
+By Lenz it always works against the change.
+
+### This question, step by step
+1. Change: 10 − 2 = 8 A.
+2. Per second: $\dfrac{8}{0.1} = 80$ A/s.
+3. Times 0.5 H: **40 V**, option **(B)**.
+
+### Why not the others
+- **(C) 80** forgets L. This is the main trap.
+- **(D) 60** uses 12 A: added instead of subtracted. (It would be right if the current went from 10 to **−2** A.)
+- **(A) 4** slip in the time.
+
+Direction: the current falls. So the coil tries to keep it: it acts like a source in the direction of the current.
+
+How much energy is set free? $\frac12\times0.5\times(100 - 4) = 24$ J.
+
+If the switch opens in 1 ms instead of 100 ms: 4000 V. That is the danger of coils.
+
+By flux linkage: $LI$: from 5 to 1 Wb-turn: change 4 in 0.1 s: 40 V ✓. The same as $N\dfrac{\Delta\Phi}{\Delta t}$: only another way to write it.
+
+The voltage-time area: $40\times0.1 = 4$ V·s: always the change of linkage, however fast it goes.
 
 ```remember
-**The change is 8, not 10.**
+**L × ΔI/Δt**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-069', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31919,13 +34612,36 @@ $0.5\cdot80 = 40$. The great trap is (C): the L forgotten.
 ', solution_md = '**Answer: (B) 40 V.**
 
 ### The idea
-Inductance × change per second.
+A voltage is induced if the flux through a coil **changes**. The faster the change and the more turns, the larger.
 
-### This question
-$0.5\cdot80 = 40$. The great trap is (C): the L forgotten.
+```formula
+$$e = N\frac{\Delta\Phi}{\Delta t} = L\frac{\Delta I}{\Delta t}$$
+```
+
+By Lenz it always works against the change.
+
+### This question, step by step
+1. Change: 10 − 2 = 8 A.
+2. Per second: $\dfrac{8}{0.1} = 80$ A/s.
+3. Times 0.5 H: **40 V**, option **(B)**.
+
+### Why not the others
+- **(C) 80** forgets L. This is the main trap.
+- **(D) 60** uses 12 A: added instead of subtracted. (It would be right if the current went from 10 to **−2** A.)
+- **(A) 4** slip in the time.
+
+Direction: the current falls. So the coil tries to keep it: it acts like a source in the direction of the current.
+
+How much energy is set free? $\frac12\times0.5\times(100 - 4) = 24$ J.
+
+If the switch opens in 1 ms instead of 100 ms: 4000 V. That is the danger of coils.
+
+By flux linkage: $LI$: from 5 to 1 Wb-turn: change 4 in 0.1 s: 40 V ✓. The same as $N\dfrac{\Delta\Phi}{\Delta t}$: only another way to write it.
+
+The voltage-time area: $40\times0.1 = 4$ V·s: always the change of linkage, however fast it goes.
 
 ```remember
-**The change is 8, not 10.**
+**L × ΔI/Δt**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-069', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -31955,13 +34671,36 @@ $0.5\cdot80 = 40$. The great trap is (C): the L forgotten.
 ', '**Answer: (A) 0.25 H.**
 
 ### The idea
-Linked flux for each ampere.
+**Inductance**: how much flux linkage one gets per ampere.
 
-### This question
-$\dfrac{500\cdot0.002}{4} = \dfrac14$. The great trap is (C): not divided.
+```formula
+$$L = \frac{N\Phi}{I} = \frac{N^2}{S}$$
+```
+
+N comes in twice: more turns make more flux, and each turn catches it.
+
+### This question, step by step
+1. Linkage: $500\times0.002 = 1$ Wb-turn.
+2. Per ampere: $\dfrac14 = $ **0.25 H**, option **(A)**.
+
+### Why not the others
+- **(B) 4** multiplies by the current. This is the main trap.
+- **(C) 1** forgets the current. **(D)** slip.
+
+"How much linkage do I get per ampere?" That is all inductance means.
+
+The energy: $\frac12\times0.25\times16 = 2$ J.
+
+The reluctance of the core: $\dfrac{NI}{\Phi} = \dfrac{2000}{0.002} = 10^6$ AT/Wb. Test: $\dfrac{N^2}{S} = \dfrac{250\,000}{10^6} = 0.25$ ✓.
+
+If the current is reversed in 0.1 s: change of linkage 2: 20 V.
+
+If only 1 mWb of this flux reached a second coil with 200 turns: $M = \dfrac{200\times0.001}{4} = 0.05$ H. So mutual inductance is found in the same way: linkage of the **other** coil per ampere in this one.
+
+In iron near saturation: twice the current does not give twice the flux: then L is smaller. So L of an iron coil is no fixed number.
 
 ```remember
-**L = NΦ/I.**
+**L = NΦ/I**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-070', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -31969,13 +34708,36 @@ $\dfrac{500\cdot0.002}{4} = \dfrac14$. The great trap is (C): not divided.
 ', solution_md = '**Answer: (A) 0.25 H.**
 
 ### The idea
-Linked flux for each ampere.
+**Inductance**: how much flux linkage one gets per ampere.
 
-### This question
-$\dfrac{500\cdot0.002}{4} = \dfrac14$. The great trap is (C): not divided.
+```formula
+$$L = \frac{N\Phi}{I} = \frac{N^2}{S}$$
+```
+
+N comes in twice: more turns make more flux, and each turn catches it.
+
+### This question, step by step
+1. Linkage: $500\times0.002 = 1$ Wb-turn.
+2. Per ampere: $\dfrac14 = $ **0.25 H**, option **(A)**.
+
+### Why not the others
+- **(B) 4** multiplies by the current. This is the main trap.
+- **(C) 1** forgets the current. **(D)** slip.
+
+"How much linkage do I get per ampere?" That is all inductance means.
+
+The energy: $\frac12\times0.25\times16 = 2$ J.
+
+The reluctance of the core: $\dfrac{NI}{\Phi} = \dfrac{2000}{0.002} = 10^6$ AT/Wb. Test: $\dfrac{N^2}{S} = \dfrac{250\,000}{10^6} = 0.25$ ✓.
+
+If the current is reversed in 0.1 s: change of linkage 2: 20 V.
+
+If only 1 mWb of this flux reached a second coil with 200 turns: $M = \dfrac{200\times0.001}{4} = 0.05$ H. So mutual inductance is found in the same way: linkage of the **other** coil per ampere in this one.
+
+In iron near saturation: twice the current does not give twice the flux: then L is smaller. So L of an iron coil is no fixed number.
 
 ```remember
-**L = NΦ/I.**
+**L = NΦ/I**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-070', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32005,13 +34767,36 @@ $\dfrac{500\cdot0.002}{4} = \dfrac14$. The great trap is (C): not divided.
 ', '**Answer: (C) 1.2 H.**
 
 ### The idea
-Each helps the other: twice M.
+Two coupled coils in series: the same current flows through both. Each coil feels its own flux **and** a part of the other''s. So M counts twice.
 
-### This question
-$0.8+0.4$. The great trap is (B): M once.
+```formula
+$$L = L_1 + L_2 \pm 2M$$
+```
+
+- current enters both dots (or leaves both): fluxes help each other: **+** (aiding)
+- enters one dot, leaves the other: **−** (opposing)
+
+### This question, step by step
+1. Aiding: plus, twice M.
+2. $0.3 + 0.5 + 0.4 = $ **1.2 H**, option **(C)**.
+
+### Why not the others
+- **(B) 1.0** adds M once. This is the main trap.
+- **(D) 0.4** opposing.
+- **(A) 0.8** without coupling.
+
+Each option is one possible connection or one slip.
+
+Is the value of M possible? $k = \dfrac{0.2}{\sqrt{0.15}} = 0.52$ ✓ below 1.
+
+The energy at 2 A: $\frac12\times1.2\times4 = 2.4$ J. By parts: $0.6 + 1.0 + 0.2\times4 = 2.4$ ✓.
+
+In practice: the two field coils of a small motor must be connected aiding. If somebody connects one the wrong way round, the flux nearly vanishes, and the motor runs away or draws too much current.
+
+How to test it without dots? Connect both in series to a small ac voltage. The connection with the **smaller** current is aiding (larger L).
 
 ```remember
-**±2M.**
+Fluxes help: **+2M**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-071', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32019,13 +34804,36 @@ $0.8+0.4$. The great trap is (B): M once.
 ', solution_md = '**Answer: (C) 1.2 H.**
 
 ### The idea
-Each helps the other: twice M.
+Two coupled coils in series: the same current flows through both. Each coil feels its own flux **and** a part of the other''s. So M counts twice.
 
-### This question
-$0.8+0.4$. The great trap is (B): M once.
+```formula
+$$L = L_1 + L_2 \pm 2M$$
+```
+
+- current enters both dots (or leaves both): fluxes help each other: **+** (aiding)
+- enters one dot, leaves the other: **−** (opposing)
+
+### This question, step by step
+1. Aiding: plus, twice M.
+2. $0.3 + 0.5 + 0.4 = $ **1.2 H**, option **(C)**.
+
+### Why not the others
+- **(B) 1.0** adds M once. This is the main trap.
+- **(D) 0.4** opposing.
+- **(A) 0.8** without coupling.
+
+Each option is one possible connection or one slip.
+
+Is the value of M possible? $k = \dfrac{0.2}{\sqrt{0.15}} = 0.52$ ✓ below 1.
+
+The energy at 2 A: $\frac12\times1.2\times4 = 2.4$ J. By parts: $0.6 + 1.0 + 0.2\times4 = 2.4$ ✓.
+
+In practice: the two field coils of a small motor must be connected aiding. If somebody connects one the wrong way round, the flux nearly vanishes, and the motor runs away or draws too much current.
+
+How to test it without dots? Connect both in series to a small ac voltage. The connection with the **smaller** current is aiding (larger L).
 
 ```remember
-**±2M.**
+Fluxes help: **+2M**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-071', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32055,13 +34863,36 @@ $0.8+0.4$. The great trap is (B): M once.
 ', '**Answer: (C) 1.**
 
 ### The idea
-The part of the flux that is shared: all of it.
+A changing current in coil 1 makes a changing flux. A part of it also passes through coil 2 and makes a voltage there. How much is told by the **mutual inductance** M. k tells which part is shared: 0 = nothing, 1 = everything.
 
-### This question
-1. The great trap is (D): more than all is not possible.
+```formula
+$$M = k\sqrt{L_1L_2}$$
+```
+
+### This question, step by step
+1. All flux of one passes through the other: nothing is lost: **k = 1**, option **(C)**.
+
+### Why not the others
+- **(D)** more than 1: not possible: more than everything does not exist. This is the main trap.
+- **(A) 0**: coils far apart, or at right angles to each other.
+- **(B) 0.5** half.
+
+Then $M = \sqrt{L_1L_2}$: the largest value.
+
+| arrangement | k |
+|---|---|
+| on the same iron core | 0.98 to 0.999 |
+| two air coils one inside the other | 0.5 to 0.7 |
+| wireless charger | 0.3 to 0.6 |
+| radio coils | 0.01 to 0.1 |
+| at right angles | 0 |
+
+With k = 1 and very large inductances one has the **ideal transformer**. The leakage reactance of a real one is about (1 − k²) of the main reactance. So k = 0.99 means 2% leakage.
+
+In radio sets a **small** k is wanted: then the two tuned circuits let only a narrow band pass. Too much coupling gives two humps.
 
 ```remember
-**Transformer: about 0.98 and more.**
+k: between **0 and 1**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-072', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32069,13 +34900,36 @@ The part of the flux that is shared: all of it.
 ', solution_md = '**Answer: (C) 1.**
 
 ### The idea
-The part of the flux that is shared: all of it.
+A changing current in coil 1 makes a changing flux. A part of it also passes through coil 2 and makes a voltage there. How much is told by the **mutual inductance** M. k tells which part is shared: 0 = nothing, 1 = everything.
 
-### This question
-1. The great trap is (D): more than all is not possible.
+```formula
+$$M = k\sqrt{L_1L_2}$$
+```
+
+### This question, step by step
+1. All flux of one passes through the other: nothing is lost: **k = 1**, option **(C)**.
+
+### Why not the others
+- **(D)** more than 1: not possible: more than everything does not exist. This is the main trap.
+- **(A) 0**: coils far apart, or at right angles to each other.
+- **(B) 0.5** half.
+
+Then $M = \sqrt{L_1L_2}$: the largest value.
+
+| arrangement | k |
+|---|---|
+| on the same iron core | 0.98 to 0.999 |
+| two air coils one inside the other | 0.5 to 0.7 |
+| wireless charger | 0.3 to 0.6 |
+| radio coils | 0.01 to 0.1 |
+| at right angles | 0 |
+
+With k = 1 and very large inductances one has the **ideal transformer**. The leakage reactance of a real one is about (1 − k²) of the main reactance. So k = 0.99 means 2% leakage.
+
+In radio sets a **small** k is wanted: then the two tuned circuits let only a narrow band pass. Too much coupling gives two humps.
 
 ```remember
-**Transformer: about 0.98 and more.**
+k: between **0 and 1**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-072', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32105,13 +34959,35 @@ The part of the flux that is shared: all of it.
 ', '**Answer: (A) $4 \times 10^{5}$ J/m³.**
 
 ### The idea
-B²/2µ₀, and 1/µ₀ is about 800 000.
+A magnetic field stores energy. Per cubic metre:
 
-### This question
-Half: 400 000. The great trap is (B): no half.
+```formula
+$$w = \frac{B^2}{2\mu}$$
+```
+
+The pull of a magnet comes from it: $F = \dfrac{B^2A}{2\mu_0}$ for each pole face.
+
+### This question, step by step
+1. $\dfrac{1}{\mu_0} = 8\times10^5$.
+2. $w = \dfrac{1^2}{2}\times8\times10^5 = $ **$4\times10^5$ J/m³**, option **(A)**.
+
+### Why not the others
+- **(B)** $8\times10^5$ forgets the ½. This is the main trap.
+- **(C)** $4\times10^{-7}$ multiplies with µ₀.
+- **(D)** 0.5 leaves µ₀ out.
+
+400 kJ in a cubic metre. Is it much? The electric field at its limit in air (3 MV/m) has only 40 J/m³: ten thousand times less. That is why motors are built with magnetic fields and not with electric ones.
+
+The pull on the pole face is the same number: 400 000 N/m²: energy per volume = force per area ✓ (J/m³ = N/m²).
+
+In a small gap of 1 mm × 10 cm²: $10^{-6}$ m³: 0.4 J.
+
+And in the iron at 1 T with µ_r = 4000: 100 J/m³: 4000 times less.
+
+Petrol: $3.4\times10^{10}$ J/m³: a hundred thousand times more. So magnetic fields are no store for driving a car.
 
 ```remember
-**Also the pull: 4 bar at 1 T.**
+$\dfrac{B^2}{2\mu_0}$: at 1 T **400 kJ/m³**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-073', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32119,13 +34995,35 @@ Half: 400 000. The great trap is (B): no half.
 ', solution_md = '**Answer: (A) $4 \times 10^{5}$ J/m³.**
 
 ### The idea
-B²/2µ₀, and 1/µ₀ is about 800 000.
+A magnetic field stores energy. Per cubic metre:
 
-### This question
-Half: 400 000. The great trap is (B): no half.
+```formula
+$$w = \frac{B^2}{2\mu}$$
+```
+
+The pull of a magnet comes from it: $F = \dfrac{B^2A}{2\mu_0}$ for each pole face.
+
+### This question, step by step
+1. $\dfrac{1}{\mu_0} = 8\times10^5$.
+2. $w = \dfrac{1^2}{2}\times8\times10^5 = $ **$4\times10^5$ J/m³**, option **(A)**.
+
+### Why not the others
+- **(B)** $8\times10^5$ forgets the ½. This is the main trap.
+- **(C)** $4\times10^{-7}$ multiplies with µ₀.
+- **(D)** 0.5 leaves µ₀ out.
+
+400 kJ in a cubic metre. Is it much? The electric field at its limit in air (3 MV/m) has only 40 J/m³: ten thousand times less. That is why motors are built with magnetic fields and not with electric ones.
+
+The pull on the pole face is the same number: 400 000 N/m²: energy per volume = force per area ✓ (J/m³ = N/m²).
+
+In a small gap of 1 mm × 10 cm²: $10^{-6}$ m³: 0.4 J.
+
+And in the iron at 1 T with µ_r = 4000: 100 J/m³: 4000 times less.
+
+Petrol: $3.4\times10^{10}$ J/m³: a hundred thousand times more. So magnetic fields are no store for driving a car.
 
 ```remember
-**Also the pull: 4 bar at 1 T.**
+$\dfrac{B^2}{2\mu_0}$: at 1 T **400 kJ/m³**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-073', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32155,13 +35053,30 @@ Half: 400 000. The great trap is (B): no half.
 ', '**Answer: (B) 1 N·m.**
 
 ### The idea
-Turns × B × I × area; most when the plane lies along the field.
+The two long sides of the coil are pushed in opposite directions: they turn it. Lever arm: half the width each. Together:
 
-### This question
-$50\cdot0.5\cdot2\cdot0.02 = 1$. The great trap is (D): that is for the plane **across** the field.
+```formula
+$$T = N\,B\,I\,A$$
+```
+
+(plane of the coil parallel to the field)
+
+### This question, step by step
+1. $A = 0.2\times0.1 = 0.02$ m².
+2. $50\times0.5\times2\times0.02 = $ **1 N m**, option **(B)**.
+
+### Why not the others
+- **(D) 0** is for the plane at **right angles** to the field: then the forces only pull the coil apart. This is the main trap: "parallel" refers to the plane, not to its axis.
+- **(A) 0.5** forgets the 2 A. **(C) 0.01** slip.
+
+By steps: one side: $F = BIl = 0.5\times2\times0.2 = 0.2$ N. 50 turns: 10 N. Lever 0.05 m, two sides: $10\times0.05\times2 = 1$ ✓.
+
+At an angle α between plane and field: $T = NBIA\cos\alpha$. If α is measured from the axis (normal): sin.
+
+A single coil would stop when it stands across the field. So the current is turned round there: that is the commutator. And one takes many coils: one of them always stands well.
 
 ```remember
-**Plane along B: most torque. Plane across: none.**
+**NBIA**, plane parallel: full. Across: 0.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-074', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32169,13 +35084,30 @@ $50\cdot0.5\cdot2\cdot0.02 = 1$. The great trap is (D): that is for the plane **
 ', solution_md = '**Answer: (B) 1 N·m.**
 
 ### The idea
-Turns × B × I × area; most when the plane lies along the field.
+The two long sides of the coil are pushed in opposite directions: they turn it. Lever arm: half the width each. Together:
 
-### This question
-$50\cdot0.5\cdot2\cdot0.02 = 1$. The great trap is (D): that is for the plane **across** the field.
+```formula
+$$T = N\,B\,I\,A$$
+```
+
+(plane of the coil parallel to the field)
+
+### This question, step by step
+1. $A = 0.2\times0.1 = 0.02$ m².
+2. $50\times0.5\times2\times0.02 = $ **1 N m**, option **(B)**.
+
+### Why not the others
+- **(D) 0** is for the plane at **right angles** to the field: then the forces only pull the coil apart. This is the main trap: "parallel" refers to the plane, not to its axis.
+- **(A) 0.5** forgets the 2 A. **(C) 0.01** slip.
+
+By steps: one side: $F = BIl = 0.5\times2\times0.2 = 0.2$ N. 50 turns: 10 N. Lever 0.05 m, two sides: $10\times0.05\times2 = 1$ ✓.
+
+At an angle α between plane and field: $T = NBIA\cos\alpha$. If α is measured from the axis (normal): sin.
+
+A single coil would stop when it stands across the field. So the current is turned round there: that is the commutator. And one takes many coils: one of them always stands well.
 
 ```remember
-**Plane along B: most torque. Plane across: none.**
+**NBIA**, plane parallel: full. Across: 0.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-074', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32205,13 +35137,32 @@ $50\cdot0.5\cdot2\cdot0.02 = 1$. The great trap is (D): that is for the plane **
 ', '**Answer: (A) attract each other.**
 
 ### The idea
-Between them the fields work against each other: weak there, strong outside: they are pushed together.
+Each wire makes circles of field round itself. The other wire lies in this field and feels a force.
 
-### This question
-Attract. The great trap is (B): with charges like repels like; with currents not.
+- same direction: **attract**
+- opposite: **repel**
+
+### This question, step by step
+1. Same direction: **attract**, option **(A)**.
+
+### Why not the others
+- **(B)** repel is the main trap: with charges and poles "like repels like". With currents it is the other way round!
+- **(C)** and **(D)** no.
+
+By the lines: between two equal currents the fields cancel, outside they add: the wires are pressed together. With opposite currents the field between them is strong: they are pushed apart.
+
+```formula
+$$F = \frac{\mu_0I_1I_2\,l}{2\pi d}$$
+```
+
+Two wires with 1 A at 1 m: $2\times10^{-7}$ N per metre. This was the old definition of the ampere.
+
+Tiny? At a short circuit of 50 000 A and 10 cm distance: 5000 N per metre: half a ton. So bus bars must be held firmly, and the end turns of windings are tied. Force ∝ I²: ten times the current, a hundred times the force.
+
+In a transformer the primary and secondary currents run opposite: the windings push each other apart: the outer one is stretched, the inner one crushed.
 
 ```remember
-**Same direction: together. Opposite: apart.**
+Currents: **like attracts like**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-075', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32219,13 +35170,32 @@ Attract. The great trap is (B): with charges like repels like; with currents not
 ', solution_md = '**Answer: (A) attract each other.**
 
 ### The idea
-Between them the fields work against each other: weak there, strong outside: they are pushed together.
+Each wire makes circles of field round itself. The other wire lies in this field and feels a force.
 
-### This question
-Attract. The great trap is (B): with charges like repels like; with currents not.
+- same direction: **attract**
+- opposite: **repel**
+
+### This question, step by step
+1. Same direction: **attract**, option **(A)**.
+
+### Why not the others
+- **(B)** repel is the main trap: with charges and poles "like repels like". With currents it is the other way round!
+- **(C)** and **(D)** no.
+
+By the lines: between two equal currents the fields cancel, outside they add: the wires are pressed together. With opposite currents the field between them is strong: they are pushed apart.
+
+```formula
+$$F = \frac{\mu_0I_1I_2\,l}{2\pi d}$$
+```
+
+Two wires with 1 A at 1 m: $2\times10^{-7}$ N per metre. This was the old definition of the ampere.
+
+Tiny? At a short circuit of 50 000 A and 10 cm distance: 5000 N per metre: half a ton. So bus bars must be held firmly, and the end turns of windings are tied. Force ∝ I²: ten times the current, a hundred times the force.
+
+In a transformer the primary and secondary currents run opposite: the windings push each other apart: the outer one is stretched, the inner one crushed.
 
 ```remember
-**Same direction: together. Opposite: apart.**
+Currents: **like attracts like**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-075', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32255,13 +35225,30 @@ Attract. The great trap is (B): with charges like repels like; with currents not
 ', '**Answer: (B) eddy current loss.**
 
 ### The idea
-Thin insulated sheets cut the path of the circling currents.
+The changing flux also induces voltages in the iron. Iron conducts: currents run round in circles in it: **eddy currents**. They heat the core.
 
-### This question
-Eddy. The great trap is (A): there the **material** helps.
+Cut the iron into thin sheets with varnish between them: the circles become tiny.
+
+### This question, step by step
+1. Laminated against **eddy currents**, option **(B)**.
+
+### Why not the others
+- **(A)** hysteresis: only a better material helps. This is the main trap.
+- **(C)** copper loss: thicker wire.
+- **(D)** leakage: windings close together.
+
+How much? $P_e \propto t^2$. A solid block of 50 mm compared with sheets of 0.35 mm: $\left(\dfrac{50}{0.35}\right)^2 = 20\,000$ times. A solid core would glow.
+
+The sheets must lie **along** the flux, so that they cut the ways of the currents, not the way of the flux.
+
+In induction cookers one wants the eddy currents: solid pan, 25 kHz: hot.
+
+Dc machines: the pole cores carry a steady flux: they need not be laminated for that. But the rotor turns in the field: laminated.
+
+At higher frequencies: 0.1 mm, then ferrite powder.
 
 ```remember
-**Sheets: eddy. Silicon: hysteresis (and eddy).**
+Sheets: **eddy current**. Silicon: hysteresis.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-076', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32269,13 +35256,30 @@ Eddy. The great trap is (A): there the **material** helps.
 ', solution_md = '**Answer: (B) eddy current loss.**
 
 ### The idea
-Thin insulated sheets cut the path of the circling currents.
+The changing flux also induces voltages in the iron. Iron conducts: currents run round in circles in it: **eddy currents**. They heat the core.
 
-### This question
-Eddy. The great trap is (A): there the **material** helps.
+Cut the iron into thin sheets with varnish between them: the circles become tiny.
+
+### This question, step by step
+1. Laminated against **eddy currents**, option **(B)**.
+
+### Why not the others
+- **(A)** hysteresis: only a better material helps. This is the main trap.
+- **(C)** copper loss: thicker wire.
+- **(D)** leakage: windings close together.
+
+How much? $P_e \propto t^2$. A solid block of 50 mm compared with sheets of 0.35 mm: $\left(\dfrac{50}{0.35}\right)^2 = 20\,000$ times. A solid core would glow.
+
+The sheets must lie **along** the flux, so that they cut the ways of the currents, not the way of the flux.
+
+In induction cookers one wants the eddy currents: solid pan, 25 kHz: hot.
+
+Dc machines: the pole cores carry a steady flux: they need not be laminated for that. But the rotor turns in the field: laminated.
+
+At higher frequencies: 0.1 mm, then ferrite powder.
 
 ```remember
-**Sheets: eddy. Silicon: hysteresis (and eddy).**
+Sheets: **eddy current**. Silicon: hysteresis.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-076', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32305,13 +35309,30 @@ Eddy. The great trap is (A): there the **material** helps.
 ', '**Answer: (A) reduce the length of mean turn of the winding and so the copper used.**
 
 ### The idea
-Coils are round. A stepped core fills the circle better than a square one: smaller circle, shorter wire.
+The windings of large transformers are round: a round coil stands the forces of a short circuit best, and has the shortest wire for a given area. But the core is made of flat sheets. A square core in a round coil leaves much empty space.
 
-### This question
-Option (A). The great trap is (C).
+With sheets of different width one makes **steps**: the cross-section comes near to a circle.
+
+### This question, step by step
+1. The same iron fits into a smaller circle: each turn gets shorter: **less copper**. Option **(A)**.
+
+### Why not the others
+- **(B)** and **(D)** would be disadvantages. **(C)** no.
+- The main trap is to think of the iron: its loss stays the same. The gain is in the copper.
+
+How well is the circle filled?
+
+| steps | filled |
+|---|---|
+| 1 (square) | 64% |
+| 2 (cross) | 79% |
+| 3 | 84% |
+| many | up to 95% |
+
+Less length of wire means less resistance, less loss, less weight, less price. The work for cutting many widths costs something, so small transformers have a square core, large ones up to ten steps.
 
 ```remember
-**More steps: rounder.**
+Steps ≈ circle: **shorter turns**, less copper.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-077', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32319,13 +35340,30 @@ Option (A). The great trap is (C).
 ', solution_md = '**Answer: (A) reduce the length of mean turn of the winding and so the copper used.**
 
 ### The idea
-Coils are round. A stepped core fills the circle better than a square one: smaller circle, shorter wire.
+The windings of large transformers are round: a round coil stands the forces of a short circuit best, and has the shortest wire for a given area. But the core is made of flat sheets. A square core in a round coil leaves much empty space.
 
-### This question
-Option (A). The great trap is (C).
+With sheets of different width one makes **steps**: the cross-section comes near to a circle.
+
+### This question, step by step
+1. The same iron fits into a smaller circle: each turn gets shorter: **less copper**. Option **(A)**.
+
+### Why not the others
+- **(B)** and **(D)** would be disadvantages. **(C)** no.
+- The main trap is to think of the iron: its loss stays the same. The gain is in the copper.
+
+How well is the circle filled?
+
+| steps | filled |
+|---|---|
+| 1 (square) | 64% |
+| 2 (cross) | 79% |
+| 3 | 84% |
+| many | up to 95% |
+
+Less length of wire means less resistance, less loss, less weight, less price. The work for cutting many widths costs something, so small transformers have a square core, large ones up to ten steps.
 
 ```remember
-**More steps: rounder.**
+Steps ≈ circle: **shorter turns**, less copper.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-077', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32355,13 +35393,35 @@ Option (A). The great trap is (C).
 ', '**Answer: (B) give a warning of, or trip for, internal faults (gas formed in the oil).**
 
 ### The idea
-A fault inside cooks the oil and makes bubbles. They rise and are caught in the pipe to the conservator.
+A large transformer stands in oil. The oil cools and insulates. Its helpers:
 
-### This question
-Little gas: alarm. A rush of oil: trip. The great trap is (A): that is the breather.
+- **conservator**: small tank on top: room for the oil when it gets warm
+- **breather** with silica gel: dries the air that goes in
+- **Buchholz relay**: in the pipe between them: notices gas from a fault inside
+- **bushings**: lead the wires out
+- **tap changer**: adjusts the voltage
+
+If something burns inside (a bad joint, a short circuit between turns), the oil breaks down and gas bubbles rise. On their way to the conservator they must pass the relay.
+
+### This question, step by step
+1. A few bubbles collect slowly: a float sinks: **alarm**.
+2. A strong fault: oil shoots through the pipe: a flap closes the second contact: **trip**.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** moisture: silica gel. This is the main trap.
+- **(C)** fans: temperature relay. **(D)** taps: tap changer.
+
+The good thing: it notices faults while they are still small: a bad contact that no current relay would ever see. From the gas one can even tell the kind of fault: colourless and not burning: just air. Burning: a real fault.
+
+Limits: only for transformers with oil and a conservator, usually above 500 kVA. It does not see faults outside (at the bushings, on the line). There the differential relay is needed.
+
+Mounting: in the pipe between tank and conservator, with a slight rise of 3 to 5°.
+
+After filling in new oil it may give a false alarm: trapped air.
 
 ```remember
-**Buchholz: only oil-filled, with conservator, faults inside the tank.**
+Buchholz: **gas = fault inside**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-078', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32369,13 +35429,35 @@ Little gas: alarm. A rush of oil: trip. The great trap is (A): that is the breat
 ', solution_md = '**Answer: (B) give a warning of, or trip for, internal faults (gas formed in the oil).**
 
 ### The idea
-A fault inside cooks the oil and makes bubbles. They rise and are caught in the pipe to the conservator.
+A large transformer stands in oil. The oil cools and insulates. Its helpers:
 
-### This question
-Little gas: alarm. A rush of oil: trip. The great trap is (A): that is the breather.
+- **conservator**: small tank on top: room for the oil when it gets warm
+- **breather** with silica gel: dries the air that goes in
+- **Buchholz relay**: in the pipe between them: notices gas from a fault inside
+- **bushings**: lead the wires out
+- **tap changer**: adjusts the voltage
+
+If something burns inside (a bad joint, a short circuit between turns), the oil breaks down and gas bubbles rise. On their way to the conservator they must pass the relay.
+
+### This question, step by step
+1. A few bubbles collect slowly: a float sinks: **alarm**.
+2. A strong fault: oil shoots through the pipe: a flap closes the second contact: **trip**.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** moisture: silica gel. This is the main trap.
+- **(C)** fans: temperature relay. **(D)** taps: tap changer.
+
+The good thing: it notices faults while they are still small: a bad contact that no current relay would ever see. From the gas one can even tell the kind of fault: colourless and not burning: just air. Burning: a real fault.
+
+Limits: only for transformers with oil and a conservator, usually above 500 kVA. It does not see faults outside (at the bushings, on the line). There the differential relay is needed.
+
+Mounting: in the pipe between tank and conservator, with a slight rise of 3 to 5°.
+
+After filling in new oil it may give a false alarm: trapped air.
 
 ```remember
-**Buchholz: only oil-filled, with conservator, faults inside the tank.**
+Buchholz: **gas = fault inside**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-078', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32405,13 +35487,32 @@ Little gas: alarm. A rush of oil: trip. The great trap is (A): that is the breat
 ', '**Answer: (B) 4.44 V.**
 
 ### The idea
-One turn: 4.44 · f · B · A.
+How much voltage per turn? It depends on how large the flux is and how fast it swings.
 
-### This question
-$4.44\cdot50\cdot1\cdot0.02 = 4.44$. The great trap: cm² turned wrongly (C).
+```formula
+$$E = 4.44\,f\,N\,\Phi_m = 4.44\,f\,N\,B_mA$$
+```
+
+(4.44 = 2π/√2: the slope of a sine, as an rms value.)
+
+### This question, step by step
+1. $A = 200\times10^{-4} = 0.02$ m². Flux: $1\times0.02 = 0.02$ Wb.
+2. Per turn: $4.44\times50\times0.02 = 222\times0.02 = $ **4.44 V**, option **(B)**.
+
+### Why not the others
+- **(D) 6.28** is the peak: with 2π. This is the main trap.
+- **(C) 44.4** slip with cm². **(A) 2.22** halves.
+
+A number to keep: at 50 Hz and 1 T each cm² of iron gives $222\times10^{-4} = 0.0222$ V per turn. So 45 turns per volt for 1 cm². Every hobby builder knows: turns per volt = $\dfrac{45}{A\text{ in cm}^2}$ at 1 T. Here $\dfrac{45}{200} = 0.225$: 4.44 V per turn ✓.
+
+For a primary of 11 000 V: 2477 turns.
+
+Two ways to get more volts per turn: more iron area, or better iron with a higher B. At 1.6 T: 7.1 V. That is the progress of the last hundred years: with better steel the same transformer became half as heavy.
+
+At 400 Hz: 35.5 V per turn.
 
 ```remember
-**200 cm² = 0.02 m².**
+50 Hz, 1 T: **0.0222 V per turn and cm²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-079', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32419,13 +35520,32 @@ $4.44\cdot50\cdot1\cdot0.02 = 4.44$. The great trap: cm² turned wrongly (C).
 ', solution_md = '**Answer: (B) 4.44 V.**
 
 ### The idea
-One turn: 4.44 · f · B · A.
+How much voltage per turn? It depends on how large the flux is and how fast it swings.
 
-### This question
-$4.44\cdot50\cdot1\cdot0.02 = 4.44$. The great trap: cm² turned wrongly (C).
+```formula
+$$E = 4.44\,f\,N\,\Phi_m = 4.44\,f\,N\,B_mA$$
+```
+
+(4.44 = 2π/√2: the slope of a sine, as an rms value.)
+
+### This question, step by step
+1. $A = 200\times10^{-4} = 0.02$ m². Flux: $1\times0.02 = 0.02$ Wb.
+2. Per turn: $4.44\times50\times0.02 = 222\times0.02 = $ **4.44 V**, option **(B)**.
+
+### Why not the others
+- **(D) 6.28** is the peak: with 2π. This is the main trap.
+- **(C) 44.4** slip with cm². **(A) 2.22** halves.
+
+A number to keep: at 50 Hz and 1 T each cm² of iron gives $222\times10^{-4} = 0.0222$ V per turn. So 45 turns per volt for 1 cm². Every hobby builder knows: turns per volt = $\dfrac{45}{A\text{ in cm}^2}$ at 1 T. Here $\dfrac{45}{200} = 0.225$: 4.44 V per turn ✓.
+
+For a primary of 11 000 V: 2477 turns.
+
+Two ways to get more volts per turn: more iron area, or better iron with a higher B. At 1.6 T: 7.1 V. That is the progress of the last hundred years: with better steel the same transformer became half as heavy.
+
+At 400 Hz: 35.5 V per turn.
 
 ```remember
-**200 cm² = 0.02 m².**
+50 Hz, 1 T: **0.0222 V per turn and cm²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-079', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32455,13 +35575,25 @@ $4.44\cdot50\cdot1\cdot0.02 = 4.44$. The great trap: cm² turned wrongly (C).
 ', '**Answer: (B) third harmonic.**
 
 ### The idea
-Iron near full needs a pointed current for a smooth flux. Pointed, and alike in both halves: only odd harmonics.
+The voltage is a sine. So the flux must be a sine too. But near saturation the iron needs much more current for the last bit of flux. So the current gets a sharp **peak** at the top of the flux.
 
-### This question
-The third. The great trap is (A): even ones need unequal halves.
+### This question, step by step
+1. Positive and negative half look alike (mirrored): only **odd** harmonics.
+2. The strongest of them: the **third** (150 Hz). Option **(B)**.
+
+### Why not the others
+- **(A)** second harmonic: for the **inrush** current: this is one-sided. This is the main trap.
+- **(D)** fourth: even: no.
+- **(C)** dc: no: symmetrical.
+
+How much? 30 to 50% of the base wave. As the no-load current is only 1 to 3% of the full current, one hardly notices it.
+
+In three-phase systems the thirds of all phases are **in step** (3 × 120° = 360°). They cannot flow in a star without neutral. Then the flux gets distorted, and the phase voltages get a third harmonic. Remedy: one winding in **delta**: there they can circulate. That is why nearly every large transformer has a delta winding, sometimes just for this (tertiary).
+
+So: sine flux ↔ peaked current. Sine current ↔ flat flux.
 
 ```remember
-**So a delta winding is wanted: the third circulates there.**
+No-load: **3rd**. Inrush: **2nd**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-080', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32469,13 +35601,25 @@ The third. The great trap is (A): even ones need unequal halves.
 ', solution_md = '**Answer: (B) third harmonic.**
 
 ### The idea
-Iron near full needs a pointed current for a smooth flux. Pointed, and alike in both halves: only odd harmonics.
+The voltage is a sine. So the flux must be a sine too. But near saturation the iron needs much more current for the last bit of flux. So the current gets a sharp **peak** at the top of the flux.
 
-### This question
-The third. The great trap is (A): even ones need unequal halves.
+### This question, step by step
+1. Positive and negative half look alike (mirrored): only **odd** harmonics.
+2. The strongest of them: the **third** (150 Hz). Option **(B)**.
+
+### Why not the others
+- **(A)** second harmonic: for the **inrush** current: this is one-sided. This is the main trap.
+- **(D)** fourth: even: no.
+- **(C)** dc: no: symmetrical.
+
+How much? 30 to 50% of the base wave. As the no-load current is only 1 to 3% of the full current, one hardly notices it.
+
+In three-phase systems the thirds of all phases are **in step** (3 × 120° = 360°). They cannot flow in a star without neutral. Then the flux gets distorted, and the phase voltages get a third harmonic. Remedy: one winding in **delta**: there they can circulate. That is why nearly every large transformer has a delta winding, sometimes just for this (tertiary).
+
+So: sine flux ↔ peaked current. Sine current ↔ flat flux.
 
 ```remember
-**So a delta winding is wanted: the third circulates there.**
+No-load: **3rd**. Inrush: **2nd**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-080', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32505,13 +35649,35 @@ The third. The great trap is (A): even ones need unequal halves.
 ', '**Answer: (B) 1.6.**
 
 ### The idea
-Steinmetz found it by measuring, so it is not a round number.
+Loss in the iron:
 
-### This question
-1.6. The great trap is (C): that is for eddy currents.
+```formula
+hysteresis: $P_h = k_hfB^{1.6}V$, eddy currents: $P_e = k_ef^2B^2t^2V$
+```
+
+With $B \propto \dfrac Vf$: at the same V/f: $P_h \propto f$, $P_e \propto f^2$. And always: **$P_e \propto V^2$**, whatever the frequency.
+
+Charles Steinmetz measured many kinds of iron about 1890. He plotted the loss against the flux density and found that it grows with $B^{1.6}$. No theory, just a formula that fits.
+
+### This question, step by step
+1. **1.6**, option **(B)**.
+
+### Why not the others
+- **(C) 2** is the exponent of the **eddy** loss. This is the main trap. (For quick estimates some take 2 here as well.)
+- **(A)** and **(D)** no.
+
+What does it do? B up by 10%: $1.1^{1.6} = 1.165$: 16.5% more hysteresis loss.
+
+For modern steel, and above 1 T, the exponent lies nearer to 2, sometimes more. So in exams: "Steinmetz''s constant" or "exponent" = 1.6 unless another one is given.
+
+η is the Steinmetz coefficient: it depends on the material: silicon steel 200 to 300 J/m³, cast steel 2500, hard steel 25 000.
+
+Do not mix up: f appears with the power 1 here (the number of rounds), with the power 2 at eddy currents.
+
+For V and f: $P_h \propto V^{1.6}f^{-0.6}$. So at a higher voltage more, at a higher frequency a bit less.
 
 ```remember
-**Hysteresis B^1.6, eddy B².**
+Steinmetz: **B^1.6**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-081', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32519,13 +35685,35 @@ Steinmetz found it by measuring, so it is not a round number.
 ', solution_md = '**Answer: (B) 1.6.**
 
 ### The idea
-Steinmetz found it by measuring, so it is not a round number.
+Loss in the iron:
 
-### This question
-1.6. The great trap is (C): that is for eddy currents.
+```formula
+hysteresis: $P_h = k_hfB^{1.6}V$, eddy currents: $P_e = k_ef^2B^2t^2V$
+```
+
+With $B \propto \dfrac Vf$: at the same V/f: $P_h \propto f$, $P_e \propto f^2$. And always: **$P_e \propto V^2$**, whatever the frequency.
+
+Charles Steinmetz measured many kinds of iron about 1890. He plotted the loss against the flux density and found that it grows with $B^{1.6}$. No theory, just a formula that fits.
+
+### This question, step by step
+1. **1.6**, option **(B)**.
+
+### Why not the others
+- **(C) 2** is the exponent of the **eddy** loss. This is the main trap. (For quick estimates some take 2 here as well.)
+- **(A)** and **(D)** no.
+
+What does it do? B up by 10%: $1.1^{1.6} = 1.165$: 16.5% more hysteresis loss.
+
+For modern steel, and above 1 T, the exponent lies nearer to 2, sometimes more. So in exams: "Steinmetz''s constant" or "exponent" = 1.6 unless another one is given.
+
+η is the Steinmetz coefficient: it depends on the material: silicon steel 200 to 300 J/m³, cast steel 2500, hard steel 25 000.
+
+Do not mix up: f appears with the power 1 here (the number of rounds), with the power 2 at eddy currents.
+
+For V and f: $P_h \propto V^{1.6}f^{-0.6}$. So at a higher voltage more, at a higher frequency a bit less.
 
 ```remember
-**Hysteresis B^1.6, eddy B².**
+Steinmetz: **B^1.6**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-081', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32555,13 +35743,33 @@ Steinmetz found it by measuring, so it is not a round number.
 ', '**Answer: (B) one-fourth.**
 
 ### The idea
-t squared.
+Loss in the iron:
 
-### This question
-$\tfrac14$. The great trap is (A).
+```formula
+hysteresis: $P_h = k_hfB^{1.6}V$, eddy currents: $P_e = k_ef^2B^2t^2V$
+```
+
+With $B \propto \dfrac Vf$: at the same V/f: $P_h \propto f$, $P_e \propto f^2$. And always: **$P_e \propto V^2$**, whatever the frequency.
+
+### This question, step by step
+1. $P_e \propto t^2$: $\left(\dfrac12\right)^2 = $ **one fourth**, option **(B)**.
+
+### Why not the others
+- **(A)** half: the main trap: forgets the square.
+- **(C)** and **(D)** no.
+
+Why the square? In half as thick a sheet each circle encloses half the flux: half the voltage: a quarter of the heat per volume ✓.
+
+The hysteresis loss does not change: it does not depend on the thickness. So the **total** core loss does not fall to a quarter. Example: 200 W hysteresis + 100 W eddy: after: 200 + 25 = 225 W: 25% less. In a question read which one is meant.
+
+"Same total core": twice as many sheets. In reality there is more varnish then, so a bit less iron: B rises slightly.
+
+If the sheets are twice as thick: 4 times. That is why nobody uses 0.7 mm for transformers.
+
+For a wire at high frequency it is the same idea: many thin insulated strands (litz wire).
 
 ```remember
-**Half the sheet, a quarter of the loss.**
+t half: eddy loss **¼**, hysteresis the same.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-082', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32569,13 +35777,33 @@ $\tfrac14$. The great trap is (A).
 ', solution_md = '**Answer: (B) one-fourth.**
 
 ### The idea
-t squared.
+Loss in the iron:
 
-### This question
-$\tfrac14$. The great trap is (A).
+```formula
+hysteresis: $P_h = k_hfB^{1.6}V$, eddy currents: $P_e = k_ef^2B^2t^2V$
+```
+
+With $B \propto \dfrac Vf$: at the same V/f: $P_h \propto f$, $P_e \propto f^2$. And always: **$P_e \propto V^2$**, whatever the frequency.
+
+### This question, step by step
+1. $P_e \propto t^2$: $\left(\dfrac12\right)^2 = $ **one fourth**, option **(B)**.
+
+### Why not the others
+- **(A)** half: the main trap: forgets the square.
+- **(C)** and **(D)** no.
+
+Why the square? In half as thick a sheet each circle encloses half the flux: half the voltage: a quarter of the heat per volume ✓.
+
+The hysteresis loss does not change: it does not depend on the thickness. So the **total** core loss does not fall to a quarter. Example: 200 W hysteresis + 100 W eddy: after: 200 + 25 = 225 W: 25% less. In a question read which one is meant.
+
+"Same total core": twice as many sheets. In reality there is more varnish then, so a bit less iron: B rises slightly.
+
+If the sheets are twice as thick: 4 times. That is why nobody uses 0.7 mm for transformers.
+
+For a wire at high frequency it is the same idea: many thin insulated strands (litz wire).
 
 ```remember
-**Half the sheet, a quarter of the loss.**
+t half: eddy loss **¼**, hysteresis the same.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-082', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32605,13 +35833,27 @@ $\tfrac14$. The great trap is (A).
 ', '**Answer: (B) 242 W.**
 
 ### The idea
-10% more voltage: 10% more B: squared.
+Turned round: $B_m \propto \dfrac Vf$. The supply decides the flux, not the load. More volts or a lower frequency: more flux: danger of saturation.
 
-### This question
-$200\cdot1.21 = 242$. The great trap is (A): not squared.
+### This question, step by step
+1. Same f: B grows by 10%.
+2. Exponent 2: $1.1^2 = 1.21$.
+3. $200\times1.21 = $ **242 W**, option **(B)**.
+
+### Why not the others
+- **(A) 220** takes it as proportional. This is the main trap.
+- **(D) 266** is $1.1^3$. **(C) 200** no change.
+
+With 1.6: 233 W. The question gives 2 "for simple working".
+
+The eddy loss would also rise by 21%: always V². So in total 21% more core loss for 10% more voltage. And the magnetising current rises much more: perhaps to double, because of the knee.
+
+So over-voltage is what a transformer dislikes most: rules allow 10% for a long time at no load, not more. Low voltage does not hurt the core at all.
+
+If the voltage **and** the frequency rise by 10%: B stays: hysteresis only × 1.1: 220 W. Then (A) would be right! So read whether f changes.
 
 ```remember
-**+10% → +21%.**
+Same f: **B follows V**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-083', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32619,13 +35861,27 @@ $200\cdot1.21 = 242$. The great trap is (A): not squared.
 ', solution_md = '**Answer: (B) 242 W.**
 
 ### The idea
-10% more voltage: 10% more B: squared.
+Turned round: $B_m \propto \dfrac Vf$. The supply decides the flux, not the load. More volts or a lower frequency: more flux: danger of saturation.
 
-### This question
-$200\cdot1.21 = 242$. The great trap is (A): not squared.
+### This question, step by step
+1. Same f: B grows by 10%.
+2. Exponent 2: $1.1^2 = 1.21$.
+3. $200\times1.21 = $ **242 W**, option **(B)**.
+
+### Why not the others
+- **(A) 220** takes it as proportional. This is the main trap.
+- **(D) 266** is $1.1^3$. **(C) 200** no change.
+
+With 1.6: 233 W. The question gives 2 "for simple working".
+
+The eddy loss would also rise by 21%: always V². So in total 21% more core loss for 10% more voltage. And the magnetising current rises much more: perhaps to double, because of the knee.
+
+So over-voltage is what a transformer dislikes most: rules allow 10% for a long time at no load, not more. Low voltage does not hurt the core at all.
+
+If the voltage **and** the frequency rise by 10%: B stays: hysteresis only × 1.1: 220 W. Then (A) would be right! So read whether f changes.
 
 ```remember
-**+10% → +21%.**
+Same f: **B follows V**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-083', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32655,13 +35911,37 @@ $200\cdot1.21 = 242$. The great trap is (A): not squared.
 ', '**Answer: (A) 5 A and 50 A.**
 
 ### The idea
-The same kVA on both sides.
+A transformer is two coils on one iron core. The ac in the first makes a flux that changes all the time. This flux passes through both coils. In each **single turn** it induces the same voltage. So the voltages stand in the ratio of the turns.
 
-### This question
-$\dfrac{10000}{2000}$, $\dfrac{10000}{200}$. The great trap is (B): exchanged.
+```formula
+$$\frac{V_1}{V_2} = \frac{N_1}{N_2},\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
+```
+
+The kVA rating holds for each side: both carry the same power.
+
+```formula
+$$I = \frac SV$$
+```
+
+### This question, step by step
+1. $\dfrac{10\,000}{2000} = 5$ A.
+2. $\dfrac{10\,000}{200} = 50$ A.
+3. **5 A and 50 A**, option **(A)**.
+
+### Why not the others
+- **(B)** exchanged. This is the main trap: high voltage, small current.
+- **(C)** a tenth each. **(D)** the same on both sides: no.
+
+Test: ratio of the currents 1 : 10 = turned round ratio of the voltages ✓.
+
+Why kVA and not kW? The heat depends on current (copper) and voltage (iron). Both do not care about the power factor. The maker does not know what will be connected. At cos φ = 0.8 it gives 8 kW, and is fully loaded all the same.
+
+What load impedance is "full load"? $\dfrac{200}{50} = 4$ Ω: the base impedance of the low side. On the high side $\dfrac{2000}{5} = 400$ Ω ✓ (100 times). A short-circuit impedance of 5% means 0.2 Ω and 20 Ω.
+
+For three phases: $I = \dfrac{S}{\sqrt3V}$.
 
 ```remember
-**I = S/V.**
+**I = S/V** on each side.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-084', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32669,13 +35949,37 @@ $\dfrac{10000}{2000}$, $\dfrac{10000}{200}$. The great trap is (B): exchanged.
 ', solution_md = '**Answer: (A) 5 A and 50 A.**
 
 ### The idea
-The same kVA on both sides.
+A transformer is two coils on one iron core. The ac in the first makes a flux that changes all the time. This flux passes through both coils. In each **single turn** it induces the same voltage. So the voltages stand in the ratio of the turns.
 
-### This question
-$\dfrac{10000}{2000}$, $\dfrac{10000}{200}$. The great trap is (B): exchanged.
+```formula
+$$\frac{V_1}{V_2} = \frac{N_1}{N_2},\qquad \frac{I_1}{I_2} = \frac{N_2}{N_1}$$
+```
+
+The kVA rating holds for each side: both carry the same power.
+
+```formula
+$$I = \frac SV$$
+```
+
+### This question, step by step
+1. $\dfrac{10\,000}{2000} = 5$ A.
+2. $\dfrac{10\,000}{200} = 50$ A.
+3. **5 A and 50 A**, option **(A)**.
+
+### Why not the others
+- **(B)** exchanged. This is the main trap: high voltage, small current.
+- **(C)** a tenth each. **(D)** the same on both sides: no.
+
+Test: ratio of the currents 1 : 10 = turned round ratio of the voltages ✓.
+
+Why kVA and not kW? The heat depends on current (copper) and voltage (iron). Both do not care about the power factor. The maker does not know what will be connected. At cos φ = 0.8 it gives 8 kW, and is fully loaded all the same.
+
+What load impedance is "full load"? $\dfrac{200}{50} = 4$ Ω: the base impedance of the low side. On the high side $\dfrac{2000}{5} = 400$ Ω ✓ (100 times). A short-circuit impedance of 5% means 0.2 Ω and 20 Ω.
+
+For three phases: $I = \dfrac{S}{\sqrt3V}$.
 
 ```remember
-**I = S/V.**
+**I = S/V** on each side.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-084', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32705,13 +36009,28 @@ $\dfrac{10000}{2000}$, $\dfrac{10000}{200}$. The great trap is (B): exchanged.
 ', '**Answer: (B) the winding ends that have the same polarity at the same instant.**
 
 ### The idea
-The dots go plus together.
+With ac one cannot say "plus" and "minus". But one can say which ends are plus **at the same moment**. These get a dot.
 
-### This question
-Option (B). The great trap: nothing to do with earth.
+### This question, step by step
+1. Dotted ends: same polarity at the same instant. Option **(B)**.
+
+### Why not the others
+- **(A)** earthing: another sign. **(C)** turns: on the name plate. **(D)** taps: numbers.
+- The main trap is to think that a dot means "always plus". It only means "together".
+
+When does one need it?
+
+- Two windings in series: dot to no-dot: voltages add. Dot to dot: subtract. With 115 V + 115 V: either 230 or 0.
+- Two transformers in parallel: dots to dots. Else a short circuit with twice the voltage.
+- Three-phase groups: star and delta.
+- Wattmeters and relays with instrument transformers: wrong polarity: wrong direction.
+
+The second half of the rule: a current that goes **into** a dot on one side comes **out of** the dot on the other.
+
+How to find it: connect one end of both windings together, put ac on the primary and measure between the free ends: $V_1 - V_2$: the joined ends have the same polarity (subtractive). $V_1 + V_2$: additive.
 
 ```remember
-**In parallel: dot to dot.** Else a short circuit.
+Dots: plus **at the same time**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'em1-p-085', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32719,13 +36038,28 @@ Option (B). The great trap: nothing to do with earth.
 ', solution_md = '**Answer: (B) the winding ends that have the same polarity at the same instant.**
 
 ### The idea
-The dots go plus together.
+With ac one cannot say "plus" and "minus". But one can say which ends are plus **at the same moment**. These get a dot.
 
-### This question
-Option (B). The great trap: nothing to do with earth.
+### This question, step by step
+1. Dotted ends: same polarity at the same instant. Option **(B)**.
+
+### Why not the others
+- **(A)** earthing: another sign. **(C)** turns: on the name plate. **(D)** taps: numbers.
+- The main trap is to think that a dot means "always plus". It only means "together".
+
+When does one need it?
+
+- Two windings in series: dot to no-dot: voltages add. Dot to dot: subtract. With 115 V + 115 V: either 230 or 0.
+- Two transformers in parallel: dots to dots. Else a short circuit with twice the voltage.
+- Three-phase groups: star and delta.
+- Wattmeters and relays with instrument transformers: wrong polarity: wrong direction.
+
+The second half of the rule: a current that goes **into** a dot on one side comes **out of** the dot on the other.
+
+How to find it: connect one end of both windings together, put ac on the primary and measure between the free ends: $V_1 - V_2$: the joined ends have the same polarity (subtractive). $V_1 + V_2$: additive.
 
 ```remember
-**In parallel: dot to dot.** Else a short circuit.
+Dots: plus **at the same time**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'em1-p-085', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -32755,13 +36089,29 @@ Option (B). The great trap: nothing to do with earth.
 ', '**Answer: (B) 10 Ω.**
 
 ### The idea
-To the low side: divide by a².
+An impedance looks different through a transformer. Seen from the side with more turns it looks larger, by the **square** of the turns ratio: once for the voltage, once for the current.
 
-### This question
-$\dfrac{1000}{100}$. The great trap is (A): by a.
+```formula
+$$Z'' = \left(\frac{N_1}{N_2}\right)^2Z$$
+```
+
+### This question, step by step
+1. $a = 10$, $a^2 = 100$.
+2. From the high to the low side: smaller: $\dfrac{1000}{100} = $ **10 Ω**, option **(B)**.
+
+### Why not the others
+- **(A) 100** divides by a only. This is the main trap.
+- **(D) 10 000** no, that is even only × 10, and the wrong direction. (× 100 would be 100 000.)
+- **(C) 1** divides by 1000.
+
+By power: at 1000 V on 1000 Ω: 1000 W. On the low side 100 V must give the same 1000 W: $R = \dfrac{100^2}{1000} = 10$ ✓. Same power: the best check.
+
+Which side is easier? In tests one refers everything to the side where one has measured. In per unit the question does not even arise: 1000 Ω of the high side and 10 Ω of the low side have the same per-unit value: that is the great advantage of the per-unit system.
+
+Keep the direction: high voltage: many volts, few amperes: large ohms. Low voltage: small ohms.
 
 ```remember
-**LV side: small ohms.**
+HV → LV: **÷ a²**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'em1-p-086', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -32769,13 +36119,29 @@ $\dfrac{1000}{100}$. The great trap is (A): by a.
 ', solution_md = '**Answer: (B) 10 Ω.**
 
 ### The idea
-To the low side: divide by a².
+An impedance looks different through a transformer. Seen from the side with more turns it looks larger, by the **square** of the turns ratio: once for the voltage, once for the current.
 
-### This question
-$\dfrac{1000}{100}$. The great trap is (A): by a.
+```formula
+$$Z'' = \left(\frac{N_1}{N_2}\right)^2Z$$
+```
+
+### This question, step by step
+1. $a = 10$, $a^2 = 100$.
+2. From the high to the low side: smaller: $\dfrac{1000}{100} = $ **10 Ω**, option **(B)**.
+
+### Why not the others
+- **(A) 100** divides by a only. This is the main trap.
+- **(D) 10 000** no, that is even only × 10, and the wrong direction. (× 100 would be 100 000.)
+- **(C) 1** divides by 1000.
+
+By power: at 1000 V on 1000 Ω: 1000 W. On the low side 100 V must give the same 1000 W: $R = \dfrac{100^2}{1000} = 10$ ✓. Same power: the best check.
+
+Which side is easier? In tests one refers everything to the side where one has measured. In per unit the question does not even arise: 1000 Ω of the high side and 10 Ω of the low side have the same per-unit value: that is the great advantage of the per-unit system.
+
+Keep the direction: high voltage: many volts, few amperes: large ohms. Low voltage: small ohms.
 
 ```remember
-**LV side: small ohms.**
+HV → LV: **÷ a²**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'em1-p-086', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;

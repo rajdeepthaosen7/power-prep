@@ -4436,6 +4436,8 @@ That is why we choose a range in which the pointer comes near the **end** of the
 ```remember
 "% of full scale" = the **same volts everywhere**. The smaller the reading, the bigger the percentage error.
 ```
+
+**Asked before:** LPSC (ISRO) Technical Assistant (Electronics) 2020, same question (traced in our APSC 2023 analysis).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'aegcl-2023-55', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'A 0 to 300 V voltmeter has an error ±2% for full-scale reading. What is the range of reading if true voltage is 30 V?'), stem_md = 'A 0 to 300 V voltmeter has an error ±2% for full-scale reading. What is the range of reading if true voltage is 30 V?
@@ -4474,6 +4476,8 @@ That is why we choose a range in which the pointer comes near the **end** of the
 ```remember
 "% of full scale" = the **same volts everywhere**. The smaller the reading, the bigger the percentage error.
 ```
+
+**Asked before:** LPSC (ISRO) Technical Assistant (Electronics) 2020, same question (traced in our APSC 2023 analysis).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'aegcl-2023-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'AEGCL-2023'), '55', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -7551,6 +7555,8 @@ One more gift: heat follows $I^2$, so the meter shows the true **r.m.s.** value 
 ```remember
 High frequency → use **heat**. Thermocouple meter: small currents, any frequency, true r.m.s. Its weak point: the thin heater burns easily on overload.
 ```
+
+**Asked before:** DSSSB JE 2019 (traced in our APSC 2023 analysis).
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-99', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Which of the following types of instrument is used to measure very small currents of high frequency?'), stem_md = 'Which of the following types of instrument is used to measure very small currents of high frequency?
@@ -7585,6 +7591,8 @@ One more gift: heat follows $I^2$, so the meter shows the true **r.m.s.** value 
 ```remember
 High frequency → use **heat**. Thermocouple meter: small currents, any frequency, true r.m.s. Its weak point: the thin heater burns easily on overload.
 ```
+
+**Asked before:** DSSSB JE 2019 (traced in our APSC 2023 analysis).
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-99', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '99', qid, NULL, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -12313,13 +12321,31 @@ Torque/weight → **sensitivity**. Option **(D)**.
 ', '**Answer: (B) accuracy.**
 
 ### The idea
-Accurate: near the truth. Precise: the readings near each other.
+Think of a man who throws darts at a board.
 
-### This question
-Near the truth. The great trap is (A).
+- **accuracy**: on average, how near to the centre (the true value)
+- **precision**: how near the darts are to each other
+- **resolution**: the smallest step the instrument can show
+- **sensitivity**: how much the pointer moves for one unit of input
+- **threshold**: the smallest input, starting from zero, that is noticed at all
+- **dead zone**: the range in which nothing happens, because of friction or play
+
+### This question, step by step
+1. "Closeness to the **true value**" = **accuracy**, option **(B)**.
+
+### Why not the others
+- **(A) precision** is the main trap. In everyday talk both words mean the same. Here: all darts close together, but in the corner of the board: precise, not accurate.
+- **(C)** resolution: a scale in steps of 1 g has a better resolution than one with 10 g. But it can still be wrong by 50 g.
+- **(D)** sensitivity: a large movement for a small input. It says nothing about right or wrong.
+
+An example with a watch: it is always 5 minutes fast. It runs evenly (precise), it shows seconds (resolution), but it is not accurate. And it is easily corrected. A watch that is sometimes 5 minutes fast, sometimes slow, is much worse: nobody can correct it.
+
+So a precise instrument can be **made** accurate by calibration. An imprecise one cannot.
+
+Accuracy is given as "±1% of full scale" on the instrument. The class number says the same: class 1.0.
 
 ```remember
-**Accurate = right. Precise = repeats itself.**
+Near the **truth**: accuracy. Near **each other**: precision.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-001', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -12327,13 +12353,31 @@ Near the truth. The great trap is (A).
 ', solution_md = '**Answer: (B) accuracy.**
 
 ### The idea
-Accurate: near the truth. Precise: the readings near each other.
+Think of a man who throws darts at a board.
 
-### This question
-Near the truth. The great trap is (A).
+- **accuracy**: on average, how near to the centre (the true value)
+- **precision**: how near the darts are to each other
+- **resolution**: the smallest step the instrument can show
+- **sensitivity**: how much the pointer moves for one unit of input
+- **threshold**: the smallest input, starting from zero, that is noticed at all
+- **dead zone**: the range in which nothing happens, because of friction or play
+
+### This question, step by step
+1. "Closeness to the **true value**" = **accuracy**, option **(B)**.
+
+### Why not the others
+- **(A) precision** is the main trap. In everyday talk both words mean the same. Here: all darts close together, but in the corner of the board: precise, not accurate.
+- **(C)** resolution: a scale in steps of 1 g has a better resolution than one with 10 g. But it can still be wrong by 50 g.
+- **(D)** sensitivity: a large movement for a small input. It says nothing about right or wrong.
+
+An example with a watch: it is always 5 minutes fast. It runs evenly (precise), it shows seconds (resolution), but it is not accurate. And it is easily corrected. A watch that is sometimes 5 minutes fast, sometimes slow, is much worse: nobody can correct it.
+
+So a precise instrument can be **made** accurate by calibration. An imprecise one cannot.
+
+Accuracy is given as "±1% of full scale" on the instrument. The class number says the same: class 1.0.
 
 ```remember
-**Accurate = right. Precise = repeats itself.**
+Near the **truth**: accuracy. Near **each other**: precision.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-001', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -12363,13 +12407,33 @@ Near the truth. The great trap is (A).
 ', '**Answer: (C) precise but not accurate.**
 
 ### The idea
-A clock that is always just five minutes fast.
+Think of a man who throws darts at a board.
 
-### This question
-All within 0.02 V of each other, but 0.5 V too high. The great trap is (B): swapped.
+- **accuracy**: on average, how near to the centre (the true value)
+- **precision**: how near the darts are to each other
+- **resolution**: the smallest step the instrument can show
+- **sensitivity**: how much the pointer moves for one unit of input
+- **threshold**: the smallest input, starting from zero, that is noticed at all
+- **dead zone**: the range in which nothing happens, because of friction or play
+
+### This question, step by step
+1. The readings: 10.51 to 10.53: very near to each other: **precise** ✓.
+2. The truth: 10.00. All are about 0.52 too high (5%): **not accurate** ✗.
+3. Option **(C)**.
+
+### Why not the others
+- **(B)** has the two words exchanged. This is the main trap.
+- **(A)** a user who does not know the true value would believe this! That is the danger: a precise but wrong instrument looks trustworthy.
+- **(D)** then the readings would jump about.
+
+What does one do? Calibrate it: with a known source one finds "always 0.52 V too much" and subtracts it, or turns the adjusting screw. After that it is good to 0.01 V.
+
+If the readings were 9.4, 10.7, 9.9, 10.1, the average would be 10.0: accurate on average, but not precise. There one needs many readings.
+
+So two questions, one after the other: Are the readings close together? Is their centre right? Each has its own cure: averaging for the first, calibration for the second.
 
 ```remember
-**This kind of error can be calibrated away.**
+Look at the **spread**, then at the **centre**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-002', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -12377,13 +12441,33 @@ All within 0.02 V of each other, but 0.5 V too high. The great trap is (B): swap
 ', solution_md = '**Answer: (C) precise but not accurate.**
 
 ### The idea
-A clock that is always just five minutes fast.
+Think of a man who throws darts at a board.
 
-### This question
-All within 0.02 V of each other, but 0.5 V too high. The great trap is (B): swapped.
+- **accuracy**: on average, how near to the centre (the true value)
+- **precision**: how near the darts are to each other
+- **resolution**: the smallest step the instrument can show
+- **sensitivity**: how much the pointer moves for one unit of input
+- **threshold**: the smallest input, starting from zero, that is noticed at all
+- **dead zone**: the range in which nothing happens, because of friction or play
+
+### This question, step by step
+1. The readings: 10.51 to 10.53: very near to each other: **precise** ✓.
+2. The truth: 10.00. All are about 0.52 too high (5%): **not accurate** ✗.
+3. Option **(C)**.
+
+### Why not the others
+- **(B)** has the two words exchanged. This is the main trap.
+- **(A)** a user who does not know the true value would believe this! That is the danger: a precise but wrong instrument looks trustworthy.
+- **(D)** then the readings would jump about.
+
+What does one do? Calibrate it: with a known source one finds "always 0.52 V too much" and subtracts it, or turns the adjusting screw. After that it is good to 0.01 V.
+
+If the readings were 9.4, 10.7, 9.9, 10.1, the average would be 10.0: accurate on average, but not precise. There one needs many readings.
+
+So two questions, one after the other: Are the readings close together? Is their centre right? Each has its own cure: averaging for the first, calibration for the second.
 
 ```remember
-**This kind of error can be calibrated away.**
+Look at the **spread**, then at the **centre**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-002', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -12413,13 +12497,35 @@ All within 0.02 V of each other, but 0.5 V too high. The great trap is (B): swap
 ', '**Answer: (A) resolution of 0.1 kN/m².**
 
 ### The idea
-Resolution: the smallest change one can read.
+Think of a man who throws darts at a board.
 
-### This question
-One division: 0.5. A fifth of it: 0.1. The great trap is (D): the whole division.
+- **accuracy**: on average, how near to the centre (the true value)
+- **precision**: how near the darts are to each other
+- **resolution**: the smallest step the instrument can show
+- **sensitivity**: how much the pointer moves for one unit of input
+- **threshold**: the smallest input, starting from zero, that is noticed at all
+- **dead zone**: the range in which nothing happens, because of friction or play
+
+### This question, step by step
+1. One division: $\dfrac{50}{100} = 0.5$ kN/m².
+2. One can read a fifth of it: $\dfrac{0.5}{5} = 0.1$ kN/m².
+3. The smallest step that can be read = **resolution 0.1**, option **(A)**.
+
+### Why not the others
+- **(D) 0.5** is a whole division: the "one-fifth" is forgotten. This is the main trap.
+- **(B)** threshold: the number is right, the word is wrong. Threshold is about the start from **zero**, not about reading between the lines.
+- **(C)** dead zone: a range without any response. The text says nothing about it.
+
+So first the word, then the number. "Can be read with certainty" points to reading, so resolution.
+
+A ruler with millimetre lines: one can guess half a millimetre: resolution 0.5 mm. With a digital instrument it is simply the last digit: 12.34 V: 0.01 V.
+
+Resolution in percent of the full scale: $\dfrac{0.1}{50} = 0.2\%$.
+
+But careful: a fine resolution does not make the gauge accurate. It could be wrong by 1 kN/m² and still be read to 0.1.
 
 ```remember
-**Range ÷ divisions × readable part.**
+Resolution = division × **readable part**.
 ```
 
 **Asked before (APSC):** APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q22, word for word.
@@ -12429,13 +12535,35 @@ One division: 0.5. A fifth of it: 0.1. The great trap is (D): the whole division
 ', solution_md = '**Answer: (A) resolution of 0.1 kN/m².**
 
 ### The idea
-Resolution: the smallest change one can read.
+Think of a man who throws darts at a board.
 
-### This question
-One division: 0.5. A fifth of it: 0.1. The great trap is (D): the whole division.
+- **accuracy**: on average, how near to the centre (the true value)
+- **precision**: how near the darts are to each other
+- **resolution**: the smallest step the instrument can show
+- **sensitivity**: how much the pointer moves for one unit of input
+- **threshold**: the smallest input, starting from zero, that is noticed at all
+- **dead zone**: the range in which nothing happens, because of friction or play
+
+### This question, step by step
+1. One division: $\dfrac{50}{100} = 0.5$ kN/m².
+2. One can read a fifth of it: $\dfrac{0.5}{5} = 0.1$ kN/m².
+3. The smallest step that can be read = **resolution 0.1**, option **(A)**.
+
+### Why not the others
+- **(D) 0.5** is a whole division: the "one-fifth" is forgotten. This is the main trap.
+- **(B)** threshold: the number is right, the word is wrong. Threshold is about the start from **zero**, not about reading between the lines.
+- **(C)** dead zone: a range without any response. The text says nothing about it.
+
+So first the word, then the number. "Can be read with certainty" points to reading, so resolution.
+
+A ruler with millimetre lines: one can guess half a millimetre: resolution 0.5 mm. With a digital instrument it is simply the last digit: 12.34 V: 0.01 V.
+
+Resolution in percent of the full scale: $\dfrac{0.1}{50} = 0.2\%$.
+
+But careful: a fine resolution does not make the gauge accurate. It could be wrong by 1 kN/m² and still be read to 0.1.
 
 ```remember
-**Range ÷ divisions × readable part.**
+Resolution = division × **readable part**.
 ```
 
 **Asked before (APSC):** APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q22, word for word.
@@ -12467,13 +12595,24 @@ One division: 0.5. A fifth of it: 0.1. The great trap is (D): the whole division
 ', '**Answer: (B) deflection factor.**
 
 ### The idea
-Sensitivity: mm per volt. Turned round: volts per mm.
+**Sensitivity** says how much the instrument moves for one unit of input: for example 2 mm per volt. Turned round, one asks: how much input is needed for one millimetre? 0.5 V per mm. This is the **deflection factor** (also: inverse sensitivity).
 
-### This question
-Deflection factor. The great trap is (A).
+### This question, step by step
+1. Reciprocal of sensitivity = **deflection factor**, option **(B)**.
+
+### Why not the others
+- **(A)** resolution is the main trap: it also is a small amount of input. But it means the smallest change that can still be seen, not "per division".
+- **(C)** accuracy: near to the truth.
+- **(D)** drift: slow wandering of the reading with time or temperature, while the input stays the same.
+
+You know the deflection factor from the oscilloscope: the knob is marked "V/div": volts for one division. A signal which is 3 divisions high at 2 V/div has 6 V. If you turn to 0.5 V/div, the picture gets larger: a smaller deflection factor is a higher sensitivity.
+
+For a galvanometer the sensitivity is given in mm/µA, the inverse in µA/mm.
+
+"Ohms per volt" of a voltmeter is also called sensitivity, but that is another meaning: $1/I_{fs}$.
 
 ```remember
-**The knob "V/div" of a CRO is one.**
+Sensitivity: output ÷ input. Deflection factor: **input ÷ output**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-004', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -12481,13 +12620,24 @@ Deflection factor. The great trap is (A).
 ', solution_md = '**Answer: (B) deflection factor.**
 
 ### The idea
-Sensitivity: mm per volt. Turned round: volts per mm.
+**Sensitivity** says how much the instrument moves for one unit of input: for example 2 mm per volt. Turned round, one asks: how much input is needed for one millimetre? 0.5 V per mm. This is the **deflection factor** (also: inverse sensitivity).
 
-### This question
-Deflection factor. The great trap is (A).
+### This question, step by step
+1. Reciprocal of sensitivity = **deflection factor**, option **(B)**.
+
+### Why not the others
+- **(A)** resolution is the main trap: it also is a small amount of input. But it means the smallest change that can still be seen, not "per division".
+- **(C)** accuracy: near to the truth.
+- **(D)** drift: slow wandering of the reading with time or temperature, while the input stays the same.
+
+You know the deflection factor from the oscilloscope: the knob is marked "V/div": volts for one division. A signal which is 3 divisions high at 2 V/div has 6 V. If you turn to 0.5 V/div, the picture gets larger: a smaller deflection factor is a higher sensitivity.
+
+For a galvanometer the sensitivity is given in mm/µA, the inverse in µA/mm.
+
+"Ohms per volt" of a voltmeter is also called sensitivity, but that is another meaning: $1/I_{fs}$.
 
 ```remember
-**The knob "V/div" of a CRO is one.**
+Sensitivity: output ÷ input. Deflection factor: **input ÷ output**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-004', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -12517,13 +12667,33 @@ Deflection factor. The great trap is (A).
 ', '**Answer: (A) dead zone.**
 
 ### The idea
-As with a loose steering wheel: you turn it and nothing happens.
+Think of a man who throws darts at a board.
 
-### This question
-Dead zone. The great trap is (B): that is the first input from **zero** that is noticed.
+- **accuracy**: on average, how near to the centre (the true value)
+- **precision**: how near the darts are to each other
+- **resolution**: the smallest step the instrument can show
+- **sensitivity**: how much the pointer moves for one unit of input
+- **threshold**: the smallest input, starting from zero, that is noticed at all
+- **dead zone**: the range in which nothing happens, because of friction or play
+
+### This question, step by step
+1. "Does not respond **at all**", "the largest change": **dead zone**, option **(A)**.
+
+### Why not the others
+- **(B)** threshold is the main trap. It is the **smallest** input that is noticed, measured from zero. The dead zone is the largest that is **not** noticed, anywhere on the scale.
+- **(C)** hysteresis: going up one gets another reading than coming down.
+- **(D)** drift: the reading wanders with time.
+
+You know a dead zone from the steering wheel of an old car: you turn it a little to the left and right, and nothing happens. This is the play in the gears (backlash). In an instrument it is friction in the bearings: the pointer sticks. That is why people tap on the glass before reading.
+
+If friction needs a force that corresponds to 0.2 V, then the voltage may change by ±0.2 V without any movement.
+
+In control systems it is sometimes wanted: a refrigerator should not switch on and off at each tiny change of temperature.
+
+The keywords: "from zero" → threshold. "No response, range" → dead zone. "Up and down differ" → hysteresis.
 
 ```remember
-**"No response at all": dead zone.**
+No response over a **range**: dead zone.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-005', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -12531,13 +12701,33 @@ Dead zone. The great trap is (B): that is the first input from **zero** that is 
 ', solution_md = '**Answer: (A) dead zone.**
 
 ### The idea
-As with a loose steering wheel: you turn it and nothing happens.
+Think of a man who throws darts at a board.
 
-### This question
-Dead zone. The great trap is (B): that is the first input from **zero** that is noticed.
+- **accuracy**: on average, how near to the centre (the true value)
+- **precision**: how near the darts are to each other
+- **resolution**: the smallest step the instrument can show
+- **sensitivity**: how much the pointer moves for one unit of input
+- **threshold**: the smallest input, starting from zero, that is noticed at all
+- **dead zone**: the range in which nothing happens, because of friction or play
+
+### This question, step by step
+1. "Does not respond **at all**", "the largest change": **dead zone**, option **(A)**.
+
+### Why not the others
+- **(B)** threshold is the main trap. It is the **smallest** input that is noticed, measured from zero. The dead zone is the largest that is **not** noticed, anywhere on the scale.
+- **(C)** hysteresis: going up one gets another reading than coming down.
+- **(D)** drift: the reading wanders with time.
+
+You know a dead zone from the steering wheel of an old car: you turn it a little to the left and right, and nothing happens. This is the play in the gears (backlash). In an instrument it is friction in the bearings: the pointer sticks. That is why people tap on the glass before reading.
+
+If friction needs a force that corresponds to 0.2 V, then the voltage may change by ±0.2 V without any movement.
+
+In control systems it is sometimes wanted: a refrigerator should not switch on and off at each tiny change of temperature.
+
+The keywords: "from zero" → threshold. "No response, range" → dead zone. "Up and down differ" → hysteresis.
 
 ```remember
-**"No response at all": dead zone.**
+No response over a **range**: dead zone.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-005', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -12567,13 +12757,32 @@ Dead zone. The great trap is (B): that is the first input from **zero** that is 
 ', '**Answer: (C) +1.5 V and −1.5 V.**
 
 ### The idea
-Error: shown minus true. Correction: what must be added to be right.
+- **Error**: how much the instrument shows **too much**: measured − true.
+- **Correction**: what one must **add** to the reading to get the truth: true − measured.
 
-### This question
-Shows 1.5 too much; take 1.5 off. The great trap is (B): exchanged.
+They always have the same size and opposite signs.
+
+### This question, step by step
+1. Error: $101.5 - 100 = +1.5$ V.
+2. Correction: $100 - 101.5 = -1.5$ V.
+3. Option **(C)**.
+
+### Why not the others
+- **(B)** has the two exchanged. This is the main trap.
+- **(A)** and **(D)** have the same sign for both: never possible.
+
+A clock is 5 minutes fast: error +5. To get the right time, one takes 5 off: correction −5.
+
+Test: reading + correction = $101.5 + (-1.5) = 100$ ✓. This sentence is the safest: the correction is what is **added**.
+
+In percent: $\dfrac{1.5}{100} = 1.5\%$, always of the true value.
+
+In a calibration one makes a curve: for each reading the correction. The user looks it up and adds it. The instrument stays as it is.
+
+Some old books define the error the other way round. In APSC and GATE it is measured minus true.
 
 ```remember
-**Correction = −error.**
+Error = **M − T**. Correction = **T − M**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-006', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -12581,13 +12790,32 @@ Shows 1.5 too much; take 1.5 off. The great trap is (B): exchanged.
 ', solution_md = '**Answer: (C) +1.5 V and −1.5 V.**
 
 ### The idea
-Error: shown minus true. Correction: what must be added to be right.
+- **Error**: how much the instrument shows **too much**: measured − true.
+- **Correction**: what one must **add** to the reading to get the truth: true − measured.
 
-### This question
-Shows 1.5 too much; take 1.5 off. The great trap is (B): exchanged.
+They always have the same size and opposite signs.
+
+### This question, step by step
+1. Error: $101.5 - 100 = +1.5$ V.
+2. Correction: $100 - 101.5 = -1.5$ V.
+3. Option **(C)**.
+
+### Why not the others
+- **(B)** has the two exchanged. This is the main trap.
+- **(A)** and **(D)** have the same sign for both: never possible.
+
+A clock is 5 minutes fast: error +5. To get the right time, one takes 5 off: correction −5.
+
+Test: reading + correction = $101.5 + (-1.5) = 100$ ✓. This sentence is the safest: the correction is what is **added**.
+
+In percent: $\dfrac{1.5}{100} = 1.5\%$, always of the true value.
+
+In a calibration one makes a curve: for each reading the correction. The user looks it up and adds it. The instrument stays as it is.
+
+Some old books define the error the other way round. In APSC and GATE it is measured minus true.
 
 ```remember
-**Correction = −error.**
+Error = **M − T**. Correction = **T − M**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-006', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -12617,13 +12845,33 @@ Shows 1.5 too much; take 1.5 off. The great trap is (B): exchanged.
 ', '**Answer: (B) a mirror placed behind the pointer along the scale.**
 
 ### The idea
-If the pointer hides its own image, you look straight on.
+The pointer hangs a little above the scale. If one looks from the side, it seems to stand over a neighbouring line. Move your head, and the reading changes. This is **parallax**.
 
-### This question
-Mirror. The great trap is (A): if you always look from the same side, the mean is wrong too.
+### This question, step by step
+1. With a **mirror** strip along the scale one sees the pointer and its picture.
+2. Move the head until the pointer covers its picture: now the eye is exactly above.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** average of many readings is the main trap. If one always sits at the same place and looks from the left, all readings are wrong in the same direction. Averaging does not help against a **systematic** error.
+- **(C)** a shield keeps foreign magnetic fields away.
+- **(D)** a swamping resistance works against temperature.
+
+So each error has its own medicine:
+
+| error | medicine |
+|---|---|
+| parallax | mirror |
+| temperature | swamp resistor of manganin |
+| foreign fields | iron shield |
+| random | many readings |
+
+You know it from the car: the passenger sees another speed than the driver.
+
+A digital display has no parallax at all. Two different people cannot read two different values. This is one of its main advantages.
 
 ```remember
-**Parallax: look so that image and pointer are one.**
+Parallax: **mirror**. The pointer hides its picture.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-007', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -12631,13 +12879,33 @@ Mirror. The great trap is (A): if you always look from the same side, the mean i
 ', solution_md = '**Answer: (B) a mirror placed behind the pointer along the scale.**
 
 ### The idea
-If the pointer hides its own image, you look straight on.
+The pointer hangs a little above the scale. If one looks from the side, it seems to stand over a neighbouring line. Move your head, and the reading changes. This is **parallax**.
 
-### This question
-Mirror. The great trap is (A): if you always look from the same side, the mean is wrong too.
+### This question, step by step
+1. With a **mirror** strip along the scale one sees the pointer and its picture.
+2. Move the head until the pointer covers its picture: now the eye is exactly above.
+3. Option **(B)**.
+
+### Why not the others
+- **(A)** average of many readings is the main trap. If one always sits at the same place and looks from the left, all readings are wrong in the same direction. Averaging does not help against a **systematic** error.
+- **(C)** a shield keeps foreign magnetic fields away.
+- **(D)** a swamping resistance works against temperature.
+
+So each error has its own medicine:
+
+| error | medicine |
+|---|---|
+| parallax | mirror |
+| temperature | swamp resistor of manganin |
+| foreign fields | iron shield |
+| random | many readings |
+
+You know it from the car: the passenger sees another speed than the driver.
+
+A digital display has no parallax at all. Two different people cannot read two different values. This is one of its main advantages.
 
 ```remember
-**Parallax: look so that image and pointer are one.**
+Parallax: **mirror**. The pointer hides its picture.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-007', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -12667,13 +12935,34 @@ Mirror. The great trap is (A): if you always look from the same side, the mean i
 ', '**Answer: (C) ±4 %.**
 
 ### The idea
-The promise is for the full scale: ±2 V anywhere.
+The maker promises an error in percent of the **full scale**. So the error in volts is the same everywhere on the scale. At a small reading it is a large part of it.
 
-### This question
-2 of 50: 4%. The great trap is (A).
+### This question, step by step
+1. Error in volts: 1% of 200 = 2 V. Everywhere on the scale.
+2. At 50 V: $\dfrac{2}{50} = $ **4%**, option **(C)**.
+
+### Why not the others
+- **(A) 1%** is only true at the full 200 V. This is the main trap.
+- **(D) 0.25%** goes the wrong way: 1% divided by 4.
+- **(B) 2%** is the value at 100 V.
+
+Fast: 50 is a quarter of the range: four times the percentage.
+
+| reading | error |
+|---|---|
+| 200 V | 1% |
+| 100 V | 2% |
+| 50 V | 4% |
+| 10 V | 20% |
+
+So choose the range in such a way that the pointer stands in the last third of the scale. With a 60 V range of the same class the error at 50 V would be 1.2%.
+
+The true value lies between 48 and 52 V. More one cannot say.
+
+For digital instruments the promise has two parts: "±0.5% of reading + 2 digits". The second part does the same as the full scale: it hurts at small readings.
 
 ```remember
-**Read in the upper part of the scale.**
+$\%\text{ at the reading} = \%\text{ FS}\times\dfrac{\text{full scale}}{\text{reading}}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-008', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -12681,13 +12970,34 @@ The promise is for the full scale: ±2 V anywhere.
 ', solution_md = '**Answer: (C) ±4 %.**
 
 ### The idea
-The promise is for the full scale: ±2 V anywhere.
+The maker promises an error in percent of the **full scale**. So the error in volts is the same everywhere on the scale. At a small reading it is a large part of it.
 
-### This question
-2 of 50: 4%. The great trap is (A).
+### This question, step by step
+1. Error in volts: 1% of 200 = 2 V. Everywhere on the scale.
+2. At 50 V: $\dfrac{2}{50} = $ **4%**, option **(C)**.
+
+### Why not the others
+- **(A) 1%** is only true at the full 200 V. This is the main trap.
+- **(D) 0.25%** goes the wrong way: 1% divided by 4.
+- **(B) 2%** is the value at 100 V.
+
+Fast: 50 is a quarter of the range: four times the percentage.
+
+| reading | error |
+|---|---|
+| 200 V | 1% |
+| 100 V | 2% |
+| 50 V | 4% |
+| 10 V | 20% |
+
+So choose the range in such a way that the pointer stands in the last third of the scale. With a 60 V range of the same class the error at 50 V would be 1.2%.
+
+The true value lies between 48 and 52 V. More one cannot say.
+
+For digital instruments the promise has two parts: "±0.5% of reading + 2 digits". The second part does the same as the full scale: it hurts at small readings.
 
 ```remember
-**Read in the upper part of the scale.**
+$\%\text{ at the reading} = \%\text{ FS}\times\dfrac{\text{full scale}}{\text{reading}}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-008', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -12717,13 +13027,34 @@ The promise is for the full scale: ±2 V anywhere.
 ', '**Answer: (C) ±2.5 %.**
 
 ### The idea
-Squared: twice the percentage. Then add.
+Worst case: all errors push in the same direction.
 
-### This question
-$2\cdot1+0.5$. The great trap is (A): the square overlooked.
+- **sum or difference**: add the errors in their **units** (volts, ohms)
+- **product or quotient**: add the errors in **percent**
+- **power n**: n times the percent
+
+$I^2$ is I times I. If I is 1% too large, both factors are, so about 2%.
+
+### This question, step by step
+1. $I^2$: $2\times1 = 2\%$.
+2. R: 0.5%.
+3. Together: **2.5%**, option **(C)**.
+
+### Why not the others
+- **(A) 1.5%** forgets the square. This is the main trap.
+- **(B) 2%** forgets R.
+- **(D) 0.5%** forgets I.
+
+Test with numbers: I = 10 (10.1), R = 100 (100.5): $102.01\times100.5 = 10\,252$ instead of 10 000: +2.52% ✓. For small errors the simple rule is good enough.
+
+What does it teach? The current is measured with less care than the resistance, and it counts double. To make the result better, one should buy a better **ammeter**. A better resistor would be a waste of money.
+
+If one measures with V and I instead: $P = VI$: the errors of the two are only added once. With 1% each: 2%.
+
+This is the **worst case**. If the errors are independent, a more likely value is $\sqrt{2^2 + 0.5^2} = 2.06\%$. GATE asks for this one when it says "standard deviation" or "probable".
 
 ```remember
-**Power n: n times the error.**
+$I^2R$: **2 × %I + %R**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-009', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -12731,13 +13062,34 @@ $2\cdot1+0.5$. The great trap is (A): the square overlooked.
 ', solution_md = '**Answer: (C) ±2.5 %.**
 
 ### The idea
-Squared: twice the percentage. Then add.
+Worst case: all errors push in the same direction.
 
-### This question
-$2\cdot1+0.5$. The great trap is (A): the square overlooked.
+- **sum or difference**: add the errors in their **units** (volts, ohms)
+- **product or quotient**: add the errors in **percent**
+- **power n**: n times the percent
+
+$I^2$ is I times I. If I is 1% too large, both factors are, so about 2%.
+
+### This question, step by step
+1. $I^2$: $2\times1 = 2\%$.
+2. R: 0.5%.
+3. Together: **2.5%**, option **(C)**.
+
+### Why not the others
+- **(A) 1.5%** forgets the square. This is the main trap.
+- **(B) 2%** forgets R.
+- **(D) 0.5%** forgets I.
+
+Test with numbers: I = 10 (10.1), R = 100 (100.5): $102.01\times100.5 = 10\,252$ instead of 10 000: +2.52% ✓. For small errors the simple rule is good enough.
+
+What does it teach? The current is measured with less care than the resistance, and it counts double. To make the result better, one should buy a better **ammeter**. A better resistor would be a waste of money.
+
+If one measures with V and I instead: $P = VI$: the errors of the two are only added once. With 1% each: 2%.
+
+This is the **worst case**. If the errors are independent, a more likely value is $\sqrt{2^2 + 0.5^2} = 2.06\%$. GATE asks for this one when it says "standard deviation" or "probable".
 
 ```remember
-**Power n: n times the error.**
+$I^2R$: **2 × %I + %R**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-009', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -12767,13 +13119,31 @@ $2\cdot1+0.5$. The great trap is (A): the square overlooked.
 ', '**Answer: (A) 150 ± 3 Ω.**
 
 ### The idea
-In a sum, add the errors in ohms.
+Worst case: all errors push in the same direction.
 
-### This question
-$2+1 = 3$. The great trap is (B): subtracted.
+- **sum or difference**: add the errors in their **units** (volts, ohms)
+- **product or quotient**: add the errors in **percent**
+- **power n**: n times the percent
+
+### This question, step by step
+1. Sum: $100 + 50 = 150$ Ω.
+2. Errors in ohms: $2 + 1 = 3$ Ω.
+3. **150 ± 3 Ω**, option **(A)**.
+
+### Why not the others
+- **(B) ±1** subtracts. **(C) ±2** takes the larger only.
+- **(D) ±4.5** is 3% of 150: ohms and percents are mixed up. This is the main trap: adding percents at a sum.
+
+The worst case: both are too large: $102 + 51 = 153$. Both too small: $98 + 49 = 147$. So 147 to 153 ✓. This test always works, for each formula: put in the extreme values.
+
+In percent: $\dfrac{3}{150} = 2\%$. Both parts had 2%, so the sum has 2% as well. If the parts have different percentages, the sum lies between them, nearer to that of the large one.
+
+An example: 1000 Ω ± 1% and 10 Ω ± 10%: $1010\pm11$: 1.1%. The bad small resistor hardly matters.
+
+And in **parallel**? $\dfrac{100\times50}{150} = 33.3$ Ω: here also 2%, when both have 2%. The worst case: 102 and 51: 34 ✓.
 
 ```remember
-**Sum: units. Product: percent.**
+Sum: add the **ohms**, not the percents.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-010', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -12781,13 +13151,31 @@ $2+1 = 3$. The great trap is (B): subtracted.
 ', solution_md = '**Answer: (A) 150 ± 3 Ω.**
 
 ### The idea
-In a sum, add the errors in ohms.
+Worst case: all errors push in the same direction.
 
-### This question
-$2+1 = 3$. The great trap is (B): subtracted.
+- **sum or difference**: add the errors in their **units** (volts, ohms)
+- **product or quotient**: add the errors in **percent**
+- **power n**: n times the percent
+
+### This question, step by step
+1. Sum: $100 + 50 = 150$ Ω.
+2. Errors in ohms: $2 + 1 = 3$ Ω.
+3. **150 ± 3 Ω**, option **(A)**.
+
+### Why not the others
+- **(B) ±1** subtracts. **(C) ±2** takes the larger only.
+- **(D) ±4.5** is 3% of 150: ohms and percents are mixed up. This is the main trap: adding percents at a sum.
+
+The worst case: both are too large: $102 + 51 = 153$. Both too small: $98 + 49 = 147$. So 147 to 153 ✓. This test always works, for each formula: put in the extreme values.
+
+In percent: $\dfrac{3}{150} = 2\%$. Both parts had 2%, so the sum has 2% as well. If the parts have different percentages, the sum lies between them, nearer to that of the large one.
+
+An example: 1000 Ω ± 1% and 10 Ω ± 10%: $1010\pm11$: 1.1%. The bad small resistor hardly matters.
+
+And in **parallel**? $\dfrac{100\times50}{150} = 33.3$ Ω: here also 2%, when both have 2%. The worst case: 102 and 51: 34 ✓.
 
 ```remember
-**Sum: units. Product: percent.**
+Sum: add the **ohms**, not the percents.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-010', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -12817,13 +13205,34 @@ $2+1 = 3$. The great trap is (B): subtracted.
 ', '**Answer: (D) ±10 %.**
 
 ### The idea
-In the worst case one is too high and the other too low: errors add, though the values subtract.
+Worst case: all errors push in the same direction.
 
-### This question
-2 V in 20 V. The great trap is (B).
+- **sum or difference**: add the errors in their **units** (volts, ohms)
+- **product or quotient**: add the errors in **percent**
+- **power n**: n times the percent
+
+Also for a **difference** the errors add. One may be too high, the other too low.
+
+### This question, step by step
+1. $100 - 80 = 20$ V.
+2. Error: $1 + 1 = 2$ V (worst case: 101 − 79 = 22).
+3. $\dfrac{2}{20} = $ **10%**, option **(D)**.
+
+### Why not the others
+- **(B) 2%** relates the 2 V to 100. This is the main trap.
+- **(A) 1%** believes that the errors cancel or stay.
+- **(C) 5%** takes only one of the errors.
+
+Two good instruments with about 1%, and a result with 10%! That is the lesson: never measure something small as the difference of two large values.
+
+A picture: to find the weight of a hat, one weighs the ship with and without the hat.
+
+Better: measure the small thing directly. Connect the voltmeter **between** the two points: it shows 20 V with an error of perhaps 0.2 V: 1%.
+
+Where does it happen in practice? The slip of a motor: $1500 - 1470$: an error of 5 rpm in each gives 10 of 30: 33%! So one measures the slip directly, with a stroboscope. Or the efficiency of a large machine: one measures the losses, not input and output.
 
 ```remember
-**Avoid the difference of two near values.**
+Difference of near values: small result, **large percent**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-011', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -12831,13 +13240,34 @@ In the worst case one is too high and the other too low: errors add, though the 
 ', solution_md = '**Answer: (D) ±10 %.**
 
 ### The idea
-In the worst case one is too high and the other too low: errors add, though the values subtract.
+Worst case: all errors push in the same direction.
 
-### This question
-2 V in 20 V. The great trap is (B).
+- **sum or difference**: add the errors in their **units** (volts, ohms)
+- **product or quotient**: add the errors in **percent**
+- **power n**: n times the percent
+
+Also for a **difference** the errors add. One may be too high, the other too low.
+
+### This question, step by step
+1. $100 - 80 = 20$ V.
+2. Error: $1 + 1 = 2$ V (worst case: 101 − 79 = 22).
+3. $\dfrac{2}{20} = $ **10%**, option **(D)**.
+
+### Why not the others
+- **(B) 2%** relates the 2 V to 100. This is the main trap.
+- **(A) 1%** believes that the errors cancel or stay.
+- **(C) 5%** takes only one of the errors.
+
+Two good instruments with about 1%, and a result with 10%! That is the lesson: never measure something small as the difference of two large values.
+
+A picture: to find the weight of a hat, one weighs the ship with and without the hat.
+
+Better: measure the small thing directly. Connect the voltmeter **between** the two points: it shows 20 V with an error of perhaps 0.2 V: 1%.
+
+Where does it happen in practice? The slip of a motor: $1500 - 1470$: an error of 5 rpm in each gives 10 of 30: 33%! So one measures the slip directly, with a stroboscope. Or the efficiency of a large machine: one measures the losses, not input and output.
 
 ```remember
-**Avoid the difference of two near values.**
+Difference of near values: small result, **large percent**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-011', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -12867,13 +13297,32 @@ In the worst case one is too high and the other too low: errors add, though the 
 ', '**Answer: (A) $0.6745\,\sigma$.**
 
 ### The idea
-Half of all readings lie within it: "fifty-fifty".
+Many readings of the same thing spread like a bell: many near the mean, few far away. The width of the bell is told by the **standard deviation** σ.
 
-### This question
-0.6745σ. The great trap is (B): variance.
+- within ±σ: 68% of all readings
+- within ±2σ: 95%
+- within ±3σ: 99.7%
+
+The **probable error** is the width which contains just **half**: 50%.
+
+### This question, step by step
+1. 50% lies within ±0.6745σ. Option **(A)**.
+
+### Why not the others
+- **(B)** $\sigma^2$ is the **variance**: another well-known word, the main trap.
+- **(D)** $1.414\sigma$: √2 has nothing to do here.
+- **(C)** $\sqrt\sigma$ has not even the right unit.
+
+By sense: ±σ holds 68%. For only 50% one needs a narrower band: so less than 1σ. Only (A) is less (and has the right unit).
+
+"Probable" is an unlucky word. It means: a further reading has an equal chance to lie inside or outside.
+
+The mean of n readings has a smaller probable error: $\dfrac{0.6745\sigma}{\sqrt n}$ (often with n − 1). So to halve it, one needs four times as many readings.
+
+Example: σ = 2 V: half of all readings lie within ±1.35 V.
 
 ```remember
-**50%: 0.67σ. 68%: σ. 95%: 2σ.**
+Half of all: **±0.6745 σ**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-012', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -12881,13 +13330,32 @@ Half of all readings lie within it: "fifty-fifty".
 ', solution_md = '**Answer: (A) $0.6745\,\sigma$.**
 
 ### The idea
-Half of all readings lie within it: "fifty-fifty".
+Many readings of the same thing spread like a bell: many near the mean, few far away. The width of the bell is told by the **standard deviation** σ.
 
-### This question
-0.6745σ. The great trap is (B): variance.
+- within ±σ: 68% of all readings
+- within ±2σ: 95%
+- within ±3σ: 99.7%
+
+The **probable error** is the width which contains just **half**: 50%.
+
+### This question, step by step
+1. 50% lies within ±0.6745σ. Option **(A)**.
+
+### Why not the others
+- **(B)** $\sigma^2$ is the **variance**: another well-known word, the main trap.
+- **(D)** $1.414\sigma$: √2 has nothing to do here.
+- **(C)** $\sqrt\sigma$ has not even the right unit.
+
+By sense: ±σ holds 68%. For only 50% one needs a narrower band: so less than 1σ. Only (A) is less (and has the right unit).
+
+"Probable" is an unlucky word. It means: a further reading has an equal chance to lie inside or outside.
+
+The mean of n readings has a smaller probable error: $\dfrac{0.6745\sigma}{\sqrt n}$ (often with n − 1). So to halve it, one needs four times as many readings.
+
+Example: σ = 2 V: half of all readings lie within ±1.35 V.
 
 ```remember
-**50%: 0.67σ. 68%: σ. 95%: 2σ.**
+Half of all: **±0.6745 σ**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-012', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -12917,13 +13385,38 @@ Half of all readings lie within it: "fifty-fifty".
 ', '**Answer: (C) taking a large number of readings and using their mean.**
 
 ### The idea
-Chance goes up as often as down: in the mean it cancels.
+Errors come in three families:
 
-### This question
-Many readings. The great trap is (A): that cures steady errors.
+- **gross**: a human slip (wrong reading, wrong connection)
+- **systematic**: always the same size and direction, with a cause. One can find it and correct it.
+- **random**: now up, now down, without a known cause. Only averaging helps.
+
+### This question, step by step
+1. Random: sometimes too large, sometimes too small.
+2. In the average they cancel each other. The more readings, the better: **many readings and the mean**, option **(C)**.
+
+### Why not the others
+- **(A)** calibration, **(B)** mirror, **(D)** shield: all of them cure **systematic** errors. The main trap is (A), since calibration sounds like a cure for everything.
+
+How much does it help? The error of the mean falls with $\sqrt n$:
+
+| readings | error |
+|---|---|
+| 1 | 100% |
+| 4 | 50% |
+| 25 | 20% |
+| 100 | 10% |
+
+So the first few repetitions bring most. After 25 it becomes tiring.
+
+A coin: ten throws may give 7 heads. A thousand throws hardly give 700. Chance evens out.
+
+Where do random errors come from? Vibrations, draught, noise in the amplifier, tiny changes of the supply. Nobody can list them all. That is just why they are called random.
+
+What averaging can never do: remove a constant error. A hundred readings with a wrong instrument give a very exact wrong value.
 
 ```remember
-**n readings: error ÷ √n.**
+Random: **average**. Systematic: **find the cause**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-013', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -12931,13 +13424,38 @@ Many readings. The great trap is (A): that cures steady errors.
 ', solution_md = '**Answer: (C) taking a large number of readings and using their mean.**
 
 ### The idea
-Chance goes up as often as down: in the mean it cancels.
+Errors come in three families:
 
-### This question
-Many readings. The great trap is (A): that cures steady errors.
+- **gross**: a human slip (wrong reading, wrong connection)
+- **systematic**: always the same size and direction, with a cause. One can find it and correct it.
+- **random**: now up, now down, without a known cause. Only averaging helps.
+
+### This question, step by step
+1. Random: sometimes too large, sometimes too small.
+2. In the average they cancel each other. The more readings, the better: **many readings and the mean**, option **(C)**.
+
+### Why not the others
+- **(A)** calibration, **(B)** mirror, **(D)** shield: all of them cure **systematic** errors. The main trap is (A), since calibration sounds like a cure for everything.
+
+How much does it help? The error of the mean falls with $\sqrt n$:
+
+| readings | error |
+|---|---|
+| 1 | 100% |
+| 4 | 50% |
+| 25 | 20% |
+| 100 | 10% |
+
+So the first few repetitions bring most. After 25 it becomes tiring.
+
+A coin: ten throws may give 7 heads. A thousand throws hardly give 700. Chance evens out.
+
+Where do random errors come from? Vibrations, draught, noise in the amplifier, tiny changes of the supply. Nobody can list them all. That is just why they are called random.
+
+What averaging can never do: remove a constant error. A hundred readings with a wrong instrument give a very exact wrong value.
 
 ```remember
-**n readings: error ÷ √n.**
+Random: **average**. Systematic: **find the cause**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-013', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -12967,13 +13485,34 @@ Many readings. The great trap is (A): that cures steady errors.
 ', '**Answer: (C) lead the current to moving coil as well as to provide the controlling torque.**
 
 ### The idea
-The coil turns, so its wires must bend: the hair springs do it on the side.
+Three torques act on a pointer:
 
-### This question
-Both jobs. The great trap is (A): only half.
+- **deflecting**: from the current. It wants to turn the pointer.
+- **controlling**: from a spring or a weight. It wants to bring it back. It grows with the angle.
+- **damping**: a brake. It acts only while the pointer **moves**.
+
+The pointer rests where deflecting = controlling. The brake has no say in the final reading.
+
+In a moving-coil instrument the coil turns. But the current has to get into it. Fixed wires would hinder it. The two fine spiral springs do it: they bend easily and conduct.
+
+### This question, step by step
+1. Job 1: bring the pointer back: controlling torque ✓.
+2. Job 2: lead the current in and out ✓.
+3. **Both**: option **(C)**.
+
+### Why not the others
+- **(A)** is true, but only half. This is the main trap: with "which is correct" take the most complete one.
+- **(B)** damping is done by eddy currents in the aluminium frame, or by an air vane.
+- **(D)** the even scale comes from the radial field.
+
+There are two springs, wound in opposite directions. When it gets warm, one gets a bit tighter, the other looser: the zero stays where it is.
+
+Of what are they made? Phosphor bronze: it conducts, is not magnetic and does not get tired.
+
+If a spring breaks, two things happen at once: no controlling torque, and no current. The pointer stays at zero. In a moving-iron instrument the coil stands still: there the spring only has job 1.
 
 ```remember
-**Two springs, wound opposite ways: heat cancels.**
+Moving coil: springs **control and conduct**.
 ```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q14, word for word.
@@ -12983,13 +13522,34 @@ Both jobs. The great trap is (A): only half.
 ', solution_md = '**Answer: (C) lead the current to moving coil as well as to provide the controlling torque.**
 
 ### The idea
-The coil turns, so its wires must bend: the hair springs do it on the side.
+Three torques act on a pointer:
 
-### This question
-Both jobs. The great trap is (A): only half.
+- **deflecting**: from the current. It wants to turn the pointer.
+- **controlling**: from a spring or a weight. It wants to bring it back. It grows with the angle.
+- **damping**: a brake. It acts only while the pointer **moves**.
+
+The pointer rests where deflecting = controlling. The brake has no say in the final reading.
+
+In a moving-coil instrument the coil turns. But the current has to get into it. Fixed wires would hinder it. The two fine spiral springs do it: they bend easily and conduct.
+
+### This question, step by step
+1. Job 1: bring the pointer back: controlling torque ✓.
+2. Job 2: lead the current in and out ✓.
+3. **Both**: option **(C)**.
+
+### Why not the others
+- **(A)** is true, but only half. This is the main trap: with "which is correct" take the most complete one.
+- **(B)** damping is done by eddy currents in the aluminium frame, or by an air vane.
+- **(D)** the even scale comes from the radial field.
+
+There are two springs, wound in opposite directions. When it gets warm, one gets a bit tighter, the other looser: the zero stays where it is.
+
+Of what are they made? Phosphor bronze: it conducts, is not magnetic and does not get tired.
+
+If a spring breaks, two things happen at once: no controlling torque, and no current. The pointer stays at zero. In a moving-iron instrument the coil stands still: there the spring only has job 1.
 
 ```remember
-**Two springs, wound opposite ways: heat cancels.**
+Moving coil: springs **control and conduct**.
 ```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q14, word for word.
@@ -13021,13 +13581,43 @@ Both jobs. The great trap is (A): only half.
 ', '**Answer: (B) pneumatic damping.**
 
 ### The idea
-Its own field is weak. A strong brake magnet would spoil it. So a vane moves in an air box.
+Three torques act on a pointer:
 
-### This question
-Air. The great trap is (A): for PMMC.
+- **deflecting**: from the current. It wants to turn the pointer.
+- **controlling**: from a spring or a weight. It wants to bring it back. It grows with the angle.
+- **damping**: a brake. It acts only while the pointer **moves**.
+
+The pointer rests where deflecting = controlling. The brake has no say in the final reading.
+
+There are three kinds of brakes:
+
+- **eddy current**: a piece of aluminium moves in the field of a strong magnet
+- **air (pneumatic)**: a light vane moves in a closed box
+- **fluid**: a vane in oil
+
+### This question, step by step
+1. The dynamometer has no iron and no permanent magnet. Its own field is weak (about 0.005 T).
+2. A brake magnet nearby would disturb it. So no eddy-current brake.
+3. **Air friction** = pneumatic, option **(B)**.
+
+### Why not the others
+- **(A)** eddy current is the main trap: it is right for the PMMC, which has a strong magnet anyway. "Moving coil" alone does not decide: look at the word **dynamometer**.
+- **(C)** oil: only for heavy moving parts, such as electrostatic voltmeters of high voltage.
+- **(D)** does not exist as a usual brake.
+
+All together:
+
+| instrument | brake |
+|---|---|
+| PMMC | eddy current |
+| moving iron | air |
+| dynamometer | air |
+| induction (energy meter) | eddy current |
+
+The rule: strong magnet inside already? Eddy current. If not: air.
 
 ```remember
-**Weak field: air. PMMC: eddy.**
+Weak own field: **air** damping.
 ```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q28, word for word.
@@ -13037,13 +13627,43 @@ Air. The great trap is (A): for PMMC.
 ', solution_md = '**Answer: (B) pneumatic damping.**
 
 ### The idea
-Its own field is weak. A strong brake magnet would spoil it. So a vane moves in an air box.
+Three torques act on a pointer:
 
-### This question
-Air. The great trap is (A): for PMMC.
+- **deflecting**: from the current. It wants to turn the pointer.
+- **controlling**: from a spring or a weight. It wants to bring it back. It grows with the angle.
+- **damping**: a brake. It acts only while the pointer **moves**.
+
+The pointer rests where deflecting = controlling. The brake has no say in the final reading.
+
+There are three kinds of brakes:
+
+- **eddy current**: a piece of aluminium moves in the field of a strong magnet
+- **air (pneumatic)**: a light vane moves in a closed box
+- **fluid**: a vane in oil
+
+### This question, step by step
+1. The dynamometer has no iron and no permanent magnet. Its own field is weak (about 0.005 T).
+2. A brake magnet nearby would disturb it. So no eddy-current brake.
+3. **Air friction** = pneumatic, option **(B)**.
+
+### Why not the others
+- **(A)** eddy current is the main trap: it is right for the PMMC, which has a strong magnet anyway. "Moving coil" alone does not decide: look at the word **dynamometer**.
+- **(C)** oil: only for heavy moving parts, such as electrostatic voltmeters of high voltage.
+- **(D)** does not exist as a usual brake.
+
+All together:
+
+| instrument | brake |
+|---|---|
+| PMMC | eddy current |
+| moving iron | air |
+| dynamometer | air |
+| induction (energy meter) | eddy current |
+
+The rule: strong magnet inside already? Eddy current. If not: air.
 
 ```remember
-**Weak field: air. PMMC: eddy.**
+Weak own field: **air** damping.
 ```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q28, word for word.
@@ -13075,13 +13695,31 @@ Air. The great trap is (A): for PMMC.
 ', '**Answer: (A) acts only while the moving system is in motion.**
 
 ### The idea
-Like air against your hand: only when you move it.
+Three torques act on a pointer:
 
-### This question
-Option (A). The great trap is (D): the final place is set by deflecting = controlling.
+- **deflecting**: from the current. It wants to turn the pointer.
+- **controlling**: from a spring or a weight. It wants to bring it back. It grows with the angle.
+- **damping**: a brake. It acts only while the pointer **moves**.
+
+The pointer rests where deflecting = controlling. The brake has no say in the final reading.
+
+### This question, step by step
+1. The brake depends on the **speed** of the pointer. No movement, no brake.
+2. So it acts only **while moving**, option **(A)**.
+
+### Why not the others
+- **(B)** proportional to the deflection: that is the **controlling** torque (spring). This is the main trap.
+- **(C)** at rest it is zero.
+- **(D)** the final reading is where deflecting = controlling. The brake does not matter.
+
+A shock absorber in a car is the same: it does not carry the car (that is the spring), it only stops the swinging. If it is broken, the car stands at the same height, but swings for a long time after each bump.
+
+Without a brake the pointer would swing round the right place for perhaps half a minute. With too much brake it would creep there. A good one overshoots a tiny bit and stands within 1 to 2 seconds.
+
+Friction in the bearings is something else: it acts also at rest and makes the pointer stop at a wrong place. That is an error. Eddy-current and air brakes do not have this fault: they go to zero as the speed does.
 
 ```remember
-**At rest: no damping torque.**
+Brake: only with **speed**. The reading: Td = Tc.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-016', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13089,13 +13727,31 @@ Option (A). The great trap is (D): the final place is set by deflecting = contro
 ', solution_md = '**Answer: (A) acts only while the moving system is in motion.**
 
 ### The idea
-Like air against your hand: only when you move it.
+Three torques act on a pointer:
 
-### This question
-Option (A). The great trap is (D): the final place is set by deflecting = controlling.
+- **deflecting**: from the current. It wants to turn the pointer.
+- **controlling**: from a spring or a weight. It wants to bring it back. It grows with the angle.
+- **damping**: a brake. It acts only while the pointer **moves**.
+
+The pointer rests where deflecting = controlling. The brake has no say in the final reading.
+
+### This question, step by step
+1. The brake depends on the **speed** of the pointer. No movement, no brake.
+2. So it acts only **while moving**, option **(A)**.
+
+### Why not the others
+- **(B)** proportional to the deflection: that is the **controlling** torque (spring). This is the main trap.
+- **(C)** at rest it is zero.
+- **(D)** the final reading is where deflecting = controlling. The brake does not matter.
+
+A shock absorber in a car is the same: it does not carry the car (that is the spring), it only stops the swinging. If it is broken, the car stands at the same height, but swings for a long time after each bump.
+
+Without a brake the pointer would swing round the right place for perhaps half a minute. With too much brake it would creep there. A good one overshoots a tiny bit and stands within 1 to 2 seconds.
+
+Friction in the bearings is something else: it acts also at rest and makes the pointer stop at a wrong place. That is an error. Eddy-current and air brakes do not have this fault: they go to zero as the speed does.
 
 ```remember
-**At rest: no damping torque.**
+Brake: only with **speed**. The reading: Td = Tc.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-016', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13125,13 +13781,34 @@ Option (A). The great trap is (D): the final place is set by deflecting = contro
 ', '**Answer: (C) PMMC instruments.**
 
 ### The idea
-The coil sits on an aluminium frame in a strong field: moving it makes currents that brake.
+Three torques act on a pointer:
 
-### This question
-PMMC. The great traps (A), (B): air.
+- **deflecting**: from the current. It wants to turn the pointer.
+- **controlling**: from a spring or a weight. It wants to bring it back. It grows with the angle.
+- **damping**: a brake. It acts only while the pointer **moves**.
+
+The pointer rests where deflecting = controlling. The brake has no say in the final reading.
+
+An eddy-current brake needs a **strong** magnetic field. Who has one inside already?
+
+### This question, step by step
+1. PMMC: a permanent magnet with 0.1 to 0.5 T. The coil is wound on a light aluminium frame. When it moves, currents arise in the frame, and they work against the movement.
+2. No extra part needed. Option **(C)**.
+
+### Why not the others
+- **(A)** moving iron and **(B)** dynamometer: weak fields. A brake magnet would spoil the reading: air vane. This is the main trap: "electrodynamometer" sounds electric.
+- **(D)** hot-wire instruments use eddy currents too, in some designs, with a separate disc. But the standard answer is PMMC.
+
+If you let a magnet fall through a copper pipe, it floats down slowly. The same effect.
+
+Lenz: the current induced always works against its cause. The cause is the movement: so it brakes.
+
+The brake of the energy meter is the same: a permanent magnet over the aluminium disc. There it has another job: it makes the **speed** proportional to the power.
+
+Large lorries and fast trains use eddy-current brakes too: no wear, no contact.
 
 ```remember
-**The strong magnet is there already.**
+Strong magnet inside: **eddy-current** damping.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-017', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13139,13 +13816,34 @@ PMMC. The great traps (A), (B): air.
 ', solution_md = '**Answer: (C) PMMC instruments.**
 
 ### The idea
-The coil sits on an aluminium frame in a strong field: moving it makes currents that brake.
+Three torques act on a pointer:
 
-### This question
-PMMC. The great traps (A), (B): air.
+- **deflecting**: from the current. It wants to turn the pointer.
+- **controlling**: from a spring or a weight. It wants to bring it back. It grows with the angle.
+- **damping**: a brake. It acts only while the pointer **moves**.
+
+The pointer rests where deflecting = controlling. The brake has no say in the final reading.
+
+An eddy-current brake needs a **strong** magnetic field. Who has one inside already?
+
+### This question, step by step
+1. PMMC: a permanent magnet with 0.1 to 0.5 T. The coil is wound on a light aluminium frame. When it moves, currents arise in the frame, and they work against the movement.
+2. No extra part needed. Option **(C)**.
+
+### Why not the others
+- **(A)** moving iron and **(B)** dynamometer: weak fields. A brake magnet would spoil the reading: air vane. This is the main trap: "electrodynamometer" sounds electric.
+- **(D)** hot-wire instruments use eddy currents too, in some designs, with a separate disc. But the standard answer is PMMC.
+
+If you let a magnet fall through a copper pipe, it floats down slowly. The same effect.
+
+Lenz: the current induced always works against its cause. The cause is the movement: so it brakes.
+
+The brake of the energy meter is the same: a permanent magnet over the aluminium disc. There it has another job: it makes the **speed** proportional to the power.
+
+Large lorries and fast trains use eddy-current brakes too: no wear, no contact.
 
 ```remember
-**The strong magnet is there already.**
+Strong magnet inside: **eddy-current** damping.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-017', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13175,13 +13873,31 @@ PMMC. The great traps (A), (B): air.
 ', '**Answer: (B) must be used in a vertical position.**
 
 ### The idea
-A small weight pulls the pointer back, and weights only pull down.
+Instead of a spring there is a small **weight** on the pointer. When the pointer turns, the weight is lifted to the side and pulls back.
 
-### This question
-Upright. The great trap is (D): with sin θ, so the scale is not even.
+```formula
+$$T_c \propto \sin\theta$$
+```
+
+### This question, step by step
+1. A weight only pulls back if the instrument stands **upright**.
+2. Option **(B)**.
+
+### Why not the others
+- **(D)** proportional to the deflection: that is the spring ($T_c = k\theta$). With the weight it is sin θ. This is the main trap.
+- **(A)** then I ∝ sin θ: the scale is crowded at the upper end, not even.
+- **(C)** portable: no. If it lies on a table, there is no control at all.
+
+What is good about it? A weight never gets tired, does not depend on temperature, costs nothing. So it was used in switchboards, which hang on the wall for ever.
+
+What is bad? It must hang exactly vertical, and the angle is limited to less than 90°.
+
+With a spring: any position, up to 250° or more, an even scale with PMMC. So nearly all instruments today have springs.
+
+Compare a pendulum clock (weight, must stand still) and a wristwatch (spring, may move).
 
 ```remember
-**Spring: θ. Gravity: sin θ.**
+Weight: **sin θ, vertical**. Spring: **θ, any position**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-018', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13189,13 +13905,31 @@ Upright. The great trap is (D): with sin θ, so the scale is not even.
 ', solution_md = '**Answer: (B) must be used in a vertical position.**
 
 ### The idea
-A small weight pulls the pointer back, and weights only pull down.
+Instead of a spring there is a small **weight** on the pointer. When the pointer turns, the weight is lifted to the side and pulls back.
 
-### This question
-Upright. The great trap is (D): with sin θ, so the scale is not even.
+```formula
+$$T_c \propto \sin\theta$$
+```
+
+### This question, step by step
+1. A weight only pulls back if the instrument stands **upright**.
+2. Option **(B)**.
+
+### Why not the others
+- **(D)** proportional to the deflection: that is the spring ($T_c = k\theta$). With the weight it is sin θ. This is the main trap.
+- **(A)** then I ∝ sin θ: the scale is crowded at the upper end, not even.
+- **(C)** portable: no. If it lies on a table, there is no control at all.
+
+What is good about it? A weight never gets tired, does not depend on temperature, costs nothing. So it was used in switchboards, which hang on the wall for ever.
+
+What is bad? It must hang exactly vertical, and the angle is limited to less than 90°.
+
+With a spring: any position, up to 250° or more, an even scale with PMMC. So nearly all instruments today have springs.
+
+Compare a pendulum clock (weight, must stand still) and a wristwatch (spring, may move).
 
 ```remember
-**Spring: θ. Gravity: sin θ.**
+Weight: **sin θ, vertical**. Spring: **θ, any position**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-018', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13225,13 +13959,29 @@ Upright. The great trap is (D): with sin θ, so the scale is not even.
 ', '**Answer: (C) an integrating instrument.**
 
 ### The idea
-It adds up, day after day.
+Three kinds of instruments:
 
-### This question
-Integrating. The great trap is (B): recording draws a curve.
+- **indicating**: shows the value **now** (voltmeter, speedometer)
+- **recording**: writes a curve over time (ECG, temperature recorder)
+- **integrating**: adds up over time (kilometre counter, energy meter)
+
+### This question, step by step
+1. The energy meter adds up: power × time = kWh. It never goes back.
+2. **Integrating**, option **(C)**.
+
+### Why not the others
+- **(A)** indicating is the main trap: it shows a number. But the number is a sum since its installation, not the present power.
+- **(B)** recording: it does not keep the course. From 1250 kWh nobody can tell when they were used. A smart meter does both.
+- **(D)** absolute: gives the value by its own dimensions, without comparison, such as the tangent galvanometer. Used in standards laboratories only.
+
+In the car: the speedometer indicates, the kilometre counter integrates.
+
+How does it add up? The disc turns with a speed proportional to the power. A counter counts the turns. Speed × time = turns ∝ energy. So the disc does an integration mechanically.
+
+An ampere-hour meter is the second well-known example.
 
 ```remember
-**Shows: now. Records: curve. Integrates: total.**
+Adds up over time: **integrating**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-019', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13239,13 +13989,29 @@ Integrating. The great trap is (B): recording draws a curve.
 ', solution_md = '**Answer: (C) an integrating instrument.**
 
 ### The idea
-It adds up, day after day.
+Three kinds of instruments:
 
-### This question
-Integrating. The great trap is (B): recording draws a curve.
+- **indicating**: shows the value **now** (voltmeter, speedometer)
+- **recording**: writes a curve over time (ECG, temperature recorder)
+- **integrating**: adds up over time (kilometre counter, energy meter)
+
+### This question, step by step
+1. The energy meter adds up: power × time = kWh. It never goes back.
+2. **Integrating**, option **(C)**.
+
+### Why not the others
+- **(A)** indicating is the main trap: it shows a number. But the number is a sum since its installation, not the present power.
+- **(B)** recording: it does not keep the course. From 1250 kWh nobody can tell when they were used. A smart meter does both.
+- **(D)** absolute: gives the value by its own dimensions, without comparison, such as the tangent galvanometer. Used in standards laboratories only.
+
+In the car: the speedometer indicates, the kilometre counter integrates.
+
+How does it add up? The disc turns with a speed proportional to the power. A counter counts the turns. Speed × time = turns ∝ energy. So the disc does an integration mechanically.
+
+An ampere-hour meter is the second well-known example.
 
 ```remember
-**Shows: now. Records: curve. Integrates: total.**
+Adds up over time: **integrating**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-019', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13275,13 +14041,41 @@ Integrating. The great trap is (B): recording draws a curve.
 ', '**Answer: (C) control spring of the instrument is faulty.**
 
 ### The idea
-What holds the pointer back? The spring. Without it even a little current drives it to the end.
+Three torques act on a pointer:
 
-### This question
-Option (C). The great trap is (B): AC would leave it at 0.
+- **deflecting**: from the current. It wants to turn the pointer.
+- **controlling**: from a spring or a weight. It wants to bring it back. It grows with the angle.
+- **damping**: a brake. It acts only while the pointer **moves**.
+
+The pointer rests where deflecting = controlling. The brake has no say in the final reading.
+
+The pointer runs to the end stop, although only 4 A of 10 A flow. So what should hold it back is missing.
+
+### This question, step by step
+1. At 4 A the deflecting torque is normal.
+2. If the spring holds properly, it stops at 4. If it is too weak or broken: nothing stops it.
+3. **Control spring faulty**, option **(C)**.
+
+### Why not the others
+- **(B)** with ac a PMMC shows **zero** (it only trembles), not the maximum. This is the main trap.
+- **(D)** a shorted coil carries no current: zero.
+- **(A)** the deflecting torque is fixed by magnet and coil. It cannot be "very high" by itself.
+
+So each fault has its own sign:
+
+| sign | fault |
+|---|---|
+| at the end stop | spring |
+| at zero | ac, coil open or shorted |
+| swings for long | damping |
+| reads too little | magnet weak, friction |
+
+If the spring is broken completely in a real PMMC, no current could get into the coil, and it would show zero. So here it must be loose or tired. The examiner means the controlling torque.
+
+A kitchen scale with a broken spring would do the same: each small thing pushes it to the end.
 
 ```remember
-**No spring: full scale, and no return to 0.**
+Too far: **control** missing.
 ```
 
 **Asked before (APSC):** APSC Range Forest Officer (Electrical Engineering) paper RF/ELCENG-26 Q16, word for word.
@@ -13291,13 +14085,41 @@ Option (C). The great trap is (B): AC would leave it at 0.
 ', solution_md = '**Answer: (C) control spring of the instrument is faulty.**
 
 ### The idea
-What holds the pointer back? The spring. Without it even a little current drives it to the end.
+Three torques act on a pointer:
 
-### This question
-Option (C). The great trap is (B): AC would leave it at 0.
+- **deflecting**: from the current. It wants to turn the pointer.
+- **controlling**: from a spring or a weight. It wants to bring it back. It grows with the angle.
+- **damping**: a brake. It acts only while the pointer **moves**.
+
+The pointer rests where deflecting = controlling. The brake has no say in the final reading.
+
+The pointer runs to the end stop, although only 4 A of 10 A flow. So what should hold it back is missing.
+
+### This question, step by step
+1. At 4 A the deflecting torque is normal.
+2. If the spring holds properly, it stops at 4. If it is too weak or broken: nothing stops it.
+3. **Control spring faulty**, option **(C)**.
+
+### Why not the others
+- **(B)** with ac a PMMC shows **zero** (it only trembles), not the maximum. This is the main trap.
+- **(D)** a shorted coil carries no current: zero.
+- **(A)** the deflecting torque is fixed by magnet and coil. It cannot be "very high" by itself.
+
+So each fault has its own sign:
+
+| sign | fault |
+|---|---|
+| at the end stop | spring |
+| at zero | ac, coil open or shorted |
+| swings for long | damping |
+| reads too little | magnet weak, friction |
+
+If the spring is broken completely in a real PMMC, no current could get into the coil, and it would show zero. So here it must be loose or tired. The examiner means the controlling torque.
+
+A kitchen scale with a broken spring would do the same: each small thing pushes it to the end.
 
 ```remember
-**No spring: full scale, and no return to 0.**
+Too far: **control** missing.
 ```
 
 **Asked before (APSC):** APSC Range Forest Officer (Electrical Engineering) paper RF/ELCENG-26 Q16, word for word.
@@ -13329,13 +14151,38 @@ Option (C). The great trap is (B): AC would leave it at 0.
 ', '**Answer: (B) permanent magnet type.**
 
 ### The idea
-Its magnet never turns round. If the current does, the push turns too: with AC the mean is 0.
+**PMMC**: a coil in the field of a permanent magnet. The field never turns round. So the force follows the current: twice the current, twice the turn. If the current turns round, the force does too.
 
-### This question
-PMMC. The great trap is (C): there both fields turn: works on both.
+```formula
+$$T_d = NBAI,\qquad \theta \propto I_{average}$$
+```
+
+At 50 Hz the force changes its direction 100 times a second. The pointer is too slow to follow: it stays at zero and trembles.
+
+### This question, step by step
+1. Only the **permanent magnet type** fails with ac: only for dc. Option **(B)**.
+
+### Why not the others
+- **(A)** moving iron, **(C)** electrodynamic: force ∝ I²: works with both.
+- **(D)** hot wire: heat ∝ I²: works with both. The main trap is (C): it also has a moving coil. But its field is made by the current itself, so both turn round together.
+
+All in one table:
+
+| instrument | dc | ac |
+|---|---|---|
+| PMMC | ✓ | ✗ |
+| moving iron | ✓ | ✓ |
+| dynamometer | ✓ | ✓ |
+| thermocouple, hot wire | ✓ | ✓ |
+| electrostatic | ✓ | ✓ |
+| induction | ✗ | ✓ |
+
+So there are two exceptions: PMMC (dc only) and induction (ac only). Keep these two, all others do both.
+
+With a rectifier in front the PMMC also works for ac: this is how the ac ranges of a pointer multimeter are made.
 
 ```remember
-**Only DC: PMMC. Only AC: induction.**
+Permanent magnet: **dc only**. Induction: **ac only**.
 ```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q24, word for word.
@@ -13345,13 +14192,38 @@ PMMC. The great trap is (C): there both fields turn: works on both.
 ', solution_md = '**Answer: (B) permanent magnet type.**
 
 ### The idea
-Its magnet never turns round. If the current does, the push turns too: with AC the mean is 0.
+**PMMC**: a coil in the field of a permanent magnet. The field never turns round. So the force follows the current: twice the current, twice the turn. If the current turns round, the force does too.
 
-### This question
-PMMC. The great trap is (C): there both fields turn: works on both.
+```formula
+$$T_d = NBAI,\qquad \theta \propto I_{average}$$
+```
+
+At 50 Hz the force changes its direction 100 times a second. The pointer is too slow to follow: it stays at zero and trembles.
+
+### This question, step by step
+1. Only the **permanent magnet type** fails with ac: only for dc. Option **(B)**.
+
+### Why not the others
+- **(A)** moving iron, **(C)** electrodynamic: force ∝ I²: works with both.
+- **(D)** hot wire: heat ∝ I²: works with both. The main trap is (C): it also has a moving coil. But its field is made by the current itself, so both turn round together.
+
+All in one table:
+
+| instrument | dc | ac |
+|---|---|---|
+| PMMC | ✓ | ✗ |
+| moving iron | ✓ | ✓ |
+| dynamometer | ✓ | ✓ |
+| thermocouple, hot wire | ✓ | ✓ |
+| electrostatic | ✓ | ✓ |
+| induction | ✗ | ✓ |
+
+So there are two exceptions: PMMC (dc only) and induction (ac only). Keep these two, all others do both.
+
+With a rectifier in front the PMMC also works for ac: this is how the ac ranges of a pointer multimeter are made.
 
 ```remember
-**Only DC: PMMC. Only AC: induction.**
+Permanent magnet: **dc only**. Induction: **ac only**.
 ```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q24, word for word.
@@ -13383,13 +14255,30 @@ PMMC. The great trap is (C): there both fields turn: works on both.
 ', '**Answer: (C) DC only.**
 
 ### The idea
-With AC the pointer only trembles at 0.
+**PMMC**: a coil in the field of a permanent magnet. The field never turns round. So the force follows the current: twice the current, twice the turn. If the current turns round, the force does too.
 
-### This question
-DC. The great trap is (D): it does show a mean there, but the usual class is "DC only".
+```formula
+$$T_d = NBAI,\qquad \theta \propto I_{average}$$
+```
+
+### This question, step by step
+1. Field fixed by the magnet. The force follows the current with its sign.
+2. With ac the average force is zero: no reading.
+3. **DC only**, option **(C)**.
+
+### Why not the others
+- **(D)** half-wave rectified dc is the main trap. The meter does show something there: the average ($0.318V_m$). But the question asks for which purpose the instrument is made, and "DC" covers it better.
+- **(A)** both: moving iron or dynamometer.
+- **(B)** ac only: induction.
+
+What happens if you connect a PMMC to the mains by mistake? The pointer stays at zero, so you might think there is no voltage. But the coil carries a current and can burn. A dangerous error in two ways!
+
+Why is it used so much all the same? It is the most exact and most sensitive one: even scale, little power (some µW), not disturbed by foreign fields, since its own magnet is strong.
+
+For ac one puts a rectifier in front. For high frequencies a thermocouple: it makes a small dc voltage from the heat, and the PMMC shows it.
 
 ```remember
-**With a rectifier it can serve for AC.**
+PMMC: **average** value, so dc.
 ```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q18, word for word.
@@ -13399,13 +14288,30 @@ DC. The great trap is (D): it does show a mean there, but the usual class is "DC
 ', solution_md = '**Answer: (C) DC only.**
 
 ### The idea
-With AC the pointer only trembles at 0.
+**PMMC**: a coil in the field of a permanent magnet. The field never turns round. So the force follows the current: twice the current, twice the turn. If the current turns round, the force does too.
 
-### This question
-DC. The great trap is (D): it does show a mean there, but the usual class is "DC only".
+```formula
+$$T_d = NBAI,\qquad \theta \propto I_{average}$$
+```
+
+### This question, step by step
+1. Field fixed by the magnet. The force follows the current with its sign.
+2. With ac the average force is zero: no reading.
+3. **DC only**, option **(C)**.
+
+### Why not the others
+- **(D)** half-wave rectified dc is the main trap. The meter does show something there: the average ($0.318V_m$). But the question asks for which purpose the instrument is made, and "DC" covers it better.
+- **(A)** both: moving iron or dynamometer.
+- **(B)** ac only: induction.
+
+What happens if you connect a PMMC to the mains by mistake? The pointer stays at zero, so you might think there is no voltage. But the coil carries a current and can burn. A dangerous error in two ways!
+
+Why is it used so much all the same? It is the most exact and most sensitive one: even scale, little power (some µW), not disturbed by foreign fields, since its own magnet is strong.
+
+For ac one puts a rectifier in front. For high frequencies a thermocouple: it makes a small dc voltage from the heat, and the PMMC shows it.
 
 ```remember
-**With a rectifier it can serve for AC.**
+PMMC: **average** value, so dc.
 ```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q18, word for word.
@@ -13437,13 +14343,32 @@ DC. The great trap is (D): it does show a mean there, but the usual class is "DC
 ', '**Answer: (B) moving-coil permanent magnet.**
 
 ### The idea
-Push in proportion to the current: even scale.
+An even (uniform) scale means: twice the current, twice the angle. The force must follow the current itself, not its square.
 
-### This question
-PMMC. The great trap is (A): there the square.
+**PMMC**: a coil in the field of a permanent magnet. The field never turns round. So the force follows the current: twice the current, twice the turn. If the current turns round, the force does too.
+
+```formula
+$$T_d = NBAI,\qquad \theta \propto I_{average}$$
+```
+
+### This question, step by step
+1. PMMC: θ ∝ I: **even scale**. Option **(B)**.
+
+### Why not the others
+- **(A)** moving-coil **dynamometer** is the main trap: also a moving coil. But the field comes from the same current: θ ∝ I²: crowded at the beginning.
+- **(D)** moving iron: I² as well.
+- **(C)** induction: I² too.
+
+Two things are needed for the even scale: force ∝ I, and spring ∝ θ. And a third: the field must be equally strong at each angle. For this there is an iron cylinder inside the coil: it makes the field **radial**.
+
+How do you recognise the instruments? Look at the scale: even marks: PMMC. Marks close together at the beginning and wide later: moving iron. In the laboratory one sees it from two metres away.
+
+With an even scale one can read well also at the lower end. With a square scale the first fifth is useless: at 20% of the current only 4% of the way.
+
+A **wattmeter** (dynamometer) has an even scale as well: there θ ∝ power.
 
 ```remember
-**Even: PMMC. Squeezed at the start: MI, dynamometer.**
+Even scale: **PMMC**. Square scale: moving iron, dynamometer.
 ```
 
 **Asked before (APSC):** APSC UTO 2025 (paper TOU/LE/DAUH/25) Q39 and APSC JE (PHE) 2025 Q13, the same question (JE PHE 2025 Q33 asks "the instrument which has a linear scale", answer PMMC).
@@ -13453,13 +14378,32 @@ PMMC. The great trap is (A): there the square.
 ', solution_md = '**Answer: (B) moving-coil permanent magnet.**
 
 ### The idea
-Push in proportion to the current: even scale.
+An even (uniform) scale means: twice the current, twice the angle. The force must follow the current itself, not its square.
 
-### This question
-PMMC. The great trap is (A): there the square.
+**PMMC**: a coil in the field of a permanent magnet. The field never turns round. So the force follows the current: twice the current, twice the turn. If the current turns round, the force does too.
+
+```formula
+$$T_d = NBAI,\qquad \theta \propto I_{average}$$
+```
+
+### This question, step by step
+1. PMMC: θ ∝ I: **even scale**. Option **(B)**.
+
+### Why not the others
+- **(A)** moving-coil **dynamometer** is the main trap: also a moving coil. But the field comes from the same current: θ ∝ I²: crowded at the beginning.
+- **(D)** moving iron: I² as well.
+- **(C)** induction: I² too.
+
+Two things are needed for the even scale: force ∝ I, and spring ∝ θ. And a third: the field must be equally strong at each angle. For this there is an iron cylinder inside the coil: it makes the field **radial**.
+
+How do you recognise the instruments? Look at the scale: even marks: PMMC. Marks close together at the beginning and wide later: moving iron. In the laboratory one sees it from two metres away.
+
+With an even scale one can read well also at the lower end. With a square scale the first fifth is useless: at 20% of the current only 4% of the way.
+
+A **wattmeter** (dynamometer) has an even scale as well: there θ ∝ power.
 
 ```remember
-**Even: PMMC. Squeezed at the start: MI, dynamometer.**
+Even scale: **PMMC**. Square scale: moving iron, dynamometer.
 ```
 
 **Asked before (APSC):** APSC UTO 2025 (paper TOU/LE/DAUH/25) Q39 and APSC JE (PHE) 2025 Q13, the same question (JE PHE 2025 Q33 asks "the instrument which has a linear scale", answer PMMC).
@@ -13491,13 +14435,34 @@ PMMC. The great trap is (A): there the square.
 ', '**Answer: (A) 3 A.**
 
 ### The idea
-PMMC: the mean. The sine has none.
+**PMMC**: a coil in the field of a permanent magnet. The field never turns round. So the force follows the current: twice the current, twice the turn. If the current turns round, the force does too.
 
-### This question
-3. The great trap is (B): rms 5, on a moving iron meter.
+```formula
+$$T_d = NBAI,\qquad \theta \propto I_{average}$$
+```
+
+### This question, step by step
+1. The current has two parts: a steady 3 A and a swinging part.
+2. The swinging part has the average 0.
+3. The PMMC shows **3 A**, option **(A)**.
+
+### Why not the others
+- **(B) 5** is the effective value: $\sqrt{3^2 + 4^2}$. A **moving-iron** meter would show it. This is the main trap.
+- **(C) 4** is the effective value of the ac part alone.
+- **(D)** $4\sqrt2$ is its peak.
+
+So all four options are right values of something. Only the word PMMC decides.
+
+The numbers 3, 4, 5 are chosen with care: an examiner who wants you to use Pythagoras. Do not take the bait before reading which instrument it is.
+
+The 10 Ω are not needed. (With them: power $= 5^2\times10 = 250$ W: here one needs the effective value.)
+
+A PMMC voltmeter across the resistor: 30 V. A moving-iron one: 50 V.
+
+The best habit: with each such question write two values first: average = 3, rms = 5. Then read which instrument.
 
 ```remember
-**PMMC mean, MI rms.**
+PMMC: only the **constant** term.
 ```
 
 **Asked before (APSC):** APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q25, word for word.
@@ -13507,13 +14472,34 @@ PMMC: the mean. The sine has none.
 ', solution_md = '**Answer: (A) 3 A.**
 
 ### The idea
-PMMC: the mean. The sine has none.
+**PMMC**: a coil in the field of a permanent magnet. The field never turns round. So the force follows the current: twice the current, twice the turn. If the current turns round, the force does too.
 
-### This question
-3. The great trap is (B): rms 5, on a moving iron meter.
+```formula
+$$T_d = NBAI,\qquad \theta \propto I_{average}$$
+```
+
+### This question, step by step
+1. The current has two parts: a steady 3 A and a swinging part.
+2. The swinging part has the average 0.
+3. The PMMC shows **3 A**, option **(A)**.
+
+### Why not the others
+- **(B) 5** is the effective value: $\sqrt{3^2 + 4^2}$. A **moving-iron** meter would show it. This is the main trap.
+- **(C) 4** is the effective value of the ac part alone.
+- **(D)** $4\sqrt2$ is its peak.
+
+So all four options are right values of something. Only the word PMMC decides.
+
+The numbers 3, 4, 5 are chosen with care: an examiner who wants you to use Pythagoras. Do not take the bait before reading which instrument it is.
+
+The 10 Ω are not needed. (With them: power $= 5^2\times10 = 250$ W: here one needs the effective value.)
+
+A PMMC voltmeter across the resistor: 30 V. A moving-iron one: 50 V.
+
+The best habit: with each such question write two values first: average = 3, rms = 5. Then read which instrument.
 
 ```remember
-**PMMC mean, MI rms.**
+PMMC: only the **constant** term.
 ```
 
 **Asked before (APSC):** APSC AE (PHE) 2024 (paper AE/PHE/EE/II/24) Q25, word for word.
@@ -13545,13 +14531,30 @@ PMMC: the mean. The sine has none.
 ', '**Answer: (B) 89.9 kΩ.**
 
 ### The idea
-Behind a full bridge the meter sees the mean: 0.9 of the rms value.
+A rectifier meter turns the negative half waves up and lets a PMMC show the **average**. The scale, however, is written in rms. For a sine: rms = 1.11 × average. So the maker multiplies by 1.11. For any other shape this is wrong.
 
-### This question
-$\dfrac{90}{1\,\text{mA}} = 90$ kΩ, less 0.1. The great trap is (C): 100 V taken.
+The bridge gives the PMMC a dc of 0.9 times the rms value (for a sine: average = 0.637 × peak = 0.9 × rms).
+
+### This question, step by step
+1. Average of 100 V rms: 90 V.
+2. Needed: 1 mA: total $\dfrac{90}{1\text{ mA}} = 90$ kΩ.
+3. Minus the instrument: $90 - 0.1 = $ **89.9 kΩ**, option **(B)**.
+
+### Why not the others
+- **(C) 99.9** treats the 100 V as dc. This is the main trap.
+- **(D) 141.3** uses the peak of 141.4 V.
+- **(A) 63.6** takes 100 V as the **peak**: $0.637\times100$.
+
+So each option is another "kind of 100 V": rms as average, as peak, as dc.
+
+With a half-wave rectifier (one diode) only half would arrive: 45 V: $R_s = 44.9$ kΩ.
+
+How large is the sensitivity? For dc 1000 Ω/V. For ac with a bridge 900 Ω/V. That is why an old pointer multimeter has two different numbers printed on it: dc and ac.
+
+"Ideal" rectifier: no voltage lost in the diodes. With real diodes 1.4 V are missing: at 100 V no matter, but on a range of 3 V a large error. So pointer meters have a special scale for low ac voltages.
 
 ```remember
-**Full wave 0.9, half wave 0.45.**
+Bridge: **0.9 × rms**. One diode: 0.45.
 ```
 
 **Asked before:** GATE EE 2003 Q79 is this circuit (the copy in our dump has misprinted options, so it is kept here as practice).
@@ -13561,13 +14564,30 @@ $\dfrac{90}{1\,\text{mA}} = 90$ kΩ, less 0.1. The great trap is (C): 100 V take
 ', solution_md = '**Answer: (B) 89.9 kΩ.**
 
 ### The idea
-Behind a full bridge the meter sees the mean: 0.9 of the rms value.
+A rectifier meter turns the negative half waves up and lets a PMMC show the **average**. The scale, however, is written in rms. For a sine: rms = 1.11 × average. So the maker multiplies by 1.11. For any other shape this is wrong.
 
-### This question
-$\dfrac{90}{1\,\text{mA}} = 90$ kΩ, less 0.1. The great trap is (C): 100 V taken.
+The bridge gives the PMMC a dc of 0.9 times the rms value (for a sine: average = 0.637 × peak = 0.9 × rms).
+
+### This question, step by step
+1. Average of 100 V rms: 90 V.
+2. Needed: 1 mA: total $\dfrac{90}{1\text{ mA}} = 90$ kΩ.
+3. Minus the instrument: $90 - 0.1 = $ **89.9 kΩ**, option **(B)**.
+
+### Why not the others
+- **(C) 99.9** treats the 100 V as dc. This is the main trap.
+- **(D) 141.3** uses the peak of 141.4 V.
+- **(A) 63.6** takes 100 V as the **peak**: $0.637\times100$.
+
+So each option is another "kind of 100 V": rms as average, as peak, as dc.
+
+With a half-wave rectifier (one diode) only half would arrive: 45 V: $R_s = 44.9$ kΩ.
+
+How large is the sensitivity? For dc 1000 Ω/V. For ac with a bridge 900 Ω/V. That is why an old pointer multimeter has two different numbers printed on it: dc and ac.
+
+"Ideal" rectifier: no voltage lost in the diodes. With real diodes 1.4 V are missing: at 100 V no matter, but on a range of 3 V a large error. So pointer meters have a special scale for low ac voltages.
 
 ```remember
-**Full wave 0.9, half wave 0.45.**
+Bridge: **0.9 × rms**. One diode: 0.45.
 ```
 
 **Asked before:** GATE EE 2003 Q79 is this circuit (the copy in our dump has misprinted options, so it is kept here as practice).
@@ -13599,13 +14619,35 @@ $\dfrac{90}{1\,\text{mA}} = 90$ kΩ, less 0.1. The great trap is (C): 100 V take
 ', '**Answer: (B) form factor of a sine wave.**
 
 ### The idea
-The meter feels the mean, but shows rms: so its scale is stretched by 1.11.
+Two numbers describe the shape of a wave:
 
-### This question
-Form factor. The great trap is (A): 1.414.
+```formula
+form factor $= \dfrac{\text{rms}}{\text{average}}$, peak factor $= \dfrac{\text{peak}}{\text{rms}}$
+```
+
+| wave | form factor | peak factor |
+|---|---|---|
+| sine | 1.11 | 1.414 |
+| square | 1 | 1 |
+| triangle | 1.155 | 1.732 |
+
+### This question, step by step
+1. rms ÷ average = **form factor**, option **(B)**.
+
+### Why not the others
+- **(A)** peak factor is 1.414. **(D)** √2 is the same number. These are the main traps.
+- **(C)** peak ÷ average: 1.57 (= 1.11 × 1.414).
+
+Where does 1.11 come from? rms $= 0.707V_m$, average (of the half wave) $= 0.637V_m$: $\dfrac{0.707}{0.637} = \dfrac{\pi}{2\sqrt2} = 1.11$ ✓.
+
+A smart way to keep it: the values in order of size: peak ≥ rms ≥ average. Form factor connects the lower two, peak factor the upper two.
+
+What follows for the instrument? With a square wave of 10 V it shows 11.1: 11% too much. With a triangle: 4% too little. So such a meter is honest only for sines.
+
+The form factor also appears in the emf of a transformer: $4.44 = 4\times1.11$.
 
 ```remember
-**Form = rms/mean. Peak = peak/rms.**
+**1.11** = rms / average of a sine.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-026', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13613,13 +14655,35 @@ Form factor. The great trap is (A): 1.414.
 ', solution_md = '**Answer: (B) form factor of a sine wave.**
 
 ### The idea
-The meter feels the mean, but shows rms: so its scale is stretched by 1.11.
+Two numbers describe the shape of a wave:
 
-### This question
-Form factor. The great trap is (A): 1.414.
+```formula
+form factor $= \dfrac{\text{rms}}{\text{average}}$, peak factor $= \dfrac{\text{peak}}{\text{rms}}$
+```
+
+| wave | form factor | peak factor |
+|---|---|---|
+| sine | 1.11 | 1.414 |
+| square | 1 | 1 |
+| triangle | 1.155 | 1.732 |
+
+### This question, step by step
+1. rms ÷ average = **form factor**, option **(B)**.
+
+### Why not the others
+- **(A)** peak factor is 1.414. **(D)** √2 is the same number. These are the main traps.
+- **(C)** peak ÷ average: 1.57 (= 1.11 × 1.414).
+
+Where does 1.11 come from? rms $= 0.707V_m$, average (of the half wave) $= 0.637V_m$: $\dfrac{0.707}{0.637} = \dfrac{\pi}{2\sqrt2} = 1.11$ ✓.
+
+A smart way to keep it: the values in order of size: peak ≥ rms ≥ average. Form factor connects the lower two, peak factor the upper two.
+
+What follows for the instrument? With a square wave of 10 V it shows 11.1: 11% too much. With a triangle: 4% too little. So such a meter is honest only for sines.
+
+The form factor also appears in the emf of a transformer: $4.44 = 4\times1.11$.
 
 ```remember
-**Form = rms/mean. Peak = peak/rms.**
+**1.11** = rms / average of a sine.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-026', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13649,13 +14713,32 @@ Form factor. The great trap is (A): 1.414.
 ', '**Answer: (B) 100 μN m.**
 
 ### The idea
-Turns × B × I × area.
+**PMMC**: a coil in the field of a permanent magnet. The field never turns round. So the force follows the current: twice the current, twice the turn. If the current turns round, the force does too.
 
-### This question
-$50\cdot0.5\cdot0.01\cdot4\cdot10^{-4} = 10^{-4}$. The great trap: cm².
+```formula
+$$T_d = NBAI,\qquad \theta \propto I_{average}$$
+```
+
+Each side of the coil lies in the field and is pushed: force $BIl$ for each turn. Two sides, lever arm half the width: together $B\,I\times$ area, times N turns.
+
+### This question, step by step
+1. Area: 4 cm² $= 4\times10^{-4}$ m².
+2. $N\,B\,I = 50\times0.5\times0.01 = 0.25$.
+3. $0.25\times4\times10^{-4} = 10^{-4}$ N m $= $ **100 µN m**, option **(B)**.
+
+### Why not the others
+- **(A)**, **(C)** and **(D)** differ by powers of ten. The main trap is the area: 1 cm² is $10^{-4}$ m², not $10^{-2}$.
+
+$10^{-4}$ N m: this is as much as 1 gram on a lever of 1 cm. Tiny! That is why bearings, springs and pointer must be so fine.
+
+If the spring has $k = 1.11$ µN m per degree, the pointer turns by 90°.
+
+How does one get a more sensitive instrument? More turns, larger area, stronger magnet, or a weaker spring. More turns make the coil heavier and its resistance larger. So one mainly works on the magnet.
+
+In a radial field there is no sin or cos in the formula: the field meets the coil sides at 90° in each position.
 
 ```remember
-**NBIA.**
+$T = NBAI$. **cm² → 10⁻⁴**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-027', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13663,13 +14746,32 @@ $50\cdot0.5\cdot0.01\cdot4\cdot10^{-4} = 10^{-4}$. The great trap: cm².
 ', solution_md = '**Answer: (B) 100 μN m.**
 
 ### The idea
-Turns × B × I × area.
+**PMMC**: a coil in the field of a permanent magnet. The field never turns round. So the force follows the current: twice the current, twice the turn. If the current turns round, the force does too.
 
-### This question
-$50\cdot0.5\cdot0.01\cdot4\cdot10^{-4} = 10^{-4}$. The great trap: cm².
+```formula
+$$T_d = NBAI,\qquad \theta \propto I_{average}$$
+```
+
+Each side of the coil lies in the field and is pushed: force $BIl$ for each turn. Two sides, lever arm half the width: together $B\,I\times$ area, times N turns.
+
+### This question, step by step
+1. Area: 4 cm² $= 4\times10^{-4}$ m².
+2. $N\,B\,I = 50\times0.5\times0.01 = 0.25$.
+3. $0.25\times4\times10^{-4} = 10^{-4}$ N m $= $ **100 µN m**, option **(B)**.
+
+### Why not the others
+- **(A)**, **(C)** and **(D)** differ by powers of ten. The main trap is the area: 1 cm² is $10^{-4}$ m², not $10^{-2}$.
+
+$10^{-4}$ N m: this is as much as 1 gram on a lever of 1 cm. Tiny! That is why bearings, springs and pointer must be so fine.
+
+If the spring has $k = 1.11$ µN m per degree, the pointer turns by 90°.
+
+How does one get a more sensitive instrument? More turns, larger area, stronger magnet, or a weaker spring. More turns make the coil heavier and its resistance larger. So one mainly works on the magnet.
+
+In a radial field there is no sin or cos in the formula: the field meets the coil sides at 90° in each position.
 
 ```remember
-**NBIA.**
+$T = NBAI$. **cm² → 10⁻⁴**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-027', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -13699,13 +14801,32 @@ $50\cdot0.5\cdot0.01\cdot4\cdot10^{-4} = 10^{-4}$. The great trap: cm².
 ', '**Answer: (A) $\dfrac12I^2\dfrac{dL}{d\theta}$.**
 
 ### The idea
-Energy is ½LI². How it grows with the angle is the torque.
+**Moving iron**: the current makes a piece of iron magnetic, and it is pulled into the coil (or two pieces push each other away). If the current turns round, both the field and the iron turn round: the force stays in the same direction. It goes with the **square** of the current.
 
-### This question
-Option (A). The great trap is (C): no half.
+```formula
+$$T_d = \tfrac12I^2\frac{dL}{d\theta},\qquad\text{reads rms}$$
+```
+
+Where does the formula come from? A coil stores $\frac12LI^2$. When the iron moves in, L grows. The system wants to go where the energy at this current is larger. The torque is the change of this energy with the angle.
+
+### This question, step by step
+1. $T = \dfrac{d}{d\theta}\left(\dfrac12LI^2\right) = \dfrac12I^2\dfrac{dL}{d\theta}$ (I fixed).
+2. Option **(A)**.
+
+### Why not the others
+- **(C)** forgets the ½. This is the main trap.
+- **(B)** and **(D)** have I instead of I²: then the direction would change with the sign of the current, and the meter would not work with ac.
+
+By units: $L\,I^2$ = energy = N m ✓. $L\,I$ = Wb: no torque. So (B) and (D) fall at once.
+
+For two coils (dynamometer) there is another formula: $T = I_1I_2\dfrac{dM}{d\theta}$: here without ½. Do not mix them.
+
+What about the scale? $\theta = \dfrac{I^2}{2k}\dfrac{dL}{d\theta}$. By shaping the iron, one makes $\dfrac{dL}{d\theta}$ smaller at large angles. So the upper part of the scale can be made fairly even.
+
+With $\dfrac{dL}{d\theta} = 0$ there is no torque at all: the iron rests where L is largest.
 
 ```remember
-**I²: both directions the same, so AC and DC.**
+Moving iron: **½ I² dL/dθ**.
 ```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q19, word for word.
@@ -13715,13 +14836,32 @@ Option (A). The great trap is (C): no half.
 ', solution_md = '**Answer: (A) $\dfrac12I^2\dfrac{dL}{d\theta}$.**
 
 ### The idea
-Energy is ½LI². How it grows with the angle is the torque.
+**Moving iron**: the current makes a piece of iron magnetic, and it is pulled into the coil (or two pieces push each other away). If the current turns round, both the field and the iron turn round: the force stays in the same direction. It goes with the **square** of the current.
 
-### This question
-Option (A). The great trap is (C): no half.
+```formula
+$$T_d = \tfrac12I^2\frac{dL}{d\theta},\qquad\text{reads rms}$$
+```
+
+Where does the formula come from? A coil stores $\frac12LI^2$. When the iron moves in, L grows. The system wants to go where the energy at this current is larger. The torque is the change of this energy with the angle.
+
+### This question, step by step
+1. $T = \dfrac{d}{d\theta}\left(\dfrac12LI^2\right) = \dfrac12I^2\dfrac{dL}{d\theta}$ (I fixed).
+2. Option **(A)**.
+
+### Why not the others
+- **(C)** forgets the ½. This is the main trap.
+- **(B)** and **(D)** have I instead of I²: then the direction would change with the sign of the current, and the meter would not work with ac.
+
+By units: $L\,I^2$ = energy = N m ✓. $L\,I$ = Wb: no torque. So (B) and (D) fall at once.
+
+For two coils (dynamometer) there is another formula: $T = I_1I_2\dfrac{dM}{d\theta}$: here without ½. Do not mix them.
+
+What about the scale? $\theta = \dfrac{I^2}{2k}\dfrac{dL}{d\theta}$. By shaping the iron, one makes $\dfrac{dL}{d\theta}$ smaller at large angles. So the upper part of the scale can be made fairly even.
+
+With $\dfrac{dL}{d\theta} = 0$ there is no torque at all: the iron rests where L is largest.
 
 ```remember
-**I²: both directions the same, so AC and DC.**
+Moving iron: **½ I² dL/dθ**.
 ```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q19, word for word.
@@ -13753,13 +14893,38 @@ Option (A). The great trap is (C): no half.
 ', '**Answer: (D) 20 A.**
 
 ### The idea
-rms: square each part, halve the sines, add, root.
+**Moving iron**: the current makes a piece of iron magnetic, and it is pulled into the coil (or two pieces push each other away). If the current turns round, both the field and the iron turn round: the force stays in the same direction. It goes with the **square** of the current.
 
-### This question
-$324+50+24.5 = 398.5$ → 20. The great trap is (C): the mean, on a PMMC.
+```formula
+$$T_d = \tfrac12I^2\frac{dL}{d\theta},\qquad\text{reads rms}$$
+```
+
+Effective value of a mixture: square each part, add, take the root. A sine with the peak $I_m$ counts with $\dfrac{I_m^2}{2}$.
+
+```formula
+$$I = \sqrt{I_0^2 + \frac{I_1^2}{2} + \frac{I_2^2}{2}}$$
+```
+
+### This question, step by step
+1. $18^2 = 324$.
+2. $\dfrac{10^2}{2} = 50$, $\dfrac{7^2}{2} = 24.5$.
+3. $\sqrt{398.5} = 19.96 \approx $ **20 A**, option **(D)**.
+
+### Why not the others
+- **(C) 18** is what a PMMC shows. This is the main trap.
+- **(B) 35** adds all numbers. **(A) 28** adds the first two.
+- $\sqrt{324 + 100 + 49} = 21.7$ if one forgets the ½ (peaks!). Not offered.
+
+A look: the effective value is always larger than the average, but not by much, if the dc part rules. So a little above 18: 20 ✓.
+
+$20^2 = 400$: near 398.5. So no calculator needed.
+
+The heat in a resistor of 1 Ω: 398.5 W: 324 from dc, 50 and 24.5 from the two waves. The powers of different frequencies simply add. This is the real reason for the rule.
+
+The angles do not matter: with cos instead of sin, or with any shift, the same value comes out. Only if two terms have the **same** frequency, they must first be combined as arrows.
 
 ```remember
-**√(DC² + ½ΣPeak²).**
+dc² + **half** of each peak², then the root.
 ```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q17, word for word. The Range Forest Officer paper RF/ELCENG-26 Q21 asks the same current through a PMMC and an MI meter in series (answer: 18 A and 20 A).
@@ -13769,13 +14934,38 @@ $324+50+24.5 = 398.5$ → 20. The great trap is (C): the mean, on a PMMC.
 ', solution_md = '**Answer: (D) 20 A.**
 
 ### The idea
-rms: square each part, halve the sines, add, root.
+**Moving iron**: the current makes a piece of iron magnetic, and it is pulled into the coil (or two pieces push each other away). If the current turns round, both the field and the iron turn round: the force stays in the same direction. It goes with the **square** of the current.
 
-### This question
-$324+50+24.5 = 398.5$ → 20. The great trap is (C): the mean, on a PMMC.
+```formula
+$$T_d = \tfrac12I^2\frac{dL}{d\theta},\qquad\text{reads rms}$$
+```
+
+Effective value of a mixture: square each part, add, take the root. A sine with the peak $I_m$ counts with $\dfrac{I_m^2}{2}$.
+
+```formula
+$$I = \sqrt{I_0^2 + \frac{I_1^2}{2} + \frac{I_2^2}{2}}$$
+```
+
+### This question, step by step
+1. $18^2 = 324$.
+2. $\dfrac{10^2}{2} = 50$, $\dfrac{7^2}{2} = 24.5$.
+3. $\sqrt{398.5} = 19.96 \approx $ **20 A**, option **(D)**.
+
+### Why not the others
+- **(C) 18** is what a PMMC shows. This is the main trap.
+- **(B) 35** adds all numbers. **(A) 28** adds the first two.
+- $\sqrt{324 + 100 + 49} = 21.7$ if one forgets the ½ (peaks!). Not offered.
+
+A look: the effective value is always larger than the average, but not by much, if the dc part rules. So a little above 18: 20 ✓.
+
+$20^2 = 400$: near 398.5. So no calculator needed.
+
+The heat in a resistor of 1 Ω: 398.5 W: 324 from dc, 50 and 24.5 from the two waves. The powers of different frequencies simply add. This is the real reason for the rule.
+
+The angles do not matter: with cos instead of sin, or with any shift, the same value comes out. Only if two terms have the **same** frequency, they must first be combined as arrows.
 
 ```remember
-**√(DC² + ½ΣPeak²).**
+dc² + **half** of each peak², then the root.
 ```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), AEGCL 2023 Q17, word for word. The Range Forest Officer paper RF/ELCENG-26 Q21 asks the same current through a PMMC and an MI meter in series (answer: 18 A and 20 A).
@@ -13807,13 +14997,36 @@ $324+50+24.5 = 398.5$ → 20. The great trap is (C): the mean, on a PMMC.
 ', '**Answer: (B) four times.**
 
 ### The idea
-The current makes the magnet **and** magnetises the iron: twice and twice.
+**Moving iron**: the current makes a piece of iron magnetic, and it is pulled into the coil (or two pieces push each other away). If the current turns round, both the field and the iron turn round: the force stays in the same direction. It goes with the **square** of the current.
 
-### This question
-4. The great trap is (A).
+```formula
+$$T_d = \tfrac12I^2\frac{dL}{d\theta},\qquad\text{reads rms}$$
+```
+
+The current does two things: it makes the field, and it makes the iron magnetic. Both double. So the force is $2\times2$.
+
+### This question, step by step
+1. $2^2 = $ **4 times**, option **(B)**.
+
+### Why not the others
+- **(A)** twice: the PMMC. There the field is fixed and only the current doubles. This is the main trap.
+- **(C)** and **(D)** have no base.
+
+What follows for the reading? The spring needs four times the angle. So at half of the full current the pointer stands at only a quarter of the scale. At a tenth: 1%: nothing to be seen. That is why the lower part of the scale is crowded and useless.
+
+| current | deflection |
+|---|---|
+| 100% | 100% |
+| 70% | 49% |
+| 50% | 25% |
+| 20% | 4% |
+
+The scale is of course written with the real currents, so one reads 50% directly, only at another place.
+
+If the iron gets **saturated**, its magnetism no longer grows. Then the force grows only in proportion to I. That is used in some designs to make the upper part of the scale more even.
 
 ```remember
-**MI: I².**
+Moving iron: force ∝ **I²**.
 ```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q23, word for word.
@@ -13823,13 +15036,36 @@ The current makes the magnet **and** magnetises the iron: twice and twice.
 ', solution_md = '**Answer: (B) four times.**
 
 ### The idea
-The current makes the magnet **and** magnetises the iron: twice and twice.
+**Moving iron**: the current makes a piece of iron magnetic, and it is pulled into the coil (or two pieces push each other away). If the current turns round, both the field and the iron turn round: the force stays in the same direction. It goes with the **square** of the current.
 
-### This question
-4. The great trap is (A).
+```formula
+$$T_d = \tfrac12I^2\frac{dL}{d\theta},\qquad\text{reads rms}$$
+```
+
+The current does two things: it makes the field, and it makes the iron magnetic. Both double. So the force is $2\times2$.
+
+### This question, step by step
+1. $2^2 = $ **4 times**, option **(B)**.
+
+### Why not the others
+- **(A)** twice: the PMMC. There the field is fixed and only the current doubles. This is the main trap.
+- **(C)** and **(D)** have no base.
+
+What follows for the reading? The spring needs four times the angle. So at half of the full current the pointer stands at only a quarter of the scale. At a tenth: 1%: nothing to be seen. That is why the lower part of the scale is crowded and useless.
+
+| current | deflection |
+|---|---|
+| 100% | 100% |
+| 70% | 49% |
+| 50% | 25% |
+| 20% | 4% |
+
+The scale is of course written with the real currents, so one reads 50% directly, only at another place.
+
+If the iron gets **saturated**, its magnetism no longer grows. Then the force grows only in proportion to I. That is used in some designs to make the upper part of the scale more even.
 
 ```remember
-**MI: I².**
+Moving iron: force ∝ **I²**.
 ```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q23, word for word.
@@ -13861,13 +15097,35 @@ The current makes the magnet **and** magnetises the iron: twice and twice.
 ', '**Answer: (C) 10 A and 8 A.**
 
 ### The idea
-Moving iron: rms. Moving coil: mean.
+Effective value of a mixture: square each part, add, take the root. A sine with the peak $I_m$ counts with $\dfrac{I_m^2}{2}$.
 
-### This question
-$\sqrt{64+36} = 10$; 8. The great trap is (D): the order.
+```formula
+$$I = \sqrt{I_0^2 + \frac{I_1^2}{2} + \frac{I_2^2}{2}}$$
+```
+
+- moving **iron**: effective value
+- moving **coil**: average value
+
+### This question, step by step
+1. Average: 8 A (the swinging part has none).
+2. Effective: the ac part has $\dfrac{6\sqrt2}{\sqrt2} = 6$ A. $\sqrt{8^2 + 6^2} = 10$ A.
+3. "Moving iron and moving coil respectively": **10 A and 8 A**, option **(C)**.
+
+### Why not the others
+- **(D)** right values, wrong order. This is the main trap.
+- **(A)** $10\sqrt2$: the 10 taken once more times √2.
+- **(B)** has no base.
+
+6, 8, 10: Pythagoras again. The examiner writes $6\sqrt2$, so that the effective value is a clean 6.
+
+The 30° and the frequency do not matter for the reading.
+
+"In series": both meters carry the same current. They show different values although nothing is broken. Each one looks at another property. Like two people who describe the same mountain: one tells the average height, the other the effort of climbing.
+
+From the two readings one gets the ac part: $\sqrt{10^2 - 8^2} = 6$ A. So with two simple instruments the ripple of a rectifier can be measured.
 
 ```remember
-**6√2 is a peak: rms 6.**
+Series: iron **rms**, coil **average**. Mind the order.
 ```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q29, word for word.
@@ -13877,13 +15135,35 @@ $\sqrt{64+36} = 10$; 8. The great trap is (D): the order.
 ', solution_md = '**Answer: (C) 10 A and 8 A.**
 
 ### The idea
-Moving iron: rms. Moving coil: mean.
+Effective value of a mixture: square each part, add, take the root. A sine with the peak $I_m$ counts with $\dfrac{I_m^2}{2}$.
 
-### This question
-$\sqrt{64+36} = 10$; 8. The great trap is (D): the order.
+```formula
+$$I = \sqrt{I_0^2 + \frac{I_1^2}{2} + \frac{I_2^2}{2}}$$
+```
+
+- moving **iron**: effective value
+- moving **coil**: average value
+
+### This question, step by step
+1. Average: 8 A (the swinging part has none).
+2. Effective: the ac part has $\dfrac{6\sqrt2}{\sqrt2} = 6$ A. $\sqrt{8^2 + 6^2} = 10$ A.
+3. "Moving iron and moving coil respectively": **10 A and 8 A**, option **(C)**.
+
+### Why not the others
+- **(D)** right values, wrong order. This is the main trap.
+- **(A)** $10\sqrt2$: the 10 taken once more times √2.
+- **(B)** has no base.
+
+6, 8, 10: Pythagoras again. The examiner writes $6\sqrt2$, so that the effective value is a clean 6.
+
+The 30° and the frequency do not matter for the reading.
+
+"In series": both meters carry the same current. They show different values although nothing is broken. Each one looks at another property. Like two people who describe the same mountain: one tells the average height, the other the effort of climbing.
+
+From the two readings one gets the ac part: $\sqrt{10^2 - 8^2} = 6$ A. So with two simple instruments the ripple of a rectifier can be measured.
 
 ```remember
-**6√2 is a peak: rms 6.**
+Series: iron **rms**, coil **average**. Mind the order.
 ```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q29, word for word.
@@ -13915,13 +15195,35 @@ $\sqrt{64+36} = 10$; 8. The great trap is (D): the order.
 ', '**Answer: (A) 0.5 A and 0.561 A.**
 
 ### The idea
-Coil: mean. Iron: rms.
+Effective value of a mixture: square each part, add, take the root. A sine with the peak $I_m$ counts with $\dfrac{I_m^2}{2}$.
 
-### This question
-$0.25+0.045+0.02 = 0.315$ → 0.561. The great trap is (C): the order.
+```formula
+$$I = \sqrt{I_0^2 + \frac{I_1^2}{2} + \frac{I_2^2}{2}}$$
+```
+
+### This question, step by step
+1. Moving coil: the average: 0.5 A.
+2. Moving iron: $0.25 + \dfrac{0.09}{2} + \dfrac{0.04}{2} = 0.25 + 0.045 + 0.02 = 0.315$.
+3. Root: 0.561 A.
+4. Order: coil, iron: **0.5 and 0.561**, option **(A)**.
+
+### Why not the others
+- **(C)** right values, wrong order. This is the main trap.
+- **(B) 0.6** is $0.5 + 0.3 - 0.2$: just adding the numbers.
+- **(D)** no base.
+
+The minus before 0.2 does not matter: squared, it vanishes. A minus only means that this wave is shifted by half a period.
+
+A short way: the average is 0.5: only (A) begins so. Finished! No root needed. In exams look first at which value is easy, and what is left after that.
+
+By sense: the rms value must be a bit larger than the average ✓.
+
+If only the peaks were squared, without the ½: $\sqrt{0.38} = 0.616$: not offered here, but in other years.
+
+The ripple: $\sqrt{0.065} = 0.255$ A: about half of the dc value: a badly smoothed rectifier.
 
 ```remember
-**First read which meter is named first.**
+First the **average**: it often decides alone.
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q40, word for word.
@@ -13931,13 +15233,35 @@ $0.25+0.045+0.02 = 0.315$ → 0.561. The great trap is (C): the order.
 ', solution_md = '**Answer: (A) 0.5 A and 0.561 A.**
 
 ### The idea
-Coil: mean. Iron: rms.
+Effective value of a mixture: square each part, add, take the root. A sine with the peak $I_m$ counts with $\dfrac{I_m^2}{2}$.
 
-### This question
-$0.25+0.045+0.02 = 0.315$ → 0.561. The great trap is (C): the order.
+```formula
+$$I = \sqrt{I_0^2 + \frac{I_1^2}{2} + \frac{I_2^2}{2}}$$
+```
+
+### This question, step by step
+1. Moving coil: the average: 0.5 A.
+2. Moving iron: $0.25 + \dfrac{0.09}{2} + \dfrac{0.04}{2} = 0.25 + 0.045 + 0.02 = 0.315$.
+3. Root: 0.561 A.
+4. Order: coil, iron: **0.5 and 0.561**, option **(A)**.
+
+### Why not the others
+- **(C)** right values, wrong order. This is the main trap.
+- **(B) 0.6** is $0.5 + 0.3 - 0.2$: just adding the numbers.
+- **(D)** no base.
+
+The minus before 0.2 does not matter: squared, it vanishes. A minus only means that this wave is shifted by half a period.
+
+A short way: the average is 0.5: only (A) begins so. Finished! No root needed. In exams look first at which value is easy, and what is left after that.
+
+By sense: the rms value must be a bit larger than the average ✓.
+
+If only the peaks were squared, without the ½: $\sqrt{0.38} = 0.616$: not offered here, but in other years.
+
+The ripple: $\sqrt{0.065} = 0.255$ A: about half of the dc value: a badly smoothed rectifier.
 
 ```remember
-**First read which meter is named first.**
+First the **average**: it often decides alone.
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q40, word for word.
@@ -13969,13 +15293,32 @@ $0.25+0.045+0.02 = 0.315$ → 0.561. The great trap is (C): the order.
 ', '**Answer: (B) Air-friction damping.**
 
 ### The idea
-A brake magnet would disturb the weak field.
+Three torques act on a pointer:
 
-### This question
-Air. The great trap is (A): PMMC.
+- **deflecting**: from the current. It wants to turn the pointer.
+- **controlling**: from a spring or a weight. It wants to bring it back. It grows with the angle.
+- **damping**: a brake. It acts only while the pointer **moves**.
+
+The pointer rests where deflecting = controlling. The brake has no say in the final reading.
+
+An eddy-current brake needs a strong permanent magnet. The moving-iron instrument has a weak field of its own (some mT). A strong magnet nearby would spoil the reading.
+
+### This question, step by step
+1. So a light vane in a closed box: **air friction**, option **(B)**.
+
+### Why not the others
+- **(A)** eddy current: right for the PMMC. This is the main trap.
+- **(C)** the coil stands still and cannot brake.
+- **(D)** each pointer needs damping, or it swings.
+
+The vane is made of thin aluminium. It moves in a chamber with little room at the sides. The air has to squeeze through the gap: a brake that acts only while moving.
+
+This also explains a weakness: since the own field is weak, foreign fields disturb it easily: a thick wire with 100 A nearby. So the instrument gets a shield of iron round it. A PMMC with its strong magnet does not care.
+
+The list again: strong magnet inside: eddy current. No strong magnet: air. This one rule answers all questions on damping.
 
 ```remember
-**MI: air.**
+Moving iron, dynamometer: **air**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-033', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -13983,13 +15326,32 @@ Air. The great trap is (A): PMMC.
 ', solution_md = '**Answer: (B) Air-friction damping.**
 
 ### The idea
-A brake magnet would disturb the weak field.
+Three torques act on a pointer:
 
-### This question
-Air. The great trap is (A): PMMC.
+- **deflecting**: from the current. It wants to turn the pointer.
+- **controlling**: from a spring or a weight. It wants to bring it back. It grows with the angle.
+- **damping**: a brake. It acts only while the pointer **moves**.
+
+The pointer rests where deflecting = controlling. The brake has no say in the final reading.
+
+An eddy-current brake needs a strong permanent magnet. The moving-iron instrument has a weak field of its own (some mT). A strong magnet nearby would spoil the reading.
+
+### This question, step by step
+1. So a light vane in a closed box: **air friction**, option **(B)**.
+
+### Why not the others
+- **(A)** eddy current: right for the PMMC. This is the main trap.
+- **(C)** the coil stands still and cannot brake.
+- **(D)** each pointer needs damping, or it swings.
+
+The vane is made of thin aluminium. It moves in a chamber with little room at the sides. The air has to squeeze through the gap: a brake that acts only while moving.
+
+This also explains a weakness: since the own field is weak, foreign fields disturb it easily: a thick wire with 100 A nearby. So the instrument gets a shield of iron round it. A PMMC with its strong magnet does not care.
+
+The list again: strong magnet inside: eddy current. No strong magnet: air. This one rule answers all questions on damping.
 
 ```remember
-**MI: air.**
+Moving iron, dynamometer: **air**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-033', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14019,13 +15381,30 @@ Air. The great trap is (A): PMMC.
 ', '**Answer: (B) high voltages.**
 
 ### The idea
-Charged plates pull each other. That pull is weak, so it needs kilovolts.
+Two metal plates, one fixed, one movable. If one puts a voltage on them, they attract each other: like a capacitor. No coil, no magnet.
 
-### This question
-Option (B). The great trap is (A).
+```formula
+$$T_d = \tfrac12V^2\frac{dC}{d\theta}$$
+```
+
+### This question, step by step
+1. The force depends on the voltage directly. It is tiny at low voltage, but large at some kV.
+2. So it is made for **high voltages**, option **(B)**.
+
+### Why not the others
+- **(A)** large currents: no current flows (only a tiny charging current on ac). This is the main trap for those who guess.
+- **(C)** and **(D)** need other instruments.
+
+Why is it so good there? With other voltmeters one would need a huge series resistor for 50 kV, with much heat. Here nothing: on dc the power consumption is zero.
+
+At 10 V the force would be a million times smaller than at 10 kV (V²). So below about 100 V it is useless.
+
+It works with dc and ac, and shows the true rms (force ∝ V²). No influence of the wave shape, no hysteresis, no foreign magnetic fields.
+
+Compare: moving iron: $\frac12I^2\dfrac{dL}{d\theta}$. The same formula with V, C instead of I, L: duality again.
 
 ```remember
-**On DC it draws no current at all.**
+Electrostatic: **high voltage**, no current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-034', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14033,13 +15412,30 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) high voltages.**
 
 ### The idea
-Charged plates pull each other. That pull is weak, so it needs kilovolts.
+Two metal plates, one fixed, one movable. If one puts a voltage on them, they attract each other: like a capacitor. No coil, no magnet.
 
-### This question
-Option (B). The great trap is (A).
+```formula
+$$T_d = \tfrac12V^2\frac{dC}{d\theta}$$
+```
+
+### This question, step by step
+1. The force depends on the voltage directly. It is tiny at low voltage, but large at some kV.
+2. So it is made for **high voltages**, option **(B)**.
+
+### Why not the others
+- **(A)** large currents: no current flows (only a tiny charging current on ac). This is the main trap for those who guess.
+- **(C)** and **(D)** need other instruments.
+
+Why is it so good there? With other voltmeters one would need a huge series resistor for 50 kV, with much heat. Here nothing: on dc the power consumption is zero.
+
+At 10 V the force would be a million times smaller than at 10 kV (V²). So below about 100 V it is useless.
+
+It works with dc and ac, and shows the true rms (force ∝ V²). No influence of the wave shape, no hysteresis, no foreign magnetic fields.
+
+Compare: moving iron: $\frac12I^2\dfrac{dL}{d\theta}$. The same formula with V, C instead of I, L: duality again.
 
 ```remember
-**On DC it draws no current at all.**
+Electrostatic: **high voltage**, no current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-034', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14069,13 +15465,27 @@ Option (B). The great trap is (A).
 ', '**Answer: (C) Electrodynamometer instrument.**
 
 ### The idea
-Coils without iron: DC and AC act alike. So set it with DC, then measure AC.
+A **transfer instrument**: one calibrates it with dc (where exact standards exist: a standard cell), and then uses it for ac, without any change. So it "carries over" the accuracy from dc to ac. It must react exactly the same to both.
 
-### This question
-Option (C). The great trap is (A).
+### This question, step by step
+1. The electrodynamometer has two coils and no iron. Force ∝ $i^2$ at each moment.
+2. So 1 A dc and 1 A rms give the same reading. Option **(C)**.
+
+### Why not the others
+- **(A)** PMMC: only dc.
+- **(B)** induction: only ac.
+- **(D)** rectifier type: right only for sines; its scale for ac differs from dc. This is the main trap.
+
+And the moving iron? It does both, but the iron makes a small difference between dc and ac (hysteresis, eddy currents). So it is not good enough as a transfer instrument.
+
+The price of having no iron: the field is weak, the torque small, much power is needed, and it is expensive. So it is used in laboratories and as a **wattmeter**.
+
+Another transfer instrument: the **thermocouple**: heat does not care about dc or ac.
+
+Exam keywords: "transfer instrument", "same calibration for ac and dc", "no iron" → dynamometer.
 
 ```remember
-**Transfer from DC to AC: dynamometer (also thermocouple).**
+Transfer: **dynamometer** (or thermocouple).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-035', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14083,13 +15493,27 @@ Option (C). The great trap is (A).
 ', solution_md = '**Answer: (C) Electrodynamometer instrument.**
 
 ### The idea
-Coils without iron: DC and AC act alike. So set it with DC, then measure AC.
+A **transfer instrument**: one calibrates it with dc (where exact standards exist: a standard cell), and then uses it for ac, without any change. So it "carries over" the accuracy from dc to ac. It must react exactly the same to both.
 
-### This question
-Option (C). The great trap is (A).
+### This question, step by step
+1. The electrodynamometer has two coils and no iron. Force ∝ $i^2$ at each moment.
+2. So 1 A dc and 1 A rms give the same reading. Option **(C)**.
+
+### Why not the others
+- **(A)** PMMC: only dc.
+- **(B)** induction: only ac.
+- **(D)** rectifier type: right only for sines; its scale for ac differs from dc. This is the main trap.
+
+And the moving iron? It does both, but the iron makes a small difference between dc and ac (hysteresis, eddy currents). So it is not good enough as a transfer instrument.
+
+The price of having no iron: the field is weak, the torque small, much power is needed, and it is expensive. So it is used in laboratories and as a **wattmeter**.
+
+Another transfer instrument: the **thermocouple**: heat does not care about dc or ac.
+
+Exam keywords: "transfer instrument", "same calibration for ac and dc", "no iron" → dynamometer.
 
 ```remember
-**Transfer from DC to AC: dynamometer (also thermocouple).**
+Transfer: **dynamometer** (or thermocouple).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-035', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14119,13 +15543,23 @@ Option (C). The great trap is (A).
 ', '**Answer: (B) ac only.**
 
 ### The idea
-Without change, no induction.
+An aluminium disc or drum stands between electromagnets. The changing flux makes currents in the disc (eddy currents). Another flux pushes these currents: the disc turns. It is a small induction motor.
 
-### This question
-AC. The great trap is (C).
+### This question, step by step
+1. With dc the flux does not change: no eddy currents, no torque.
+2. So **ac only**, option **(B)**.
+
+### Why not the others
+- **(C)** both: right for the instruments with I², but not here. This is the main trap.
+- **(A)** dc only: PMMC.
+- **(D)** high frequency only: on the contrary, it is built for exactly one frequency, 50 Hz. At another frequency the reading changes much.
+
+The best-known example: the **energy meter** with the turning disc. Millions of them hang in houses. If somebody connected it to dc, the disc would stand still and the coil would burn, since at dc its reactance is missing.
+
+One flux alone gives no turning. Two are needed, shifted in time and in place, as in a motor. In the meter: one from the voltage coil, one from the current coil. For the largest torque the angle should be 90°. This is adjusted with a small copper ring (lag adjustment).
 
 ```remember
-**The energy meter at home.**
+Induction = **changing flux** = ac only.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-036', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14133,13 +15567,23 @@ AC. The great trap is (C).
 ', solution_md = '**Answer: (B) ac only.**
 
 ### The idea
-Without change, no induction.
+An aluminium disc or drum stands between electromagnets. The changing flux makes currents in the disc (eddy currents). Another flux pushes these currents: the disc turns. It is a small induction motor.
 
-### This question
-AC. The great trap is (C).
+### This question, step by step
+1. With dc the flux does not change: no eddy currents, no torque.
+2. So **ac only**, option **(B)**.
+
+### Why not the others
+- **(C)** both: right for the instruments with I², but not here. This is the main trap.
+- **(A)** dc only: PMMC.
+- **(D)** high frequency only: on the contrary, it is built for exactly one frequency, 50 Hz. At another frequency the reading changes much.
+
+The best-known example: the **energy meter** with the turning disc. Millions of them hang in houses. If somebody connected it to dc, the disc would stand still and the coil would burn, since at dc its reactance is missing.
+
+One flux alone gives no turning. Two are needed, shifted in time and in place, as in a motor. In the meter: one from the voltage coil, one from the current coil. For the largest torque the angle should be 90°. This is adjusted with a small copper ring (lag adjustment).
 
 ```remember
-**The energy meter at home.**
+Induction = **changing flux** = ac only.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-036', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14169,13 +15613,26 @@ AC. The great trap is (C).
 ', '**Answer: (A) 10 V and 0 V.**
 
 ### The idea
-Heat does not ask for the direction: rms. The PMMC does: mean.
+- **Thermocouple**: a thin wire gets hot from the current, a thermocouple measures the heat. Heat ∝ V²: it shows the **true rms**, for each shape.
+- **PMMC**: shows the average.
 
-### This question
-10 and 0. The great trap is (B): the sine''s factor.
+### This question, step by step
+1. rms: $v^2 = 100$ at each moment: 10 V.
+2. Average: $+10$ and $-10$, equal times: 0.
+3. **10 V and 0 V**, option **(A)**.
+
+### Why not the others
+- **(B) 7.07** uses the factor for sines. This is the main trap.
+- **(D)** exchanged. **(C)** a PMMC cannot show 10 here.
+
+If the plus part lasted longer, say 3 ms, and the minus part 1 ms: average: $\dfrac{30 - 10}{4} = 5$ V. The rms stays 10. This is how GATE makes it a bit harder.
+
+What if the wave is +10 V and 0 V (half the time each)? Average 5, rms $\sqrt{50} = 7.07$ V. So here 7.07 is right! Not because of a sine, but because the heat comes only half of the time.
+
+So never use factors. Always the three steps: square, average, root.
 
 ```remember
-**Thermocouple: true rms.**
+Factor 0.707 only for the **sine**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-037', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14183,13 +15640,26 @@ Heat does not ask for the direction: rms. The PMMC does: mean.
 ', solution_md = '**Answer: (A) 10 V and 0 V.**
 
 ### The idea
-Heat does not ask for the direction: rms. The PMMC does: mean.
+- **Thermocouple**: a thin wire gets hot from the current, a thermocouple measures the heat. Heat ∝ V²: it shows the **true rms**, for each shape.
+- **PMMC**: shows the average.
 
-### This question
-10 and 0. The great trap is (B): the sine''s factor.
+### This question, step by step
+1. rms: $v^2 = 100$ at each moment: 10 V.
+2. Average: $+10$ and $-10$, equal times: 0.
+3. **10 V and 0 V**, option **(A)**.
+
+### Why not the others
+- **(B) 7.07** uses the factor for sines. This is the main trap.
+- **(D)** exchanged. **(C)** a PMMC cannot show 10 here.
+
+If the plus part lasted longer, say 3 ms, and the minus part 1 ms: average: $\dfrac{30 - 10}{4} = 5$ V. The rms stays 10. This is how GATE makes it a bit harder.
+
+What if the wave is +10 V and 0 V (half the time each)? Average 5, rms $\sqrt{50} = 7.07$ V. So here 7.07 is right! Not because of a sine, but because the heat comes only half of the time.
+
+So never use factors. Always the three steps: square, average, root.
 
 ```remember
-**Thermocouple: true rms.**
+Factor 0.707 only for the **sine**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-037', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14219,13 +15689,25 @@ Heat does not ask for the direction: rms. The PMMC does: mean.
 ', '**Answer: (B) senses the heating effect of the signal through a thermocouple.**
 
 ### The idea
-rms **means** heating. So measure the heat.
+"rms" means: the dc voltage that makes the same **heat**. So the most honest way to measure it: make heat, and measure the heat.
 
-### This question
-Option (B). The great trap is (C): only for a sine.
+### This question, step by step
+1. The signal heats a thin wire. A **thermocouple** at the wire gives a small dc voltage.
+2. Whatever the shape, the same heat means the same rms. Option **(B)**.
+
+### Why not the others
+- **(A)** a rectifier measures the average and multiplies by 1.11: only right for sines. This is the main trap.
+- **(C)** peak ÷ √2: also only for sines. A short spike would spoil the reading.
+- **(D)** moving iron also forms the square, but above some 100 Hz its coil and iron disturb it. So waves with high harmonics are read too low.
+
+The weakness: the heating wire is slow (a second or so) and very delicate: at 150% it burns through. A fuse is of no use there: it is slower.
+
+In real voltmeters one uses **two** equal thermocouples: one is heated by the signal, the other by an adjustable dc. If both are equally warm, the dc is just the rms value. So the curve of the thermocouple falls out.
+
+Modern "true rms" multimeters calculate it with a chip: square, average, root.
 
 ```remember
-**True rms: any shape.**
+True rms = **heat**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-038', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14233,13 +15715,25 @@ Option (B). The great trap is (C): only for a sine.
 ', solution_md = '**Answer: (B) senses the heating effect of the signal through a thermocouple.**
 
 ### The idea
-rms **means** heating. So measure the heat.
+"rms" means: the dc voltage that makes the same **heat**. So the most honest way to measure it: make heat, and measure the heat.
 
-### This question
-Option (B). The great trap is (C): only for a sine.
+### This question, step by step
+1. The signal heats a thin wire. A **thermocouple** at the wire gives a small dc voltage.
+2. Whatever the shape, the same heat means the same rms. Option **(B)**.
+
+### Why not the others
+- **(A)** a rectifier measures the average and multiplies by 1.11: only right for sines. This is the main trap.
+- **(C)** peak ÷ √2: also only for sines. A short spike would spoil the reading.
+- **(D)** moving iron also forms the square, but above some 100 Hz its coil and iron disturb it. So waves with high harmonics are read too low.
+
+The weakness: the heating wire is slow (a second or so) and very delicate: at 150% it burns through. A fuse is of no use there: it is slower.
+
+In real voltmeters one uses **two** equal thermocouples: one is heated by the signal, the other by an adjustable dc. If both are equally warm, the dc is just the rms value. So the curve of the thermocouple falls out.
+
+Modern "true rms" multimeters calculate it with a chip: square, average, root.
 
 ```remember
-**True rms: any shape.**
+True rms = **heat**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-038', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14269,13 +15763,36 @@ Option (B). The great trap is (C): only for a sine.
 ', '**Answer: (D) a high resistance is connected in series.**
 
 ### The idea
-It takes the voltage that is too much.
+The instrument itself can only stand a tiny voltage. To measure more, one puts a large resistance **in series**, which takes the rest.
 
-### This question
-Option (D). The great trap is (B): ammeter.
+```formula
+$$R_s = \frac{V}{I_m} - R_m$$
+```
+
+### This question, step by step
+1. The instrument gives full deflection with, say, 1 V.
+2. For 100 V the other 99 V must fall somewhere else: on a **high resistance in series**. Option **(D)**.
+
+### Why not the others
+- **(B)** low resistance in parallel: this is the **shunt** of an ammeter. This is the main trap.
+- **(C)** high resistance in parallel: does nothing for the voltage.
+- **(A)** low in series: takes hardly any voltage.
+
+With numbers: 1 mA, 100 Ω: 0.1 V alone. For 100 V: $\dfrac{100}{0.001} - 100 = 99.9$ kΩ.
+
+How to keep the two apart: ask what has to be shared.
+
+- too much **voltage**: share it in **series**
+- too much **current**: share it in **parallel**
+
+And the size: the additional part has to take **most** of it. In series most voltage goes to the large resistor. In parallel most current goes to the small one.
+
+A larger range also means a larger total resistance: so a voltmeter disturbs less on a high range.
+
+For very high ac voltages one uses a potential transformer instead: the resistor would get too hot and the meter would be dangerous to touch.
 
 ```remember
-**V: high, series. A: low, parallel.**
+Voltmeter: **high, series**. Ammeter: **low, parallel**.
 ```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q25, word for word.
@@ -14285,13 +15802,36 @@ Option (D). The great trap is (B): ammeter.
 ', solution_md = '**Answer: (D) a high resistance is connected in series.**
 
 ### The idea
-It takes the voltage that is too much.
+The instrument itself can only stand a tiny voltage. To measure more, one puts a large resistance **in series**, which takes the rest.
 
-### This question
-Option (D). The great trap is (B): ammeter.
+```formula
+$$R_s = \frac{V}{I_m} - R_m$$
+```
+
+### This question, step by step
+1. The instrument gives full deflection with, say, 1 V.
+2. For 100 V the other 99 V must fall somewhere else: on a **high resistance in series**. Option **(D)**.
+
+### Why not the others
+- **(B)** low resistance in parallel: this is the **shunt** of an ammeter. This is the main trap.
+- **(C)** high resistance in parallel: does nothing for the voltage.
+- **(A)** low in series: takes hardly any voltage.
+
+With numbers: 1 mA, 100 Ω: 0.1 V alone. For 100 V: $\dfrac{100}{0.001} - 100 = 99.9$ kΩ.
+
+How to keep the two apart: ask what has to be shared.
+
+- too much **voltage**: share it in **series**
+- too much **current**: share it in **parallel**
+
+And the size: the additional part has to take **most** of it. In series most voltage goes to the large resistor. In parallel most current goes to the small one.
+
+A larger range also means a larger total resistance: so a voltmeter disturbs less on a high range.
+
+For very high ac voltages one uses a potential transformer instead: the resistor would get too hot and the meter would be dangerous to touch.
 
 ```remember
-**V: high, series. A: low, parallel.**
+Voltmeter: **high, series**. Ammeter: **low, parallel**.
 ```
 
 **Asked before (APSC):** APSC Junior Manager (Electrical), APGCL 2023 Q25, word for word.
@@ -14323,13 +15863,33 @@ Option (D). The great trap is (B): ammeter.
 ', '**Answer: (B) low resistance in parallel.**
 
 ### The idea
-A side road for the current that is too much.
+The instrument itself can only take a tiny current. To measure more, one offers the current a by-pass: a small resistance **beside** it, the shunt. Both have the same voltage.
 
-### This question
-Option (B). The great trap is (C): voltmeter.
+```formula
+$$R_{sh} = \frac{R_m}{m - 1},\qquad m = \frac{I}{I_m}$$
+```
+
+### This question, step by step
+1. The instrument stands, say, 1 mA. For 10 A nearly everything must go past it.
+2. For this the by-pass must be much easier than the instrument: **low resistance in parallel**, option **(B)**.
+
+### Why not the others
+- **(C)** high in series is the **voltmeter**. This is the main trap.
+- **(A)** high in parallel: hardly any current would take it.
+- **(D)** low in series: all the current would still go through the instrument.
+
+A picture: a small village street (the instrument) and a motorway beside it (the shunt). Out of 1000 cars one takes the village street. One counts there and multiplies by 1000.
+
+With numbers: 1 mA, 100 Ω, for 1 A: $m = 1000$: $\dfrac{100}{999} = 0.1001$ Ω.
+
+A danger: if the shunt has a bad contact, the whole current goes through the instrument: it burns at once. That is why shunts have four screws: two thick ones for the current, two small ones for the meter.
+
+For ac of large size one uses a current transformer instead.
+
+Shunts are made of manganin: their resistance hardly changes with temperature.
 
 ```remember
-**Shunt.**
+Ammeter: **shunt** = low, parallel.
 ```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q14, word for word.
@@ -14339,13 +15899,33 @@ Option (B). The great trap is (C): voltmeter.
 ', solution_md = '**Answer: (B) low resistance in parallel.**
 
 ### The idea
-A side road for the current that is too much.
+The instrument itself can only take a tiny current. To measure more, one offers the current a by-pass: a small resistance **beside** it, the shunt. Both have the same voltage.
 
-### This question
-Option (B). The great trap is (C): voltmeter.
+```formula
+$$R_{sh} = \frac{R_m}{m - 1},\qquad m = \frac{I}{I_m}$$
+```
+
+### This question, step by step
+1. The instrument stands, say, 1 mA. For 10 A nearly everything must go past it.
+2. For this the by-pass must be much easier than the instrument: **low resistance in parallel**, option **(B)**.
+
+### Why not the others
+- **(C)** high in series is the **voltmeter**. This is the main trap.
+- **(A)** high in parallel: hardly any current would take it.
+- **(D)** low in series: all the current would still go through the instrument.
+
+A picture: a small village street (the instrument) and a motorway beside it (the shunt). Out of 1000 cars one takes the village street. One counts there and multiplies by 1000.
+
+With numbers: 1 mA, 100 Ω, for 1 A: $m = 1000$: $\dfrac{100}{999} = 0.1001$ Ω.
+
+A danger: if the shunt has a bad contact, the whole current goes through the instrument: it burns at once. That is why shunts have four screws: two thick ones for the current, two small ones for the meter.
+
+For ac of large size one uses a current transformer instead.
+
+Shunts are made of manganin: their resistance hardly changes with temperature.
 
 ```remember
-**Shunt.**
+Ammeter: **shunt** = low, parallel.
 ```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q14, word for word.
@@ -14377,13 +15957,31 @@ Option (B). The great trap is (C): voltmeter.
 ', '**Answer: (B) 0.001 Ω.**
 
 ### The idea
-Shunt and meter have the same voltage: 100 mV.
+The instrument itself can only take a tiny current. To measure more, one offers the current a by-pass: a small resistance **beside** it, the shunt. Both have the same voltage.
 
-### This question
-$\dfrac{0.1}{100}$. The great trap is (C): 10 A.
+```formula
+$$R_{sh} = \frac{R_m}{m - 1},\qquad m = \frac{I}{I_m}$$
+```
+
+Shunt and instrument have the same voltage: 100 mV at full deflection.
+
+### This question, step by step
+1. Current through the shunt: $100 - 0.01 = 99.99$ A $\approx 100$ A.
+2. $R_{sh} = \dfrac{0.1}{100} = $ **0.001 Ω**, option **(B)**.
+
+### Why not the others
+- **(A)**, **(C)** and **(D)** are powers of ten beside it: the milli. This is the main trap: 100 mV is 0.1 V.
+
+Here the short way over the voltage is much better than the formula with m. (With it: $R_m = \dfrac{0.1}{0.01} = 10$ Ω, $m = 10\,000$, $\dfrac{10}{9999} = 0.001$ ✓.)
+
+1 milliohm: that is a thick plate of manganin as long as a finger. At 100 A it makes $0.1\times100 = 10$ W: it gets warm.
+
+In practice shunts are marked just like this: "100 A / 75 mV". 75 mV is the usual standard. So one only needs a millivoltmeter with a scale to 100 A.
+
+Even the wires from the shunt to the meter matter: 0.05 Ω more against 10 Ω is 0.5%. So one always uses the wires that belong to it.
 
 ```remember
-**The meter''s 10 mA may be forgotten here.**
+$R_{sh} \approx \dfrac{V_{meter}}{I}$.
 ```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q26, word for word.
@@ -14393,13 +15991,31 @@ $\dfrac{0.1}{100}$. The great trap is (C): 10 A.
 ', solution_md = '**Answer: (B) 0.001 Ω.**
 
 ### The idea
-Shunt and meter have the same voltage: 100 mV.
+The instrument itself can only take a tiny current. To measure more, one offers the current a by-pass: a small resistance **beside** it, the shunt. Both have the same voltage.
 
-### This question
-$\dfrac{0.1}{100}$. The great trap is (C): 10 A.
+```formula
+$$R_{sh} = \frac{R_m}{m - 1},\qquad m = \frac{I}{I_m}$$
+```
+
+Shunt and instrument have the same voltage: 100 mV at full deflection.
+
+### This question, step by step
+1. Current through the shunt: $100 - 0.01 = 99.99$ A $\approx 100$ A.
+2. $R_{sh} = \dfrac{0.1}{100} = $ **0.001 Ω**, option **(B)**.
+
+### Why not the others
+- **(A)**, **(C)** and **(D)** are powers of ten beside it: the milli. This is the main trap: 100 mV is 0.1 V.
+
+Here the short way over the voltage is much better than the formula with m. (With it: $R_m = \dfrac{0.1}{0.01} = 10$ Ω, $m = 10\,000$, $\dfrac{10}{9999} = 0.001$ ✓.)
+
+1 milliohm: that is a thick plate of manganin as long as a finger. At 100 A it makes $0.1\times100 = 10$ W: it gets warm.
+
+In practice shunts are marked just like this: "100 A / 75 mV". 75 mV is the usual standard. So one only needs a millivoltmeter with a scale to 100 A.
+
+Even the wires from the shunt to the meter matter: 0.05 Ω more against 10 Ω is 0.5%. So one always uses the wires that belong to it.
 
 ```remember
-**The meter''s 10 mA may be forgotten here.**
+$R_{sh} \approx \dfrac{V_{meter}}{I}$.
 ```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q26, word for word.
@@ -14431,13 +16047,24 @@ $\dfrac{0.1}{100}$. The great trap is (C): 10 A.
 ', '**Answer: (A) 22.5 A.**
 
 ### The idea
-Same voltage. Which one is full first?
+Two ammeters side by side share the current. Both have the same **voltage**. The one that needs less voltage for its full deflection is full first. Then one must stop.
 
-### This question
-$0.1$ V against $0.075$ V: the second at 15 A. The first then has 7.5: 22.5. The great trap: 25 (the sum) or (B).
+### This question, step by step
+1. Full-scale voltages: $10\times0.01 = 0.1$ V, $15\times0.005 = 0.075$ V.
+2. The smaller: 0.075 V: the second one is full: 15 A.
+3. The first then carries $\dfrac{0.075}{0.01} = 7.5$ A.
+4. Together: **22.5 A**, option **(A)**.
+
+### Why not the others
+- $10 + 15 = 25$ would be the naive sum (not offered here). The second one would be overloaded: 16.7 A.
+- **(C) 12.5** is the average, **(B) 15** and **(D) 10** only one of them. The main trap is to believe that both are full at the same time.
+
+When is that the case? If both have the same full-scale voltage. That is why shunts are standardised to 75 mV: then one can put them side by side without thinking.
+
+The same thought as with capacitors in series, or with transformers in parallel: find the weakest member, let it work at 100%, and see what the others do then.
 
 ```remember
-**The smaller full voltage is the limit.**
+Parallel: the **smallest I·R** decides.
 ```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q27, word for word.
@@ -14447,13 +16074,24 @@ $0.1$ V against $0.075$ V: the second at 15 A. The first then has 7.5: 22.5. The
 ', solution_md = '**Answer: (A) 22.5 A.**
 
 ### The idea
-Same voltage. Which one is full first?
+Two ammeters side by side share the current. Both have the same **voltage**. The one that needs less voltage for its full deflection is full first. Then one must stop.
 
-### This question
-$0.1$ V against $0.075$ V: the second at 15 A. The first then has 7.5: 22.5. The great trap: 25 (the sum) or (B).
+### This question, step by step
+1. Full-scale voltages: $10\times0.01 = 0.1$ V, $15\times0.005 = 0.075$ V.
+2. The smaller: 0.075 V: the second one is full: 15 A.
+3. The first then carries $\dfrac{0.075}{0.01} = 7.5$ A.
+4. Together: **22.5 A**, option **(A)**.
+
+### Why not the others
+- $10 + 15 = 25$ would be the naive sum (not offered here). The second one would be overloaded: 16.7 A.
+- **(C) 12.5** is the average, **(B) 15** and **(D) 10** only one of them. The main trap is to believe that both are full at the same time.
+
+When is that the case? If both have the same full-scale voltage. That is why shunts are standardised to 75 mV: then one can put them side by side without thinking.
+
+The same thought as with capacitors in series, or with transformers in parallel: find the weakest member, let it work at 100%, and see what the others do then.
 
 ```remember
-**The smaller full voltage is the limit.**
+Parallel: the **smallest I·R** decides.
 ```
 
 **Asked before (APSC):** APSC JE (PHE) 2025 Q27, word for word.
@@ -14485,13 +16123,33 @@ $0.1$ V against $0.075$ V: the second at 15 A. The first then has 7.5: 22.5. The
 ', '**Answer: (B) 99.90 kΩ.**
 
 ### The idea
-At full scale 1 mA flows. For 100 V the whole way must be 100 kΩ, and the meter brings 100 Ω itself.
+The instrument itself can only stand a tiny voltage. To measure more, one puts a large resistance **in series**, which takes the rest.
 
-### This question
-99.9 kΩ. The great trap is (A): the meter forgotten.
+```formula
+$$R_s = \frac{V}{I_m} - R_m$$
+```
+
+### This question, step by step
+1. Total for 100 V at 1 mA: 100 kΩ.
+2. Of it the instrument already has 0.1 kΩ.
+3. Series: $100 - 0.1 = $ **99.9 kΩ**, option **(B)**.
+
+### Why not the others
+- **(A) 100 kΩ** forgets to subtract the instrument. This is the main trap. The error would be only 0.1%, but the exam wants the exact value.
+- **(C) 99.99 Ω** and **(D) 100 Ω** have the wrong unit.
+
+Test: 1 mA through 99.9 kΩ: 99.9 V. Instrument: 0.1 V. Together 100 ✓.
+
+By the factor: the instrument alone shows 0.1 V. For 100 V: 1000 times. $R_s = (m - 1)R_m = 999\times100 = 99\,900$ ✓.
+
+What power does it take at 100 V? 0.1 W. Harmless. At 1000 V with 1 mA it would be 1 W.
+
+A second look: 1 mA is a lot for a voltmeter: 1000 Ω/V. In electronic circuits it would disturb. A better instrument with 50 µA needs 2 MΩ for 100 V.
+
+When the same instrument is used at 10 V: 9.9 kΩ. So a switch with several resistors makes a multimeter.
 
 ```remember
-**V/I minus the meter.**
+$\dfrac{V}{I_m} - R_m$: do not forget the **minus**.
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q43, word for word.
@@ -14501,13 +16159,33 @@ At full scale 1 mA flows. For 100 V the whole way must be 100 kΩ, and the meter
 ', solution_md = '**Answer: (B) 99.90 kΩ.**
 
 ### The idea
-At full scale 1 mA flows. For 100 V the whole way must be 100 kΩ, and the meter brings 100 Ω itself.
+The instrument itself can only stand a tiny voltage. To measure more, one puts a large resistance **in series**, which takes the rest.
 
-### This question
-99.9 kΩ. The great trap is (A): the meter forgotten.
+```formula
+$$R_s = \frac{V}{I_m} - R_m$$
+```
+
+### This question, step by step
+1. Total for 100 V at 1 mA: 100 kΩ.
+2. Of it the instrument already has 0.1 kΩ.
+3. Series: $100 - 0.1 = $ **99.9 kΩ**, option **(B)**.
+
+### Why not the others
+- **(A) 100 kΩ** forgets to subtract the instrument. This is the main trap. The error would be only 0.1%, but the exam wants the exact value.
+- **(C) 99.99 Ω** and **(D) 100 Ω** have the wrong unit.
+
+Test: 1 mA through 99.9 kΩ: 99.9 V. Instrument: 0.1 V. Together 100 ✓.
+
+By the factor: the instrument alone shows 0.1 V. For 100 V: 1000 times. $R_s = (m - 1)R_m = 999\times100 = 99\,900$ ✓.
+
+What power does it take at 100 V? 0.1 W. Harmless. At 1000 V with 1 mA it would be 1 W.
+
+A second look: 1 mA is a lot for a voltmeter: 1000 Ω/V. In electronic circuits it would disturb. A better instrument with 50 µA needs 2 MΩ for 100 V.
+
+When the same instrument is used at 10 V: 9.9 kΩ. So a switch with several resistors makes a multimeter.
 
 ```remember
-**V/I minus the meter.**
+$\dfrac{V}{I_m} - R_m$: do not forget the **minus**.
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q43, word for word.
@@ -14539,13 +16217,30 @@ At full scale 1 mA flows. For 100 V the whole way must be 100 kΩ, and the meter
 ', '**Answer: (B) $V_1$ reads 400 V and $V_2$ reads 500 V.**
 
 ### The idea
-In series: same current. The one with more ohms gets more volts.
+**Ohms per volt** tells how little current a voltmeter takes: it is $\dfrac{1}{I_{fs}}$. Its resistance on a range = (Ω/V) × range.
 
-### This question
-4 : 5 of 900. The great trap is (C): exchanged.
+In series both carry the same current. The voltage divides like the resistances.
+
+### This question, step by step
+1. $R_1 = 200\times500 = 100$ MΩ, $R_2 = 250\times500 = 125$ MΩ.
+2. Ratio 4 : 5. 900 V in 9 parts: 100 V each.
+3. $V_1 = 400$ V, $V_2 = 500$ V. Option **(B)**.
+
+### Why not the others
+- **(C)** exchanged. This is the main trap. In series the larger resistance gets more, so the more sensitive one.
+- **(A)** 400 each would only be 800. The sum must be 900!
+- **(D)** nonsense.
+
+$V_2$ stands exactly at its end: 500 V. So 900 V is just the most that these two can measure together. At 1000 V it would be overloaded, although $500 + 500 = 1000$.
+
+If both have the same range, one may directly take the Ω/V values: 200 : 250 = 4 : 5. No multiplication needed.
+
+The current: $\dfrac{900}{225\text{ M}} = 4$ µA.
+
+How would one measure 1000 V? Put a resistor of 500 MΩ beside $V_2$, so that together they have 100 MΩ. Then each gets half.
 
 ```remember
-**Shares like the kΩ/V.**
+Series voltmeters: share by **resistance** = Ω/V × range.
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q48, word for word.
@@ -14555,13 +16250,30 @@ In series: same current. The one with more ohms gets more volts.
 ', solution_md = '**Answer: (B) $V_1$ reads 400 V and $V_2$ reads 500 V.**
 
 ### The idea
-In series: same current. The one with more ohms gets more volts.
+**Ohms per volt** tells how little current a voltmeter takes: it is $\dfrac{1}{I_{fs}}$. Its resistance on a range = (Ω/V) × range.
 
-### This question
-4 : 5 of 900. The great trap is (C): exchanged.
+In series both carry the same current. The voltage divides like the resistances.
+
+### This question, step by step
+1. $R_1 = 200\times500 = 100$ MΩ, $R_2 = 250\times500 = 125$ MΩ.
+2. Ratio 4 : 5. 900 V in 9 parts: 100 V each.
+3. $V_1 = 400$ V, $V_2 = 500$ V. Option **(B)**.
+
+### Why not the others
+- **(C)** exchanged. This is the main trap. In series the larger resistance gets more, so the more sensitive one.
+- **(A)** 400 each would only be 800. The sum must be 900!
+- **(D)** nonsense.
+
+$V_2$ stands exactly at its end: 500 V. So 900 V is just the most that these two can measure together. At 1000 V it would be overloaded, although $500 + 500 = 1000$.
+
+If both have the same range, one may directly take the Ω/V values: 200 : 250 = 4 : 5. No multiplication needed.
+
+The current: $\dfrac{900}{225\text{ M}} = 4$ µA.
+
+How would one measure 1000 V? Put a resistor of 500 MΩ beside $V_2$, so that together they have 100 MΩ. Then each gets half.
 
 ```remember
-**Shares like the kΩ/V.**
+Series voltmeters: share by **resistance** = Ω/V × range.
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q48, word for word.
@@ -14593,13 +16305,34 @@ In series: same current. The one with more ohms gets more volts.
 ', '**Answer: (B) 20 kΩ/V.**
 
 ### The idea
-How many ohms so that 1 V drives just the full current?
+**Ohms per volt** tells how little current a voltmeter takes: it is $\dfrac{1}{I_{fs}}$. Its resistance on a range = (Ω/V) × range.
 
-### This question
-$\dfrac{1}{50\,\mu} = 20\,000$. The great trap: the power of ten.
+### This question, step by step
+1. $\dfrac{1}{50\times10^{-6}} = 20\,000$ Ω/V = **20 kΩ/V**, option **(B)**.
+
+### Why not the others
+- **(A)** and **(D)** are powers of ten beside it. This is the main trap.
+- **(C) 50** just takes the number from the text.
+
+By sense: 1 V must drive 50 µA. So 20 kΩ are needed for each volt ✓.
+
+| movement | Ω/V |
+|---|---|
+| 1 mA | 1 k |
+| 100 µA | 10 k |
+| **50 µA** | **20 k** |
+| 20 µA | 50 k |
+
+A product of 1000 (in mA and Ω/V): the finer the movement, the larger the number, the less it disturbs.
+
+20 kΩ/V is the usual value of a good pointer multimeter. On the 10 V range it has 200 kΩ, on 100 V 2 MΩ.
+
+A digital multimeter is different: 10 MΩ on **each** range. So on low ranges it is much better, on 1000 V the pointer meter (20 MΩ) would even be better.
+
+Why is it called "sensitivity"? A movement that needs less current is more sensitive.
 
 ```remember
-**1 mA: 1 kΩ/V. 50 µA: 20.**
+Ω/V = **1 / I_fs**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-045', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14607,13 +16340,34 @@ $\dfrac{1}{50\,\mu} = 20\,000$. The great trap: the power of ten.
 ', solution_md = '**Answer: (B) 20 kΩ/V.**
 
 ### The idea
-How many ohms so that 1 V drives just the full current?
+**Ohms per volt** tells how little current a voltmeter takes: it is $\dfrac{1}{I_{fs}}$. Its resistance on a range = (Ω/V) × range.
 
-### This question
-$\dfrac{1}{50\,\mu} = 20\,000$. The great trap: the power of ten.
+### This question, step by step
+1. $\dfrac{1}{50\times10^{-6}} = 20\,000$ Ω/V = **20 kΩ/V**, option **(B)**.
+
+### Why not the others
+- **(A)** and **(D)** are powers of ten beside it. This is the main trap.
+- **(C) 50** just takes the number from the text.
+
+By sense: 1 V must drive 50 µA. So 20 kΩ are needed for each volt ✓.
+
+| movement | Ω/V |
+|---|---|
+| 1 mA | 1 k |
+| 100 µA | 10 k |
+| **50 µA** | **20 k** |
+| 20 µA | 50 k |
+
+A product of 1000 (in mA and Ω/V): the finer the movement, the larger the number, the less it disturbs.
+
+20 kΩ/V is the usual value of a good pointer multimeter. On the 10 V range it has 200 kΩ, on 100 V 2 MΩ.
+
+A digital multimeter is different: 10 MΩ on **each** range. So on low ranges it is much better, on 1000 V the pointer meter (20 MΩ) would even be better.
+
+Why is it called "sensitivity"? A movement that needs less current is more sensitive.
 
 ```remember
-**1 mA: 1 kΩ/V. 50 µA: 20.**
+Ω/V = **1 / I_fs**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-045', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14643,13 +16397,28 @@ $\dfrac{1}{50\,\mu} = 20\,000$. The great trap: the power of ten.
 ', '**Answer: (B) 45.5 V.**
 
 ### The idea
-The meter (500 kΩ) lies beside the resistor and makes it smaller.
+**Ohms per volt** tells how little current a voltmeter takes: it is $\dfrac{1}{I_{fs}}$. Its resistance on a range = (Ω/V) × range.
 
-### This question
-$100\parallel500 = 83.3$; $\dfrac{83.3}{183.3} = 45.5\%$. The great trap is (A).
+The meter lies beside the resistor and makes it smaller. So it reads too low.
+
+### This question, step by step
+1. Meter: $10\times50 = 500$ kΩ.
+2. $100 \parallel 500 = \dfrac{500}{6} = 83.3$ kΩ.
+3. $100\times\dfrac{83.3}{183.3} = $ **45.5 V**, option **(B)**.
+
+### Why not the others
+- **(A) 50** is the true value without the meter. This is the main trap.
+- **(D) 33.3** would be a meter of only 100 kΩ.
+- **(C) 40** a meter of 200 kΩ.
+
+With Thevenin it is faster: open 50 V, inside $100 \parallel 100 = 50$ kΩ. $50\times\dfrac{500}{550} = 45.5$ ✓. The fraction $\dfrac{10}{11}$: the meter has ten times the inner resistance: error $\dfrac{1}{11} = 9\%$.
+
+The rule: meter 10 times larger than the circuit''s inner resistance: 9% error. 100 times: 1%.
+
+If one switches to the 100 V range: 1 MΩ: 47.6 V. The reading goes up! When a reading changes with the range, the meter disturbs. From both readings one can even calculate the true value.
 
 ```remember
-**The meter must be far larger than what it measures.**
+Error = $\dfrac{R_{th}}{R_{th} + R_m}$.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'REVIEWED', 'me1-p-046', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14657,13 +16426,28 @@ $100\parallel500 = 83.3$; $\dfrac{83.3}{183.3} = 45.5\%$. The great trap is (A).
 ', solution_md = '**Answer: (B) 45.5 V.**
 
 ### The idea
-The meter (500 kΩ) lies beside the resistor and makes it smaller.
+**Ohms per volt** tells how little current a voltmeter takes: it is $\dfrac{1}{I_{fs}}$. Its resistance on a range = (Ω/V) × range.
 
-### This question
-$100\parallel500 = 83.3$; $\dfrac{83.3}{183.3} = 45.5\%$. The great trap is (A).
+The meter lies beside the resistor and makes it smaller. So it reads too low.
+
+### This question, step by step
+1. Meter: $10\times50 = 500$ kΩ.
+2. $100 \parallel 500 = \dfrac{500}{6} = 83.3$ kΩ.
+3. $100\times\dfrac{83.3}{183.3} = $ **45.5 V**, option **(B)**.
+
+### Why not the others
+- **(A) 50** is the true value without the meter. This is the main trap.
+- **(D) 33.3** would be a meter of only 100 kΩ.
+- **(C) 40** a meter of 200 kΩ.
+
+With Thevenin it is faster: open 50 V, inside $100 \parallel 100 = 50$ kΩ. $50\times\dfrac{500}{550} = 45.5$ ✓. The fraction $\dfrac{10}{11}$: the meter has ten times the inner resistance: error $\dfrac{1}{11} = 9\%$.
+
+The rule: meter 10 times larger than the circuit''s inner resistance: 9% error. 100 times: 1%.
+
+If one switches to the 100 V range: 1 MΩ: 47.6 V. The reading goes up! When a reading changes with the range, the meter disturbs. From both readings one can even calculate the true value.
 
 ```remember
-**The meter must be far larger than what it measures.**
+Error = $\dfrac{R_{th}}{R_{th} + R_m}$.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'REVIEWED', content_key = 'me1-p-046', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14693,13 +16477,26 @@ $100\parallel500 = 83.3$; $\dfrac{83.3}{183.3} = 45.5\%$. The great trap is (A).
 ', '**Answer: (D) 5 mA.**
 
 ### The idea
-Same voltage on both. Full at 100 mV and at 250 mV: the first is full earlier.
+Side by side: same voltage at both. The one with the smaller full-scale voltage is full first.
 
-### This question
-At 100 mV: 1 and 4 mA. The great trap is (C): added.
+### This question, step by step
+1. Meter 1: $1\text{ mA}\times100 = 0.1$ V. Meter 2: $10\text{ mA}\times25 = 0.25$ V.
+2. Limit: 0.1 V.
+3. Meter 2 then carries $\dfrac{0.1}{25} = 4$ mA.
+4. Together: $1 + 4 = $ **5 mA**, option **(D)**.
+
+### Why not the others
+- **(C) 11** adds the full-scale currents. This is the main trap. Then meter 2 would have its 10 mA at 0.25 V, and meter 1 would get 2.5 mA: far too much.
+- **(A) 1** and **(B) 10** only one of them.
+
+By the current divider: resistances 100 : 25 = 4 : 1. So the currents 1 : 4. When meter 1 has 1 mA, meter 2 has 4 ✓. This is the shortest way: one ratio, no voltages.
+
+So one can use meter 1 with meter 2 as a "shunt": range 5 mA.
+
+The first meter is the bottleneck, although the second one is far from full (40%). As with a group on a hike: the slowest one sets the pace.
 
 ```remember
-**The smaller full voltage decides.**
+Find who is full **first**, then add what the other carries.
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q42, word for word.
@@ -14709,13 +16506,26 @@ At 100 mV: 1 and 4 mA. The great trap is (C): added.
 ', solution_md = '**Answer: (D) 5 mA.**
 
 ### The idea
-Same voltage on both. Full at 100 mV and at 250 mV: the first is full earlier.
+Side by side: same voltage at both. The one with the smaller full-scale voltage is full first.
 
-### This question
-At 100 mV: 1 and 4 mA. The great trap is (C): added.
+### This question, step by step
+1. Meter 1: $1\text{ mA}\times100 = 0.1$ V. Meter 2: $10\text{ mA}\times25 = 0.25$ V.
+2. Limit: 0.1 V.
+3. Meter 2 then carries $\dfrac{0.1}{25} = 4$ mA.
+4. Together: $1 + 4 = $ **5 mA**, option **(D)**.
+
+### Why not the others
+- **(C) 11** adds the full-scale currents. This is the main trap. Then meter 2 would have its 10 mA at 0.25 V, and meter 1 would get 2.5 mA: far too much.
+- **(A) 1** and **(B) 10** only one of them.
+
+By the current divider: resistances 100 : 25 = 4 : 1. So the currents 1 : 4. When meter 1 has 1 mA, meter 2 has 4 ✓. This is the shortest way: one ratio, no voltages.
+
+So one can use meter 1 with meter 2 as a "shunt": range 5 mA.
+
+The first meter is the bottleneck, although the second one is far from full (40%). As with a group on a hike: the slowest one sets the pace.
 
 ```remember
-**The smaller full voltage decides.**
+Find who is full **first**, then add what the other carries.
 ```
 
 **Asked before (APSC):** APSC EI/PED 2024 (paper EI/PED/24) Q42, word for word.
@@ -14747,13 +16557,25 @@ At 100 mV: 1 and 4 mA. The great trap is (C): added.
 ', '**Answer: (C) 100 kΩ.**
 
 ### The idea
-So many ohms for each volt of the **range**.
+**Ohms per volt** tells how little current a voltmeter takes: it is $\dfrac{1}{I_{fs}}$. Its resistance on a range = (Ω/V) × range.
 
-### This question
-$1000\cdot100$. The great trap: using the reading in place of the range.
+### This question, step by step
+1. $1000\times100 = 100\,000$ Ω = **100 kΩ**, option **(C)**.
+
+### Why not the others
+- **(A) 1 kΩ** is the value for one volt only. This is the main trap.
+- **(B)** and **(D)** are powers of ten beside it.
+
+Which "volts" are meant? The **range**, not the reading. Whether the pointer shows 20 V or 100 V: on the 100 V range the resistance is always 100 kΩ. It is a fixed resistor inside.
+
+The current at full deflection: $\dfrac{100}{100\text{ k}} = 1$ mA ✓ ($1/1000$).
+
+On other ranges: 10 V: 10 kΩ. 500 V: 500 kΩ. So the meter disturbs a circuit most on the low ranges. If two ranges are possible, the higher one gives a less disturbed, but also less exactly readable value. One has to find a compromise.
+
+An example: a source with 10 kΩ inside and 50 V. With this meter: $50\times\dfrac{100}{110} = 45.5$ V. For house wiring (inside 0.5 Ω) 1000 Ω/V is quite good enough. For electronics not.
 
 ```remember
-**The resistance is the same wherever the pointer stands.**
+Resistance = Ω/V × **range** (not reading).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-048', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14761,13 +16583,25 @@ $1000\cdot100$. The great trap: using the reading in place of the range.
 ', solution_md = '**Answer: (C) 100 kΩ.**
 
 ### The idea
-So many ohms for each volt of the **range**.
+**Ohms per volt** tells how little current a voltmeter takes: it is $\dfrac{1}{I_{fs}}$. Its resistance on a range = (Ω/V) × range.
 
-### This question
-$1000\cdot100$. The great trap: using the reading in place of the range.
+### This question, step by step
+1. $1000\times100 = 100\,000$ Ω = **100 kΩ**, option **(C)**.
+
+### Why not the others
+- **(A) 1 kΩ** is the value for one volt only. This is the main trap.
+- **(B)** and **(D)** are powers of ten beside it.
+
+Which "volts" are meant? The **range**, not the reading. Whether the pointer shows 20 V or 100 V: on the 100 V range the resistance is always 100 kΩ. It is a fixed resistor inside.
+
+The current at full deflection: $\dfrac{100}{100\text{ k}} = 1$ mA ✓ ($1/1000$).
+
+On other ranges: 10 V: 10 kΩ. 500 V: 500 kΩ. So the meter disturbs a circuit most on the low ranges. If two ranges are possible, the higher one gives a less disturbed, but also less exactly readable value. One has to find a compromise.
+
+An example: a source with 10 kΩ inside and 50 V. With this meter: $50\times\dfrac{100}{110} = 45.5$ V. For house wiring (inside 0.5 Ω) 1000 Ω/V is quite good enough. For electronics not.
 
 ```remember
-**The resistance is the same wherever the pointer stands.**
+Resistance = Ω/V × **range** (not reading).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-048', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14797,13 +16631,37 @@ $1000\cdot100$. The great trap: using the reading in place of the range.
 ', '**Answer: (B) 10.**
 
 ### The idea
-The shunt takes nine times as much as the meter: together ten.
+The instrument itself can only take a tiny current. To measure more, one offers the current a by-pass: a small resistance **beside** it, the shunt. Both have the same voltage.
 
-### This question
-$1+9$. The great trap is (A): only the shunt''s part.
+```formula
+$$R_{sh} = \frac{R_m}{m - 1},\qquad m = \frac{I}{I_m}$$
+```
+
+The **multiplying power** m tells: by how much must one multiply the reading of the instrument to get the whole current?
+
+```formula
+$$m = 1 + \frac{R_m}{R_{sh}}$$
+```
+
+### This question, step by step
+1. $\dfrac{0.9}{0.1} = 9$: the shunt carries 9 times as much as the instrument.
+2. Whole current: $9 + 1 = $ **10 times**, option **(B)**.
+
+### Why not the others
+- **(A) 9** forgets the part of the instrument itself. This is the main trap.
+- **(D) 11** adds once too often: $\dfrac{1}{0.1} + 1$.
+- **(C) 0.9** is just the resistance.
+
+With numbers: 1 A through the instrument: 0.9 V. The shunt: 9 A. Together 10 A ✓.
+
+A nice coincidence: $0.9 + 0.1 = 1$ Ω. $m = \dfrac{R_m + R_{sh}}{R_{sh}} = \dfrac{1}{0.1} = 10$ ✓. This form is the easiest.
+
+And the resistance of the whole ammeter: $0.9 \parallel 0.1 = 0.09$ Ω: a tenth of the instrument. In general: $\dfrac{R_m}{m}$. So an ammeter with a larger range disturbs less.
+
+For a multiplier of a voltmeter: $m = 1 + \dfrac{R_s}{R_m}$: the fraction turned round.
 
 ```remember
-**m = 1 + Rm/Rsh.**
+$m = \dfrac{R_m + R_{sh}}{R_{sh}}$: the instrument **counts too**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-049', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14811,13 +16669,37 @@ $1+9$. The great trap is (A): only the shunt''s part.
 ', solution_md = '**Answer: (B) 10.**
 
 ### The idea
-The shunt takes nine times as much as the meter: together ten.
+The instrument itself can only take a tiny current. To measure more, one offers the current a by-pass: a small resistance **beside** it, the shunt. Both have the same voltage.
 
-### This question
-$1+9$. The great trap is (A): only the shunt''s part.
+```formula
+$$R_{sh} = \frac{R_m}{m - 1},\qquad m = \frac{I}{I_m}$$
+```
+
+The **multiplying power** m tells: by how much must one multiply the reading of the instrument to get the whole current?
+
+```formula
+$$m = 1 + \frac{R_m}{R_{sh}}$$
+```
+
+### This question, step by step
+1. $\dfrac{0.9}{0.1} = 9$: the shunt carries 9 times as much as the instrument.
+2. Whole current: $9 + 1 = $ **10 times**, option **(B)**.
+
+### Why not the others
+- **(A) 9** forgets the part of the instrument itself. This is the main trap.
+- **(D) 11** adds once too often: $\dfrac{1}{0.1} + 1$.
+- **(C) 0.9** is just the resistance.
+
+With numbers: 1 A through the instrument: 0.9 V. The shunt: 9 A. Together 10 A ✓.
+
+A nice coincidence: $0.9 + 0.1 = 1$ Ω. $m = \dfrac{R_m + R_{sh}}{R_{sh}} = \dfrac{1}{0.1} = 10$ ✓. This form is the easiest.
+
+And the resistance of the whole ammeter: $0.9 \parallel 0.1 = 0.09$ Ω: a tenth of the instrument. In general: $\dfrac{R_m}{m}$. So an ammeter with a larger range disturbs less.
+
+For a multiplier of a voltmeter: $m = 1 + \dfrac{R_s}{R_m}$: the fraction turned round.
 
 ```remember
-**m = 1 + Rm/Rsh.**
+$m = \dfrac{R_m + R_{sh}}{R_{sh}}$: the instrument **counts too**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-049', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14847,13 +16729,24 @@ $1+9$. The great trap is (A): only the shunt''s part.
 ', '**Answer: (B) an almost zero temperature coefficient of resistance.**
 
 ### The idea
-It must stay the same, cold or warm.
+Shunts and series resistors carry current and get warm. If their resistance changed by this, the scale would be wrong. So one takes an alloy whose resistance does not care about temperature: **manganin** (copper with 12% manganese and a little nickel).
 
-### This question
-Option (B). The great trap is (A).
+### This question, step by step
+1. Temperature coefficient nearly **zero**. Option **(B)**.
+
+### Why not the others
+- **(A)** very low resistivity: not at all: about 25 times that of copper. This is the main trap: a shunt has a low resistance because it is thick and short.
+- **(C)** a high coefficient: for thermometers (platinum), not for shunts.
+- **(D)** it is not magnetic, but that is not the reason.
+
+Copper: +0.4% per degree. With 25 degrees more: 10% error! Manganin: 0.001% per degree.
+
+A second advantage: with copper (the wires) manganin makes hardly any thermo-voltage. Constantan is also stable with temperature, but at a joint with copper it gives 40 µV per degree. That would disturb a shunt on dc. So: manganin for dc shunts, constantan is allowed for ac.
+
+The coil of the instrument itself is of copper. To hide its change, one puts a "swamp" resistor of manganin in series, 20 to 30 times as large.
 
 ```remember
-**Manganin: steady, and little thermo voltage with copper.**
+Manganin: resistance **does not change** with heat.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-050', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14861,13 +16754,24 @@ Option (B). The great trap is (A).
 ', solution_md = '**Answer: (B) an almost zero temperature coefficient of resistance.**
 
 ### The idea
-It must stay the same, cold or warm.
+Shunts and series resistors carry current and get warm. If their resistance changed by this, the scale would be wrong. So one takes an alloy whose resistance does not care about temperature: **manganin** (copper with 12% manganese and a little nickel).
 
-### This question
-Option (B). The great trap is (A).
+### This question, step by step
+1. Temperature coefficient nearly **zero**. Option **(B)**.
+
+### Why not the others
+- **(A)** very low resistivity: not at all: about 25 times that of copper. This is the main trap: a shunt has a low resistance because it is thick and short.
+- **(C)** a high coefficient: for thermometers (platinum), not for shunts.
+- **(D)** it is not magnetic, but that is not the reason.
+
+Copper: +0.4% per degree. With 25 degrees more: 10% error! Manganin: 0.001% per degree.
+
+A second advantage: with copper (the wires) manganin makes hardly any thermo-voltage. Constantan is also stable with temperature, but at a joint with copper it gives 40 µV per degree. That would disturb a shunt on dc. So: manganin for dc shunts, constantan is allowed for ac.
+
+The coil of the instrument itself is of copper. To hide its change, one puts a "swamp" resistor of manganin in series, 20 to 30 times as large.
 
 ```remember
-**Manganin: steady, and little thermo voltage with copper.**
+Manganin: resistance **does not change** with heat.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-050', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14897,13 +16801,34 @@ Option (B). The great trap is (A).
 ', '**Answer: (B) accuracy.**
 
 ### The idea
-Setting a clock right makes it true, not steadier.
+Think of a man who throws darts at a board.
 
-### This question
-Accuracy. The great trap is (A).
+- **accuracy**: on average, how near to the centre (the true value)
+- **precision**: how near the darts are to each other
+- **resolution**: the smallest step the instrument can show
+- **sensitivity**: how much the pointer moves for one unit of input
+- **threshold**: the smallest input, starting from zero, that is noticed at all
+- **dead zone**: the range in which nothing happens, because of friction or play
+
+**Calibrate** means: compare with something that is known to be right, and correct the difference.
+
+### This question, step by step
+1. A constant error (always 0.5 V too much) is found and removed.
+2. The readings come nearer to the truth: **accuracy** gets better. Option **(B)**.
+
+### Why not the others
+- **(A)** precision is the main trap. If the readings jump about by ±0.3 V, they do that after the calibration too. The cause is friction or noise, and it is still there.
+- **(C)** resolution: the lines on the scale stay the same.
+- **(D)** threshold depends on friction.
+
+The picture of the darts: a good player throws all darts into the lower left corner. The sight was bent. One bends it straight: now all are in the centre. That is calibration. A bad player with darts all over the board gets no help from it.
+
+For how long does it hold? Springs get tired, magnets get weaker. So instruments are sent to the laboratory each year, and get a sticker with a date.
+
+The standard should be about 4 to 10 times better than the instrument to be tested.
 
 ```remember
-**Calibration removes the steady error.**
+Calibration cures the **constant** error: accuracy.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-051', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14911,13 +16836,34 @@ Accuracy. The great trap is (A).
 ', solution_md = '**Answer: (B) accuracy.**
 
 ### The idea
-Setting a clock right makes it true, not steadier.
+Think of a man who throws darts at a board.
 
-### This question
-Accuracy. The great trap is (A).
+- **accuracy**: on average, how near to the centre (the true value)
+- **precision**: how near the darts are to each other
+- **resolution**: the smallest step the instrument can show
+- **sensitivity**: how much the pointer moves for one unit of input
+- **threshold**: the smallest input, starting from zero, that is noticed at all
+- **dead zone**: the range in which nothing happens, because of friction or play
+
+**Calibrate** means: compare with something that is known to be right, and correct the difference.
+
+### This question, step by step
+1. A constant error (always 0.5 V too much) is found and removed.
+2. The readings come nearer to the truth: **accuracy** gets better. Option **(B)**.
+
+### Why not the others
+- **(A)** precision is the main trap. If the readings jump about by ±0.3 V, they do that after the calibration too. The cause is friction or noise, and it is still there.
+- **(C)** resolution: the lines on the scale stay the same.
+- **(D)** threshold depends on friction.
+
+The picture of the darts: a good player throws all darts into the lower left corner. The sight was bent. One bends it straight: now all are in the centre. That is calibration. A bad player with darts all over the board gets no help from it.
+
+For how long does it hold? Springs get tired, magnets get weaker. So instruments are sent to the laboratory each year, and get a sticker with a date.
+
+The standard should be about 4 to 10 times better than the instrument to be tested.
 
 ```remember
-**Calibration removes the steady error.**
+Calibration cures the **constant** error: accuracy.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-051', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14947,13 +16893,33 @@ Accuracy. The great trap is (A).
 ', '**Answer: (B) threshold.**
 
 ### The idea
-The doorstep: how much is needed before anything stirs.
+Think of a man who throws darts at a board.
 
-### This question
-"From zero": threshold. The great trap is (A): anywhere on the scale.
+- **accuracy**: on average, how near to the centre (the true value)
+- **precision**: how near the darts are to each other
+- **resolution**: the smallest step the instrument can show
+- **sensitivity**: how much the pointer moves for one unit of input
+- **threshold**: the smallest input, starting from zero, that is noticed at all
+- **dead zone**: the range in which nothing happens, because of friction or play
+
+### This question, step by step
+1. "Increased slowly **from zero**", "detectable output": **threshold**, option **(B)**.
+
+### Why not the others
+- **(A)** resolution is the main trap: also a "smallest" value. But resolution is the smallest **change**, anywhere on the scale. Threshold is only at the start.
+- **(C)** dead zone: the largest input **without** response.
+- **(D)** sensitivity: output per input, a ratio.
+
+Threshold is like a door sill: one has to lift the foot a little before one gets into the room. For a pointer: friction has to be overcome before it moves for the first time.
+
+An example: a wind meter does not turn below 1 m/s. That is its threshold. At 10 m/s it can show steps of 0.1 m/s: that is its resolution. Two different numbers for the same instrument.
+
+For the ear: the hearing threshold is the softest sound one can hear.
+
+An energy meter has a similar value: the **starting current**. Below about 0.5% of the rated current the disc stands still. A small lamp could then burn without being counted.
 
 ```remember
-**Threshold: from 0. Resolution: anywhere.**
+From **zero**: threshold. Any **step**: resolution.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-052', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -14961,13 +16927,33 @@ The doorstep: how much is needed before anything stirs.
 ', solution_md = '**Answer: (B) threshold.**
 
 ### The idea
-The doorstep: how much is needed before anything stirs.
+Think of a man who throws darts at a board.
 
-### This question
-"From zero": threshold. The great trap is (A): anywhere on the scale.
+- **accuracy**: on average, how near to the centre (the true value)
+- **precision**: how near the darts are to each other
+- **resolution**: the smallest step the instrument can show
+- **sensitivity**: how much the pointer moves for one unit of input
+- **threshold**: the smallest input, starting from zero, that is noticed at all
+- **dead zone**: the range in which nothing happens, because of friction or play
+
+### This question, step by step
+1. "Increased slowly **from zero**", "detectable output": **threshold**, option **(B)**.
+
+### Why not the others
+- **(A)** resolution is the main trap: also a "smallest" value. But resolution is the smallest **change**, anywhere on the scale. Threshold is only at the start.
+- **(C)** dead zone: the largest input **without** response.
+- **(D)** sensitivity: output per input, a ratio.
+
+Threshold is like a door sill: one has to lift the foot a little before one gets into the room. For a pointer: friction has to be overcome before it moves for the first time.
+
+An example: a wind meter does not turn below 1 m/s. That is its threshold. At 10 m/s it can show steps of 0.1 m/s: that is its resolution. Two different numbers for the same instrument.
+
+For the ear: the hearing threshold is the softest sound one can hear.
+
+An energy meter has a similar value: the **starting current**. Below about 0.5% of the rated current the disc stands still. A small lamp could then burn without being counted.
 
 ```remember
-**Threshold: from 0. Resolution: anywhere.**
+From **zero**: threshold. Any **step**: resolution.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-052', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -14997,13 +16983,31 @@ The doorstep: how much is needed before anything stirs.
 ', '**Answer: (B) the National Physical Laboratory, New Delhi.**
 
 ### The idea
-One place keeps the country''s own measure; all others are compared with it, step by step.
+Each measurement needs something to compare with. The instrument in the workshop is compared with a better one in the laboratory, this one with a still better one, and so on. At the top of the chain stands the national standard.
 
-### This question
-NPL. The great trap is (A): those keep secondary standards.
+| level | where |
+|---|---|
+| international | near Paris (BIPM) |
+| **primary** | national laboratory: NPL New Delhi |
+| secondary | calibration laboratories, industry |
+| working | workshop, factory |
+
+### This question, step by step
+1. Primary standards in India: **NPL, New Delhi**, option **(B)**.
+
+### Why not the others
+- **(A)** calibration laboratories have **secondary** standards. They are compared with NPL from time to time. This is the main trap.
+- **(D)** factories have working standards.
+- **(C)** the electricity boards test meters. They need standards, but do not keep the national ones.
+
+Why only one place? If each town had its own volt, a motor from Guwahati would not fit in Delhi.
+
+Today a volt is no longer a special cell in a cupboard. It is made with a quantum effect (Josephson), the ohm with the quantum Hall effect. So each country can build it, and all get the same value. Since 2019 all units rest on fixed natural constants.
+
+NPL also gives the Indian Standard Time.
 
 ```remember
-**International → primary (NPL) → secondary → working.**
+Primary standard in India: **NPL**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-053', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15011,13 +17015,31 @@ NPL. The great trap is (A): those keep secondary standards.
 ', solution_md = '**Answer: (B) the National Physical Laboratory, New Delhi.**
 
 ### The idea
-One place keeps the country''s own measure; all others are compared with it, step by step.
+Each measurement needs something to compare with. The instrument in the workshop is compared with a better one in the laboratory, this one with a still better one, and so on. At the top of the chain stands the national standard.
 
-### This question
-NPL. The great trap is (A): those keep secondary standards.
+| level | where |
+|---|---|
+| international | near Paris (BIPM) |
+| **primary** | national laboratory: NPL New Delhi |
+| secondary | calibration laboratories, industry |
+| working | workshop, factory |
+
+### This question, step by step
+1. Primary standards in India: **NPL, New Delhi**, option **(B)**.
+
+### Why not the others
+- **(A)** calibration laboratories have **secondary** standards. They are compared with NPL from time to time. This is the main trap.
+- **(D)** factories have working standards.
+- **(C)** the electricity boards test meters. They need standards, but do not keep the national ones.
+
+Why only one place? If each town had its own volt, a motor from Guwahati would not fit in Delhi.
+
+Today a volt is no longer a special cell in a cupboard. It is made with a quantum effect (Josephson), the ohm with the quantum Hall effect. So each country can build it, and all get the same value. Since 2019 all units rest on fixed natural constants.
+
+NPL also gives the Indian Standard Time.
 
 ```remember
-**International → primary (NPL) → secondary → working.**
+Primary standard in India: **NPL**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-053', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15047,13 +17069,31 @@ NPL. The great trap is (A): those keep secondary standards.
 ', '**Answer: (C) 2 cm.**
 
 ### The idea
-How far they are from the mean, squared, averaged with n − 1.
+The **standard deviation** tells how far the readings typically lie from their mean. The way: deviations, squares, sum, divide, root. The squares are needed because the deviations themselves always add up to zero.
 
-### This question
-$\sqrt{\dfrac{4+0+4}{2}} = 2$. The great trap is (B): divided by 3.
+```formula
+$$\sigma = \sqrt{\frac{\sum d^2}{n - 1}}$$
+```
+
+### This question, step by step
+1. Mean: $\dfrac{36}{3} = 12$.
+2. Deviations: −2, 0, +2. Squares: 4, 0, 4: sum 8.
+3. $\dfrac{8}{2} = 4$.
+4. Root: **2 cm**, option **(C)**.
+
+### Why not the others
+- **(B) 1.63** divides by n = 3. This is the main trap. The question says n − 1.
+- **(D) 4** forgets the root: this is the variance.
+- **(A) 1** has no base.
+
+Why n − 1? The mean was calculated from the same readings. So it fits them a little too well, and the deviations come out a bit too small. With n − 1 one makes up for it. With one single reading one gets $\dfrac00$: right, from one reading nobody can know the spread.
+
+For many readings (more than 20) the difference does not matter. GATE says which one it wants, or it takes n − 1 for "sample".
+
+The error of the mean: $\dfrac{2}{\sqrt3} = 1.15$ cm.
 
 ```remember
-**Few readings: n − 1.**
+Square, sum, **÷ (n − 1)**, root.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-054', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15061,13 +17101,31 @@ $\sqrt{\dfrac{4+0+4}{2}} = 2$. The great trap is (B): divided by 3.
 ', solution_md = '**Answer: (C) 2 cm.**
 
 ### The idea
-How far they are from the mean, squared, averaged with n − 1.
+The **standard deviation** tells how far the readings typically lie from their mean. The way: deviations, squares, sum, divide, root. The squares are needed because the deviations themselves always add up to zero.
 
-### This question
-$\sqrt{\dfrac{4+0+4}{2}} = 2$. The great trap is (B): divided by 3.
+```formula
+$$\sigma = \sqrt{\frac{\sum d^2}{n - 1}}$$
+```
+
+### This question, step by step
+1. Mean: $\dfrac{36}{3} = 12$.
+2. Deviations: −2, 0, +2. Squares: 4, 0, 4: sum 8.
+3. $\dfrac{8}{2} = 4$.
+4. Root: **2 cm**, option **(C)**.
+
+### Why not the others
+- **(B) 1.63** divides by n = 3. This is the main trap. The question says n − 1.
+- **(D) 4** forgets the root: this is the variance.
+- **(A) 1** has no base.
+
+Why n − 1? The mean was calculated from the same readings. So it fits them a little too well, and the deviations come out a bit too small. With n − 1 one makes up for it. With one single reading one gets $\dfrac00$: right, from one reading nobody can know the spread.
+
+For many readings (more than 20) the difference does not matter. GATE says which one it wants, or it takes n − 1 for "sample".
+
+The error of the mean: $\dfrac{2}{\sqrt3} = 1.15$ cm.
 
 ```remember
-**Few readings: n − 1.**
+Square, sum, **÷ (n − 1)**, root.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-054', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15097,13 +17155,32 @@ $\sqrt{\dfrac{4+0+4}{2}} = 2$. The great trap is (B): divided by 3.
 ', '**Answer: (C) ±4 %.**
 
 ### The idea
-In a division the worst errors still add.
+Worst case: all errors push in the same direction.
 
-### This question
-$2\cdot1+2 = 4$. The great trap is (D): $2-2$.
+- **sum or difference**: add the errors in their **units** (volts, ohms)
+- **product or quotient**: add the errors in **percent**
+- **power n**: n times the percent
+
+### This question, step by step
+1. $V^2$: $2\times1 = 2\%$.
+2. R: 2%. It stands below, but its error is **added** all the same.
+3. **4%**, option **(C)**.
+
+### Why not the others
+- **(D) 0%** lets them cancel: $2 - 2$. This is the main trap. The errors could cancel, if both were by chance too large. But one does not know. Worst case: V too large, R too small.
+- **(B) 3%** forgets the square: $1 + 2$.
+- **(A) 1%** only V.
+
+Test: V = 101, R = 98: $\dfrac{10\,201}{98} = 104.1$ instead of 100 ✓.
+
+Compare with $P = I^2R$: also $2\times\%I + \%R$. The same rule for multiplication and division.
+
+What if in a formula the same quantity stands above **and** below? Then one must cancel first. For $\dfrac{V^2}{V}$ the error is that of V, not three times. This is a fine point that is sometimes tested, for example with $\dfrac{R_1R_2}{R_1 + R_2}$.
+
+The better instrument here: improve both. V and R share equally in the 4%.
 
 ```remember
-**Errors never subtract.**
+Below the line: **still add**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-055', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15111,13 +17188,32 @@ $2\cdot1+2 = 4$. The great trap is (D): $2-2$.
 ', solution_md = '**Answer: (C) ±4 %.**
 
 ### The idea
-In a division the worst errors still add.
+Worst case: all errors push in the same direction.
 
-### This question
-$2\cdot1+2 = 4$. The great trap is (D): $2-2$.
+- **sum or difference**: add the errors in their **units** (volts, ohms)
+- **product or quotient**: add the errors in **percent**
+- **power n**: n times the percent
+
+### This question, step by step
+1. $V^2$: $2\times1 = 2\%$.
+2. R: 2%. It stands below, but its error is **added** all the same.
+3. **4%**, option **(C)**.
+
+### Why not the others
+- **(D) 0%** lets them cancel: $2 - 2$. This is the main trap. The errors could cancel, if both were by chance too large. But one does not know. Worst case: V too large, R too small.
+- **(B) 3%** forgets the square: $1 + 2$.
+- **(A) 1%** only V.
+
+Test: V = 101, R = 98: $\dfrac{10\,201}{98} = 104.1$ instead of 100 ✓.
+
+Compare with $P = I^2R$: also $2\times\%I + \%R$. The same rule for multiplication and division.
+
+What if in a formula the same quantity stands above **and** below? Then one must cancel first. For $\dfrac{V^2}{V}$ the error is that of V, not three times. This is a fine point that is sometimes tested, for example with $\dfrac{R_1R_2}{R_1 + R_2}$.
+
+The better instrument here: improve both. V and R share equally in the 4%.
 
 ```remember
-**Errors never subtract.**
+Below the line: **still add**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-055', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15147,13 +17243,35 @@ $2\cdot1+2 = 4$. The great trap is (D): $2-2$.
 ', '**Answer: (C) a systematic (instrumental) error.**
 
 ### The idea
-The meter itself draws current, always in the same way.
+Errors come in three families:
 
-### This question
-Systematic. The great trap is (D): the observer did nothing wrong.
+- **gross**: a human slip (wrong reading, wrong connection)
+- **systematic**: always the same size and direction, with a cause. One can find it and correct it.
+- **random**: now up, now down, without a known cause. Only averaging helps.
+
+The voltmeter has a finite resistance. It takes some current, and by this it lowers the voltage that it is to measure.
+
+### This question, step by step
+1. Is it always the same, in the same direction? Yes: always too low. So **systematic**.
+2. Where does it come from? From the instrument. Option **(C)**.
+
+### Why not the others
+- **(B)** random: then it would sometimes read too high. It never does. This is the main trap.
+- **(A)** gross: a slip of the person. Nobody has made a mistake here.
+- **(D)** observational: reading from the side, or too late.
+
+The systematic errors have three groups:
+
+- **instrumental**: loading, friction, weak magnet, wrong scale
+- **environmental**: temperature, foreign fields, moisture
+- **observational**: parallax
+
+Can one correct the loading error? Yes, as every systematic one: if the resistance of the circuit (R) and of the meter ($R_m$) are known: true = reading × $\dfrac{R + R_m}{R_m}$. Example: reading 45.5 V, R = 50 kΩ, $R_m$ = 500 kΩ: 50 V.
+
+Or measure on two different ranges. If the readings differ, there is loading.
 
 ```remember
-**Same each time: systematic.**
+Always the **same direction**: systematic.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-056', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15161,13 +17279,35 @@ Systematic. The great trap is (D): the observer did nothing wrong.
 ', solution_md = '**Answer: (C) a systematic (instrumental) error.**
 
 ### The idea
-The meter itself draws current, always in the same way.
+Errors come in three families:
 
-### This question
-Systematic. The great trap is (D): the observer did nothing wrong.
+- **gross**: a human slip (wrong reading, wrong connection)
+- **systematic**: always the same size and direction, with a cause. One can find it and correct it.
+- **random**: now up, now down, without a known cause. Only averaging helps.
+
+The voltmeter has a finite resistance. It takes some current, and by this it lowers the voltage that it is to measure.
+
+### This question, step by step
+1. Is it always the same, in the same direction? Yes: always too low. So **systematic**.
+2. Where does it come from? From the instrument. Option **(C)**.
+
+### Why not the others
+- **(B)** random: then it would sometimes read too high. It never does. This is the main trap.
+- **(A)** gross: a slip of the person. Nobody has made a mistake here.
+- **(D)** observational: reading from the side, or too late.
+
+The systematic errors have three groups:
+
+- **instrumental**: loading, friction, weak magnet, wrong scale
+- **environmental**: temperature, foreign fields, moisture
+- **observational**: parallax
+
+Can one correct the loading error? Yes, as every systematic one: if the resistance of the circuit (R) and of the meter ($R_m$) are known: true = reading × $\dfrac{R + R_m}{R_m}$. Example: reading 45.5 V, R = 50 kΩ, $R_m$ = 500 kΩ: 50 V.
+
+Or measure on two different ranges. If the readings differ, there is loading.
 
 ```remember
-**Same each time: systematic.**
+Always the **same direction**: systematic.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-056', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15197,13 +17337,29 @@ Systematic. The great trap is (D): the observer did nothing wrong.
 ', '**Answer: (C) slightly under-damped.**
 
 ### The idea
-A tiny overshoot, but quickly there.
+The pointer with its spring is like a swing. The brake decides how it comes to rest:
 
-### This question
-Option (C). The great trap is (A): creeps.
+- no brake: swings for a long time
+- **a bit less than critical**: one small overshoot, then it stands
+- critical: just no overshoot
+- too much: creeps slowly
+
+### This question, step by step
+1. Fastest to a steady reading: **slightly under-damped** (ζ about 0.6 to 0.8), option **(C)**.
+
+### Why not the others
+- **(A)** heavily over-damped: no overshoot, but it takes long. One never knows if it has arrived.
+- **(D)** critically damped sounds best, but the second half kills it: without controlling torque it would never stop at the right place. This is the main trap.
+- **(B)** undamped: useless.
+
+Why is a small overshoot an advantage? The pointer comes quickly near its goal, passes it by 2 to 5% and returns at once. And the user sees that it moves freely and does not stick.
+
+You know the same from control systems: ζ = 0.7 gives the shortest settling time.
+
+A door closer is adjusted in the same way: it shuts quickly, but does not slam.
 
 ```remember
-**ζ about 0.6 to 0.8.**
+Best: **slightly under-damped**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-057', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15211,13 +17367,29 @@ Option (C). The great trap is (A): creeps.
 ', solution_md = '**Answer: (C) slightly under-damped.**
 
 ### The idea
-A tiny overshoot, but quickly there.
+The pointer with its spring is like a swing. The brake decides how it comes to rest:
 
-### This question
-Option (C). The great trap is (A): creeps.
+- no brake: swings for a long time
+- **a bit less than critical**: one small overshoot, then it stands
+- critical: just no overshoot
+- too much: creeps slowly
+
+### This question, step by step
+1. Fastest to a steady reading: **slightly under-damped** (ζ about 0.6 to 0.8), option **(C)**.
+
+### Why not the others
+- **(A)** heavily over-damped: no overshoot, but it takes long. One never knows if it has arrived.
+- **(D)** critically damped sounds best, but the second half kills it: without controlling torque it would never stop at the right place. This is the main trap.
+- **(B)** undamped: useless.
+
+Why is a small overshoot an advantage? The pointer comes quickly near its goal, passes it by 2 to 5% and returns at once. And the user sees that it moves freely and does not stick.
+
+You know the same from control systems: ζ = 0.7 gives the shortest settling time.
+
+A door closer is adjusted in the same way: it shuts quickly, but does not slam.
 
 ```remember
-**ζ about 0.6 to 0.8.**
+Best: **slightly under-damped**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-057', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15247,13 +17419,33 @@ Option (C). The great trap is (A): creeps.
 ', '**Answer: (B) $\theta$.**
 
 ### The idea
-A spring pulls in proportion to its twist.
+A spring pulls back the more, the further it is wound up. Twice the angle, twice the torque (Hooke''s law).
 
-### This question
-θ. The great trap is (A): gravity.
+```formula
+$$T_c = k\,\theta$$
+```
+
+### This question, step by step
+1. Spring: proportional to **θ**, option **(B)**.
+
+### Why not the others
+- **(A)** sin θ is the **weight** (gravity control). This is the main trap.
+- **(C)** θ² and **(D)** cos θ do not occur.
+
+What follows for the scale? In the resting position $T_d = T_c$:
+
+- PMMC with spring: $T_d \propto I$: θ ∝ I: an even scale.
+- moving iron with spring: $T_d \propto I^2$: θ ∝ I²: crowded at the beginning.
+- PMMC with a weight: I ∝ sin θ: crowded at the end.
+
+So the scale is a result of **both** torques. Whoever knows these two rules can work out each scale question.
+
+An example: a PMMC with 60° at 5 A. At 2.5 A: spring 30°. With a weight: $\sin\theta = \frac12\sin60^\circ = 0.433$: 25.7°.
+
+k is small: about $10^{-6}$ N m per degree. So the springs are as thin as a hair.
 
 ```remember
-**Hooke.**
+Spring: **kθ**. Weight: **sin θ**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-058', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15261,13 +17453,33 @@ A spring pulls in proportion to its twist.
 ', solution_md = '**Answer: (B) $\theta$.**
 
 ### The idea
-A spring pulls in proportion to its twist.
+A spring pulls back the more, the further it is wound up. Twice the angle, twice the torque (Hooke''s law).
 
-### This question
-θ. The great trap is (A): gravity.
+```formula
+$$T_c = k\,\theta$$
+```
+
+### This question, step by step
+1. Spring: proportional to **θ**, option **(B)**.
+
+### Why not the others
+- **(A)** sin θ is the **weight** (gravity control). This is the main trap.
+- **(C)** θ² and **(D)** cos θ do not occur.
+
+What follows for the scale? In the resting position $T_d = T_c$:
+
+- PMMC with spring: $T_d \propto I$: θ ∝ I: an even scale.
+- moving iron with spring: $T_d \propto I^2$: θ ∝ I²: crowded at the beginning.
+- PMMC with a weight: I ∝ sin θ: crowded at the end.
+
+So the scale is a result of **both** torques. Whoever knows these two rules can work out each scale question.
+
+An example: a PMMC with 60° at 5 A. At 2.5 A: spring 30°. With a weight: $\sin\theta = \frac12\sin60^\circ = 0.433$: 25.7°.
+
+k is small: about $10^{-6}$ N m per degree. So the springs are as thin as a hair.
 
 ```remember
-**Hooke.**
+Spring: **kθ**. Weight: **sin θ**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-058', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15297,13 +17509,28 @@ A spring pulls in proportion to its twist.
 ', '**Answer: (B) reduces the error due to friction.**
 
 ### The idea
-Light and strong: rubbing at the pivots hardly matters.
+The pointer sits on tiny pivots in jewel bearings. The heavier the moving part, the more friction. Friction works against the movement and makes the pointer stop too early.
 
-### This question
-Option (B). The great trap is (C).
+### This question, step by step
+1. Friction ∝ weight.
+2. If the driving torque is large compared with the weight, friction hardly counts.
+3. So a high **torque-to-weight ratio reduces the friction error**, option **(B)**.
+
+### Why not the others
+- **(A)** more power consumption would be a disadvantage, no aim. It can be the price for more torque: the main trap for those who only think of "torque".
+- **(C)** the scale depends on the kind of torque, not on its size.
+- **(D)** damping is always needed.
+
+A strong small motorbike against a weak heavy lorry: the first gets off easily, even on sand.
+
+The thumb rule: torque in g·cm for 90°, divided by the weight in g, should be above 0.1.
+
+How is it reached? Aluminium frame and pointer, thin wire, strong magnet. The PMMC has the best ratio of all pointer instruments: so it is also the most exact.
+
+One can avoid pivots altogether: the coil hangs on a thin stretched band (taut band). No friction at all.
 
 ```remember
-**Torque/weight at least 0.1.**
+Large torque, light parts: **friction does not matter**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-059', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15311,13 +17538,28 @@ Option (B). The great trap is (C).
 ', solution_md = '**Answer: (B) reduces the error due to friction.**
 
 ### The idea
-Light and strong: rubbing at the pivots hardly matters.
+The pointer sits on tiny pivots in jewel bearings. The heavier the moving part, the more friction. Friction works against the movement and makes the pointer stop too early.
 
-### This question
-Option (B). The great trap is (C).
+### This question, step by step
+1. Friction ∝ weight.
+2. If the driving torque is large compared with the weight, friction hardly counts.
+3. So a high **torque-to-weight ratio reduces the friction error**, option **(B)**.
+
+### Why not the others
+- **(A)** more power consumption would be a disadvantage, no aim. It can be the price for more torque: the main trap for those who only think of "torque".
+- **(C)** the scale depends on the kind of torque, not on its size.
+- **(D)** damping is always needed.
+
+A strong small motorbike against a weak heavy lorry: the first gets off easily, even on sand.
+
+The thumb rule: torque in g·cm for 90°, divided by the weight in g, should be above 0.1.
+
+How is it reached? Aluminium frame and pointer, thin wire, strong magnet. The PMMC has the best ratio of all pointer instruments: so it is also the most exact.
+
+One can avoid pivots altogether: the coil hangs on a thin stretched band (taut band). No friction at all.
 
 ```remember
-**Torque/weight at least 0.1.**
+Large torque, light parts: **friction does not matter**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-059', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15347,13 +17589,35 @@ Option (B). The great trap is (C).
 ', '**Answer: (A) 10 V.**
 
 ### The idea
-Mean of the half wave: peak/π.
+The PMMC shows the average. With one diode only every second half wave arrives. So the average over the whole time is:
 
-### This question
-$\dfrac{31.4}{3.14}$. The great trap is (B): full wave.
+```formula
+half wave: $\dfrac{V_m}{\pi} = 0.318V_m$, full wave: $\dfrac{2V_m}{\pi} = 0.637V_m$
+```
+
+### This question, step by step
+1. $\dfrac{31.4}{3.14} = $ **10 V**, option **(A)**.
+
+### Why not the others
+- **(B) 20** is the full wave. This is the main trap.
+- **(C) 15.7** is the **rms** of the half wave: $\dfrac{V_m}{2}$.
+- **(D) 22.2** is the rms of the whole sine: $\dfrac{V_m}{\sqrt2}$.
+
+31.4 = 10π: the examiner gives π away.
+
+All values for a peak of 31.4 V:
+
+| | average | rms |
+|---|---|---|
+| half wave | 10 | 15.7 |
+| full wave | 20 | 22.2 |
+
+A PMMC takes the first column, a moving-iron meter the second. With this small table all questions of this kind are done.
+
+Form factor of the half wave: 1.57. If the scale of the meter were marked for full-wave sines (× 1.11), it would show 11.1 V here. But the question says a plain "PMMC voltmeter", so no factor.
 
 ```remember
-**Half: 1/π. Full: 2/π.**
+Half wave: average **V_m/π**, rms **V_m/2**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15361,13 +17625,35 @@ $\dfrac{31.4}{3.14}$. The great trap is (B): full wave.
 ', solution_md = '**Answer: (A) 10 V.**
 
 ### The idea
-Mean of the half wave: peak/π.
+The PMMC shows the average. With one diode only every second half wave arrives. So the average over the whole time is:
 
-### This question
-$\dfrac{31.4}{3.14}$. The great trap is (B): full wave.
+```formula
+half wave: $\dfrac{V_m}{\pi} = 0.318V_m$, full wave: $\dfrac{2V_m}{\pi} = 0.637V_m$
+```
+
+### This question, step by step
+1. $\dfrac{31.4}{3.14} = $ **10 V**, option **(A)**.
+
+### Why not the others
+- **(B) 20** is the full wave. This is the main trap.
+- **(C) 15.7** is the **rms** of the half wave: $\dfrac{V_m}{2}$.
+- **(D) 22.2** is the rms of the whole sine: $\dfrac{V_m}{\sqrt2}$.
+
+31.4 = 10π: the examiner gives π away.
+
+All values for a peak of 31.4 V:
+
+| | average | rms |
+|---|---|---|
+| half wave | 10 | 15.7 |
+| full wave | 20 | 22.2 |
+
+A PMMC takes the first column, a moving-iron meter the second. With this small table all questions of this kind are done.
+
+Form factor of the half wave: 1.57. If the scale of the meter were marked for full-wave sines (× 1.11), it would show 11.1 V here. But the question says a plain "PMMC voltmeter", so no factor.
 
 ```remember
-**Half: 1/π. Full: 2/π.**
+Half wave: average **V_m/π**, rms **V_m/2**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-060', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15397,13 +17683,31 @@ $\dfrac{31.4}{3.14}$. The great trap is (B): full wave.
 ', '**Answer: (B) 11.1 V.**
 
 ### The idea
-It measures the mean and always multiplies by 1.11, even where that is wrong.
+A rectifier meter turns the negative half waves up and lets a PMMC show the **average**. The scale, however, is written in rms. For a sine: rms = 1.11 × average. So the maker multiplies by 1.11. For any other shape this is wrong.
 
-### This question
-Mean 10; shows 11.1: 11% too much. The great trap is (A): the true value.
+### This question, step by step
+1. The square wave ±10 V, turned up: a steady 10 V. Average 10.
+2. The scale multiplies by 1.11: **11.1 V**, option **(B)**.
+
+### Why not the others
+- **(A) 10** is the true rms, and also the average. This is the main trap: one forgets that the scale was made for sines.
+- **(C) 9** divides by 1.11.
+- **(D) 7.07** treats it as a sine with the peak 10.
+
+So the meter shows 11% too much. It is not broken: it is used for the wrong shape.
+
+The rule for the error: reading $= \dfrac{1.11}{\text{form factor of the wave}}\times$ true rms.
+
+- square (1): 11% too high
+- triangle (1.155): 4% too low
+- half wave (1.57 with a full-wave meter): 29% too low
+
+Why is this important today? Everything behind electronics (inverters, dimmers, switching supplies) is no sine. A cheap multimeter shows wrong values there. One needs one with the words **"True RMS"**.
+
+A moving-iron meter would show 10 V: it really forms the square.
 
 ```remember
-**Rectifier meters are right only for a sine.**
+Reading = **1.11 × average of the rectified wave**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-061', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15411,13 +17715,31 @@ Mean 10; shows 11.1: 11% too much. The great trap is (A): the true value.
 ', solution_md = '**Answer: (B) 11.1 V.**
 
 ### The idea
-It measures the mean and always multiplies by 1.11, even where that is wrong.
+A rectifier meter turns the negative half waves up and lets a PMMC show the **average**. The scale, however, is written in rms. For a sine: rms = 1.11 × average. So the maker multiplies by 1.11. For any other shape this is wrong.
 
-### This question
-Mean 10; shows 11.1: 11% too much. The great trap is (A): the true value.
+### This question, step by step
+1. The square wave ±10 V, turned up: a steady 10 V. Average 10.
+2. The scale multiplies by 1.11: **11.1 V**, option **(B)**.
+
+### Why not the others
+- **(A) 10** is the true rms, and also the average. This is the main trap: one forgets that the scale was made for sines.
+- **(C) 9** divides by 1.11.
+- **(D) 7.07** treats it as a sine with the peak 10.
+
+So the meter shows 11% too much. It is not broken: it is used for the wrong shape.
+
+The rule for the error: reading $= \dfrac{1.11}{\text{form factor of the wave}}\times$ true rms.
+
+- square (1): 11% too high
+- triangle (1.155): 4% too low
+- half wave (1.57 with a full-wave meter): 29% too low
+
+Why is this important today? Everything behind electronics (inverters, dimmers, switching supplies) is no sine. A cheap multimeter shows wrong values there. One needs one with the words **"True RMS"**.
+
+A moving-iron meter would show 10 V: it really forms the square.
 
 ```remember
-**Rectifier meters are right only for a sine.**
+Reading = **1.11 × average of the rectified wave**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-061', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15447,13 +17769,40 @@ Mean 10; shows 11.1: 11% too much. The great trap is (A): the true value.
 ', '**Answer: (A) a fixed soft-iron cylindrical core between the pole pieces.**
 
 ### The idea
-Round core in round poles: the lines run straight to the middle, wherever the coil stands.
+**PMMC**: a coil in the field of a permanent magnet. The field never turns round. So the force follows the current: twice the current, twice the turn. If the current turns round, the force does too.
 
-### This question
-Option (A). The great trap is (C): the former is for damping.
+```formula
+$$T_d = NBAI,\qquad \theta \propto I_{average}$$
+```
+
+If the field came straight from the left to the right pole, the coil would meet it at different angles while it turns. The torque would depend on the position. Remedy: an iron cylinder in the middle and curved poles. Then the field lines run like the spokes of a wheel: **radial**.
+
+### This question, step by step
+1. The **soft-iron core** between the poles does this. Option **(A)**.
+
+### Why not the others
+- **(C)** the aluminium frame makes the damping. This is the main trap: it also belongs to the coil.
+- **(B)** springs: control and current supply.
+- **(D)** the swamp resistor: against temperature.
+
+So each part has its job:
+
+| part | job |
+|---|---|
+| magnet | field |
+| iron core | radial, even field |
+| aluminium frame | damping |
+| springs | control, leading the current |
+| manganin resistor | temperature |
+
+The core stands still. Only the coil turns in the narrow gap (about 1 mm). A small gap also makes the field stronger.
+
+"Soft" iron: easily magnetised and without memory. The permanent magnet itself is of hard material (Alnico).
+
+The result is the even scale.
 
 ```remember
-**Radial field: even scale.**
+Iron core: **radial field**, so an even scale.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-062', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15461,13 +17810,40 @@ Option (A). The great trap is (C): the former is for damping.
 ', solution_md = '**Answer: (A) a fixed soft-iron cylindrical core between the pole pieces.**
 
 ### The idea
-Round core in round poles: the lines run straight to the middle, wherever the coil stands.
+**PMMC**: a coil in the field of a permanent magnet. The field never turns round. So the force follows the current: twice the current, twice the turn. If the current turns round, the force does too.
 
-### This question
-Option (A). The great trap is (C): the former is for damping.
+```formula
+$$T_d = NBAI,\qquad \theta \propto I_{average}$$
+```
+
+If the field came straight from the left to the right pole, the coil would meet it at different angles while it turns. The torque would depend on the position. Remedy: an iron cylinder in the middle and curved poles. Then the field lines run like the spokes of a wheel: **radial**.
+
+### This question, step by step
+1. The **soft-iron core** between the poles does this. Option **(A)**.
+
+### Why not the others
+- **(C)** the aluminium frame makes the damping. This is the main trap: it also belongs to the coil.
+- **(B)** springs: control and current supply.
+- **(D)** the swamp resistor: against temperature.
+
+So each part has its job:
+
+| part | job |
+|---|---|
+| magnet | field |
+| iron core | radial, even field |
+| aluminium frame | damping |
+| springs | control, leading the current |
+| manganin resistor | temperature |
+
+The core stands still. Only the coil turns in the narrow gap (about 1 mm). A small gap also makes the field stronger.
+
+"Soft" iron: easily magnetised and without memory. The permanent magnet itself is of hard material (Alnico).
+
+The result is the even scale.
 
 ```remember
-**Radial field: even scale.**
+Iron core: **radial field**, so an even scale.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-062', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15497,13 +17873,31 @@ Option (A). The great trap is (C): the former is for damping.
 ', '**Answer: (A) the coil''s reactance rises with frequency.**
 
 ### The idea
-More hindrance, less current, less show.
+The voltmeter is a coil with a resistor in series. The coil has an inductance L. Its reactance grows with the frequency.
 
-### This question
-Option (A). The great trap: hysteresis does not vanish.
+```formula
+$$I = \frac{V}{\sqrt{R^2 + (2\pi fL)^2}}$$
+```
+
+### This question, step by step
+1. Higher frequency: larger impedance, less current at the same voltage.
+2. Less current: smaller deflection: it reads **too low**. Option **(A)**.
+
+### Why not the others
+- **(B)** the spring knows nothing of the frequency.
+- **(C)** hysteresis does not vanish, it gets worse. Together with the eddy currents in the iron parts it is a second reason, but not the main one. This is the main trap.
+- **(D)** iron loses its magnetism only at about 770 °C.
+
+The cure: a small capacitor beside a part of the series resistor: $C = 0.41\dfrac{L}{R_s^2}$. It opens a shorter way for higher frequencies and makes up for the coil.
+
+So such meters are good from about 25 to 125 Hz. For audio frequencies one takes a rectifier meter, for radio frequencies a thermocouple.
+
+The **ammeter** has this error much less: there the current is given from outside, and L does not matter.
+
+On dc the voltmeter reads a bit **higher** than on 50 Hz.
 
 ```remember
-**Cure: a capacitor across the series resistor.**
+Coil: f up, X up, **reading down**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-063', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15511,13 +17905,31 @@ Option (A). The great trap: hysteresis does not vanish.
 ', solution_md = '**Answer: (A) the coil''s reactance rises with frequency.**
 
 ### The idea
-More hindrance, less current, less show.
+The voltmeter is a coil with a resistor in series. The coil has an inductance L. Its reactance grows with the frequency.
 
-### This question
-Option (A). The great trap: hysteresis does not vanish.
+```formula
+$$I = \frac{V}{\sqrt{R^2 + (2\pi fL)^2}}$$
+```
+
+### This question, step by step
+1. Higher frequency: larger impedance, less current at the same voltage.
+2. Less current: smaller deflection: it reads **too low**. Option **(A)**.
+
+### Why not the others
+- **(B)** the spring knows nothing of the frequency.
+- **(C)** hysteresis does not vanish, it gets worse. Together with the eddy currents in the iron parts it is a second reason, but not the main one. This is the main trap.
+- **(D)** iron loses its magnetism only at about 770 °C.
+
+The cure: a small capacitor beside a part of the series resistor: $C = 0.41\dfrac{L}{R_s^2}$. It opens a shorter way for higher frequencies and makes up for the coil.
+
+So such meters are good from about 25 to 125 Hz. For audio frequencies one takes a rectifier meter, for radio frequencies a thermocouple.
+
+The **ammeter** has this error much less: there the current is given from outside, and L does not matter.
+
+On dc the voltmeter reads a bit **higher** than on 50 Hz.
 
 ```remember
-**Cure: a capacitor across the series resistor.**
+Coil: f up, X up, **reading down**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-063', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15547,13 +17959,37 @@ Option (A). The great trap: hysteresis does not vanish.
 ', '**Answer: (C) 5 V.**
 
 ### The idea
-Squared it is 25 all the time.
+**Moving iron**: the current makes a piece of iron magnetic, and it is pulled into the coil (or two pieces push each other away). If the current turns round, both the field and the iron turn round: the force stays in the same direction. It goes with the **square** of the current.
 
-### This question
-rms 5. The great trap is (A): PMMC.
+```formula
+$$T_d = \tfrac12I^2\frac{dL}{d\theta},\qquad\text{reads rms}$$
+```
+
+Effective value: square, average, root. For this wave the square is always the same.
+
+### This question, step by step
+1. $(+5)^2 = 25$ and $(-5)^2 = 25$: always 25.
+2. Average 25, root: **5 V**, option **(C)**.
+
+### Why not the others
+- **(B) 3.54** divides by √2: this factor belongs only to the **sine**. This is the main trap.
+- **(A) 0** is what a PMMC shows.
+- **(D) 7.07** multiplies by √2.
+
+By heat: a resistor does not care about the direction of the current. It gets 5 V all the time. The same heat as with 5 V dc ✓.
+
+Three instruments on the same square wave ±5 V:
+
+| instrument | shows |
+|---|---|
+| PMMC | 0 |
+| moving iron, thermocouple | 5 |
+| rectifier meter (for sines) | 5.55 |
+
+For any wave with only two values of the same size (plus and minus) the effective value is just this size, whatever the lengths of the two parts are. With 5 V for a third of the time and −5 V for the rest: still 5 V. (But then the average is no longer zero.)
 
 ```remember
-**Square wave: rms = peak.**
+Square wave: rms = **peak**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-064', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15561,13 +17997,37 @@ rms 5. The great trap is (A): PMMC.
 ', solution_md = '**Answer: (C) 5 V.**
 
 ### The idea
-Squared it is 25 all the time.
+**Moving iron**: the current makes a piece of iron magnetic, and it is pulled into the coil (or two pieces push each other away). If the current turns round, both the field and the iron turn round: the force stays in the same direction. It goes with the **square** of the current.
 
-### This question
-rms 5. The great trap is (A): PMMC.
+```formula
+$$T_d = \tfrac12I^2\frac{dL}{d\theta},\qquad\text{reads rms}$$
+```
+
+Effective value: square, average, root. For this wave the square is always the same.
+
+### This question, step by step
+1. $(+5)^2 = 25$ and $(-5)^2 = 25$: always 25.
+2. Average 25, root: **5 V**, option **(C)**.
+
+### Why not the others
+- **(B) 3.54** divides by √2: this factor belongs only to the **sine**. This is the main trap.
+- **(A) 0** is what a PMMC shows.
+- **(D) 7.07** multiplies by √2.
+
+By heat: a resistor does not care about the direction of the current. It gets 5 V all the time. The same heat as with 5 V dc ✓.
+
+Three instruments on the same square wave ±5 V:
+
+| instrument | shows |
+|---|---|
+| PMMC | 0 |
+| moving iron, thermocouple | 5 |
+| rectifier meter (for sines) | 5.55 |
+
+For any wave with only two values of the same size (plus and minus) the effective value is just this size, whatever the lengths of the two parts are. With 5 V for a third of the time and −5 V for the rest: still 5 V. (But then the average is no longer zero.)
 
 ```remember
-**Square wave: rms = peak.**
+Square wave: rms = **peak**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-064', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15597,13 +18057,30 @@ rms 5. The great trap is (A): PMMC.
 ', '**Answer: (B) nickel-iron alloy with a narrow hysteresis loop.**
 
 ### The idea
-Iron that forgets quickly shows the same going up and down.
+Iron has a memory. When the current goes up and comes down again, some magnetism is left. So at the same current the instrument reads higher on the way **down** than on the way up. This is the hysteresis error (on dc).
 
-### This question
-Option (B). The great trap is (C): remembers best of all.
+### This question, step by step
+1. A **narrow** loop: little memory: little error.
+2. Nickel-iron (Permalloy, Mumetal): very narrow. Option **(B)**.
+
+### Why not the others
+- **(C)** steel for permanent magnets has the widest loop of all: it is made to remember. This is the main trap.
+- **(A)** cast iron: a wide loop.
+- **(D)** copper is not magnetic: nothing would be pulled at all.
+
+A second measure: make the iron parts short and use only a weak field (low flux density). Then the loop is small.
+
+On ac the error nearly vanishes, since the iron runs through the loop 50 times a second in both directions. That is why these meters are used mostly for ac.
+
+Narrow or wide, who needs what?
+
+- narrow: transformers, meters, relays, tape heads
+- wide: permanent magnets, hard disks
+
+The error is about 2 to 3% in old meters, below 0.5% with nickel-iron.
 
 ```remember
-**Narrow loop, small hysteresis error.**
+Little memory: **nickel-iron**, narrow loop.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-065', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15611,13 +18088,30 @@ Option (B). The great trap is (C): remembers best of all.
 ', solution_md = '**Answer: (B) nickel-iron alloy with a narrow hysteresis loop.**
 
 ### The idea
-Iron that forgets quickly shows the same going up and down.
+Iron has a memory. When the current goes up and comes down again, some magnetism is left. So at the same current the instrument reads higher on the way **down** than on the way up. This is the hysteresis error (on dc).
 
-### This question
-Option (B). The great trap is (C): remembers best of all.
+### This question, step by step
+1. A **narrow** loop: little memory: little error.
+2. Nickel-iron (Permalloy, Mumetal): very narrow. Option **(B)**.
+
+### Why not the others
+- **(C)** steel for permanent magnets has the widest loop of all: it is made to remember. This is the main trap.
+- **(A)** cast iron: a wide loop.
+- **(D)** copper is not magnetic: nothing would be pulled at all.
+
+A second measure: make the iron parts short and use only a weak field (low flux density). Then the loop is small.
+
+On ac the error nearly vanishes, since the iron runs through the loop 50 times a second in both directions. That is why these meters are used mostly for ac.
+
+Narrow or wide, who needs what?
+
+- narrow: transformers, meters, relays, tape heads
+- wide: permanent magnets, hard disks
+
+The error is about 2 to 3% in old meters, below 0.5% with nickel-iron.
 
 ```remember
-**Narrow loop, small hysteresis error.**
+Little memory: **nickel-iron**, narrow loop.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-065', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15647,13 +18141,34 @@ Option (B). The great trap is (C): remembers best of all.
 ', '**Answer: (B) 10 A.**
 
 ### The idea
-Angle with the current squared.
+**Moving iron**: the current makes a piece of iron magnetic, and it is pulled into the coil (or two pieces push each other away). If the current turns round, both the field and the iron turn round: the force stays in the same direction. It goes with the **square** of the current.
 
-### This question
-Four times the angle: twice the current. The great trap is (A).
+```formula
+$$T_d = \tfrac12I^2\frac{dL}{d\theta},\qquad\text{reads rms}$$
+```
+
+With a spring and a constant $\dfrac{dL}{d\theta}$: $\theta \propto I^2$. So the current goes with the **root** of the angle.
+
+### This question, step by step
+1. Angle: $\dfrac{120}{30} = 4$ times.
+2. Current: $\sqrt4 = 2$ times.
+3. $2\times5 = $ **10 A**, option **(B)**.
+
+### Why not the others
+- **(A) 20** takes 4 times: as with an even scale (PMMC). This is the main trap.
+- **(C) 7.07** is √2 times: root taken twice.
+- **(D) 2.5** goes the wrong way.
+
+Test forwards: 10 A is twice 5 A: four times the torque: 120° ✓.
+
+The same meter at other currents: 2.5 A: 7.5°. 7.07 A: 60°. 1 A: 1.2°. So the marks 0 to 2 A lie within 5°: hardly to be read.
+
+If $\dfrac{dL}{d\theta}$ is not constant, one gets a formula with θ on both sides. In GATE: $L = 8 + 4\theta - \frac12\theta^2$ µH: then $\dfrac{dL}{d\theta} = 4 - \theta$, and the angle must be put in **radians**.
+
+With a weight instead of a spring: $\sin\theta \propto I^2$: more than 90° would not be possible.
 
 ```remember
-**θ ∝ I².**
+Angle × 4: current **× 2**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-066', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15661,13 +18176,34 @@ Four times the angle: twice the current. The great trap is (A).
 ', solution_md = '**Answer: (B) 10 A.**
 
 ### The idea
-Angle with the current squared.
+**Moving iron**: the current makes a piece of iron magnetic, and it is pulled into the coil (or two pieces push each other away). If the current turns round, both the field and the iron turn round: the force stays in the same direction. It goes with the **square** of the current.
 
-### This question
-Four times the angle: twice the current. The great trap is (A).
+```formula
+$$T_d = \tfrac12I^2\frac{dL}{d\theta},\qquad\text{reads rms}$$
+```
+
+With a spring and a constant $\dfrac{dL}{d\theta}$: $\theta \propto I^2$. So the current goes with the **root** of the angle.
+
+### This question, step by step
+1. Angle: $\dfrac{120}{30} = 4$ times.
+2. Current: $\sqrt4 = 2$ times.
+3. $2\times5 = $ **10 A**, option **(B)**.
+
+### Why not the others
+- **(A) 20** takes 4 times: as with an even scale (PMMC). This is the main trap.
+- **(C) 7.07** is √2 times: root taken twice.
+- **(D) 2.5** goes the wrong way.
+
+Test forwards: 10 A is twice 5 A: four times the torque: 120° ✓.
+
+The same meter at other currents: 2.5 A: 7.5°. 7.07 A: 60°. 1 A: 1.2°. So the marks 0 to 2 A lie within 5°: hardly to be read.
+
+If $\dfrac{dL}{d\theta}$ is not constant, one gets a formula with θ on both sides. In GATE: $L = 8 + 4\theta - \frac12\theta^2$ µH: then $\dfrac{dL}{d\theta} = 4 - \theta$, and the angle must be put in **radians**.
+
+With a weight instead of a spring: $\sin\theta \propto I^2$: more than 90° would not be possible.
 
 ```remember
-**θ ∝ I².**
+Angle × 4: current **× 2**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-066', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15697,13 +18233,34 @@ Four times the angle: twice the current. The great trap is (A).
 ', '**Answer: (B) 2.83 A.**
 
 ### The idea
-rms of DC and sine together.
+Effective value of a mixture: square each part, add, take the root. A sine with the peak $I_m$ counts with $\dfrac{I_m^2}{2}$.
 
-### This question
-$\sqrt{4+4} = 2.83$. The great trap is (C): added.
+```formula
+$$I = \sqrt{I_0^2 + \frac{I_1^2}{2} + \frac{I_2^2}{2}}$$
+```
+
+A thermocouple shows the effective value: it feels only the heat.
+
+### This question, step by step
+1. dc: $2^2 = 4$.
+2. ac: the peak is $2\sqrt2$, so rms 2: $2^2 = 4$.
+3. $\sqrt8 = $ **2.83 A**, option **(B)**.
+
+### Why not the others
+- **(C) 4** adds the two effective values: $2 + 2$. This is the main trap. Heats add, not amperes.
+- **(A) 2** is the average (PMMC).
+- **(D) 4.83** is the highest momentary value: $2 + 2.83$.
+
+So again each option belongs to somebody: PMMC, rms, "naive sum", peak.
+
+With a resistor of 1 Ω: dc makes 4 W, ac makes 4 W: 8 W together. Which steady current makes 8 W? 2.83 A ✓.
+
+At right angles: two equal parts, so √2 times one of them. Like the diagonal of a square.
+
+What if the ac part had been the same frequency twice, e.g. $2\sqrt2\sin\omega t + 2\sqrt2\sin\omega t$? Then they add fully: 4 A. Different frequencies: squares. Same frequency and angle: direct.
 
 ```remember
-**Squares add.**
+Add the **heats** (squares), not the amperes.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-067', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15711,13 +18268,34 @@ $\sqrt{4+4} = 2.83$. The great trap is (C): added.
 ', solution_md = '**Answer: (B) 2.83 A.**
 
 ### The idea
-rms of DC and sine together.
+Effective value of a mixture: square each part, add, take the root. A sine with the peak $I_m$ counts with $\dfrac{I_m^2}{2}$.
 
-### This question
-$\sqrt{4+4} = 2.83$. The great trap is (C): added.
+```formula
+$$I = \sqrt{I_0^2 + \frac{I_1^2}{2} + \frac{I_2^2}{2}}$$
+```
+
+A thermocouple shows the effective value: it feels only the heat.
+
+### This question, step by step
+1. dc: $2^2 = 4$.
+2. ac: the peak is $2\sqrt2$, so rms 2: $2^2 = 4$.
+3. $\sqrt8 = $ **2.83 A**, option **(B)**.
+
+### Why not the others
+- **(C) 4** adds the two effective values: $2 + 2$. This is the main trap. Heats add, not amperes.
+- **(A) 2** is the average (PMMC).
+- **(D) 4.83** is the highest momentary value: $2 + 2.83$.
+
+So again each option belongs to somebody: PMMC, rms, "naive sum", peak.
+
+With a resistor of 1 Ω: dc makes 4 W, ac makes 4 W: 8 W together. Which steady current makes 8 W? 2.83 A ✓.
+
+At right angles: two equal parts, so √2 times one of them. Like the diagonal of a square.
+
+What if the ac part had been the same frequency twice, e.g. $2\sqrt2\sin\omega t + 2\sqrt2\sin\omega t$? Then they add fully: 4 A. Different frequencies: squares. Same frequency and angle: direct.
 
 ```remember
-**Squares add.**
+Add the **heats** (squares), not the amperes.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-067', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15747,13 +18325,29 @@ $\sqrt{4+4} = 2.83$. The great trap is (C): added.
 ', '**Answer: (B) the square of the rms current.**
 
 ### The idea
-The same current in both coils: I times I.
+The electrodynamometer: a moving coil turns in the field of a fixed coil. As an **ammeter** both carry the same current.
 
-### This question
-Option (B). The great trap is (A): PMMC.
+```formula
+$$T_d = I_1I_2\frac{dM}{d\theta} = I^2\frac{dM}{d\theta}$$
+```
+
+### This question, step by step
+1. Field ∝ I, force on the moving coil ∝ I: together **I²**.
+2. With ac: the average of $i^2$ = (rms)². Option **(B)**.
+
+### Why not the others
+- **(A)** average: PMMC, where the field comes from a magnet. This is the main trap: both have a moving coil.
+- **(C)** peak: some electronic voltmeters.
+- **(D)** reciprocal: ohmmeters.
+
+So the scale is crowded at the beginning, as with moving iron. The numbers on it are of course in rms amperes.
+
+As a **wattmeter** it is different: the fixed coil carries the load current, the moving coil a current proportional to the voltage. Then the torque ∝ V·I·cos φ: the power, and the scale is **even**. This is its real profession.
+
+In general: the pointer takes the average of the **product** of both coil currents. If the two are the same: square. If they differ: power.
 
 ```remember
-**Scale crowded at the start.**
+Both coils the same current: **I²**. Current and voltage: **power**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-068', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15761,13 +18355,29 @@ Option (B). The great trap is (A): PMMC.
 ', solution_md = '**Answer: (B) the square of the rms current.**
 
 ### The idea
-The same current in both coils: I times I.
+The electrodynamometer: a moving coil turns in the field of a fixed coil. As an **ammeter** both carry the same current.
 
-### This question
-Option (B). The great trap is (A): PMMC.
+```formula
+$$T_d = I_1I_2\frac{dM}{d\theta} = I^2\frac{dM}{d\theta}$$
+```
+
+### This question, step by step
+1. Field ∝ I, force on the moving coil ∝ I: together **I²**.
+2. With ac: the average of $i^2$ = (rms)². Option **(B)**.
+
+### Why not the others
+- **(A)** average: PMMC, where the field comes from a magnet. This is the main trap: both have a moving coil.
+- **(C)** peak: some electronic voltmeters.
+- **(D)** reciprocal: ohmmeters.
+
+So the scale is crowded at the beginning, as with moving iron. The numbers on it are of course in rms amperes.
+
+As a **wattmeter** it is different: the fixed coil carries the load current, the moving coil a current proportional to the voltage. Then the torque ∝ V·I·cos φ: the power, and the scale is **even**. This is its real profession.
+
+In general: the pointer takes the average of the **product** of both coil currents. If the two are the same: square. If they differ: power.
 
 ```remember
-**Scale crowded at the start.**
+Both coils the same current: **I²**. Current and voltage: **power**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-068', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15797,13 +18407,31 @@ Option (B). The great trap is (A): PMMC.
 ', '**Answer: (B) 9.9 kΩ.**
 
 ### The idea
-10 V at 1 mA: 10 kΩ in all.
+The instrument itself can only stand a tiny voltage. To measure more, one puts a large resistance **in series**, which takes the rest.
 
-### This question
-Less 100 Ω. The great trap is (A).
+```formula
+$$R_s = \frac{V}{I_m} - R_m$$
+```
+
+### This question, step by step
+1. Total: $\dfrac{10}{1\text{ mA}} = 10$ kΩ.
+2. Minus the instrument: $10 - 0.1 = $ **9.9 kΩ**, option **(B)**.
+
+### Why not the others
+- **(A) 10** forgets the instrument. This is the main trap.
+- **(D) 99.9** is the range of 100 V.
+- **(C) 1 kΩ** is for 1 V.
+
+Test: $1\text{ mA}\times(9.9 + 0.1)\text{ k}\Omega = 10$ V ✓.
+
+If one took 10 kΩ all the same: at 10 V only 0.99 mA would flow: the meter shows 9.9 V: 1% too little. With a range of 100 V the same slip gives only 0.1%. So on low ranges it matters more.
+
+At which range would no series resistor be needed? $1\text{ mA}\times100 = 0.1$ V: the smallest range of this instrument.
+
+A chain for several ranges: 9.9 kΩ for 10 V, then 40 kΩ more for 50 V, then 50 kΩ more for 100 V. So each range uses the resistors of the ones before. This is how it is built in real multimeters.
 
 ```remember
-**Total minus meter.**
+mA into V: **V/mA = kΩ**, minus the instrument.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-069', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15811,13 +18439,31 @@ Less 100 Ω. The great trap is (A).
 ', solution_md = '**Answer: (B) 9.9 kΩ.**
 
 ### The idea
-10 V at 1 mA: 10 kΩ in all.
+The instrument itself can only stand a tiny voltage. To measure more, one puts a large resistance **in series**, which takes the rest.
 
-### This question
-Less 100 Ω. The great trap is (A).
+```formula
+$$R_s = \frac{V}{I_m} - R_m$$
+```
+
+### This question, step by step
+1. Total: $\dfrac{10}{1\text{ mA}} = 10$ kΩ.
+2. Minus the instrument: $10 - 0.1 = $ **9.9 kΩ**, option **(B)**.
+
+### Why not the others
+- **(A) 10** forgets the instrument. This is the main trap.
+- **(D) 99.9** is the range of 100 V.
+- **(C) 1 kΩ** is for 1 V.
+
+Test: $1\text{ mA}\times(9.9 + 0.1)\text{ k}\Omega = 10$ V ✓.
+
+If one took 10 kΩ all the same: at 10 V only 0.99 mA would flow: the meter shows 9.9 V: 1% too little. With a range of 100 V the same slip gives only 0.1%. So on low ranges it matters more.
+
+At which range would no series resistor be needed? $1\text{ mA}\times100 = 0.1$ V: the smallest range of this instrument.
+
+A chain for several ranges: 9.9 kΩ for 10 V, then 40 kΩ more for 50 V, then 50 kΩ more for 100 V. So each range uses the resistors of the ones before. This is how it is built in real multimeters.
 
 ```remember
-**Total minus meter.**
+mA into V: **V/mA = kΩ**, minus the instrument.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-069', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15847,13 +18493,32 @@ Less 100 Ω. The great trap is (A).
 ', '**Answer: (B) 1 Ω.**
 
 ### The idea
-99 mA must go past: 99 times as much as through the meter.
+The instrument itself can only take a tiny current. To measure more, one offers the current a by-pass: a small resistance **beside** it, the shunt. Both have the same voltage.
 
-### This question
-$\dfrac{99}{99} = 1$. The great trap is (A): divided by 100.
+```formula
+$$R_{sh} = \frac{R_m}{m - 1},\qquad m = \frac{I}{I_m}$$
+```
+
+### This question, step by step
+1. $m = \dfrac{100}{1} = 100$.
+2. $\dfrac{99}{100 - 1} = \dfrac{99}{99} = $ **1 Ω**, option **(B)**.
+
+### Why not the others
+- **(A) 0.99** divides by 100 instead of 99. This is the main trap. The number 99 Ω was chosen for it.
+- **(C)** and **(D)** are powers of ten beside it.
+
+By voltage: instrument $1\text{ mA}\times99 = 99$ mV. Through the shunt go 99 mA. $\dfrac{99\text{ mV}}{99\text{ mA}} = 1$ Ω ✓. In this way one needs no formula at all.
+
+Why m − 1? Of 100 parts one goes through the instrument, 99 through the shunt.
+
+The resistance of the whole: $99 \parallel 1 = 0.99$ Ω. (So option (A) is a right number for another question.)
+
+At 100 mA the ammeter takes 99 mV from the circuit. In a circuit with 5 V this is 2%: it may matter. This is called the **burden voltage**. Cheap multimeters have up to 1 V at 10 A.
+
+If the meter shows 0.4 mA, 40 mA flow.
 
 ```remember
-**Rm/(m − 1).**
+Divide by **m − 1**, not m.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-070', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15861,13 +18526,32 @@ $\dfrac{99}{99} = 1$. The great trap is (A): divided by 100.
 ', solution_md = '**Answer: (B) 1 Ω.**
 
 ### The idea
-99 mA must go past: 99 times as much as through the meter.
+The instrument itself can only take a tiny current. To measure more, one offers the current a by-pass: a small resistance **beside** it, the shunt. Both have the same voltage.
 
-### This question
-$\dfrac{99}{99} = 1$. The great trap is (A): divided by 100.
+```formula
+$$R_{sh} = \frac{R_m}{m - 1},\qquad m = \frac{I}{I_m}$$
+```
+
+### This question, step by step
+1. $m = \dfrac{100}{1} = 100$.
+2. $\dfrac{99}{100 - 1} = \dfrac{99}{99} = $ **1 Ω**, option **(B)**.
+
+### Why not the others
+- **(A) 0.99** divides by 100 instead of 99. This is the main trap. The number 99 Ω was chosen for it.
+- **(C)** and **(D)** are powers of ten beside it.
+
+By voltage: instrument $1\text{ mA}\times99 = 99$ mV. Through the shunt go 99 mA. $\dfrac{99\text{ mV}}{99\text{ mA}} = 1$ Ω ✓. In this way one needs no formula at all.
+
+Why m − 1? Of 100 parts one goes through the instrument, 99 through the shunt.
+
+The resistance of the whole: $99 \parallel 1 = 0.99$ Ω. (So option (A) is a right number for another question.)
+
+At 100 mA the ammeter takes 99 mV from the circuit. In a circuit with 5 V this is 2%: it may matter. This is called the **burden voltage**. Cheap multimeters have up to 1 V at 10 A.
+
+If the meter shows 0.4 mA, 40 mA flow.
 
 ```remember
-**Rm/(m − 1).**
+Divide by **m − 1**, not m.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-070', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15897,13 +18581,31 @@ $\dfrac{99}{99} = 1$. The great trap is (A): divided by 100.
 ', '**Answer: (B) low and high resistance.**
 
 ### The idea
-The ammeter stands in the road: it must not hinder. The voltmeter stands beside it: it must not steal.
+An instrument should measure without changing anything.
 
-### This question
-Low, high. The great trap is (A).
+- The **ammeter** lies in the way of the current. Each ohm it brings makes the current smaller. So: as **low** as possible.
+- The **voltmeter** lies beside the thing. Each ampere it takes loads the circuit. So: as **high** as possible.
+
+### This question, step by step
+1. **Low and high**, option **(B)**.
+
+### Why not the others
+- **(A)** exchanged. This is the main trap.
+- **(C)** and **(D)** treat both alike.
+
+What happens if one mixes them up in practice?
+
+- Ammeter **across** a socket: nearly a short circuit: a bang, the fuse of the meter blows, or worse. The most frequent accident with multimeters.
+- Voltmeter **in series**: hardly any current flows, the lamp stays dark, the meter shows the full voltage. Harmless.
+
+So after each current measurement put the red plug back at once.
+
+Ideal: ammeter 0 Ω, voltmeter ∞. Real: ammeter some mΩ to Ω, voltmeter 10 MΩ.
+
+How low is low enough? Compare with the circuit: for 1% error the ammeter must be below a hundredth of the circuit''s resistance, the voltmeter more than a hundred times larger.
 
 ```remember
-**Ideal: 0 and ∞.**
+In the way: **low**. Beside: **high**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'REVIEWED', 'me1-p-071', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15911,13 +18613,31 @@ Low, high. The great trap is (A).
 ', solution_md = '**Answer: (B) low and high resistance.**
 
 ### The idea
-The ammeter stands in the road: it must not hinder. The voltmeter stands beside it: it must not steal.
+An instrument should measure without changing anything.
 
-### This question
-Low, high. The great trap is (A).
+- The **ammeter** lies in the way of the current. Each ohm it brings makes the current smaller. So: as **low** as possible.
+- The **voltmeter** lies beside the thing. Each ampere it takes loads the circuit. So: as **high** as possible.
+
+### This question, step by step
+1. **Low and high**, option **(B)**.
+
+### Why not the others
+- **(A)** exchanged. This is the main trap.
+- **(C)** and **(D)** treat both alike.
+
+What happens if one mixes them up in practice?
+
+- Ammeter **across** a socket: nearly a short circuit: a bang, the fuse of the meter blows, or worse. The most frequent accident with multimeters.
+- Voltmeter **in series**: hardly any current flows, the lamp stays dark, the meter shows the full voltage. Harmless.
+
+So after each current measurement put the red plug back at once.
+
+Ideal: ammeter 0 Ω, voltmeter ∞. Real: ammeter some mΩ to Ω, voltmeter 10 MΩ.
+
+How low is low enough? Compare with the circuit: for 1% error the ammeter must be below a hundredth of the circuit''s resistance, the voltmeter more than a hundred times larger.
 
 ```remember
-**Ideal: 0 and ∞.**
+In the way: **low**. Beside: **high**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'REVIEWED', content_key = 'me1-p-071', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -15947,13 +18667,32 @@ Low, high. The great trap is (A).
 ', '**Answer: (B) 125 V.**
 
 ### The idea
-20 : 5. The larger one is full first.
+**Ohms per volt** tells how little current a voltmeter takes: it is $\dfrac{1}{I_{fs}}$. Its resistance on a range = (Ω/V) × range.
 
-### This question
-100 V there, 25 on the other. The great trap is (A).
+In series they share by resistance. The larger one gets more and is full first.
+
+### This question, step by step
+1. $20 : 5 = 4 : 1$ (same range, so the Ω/V are enough).
+2. The first is full: 100 V. The second then has a quarter: 25 V.
+3. Together: **125 V**, option **(B)**.
+
+### Why not the others
+- **(A) 200** adds the ranges. This is the main trap: only right for equal meters.
+- **(C) 100** too careful.
+- **(D) 150** has no base.
+
+At 200 V the first would get 160 V: badly overloaded.
+
+So the second meter brings only 25 V more. It is hardly worth while. The better meter (20 kΩ/V) is the one that suffers: a surprise for many.
+
+How to repair it? Put a resistor beside the first one, so that both have the same resistance: $2\text{ M} \parallel R = 0.5$ M: $R = 0.667$ MΩ. Then each gets half, and 200 V are possible.
+
+The same thought again: capacitors in series, ammeters in parallel, voltmeters in series: always the weakest member decides.
+
+Current at 125 V: $\dfrac{125}{2.5\text{ M}} = 50$ µA: just the full current of the first ✓.
 
 ```remember
-**The first full one ends it.**
+Larger Ω/V is full **first**. The other follows in proportion.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'me1-p-072', 'PRACTICE') RETURNING id INTO qid;
   ELSE
@@ -15961,13 +18700,32 @@ Low, high. The great trap is (A).
 ', solution_md = '**Answer: (B) 125 V.**
 
 ### The idea
-20 : 5. The larger one is full first.
+**Ohms per volt** tells how little current a voltmeter takes: it is $\dfrac{1}{I_{fs}}$. Its resistance on a range = (Ω/V) × range.
 
-### This question
-100 V there, 25 on the other. The great trap is (A).
+In series they share by resistance. The larger one gets more and is full first.
+
+### This question, step by step
+1. $20 : 5 = 4 : 1$ (same range, so the Ω/V are enough).
+2. The first is full: 100 V. The second then has a quarter: 25 V.
+3. Together: **125 V**, option **(B)**.
+
+### Why not the others
+- **(A) 200** adds the ranges. This is the main trap: only right for equal meters.
+- **(C) 100** too careful.
+- **(D) 150** has no base.
+
+At 200 V the first would get 160 V: badly overloaded.
+
+So the second meter brings only 25 V more. It is hardly worth while. The better meter (20 kΩ/V) is the one that suffers: a surprise for many.
+
+How to repair it? Put a resistor beside the first one, so that both have the same resistance: $2\text{ M} \parallel R = 0.5$ M: $R = 0.667$ MΩ. Then each gets half, and 200 V are possible.
+
+The same thought again: capacitors in series, ammeters in parallel, voltmeters in series: always the weakest member decides.
+
+Current at 125 V: $\dfrac{125}{2.5\text{ M}} = 50$ µA: just the full current of the first ✓.
 
 ```remember
-**The first full one ends it.**
+Larger Ω/V is full **first**. The other follows in proportion.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'me1-p-072', origin = 'PRACTICE', updated_at = now() WHERE id = qid;
   END IF;
@@ -19999,6 +22757,8 @@ Voltage across and current through the **pressure** coil are not in phase. Optio
 ```remember
 Lagging load: reads **too high**. Leading: too low. Cure: a small capacitor across part of the series resistor. That is the LPF wattmeter.
 ```
+
+**Asked before (APSC):** APSC AEGCL 2023 Q60: the inductance of the pressure coil gives an error that is higher at lower power factor.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1999-1-11', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Electrodynamic type wattmeters have large errors while measuring power in ac circuits at low power factor conditions, since the voltage across and the...'), stem_md = 'Electrodynamic type wattmeters have large errors while measuring power in ac circuits at low power factor conditions, since the voltage across and the current through the
@@ -20023,6 +22783,8 @@ Voltage across and current through the **pressure** coil are not in phase. Optio
 ```remember
 Lagging load: reads **too high**. Leading: too low. Cure: a small capacitor across part of the series resistor. That is the LPF wattmeter.
 ```
+
+**Asked before (APSC):** APSC AEGCL 2023 Q60: the inductance of the pressure coil gives an error that is higher at lower power factor.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1999-1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-1999'), '1.11', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20456,6 +23218,8 @@ Take $V = 200$ V, $R_{CC} = 0.02$ Ω, $R_{PC} = 10\,000$ Ω. The load side extra
 ```remember
 **High** impedance, small current → PC on the **supply** side. **Low** impedance, big current → PC on the **load** side.
 ```
+
+**Asked before:** BSNL JE (TTA) 2016, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'apdcl-2023-98', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The pressure coil of a wattmeter should be connected on the supply side of the current coil when'), stem_md = 'The pressure coil of a wattmeter should be connected on the supply side of the current coil when
@@ -20500,6 +23264,8 @@ Take $V = 200$ V, $R_{CC} = 0.02$ Ω, $R_{PC} = 10\,000$ Ω. The load side extra
 ```remember
 **High** impedance, small current → PC on the **supply** side. **Low** impedance, big current → PC on the **load** side.
 ```
+
+**Asked before:** BSNL JE (TTA) 2016, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'apdcl-2023-98', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'APDCL-2023'), '98', qid, 1.5, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -20630,6 +23396,8 @@ Drill **two holes** in the disc, opposite to each other. The driving push comes 
 ```remember
 Creeping = disc turns with **no load current**. Cause: too much friction compensation or over-voltage. Cure: **two opposite holes** in the disc.
 ```
+
+**Asked before:** PSPCL JE (Electrical) 2012, the same question.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'jephe-2025-30', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Creeping is the phenomenon that occurs in'), stem_md = 'Creeping is the phenomenon that occurs in
@@ -20657,6 +23425,8 @@ Drill **two holes** in the disc, opposite to each other. The driving push comes 
 ```remember
 Creeping = disc turns with **no load current**. Cause: too much friction compensation or over-voltage. Cure: **two opposite holes** in the disc.
 ```
+
+**Asked before:** PSPCL JE (Electrical) 2012, the same question.
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'jephe-2025-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'JEPHE-2025'), '30', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -21436,6 +24206,8 @@ Normally the secondary''s mmf $N_2I_2$ cancels almost all of $N_1I_1$. If the se
 ```remember
 CT: in **series**, current forced. Open secondary = danger. PT: in **parallel**, voltage forced. Shorted secondary = danger.
 ```
+
+**Asked before (APSC):** GATE 1997 Q1.8 (CT primary current is dictated by the load current)
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2015-s1-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'The primary mmf is least affected by the secondary terminal conditions in a'), stem_md = 'The primary mmf is least affected by the secondary terminal conditions in a
@@ -21472,6 +24244,8 @@ Normally the secondary''s mmf $N_2I_2$ cancels almost all of $N_1I_1$. If the se
 ```remember
 CT: in **series**, current forced. Open secondary = danger. PT: in **parallel**, voltage forced. Shorted secondary = danger.
 ```
+
+**Asked before (APSC):** GATE 1997 Q1.8 (CT primary current is dictated by the load current)
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2015-s1-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q33', qid, 1, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
