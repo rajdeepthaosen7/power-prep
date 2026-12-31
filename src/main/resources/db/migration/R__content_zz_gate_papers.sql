@@ -14770,17 +14770,48 @@ Instructions: (a) ANA r, (b) XRA r, (c) CMP r
 ', '**Answer: (A) a-T, b-S, c-P.**
 
 ### The idea
-AND and XOR write into the accumulator; there is never a carry: CY = 0. CMP only looks: the accumulator stays.
+Flags are small lamps that the 8085 switches after a calculation:
 
-### This question
-In the 8085 ANA sets AC, XRA clears it. Option **(A)**.
+- **CY**: a carry out of the 8th bit
+- **AC**: a carry from bit 3 to bit 4
+- **Z**: result zero, **S**: bit 7, **P**: even number of ones
+
+What do these three do?
+
+- ANA r: A **and** r → A
+- XRA r: A **xor** r → A
+- CMP r: calculates A − r, but only for the flags: A stays
+
+### This question, step by step
+1. CMP: accumulator unchanged. CY is set only if A < r: "may be set": **P**.
+2. AND, XOR: never a carry: CY reset: S or T.
+3. In the 8085 ANA **sets** AC, XRA resets it: a-**T**, b-**S**.
+4. Option **(A)**.
 
 ### Why not the others
-- **(B)** AC swapped. The great trap.
-- **(C)**, **(D)** CMP does not always set CY.
+- **(B)** exchanges a and b. This is the main trap: one must know the AC rule.
+- **(C)** and **(D)**: Q and R say that CY is always set after CMP: no.
+
+A help: **A**ND → **A**C. The others (OR, XOR) clear both.
+
+CMP in a table:
+
+| | CY | Z |
+|---|---|---|
+| A < r | 1 | 0 |
+| A = r | 0 | 1 |
+| A > r | 0 | 0 |
+
+Used before JC, JNC, JZ: this is the "if" of the 8085.
+
+XRA A is a favourite: A xor A = 0: clears the accumulator **and** the carry in one byte. ANA A: A stays, only the flags are set: a test for zero.
+
+The table in the question says "AC unchanged" for CMP; in truth it is affected by the subtraction as well: but P is the only row that fits.
+
+The paper asked for matched pairs; the four combined options are ours.
 
 ```remember
-**ANA: AC = 1. XRA, ORA: AC = 0. CMP: CY = 1 if A is smaller.**
+AND **sets AC**. CMP leaves A alone.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1996-q3.4', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -14798,17 +14829,48 @@ Instructions: (a) ANA r, (b) XRA r, (c) CMP r
 ', solution_md = '**Answer: (A) a-T, b-S, c-P.**
 
 ### The idea
-AND and XOR write into the accumulator; there is never a carry: CY = 0. CMP only looks: the accumulator stays.
+Flags are small lamps that the 8085 switches after a calculation:
 
-### This question
-In the 8085 ANA sets AC, XRA clears it. Option **(A)**.
+- **CY**: a carry out of the 8th bit
+- **AC**: a carry from bit 3 to bit 4
+- **Z**: result zero, **S**: bit 7, **P**: even number of ones
+
+What do these three do?
+
+- ANA r: A **and** r → A
+- XRA r: A **xor** r → A
+- CMP r: calculates A − r, but only for the flags: A stays
+
+### This question, step by step
+1. CMP: accumulator unchanged. CY is set only if A < r: "may be set": **P**.
+2. AND, XOR: never a carry: CY reset: S or T.
+3. In the 8085 ANA **sets** AC, XRA resets it: a-**T**, b-**S**.
+4. Option **(A)**.
 
 ### Why not the others
-- **(B)** AC swapped. The great trap.
-- **(C)**, **(D)** CMP does not always set CY.
+- **(B)** exchanges a and b. This is the main trap: one must know the AC rule.
+- **(C)** and **(D)**: Q and R say that CY is always set after CMP: no.
+
+A help: **A**ND → **A**C. The others (OR, XOR) clear both.
+
+CMP in a table:
+
+| | CY | Z |
+|---|---|---|
+| A < r | 1 | 0 |
+| A = r | 0 | 1 |
+| A > r | 0 | 0 |
+
+Used before JC, JNC, JZ: this is the "if" of the 8085.
+
+XRA A is a favourite: A xor A = 0: clears the accumulator **and** the carry in one byte. ANA A: A stays, only the flags are set: a test for zero.
+
+The table in the question says "AC unchanged" for CMP; in truth it is affected by the subtraction as well: but P is the only row that fits.
+
+The paper asked for matched pairs; the four combined options are ours.
 
 ```remember
-**ANA: AC = 1. XRA, ORA: AC = 0. CMP: CY = 1 if A is smaller.**
+AND **sets AC**. CMP leaves A alone.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1996-q3.4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -17329,17 +17391,41 @@ A capacitor divider: 1 pF above, 1 µF below. Nearly all voltage lies on the tin
 ', '**Answer: (C) F800H to FFFFH.**
 
 ### The idea
-A0 to A10 choose the cell inside. A11 to A15 must all be 1 to wake the chip.
+16 address lines. The lower ones go to the chip and choose a cell **inside** it. The upper ones go to gates and decide **which chip** is awake.
 
-### This question
-1111 1**000** 0000 0000 to all ones. Option **(C)**.
+n lines to the chip: $2^n$ cells.
+
+### This question, step by step
+1. To the chip: A0 to A10: 11 lines: $2^{11} = 2048$ cells = 2 K.
+2. The gates want A11 to A15 all 1.
+3. Lowest: 1111 1000 0000 0000 = **F800H**.
+4. Highest: all ones: **FFFFH**. Option **(C)**.
 
 ### Why not the others
-- **(B)** A11 = 0. The great trap.
-- **(D)** only 1K; 11 lines make 2K. **(A)** no.
+- **(D) F800 to FBFF**: only 1 K: counts 10 lines instead of 11. This is the main trap: A0 to A10 are **eleven**.
+- **(B)** F000: A11 = 0. **(A)** 0000: with inverted gates (NOR).
+
+Test: FFFF − F800 + 1 = 800H = 2048 ✓: this must always fit the number of lines.
+
+Sizes to know:
+
+| lines | cells | hex |
+|---|---|---|
+| 10 | 1 K | 400 |
+| 11 | 2 K | 800 |
+| 12 | 4 K | 1000 |
+| 13 | 8 K | 2000 |
+| 14 | 16 K | 4000 |
+| 16 | 64 K | 10000 |
+
+How to go from lines to hex: write the 16 bits in groups of four; fixed lines get their value, free lines x. Lowest: all x = 0, highest: all x = 1.
+
+This is the very top of the memory. In the 8085 the start is at 0000H: there the ROM must be; the RAM with the stack often lies at the top ✓.
+
+The paper gave no options; these four are ours.
 
 ```remember
-**11 lines: 2048 = 0800H places.**
+Free lines 0…0 to 1…1: **lowest to highest**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1997-q2.14', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17349,17 +17435,41 @@ A0 to A10 choose the cell inside. A11 to A15 must all be 1 to wake the chip.
 ', solution_md = '**Answer: (C) F800H to FFFFH.**
 
 ### The idea
-A0 to A10 choose the cell inside. A11 to A15 must all be 1 to wake the chip.
+16 address lines. The lower ones go to the chip and choose a cell **inside** it. The upper ones go to gates and decide **which chip** is awake.
 
-### This question
-1111 1**000** 0000 0000 to all ones. Option **(C)**.
+n lines to the chip: $2^n$ cells.
+
+### This question, step by step
+1. To the chip: A0 to A10: 11 lines: $2^{11} = 2048$ cells = 2 K.
+2. The gates want A11 to A15 all 1.
+3. Lowest: 1111 1000 0000 0000 = **F800H**.
+4. Highest: all ones: **FFFFH**. Option **(C)**.
 
 ### Why not the others
-- **(B)** A11 = 0. The great trap.
-- **(D)** only 1K; 11 lines make 2K. **(A)** no.
+- **(D) F800 to FBFF**: only 1 K: counts 10 lines instead of 11. This is the main trap: A0 to A10 are **eleven**.
+- **(B)** F000: A11 = 0. **(A)** 0000: with inverted gates (NOR).
+
+Test: FFFF − F800 + 1 = 800H = 2048 ✓: this must always fit the number of lines.
+
+Sizes to know:
+
+| lines | cells | hex |
+|---|---|---|
+| 10 | 1 K | 400 |
+| 11 | 2 K | 800 |
+| 12 | 4 K | 1000 |
+| 13 | 8 K | 2000 |
+| 14 | 16 K | 4000 |
+| 16 | 64 K | 10000 |
+
+How to go from lines to hex: write the 16 bits in groups of four; fixed lines get their value, free lines x. Lowest: all x = 0, highest: all x = 1.
+
+This is the very top of the memory. In the 8085 the start is at 0000H: there the ROM must be; the RAM with the stack often lies at the top ✓.
+
+The paper gave no options; these four are ours.
 
 ```remember
-**11 lines: 2048 = 0800H places.**
+Free lines 0…0 to 1…1: **lowest to highest**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1997-q2.14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -19963,16 +20073,35 @@ Zeros around a number: it stands alone and becomes $1/\text{number}$. The rest i
 ', '**Answer: (C) 0.69325.**
 
 ### The idea
-Weights 1, 4, 2, 4, 1.
+**Simpson''s rule**: lay a parabola through each three points instead of a straight line. The weights are 1, 4, 2, 4, 1.
 
-### This question
-$\dfrac{0.25}{3}(1+3.2+1.333+2.286+0.5) = 0.69325$. Option **(C)**.
+```formula
+$$\int = \frac h3\,[y_0 + 4y_1 + 2y_2 + 4y_3 + y_4]$$
+```
+
+### This question, step by step
+1. x: 1, 1.25, 1.5, 1.75, 2. $\dfrac1x$: 1, 0.8, 0.66667, 0.57143, 0.5.
+2. $1 + 3.2 + 1.33333 + 2.28571 + 0.5 = 8.31905$.
+3. $\times\dfrac{0.25}{3} = \dfrac{8.31905}{12} = $ **0.69325**, option **(C)**.
 
 ### Why not the others
-The true value is ln 2 = 0.69315. **(A)**, **(B)**, **(D)** are too far for Simpson. The great trap: 1, 2, 2, 2, 1 gives 0.697.
+- The others are near: they come from rounding or wrong weights. The trapezoidal rule gives 0.69702. This is the main trap: all differ only in the fourth place: keep five digits.
+
+The short way: the exact value is $\ln2 = 0.69315$. Simpson is very accurate: the error here is only 0.0001. So the option nearest to 0.69315: (C) ✓. (With the trapezoidal rule this trick would not work.)
+
+Conditions: an **even** number of strips (here 4), so an odd number of points.
+
+| rule | exact up to | error with h |
+|---|---|---|
+| trapezoidal | straight line | h² |
+| Simpson ⅓ | cubic (!) | h⁴ |
+
+Half the step: Simpson''s error gets 16 times smaller.
+
+The curve is hollow upwards: the trapezoidal value is too large ✓ (0.697 > 0.693).
 
 ```remember
-**The nearest to the true value wins here.**
+Weights **1 4 2 4 1**, factor h/3.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gate1998-q2.16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -19980,16 +20109,35 @@ The true value is ln 2 = 0.69315. **(A)**, **(B)**, **(D)** are too far for Simp
 ', solution_md = '**Answer: (C) 0.69325.**
 
 ### The idea
-Weights 1, 4, 2, 4, 1.
+**Simpson''s rule**: lay a parabola through each three points instead of a straight line. The weights are 1, 4, 2, 4, 1.
 
-### This question
-$\dfrac{0.25}{3}(1+3.2+1.333+2.286+0.5) = 0.69325$. Option **(C)**.
+```formula
+$$\int = \frac h3\,[y_0 + 4y_1 + 2y_2 + 4y_3 + y_4]$$
+```
+
+### This question, step by step
+1. x: 1, 1.25, 1.5, 1.75, 2. $\dfrac1x$: 1, 0.8, 0.66667, 0.57143, 0.5.
+2. $1 + 3.2 + 1.33333 + 2.28571 + 0.5 = 8.31905$.
+3. $\times\dfrac{0.25}{3} = \dfrac{8.31905}{12} = $ **0.69325**, option **(C)**.
 
 ### Why not the others
-The true value is ln 2 = 0.69315. **(A)**, **(B)**, **(D)** are too far for Simpson. The great trap: 1, 2, 2, 2, 1 gives 0.697.
+- The others are near: they come from rounding or wrong weights. The trapezoidal rule gives 0.69702. This is the main trap: all differ only in the fourth place: keep five digits.
+
+The short way: the exact value is $\ln2 = 0.69315$. Simpson is very accurate: the error here is only 0.0001. So the option nearest to 0.69315: (C) ✓. (With the trapezoidal rule this trick would not work.)
+
+Conditions: an **even** number of strips (here 4), so an odd number of points.
+
+| rule | exact up to | error with h |
+|---|---|---|
+| trapezoidal | straight line | h² |
+| Simpson ⅓ | cubic (!) | h⁴ |
+
+Half the step: Simpson''s error gets 16 times smaller.
+
+The curve is hollow upwards: the trapezoidal value is too large ✓ (0.697 > 0.693).
 
 ```remember
-**The nearest to the true value wins here.**
+Weights **1 4 2 4 1**, factor h/3.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'REVIEWED', content_key = 'gate1998-q2.16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -71872,21 +72020,77 @@ LC loop: **sine** if it starts from zero current. Peak current $= V\sqrt{C/L}$.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, '25 persons are in a room. 15 of them play hockey, 17 of them play football and 10 of them play both hockey and football. Then the number of persons playing...', '25 persons are in a room. 15 of them play hockey, 17 of them play football and 10 of them play both hockey and football. Then the number of persons playing neither hockey nor football is:
-', '**Idea used:** people who play both are counted twice, so take them away once.
+', '**Answer: (D) 3.**
 
-1. Players of at least one game: $15 + 17 - 10 = 22$.
-2. Players of neither: $25 - 22 = 3$.
+### The idea
+Two circles that overlap: hockey 15, football 17, both 10. Whoever plays both has been counted twice.
 
-**Answer: (D) 3.**
+### This question, step by step
+1. At least one game: $15 + 17 - 10 = 22$.
+2. Neither: $25 - 22 = $ **3**, option **(D)**.
+
+### Why not the others
+- 25 − 32 would be negative: a sign that people were counted twice. This is the main trap.
+- **(A)**, **(B)**, **(C)** other mixtures.
+
+By parts: only hockey 5, both 10, only football 7: 22 ✓. Neither 3. Together 25 ✓.
+
+As a table:
+
+| | football | not | |
+|---|---|---|---|
+| hockey | 10 | 5 | 15 |
+| not | 7 | **3** | 10 |
+| | 17 | 8 | 25 |
+
+Fill in what is given (10, 15, 17, 25), the rest follows by itself: the safest way when there are only two groups.
+
+What more could be asked? Exactly one game: 12. Not football: 8.
+
+How large could "both" be at most? 15 (all hockey players). At least: $15 + 17 - 25 = 7$. So 10 is possible ✓.
+
+*neither … nor*: not this and not that = outside both circles.
+
+```remember
+A + B **− both**, then from the total.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate2010-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '25 persons are in a room. 15 of them play hockey, 17 of them play football and 10 of them play both hockey and football. Then the number of persons playing...'), stem_md = '25 persons are in a room. 15 of them play hockey, 17 of them play football and 10 of them play both hockey and football. Then the number of persons playing neither hockey nor football is:
-', solution_md = '**Idea used:** people who play both are counted twice, so take them away once.
+', solution_md = '**Answer: (D) 3.**
 
-1. Players of at least one game: $15 + 17 - 10 = 22$.
-2. Players of neither: $25 - 22 = 3$.
+### The idea
+Two circles that overlap: hockey 15, football 17, both 10. Whoever plays both has been counted twice.
 
-**Answer: (D) 3.**
+### This question, step by step
+1. At least one game: $15 + 17 - 10 = 22$.
+2. Neither: $25 - 22 = $ **3**, option **(D)**.
+
+### Why not the others
+- 25 − 32 would be negative: a sign that people were counted twice. This is the main trap.
+- **(A)**, **(B)**, **(C)** other mixtures.
+
+By parts: only hockey 5, both 10, only football 7: 22 ✓. Neither 3. Together 25 ✓.
+
+As a table:
+
+| | football | not | |
+|---|---|---|---|
+| hockey | 10 | 5 | 15 |
+| not | 7 | **3** | 10 |
+| | 17 | 8 | 25 |
+
+Fill in what is given (10, 15, 17, 25), the rest follows by itself: the safest way when there are only two groups.
+
+What more could be asked? Exactly one game: 12. Not football: 8.
+
+How large could "both" be at most? 15 (all hockey players). At least: $15 + 17 - 25 = 7$. So 10 is possible ✓.
+
+*neither … nor*: not this and not that = outside both circles.
+
+```remember
+A + B **− both**, then from the total.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate2010-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '56', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -71912,23 +72116,79 @@ LC loop: **sine** if it starts from zero current. Peak current $= V\sqrt{C/L}$.
     VALUES (subj, tid, 'Choose the most appropriate word from the options given below to complete the following sentence: If we manage to our natural resources, we would leave a...', 'Choose the most appropriate word from the options given below to complete the following sentence:
 
 **If we manage to ________ our natural resources, we would leave a better planet for our children.**
-', '**Idea used:** which word is normally used with "natural resources" and means "use carefully so that some is left"?
+', '**Answer: (D) conserve.**
 
-1. **Conserve** = protect from waste or loss. It fits both the resources and the idea of leaving something for the children.
-2. *Uphold* is used for laws or values. *Restrain* means to hold back a person or a feeling. *Cherish* means to love; loving the resources does not save them.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (D) conserve.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+### This question, step by step
+1. My own word: *save, protect*: "If we manage to save our natural resources".
+2. **Conserve**: use carefully, so that some is left. Option **(D)**.
+
+### Why not the others
+- **(C)** cherish: to love and hold dear: one can love a forest and still cut it down. This is the main trap: a warm word.
+- **(A)** uphold: laws, values, a decision: "The court upheld the law."
+- **(B)** restrain: hold back: a dog, one''s anger.
+
+To feel the word: **con-serv-e**: *serv* = keep. The family:
+
+- con**serve**: keep from being wasted: conservation of energy, wildlife conservation
+- pre**serve**: keep in good state: preserved food, old buildings
+- re**serve**: keep for later: a reserved seat, a tiger reserve
+- ob**serve**: keep one''s eye on
+
+So *conserve water*, *preserve a pickle*, *reserve a ticket*.
+
+The second half of the sentence helps: "leave a better planet for our children": so something must be left over.
+
+Partners in the news: conserve energy / soil / forests / biodiversity.
+
+```remember
+Resources → **conserve**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate2010-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Choose the most appropriate word from the options given below to complete the following sentence: If we manage to our natural resources, we would leave a...'), stem_md = 'Choose the most appropriate word from the options given below to complete the following sentence:
 
 **If we manage to ________ our natural resources, we would leave a better planet for our children.**
-', solution_md = '**Idea used:** which word is normally used with "natural resources" and means "use carefully so that some is left"?
+', solution_md = '**Answer: (D) conserve.**
 
-1. **Conserve** = protect from waste or loss. It fits both the resources and the idea of leaving something for the children.
-2. *Uphold* is used for laws or values. *Restrain* means to hold back a person or a feeling. *Cherish* means to love; loving the resources does not save them.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (D) conserve.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+### This question, step by step
+1. My own word: *save, protect*: "If we manage to save our natural resources".
+2. **Conserve**: use carefully, so that some is left. Option **(D)**.
+
+### Why not the others
+- **(C)** cherish: to love and hold dear: one can love a forest and still cut it down. This is the main trap: a warm word.
+- **(A)** uphold: laws, values, a decision: "The court upheld the law."
+- **(B)** restrain: hold back: a dog, one''s anger.
+
+To feel the word: **con-serv-e**: *serv* = keep. The family:
+
+- con**serve**: keep from being wasted: conservation of energy, wildlife conservation
+- pre**serve**: keep in good state: preserved food, old buildings
+- re**serve**: keep for later: a reserved seat, a tiger reserve
+- ob**serve**: keep one''s eye on
+
+So *conserve water*, *preserve a pickle*, *reserve a ticket*.
+
+The second half of the sentence helps: "leave a better planet for our children": so something must be left over.
+
+Partners in the news: conserve energy / soil / forests / biodiversity.
+
+```remember
+Resources → **conserve**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate2010-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '57', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -71954,25 +72214,73 @@ LC loop: **sine** if it starts from zero current. Peak current $= V\sqrt{C/L}$.
     VALUES (subj, tid, 'The question below consists of a pair of related words followed by four pairs of words. Select the pair that best expresses the relation in the original...', 'The question below consists of a pair of related words followed by four pairs of words. Select the pair that best expresses the relation in the original pair.
 
 **Unemployed : Worker**
-', '**Idea used:** make a short sentence with the first pair, then try it on the others.
+', '**Answer: (A) fallow : land.**
 
-1. "An **unemployed worker** is a worker who is not being used for work."
-2. "**Fallow land** is land that is not being used for crops." This fits exactly.
-3. *Unaware : sleeper*: every sleeper is unaware, it is not a sleeper out of use. *Wit : jester*: wit is a quality the jester has. *Renovated : house*: a repaired house, not an unused one.
+### The idea
+Word pairs: make a **short exact sentence** with the first pair. Then put each option into the same sentence. If more than one fits, make the sentence more exact.
 
-**Answer: (A) fallow : land.**
+### This question, step by step
+1. "An **unemployed worker** is a worker who is not being used."
+2. "**Fallow land** is land that is not being used" (a field that rests for a season). Fits. Option **(A)**.
+
+### Why not the others
+- **(D)** renovated house: repaired, not unused. This is the main trap: also "state : thing".
+- **(B)** unaware sleeper: every sleeper is unaware: nothing special. **(C)** wit is what a jester **has**.
+
+First look at the kind of words: adjective : noun. (C) is noun : noun: out.
+
+*Fallow*: farmers leave a field without crops for a year, so that the soil recovers. In Assam''s hills (jhum) the land lies fallow for some years. Also of people: "After her first novel she had a fallow period."
+
+More of the same relation (thing that is not in use):
+
+- idle : machine
+- vacant : house
+- dormant : volcano
+- barren : land is different: it **cannot** bear anything
+
+A *jester* was the man who made the king laugh (Birbal, Tenali Raman). *Wit*: quick, clever humour.
+
+The word "unemployed" itself: *employ* = use: "He employed a trick."
+
+```remember
+Not in use: unemployed worker, **fallow land**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The question below consists of a pair of related words followed by four pairs of words. Select the pair that best expresses the relation in the original...'), stem_md = 'The question below consists of a pair of related words followed by four pairs of words. Select the pair that best expresses the relation in the original pair.
 
 **Unemployed : Worker**
-', solution_md = '**Idea used:** make a short sentence with the first pair, then try it on the others.
+', solution_md = '**Answer: (A) fallow : land.**
 
-1. "An **unemployed worker** is a worker who is not being used for work."
-2. "**Fallow land** is land that is not being used for crops." This fits exactly.
-3. *Unaware : sleeper*: every sleeper is unaware, it is not a sleeper out of use. *Wit : jester*: wit is a quality the jester has. *Renovated : house*: a repaired house, not an unused one.
+### The idea
+Word pairs: make a **short exact sentence** with the first pair. Then put each option into the same sentence. If more than one fits, make the sentence more exact.
 
-**Answer: (A) fallow : land.**
+### This question, step by step
+1. "An **unemployed worker** is a worker who is not being used."
+2. "**Fallow land** is land that is not being used" (a field that rests for a season). Fits. Option **(A)**.
+
+### Why not the others
+- **(D)** renovated house: repaired, not unused. This is the main trap: also "state : thing".
+- **(B)** unaware sleeper: every sleeper is unaware: nothing special. **(C)** wit is what a jester **has**.
+
+First look at the kind of words: adjective : noun. (C) is noun : noun: out.
+
+*Fallow*: farmers leave a field without crops for a year, so that the soil recovers. In Assam''s hills (jhum) the land lies fallow for some years. Also of people: "After her first novel she had a fallow period."
+
+More of the same relation (thing that is not in use):
+
+- idle : machine
+- vacant : house
+- dormant : volcano
+- barren : land is different: it **cannot** bear anything
+
+A *jester* was the man who made the king laugh (Birbal, Tenali Raman). *Wit*: quick, clever humour.
+
+The word "unemployed" itself: *employ* = use: "He employed a trick."
+
+```remember
+Not in use: unemployed worker, **fallow land**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '58', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -71998,27 +72306,77 @@ LC loop: **sine** if it starts from zero current. Peak current $= V\sqrt{C/L}$.
     VALUES (subj, tid, 'Which of the following options is the closest in meaning to the word below: Circuitous', 'Which of the following options is the closest in meaning to the word below:
 
 **Circuitous**
-', '**Idea used:** "circuitous" describes a route or an explanation that goes round about instead of straight.
+', '**Answer: (B) indirect.**
 
-1. So the closest meaning is **indirect**.
-2. *Cyclic* sounds close because of "circuit", but it means repeating in cycles. *Crooked* means bent or dishonest. *Confusing* may be a result, not the meaning.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Example:** "The driver took a circuitous route to avoid the traffic."
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
 
-**Answer: (B) indirect.**
+Look into the word: **circu-** = round (circle, circus, circumference), **it** = go. Circuitous: going round about.
+
+### This question, step by step
+1. A circuitous way is not the straight, direct one: **indirect**. Option **(B)**.
+
+### Why not the others
+- **(A)** cyclic: repeats in circles, like the seasons. This is the main trap: *circuit* looks like *circle*.
+- **(D)** crooked: bent; or dishonest. **(C)** confusing: may be a result, but is not the meaning.
+
+Feel it in sentences:
+
+- "The bus took a **circuitous** route through six villages."
+- "He told me in a **circuitous** way that he needed money." (round and round, without saying it)
+
+The family with *it* (go): ex**it** (go out), trans**it** (go across), in**it**ial (go in, begin), ambi**t**ion (once: going round for votes).
+
+Other words for indirect: roundabout, devious (also dishonest), oblique, meandering (like a river: the Brahmaputra).
+The opposite: direct, straight, straightforward.
+
+An electrical circuit has its name from the same thought: the current goes round and comes back.
+
+```remember
+*circu* + *it* = **go round** = indirect.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which of the following options is the closest in meaning to the word below: Circuitous'), stem_md = 'Which of the following options is the closest in meaning to the word below:
 
 **Circuitous**
-', solution_md = '**Idea used:** "circuitous" describes a route or an explanation that goes round about instead of straight.
+', solution_md = '**Answer: (B) indirect.**
 
-1. So the closest meaning is **indirect**.
-2. *Cyclic* sounds close because of "circuit", but it means repeating in cycles. *Crooked* means bent or dishonest. *Confusing* may be a result, not the meaning.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Example:** "The driver took a circuitous route to avoid the traffic."
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
 
-**Answer: (B) indirect.**
+Look into the word: **circu-** = round (circle, circus, circumference), **it** = go. Circuitous: going round about.
+
+### This question, step by step
+1. A circuitous way is not the straight, direct one: **indirect**. Option **(B)**.
+
+### Why not the others
+- **(A)** cyclic: repeats in circles, like the seasons. This is the main trap: *circuit* looks like *circle*.
+- **(D)** crooked: bent; or dishonest. **(C)** confusing: may be a result, but is not the meaning.
+
+Feel it in sentences:
+
+- "The bus took a **circuitous** route through six villages."
+- "He told me in a **circuitous** way that he needed money." (round and round, without saying it)
+
+The family with *it* (go): ex**it** (go out), trans**it** (go across), in**it**ial (go in, begin), ambi**t**ion (once: going round for votes).
+
+Other words for indirect: roundabout, devious (also dishonest), oblique, meandering (like a river: the Brahmaputra).
+The opposite: direct, straight, straightforward.
+
+An electrical circuit has its name from the same thought: the current goes round and comes back.
+
+```remember
+*circu* + *it* = **go round** = indirect.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '59', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -72044,23 +72402,81 @@ LC loop: **sine** if it starts from zero current. Peak current $= V\sqrt{C/L}$.
     VALUES (subj, tid, 'Choose the most appropriate word from the options given below to complete the following sentence: His rather casual remarks on politics his lack of...', 'Choose the most appropriate word from the options given below to complete the following sentence:
 
 **His rather casual remarks on politics ________ his lack of seriousness about the subject.**
-', '**Idea used:** casual remarks **show** that he is not serious. So we need a word that means "showed without wanting to".
+', '**Answer: (C) betrayed.**
 
-1. **Betrayed** has this second meaning: to show something that one wanted to hide ("his face betrayed his fear").
-2. *Masked* and *suppressed* mean hid. *Belied* means gave a false picture of. All three say the opposite.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (C) betrayed.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+### This question, step by step
+1. Casual remarks → he is not serious. The remarks **show** it.
+2. Which word means *show*? **betrayed**: show something without wanting to. Option **(C)**.
+
+### Why not the others
+- **(B)** belied: gave a **false** picture: "His smile belied his anger." The main trap: it sounds like *betrayed*, but means the opposite here.
+- **(A)** masked and **(D)** suppressed: hid.
+
+So three options mean "hide" in some way and one means "show": the odd one out is the answer.
+
+*Betray* has two uses:
+
+- to be disloyal: "He betrayed his friend."
+- to reveal by accident: "Her voice betrayed her fear." "His accent betrays that he is from Assam."
+
+What joins them: something that should have stayed secret comes out.
+
+*Belie*: be + lie: to make a lie of: "Her young face belies her age": one would not think she is 60.
+
+*casual*: not careful, light: casual clothes, a casual remark. (Do not read *causal* = about causes.)
+
+*Remarks on politics … lack of seriousness about the subject*: the sentence has no *but* or *although*: so both halves go in the same direction ✓.
+
+```remember
+betray = **show by accident**; belie = show falsely.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Choose the most appropriate word from the options given below to complete the following sentence: His rather casual remarks on politics his lack of...'), stem_md = 'Choose the most appropriate word from the options given below to complete the following sentence:
 
 **His rather casual remarks on politics ________ his lack of seriousness about the subject.**
-', solution_md = '**Idea used:** casual remarks **show** that he is not serious. So we need a word that means "showed without wanting to".
+', solution_md = '**Answer: (C) betrayed.**
 
-1. **Betrayed** has this second meaning: to show something that one wanted to hide ("his face betrayed his fear").
-2. *Masked* and *suppressed* mean hid. *Belied* means gave a false picture of. All three say the opposite.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (C) betrayed.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+### This question, step by step
+1. Casual remarks → he is not serious. The remarks **show** it.
+2. Which word means *show*? **betrayed**: show something without wanting to. Option **(C)**.
+
+### Why not the others
+- **(B)** belied: gave a **false** picture: "His smile belied his anger." The main trap: it sounds like *betrayed*, but means the opposite here.
+- **(A)** masked and **(D)** suppressed: hid.
+
+So three options mean "hide" in some way and one means "show": the odd one out is the answer.
+
+*Betray* has two uses:
+
+- to be disloyal: "He betrayed his friend."
+- to reveal by accident: "Her voice betrayed her fear." "His accent betrays that he is from Assam."
+
+What joins them: something that should have stayed secret comes out.
+
+*Belie*: be + lie: to make a lie of: "Her young face belies her age": one would not think she is 60.
+
+*casual*: not careful, light: casual clothes, a casual remark. (Do not read *causal* = about causes.)
+
+*Remarks on politics … lack of seriousness about the subject*: the sentence has no *but* or *although*: so both halves go in the same direction ✓.
+
+```remember
+betray = **show by accident**; belie = show falsely.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '60', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -72093,16 +72509,29 @@ ii. The age difference between Gita and Saira is 1 year. However, Gita is not th
 iii. There are no twins.
 
 In what order were they born (oldest first)?
-', '**Idea used:** test each option against the facts and drop it at the first failure.
+', '**Answer: (B) SGHI.**
 
-1. Gita and Saira differ by only 1 year and there are no twins. So nobody can come between them: G and S must be **next to each other**.
-2. (A) HSIG has I between S and G. Out.
-3. (C) IGSH: I is older than G and S is older than H. So $I + S > G + H$. This breaks fact (i). Out.
-4. (D) IHSG: I is older than H and S is older than G. Again $I + S > H + G$. Out.
-5. (B) SGHI: S is 1 year older than G, and H is older than I. If H is 2 years older than I, then $H + G > I + S$. This works, for example with ages 10, 9, 8, 6: $8 + 9 = 17 > 6 + 10 = 16$. Gita is not the oldest and Saira is not the
-   youngest.
+### The idea
+Do not invent the order: **test the options**. Each fact throws some out.
 
-**Answer: (B) SGHI.**
+### This question, step by step
+1. G and S differ by 1 year, no twins: nobody fits between them: they are neighbours. HS**I**G: out.
+2. Fact: H + G > I + S. In IGSH: I is older than G, S older than H: so I + S is larger: out. In IHSG: I > H, S > G: out.
+3. SGHI: left: option **(B)**. Is it possible? Ages 10, 9, 8, 6: $8 + 9 = 17 > 6 + 10 = 16$ ✓. Gita is not the oldest, Saira not the youngest ✓.
+
+### Why not the others
+- The main trap: "less than 3 years" does not mean 1 year: H may be 2 years older than I: needed here: with 10, 9, 8, 7: 17 = 17: not larger.
+- And the order is "oldest first": read it.
+
+The trick of pairing: compare the persons in pairs: if each on one side is older than one on the other, the sum is larger. No numbers needed.
+
+The facts that sound the strictest ("differ by exactly 1", "no twins") are the best to start with. The soft ones ("less than 3") at the end.
+
+A made-up example, as in step 3, proves that the order is possible.
+
+```remember
+Start with the **strictest** fact, throw out options.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Hari (H), Gita (G), Irfan (I) and Saira (S) are siblings (i.e. brothers and sisters). All were born on 1st January. The age difference between any two...'), stem_md = 'Hari (H), Gita (G), Irfan (I) and Saira (S) are siblings (i.e. brothers and sisters). All were born on 1st January. The age difference between any two successive siblings (that is born one after another) is less than 3
@@ -72115,16 +72544,29 @@ ii. The age difference between Gita and Saira is 1 year. However, Gita is not th
 iii. There are no twins.
 
 In what order were they born (oldest first)?
-', solution_md = '**Idea used:** test each option against the facts and drop it at the first failure.
+', solution_md = '**Answer: (B) SGHI.**
 
-1. Gita and Saira differ by only 1 year and there are no twins. So nobody can come between them: G and S must be **next to each other**.
-2. (A) HSIG has I between S and G. Out.
-3. (C) IGSH: I is older than G and S is older than H. So $I + S > G + H$. This breaks fact (i). Out.
-4. (D) IHSG: I is older than H and S is older than G. Again $I + S > H + G$. Out.
-5. (B) SGHI: S is 1 year older than G, and H is older than I. If H is 2 years older than I, then $H + G > I + S$. This works, for example with ages 10, 9, 8, 6: $8 + 9 = 17 > 6 + 10 = 16$. Gita is not the oldest and Saira is not the
-   youngest.
+### The idea
+Do not invent the order: **test the options**. Each fact throws some out.
 
-**Answer: (B) SGHI.**
+### This question, step by step
+1. G and S differ by 1 year, no twins: nobody fits between them: they are neighbours. HS**I**G: out.
+2. Fact: H + G > I + S. In IGSH: I is older than G, S older than H: so I + S is larger: out. In IHSG: I > H, S > G: out.
+3. SGHI: left: option **(B)**. Is it possible? Ages 10, 9, 8, 6: $8 + 9 = 17 > 6 + 10 = 16$ ✓. Gita is not the oldest, Saira not the youngest ✓.
+
+### Why not the others
+- The main trap: "less than 3 years" does not mean 1 year: H may be 2 years older than I: needed here: with 10, 9, 8, 7: 17 = 17: not larger.
+- And the order is "oldest first": read it.
+
+The trick of pairing: compare the persons in pairs: if each on one side is older than one on the other, the sum is larger. No numbers needed.
+
+The facts that sound the strictest ("differ by exactly 1", "no twins") are the best to start with. The soft ones ("less than 3") at the end.
+
+A made-up example, as in step 3, proves that the order is possible.
+
+```remember
+Start with the **strictest** fact, throw out options.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -72149,28 +72591,54 @@ In what order were they born (oldest first)?
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, '5 skilled workers can build a wall in 20 days; 8 semi-skilled workers can build a wall in 25 days; 10 unskilled workers can build a wall in 30 days. If a...', '5 skilled workers can build a wall in 20 days; 8 semi-skilled workers can build a wall in 25 days; 10 unskilled workers can build a wall in 30 days. If a team has 2 skilled, 6 semi-skilled and 5 unskilled workers, how long will it take
 to build the wall?
-', '**Idea used:** find what one worker of each kind does in one day, then add.
+', '**Answer: (D) 15 days.**
 
-1. Skilled: $5 \times 20 = 100$ man-days, so one does $\dfrac{1}{100}$ of the wall a day.
-2. Semi-skilled: $8 \times 25 = 200$, so $\dfrac{1}{200}$ a day.
-3. Unskilled: $10 \times 30 = 300$, so $\dfrac{1}{300}$ a day.
-4. The team in one day: $\dfrac{2}{100} + \dfrac{6}{200} + \dfrac{5}{300} = \dfrac{12 + 18 + 10}{600} = \dfrac{40}{600} = \dfrac{1}{15}$.
-5. So the wall takes 15 days.
+### The idea
+First ask: how much of the wall does **one** worker build in one day? Then add up the team.
 
-**Answer: (D) 15 days.**
+### This question, step by step
+1. Skilled: $5\times20 = 100$ worker-days: one does $\dfrac{1}{100}$ a day. Semi-skilled: $8\times25 = 200$: $\dfrac{1}{200}$. Unskilled: $10\times30 = 300$: $\dfrac{1}{300}$.
+2. Team: $\dfrac{2}{100} + \dfrac{6}{200} + \dfrac{5}{300} = \dfrac{12 + 18 + 10}{600} = \dfrac{40}{600} = \dfrac{1}{15}$.
+3. **15 days**, option **(D)**.
+
+### Why not the others
+- The others are guesses between 20 and 30, or averages. This is the main trap: times must never be averaged or added: only the **work per day**.
+
+Easier with whole numbers: let the wall have 600 stones. Skilled: 6 a day, semi: 3, unskilled: 2. Team: $12 + 18 + 10 = 40$ stones a day: $\dfrac{600}{40} = 15$ ✓. No fractions at all: always take the LCM as the size of the job.
+
+One skilled worker = 2 semi-skilled = 3 unskilled. So the team in skilled ones: $2 + 3 + 1.67 = 6.67$: $\dfrac{100}{6.67} = 15$ ✓.
+
+It is the same as resistors in parallel, or pipes that fill a tank: the rates add.
+
+```remember
+Job = **LCM** stones; add the stones per day.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '5 skilled workers can build a wall in 20 days; 8 semi-skilled workers can build a wall in 25 days; 10 unskilled workers can build a wall in 30 days. If a...'), stem_md = '5 skilled workers can build a wall in 20 days; 8 semi-skilled workers can build a wall in 25 days; 10 unskilled workers can build a wall in 30 days. If a team has 2 skilled, 6 semi-skilled and 5 unskilled workers, how long will it take
 to build the wall?
-', solution_md = '**Idea used:** find what one worker of each kind does in one day, then add.
+', solution_md = '**Answer: (D) 15 days.**
 
-1. Skilled: $5 \times 20 = 100$ man-days, so one does $\dfrac{1}{100}$ of the wall a day.
-2. Semi-skilled: $8 \times 25 = 200$, so $\dfrac{1}{200}$ a day.
-3. Unskilled: $10 \times 30 = 300$, so $\dfrac{1}{300}$ a day.
-4. The team in one day: $\dfrac{2}{100} + \dfrac{6}{200} + \dfrac{5}{300} = \dfrac{12 + 18 + 10}{600} = \dfrac{40}{600} = \dfrac{1}{15}$.
-5. So the wall takes 15 days.
+### The idea
+First ask: how much of the wall does **one** worker build in one day? Then add up the team.
 
-**Answer: (D) 15 days.**
+### This question, step by step
+1. Skilled: $5\times20 = 100$ worker-days: one does $\dfrac{1}{100}$ a day. Semi-skilled: $8\times25 = 200$: $\dfrac{1}{200}$. Unskilled: $10\times30 = 300$: $\dfrac{1}{300}$.
+2. Team: $\dfrac{2}{100} + \dfrac{6}{200} + \dfrac{5}{300} = \dfrac{12 + 18 + 10}{600} = \dfrac{40}{600} = \dfrac{1}{15}$.
+3. **15 days**, option **(D)**.
+
+### Why not the others
+- The others are guesses between 20 and 30, or averages. This is the main trap: times must never be averaged or added: only the **work per day**.
+
+Easier with whole numbers: let the wall have 600 stones. Skilled: 6 a day, semi: 3, unskilled: 2. Team: $12 + 18 + 10 = 40$ stones a day: $\dfrac{600}{40} = 15$ ✓. No fractions at all: always take the LCM as the size of the job.
+
+One skilled worker = 2 semi-skilled = 3 unskilled. So the team in skilled ones: $2 + 3 + 1.67 = 6.67$: $\dfrac{100}{6.67} = 15$ ✓.
+
+It is the same as resistors in parallel, or pipes that fill a tank: the rates add.
+
+```remember
+Job = **LCM** stones; add the stones per day.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '62', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -72197,34 +72665,80 @@ to build the wall?
 establishments who think that chemical agents are useful tools for their cause.**
 
 Which of the following statements best sums up the meaning of the above passage:
-', '**Idea used:** go through the options and drop those that say something the passage does not say.
+', '**Answer: (D) People in military establishments like to use chemical agents in war.**
 
-1. (A) "Civil strife" means fighting between groups of civilians. The passage speaks of armies suppressing civilians. Out.
-2. (B) The passage only says that chemical agents "appear to be suited" and that some people "think" they are useful. The writer does not claim that they are useful. Out.
-3. (C) The word "regretfully" shows that the writer dislikes the idea. But the passage does not discuss whether their use is desirable; this is only a feeling behind it.
-4. (D) The passage ends with this point: there are people in military establishments who think that chemical agents are useful tools for their cause. This is the statement closest to
-   what is actually written.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Be careful:** (C) and (D) are close, and we have no official key for this paper. (D) is our choice because it restates the passage, while (C) needs a conclusion of our own.
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
 
-**Answer: (D).**
+### This question, step by step
+1. The text ends with its point: there are people in military establishments who think that chemical agents are **useful tools**.
+2. **(D)** says this in other words.
+
+### Why not the others
+- **(B)** useful in modern warfare: the text says only that they *appear* to be suited and that some *think* so. The writer does not claim it.
+- **(C)** undesirable: the main trap: the word **regretfully** shows that the writer dislikes it. But this is a feeling behind the text, not what it states.
+- **(A)** civil strife = fighting between groups of citizens; the text speaks of armies against civilians.
+
+(C) and (D) are close, and we have no official key for this paper. (D) repeats what is written; for (C) one must add a conclusion of one''s own. In "sums up" questions the option nearer to the text is the safer one.
+
+Little words with much weight:
+
+| word | what it tells |
+|---|---|
+| regretfully, sadly | the writer is against it |
+| appear, seem | not certain |
+| fortunately | the writer is glad |
+| so-called | the writer doubts it |
+
+Words: *warfare* = the way of fighting wars. *suppression* = keeping down by force. *establishment* = an organisation. *cause* here = the aim one fights for.
+
+```remember
+Sum up = say what is **written**, not what is felt.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Modern warfare has changed from large scale clashes of armies to suppression of civilian populations. Chemical agents that do their work silently appear to...'), stem_md = '**Modern warfare has changed from large scale clashes of armies to suppression of civilian populations. Chemical agents that do their work silently appear to be suited to such warfare; and regretfully, there exist people in military
 establishments who think that chemical agents are useful tools for their cause.**
 
 Which of the following statements best sums up the meaning of the above passage:
-', solution_md = '**Idea used:** go through the options and drop those that say something the passage does not say.
+', solution_md = '**Answer: (D) People in military establishments like to use chemical agents in war.**
 
-1. (A) "Civil strife" means fighting between groups of civilians. The passage speaks of armies suppressing civilians. Out.
-2. (B) The passage only says that chemical agents "appear to be suited" and that some people "think" they are useful. The writer does not claim that they are useful. Out.
-3. (C) The word "regretfully" shows that the writer dislikes the idea. But the passage does not discuss whether their use is desirable; this is only a feeling behind it.
-4. (D) The passage ends with this point: there are people in military establishments who think that chemical agents are useful tools for their cause. This is the statement closest to
-   what is actually written.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Be careful:** (C) and (D) are close, and we have no official key for this paper. (D) is our choice because it restates the passage, while (C) needs a conclusion of our own.
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
 
-**Answer: (D).**
+### This question, step by step
+1. The text ends with its point: there are people in military establishments who think that chemical agents are **useful tools**.
+2. **(D)** says this in other words.
+
+### Why not the others
+- **(B)** useful in modern warfare: the text says only that they *appear* to be suited and that some *think* so. The writer does not claim it.
+- **(C)** undesirable: the main trap: the word **regretfully** shows that the writer dislikes it. But this is a feeling behind the text, not what it states.
+- **(A)** civil strife = fighting between groups of citizens; the text speaks of armies against civilians.
+
+(C) and (D) are close, and we have no official key for this paper. (D) repeats what is written; for (C) one must add a conclusion of one''s own. In "sums up" questions the option nearer to the text is the safer one.
+
+Little words with much weight:
+
+| word | what it tells |
+|---|---|
+| regretfully, sadly | the writer is against it |
+| appear, seem | not certain |
+| fortunately | the writer is glad |
+| so-called | the writer doubts it |
+
+Words: *warfare* = the way of fighting wars. *suppression* = keeping down by force. *establishment* = an organisation. *cause* here = the aim one fights for.
+
+```remember
+Sum up = say what is **written**, not what is felt.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '63', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -72248,27 +72762,61 @@ Which of the following statements best sums up the meaning of the above passage:
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Given digits 2, 2, 3, 3, 3, 4, 4, 4, 4 how many distinct 4 digit numbers greater than 3000 can be formed?', 'Given digits 2, 2, 3, 3, 3, 4, 4, 4, 4 how many distinct 4 digit numbers greater than 3000 can be formed?
-', '**Idea used:** first count as if each digit could be used any number of times, then take away the numbers that use a digit too often.
+', '**Answer: (B) 51.**
 
-The first digit must be 3 or 4. The other three places can each be 2, 3 or 4: $3 \times 3 \times 3 = 27$ ways.
+### The idea
+First count as if there were enough of each digit. Then take away the numbers that use more than there are.
 
-1. **First digit 3.** Digits left: two 2s, two 3s, four 4s. Not possible: 222 (needs three 2s) and 333 (needs three 3s). $27 - 2 = 25$ numbers.
-2. **First digit 4.** Digits left: two 2s, three 3s, three 4s. Not possible: only 222. $27 - 1 = 26$ numbers.
-3. Total: $25 + 26 = 51$.
+There are: two 2s, three 3s, four 4s.
 
-**Answer: (B) 51.**
+### This question, step by step
+1. Greater than 3000: the first digit is 3 or 4.
+2. First 3: the other three places: $3^3 = 27$. Not possible: 222 (only two 2s) and 333 (only two 3s are left): 25.
+3. First 4: 27. Not possible: 222. (333: three 3s are there ✓; 444: three left ✓.) 26.
+4. $25 + 26 = $ **51**, option **(B)**.
+
+### Why not the others
+- **(D) 54** forgets the limits. **(C) 52** only takes away 222 in both. This is the main trap: with a 3 in front, 3333 would need four 3s.
+- **(A) 50** takes away 4444: but there are four 4s ✓.
+
+The other way (all cases one by one) is long and unsafe. "All minus the bad ones" is a strong tool: whenever the bad ones are few.
+
+Is 3000 itself or 3222 allowed? 3222: needs three 2s ✗. 3223 ✓: larger than 3000 ✓.
+
+*distinct* numbers: the same number is counted once, though the three 3s could be exchanged.
+
+```remember
+**All − impossible**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate2010-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Given digits 2, 2, 3, 3, 3, 4, 4, 4, 4 how many distinct 4 digit numbers greater than 3000 can be formed?'), stem_md = 'Given digits 2, 2, 3, 3, 3, 4, 4, 4, 4 how many distinct 4 digit numbers greater than 3000 can be formed?
-', solution_md = '**Idea used:** first count as if each digit could be used any number of times, then take away the numbers that use a digit too often.
+', solution_md = '**Answer: (B) 51.**
 
-The first digit must be 3 or 4. The other three places can each be 2, 3 or 4: $3 \times 3 \times 3 = 27$ ways.
+### The idea
+First count as if there were enough of each digit. Then take away the numbers that use more than there are.
 
-1. **First digit 3.** Digits left: two 2s, two 3s, four 4s. Not possible: 222 (needs three 2s) and 333 (needs three 3s). $27 - 2 = 25$ numbers.
-2. **First digit 4.** Digits left: two 2s, three 3s, three 4s. Not possible: only 222. $27 - 1 = 26$ numbers.
-3. Total: $25 + 26 = 51$.
+There are: two 2s, three 3s, four 4s.
 
-**Answer: (B) 51.**
+### This question, step by step
+1. Greater than 3000: the first digit is 3 or 4.
+2. First 3: the other three places: $3^3 = 27$. Not possible: 222 (only two 2s) and 333 (only two 3s are left): 25.
+3. First 4: 27. Not possible: 222. (333: three 3s are there ✓; 444: three left ✓.) 26.
+4. $25 + 26 = $ **51**, option **(B)**.
+
+### Why not the others
+- **(D) 54** forgets the limits. **(C) 52** only takes away 222 in both. This is the main trap: with a 3 in front, 3333 would need four 3s.
+- **(A) 50** takes away 4444: but there are four 4s ✓.
+
+The other way (all cases one by one) is long and unsafe. "All minus the bad ones" is a strong tool: whenever the bad ones are few.
+
+Is 3000 itself or 3222 allowed? 3222: needs three 2s ✗. 3223 ✓: larger than 3000 ✓.
+
+*distinct* numbers: the same number is counted once, though the three 3s could be exchanged.
+
+```remember
+**All − impossible**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate2010-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '64', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -72292,29 +72840,65 @@ The first digit must be 3 or 4. The other three places can each be 2, 3 or 4: $3
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If 137 + 276 = 435 how much is 731 + 672?', 'If 137 + 276 = 435 how much is 731 + 672?
-', '**Idea used:** in ordinary (base 10) numbers $137 + 276 = 413$, not 435. So the numbers are in another base. Find the base from the last digits.
+', '**Answer: (C) 1623.**
 
-1. Last digits: $7 + 6 = 13$, but the result ends in 5. So $13 = \text{base} + 5$, and the base is 8.
-2. Check the next column: $3 + 7 + 1\ (\text{carry}) = 11 = 8 + 3$: write 3, carry 1. Then $1 + 2 + 1 = 4$. Result 435. Correct.
-3. Now $731 + 672$ in base 8. Last digits: $1 + 2 = 3$.
-4. Next: $3 + 7 = 10 = 8 + 2$: write 2, carry 1.
-5. Next: $7 + 6 + 1 = 14 = 8 + 6$: write 6, carry 1.
-6. The carry gives the first digit 1. Result: 1623.
+### The idea
+137 + 276 is 413 in our numbers. Here it is 435: so somebody counts in another **base**: with fewer or more digits.
 
-**Answer: (C) 1623.**
+### This question, step by step
+1. Last place: 7 + 6 = 13, but a 5 is written: so 13 − 8 = 5: base **8**.
+2. Test: 3 + 7 + 1 = 11 = 8 + 3 ✓. 1 + 2 + 1 = 4 ✓.
+3. Now 731 + 672: 1 + 2 = 3. 3 + 7 = 10 = 8 + 2: write 2, carry 1. 7 + 6 + 1 = 14 = 8 + 6: 6, carry 1.
+4. **1623**, option **(C)**.
+
+### Why not the others
+- **(B) 1403** the ordinary sum. This is the main trap.
+- **(D)** and **(A)** no.
+
+How does one find the base? Real sum − written digit = base (or a multiple of it): 13 − 5 = 8 ✓.
+
+Could it be another one? The digits go up to 7: at least 8 ✓.
+
+In decimal: 731 (octal) = 473, 672 = 442: 915 = 1623 (octal): $512 + 6\times64 + 2\times8 + 3 = 915$ ✓.
+
+The digital engineer knows it: each octal digit = three bits.
+
+In general: "carry" at 8 instead of 10: like minutes, which carry at 60: 1 h 45 + 30 min = 2 h 15.
+
+```remember
+Base = **sum − digit written**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2010-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If 137 + 276 = 435 how much is 731 + 672?'), stem_md = 'If 137 + 276 = 435 how much is 731 + 672?
-', solution_md = '**Idea used:** in ordinary (base 10) numbers $137 + 276 = 413$, not 435. So the numbers are in another base. Find the base from the last digits.
+', solution_md = '**Answer: (C) 1623.**
 
-1. Last digits: $7 + 6 = 13$, but the result ends in 5. So $13 = \text{base} + 5$, and the base is 8.
-2. Check the next column: $3 + 7 + 1\ (\text{carry}) = 11 = 8 + 3$: write 3, carry 1. Then $1 + 2 + 1 = 4$. Result 435. Correct.
-3. Now $731 + 672$ in base 8. Last digits: $1 + 2 = 3$.
-4. Next: $3 + 7 = 10 = 8 + 2$: write 2, carry 1.
-5. Next: $7 + 6 + 1 = 14 = 8 + 6$: write 6, carry 1.
-6. The carry gives the first digit 1. Result: 1623.
+### The idea
+137 + 276 is 413 in our numbers. Here it is 435: so somebody counts in another **base**: with fewer or more digits.
 
-**Answer: (C) 1623.**
+### This question, step by step
+1. Last place: 7 + 6 = 13, but a 5 is written: so 13 − 8 = 5: base **8**.
+2. Test: 3 + 7 + 1 = 11 = 8 + 3 ✓. 1 + 2 + 1 = 4 ✓.
+3. Now 731 + 672: 1 + 2 = 3. 3 + 7 = 10 = 8 + 2: write 2, carry 1. 7 + 6 + 1 = 14 = 8 + 6: 6, carry 1.
+4. **1623**, option **(C)**.
+
+### Why not the others
+- **(B) 1403** the ordinary sum. This is the main trap.
+- **(D)** and **(A)** no.
+
+How does one find the base? Real sum − written digit = base (or a multiple of it): 13 − 5 = 8 ✓.
+
+Could it be another one? The digits go up to 7: at least 8 ✓.
+
+In decimal: 731 (octal) = 473, 672 = 442: 915 = 1623 (octal): $512 + 6\times64 + 2\times8 + 3 = 915$ ✓.
+
+The digital engineer knows it: each octal digit = three bits.
+
+In general: "carry" at 8 instead of 10: like minutes, which carry at 60: 1 h 45 + 30 min = 2 h 15.
+
+```remember
+Base = **sum − digit written**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2010-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2010'), '65', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74426,23 +75010,75 @@ From the fault look in **each direction**. Sides in parallel, fault MVA add.
     VALUES (subj, tid, 'Choose the most appropriate word from the options given below to complete the following sentence: Under ethical guidelines recently adopted by the Indian...', 'Choose the most appropriate word from the options given below to complete the following sentence:
 
 **Under ethical guidelines recently adopted by the Indian Medical Association, human genes are to be manipulated only to correct diseases for which ________ treatments are unsatisfactory.**
-', '**Idea used:** the sentence sets a rule: change human genes **only** when nothing we already have works well.
+', '**Answer: (D) available.**
 
-1. "Treatments we already have" = **available** treatments. The rule makes sense: if available treatments are good enough, do not touch the genes.
-2. *Similar* to what? Nothing was compared. *Most* leaves a doubt (some treatments would then be satisfactory, so gene work would not be needed). *Uncommon* treatments being bad is no reason.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (D) available.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+### This question, step by step
+1. The rule: change human genes **only** if the usual treatments fail. My word: *existing, present*.
+2. **available** treatments: those one can have now. Option **(D)**.
+
+### Why not the others
+- **(B)** most: then some treatments would still be good: why touch the genes? This is the main trap: grammar fits, logic does not.
+- **(A)** similar: similar to what? **(C)** uncommon: if rare treatments are bad, one takes the common ones.
+
+The key word is *only*: it says: last resort. So everything else must have been tried: = all that is available.
+
+A test: put the word in and read the sentence as a doctor would: "for which available treatments are unsatisfactory" = nothing that we have helps.
+
+Words from the sentence worth keeping:
+
+- **ethical**: about right and wrong. *Ethics* paper in the UPSC.
+- **guidelines**: advice on how to act
+- **adopted**: taken over, accepted (also a child)
+- **manipulate**: *manu* = hand: handle, change cleverly; often in a bad sense: "manipulate the voters". Same root: **manu**al, **manu**facture.
+- **unsatisfactory**: not good enough
+
+```remember
+*only … when* → nothing **available** works.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate2011-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Choose the most appropriate word from the options given below to complete the following sentence: Under ethical guidelines recently adopted by the Indian...'), stem_md = 'Choose the most appropriate word from the options given below to complete the following sentence:
 
 **Under ethical guidelines recently adopted by the Indian Medical Association, human genes are to be manipulated only to correct diseases for which ________ treatments are unsatisfactory.**
-', solution_md = '**Idea used:** the sentence sets a rule: change human genes **only** when nothing we already have works well.
+', solution_md = '**Answer: (D) available.**
 
-1. "Treatments we already have" = **available** treatments. The rule makes sense: if available treatments are good enough, do not touch the genes.
-2. *Similar* to what? Nothing was compared. *Most* leaves a doubt (some treatments would then be satisfactory, so gene work would not be needed). *Uncommon* treatments being bad is no reason.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (D) available.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+### This question, step by step
+1. The rule: change human genes **only** if the usual treatments fail. My word: *existing, present*.
+2. **available** treatments: those one can have now. Option **(D)**.
+
+### Why not the others
+- **(B)** most: then some treatments would still be good: why touch the genes? This is the main trap: grammar fits, logic does not.
+- **(A)** similar: similar to what? **(C)** uncommon: if rare treatments are bad, one takes the common ones.
+
+The key word is *only*: it says: last resort. So everything else must have been tried: = all that is available.
+
+A test: put the word in and read the sentence as a doctor would: "for which available treatments are unsatisfactory" = nothing that we have helps.
+
+Words from the sentence worth keeping:
+
+- **ethical**: about right and wrong. *Ethics* paper in the UPSC.
+- **guidelines**: advice on how to act
+- **adopted**: taken over, accepted (also a child)
+- **manipulate**: *manu* = hand: handle, change cleverly; often in a bad sense: "manipulate the voters". Same root: **manu**al, **manu**facture.
+- **unsatisfactory**: not good enough
+
+```remember
+*only … when* → nothing **available** works.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate2011-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '56', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74468,29 +75104,69 @@ From the fault look in **each direction**. Sides in parallel, fault MVA add.
     VALUES (subj, tid, 'The question below consists of a pair of related words followed by four pairs of words. Select the pair that best expresses the relation in the original...', 'The question below consists of a pair of related words followed by four pairs of words. Select the pair that best expresses the relation in the original pair:
 
 **Gladiator : Arena**
-', '**Idea used:** make a sentence: "A gladiator **performs for an audience** in an arena."
+', '**Answer: (A) dancer : stage.**
 
-1. A dancer performs for an audience on a stage. This matches best.
-2. A teacher works in a classroom and a lawyer in a courtroom, but they do not perform to entertain spectators.
-3. A commuter only travels in a train.
+### The idea
+Word pairs: make a **short exact sentence** with the first pair. Then put each option into the same sentence. If more than one fits, make the sentence more exact.
 
-**Exam tip:** when more than one pair fits "works in", make your sentence more exact until only one pair is left.
+### This question, step by step
+1. "A gladiator **fights before spectators** in an arena."
+2. "A dancer **performs before spectators** on a stage" ✓. Option **(A)**.
 
-**Answer: (A) dancer : stage.**
+### Why not the others
+- **(C)** teacher : classroom and **(D)** lawyer : courtroom: "works in" fits too. This is the main trap: if two or three options fit, the sentence was too loose. Make it sharper: for an **audience**, for show.
+- **(B)** commuter: travels daily to work: is only a passenger.
+
+A gladiator in old Rome was a slave or prisoner who had to fight, to entertain the people. *Gladius* = sword. (From it also *gladiolus*, the flower with sword-like leaves.) *Arena* = sand: it covered the ground to soak up the blood. Today arena: any place of contest: "the political arena".
+
+*Commuter*: from *commute*: to exchange: in America one got a cheaper ("commuted") ticket for daily trips. A judge can also commute a sentence: death to life in prison.
+
+Usual kinds of pairs:
+
+- person : place (pilot : cockpit)
+- person : tool (surgeon : scalpel)
+- part : whole (petal : flower)
+- cause : effect (virus : fever)
+- degree (warm : hot)
+- opposite (brave : coward)
+
+```remember
+Too many fit? Make the sentence **sharper**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The question below consists of a pair of related words followed by four pairs of words. Select the pair that best expresses the relation in the original...'), stem_md = 'The question below consists of a pair of related words followed by four pairs of words. Select the pair that best expresses the relation in the original pair:
 
 **Gladiator : Arena**
-', solution_md = '**Idea used:** make a sentence: "A gladiator **performs for an audience** in an arena."
+', solution_md = '**Answer: (A) dancer : stage.**
 
-1. A dancer performs for an audience on a stage. This matches best.
-2. A teacher works in a classroom and a lawyer in a courtroom, but they do not perform to entertain spectators.
-3. A commuter only travels in a train.
+### The idea
+Word pairs: make a **short exact sentence** with the first pair. Then put each option into the same sentence. If more than one fits, make the sentence more exact.
 
-**Exam tip:** when more than one pair fits "works in", make your sentence more exact until only one pair is left.
+### This question, step by step
+1. "A gladiator **fights before spectators** in an arena."
+2. "A dancer **performs before spectators** on a stage" ✓. Option **(A)**.
 
-**Answer: (A) dancer : stage.**
+### Why not the others
+- **(C)** teacher : classroom and **(D)** lawyer : courtroom: "works in" fits too. This is the main trap: if two or three options fit, the sentence was too loose. Make it sharper: for an **audience**, for show.
+- **(B)** commuter: travels daily to work: is only a passenger.
+
+A gladiator in old Rome was a slave or prisoner who had to fight, to entertain the people. *Gladius* = sword. (From it also *gladiolus*, the flower with sword-like leaves.) *Arena* = sand: it covered the ground to soak up the blood. Today arena: any place of contest: "the political arena".
+
+*Commuter*: from *commute*: to exchange: in America one got a cheaper ("commuted") ticket for daily trips. A judge can also commute a sentence: death to life in prison.
+
+Usual kinds of pairs:
+
+- person : place (pilot : cockpit)
+- person : tool (surgeon : scalpel)
+- part : whole (petal : flower)
+- cause : effect (virus : fever)
+- degree (warm : hot)
+- opposite (brave : coward)
+
+```remember
+Too many fit? Make the sentence **sharper**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '57', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74515,28 +75191,60 @@ From the fault look in **each direction**. Sides in parallel, fault MVA add.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'There are two candidates P and Q in an election. During the campaign, 40% of the voters promised to vote for P, and rest for Q. However, on the day of...', 'There are two candidates P and Q in an election. During the campaign, 40% of the voters promised to vote for P, and rest for Q. However, on the day of election 15% of the voters went back on their promise to vote for P and instead voted for Q. 25%
 of the voters went back on their promise to vote for Q and instead voted for P. Suppose, P lost by 2 votes, then what was the total number of voters?
-', '**Idea used:** take 100 voters and count. The 15% is of those who promised P, and the 25% is of those who promised Q.
+', '**Answer: (A) 100.**
 
-1. Promised P: 40. Promised Q: 60.
-2. Leave P: 15% of 40 $= 6$. Leave Q: 25% of 60 $= 15$.
-3. P gets $40 - 6 + 15 = 49$. Q gets $60 - 15 + 6 = 51$.
-4. P loses by $51 - 49 = 2$ votes for every 100 voters.
-5. The real difference is 2 votes, so there were 100 voters.
+### The idea
+Per cent = "of a hundred". So the best start is always: **take 100** (or another easy number) and count real people, rupees or marbles. Formulas are not needed.
 
-**Answer: (A) 100.**
+And watch the small word **of**: 15% *of those who promised P*, not of all.
+
+### This question, step by step
+1. 100 voters: 40 promised P, 60 promised Q.
+2. From P to Q: 15% of 40 = 6. From Q to P: 25% of 60 = 15.
+3. P gets $40 - 6 + 15 = 49$, Q gets $60 - 15 + 6 = 51$.
+4. Difference 2 for each 100 voters. The real difference is 2: so **100** voters, option **(A)**.
+
+### Why not the others
+- The others: 15% and 25% of all voters would give P: $40 - 15 + 25 = 50$: a draw. This is the main trap: then no answer is possible: a sign that it is read wrongly.
+
+If P had lost by 10 votes: $\dfrac{10}{2}\times100 = 500$ voters. So "100" is first only the scale; the last step fits it to the truth.
+
+By formula: P gets 49% of N, Q 51%: $0.02N = 2$ ✓.
+
+With the options: 110: 40% = 44, 15% of 44 = 6.6 voters: not a whole person: out. 90: 36 and 5.4: out. 95: 38 and 5.7: out. Only 100 gives whole people! A nice trick: people must be **whole numbers**.
+
+```remember
+Take 100. Mind the **"of what?"**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'There are two candidates P and Q in an election. During the campaign, 40% of the voters promised to vote for P, and rest for Q. However, on the day of...'), stem_md = 'There are two candidates P and Q in an election. During the campaign, 40% of the voters promised to vote for P, and rest for Q. However, on the day of election 15% of the voters went back on their promise to vote for P and instead voted for Q. 25%
 of the voters went back on their promise to vote for Q and instead voted for P. Suppose, P lost by 2 votes, then what was the total number of voters?
-', solution_md = '**Idea used:** take 100 voters and count. The 15% is of those who promised P, and the 25% is of those who promised Q.
+', solution_md = '**Answer: (A) 100.**
 
-1. Promised P: 40. Promised Q: 60.
-2. Leave P: 15% of 40 $= 6$. Leave Q: 25% of 60 $= 15$.
-3. P gets $40 - 6 + 15 = 49$. Q gets $60 - 15 + 6 = 51$.
-4. P loses by $51 - 49 = 2$ votes for every 100 voters.
-5. The real difference is 2 votes, so there were 100 voters.
+### The idea
+Per cent = "of a hundred". So the best start is always: **take 100** (or another easy number) and count real people, rupees or marbles. Formulas are not needed.
 
-**Answer: (A) 100.**
+And watch the small word **of**: 15% *of those who promised P*, not of all.
+
+### This question, step by step
+1. 100 voters: 40 promised P, 60 promised Q.
+2. From P to Q: 15% of 40 = 6. From Q to P: 25% of 60 = 15.
+3. P gets $40 - 6 + 15 = 49$, Q gets $60 - 15 + 6 = 51$.
+4. Difference 2 for each 100 voters. The real difference is 2: so **100** voters, option **(A)**.
+
+### Why not the others
+- The others: 15% and 25% of all voters would give P: $40 - 15 + 25 = 50$: a draw. This is the main trap: then no answer is possible: a sign that it is read wrongly.
+
+If P had lost by 10 votes: $\dfrac{10}{2}\times100 = 500$ voters. So "100" is first only the scale; the last step fits it to the truth.
+
+By formula: P gets 49% of N, Q 51%: $0.02N = 2$ ✓.
+
+With the options: 110: 40% = 44, 15% of 44 = 6.6 voters: not a whole person: out. 90: 36 and 5.4: out. 95: 38 and 5.7: out. Only 100 gives whole people! A nice trick: people must be **whole numbers**.
+
+```remember
+Take 100. Mind the **"of what?"**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '58', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74562,23 +75270,79 @@ of the voters went back on their promise to vote for Q and instead voted for P. 
     VALUES (subj, tid, 'Choose the most appropriate word from the options given below to complete the following sentence: It was her view that the country''s problems had been by...', 'Choose the most appropriate word from the options given below to complete the following sentence:
 
 **It was her view that the country''s problems had been ________ by foreign technocrats, so that to invite them to come back would be counter-productive.**
-', '**Idea used:** inviting them again would be **counter-productive** (it would do harm). So the technocrats must have made things worse.
+', '**Answer: (C) exacerbated.**
 
-1. **Exacerbated** means "made worse". It fits.
-2. *Identified*, *ascertained* (found out for certain) and *analysed* are all helpful actions. They give no reason to keep them away.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (C) exacerbated.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+### This question, step by step
+1. "To invite them back would be **counter-productive**" = would do harm. So last time they made it **worse**.
+2. **exacerbated** = made worse. Option **(C)**.
+
+### Why not the others
+- **(A)** identified, **(B)** ascertained, **(D)** analysed: all useful work: then one would like to have them back. This is the main trap: technocrats (experts) normally analyse things.
+
+Three options of the same colour (helpful), one different: the different one is the answer: this happens very often.
+
+The word **ex-acerb-ate**: *acer* = sharp, bitter: make sharper. The same root: **acr**id smoke (biting), **ac**id, **ac**ute (sharp pain, acute angle). So: to sharpen a pain, a quarrel, a problem.
+
+Sentences:
+
+- "Scratching will exacerbate the itching."
+- "The rain exacerbated the traffic jam."
+
+Similar: aggravate, worsen, inflame. Opposite: **alleviate** (*lev* = light: make lighter), ease, relieve, mitigate.
+
+Always used for bad things: one cannot exacerbate happiness.
+
+*ascertain*: find out for **certain**. *counter-productive*: brings the opposite of what one wants: shouting at a child to calm it. *technocrat*: expert with power.
+
+```remember
+ex-**acer**-bate: make **sharper** = worse.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Choose the most appropriate word from the options given below to complete the following sentence: It was her view that the country''s problems had been by...'), stem_md = 'Choose the most appropriate word from the options given below to complete the following sentence:
 
 **It was her view that the country''s problems had been ________ by foreign technocrats, so that to invite them to come back would be counter-productive.**
-', solution_md = '**Idea used:** inviting them again would be **counter-productive** (it would do harm). So the technocrats must have made things worse.
+', solution_md = '**Answer: (C) exacerbated.**
 
-1. **Exacerbated** means "made worse". It fits.
-2. *Identified*, *ascertained* (found out for certain) and *analysed* are all helpful actions. They give no reason to keep them away.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (C) exacerbated.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+### This question, step by step
+1. "To invite them back would be **counter-productive**" = would do harm. So last time they made it **worse**.
+2. **exacerbated** = made worse. Option **(C)**.
+
+### Why not the others
+- **(A)** identified, **(B)** ascertained, **(D)** analysed: all useful work: then one would like to have them back. This is the main trap: technocrats (experts) normally analyse things.
+
+Three options of the same colour (helpful), one different: the different one is the answer: this happens very often.
+
+The word **ex-acerb-ate**: *acer* = sharp, bitter: make sharper. The same root: **acr**id smoke (biting), **ac**id, **ac**ute (sharp pain, acute angle). So: to sharpen a pain, a quarrel, a problem.
+
+Sentences:
+
+- "Scratching will exacerbate the itching."
+- "The rain exacerbated the traffic jam."
+
+Similar: aggravate, worsen, inflame. Opposite: **alleviate** (*lev* = light: make lighter), ease, relieve, mitigate.
+
+Always used for bad things: one cannot exacerbate happiness.
+
+*ascertain*: find out for **certain**. *counter-productive*: brings the opposite of what one wants: shouting at a child to calm it. *technocrat*: expert with power.
+
+```remember
+ex-**acer**-bate: make **sharper** = worse.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '59', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74604,23 +75368,61 @@ of the voters went back on their promise to vote for Q and instead voted for P. 
     VALUES (subj, tid, 'Choose the word from the options given below that is most nearly opposite in meaning to the given word: Frequency', 'Choose the word from the options given below that is most nearly opposite in meaning to the given word:
 
 **Frequency**
-', '**Idea used:** frequency means how **often** something happens. The opposite idea is happening seldom.
+', '**Answer: (B) rarity.**
 
-1. **Rarity** = the state of being rare, happening seldom. This is the opposite.
-2. *Periodicity* (repeating at fixed times) and *persistency* (going on and on) are closer to frequency itself. *Gradualness* is about slowness.
+### The idea
+**Frequency**: how **often** something happens. (50 Hz: 50 times a second.) The opposite: it happens **seldom**.
 
-**Answer: (B) rarity.**
+### This question, step by step
+1. *Rare* = seldom. **Rarity** = being rare. Option **(B)**.
+
+### Why not the others
+- **(A)** periodicity: comes back at fixed times: near to frequency. This is the main trap for engineers: period is the reciprocal of frequency, but not its opposite in meaning.
+- **(D)** persistency: goes on and on. **(C)** gradualness: slowly, step by step (*grad* = step).
+
+First turn the noun into an easy adjective: *frequent* ↔ *rare*. Then back to nouns: frequency ↔ rarity. This helps with all abstract nouns: *scarcity* ↔ *plenty*, *brevity* ↔ *length*, *clarity* ↔ *confusion*.
+
+Sentences: "Frequent buses run to Guwahati." "Snow is a rarity in Assam." "He is a frequent visitor."
+
+Words for how often: always, usually, often = frequently, sometimes = occasionally, seldom = rarely, never.
+
+*Persist*: *per* = through, *sist* = stand: stand it through: a persistent cough, a persistent student. *Period*: *peri* = round, *hodos* = way: once round.
+
+In the question "nearly **opposite**": the options contain words that mean nearly the same, to catch those who read too fast.
+
+```remember
+Often ↔ seldom: frequency ↔ **rarity**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate2011-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Choose the word from the options given below that is most nearly opposite in meaning to the given word: Frequency'), stem_md = 'Choose the word from the options given below that is most nearly opposite in meaning to the given word:
 
 **Frequency**
-', solution_md = '**Idea used:** frequency means how **often** something happens. The opposite idea is happening seldom.
+', solution_md = '**Answer: (B) rarity.**
 
-1. **Rarity** = the state of being rare, happening seldom. This is the opposite.
-2. *Periodicity* (repeating at fixed times) and *persistency* (going on and on) are closer to frequency itself. *Gradualness* is about slowness.
+### The idea
+**Frequency**: how **often** something happens. (50 Hz: 50 times a second.) The opposite: it happens **seldom**.
 
-**Answer: (B) rarity.**
+### This question, step by step
+1. *Rare* = seldom. **Rarity** = being rare. Option **(B)**.
+
+### Why not the others
+- **(A)** periodicity: comes back at fixed times: near to frequency. This is the main trap for engineers: period is the reciprocal of frequency, but not its opposite in meaning.
+- **(D)** persistency: goes on and on. **(C)** gradualness: slowly, step by step (*grad* = step).
+
+First turn the noun into an easy adjective: *frequent* ↔ *rare*. Then back to nouns: frequency ↔ rarity. This helps with all abstract nouns: *scarcity* ↔ *plenty*, *brevity* ↔ *length*, *clarity* ↔ *confusion*.
+
+Sentences: "Frequent buses run to Guwahati." "Snow is a rarity in Assam." "He is a frequent visitor."
+
+Words for how often: always, usually, often = frequently, sometimes = occasionally, seldom = rarely, never.
+
+*Persist*: *per* = through, *sist* = stand: stand it through: a persistent cough, a persistent student. *Period*: *peri* = round, *hodos* = way: once round.
+
+In the question "nearly **opposite**": the options contain words that mean nearly the same, to catch those who read too fast.
+
+```remember
+Often ↔ seldom: frequency ↔ **rarity**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate2011-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '60', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74733,30 +75535,74 @@ Options with $n$ → **test with $n = 1$**. For 4 + 44 + 444, or 7 + 77 + 777: t
 tetanus were developed this way.**
 
 It can be inferred from the passage, that horses were
-', '**Idea used:** separate what was **given** to the horses from what their bodies **did** themselves.
+', '**Answer: (B) generally quite immune to diseases.**
 
-1. The horses were given *toxins*, not medicines and not serums. The serums were made **from** their blood. So (C) and (D) are out.
-2. (A) says that immunity was *given* to them. The passage says their own blood **built up** the immunity after the toxins.
-3. (B) follows from this: horses could take repeated injections of disease toxins and stay alive to give the serum. So they are generally able to resist these diseases.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Be careful:** (A) and (B) are close, and we have no official key for this paper. (B) is the answer usually published for this question.
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
 
-**Answer: (B).**
+Separate two things: what was **given** to the horses, and what their bodies **did** themselves.
+
+### This question, step by step
+1. Given: toxins (poisons of diseases). Not medicines, not serums: (C), (D) out.
+2. Their blood **built up** immunities by itself, and they stayed alive to give the serum. So horses can resist such diseases well: **(B)**.
+
+### Why not the others
+- **(A)** *given* immunity: the main trap: immunity was not handed over; it grew inside.
+- **(D)** turns the order round: the serum came **from** the horses.
+
+(A) and (B) are close, and we have no official key for this paper; (B) is the answer usually published.
+
+The story behind it: around 1890 Emil von Behring showed that the blood of an animal that has survived diphtheria protects others. So horses got small, growing amounts of poison; their large bodies gave much blood. Serum against snake bites is still made in this way with horses, in India too.
+
+- **Vaccine**: the body learns to make the defence itself: slow, but lasting.
+- **Serum**: ready-made defence from outside: fast, but short.
+
+Words: *toxin* = poison made by a germ. *immune* = protected. *infer* = conclude from what is written; the writer *implies*, the reader *infers*.
+
+```remember
+Horses **got toxin**, **made** immunity, **gave** serum.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The horse has played a little known but very important role in the field of medicine. Horses were injected with toxins of diseases until their blood built...'), stem_md = '**The horse has played a little known but very important role in the field of medicine. Horses were injected with toxins of diseases until their blood built up immunities. Then a serum was made from their blood. Serums to fight with diphtheria and
 tetanus were developed this way.**
 
 It can be inferred from the passage, that horses were
-', solution_md = '**Idea used:** separate what was **given** to the horses from what their bodies **did** themselves.
+', solution_md = '**Answer: (B) generally quite immune to diseases.**
 
-1. The horses were given *toxins*, not medicines and not serums. The serums were made **from** their blood. So (C) and (D) are out.
-2. (A) says that immunity was *given* to them. The passage says their own blood **built up** the immunity after the toxins.
-3. (B) follows from this: horses could take repeated injections of disease toxins and stay alive to give the serum. So they are generally able to resist these diseases.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Be careful:** (A) and (B) are close, and we have no official key for this paper. (B) is the answer usually published for this question.
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
 
-**Answer: (B).**
+Separate two things: what was **given** to the horses, and what their bodies **did** themselves.
+
+### This question, step by step
+1. Given: toxins (poisons of diseases). Not medicines, not serums: (C), (D) out.
+2. Their blood **built up** immunities by itself, and they stayed alive to give the serum. So horses can resist such diseases well: **(B)**.
+
+### Why not the others
+- **(A)** *given* immunity: the main trap: immunity was not handed over; it grew inside.
+- **(D)** turns the order round: the serum came **from** the horses.
+
+(A) and (B) are close, and we have no official key for this paper; (B) is the answer usually published.
+
+The story behind it: around 1890 Emil von Behring showed that the blood of an animal that has survived diphtheria protects others. So horses got small, growing amounts of poison; their large bodies gave much blood. Serum against snake bites is still made in this way with horses, in India too.
+
+- **Vaccine**: the body learns to make the defence itself: slow, but lasting.
+- **Serum**: ready-made defence from outside: fast, but short.
+
+Words: *toxin* = poison made by a germ. *immune* = protected. *infer* = conclude from what is written; the writer *implies*, the reader *infers*.
+
+```remember
+Horses **got toxin**, **made** immunity, **gave** serum.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '62', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74793,18 +75639,37 @@ The distances covered during four laps of the journey are listed in the table be
 | S | 10 | 10 |
 
 From the given data, we can conclude that the fuel consumed per kilometre was least during the lap
-', '**Idea used:** the graph gives kilometres **per litre**. Fuel per kilometre is the inverse. So the least fuel per kilometre is where the graph is **highest**.
+', '**Answer: (B) Q.**
 
-1. Lap P, 15 km/h: 60 km per litre.
-2. Lap Q, 45 km/h: 90 km per litre.
-3. Lap R, 75 km/h: 75 km per litre.
-4. Lap S, 10 km/h: 30 km per litre.
+### The idea
+The graph shows **km per litre**: how far one gets. The question asks for fuel **per km**: just the other way round. Farthest per litre = least fuel per km.
 
-The highest is lap Q.
+### This question, step by step
+1. Read off: 10 km/h: 30, 15: 60, **45: 90**, 75: 75.
+2. The highest: lap **Q**, option **(B)**.
 
-**Trap:** the distances do not matter, because the question asks for fuel **per kilometre**, not the total fuel.
+### Why not the others
+- **(D) S**: the smallest value in the graph (30): the most fuel per km. This is the main trap: "least" and the lowest point go together too quickly.
+- **(A)** and **(C)** in between.
 
-**Answer: (B) Q.**
+The distances in the table are not needed: they would be for the **total** fuel:
+
+| lap | km | km per litre | litres |
+|---|---|---|---|
+| P | 15 | 60 | 0.25 |
+| Q | 75 | 90 | 0.83 |
+| R | 40 | 75 | 0.53 |
+| S | 10 | 30 | 0.33 |
+
+So if the question were "least fuel in total": P! Read exactly.
+
+GATE often gives more data than needed. First ask: what is asked? Then: which column do I need?
+
+Why is it best at 45? Slow: the engine runs long for few km. Fast: air resistance grows with the square of the speed.
+
+```remember
+Fuel per km = **1 ÷ (km per litre)**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The fuel consumed by a motorcycle during a journey while traveling at various speeds is indicated in the graph below. The distances covered during four laps...'), stem_md = 'The fuel consumed by a motorcycle during a journey while traveling at various speeds is indicated in the graph below.
@@ -74821,18 +75686,37 @@ The distances covered during four laps of the journey are listed in the table be
 | S | 10 | 10 |
 
 From the given data, we can conclude that the fuel consumed per kilometre was least during the lap
-', solution_md = '**Idea used:** the graph gives kilometres **per litre**. Fuel per kilometre is the inverse. So the least fuel per kilometre is where the graph is **highest**.
+', solution_md = '**Answer: (B) Q.**
 
-1. Lap P, 15 km/h: 60 km per litre.
-2. Lap Q, 45 km/h: 90 km per litre.
-3. Lap R, 75 km/h: 75 km per litre.
-4. Lap S, 10 km/h: 30 km per litre.
+### The idea
+The graph shows **km per litre**: how far one gets. The question asks for fuel **per km**: just the other way round. Farthest per litre = least fuel per km.
 
-The highest is lap Q.
+### This question, step by step
+1. Read off: 10 km/h: 30, 15: 60, **45: 90**, 75: 75.
+2. The highest: lap **Q**, option **(B)**.
 
-**Trap:** the distances do not matter, because the question asks for fuel **per kilometre**, not the total fuel.
+### Why not the others
+- **(D) S**: the smallest value in the graph (30): the most fuel per km. This is the main trap: "least" and the lowest point go together too quickly.
+- **(A)** and **(C)** in between.
 
-**Answer: (B) Q.**
+The distances in the table are not needed: they would be for the **total** fuel:
+
+| lap | km | km per litre | litres |
+|---|---|---|---|
+| P | 15 | 60 | 0.25 |
+| Q | 75 | 90 | 0.83 |
+| R | 40 | 75 | 0.53 |
+| S | 10 | 30 | 0.33 |
+
+So if the question were "least fuel in total": P! Read exactly.
+
+GATE often gives more data than needed. First ask: what is asked? Then: which column do I need?
+
+Why is it best at 45? Slow: the engine runs long for few km. Fast: air resistance grows with the square of the speed.
+
+```remember
+Fuel per km = **1 ÷ (km per litre)**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '63', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74883,28 +75767,60 @@ The highest is lap Q.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Three friends, R, S and T shared toffee from a bowl. R took 1/3rd of the toffees, but returned four to the bowl. S took 1/4th of what was left but returned...', 'Three friends, R, S and T shared toffee from a bowl. R took 1/3rd of the toffees, but returned four to the bowl. S took 1/4th of what was left but returned three toffees to the bowl. T took half of the remainder but returned two back into the bowl. If the
 bowl had 17 toffees left, how many toffees were originally there in the bowl?
-', '**Idea used:** work backwards from 17, undoing each step.
+', '**Answer: (C) 48.**
 
-1. Before T returned 2: $17 - 2 = 15$. That was the half left by T, so T found $15 \times 2 = 30$.
-2. Before S returned 3: $30 - 3 = 27$. That was three quarters, so S found $27 \times \dfrac{4}{3} = 36$.
-3. Before R returned 4: $36 - 4 = 32$. That was two thirds, so the start was $32 \times \dfrac{3}{2} = 48$.
+### The idea
+The end is known, the beginning is asked: go **backwards** and undo each step in the opposite order.
 
-**Fast way:** the first number must divide by 3. Only 48 does.
+### This question, step by step
+1. End: 17. T had put back 2: before that 15. That was half: so T found **30**.
+2. S had put back 3: 27. That was ¾: S found $27\times\frac43 = $ **36**.
+3. R had put back 4: 32. That was ⅔: start $32\times\frac32 = $ **48**, option **(C)**.
 
-**Answer: (C) 48.**
+### Why not the others
+- The main trap: "took ¼": what stays is **¾**: divide by ¾, do not add ¼.
+- In five seconds: R took one third: the number must be divisible by 3: 38, 31, 41 are not: only **48** ✓.
+
+Forwards as a test: 48: R takes 16, gives back 4: 36. S takes 9, gives back 3: 30. T takes 15, gives back 2: 17 ✓.
+
+How many did each eat? R 12, S 6, T 13: together 31; 48 − 31 = 17 ✓.
+
+Undoing: × ⅔ ↔ × 3/2. + 4 ↔ − 4. Last thing done, first thing undone: like shoes and socks. Also like a stack: last in, first out ✓.
+
+With an equation: $\left(\left(\frac23x + 4\right)\frac34 + 3\right)\frac12 + 2 = 17$: the same, only longer.
+
+```remember
+Backwards; and look for **divisibility**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Three friends, R, S and T shared toffee from a bowl. R took 1/3rd of the toffees, but returned four to the bowl. S took 1/4th of what was left but returned...'), stem_md = 'Three friends, R, S and T shared toffee from a bowl. R took 1/3rd of the toffees, but returned four to the bowl. S took 1/4th of what was left but returned three toffees to the bowl. T took half of the remainder but returned two back into the bowl. If the
 bowl had 17 toffees left, how many toffees were originally there in the bowl?
-', solution_md = '**Idea used:** work backwards from 17, undoing each step.
+', solution_md = '**Answer: (C) 48.**
 
-1. Before T returned 2: $17 - 2 = 15$. That was the half left by T, so T found $15 \times 2 = 30$.
-2. Before S returned 3: $30 - 3 = 27$. That was three quarters, so S found $27 \times \dfrac{4}{3} = 36$.
-3. Before R returned 4: $36 - 4 = 32$. That was two thirds, so the start was $32 \times \dfrac{3}{2} = 48$.
+### The idea
+The end is known, the beginning is asked: go **backwards** and undo each step in the opposite order.
 
-**Fast way:** the first number must divide by 3. Only 48 does.
+### This question, step by step
+1. End: 17. T had put back 2: before that 15. That was half: so T found **30**.
+2. S had put back 3: 27. That was ¾: S found $27\times\frac43 = $ **36**.
+3. R had put back 4: 32. That was ⅔: start $32\times\frac32 = $ **48**, option **(C)**.
 
-**Answer: (C) 48.**
+### Why not the others
+- The main trap: "took ¼": what stays is **¾**: divide by ¾, do not add ¼.
+- In five seconds: R took one third: the number must be divisible by 3: 38, 31, 41 are not: only **48** ✓.
+
+Forwards as a test: 48: R takes 16, gives back 4: 36. S takes 9, gives back 3: 30. T takes 15, gives back 2: 17 ✓.
+
+How many did each eat? R 12, S 6, T 13: together 31; 48 − 31 = 17 ✓.
+
+Undoing: × ⅔ ↔ × 3/2. + 4 ↔ − 4. Last thing done, first thing undone: like shoes and socks. Also like a stack: last in, first out ✓.
+
+With an equation: $\left(\left(\frac23x + 4\right)\frac34 + 3\right)\frac12 + 2 = 17$: the same, only longer.
+
+```remember
+Backwards; and look for **divisibility**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '64', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -74928,27 +75844,67 @@ bowl had 17 toffees left, how many toffees were originally there in the bowl?
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Given that $f(y) = |y|/y$, and $q$ is any non-zero real number, the value of $|f(q) - f(-q)|$ is', 'Given that $f(y) = |y|/y$, and $q$ is any non-zero real number, the value of $|f(q) - f(-q)|$ is
-', '**Idea used:** $|y|/y$ is just the sign of $y$: $+1$ for a positive number, $-1$ for a negative one.
+', '**Answer: (D) 2.**
 
-1. $q$ and $-q$ have opposite signs, so one of $f(q)$, $f(-q)$ is $+1$ and the other is $-1$.
-2. Their difference is $+2$ or $-2$.
-3. The absolute value is 2.
+### The idea
+$|y|$ is the size without the sign. $\dfrac{|y|}{y}$: size divided by the number itself: +1 for positive, −1 for negative numbers. So it only tells the **sign**.
 
-**Test:** $q = 5$: $f(5) = 1$, $f(-5) = 5/(-5) = -1$, and $|1 - (-1)| = 2$.
+### This question, step by step
+1. q and −q: one is positive, one negative.
+2. f gives +1 and −1. Difference +2 or −2.
+3. $|\pm2| = $ **2**, option **(D)**.
 
-**Answer: (D) 2.**
+### Why not the others
+- **(A) 0**: thinks the signs cancel. This is the main trap: +1 **minus** −1 is 2.
+- **(B) −1**: a value with bars can never be negative. **(C)** no.
+
+Test: q = 5: f(5) = 1, f(−5) = $\dfrac{5}{-5} = -1$: $|1 + 1| = 2$ ✓. q = −3: $|-1 - 1| = 2$ ✓.
+
+The function is known as **sgn** (signum): in signals: $\text{sgn}(t) = 2u(t) - 1$, its Fourier transform $\dfrac{2}{j\omega}$ ✓.
+
+Why "non-zero"? $\dfrac00$ is not defined.
+
+It is an odd function: f(−y) = −f(y): so f(q) − f(−q) = 2f(q): size 2 ✓: the shortest way.
+
+And $|f(q) + f(-q)| = 0$: just that would be option (A).
+
+Whenever a question says "any non-zero real number": choose one yourself: q = 1.
+
+```remember
+|y|/y = **sign**: +1 or −1.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2011-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Given that $f(y) = |y|/y$, and $q$ is any non-zero real number, the value of $|f(q) - f(-q)|$ is'), stem_md = 'Given that $f(y) = |y|/y$, and $q$ is any non-zero real number, the value of $|f(q) - f(-q)|$ is
-', solution_md = '**Idea used:** $|y|/y$ is just the sign of $y$: $+1$ for a positive number, $-1$ for a negative one.
+', solution_md = '**Answer: (D) 2.**
 
-1. $q$ and $-q$ have opposite signs, so one of $f(q)$, $f(-q)$ is $+1$ and the other is $-1$.
-2. Their difference is $+2$ or $-2$.
-3. The absolute value is 2.
+### The idea
+$|y|$ is the size without the sign. $\dfrac{|y|}{y}$: size divided by the number itself: +1 for positive, −1 for negative numbers. So it only tells the **sign**.
 
-**Test:** $q = 5$: $f(5) = 1$, $f(-5) = 5/(-5) = -1$, and $|1 - (-1)| = 2$.
+### This question, step by step
+1. q and −q: one is positive, one negative.
+2. f gives +1 and −1. Difference +2 or −2.
+3. $|\pm2| = $ **2**, option **(D)**.
 
-**Answer: (D) 2.**
+### Why not the others
+- **(A) 0**: thinks the signs cancel. This is the main trap: +1 **minus** −1 is 2.
+- **(B) −1**: a value with bars can never be negative. **(C)** no.
+
+Test: q = 5: f(5) = 1, f(−5) = $\dfrac{5}{-5} = -1$: $|1 + 1| = 2$ ✓. q = −3: $|-1 - 1| = 2$ ✓.
+
+The function is known as **sgn** (signum): in signals: $\text{sgn}(t) = 2u(t) - 1$, its Fourier transform $\dfrac{2}{j\omega}$ ✓.
+
+Why "non-zero"? $\dfrac00$ is not defined.
+
+It is an odd function: f(−y) = −f(y): so f(q) − f(−q) = 2f(q): size 2 ✓: the shortest way.
+
+And $|f(q) + f(-q)| = 0$: just that would be option (A).
+
+Whenever a question says "any non-zero real number": choose one yourself: q = 1.
+
+```remember
+|y|/y = **sign**: +1 or −1.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2011-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2011'), '65', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -76793,27 +77749,69 @@ $\omega_m = \sqrt{a\,b}$, the **geometric** mean.
     VALUES (subj, tid, 'One of the parts (A, B, C, D) in the sentence given below contains an ERROR. Which one of the following is INCORRECT? I requested that he should be given...', 'One of the parts (A, B, C, D) in the sentence given below contains an ERROR. Which one of the following is **INCORRECT**?
 
 **I requested that he should be given the driving test today instead of tomorrow.**
-', '**Idea used:** after verbs like *request, demand, suggest, insist, recommend* + "that", formal English uses the plain verb, without "should" and without "-s".
+', '**Answer: (B) should be given.**
 
-1. Correct: "I requested that he **be given** the driving test today ..."
-2. So "should be given" is the wrong part.
+### The idea
+After verbs of asking, ordering and advising + *that*, English uses the **plain verb**: no *should*, no -s, no past. It shows a wish, not a fact.
 
-**More examples:** "I suggest that she **go** home." "They demanded that he **resign**."
+### This question, step by step
+1. "I requested that he **be given** the driving test today."
+2. So "should be given" is the wrong part: option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** requested that ✓, **(C)** the driving test ✓, **(D)** instead of tomorrow ✓: no faults. The main trap: "should be given" sounds polite, and in British English one hears it; but the examiner follows the strict rule.
+
+The verbs: request, demand, suggest, insist, recommend, propose, order, advise.
+
+- "She suggested that he **see** a doctor." (not sees)
+- "They insisted that she **come**."
+- "The doctor recommended that he **not smoke**."
+
+Also after "It is important / necessary / essential that": "It is essential that everyone **be** present."
+
+Old fixed wishes: "God **save** the King", "Long **live** …", "**Be** that as it may".
+
+Another common mistake with *request*: "I requested **for** help" ✗: "I requested help" or "I made a request for help".
+
+*Suggest* never takes *to*: "He suggested **going**" or "that we go"; ✗ "He suggested me to go".
+
+```remember
+request/suggest **that** he **be** / **go**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'One of the parts (A, B, C, D) in the sentence given below contains an ERROR. Which one of the following is INCORRECT? I requested that he should be given...'), stem_md = 'One of the parts (A, B, C, D) in the sentence given below contains an ERROR. Which one of the following is **INCORRECT**?
 
 **I requested that he should be given the driving test today instead of tomorrow.**
-', solution_md = '**Idea used:** after verbs like *request, demand, suggest, insist, recommend* + "that", formal English uses the plain verb, without "should" and without "-s".
+', solution_md = '**Answer: (B) should be given.**
 
-1. Correct: "I requested that he **be given** the driving test today ..."
-2. So "should be given" is the wrong part.
+### The idea
+After verbs of asking, ordering and advising + *that*, English uses the **plain verb**: no *should*, no -s, no past. It shows a wish, not a fact.
 
-**More examples:** "I suggest that she **go** home." "They demanded that he **resign**."
+### This question, step by step
+1. "I requested that he **be given** the driving test today."
+2. So "should be given" is the wrong part: option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** requested that ✓, **(C)** the driving test ✓, **(D)** instead of tomorrow ✓: no faults. The main trap: "should be given" sounds polite, and in British English one hears it; but the examiner follows the strict rule.
+
+The verbs: request, demand, suggest, insist, recommend, propose, order, advise.
+
+- "She suggested that he **see** a doctor." (not sees)
+- "They insisted that she **come**."
+- "The doctor recommended that he **not smoke**."
+
+Also after "It is important / necessary / essential that": "It is essential that everyone **be** present."
+
+Old fixed wishes: "God **save** the King", "Long **live** …", "**Be** that as it may".
+
+Another common mistake with *request*: "I requested **for** help" ✗: "I requested help" or "I made a request for help".
+
+*Suggest* never takes *to*: "He suggested **going**" or "that we go"; ✗ "He suggested me to go".
+
+```remember
+request/suggest **that** he **be** / **go**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '56', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -76837,27 +77835,73 @@ $\omega_m = \sqrt{a\,b}$, the **geometric** mean.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If $(1.001)^{1259} = 3.52$ and $(1.001)^{2062} = 7.85$, then $(1.001)^{3321} =$', 'If $(1.001)^{1259} = 3.52$ and $(1.001)^{2062} = 7.85$, then $(1.001)^{3321} =$
-', '**Idea used:** same base: when we multiply, the powers add.
+', '**Answer: (D) 27.64.**
 
-1. $1259 + 2062 = 3321$.
-2. So $(1.001)^{3321} = 3.52 \times 7.85$.
-3. $3.5 \times 8 = 28$, so the answer is a little below 28. Exactly: 27.63.
+### The idea
+The same base: multiplying means **adding** the exponents.
 
-**Trap:** (C) 11.37 is the sum of the two values and (B) 4.33 is their difference.
+```formula
+$$a^m\cdot a^n = a^{m+n}$$
+```
 
-**Answer: (D) 27.64.**
+### This question, step by step
+1. $1259 + 2062 = 3321$ ✓: that is why these numbers were chosen.
+2. $3.52\times7.85 = $ **27.6**, option **(D)**.
+
+### Why not the others
+- **(C) 11.37** adds the values: $3.52 + 7.85$. This is the main trap: the exponents are added, the values multiplied.
+- **(B) 4.33** subtracts. **(A) 2.23** divides: this would be for $1.001^{803}$.
+
+So all four options are real operations with the two numbers.
+
+In the head: 3.5 × 8 = 28: a bit less ✓: only (D).
+
+The sense: it must be larger than 7.85, as the exponent is larger.
+
+Think of money: 0.1% interest per day: after 1259 days 3.52 times as much. In the next 2062 days again 7.85 times. In total the **product** ✓.
+
+It is also the reason why logarithms were invented: they turn multiplying into adding. And dB: gains in a chain are added ✓.
+
+Rules once more: $\dfrac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{mn}$, $a^0 = 1$, $a^{-n} = \dfrac{1}{a^n}$.
+
+```remember
+Exponents **add**, values **multiply**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2012-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If $(1.001)^{1259} = 3.52$ and $(1.001)^{2062} = 7.85$, then $(1.001)^{3321} =$'), stem_md = 'If $(1.001)^{1259} = 3.52$ and $(1.001)^{2062} = 7.85$, then $(1.001)^{3321} =$
-', solution_md = '**Idea used:** same base: when we multiply, the powers add.
+', solution_md = '**Answer: (D) 27.64.**
 
-1. $1259 + 2062 = 3321$.
-2. So $(1.001)^{3321} = 3.52 \times 7.85$.
-3. $3.5 \times 8 = 28$, so the answer is a little below 28. Exactly: 27.63.
+### The idea
+The same base: multiplying means **adding** the exponents.
 
-**Trap:** (C) 11.37 is the sum of the two values and (B) 4.33 is their difference.
+```formula
+$$a^m\cdot a^n = a^{m+n}$$
+```
 
-**Answer: (D) 27.64.**
+### This question, step by step
+1. $1259 + 2062 = 3321$ ✓: that is why these numbers were chosen.
+2. $3.52\times7.85 = $ **27.6**, option **(D)**.
+
+### Why not the others
+- **(C) 11.37** adds the values: $3.52 + 7.85$. This is the main trap: the exponents are added, the values multiplied.
+- **(B) 4.33** subtracts. **(A) 2.23** divides: this would be for $1.001^{803}$.
+
+So all four options are real operations with the two numbers.
+
+In the head: 3.5 × 8 = 28: a bit less ✓: only (D).
+
+The sense: it must be larger than 7.85, as the exponent is larger.
+
+Think of money: 0.1% interest per day: after 1259 days 3.52 times as much. In the next 2062 days again 7.85 times. In total the **product** ✓.
+
+It is also the reason why logarithms were invented: they turn multiplying into adding. And dB: gains in a chain are added ✓.
+
+Rules once more: $\dfrac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{mn}$, $a^0 = 1$, $a^{-n} = \dfrac{1}{a^n}$.
+
+```remember
+Exponents **add**, values **multiply**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '57', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -76883,25 +77927,79 @@ $\omega_m = \sqrt{a\,b}$, the **geometric** mean.
     VALUES (subj, tid, 'Choose the most appropriate alternative from the options given below to complete the following sentence: If the tired soldier wanted to lie down, he the...', 'Choose the most appropriate alternative from the options given below to complete the following sentence:
 
 **If the tired soldier wanted to lie down, he ___ the mattress out on the balcony.**
-', '**Idea used:** the "if" part is in the past form (**wanted**). The other part then needs would / should / could + plain verb.
+', '**Answer: (A) should take.**
 
-1. "If he wanted to lie down, he **should take** the mattress out" gives this pattern.
-2. *Shall take* and *will have taken* go with a present "if" part (If he wants ...).
-3. *Should have taken* needs "If he **had wanted** ...".
+### The idea
+Three "if" patterns:
 
-**Answer: (A) should take.**
+| | if part | other part | meaning |
+|---|---|---|---|
+| 1 | present: *if it rains* | *will* stay | quite possible |
+| 2 | past: *if it rained* | *would* stay | only imagined |
+| 3 | had + V3: *if it had rained* | *would have* stayed | past, too late |
+
+### This question, step by step
+1. "If the soldier **wanted**": past form: pattern 2.
+2. The other part then has *would / should / could* + plain verb: **should take**. Option **(A)**.
+
+### Why not the others
+- **(C)** should have taken: needs "if he **had wanted**" (pattern 3). This is the main trap.
+- **(B)** shall take, **(D)** will have taken: need "if he **wants**" (pattern 1).
+
+So first look at the verb in the *if* part: it decides everything.
+
+One more look at the sense: *should* = it would be a good idea: "If he wanted to lie down, he should take the mattress out."
+
+*If* + past does not speak of the past! "If I **had** money, I **would** buy a car": I mean now. The past form only shows: it is not real.
+
+With *be* the form is *were* for all persons: "If I **were** you, …".
+
+Never *would* right after *if*: wrong: "If I would have money".
+
+Mixed form for the curious: "If I **had studied** (then), I **would be** an officer (now)."
+
+```remember
+If + **past** → should/would + **plain verb**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2012-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Choose the most appropriate alternative from the options given below to complete the following sentence: If the tired soldier wanted to lie down, he the...'), stem_md = 'Choose the most appropriate alternative from the options given below to complete the following sentence:
 
 **If the tired soldier wanted to lie down, he ___ the mattress out on the balcony.**
-', solution_md = '**Idea used:** the "if" part is in the past form (**wanted**). The other part then needs would / should / could + plain verb.
+', solution_md = '**Answer: (A) should take.**
 
-1. "If he wanted to lie down, he **should take** the mattress out" gives this pattern.
-2. *Shall take* and *will have taken* go with a present "if" part (If he wants ...).
-3. *Should have taken* needs "If he **had wanted** ...".
+### The idea
+Three "if" patterns:
 
-**Answer: (A) should take.**
+| | if part | other part | meaning |
+|---|---|---|---|
+| 1 | present: *if it rains* | *will* stay | quite possible |
+| 2 | past: *if it rained* | *would* stay | only imagined |
+| 3 | had + V3: *if it had rained* | *would have* stayed | past, too late |
+
+### This question, step by step
+1. "If the soldier **wanted**": past form: pattern 2.
+2. The other part then has *would / should / could* + plain verb: **should take**. Option **(A)**.
+
+### Why not the others
+- **(C)** should have taken: needs "if he **had wanted**" (pattern 3). This is the main trap.
+- **(B)** shall take, **(D)** will have taken: need "if he **wants**" (pattern 1).
+
+So first look at the verb in the *if* part: it decides everything.
+
+One more look at the sense: *should* = it would be a good idea: "If he wanted to lie down, he should take the mattress out."
+
+*If* + past does not speak of the past! "If I **had** money, I **would** buy a car": I mean now. The past form only shows: it is not real.
+
+With *be* the form is *were* for all persons: "If I **were** you, …".
+
+Never *would* right after *if*: wrong: "If I would have money".
+
+Mixed form for the curious: "If I **had studied** (then), I **would be** an officer (now)."
+
+```remember
+If + **past** → should/would + **plain verb**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '58', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -76927,23 +78025,81 @@ $\omega_m = \sqrt{a\,b}$, the **geometric** mean.
     VALUES (subj, tid, 'Choose the most appropriate word from the options given below to complete the following sentence: Given the seriousness of the situation that he had to...', 'Choose the most appropriate word from the options given below to complete the following sentence:
 
 **Given the seriousness of the situation that he had to face, his ___ was impressive.**
-', '**Idea used:** in a serious situation, something **good** about him impressed people.
+', '**Answer: (D) nonchalance.**
 
-1. **Nonchalance** means calmness, not looking worried. Staying calm in a serious situation is impressive.
-2. *Beggary* = being very poor. *Nomenclature* = a system of names. *Jealousy* = envy. None of them is impressive here.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (D) nonchalance.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+### This question, step by step
+1. The situation is serious, and something about him was **impressive**: so a good quality: *calmness*.
+2. **nonchalance**: being calm, as if nothing were the matter. Option **(D)**.
+
+### Why not the others
+- **(C)** jealousy, **(A)** beggary (deep poverty): bad things: not impressive.
+- **(B)** nomenclature: system of names (as in chemistry): no quality of a person. The main trap: choosing it because it sounds learned.
+
+Even if you do not know *nonchalance*, the other three fall by themselves: never leave such a question.
+
+The word: French *non* + *chaloir* (be warm, care): "not getting warm": cool. The same root *cal* = warm: **cal**orie, s**cal**d. So today we say *cool*: just the same picture!
+
+Sentences:
+
+- "Dhoni hit the last ball for six with complete nonchalance."
+- "She shrugged nonchalantly."
+
+Good or bad? Both: calm in danger: praise. Careless about an exam: blame.
+
+Similar: composure, coolness, **sangfroid** (cold blood), equanimity (even mind). Opposite: anxiety, panic, nervousness.
+
+*Given the seriousness* = if one thinks of how serious it was.
+
+```remember
+non-**cal**: not warm = **cool**, calm.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2012-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Choose the most appropriate word from the options given below to complete the following sentence: Given the seriousness of the situation that he had to...'), stem_md = 'Choose the most appropriate word from the options given below to complete the following sentence:
 
 **Given the seriousness of the situation that he had to face, his ___ was impressive.**
-', solution_md = '**Idea used:** in a serious situation, something **good** about him impressed people.
+', solution_md = '**Answer: (D) nonchalance.**
 
-1. **Nonchalance** means calmness, not looking worried. Staying calm in a serious situation is impressive.
-2. *Beggary* = being very poor. *Nomenclature* = a system of names. *Jealousy* = envy. None of them is impressive here.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (D) nonchalance.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+### This question, step by step
+1. The situation is serious, and something about him was **impressive**: so a good quality: *calmness*.
+2. **nonchalance**: being calm, as if nothing were the matter. Option **(D)**.
+
+### Why not the others
+- **(C)** jealousy, **(A)** beggary (deep poverty): bad things: not impressive.
+- **(B)** nomenclature: system of names (as in chemistry): no quality of a person. The main trap: choosing it because it sounds learned.
+
+Even if you do not know *nonchalance*, the other three fall by themselves: never leave such a question.
+
+The word: French *non* + *chaloir* (be warm, care): "not getting warm": cool. The same root *cal* = warm: **cal**orie, s**cal**d. So today we say *cool*: just the same picture!
+
+Sentences:
+
+- "Dhoni hit the last ball for six with complete nonchalance."
+- "She shrugged nonchalantly."
+
+Good or bad? Both: calm in danger: praise. Careless about an exam: blame.
+
+Similar: composure, coolness, **sangfroid** (cold blood), equanimity (even mind). Opposite: anxiety, panic, nervousness.
+
+*Given the seriousness* = if one thinks of how serious it was.
+
+```remember
+non-**cal**: not warm = **cool**, calm.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '59', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -76969,23 +78125,81 @@ $\omega_m = \sqrt{a\,b}$, the **geometric** mean.
     VALUES (subj, tid, 'Which one of the following options is the closest in meaning to the word given below? Latitude', 'Which one of the following options is the closest in meaning to the word given below?
 
 **Latitude**
-', '**Idea used:** besides the lines on a map, *latitude* means **freedom to act or choose**: "The manager gave us wide latitude in planning the work."
+', '**Answer: (B) Freedom.**
 
-1. *Coercion* (forcing someone) is almost the opposite.
-2. *Eligibility* = being qualified. *Meticulousness* = great care with small details.
+### The idea
+**Lat-itude**: *latus* = wide, broad. On the map: the lines from side to side. In life: how much **room** somebody has to move, to decide.
 
-**Answer: (B) Freedom.**
+### This question, step by step
+1. Room to act = **freedom**. Option **(B)**.
+
+### Why not the others
+- **(C)** coercion: forcing somebody: the opposite. This is the main trap if one half remembers "something with power".
+- **(A)** eligibility: having the right conditions (age, degree). **(D)** meticulousness: great care with small things.
+
+Sentences:
+
+- "Teachers have wide latitude in choosing books."
+- "The law gives the judge little latitude."
+
+The thought: wide road: much freedom; narrow road: none. Similar: leeway (a ship''s room on the side of the wind), scope, elbow room, a free hand.
+
+Many words have a school meaning and a second one; the exam asks for the second:
+
+| word | first | second |
+|---|---|---|
+| latitude | map | freedom |
+| gravity | pull | seriousness |
+| volume | litres | book, loudness |
+| resolution | pixels | firm decision |
+| grave | tomb | serious |
+
+*Coerce*: magnetic **coercive** force: forces the iron to give up its magnetism.
+*Meticulous* once meant fearful: afraid of every small mistake.
+
+```remember
+*lat* = wide → **room to act**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which one of the following options is the closest in meaning to the word given below? Latitude'), stem_md = 'Which one of the following options is the closest in meaning to the word given below?
 
 **Latitude**
-', solution_md = '**Idea used:** besides the lines on a map, *latitude* means **freedom to act or choose**: "The manager gave us wide latitude in planning the work."
+', solution_md = '**Answer: (B) Freedom.**
 
-1. *Coercion* (forcing someone) is almost the opposite.
-2. *Eligibility* = being qualified. *Meticulousness* = great care with small details.
+### The idea
+**Lat-itude**: *latus* = wide, broad. On the map: the lines from side to side. In life: how much **room** somebody has to move, to decide.
 
-**Answer: (B) Freedom.**
+### This question, step by step
+1. Room to act = **freedom**. Option **(B)**.
+
+### Why not the others
+- **(C)** coercion: forcing somebody: the opposite. This is the main trap if one half remembers "something with power".
+- **(A)** eligibility: having the right conditions (age, degree). **(D)** meticulousness: great care with small things.
+
+Sentences:
+
+- "Teachers have wide latitude in choosing books."
+- "The law gives the judge little latitude."
+
+The thought: wide road: much freedom; narrow road: none. Similar: leeway (a ship''s room on the side of the wind), scope, elbow room, a free hand.
+
+Many words have a school meaning and a second one; the exam asks for the second:
+
+| word | first | second |
+|---|---|---|
+| latitude | map | freedom |
+| gravity | pull | seriousness |
+| volume | litres | book, loudness |
+| resolution | pixels | firm decision |
+| grave | tomb | serious |
+
+*Coerce*: magnetic **coercive** force: forces the iron to give up its magnetism.
+*Meticulous* once meant fearful: afraid of every small mistake.
+
+```remember
+*lat* = wide → **room to act**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '60', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77083,27 +78297,77 @@ Meeting problem: **1 − (1 − w)²** with w = waiting time as a part of the wh
     VALUES (subj, tid, 'One of the legacies of the Roman legions was discipline. In the legions, military law prevailed and discipline was brutal. Discipline on the battlefield...', '**One of the legacies of the Roman legions was discipline. In the legions, military law prevailed and discipline was brutal. Discipline on the battlefield kept units obedient, intact and fighting, even when the odds and conditions were against them.**
 
 Which one of the following statements best sums up the meaning of the above passage?
-', '**Idea used:** the best summary covers the **whole** passage: strict discipline → the legions kept fighting well, even in bad conditions.
+', '**Answer: (A) Thorough regimentation was the main reason for the efficiency of the Roman legions even in adverse circumstances.**
 
-1. (A) says exactly this ("regimentation" = strict discipline, "adverse" = bad).
-2. (B) takes only the word "brutal" and makes it stronger than the passage.
-3. (C) is not said. The passage says that discipline is what the legions left behind.
-4. (D) turns cause and effect around. Discipline helped **in spite of** the bad conditions; it did not create them.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (A).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+A good summary covers the **whole** text, not one sentence of it.
+
+### This question, step by step
+1. The text: strict discipline → units obedient and fighting → even under bad conditions.
+2. **(A)**: "thorough regimentation" = strict discipline; "adverse circumstances" = bad conditions. All three parts are there ✓.
+
+### Why not the others
+- **(B)** treats only the word *brutal* and goes further than the text. This is the main trap: a strong picture sticks in the mind.
+- **(C)** the legacy was left **by** the legions, not to them.
+- **(D)** cause and result turned round: discipline helped **in spite of** the bad odds; it did not make them.
+
+The options use other words than the text: this is normal: the examiner tests whether you see that *regimentation* = discipline. An option that copies words from the text (*odds and conditions*, *discipline*) is often the wrong one.
+
+Three typical wrong options:
+
+- too narrow (one detail)
+- too strong (like animals)
+- turned round (cause and result)
+
+Words: *legacy* = what is left to later people. *legion* = a Roman army unit of some 5,000 men. *intact* = whole, not broken. *the odds were against them* = they were likely to lose. *prevailed* = ruled.
+
+```remember
+Summary = **cause + result + condition**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'One of the legacies of the Roman legions was discipline. In the legions, military law prevailed and discipline was brutal. Discipline on the battlefield...'), stem_md = '**One of the legacies of the Roman legions was discipline. In the legions, military law prevailed and discipline was brutal. Discipline on the battlefield kept units obedient, intact and fighting, even when the odds and conditions were against them.**
 
 Which one of the following statements best sums up the meaning of the above passage?
-', solution_md = '**Idea used:** the best summary covers the **whole** passage: strict discipline → the legions kept fighting well, even in bad conditions.
+', solution_md = '**Answer: (A) Thorough regimentation was the main reason for the efficiency of the Roman legions even in adverse circumstances.**
 
-1. (A) says exactly this ("regimentation" = strict discipline, "adverse" = bad).
-2. (B) takes only the word "brutal" and makes it stronger than the passage.
-3. (C) is not said. The passage says that discipline is what the legions left behind.
-4. (D) turns cause and effect around. Discipline helped **in spite of** the bad conditions; it did not create them.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (A).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+A good summary covers the **whole** text, not one sentence of it.
+
+### This question, step by step
+1. The text: strict discipline → units obedient and fighting → even under bad conditions.
+2. **(A)**: "thorough regimentation" = strict discipline; "adverse circumstances" = bad conditions. All three parts are there ✓.
+
+### Why not the others
+- **(B)** treats only the word *brutal* and goes further than the text. This is the main trap: a strong picture sticks in the mind.
+- **(C)** the legacy was left **by** the legions, not to them.
+- **(D)** cause and result turned round: discipline helped **in spite of** the bad odds; it did not make them.
+
+The options use other words than the text: this is normal: the examiner tests whether you see that *regimentation* = discipline. An option that copies words from the text (*odds and conditions*, *discipline*) is often the wrong one.
+
+Three typical wrong options:
+
+- too narrow (one detail)
+- too strong (like animals)
+- turned round (cause and result)
+
+Words: *legacy* = what is left to later people. *legion* = a Roman army unit of some 5,000 men. *intact* = whole, not broken. *the odds were against them* = they were likely to lose. *prevailed* = ruled.
+
+```remember
+Summary = **cause + result + condition**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '62', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77127,31 +78391,69 @@ Which one of the following statements best sums up the meaning of the above pass
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Raju has 14 currency notes in his pocket consisting of only Rs. 20 notes and Rs. 10 notes. The total money value of the notes is Rs. 230. The number of Rs....', 'Raju has 14 currency notes in his pocket consisting of only Rs. 20 notes and Rs. 10 notes. The total money value of the notes is Rs. 230. The number of Rs. 10 notes that Raju has is
-', '**Idea used:** suppose all notes are of one kind, then correct the difference.
+', '**Answer: (A) 5.**
 
-1. If all 14 were Rs. 20 notes, the value would be Rs. 280.
-2. This is $280 - 230 = 50$ too much.
-3. Each Rs. 10 note in place of a Rs. 20 note lowers the value by 10. So there are $50 \div 10 = 5$ notes of Rs. 10.
+### The idea
+Imagine all 14 notes are twenties. Then correct the mistake note by note.
 
-**Check:** $5 \times 10 + 9 \times 20 = 50 + 180 = 230$. Correct.
+### This question, step by step
+1. $14\times20 = 280$: that is 50 too much.
+2. Each ten instead of a twenty lowers it by 10.
+3. $\dfrac{50}{10} = $ **5** tens, option **(A)**.
 
-**Trap:** (C) 9 is the number of Rs. 20 notes.
+### Why not the others
+- **(C) 9** the number of **twenties**. This is the main trap.
+- **(B)** and **(D)** no.
 
-**Answer: (A) 5.**
+Test: $5\times10 + 9\times20 = 50 + 180 = 230$ ✓.
+
+With the options: 6 tens: 60 + 160 = 220 ✗. 5: ✓: trying is quick here.
+
+With equations: $x + y = 14$, $10x + 20y = 230$: divide by 10: $x + 2y = 23$: subtract: y = 9 ✓.
+
+The "all of one kind" trick is old and works everywhere:
+
+- 30 animals, 80 legs, hens and goats: all hens: 60 legs: 20 missing: 10 goats.
+- an exam with +1 and −⅓: all right would give 100: each wrong one costs 1⅓.
+
+By the average: $\dfrac{230}{14} = 16.4$: nearer to 20 than to 10: so more twenties than tens ✓.
+
+```remember
+All alike, then **correct**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Raju has 14 currency notes in his pocket consisting of only Rs. 20 notes and Rs. 10 notes. The total money value of the notes is Rs. 230. The number of Rs....'), stem_md = 'Raju has 14 currency notes in his pocket consisting of only Rs. 20 notes and Rs. 10 notes. The total money value of the notes is Rs. 230. The number of Rs. 10 notes that Raju has is
-', solution_md = '**Idea used:** suppose all notes are of one kind, then correct the difference.
+', solution_md = '**Answer: (A) 5.**
 
-1. If all 14 were Rs. 20 notes, the value would be Rs. 280.
-2. This is $280 - 230 = 50$ too much.
-3. Each Rs. 10 note in place of a Rs. 20 note lowers the value by 10. So there are $50 \div 10 = 5$ notes of Rs. 10.
+### The idea
+Imagine all 14 notes are twenties. Then correct the mistake note by note.
 
-**Check:** $5 \times 10 + 9 \times 20 = 50 + 180 = 230$. Correct.
+### This question, step by step
+1. $14\times20 = 280$: that is 50 too much.
+2. Each ten instead of a twenty lowers it by 10.
+3. $\dfrac{50}{10} = $ **5** tens, option **(A)**.
 
-**Trap:** (C) 9 is the number of Rs. 20 notes.
+### Why not the others
+- **(C) 9** the number of **twenties**. This is the main trap.
+- **(B)** and **(D)** no.
 
-**Answer: (A) 5.**
+Test: $5\times10 + 9\times20 = 50 + 180 = 230$ ✓.
+
+With the options: 6 tens: 60 + 160 = 220 ✗. 5: ✓: trying is quick here.
+
+With equations: $x + y = 14$, $10x + 20y = 230$: divide by 10: $x + 2y = 23$: subtract: y = 9 ✓.
+
+The "all of one kind" trick is old and works everywhere:
+
+- 30 animals, 80 legs, hens and goats: all hens: 60 legs: 20 missing: 10 goats.
+- an exam with +1 and −⅓: all right would give 100: each wrong one costs 1⅓.
+
+By the average: $\dfrac{230}{14} = 16.4$: nearer to 20 than to 10: so more twenties than tens ✓.
+
+```remember
+All alike, then **correct**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '63', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77175,33 +78477,65 @@ Which one of the following statements best sums up the meaning of the above pass
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'There are eight bags of rice looking alike, seven of which have equal weight and one is slightly heavier. The weighing balance is of unlimited capacity....', 'There are eight bags of rice looking alike, seven of which have equal weight and one is slightly heavier. The weighing balance is of unlimited capacity. Using this balance, the minimum number of weighings required to identify the heavier bag is
-', '**Idea used:** a balance has three results: left heavy, right heavy, equal. So each weighing can cut the bags into **three** groups.
+', '**Answer: (A) 2.**
 
-1. Put 3 bags against 3 bags, and keep 2 aside.
-2. If one side is heavier, the bag is among those 3. Weigh one of them against another: the heavier one is found, or, if they balance, it is the third.
-3. If the first weighing balances, the bag is one of the 2 kept aside. Weigh them against each other.
-4. In every case 2 weighings are enough. One weighing can separate at most 3 bags, so 1 is not enough.
+### The idea
+A balance has **three** answers: left heavier, right heavier, equal. So each weighing can divide the bags into three groups, not only two.
 
-**Rule:** $n$ weighings can handle up to $3^n$ bags (9 bags with 2 weighings).
+### This question, step by step
+1. 3 against 3, 2 stay aside.
+2. One side heavier: it is one of these 3: weigh 1 against 1: heavier, or if equal the third.
+3. First weighing equal: it is one of the 2 aside: weigh them.
+4. In each case **2**, option **(A)**.
 
-**Trap:** halving 8 → 4 → 2 → 1 takes 3 weighings, option (B).
+### Why not the others
+- **(B) 3** halves: 4–4, 2–2, 1–1. This is the main trap: it does not use the answer "equal".
+- **(D)** each one by itself.
 
-**Answer: (A) 2.**
+The rule: n weighings are enough for up to $3^n$ things: 3, **9**, 27, 81. So 8 or 9 bags: 2. 10 to 27: 3.
+
+Is 1 weighing possible? It has 3 answers, but there are 8 possibilities: no ✓.
+
+"Minimum number required" = enough in the **worst** case. With luck one weighing would do (4 against 4 no; 1 against 1, if you hit it).
+
+In the same way 20 yes-no questions can find one of a million: $2^{20}$. Each answer divides by 2, here by 3.
+
+If one does not know whether the odd one is heavier or lighter, it gets much harder: 12 coins: 3 weighings: a classic.
+
+```remember
+Balance: divide by **three**: $3^n$.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'There are eight bags of rice looking alike, seven of which have equal weight and one is slightly heavier. The weighing balance is of unlimited capacity....'), stem_md = 'There are eight bags of rice looking alike, seven of which have equal weight and one is slightly heavier. The weighing balance is of unlimited capacity. Using this balance, the minimum number of weighings required to identify the heavier bag is
-', solution_md = '**Idea used:** a balance has three results: left heavy, right heavy, equal. So each weighing can cut the bags into **three** groups.
+', solution_md = '**Answer: (A) 2.**
 
-1. Put 3 bags against 3 bags, and keep 2 aside.
-2. If one side is heavier, the bag is among those 3. Weigh one of them against another: the heavier one is found, or, if they balance, it is the third.
-3. If the first weighing balances, the bag is one of the 2 kept aside. Weigh them against each other.
-4. In every case 2 weighings are enough. One weighing can separate at most 3 bags, so 1 is not enough.
+### The idea
+A balance has **three** answers: left heavier, right heavier, equal. So each weighing can divide the bags into three groups, not only two.
 
-**Rule:** $n$ weighings can handle up to $3^n$ bags (9 bags with 2 weighings).
+### This question, step by step
+1. 3 against 3, 2 stay aside.
+2. One side heavier: it is one of these 3: weigh 1 against 1: heavier, or if equal the third.
+3. First weighing equal: it is one of the 2 aside: weigh them.
+4. In each case **2**, option **(A)**.
 
-**Trap:** halving 8 → 4 → 2 → 1 takes 3 weighings, option (B).
+### Why not the others
+- **(B) 3** halves: 4–4, 2–2, 1–1. This is the main trap: it does not use the answer "equal".
+- **(D)** each one by itself.
 
-**Answer: (A) 2.**
+The rule: n weighings are enough for up to $3^n$ things: 3, **9**, 27, 81. So 8 or 9 bags: 2. 10 to 27: 3.
+
+Is 1 weighing possible? It has 3 answers, but there are 8 possibilities: no ✓.
+
+"Minimum number required" = enough in the **worst** case. With luck one weighing would do (4 against 4 no; 1 against 1, if you hit it).
+
+In the same way 20 yes-no questions can find one of a million: $2^{20}$. Each answer divides by 2, here by 3.
+
+If one does not know whether the odd one is heavier or lighter, it gets much harder: 12 coins: 3 weighings: a classic.
+
+```remember
+Balance: divide by **three**: $3^n$.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '64', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -77235,15 +78569,43 @@ Which one of the following statements best sums up the meaning of the above pass
 | Other expenses | 1800 |
 
 The approximate percentage of the monthly budget **NOT** spent on savings is
-', '**Idea used:** find the total, then the share that is **not** savings.
+', '**Answer: (D) 86%.**
 
-1. Total: $4000 + 1200 + 2000 + 1500 + 1800 = 10500$.
-2. Savings share: $\dfrac{1500}{10500} = \dfrac{1}{7} \approx 14\%$.
-3. Not savings: $100 - 14 = 86\%$.
+### The idea
+Per cent = "of a hundred". So the best start is always: **take 100** (or another easy number) and count real people, rupees or marbles. Formulas are not needed.
 
-**Trap:** (B) 14% is the savings share. Read the word NOT.
+### This question, step by step
+1. Total: $4000 + 1200 + 2000 + 1500 + 1800 = 10\,500$.
+2. Savings: $\dfrac{1500}{10\,500} = \dfrac17 = 14\%$.
+3. **Not** savings: $100 - 14 = $ **86%**, option **(D)**.
 
-**Answer: (D) 86%.**
+### Why not the others
+- **(B) 14%** the savings themselves. This is the main trap: the word NOT, although it is even printed in bold.
+- **(A)** and **(C)** no.
+
+Note that (B) and (D) add up to 100: that is typical: examiners put the "forgot the NOT" answer beside the right one. If you find such a pair, read the question once more.
+
+Fractions worth knowing by heart:
+
+| | |
+|---|---|
+| 1/3 | 33.3% |
+| 1/6 | 16.7% |
+| **1/7** | **14.3%** |
+| 1/8 | 12.5% |
+| 1/9 | 11.1% |
+| 1/11 | 9.1% |
+| 1/12 | 8.3% |
+
+Then no calculator is needed.
+
+Adding quickly: 4000 + 2000 = 6000; 1200 + 1800 = 3000; + 1500 = 10 500: look for round pairs.
+
+By the other way: $\dfrac{9000}{10\,500} = \dfrac67 = 85.7\%$ ✓.
+
+```remember
+1/7 = **14.3%**. NOT → 100 − it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2012-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The data given in the following table summarizes the monthly budget of an average household. | Category | Amount (Rs.) | |---|---| | Food | 4000 | |...'), stem_md = 'The data given in the following table summarizes the monthly budget of an average household.
@@ -77257,15 +78619,43 @@ The approximate percentage of the monthly budget **NOT** spent on savings is
 | Other expenses | 1800 |
 
 The approximate percentage of the monthly budget **NOT** spent on savings is
-', solution_md = '**Idea used:** find the total, then the share that is **not** savings.
+', solution_md = '**Answer: (D) 86%.**
 
-1. Total: $4000 + 1200 + 2000 + 1500 + 1800 = 10500$.
-2. Savings share: $\dfrac{1500}{10500} = \dfrac{1}{7} \approx 14\%$.
-3. Not savings: $100 - 14 = 86\%$.
+### The idea
+Per cent = "of a hundred". So the best start is always: **take 100** (or another easy number) and count real people, rupees or marbles. Formulas are not needed.
 
-**Trap:** (B) 14% is the savings share. Read the word NOT.
+### This question, step by step
+1. Total: $4000 + 1200 + 2000 + 1500 + 1800 = 10\,500$.
+2. Savings: $\dfrac{1500}{10\,500} = \dfrac17 = 14\%$.
+3. **Not** savings: $100 - 14 = $ **86%**, option **(D)**.
 
-**Answer: (D) 86%.**
+### Why not the others
+- **(B) 14%** the savings themselves. This is the main trap: the word NOT, although it is even printed in bold.
+- **(A)** and **(C)** no.
+
+Note that (B) and (D) add up to 100: that is typical: examiners put the "forgot the NOT" answer beside the right one. If you find such a pair, read the question once more.
+
+Fractions worth knowing by heart:
+
+| | |
+|---|---|
+| 1/3 | 33.3% |
+| 1/6 | 16.7% |
+| **1/7** | **14.3%** |
+| 1/8 | 12.5% |
+| 1/9 | 11.1% |
+| 1/11 | 9.1% |
+| 1/12 | 8.3% |
+
+Then no calculator is needed.
+
+Adding quickly: 4000 + 2000 = 6000; 1200 + 1800 = 3000; + 1500 = 10 500: look for round pairs.
+
+By the other way: $\dfrac{9000}{10\,500} = \dfrac67 = 85.7\%$ ✓.
+
+```remember
+1/7 = **14.3%**. NOT → 100 − it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2012-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2012'), '65', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -79216,23 +80606,91 @@ No losses: slack = load − other generators. kV²/Ω = **MVA**.
     VALUES (subj, tid, 'They were requested not to quarrel with others. Which one of the following options is the closest in meaning to the word quarrel?', 'They were requested not to **quarrel** with others.
 
 Which one of the following options is the closest in meaning to the word **quarrel**?
-', '**Idea used:** these are phrasal verbs (verb + small word). Learn each one with its meaning.
+', '**Answer: (D) fall out.**
 
-1. **Fall out (with someone)** = quarrel and stop being friends: "He fell out with his brother over money."
-2. *Make out* = manage to see or understand. *Call out* = shout, or challenge someone. *Dig out* = find after searching.
+### The idea
+**Phrasal verbs**: an easy verb + a small word = a new meaning. One cannot guess it from the parts: one has to meet it in sentences.
 
-**Answer: (D) fall out.**
+### This question, step by step
+1. *quarrel* = **fall out**: two friends "fall out of" their friendship. Option **(D)**.
+
+### Why not the others
+- **(A)** make out: see or understand with difficulty: "I can''t make out his handwriting."
+- **(B)** call out: shout; or openly name someone''s fault. This is the main trap: one shouts in a quarrel.
+- **(C)** dig out: find after a search.
+
+"They fell out over money." "He has fallen out with his brother."
+
+With *out* often: *to the end* or *outside*:
+
+| | |
+|---|---|
+| find out | discover |
+| run out | nothing left |
+| carry out | do (a plan) |
+| work out | solve; train |
+| turn out | show itself in the end |
+| put out | extinguish a fire |
+
+With *fall*:
+
+- fall apart (break into pieces)
+- fall behind (be late)
+- fall for (be cheated; fall in love)
+- fall through (a plan fails)
+
+*Fallout* as one word: dust after a nuclear explosion; bad results.
+
+Opposite of falling out: *make up*: "They quarrelled, but made up the next day."
+
+```remember
+fall out **with** = quarrel. make up = be friends again.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate2013-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'They were requested not to quarrel with others. Which one of the following options is the closest in meaning to the word quarrel?'), stem_md = 'They were requested not to **quarrel** with others.
 
 Which one of the following options is the closest in meaning to the word **quarrel**?
-', solution_md = '**Idea used:** these are phrasal verbs (verb + small word). Learn each one with its meaning.
+', solution_md = '**Answer: (D) fall out.**
 
-1. **Fall out (with someone)** = quarrel and stop being friends: "He fell out with his brother over money."
-2. *Make out* = manage to see or understand. *Call out* = shout, or challenge someone. *Dig out* = find after searching.
+### The idea
+**Phrasal verbs**: an easy verb + a small word = a new meaning. One cannot guess it from the parts: one has to meet it in sentences.
 
-**Answer: (D) fall out.**
+### This question, step by step
+1. *quarrel* = **fall out**: two friends "fall out of" their friendship. Option **(D)**.
+
+### Why not the others
+- **(A)** make out: see or understand with difficulty: "I can''t make out his handwriting."
+- **(B)** call out: shout; or openly name someone''s fault. This is the main trap: one shouts in a quarrel.
+- **(C)** dig out: find after a search.
+
+"They fell out over money." "He has fallen out with his brother."
+
+With *out* often: *to the end* or *outside*:
+
+| | |
+|---|---|
+| find out | discover |
+| run out | nothing left |
+| carry out | do (a plan) |
+| work out | solve; train |
+| turn out | show itself in the end |
+| put out | extinguish a fire |
+
+With *fall*:
+
+- fall apart (break into pieces)
+- fall behind (be late)
+- fall for (be cheated; fall in love)
+- fall through (a plan fails)
+
+*Fallout* as one word: dust after a nuclear explosion; bad results.
+
+Opposite of falling out: *make up*: "They quarrelled, but made up the next day."
+
+```remember
+fall out **with** = quarrel. make up = be friends again.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate2013-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '56', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -79256,31 +80714,77 @@ Which one of the following options is the closest in meaning to the word **quarr
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In the summer of 2012, in New Delhi, the mean temperature of Monday to Wednesday was 41 °C and of Tuesday to Thursday was 43 °C. If the temperature on...', 'In the summer of 2012, in New Delhi, the mean temperature of Monday to Wednesday was 41 °C and of Tuesday to Thursday was 43 °C. If the temperature on Thursday was 15% higher than that of Monday, then the temperature in °C on Thursday was
-', '**Idea used:** the two groups share Tuesday and Wednesday. So the difference of the sums is Thursday − Monday.
+', '**Answer: (C) 46.**
 
-1. Monday + Tuesday + Wednesday $= 3 \times 41 = 123$.
-2. Tuesday + Wednesday + Thursday $= 3 \times 43 = 129$.
-3. Thursday − Monday $= 6$.
-4. This is 15% of Monday: Monday $= \dfrac{6}{0.15} = 40$.
-5. Thursday $= 40 + 6 = 46$ °C.
+### The idea
+Average = everything together ÷ number. So:
 
-**Trap:** (A) 40 is Monday''s temperature.
+```formula
+sum = average × number
+```
 
-**Answer: (C) 46 °C.**
+Work with the **sums**, not with the averages.
+
+Two groups of three days that share two days: Tuesday and Wednesday fall out if one subtracts.
+
+### This question, step by step
+1. Mon + Tue + Wed = $3\times41 = 123$. Tue + Wed + Thu = $3\times43 = 129$.
+2. Thu − Mon = 6.
+3. These 6 are 15% of Monday: Monday = $\dfrac{6}{0.15} = 40$.
+4. Thursday = **46**, option **(C)**.
+
+### Why not the others
+- **(A) 40** is Monday. This is the main trap: the calculation gives Monday first.
+- **(B) 43** the average. **(D) 49** no.
+
+With the options: Thursday 46 → Monday 40 (6 less): $40\times1.15 = 46$ ✓. Try (D): 49 → 43: $43\times1.15 = 49.45$ ✗. Trying is as quick as calculating.
+
+The shortcut for such "moving averages": the change of the average × number = last − first: $2\times3 = 6$ ✓.
+
+It is the same with a cricketer''s average: he plays one more innings: new score = old average + (rise × new number).
+
+Example: average 40 after 9 innings, after the 10th 42: the 10th score = $42\times10 - 40\times9 = 60$.
+
+```remember
+Subtract the sums: only **first and last** stay.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the summer of 2012, in New Delhi, the mean temperature of Monday to Wednesday was 41 °C and of Tuesday to Thursday was 43 °C. If the temperature on...'), stem_md = 'In the summer of 2012, in New Delhi, the mean temperature of Monday to Wednesday was 41 °C and of Tuesday to Thursday was 43 °C. If the temperature on Thursday was 15% higher than that of Monday, then the temperature in °C on Thursday was
-', solution_md = '**Idea used:** the two groups share Tuesday and Wednesday. So the difference of the sums is Thursday − Monday.
+', solution_md = '**Answer: (C) 46.**
 
-1. Monday + Tuesday + Wednesday $= 3 \times 41 = 123$.
-2. Tuesday + Wednesday + Thursday $= 3 \times 43 = 129$.
-3. Thursday − Monday $= 6$.
-4. This is 15% of Monday: Monday $= \dfrac{6}{0.15} = 40$.
-5. Thursday $= 40 + 6 = 46$ °C.
+### The idea
+Average = everything together ÷ number. So:
 
-**Trap:** (A) 40 is Monday''s temperature.
+```formula
+sum = average × number
+```
 
-**Answer: (C) 46 °C.**
+Work with the **sums**, not with the averages.
+
+Two groups of three days that share two days: Tuesday and Wednesday fall out if one subtracts.
+
+### This question, step by step
+1. Mon + Tue + Wed = $3\times41 = 123$. Tue + Wed + Thu = $3\times43 = 129$.
+2. Thu − Mon = 6.
+3. These 6 are 15% of Monday: Monday = $\dfrac{6}{0.15} = 40$.
+4. Thursday = **46**, option **(C)**.
+
+### Why not the others
+- **(A) 40** is Monday. This is the main trap: the calculation gives Monday first.
+- **(B) 43** the average. **(D) 49** no.
+
+With the options: Thursday 46 → Monday 40 (6 less): $40\times1.15 = 46$ ✓. Try (D): 49 → 43: $43\times1.15 = 49.45$ ✗. Trying is as quick as calculating.
+
+The shortcut for such "moving averages": the change of the average × number = last − first: $2\times3 = 6$ ✓.
+
+It is the same with a cricketer''s average: he plays one more innings: new score = old average + (rise × new number).
+
+Example: average 40 after 9 innings, after the 10th 42: the 10th score = $42\times10 - 40\times9 = 60$.
+
+```remember
+Subtract the sums: only **first and last** stay.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '57', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -79306,25 +80810,71 @@ Which one of the following options is the closest in meaning to the word **quarr
     VALUES (subj, tid, 'Complete the sentence: Dare mistakes.', 'Complete the sentence:
 
 Dare ______________ mistakes.
-', '**Idea used:** *dare* can be a main verb or a helping verb.
+', '**Answer: (B) to commit.**
 
-1. In a positive sentence *dare* is a **main verb**, and it takes "to": "He dares **to speak** the truth."
-2. This sentence is a positive order, "Have the courage to make mistakes." So: "Dare **to commit** mistakes."
-3. Without "to" it is used in negatives and questions: "I dare **not go**." "Dare you **go**?"
+### The idea
+"Dare" means: have the courage. It has two lives:
 
-**Answer: (B) to commit.**
+- as an ordinary verb it takes **to**: "He dares **to** speak."
+- as a helping verb (like *can*) it takes no *to*, mostly in "not" sentences and questions: "I dare not speak." "How dare you say that!"
+
+### This question, step by step
+1. Our sentence is a positive order: "Have the courage to make mistakes."
+2. Ordinary verb: **to commit**, option **(B)**.
+
+### Why not the others
+- **(A)** commit: right only after *dare not* or in a question. This is the main trap: "Don''t you dare commit …" sounds familiar.
+- **(C)** committed: no past here.
+- **(D)** committing: *dare* never takes -ing.
+
+A test: put another verb of the same kind in: "**Try** to commit", "**Learn** to commit": fits ✓.
+
+The same double life has **need**: "You need **to go**" and "You **need not go**" (without *to*).
+
+Verbs with *to*: want, hope, decide, agree, refuse, learn, dare.
+Verbs with *-ing*: enjoy, avoid, finish, mind, suggest.
+With the bare verb: let, make, help (also with *to*): "Let him go."
+
+You **commit** or **make** a mistake; you do not "do" it.
+
+```remember
+Positive *dare* + **to**. *Dare not* without to.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q58', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Complete the sentence: Dare mistakes.'), stem_md = 'Complete the sentence:
 
 Dare ______________ mistakes.
-', solution_md = '**Idea used:** *dare* can be a main verb or a helping verb.
+', solution_md = '**Answer: (B) to commit.**
 
-1. In a positive sentence *dare* is a **main verb**, and it takes "to": "He dares **to speak** the truth."
-2. This sentence is a positive order, "Have the courage to make mistakes." So: "Dare **to commit** mistakes."
-3. Without "to" it is used in negatives and questions: "I dare **not go**." "Dare you **go**?"
+### The idea
+"Dare" means: have the courage. It has two lives:
 
-**Answer: (B) to commit.**
+- as an ordinary verb it takes **to**: "He dares **to** speak."
+- as a helping verb (like *can*) it takes no *to*, mostly in "not" sentences and questions: "I dare not speak." "How dare you say that!"
+
+### This question, step by step
+1. Our sentence is a positive order: "Have the courage to make mistakes."
+2. Ordinary verb: **to commit**, option **(B)**.
+
+### Why not the others
+- **(A)** commit: right only after *dare not* or in a question. This is the main trap: "Don''t you dare commit …" sounds familiar.
+- **(C)** committed: no past here.
+- **(D)** committing: *dare* never takes -ing.
+
+A test: put another verb of the same kind in: "**Try** to commit", "**Learn** to commit": fits ✓.
+
+The same double life has **need**: "You need **to go**" and "You **need not go**" (without *to*).
+
+Verbs with *to*: want, hope, decide, agree, refuse, learn, dare.
+Verbs with *-ing*: enjoy, avoid, finish, mind, suggest.
+With the bare verb: let, make, help (also with *to*): "Let him go."
+
+You **commit** or **make** a mistake; you do not "do" it.
+
+```remember
+Positive *dare* + **to**. *Dare not* without to.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '58', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -79348,23 +80898,67 @@ Dare ______________ mistakes.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Choose the grammatically CORRECT sentence:', 'Choose the grammatically **CORRECT** sentence:
-', '**Idea used:** this is a fixed way of speaking. In sums, English says that two numbers **make** a total.
+', '**Answer: (D) Two and two make four.**
 
-1. "Two and two **make** four" is the standard expression.
-2. *Add* needs "add **up to** four". *Become* means a change, which is not the idea here.
-3. "Two and two **is** four" is also said (the sum taken as one thing), but "are four" is not the standard form.
+### The idea
+Some things are said in a fixed way, like a proverb. For sums English says: two numbers **make** a result: they build it together, like bricks.
 
-**Answer: (D).**
+### This question, step by step
+1. "Two and two **make** four": option **(D)**.
+
+### Why not the others
+- **(A)** add four: something is missing: "add **up to** four". This is the main trap: *add* is the word from school.
+- **(B)** become: a change over time: "The boy became a doctor." Numbers do not change.
+- **(C)** are: people do say "two and two **is** four" (the sum as one thing). "Are four" is not the usual form.
+
+So (C) is not terribly wrong, but the question asks for the best: the fixed phrase.
+
+How to say sums:
+
+| | |
+|---|---|
+| 2 + 2 = 4 | two **and** two make(s) four; two plus two is four |
+| 5 − 2 = 3 | two **from** five leaves three; five minus two is three |
+| 3 × 4 = 12 | three fours are twelve; three times four is twelve |
+| 8 ÷ 2 = 4 | two **into** eight goes four times; eight divided by two is four |
+
+The saying "to put two and two **together**" means: to find out from small signs what is going on.
+
+```remember
+Two and two **make** four.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Choose the grammatically CORRECT sentence:'), stem_md = 'Choose the grammatically **CORRECT** sentence:
-', solution_md = '**Idea used:** this is a fixed way of speaking. In sums, English says that two numbers **make** a total.
+', solution_md = '**Answer: (D) Two and two make four.**
 
-1. "Two and two **make** four" is the standard expression.
-2. *Add* needs "add **up to** four". *Become* means a change, which is not the idea here.
-3. "Two and two **is** four" is also said (the sum taken as one thing), but "are four" is not the standard form.
+### The idea
+Some things are said in a fixed way, like a proverb. For sums English says: two numbers **make** a result: they build it together, like bricks.
 
-**Answer: (D).**
+### This question, step by step
+1. "Two and two **make** four": option **(D)**.
+
+### Why not the others
+- **(A)** add four: something is missing: "add **up to** four". This is the main trap: *add* is the word from school.
+- **(B)** become: a change over time: "The boy became a doctor." Numbers do not change.
+- **(C)** are: people do say "two and two **is** four" (the sum as one thing). "Are four" is not the usual form.
+
+So (C) is not terribly wrong, but the question asks for the best: the fixed phrase.
+
+How to say sums:
+
+| | |
+|---|---|
+| 2 + 2 = 4 | two **and** two make(s) four; two plus two is four |
+| 5 − 2 = 3 | two **from** five leaves three; five minus two is three |
+| 3 × 4 = 12 | three fours are twelve; three times four is twelve |
+| 8 ÷ 2 = 4 | two **into** eight goes four times; eight divided by two is four |
+
+The saying "to put two and two **together**" means: to find out from small signs what is going on.
+
+```remember
+Two and two **make** four.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '59', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -79390,23 +80984,77 @@ Dare ______________ mistakes.
     VALUES (subj, tid, 'Statement: You can always give me a ring whenever you need. Which one of the following is the best inference from the above statement?', '**Statement:** You can always give me a ring whenever you need.
 
 Which one of the following is the best inference from the above statement?
-', '**Idea used:** find the message behind the words. "Give me a ring" = phone me. "Whenever you need" = I am ready to help you.
+', '**Answer: (C) Because a friend in need is a friend indeed.**
 
-1. The speaker offers help in time of need. The proverb "a friend in need is a friend indeed" (a true friend helps when you are in trouble) says the same.
-2. (A), (B) and (D) talk about the telephone, not about the offer of help.
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (C).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+"Give me a ring" has nothing to do with jewellery: it means *phone me*. And "whenever you need" means: I am ready to help you at any time.
+
+### This question, step by step
+1. The message behind it: *I am your friend in trouble too.*
+2. "A friend in need is a friend indeed": a friend who helps when one is in need is a real friend. The same thought. Option **(C)**.
+
+### Why not the others
+- **(A)** caller tune, **(B)** telephone, **(D)** bills: all speak about the **telephone**. This is the main trap: they hold on to the word *ring*, not to the meaning. Three options of one kind, one different.
+
+Strictly it is no logical inference: a proverb proves nothing. But the question asks for the **best**: the one that catches the sense.
+
+How to read such sentences: say it in your own simple words: "You can ask me for help." Then compare.
+
+Proverbs on friends:
+
+- "A friend in need is a friend **indeed**." (*indeed* = really)
+- "Birds of a feather flock together."
+- "A man is known by the company he keeps."
+
+Give a ring, give a call, give a buzz: all = phone. "That rings a bell" = it reminds me of something.
+
+```remember
+Look for the **message**, not for the same words.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q60', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement: You can always give me a ring whenever you need. Which one of the following is the best inference from the above statement?'), stem_md = '**Statement:** You can always give me a ring whenever you need.
 
 Which one of the following is the best inference from the above statement?
-', solution_md = '**Idea used:** find the message behind the words. "Give me a ring" = phone me. "Whenever you need" = I am ready to help you.
+', solution_md = '**Answer: (C) Because a friend in need is a friend indeed.**
 
-1. The speaker offers help in time of need. The proverb "a friend in need is a friend indeed" (a true friend helps when you are in trouble) says the same.
-2. (A), (B) and (D) talk about the telephone, not about the offer of help.
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (C).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+"Give me a ring" has nothing to do with jewellery: it means *phone me*. And "whenever you need" means: I am ready to help you at any time.
+
+### This question, step by step
+1. The message behind it: *I am your friend in trouble too.*
+2. "A friend in need is a friend indeed": a friend who helps when one is in need is a real friend. The same thought. Option **(C)**.
+
+### Why not the others
+- **(A)** caller tune, **(B)** telephone, **(D)** bills: all speak about the **telephone**. This is the main trap: they hold on to the word *ring*, not to the meaning. Three options of one kind, one different.
+
+Strictly it is no logical inference: a proverb proves nothing. But the question asks for the **best**: the one that catches the sense.
+
+How to read such sentences: say it in your own simple words: "You can ask me for help." Then compare.
+
+Proverbs on friends:
+
+- "A friend in need is a friend **indeed**." (*indeed* = really)
+- "Birds of a feather flock together."
+- "A man is known by the company he keeps."
+
+Give a ring, give a call, give a buzz: all = phone. "That rings a bell" = it reminds me of something.
+
+```remember
+Look for the **message**, not for the same words.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q60', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '60', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -79504,27 +81152,81 @@ Extra days ÷ **7**.
     VALUES (subj, tid, 'Statement: There were different streams of freedom movements in colonial India carried out by the moderates, liberals, radicals, socialists, and so on....', '**Statement:** There were different streams of freedom movements in colonial India carried out by the moderates, liberals, radicals, socialists, and so on.
 
 Which one of the following is the best inference from the above statement?
-', '**Idea used:** an inference must come from the statement itself, not from what we know about history.
+', '**Answer: (D) Nationalism in India is heterogeneous.**
 
-1. The statement says one thing: there were **many different** streams.
-2. *Heterogeneous* = made of different kinds. So (D) follows.
-3. *Homogeneous* = all of the same kind. (C) is the opposite.
-4. (A) and (B) may be true in history, but the statement does not say how nationalism began or what it led to.
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (D).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+### This question, step by step
+1. The sentence tells only one thing: there were **many different** streams: moderates, liberals, radicals, socialists.
+2. *Hetero* = different, *gen* = kind: **heterogeneous** = of different kinds. Option **(D)**.
+
+### Why not the others
+- **(B)** nationalism arose in the time of colonial rule: true in history, but the sentence does not speak of how it **arose**. This is the main trap: a true sentence that does not follow.
+- **(A)** led to independence: also true, also not said.
+- **(C)** *homo* = same: the opposite.
+
+So in reading questions: put your knowledge aside for a minute.
+
+The word parts:
+
+| part | meaning | words |
+|---|---|---|
+| homo | same | homogeneous, homonym |
+| hetero | different | heterogeneous |
+| gen | kind, birth | gene, generate, genus |
+
+In maths: homogeneous equation (all terms of one kind). In milk: homogenised: the fat is spread equally.
+
+History in one line: moderates (petitions, 1885 to 1905: Gokhale), radicals (Swaraj, boycott: Tilak), later socialists (Bose, Nehru, JP), all against the same rule.
+
+```remember
+Many kinds = **hetero**-geneous.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Statement: There were different streams of freedom movements in colonial India carried out by the moderates, liberals, radicals, socialists, and so on....'), stem_md = '**Statement:** There were different streams of freedom movements in colonial India carried out by the moderates, liberals, radicals, socialists, and so on.
 
 Which one of the following is the best inference from the above statement?
-', solution_md = '**Idea used:** an inference must come from the statement itself, not from what we know about history.
+', solution_md = '**Answer: (D) Nationalism in India is heterogeneous.**
 
-1. The statement says one thing: there were **many different** streams.
-2. *Heterogeneous* = made of different kinds. So (D) follows.
-3. *Homogeneous* = all of the same kind. (C) is the opposite.
-4. (A) and (B) may be true in history, but the statement does not say how nationalism began or what it led to.
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (D).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+### This question, step by step
+1. The sentence tells only one thing: there were **many different** streams: moderates, liberals, radicals, socialists.
+2. *Hetero* = different, *gen* = kind: **heterogeneous** = of different kinds. Option **(D)**.
+
+### Why not the others
+- **(B)** nationalism arose in the time of colonial rule: true in history, but the sentence does not speak of how it **arose**. This is the main trap: a true sentence that does not follow.
+- **(A)** led to independence: also true, also not said.
+- **(C)** *homo* = same: the opposite.
+
+So in reading questions: put your knowledge aside for a minute.
+
+The word parts:
+
+| part | meaning | words |
+|---|---|---|
+| homo | same | homogeneous, homonym |
+| hetero | different | heterogeneous |
+| gen | kind, birth | gene, generate, genus |
+
+In maths: homogeneous equation (all terms of one kind). In milk: homogenised: the fat is spread equally.
+
+History in one line: moderates (petitions, 1885 to 1905: Gokhale), radicals (Swaraj, boycott: Tilak), later socialists (Bose, Nehru, JP), all against the same rule.
+
+```remember
+Many kinds = **hetero**-geneous.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '62', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -79548,25 +81250,77 @@ Which one of the following is the best inference from the above statement?
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The set of values of $p$ for which the roots of the equation $3x^2 + 2x + p(p - 1) = 0$ are of opposite sign is', 'The set of values of $p$ for which the roots of the equation $3x^2 + 2x + p(p - 1) = 0$ are of opposite sign is
-', '**Idea used:** two numbers have opposite signs when their product is negative. The product of the roots of $ax^2 + bx + c = 0$ is $\dfrac{c}{a}$.
+', '**Answer: (B) $(0, 1)$.**
 
-1. Product: $\dfrac{p(p - 1)}{3} < 0$, so $p(p - 1) < 0$.
-2. This needs $p$ positive and $p - 1$ negative: $0 < p < 1$.
+### The idea
+For $ax^2 + bx + c = 0$: the product of the roots is $\dfrac ca$. Opposite signs: the product is **negative**. No need to find the roots.
 
-**Test a value:** $p = 0.5$: $0.5 \times (-0.5) = -0.25$, negative. $p = 2$: $2 \times 1 = 2$, positive, which removes (C) and (D).
+### This question, step by step
+1. $\dfrac{p(p-1)}{3} < 0$ → $p(p - 1) < 0$.
+2. One factor positive, the other negative: p > 0 and p < 1: **(0, 1)**, option **(B)**.
 
-**Answer: (B) (0, 1).**
+### Why not the others
+- **(A)** and **(C)**: there p(p − 1) is positive. The main trap is to solve the inequality wrongly: $p^2 < p$ → "p < 1" (dividing by p without thinking of its sign).
+- **(D)** contains also p > 1.
+
+Test one value for each region: p = −1: +2 ✗. p = 0.5: −0.25 ✓. p = 2: +2 ✗. Finished.
+
+Must one also ask whether the roots are real? $b^2 - 4ac$: if c/a is negative, −4ac is positive: always real ✓. So nothing more to check.
+
+The parabola $p(p-1)$ opens upwards with zeros at 0 and 1: below the axis just between them ✓.
+
+What do sum and product tell?
+
+| sum | product | roots |
+|---|---|---|
+| + | + | both positive (if real) |
+| − | + | both negative |
+| any | **−** | **opposite signs** |
+
+Here the sum is $-\dfrac23$: the negative root is the larger in size.
+
+In control: a negative last coefficient: one root on the right: unstable ✓.
+
+```remember
+Opposite signs: **c/a < 0**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate2013-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The set of values of $p$ for which the roots of the equation $3x^2 + 2x + p(p - 1) = 0$ are of opposite sign is'), stem_md = 'The set of values of $p$ for which the roots of the equation $3x^2 + 2x + p(p - 1) = 0$ are of opposite sign is
-', solution_md = '**Idea used:** two numbers have opposite signs when their product is negative. The product of the roots of $ax^2 + bx + c = 0$ is $\dfrac{c}{a}$.
+', solution_md = '**Answer: (B) $(0, 1)$.**
 
-1. Product: $\dfrac{p(p - 1)}{3} < 0$, so $p(p - 1) < 0$.
-2. This needs $p$ positive and $p - 1$ negative: $0 < p < 1$.
+### The idea
+For $ax^2 + bx + c = 0$: the product of the roots is $\dfrac ca$. Opposite signs: the product is **negative**. No need to find the roots.
 
-**Test a value:** $p = 0.5$: $0.5 \times (-0.5) = -0.25$, negative. $p = 2$: $2 \times 1 = 2$, positive, which removes (C) and (D).
+### This question, step by step
+1. $\dfrac{p(p-1)}{3} < 0$ → $p(p - 1) < 0$.
+2. One factor positive, the other negative: p > 0 and p < 1: **(0, 1)**, option **(B)**.
 
-**Answer: (B) (0, 1).**
+### Why not the others
+- **(A)** and **(C)**: there p(p − 1) is positive. The main trap is to solve the inequality wrongly: $p^2 < p$ → "p < 1" (dividing by p without thinking of its sign).
+- **(D)** contains also p > 1.
+
+Test one value for each region: p = −1: +2 ✗. p = 0.5: −0.25 ✓. p = 2: +2 ✗. Finished.
+
+Must one also ask whether the roots are real? $b^2 - 4ac$: if c/a is negative, −4ac is positive: always real ✓. So nothing more to check.
+
+The parabola $p(p-1)$ opens upwards with zeros at 0 and 1: below the axis just between them ✓.
+
+What do sum and product tell?
+
+| sum | product | roots |
+|---|---|---|
+| + | + | both positive (if real) |
+| − | + | both negative |
+| any | **−** | **opposite signs** |
+
+Here the sum is $-\dfrac23$: the negative root is the larger in size.
+
+In control: a negative last coefficient: one root on the right: unstable ✓.
+
+```remember
+Opposite signs: **c/a < 0**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate2013-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2013'), '63', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -81811,23 +83565,75 @@ Follower + RC: corner **1/RC**, phase 0 to −90°.
     VALUES (subj, tid, 'Which of the following options is the closest in meaning to the phrase in bold in the sentence below? It is fascinating to see life forms cope with varied...', 'Which of the following options is the closest in meaning to the phrase in bold in the sentence below?
 
 It is fascinating to see life forms **cope with** varied environmental conditions.
-', '**Idea used:** *cope with* = manage in a difficult situation. Three of the options are look-alike words; know them apart.
+', '**Answer: (B) adapt to.**
 
-1. **Adapt to** = change oneself to fit new conditions. This is what living things do.
-2. *Adopt* = take as one''s own (adopt a child, adopt a plan). *Adept* = very skilled (adept **at** or **in** something). *Accept* = agree to take; "accept with" is not correct English.
+### The idea
+Three words that look alike:
 
-**Answer: (B) adapt to.**
+- ad**a**pt: change **oneself** to fit
+- ad**o**pt: take something as one''s own
+- ad**e**pt: skilled
+
+### This question, step by step
+1. *Cope with* = manage, come through something difficult. Living things do this by changing: **adapt to**. Option **(B)**.
+
+### Why not the others
+- **(A)** adopt to: the main trap: only one letter. And *adopt* never has *to*: "adopt a child, a plan, a method".
+- **(C)** adept in: skilled: "She is adept at cooking".
+- **(D)** accept with: no such English.
+
+A help: ad**a**pt ↔ ch**a**nge (a). ad**o**pt ↔ take **o**ver (o). ad**e**pt ↔ **e**xpert (e).
+
+One sentence with all three: "He was **adept** at teaching: he **adopted** a new method and **adapted** it to small children."
+
+Examples: the camel''s hump, the polar bear''s white fur, the bamboo in the hills that bends and does not break: adaptations.
+
+An *adapter* fits a plug to a socket. An *adoption* gives a child a family.
+
+*Fascinating*: very interesting. *Life forms*: animals and plants.
+
+*Cope* always takes *with*: wrong: "cope up with": very common in India, but no English.
+
+```remember
+ad**a**pt = ch**a**nge oneself.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2014-s1-qGA1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which of the following options is the closest in meaning to the phrase in bold in the sentence below? It is fascinating to see life forms cope with varied...'), stem_md = 'Which of the following options is the closest in meaning to the phrase in bold in the sentence below?
 
 It is fascinating to see life forms **cope with** varied environmental conditions.
-', solution_md = '**Idea used:** *cope with* = manage in a difficult situation. Three of the options are look-alike words; know them apart.
+', solution_md = '**Answer: (B) adapt to.**
 
-1. **Adapt to** = change oneself to fit new conditions. This is what living things do.
-2. *Adopt* = take as one''s own (adopt a child, adopt a plan). *Adept* = very skilled (adept **at** or **in** something). *Accept* = agree to take; "accept with" is not correct English.
+### The idea
+Three words that look alike:
 
-**Answer: (B) adapt to.**
+- ad**a**pt: change **oneself** to fit
+- ad**o**pt: take something as one''s own
+- ad**e**pt: skilled
+
+### This question, step by step
+1. *Cope with* = manage, come through something difficult. Living things do this by changing: **adapt to**. Option **(B)**.
+
+### Why not the others
+- **(A)** adopt to: the main trap: only one letter. And *adopt* never has *to*: "adopt a child, a plan, a method".
+- **(C)** adept in: skilled: "She is adept at cooking".
+- **(D)** accept with: no such English.
+
+A help: ad**a**pt ↔ ch**a**nge (a). ad**o**pt ↔ take **o**ver (o). ad**e**pt ↔ **e**xpert (e).
+
+One sentence with all three: "He was **adept** at teaching: he **adopted** a new method and **adapted** it to small children."
+
+Examples: the camel''s hump, the polar bear''s white fur, the bamboo in the hills that bends and does not break: adaptations.
+
+An *adapter* fits a plug to a socket. An *adoption* gives a child a family.
+
+*Fascinating*: very interesting. *Life forms*: animals and plants.
+
+*Cope* always takes *with*: wrong: "cope up with": very common in India, but no English.
+
+```remember
+ad**a**pt = ch**a**nge oneself.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-qGA1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-QGA1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -81853,25 +83659,75 @@ It is fascinating to see life forms **cope with** varied environmental condition
     VALUES (subj, tid, 'Choose the most appropriate word from the options given below to complete the following sentence. He could not understand the judges awarding her the first...', 'Choose the most appropriate word from the options given below to complete the following sentence.
 
 He could not understand the judges awarding her the first prize, because he thought that her performance was quite __________.
-', '**Idea used:** he is surprised by the prize. So he must think that the performance was **not good**.
+', '**Answer: (C) mediocre.**
 
-1. **Mediocre** = only average, not good. It fits.
-2. *Superb* (excellent) and *exhilarating* (very exciting) would explain the prize, not make it a surprise.
-3. *Medium* is used for size or level (medium height), not for the quality of a performance.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (C) mediocre.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+### This question, step by step
+1. He **could not understand** why she got the prize. So in his eyes she was *not good*.
+2. **mediocre** = only average, nothing special. Option **(C)**.
+
+### Why not the others
+- **(A)** superb and **(D)** exhilarating (thrilling): then the prize would be natural.
+- **(B)** medium: also "in the middle", but for size and level: medium height, medium spice, medium-size shirt. This is the main trap: *mediocre* judges **quality**, *medium* measures.
+
+The word: *medi* = middle: **medi**um, **medi**ate (go between), **Medi**terranean (sea in the middle of the lands), inter**medi**ate. *Mediocre*: once "halfway up the mountain": not at the top.
+
+It sounds a bit unkind: nobody likes to be called mediocre.
+
+Sentences: "a mediocre film", "He rose from mediocrity to the top."
+
+"Quite": before *mediocre* = rather. Before words like *superb* = completely.
+
+*Exhilarating*: *hilar* = cheerful (hilarious = very funny): the feeling on a fast motorbike in the hills.
+
+*awarding her the prize*: award + person + thing: no *to*.
+
+```remember
+Quality: **mediocre**. Size: medium.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2014-s1-qGA2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Choose the most appropriate word from the options given below to complete the following sentence. He could not understand the judges awarding her the first...'), stem_md = 'Choose the most appropriate word from the options given below to complete the following sentence.
 
 He could not understand the judges awarding her the first prize, because he thought that her performance was quite __________.
-', solution_md = '**Idea used:** he is surprised by the prize. So he must think that the performance was **not good**.
+', solution_md = '**Answer: (C) mediocre.**
 
-1. **Mediocre** = only average, not good. It fits.
-2. *Superb* (excellent) and *exhilarating* (very exciting) would explain the prize, not make it a surprise.
-3. *Medium* is used for size or level (medium height), not for the quality of a performance.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (C) mediocre.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+### This question, step by step
+1. He **could not understand** why she got the prize. So in his eyes she was *not good*.
+2. **mediocre** = only average, nothing special. Option **(C)**.
+
+### Why not the others
+- **(A)** superb and **(D)** exhilarating (thrilling): then the prize would be natural.
+- **(B)** medium: also "in the middle", but for size and level: medium height, medium spice, medium-size shirt. This is the main trap: *mediocre* judges **quality**, *medium* measures.
+
+The word: *medi* = middle: **medi**um, **medi**ate (go between), **Medi**terranean (sea in the middle of the lands), inter**medi**ate. *Mediocre*: once "halfway up the mountain": not at the top.
+
+It sounds a bit unkind: nobody likes to be called mediocre.
+
+Sentences: "a mediocre film", "He rose from mediocrity to the top."
+
+"Quite": before *mediocre* = rather. Before words like *superb* = completely.
+
+*Exhilarating*: *hilar* = cheerful (hilarious = very funny): the feeling on a fast motorbike in the hills.
+
+*awarding her the prize*: award + person + thing: no *to*.
+
+```remember
+Quality: **mediocre**. Size: medium.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-qGA2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-QGA2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -81895,21 +83751,71 @@ He could not understand the judges awarding her the first prize, because he thou
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'In a press meet on the recent scam, the minister said, "The buck stops here". What did the minister convey by the statement?', 'In a press meet on the recent scam, the minister said, "The buck stops here". What did the minister convey by the statement?
-', '**Idea used:** "to pass the buck" = to push the responsibility on to someone else.
+', '**Answer: (C) He will assume final responsibility.**
 
-1. So "the buck stops here" = the responsibility is not passed on any more; **I take it**.
-2. "Buck" also means a dollar. (A) and (B) are made from that meaning to mislead you.
+### The idea
+An idiom: the words do not mean what they say. *To pass the buck* = push the responsibility to someone else. In old card games a knife with a **buck**horn handle was laid before the player who had to deal; who did not want to, passed it on.
 
-**Answer: (C).**
+### This question, step by step
+1. "The buck **stops** here": it is not passed on: "I am responsible in the end." Option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)** money: *buck* also means a dollar. This is the main trap, together with the word *scam* (fraud).
+- **(D)** resist enquiries: just the opposite of being ready to answer.
+
+US President Truman had these words on a sign on his desk (1945 to 1953).
+
+Other idioms on duty and blame:
+
+- *face the music*: accept the bad results
+- *carry the can*: take the blame for others
+- *shoulder the blame*
+- *wash one''s hands of*: want nothing more to do with it
+- *pass the buck*: "Stop passing the buck!"
+
+*buck converter*: a dc-dc converter that lowers the voltage: *buck* = work against ✓. In transformer connections: buck and boost.
+
+*press meet* is Indian English; elsewhere: press conference.
+
+To understand an idiom: look who speaks and in which situation: a minister after a fraud: he must say something about responsibility.
+
+```remember
+The buck **stops** = I take the **responsibility**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2014-s1-qGA3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a press meet on the recent scam, the minister said, "The buck stops here". What did the minister convey by the statement?'), stem_md = 'In a press meet on the recent scam, the minister said, "The buck stops here". What did the minister convey by the statement?
-', solution_md = '**Idea used:** "to pass the buck" = to push the responsibility on to someone else.
+', solution_md = '**Answer: (C) He will assume final responsibility.**
 
-1. So "the buck stops here" = the responsibility is not passed on any more; **I take it**.
-2. "Buck" also means a dollar. (A) and (B) are made from that meaning to mislead you.
+### The idea
+An idiom: the words do not mean what they say. *To pass the buck* = push the responsibility to someone else. In old card games a knife with a **buck**horn handle was laid before the player who had to deal; who did not want to, passed it on.
 
-**Answer: (C).**
+### This question, step by step
+1. "The buck **stops** here": it is not passed on: "I am responsible in the end." Option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)** money: *buck* also means a dollar. This is the main trap, together with the word *scam* (fraud).
+- **(D)** resist enquiries: just the opposite of being ready to answer.
+
+US President Truman had these words on a sign on his desk (1945 to 1953).
+
+Other idioms on duty and blame:
+
+- *face the music*: accept the bad results
+- *carry the can*: take the blame for others
+- *shoulder the blame*
+- *wash one''s hands of*: want nothing more to do with it
+- *pass the buck*: "Stop passing the buck!"
+
+*buck converter*: a dc-dc converter that lowers the voltage: *buck* = work against ✓. In transformer connections: buck and boost.
+
+*press meet* is Indian English; elsewhere: press conference.
+
+To understand an idiom: look who speaks and in which situation: a minister after a fraud: he must say something about responsibility.
+
+```remember
+The buck **stops** = I take the **responsibility**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-qGA3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-QGA3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -81933,21 +83839,65 @@ He could not understand the judges awarding her the first prize, because he thou
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If $(z + 1/z)^2 = 98$, compute $(z^2 + 1/z^2)$.', 'If $(z + 1/z)^2 = 98$, compute $(z^2 + 1/z^2)$.
-', '**Idea used:** $(a + b)^2 = a^2 + 2ab + b^2$. Here $ab = z \times \dfrac{1}{z} = 1$.
+', '**Answer: (B) 96.**
 
-1. $\left(z + \dfrac{1}{z}\right)^2 = z^2 + 2 + \dfrac{1}{z^2} = 98$.
-2. $z^2 + \dfrac{1}{z^2} = 98 - 2 = 96$.
+### The idea
+$(a + b)^2 = a^2 + 2ab + b^2$. With b = $\dfrac1a$ the middle term is just 2: the letter cancels.
 
-**Answer: 96.**
+### This question, step by step
+1. $z^2 + 2 + \dfrac{1}{z^2} = 98$.
+2. $z^2 + \dfrac{1}{z^2} = $ **96**, option **(B)**.
+
+### Why not the others
+- **(C) 98** forgets the middle term. **(D) 100** adds instead of subtracting. This is the main trap: with *plus* in the bracket: −2; with *minus* ($z - \frac1z$): +2.
+- **(A) 94** takes away 4.
+
+One never finds z itself, and need not: do not take the root of 98.
+
+The next steps of this family:
+
+- $z^4 + \dfrac{1}{z^4} = 96^2 - 2 = 9214$
+- $\left(z - \dfrac1z\right)^2 = 96 - 2 = 94$: this is (A)!
+- $z^3 + \dfrac{1}{z^3} = s^3 - 3s$ with $s = z + \dfrac1z$
+
+A small test: z = 1: $(1 + 1)^2 = 4$ and $1 + 1 = 2$: difference 2 ✓. So with one easy number one sees at once that 2 must be taken away.
+
+In signals: with $z = e^{j\omega}$: $z + z^{-1} = 2\cos\omega$: the rule becomes $4\cos^2\omega - 2 = 2\cos2\omega$ ✓.
+
+```remember
+Square, then **− 2**.
+```
 ', 'READY', 'NAT', 96, 96, 1, 'OFFICIAL_KEY', 'gate2014-s1-qGA4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If $(z + 1/z)^2 = 98$, compute $(z^2 + 1/z^2)$.'), stem_md = 'If $(z + 1/z)^2 = 98$, compute $(z^2 + 1/z^2)$.
-', solution_md = '**Idea used:** $(a + b)^2 = a^2 + 2ab + b^2$. Here $ab = z \times \dfrac{1}{z} = 1$.
+', solution_md = '**Answer: (B) 96.**
 
-1. $\left(z + \dfrac{1}{z}\right)^2 = z^2 + 2 + \dfrac{1}{z^2} = 98$.
-2. $z^2 + \dfrac{1}{z^2} = 98 - 2 = 96$.
+### The idea
+$(a + b)^2 = a^2 + 2ab + b^2$. With b = $\dfrac1a$ the middle term is just 2: the letter cancels.
 
-**Answer: 96.**
+### This question, step by step
+1. $z^2 + 2 + \dfrac{1}{z^2} = 98$.
+2. $z^2 + \dfrac{1}{z^2} = $ **96**, option **(B)**.
+
+### Why not the others
+- **(C) 98** forgets the middle term. **(D) 100** adds instead of subtracting. This is the main trap: with *plus* in the bracket: −2; with *minus* ($z - \frac1z$): +2.
+- **(A) 94** takes away 4.
+
+One never finds z itself, and need not: do not take the root of 98.
+
+The next steps of this family:
+
+- $z^4 + \dfrac{1}{z^4} = 96^2 - 2 = 9214$
+- $\left(z - \dfrac1z\right)^2 = 96 - 2 = 94$: this is (A)!
+- $z^3 + \dfrac{1}{z^3} = s^3 - 3s$ with $s = z + \dfrac1z$
+
+A small test: z = 1: $(1 + 1)^2 = 4$ and $1 + 1 = 2$: difference 2 ✓. So with one easy number one sees at once that 2 must be taken away.
+
+In signals: with $z = e^{j\omega}$: $z + z^{-1} = 2\cos\omega$: the rule becomes $4\cos^2\omega - 2 = 2\cos2\omega$ ✓.
+
+```remember
+Square, then **− 2**.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 96, nat_max = 96, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-qGA4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-QGA4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -81971,29 +83921,77 @@ He could not understand the judges awarding her the first prize, because he thou
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The roots of $ax^2 + bx + c = 0$ are real and positive. $a$, $b$ and $c$ are real. Then $ax^2 + b|x| + c = 0$ has', 'The roots of $ax^2 + bx + c = 0$ are real and positive. $a$, $b$ and $c$ are real. Then $ax^2 + b|x| + c = 0$ has
-', '**Idea used:** $x^2 = |x|^2$. So the second equation is the first one with $|x|$ in place of $x$.
+', '**Answer: (D) 4 real roots.**
 
-1. Let the roots of the first equation be $p$ and $q$, both positive.
-2. Then $|x| = p$ or $|x| = q$.
-3. $|x| = p$ gives $x = +p$ and $x = -p$. $|x| = q$ gives $x = +q$ and $x = -q$.
-4. Four real roots.
+### The idea
+$x^2$ and $|x|^2$ are the same. So the second equation is the first one with $|x|$ in the place of x.
 
-**Example:** $x^2 - 5x + 6 = 0$ has roots 2, 3. $x^2 - 5|x| + 6 = 0$ has roots 2, −2, 3, −3.
+### This question, step by step
+1. The first has the positive roots p and q.
+2. So $|x| = p$ or $|x| = q$.
+3. Each gives two numbers: ±p, ±q: **4** real roots, option **(D)**.
 
-**Answer: (D) 4 real roots.**
+### Why not the others
+- **(B) 2**: takes only the old ones. This is the main trap.
+- **(C) 3**: if one root were 0. **(A) 0**: if both were negative: $|x| = -3$ is impossible.
+
+An example: $x^2 - 5x + 6 = 0$: 2 and 3. $x^2 - 5|x| + 6 = 0$: try −2: $4 - 10 + 6 = 0$ ✓. So −3, −2, 2, 3.
+
+As a picture: for x > 0 the curve is the old one. For x < 0 it is its mirror image (even function): a W: it cuts the axis four times ✓.
+
+What if:
+
+| roots of the first | roots with \|x\| |
+|---|---|
+| two positive | 4 |
+| one positive, one negative | 2 |
+| both negative | 0 |
+| one is 0, one positive | 3 |
+
+(If p = q, only 2 different ones; the question means two different roots.)
+
+Whenever letters confuse you: make an example with easy numbers: it answers the question in 20 seconds.
+
+```remember
+|x| = p gives **±p**: twice as many.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-qGA5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The roots of $ax^2 + bx + c = 0$ are real and positive. $a$, $b$ and $c$ are real. Then $ax^2 + b|x| + c = 0$ has'), stem_md = 'The roots of $ax^2 + bx + c = 0$ are real and positive. $a$, $b$ and $c$ are real. Then $ax^2 + b|x| + c = 0$ has
-', solution_md = '**Idea used:** $x^2 = |x|^2$. So the second equation is the first one with $|x|$ in place of $x$.
+', solution_md = '**Answer: (D) 4 real roots.**
 
-1. Let the roots of the first equation be $p$ and $q$, both positive.
-2. Then $|x| = p$ or $|x| = q$.
-3. $|x| = p$ gives $x = +p$ and $x = -p$. $|x| = q$ gives $x = +q$ and $x = -q$.
-4. Four real roots.
+### The idea
+$x^2$ and $|x|^2$ are the same. So the second equation is the first one with $|x|$ in the place of x.
 
-**Example:** $x^2 - 5x + 6 = 0$ has roots 2, 3. $x^2 - 5|x| + 6 = 0$ has roots 2, −2, 3, −3.
+### This question, step by step
+1. The first has the positive roots p and q.
+2. So $|x| = p$ or $|x| = q$.
+3. Each gives two numbers: ±p, ±q: **4** real roots, option **(D)**.
 
-**Answer: (D) 4 real roots.**
+### Why not the others
+- **(B) 2**: takes only the old ones. This is the main trap.
+- **(C) 3**: if one root were 0. **(A) 0**: if both were negative: $|x| = -3$ is impossible.
+
+An example: $x^2 - 5x + 6 = 0$: 2 and 3. $x^2 - 5|x| + 6 = 0$: try −2: $4 - 10 + 6 = 0$ ✓. So −3, −2, 2, 3.
+
+As a picture: for x > 0 the curve is the old one. For x < 0 it is its mirror image (even function): a W: it cuts the axis four times ✓.
+
+What if:
+
+| roots of the first | roots with \|x\| |
+|---|---|
+| two positive | 4 |
+| one positive, one negative | 2 |
+| both negative | 0 |
+| one is 0, one positive | 3 |
+
+(If p = q, only 2 different ones; the question means two different roots.)
+
+Whenever letters confuse you: make an example with easy numbers: it answers the question in 20 seconds.
+
+```remember
+|x| = p gives **±p**: twice as many.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-qGA5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-QGA5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -82020,28 +84018,70 @@ He could not understand the judges awarding her the first prize, because he thou
 neighbouring regions of Tamil Nadu getting more rainfall from the South West monsoon and the neighbouring regions of Kerala having higher summer temperatures.
 
 What can be inferred from this passage?
-', '**Idea used:** find what is the cause and what is the result. "It results in ..." shows this: the gap is the cause; rainfall and temperature are the results.
+', '**Answer: (C) The low terrain of the Palghat Gap has a significant impact on weather patterns in neighbouring parts of Tamil Nadu and Kerala.**
 
-1. (C) says exactly this: the gap affects the weather around it.
-2. (A) turns cause and result around. The passage also says that the reason for the gap is not clear.
-3. (B): the **gap** is low. Nothing is said about the height of the regions near it.
-4. (D) joins two results as if one caused the other. The passage does not say so.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (C).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+### This question, step by step
+1. "It **results in**": on the left the cause: the low gap. On the right the results: more rain in Tamil Nadu, hotter summers in Kerala.
+2. So the low land influences the weather on both sides: **(C)**.
+
+### Why not the others
+- **(A)** result and cause turned round; and the text says that the reason for the gap is **not clear**.
+- **(B)** the main trap: the **gap** is low; about the neighbouring regions nothing is said.
+- **(D)** joins the two results as if one made the other.
+
+Draw a small arrow plan at such texts: gap → rain (TN), gap → heat (Kerala). Then each option is only compared with the arrows.
+
+The geography, for GK too: the Western Ghats stand like a wall before the south-west monsoon: Kerala gets the rain, Tamil Nadu lies in the rain shadow. At Palghat the wall has a door: the rain-bearing wind passes to Coimbatore; in summer the hot dry air of Tamil Nadu flows the other way into Palakkad. The strong wind there drives many wind turbines ✓.
+
+Signal words: *results in* + result; *results from* + cause: just the opposite!
+
+*terrain* = kind of land.
+
+```remember
+A **results in** B: A is the cause.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-qGA6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Palghat Gap (or Palakkad Gap), a region about 30 km wide in the southern part of the Western Ghats in India, is lower than the hilly terrain to its...'), stem_md = 'The Palghat Gap (or Palakkad Gap), a region about 30 km wide in the southern part of the Western Ghats in India, is lower than the hilly terrain to its north and south. The exact reasons for the formation of this gap are not clear. It results in the
 neighbouring regions of Tamil Nadu getting more rainfall from the South West monsoon and the neighbouring regions of Kerala having higher summer temperatures.
 
 What can be inferred from this passage?
-', solution_md = '**Idea used:** find what is the cause and what is the result. "It results in ..." shows this: the gap is the cause; rainfall and temperature are the results.
+', solution_md = '**Answer: (C) The low terrain of the Palghat Gap has a significant impact on weather patterns in neighbouring parts of Tamil Nadu and Kerala.**
 
-1. (C) says exactly this: the gap affects the weather around it.
-2. (A) turns cause and result around. The passage also says that the reason for the gap is not clear.
-3. (B): the **gap** is low. Nothing is said about the height of the regions near it.
-4. (D) joins two results as if one caused the other. The passage does not say so.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (C).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+### This question, step by step
+1. "It **results in**": on the left the cause: the low gap. On the right the results: more rain in Tamil Nadu, hotter summers in Kerala.
+2. So the low land influences the weather on both sides: **(C)**.
+
+### Why not the others
+- **(A)** result and cause turned round; and the text says that the reason for the gap is **not clear**.
+- **(B)** the main trap: the **gap** is low; about the neighbouring regions nothing is said.
+- **(D)** joins the two results as if one made the other.
+
+Draw a small arrow plan at such texts: gap → rain (TN), gap → heat (Kerala). Then each option is only compared with the arrows.
+
+The geography, for GK too: the Western Ghats stand like a wall before the south-west monsoon: Kerala gets the rain, Tamil Nadu lies in the rain shadow. At Palghat the wall has a door: the rain-bearing wind passes to Coimbatore; in summer the hot dry air of Tamil Nadu flows the other way into Palakkad. The strong wind there drives many wind turbines ✓.
+
+Signal words: *results in* + result; *results from* + cause: just the opposite!
+
+*terrain* = kind of land.
+
+```remember
+A **results in** B: A is the cause.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-qGA6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-QGA6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -82067,29 +84107,67 @@ What can be inferred from this passage?
     VALUES (subj, tid, 'Geneticists say that they are very close to confirming the genetic roots of psychiatric illnesses such as depression and schizophrenia, and consequently,...', 'Geneticists say that they are very close to confirming the genetic roots of psychiatric illnesses such as depression and schizophrenia, and consequently, that doctors will be able to eradicate these diseases through early identification and gene therapy.
 
 On which of the following assumptions does the statement above rely?
-', '**Idea used:** an assumption is something the speaker takes as true without saying it. Test: if it were false, the argument would fall.
+', '**Answer: (B) Certain psychiatric illnesses have a genetic basis.**
 
-1. The plan is to cure these illnesses with gene therapy. If they had **no** genetic basis, this could not work. So (B) is needed.
-2. (A): the statement speaks of the future ("will be able"), so strategies are not needed now.
-3. (C) "all human diseases" and (D) "the only relevant field" are far stronger than what is needed.
+### The idea
+An **assumption** is the floor under an argument: not mentioned, but without it everything falls. Test: say the **opposite** of the option. Does the argument break?
 
-**Exam tip:** options with *all*, *only*, *never* are usually too strong.
+### This question, step by step
+1. Claim: these illnesses can be beaten by gene therapy.
+2. Suppose they had **no** genetic basis: then gene therapy would be useless: the claim falls. So this is needed: option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** "now available": the text says *will be able*: future. The opposite does not hurt.
+- **(C)** **all** human diseases: only two are spoken of: too much. This is the main trap: it contains (B), but goes far beyond.
+- **(D)** the **only** field: not needed.
+
+Words like *all, only, never, always* make an option heavy: mostly it is wrong. The right assumption is usually modest: "certain", "some", "may".
+
+Assumption and inference are two directions:
+
+- assumption: what stands **before** the argument
+- inference: what comes **after** it
+
+An everyday one: "Take an umbrella, it is cloudy." Assumption: clouds may bring rain. If clouds never brought rain, the advice would be silly ✓.
+
+*eradicate*: *radix* = root: tear out by the root: like smallpox. *psychiatric*: of the mind.
+
+```remember
+Turn it round: if the argument **falls**, it was the assumption.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s1-qGA7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Geneticists say that they are very close to confirming the genetic roots of psychiatric illnesses such as depression and schizophrenia, and consequently,...'), stem_md = 'Geneticists say that they are very close to confirming the genetic roots of psychiatric illnesses such as depression and schizophrenia, and consequently, that doctors will be able to eradicate these diseases through early identification and gene therapy.
 
 On which of the following assumptions does the statement above rely?
-', solution_md = '**Idea used:** an assumption is something the speaker takes as true without saying it. Test: if it were false, the argument would fall.
+', solution_md = '**Answer: (B) Certain psychiatric illnesses have a genetic basis.**
 
-1. The plan is to cure these illnesses with gene therapy. If they had **no** genetic basis, this could not work. So (B) is needed.
-2. (A): the statement speaks of the future ("will be able"), so strategies are not needed now.
-3. (C) "all human diseases" and (D) "the only relevant field" are far stronger than what is needed.
+### The idea
+An **assumption** is the floor under an argument: not mentioned, but without it everything falls. Test: say the **opposite** of the option. Does the argument break?
 
-**Exam tip:** options with *all*, *only*, *never* are usually too strong.
+### This question, step by step
+1. Claim: these illnesses can be beaten by gene therapy.
+2. Suppose they had **no** genetic basis: then gene therapy would be useless: the claim falls. So this is needed: option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** "now available": the text says *will be able*: future. The opposite does not hurt.
+- **(C)** **all** human diseases: only two are spoken of: too much. This is the main trap: it contains (B), but goes far beyond.
+- **(D)** the **only** field: not needed.
+
+Words like *all, only, never, always* make an option heavy: mostly it is wrong. The right assumption is usually modest: "certain", "some", "may".
+
+Assumption and inference are two directions:
+
+- assumption: what stands **before** the argument
+- inference: what comes **after** it
+
+An everyday one: "Take an umbrella, it is cloudy." Assumption: clouds may bring rain. If clouds never brought rain, the advice would be silly ✓.
+
+*eradicate*: *radix* = root: tear out by the root: like smallpox. *psychiatric*: of the mind.
+
+```remember
+Turn it round: if the argument **falls**, it was the assumption.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-qGA7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-QGA7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -82114,30 +84192,64 @@ On which of the following assumptions does the statement above rely?
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Round-trip tickets to a tourist destination are eligible for a discount of 10% on the total fare. In addition, groups of 4 or more get a discount of 5% on...', 'Round-trip tickets to a tourist destination are eligible for a discount of 10% on the total fare. In addition, groups of 4 or more get a discount of 5% on the total fare. If the one way single person fare is Rs 100, a group of 5 tourists purchasing
 round-trip tickets will be charged Rs _________.
-', '**Idea used:** both discounts are on the **total fare**, so the two percentages simply add.
+', '**Answer: (C) 850.**
 
-1. Total fare: 5 persons × 2 ways × Rs 100 = Rs 1000.
-2. Round-trip discount: 10% of 1000 = Rs 100.
-3. Group discount: 5% of 1000 = Rs 50.
-4. Charge: $1000 - 100 - 50 =$ Rs 850.
+### The idea
+Two discounts: are they taken one after the other, or both from the same amount? Here it is written twice: "on the **total fare**". So both from the full price: they may be added: 15%.
 
-**Trap:** (D) 855 takes the 5% on the reduced fare of 900. The question says "on the total fare" both times.
+### This question, step by step
+1. Total: $5\times2\times100 = 1000$.
+2. 10% = 100, 5% = 50.
+3. $1000 - 150 = $ **850**, option **(C)**.
 
-**Answer: Rs 850.**
+### Why not the others
+- **(D) 855** takes the 5% from the reduced 900. This is the main trap: right for discounts "one after the other", as in a shop.
+- **(A) 425** only one way. **(B) 800** no.
+
+*Round trip* = there and back: factor 2: forgotten by many.
+
+One after the other: 10% and 5%: $0.9\times0.95 = 0.855$: 14.5%. In general: $a + b - \dfrac{ab}{100}$. The order does not matter.
+
+Example from life: "50% + 20% off" in a shop is not 70% but 60%: $0.5\times0.8 = 0.4$.
+
+And up and down: +10%, then −10%: $1.1\times0.9 = 0.99$: 1% less than at the start.
+
+Does the group of 5 fulfil the condition "4 or more"? Yes ✓: check it always.
+
+```remember
+Same base: **add**. One after the other: **multiply**.
+```
 ', 'READY', 'NAT', 850, 850, 2, 'OFFICIAL_KEY', 'gate2014-s1-qGA8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Round-trip tickets to a tourist destination are eligible for a discount of 10% on the total fare. In addition, groups of 4 or more get a discount of 5% on...'), stem_md = 'Round-trip tickets to a tourist destination are eligible for a discount of 10% on the total fare. In addition, groups of 4 or more get a discount of 5% on the total fare. If the one way single person fare is Rs 100, a group of 5 tourists purchasing
 round-trip tickets will be charged Rs _________.
-', solution_md = '**Idea used:** both discounts are on the **total fare**, so the two percentages simply add.
+', solution_md = '**Answer: (C) 850.**
 
-1. Total fare: 5 persons × 2 ways × Rs 100 = Rs 1000.
-2. Round-trip discount: 10% of 1000 = Rs 100.
-3. Group discount: 5% of 1000 = Rs 50.
-4. Charge: $1000 - 100 - 50 =$ Rs 850.
+### The idea
+Two discounts: are they taken one after the other, or both from the same amount? Here it is written twice: "on the **total fare**". So both from the full price: they may be added: 15%.
 
-**Trap:** (D) 855 takes the 5% on the reduced fare of 900. The question says "on the total fare" both times.
+### This question, step by step
+1. Total: $5\times2\times100 = 1000$.
+2. 10% = 100, 5% = 50.
+3. $1000 - 150 = $ **850**, option **(C)**.
 
-**Answer: Rs 850.**
+### Why not the others
+- **(D) 855** takes the 5% from the reduced 900. This is the main trap: right for discounts "one after the other", as in a shop.
+- **(A) 425** only one way. **(B) 800** no.
+
+*Round trip* = there and back: factor 2: forgotten by many.
+
+One after the other: 10% and 5%: $0.9\times0.95 = 0.855$: 14.5%. In general: $a + b - \dfrac{ab}{100}$. The order does not matter.
+
+Example from life: "50% + 20% off" in a shop is not 70% but 60%: $0.5\times0.8 = 0.4$.
+
+And up and down: +10%, then −10%: $1.1\times0.9 = 0.99$: 1% less than at the start.
+
+Does the group of 5 fulfil the condition "4 or more"? Yes ✓: check it always.
+
+```remember
+Same base: **add**. One after the other: **multiply**.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 850, nat_max = 850, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-qGA8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-QGA8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -82168,16 +84280,33 @@ round-trip tickets will be charged Rs _________.
 | Own vehicle: Scooter | 30 | 20 |
 | Own vehicle: Both | 60 | 46 |
 | Do not own vehicle | 20 | 50 |
-', '**Idea used:** a person without a scooter either has only a car or has no vehicle. "Both" includes a scooter, so leave it out.
+', '**Answer: (C) 48.**
 
-1. Only a car: $40 + 34 = 74$.
-2. No vehicle: $20 + 50 = 70$.
-3. Total without a scooter: $74 + 70 = 144$.
-4. Percentage: $\dfrac{144}{300} \times 100 = 48\%$.
+### The idea
+Who does **not** own a scooter? Those with only a car, and those with nothing. "Both" means car and scooter: out.
 
-**Trap:** (A) counts only the people with no vehicle, and (B) only the people with a car.
+### This question, step by step
+1. Only car: $40 + 34 = 74$.
+2. Nothing: $20 + 50 = 70$.
+3. 144 of 300: $\dfrac{144}{3} = $ **48%**, option **(C)**.
 
-**Answer: 48%.**
+### Why not the others
+- **(A) 23.3** only those with nothing. This is the main trap.
+- **(B) 24.7** only the car owners. **(D) 52** those who **do** own a scooter: $30 + 20 + 60 + 46 = 156$.
+
+48 + 52 = 100 ✓: so the opposite can serve as a check: count both.
+
+Is the total right? $40 + 30 + 60 + 20 = 150$ men, $34 + 20 + 46 + 50 = 150$ women: 300 ✓. Always add up the table: so one sees whether the groups are separate. If "Car" also contained the "Both", the sum would be larger than 300.
+
+A picture: two circles (car, scooter) that overlap. Outside the scooter circle lie: the car part without the overlap, and the outside.
+
+÷ 300 × 100 = ÷ 3: choose the easy way.
+
+By sex: men without scooter: 60 of 150: 40%; women 84: 56%.
+
+```remember
+Not scooter = **car only + none**.
+```
 ', 'READY', 'NAT', 48, 48, 2, 'OFFICIAL_KEY', 'gate2014-s1-qGA9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a survey, 300 respondents were asked whether they own a vehicle or not. If yes, they were further asked to mention whether they own a car or scooter or...'), stem_md = 'In a survey, 300 respondents were asked whether they own a vehicle or not. If yes, they were further asked to mention whether they own a car or scooter or both. Their responses are tabulated below. What percent of respondents do not own a scooter?
@@ -82188,16 +84317,33 @@ round-trip tickets will be charged Rs _________.
 | Own vehicle: Scooter | 30 | 20 |
 | Own vehicle: Both | 60 | 46 |
 | Do not own vehicle | 20 | 50 |
-', solution_md = '**Idea used:** a person without a scooter either has only a car or has no vehicle. "Both" includes a scooter, so leave it out.
+', solution_md = '**Answer: (C) 48.**
 
-1. Only a car: $40 + 34 = 74$.
-2. No vehicle: $20 + 50 = 70$.
-3. Total without a scooter: $74 + 70 = 144$.
-4. Percentage: $\dfrac{144}{300} \times 100 = 48\%$.
+### The idea
+Who does **not** own a scooter? Those with only a car, and those with nothing. "Both" means car and scooter: out.
 
-**Trap:** (A) counts only the people with no vehicle, and (B) only the people with a car.
+### This question, step by step
+1. Only car: $40 + 34 = 74$.
+2. Nothing: $20 + 50 = 70$.
+3. 144 of 300: $\dfrac{144}{3} = $ **48%**, option **(C)**.
 
-**Answer: 48%.**
+### Why not the others
+- **(A) 23.3** only those with nothing. This is the main trap.
+- **(B) 24.7** only the car owners. **(D) 52** those who **do** own a scooter: $30 + 20 + 60 + 46 = 156$.
+
+48 + 52 = 100 ✓: so the opposite can serve as a check: count both.
+
+Is the total right? $40 + 30 + 60 + 20 = 150$ men, $34 + 20 + 46 + 50 = 150$ women: 300 ✓. Always add up the table: so one sees whether the groups are separate. If "Car" also contained the "Both", the sum would be larger than 300.
+
+A picture: two circles (car, scooter) that overlap. Outside the scooter circle lie: the car part without the overlap, and the outside.
+
+÷ 300 × 100 = ÷ 3: choose the easy way.
+
+By sex: men without scooter: 60 of 150: 40%; women 84: 56%.
+
+```remember
+Not scooter = **car only + none**.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 48, nat_max = 48, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-qGA9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-QGA9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -82221,27 +84367,71 @@ round-trip tickets will be charged Rs _________.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'When a point inside of a tetrahedron (a solid with four triangular surfaces) is connected by straight lines to its corners, how many (new) internal planes...', 'When a point inside of a tetrahedron (a solid with four triangular surfaces) is connected by straight lines to its corners, how many (new) internal planes are created with these lines? _____________
-', '**Idea used:** a plane is fixed by two lines that meet. All the new lines meet at the inside point. So count the pairs of lines.
+', '**Answer: (C) 6.**
 
-1. A tetrahedron has 4 corners, so there are 4 new lines.
-2. Each pair of lines makes one plane (it passes through the point and one edge of the solid).
-3. Pairs of 4 lines: $\dfrac{4 \times 3}{2} = 6$.
+### The idea
+A plane is fixed by two lines that meet. All new lines meet in the inner point. So each **pair** of new lines gives one plane.
 
-**Check:** a tetrahedron has 6 edges, and each new plane contains one edge.
+### This question, step by step
+1. A tetrahedron has 4 corners: 4 new lines.
+2. Pairs: $\dfrac{4\times3}{2} = $ **6**, option **(C)**.
 
-**Answer: 6.**
+### Why not the others
+- **(B) 4** the number of lines (or of faces). This is the main trap.
+- **(A) 3** and **(D) 8** no.
+
+Another way: each new plane contains the inner point and one **edge** of the solid. Edges: 6 ✓.
+
+See it before you: a milk packet in the shape of a tetrahedron. From a point in the middle to each edge a sheet of paper: 6 sheets. They divide the solid into 4 smaller ones, one on each face.
+
+Do two of these planes fall together? Only if two opposite edges and the point lay in one plane: not for an inner point ✓.
+
+Pairs come everywhere: n people shake hands: $\dfrac{n(n-1)}{2}$: 4 people: 6 handshakes. 10 teams, each against each: 45 matches.
+
+| solid | corners | edges | faces |
+|---|---|---|---|
+| tetrahedron | 4 | 6 | 4 |
+| cube | 8 | 12 | 6 |
+
+Euler: corners − edges + faces = 2 ✓.
+
+```remember
+Pairs of n things: **n(n − 1)/2**.
+```
 ', 'READY', 'NAT', 6, 6, 3, 'OFFICIAL_KEY', 'gate2014-s1-qGA10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'When a point inside of a tetrahedron (a solid with four triangular surfaces) is connected by straight lines to its corners, how many (new) internal planes...'), stem_md = 'When a point inside of a tetrahedron (a solid with four triangular surfaces) is connected by straight lines to its corners, how many (new) internal planes are created with these lines? _____________
-', solution_md = '**Idea used:** a plane is fixed by two lines that meet. All the new lines meet at the inside point. So count the pairs of lines.
+', solution_md = '**Answer: (C) 6.**
 
-1. A tetrahedron has 4 corners, so there are 4 new lines.
-2. Each pair of lines makes one plane (it passes through the point and one edge of the solid).
-3. Pairs of 4 lines: $\dfrac{4 \times 3}{2} = 6$.
+### The idea
+A plane is fixed by two lines that meet. All new lines meet in the inner point. So each **pair** of new lines gives one plane.
 
-**Check:** a tetrahedron has 6 edges, and each new plane contains one edge.
+### This question, step by step
+1. A tetrahedron has 4 corners: 4 new lines.
+2. Pairs: $\dfrac{4\times3}{2} = $ **6**, option **(C)**.
 
-**Answer: 6.**
+### Why not the others
+- **(B) 4** the number of lines (or of faces). This is the main trap.
+- **(A) 3** and **(D) 8** no.
+
+Another way: each new plane contains the inner point and one **edge** of the solid. Edges: 6 ✓.
+
+See it before you: a milk packet in the shape of a tetrahedron. From a point in the middle to each edge a sheet of paper: 6 sheets. They divide the solid into 4 smaller ones, one on each face.
+
+Do two of these planes fall together? Only if two opposite edges and the point lay in one plane: not for an inner point ✓.
+
+Pairs come everywhere: n people shake hands: $\dfrac{n(n-1)}{2}$: 4 people: 6 handshakes. 10 teams, each against each: 45 matches.
+
+| solid | corners | edges | faces |
+|---|---|---|---|
+| tetrahedron | 4 | 6 | 4 |
+| cube | 8 | 12 | 6 |
+
+Euler: corners − edges + faces = 2 ✓.
+
+```remember
+Pairs of n things: **n(n − 1)/2**.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 6, nat_max = 6, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s1-qGA10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S1-QGA10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84275,23 +86465,77 @@ Conversion: write "when does it **turn over**?" That is T.
     VALUES (subj, tid, 'Choose the most appropriate phrase from the options given below to complete the following sentence. India is a post-colonial country because', 'Choose the most appropriate phrase from the options given below to complete the following sentence.
 
 India is a post-colonial country because
-', '**Idea used:** *post* = after. *Post-colonial* = after the time of being a colony.
+', '**Answer: (A) it was a former British colony.**
 
-1. India was ruled by the British and then became free. So it is a country "after colonial rule".
-2. (B), (C) and (D) use words like colony and freedom, but they do not explain "post-colonial".
+### The idea
+**Post** = after: **post**pone (put after = later), **post**graduate (after the degree), **post**-mortem (after death), P.S. = postscript (written after).
 
-**Answer: (A).**
+### This question, step by step
+1. *Post-colonial* = after the time as a colony.
+2. India was a British colony till 1947. Option **(A)**.
+
+### Why not the others
+- **(C)** follows no colonial practices: sounds logical, but the word says **when**, not **how**. This is the main trap. (And in fact many practices stayed: courts, railways, exams.)
+- **(B)** and **(D)** play with the words *colony* and *freedom*.
+
+Time prefixes:
+
+| | | |
+|---|---|---|
+| pre, ante | before | prepaid, a.m. = ante meridiem |
+| post | after | postpaid, p.m. = post meridiem |
+| ex | former | ex-minister |
+| neo | new | neo-colonial |
+
+*Neo*-colonial: a country is free on paper, but others rule it by money.
+
+*former* = earlier. The *former* and the *latter*: the first and the second of two.
+
+Not every *post* is "after": post office, lamp post, to post a letter come from another word (*positum* = placed).
+
+A useful sentence: "The meeting was **postponed**, not **preponed**" (*prepone* is Indian English, but now in the dictionaries).
+
+```remember
+post = **after**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2014-s2-qGA1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Choose the most appropriate phrase from the options given below to complete the following sentence. India is a post-colonial country because'), stem_md = 'Choose the most appropriate phrase from the options given below to complete the following sentence.
 
 India is a post-colonial country because
-', solution_md = '**Idea used:** *post* = after. *Post-colonial* = after the time of being a colony.
+', solution_md = '**Answer: (A) it was a former British colony.**
 
-1. India was ruled by the British and then became free. So it is a country "after colonial rule".
-2. (B), (C) and (D) use words like colony and freedom, but they do not explain "post-colonial".
+### The idea
+**Post** = after: **post**pone (put after = later), **post**graduate (after the degree), **post**-mortem (after death), P.S. = postscript (written after).
 
-**Answer: (A).**
+### This question, step by step
+1. *Post-colonial* = after the time as a colony.
+2. India was a British colony till 1947. Option **(A)**.
+
+### Why not the others
+- **(C)** follows no colonial practices: sounds logical, but the word says **when**, not **how**. This is the main trap. (And in fact many practices stayed: courts, railways, exams.)
+- **(B)** and **(D)** play with the words *colony* and *freedom*.
+
+Time prefixes:
+
+| | | |
+|---|---|---|
+| pre, ante | before | prepaid, a.m. = ante meridiem |
+| post | after | postpaid, p.m. = post meridiem |
+| ex | former | ex-minister |
+| neo | new | neo-colonial |
+
+*Neo*-colonial: a country is free on paper, but others rule it by money.
+
+*former* = earlier. The *former* and the *latter*: the first and the second of two.
+
+Not every *post* is "after": post office, lamp post, to post a letter come from another word (*positum* = placed).
+
+A useful sentence: "The meeting was **postponed**, not **preponed**" (*prepone* is Indian English, but now in the dictionaries).
+
+```remember
+post = **after**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-qGA1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-QGA1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84315,25 +86559,67 @@ India is a post-colonial country because
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Who was coming to see us this evening?', 'Who ___________ was coming to see us this evening?
-', '**Idea used:** a question starts with question word + helping verb + subject + verb: "Who **did you say** ...?"
+', '**Answer: (B) did you say.**
 
-1. "Who did you say was coming?" is the question form of "You said that X was coming."
-2. (A) has no question form.
-3. (C): *that* must be left out when the question word (*who*) is the subject of the second part ("who ... was coming").
-4. (D) *had said* (past perfect) is not needed; there is no earlier past.
+### The idea
+A question in English: question word + helping verb + subject + verb: "What **did you** eat?" Here a small question is put inside: "Who … was coming?" with "did you say" in the middle.
 
-**Answer: (B) did you say.**
+### This question, step by step
+1. Statement: "You said (that) X was coming."
+2. Ask for X: "Who **did you say** was coming?" Option **(B)**.
+
+### Why not the others
+- **(C)** did you say **that** was coming: if the question word is the subject of the second part, *that* must go. This is the main trap: with an object it may stay: "Who did you say (that) you met?"
+- **(A)** who you said: no question form.
+- **(D)** had you said: no reason for an earlier past.
+
+More of this kind:
+
+- "What do you think **is** wrong?"
+- "Who do you believe **will win**?"
+- "Where did he say **he lived**?" (not: did he live)
+
+Note: only the first part takes the question order; the second stays as in a statement: wrong: "What do you think is he doing?" Right: "What do you think he **is** doing?"
+
+*was coming*: the past of a plan: "is coming" moved one step back after *said*.
+
+*who* or *whom*? He **was coming**: subject: *who* ✓.
+
+```remember
+Who **did you say** + verb, without *that*.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-qGA2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Who was coming to see us this evening?'), stem_md = 'Who ___________ was coming to see us this evening?
-', solution_md = '**Idea used:** a question starts with question word + helping verb + subject + verb: "Who **did you say** ...?"
+', solution_md = '**Answer: (B) did you say.**
 
-1. "Who did you say was coming?" is the question form of "You said that X was coming."
-2. (A) has no question form.
-3. (C): *that* must be left out when the question word (*who*) is the subject of the second part ("who ... was coming").
-4. (D) *had said* (past perfect) is not needed; there is no earlier past.
+### The idea
+A question in English: question word + helping verb + subject + verb: "What **did you** eat?" Here a small question is put inside: "Who … was coming?" with "did you say" in the middle.
 
-**Answer: (B) did you say.**
+### This question, step by step
+1. Statement: "You said (that) X was coming."
+2. Ask for X: "Who **did you say** was coming?" Option **(B)**.
+
+### Why not the others
+- **(C)** did you say **that** was coming: if the question word is the subject of the second part, *that* must go. This is the main trap: with an object it may stay: "Who did you say (that) you met?"
+- **(A)** who you said: no question form.
+- **(D)** had you said: no reason for an earlier past.
+
+More of this kind:
+
+- "What do you think **is** wrong?"
+- "Who do you believe **will win**?"
+- "Where did he say **he lived**?" (not: did he live)
+
+Note: only the first part takes the question order; the second stays as in a statement: wrong: "What do you think is he doing?" Right: "What do you think he **is** doing?"
+
+*was coming*: the past of a plan: "is coming" moved one step back after *said*.
+
+*who* or *whom*? He **was coming**: subject: *who* ✓.
+
+```remember
+Who **did you say** + verb, without *that*.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-qGA2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-QGA2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84364,12 +86650,31 @@ India is a post-colonial country because
 | 2) distort | Q) soak completely |
 | 3) saturate | R) use |
 | 4) utilize | S) destroy utterly |
-', '**Idea used:** start with the easiest pair and cross out options.
+', '**Answer: (A) 1:S, 2:P, 3:Q, 4:R.**
 
-1. *Utilize* = use: 4:R. Only (A) has this.
-2. Check: *eradicate* = destroy completely (eradicate a disease): 1:S. *Distort* = twist, misrepresent (distort the facts): 2:P. *Saturate* = soak completely: 3:Q.
+### The idea
+In matching questions begin with the pair you are surest of. One pair is often enough.
 
-**Answer: (A).**
+### This question, step by step
+1. Easiest: *utilize* = use: 4 : R. Only (A) has it. Done: option **(A)**.
+2. Check: 1 eradicate = destroy completely: S ✓. 2 distort = twist, tell wrongly: P ✓. 3 saturate = soak full: Q ✓.
+
+### Why not the others
+- **(D)** has the first two right, then exchanges 3 and 4. This is the main trap for those who test only 1 and 2.
+- **(B)** and **(C)** shift all.
+
+The words, by their roots:
+
+- **e-radic-ate**: *radix* = root (radish!): pull out with the root. "Polio was eradicated from India."
+- **dis-tort**: *tort* = twist (torque, torture, tortoise with its twisted feet): twist away from the truth. In electronics: a **distorted** wave. "The newspaper distorted his words."
+- **satur-ate**: *satis* = enough (satisfy): fill until no more fits in. A saturated solution, a saturated iron core: no more flux fits in ✓. "Saturated fat."
+- **utilize**: *uti* = use (utility, utensil).
+
+As an electrical engineer you know two of them already: distortion and saturation: they mean the same in ordinary life.
+
+```remember
+Begin with the **surest** pair.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2014-s2-qGA3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match the columns. | Column 1 | Column 2 | |---|---| | 1) eradicate | P) misrepresent | | 2) distort | Q) soak completely | | 3) saturate | R) use | | 4)...'), stem_md = 'Match the columns.
@@ -84380,12 +86685,31 @@ India is a post-colonial country because
 | 2) distort | Q) soak completely |
 | 3) saturate | R) use |
 | 4) utilize | S) destroy utterly |
-', solution_md = '**Idea used:** start with the easiest pair and cross out options.
+', solution_md = '**Answer: (A) 1:S, 2:P, 3:Q, 4:R.**
 
-1. *Utilize* = use: 4:R. Only (A) has this.
-2. Check: *eradicate* = destroy completely (eradicate a disease): 1:S. *Distort* = twist, misrepresent (distort the facts): 2:P. *Saturate* = soak completely: 3:Q.
+### The idea
+In matching questions begin with the pair you are surest of. One pair is often enough.
 
-**Answer: (A).**
+### This question, step by step
+1. Easiest: *utilize* = use: 4 : R. Only (A) has it. Done: option **(A)**.
+2. Check: 1 eradicate = destroy completely: S ✓. 2 distort = twist, tell wrongly: P ✓. 3 saturate = soak full: Q ✓.
+
+### Why not the others
+- **(D)** has the first two right, then exchanges 3 and 4. This is the main trap for those who test only 1 and 2.
+- **(B)** and **(C)** shift all.
+
+The words, by their roots:
+
+- **e-radic-ate**: *radix* = root (radish!): pull out with the root. "Polio was eradicated from India."
+- **dis-tort**: *tort* = twist (torque, torture, tortoise with its twisted feet): twist away from the truth. In electronics: a **distorted** wave. "The newspaper distorted his words."
+- **satur-ate**: *satis* = enough (satisfy): fill until no more fits in. A saturated solution, a saturated iron core: no more flux fits in ✓. "Saturated fat."
+- **utilize**: *uti* = use (utility, utensil).
+
+As an electrical engineer you know two of them already: distortion and saturation: they mean the same in ordinary life.
+
+```remember
+Begin with the **surest** pair.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-qGA3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-QGA3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84409,21 +86733,69 @@ India is a post-colonial country because
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'What is the average of all multiples of 10 from 2 to 198?', 'What is the average of all multiples of 10 from 2 to 198?
-', '**Idea used:** for equally spaced numbers, average = (first + last) ÷ 2.
+', '**Answer: (B) 100.**
 
-1. Multiples of 10 between 2 and 198: 10, 20, ..., 190.
-2. Average: $\dfrac{10 + 190}{2} = 100$.
+### The idea
+Numbers with equal steps lie evenly round their middle. The first and the last balance each other, the second and the last but one too. So the average is the **middle** of first and last.
 
-**Answer: (B) 100.**
+### This question, step by step
+1. Multiples of 10 between 2 and 198: from 10 to 190.
+2. $\dfrac{10 + 190}{2} = $ **100**, option **(B)**.
+
+### Why not the others
+- **(C) 110** begins with 20 or ends with 200. This is the main trap: 200 is above 198.
+- **(A)** and **(D)** no.
+
+A curious point: (2 + 198)/2 = 100 as well: by chance the same, because the limits lie evenly round 100.
+
+How many are there? $\dfrac{190 - 10}{10} + 1 = 19$: do not forget the + 1. Sum: $19\times100 = 1900$ ✓.
+
+Young Gauss had to add 1 to 100 at school: he saw: 1 + 100 = 101, 2 + 99 = 101 … 50 pairs: 5050.
+
+Other cases:
+
+- average of the first n numbers: $\dfrac{n+1}{2}$
+- of the first n even numbers: n + 1
+- of the first n odd numbers: n
+
+If the steps are not equal (1, 2, 4, 8), the trick does not work.
+
+```remember
+Equal steps: **(first + last)/2**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2014-s2-qGA4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'What is the average of all multiples of 10 from 2 to 198?'), stem_md = 'What is the average of all multiples of 10 from 2 to 198?
-', solution_md = '**Idea used:** for equally spaced numbers, average = (first + last) ÷ 2.
+', solution_md = '**Answer: (B) 100.**
 
-1. Multiples of 10 between 2 and 198: 10, 20, ..., 190.
-2. Average: $\dfrac{10 + 190}{2} = 100$.
+### The idea
+Numbers with equal steps lie evenly round their middle. The first and the last balance each other, the second and the last but one too. So the average is the **middle** of first and last.
 
-**Answer: (B) 100.**
+### This question, step by step
+1. Multiples of 10 between 2 and 198: from 10 to 190.
+2. $\dfrac{10 + 190}{2} = $ **100**, option **(B)**.
+
+### Why not the others
+- **(C) 110** begins with 20 or ends with 200. This is the main trap: 200 is above 198.
+- **(A)** and **(D)** no.
+
+A curious point: (2 + 198)/2 = 100 as well: by chance the same, because the limits lie evenly round 100.
+
+How many are there? $\dfrac{190 - 10}{10} + 1 = 19$: do not forget the + 1. Sum: $19\times100 = 1900$ ✓.
+
+Young Gauss had to add 1 to 100 at school: he saw: 1 + 100 = 101, 2 + 99 = 101 … 50 pairs: 5050.
+
+Other cases:
+
+- average of the first n numbers: $\dfrac{n+1}{2}$
+- of the first n even numbers: n + 1
+- of the first n odd numbers: n
+
+If the steps are not equal (1, 2, 4, 8), the trick does not work.
+
+```remember
+Equal steps: **(first + last)/2**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-qGA4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-QGA4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84447,31 +86819,63 @@ India is a post-colonial country because
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The value of $\sqrt{12 + \sqrt{12 + \sqrt{12 + \dots}}}$ is', 'The value of $\sqrt{12 + \sqrt{12 + \sqrt{12 + \dots}}}$ is
-', '**Idea used:** the chain never ends, so the part under the first root is again the same number.
+', '**Answer: (C) 4.000.**
 
-1. Let the value be $x$. Then $x = \sqrt{12 + x}$.
-2. Square: $x^2 = 12 + x$, or $x^2 - x - 12 = 0$.
-3. $(x - 4)(x + 3) = 0$. A root is positive, so $x = 4$.
+### The idea
+The chain never ends. So what stands under the first root is again … the whole chain. Call it x: then x appears inside itself.
 
-**Shortcut:** 12 = 4 × 3 (two numbers next to each other): the answer with a + sign is the larger one, 4.
+### This question, step by step
+1. $x = \sqrt{12 + x}$.
+2. $x^2 - x - 12 = 0$: $(x - 4)(x + 3) = 0$.
+3. A root is positive: $x = $ **4**, option **(C)**.
 
-**Trap:** (A) 3.464 is only $\sqrt{12}$.
+### Why not the others
+- **(A) 3.464** is only $\sqrt{12}$: the chain cut after the first link. This is the main trap.
+- **(B) 3.932** cut after the second: $\sqrt{12 + 3.464}$. **(D)** no.
 
-**Answer: (C) 4.000.**
+So one sees how it creeps to its goal: 3.464, 3.932, 3.991, 3.999 … → 4 ✓.
+
+Test: $\sqrt{12 + 4} = \sqrt{16} = 4$ ✓: it reproduces itself.
+
+The shortcut: 12 = 3 × 4: two neighbours: with + the **larger** one: 4. With − ($\sqrt{12 - \sqrt{12 - \ldots}}$) the smaller: 3. So $\sqrt{6 + \sqrt{6 + \ldots}} = 3$, $\sqrt{20 + \ldots} = 5$, $\sqrt{30 + \ldots} = 6$.
+
+In electricity: the endless ladder of resistors: "add one more link and nothing changes": R = r + (r ∥ R): the same trick ✓.
+
+With multiplication: $\sqrt{12\sqrt{12\ldots}} = 12$.
+
+```remember
+Endless chain: **x inside itself**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-qGA5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The value of $\sqrt{12 + \sqrt{12 + \sqrt{12 + \dots}}}$ is'), stem_md = 'The value of $\sqrt{12 + \sqrt{12 + \sqrt{12 + \dots}}}$ is
-', solution_md = '**Idea used:** the chain never ends, so the part under the first root is again the same number.
+', solution_md = '**Answer: (C) 4.000.**
 
-1. Let the value be $x$. Then $x = \sqrt{12 + x}$.
-2. Square: $x^2 = 12 + x$, or $x^2 - x - 12 = 0$.
-3. $(x - 4)(x + 3) = 0$. A root is positive, so $x = 4$.
+### The idea
+The chain never ends. So what stands under the first root is again … the whole chain. Call it x: then x appears inside itself.
 
-**Shortcut:** 12 = 4 × 3 (two numbers next to each other): the answer with a + sign is the larger one, 4.
+### This question, step by step
+1. $x = \sqrt{12 + x}$.
+2. $x^2 - x - 12 = 0$: $(x - 4)(x + 3) = 0$.
+3. A root is positive: $x = $ **4**, option **(C)**.
 
-**Trap:** (A) 3.464 is only $\sqrt{12}$.
+### Why not the others
+- **(A) 3.464** is only $\sqrt{12}$: the chain cut after the first link. This is the main trap.
+- **(B) 3.932** cut after the second: $\sqrt{12 + 3.464}$. **(D)** no.
 
-**Answer: (C) 4.000.**
+So one sees how it creeps to its goal: 3.464, 3.932, 3.991, 3.999 … → 4 ✓.
+
+Test: $\sqrt{12 + 4} = \sqrt{16} = 4$ ✓: it reproduces itself.
+
+The shortcut: 12 = 3 × 4: two neighbours: with + the **larger** one: 4. With − ($\sqrt{12 - \sqrt{12 - \ldots}}$) the smaller: 3. So $\sqrt{6 + \sqrt{6 + \ldots}} = 3$, $\sqrt{20 + \ldots} = 5$, $\sqrt{30 + \ldots} = 6$.
+
+In electricity: the endless ladder of resistors: "add one more link and nothing changes": R = r + (r ∥ R): the same trick ✓.
+
+With multiplication: $\sqrt{12\sqrt{12\ldots}} = 12$.
+
+```remember
+Endless chain: **x inside itself**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-qGA5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-QGA5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84496,26 +86900,72 @@ India is a post-colonial country because
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The old city of Koenigsberg, which had a German majority population before World War 2, is now called Kaliningrad. After the events of the war, Kaliningrad...', 'The old city of Koenigsberg, which had a German majority population before World War 2, is now called Kaliningrad. After the events of the war, Kaliningrad is now a Russian territory and has a predominantly Russian population. It is bordered by the Baltic
 Sea on the north and the countries of Poland to the south and west and Lithuania to the east respectively. Which of the statements below can be inferred from this passage?
-', '**Idea used:** *contiguous* = touching, sharing a border. Go round the borders in the passage.
+', '**Answer: (B) Kaliningrad is a part of Russia despite it not being contiguous with the rest of Russia.**
 
-1. North: sea. South and west: Poland. East: Lithuania. No side touches Russia. Yet it is Russian territory. So (B) follows.
-2. (A) is wrong: the majority was German before the war.
-3. (C): the passage does not say why this name was chosen.
-4. (D): the passage says nothing about routes (one can also go by sea).
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (B).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+The key word is **contiguous** = touching, with a common border.
+
+### This question, step by step
+1. Borders: north: sea; south and west: Poland; east: Lithuania. Russia is nowhere.
+2. Yet it is Russian territory. So it belongs to Russia **without touching** the rest: **(B)**.
+
+### Why not the others
+- **(A)** before the war the majority was German ✗.
+- **(C)** why this name was chosen is not said ✗.
+- **(D)** routes are not mentioned; one can go by sea. This is the main trap: with a map in mind it sounds right, but it is outside the text.
+
+So in inference questions leave your own knowledge at home: only the text counts.
+
+Such a separate piece of a country is called an **exclave**. Alaska is another: between it and the rest of the USA lies Canada. India and Bangladesh had more than 160 such small pieces until the exchange of 2015: useful for GK.
+
+Königsberg is also famous in mathematics: the riddle of its **seven bridges**: can one cross each just once? Euler showed in 1736: no. From this grew graph theory: the trees and links of our network topology ✓.
+
+*predominantly* = mostly. *ethnic make-up* = which peoples live there. *respectively* = in this order.
+
+```remember
+con-**tig**-uous: **touch**ing (tangent).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-qGA6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The old city of Koenigsberg, which had a German majority population before World War 2, is now called Kaliningrad. After the events of the war, Kaliningrad...'), stem_md = 'The old city of Koenigsberg, which had a German majority population before World War 2, is now called Kaliningrad. After the events of the war, Kaliningrad is now a Russian territory and has a predominantly Russian population. It is bordered by the Baltic
 Sea on the north and the countries of Poland to the south and west and Lithuania to the east respectively. Which of the statements below can be inferred from this passage?
-', solution_md = '**Idea used:** *contiguous* = touching, sharing a border. Go round the borders in the passage.
+', solution_md = '**Answer: (B) Kaliningrad is a part of Russia despite it not being contiguous with the rest of Russia.**
 
-1. North: sea. South and west: Poland. East: Lithuania. No side touches Russia. Yet it is Russian territory. So (B) follows.
-2. (A) is wrong: the majority was German before the war.
-3. (C): the passage does not say why this name was chosen.
-4. (D): the passage says nothing about routes (one can also go by sea).
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (B).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+The key word is **contiguous** = touching, with a common border.
+
+### This question, step by step
+1. Borders: north: sea; south and west: Poland; east: Lithuania. Russia is nowhere.
+2. Yet it is Russian territory. So it belongs to Russia **without touching** the rest: **(B)**.
+
+### Why not the others
+- **(A)** before the war the majority was German ✗.
+- **(C)** why this name was chosen is not said ✗.
+- **(D)** routes are not mentioned; one can go by sea. This is the main trap: with a map in mind it sounds right, but it is outside the text.
+
+So in inference questions leave your own knowledge at home: only the text counts.
+
+Such a separate piece of a country is called an **exclave**. Alaska is another: between it and the rest of the USA lies Canada. India and Bangladesh had more than 160 such small pieces until the exchange of 2015: useful for GK.
+
+Königsberg is also famous in mathematics: the riddle of its **seven bridges**: can one cross each just once? Euler showed in 1736: no. From this grew graph theory: the trees and links of our network topology ✓.
+
+*predominantly* = mostly. *ethnic make-up* = which peoples live there. *respectively* = in this order.
+
+```remember
+con-**tig**-uous: **touch**ing (tangent).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-qGA6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-QGA6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84541,27 +86991,57 @@ Sea on the north and the countries of Poland to the south and west and Lithuania
     VALUES (subj, tid, 'The number of people diagnosed with dengue fever (contracted from the bite of a mosquito) in north India is twice the number diagnosed last year. Municipal...', 'The number of people diagnosed with dengue fever (contracted from the bite of a mosquito) in north India is twice the number diagnosed last year. Municipal authorities have concluded that measures to control the mosquito population have failed in this region.
 
 Which one of the following statements, if true, does **not** contradict this conclusion?
-', '**Idea used:** the conclusion is "mosquito control has failed". A statement contradicts it if it gives **another reason** for the higher number.
+', '**Answer: (D) The number of people with malarial fever (also contracted from mosquito bites) has increased this year.**
 
-1. (A) other reason: people caught it abroad.
-2. (B) other reason: better reporting.
-3. (C) other reason: a better test finds more cases.
-4. (D) malaria also comes from mosquitoes. If it has also increased, there are more mosquitoes. This **supports** the conclusion.
+### The idea
+The authorities argue: more dengue → more mosquitoes → our control has failed. This is contradicted if the higher number has **another cause**.
 
-**Answer: (D).**
+### This question, step by step
+Ask at each option: "does it explain the rise without more mosquitoes here?"
+1. (A) infected in another country: yes: contradicts.
+2. (B) better reporting: yes. (C) a better test: yes.
+3. (D) malaria has gone up too: it also comes from mosquitoes: so there are more of them: **supports** the conclusion. Option **(D)**.
+
+### Why not the others
+- The main trap is the double negative: "does **not** contradict". Turn it into a plain question: "Which one fits together with the conclusion?"
+
+The thought behind it is very important in life and in science: **more found is not the same as more there**. If one tests more, one finds more. The same with crime figures: more reports may mean more trust in the police.
+
+How to weaken an argument "A, therefore B caused it": show another cause. How to strengthen it: show another effect of the same cause: just this does (D).
+
+(Strictly: malaria comes from Anopheles, which bites at night, dengue from Aedes, by day: but both breed in standing water.)
+
+```remember
+Another **cause** weakens, another **effect** strengthens.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-qGA7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The number of people diagnosed with dengue fever (contracted from the bite of a mosquito) in north India is twice the number diagnosed last year. Municipal...'), stem_md = 'The number of people diagnosed with dengue fever (contracted from the bite of a mosquito) in north India is twice the number diagnosed last year. Municipal authorities have concluded that measures to control the mosquito population have failed in this region.
 
 Which one of the following statements, if true, does **not** contradict this conclusion?
-', solution_md = '**Idea used:** the conclusion is "mosquito control has failed". A statement contradicts it if it gives **another reason** for the higher number.
+', solution_md = '**Answer: (D) The number of people with malarial fever (also contracted from mosquito bites) has increased this year.**
 
-1. (A) other reason: people caught it abroad.
-2. (B) other reason: better reporting.
-3. (C) other reason: a better test finds more cases.
-4. (D) malaria also comes from mosquitoes. If it has also increased, there are more mosquitoes. This **supports** the conclusion.
+### The idea
+The authorities argue: more dengue → more mosquitoes → our control has failed. This is contradicted if the higher number has **another cause**.
 
-**Answer: (D).**
+### This question, step by step
+Ask at each option: "does it explain the rise without more mosquitoes here?"
+1. (A) infected in another country: yes: contradicts.
+2. (B) better reporting: yes. (C) a better test: yes.
+3. (D) malaria has gone up too: it also comes from mosquitoes: so there are more of them: **supports** the conclusion. Option **(D)**.
+
+### Why not the others
+- The main trap is the double negative: "does **not** contradict". Turn it into a plain question: "Which one fits together with the conclusion?"
+
+The thought behind it is very important in life and in science: **more found is not the same as more there**. If one tests more, one finds more. The same with crime figures: more reports may mean more trust in the police.
+
+How to weaken an argument "A, therefore B caused it": show another cause. How to strengthen it: show another effect of the same cause: just this does (D).
+
+(Strictly: malaria comes from Anopheles, which bites at night, dengue from Aedes, by day: but both breed in standing water.)
+
+```remember
+Another **cause** weakens, another **effect** strengthens.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-qGA7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-QGA7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84585,25 +87065,63 @@ Which one of the following statements, if true, does **not** contradict this con
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If $x$ is real and $|x^2 - 2x + 3| = 11$, then possible values of $|-x^3 + x^2 - x|$ include', 'If $x$ is real and $|x^2 - 2x + 3| = 11$, then possible values of $|-x^3 + x^2 - x|$ include
-', '**Idea used:** first find $x$, then put it in the second expression.
+', '**Answer: (D) 14, 52.**
 
-1. $x^2 - 2x + 3 = (x - 1)^2 + 2$ is always positive. So the bars can go: $x^2 - 2x + 3 = 11$.
-2. $x^2 - 2x - 8 = 0$, or $(x - 4)(x + 2) = 0$. So $x = 4$ or $x = -2$.
-3. $x = 4$: $|-64 + 16 - 4| = |-52| = 52$.
-4. $x = -2$: $|8 + 4 + 2| = 14$.
+### The idea
+First find x from the first equation, then put it into the second expression. Bars = size without sign.
 
-**Answer: (D) 14, 52.**
+### This question, step by step
+1. $x^2 - 2x + 3 = (x - 1)^2 + 2$: always positive: so the bars can go: $= 11$.
+2. $x^2 - 2x - 8 = 0$: $(x - 4)(x + 2) = 0$: x = 4 or −2.
+3. x = 4: $-64 + 16 - 4 = -52$: size **52**.
+4. x = −2: $-(-8) + 4 + 2 = 14$: **14**.
+5. Option **(D)**.
+
+### Why not the others
+- **(B)** and **(C)** have one right number each: the other comes from a sign slip. This is the main trap: $-x^3$ with x = −2: $-(-8) = +8$.
+- **(A)** the values of x (nearly).
+
+What about the case $x^2 - 2x + 3 = -11$? Then $(x-1)^2 = -13$: impossible for a real x ✓: this is why "x is real" is said.
+
+A help: $|-x^3 + x^2 - x| = |x|\cdot|x^2 - x + 1|$: x = 4: $4\times13 = 52$ ✓. x = −2: $2\times7 = 14$ ✓. Taking out a factor makes numbers smaller and safer.
+
+Finding the factors: two numbers with product −8 and sum +2: 4 and −2 ✓.
+
+*include*: these values are among the possible ones: here they are all.
+
+```remember
+Negative x: **−x³ is positive**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s2-qGA8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If $x$ is real and $|x^2 - 2x + 3| = 11$, then possible values of $|-x^3 + x^2 - x|$ include'), stem_md = 'If $x$ is real and $|x^2 - 2x + 3| = 11$, then possible values of $|-x^3 + x^2 - x|$ include
-', solution_md = '**Idea used:** first find $x$, then put it in the second expression.
+', solution_md = '**Answer: (D) 14, 52.**
 
-1. $x^2 - 2x + 3 = (x - 1)^2 + 2$ is always positive. So the bars can go: $x^2 - 2x + 3 = 11$.
-2. $x^2 - 2x - 8 = 0$, or $(x - 4)(x + 2) = 0$. So $x = 4$ or $x = -2$.
-3. $x = 4$: $|-64 + 16 - 4| = |-52| = 52$.
-4. $x = -2$: $|8 + 4 + 2| = 14$.
+### The idea
+First find x from the first equation, then put it into the second expression. Bars = size without sign.
 
-**Answer: (D) 14, 52.**
+### This question, step by step
+1. $x^2 - 2x + 3 = (x - 1)^2 + 2$: always positive: so the bars can go: $= 11$.
+2. $x^2 - 2x - 8 = 0$: $(x - 4)(x + 2) = 0$: x = 4 or −2.
+3. x = 4: $-64 + 16 - 4 = -52$: size **52**.
+4. x = −2: $-(-8) + 4 + 2 = 14$: **14**.
+5. Option **(D)**.
+
+### Why not the others
+- **(B)** and **(C)** have one right number each: the other comes from a sign slip. This is the main trap: $-x^3$ with x = −2: $-(-8) = +8$.
+- **(A)** the values of x (nearly).
+
+What about the case $x^2 - 2x + 3 = -11$? Then $(x-1)^2 = -13$: impossible for a real x ✓: this is why "x is real" is said.
+
+A help: $|-x^3 + x^2 - x| = |x|\cdot|x^2 - x + 1|$: x = 4: $4\times13 = 52$ ✓. x = −2: $2\times7 = 14$ ✓. Taking out a factor makes numbers smaller and safer.
+
+Finding the factors: two numbers with product −8 and sum +2: 4 and −2 ✓.
+
+*include*: these values are among the possible ones: here they are all.
+
+```remember
+Negative x: **−x³ is positive**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-qGA8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-QGA8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84629,31 +87147,67 @@ Which one of the following statements, if true, does **not** contradict this con
     VALUES (subj, tid, 'The ratio of male to female students in a college for five years is plotted in the following line graph. If the number of female students doubled in 2009,...', 'The ratio of male to female students in a college for five years is plotted in the following line graph. If the number of female students doubled in 2009, by what percent did the number of male students increase in 2009?
 
 ![Line graph of the ratio of male to female students: 2008: 2.5, 2009: 3, 2010: 2, 2011: 1, 2012: 1.5](fig:q-gate2014-s2-qga9)
-', '**Idea used:** take an easy number of female students in 2008 and work out the males.
+', '**Answer: (C) 140.**
 
-1. 2008: let there be 10 females. Ratio 2.5, so 25 males.
-2. 2009: females double to 20. Ratio 3, so $3 \times 20 = 60$ males.
-3. Increase: $60 - 25 = 35$.
-4. Per cent: $\dfrac{35}{25} \times 100 = 140\%$.
+### The idea
+The graph shows a ratio: males ÷ females. A ratio alone gives no numbers. But the question asks only for a percentage: so choose easy numbers.
 
-**Traps:** 20% is the increase of the *ratio* only (2.5 to 3). 240% is the new number as a per cent of the old one ($60/25$).
+### This question, step by step
+1. 2008: 10 females, ratio 2.5: 25 males.
+2. 2009: females doubled: 20, ratio 3: 60 males.
+3. Rise: 35 of 25: $\dfrac{35}{25} = 1.4 = $ **140%**, option **(C)**.
 
-**Answer: 140%.**
+### Why not the others
+- **(D) 240%** is the new number as a part of the old: $\dfrac{60}{25} = 2.4$. This is the main trap: "increase" = 2.4 − 1.
+- **(A) 20%** the rise of the ratio alone. **(B) 100%** the females.
+
+As factors: $2\times\dfrac{3}{2.5} = 2\times1.2 = 2.4$: minus 1: 140% ✓: the shortest way: multiply the factors.
+
+"By" and "to":
+
+- increased **by** 140%
+- increased **to** 240%
+
+A price from 100 to 150: by 50%, to 150%. In tests both numbers are always among the options.
+
+A check of the size: females double, and the males grow even faster than the females: so more than 100% ✓: (A) and (B) fall.
+
+```remember
+Factor **− 1** = increase.
+```
 ', 'READY', 'NAT', 140, 140, 2, 'OFFICIAL_KEY', 'gate2014-s2-qGA9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The ratio of male to female students in a college for five years is plotted in the following line graph. If the number of female students doubled in 2009,...'), stem_md = 'The ratio of male to female students in a college for five years is plotted in the following line graph. If the number of female students doubled in 2009, by what percent did the number of male students increase in 2009?
 
 ![Line graph of the ratio of male to female students: 2008: 2.5, 2009: 3, 2010: 2, 2011: 1, 2012: 1.5](fig:q-gate2014-s2-qga9)
-', solution_md = '**Idea used:** take an easy number of female students in 2008 and work out the males.
+', solution_md = '**Answer: (C) 140.**
 
-1. 2008: let there be 10 females. Ratio 2.5, so 25 males.
-2. 2009: females double to 20. Ratio 3, so $3 \times 20 = 60$ males.
-3. Increase: $60 - 25 = 35$.
-4. Per cent: $\dfrac{35}{25} \times 100 = 140\%$.
+### The idea
+The graph shows a ratio: males ÷ females. A ratio alone gives no numbers. But the question asks only for a percentage: so choose easy numbers.
 
-**Traps:** 20% is the increase of the *ratio* only (2.5 to 3). 240% is the new number as a per cent of the old one ($60/25$).
+### This question, step by step
+1. 2008: 10 females, ratio 2.5: 25 males.
+2. 2009: females doubled: 20, ratio 3: 60 males.
+3. Rise: 35 of 25: $\dfrac{35}{25} = 1.4 = $ **140%**, option **(C)**.
 
-**Answer: 140%.**
+### Why not the others
+- **(D) 240%** is the new number as a part of the old: $\dfrac{60}{25} = 2.4$. This is the main trap: "increase" = 2.4 − 1.
+- **(A) 20%** the rise of the ratio alone. **(B) 100%** the females.
+
+As factors: $2\times\dfrac{3}{2.5} = 2\times1.2 = 2.4$: minus 1: 140% ✓: the shortest way: multiply the factors.
+
+"By" and "to":
+
+- increased **by** 140%
+- increased **to** 240%
+
+A price from 100 to 150: by 50%, to 150%. In tests both numbers are always among the options.
+
+A check of the size: females double, and the males grow even faster than the females: so more than 100% ✓: (A) and (B) fall.
+
+```remember
+Factor **− 1** = increase.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 140, nat_max = 140, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-qGA9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-QGA9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -84707,35 +87261,71 @@ Which one of the following statements, if true, does **not** contradict this con
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'At what time between 6 a.m. and 7 a.m. will the minute hand and hour hand of a clock make an angle closest to 60°?', 'At what time between 6 a.m. and 7 a.m. will the minute hand and hour hand of a clock make an angle closest to 60°?
-', '**Idea used:** the minute hand moves 6° per minute, the hour hand $\frac{1}{2}$° per minute. At 6 o''clock the angle is 180°, and it closes by $5\frac{1}{2}$° every minute.
+', '**Answer: (A) 6:22 a.m.**
 
-1. Angle at $m$ minutes past 6: $|180 - 5.5m|$.
-2. (A) $m = 22$: $180 - 121 = 59^\circ$.
-3. (B) $m = 27$: $180 - 148.5 = 31.5^\circ$.
-4. (C) $m = 38$: $209 - 180 = 29^\circ$.
-5. (D) $m = 45$: $247.5 - 180 = 67.5^\circ$.
+### The idea
+The minute hand runs 6° per minute, the hour hand only ½°. So the minute hand gains **5½°** each minute.
 
-The closest to 60° is (A).
+At 6 o''clock the hands stand opposite: 180°. Then the minute hand comes nearer.
 
-**Direct way:** $180 - 5.5m = 60$ gives $m = 21.8$ minutes.
+### This question, step by step
+1. Angle after m minutes: $|180 - 5.5m|$.
+2. For 60°: $5.5m = 120$: m = 21.8: about **6:22**, option **(A)**.
+3. A second time after passing: $5.5m = 240$: m = 43.6.
 
-**Answer: (A) 6:22 a.m.**
+### Why not the others
+- **(D) 6:45**: 67.5°: 7.5° away; (A) is 59°: 1° away: nearer ✓. This is the main trap: 6:43.6 would be exact too, but is not offered.
+- **(B)** 31.5°, **(C)** 29°.
+
+A rough picture: at 6:22 the minute hand is a bit past 4, the hour hand a bit past 6: two hours apart: 2 × 30 = 60° ✓. No formula needed.
+
+The general formula: angle = $|30h - 5.5m|$. (h = 6: 180.)
+
+Some favourites:
+
+- together again after 12 o''clock: every $\dfrac{360}{5.5} = 65.45$ minutes: 11 times in 12 hours
+- at right angles: 22 times in 12 hours
+- at 3:15 the angle is not 0 but 7.5°: the hour hand has moved on
+
+*a.m.* = ante meridiem: before noon.
+
+```remember
+Angle = **|30h − 5.5m|**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2014-s2-qGA10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'At what time between 6 a.m. and 7 a.m. will the minute hand and hour hand of a clock make an angle closest to 60°?'), stem_md = 'At what time between 6 a.m. and 7 a.m. will the minute hand and hour hand of a clock make an angle closest to 60°?
-', solution_md = '**Idea used:** the minute hand moves 6° per minute, the hour hand $\frac{1}{2}$° per minute. At 6 o''clock the angle is 180°, and it closes by $5\frac{1}{2}$° every minute.
+', solution_md = '**Answer: (A) 6:22 a.m.**
 
-1. Angle at $m$ minutes past 6: $|180 - 5.5m|$.
-2. (A) $m = 22$: $180 - 121 = 59^\circ$.
-3. (B) $m = 27$: $180 - 148.5 = 31.5^\circ$.
-4. (C) $m = 38$: $209 - 180 = 29^\circ$.
-5. (D) $m = 45$: $247.5 - 180 = 67.5^\circ$.
+### The idea
+The minute hand runs 6° per minute, the hour hand only ½°. So the minute hand gains **5½°** each minute.
 
-The closest to 60° is (A).
+At 6 o''clock the hands stand opposite: 180°. Then the minute hand comes nearer.
 
-**Direct way:** $180 - 5.5m = 60$ gives $m = 21.8$ minutes.
+### This question, step by step
+1. Angle after m minutes: $|180 - 5.5m|$.
+2. For 60°: $5.5m = 120$: m = 21.8: about **6:22**, option **(A)**.
+3. A second time after passing: $5.5m = 240$: m = 43.6.
 
-**Answer: (A) 6:22 a.m.**
+### Why not the others
+- **(D) 6:45**: 67.5°: 7.5° away; (A) is 59°: 1° away: nearer ✓. This is the main trap: 6:43.6 would be exact too, but is not offered.
+- **(B)** 31.5°, **(C)** 29°.
+
+A rough picture: at 6:22 the minute hand is a bit past 4, the hour hand a bit past 6: two hours apart: 2 × 30 = 60° ✓. No formula needed.
+
+The general formula: angle = $|30h - 5.5m|$. (h = 6: 180.)
+
+Some favourites:
+
+- together again after 12 o''clock: every $\dfrac{360}{5.5} = 65.45$ minutes: 11 times in 12 hours
+- at right angles: 22 times in 12 hours
+- at 3:15 the angle is not 0 but 7.5°: the hour hand has moved on
+
+*a.m.* = ante meridiem: before noon.
+
+```remember
+Angle = **|30h − 5.5m|**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s2-qGA10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S2-QGA10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87057,23 +89647,67 @@ Output LOW: aim **0**, so $\ln\dfrac{V_{upper}}{V_{lower}}$.
     VALUES (subj, tid, 'While trying to collect (I) an envelope from under the table (II), Mr. X fell down (III) and was losing consciousness (IV). Which one of the above...', '**While trying to collect** (I) an envelope **from under the table** (II), **Mr. X fell down** (III) and **was losing consciousness** (IV).
 
 Which one of the above underlined parts of the sentence is **NOT** appropriate?
-', '**Idea used:** actions joined by "and" that happen one after another take the same tense.
+', '**Answer: (D) IV.**
 
+### The idea
+Two actions one after the other, joined by *and*: they must stand in the **same tense**.
+
+### This question, step by step
 1. "Mr. X **fell** down and **lost** consciousness."
-2. "Was losing" (still going on) does not match "fell". So part IV is wrong.
+2. *was losing* = it was still going on: does not fit beside *fell*. Part IV: option **(D)**.
 
-**Answer: (D) IV.**
+### Why not the others
+- **(A)** While trying to collect ✓. **(B)** from under the table ✓: two prepositions together are allowed: *from* + *under the table*: the place from which. This is the main trap: it looks odd, but is right: "from behind the door", "from inside the house".
+- **(C)** fell down ✓.
+
+When does one use *was … -ing*? For the long action in the background, into which a short one breaks in:
+
+- "I **was reading** when the lamp **went** out."
+
+Here: while he was trying (long), he fell (short), he lost consciousness (short).
+
+*While trying* = while he was trying: allowed if the subject is the same person ✓. Wrong: "While trying to collect an envelope, the table fell" (the table was not trying).
+
+*lose consciousness* = faint. *conscious* = awake; *conscience* = the inner voice; *conscientious* = careful in work.
+
+*collect* here = pick up.
+
+```remember
+Joined by *and*: **same tense**: fell and **lost**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2014-s3-qGA1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'While trying to collect (I) an envelope from under the table (II), Mr. X fell down (III) and was losing consciousness (IV). Which one of the above...'), stem_md = '**While trying to collect** (I) an envelope **from under the table** (II), **Mr. X fell down** (III) and **was losing consciousness** (IV).
 
 Which one of the above underlined parts of the sentence is **NOT** appropriate?
-', solution_md = '**Idea used:** actions joined by "and" that happen one after another take the same tense.
+', solution_md = '**Answer: (D) IV.**
 
+### The idea
+Two actions one after the other, joined by *and*: they must stand in the **same tense**.
+
+### This question, step by step
 1. "Mr. X **fell** down and **lost** consciousness."
-2. "Was losing" (still going on) does not match "fell". So part IV is wrong.
+2. *was losing* = it was still going on: does not fit beside *fell*. Part IV: option **(D)**.
 
-**Answer: (D) IV.**
+### Why not the others
+- **(A)** While trying to collect ✓. **(B)** from under the table ✓: two prepositions together are allowed: *from* + *under the table*: the place from which. This is the main trap: it looks odd, but is right: "from behind the door", "from inside the house".
+- **(C)** fell down ✓.
+
+When does one use *was … -ing*? For the long action in the background, into which a short one breaks in:
+
+- "I **was reading** when the lamp **went** out."
+
+Here: while he was trying (long), he fell (short), he lost consciousness (short).
+
+*While trying* = while he was trying: allowed if the subject is the same person ✓. Wrong: "While trying to collect an envelope, the table fell" (the table was not trying).
+
+*lose consciousness* = faint. *conscious* = awake; *conscience* = the inner voice; *conscientious* = careful in work.
+
+*collect* here = pick up.
+
+```remember
+Joined by *and*: **same tense**: fell and **lost**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-qGA1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-QGA1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87097,21 +89731,73 @@ Which one of the above underlined parts of the sentence is **NOT** appropriate?
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If she how to calibrate the instrument, she done the experiment.', 'If she _______________ how to calibrate the instrument, she _______________ done the experiment.
-', '**Idea used:** the word **done** after the second blank needs "... have done". It is about the past that did not happen: third conditional.
+', '**Answer: (C) had known, could have.**
 
-1. Pattern: If + **had + V3**, ... **would / could have + V3**.
-2. "If she **had known** how to calibrate the instrument, she **could have** done the experiment."
+### The idea
+Three "if" patterns:
 
-**Answer: (C).**
+| | if part | other part | meaning |
+|---|---|---|---|
+| 1 | present: *if it rains* | *will* stay | quite possible |
+| 2 | past: *if it rained* | *would* stay | only imagined |
+| 3 | had + V3: *if it had rained* | *would have* stayed | past, too late |
+
+### This question, step by step
+1. The second blank stands before **done** (V3): so *… have done*.
+2. "Could **have done**": the past that did not happen: pattern 3.
+3. Then the *if* part has **had known**. Option **(C)**.
+
+### Why not the others
+- **(D)** should have known: after *if* no *should have*. This is the main trap: its second part (*would have*) is right.
+- **(A)** knows, will have done: means: it will be finished by then: no sense.
+- **(B)** knew, had: "she had done": no *would*.
+
+What does it say? She did **not** know how, so she did **not** do it. Both parts are the opposite of the truth: this is the mark of pattern 3.
+
+It can also be said without *if*: "**Had she known** how to calibrate …, she could have done …" The same meaning, often in tests.
+
+To calibrate: to compare an instrument with an exact one and correct it.
+
+In speech *had* and *would* both become *''d*: "If I''d known, I''d have come": the first is had, the second would.
+
+```remember
+**had + V3** … **would/could have + V3**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2014-s3-qGA2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If she how to calibrate the instrument, she done the experiment.'), stem_md = 'If she _______________ how to calibrate the instrument, she _______________ done the experiment.
-', solution_md = '**Idea used:** the word **done** after the second blank needs "... have done". It is about the past that did not happen: third conditional.
+', solution_md = '**Answer: (C) had known, could have.**
 
-1. Pattern: If + **had + V3**, ... **would / could have + V3**.
-2. "If she **had known** how to calibrate the instrument, she **could have** done the experiment."
+### The idea
+Three "if" patterns:
 
-**Answer: (C).**
+| | if part | other part | meaning |
+|---|---|---|---|
+| 1 | present: *if it rains* | *will* stay | quite possible |
+| 2 | past: *if it rained* | *would* stay | only imagined |
+| 3 | had + V3: *if it had rained* | *would have* stayed | past, too late |
+
+### This question, step by step
+1. The second blank stands before **done** (V3): so *… have done*.
+2. "Could **have done**": the past that did not happen: pattern 3.
+3. Then the *if* part has **had known**. Option **(C)**.
+
+### Why not the others
+- **(D)** should have known: after *if* no *should have*. This is the main trap: its second part (*would have*) is right.
+- **(A)** knows, will have done: means: it will be finished by then: no sense.
+- **(B)** knew, had: "she had done": no *would*.
+
+What does it say? She did **not** know how, so she did **not** do it. Both parts are the opposite of the truth: this is the mark of pattern 3.
+
+It can also be said without *if*: "**Had she known** how to calibrate …, she could have done …" The same meaning, often in tests.
+
+To calibrate: to compare an instrument with an exact one and correct it.
+
+In speech *had* and *would* both become *''d*: "If I''d known, I''d have come": the first is had, the second would.
+
+```remember
+**had + V3** … **would/could have + V3**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-qGA2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-QGA2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87135,21 +89821,65 @@ Which one of the above underlined parts of the sentence is **NOT** appropriate?
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Choose the word that is opposite in meaning to the word "coherent".', 'Choose the word that is opposite in meaning to the word "coherent".
-', '**Idea used:** *coherent* speech or writing is clear and its parts are well connected.
+', '**Answer: (C) rambling.**
 
-1. The opposite is **rambling**: going on without order, moving from one thing to another.
-2. *Well-connected* is close to the same meaning. *Sticky* plays on "cohere" = stick together, so it is also not an opposite. *Friendly* has nothing to do with it.
+### The idea
+**co-her-ent**: *co* = together, *her* = stick (ad**her**e, ad**hes**ive tape). Coherent speech: its parts stick together: one thought leads to the next.
 
-**Answer: (C) rambling.**
+### This question, step by step
+1. Opposite: talk that wanders from one thing to another: **rambling**. Option **(C)**.
+
+### Why not the others
+- **(B)** well-connected: nearly the **same** meaning: the main trap: the opposite is asked.
+- **(A)** sticky: plays with the root, but is about glue. **(D)** friendly: nothing to do with it.
+
+*Ramble*: to walk about in the country without a goal: then also to talk so: "The old man rambled on about his youth."
+
+Sentences:
+
+- "After the accident he was hardly **coherent**." (could not speak clearly)
+- "Write a coherent answer: first the point, then the reason."
+
+In physics: **coherent** light (laser): all waves keep step. Lamp: incoherent. The same picture!
+
+Family: *cohesion* (water drops stick together), *adhesion* (water sticks to glass), *inherent* (sticks in it by nature).
+
+In the exam: before you look at the options, say the meaning, then say the opposite in simple words: "clear, connected" ↔ "confused, jumping about".
+
+```remember
+co-**her**: stick together ↔ **ramble**: wander.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-qGA3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Choose the word that is opposite in meaning to the word "coherent".'), stem_md = 'Choose the word that is opposite in meaning to the word "coherent".
-', solution_md = '**Idea used:** *coherent* speech or writing is clear and its parts are well connected.
+', solution_md = '**Answer: (C) rambling.**
 
-1. The opposite is **rambling**: going on without order, moving from one thing to another.
-2. *Well-connected* is close to the same meaning. *Sticky* plays on "cohere" = stick together, so it is also not an opposite. *Friendly* has nothing to do with it.
+### The idea
+**co-her-ent**: *co* = together, *her* = stick (ad**her**e, ad**hes**ive tape). Coherent speech: its parts stick together: one thought leads to the next.
 
-**Answer: (C) rambling.**
+### This question, step by step
+1. Opposite: talk that wanders from one thing to another: **rambling**. Option **(C)**.
+
+### Why not the others
+- **(B)** well-connected: nearly the **same** meaning: the main trap: the opposite is asked.
+- **(A)** sticky: plays with the root, but is about glue. **(D)** friendly: nothing to do with it.
+
+*Ramble*: to walk about in the country without a goal: then also to talk so: "The old man rambled on about his youth."
+
+Sentences:
+
+- "After the accident he was hardly **coherent**." (could not speak clearly)
+- "Write a coherent answer: first the point, then the reason."
+
+In physics: **coherent** light (laser): all waves keep step. Lamp: incoherent. The same picture!
+
+Family: *cohesion* (water drops stick together), *adhesion* (water sticks to glass), *inherent* (sticks in it by nature).
+
+In the exam: before you look at the options, say the meaning, then say the opposite in simple words: "clear, connected" ↔ "confused, jumping about".
+
+```remember
+co-**her**: stick together ↔ **ramble**: wander.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-qGA3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-QGA3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87263,15 +89993,41 @@ Steps 3, 5, 7, 9 → squares with something added. **The odd one is where the st
 | 3 | 2 | 23 | 18 | 3 |
 
 What is the average of the marks obtained by the class in the examination?
-', '**Idea used:** average = total marks earned ÷ number of students. Only correct answers earn marks.
+', '**Answer: (C) 3.02.**
 
-1. Students: $21 + 17 + 6 = 44$ (the same in each row).
-2. Marks: $21 \times 2 + 15 \times 3 + 23 \times 2 = 42 + 45 + 46 = 133$.
-3. Average: $\dfrac{133}{44} = 3.02$.
+### The idea
+Average = everything together ÷ number. So:
 
-**Without a calculator:** $44 \times 3 = 132$, so the average is just above 3.
+```formula
+sum = average × number
+```
 
-**Answer: (C) 3.02.**
+Work with the **sums**, not with the averages.
+
+Marks come only from the column "Answered correctly".
+
+### This question, step by step
+1. Students: $21 + 17 + 6 = 44$.
+2. Marks: $21\times2 + 15\times3 + 23\times2 = 42 + 45 + 46 = 133$.
+3. $\dfrac{133}{44} = $ **3.02**, option **(C)**.
+
+### Why not the others
+- **(A) 1.34** is $\dfrac{59}{44}$: the number of correct answers without the marks. This is the main trap.
+- **(B)** and **(D)** no.
+
+In the head: $44\times3 = 132$: so just above 3: only (C).
+
+Does each row have 44? $15 + 27 + 2 = 44$ ✓, $23 + 18 + 3 = 44$ ✓. If not, one would have misread.
+
+The largest possible: $2 + 3 + 2 = 7$ marks: 3.02 is 43%.
+
+"No negative marking": then wrong = 0. If a wrong answer cost ⅓ of the marks: minus $\dfrac{17\times2 + 27\times3 + 18\times2}{3} = \dfrac{151}{3} = 50$: average $\dfrac{83}{44} = 1.9$. So in GATE itself wrong answers cost a lot.
+
+A similar question with 5 rows came in GATE 2015: the same way.
+
+```remember
+Σ (right × marks) **÷ students**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-qGA5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The table below has question-wise data on the performance of students in an examination. The marks for each question are also listed. There is no negative...'), stem_md = 'The table below has question-wise data on the performance of students in an examination. The marks for each question are also listed. There is no negative or partial marking in the examination.
@@ -87283,15 +90039,41 @@ What is the average of the marks obtained by the class in the examination?
 | 3 | 2 | 23 | 18 | 3 |
 
 What is the average of the marks obtained by the class in the examination?
-', solution_md = '**Idea used:** average = total marks earned ÷ number of students. Only correct answers earn marks.
+', solution_md = '**Answer: (C) 3.02.**
 
-1. Students: $21 + 17 + 6 = 44$ (the same in each row).
-2. Marks: $21 \times 2 + 15 \times 3 + 23 \times 2 = 42 + 45 + 46 = 133$.
-3. Average: $\dfrac{133}{44} = 3.02$.
+### The idea
+Average = everything together ÷ number. So:
 
-**Without a calculator:** $44 \times 3 = 132$, so the average is just above 3.
+```formula
+sum = average × number
+```
 
-**Answer: (C) 3.02.**
+Work with the **sums**, not with the averages.
+
+Marks come only from the column "Answered correctly".
+
+### This question, step by step
+1. Students: $21 + 17 + 6 = 44$.
+2. Marks: $21\times2 + 15\times3 + 23\times2 = 42 + 45 + 46 = 133$.
+3. $\dfrac{133}{44} = $ **3.02**, option **(C)**.
+
+### Why not the others
+- **(A) 1.34** is $\dfrac{59}{44}$: the number of correct answers without the marks. This is the main trap.
+- **(B)** and **(D)** no.
+
+In the head: $44\times3 = 132$: so just above 3: only (C).
+
+Does each row have 44? $15 + 27 + 2 = 44$ ✓, $23 + 18 + 3 = 44$ ✓. If not, one would have misread.
+
+The largest possible: $2 + 3 + 2 = 7$ marks: 3.02 is 43%.
+
+"No negative marking": then wrong = 0. If a wrong answer cost ⅓ of the marks: minus $\dfrac{17\times2 + 27\times3 + 18\times2}{3} = \dfrac{151}{3} = 50$: average $\dfrac{83}{44} = 1.9$. So in GATE itself wrong answers cost a lot.
+
+A similar question with 5 rows came in GATE 2015: the same way.
+
+```remember
+Σ (right × marks) **÷ students**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-qGA5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-QGA5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87316,28 +90098,84 @@ What is the average of the marks obtained by the class in the examination?
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A dance programme is scheduled for 10.00 a.m. Some students are participating in the programme and they need to come an hour earlier than the start of the...', 'A dance programme is scheduled for 10.00 a.m. Some students are participating in the programme and they need to come an hour earlier than the start of the event. These students should be accompanied by a parent. Other students and parents should come in
 time for the programme. The instruction you think that is appropriate for this is
-', '**Idea used:** list the facts, and check each option against all of them.
+', '**Answer: (B) Participating students should come at 9.00 a.m. accompanied by a parent, and other parents and students should come by 10.00 a.m.**
 
-1. Facts: participants at 9.00, **with** a parent. All others by 10.00.
-2. (A) sends all students at 9.00 and all parents at 10.00: wrong.
-3. (C) forbids other parents: wrong.
-4. (D) separates the participants from their parents: wrong.
-5. (B) has every fact.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (B).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+An instruction must hold **all** facts, and add none. So make a list first.
+
+### This question, step by step
+1. Participants: 9:00 (an hour earlier), **with** a parent.
+2. All other students and parents: in time for 10:00.
+3. **(B)** has both, complete.
+
+### Why not the others
+- **(A)** sends all students at 9 and all parents at 10: the small ones come alone ✗.
+- **(C)** "should not bring their parents": forbids what is allowed ✗.
+- **(D)** separates the participants (before 9) from their parents (9:00) ✗. This is the main trap: nearly right; but *accompanied* means: they come **together**.
+
+Go through the options with the list and strike out at the first wrong word: that needs less time than comparing the options with each other.
+
+The small words matter:
+
+- *at* 9:00 = just then
+- *by* 10:00 = not later than
+- *before* 9:00 = earlier than
+- *in time* = early enough; *on time* = exactly at the planned time
+
+In office letters the same care is needed: who, when, where, with what. A notice that leaves out one of these brings fifty phone calls.
+
+*accompany* somebody: go with (without *with*!): "She accompanied her son" ✓, "accompanied with" ✗; passive: "accompanied **by**" ✓.
+
+```remember
+List the facts, then **tick each option**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2014-s3-qGA6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A dance programme is scheduled for 10.00 a.m. Some students are participating in the programme and they need to come an hour earlier than the start of the...'), stem_md = 'A dance programme is scheduled for 10.00 a.m. Some students are participating in the programme and they need to come an hour earlier than the start of the event. These students should be accompanied by a parent. Other students and parents should come in
 time for the programme. The instruction you think that is appropriate for this is
-', solution_md = '**Idea used:** list the facts, and check each option against all of them.
+', solution_md = '**Answer: (B) Participating students should come at 9.00 a.m. accompanied by a parent, and other parents and students should come by 10.00 a.m.**
 
-1. Facts: participants at 9.00, **with** a parent. All others by 10.00.
-2. (A) sends all students at 9.00 and all parents at 10.00: wrong.
-3. (C) forbids other parents: wrong.
-4. (D) separates the participants from their parents: wrong.
-5. (B) has every fact.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (B).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+An instruction must hold **all** facts, and add none. So make a list first.
+
+### This question, step by step
+1. Participants: 9:00 (an hour earlier), **with** a parent.
+2. All other students and parents: in time for 10:00.
+3. **(B)** has both, complete.
+
+### Why not the others
+- **(A)** sends all students at 9 and all parents at 10: the small ones come alone ✗.
+- **(C)** "should not bring their parents": forbids what is allowed ✗.
+- **(D)** separates the participants (before 9) from their parents (9:00) ✗. This is the main trap: nearly right; but *accompanied* means: they come **together**.
+
+Go through the options with the list and strike out at the first wrong word: that needs less time than comparing the options with each other.
+
+The small words matter:
+
+- *at* 9:00 = just then
+- *by* 10:00 = not later than
+- *before* 9:00 = earlier than
+- *in time* = early enough; *on time* = exactly at the planned time
+
+In office letters the same care is needed: who, when, where, with what. A notice that leaves out one of these brings fifty phone calls.
+
+*accompany* somebody: go with (without *with*!): "She accompanied her son" ✓, "accompanied with" ✗; passive: "accompanied **by**" ✓.
+
+```remember
+List the facts, then **tick each option**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-qGA6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-QGA6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87372,14 +90210,34 @@ Which of the following inference(s) may be drawn from the above passage?
 (iii) Stars are important objects in the universe
 
 (iv) Experimental evidence was important in confirming this paradigm shift
-', '**Idea used:** *clinching* = final, deciding. Take only what the passage supports.
+', '**Answer: (D) (iv) only.**
 
-1. (iv) "the clinching evidence was provided by experimental measurements": yes.
-2. (i) One measurement of one star confirmed one theory. That does not make a general rule about positions of stars.
-3. (ii) One example at the beginning of a century does not mean "usually".
-4. (iii) Nothing in the passage says how important stars are.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (D) (iv) only.**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+### This question, step by step
+1. (iv) "the clinching evidence was provided by experimental measurements": measured facts confirmed the change ✓.
+2. (i) One star was used to test one idea. That does not make a rule "our understanding changes with the positions of stars" ✗.
+3. (ii) *usually*: from one single example ✗.
+4. (iii) not said ✗.
+5. **(iv) only**, option **(D)**.
+
+### Why not the others
+- **(C)** adds (i): the main trap: star, position and understanding all stand in the text; but the statement is a **general** one.
+
+From one case one can never conclude "usually, always, all".
+
+The story: 1915 Einstein said: heavy things bend space, so even light bends near the sun. How to test this? A star behind the edge of the sun should appear a little shifted; one can see it only when the sun is dark: at an eclipse. In 1919 Eddington sailed to an island off Africa, took photos during the eclipse, and the stars were shifted as calculated. Overnight Einstein was famous.
+
+Words: *hypothesis* = a proposed explanation, not yet proved (plural *hypotheses*). *paradigm shift* = a change of the whole way of thinking. *clinching* = that settles the matter: "The last goal clinched the match."
+
+```remember
+One example ≠ **"usually"**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-qGA7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'By the beginning of the 20th century, several hypotheses were being proposed, suggesting a paradigm shift in our understanding of the universe. However, the...'), stem_md = 'By the beginning of the 20th century, several hypotheses were being proposed, suggesting a paradigm shift in our understanding of the universe. However, the clinching evidence was provided by experimental measurements of the position of a star which was
@@ -87394,14 +90252,34 @@ Which of the following inference(s) may be drawn from the above passage?
 (iii) Stars are important objects in the universe
 
 (iv) Experimental evidence was important in confirming this paradigm shift
-', solution_md = '**Idea used:** *clinching* = final, deciding. Take only what the passage supports.
+', solution_md = '**Answer: (D) (iv) only.**
 
-1. (iv) "the clinching evidence was provided by experimental measurements": yes.
-2. (i) One measurement of one star confirmed one theory. That does not make a general rule about positions of stars.
-3. (ii) One example at the beginning of a century does not mean "usually".
-4. (iii) Nothing in the passage says how important stars are.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (D) (iv) only.**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+### This question, step by step
+1. (iv) "the clinching evidence was provided by experimental measurements": measured facts confirmed the change ✓.
+2. (i) One star was used to test one idea. That does not make a rule "our understanding changes with the positions of stars" ✗.
+3. (ii) *usually*: from one single example ✗.
+4. (iii) not said ✗.
+5. **(iv) only**, option **(D)**.
+
+### Why not the others
+- **(C)** adds (i): the main trap: star, position and understanding all stand in the text; but the statement is a **general** one.
+
+From one case one can never conclude "usually, always, all".
+
+The story: 1915 Einstein said: heavy things bend space, so even light bends near the sun. How to test this? A star behind the edge of the sun should appear a little shifted; one can see it only when the sun is dark: at an eclipse. In 1919 Eddington sailed to an island off Africa, took photos during the eclipse, and the stars were shifted as calculated. Overnight Einstein was famous.
+
+Words: *hypothesis* = a proposed explanation, not yet proved (plural *hypotheses*). *paradigm shift* = a change of the whole way of thinking. *clinching* = that settles the matter: "The last goal clinched the match."
+
+```remember
+One example ≠ **"usually"**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-qGA7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-QGA7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87426,28 +90304,60 @@ Which of the following inference(s) may be drawn from the above passage?
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The Gross Domestic Product (GDP) in Rupees grew at 7% during 2012-2013. For international comparison, the GDP is compared in US Dollars (USD) after...', 'The Gross Domestic Product (GDP) in Rupees grew at 7% during 2012-2013. For international comparison, the GDP is compared in US Dollars (USD) after conversion based on the market exchange rate. During the period 2012-2013 the exchange rate for the USD
 increased from Rs. 50/ USD to Rs. 60/ USD. India''s GDP in USD during the period 2012-2013
-', '**Idea used:** GDP in dollars = GDP in rupees ÷ exchange rate. Take an easy starting value.
+', '**Answer: (D) decreased by 11%.**
 
-1. Before: Rs 100 → $\dfrac{100}{50} = 2$ USD.
-2. After: Rs 107 → $\dfrac{107}{60} = 1.783$ USD.
-3. Change: $\dfrac{1.783 - 2}{2} = -0.108$, about −11%.
+### The idea
+The GDP in dollars = rupees ÷ exchange rate. The top grows by 7%, but the bottom grows by 20%. So the quotient falls.
 
-**Trap:** (B) $7 - 20 = -13\%$ just adds the per cents. That is not allowed, because division by 1.2 is a fall of 16.7%, not 20%.
+### This question, step by step
+1. Before: 100 rupees ÷ 50 = 2 dollars.
+2. After: 107 ÷ 60 = 1.783.
+3. $\dfrac{1.783}{2} = 0.892$: **11% less**, option **(D)**.
 
-**Answer: (D) decreased by 11%.**
+### Why not the others
+- **(B) 13%** calculates 7 − 20. This is the main trap: percentages of different things must not be added or subtracted.
+- **(C) 20%** only the rate. **(A)** no.
+
+By factors: $\dfrac{1.07}{1.20} = 0.892$ ✓. Always: "grows by a%" = × (1 + a), "divided by something that grew by b%" = ÷ (1 + b).
+
+Why does the rupee''s fall of 50 → 60 not mean −20%? One rupee was worth $\dfrac{1}{50} = 2$ cents, now 1.67: minus 16.7%. The dollar rose by 20%, the rupee fell by 16.7%.
+
+The same in everyday life: petrol gets 25% dearer: with the same money one gets 20% less: $\dfrac{1}{1.25} = 0.8$.
+
+A rough way: 7 − 16.7 = −9.7, minus 1.2 (product) = −10.9 ✓.
+
+```remember
+**Multiply the factors**: 1.07 ÷ 1.2.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-qGA8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The Gross Domestic Product (GDP) in Rupees grew at 7% during 2012-2013. For international comparison, the GDP is compared in US Dollars (USD) after...'), stem_md = 'The Gross Domestic Product (GDP) in Rupees grew at 7% during 2012-2013. For international comparison, the GDP is compared in US Dollars (USD) after conversion based on the market exchange rate. During the period 2012-2013 the exchange rate for the USD
 increased from Rs. 50/ USD to Rs. 60/ USD. India''s GDP in USD during the period 2012-2013
-', solution_md = '**Idea used:** GDP in dollars = GDP in rupees ÷ exchange rate. Take an easy starting value.
+', solution_md = '**Answer: (D) decreased by 11%.**
 
-1. Before: Rs 100 → $\dfrac{100}{50} = 2$ USD.
-2. After: Rs 107 → $\dfrac{107}{60} = 1.783$ USD.
-3. Change: $\dfrac{1.783 - 2}{2} = -0.108$, about −11%.
+### The idea
+The GDP in dollars = rupees ÷ exchange rate. The top grows by 7%, but the bottom grows by 20%. So the quotient falls.
 
-**Trap:** (B) $7 - 20 = -13\%$ just adds the per cents. That is not allowed, because division by 1.2 is a fall of 16.7%, not 20%.
+### This question, step by step
+1. Before: 100 rupees ÷ 50 = 2 dollars.
+2. After: 107 ÷ 60 = 1.783.
+3. $\dfrac{1.783}{2} = 0.892$: **11% less**, option **(D)**.
 
-**Answer: (D) decreased by 11%.**
+### Why not the others
+- **(B) 13%** calculates 7 − 20. This is the main trap: percentages of different things must not be added or subtracted.
+- **(C) 20%** only the rate. **(A)** no.
+
+By factors: $\dfrac{1.07}{1.20} = 0.892$ ✓. Always: "grows by a%" = × (1 + a), "divided by something that grew by b%" = ÷ (1 + b).
+
+Why does the rupee''s fall of 50 → 60 not mean −20%? One rupee was worth $\dfrac{1}{50} = 2$ cents, now 1.67: minus 16.7%. The dollar rose by 20%, the rupee fell by 16.7%.
+
+The same in everyday life: petrol gets 25% dearer: with the same money one gets 20% less: $\dfrac{1}{1.25} = 0.8$.
+
+A rough way: 7 − 16.7 = −9.7, minus 1.2 (product) = −10.9 ✓.
+
+```remember
+**Multiply the factors**: 1.07 ÷ 1.2.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-qGA8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-QGA8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87473,23 +90383,71 @@ increased from Rs. 50/ USD to Rs. 60/ USD. India''s GDP in USD during the period
     VALUES (subj, tid, 'The ratio of male to female students in a college for five years is plotted in the following line graph. If the number of female students in 2011 and 2012...', 'The ratio of male to female students in a college for five years is plotted in the following line graph. If the number of female students in 2011 and 2012 is equal, what is the ratio of male students in 2012 to male students in 2011?
 
 ![Line graph of the ratio of male to female students: 2008: 2.5, 2009: 3, 2010: 2, 2011: 1, 2012: 1.5](fig:q-gate2014-s3-qga9)
-', '**Idea used:** males = ratio × females. With the same number of females, the males are in the ratio of the two graph values.
+', '**Answer: (C) 1.5:1.**
 
-1. 2012: ratio 1.5. 2011: ratio 1.
-2. Males 2012 : males 2011 $= 1.5 : 1$.
+### The idea
+Males = ratio × females. If the number of females is the same in both years, it cancels.
 
-**Answer: (C) 1.5:1.**
+### This question, step by step
+1. 2012: 1.5 · F. 2011: 1 · F.
+2. $1.5F : 1F = $ **1.5 : 1**, option **(C)**.
+
+### Why not the others
+- **(B) 2 : 1** takes the year 2010 with 2011. This is the main trap: one column too far to the left.
+- **(D) 2.5 : 1** takes 2008. **(A)** no change.
+
+So here the graph values themselves are the answer. But only because the females are equal! If they were 200 and 300: $1.5\times300 : 1\times200 = 450 : 200 = 2.25$.
+
+The order counts: "2012 **to** 2011": 2012 comes first. 1 : 1.5 would be the reverse.
+
+As whole numbers: 3 : 2.
+
+Reading graphs safely:
+
+- read the title of the axis: is it a number, a ratio, a percentage?
+- put a finger on the year
+- write down the value before calculating
+
+With ratios one can never say "in 2009 there were the most males": the ratio is largest there, but the college may have been small.
+
+```remember
+Same females: ratio of males = **ratio of the graph values**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2014-s3-qGA9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The ratio of male to female students in a college for five years is plotted in the following line graph. If the number of female students in 2011 and 2012...'), stem_md = 'The ratio of male to female students in a college for five years is plotted in the following line graph. If the number of female students in 2011 and 2012 is equal, what is the ratio of male students in 2012 to male students in 2011?
 
 ![Line graph of the ratio of male to female students: 2008: 2.5, 2009: 3, 2010: 2, 2011: 1, 2012: 1.5](fig:q-gate2014-s3-qga9)
-', solution_md = '**Idea used:** males = ratio × females. With the same number of females, the males are in the ratio of the two graph values.
+', solution_md = '**Answer: (C) 1.5:1.**
 
-1. 2012: ratio 1.5. 2011: ratio 1.
-2. Males 2012 : males 2011 $= 1.5 : 1$.
+### The idea
+Males = ratio × females. If the number of females is the same in both years, it cancels.
 
-**Answer: (C) 1.5:1.**
+### This question, step by step
+1. 2012: 1.5 · F. 2011: 1 · F.
+2. $1.5F : 1F = $ **1.5 : 1**, option **(C)**.
+
+### Why not the others
+- **(B) 2 : 1** takes the year 2010 with 2011. This is the main trap: one column too far to the left.
+- **(D) 2.5 : 1** takes 2008. **(A)** no change.
+
+So here the graph values themselves are the answer. But only because the females are equal! If they were 200 and 300: $1.5\times300 : 1\times200 = 450 : 200 = 2.25$.
+
+The order counts: "2012 **to** 2011": 2012 comes first. 1 : 1.5 would be the reverse.
+
+As whole numbers: 3 : 2.
+
+Reading graphs safely:
+
+- read the title of the axis: is it a number, a ratio, a percentage?
+- put a finger on the year
+- write down the value before calculating
+
+With ratios one can never say "in 2009 there were the most males": the ratio is largest there, but the college may have been small.
+
+```remember
+Same females: ratio of males = **ratio of the graph values**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-qGA9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-QGA9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87543,35 +90501,69 @@ increased from Rs. 50/ USD to Rs. 60/ USD. India''s GDP in USD during the period
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Consider the equation: $(7526)8 - (Y)8 = (4364)8$, where $(X)N$ stands for X to the base N. Find Y.', 'Consider the equation: $(7526)_8 - (Y)_8 = (4364)_8$, where $(X)_N$ stands for X to the base N. Find Y.
-', '**Idea used:** $Y = 7526 - 4364$ in base 8. Subtract as usual, but a borrow is worth **8**, not 10.
+', '**Answer: (C) 3142.**
 
-1. Last digit: $6 - 4 = 2$.
-2. Next: $2 - 6$: borrow 8: $8 + 2 - 6 = 4$.
-3. Next: 5 has given one, so $4 - 3 = 1$.
-4. First: $7 - 4 = 3$.
-5. $Y = 3142$.
+### The idea
+Subtract as at school, with one difference: a borrowed one is worth **8**, not 10.
 
-**Check by adding in base 8:** $4364 + 3142$: $4 + 2 = 6$; $6 + 4 = 10 = 12_8$, write 2 carry 1; $3 + 1 + 1 = 5$; $4 + 3 = 7$. Result 7526. Correct.
+### This question, step by step
+$Y = 7526 - 4364$ (base 8).
+1. 6 − 4 = **2**.
+2. 2 − 6: borrow: 8 + 2 − 6 = **4**.
+3. 5 has given one: 4 − 3 = **1**.
+4. 7 − 4 = **3**.
+5. **3142**, option **(C)**.
 
-**Trap:** (D) 3162 is the subtraction in base 10.
+### Why not the others
+- **(D) 3162** borrows 10. This is the main trap: the ordinary subtraction.
+- **(A)** and **(B)** no.
 
-**Answer: (C) 3142.**
+Test by adding in base 8: 4 + 2 = 6; 6 + 4 = 10 = 8 + 2: write 2, carry 1; 3 + 1 + 1 = 5; 4 + 3 = 7: 7526 ✓.
+
+Like time: 2 h 10 min − 0 h 40 min: one borrows **60** minutes: 1 h 30.
+
+Through decimal: 7526 = $3584 + 320 + 16 + 6 = 3926$; 4364 = $2048 + 192 + 48 + 4 = 2292$; difference 1634: that is option **(A)**! Decimal 1634 = 3142 in octal ✓. So who works in decimal and forgets to go back lands at (A).
+
+Digits 8 and 9 never appear in base 8 ✓: a first look at the options.
+
+In base 2 one borrows 2, in base 16 sixteen.
+
+```remember
+Borrow = **the base**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2014-s3-qGA10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider the equation: $(7526)8 - (Y)8 = (4364)8$, where $(X)N$ stands for X to the base N. Find Y.'), stem_md = 'Consider the equation: $(7526)_8 - (Y)_8 = (4364)_8$, where $(X)_N$ stands for X to the base N. Find Y.
-', solution_md = '**Idea used:** $Y = 7526 - 4364$ in base 8. Subtract as usual, but a borrow is worth **8**, not 10.
+', solution_md = '**Answer: (C) 3142.**
 
-1. Last digit: $6 - 4 = 2$.
-2. Next: $2 - 6$: borrow 8: $8 + 2 - 6 = 4$.
-3. Next: 5 has given one, so $4 - 3 = 1$.
-4. First: $7 - 4 = 3$.
-5. $Y = 3142$.
+### The idea
+Subtract as at school, with one difference: a borrowed one is worth **8**, not 10.
 
-**Check by adding in base 8:** $4364 + 3142$: $4 + 2 = 6$; $6 + 4 = 10 = 12_8$, write 2 carry 1; $3 + 1 + 1 = 5$; $4 + 3 = 7$. Result 7526. Correct.
+### This question, step by step
+$Y = 7526 - 4364$ (base 8).
+1. 6 − 4 = **2**.
+2. 2 − 6: borrow: 8 + 2 − 6 = **4**.
+3. 5 has given one: 4 − 3 = **1**.
+4. 7 − 4 = **3**.
+5. **3142**, option **(C)**.
 
-**Trap:** (D) 3162 is the subtraction in base 10.
+### Why not the others
+- **(D) 3162** borrows 10. This is the main trap: the ordinary subtraction.
+- **(A)** and **(B)** no.
 
-**Answer: (C) 3142.**
+Test by adding in base 8: 4 + 2 = 6; 6 + 4 = 10 = 8 + 2: write 2, carry 1; 3 + 1 + 1 = 5; 4 + 3 = 7: 7526 ✓.
+
+Like time: 2 h 10 min − 0 h 40 min: one borrows **60** minutes: 1 h 30.
+
+Through decimal: 7526 = $3584 + 320 + 16 + 6 = 3926$; 4364 = $2048 + 192 + 48 + 4 = 2292$; difference 1634: that is option **(A)**! Decimal 1634 = 3142 in octal ✓. So who works in decimal and forgets to go back lands at (A).
+
+Digits 8 and 9 never appear in base 8 ✓: a first look at the options.
+
+In base 2 one borrows 2, in base 16 sixteen.
+
+```remember
+Borrow = **the base**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2014-s3-qGA10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2014'), 'S3-QGA10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87891,25 +90883,77 @@ Half speed **and** half field: a quarter of the emf. Half charged: **0.693 τ**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Didn''t you buy when you went shopping?', 'Didn''t you buy ___________________ when you went shopping?
-', '**Idea used:** in questions and negative sentences we use **any**.
+', '**Answer: (A) any paper.**
 
-1. "Didn''t you buy **any** paper ...?" is the natural question.
-2. (C) makes a double negative: *didn''t ... no*.
-3. (D) *a few* needs a plural countable noun. *Paper* (as material) is uncountable.
-4. (B) *much paper* does not fit the meaning of a simple question.
+### The idea
+Small words for amounts:
 
-**Answer: (A) any paper.**
+| | countable (pens) | not countable (water, paper) |
+|---|---|---|
+| + | some, many, a few | some, much, a little |
+| ? and − | **any**, many | **any**, much |
+
+### This question, step by step
+1. "Didn''t you buy …?": question and negative: **any** paper. Option **(A)**.
+
+### Why not the others
+- **(C)** didn''t … no: two negatives: cancel each other: wrong in good English. This is the main trap: many Indian languages use the double "no" (Assamese, Hindi: *kuch nahin*).
+- **(D)** a few needs a plural: a few papers.
+- **(B)** much paper: grammar would allow it, but nobody asks so.
+
+*Paper* as material: not countable: "a **sheet** of paper". As a newspaper or exam paper: countable: "two papers".
+
+Others that cannot be counted, though we often do: furniture, luggage, information, advice, news, equipment, rice. Wrong: "informations, furnitures". Right: "a piece of information".
+
+*few* and *a few*:
+
+- "He has **a few** friends." (some: good)
+- "He has **few** friends." (hardly any: sad)
+
+The same with *little* and *a little*.
+
+*Some* in a question only when one offers: "Would you like some tea?"
+
+```remember
+Question or *not* → **any**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2015-s1-q1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Didn''t you buy when you went shopping?'), stem_md = 'Didn''t you buy ___________________ when you went shopping?
-', solution_md = '**Idea used:** in questions and negative sentences we use **any**.
+', solution_md = '**Answer: (A) any paper.**
 
-1. "Didn''t you buy **any** paper ...?" is the natural question.
-2. (C) makes a double negative: *didn''t ... no*.
-3. (D) *a few* needs a plural countable noun. *Paper* (as material) is uncountable.
-4. (B) *much paper* does not fit the meaning of a simple question.
+### The idea
+Small words for amounts:
 
-**Answer: (A) any paper.**
+| | countable (pens) | not countable (water, paper) |
+|---|---|---|
+| + | some, many, a few | some, much, a little |
+| ? and − | **any**, many | **any**, much |
+
+### This question, step by step
+1. "Didn''t you buy …?": question and negative: **any** paper. Option **(A)**.
+
+### Why not the others
+- **(C)** didn''t … no: two negatives: cancel each other: wrong in good English. This is the main trap: many Indian languages use the double "no" (Assamese, Hindi: *kuch nahin*).
+- **(D)** a few needs a plural: a few papers.
+- **(B)** much paper: grammar would allow it, but nobody asks so.
+
+*Paper* as material: not countable: "a **sheet** of paper". As a newspaper or exam paper: countable: "two papers".
+
+Others that cannot be counted, though we often do: furniture, luggage, information, advice, news, equipment, rice. Wrong: "informations, furnitures". Right: "a piece of information".
+
+*few* and *a few*:
+
+- "He has **a few** friends." (some: good)
+- "He has **few** friends." (hardly any: sad)
+
+The same with *little* and *a little*.
+
+*Some* in a question only when one offers: "Would you like some tea?"
+
+```remember
+Question or *not* → **any**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87935,27 +90979,75 @@ Half speed **and** half field: a quarter of the emf. Half charged: **0.693 τ**.
     VALUES (subj, tid, 'Which of the following options is the closest in meaning to the sentence below? She enjoyed herself immensely at the party.', 'Which of the following options is the closest in meaning to the sentence below?
 
 She enjoyed herself immensely at the party.
-', '**Idea used:** *immensely* = very much. So look for a very good time.
+', '**Answer: (C) She had a terrific time at the party.**
 
-1. **Terrific** = excellent, wonderful.
-2. *Terrible* and *horrible* = very bad. *Terrifying* = causing great fear.
+### The idea
+**im-mens-ely**: *mens* = measure: too large to be measured (di**mens**ion). She enjoyed it very, very much.
 
-**Trap:** terrific and terrifying look alike, but one is good and the other is frightening.
+### This question, step by step
+1. Look for "a very good time": **terrific** = wonderful. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** terrifying: makes one very afraid. This is the main trap: terri**fic** and terri**fying** look like twins.
+- **(A)** terrible, **(B)** horrible: very bad. Two options with the same meaning: both out.
+
+All come from *terror* = great fear. But *terrific* changed its meaning in the last hundred years: from "frightening" to "tremendous" to "great". The same happened to:
+
+| word | once | today |
+|---|---|---|
+| terrific | frightening | wonderful |
+| awesome | filling with awe (fear) | great |
+| **awful** | full of awe | very bad |
+| nice | foolish | pleasant |
+
+So *awesome* went up, *awful* went down.
+
+"Have a terrific time", "a terrific speed" (very high).
+
+*to enjoy* needs an object: "She enjoyed **herself**", "She enjoyed **the party**". Not just "I enjoyed!" (common in India).
+
+*immense* pleasure, immense help. Similar: enormous (outside the norm), tremendous (makes one tremble), huge.
+
+```remember
+terri**fic** = great, terri**fying** = fear.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2015-s1-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which of the following options is the closest in meaning to the sentence below? She enjoyed herself immensely at the party.'), stem_md = 'Which of the following options is the closest in meaning to the sentence below?
 
 She enjoyed herself immensely at the party.
-', solution_md = '**Idea used:** *immensely* = very much. So look for a very good time.
+', solution_md = '**Answer: (C) She had a terrific time at the party.**
 
-1. **Terrific** = excellent, wonderful.
-2. *Terrible* and *horrible* = very bad. *Terrifying* = causing great fear.
+### The idea
+**im-mens-ely**: *mens* = measure: too large to be measured (di**mens**ion). She enjoyed it very, very much.
 
-**Trap:** terrific and terrifying look alike, but one is good and the other is frightening.
+### This question, step by step
+1. Look for "a very good time": **terrific** = wonderful. Option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D)** terrifying: makes one very afraid. This is the main trap: terri**fic** and terri**fying** look like twins.
+- **(A)** terrible, **(B)** horrible: very bad. Two options with the same meaning: both out.
+
+All come from *terror* = great fear. But *terrific* changed its meaning in the last hundred years: from "frightening" to "tremendous" to "great". The same happened to:
+
+| word | once | today |
+|---|---|---|
+| terrific | frightening | wonderful |
+| awesome | filling with awe (fear) | great |
+| **awful** | full of awe | very bad |
+| nice | foolish | pleasant |
+
+So *awesome* went up, *awful* went down.
+
+"Have a terrific time", "a terrific speed" (very high).
+
+*to enjoy* needs an object: "She enjoyed **herself**", "She enjoyed **the party**". Not just "I enjoyed!" (common in India).
+
+*immense* pleasure, immense help. Similar: enormous (outside the norm), tremendous (makes one tremble), huge.
+
+```remember
+terri**fic** = great, terri**fying** = fear.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -87979,25 +91071,57 @@ She enjoyed herself immensely at the party.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Which one of the following combinations is incorrect?', 'Which one of the following combinations is incorrect?
-', '**Idea used:** three pairs have the same meaning. Find the pair that does not.
+', '**Answer: (B).**
 
-1. *Acquiescence* = accepting without protest = submission. Correct.
-2. *Wheedle* = to get something by sweet words, to coax. *Roundabout* = not direct. Not the same.
-3. *Flippancy* = not being serious = lightness. Correct.
-4. *Profligate* = wasting money = extravagant. Correct.
+### The idea
+Three pairs mean the same. One pair does not go together. You need not know all: find the one you can prove wrong, or tick the ones you know.
 
-**Answer: (B).**
+### This question, step by step
+1. Acquiescence, submission: both: giving in ✓.
+2. **Wheedle, roundabout**: wheedle = get something by sweet talk. Roundabout = not direct. Not the same: option **(B)**.
+3. Flippancy, lightness ✓. Profligate, extravagant ✓.
+
+### Why not the others
+- The main trap: wheedling is done in a "roundabout" way, so it seems to fit; and *wheel* sits in the word. But one is a verb, the other an adjective: a pair of synonyms must be of the same **kind**: a quick test!
+
+The words:
+
+- **ac-quies-cence**: *quies* = quiet: accept quietly, without a protest. "He acquiesced in the decision."
+- **wheedle**: a child wheedles a chocolate out of its mother. Similar: coax, cajole.
+- **flippant**: joking when one should be serious: a flippant answer in an interview.
+- **profligate**: throwing money about; also living without morals. "A profligate son ruined the family."
+- **extra-vag-ant**: *vag* = wander: wandering outside the limits.
+
+```remember
+Synonyms must be of the **same kind** of word.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s1-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which one of the following combinations is incorrect?'), stem_md = 'Which one of the following combinations is incorrect?
-', solution_md = '**Idea used:** three pairs have the same meaning. Find the pair that does not.
+', solution_md = '**Answer: (B).**
 
-1. *Acquiescence* = accepting without protest = submission. Correct.
-2. *Wheedle* = to get something by sweet words, to coax. *Roundabout* = not direct. Not the same.
-3. *Flippancy* = not being serious = lightness. Correct.
-4. *Profligate* = wasting money = extravagant. Correct.
+### The idea
+Three pairs mean the same. One pair does not go together. You need not know all: find the one you can prove wrong, or tick the ones you know.
 
-**Answer: (B).**
+### This question, step by step
+1. Acquiescence, submission: both: giving in ✓.
+2. **Wheedle, roundabout**: wheedle = get something by sweet talk. Roundabout = not direct. Not the same: option **(B)**.
+3. Flippancy, lightness ✓. Profligate, extravagant ✓.
+
+### Why not the others
+- The main trap: wheedling is done in a "roundabout" way, so it seems to fit; and *wheel* sits in the word. But one is a verb, the other an adjective: a pair of synonyms must be of the same **kind**: a quick test!
+
+The words:
+
+- **ac-quies-cence**: *quies* = quiet: accept quietly, without a protest. "He acquiesced in the decision."
+- **wheedle**: a child wheedles a chocolate out of its mother. Similar: coax, cajole.
+- **flippant**: joking when one should be serious: a flippant answer in an interview.
+- **profligate**: throwing money about; also living without morals. "A profligate son ruined the family."
+- **extra-vag-ant**: *vag* = wander: wandering outside the limits.
+
+```remember
+Synonyms must be of the **same kind** of word.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -88029,12 +91153,34 @@ Statements:
 (I) Each step is 3/4 foot high.
 
 (II) Each step is 1 foot wide.
-', '**Idea used:** the number of steps = total **height** ÷ height of one step.
+', '**Answer: (A) Statement I alone is sufficient, but statement II alone is not sufficient.**
 
-1. Statement I: $\dfrac{9}{3/4} = 12$ steps. Sufficient alone.
-2. Statement II gives the width. It tells how long the stairs are, not how many steps are needed for the height. Not sufficient.
+### The idea
+**Data sufficiency**: one does not have to give the answer, only to say whether it **could** be found. Test each statement alone, as if the other did not exist. Only then both together.
 
-**Answer: (A).**
+### This question, step by step
+1. The stairs must climb 9 feet. Steps = total height ÷ height of one.
+2. Statement I (height ¾ foot): $\dfrac{9}{3/4} = 12$: enough ✓.
+3. Statement II (width 1 foot): tells how far the stairs reach forwards: nothing about how many: not enough ✗.
+4. Option **(A)**.
+
+### Why not the others
+- **(C)** both together: the main trap: with two numbers one feels safer. But the second is not needed.
+- **(B)** and **(D)** no.
+
+With II alone: 5 high steps or 20 low ones: both would be 1 foot wide: so the number is open: this is the way to prove "not sufficient": show two different cases that both fit.
+
+$9\div\frac34 = 9\times\frac43 = 12$.
+
+A real point: with 12 rises there are only 11 treads if the upper floor itself is the last step. The question counts the simple way.
+
+A nice real rule for stairs: 2 × height + width ≈ 63 cm (one stride). ¾ foot = 23 cm is rather steep; 17 cm is comfortable.
+
+The order of work: read the question → which quantity do I need? → does the statement give it?
+
+```remember
+Height decides: **I alone**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2015-s1-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Based on the given statements, select the most appropriate option to solve the given question. If two floors in a certain building are 9 feet apart, how...'), stem_md = 'Based on the given statements, select the most appropriate option to solve the given question.
@@ -88046,12 +91192,34 @@ Statements:
 (I) Each step is 3/4 foot high.
 
 (II) Each step is 1 foot wide.
-', solution_md = '**Idea used:** the number of steps = total **height** ÷ height of one step.
+', solution_md = '**Answer: (A) Statement I alone is sufficient, but statement II alone is not sufficient.**
 
-1. Statement I: $\dfrac{9}{3/4} = 12$ steps. Sufficient alone.
-2. Statement II gives the width. It tells how long the stairs are, not how many steps are needed for the height. Not sufficient.
+### The idea
+**Data sufficiency**: one does not have to give the answer, only to say whether it **could** be found. Test each statement alone, as if the other did not exist. Only then both together.
 
-**Answer: (A).**
+### This question, step by step
+1. The stairs must climb 9 feet. Steps = total height ÷ height of one.
+2. Statement I (height ¾ foot): $\dfrac{9}{3/4} = 12$: enough ✓.
+3. Statement II (width 1 foot): tells how far the stairs reach forwards: nothing about how many: not enough ✗.
+4. Option **(A)**.
+
+### Why not the others
+- **(C)** both together: the main trap: with two numbers one feels safer. But the second is not needed.
+- **(B)** and **(D)** no.
+
+With II alone: 5 high steps or 20 low ones: both would be 1 foot wide: so the number is open: this is the way to prove "not sufficient": show two different cases that both fit.
+
+$9\div\frac34 = 9\times\frac43 = 12$.
+
+A real point: with 12 rises there are only 11 treads if the upper floor itself is the last step. The question counts the simple way.
+
+A nice real rule for stairs: 2 × height + width ≈ 63 cm (one stride). ¾ foot = 23 cm is rather steep; 17 cm is comfortable.
+
+The order of work: read the question → which quantity do I need? → does the statement give it?
+
+```remember
+Height decides: **I alone**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -88159,21 +91327,87 @@ For each first choice: how many partners fit? Often the **same** number.
     VALUES (subj, tid, 'Select the alternative meaning of the underlined part of the sentence. The chain snatchers took to their heels when the police party arrived.', 'Select the alternative meaning of the underlined part of the sentence.
 
 The chain snatchers **took to their heels** when the police party arrived.
-', '**Idea used:** the idiom *take to one''s heels* = run away.
+', '**Answer: (C) took to flight.**
 
-1. *Take to flight* also means run away (flight from *flee*, not from *fly*).
+### The idea
+**take to one''s heels**: idiom: run away fast. One sees only the heels of the man who runs.
 
-**Answer: (C) took to flight.**
+### This question, step by step
+1. The police come: the thieves run: **took to flight**. Option **(C)**.
+
+### Why not the others
+- *flight* here comes from **flee** (run away), not from *fly*. This is the main trap: "they took a plane?" No: "took **to** flight".
+- **(A)** jungle, **(B)** open fire, **(D)** surrender: what thieves in films also do: but not the meaning of these words.
+
+*take to* + noun: begin to do or use:
+
+- take to drink
+- take to the hills (flee into the hills)
+- "She took to him at once" = liked him
+
+Idioms with parts of the body:
+
+| | |
+|---|---|
+| take to one''s heels | run away |
+| get cold feet | lose courage |
+| keep one''s head | stay calm |
+| turn a deaf ear | not want to hear |
+| see eye to eye | agree |
+| give a hand | help |
+| pull someone''s leg | tease |
+| all thumbs | clumsy |
+
+*chain snatchers*: thieves who tear gold chains from the neck. *indiscriminate*: without choosing: *dis-crimin* = separate. *surrender unconditionally*: without any "but".
+
+*police party*: a group of policemen, no celebration.
+
+```remember
+Heels = **run away** = take to **flight** (flee).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2015-s1-q6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Select the alternative meaning of the underlined part of the sentence. The chain snatchers took to their heels when the police party arrived.'), stem_md = 'Select the alternative meaning of the underlined part of the sentence.
 
 The chain snatchers **took to their heels** when the police party arrived.
-', solution_md = '**Idea used:** the idiom *take to one''s heels* = run away.
+', solution_md = '**Answer: (C) took to flight.**
 
-1. *Take to flight* also means run away (flight from *flee*, not from *fly*).
+### The idea
+**take to one''s heels**: idiom: run away fast. One sees only the heels of the man who runs.
 
-**Answer: (C) took to flight.**
+### This question, step by step
+1. The police come: the thieves run: **took to flight**. Option **(C)**.
+
+### Why not the others
+- *flight* here comes from **flee** (run away), not from *fly*. This is the main trap: "they took a plane?" No: "took **to** flight".
+- **(A)** jungle, **(B)** open fire, **(D)** surrender: what thieves in films also do: but not the meaning of these words.
+
+*take to* + noun: begin to do or use:
+
+- take to drink
+- take to the hills (flee into the hills)
+- "She took to him at once" = liked him
+
+Idioms with parts of the body:
+
+| | |
+|---|---|
+| take to one''s heels | run away |
+| get cold feet | lose courage |
+| keep one''s head | stay calm |
+| turn a deaf ear | not want to hear |
+| see eye to eye | agree |
+| give a hand | help |
+| pull someone''s leg | tease |
+| all thumbs | clumsy |
+
+*chain snatchers*: thieves who tear gold chains from the neck. *indiscriminate*: without choosing: *dis-crimin* = separate. *surrender unconditionally*: without any "but".
+
+*police party*: a group of policemen, no celebration.
+
+```remember
+Heels = **run away** = take to **flight** (flee).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -88207,13 +91441,38 @@ Course of action:
 (II) The government should appeal to all the residents through mass media for minimal use of water.
 
 (III) The government should ban the water supply in lower areas.
-', '**Idea used:** a course of action follows if it helps with the problem and is fair and practical.
+', '**Answer: (A) Statements I and II follow.**
 
-1. (I) A partial cut saves water for everyone. Follows.
-2. (II) Asking people to use less water helps. Follows.
-3. (III) A complete ban for some areas is unfair and too hard. Does not follow.
+### The idea
+A "course of action" follows if it
 
-**Answer: (A).**
+- fights this problem
+- can really be done
+- is fair, and not worse than the problem
+
+### This question, step by step
+1. (I) a partial cut: saves water, shared by all ✓.
+2. (II) ask people to use less: easy, helps ✓.
+3. (III) no water at all for the lower areas: some people would get nothing: unfair, too hard ✗.
+4. **I and II**, option **(A)**.
+
+### Why not the others
+- **(D)** all: "it would save water". This is the main trap: an action that works is not yet a good one.
+- **(B)** and **(C)** contain III.
+
+So once III is found wrong, only (A) is left: test the most extreme action first.
+
+Signals for bad actions: *ban, stop completely, punish, close all, only for one group*. Signals for good ones: *appeal, investigate, improve, partial, temporary, inform*.
+
+The usual topics: water shortage, floods, exam papers leaked, accidents, epidemics. Think like a good officer: quick help, fair to all, find the cause.
+
+Why would someone think of the lower areas? There the pressure is higher and the water runs longer: but the cure is a valve, not a ban.
+
+*Assuming the statement to be true*: do not argue about it.
+
+```remember
+Helps, possible, **fair**: all three.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s1-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The given statement is followed by some courses of action. Assuming the statement to be true, decide the correct option. Statement: There has been a...'), stem_md = 'The given statement is followed by some courses of action. Assuming the statement to be true, decide the correct option.
@@ -88227,13 +91486,38 @@ Course of action:
 (II) The government should appeal to all the residents through mass media for minimal use of water.
 
 (III) The government should ban the water supply in lower areas.
-', solution_md = '**Idea used:** a course of action follows if it helps with the problem and is fair and practical.
+', solution_md = '**Answer: (A) Statements I and II follow.**
 
-1. (I) A partial cut saves water for everyone. Follows.
-2. (II) Asking people to use less water helps. Follows.
-3. (III) A complete ban for some areas is unfair and too hard. Does not follow.
+### The idea
+A "course of action" follows if it
 
-**Answer: (A).**
+- fights this problem
+- can really be done
+- is fair, and not worse than the problem
+
+### This question, step by step
+1. (I) a partial cut: saves water, shared by all ✓.
+2. (II) ask people to use less: easy, helps ✓.
+3. (III) no water at all for the lower areas: some people would get nothing: unfair, too hard ✗.
+4. **I and II**, option **(A)**.
+
+### Why not the others
+- **(D)** all: "it would save water". This is the main trap: an action that works is not yet a good one.
+- **(B)** and **(C)** contain III.
+
+So once III is found wrong, only (A) is left: test the most extreme action first.
+
+Signals for bad actions: *ban, stop completely, punish, close all, only for one group*. Signals for good ones: *appeal, investigate, improve, partial, temporary, inform*.
+
+The usual topics: water shortage, floods, exam papers leaked, accidents, epidemics. Think like a good officer: quick help, fair to all, find the cause.
+
+Why would someone think of the lower areas? There the pressure is higher and the water runs longer: but the cure is a valve, not a ban.
+
+*Assuming the statement to be true*: do not argue about it.
+
+```remember
+Helps, possible, **fair**: all three.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -88260,32 +91544,72 @@ Course of action:
 the difference between the numbers of female students in the Civil department and the female students in the Mechanical department?
 
 ![Pie chart: Computer Science 40%, Civil 30%, Electrical 20%, Mechanical 10%](fig:q-gate2015-s1-q8)
-', '**Idea used:** the ratio male : female is the same everywhere. So the numbers of females also follow the percentages of the pie.
+', '**Answer: (B) 32.**
 
-1. Electrical: 40 males are 5 parts. One part = 8. Females = 4 parts = 32.
-2. Electrical is 20% of the college. So 20% ↔ 32 females, and 10% ↔ 16 females.
-3. Civil (30%): $3 \times 16 = 48$. Mechanical (10%): 16.
-4. Difference: $48 - 16 = 32$.
+### The idea
+Per cent = "of a hundred". So the best start is always: **take 100** (or another easy number) and count real people, rupees or marbles. Formulas are not needed.
 
-**Quick way:** Civil − Mechanical = 20%, the same as Electrical: 32 females.
+The ratio men : women is 5 : 4 everywhere. So the women are spread over the departments exactly like all students: the pie holds for them too.
 
-**Answer: 32.**
+### This question, step by step
+1. Electrical: 5 parts = 40 men: 1 part = 8: women $4\times8 = 32$. This is the 20% slice.
+2. Civil 30%, Mechanical 10%: difference **20%**: just the same size as Electrical: **32**, option **(B)**.
+
+### Why not the others
+- **(C) 40** the difference of the **men**. This is the main trap.
+- **(D) 72** of both together. **(A) 16** only the 10% slice.
+
+So all four options are real numbers from the same picture: read "female".
+
+The long way: 10% ↔ 16 women: Civil 48, Mechanical 16: difference 32 ✓.
+
+The whole college: Electrical 72 students = 20%: 360 students: 200 men, 160 women ✓ (5 : 4).
+
+The skill: before calculating look for equal pieces: 30 − 10 = 20. It saves two steps.
+
+If the ratio were different in each department, the shortcut would not work; then each department must be calculated by itself.
+
+Degrees: 20% = 72° in the pie.
+
+```remember
+Same ratio everywhere: **percentages hold for women too**.
+```
 ', 'READY', 'NAT', 32, 32, 2, 'OFFICIAL_KEY', 'gate2015-s1-q8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The pie chart below has the breakup of the number of students from different departments in an engineering college for the year 2012. The proportion of male...'), stem_md = 'The pie chart below has the breakup of the number of students from different departments in an engineering college for the year 2012. The proportion of male to female students in each department is 5:4. There are 40 males in Electrical Engineering. What is
 the difference between the numbers of female students in the Civil department and the female students in the Mechanical department?
 
 ![Pie chart: Computer Science 40%, Civil 30%, Electrical 20%, Mechanical 10%](fig:q-gate2015-s1-q8)
-', solution_md = '**Idea used:** the ratio male : female is the same everywhere. So the numbers of females also follow the percentages of the pie.
+', solution_md = '**Answer: (B) 32.**
 
-1. Electrical: 40 males are 5 parts. One part = 8. Females = 4 parts = 32.
-2. Electrical is 20% of the college. So 20% ↔ 32 females, and 10% ↔ 16 females.
-3. Civil (30%): $3 \times 16 = 48$. Mechanical (10%): 16.
-4. Difference: $48 - 16 = 32$.
+### The idea
+Per cent = "of a hundred". So the best start is always: **take 100** (or another easy number) and count real people, rupees or marbles. Formulas are not needed.
 
-**Quick way:** Civil − Mechanical = 20%, the same as Electrical: 32 females.
+The ratio men : women is 5 : 4 everywhere. So the women are spread over the departments exactly like all students: the pie holds for them too.
 
-**Answer: 32.**
+### This question, step by step
+1. Electrical: 5 parts = 40 men: 1 part = 8: women $4\times8 = 32$. This is the 20% slice.
+2. Civil 30%, Mechanical 10%: difference **20%**: just the same size as Electrical: **32**, option **(B)**.
+
+### Why not the others
+- **(C) 40** the difference of the **men**. This is the main trap.
+- **(D) 72** of both together. **(A) 16** only the 10% slice.
+
+So all four options are real numbers from the same picture: read "female".
+
+The long way: 10% ↔ 16 women: Civil 48, Mechanical 16: difference 32 ✓.
+
+The whole college: Electrical 72 students = 20%: 360 students: 200 men, 160 women ✓ (5 : 4).
+
+The skill: before calculating look for equal pieces: 30 − 10 = 20. It saves two steps.
+
+If the ratio were different in each department, the shortcut would not work; then each department must be calculated by itself.
+
+Degrees: 20% = 72° in the pie.
+
+```remember
+Same ratio everywhere: **percentages hold for women too**.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 32, nat_max = 32, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -88414,15 +91738,41 @@ Sum of the single chances = **average number** of successes.
 | 5 | 5 | 31 | 12 | 1 |
 
 What is the average of the marks obtained by the class in the examination?
-', '**Idea used:** average = total marks earned ÷ number of students. Only correct answers count.
+', '**Answer: (C) 6.795.**
 
-1. Students: $21 + 17 + 6 = 44$.
-2. Marks: $42 + 45 + 11 + 46 + 155 = 299$.
-3. Average: $\dfrac{299}{44} = 6.795$.
+### The idea
+Average = everything together ÷ number. So:
 
-**Without a calculator:** $44 \times 7 = 308$. 299 is a little less, so the average is a little below 7.
+```formula
+sum = average × number
+```
 
-**Answer: (C) 6.795.**
+Work with the **sums**, not with the averages.
+
+### This question, step by step
+1. Students: 44.
+2. Marks earned: $21\times2 = 42$, $15\times3 = 45$, $11\times1 = 11$, $23\times2 = 46$, $31\times5 = 155$. Sum 299.
+3. $\dfrac{299}{44} = $ **6.795**, option **(C)**.
+
+### Why not the others
+- **(A) 2.290** is $\dfrac{101}{44}$: the correct answers without their marks. This is the main trap.
+- **(B)** and **(D)** no.
+
+In the head: $44\times7 = 308$: a little too much: so just below 7: only (C).
+
+The largest single part comes from question 5: 155 of 299: half of all marks: because it is worth 5 and nearly all could do it. So in an exam: look first for the questions with many marks that are easy.
+
+The largest possible average: $2 + 3 + 1 + 2 + 5 = 13$. Reached: 52%.
+
+Which question was the hardest? Q3: only 11 of 44 right: 25%. It was also worth the least.
+
+A check of the table: each row must have 44: $11 + 29 + 4 = 44$ ✓, $31 + 12 + 1 = 44$ ✓.
+
+The two columns "wrong" and "not attempted" are only needed for the number of students.
+
+```remember
+Weights: **marks × right answers**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s1-q10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The number of students in a class who have answered correctly, wrongly, or not attempted each question in an exam, are listed in the table below. The marks...'), stem_md = 'The number of students in a class who have answered correctly, wrongly, or not attempted each question in an exam, are listed in the table below. The marks for each question are also listed. There is no negative or partial marking.
@@ -88436,15 +91786,41 @@ What is the average of the marks obtained by the class in the examination?
 | 5 | 5 | 31 | 12 | 1 |
 
 What is the average of the marks obtained by the class in the examination?
-', solution_md = '**Idea used:** average = total marks earned ÷ number of students. Only correct answers count.
+', solution_md = '**Answer: (C) 6.795.**
 
-1. Students: $21 + 17 + 6 = 44$.
-2. Marks: $42 + 45 + 11 + 46 + 155 = 299$.
-3. Average: $\dfrac{299}{44} = 6.795$.
+### The idea
+Average = everything together ÷ number. So:
 
-**Without a calculator:** $44 \times 7 = 308$. 299 is a little less, so the average is a little below 7.
+```formula
+sum = average × number
+```
 
-**Answer: (C) 6.795.**
+Work with the **sums**, not with the averages.
+
+### This question, step by step
+1. Students: 44.
+2. Marks earned: $21\times2 = 42$, $15\times3 = 45$, $11\times1 = 11$, $23\times2 = 46$, $31\times5 = 155$. Sum 299.
+3. $\dfrac{299}{44} = $ **6.795**, option **(C)**.
+
+### Why not the others
+- **(A) 2.290** is $\dfrac{101}{44}$: the correct answers without their marks. This is the main trap.
+- **(B)** and **(D)** no.
+
+In the head: $44\times7 = 308$: a little too much: so just below 7: only (C).
+
+The largest single part comes from question 5: 155 of 299: half of all marks: because it is worth 5 and nearly all could do it. So in an exam: look first for the questions with many marks that are easy.
+
+The largest possible average: $2 + 3 + 1 + 2 + 5 = 13$. Reached: 52%.
+
+Which question was the hardest? Q3: only 11 of 44 right: 25%. It was also worth the least.
+
+A check of the table: each row must have 44: $11 + 29 + 4 = 44$ ✓, $31 + 12 + 1 = 44$ ✓.
+
+The two columns "wrong" and "not attempted" are only needed for the number of students.
+
+```remember
+Weights: **marks × right answers**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s1-q10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S1-Q10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -90947,21 +94323,71 @@ So one chooses wave winding for high voltage and small current, lap winding for 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'We our friend''s birthday and we how to make it up to him.', 'We _________________ our friend''s birthday and we _________________ how to make it up to him.
-', '**Idea used:** the place of the adverb decides the meaning.
+', '**Answer: (C) completely forgot --- just don''t know.**
 
-1. With an object after the verb, the adverb goes **before** the verb: "completely forgot our friend''s birthday".
-2. "**just don''t** know" = simply do not know. "Don''t just know" would mean "know, and also something more". That is not meant.
+### The idea
+The place of a small word changes the sense.
 
-**Answer: (C).**
+- "I **just don''t** know" = simply, I do not know
+- "I **don''t just** know" = I do more than know
+
+### This question, step by step
+1. The sense: they forgot, and now do not know what to do: **just don''t know**: (C) or (D).
+2. *completely* stands before the verb if an object follows: "completely forgot **our friend''s birthday**": option **(C)**.
+
+### Why not the others
+- **(D)** "forgot completely our friend''s birthday": separates verb and object: not good English. This is the main trap: verb and object like to stay together.
+- **(A)** and **(B)** don''t just.
+
+Rule: never push an adverb between verb and object: wrong: "He speaks very well English". Right: "He speaks English very well."
+
+Where do adverbs go?
+
+- how often: before the verb: "I always eat rice", after *be*: "I am always late"
+- how: at the end: "She sang it beautifully"
+- degree: before: "I completely agree"
+
+*make it up to someone*: do something nice to repair a wrong: "I forgot your birthday; I''ll make it up to you." Not to be mixed with *make up* (be friends again; invent; paint the face).
+
+*just* has many jobs: only, a moment ago, exactly, simply, fair (*a just king*).
+
+```remember
+**just don''t** know; adverb **before** verb + object.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2015-s2-q1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'We our friend''s birthday and we how to make it up to him.'), stem_md = 'We _________________ our friend''s birthday and we _________________ how to make it up to him.
-', solution_md = '**Idea used:** the place of the adverb decides the meaning.
+', solution_md = '**Answer: (C) completely forgot --- just don''t know.**
 
-1. With an object after the verb, the adverb goes **before** the verb: "completely forgot our friend''s birthday".
-2. "**just don''t** know" = simply do not know. "Don''t just know" would mean "know, and also something more". That is not meant.
+### The idea
+The place of a small word changes the sense.
 
-**Answer: (C).**
+- "I **just don''t** know" = simply, I do not know
+- "I **don''t just** know" = I do more than know
+
+### This question, step by step
+1. The sense: they forgot, and now do not know what to do: **just don''t know**: (C) or (D).
+2. *completely* stands before the verb if an object follows: "completely forgot **our friend''s birthday**": option **(C)**.
+
+### Why not the others
+- **(D)** "forgot completely our friend''s birthday": separates verb and object: not good English. This is the main trap: verb and object like to stay together.
+- **(A)** and **(B)** don''t just.
+
+Rule: never push an adverb between verb and object: wrong: "He speaks very well English". Right: "He speaks English very well."
+
+Where do adverbs go?
+
+- how often: before the verb: "I always eat rice", after *be*: "I am always late"
+- how: at the end: "She sang it beautifully"
+- degree: before: "I completely agree"
+
+*make it up to someone*: do something nice to repair a wrong: "I forgot your birthday; I''ll make it up to you." Not to be mixed with *make up* (be friends again; invent; paint the face).
+
+*just* has many jobs: only, a moment ago, exactly, simply, fair (*a just king*).
+
+```remember
+**just don''t** know; adverb **before** verb + object.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -90985,21 +94411,81 @@ So one chooses wave winding for high voltage and small current, lap winding for 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Choose the statement where underlined word is used correctly.', 'Choose the statement where underlined word is used correctly.
-', '**Idea used:** *personnel* (noun) = the people who work in an organisation. *Personal* (adjective) = belonging to one person.
+', '**Answer: (C).**
 
-1. (C) "All personnel" = all staff. Correct.
-2. In (A), (B) and (D) the word must be **personal** (personal jet, personal diary, personal aspect).
+### The idea
+Two words, one letter and one stress apart:
 
-**Answer: (C).**
+- **PERsonal** (adjective): one''s own, private
+- **personNEL** (noun): all the people who work somewhere: the staff
+
+### This question, step by step
+1. Where does "staff" fit? "All **staff** are being given the day off" ✓: option **(C)**.
+
+### Why not the others
+- **(A)** personal jet, **(B)** personal diary, **(D)** a personal aspect: all must be *personal*. The main trap is reading too fast: the eye sees *personal*.
+
+The test: replace by *staff*. "The industrialist had a staff jet"? No.
+
+*Personnel* takes a plural verb: "personnel **are**": like *police, people, cattle*.
+
+"Personnel department": today called Human Resources. "Army personnel", "medical personnel".
+
+More pairs of this kind:
+
+| | |
+|---|---|
+| moral (right and wrong) | **morale** (spirit of a team) |
+| loose (not tight) | **lose** (not win) |
+| affect (verb) | **effect** (noun) |
+| principal (head, main) | **principle** (rule) |
+| stationary (standing) | **stationery** (paper) |
+| advice (noun) | **advise** (verb) |
+
+Help: station**e**ry has **e** like envelope. The princi**pal** is your **pal**.
+
+```remember
+person**nel** = the people = **staff**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2015-s2-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Choose the statement where underlined word is used correctly.'), stem_md = 'Choose the statement where underlined word is used correctly.
-', solution_md = '**Idea used:** *personnel* (noun) = the people who work in an organisation. *Personal* (adjective) = belonging to one person.
+', solution_md = '**Answer: (C).**
 
-1. (C) "All personnel" = all staff. Correct.
-2. In (A), (B) and (D) the word must be **personal** (personal jet, personal diary, personal aspect).
+### The idea
+Two words, one letter and one stress apart:
 
-**Answer: (C).**
+- **PERsonal** (adjective): one''s own, private
+- **personNEL** (noun): all the people who work somewhere: the staff
+
+### This question, step by step
+1. Where does "staff" fit? "All **staff** are being given the day off" ✓: option **(C)**.
+
+### Why not the others
+- **(A)** personal jet, **(B)** personal diary, **(D)** a personal aspect: all must be *personal*. The main trap is reading too fast: the eye sees *personal*.
+
+The test: replace by *staff*. "The industrialist had a staff jet"? No.
+
+*Personnel* takes a plural verb: "personnel **are**": like *police, people, cattle*.
+
+"Personnel department": today called Human Resources. "Army personnel", "medical personnel".
+
+More pairs of this kind:
+
+| | |
+|---|---|
+| moral (right and wrong) | **morale** (spirit of a team) |
+| loose (not tight) | **lose** (not win) |
+| affect (verb) | **effect** (noun) |
+| principal (head, main) | **principle** (rule) |
+| stationary (standing) | **stationery** (paper) |
+| advice (noun) | **advise** (verb) |
+
+Help: station**e**ry has **e** like envelope. The princi**pal** is your **pal**.
+
+```remember
+person**nel** = the people = **staff**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91023,21 +94509,59 @@ So one chooses wave winding for high voltage and small current, lap winding for 
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A generic term that includes various items of clothing such as a skirt, a pair of trousers and a shirt is', 'A generic term that includes various items of clothing such as a skirt, a pair of trousers and a shirt is
-', '**Idea used:** go from raw material to finished clothes: fibre → fabric (textile) → **apparel**.
+', '**Answer: (D) apparel.**
 
-1. *Fibre* = thread. *Fabric* and *textile* = cloth.
-2. *Apparel* = clothing, things that we wear.
+### The idea
+From the field to the cupboard: cotton → **fibre** (thin hair) → yarn (thread) → **fabric / textile** (cloth) → **apparel** (clothes).
 
-**Answer: (D) apparel.**
+### This question, step by step
+1. Skirt, trousers, shirt: finished things to wear: **apparel**. Option **(D)**.
+
+### Why not the others
+- **(A)** fabric and **(B)** textile: cloth, before it is sewn. This is the main trap: both mean the same, so neither can be the one right answer.
+- **(C)** fibre: before spinning.
+
+*Generic term*: a word for the whole class: fruit for apple and mango. *gen* = kind. (A *generic* medicine: named after the substance, not after a brand.)
+
+Other words for clothes: garment (one piece), attire (what one wears for an occasion), clothing, outfit, wear. *Apparel* is the word of the trade: "readymade apparel", "apparel exports from Tirupur".
+
+*appear* and *apparel* have nothing to do with each other; it comes from *prepare*: to make oneself ready.
+
+A *fabric* also in a second sense: "the social fabric of the country": how society is woven together. *Fabricate*: make; or invent a lie.
+
+*A pair of trousers*: one thing with two legs: "this pair **is** new", "the trousers **are** new". Like scissors, spectacles.
+
+```remember
+Worn = **apparel**. Cloth = fabric.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2015-s2-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A generic term that includes various items of clothing such as a skirt, a pair of trousers and a shirt is'), stem_md = 'A generic term that includes various items of clothing such as a skirt, a pair of trousers and a shirt is
-', solution_md = '**Idea used:** go from raw material to finished clothes: fibre → fabric (textile) → **apparel**.
+', solution_md = '**Answer: (D) apparel.**
 
-1. *Fibre* = thread. *Fabric* and *textile* = cloth.
-2. *Apparel* = clothing, things that we wear.
+### The idea
+From the field to the cupboard: cotton → **fibre** (thin hair) → yarn (thread) → **fabric / textile** (cloth) → **apparel** (clothes).
 
-**Answer: (D) apparel.**
+### This question, step by step
+1. Skirt, trousers, shirt: finished things to wear: **apparel**. Option **(D)**.
+
+### Why not the others
+- **(A)** fabric and **(B)** textile: cloth, before it is sewn. This is the main trap: both mean the same, so neither can be the one right answer.
+- **(C)** fibre: before spinning.
+
+*Generic term*: a word for the whole class: fruit for apple and mango. *gen* = kind. (A *generic* medicine: named after the substance, not after a brand.)
+
+Other words for clothes: garment (one piece), attire (what one wears for an occasion), clothing, outfit, wear. *Apparel* is the word of the trade: "readymade apparel", "apparel exports from Tirupur".
+
+*appear* and *apparel* have nothing to do with each other; it comes from *prepare*: to make oneself ready.
+
+A *fabric* also in a second sense: "the social fabric of the country": how society is woven together. *Fabricate*: make; or invent a lie.
+
+*A pair of trousers*: one thing with two legs: "this pair **is** new", "the trousers **are** new". Like scissors, spectacles.
+
+```remember
+Worn = **apparel**. Cloth = fabric.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91069,12 +94593,34 @@ Statements:
 (I) One fourth of the weight of a pole is 5 Kg.
 
 (II) The total weight of these poles is 160 kg more than the total weight of two poles.
-', '**Idea used:** test each statement alone.
+', '**Answer: (C) Either I or II alone is sufficient.**
 
-1. Statement I: one pole = $4 \times 5 = 20$ kg. Ten poles = 200 kg. Sufficient.
-2. Statement II: $10w = 2w + 160$, so $w = 20$ kg. Ten poles = 200 kg. Sufficient.
+### The idea
+**Data sufficiency**: one does not have to give the answer, only to say whether it **could** be found. Test each statement alone, as if the other did not exist. Only then both together.
 
-**Answer: (C).**
+### This question, step by step
+Wanted: weight of 10 equal poles: so the weight of **one** is enough.
+1. Statement I: a quarter is 5 kg: one pole 20 kg: ten: 200 ✓.
+2. Statement II: $10w = 2w + 160$: 8 poles weigh 160: w = 20 ✓: ten: 200.
+3. Each alone is enough: **either**, option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)** say that one of them does not suffice. The main trap is Statement II: it looks complicated and "relative", but it is a full equation with only one unknown.
+- **(D)** no.
+
+Rule: as many (independent) equations as unknowns: solvable. Here one unknown: each statement is one equation.
+
+Both must give the same answer (200 = 200) ✓: in a properly made question they never contradict: a good check.
+
+When is a statement not enough? If it only compares without an amount: "ten poles weigh five times as much as two": always true: tells nothing.
+
+You need not calculate to the end: "one equation, one unknown": tick. In the exam that saves the time for a difficult sum.
+
+*Sufficient* = enough. *Necessary* = one cannot do without it. Not the same: statement I is sufficient, but not necessary, since II does it too.
+
+```remember
+One unknown, one equation: **enough**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2015-s2-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Based on the given statements, select the most appropriate option to solve the given question. What will be the total weight of 10 poles each of same...'), stem_md = 'Based on the given statements, select the most appropriate option to solve the given question.
@@ -91086,12 +94632,34 @@ Statements:
 (I) One fourth of the weight of a pole is 5 Kg.
 
 (II) The total weight of these poles is 160 kg more than the total weight of two poles.
-', solution_md = '**Idea used:** test each statement alone.
+', solution_md = '**Answer: (C) Either I or II alone is sufficient.**
 
-1. Statement I: one pole = $4 \times 5 = 20$ kg. Ten poles = 200 kg. Sufficient.
-2. Statement II: $10w = 2w + 160$, so $w = 20$ kg. Ten poles = 200 kg. Sufficient.
+### The idea
+**Data sufficiency**: one does not have to give the answer, only to say whether it **could** be found. Test each statement alone, as if the other did not exist. Only then both together.
 
-**Answer: (C).**
+### This question, step by step
+Wanted: weight of 10 equal poles: so the weight of **one** is enough.
+1. Statement I: a quarter is 5 kg: one pole 20 kg: ten: 200 ✓.
+2. Statement II: $10w = 2w + 160$: 8 poles weigh 160: w = 20 ✓: ten: 200.
+3. Each alone is enough: **either**, option **(C)**.
+
+### Why not the others
+- **(A)** and **(B)** say that one of them does not suffice. The main trap is Statement II: it looks complicated and "relative", but it is a full equation with only one unknown.
+- **(D)** no.
+
+Rule: as many (independent) equations as unknowns: solvable. Here one unknown: each statement is one equation.
+
+Both must give the same answer (200 = 200) ✓: in a properly made question they never contradict: a good check.
+
+When is a statement not enough? If it only compares without an amount: "ten poles weigh five times as much as two": always true: tells nothing.
+
+You need not calculate to the end: "one equation, one unknown": tick. In the exam that saves the time for a difficult sum.
+
+*Sufficient* = enough. *Necessary* = one cannot do without it. Not the same: statement I is sufficient, but not necessary, since II does it too.
+
+```remember
+One unknown, one equation: **enough**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91191,25 +94759,71 @@ A maximum can be a **corner**. With $|x|$: draw it, do not differentiate.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Out of the following four sentences, select the most suitable sentence with respect to grammar and usage:', 'Out of the following four sentences, select the most suitable sentence with respect to grammar and usage:
-', '**Idea used:** look for one clear mistake in each sentence.
+', '**Answer: (A) Since the report lacked needed information, it was of no use to them.**
 
-1. (B) *information* is uncountable: "there **was** no", not "were".
-2. (C) needs an adverb: "**really** useful", not "real useful".
-3. (D) after *would* comes **have**: "would not have been".
-4. (A) has no mistake.
+### The idea
+Look in each sentence for **one** clear mistake. The one without is the answer.
 
-**Answer: (A).**
+### This question, step by step
+1. (B) "there **were** no … information": *information* has no plural: **was** ✗.
+2. (C) "not **real** useful": an adverb is needed: **really** useful ✗.
+3. (D) "would not **had** been": after *would* always **have** ✗.
+4. (A): no mistake. Option **(A)**.
+
+### Why not the others
+- The main trap: (A) sounds a bit stiff ("of no use to them"), so one doubts it. But *of no use* = useless is quite good English.
+
+The three rules to keep:
+
+- Not countable: information, advice, news, furniture, luggage, equipment, knowledge, traffic: always **is/was**, never -s, never *an*.
+- Adjective describes a noun (a **real** friend), adverb describes a verb or an adjective (**really** good).
+- After *will, would, can, could, may, must, should*: the plain form: would **have**, could **go**.
+
+*Since* = because (or: from that time on).
+
+*of* + noun = adjective: of no use = useless; of great importance = very important; of help = helpful.
+
+*to lack*: not have: "The report lacked facts" (no *of*). The noun: "a lack **of** facts".
+
+*needed information*: information that was needed.
+
+```remember
+One mistake each: **were, real, had**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2015-s2-q6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Out of the following four sentences, select the most suitable sentence with respect to grammar and usage:'), stem_md = 'Out of the following four sentences, select the most suitable sentence with respect to grammar and usage:
-', solution_md = '**Idea used:** look for one clear mistake in each sentence.
+', solution_md = '**Answer: (A) Since the report lacked needed information, it was of no use to them.**
 
-1. (B) *information* is uncountable: "there **was** no", not "were".
-2. (C) needs an adverb: "**really** useful", not "real useful".
-3. (D) after *would* comes **have**: "would not have been".
-4. (A) has no mistake.
+### The idea
+Look in each sentence for **one** clear mistake. The one without is the answer.
 
-**Answer: (A).**
+### This question, step by step
+1. (B) "there **were** no … information": *information* has no plural: **was** ✗.
+2. (C) "not **real** useful": an adverb is needed: **really** useful ✗.
+3. (D) "would not **had** been": after *would* always **have** ✗.
+4. (A): no mistake. Option **(A)**.
+
+### Why not the others
+- The main trap: (A) sounds a bit stiff ("of no use to them"), so one doubts it. But *of no use* = useless is quite good English.
+
+The three rules to keep:
+
+- Not countable: information, advice, news, furniture, luggage, equipment, knowledge, traffic: always **is/was**, never -s, never *an*.
+- Adjective describes a noun (a **real** friend), adverb describes a verb or an adjective (**really** good).
+- After *will, would, can, could, may, must, should*: the plain form: would **have**, could **go**.
+
+*Since* = because (or: from that time on).
+
+*of* + noun = adjective: of no use = useless; of great importance = very important; of help = helpful.
+
+*to lack*: not have: "The report lacked facts" (no *of*). The noun: "a lack **of** facts".
+
+*needed information*: information that was needed.
+
+```remember
+One mistake each: **were, real, had**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91235,31 +94849,71 @@ A maximum can be a **corner**. With $|x|$: draw it, do not differentiate.
     VALUES (subj, tid, 'In a triangle PQR, PS is the angle bisector of ∠QPR and ∠QPS = 60°. What is the length of PS?', 'In a triangle PQR, PS is the angle bisector of ∠QPR and ∠QPS = 60°. What is the length of PS?
 
 ![Triangle PQR with P at the top. PQ = r, PR = q, QR = p. PS goes from P to S on QR](fig:q-gate2015-s2-q7)
-', '**Idea used:** the area of the big triangle = the sum of the areas of the two small ones. Area $= \frac{1}{2} \times$ two sides $\times$ sine of the angle between them.
+', '**Answer: (B) $\dfrac{qr}{(q + r)}$.**
 
-1. $\angle QPR = 120^\circ$. Area $= \dfrac{1}{2}qr\sin120^\circ$.
-2. Small ones: $\dfrac{1}{2}r \cdot PS\sin60^\circ + \dfrac{1}{2}q \cdot PS\sin60^\circ$.
-3. $\sin120^\circ = \sin60^\circ$, so they cancel: $qr = PS(q + r)$.
-4. $PS = \dfrac{qr}{q + r}$.
+### The idea
+PS cuts the triangle into two. The area of the whole = the sum of both. The area from two sides and the angle between them:
 
-**Without working:** PS is a length. (A) is 1/length and (D) has no unit. (C) is longer than both sides, which is impossible. Only (B) is left.
+```formula
+$$\text{area} = \tfrac12\,a\,b\,\sin\theta$$
+```
 
-**Answer: (B).**
+### This question, step by step
+1. Angle at P: 120°. Whole: $\frac12qr\sin120^\circ$.
+2. Parts: $\frac12r\,PS\sin60^\circ + \frac12q\,PS\sin60^\circ$.
+3. $\sin120^\circ = \sin60^\circ$: cancels: $qr = PS(q + r)$.
+4. $PS = $ **$\dfrac{qr}{q + r}$**, option **(B)**.
+
+### Why not the others
+Without any calculation: PS is a **length**:
+- **(A)** $\dfrac{q+r}{qr}$: 1/length ✗. **(D)** no unit ✗.
+- **(C)** $\sqrt{q^2 + r^2}$: longer than both sides ✗: a line inside cannot be.
+- Only (B) is left. This "unit test" is the strongest trick for geometry with letters.
+
+A test with numbers: q = r = 2: then: triangle with 120° at the top and sides 2: height $2\cos60^\circ = 1$ ✓: $\dfrac{4}{4} = 1$ ✓.
+
+The formula looks like two resistors in parallel ✓: indeed this drawing (two rays at 60° to a middle line) was once used to read off parallel resistors with a ruler!
+
+For another angle: $PS = \dfrac{2qr}{q + r}\cos\dfrac P2$. With 60°: cos = ½ ✓.
+
+```remember
+Check the **units** of the options first.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s2-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a triangle PQR, PS is the angle bisector of ∠QPR and ∠QPS = 60°. What is the length of PS?'), stem_md = 'In a triangle PQR, PS is the angle bisector of ∠QPR and ∠QPS = 60°. What is the length of PS?
 
 ![Triangle PQR with P at the top. PQ = r, PR = q, QR = p. PS goes from P to S on QR](fig:q-gate2015-s2-q7)
-', solution_md = '**Idea used:** the area of the big triangle = the sum of the areas of the two small ones. Area $= \frac{1}{2} \times$ two sides $\times$ sine of the angle between them.
+', solution_md = '**Answer: (B) $\dfrac{qr}{(q + r)}$.**
 
-1. $\angle QPR = 120^\circ$. Area $= \dfrac{1}{2}qr\sin120^\circ$.
-2. Small ones: $\dfrac{1}{2}r \cdot PS\sin60^\circ + \dfrac{1}{2}q \cdot PS\sin60^\circ$.
-3. $\sin120^\circ = \sin60^\circ$, so they cancel: $qr = PS(q + r)$.
-4. $PS = \dfrac{qr}{q + r}$.
+### The idea
+PS cuts the triangle into two. The area of the whole = the sum of both. The area from two sides and the angle between them:
 
-**Without working:** PS is a length. (A) is 1/length and (D) has no unit. (C) is longer than both sides, which is impossible. Only (B) is left.
+```formula
+$$\text{area} = \tfrac12\,a\,b\,\sin\theta$$
+```
 
-**Answer: (B).**
+### This question, step by step
+1. Angle at P: 120°. Whole: $\frac12qr\sin120^\circ$.
+2. Parts: $\frac12r\,PS\sin60^\circ + \frac12q\,PS\sin60^\circ$.
+3. $\sin120^\circ = \sin60^\circ$: cancels: $qr = PS(q + r)$.
+4. $PS = $ **$\dfrac{qr}{q + r}$**, option **(B)**.
+
+### Why not the others
+Without any calculation: PS is a **length**:
+- **(A)** $\dfrac{q+r}{qr}$: 1/length ✗. **(D)** no unit ✗.
+- **(C)** $\sqrt{q^2 + r^2}$: longer than both sides ✗: a line inside cannot be.
+- Only (B) is left. This "unit test" is the strongest trick for geometry with letters.
+
+A test with numbers: q = r = 2: then: triangle with 120° at the top and sides 2: height $2\cos60^\circ = 1$ ✓: $\dfrac{4}{4} = 1$ ✓.
+
+The formula looks like two resistors in parallel ✓: indeed this drawing (two rays at 60° to a middle line) was once used to read off parallel resistors with a ruler!
+
+For another angle: $PS = \dfrac{2qr}{q + r}\cos\dfrac P2$. With 60°: cos = ½ ✓.
+
+```remember
+Check the **units** of the options first.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -91308,14 +94962,34 @@ h (p, q, r, s) = remainder of (p × q) / (r × s) if (p × q) > (r × s) or rema
 Also a function fgh (p, q, r, s) = f (p, q, r, s) × g (p, q, r, s) × h (p, q, r, s)
 
 Also the same operations are valid with two variable functions of the form f (p, q). What is the value of fg (h (2,5,7,3), 4,6,8)?
-', '**Idea used:** work from the inside to the outside.
+', '**Answer: (B) 8.**
 
-1. $h(2,5,7,3)$: $p \times q = 10$ and $r \times s = 21$. 21 is larger, so take the remainder of $21 \div 10$, which is 1.
-2. Now $fg(1, 4, 6, 8) = f \times g$.
-3. $f = \max = 8$ and $g = \min = 1$.
-4. $8 \times 1 = 8$.
+### The idea
+Do not fear the long definition. It is a small program: work from the **inside** out.
 
-**Answer: 8.**
+### This question, step by step
+1. h(2, 5, 7, 3): $2\times5 = 10$, $7\times3 = 21$. The larger ÷ the smaller: $21 = 2\times10 + 1$: remainder **1**.
+2. fg(1, 4, 6, 8) = max × min = $8\times1 = $ **8**, option **(B)**.
+
+### Why not the others
+- **(D) 32**: takes min = 4: forgets the 1 from h. This is the main trap.
+- **(A) 6** and **(C) 24** no.
+
+In plain words: f = the largest, g = the smallest, h = the remainder, and letters written together (fg) mean: multiply.
+
+Write a word above each letter before you start: f: max, g: min, h: rest: then the question becomes easy.
+
+Remainder: 21 ÷ 10 = 2 rest 1. In Java: 21 % 10 = 1; Math.max, Math.min: the whole in one line: max(h,4,6,8) * min(h,4,6,8).
+
+The bracket fg(h(…), 4, 6, 8): the comma list has four entries: the first is the result of h.
+
+*distinct integers*: different whole numbers: this avoids the case that both products are equal.
+
+In GATE such "invented functions" come nearly each year: they test patience, not mathematics.
+
+```remember
+Name the letters: **max, min, rest**; inside out.
+```
 ', 'READY', 'NAT', 8, 8, 2, 'OFFICIAL_KEY', 'gate2015-s2-q8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If p, q, r, s are distinct integers such that: f (p, q, r, s) = max (p, q, r, s) g (p, q, r, s) = min (p, q, r, s) h (p, q, r, s) = remainder of (p × q) /...'), stem_md = 'If p, q, r, s are distinct integers such that:
@@ -91329,14 +95003,34 @@ h (p, q, r, s) = remainder of (p × q) / (r × s) if (p × q) > (r × s) or rema
 Also a function fgh (p, q, r, s) = f (p, q, r, s) × g (p, q, r, s) × h (p, q, r, s)
 
 Also the same operations are valid with two variable functions of the form f (p, q). What is the value of fg (h (2,5,7,3), 4,6,8)?
-', solution_md = '**Idea used:** work from the inside to the outside.
+', solution_md = '**Answer: (B) 8.**
 
-1. $h(2,5,7,3)$: $p \times q = 10$ and $r \times s = 21$. 21 is larger, so take the remainder of $21 \div 10$, which is 1.
-2. Now $fg(1, 4, 6, 8) = f \times g$.
-3. $f = \max = 8$ and $g = \min = 1$.
-4. $8 \times 1 = 8$.
+### The idea
+Do not fear the long definition. It is a small program: work from the **inside** out.
 
-**Answer: 8.**
+### This question, step by step
+1. h(2, 5, 7, 3): $2\times5 = 10$, $7\times3 = 21$. The larger ÷ the smaller: $21 = 2\times10 + 1$: remainder **1**.
+2. fg(1, 4, 6, 8) = max × min = $8\times1 = $ **8**, option **(B)**.
+
+### Why not the others
+- **(D) 32**: takes min = 4: forgets the 1 from h. This is the main trap.
+- **(A) 6** and **(C) 24** no.
+
+In plain words: f = the largest, g = the smallest, h = the remainder, and letters written together (fg) mean: multiply.
+
+Write a word above each letter before you start: f: max, g: min, h: rest: then the question becomes easy.
+
+Remainder: 21 ÷ 10 = 2 rest 1. In Java: 21 % 10 = 1; Math.max, Math.min: the whole in one line: max(h,4,6,8) * min(h,4,6,8).
+
+The bracket fg(h(…), 4, 6, 8): the comma list has four entries: the first is the result of h.
+
+*distinct integers*: different whole numbers: this avoids the case that both products are equal.
+
+In GATE such "invented functions" come nearly each year: they test patience, not mathematics.
+
+```remember
+Name the letters: **max, min, rest**; inside out.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 8, nat_max = 8, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2015'), 'S2-Q8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -93639,17 +97333,39 @@ For this discrete-time system, which one of the following statements is TRUE?
 ', '**Answer: (A) The system is not stable for $h > 0$.**
 
 ### The idea
-On a circle Euler always steps along the tangent: a little **outwards**. Each step adds to it.
+**Euler''s method**: the computer cannot follow a curve, so it takes small straight steps: look at the slope now, go on in this direction for a time h, look again.
 
-### This question
-$|\lambda| = \sqrt{1+h^2} > 1$ for every h. Option **(A)**.
+```formula
+$$x_{n+1} = x_n + h\,f(x_n)$$
+```
+
+Too large a step, and it overshoots.
+
+A swing without friction goes to and fro for ever: its energy stays the same. Euler looks only at the slope at the **beginning** of each step: so on a circle it always goes a bit outwards along the tangent.
+
+### This question, step by step
+1. $x_{k+1} = x_k + hy_k$, $y_{k+1} = y_k - hx_k$.
+2. $x_{k+1}^2 + y_{k+1}^2 = (1 + h^2)(x_k^2 + y_k^2)$.
+3. The factor is above 1 for each h: it grows at every step: **never stable**, option **(A)**.
 
 ### Why not the others
-- **(C)** small steps help, but do not heal. The great trap.
-- **(B)**, **(D)** no.
+- **(C)** "for small h": the main trap: one thinks that a small step always helps. It only makes the growth slower.
+- **(B)** and **(D)** no.
+
+By eigenvalues: $\begin{bmatrix}1 & h\\-h & 1\end{bmatrix}$: $\lambda = 1\pm jh$, $|\lambda| = \sqrt{1 + h^2} > 1$ ✓: outside the unit circle.
+
+With h = 0.1: 0.5% per step: after 1000 steps (16 swings) 145 times as large. A lossless circuit that explodes in the computer.
+
+Compare the last question type: a decaying system is stable for h < 2τ. An undamped one never.
+
+What helps?
+
+- trapezoidal rule: $|\lambda| = 1$: exactly right
+- backward Euler: < 1: false damping
+- use the **new** x in the second line: stays bounded (semi-implicit)
 
 ```remember
-**Euler and a free swing: grows for every step size.**
+Euler on an oscillator: $\sqrt{1 + h^2}$, **always grows**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2015-s2-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -93663,17 +97379,39 @@ For this discrete-time system, which one of the following statements is TRUE?
 ', solution_md = '**Answer: (A) The system is not stable for $h > 0$.**
 
 ### The idea
-On a circle Euler always steps along the tangent: a little **outwards**. Each step adds to it.
+**Euler''s method**: the computer cannot follow a curve, so it takes small straight steps: look at the slope now, go on in this direction for a time h, look again.
 
-### This question
-$|\lambda| = \sqrt{1+h^2} > 1$ for every h. Option **(A)**.
+```formula
+$$x_{n+1} = x_n + h\,f(x_n)$$
+```
+
+Too large a step, and it overshoots.
+
+A swing without friction goes to and fro for ever: its energy stays the same. Euler looks only at the slope at the **beginning** of each step: so on a circle it always goes a bit outwards along the tangent.
+
+### This question, step by step
+1. $x_{k+1} = x_k + hy_k$, $y_{k+1} = y_k - hx_k$.
+2. $x_{k+1}^2 + y_{k+1}^2 = (1 + h^2)(x_k^2 + y_k^2)$.
+3. The factor is above 1 for each h: it grows at every step: **never stable**, option **(A)**.
 
 ### Why not the others
-- **(C)** small steps help, but do not heal. The great trap.
-- **(B)**, **(D)** no.
+- **(C)** "for small h": the main trap: one thinks that a small step always helps. It only makes the growth slower.
+- **(B)** and **(D)** no.
+
+By eigenvalues: $\begin{bmatrix}1 & h\\-h & 1\end{bmatrix}$: $\lambda = 1\pm jh$, $|\lambda| = \sqrt{1 + h^2} > 1$ ✓: outside the unit circle.
+
+With h = 0.1: 0.5% per step: after 1000 steps (16 swings) 145 times as large. A lossless circuit that explodes in the computer.
+
+Compare the last question type: a decaying system is stable for h < 2τ. An undamped one never.
+
+What helps?
+
+- trapezoidal rule: $|\lambda| = 1$: exactly right
+- backward Euler: < 1: false damping
+- use the **new** x in the second line: stays bounded (semi-implicit)
 
 ```remember
-**Euler and a free swing: grows for every step size.**
+Euler on an oscillator: $\sqrt{1 + h^2}$, **always grows**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2015-s2-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -97044,23 +100782,61 @@ One node A, one equation. Only first write the control $I_1$ with $V_A$.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The man who is now Municipal Commissioner worked as .', 'The man who is now Municipal Commissioner worked as ____________________.
-', '**Idea used:** use **a** for a job (one of many). Use **the** for one particular place.
+', '**Answer: (B) a security guard at the university.**
 
-1. "Worked as **a** security guard": a job is named for the first time, and there are many guards. So (A) and (D) are out.
-2. (C) has no article before *university*. A single countable noun needs one here.
-3. (B) has both articles right.
+### The idea
+- **a / an**: one of many, mentioned for the first time: a job is always *a*: "She is **a** doctor."
+- **the**: a certain one, both know which
 
-**Answer: (B).**
+### This question, step by step
+1. The job: **a** security guard: (A) and (D) out.
+2. The place: *university* needs an article: (C) out.
+3. **a security guard at the university**, option **(B)**.
+
+### Why not the others
+- **(C)** at university: this exists in the sense "is a student there": "He is at university." But for a workplace: *the*. This is the main trap.
+- **(D)** the security guard: would mean: there was only one, known to all.
+
+*a* university, not *an*: the **sound** counts: "yoo-niversity". So: a university, a European, a one-rupee coin; but **an** hour, an honest man, an MLA, an X-ray.
+
+No article with: bed, school, church, prison, hospital (British), work, home: "go to school" (to learn). But "the school" as a building: "My father went to the school to meet the teacher."
+
+*the* with: rivers (the Brahmaputra), mountain ranges (the Himalayas), seas, newspapers. Without: single mountains (Mount Everest), towns, most countries (but: the USA).
+
+The nice story behind the sentence: from guard to commissioner.
+
+```remember
+Job: **a**. Known place: **the**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-qGA1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The man who is now Municipal Commissioner worked as .'), stem_md = 'The man who is now Municipal Commissioner worked as ____________________.
-', solution_md = '**Idea used:** use **a** for a job (one of many). Use **the** for one particular place.
+', solution_md = '**Answer: (B) a security guard at the university.**
 
-1. "Worked as **a** security guard": a job is named for the first time, and there are many guards. So (A) and (D) are out.
-2. (C) has no article before *university*. A single countable noun needs one here.
-3. (B) has both articles right.
+### The idea
+- **a / an**: one of many, mentioned for the first time: a job is always *a*: "She is **a** doctor."
+- **the**: a certain one, both know which
 
-**Answer: (B).**
+### This question, step by step
+1. The job: **a** security guard: (A) and (D) out.
+2. The place: *university* needs an article: (C) out.
+3. **a security guard at the university**, option **(B)**.
+
+### Why not the others
+- **(C)** at university: this exists in the sense "is a student there": "He is at university." But for a workplace: *the*. This is the main trap.
+- **(D)** the security guard: would mean: there was only one, known to all.
+
+*a* university, not *an*: the **sound** counts: "yoo-niversity". So: a university, a European, a one-rupee coin; but **an** hour, an honest man, an MLA, an X-ray.
+
+No article with: bed, school, church, prison, hospital (British), work, home: "go to school" (to learn). But "the school" as a building: "My father went to the school to meet the teacher."
+
+*the* with: rivers (the Brahmaputra), mountain ranges (the Himalayas), seas, newspapers. Without: single mountains (Mount Everest), towns, most countries (but: the USA).
+
+The nice story behind the sentence: from guard to commissioner.
+
+```remember
+Job: **a**. Known place: **the**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-qGA1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-QGA1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -97086,25 +100862,77 @@ One node A, one equation. Only first write the control $I_1$ with $V_A$.
     VALUES (subj, tid, 'Nobody knows how the Indian cricket team is going to cope with the difficult and seamer-friendly wickets in Australia. Choose the option which is closest in...', 'Nobody knows how the Indian cricket team is going to **cope with** the difficult and seamer-friendly wickets in Australia.
 
 Choose the option which is closest in meaning to the underlined phrase in the above sentence.
-', '**Idea used:** *cope with* = to manage something difficult.
+', '**Answer: (A) put up with.**
 
-1. **Put up with** = to bear something difficult or unpleasant. This is the closest.
-2. *Put down to* = to give as the reason ("he put his failure down to bad luck").
-3. *Put in with* and *put up against* do not have this meaning.
+### The idea
+*cope with* = come through something difficult. Among the options there are four phrasal verbs with *put*: one must know what each means.
 
-**Answer: (A).**
+### This question, step by step
+1. **put up with** = bear something unpleasant: "I can''t put up with this noise." Nearest: option **(A)**.
+
+### Why not the others
+- **(C)** put down to: give as the reason: "He puts his failure down to bad luck."
+- **(B)** put in with, **(D)** put up against: no fixed phrases with such a sense. This is the main trap: (D) sounds like a fight on the pitch.
+
+*cope with* and *put up with* are not quite the same: coping is active (one manages), putting up with is passive (one bears it). But "closest" is asked.
+
+The family of *put*:
+
+| | |
+|---|---|
+| put off | postpone; disgust |
+| put on | wear; gain (weight) |
+| put out | extinguish |
+| put up | build; give a bed for the night |
+| put across | explain clearly |
+| put aside | save |
+| put down | write; insult; kill a sick animal |
+
+*seamer-friendly*: a pitch that helps fast bowlers who land the ball on its **seam**: it jumps sideways. *wicket* here = the pitch.
+
+*Nobody knows how*: a sorrow in the voice: the tours to Australia were hard for a long time.
+
+```remember
+put up **with** = bear, stand.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s1-qGA2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Nobody knows how the Indian cricket team is going to cope with the difficult and seamer-friendly wickets in Australia. Choose the option which is closest in...'), stem_md = 'Nobody knows how the Indian cricket team is going to **cope with** the difficult and seamer-friendly wickets in Australia.
 
 Choose the option which is closest in meaning to the underlined phrase in the above sentence.
-', solution_md = '**Idea used:** *cope with* = to manage something difficult.
+', solution_md = '**Answer: (A) put up with.**
 
-1. **Put up with** = to bear something difficult or unpleasant. This is the closest.
-2. *Put down to* = to give as the reason ("he put his failure down to bad luck").
-3. *Put in with* and *put up against* do not have this meaning.
+### The idea
+*cope with* = come through something difficult. Among the options there are four phrasal verbs with *put*: one must know what each means.
 
-**Answer: (A).**
+### This question, step by step
+1. **put up with** = bear something unpleasant: "I can''t put up with this noise." Nearest: option **(A)**.
+
+### Why not the others
+- **(C)** put down to: give as the reason: "He puts his failure down to bad luck."
+- **(B)** put in with, **(D)** put up against: no fixed phrases with such a sense. This is the main trap: (D) sounds like a fight on the pitch.
+
+*cope with* and *put up with* are not quite the same: coping is active (one manages), putting up with is passive (one bears it). But "closest" is asked.
+
+The family of *put*:
+
+| | |
+|---|---|
+| put off | postpone; disgust |
+| put on | wear; gain (weight) |
+| put out | extinguish |
+| put up | build; give a bed for the night |
+| put across | explain clearly |
+| put aside | save |
+| put down | write; insult; kill a sick animal |
+
+*seamer-friendly*: a pitch that helps fast bowlers who land the ball on its **seam**: it jumps sideways. *wicket* here = the pitch.
+
+*Nobody knows how*: a sorrow in the voice: the tours to Australia were hard for a long time.
+
+```remember
+put up **with** = bear, stand.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-qGA2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-QGA2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -97130,23 +100958,69 @@ Choose the option which is closest in meaning to the underlined phrase in the ab
     VALUES (subj, tid, 'Find the odd one in the following group of words. mock, deride, praise, jeer', 'Find the odd one in the following group of words.
 
 mock, deride, praise, jeer
-', '**Idea used:** three words mean "to make fun of somebody".
+', '**Answer: (C) praise.**
 
-1. *Mock*, *deride* and *jeer* = laugh at a person in an unkind way.
-2. *Praise* = say good things. It is the opposite.
+### The idea
+Odd one out: look for what three have **in common**.
 
-**Answer: (C) praise.**
+### This question, step by step
+1. *mock, deride, jeer*: make fun of somebody, laugh at him.
+2. *praise*: say good things. Option **(C)**.
+
+### Why not the others
+- If you do not know *deride*: mock and jeer are both unkind, praise is kind: the unknown word can stay unknown. This is the main trap: choosing the word one does not know.
+
+Shades of the three:
+
+- **mock**: imitate or laugh at: "They mocked his accent." (A *mock* test: an imitation of the real one!)
+- **deride**: *rid, ris* = laugh (**rid**iculous, **ris**ible): laugh down on somebody: "Her idea was derided at first, later everybody copied it."
+- **jeer**: shout rude things in a crowd: "The crowd jeered at the referee." The opposite: *cheer*: just one sound different.
+
+More of the family: ridicule, scoff, sneer (with the face), taunt, tease (can be friendly).
+
+For *praise*: applaud, laud, commend, extol, eulogise.
+
+Good or bad colour: the first question for each unknown word. Three dark, one bright: done.
+
+Mind: *appraise* = judge the value of; *praise* = say it is good. "A performance **appraisal**".
+
+```remember
+Three laugh **at**, one speaks **well of**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s1-qGA3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Find the odd one in the following group of words. mock, deride, praise, jeer'), stem_md = 'Find the odd one in the following group of words.
 
 mock, deride, praise, jeer
-', solution_md = '**Idea used:** three words mean "to make fun of somebody".
+', solution_md = '**Answer: (C) praise.**
 
-1. *Mock*, *deride* and *jeer* = laugh at a person in an unkind way.
-2. *Praise* = say good things. It is the opposite.
+### The idea
+Odd one out: look for what three have **in common**.
 
-**Answer: (C) praise.**
+### This question, step by step
+1. *mock, deride, jeer*: make fun of somebody, laugh at him.
+2. *praise*: say good things. Option **(C)**.
+
+### Why not the others
+- If you do not know *deride*: mock and jeer are both unkind, praise is kind: the unknown word can stay unknown. This is the main trap: choosing the word one does not know.
+
+Shades of the three:
+
+- **mock**: imitate or laugh at: "They mocked his accent." (A *mock* test: an imitation of the real one!)
+- **deride**: *rid, ris* = laugh (**rid**iculous, **ris**ible): laugh down on somebody: "Her idea was derided at first, later everybody copied it."
+- **jeer**: shout rude things in a crowd: "The crowd jeered at the referee." The opposite: *cheer*: just one sound different.
+
+More of the family: ridicule, scoff, sneer (with the face), taunt, tease (can be friendly).
+
+For *praise*: applaud, laud, commend, extol, eulogise.
+
+Good or bad colour: the first question for each unknown word. Three dark, one bright: done.
+
+Mind: *appraise* = judge the value of; *praise* = say it is good. "A performance **appraisal**".
+
+```remember
+Three laugh **at**, one speaks **well of**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-qGA3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-QGA3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -97248,29 +101122,63 @@ Letters that jump: write **−2, +3 ...** under them. Check the first jump of al
     VALUES (subj, tid, 'In a quadratic function, the value of the product of the roots (α, β) is 4. Find the value of $$\frac{\alpha^n + \beta^n}{\alpha^{-n} + \beta^{-n}}$$', 'In a quadratic function, the value of the product of the roots (α, β) is 4. Find the value of
 
 $$\frac{\alpha^n + \beta^n}{\alpha^{-n} + \beta^{-n}}$$
-', '**Idea used:** turn the negative powers into fractions.
+', '**Answer: (B) $4^n$.**
 
-1. $\alpha^{-n} + \beta^{-n} = \dfrac{1}{\alpha^n} + \dfrac{1}{\beta^n} = \dfrac{\alpha^n + \beta^n}{\alpha^n\beta^n}$.
-2. Dividing by it: the sum cancels, and $\alpha^n\beta^n = (\alpha\beta)^n$ is left.
-3. $(\alpha\beta)^n = 4^n$.
+### The idea
+A negative power is a fraction: $\alpha^{-n} = \dfrac{1}{\alpha^n}$. Bring the lower line to one fraction: then the upper line cancels.
 
-**Quick test:** take $\alpha = \beta = 2$, $n = 1$: $\dfrac{4}{1} = 4$. Only (B) gives 4.
+### This question, step by step
+1. $\dfrac{1}{\alpha^n} + \dfrac{1}{\beta^n} = \dfrac{\alpha^n + \beta^n}{\alpha^n\beta^n}$.
+2. Dividing by it: $\alpha^n\beta^n = (\alpha\beta)^n = $ **$4^n$**, option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** $n^4$: base and exponent exchanged. This is the main trap.
+- **(C)** and **(D)** slips with one power.
+
+The test with numbers: α = β = 2, n = 1: $\dfrac{2 + 2}{\frac12 + \frac12} = 4$. (A): 1, (B): **4** ✓, (C): 2, (D): 1. With one easy choice all is decided.
+
+(With n = 4: $n^4 = 256$ and $4^4 = 256$: equal: a bad choice: so do not take special values like 4 here.)
+
+For n = 1 it is well known: $\dfrac{\alpha + \beta}{\frac1\alpha + \frac1\beta} = \alpha\beta$: product over sum turned round: like resistors ✓: $R_\parallel = \dfrac{R_1R_2}{R_1 + R_2}$.
+
+The sum of the roots is not needed, so it is not given: a sign that it must cancel.
+
+*product of the roots* = $\dfrac ca$.
+
+```remember
+Letters in options: test with **n = 1, 2 and 2**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-qGA5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a quadratic function, the value of the product of the roots (α, β) is 4. Find the value of $$\frac{\alpha^n + \beta^n}{\alpha^{-n} + \beta^{-n}}$$'), stem_md = 'In a quadratic function, the value of the product of the roots (α, β) is 4. Find the value of
 
 $$\frac{\alpha^n + \beta^n}{\alpha^{-n} + \beta^{-n}}$$
-', solution_md = '**Idea used:** turn the negative powers into fractions.
+', solution_md = '**Answer: (B) $4^n$.**
 
-1. $\alpha^{-n} + \beta^{-n} = \dfrac{1}{\alpha^n} + \dfrac{1}{\beta^n} = \dfrac{\alpha^n + \beta^n}{\alpha^n\beta^n}$.
-2. Dividing by it: the sum cancels, and $\alpha^n\beta^n = (\alpha\beta)^n$ is left.
-3. $(\alpha\beta)^n = 4^n$.
+### The idea
+A negative power is a fraction: $\alpha^{-n} = \dfrac{1}{\alpha^n}$. Bring the lower line to one fraction: then the upper line cancels.
 
-**Quick test:** take $\alpha = \beta = 2$, $n = 1$: $\dfrac{4}{1} = 4$. Only (B) gives 4.
+### This question, step by step
+1. $\dfrac{1}{\alpha^n} + \dfrac{1}{\beta^n} = \dfrac{\alpha^n + \beta^n}{\alpha^n\beta^n}$.
+2. Dividing by it: $\alpha^n\beta^n = (\alpha\beta)^n = $ **$4^n$**, option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** $n^4$: base and exponent exchanged. This is the main trap.
+- **(C)** and **(D)** slips with one power.
+
+The test with numbers: α = β = 2, n = 1: $\dfrac{2 + 2}{\frac12 + \frac12} = 4$. (A): 1, (B): **4** ✓, (C): 2, (D): 1. With one easy choice all is decided.
+
+(With n = 4: $n^4 = 256$ and $4^4 = 256$: equal: a bad choice: so do not take special values like 4 here.)
+
+For n = 1 it is well known: $\dfrac{\alpha + \beta}{\frac1\alpha + \frac1\beta} = \alpha\beta$: product over sum turned round: like resistors ✓: $R_\parallel = \dfrac{R_1R_2}{R_1 + R_2}$.
+
+The sum of the roots is not needed, so it is not given: a sign that it must cancel.
+
+*product of the roots* = $\dfrac ca$.
+
+```remember
+Letters in options: test with **n = 1, 2 and 2**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-qGA5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-QGA5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -97295,26 +101203,86 @@ $$\frac{\alpha^n + \beta^n}{\alpha^{-n} + \beta^{-n}}$$
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Among 150 faculty members in an institute, 55 are connected with each other through Facebook® and 85 are connected through WhatsApp®. 30 faculty members do...', 'Among 150 faculty members in an institute, 55 are connected with each other through Facebook® and 85 are connected through WhatsApp®. 30 faculty members do not have Facebook® or WhatsApp® accounts. The number of faculty members connected only through Facebook®
 accounts is ______________.
-', '**Idea used:** members with at least one account = total − members with none.
+', '**Answer: (A) 35.**
 
-1. At least one: $150 - 30 = 120$.
-2. Those who are not on WhatsApp but have an account must be on Facebook only: $120 - 85 = 35$.
+### The idea
+Draw two circles that overlap: Facebook (55) and WhatsApp (85). Outside both: 30. All together 150.
 
-**Check:** both $= 55 + 85 - 120 = 20$, and $55 - 20 = 35$.
+### This question, step by step
+1. In at least one circle: $150 - 30 = 120$.
+2. Of these 85 are in WhatsApp. The rest is **only** in Facebook: $120 - 85 = $ **35**, option **(A)**.
 
-**Answer: (A) 35.**
+### Why not the others
+- **(C) 65** only WhatsApp: $120 - 55$. This is the main trap: the other circle.
+- **(B)** and **(D)** no.
+
+The overlap: $55 + 85 - 120 = 20$. Test: $35 + 20 + 65 + 30 = 150$ ✓.
+
+```formula
+$$|A\cup B| = |A| + |B| - |A\cap B|$$
+```
+
+Why subtract? Those in both have been counted twice.
+
+The shortcut used above needs no overlap at all: "only A" = all in any circle − B.
+
+For three circles: $A + B + C - AB - BC - CA + ABC$: plus, minus, plus.
+
+As a table it is just as good:
+
+| | WhatsApp | no WhatsApp | |
+|---|---|---|---|
+| Facebook | 20 | **35** | 55 |
+| no Facebook | 65 | 30 | 95 |
+| | 85 | 65 | 150 |
+
+Fill in what is given, the rest follows.
+
+```remember
+Only A = **(A or B) − B**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-qGA6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Among 150 faculty members in an institute, 55 are connected with each other through Facebook® and 85 are connected through WhatsApp®. 30 faculty members do...'), stem_md = 'Among 150 faculty members in an institute, 55 are connected with each other through Facebook® and 85 are connected through WhatsApp®. 30 faculty members do not have Facebook® or WhatsApp® accounts. The number of faculty members connected only through Facebook®
 accounts is ______________.
-', solution_md = '**Idea used:** members with at least one account = total − members with none.
+', solution_md = '**Answer: (A) 35.**
 
-1. At least one: $150 - 30 = 120$.
-2. Those who are not on WhatsApp but have an account must be on Facebook only: $120 - 85 = 35$.
+### The idea
+Draw two circles that overlap: Facebook (55) and WhatsApp (85). Outside both: 30. All together 150.
 
-**Check:** both $= 55 + 85 - 120 = 20$, and $55 - 20 = 35$.
+### This question, step by step
+1. In at least one circle: $150 - 30 = 120$.
+2. Of these 85 are in WhatsApp. The rest is **only** in Facebook: $120 - 85 = $ **35**, option **(A)**.
 
-**Answer: (A) 35.**
+### Why not the others
+- **(C) 65** only WhatsApp: $120 - 55$. This is the main trap: the other circle.
+- **(B)** and **(D)** no.
+
+The overlap: $55 + 85 - 120 = 20$. Test: $35 + 20 + 65 + 30 = 150$ ✓.
+
+```formula
+$$|A\cup B| = |A| + |B| - |A\cap B|$$
+```
+
+Why subtract? Those in both have been counted twice.
+
+The shortcut used above needs no overlap at all: "only A" = all in any circle − B.
+
+For three circles: $A + B + C - AB - BC - CA + ABC$: plus, minus, plus.
+
+As a table it is just as good:
+
+| | WhatsApp | no WhatsApp | |
+|---|---|---|---|
+| Facebook | 20 | **35** | 55 |
+| no Facebook | 65 | 30 | 95 |
+| | 85 | 65 | 150 |
+
+Fill in what is given, the rest follows.
+
+```remember
+Only A = **(A or B) − B**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-qGA6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-QGA6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -97345,12 +101313,39 @@ Which of the statement(s) below is/are logically valid and can be inferred from 
 (i) The author believes that computers are not good for us.
 
 (ii) Mobile computers and the internet are both intended inventions
-', '**Idea used:** a statement can be inferred only if the text supports it. A question or a doubt is not an opinion.
+', '**Answer: (D) neither (i) nor (ii).**
 
-1. (i) The author only "is left wondering" if the developments are good. This is a doubt, not a belief. Not valid.
-2. (ii) The text says that many believe the internet is an **unintended** consequence. Not valid.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (D).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+### This question, step by step
+1. (i) "One is left **wondering** if all these are good": a doubt, a question. No belief that they are bad ✗.
+2. (ii) "the internet itself is an **unintended** consequence": the statement says *intended* ✗.
+3. **Neither**, option **(D)**.
+
+### Why not the others
+- **(A)** the main trap: the tone is critical, so one feels that the author is against computers. But asking "is it good?" is not the same as saying "it is bad".
+- **(B)** and **(C)**: one overlooks the two letters *un*.
+
+A useful scale: the author
+
+- asks, wonders → open
+- fears, doubts → leans against
+- believes, claims → has an opinion
+
+And who speaks? "**Many believe** that …": the opinion of many, not of the author.
+
+In "logically valid" questions a statement must be **forced** by the text. If one can imagine that the text is true and the statement false, it falls.
+
+Words: *ubiquitous* = found everywhere (Latin *ubique* = everywhere): mobile phones are ubiquitous. *advent* = arrival. *high-end* = for the highest demands. *unintended* = not planned. "it is no **understatement**": the writer means *no exaggeration*: a slip in the paper itself.
+
+```remember
+To **wonder** is not to **believe**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-qGA7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Computers were invented for performing only high-end useful computations. However, it is no understatement that they have taken over our world today. The...'), stem_md = 'Computers were invented for performing only high-end useful computations. However, it is no understatement that they have taken over our world today. The internet, for example, is ubiquitous. Many believe that the internet itself is an unintended consequence of
@@ -97361,12 +101356,39 @@ Which of the statement(s) below is/are logically valid and can be inferred from 
 (i) The author believes that computers are not good for us.
 
 (ii) Mobile computers and the internet are both intended inventions
-', solution_md = '**Idea used:** a statement can be inferred only if the text supports it. A question or a doubt is not an opinion.
+', solution_md = '**Answer: (D) neither (i) nor (ii).**
 
-1. (i) The author only "is left wondering" if the developments are good. This is a doubt, not a belief. Not valid.
-2. (ii) The text says that many believe the internet is an **unintended** consequence. Not valid.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (D).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+### This question, step by step
+1. (i) "One is left **wondering** if all these are good": a doubt, a question. No belief that they are bad ✗.
+2. (ii) "the internet itself is an **unintended** consequence": the statement says *intended* ✗.
+3. **Neither**, option **(D)**.
+
+### Why not the others
+- **(A)** the main trap: the tone is critical, so one feels that the author is against computers. But asking "is it good?" is not the same as saying "it is bad".
+- **(B)** and **(C)**: one overlooks the two letters *un*.
+
+A useful scale: the author
+
+- asks, wonders → open
+- fears, doubts → leans against
+- believes, claims → has an opinion
+
+And who speaks? "**Many believe** that …": the opinion of many, not of the author.
+
+In "logically valid" questions a statement must be **forced** by the text. If one can imagine that the text is true and the statement false, it falls.
+
+Words: *ubiquitous* = found everywhere (Latin *ubique* = everywhere): mobile phones are ubiquitous. *advent* = arrival. *high-end* = for the highest demands. *unintended* = not planned. "it is no **understatement**": the writer means *no exaggeration*: a slip in the paper itself.
+
+```remember
+To **wonder** is not to **believe**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-qGA7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-QGA7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -97396,12 +101418,47 @@ Which of the statement(s) below is/are logically valid and can be inferred from 
 (i) Ooty is not a hill-station.
 
 (ii) No hill-station can have more than one lake.
-', '**Idea used:** "have a lake" means at least one lake. It does not say "only one".
+', '**Answer: (D) neither (i) nor (ii).**
 
-1. (ii) A hill-station with two lakes also "has a lake". So (ii) does not follow.
-2. (i) Ooty with two lakes may or may not be a hill-station. The sentences do not tell. So (i) does not follow.
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (D).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+"All hill-stations have a lake." What does it **not** say?
+
+- it does not say "exactly one"
+- it does not say that **only** hill-stations have lakes
+
+### This question, step by step
+1. (ii) "no more than one": who has two lakes also has a lake ✓: allowed: so (ii) does not follow.
+2. (i) Ooty with two lakes: may be a hill-station, may be not: nothing is said: does not follow.
+3. **Neither**, option **(D)**.
+
+### Why not the others
+- **(C)** both: takes *a lake* as *one lake only*. This is the main trap: then Ooty with two could not be one.
+- Those who know that Ooty **is** a hill-station see at once that (i) is false; but here logic counts, not geography. Luckily both agree.
+
+"I have a pen" is true even if I have five.
+
+The four forms of "All A are B":
+
+| | |
+|---|---|
+| All A are B | given |
+| All B are A | **not** sure |
+| Not B → not A | **sure** |
+| Not A → not B | not sure |
+
+So: "Shillong has no lake" would prove: it is no hill-station. (It has one: Umiam.)
+
+Draw circles: hill-stations inside the circle of places with a lake. Ooty lies somewhere in the large circle: where, we do not know.
+
+```remember
+*a* = **at least one**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-qGA8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'All hill-stations have a lake. Ooty has two lakes. Which of the statement(s) below is/are logically valid and can be inferred from the above sentences? (i)...'), stem_md = 'All hill-stations have a lake. Ooty has two lakes.
@@ -97411,12 +101468,47 @@ Which of the statement(s) below is/are logically valid and can be inferred from 
 (i) Ooty is not a hill-station.
 
 (ii) No hill-station can have more than one lake.
-', solution_md = '**Idea used:** "have a lake" means at least one lake. It does not say "only one".
+', solution_md = '**Answer: (D) neither (i) nor (ii).**
 
-1. (ii) A hill-station with two lakes also "has a lake". So (ii) does not follow.
-2. (i) Ooty with two lakes may or may not be a hill-station. The sentences do not tell. So (i) does not follow.
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (D).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+"All hill-stations have a lake." What does it **not** say?
+
+- it does not say "exactly one"
+- it does not say that **only** hill-stations have lakes
+
+### This question, step by step
+1. (ii) "no more than one": who has two lakes also has a lake ✓: allowed: so (ii) does not follow.
+2. (i) Ooty with two lakes: may be a hill-station, may be not: nothing is said: does not follow.
+3. **Neither**, option **(D)**.
+
+### Why not the others
+- **(C)** both: takes *a lake* as *one lake only*. This is the main trap: then Ooty with two could not be one.
+- Those who know that Ooty **is** a hill-station see at once that (i) is false; but here logic counts, not geography. Luckily both agree.
+
+"I have a pen" is true even if I have five.
+
+The four forms of "All A are B":
+
+| | |
+|---|---|
+| All A are B | given |
+| All B are A | **not** sure |
+| Not B → not A | **sure** |
+| Not A → not B | not sure |
+
+So: "Shillong has no lake" would prove: it is no hill-station. (It has one: Umiam.)
+
+Draw circles: hill-stations inside the circle of places with a lake. Ooty lies somewhere in the large circle: where, we do not know.
+
+```remember
+*a* = **at least one**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-qGA8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-QGA8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -97442,29 +101534,77 @@ Which of the statement(s) below is/are logically valid and can be inferred from 
     VALUES (subj, tid, 'In a 2 × 4 rectangle grid shown below, each cell is a rectangle. How many rectangles can be observed in the grid?', 'In a 2 × 4 rectangle grid shown below, each cell is a rectangle. How many rectangles can be observed in the grid?
 
 ![Grid with 2 rows and 4 columns](fig:q-gate2016-s1-qga9)
-', '**Idea used:** a rectangle is fixed by choosing 2 horizontal lines and 2 vertical lines.
+', '**Answer: (C) 30.**
 
-1. Horizontal lines: 3. Ways to choose 2: $\dfrac{3 \times 2}{2} = 3$.
-2. Vertical lines: 5. Ways to choose 2: $\dfrac{5 \times 4}{2} = 10$.
-3. Rectangles: $3 \times 10 = 30$.
+### The idea
+Do not count by looking. A rectangle has a left and a right side, a top and a bottom: so **choose two** of the vertical lines and two of the horizontal ones.
 
-**Same idea:** $(1 + 2) \times (1 + 2 + 3 + 4) = 3 \times 10 = 30$.
+### This question, step by step
+1. Horizontal lines: 3: pairs: 3.
+2. Vertical lines: 5: pairs: 10.
+3. $3\times10 = $ **30**, option **(C)**.
 
-**Answer: (C) 30.**
+### Why not the others
+- **(A)**, **(B)** and **(D)** come from counting by hand. The main trap: counting the cells (2, 4) instead of the **lines** (3, 5).
+
+By sizes as a test (height × width):
+
+| | 1 wide | 2 | 3 | 4 |
+|---|---|---|---|---|
+| 1 high (2 rows) | 8 | 6 | 4 | 2 |
+| 2 high (1) | 4 | 3 | 2 | 1 |
+
+Sum: 20 + 10 = 30 ✓.
+
+Formula: rows m, columns n: $\dfrac{m(m+1)}{2}\cdot\dfrac{n(n+1)}{2}$: $3\times10$ ✓.
+
+A chess board: $36\times36 = 1296$ rectangles.
+
+And squares? In m × n: $mn + (m-1)(n-1) + \ldots$: here 8 + 3 = 11 (if the cells are squares). Chess: 204.
+
+"each cell is a **rectangle**": so one need not think about squares; but squares would also be rectangles.
+
+```remember
+Choose **2 lines** each way: C(3,2) × C(5,2).
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s1-qGA9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In a 2 × 4 rectangle grid shown below, each cell is a rectangle. How many rectangles can be observed in the grid?'), stem_md = 'In a 2 × 4 rectangle grid shown below, each cell is a rectangle. How many rectangles can be observed in the grid?
 
 ![Grid with 2 rows and 4 columns](fig:q-gate2016-s1-qga9)
-', solution_md = '**Idea used:** a rectangle is fixed by choosing 2 horizontal lines and 2 vertical lines.
+', solution_md = '**Answer: (C) 30.**
 
-1. Horizontal lines: 3. Ways to choose 2: $\dfrac{3 \times 2}{2} = 3$.
-2. Vertical lines: 5. Ways to choose 2: $\dfrac{5 \times 4}{2} = 10$.
-3. Rectangles: $3 \times 10 = 30$.
+### The idea
+Do not count by looking. A rectangle has a left and a right side, a top and a bottom: so **choose two** of the vertical lines and two of the horizontal ones.
 
-**Same idea:** $(1 + 2) \times (1 + 2 + 3 + 4) = 3 \times 10 = 30$.
+### This question, step by step
+1. Horizontal lines: 3: pairs: 3.
+2. Vertical lines: 5: pairs: 10.
+3. $3\times10 = $ **30**, option **(C)**.
 
-**Answer: (C) 30.**
+### Why not the others
+- **(A)**, **(B)** and **(D)** come from counting by hand. The main trap: counting the cells (2, 4) instead of the **lines** (3, 5).
+
+By sizes as a test (height × width):
+
+| | 1 wide | 2 | 3 | 4 |
+|---|---|---|---|---|
+| 1 high (2 rows) | 8 | 6 | 4 | 2 |
+| 2 high (1) | 4 | 3 | 2 | 1 |
+
+Sum: 20 + 10 = 30 ✓.
+
+Formula: rows m, columns n: $\dfrac{m(m+1)}{2}\cdot\dfrac{n(n+1)}{2}$: $3\times10$ ✓.
+
+A chess board: $36\times36 = 1296$ rectangles.
+
+And squares? In m × n: $mn + (m-1)(n-1) + \ldots$: here 8 + 3 = 11 (if the cells are squares). Chess: 204.
+
+"each cell is a **rectangle**": so one need not think about squares; but squares would also be rectangles.
+
+```remember
+Choose **2 lines** each way: C(3,2) × C(5,2).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-qGA9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-QGA9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -97498,25 +101638,81 @@ Which of the statement(s) below is/are logically valid and can be inferred from 
     VALUES (subj, tid, 'Choose the correct expression for $f(x)$ given in the graph.', 'Choose the correct expression for $f(x)$ given in the graph.
 
 ![Graph: a straight line rises from (−3, −2) through (−1, 0) and (0, 1) to the peak (1, 2), then falls to (3, 0)](fig:q-gate2016-s1-qga10)
-', '**Idea used:** read one easy point, the peak.
+', '**Answer: (C).**
 
-1. The graph has a peak (not a valley). So the sign before $|x - 1|$ is minus: (A) or (C).
-2. At the peak $x = 1$, $|x - 1| = 0$ and the value is 2. So $f(x) = 2 - |x - 1|$.
-3. Check with $x = 3$: $2 - 2 = 0$. Correct.
+### The idea
+$|x - 1|$ is a V with its tip at x = 1. A minus in front turns it round: Λ. A number in front lifts it.
 
-**Answer: (C).**
+### This question, step by step
+1. The graph is a Λ (a peak): **minus**: (A) or (C).
+2. At the peak x = 1 the bar part is 0: the value is the number in front: 2.
+3. $f(x) = 2 - |x - 1|$, option **(C)**.
+
+### Why not the others
+- **(A)** has its peak at height 1. This is the main trap: 1 is the height at x = 0.
+- **(B)** and **(D)** are valleys.
+
+Test with other points: x = 3: $2 - 2 = 0$ ✓. x = −1: $2 - 2 = 0$ ✓. x = 0: 1 ✓.
+
+How to move graphs:
+
+| | |
+|---|---|
+| f(x − 1) | to the **right** by 1 |
+| f(x + 1) | to the left |
+| f(x) + 2 | up |
+| −f(x) | upside down |
+| f(2x) | narrower |
+
+Right with a minus: the most common confusion: ask: "where is the inside zero?" x − 1 = 0: at x = 1 ✓.
+
+In signals the triangular pulse is $1 - |t|$: the same form ✓.
+
+With options and a graph: put in one easy point: here the peak: enough.
+
+```remember
+Peak: **(where inside = 0, number in front)**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s1-qGA10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Choose the correct expression for $f(x)$ given in the graph.'), stem_md = 'Choose the correct expression for $f(x)$ given in the graph.
 
 ![Graph: a straight line rises from (−3, −2) through (−1, 0) and (0, 1) to the peak (1, 2), then falls to (3, 0)](fig:q-gate2016-s1-qga10)
-', solution_md = '**Idea used:** read one easy point, the peak.
+', solution_md = '**Answer: (C).**
 
-1. The graph has a peak (not a valley). So the sign before $|x - 1|$ is minus: (A) or (C).
-2. At the peak $x = 1$, $|x - 1| = 0$ and the value is 2. So $f(x) = 2 - |x - 1|$.
-3. Check with $x = 3$: $2 - 2 = 0$. Correct.
+### The idea
+$|x - 1|$ is a V with its tip at x = 1. A minus in front turns it round: Λ. A number in front lifts it.
 
-**Answer: (C).**
+### This question, step by step
+1. The graph is a Λ (a peak): **minus**: (A) or (C).
+2. At the peak x = 1 the bar part is 0: the value is the number in front: 2.
+3. $f(x) = 2 - |x - 1|$, option **(C)**.
+
+### Why not the others
+- **(A)** has its peak at height 1. This is the main trap: 1 is the height at x = 0.
+- **(B)** and **(D)** are valleys.
+
+Test with other points: x = 3: $2 - 2 = 0$ ✓. x = −1: $2 - 2 = 0$ ✓. x = 0: 1 ✓.
+
+How to move graphs:
+
+| | |
+|---|---|
+| f(x − 1) | to the **right** by 1 |
+| f(x + 1) | to the left |
+| f(x) + 2 | up |
+| −f(x) | upside down |
+| f(2x) | narrower |
+
+Right with a minus: the most common confusion: ask: "where is the inside zero?" x − 1 = 0: at x = 1 ✓.
+
+In signals the triangular pulse is $1 - |t|$: the same form ✓.
+
+With options and a graph: put in one easy point: here the peak: enough.
+
+```remember
+Peak: **(where inside = 0, number in front)**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s1-qGA10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S1-QGA10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101003,21 +105199,75 @@ How many turns in **one hour**? Divide by the constant: kW.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The chairman requested the aggrieved shareholders to him.', 'The chairman requested the aggrieved shareholders to _________________ him.
-', '**Idea used:** *bear with* somebody = be patient with them.
+', '**Answer: (C) bear with.**
 
-1. After "to" we need the base form: **bear**. (*Bore* is its past form.)
-2. *Bare* = without cover. It only sounds the same.
+### The idea
+**bear with** somebody = be patient with him. *Bear* = carry: one carries the burden of his slowness.
 
-**Answer: (C) bear with.**
+### This question, step by step
+1. After *requested … to* stands the base form: **bear with**. Option **(C)**.
+
+### Why not the others
+- **(B)** bore: the past form: after *to* never.
+- **(A)** and **(D)** bare = naked, uncovered: bare feet. This is the main trap: *bare* and *bear* sound exactly alike. "Bare with me" would mean: undress with me!
+
+The verb: bear, bore, borne: "He bore the pain." "The cost was borne by the state." (*born* without e only for birth.)
+
+Uses of *bear*:
+
+- I can''t bear the heat (stand)
+- bear in mind (remember)
+- bear fruit
+- bear a load → ball **bearing**, load-**bearing** wall
+- and the animal
+
+"Please bear with us" stands on signs at building sites and is said by call centres.
+
+*aggrieved*: feeling treated unfairly (grief). *shareholder*: owns a part of a company.
+
+*request*: "requested them **to** wait". But the noun: "a request **for** patience". Wrong: "requested for".
+
+Sound twins: brake/break, stair/stare, principal/principle, current/currant.
+
+```remember
+**Bear** with = carry patiently. Bare = naked.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-qGA1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The chairman requested the aggrieved shareholders to him.'), stem_md = 'The chairman requested the aggrieved shareholders to _________________ him.
-', solution_md = '**Idea used:** *bear with* somebody = be patient with them.
+', solution_md = '**Answer: (C) bear with.**
 
-1. After "to" we need the base form: **bear**. (*Bore* is its past form.)
-2. *Bare* = without cover. It only sounds the same.
+### The idea
+**bear with** somebody = be patient with him. *Bear* = carry: one carries the burden of his slowness.
 
-**Answer: (C) bear with.**
+### This question, step by step
+1. After *requested … to* stands the base form: **bear with**. Option **(C)**.
+
+### Why not the others
+- **(B)** bore: the past form: after *to* never.
+- **(A)** and **(D)** bare = naked, uncovered: bare feet. This is the main trap: *bare* and *bear* sound exactly alike. "Bare with me" would mean: undress with me!
+
+The verb: bear, bore, borne: "He bore the pain." "The cost was borne by the state." (*born* without e only for birth.)
+
+Uses of *bear*:
+
+- I can''t bear the heat (stand)
+- bear in mind (remember)
+- bear fruit
+- bear a load → ball **bearing**, load-**bearing** wall
+- and the animal
+
+"Please bear with us" stands on signs at building sites and is said by call centres.
+
+*aggrieved*: feeling treated unfairly (grief). *shareholder*: owns a part of a company.
+
+*request*: "requested them **to** wait". But the noun: "a request **for** patience". Wrong: "requested for".
+
+Sound twins: brake/break, stair/stare, principal/principle, current/currant.
+
+```remember
+**Bear** with = carry patiently. Bare = naked.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-qGA1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-QGA1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101041,19 +105291,71 @@ How many turns in **one hour**? Divide by the constant: kW.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Identify the correct spelling out of the given options:', 'Identify the correct spelling out of the given options:
-', '**Idea used:** manage + able. After a soft *g* the letter **e** stays, so that the *g* keeps its "j" sound.
+', '**Answer: (B) Manageable.**
 
-1. manage → manageable; change → changeable; notice → noticeable.
+### The idea
+A soft g (like j) needs an **e** or i behind it. *Manage* + *able*: if one dropped the e, one would read "mana-**g**able" with a hard g as in *gap*. So the e stays.
 
-**Answer: (B) Manageable.**
+### This question, step by step
+1. manag-**e**-able: **Manageable**, option **(B)**.
+
+### Why not the others
+- **(A)** managable: the main trap: normally one does drop the silent e: *use* → *usable*, *move* → *movable*.
+- **(C)** letters exchanged. **(D)** -ible: no.
+
+The rule: before *-able* and *-ous* the e stays after **c** and **g**:
+
+| | |
+|---|---|
+| change | chang**e**able |
+| notice | notic**e**able |
+| courage | courag**e**ous |
+| trace | trac**e**able |
+| outrage | outrag**e**ous |
+
+But before *-ing* it goes: manag**ing**, chang**ing**: because the i keeps the g soft.
+
+*-able* or *-ible*? If a whole word stands before it, mostly *-able*: read**able**, eat**able**, manage**able**. If not: *-ible*: vis**ible**, poss**ible**, ed**ible**, terr**ible**.
+
+Words often misspelt: accommodation (2 c, 2 m), separate (a rat inside), necessary (one collar, two sleeves: 1 c, 2 s), occurred, definitely, embarrass, privilege, maintenance.
+
+```remember
+Soft **g** and **c** keep the **e**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-qGA2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Identify the correct spelling out of the given options:'), stem_md = 'Identify the correct spelling out of the given options:
-', solution_md = '**Idea used:** manage + able. After a soft *g* the letter **e** stays, so that the *g* keeps its "j" sound.
+', solution_md = '**Answer: (B) Manageable.**
 
-1. manage → manageable; change → changeable; notice → noticeable.
+### The idea
+A soft g (like j) needs an **e** or i behind it. *Manage* + *able*: if one dropped the e, one would read "mana-**g**able" with a hard g as in *gap*. So the e stays.
 
-**Answer: (B) Manageable.**
+### This question, step by step
+1. manag-**e**-able: **Manageable**, option **(B)**.
+
+### Why not the others
+- **(A)** managable: the main trap: normally one does drop the silent e: *use* → *usable*, *move* → *movable*.
+- **(C)** letters exchanged. **(D)** -ible: no.
+
+The rule: before *-able* and *-ous* the e stays after **c** and **g**:
+
+| | |
+|---|---|
+| change | chang**e**able |
+| notice | notic**e**able |
+| courage | courag**e**ous |
+| trace | trac**e**able |
+| outrage | outrag**e**ous |
+
+But before *-ing* it goes: manag**ing**, chang**ing**: because the i keeps the g soft.
+
+*-able* or *-ible*? If a whole word stands before it, mostly *-able*: read**able**, eat**able**, manage**able**. If not: *-ible*: vis**ible**, poss**ible**, ed**ible**, terr**ible**.
+
+Words often misspelt: accommodation (2 c, 2 m), separate (a rat inside), necessary (one collar, two sleeves: 1 c, 2 s), occurred, definitely, embarrass, privilege, maintenance.
+
+```remember
+Soft **g** and **c** keep the **e**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-qGA2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-QGA2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101159,25 +105461,79 @@ Numbers that look like primes but are not: **33, 39, 51, 57, 87, 91**. $51 = 3\t
     VALUES (subj, tid, 'R2D2 is a robot. R2D2 can repair aeroplanes. No other robot can repair aeroplanes. Which of the following can be logically inferred from the above statements?', 'R2D2 is a robot. R2D2 can repair aeroplanes. No other robot can repair aeroplanes.
 
 Which of the following can be logically inferred from the above statements?
-', '**Idea used:** look at the place of the word *only*.
+', '**Answer: (B) R2D2 is the only robot which can repair aeroplanes.**
 
-1. "No other robot can repair aeroplanes" = R2D2 is the **only robot** that can. This is (B).
-2. (A) and (C) say that R2D2 can do nothing else. Not given.
-3. (D) says that there is no other robot. But the text speaks of "other robots".
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (B).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+*Only* is a small word that belongs to the word **right behind it**. Move it, and the sense changes.
+
+### This question, step by step
+1. "No **other robot** can repair aeroplanes": among the robots R2D2 is alone: "the **only robot** which can …": option **(B)**.
+
+### Why not the others
+- **(A)** can **only repair**: nothing else, not even fly them. **(C)** repairs **only aeroplanes**: no cars. Both not said: perhaps he cooks as well. This is the main trap: the same words in another order.
+- **(D)** only R2D2 is a robot: but "no **other** robot" shows that there are others.
+
+A little exercise: put *only* at each place:
+
+- **Only** she told him that. (nobody else)
+- She **only** told him that. (she did not show it)
+- She told **only** him that. (no one else heard it)
+- She told him **only** that. (nothing more)
+
+Four different sentences.
+
+Is a human able to repair aeroplanes? Sure: the text speaks only of robots. An option "nobody else can repair aeroplanes" would be too much.
+
+In law and contracts whole cases have been fought about the place of *only*.
+
+```remember
+*Only* works on the **next word**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2016-s2-qGA4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'R2D2 is a robot. R2D2 can repair aeroplanes. No other robot can repair aeroplanes. Which of the following can be logically inferred from the above statements?'), stem_md = 'R2D2 is a robot. R2D2 can repair aeroplanes. No other robot can repair aeroplanes.
 
 Which of the following can be logically inferred from the above statements?
-', solution_md = '**Idea used:** look at the place of the word *only*.
+', solution_md = '**Answer: (B) R2D2 is the only robot which can repair aeroplanes.**
 
-1. "No other robot can repair aeroplanes" = R2D2 is the **only robot** that can. This is (B).
-2. (A) and (C) say that R2D2 can do nothing else. Not given.
-3. (D) says that there is no other robot. But the text speaks of "other robots".
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (B).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+*Only* is a small word that belongs to the word **right behind it**. Move it, and the sense changes.
+
+### This question, step by step
+1. "No **other robot** can repair aeroplanes": among the robots R2D2 is alone: "the **only robot** which can …": option **(B)**.
+
+### Why not the others
+- **(A)** can **only repair**: nothing else, not even fly them. **(C)** repairs **only aeroplanes**: no cars. Both not said: perhaps he cooks as well. This is the main trap: the same words in another order.
+- **(D)** only R2D2 is a robot: but "no **other** robot" shows that there are others.
+
+A little exercise: put *only* at each place:
+
+- **Only** she told him that. (nobody else)
+- She **only** told him that. (she did not show it)
+- She told **only** him that. (no one else heard it)
+- She told him **only** that. (nothing more)
+
+Four different sentences.
+
+Is a human able to repair aeroplanes? Sure: the text speaks only of robots. An option "nobody else can repair aeroplanes" would be too much.
+
+In law and contracts whole cases have been fought about the place of *only*.
+
+```remember
+*Only* works on the **next word**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-qGA4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-QGA4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101201,23 +105557,61 @@ Which of the following can be logically inferred from the above statements?
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'If $|9y - 6| = 3$, then $y^2 - 4y/3$ is .', 'If $|9y - 6| = 3$, then $y^2 - 4y/3$ is _______.
-', '**Idea used:** the bars give two cases.
+', '**Answer: (C) −1/3.**
 
-1. $9y - 6 = 3$: $y = 1$. Then $1 - \dfrac{4}{3} = -\dfrac{1}{3}$.
-2. $9y - 6 = -3$: $y = \dfrac{1}{3}$. Then $\dfrac{1}{9} - \dfrac{4}{9} = -\dfrac{3}{9} = -\dfrac{1}{3}$.
-3. Both give the same value.
+### The idea
+A value with bars is 3: then inside stands +3 or −3: two cases. Work out both.
 
-**Answer: (C) −1/3.**
+### This question, step by step
+1. $9y - 6 = 3$: y = 1: $1 - \dfrac43 = -\dfrac13$.
+2. $9y - 6 = -3$: y = ⅓: $\dfrac19 - \dfrac49 = -\dfrac39 = -\dfrac13$.
+3. Both the same: **−1/3**, option **(C)**.
+
+### Why not the others
+- **(B) +1/3** sign. This is the main trap.
+- **(D)** undefined: one might think so because of two y; but the results agree.
+- **(A)** no.
+
+Why are they equal? Square the equation: $(9y - 6)^2 = 9$: $81y^2 - 108y + 36 = 9$: divide by 81: $y^2 - \dfrac43y = \dfrac{9 - 36}{81} = -\dfrac13$ ✓: directly, without finding y! The examiner has built it so.
+
+So a square removes the bars, since $|a|^2 = a^2$.
+
+As a picture: $y^2 - \frac43y$ is a parabola with its lowest point at y = ⅔. The two y (⅓ and 1) lie evenly on both sides: so equal heights ✓. And ⅔ is just where $9y - 6 = 0$.
+
+In the exam it is enough to calculate the first case: since only one answer can be right, the other must agree (or it would be "undefined").
+
+```remember
+|a| = 3 → a = **±3**: test both.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-qGA5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If $|9y - 6| = 3$, then $y^2 - 4y/3$ is .'), stem_md = 'If $|9y - 6| = 3$, then $y^2 - 4y/3$ is _______.
-', solution_md = '**Idea used:** the bars give two cases.
+', solution_md = '**Answer: (C) −1/3.**
 
-1. $9y - 6 = 3$: $y = 1$. Then $1 - \dfrac{4}{3} = -\dfrac{1}{3}$.
-2. $9y - 6 = -3$: $y = \dfrac{1}{3}$. Then $\dfrac{1}{9} - \dfrac{4}{9} = -\dfrac{3}{9} = -\dfrac{1}{3}$.
-3. Both give the same value.
+### The idea
+A value with bars is 3: then inside stands +3 or −3: two cases. Work out both.
 
-**Answer: (C) −1/3.**
+### This question, step by step
+1. $9y - 6 = 3$: y = 1: $1 - \dfrac43 = -\dfrac13$.
+2. $9y - 6 = -3$: y = ⅓: $\dfrac19 - \dfrac49 = -\dfrac39 = -\dfrac13$.
+3. Both the same: **−1/3**, option **(C)**.
+
+### Why not the others
+- **(B) +1/3** sign. This is the main trap.
+- **(D)** undefined: one might think so because of two y; but the results agree.
+- **(A)** no.
+
+Why are they equal? Square the equation: $(9y - 6)^2 = 9$: $81y^2 - 108y + 36 = 9$: divide by 81: $y^2 - \dfrac43y = \dfrac{9 - 36}{81} = -\dfrac13$ ✓: directly, without finding y! The examiner has built it so.
+
+So a square removes the bars, since $|a|^2 = a^2$.
+
+As a picture: $y^2 - \frac43y$ is a parabola with its lowest point at y = ⅔. The two y (⅓ and 1) lie evenly on both sides: so equal heights ✓. And ⅔ is just where $9y - 6 = 0$.
+
+In the exam it is enough to calculate the first case: since only one answer can be right, the other must agree (or it would be "undefined").
+
+```remember
+|a| = 3 → a = **±3**: test both.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-qGA5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-QGA5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101244,30 +105638,64 @@ Which of the following can be logically inferred from the above statements?
 installed capacity. A plant with installed capacity of at least 200 tonnes is called a large plant and a plant with lesser capacity is called a small plant. The difference between total production of large plants and small plants, in tonnes is ____.
 
 ![Bar chart, capacity and production for each plant. 1: 220, 160. 2: 180, 150. 3: 190, 160. 4: 200, 190. 5: 160, 120. 6: 150, 100. 7: 140, 120. 8: 250, 230. 9: 200, 190](fig:q-gate2016-s2-qga6)
-', '**Idea used:** sort the plants by **capacity**, then add their **production**.
+', '**Answer: (C) 120.**
 
-1. Large plants (capacity 200 or more): 1, 4, 8, 9. Production: $160 + 190 + 230 + 190 = 770$.
-2. Small plants: 2, 3, 5, 6, 7. Production: $150 + 160 + 120 + 100 + 120 = 650$.
-3. Difference: $770 - 650 = 120$ tonnes.
+### The idea
+Two different columns: the **capacity** decides whether a plant is large. The **production** is what is added.
 
-**Trap:** "at least 200" includes the plants with exactly 200 (4 and 9).
+### This question, step by step
+1. Large (capacity 200 or more): 1 (220), 4 (200), 8 (250), 9 (200). Production: $160 + 190 + 230 + 190 = 770$.
+2. Small: 2, 3, 5, 6, 7: $150 + 160 + 120 + 100 + 120 = 650$.
+3. $770 - 650 = $ **120**, option **(C)**.
 
-**Answer: 120.**
+### Why not the others
+- **(D) 650** only the small ones. **(A)** and **(B)** wrong groups. The main trap is "**at least** 200": 200 itself belongs to it: plants 4 and 9.
+
+If one left out 4 and 9: large 390, small 1030: difference 640: not offered.
+
+"At least" = ≥. "More than" = >. "At most" = ≤. "Up to" = ≤. Underline these words.
+
+The capacity utilisation is defined in the question, but not needed: a bait. (Plant 4: 95%, the best; plant 6: 67%.)
+
+For bar charts: first write the numbers into a small table; then calculate. Going to and fro between the picture and the sum makes mistakes.
+
+Adding with round pairs: $160 + 190 + 190 + 230$: 350 + 420 = 770 ✓.
+
+```remember
+Sort by **capacity**, add **production**; "at least" includes the limit.
+```
 ', 'READY', 'NAT', 120, 120, 2, 'OFFICIAL_KEY', 'gate2016-s2-qGA6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The following graph represents the installed capacity for cement production (in tonnes) and the actual production (in tonnes) of nine cement plants of a...'), stem_md = 'The following graph represents the installed capacity for cement production (in tonnes) and the actual production (in tonnes) of nine cement plants of a cement company. Capacity utilization of a plant is defined as ratio of actual production of cement to
 installed capacity. A plant with installed capacity of at least 200 tonnes is called a large plant and a plant with lesser capacity is called a small plant. The difference between total production of large plants and small plants, in tonnes is ____.
 
 ![Bar chart, capacity and production for each plant. 1: 220, 160. 2: 180, 150. 3: 190, 160. 4: 200, 190. 5: 160, 120. 6: 150, 100. 7: 140, 120. 8: 250, 230. 9: 200, 190](fig:q-gate2016-s2-qga6)
-', solution_md = '**Idea used:** sort the plants by **capacity**, then add their **production**.
+', solution_md = '**Answer: (C) 120.**
 
-1. Large plants (capacity 200 or more): 1, 4, 8, 9. Production: $160 + 190 + 230 + 190 = 770$.
-2. Small plants: 2, 3, 5, 6, 7. Production: $150 + 160 + 120 + 100 + 120 = 650$.
-3. Difference: $770 - 650 = 120$ tonnes.
+### The idea
+Two different columns: the **capacity** decides whether a plant is large. The **production** is what is added.
 
-**Trap:** "at least 200" includes the plants with exactly 200 (4 and 9).
+### This question, step by step
+1. Large (capacity 200 or more): 1 (220), 4 (200), 8 (250), 9 (200). Production: $160 + 190 + 230 + 190 = 770$.
+2. Small: 2, 3, 5, 6, 7: $150 + 160 + 120 + 100 + 120 = 650$.
+3. $770 - 650 = $ **120**, option **(C)**.
 
-**Answer: 120.**
+### Why not the others
+- **(D) 650** only the small ones. **(A)** and **(B)** wrong groups. The main trap is "**at least** 200": 200 itself belongs to it: plants 4 and 9.
+
+If one left out 4 and 9: large 390, small 1030: difference 640: not offered.
+
+"At least" = ≥. "More than" = >. "At most" = ≤. "Up to" = ≤. Underline these words.
+
+The capacity utilisation is defined in the question, but not needed: a bait. (Plant 4: 95%, the best; plant 6: 67%.)
+
+For bar charts: first write the numbers into a small table; then calculate. Going to and fro between the picture and the sum makes mistakes.
+
+Adding with round pairs: $160 + 190 + 190 + 230$: 350 + 420 = 770 ✓.
+
+```remember
+Sort by **capacity**, add **production**; "at least" includes the limit.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 120, nat_max = 120, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-qGA6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-QGA6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101354,28 +105782,74 @@ installed capacity. A plant with installed capacity of at least 200 tonnes is ca
 99 % of such women were successful in their professions.
 
 Which of the following can be logically inferred from the above paragraph?
-', '**Idea used:** keep only what the facts support, with the same limits as in the text.
+', '**Answer: (C) Mechanical engineering is a profession well suited for women with masters or higher degrees in mechanical engineering.**
 
-1. (C) 99% of women with these degrees are successful. So the profession suits **them**. This follows.
-2. (A) says "various disciplines". The text speaks only about mechanical engineering.
-3. (B) Nothing is said about what men believe.
-4. (D) Nothing is said about the number of women.
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (C).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+Two facts: 60% of the students **believe** it is unsuitable. 99% of the women with a master''s **are** successful.
+
+### This question, step by step
+1. From the second fact: for women **with these degrees** the profession is well suited: option **(C)**: the same group, the same subject as in the text.
+
+### Why not the others
+- **(A)** "various engineering disciplines": the text has only one: mechanical. This is the main trap: "misconception" is right, *various* is too wide.
+- **(B)** what men with degrees believe: nothing said. **(D)** the number of women: nothing said.
+
+The way to test: underline the limits in the option (*various, men, small*) and look for them in the text.
+
+Note how careful (C) is: "for women with masters or higher degrees". An option "suited for all women" would go too far: perhaps only the best reach the degree.
+
+An opinion and a fact stand side by side: a poll shows what people **think**, a study what **is**. If both contradict each other, the fact wins.
+
+A thought beyond the exam: 99% "successful": who defines it? In real life one would ask this.
+
+*misconception*: mis = wrong, concept = idea. *profession*: work that needs training.
+
+```remember
+Take the option with the **same limits** as the text.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2016-s2-qGA7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A poll of students appearing for masters in engineering indicated that 60 % of the students believed that mechanical engineering is a profession unsuitable...'), stem_md = 'A poll of students appearing for masters in engineering indicated that 60 % of the students believed that mechanical engineering is a profession unsuitable for women. A research study on women with masters or higher degrees in mechanical engineering found that
 99 % of such women were successful in their professions.
 
 Which of the following can be logically inferred from the above paragraph?
-', solution_md = '**Idea used:** keep only what the facts support, with the same limits as in the text.
+', solution_md = '**Answer: (C) Mechanical engineering is a profession well suited for women with masters or higher degrees in mechanical engineering.**
 
-1. (C) 99% of women with these degrees are successful. So the profession suits **them**. This follows.
-2. (A) says "various disciplines". The text speaks only about mechanical engineering.
-3. (B) Nothing is said about what men believe.
-4. (D) Nothing is said about the number of women.
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (C).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+Two facts: 60% of the students **believe** it is unsuitable. 99% of the women with a master''s **are** successful.
+
+### This question, step by step
+1. From the second fact: for women **with these degrees** the profession is well suited: option **(C)**: the same group, the same subject as in the text.
+
+### Why not the others
+- **(A)** "various engineering disciplines": the text has only one: mechanical. This is the main trap: "misconception" is right, *various* is too wide.
+- **(B)** what men with degrees believe: nothing said. **(D)** the number of women: nothing said.
+
+The way to test: underline the limits in the option (*various, men, small*) and look for them in the text.
+
+Note how careful (C) is: "for women with masters or higher degrees". An option "suited for all women" would go too far: perhaps only the best reach the degree.
+
+An opinion and a fact stand side by side: a poll shows what people **think**, a study what **is**. If both contradict each other, the fact wins.
+
+A thought beyond the exam: 99% "successful": who defines it? In real life one would ask this.
+
+*misconception*: mis = wrong, concept = idea. *profession*: work that needs training.
+
+```remember
+Take the option with the **same limits** as the text.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-qGA7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-QGA7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101411,14 +105885,41 @@ Based on the proposal,
 (iii) SIT like institutions can only be established in consultation with IIT.
 
 (iv) SITs will serve technological needs of a developing country.
-', '**Idea used:** compare each point with the words of the sentence.
+', '**Answer: (C) (ii) and (iv) only.**
 
-1. (iv) "to cater to the technological ... needs of a developing country": directly given. True.
-2. (ii) Serving the needs of the country is a national objective. True.
-3. (i) Degrees are not mentioned.
-4. (iii) "In line with" means similar to. It does not mean "in consultation with".
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (C).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+### This question, step by step
+1. (iv) "to cater to the technological … needs of a developing country": word for word ✓.
+2. (ii) to serve the needs of the country **is** a national aim ✓.
+3. (i) degrees from IIT: not mentioned ✗.
+4. (iii) "only in consultation with IIT": "in **line** with" means *similar to*, not "together with" ✗.
+5. **(ii) and (iv)**, option **(C)**.
+
+### Why not the others
+- **(A)** takes (iii): the main trap: *in line with* misread. **(B)** takes (i): "in the early years" sounds like life (new IITs were looked after by old ones), but is not in the text. **(D)** no.
+
+The quick way: (iv) is certain: (D) out. (i) and (iii) are not in the text: (A) and (B) out.
+
+Words:
+
+- **cater to**: give what is needed: a caterer brings food; "The shop caters to students."
+- **in line with**: following the same pattern: "Salaries rose in line with prices."
+- **distinct**: clear, or separate
+- **establish**: found, set up
+
+Close to *in line with*: on the lines of, modelled on, along the lines of.
+
+*Only* in (iii) should make you careful at once.
+
+```remember
+In line with = **like**, not "with the permission of".
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2016-s2-qGA8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Sourya committee had proposed the establishment of Sourya Institutes of Technology (SITs) in line with Indian Institutes of Technology (IITs) to cater to...'), stem_md = 'Sourya committee had proposed the establishment of Sourya Institutes of Technology (SITs) in line with Indian Institutes of Technology (IITs) to cater to the technological and industrial needs of a developing country.
@@ -101434,14 +105935,41 @@ Based on the proposal,
 (iii) SIT like institutions can only be established in consultation with IIT.
 
 (iv) SITs will serve technological needs of a developing country.
-', solution_md = '**Idea used:** compare each point with the words of the sentence.
+', solution_md = '**Answer: (C) (ii) and (iv) only.**
 
-1. (iv) "to cater to the technological ... needs of a developing country": directly given. True.
-2. (ii) Serving the needs of the country is a national objective. True.
-3. (i) Degrees are not mentioned.
-4. (iii) "In line with" means similar to. It does not mean "in consultation with".
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (C).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+### This question, step by step
+1. (iv) "to cater to the technological … needs of a developing country": word for word ✓.
+2. (ii) to serve the needs of the country **is** a national aim ✓.
+3. (i) degrees from IIT: not mentioned ✗.
+4. (iii) "only in consultation with IIT": "in **line** with" means *similar to*, not "together with" ✗.
+5. **(ii) and (iv)**, option **(C)**.
+
+### Why not the others
+- **(A)** takes (iii): the main trap: *in line with* misread. **(B)** takes (i): "in the early years" sounds like life (new IITs were looked after by old ones), but is not in the text. **(D)** no.
+
+The quick way: (iv) is certain: (D) out. (i) and (iii) are not in the text: (A) and (B) out.
+
+Words:
+
+- **cater to**: give what is needed: a caterer brings food; "The shop caters to students."
+- **in line with**: following the same pattern: "Salaries rose in line with prices."
+- **distinct**: clear, or separate
+- **establish**: found, set up
+
+Close to *in line with*: on the lines of, modelled on, along the lines of.
+
+*Only* in (iii) should make you careful at once.
+
+```remember
+In line with = **like**, not "with the permission of".
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-qGA8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-QGA8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -101541,25 +106069,85 @@ Number of orders × chance of **one** order.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The numeral in the units position of $211^{870} + 146^{127} \times 3^{424}$ is .', 'The numeral in the units position of $211^{870} + 146^{127} \times 3^{424}$ is _____.
-', '**Idea used:** only the last digits matter.
+', '**Answer: (C) 7.**
 
-1. $211^{870}$: 1 to any power ends in **1**.
-2. $146^{127}$: 6 to any power ends in **6**.
-3. $3^{424}$: the last digits of powers of 3 repeat after 4: 3, 9, 7, 1. $424 = 4 \times 106$, so it ends in **1**.
-4. $1 + 6 \times 1 = 7$.
+### The idea
+For the last digit of a product only the **last digits** matter. And powers repeat in a cycle.
 
-**Answer: 7.**
+### This question, step by step
+1. $211^{870}$: 1 stays 1: **1**.
+2. $146^{127}$: $6\times6 = 36$: always **6**.
+3. $3^{424}$: 3, 9, 7, 1, 3, …: cycle of 4: 424 is divisible by 4: **1**.
+4. $1 + 6\times1 = $ **7**, option **(C)**.
+
+### Why not the others
+- **(B) 6** forgets the first number. **(A)** and **(D)** no. The main trap: rest 0 means the **4th** in the cycle (1), not the first.
+- And: multiply before adding.
+
+The cycles:
+
+| last digit | cycle |
+|---|---|
+| 0, 1, 5, 6 | always the same |
+| 4 | 4, 6 |
+| 9 | 9, 1 |
+| 2 | 2, 4, 8, 6 |
+| 3 | 3, 9, 7, 1 |
+| 7 | 7, 9, 3, 1 |
+| 8 | 8, 4, 2, 6 |
+
+So: divide the exponent by 4, look at the rest. For the rest only its **last two** digits are needed: 24 ÷ 4: 0 ✓.
+
+Example: $7^{95}$: 95 ÷ 4: rest 3: **3**.
+
+A calculator cannot do it: $3^{424}$ has 203 digits. So the examiner wants the pattern.
+
+*units position* = ones: the last digit.
+
+```remember
+Exponent ÷ 4: **rest 0 = 4th place**.
+```
 ', 'READY', 'NAT', 7, 7, 2, 'OFFICIAL_KEY', 'gate2016-s2-qGA10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The numeral in the units position of $211^{870} + 146^{127} \times 3^{424}$ is .'), stem_md = 'The numeral in the units position of $211^{870} + 146^{127} \times 3^{424}$ is _____.
-', solution_md = '**Idea used:** only the last digits matter.
+', solution_md = '**Answer: (C) 7.**
 
-1. $211^{870}$: 1 to any power ends in **1**.
-2. $146^{127}$: 6 to any power ends in **6**.
-3. $3^{424}$: the last digits of powers of 3 repeat after 4: 3, 9, 7, 1. $424 = 4 \times 106$, so it ends in **1**.
-4. $1 + 6 \times 1 = 7$.
+### The idea
+For the last digit of a product only the **last digits** matter. And powers repeat in a cycle.
 
-**Answer: 7.**
+### This question, step by step
+1. $211^{870}$: 1 stays 1: **1**.
+2. $146^{127}$: $6\times6 = 36$: always **6**.
+3. $3^{424}$: 3, 9, 7, 1, 3, …: cycle of 4: 424 is divisible by 4: **1**.
+4. $1 + 6\times1 = $ **7**, option **(C)**.
+
+### Why not the others
+- **(B) 6** forgets the first number. **(A)** and **(D)** no. The main trap: rest 0 means the **4th** in the cycle (1), not the first.
+- And: multiply before adding.
+
+The cycles:
+
+| last digit | cycle |
+|---|---|
+| 0, 1, 5, 6 | always the same |
+| 4 | 4, 6 |
+| 9 | 9, 1 |
+| 2 | 2, 4, 8, 6 |
+| 3 | 3, 9, 7, 1 |
+| 7 | 7, 9, 3, 1 |
+| 8 | 8, 4, 2, 6 |
+
+So: divide the exponent by 4, look at the rest. For the rest only its **last two** digits are needed: 24 ÷ 4: 0 ✓.
+
+Example: $7^{95}$: 95 ÷ 4: rest 3: **3**.
+
+A calculator cannot do it: $3^{424}$ has 203 digits. So the examiner wants the pattern.
+
+*units position* = ones: the last digit.
+
+```remember
+Exponent ÷ 4: **rest 0 = 4th place**.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 7, nat_max = 7, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2016-s2-qGA10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2016'), 'S2-QGA10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -103866,21 +108454,57 @@ Greatest angle: speed zero, but **not** balance. Equal areas.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'After Rajendra Chola returned from his voyage to Indonesia, he to visit the temple in Thanjavur.', 'After Rajendra Chola returned from his voyage to Indonesia, he ________ to visit the temple in Thanjavur.
-', '**Idea used:** first he returned, then he wished. For actions in order in the past, use the simple past.
+', '**Answer: (C) wished.**
 
-1. *Wish* is a verb of feeling. It is normally not used in the *-ing* form: (A) and (B) are out.
-2. *Had wished* (D) would put the wish before the return.
+### The idea
+Two things in the past, one after the other: first he came back, then he had a wish. "After" already shows the order. So the plain past is enough.
 
-**Answer: (C) wished.**
+### This question, step by step
+1. Order: returned → **wished**. Option **(C)**.
+
+### Why not the others
+- **(D)** had wished: would put the wish **before** the return. This is the main trap: *had* belongs to the earlier action: "After he **had returned**, he wished" would also be fine.
+- **(A)** was wishing: *wish* is a feeling, not an action one watches going on: normally no -ing form.
+- **(B)** is wishing: present: does not fit *returned*.
+
+Verbs that hardly ever take -ing: wish, want, know, believe, like, love, hate, own, belong, seem, understand.
+
+Wrong: "I am knowing him." Right: "I know him." This is one of the most common mistakes in Indian English, so examiners like it.
+
+When does one need *had*? When the order would otherwise not be clear: "When I reached the station, the train **had left**." (first it left, then I came). "When I reached the station, the train **left**." (at the same moment.)
+
+Rajendra Chola really sent a fleet to Indonesia about 1025. The temple at Thanjavur was built by his father, Rajaraja.
+
+```remember
+After + past → **plain past**. *Had* for the earlier one.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2017-s1-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'After Rajendra Chola returned from his voyage to Indonesia, he to visit the temple in Thanjavur.'), stem_md = 'After Rajendra Chola returned from his voyage to Indonesia, he ________ to visit the temple in Thanjavur.
-', solution_md = '**Idea used:** first he returned, then he wished. For actions in order in the past, use the simple past.
+', solution_md = '**Answer: (C) wished.**
 
-1. *Wish* is a verb of feeling. It is normally not used in the *-ing* form: (A) and (B) are out.
-2. *Had wished* (D) would put the wish before the return.
+### The idea
+Two things in the past, one after the other: first he came back, then he had a wish. "After" already shows the order. So the plain past is enough.
 
-**Answer: (C) wished.**
+### This question, step by step
+1. Order: returned → **wished**. Option **(C)**.
+
+### Why not the others
+- **(D)** had wished: would put the wish **before** the return. This is the main trap: *had* belongs to the earlier action: "After he **had returned**, he wished" would also be fine.
+- **(A)** was wishing: *wish* is a feeling, not an action one watches going on: normally no -ing form.
+- **(B)** is wishing: present: does not fit *returned*.
+
+Verbs that hardly ever take -ing: wish, want, know, believe, like, love, hate, own, belong, seem, understand.
+
+Wrong: "I am knowing him." Right: "I know him." This is one of the most common mistakes in Indian English, so examiners like it.
+
+When does one need *had*? When the order would otherwise not be clear: "When I reached the station, the train **had left**." (first it left, then I came). "When I reached the station, the train **left**." (at the same moment.)
+
+Rajendra Chola really sent a fleet to Indonesia about 1025. The temple at Thanjavur was built by his father, Rajaraja.
+
+```remember
+After + past → **plain past**. *Had* for the earlier one.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '56', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -103904,21 +108528,77 @@ Greatest angle: speed zero, but **not** balance. Equal areas.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Research in the workplace reveals that people work for many reasons .', 'Research in the workplace reveals that people work for many reasons _______________________.
-', '**Idea used:** **besides** = in addition to. **Beside** = at the side of.
+', '**Answer: (D) besides money.**
 
-1. The meaning: "for many reasons in addition to money".
-2. A preposition comes before its noun: "besides money".
+### The idea
+- **beside** = at the side of: "Sit beside me."
+- **beside**s = in addition to: one more thing: think of the **s** as the plural: *more*.
 
-**Answer: (D) besides money.**
+### This question, step by step
+1. Sense: people work for many reasons, **not only** for money: *in addition to*: **besides**.
+2. Order: the preposition stands **before** its noun: besides money. Option **(D)**.
+
+### Why not the others
+- **(B)** beside money: they would work next to a heap of money. This is the main trap: one letter.
+- **(A)** and **(C)** wrong order.
+
+*Besides* and *except*:
+
+- "**Besides** Ram, three came." (Ram came too: 4)
+- "**Except** Ram, all came." (Ram did not)
+
+So *besides* adds, *except* takes away.
+
+At the beginning of a sentence: "I am tired. **Besides**, it is raining." = moreover.
+
+"He was **beside himself** with joy": out of his mind: a fixed phrase, with *beside*.
+
+"That is beside the point": does not belong here.
+
+Other pairs with a small s: *sometime* (at some time), *sometimes* (now and then); *toward(s)*: both the same.
+
+What besides money? Respect, friends, learning, the feeling of being useful.
+
+```remember
+beside**s** = **more**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2017-s1-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Research in the workplace reveals that people work for many reasons .'), stem_md = 'Research in the workplace reveals that people work for many reasons _______________________.
-', solution_md = '**Idea used:** **besides** = in addition to. **Beside** = at the side of.
+', solution_md = '**Answer: (D) besides money.**
 
-1. The meaning: "for many reasons in addition to money".
-2. A preposition comes before its noun: "besides money".
+### The idea
+- **beside** = at the side of: "Sit beside me."
+- **beside**s = in addition to: one more thing: think of the **s** as the plural: *more*.
 
-**Answer: (D) besides money.**
+### This question, step by step
+1. Sense: people work for many reasons, **not only** for money: *in addition to*: **besides**.
+2. Order: the preposition stands **before** its noun: besides money. Option **(D)**.
+
+### Why not the others
+- **(B)** beside money: they would work next to a heap of money. This is the main trap: one letter.
+- **(A)** and **(C)** wrong order.
+
+*Besides* and *except*:
+
+- "**Besides** Ram, three came." (Ram came too: 4)
+- "**Except** Ram, all came." (Ram did not)
+
+So *besides* adds, *except* takes away.
+
+At the beginning of a sentence: "I am tired. **Besides**, it is raining." = moreover.
+
+"He was **beside himself** with joy": out of his mind: a fixed phrase, with *beside*.
+
+"That is beside the point": does not belong here.
+
+Other pairs with a small s: *sometime* (at some time), *sometimes* (now and then); *toward(s)*: both the same.
+
+What besides money? Respect, friends, learning, the feeling of being useful.
+
+```remember
+beside**s** = **more**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '57', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -104024,29 +108704,67 @@ All look at the centre. When you sit at a table and look at the centre, your lef
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Find the smallest number $y$ such that $y \times 162$ is a perfect cube.', 'Find the smallest number $y$ such that $y \times 162$ is a perfect cube.
-', '**Idea used:** in a perfect cube every prime has a power that is a multiple of 3.
+', '**Answer: (D) 36.**
 
-1. $162 = 2 \times 81 = 2^1 \times 3^4$.
-2. $2^1$ needs $2^2 = 4$ more to become $2^3$.
-3. $3^4$ needs $3^2 = 9$ more to become $3^6$.
-4. $y = 4 \times 9 = 36$.
+### The idea
+In a perfect cube every prime number appears **3, 6, 9 …** times. So take the number apart into primes and see what is missing.
 
-**Check:** $36 \times 162 = 5832 = 18^3$.
+### This question, step by step
+1. $162 = 2\times81 = 2^1\times3^4$.
+2. 2: one there, two missing: 4.
+3. 3: four there, up to 6: two missing: 9.
+4. $4\times9 = $ **36**, option **(D)**.
 
-**Answer: (D) 36.**
+### Why not the others
+- **(A) 24**: $2^3\times3$: leaves $2^4\times3^5$ ✗. **(B) 27** and **(C) 32** care for only one prime. The main trap: stopping at $3^4$ → "3 more than needed".
+
+Test: $36\times162 = 5832 = 18^3$ ✓ ($18^3 = 324\times18$).
+
+For a perfect **square** the powers must be even: $162 = 2\times3^4$: only one 2 is missing: ×2: 324 = 18² ✓.
+
+By which number would one **divide** to get a cube? 162 ÷ 6 = 27 ✓.
+
+Cubes worth knowing: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000; $12^3 = 1728$, $15^3 = 3375$, $18^3 = 5832$, $20^3 = 8000$.
+
+How to take apart: divide by 2 as long as possible, then by 3, 5, 7 …
+
+*smallest number*: also 36 × 8 would work: but larger.
+
+```remember
+Fill each prime up to a **multiple of 3**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2017-s1-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Find the smallest number $y$ such that $y \times 162$ is a perfect cube.'), stem_md = 'Find the smallest number $y$ such that $y \times 162$ is a perfect cube.
-', solution_md = '**Idea used:** in a perfect cube every prime has a power that is a multiple of 3.
+', solution_md = '**Answer: (D) 36.**
 
-1. $162 = 2 \times 81 = 2^1 \times 3^4$.
-2. $2^1$ needs $2^2 = 4$ more to become $2^3$.
-3. $3^4$ needs $3^2 = 9$ more to become $3^6$.
-4. $y = 4 \times 9 = 36$.
+### The idea
+In a perfect cube every prime number appears **3, 6, 9 …** times. So take the number apart into primes and see what is missing.
 
-**Check:** $36 \times 162 = 5832 = 18^3$.
+### This question, step by step
+1. $162 = 2\times81 = 2^1\times3^4$.
+2. 2: one there, two missing: 4.
+3. 3: four there, up to 6: two missing: 9.
+4. $4\times9 = $ **36**, option **(D)**.
 
-**Answer: (D) 36.**
+### Why not the others
+- **(A) 24**: $2^3\times3$: leaves $2^4\times3^5$ ✗. **(B) 27** and **(C) 32** care for only one prime. The main trap: stopping at $3^4$ → "3 more than needed".
+
+Test: $36\times162 = 5832 = 18^3$ ✓ ($18^3 = 324\times18$).
+
+For a perfect **square** the powers must be even: $162 = 2\times3^4$: only one 2 is missing: ×2: 324 = 18² ✓.
+
+By which number would one **divide** to get a cube? 162 ÷ 6 = 27 ✓.
+
+Cubes worth knowing: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000; $12^3 = 1728$, $15^3 = 3375$, $18^3 = 5832$, $20^3 = 8000$.
+
+How to take apart: divide by 2 as long as possible, then by 3, 5, 7 …
+
+*smallest number*: also 36 × 8 would work: but larger.
+
+```remember
+Fill each prime up to a **multiple of 3**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '59', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -104158,25 +108876,71 @@ And the first digit? A number does not begin with 0. If one is strict, the first
     VALUES (subj, tid, '"The hold of the nationalist imagination on our colonial past is such that anything inadequately or improperly nationalist is just not history." Which of...', '"The hold of the nationalist imagination on our colonial past is such that anything inadequately or improperly nationalist is just not history."
 
 Which of the following statements best reflects the author''s opinion?
-', '**Idea used:** say the sentence in simple words.
+', '**Answer: (B) History is viewed through the filter of nationalism.**
 
-1. "Anything which is not nationalist enough is not accepted as history."
-2. So people look at the past only through nationalism, as through a coloured glass. This is (B).
-3. (A), (C) and (D) take single words (*imagination*, *past*, *inadequately*) and change the meaning.
+### The idea
+Say the hard sentence in easy words, piece by piece:
 
-**Answer: (B).**
+- *hold of the nationalist imagination*: nationalist thinking has a strong grip
+- *anything inadequately nationalist*: what is not nationalist enough
+- *is just not history*: is not accepted as history
+
+### This question, step by step
+1. So: we accept as history only what fits our national feeling.
+2. History is seen through the **filter** of nationalism: **(B)**.
+
+### Why not the others
+- **(A)** imaginative, **(C)** the past never happened, **(D)** adequately and properly imagined: each picks up words from the text and makes something else of them. This is the main trap: same words, other meaning.
+- (B) uses the new word *filter*: and is right.
+
+So: distrust options that echo the text; look for the one with the same **sense**.
+
+A filter in electricity lets some frequencies pass and stops others: here only "nationalist" stories pass; the rest is cut off ✓: a picture that fits well.
+
+What kind of stories are cut off? For example those of peasants, women or hill peoples whose fights were not about the nation.
+
+*such … that*: "The hold is **such that** …" = so strong that. *colonial past* = the time under foreign rule. *inadequate* = not enough. *is just not* = is simply not.
+
+A quotation of an author gives **his** opinion; you need not agree.
+
+```remember
+Translate first, then choose the **same sense**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '"The hold of the nationalist imagination on our colonial past is such that anything inadequately or improperly nationalist is just not history." Which of...'), stem_md = '"The hold of the nationalist imagination on our colonial past is such that anything inadequately or improperly nationalist is just not history."
 
 Which of the following statements best reflects the author''s opinion?
-', solution_md = '**Idea used:** say the sentence in simple words.
+', solution_md = '**Answer: (B) History is viewed through the filter of nationalism.**
 
-1. "Anything which is not nationalist enough is not accepted as history."
-2. So people look at the past only through nationalism, as through a coloured glass. This is (B).
-3. (A), (C) and (D) take single words (*imagination*, *past*, *inadequately*) and change the meaning.
+### The idea
+Say the hard sentence in easy words, piece by piece:
 
-**Answer: (B).**
+- *hold of the nationalist imagination*: nationalist thinking has a strong grip
+- *anything inadequately nationalist*: what is not nationalist enough
+- *is just not history*: is not accepted as history
+
+### This question, step by step
+1. So: we accept as history only what fits our national feeling.
+2. History is seen through the **filter** of nationalism: **(B)**.
+
+### Why not the others
+- **(A)** imaginative, **(C)** the past never happened, **(D)** adequately and properly imagined: each picks up words from the text and makes something else of them. This is the main trap: same words, other meaning.
+- (B) uses the new word *filter*: and is right.
+
+So: distrust options that echo the text; look for the one with the same **sense**.
+
+A filter in electricity lets some frequencies pass and stops others: here only "nationalist" stories pass; the rest is cut off ✓: a picture that fits well.
+
+What kind of stories are cut off? For example those of peasants, women or hill peoples whose fights were not about the nation.
+
+*such … that*: "The hold is **such that** …" = so strong that. *colonial past* = the time under foreign rule. *inadequate* = not enough. *is just not* = is simply not.
+
+A quotation of an author gives **his** opinion; you need not agree.
+
+```remember
+Translate first, then choose the **same sense**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -104201,28 +108965,58 @@ Which of the following statements best reflects the author''s opinion?
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Six people are seated around a circular table. There are at least two men and two women. There are at least three right-handed persons. Every woman has a...', 'Six people are seated around a circular table. There are at least two men and two women. There are at least three right-handed persons. Every woman has a left-handed person to her immediate right. None of the women are right-handed. The number of women at the
 table is
-', '**Idea used:** count the left-handed people.
+', '**Answer: (A) 2.**
 
-1. At least 3 of the 6 are right-handed. So **at most 3 are left-handed**.
+### The idea
+Six chairs. Each person is right- or left-handed. Collect what is known about the **left**-handers.
+
+### This question, step by step
+1. At least 3 right-handed: so at most **3 left-handed**.
 2. All women are left-handed.
-3. Every woman has a left-handed person on her right. Go to the right along a group of women: after the last woman comes a man, and he must be left-handed. So there is at least one left-handed man.
-4. Women + 1 ≤ 3, so women ≤ 2.
-5. There are at least two women. So there are exactly 2.
+3. To the right of every woman sits a left-hander. Go along a group of women to the right: after the last woman sits a **man**: he must be left-handed. So at least 1 left-handed man.
+4. Women + 1 ≤ 3: at most 2 women. And at least 2 by the text: exactly **2**, option **(A)**.
 
-**Answer: (A) 2.**
+### Why not the others
+- **(D)** cannot be determined: the main trap: the words *at least* sound vague, but the limits meet from both sides.
+- **(B) 3**: then all left-handers are women, and the last one has no left-handed neighbour, unless the whole circle is women.
+
+Draw it: W W M(left) then three right-handers ✓: right of the first W: W (left) ✓, right of the second: M (left) ✓.
+
+If the two women sat apart, each would need a left-handed man at her right: 4 left-handers: too many. So they sit side by side: this was not even asked.
+
+The method: squeeze a number between "at least" and "at most".
+
+```remember
+≥ 2 and ≤ 2: **exactly 2**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2017-s1-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Six people are seated around a circular table. There are at least two men and two women. There are at least three right-handed persons. Every woman has a...'), stem_md = 'Six people are seated around a circular table. There are at least two men and two women. There are at least three right-handed persons. Every woman has a left-handed person to her immediate right. None of the women are right-handed. The number of women at the
 table is
-', solution_md = '**Idea used:** count the left-handed people.
+', solution_md = '**Answer: (A) 2.**
 
-1. At least 3 of the 6 are right-handed. So **at most 3 are left-handed**.
+### The idea
+Six chairs. Each person is right- or left-handed. Collect what is known about the **left**-handers.
+
+### This question, step by step
+1. At least 3 right-handed: so at most **3 left-handed**.
 2. All women are left-handed.
-3. Every woman has a left-handed person on her right. Go to the right along a group of women: after the last woman comes a man, and he must be left-handed. So there is at least one left-handed man.
-4. Women + 1 ≤ 3, so women ≤ 2.
-5. There are at least two women. So there are exactly 2.
+3. To the right of every woman sits a left-hander. Go along a group of women to the right: after the last woman sits a **man**: he must be left-handed. So at least 1 left-handed man.
+4. Women + 1 ≤ 3: at most 2 women. And at least 2 by the text: exactly **2**, option **(A)**.
 
-**Answer: (A) 2.**
+### Why not the others
+- **(D)** cannot be determined: the main trap: the words *at least* sound vague, but the limits meet from both sides.
+- **(B) 3**: then all left-handers are women, and the last one has no left-handed neighbour, unless the whole circle is women.
+
+Draw it: W W M(left) then three right-handers ✓: right of the first W: W (left) ✓, right of the second: M (left) ✓.
+
+If the two women sat apart, each would need a left-handed man at her right: 4 left-handers: too many. So they sit side by side: this was not even asked.
+
+The method: squeeze a number between "at least" and "at most".
+
+```remember
+≥ 2 and ≤ 2: **exactly 2**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '62', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -104246,25 +109040,67 @@ table is
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The expression $\dfrac{(x + y) - |x - y|}{2}$ is equal to', 'The expression $\dfrac{(x + y) - |x - y|}{2}$ is equal to
-', '**Idea used:** try two easy numbers.
+', '**Answer: (B) the minimum of x and y.**
 
-1. $x = 5$, $y = 3$: $\dfrac{8 - 2}{2} = 3$: the smaller.
-2. $x = 3$, $y = 5$: $\dfrac{8 - 2}{2} = 3$: again the smaller.
+### The idea
+$|x - y|$ is the distance between the two numbers. $\dfrac{x + y}{2}$ is their middle. Middle minus half the distance = the **smaller** one. Middle plus half the distance = the larger.
 
-**In general:** if $x > y$: $\dfrac{x + y - x + y}{2} = y$. (With a plus sign before the bars you get the maximum.)
+### This question, step by step
+1. Test: x = 5, y = 3: $\dfrac{8 - 2}{2} = 3$.
+2. x = 3, y = 5: $\dfrac{8 - 2}{2} = 3$: again the smaller.
+3. **Minimum**, option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** maximum: with **plus** the bars. This is the main trap.
+- **(C)** and **(D)** no.
+
+One must try both orders: with only x > y one could think "it is always y".
+
+By cases: x > y: $\dfrac{x + y - x + y}{2} = y$ ✓.
+
+On the number line 3, 4, 5: middle 4, half the distance 1: 4 − 1 = 3, 4 + 1 = 5 ✓. This picture explains the formula at once.
+
+So: max + min = x + y, and max − min = |x − y|: two equations: half the difference and half the sum ✓. The same as with line and phase values: "sum and difference" questions.
+
+In programs one can thus find the minimum without an "if".
+
+If x = y: both are the same ✓.
+
+```remember
+Middle **− half distance** = min.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2017-s1-q63', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The expression $\dfrac{(x + y) - |x - y|}{2}$ is equal to'), stem_md = 'The expression $\dfrac{(x + y) - |x - y|}{2}$ is equal to
-', solution_md = '**Idea used:** try two easy numbers.
+', solution_md = '**Answer: (B) the minimum of x and y.**
 
-1. $x = 5$, $y = 3$: $\dfrac{8 - 2}{2} = 3$: the smaller.
-2. $x = 3$, $y = 5$: $\dfrac{8 - 2}{2} = 3$: again the smaller.
+### The idea
+$|x - y|$ is the distance between the two numbers. $\dfrac{x + y}{2}$ is their middle. Middle minus half the distance = the **smaller** one. Middle plus half the distance = the larger.
 
-**In general:** if $x > y$: $\dfrac{x + y - x + y}{2} = y$. (With a plus sign before the bars you get the maximum.)
+### This question, step by step
+1. Test: x = 5, y = 3: $\dfrac{8 - 2}{2} = 3$.
+2. x = 3, y = 5: $\dfrac{8 - 2}{2} = 3$: again the smaller.
+3. **Minimum**, option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+- **(A)** maximum: with **plus** the bars. This is the main trap.
+- **(C)** and **(D)** no.
+
+One must try both orders: with only x > y one could think "it is always y".
+
+By cases: x > y: $\dfrac{x + y - x + y}{2} = y$ ✓.
+
+On the number line 3, 4, 5: middle 4, half the distance 1: 4 − 1 = 3, 4 + 1 = 5 ✓. This picture explains the formula at once.
+
+So: max + min = x + y, and max − min = |x − y|: two equations: half the difference and half the sum ✓. The same as with line and phase values: "sum and difference" questions.
+
+In programs one can thus find the minimum without an "if".
+
+If x = y: both are the same ✓.
+
+```remember
+Middle **− half distance** = min.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '63', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -104367,34 +109203,76 @@ Bad A + bad B − **both**. Then all − bad.
 P, Q, R, S, T get submerged?
 
 ![Contour plot (redrawn). P is on a hill, inside the 575 m line. Q is on a second hill, between the 525 m and 550 m lines. R is between the two hills, outside both 500 m lines. T is between the 500 m and 525 m lines of the second hill. S is in a hollow near the 450 m line](fig:q-gate2017-s1-q65)
-', '**Idea used:** a village is under water if its height is below 525 m. Read the height from the lines around it.
+', '**Answer: (C) R, S, T.**
 
-1. **P** is inside the lines 550 and higher: above 550 m. Safe.
-2. **Q** is inside the 525 m line: above 525 m. Safe.
-3. **R** is outside the 500 m lines, towards the lower side: below 500 m. Submerged.
-4. **S** is near the 450 m line: submerged.
-5. **T** is between the 500 m and the 525 m line: submerged.
+### The idea
+A contour line joins places of equal height: like the lines that water leaves on the bank of a lake. If the water rises to 525 m, all that lies below this line is under water.
 
-(The plot is redrawn in a simple form. The villages are at the same heights as in the paper.)
+### This question, step by step
+1. P: inside the 575 m line: high: dry.
+2. Q: between 525 and 550: just above: dry.
+3. R: outside the 500 m lines, on the low side: below 500: wet.
+4. S: near 450: wet. T: between 500 and 525: **below** 525: wet.
+5. **R, S, T**, option **(C)**.
 
-**Answer: (C) R, S, T.**
+### Why not the others
+- **(B)** and **(A)**: the hills are taken as flooded: the wrong way round. This is the main trap.
+- **(D)** takes Q instead of T: T lies **between** 500 and 525, not above.
+
+Reading contours:
+
+- lines near together: steep. Far apart: flat
+- closed rings with growing numbers inside: a hill. With falling numbers: a hollow
+- a V that points uphill: a valley with a river
+- two lines never cross (one place cannot have two heights)
+
+Without numbers one cannot tell a hill from a hollow: S lies in a ring as well, but with a **smaller** number.
+
+Same idea elsewhere: isobars (pressure), isotherms (temperature), equipotential lines.
+
+(The plot is redrawn in a simple form; the villages are at the same heights as in the paper.)
+
+```remember
+Below the water line = **smaller number**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s1-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A contour line joins locations having the same height above the mean sea level. The following is a contour plot of a geographical region. Contour lines are...'), stem_md = 'A contour line joins locations having the same height above the mean sea level. The following is a contour plot of a geographical region. Contour lines are shown at 25 m intervals in this plot. If in a flood, the water level rises to 525 m, which of the villages
 P, Q, R, S, T get submerged?
 
 ![Contour plot (redrawn). P is on a hill, inside the 575 m line. Q is on a second hill, between the 525 m and 550 m lines. R is between the two hills, outside both 500 m lines. T is between the 500 m and 525 m lines of the second hill. S is in a hollow near the 450 m line](fig:q-gate2017-s1-q65)
-', solution_md = '**Idea used:** a village is under water if its height is below 525 m. Read the height from the lines around it.
+', solution_md = '**Answer: (C) R, S, T.**
 
-1. **P** is inside the lines 550 and higher: above 550 m. Safe.
-2. **Q** is inside the 525 m line: above 525 m. Safe.
-3. **R** is outside the 500 m lines, towards the lower side: below 500 m. Submerged.
-4. **S** is near the 450 m line: submerged.
-5. **T** is between the 500 m and the 525 m line: submerged.
+### The idea
+A contour line joins places of equal height: like the lines that water leaves on the bank of a lake. If the water rises to 525 m, all that lies below this line is under water.
 
-(The plot is redrawn in a simple form. The villages are at the same heights as in the paper.)
+### This question, step by step
+1. P: inside the 575 m line: high: dry.
+2. Q: between 525 and 550: just above: dry.
+3. R: outside the 500 m lines, on the low side: below 500: wet.
+4. S: near 450: wet. T: between 500 and 525: **below** 525: wet.
+5. **R, S, T**, option **(C)**.
 
-**Answer: (C) R, S, T.**
+### Why not the others
+- **(B)** and **(A)**: the hills are taken as flooded: the wrong way round. This is the main trap.
+- **(D)** takes Q instead of T: T lies **between** 500 and 525, not above.
+
+Reading contours:
+
+- lines near together: steep. Far apart: flat
+- closed rings with growing numbers inside: a hill. With falling numbers: a hollow
+- a V that points uphill: a valley with a river
+- two lines never cross (one place cannot have two heights)
+
+Without numbers one cannot tell a hill from a hollow: S lies in a ring as well, but with a **smaller** number.
+
+Same idea elsewhere: isobars (pressure), isotherms (temperature), equipotential lines.
+
+(The plot is redrawn in a simple form; the villages are at the same heights as in the paper.)
+
+```remember
+Below the water line = **smaller number**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s1-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '65', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -106708,25 +111586,61 @@ An isolated body keeps its **charge**. Voltage $\propto 1/r$.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Choose the option with words that are not synonyms.', 'Choose the option with words that are **not** synonyms.
-', '**Idea used:** synonyms have the same meaning.
+', '**Answer: (D) yielding, resistant.**
 
-1. *Aversion* = strong dislike. Same.
-2. *Luminous*, *radiant* = giving light. Same.
-3. *Plunder*, *loot* = steal by force. Same.
-4. *Yielding* = gives way easily. *Resistant* = does not give way. Opposite.
+### The idea
+Synonyms: words with the same meaning. **Not** synonyms are wanted: the pair that does not fit together.
 
-**Answer: (D).**
+### This question, step by step
+1. aversion, dislike ✓ same. luminous, radiant ✓. plunder, loot ✓.
+2. **yielding, resistant**: one gives way, the other does not: opposites. Option **(D)**.
+
+### Why not the others
+- The main trap is to miss the **not** and tick (A), the first pair of synonyms.
+
+The words:
+
+- **a-vers-ion**: *vers* = turn (re**vers**e, con**vert**): one turns away from it. "She has an aversion to snakes." (with *to*)
+- **lumin-ous**: *lumen* = light: the unit of light flux you know. Il**lumin**ation.
+- **radi-ant**: sends out rays: **radi**us, **radi**o, **radi**ation. Also of a face: "a radiant bride".
+- **plunder**: rob in war. *Loot* is an Indian word: from Hindi *lūṭ*: the English took the word along with the things!
+- **yield**: give way ("Yield" on American road signs); or bring a crop: "The field yields 40 quintals."; the *yield* point of steel: there it gives way.
+- **resist-ant**: *sist* = stand: stand against. **Resist**ance ✓.
+
+As an engineer you have met lumen, radiation, yield and resistance: English words are often old friends.
+
+```remember
+yield = **give way** ↔ resist = **stand against**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2017-s2-q56', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Choose the option with words that are not synonyms.'), stem_md = 'Choose the option with words that are **not** synonyms.
-', solution_md = '**Idea used:** synonyms have the same meaning.
+', solution_md = '**Answer: (D) yielding, resistant.**
 
-1. *Aversion* = strong dislike. Same.
-2. *Luminous*, *radiant* = giving light. Same.
-3. *Plunder*, *loot* = steal by force. Same.
-4. *Yielding* = gives way easily. *Resistant* = does not give way. Opposite.
+### The idea
+Synonyms: words with the same meaning. **Not** synonyms are wanted: the pair that does not fit together.
 
-**Answer: (D).**
+### This question, step by step
+1. aversion, dislike ✓ same. luminous, radiant ✓. plunder, loot ✓.
+2. **yielding, resistant**: one gives way, the other does not: opposites. Option **(D)**.
+
+### Why not the others
+- The main trap is to miss the **not** and tick (A), the first pair of synonyms.
+
+The words:
+
+- **a-vers-ion**: *vers* = turn (re**vers**e, con**vert**): one turns away from it. "She has an aversion to snakes." (with *to*)
+- **lumin-ous**: *lumen* = light: the unit of light flux you know. Il**lumin**ation.
+- **radi-ant**: sends out rays: **radi**us, **radi**o, **radi**ation. Also of a face: "a radiant bride".
+- **plunder**: rob in war. *Loot* is an Indian word: from Hindi *lūṭ*: the English took the word along with the things!
+- **yield**: give way ("Yield" on American road signs); or bring a crop: "The field yields 40 quintals."; the *yield* point of steel: there it gives way.
+- **resist-ant**: *sist* = stand: stand against. **Resist**ance ✓.
+
+As an engineer you have met lumen, radiation, yield and resistance: English words are often old friends.
+
+```remember
+yield = **give way** ↔ resist = **stand against**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q56', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '56', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -106750,15 +111664,75 @@ An isolated body keeps its **charge**. Voltage $\propto 1/r$.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Saturn is to be seen on a clear night with the naked eye.', 'Saturn is ___________ to be seen on a clear night with the naked eye.
-', '**Idea used:** *enough* comes **after** an adjective (bright enough) and **before** a noun (enough light).
+', '**Answer: (B) bright enough.**
 
-**Answer: (B) bright enough.**
+### The idea
+*enough* is a stubborn word:
+
+- **after** an adjective: bright enough, tall enough, good enough
+- **before** a noun: enough light, enough money
+
+### This question, step by step
+1. *bright* is an adjective: **bright enough** to be seen. Option **(B)**.
+
+### Why not the others
+- **(A)** enough bright: the main trap: word for word from many Indian languages (*kāfī chamkīlā*).
+- **(C)** and **(D)** with *as*: only "as bright as …".
+
+The pattern: adjective + enough + **to** do:
+
+- "He is old enough to vote."
+- "The water is warm enough to swim in."
+
+And its opposite: **too** … to: "He is **too** young to vote."
+
+- "not old enough" = "too young" ✓: turn them round for practice.
+
+With a noun: "I have enough time." With both: "a big enough house" or "enough big houses" (= many): the place changes the sense!
+
+*with the naked eye*: without a telescope. Five planets can be seen so: Mercury, Venus, Mars, Jupiter, Saturn. The rings of Saturn need a small telescope: Galileo saw them in 1610 and thought they were ears.
+
+*to be seen*: passive: Saturn does not see, it is seen.
+
+```remember
+**bright enough**, but enough light.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2017-s2-q57', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Saturn is to be seen on a clear night with the naked eye.'), stem_md = 'Saturn is ___________ to be seen on a clear night with the naked eye.
-', solution_md = '**Idea used:** *enough* comes **after** an adjective (bright enough) and **before** a noun (enough light).
+', solution_md = '**Answer: (B) bright enough.**
 
-**Answer: (B) bright enough.**
+### The idea
+*enough* is a stubborn word:
+
+- **after** an adjective: bright enough, tall enough, good enough
+- **before** a noun: enough light, enough money
+
+### This question, step by step
+1. *bright* is an adjective: **bright enough** to be seen. Option **(B)**.
+
+### Why not the others
+- **(A)** enough bright: the main trap: word for word from many Indian languages (*kāfī chamkīlā*).
+- **(C)** and **(D)** with *as*: only "as bright as …".
+
+The pattern: adjective + enough + **to** do:
+
+- "He is old enough to vote."
+- "The water is warm enough to swim in."
+
+And its opposite: **too** … to: "He is **too** young to vote."
+
+- "not old enough" = "too young" ✓: turn them round for practice.
+
+With a noun: "I have enough time." With both: "a big enough house" or "enough big houses" (= many): the place changes the sense!
+
+*with the naked eye*: without a telescope. Five planets can be seen so: Mercury, Venus, Mars, Jupiter, Saturn. The rings of Saturn need a small telescope: Galileo saw them in 1610 and thought they were ears.
+
+*to be seen*: passive: Saturn does not see, it is seen.
+
+```remember
+**bright enough**, but enough light.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '57', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -106864,27 +111838,63 @@ West = left, East = right. **Join the pieces by the letter that is in both.** Fo
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A test has twenty questions worth 100 marks in total. There are two types of questions. Multiple choice questions are worth 3 marks each and essay questions...', 'A test has twenty questions worth 100 marks in total. There are two types of questions. Multiple choice questions are worth 3 marks each and essay questions are worth 11 marks each. How many multiple choice questions does the exam have?
-', '**Idea used:** first suppose that all are multiple choice.
+', '**Answer: (B) 15.**
 
-1. Then the marks are $20 \times 3 = 60$. Missing: 40.
-2. Every essay question adds $11 - 3 = 8$. Essays: $\dfrac{40}{8} = 5$.
-3. Multiple choice: $20 - 5 = 15$.
+### The idea
+Pretend that all 20 are of the cheap kind. Then see how many marks are missing.
 
-**Check:** $15 \times 3 + 5 \times 11 = 45 + 55 = 100$.
+### This question, step by step
+1. $20\times3 = 60$. Missing: 40.
+2. Each essay instead of a multiple choice brings $11 - 3 = 8$ more: $\dfrac{40}{8} = 5$ essays.
+3. Multiple choice: $20 - 5 = $ **15**, option **(B)**.
 
-**Answer: (B) 15.**
+### Why not the others
+- The number 5 (essays) is not offered; but who stops there gets into trouble. The main trap: answering the wrong kind.
+- **(A) 12**: $36 + 88 = 124$ ✗. **(C) 18**: $54 + 22 = 76$ ✗.
+
+Trying the options: 15: $45 + 55 = 100$ ✓. Begin with a middle one: if the total is too large, there are too few cheap ones: so one knows the direction.
+
+A thought with divisibility: 100 − 3m must be divisible by 11: m = 15: 55 ✓; m = 18: 46 ✗; m = 12: 64 ✗; m = 19: 43 ✗. So even without the "20" only one option fits.
+
+With equations: $m + e = 20$, $3m + 11e = 100$.
+
+The same way: coins, notes, hens and goats, tickets for adults and children.
+
+In GATE itself: 65 questions, 100 marks: 1-mark and 2-mark: all 1: 65; missing 35: 35 two-mark questions, 30 one-mark ✓.
+
+```remember
+All alike, then **missing ÷ difference**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2017-s2-q59', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A test has twenty questions worth 100 marks in total. There are two types of questions. Multiple choice questions are worth 3 marks each and essay questions...'), stem_md = 'A test has twenty questions worth 100 marks in total. There are two types of questions. Multiple choice questions are worth 3 marks each and essay questions are worth 11 marks each. How many multiple choice questions does the exam have?
-', solution_md = '**Idea used:** first suppose that all are multiple choice.
+', solution_md = '**Answer: (B) 15.**
 
-1. Then the marks are $20 \times 3 = 60$. Missing: 40.
-2. Every essay question adds $11 - 3 = 8$. Essays: $\dfrac{40}{8} = 5$.
-3. Multiple choice: $20 - 5 = 15$.
+### The idea
+Pretend that all 20 are of the cheap kind. Then see how many marks are missing.
 
-**Check:** $15 \times 3 + 5 \times 11 = 45 + 55 = 100$.
+### This question, step by step
+1. $20\times3 = 60$. Missing: 40.
+2. Each essay instead of a multiple choice brings $11 - 3 = 8$ more: $\dfrac{40}{8} = 5$ essays.
+3. Multiple choice: $20 - 5 = $ **15**, option **(B)**.
 
-**Answer: (B) 15.**
+### Why not the others
+- The number 5 (essays) is not offered; but who stops there gets into trouble. The main trap: answering the wrong kind.
+- **(A) 12**: $36 + 88 = 124$ ✗. **(C) 18**: $54 + 22 = 76$ ✗.
+
+Trying the options: 15: $45 + 55 = 100$ ✓. Begin with a middle one: if the total is too large, there are too few cheap ones: so one knows the direction.
+
+A thought with divisibility: 100 − 3m must be divisible by 11: m = 15: 55 ✓; m = 18: 46 ✗; m = 12: 64 ✗; m = 19: 43 ✗. So even without the "20" only one option fits.
+
+With equations: $m + e = 20$, $3m + 11e = 100$.
+
+The same way: coins, notes, hens and goats, tickets for adults and children.
+
+In GATE itself: 65 questions, 100 marks: 1-mark and 2-mark: all 1: 65; missing 35: 35 two-mark questions, 30 one-mark ✓.
+
+```remember
+All alike, then **missing ÷ difference**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '59', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -106997,24 +112007,72 @@ Pairs from n things: **n(n−1)/2**. Add over the colours.
 political terms."
 
 The author''s belief that ideology is not as important as literature is revealed by the word:
-', '**Idea used:** find the word which shows doubt.
+', '**Answer: (B) ''seemingly''.**
 
-1. "**Seemingly** more urgent" = it looks more urgent, but the author does not agree.
-2. The other words only describe the country.
+### The idea
+Which single word shows that the author does **not** agree? Look for words that weaken a statement.
 
-**Answer: (B).**
+### This question, step by step
+1. "something **seemingly** more urgent": it *looks* more urgent, but in truth it is not.
+2. So by this one word the author takes a distance: **(B)**.
+
+### Why not the others
+- **(C)** urgent: without *seemingly* the sentence would say the opposite: that ideology is more urgent. This is the main trap: right place, wrong word.
+- **(A)** and **(D)** only describe the country.
+
+The test: leave the word out. "considering literature handmaiden to something more urgent, namely ideology": the doubt is gone ✓. So it sat in *seemingly*.
+
+Words that show distance:
+
+- seemingly, apparently, supposedly, allegedly ("the alleged thief" = people say so, not proved)
+- so-called
+- "claims to be", "is said to be"
+
+In newspapers such words protect against wrong statements.
+
+The passage comes from a book on reading novels in Tehran: literature was allowed only if it served politics.
+
+Words: *handmaiden* = female servant: here: something that serves another thing. *merit* = value. *deny any merit* = say it has no value. *gesture* = movement that shows a feeling. *in political terms* = as something political. *ideology* = a system of ideas of a group or party.
+
+```remember
+**seemingly** = it only looks so.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q61', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '"We lived in a culture that denied any merit to literary works, considering them important only when they were handmaidens to something seemingly more...'), stem_md = '"We lived in a culture that denied any merit to literary works, considering them important only when they were handmaidens to something seemingly more urgent – namely ideology. This was a country where all gestures, even the most private, were interpreted in
 political terms."
 
 The author''s belief that ideology is not as important as literature is revealed by the word:
-', solution_md = '**Idea used:** find the word which shows doubt.
+', solution_md = '**Answer: (B) ''seemingly''.**
 
-1. "**Seemingly** more urgent" = it looks more urgent, but the author does not agree.
-2. The other words only describe the country.
+### The idea
+Which single word shows that the author does **not** agree? Look for words that weaken a statement.
 
-**Answer: (B).**
+### This question, step by step
+1. "something **seemingly** more urgent": it *looks* more urgent, but in truth it is not.
+2. So by this one word the author takes a distance: **(B)**.
+
+### Why not the others
+- **(C)** urgent: without *seemingly* the sentence would say the opposite: that ideology is more urgent. This is the main trap: right place, wrong word.
+- **(A)** and **(D)** only describe the country.
+
+The test: leave the word out. "considering literature handmaiden to something more urgent, namely ideology": the doubt is gone ✓. So it sat in *seemingly*.
+
+Words that show distance:
+
+- seemingly, apparently, supposedly, allegedly ("the alleged thief" = people say so, not proved)
+- so-called
+- "claims to be", "is said to be"
+
+In newspapers such words protect against wrong statements.
+
+The passage comes from a book on reading novels in Tehran: literature was allowed only if it served politics.
+
+Words: *handmaiden* = female servant: here: something that serves another thing. *merit* = value. *deny any merit* = say it has no value. *gesture* = movement that shows a feeling. *in political terms* = as something political. *ideology* = a system of ideas of a group or party.
+
+```remember
+**seemingly** = it only looks so.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '61', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -107039,26 +112097,62 @@ The author''s belief that ideology is not as important as literature is revealed
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'There are three boxes. One contains apples, another contains oranges and the last one contains both apples and oranges. All three are known to be...', 'There are three boxes. One contains apples, another contains oranges and the last one contains both apples and oranges. All three are known to be incorrectly labelled. If you are permitted to open just one box and then pull out and inspect only one fruit, which
 box would you open to determine the contents of all three boxes?
-', '**Idea used:** open the box where one fruit tells everything.
+', '**Answer: (B) The box labelled ''Apples and Oranges''.**
 
-1. The box "Apples and Oranges" has a wrong label. So it has only apples or only oranges. One fruit decides.
-2. Suppose it is an apple: this box = apples.
-3. The box "Oranges" cannot be oranges and cannot be apples (used). So it is the mixed box. The box "Apples" is oranges.
-4. If you open the box "Apples" and get an orange, it may be oranges or mixed. You do not know. So (A) and (C) fail.
+### The idea
+All three labels are **wrong**: this is the strongest fact. The box "Apples and Oranges" can therefore not be the mixed one: it is pure. So one fruit tells everything about it.
 
-**Answer: (B).**
+### This question, step by step
+1. Open **"Apples and Oranges"**. Say, an apple comes out: this box is all apples.
+2. The box labelled "Oranges": not oranges (wrong label), not apples (already found): so mixed.
+3. The box "Apples": what is left: oranges.
+4. Option **(B)**.
+
+### Why not the others
+- **(A)** or **(C)**: from the box "Apples" comes an orange: is it pure oranges or mixed? One cannot know. (If an apple came out, it would be mixed: luck.) This is the main trap: here one needs certainty in **every** case.
+- **(D)** no.
+
+If an orange comes out first: the same way with exchanged roles ✓.
+
+Why is one fruit enough at all? There are only **two** ways to have all three labels wrong (a ring shift: two directions). One yes-no answer decides between two ✓.
+
+If only "some labels are wrong" were known, there would be 5 or 6 cases, and one fruit would never do.
+
+A famous interview question. The principle: ask where **each** answer brings you to the goal.
+
+```remember
+Open the one that must be **pure**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q62', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'There are three boxes. One contains apples, another contains oranges and the last one contains both apples and oranges. All three are known to be...'), stem_md = 'There are three boxes. One contains apples, another contains oranges and the last one contains both apples and oranges. All three are known to be incorrectly labelled. If you are permitted to open just one box and then pull out and inspect only one fruit, which
 box would you open to determine the contents of all three boxes?
-', solution_md = '**Idea used:** open the box where one fruit tells everything.
+', solution_md = '**Answer: (B) The box labelled ''Apples and Oranges''.**
 
-1. The box "Apples and Oranges" has a wrong label. So it has only apples or only oranges. One fruit decides.
-2. Suppose it is an apple: this box = apples.
-3. The box "Oranges" cannot be oranges and cannot be apples (used). So it is the mixed box. The box "Apples" is oranges.
-4. If you open the box "Apples" and get an orange, it may be oranges or mixed. You do not know. So (A) and (C) fail.
+### The idea
+All three labels are **wrong**: this is the strongest fact. The box "Apples and Oranges" can therefore not be the mixed one: it is pure. So one fruit tells everything about it.
 
-**Answer: (B).**
+### This question, step by step
+1. Open **"Apples and Oranges"**. Say, an apple comes out: this box is all apples.
+2. The box labelled "Oranges": not oranges (wrong label), not apples (already found): so mixed.
+3. The box "Apples": what is left: oranges.
+4. Option **(B)**.
+
+### Why not the others
+- **(A)** or **(C)**: from the box "Apples" comes an orange: is it pure oranges or mixed? One cannot know. (If an apple came out, it would be mixed: luck.) This is the main trap: here one needs certainty in **every** case.
+- **(D)** no.
+
+If an orange comes out first: the same way with exchanged roles ✓.
+
+Why is one fruit enough at all? There are only **two** ways to have all three labels wrong (a ring shift: two directions). One yes-no answer decides between two ✓.
+
+If only "some labels are wrong" were known, there would be 5 or 6 cases, and one fruit would never do.
+
+A famous interview question. The principle: ask where **each** answer brings you to the goal.
+
+```remember
+Open the one that must be **pure**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '62', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -107150,29 +112244,61 @@ Product of numbers with $a$ and $b$ digits: at most **$a + b$** digits. So a cub
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The number of roots of $e^x + 0.5x^2 - 2 = 0$ in the range [−5, 5] is', 'The number of roots of $e^x + 0.5x^2 - 2 = 0$ in the range [−5, 5] is
-', '**Idea used:** write it as $e^x = 2 - 0.5x^2$ and see how often the two curves meet.
+', '**Answer: (C) 2.**
 
-1. $2 - 0.5x^2$ is a hill with its top at (0, 2). It is zero at $x = \pm2$.
-2. $e^x$ always rises. At $x = 0$ it is 1, below the top of the hill.
-3. At $x = -2$: $e^{-2} = 0.14 > 0$. At $x = 2$: $e^2 = 7.4 > 0$. So outside the hill $e^x$ is higher.
-4. So the curves meet once on the left side and once on the right side: 2 roots.
+### The idea
+One cannot solve this for x. But one can **see** how often two known curves meet: $e^x$ and $2 - 0.5x^2$.
 
-**With signs:** $f(-2) = +0.14$, $f(0) = -1$, $f(1) = +1.2$. Two changes of sign.
+### This question, step by step
+1. $2 - 0.5x^2$: a hill with its top 2 at x = 0, on the ground at x = ±2.
+2. $e^x$: always rising: at 0 it is 1: **inside** the hill.
+3. At x = −2: $e^{-2} = 0.14 > 0$: outside. At x = 2: 7.4: outside.
+4. So it enters the hill once and leaves it once: **2**, option **(C)**.
 
-**Answer: (C) 2.**
+### Why not the others
+- **(B) 1**: sees only the right one. This is the main trap: left the curves are near together.
+- **(D) 3**, **(A) 0** no.
+
+By signs of $f = e^x + 0.5x^2 - 2$: f(−2) = +0.14, f(0) = −1, f(1) = +1.2: two changes ✓.
+
+Could there be more? f″ = $e^x + 1$ > 0 always: the curve is hollow upwards like a bowl: it can cut the axis at most twice ✓. So exactly 2.
+
+Where? About −1.9 and 0.65 (try: $e^{0.65} = 1.916$, $+0.211 - 2 = 0.127$; at 0.6: 1.822 + 0.18 − 2 = 0.002 ✓: 0.6).
+
+The range [−5, 5] is large enough: outside $0.5x^2$ is far above 2.
+
+```remember
+Split into **two known curves** and sketch.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q64', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The number of roots of $e^x + 0.5x^2 - 2 = 0$ in the range [−5, 5] is'), stem_md = 'The number of roots of $e^x + 0.5x^2 - 2 = 0$ in the range [−5, 5] is
-', solution_md = '**Idea used:** write it as $e^x = 2 - 0.5x^2$ and see how often the two curves meet.
+', solution_md = '**Answer: (C) 2.**
 
-1. $2 - 0.5x^2$ is a hill with its top at (0, 2). It is zero at $x = \pm2$.
-2. $e^x$ always rises. At $x = 0$ it is 1, below the top of the hill.
-3. At $x = -2$: $e^{-2} = 0.14 > 0$. At $x = 2$: $e^2 = 7.4 > 0$. So outside the hill $e^x$ is higher.
-4. So the curves meet once on the left side and once on the right side: 2 roots.
+### The idea
+One cannot solve this for x. But one can **see** how often two known curves meet: $e^x$ and $2 - 0.5x^2$.
 
-**With signs:** $f(-2) = +0.14$, $f(0) = -1$, $f(1) = +1.2$. Two changes of sign.
+### This question, step by step
+1. $2 - 0.5x^2$: a hill with its top 2 at x = 0, on the ground at x = ±2.
+2. $e^x$: always rising: at 0 it is 1: **inside** the hill.
+3. At x = −2: $e^{-2} = 0.14 > 0$: outside. At x = 2: 7.4: outside.
+4. So it enters the hill once and leaves it once: **2**, option **(C)**.
 
-**Answer: (C) 2.**
+### Why not the others
+- **(B) 1**: sees only the right one. This is the main trap: left the curves are near together.
+- **(D) 3**, **(A) 0** no.
+
+By signs of $f = e^x + 0.5x^2 - 2$: f(−2) = +0.14, f(0) = −1, f(1) = +1.2: two changes ✓.
+
+Could there be more? f″ = $e^x + 1$ > 0 always: the curve is hollow upwards like a bowl: it can cut the axis at most twice ✓. So exactly 2.
+
+Where? About −1.9 and 0.65 (try: $e^{0.65} = 1.916$, $+0.211 - 2 = 0.127$; at 0.6: 1.822 + 0.18 − 2 = 0.002 ✓: 0.6).
+
+The range [−5, 5] is large enough: outside $0.5x^2$ is far above 2.
+
+```remember
+Split into **two known curves** and sketch.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '64', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -107200,15 +112326,39 @@ Product of numbers with $a$ and $b$ digits: at most **$a + b$** digits. So a cub
 ![Pressure contour plot (redrawn). Four contour lines pass very close together through region R. Regions P and S have two or three lines. Region Q lies in an open part with almost no lines](fig:q-gate2017-s2-q65)
 
 If the possibility of a thunderstorm is given by how fast air pressure rises or drops over a region, which of the following regions is most likely to have a thunderstorm?
-', '**Idea used:** lines close together = the pressure changes quickly over a short distance.
+', '**Answer: (C) R.**
 
-1. All circles have the same size. Count the lines inside each circle.
-2. In **R** four lines pass very close together: the fastest change.
-3. P and S have fewer lines. Q has almost none.
+### The idea
+Lines of equal pressure. From one line to the next it is always 0.05 bar. Close together: the pressure changes much over a short way: strong wind, storm.
 
-(The plot is redrawn in a simple form. The lines in the four regions are as in the paper.)
+### This question, step by step
+1. In each region count the lines inside the (equally large) circle.
+2. **R**: four lines close together: the steepest change. Option **(C)**.
 
-**Answer: (C) R.**
+### Why not the others
+- **(B) Q**: nearly no lines: calm. This is the main trap for those who think "low pressure = few lines".
+- **(A)** and **(D)** two or three lines.
+
+Not the value of the pressure counts here, but how fast it changes from place to place: the **gradient**. High or low: it does not matter.
+
+The same picture in many subjects:
+
+| lines | near together means |
+|---|---|
+| height | steep slope |
+| **pressure** | strong wind |
+| equal voltage | strong electric field |
+| temperature | much heat flow |
+
+As a formula: $\dfrac{\Delta p}{\Delta x}$: R: $4\times0.05 = 0.2$ bar across the circle. In real weather it is much less: a cyclone has 0.05 bar over 300 km.
+
+The storms of March to May in Assam (Bordoisila) come from such sharp differences between hot and cool air.
+
+(The plot is redrawn in a simple form; the lines in the four regions are as in the paper.)
+
+```remember
+Lines **crowded** = fast change = storm.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2017-s2-q65', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An air pressure contour line joins locations in a region having the same atmospheric pressure. The following is an air pressure contour plot of a...'), stem_md = 'An air pressure contour line joins locations in a region having the same atmospheric pressure. The following is an air pressure contour plot of a geographical region. Contour lines are shown at 0.05 bar intervals in this plot.
@@ -107216,15 +112366,39 @@ If the possibility of a thunderstorm is given by how fast air pressure rises or 
 ![Pressure contour plot (redrawn). Four contour lines pass very close together through region R. Regions P and S have two or three lines. Region Q lies in an open part with almost no lines](fig:q-gate2017-s2-q65)
 
 If the possibility of a thunderstorm is given by how fast air pressure rises or drops over a region, which of the following regions is most likely to have a thunderstorm?
-', solution_md = '**Idea used:** lines close together = the pressure changes quickly over a short distance.
+', solution_md = '**Answer: (C) R.**
 
-1. All circles have the same size. Count the lines inside each circle.
-2. In **R** four lines pass very close together: the fastest change.
-3. P and S have fewer lines. Q has almost none.
+### The idea
+Lines of equal pressure. From one line to the next it is always 0.05 bar. Close together: the pressure changes much over a short way: strong wind, storm.
 
-(The plot is redrawn in a simple form. The lines in the four regions are as in the paper.)
+### This question, step by step
+1. In each region count the lines inside the (equally large) circle.
+2. **R**: four lines close together: the steepest change. Option **(C)**.
 
-**Answer: (C) R.**
+### Why not the others
+- **(B) Q**: nearly no lines: calm. This is the main trap for those who think "low pressure = few lines".
+- **(A)** and **(D)** two or three lines.
+
+Not the value of the pressure counts here, but how fast it changes from place to place: the **gradient**. High or low: it does not matter.
+
+The same picture in many subjects:
+
+| lines | near together means |
+|---|---|
+| height | steep slope |
+| **pressure** | strong wind |
+| equal voltage | strong electric field |
+| temperature | much heat flow |
+
+As a formula: $\dfrac{\Delta p}{\Delta x}$: R: $4\times0.05 = 0.2$ bar across the circle. In real weather it is much less: a cyclone has 0.05 bar over 300 km.
+
+The storms of March to May in Assam (Bordoisila) come from such sharp differences between hot and cool air.
+
+(The plot is redrawn in a simple form; the lines in the four regions are as in the paper.)
+
+```remember
+Lines **crowded** = fast change = storm.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2017-s2-q65', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_2'), '65', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -107501,17 +112675,33 @@ the initial guess is 30°, then its value (in degree) at the end of the first it
 ', '**Answer: (C) 28.74°.**
 
 ### The idea
-The step comes out in **radians**. Turn it into degrees.
+**Newton-Raphson**: stand at a guess, look at the slope there, and walk along the tangent until it hits zero. That is the next guess.
 
-### This question
-$f = 0.7+0.13-0.8 = 0.0299$; $f'' = 1.212+0.15 = 1.362$; 0.022 rad = 1.26°. Option **(C)**.
+```formula
+$$x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}$$
+```
+
+Here x is an angle. In the formula all derivatives of sin and cos are right only in **radian**. So the correction comes out in radian and must be turned into degrees.
+
+### This question, step by step
+1. $f(\delta) = 1.4\sin\delta + 0.15\sin2\delta - 0.8$. At 30°: $0.7 + 0.1299 - 0.8 = 0.0299$.
+2. $f'' = 1.4\cos\delta + 0.3\cos2\delta$. At 30°: $1.2124 + 0.15 = 1.3624$.
+3. $\dfrac{0.0299}{1.3624} = 0.02195$ rad $= 0.02195\times57.3 = 1.26^\circ$.
+4. $30 - 1.26 = $ **28.74°**, option **(C)**.
 
 ### Why not the others
-- **(B)** a slip in the slope (the factor 2 of 2δ or the cosines). The great trap.
-- **(D)** wrong direction. **(A)** no.
+- **(D) 31.20** goes up instead of down. **(B) 28.48** needs a wrong slope. This is the main trap: the derivative of $\sin2\delta$ is **2**cos 2δ: $0.15\times2 = 0.3$. Without the 2 one gets 28.67.
+- **(A) 15** no.
+- Without the change into degrees: 29.98°.
+
+Sense: at 30° the machine would give 0.83: a bit too much: so the angle must be a little smaller ✓. This leaves only (B) and (C).
+
+$f''$ is the **synchronising power**: 1.36 pu per radian: how stiffly the machine holds on to the grid. The 0.15 sin 2δ is the reluctance power of the salient poles.
+
+Load flow by Newton-Raphson does just this, only with many angles at once.
 
 ```remember
-**Slope of 0.15 sin 2δ: 0.30 cos 2δ.**
+Correction in **radian** × 57.3.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2018-q30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -107520,17 +112710,33 @@ the initial guess is 30°, then its value (in degree) at the end of the first it
 ', solution_md = '**Answer: (C) 28.74°.**
 
 ### The idea
-The step comes out in **radians**. Turn it into degrees.
+**Newton-Raphson**: stand at a guess, look at the slope there, and walk along the tangent until it hits zero. That is the next guess.
 
-### This question
-$f = 0.7+0.13-0.8 = 0.0299$; $f'' = 1.212+0.15 = 1.362$; 0.022 rad = 1.26°. Option **(C)**.
+```formula
+$$x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}$$
+```
+
+Here x is an angle. In the formula all derivatives of sin and cos are right only in **radian**. So the correction comes out in radian and must be turned into degrees.
+
+### This question, step by step
+1. $f(\delta) = 1.4\sin\delta + 0.15\sin2\delta - 0.8$. At 30°: $0.7 + 0.1299 - 0.8 = 0.0299$.
+2. $f'' = 1.4\cos\delta + 0.3\cos2\delta$. At 30°: $1.2124 + 0.15 = 1.3624$.
+3. $\dfrac{0.0299}{1.3624} = 0.02195$ rad $= 0.02195\times57.3 = 1.26^\circ$.
+4. $30 - 1.26 = $ **28.74°**, option **(C)**.
 
 ### Why not the others
-- **(B)** a slip in the slope (the factor 2 of 2δ or the cosines). The great trap.
-- **(D)** wrong direction. **(A)** no.
+- **(D) 31.20** goes up instead of down. **(B) 28.48** needs a wrong slope. This is the main trap: the derivative of $\sin2\delta$ is **2**cos 2δ: $0.15\times2 = 0.3$. Without the 2 one gets 28.67.
+- **(A) 15** no.
+- Without the change into degrees: 29.98°.
+
+Sense: at 30° the machine would give 0.83: a bit too much: so the angle must be a little smaller ✓. This leaves only (B) and (C).
+
+$f''$ is the **synchronising power**: 1.36 pu per radian: how stiffly the machine holds on to the grid. The 0.15 sin 2δ is the reluctance power of the salient poles.
+
+Load flow by Newton-Raphson does just this, only with many angles at once.
 
 ```remember
-**Slope of 0.15 sin 2δ: 0.30 cos 2δ.**
+Correction in **radian** × 57.3.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-q30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -108989,23 +114195,75 @@ terminals $a$ and $b$ is ________ (up to 2 decimal places).
     VALUES (subj, tid, '"Since you have gone off the , the sand is likely to damage the car." The words that best fill the blanks in the above sentence are', '"Since you have gone off the _________, the _________ sand is likely to damage the car."
 
 The words that best fill the blanks in the above sentence are
-', '**Idea used:** two words with the same sound.
+', '**Answer: (A) course, coarse.**
 
-1. **Course** = the way or track. "Gone off the course."
-2. **Coarse** = rough, with big grains. "Coarse sand."
+### The idea
+Two words, one sound:
 
-**Answer: (A).**
+- **course**: a way, a track; a race course; a course of lectures
+- **coarse**: rough, with big grains; the opposite of *fine*
+
+### This question, step by step
+1. "You have gone off the ___": off the way: **course**.
+2. "the ___ sand": sand with big grains: **coarse**.
+3. Option **(A)**.
+
+### Why not the others
+- **(C)** exchanged. This is the main trap: one knows both words, but not which is which.
+- **(B)** and **(D)** the same word twice.
+
+A help: co**a**rse ↔ s**a**nd (a). c**our**se ↔ t**our** (our).
+
+Grammar helps too: after *the* there must be a noun: course. Before *sand* an adjective: coarse. *Coarse* is never a noun, *course* never an adjective.
+
+More uses:
+
+- "of course", "in the course of time", "a golf course", "main course" (meal)
+- "coarse salt", "coarse cloth", "coarse aggregate" in concrete (stones), "coarse adjustment" at a microscope or in a potentiometer (first coarse, then fine) ✓ you know this from the laboratory
+- "coarse language": rude
+
+*Since* here = because. *gone off* the course: left it. (Milk that has *gone off* is bad.)
+
+```remember
+co**a**rse s**a**nd, c**our**se = t**our**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2018-qGA1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '"Since you have gone off the , the sand is likely to damage the car." The words that best fill the blanks in the above sentence are'), stem_md = '"Since you have gone off the _________, the _________ sand is likely to damage the car."
 
 The words that best fill the blanks in the above sentence are
-', solution_md = '**Idea used:** two words with the same sound.
+', solution_md = '**Answer: (A) course, coarse.**
 
-1. **Course** = the way or track. "Gone off the course."
-2. **Coarse** = rough, with big grains. "Coarse sand."
+### The idea
+Two words, one sound:
 
-**Answer: (A).**
+- **course**: a way, a track; a race course; a course of lectures
+- **coarse**: rough, with big grains; the opposite of *fine*
+
+### This question, step by step
+1. "You have gone off the ___": off the way: **course**.
+2. "the ___ sand": sand with big grains: **coarse**.
+3. Option **(A)**.
+
+### Why not the others
+- **(C)** exchanged. This is the main trap: one knows both words, but not which is which.
+- **(B)** and **(D)** the same word twice.
+
+A help: co**a**rse ↔ s**a**nd (a). c**our**se ↔ t**our** (our).
+
+Grammar helps too: after *the* there must be a noun: course. Before *sand* an adjective: coarse. *Coarse* is never a noun, *course* never an adjective.
+
+More uses:
+
+- "of course", "in the course of time", "a golf course", "main course" (meal)
+- "coarse salt", "coarse cloth", "coarse aggregate" in concrete (stones), "coarse adjustment" at a microscope or in a potentiometer (first coarse, then fine) ✓ you know this from the laboratory
+- "coarse language": rude
+
+*Since* here = because. *gone off* the course: left it. (Milk that has *gone off* is bad.)
+
+```remember
+co**a**rse s**a**nd, c**our**se = t**our**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-qGA1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), 'GA1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -109031,23 +114289,71 @@ The words that best fill the blanks in the above sentence are
     VALUES (subj, tid, '"A common misconception among writers is that sentence structure mirrors thought; the more the structure, the more complicated the ideas." The word that...', '"A common misconception among writers is that sentence structure mirrors thought; the more __________ the structure, the more complicated the ideas."
 
 The word that best fills the blank in the above sentence is
-', '**Idea used:** "mirrors" means that both sides are alike. So we need a word which means *complicated*.
+', '**Answer: (D) convoluted.**
 
-1. **Convoluted** = very complicated and hard to follow. Correct.
-2. *Simple* and *clear* are the opposite. *Detailed* does not mean complicated.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (D) convoluted.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+### This question, step by step
+1. "Structure **mirrors** thought": as the one, so the other. "the more ___ the structure, the more **complicated** the ideas": so the blank also means *complicated*.
+2. **convoluted**: folded many times, hard to follow. Option **(D)**.
+
+### Why not the others
+- **(A)** detailed: many particulars: can still be quite clear. This is the main trap.
+- **(B)** simple, **(C)** clear: the opposite.
+
+Note that the sentence calls this belief a **misconception**: a wrong idea. But for the blank it does not matter: inside the belief both sides must match.
+
+The word: *con* = together, *volut* = rolled (**volv**: re**volv**e, in**volv**e, e**volut**ion): rolled together like a ball of wool. In signals: **convolution**: one function is turned round and rolled over the other ✓.
+
+"A convoluted plot" (film), "convoluted instructions".
+
+"The more …, the more …": always with *the* twice: "The more you practise, the better you get."
+
+Good advice from the sentence: simple sentences do not mean simple thoughts. In Paper II essays: short sentences.
+
+```remember
+con-**volut**-ed = rolled up = **complicated**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2018-qGA2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '"A common misconception among writers is that sentence structure mirrors thought; the more the structure, the more complicated the ideas." The word that...'), stem_md = '"A common misconception among writers is that sentence structure mirrors thought; the more __________ the structure, the more complicated the ideas."
 
 The word that best fills the blank in the above sentence is
-', solution_md = '**Idea used:** "mirrors" means that both sides are alike. So we need a word which means *complicated*.
+', solution_md = '**Answer: (D) convoluted.**
 
-1. **Convoluted** = very complicated and hard to follow. Correct.
-2. *Simple* and *clear* are the opposite. *Detailed* does not mean complicated.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (D) convoluted.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+### This question, step by step
+1. "Structure **mirrors** thought": as the one, so the other. "the more ___ the structure, the more **complicated** the ideas": so the blank also means *complicated*.
+2. **convoluted**: folded many times, hard to follow. Option **(D)**.
+
+### Why not the others
+- **(A)** detailed: many particulars: can still be quite clear. This is the main trap.
+- **(B)** simple, **(C)** clear: the opposite.
+
+Note that the sentence calls this belief a **misconception**: a wrong idea. But for the blank it does not matter: inside the belief both sides must match.
+
+The word: *con* = together, *volut* = rolled (**volv**: re**volv**e, in**volv**e, e**volut**ion): rolled together like a ball of wool. In signals: **convolution**: one function is turned round and rolled over the other ✓.
+
+"A convoluted plot" (film), "convoluted instructions".
+
+"The more …, the more …": always with *the* twice: "The more you practise, the better you get."
+
+Good advice from the sentence: simple sentences do not mean simple thoughts. In Paper II essays: short sentences.
+
+```remember
+con-**volut**-ed = rolled up = **complicated**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-qGA2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), 'GA2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -109143,27 +114449,59 @@ $f(x - a)$: everything moves **right**, add $a$. $f(x + a)$: everything moves **
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For what values of $k$ given below is $\dfrac{(k + 2)^2}{k - 3}$ an integer?', 'For what values of $k$ given below is $\dfrac{(k + 2)^2}{k - 3}$ an integer?
-', '**Idea used:** put $k + 2 = (k - 3) + 5$.
+', '**Answer: (C) 4, 8, 28.**
 
-1. $(k + 2)^2 = (k - 3)^2 + 10(k - 3) + 25$.
-2. Divide by $k - 3$: $(k - 3) + 10 + \dfrac{25}{k - 3}$. So $k - 3$ must divide 25.
-3. $k - 3 = 1, 5, 25$: $k = 4, 8, 28$.
+### The idea
+When does k − 3 divide $(k + 2)^2$? Write k + 2 as (k − 3) + 5: everything with (k − 3) is divisible anyway. Only the rest $5^2 = 25$ decides.
 
-**Quick test:** $k = 18$: $\dfrac{400}{15}$, not an integer. $k = 10$: $\dfrac{144}{7}$, no. $k = 26$: $\dfrac{784}{23}$, no.
+### This question, step by step
+1. $\dfrac{(k+2)^2}{k-3} = (k - 3) + 10 + \dfrac{25}{k - 3}$.
+2. k − 3 must divide 25: 1, 5, 25.
+3. k = 4, 8, 28: option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** has 18: $\dfrac{400}{15}$ ✗. **(B)** 10: $\dfrac{144}{7}$ ✗. **(D)** 26: $\dfrac{784}{23}$ ✗.
+- The main trap: testing only 4 and 8: these are in (A) and (C): so test the number in which the options **differ**: 18 or 28.
+
+With trying: k = 28: $\dfrac{900}{25} = 36$ ✓. Two small sums, finished.
+
+The rest trick (remainder theorem): put k = 3 (where the denominator is zero) into the top: $(3 + 2)^2 = 25$: this is the remainder ✓. Works for every such question.
+
+Negative divisors count too: k − 3 = −1, −5, −25: k = 2, −2, −22: also integers; not asked ("given below").
+
+A similar question: for which n is $\dfrac{n + 7}{n + 2}$ an integer? $1 + \dfrac{5}{n + 2}$: n + 2 = 1, 5: n = 3 …
+
+```remember
+Denominator must divide the **remainder**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2018-qGA4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For what values of $k$ given below is $\dfrac{(k + 2)^2}{k - 3}$ an integer?'), stem_md = 'For what values of $k$ given below is $\dfrac{(k + 2)^2}{k - 3}$ an integer?
-', solution_md = '**Idea used:** put $k + 2 = (k - 3) + 5$.
+', solution_md = '**Answer: (C) 4, 8, 28.**
 
-1. $(k + 2)^2 = (k - 3)^2 + 10(k - 3) + 25$.
-2. Divide by $k - 3$: $(k - 3) + 10 + \dfrac{25}{k - 3}$. So $k - 3$ must divide 25.
-3. $k - 3 = 1, 5, 25$: $k = 4, 8, 28$.
+### The idea
+When does k − 3 divide $(k + 2)^2$? Write k + 2 as (k − 3) + 5: everything with (k − 3) is divisible anyway. Only the rest $5^2 = 25$ decides.
 
-**Quick test:** $k = 18$: $\dfrac{400}{15}$, not an integer. $k = 10$: $\dfrac{144}{7}$, no. $k = 26$: $\dfrac{784}{23}$, no.
+### This question, step by step
+1. $\dfrac{(k+2)^2}{k-3} = (k - 3) + 10 + \dfrac{25}{k - 3}$.
+2. k − 3 must divide 25: 1, 5, 25.
+3. k = 4, 8, 28: option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(A)** has 18: $\dfrac{400}{15}$ ✗. **(B)** 10: $\dfrac{144}{7}$ ✗. **(D)** 26: $\dfrac{784}{23}$ ✗.
+- The main trap: testing only 4 and 8: these are in (A) and (C): so test the number in which the options **differ**: 18 or 28.
+
+With trying: k = 28: $\dfrac{900}{25} = 36$ ✓. Two small sums, finished.
+
+The rest trick (remainder theorem): put k = 3 (where the denominator is zero) into the top: $(3 + 2)^2 = 25$: this is the remainder ✓. Works for every such question.
+
+Negative divisors count too: k − 3 = −1, −5, −25: k = 2, −2, −22: also integers; not asked ("given below").
+
+A similar question: for which n is $\dfrac{n + 7}{n + 2}$ an integer? $1 + \dfrac{5}{n + 2}$: n + 2 = 1, 5: n = 3 …
+
+```remember
+Denominator must divide the **remainder**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-qGA4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), 'GA4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -109189,25 +114527,75 @@ $f(x - a)$: everything moves **right**, add $a$. $f(x + a)$: everything moves **
     VALUES (subj, tid, 'Functions $F(a, b)$ and $G(a, b)$ are defined as follows: $F(a, b) = (a - b)^2$ and $G(a, b) = |a - b|$, where $|x|$ represents the absolute value of $x$....', 'Functions $F(a, b)$ and $G(a, b)$ are defined as follows:
 
 $F(a, b) = (a - b)^2$ and $G(a, b) = |a - b|$, where $|x|$ represents the absolute value of $x$. What would be the value of $G(F(1, 3), G(1, 3))$?
-', '**Idea used:** work from the inside to the outside.
+', '**Answer: (A) 2.**
 
-1. $F(1, 3) = (1 - 3)^2 = 4$.
-2. $G(1, 3) = |1 - 3| = 2$.
-3. $G(4, 2) = |4 - 2| = 2$.
+### The idea
+Two small machines: F: subtract and square. G: subtract and drop the sign. Work from the **inside** out.
 
-**Answer: (A) 2.**
+### This question, step by step
+1. F(1, 3) = $(-2)^2 = 4$.
+2. G(1, 3) = $|-2| = 2$.
+3. G(4, 2) = $|4 - 2| = $ **2**, option **(A)**.
+
+### Why not the others
+- **(B) 4** is F(1, 3), or F(4, 2): using the wrong machine at the end. This is the main trap: look at the **outermost** letter: G.
+- **(D) 36** and **(C) 6**: adding instead of subtracting: $4 + 2 = 6$, $6^2$.
+
+So all options are results of typical slips: do it slowly on paper.
+
+Just as in Java: g(f(1,3), g(1,3)): the arguments are calculated first.
+
+Two facts about these machines:
+
+- F = G²: $(a - b)^2 = |a - b|^2$
+- the order of a and b does not matter in both
+
+For F(F(1,3), G(1,3)) one would get 4, for G(F, F) = 0.
+
+If you find it confusing, draw boxes: [1,3] → F → 4; [1,3] → G → 2; [4,2] → G → 2.
+
+One mark for 20 seconds: such questions must not be lost by hurry.
+
+```remember
+Inside first; mind the **outer letter**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2018-qGA5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Functions $F(a, b)$ and $G(a, b)$ are defined as follows: $F(a, b) = (a - b)^2$ and $G(a, b) = |a - b|$, where $|x|$ represents the absolute value of $x$....'), stem_md = 'Functions $F(a, b)$ and $G(a, b)$ are defined as follows:
 
 $F(a, b) = (a - b)^2$ and $G(a, b) = |a - b|$, where $|x|$ represents the absolute value of $x$. What would be the value of $G(F(1, 3), G(1, 3))$?
-', solution_md = '**Idea used:** work from the inside to the outside.
+', solution_md = '**Answer: (A) 2.**
 
-1. $F(1, 3) = (1 - 3)^2 = 4$.
-2. $G(1, 3) = |1 - 3| = 2$.
-3. $G(4, 2) = |4 - 2| = 2$.
+### The idea
+Two small machines: F: subtract and square. G: subtract and drop the sign. Work from the **inside** out.
 
-**Answer: (A) 2.**
+### This question, step by step
+1. F(1, 3) = $(-2)^2 = 4$.
+2. G(1, 3) = $|-2| = 2$.
+3. G(4, 2) = $|4 - 2| = $ **2**, option **(A)**.
+
+### Why not the others
+- **(B) 4** is F(1, 3), or F(4, 2): using the wrong machine at the end. This is the main trap: look at the **outermost** letter: G.
+- **(D) 36** and **(C) 6**: adding instead of subtracting: $4 + 2 = 6$, $6^2$.
+
+So all options are results of typical slips: do it slowly on paper.
+
+Just as in Java: g(f(1,3), g(1,3)): the arguments are calculated first.
+
+Two facts about these machines:
+
+- F = G²: $(a - b)^2 = |a - b|^2$
+- the order of a and b does not matter in both
+
+For F(F(1,3), G(1,3)) one would get 4, for G(F, F) = 0.
+
+If you find it confusing, draw boxes: [1,3] → F → 4; [1,3] → G → 2; [4,2] → G → 2.
+
+One mark for 20 seconds: such questions must not be lost by hurry.
+
+```remember
+Inside first; mind the **outer letter**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-qGA5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), 'GA5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -109388,14 +114776,41 @@ Therefore, the designer decided to reduce equal numbers of marbles of each colou
 | Blue | Black | Red | Yellow |
 |---|---|---|---|
 | 40% | 25% | 20% | 15% |
-', '**Idea used:** take 100 marbles.
+', '**Answer: (C) 43.75.**
 
-1. The price is 1.25 times, so the number must be $\dfrac{100}{1.25} = 80$.
-2. Reduce by 20 marbles: 5 of each colour.
-3. Blue: $40 - 5 = 35$.
-4. Percentage: $\dfrac{35}{80} \times 100 = 43.75\%$.
+### The idea
+Per cent = "of a hundred". So the best start is always: **take 100** (or another easy number) and count real people, rupees or marbles. Formulas are not needed.
 
-**Answer: (C) 43.75.**
+### This question, step by step
+1. 100 marbles. The price is 1.25 times: for the same money only $\dfrac{100}{1.25} = 80$.
+2. 20 fewer: **equal numbers** of each colour: 5 each.
+3. Blue: $40 - 5 = 35$ of 80: $\dfrac{35}{80} = $ **43.75%**, option **(C)**.
+
+### Why not the others
+- If each colour were reduced by the same **percentage**, blue would stay at 40%. This is the main trap: "equal numbers".
+- **(A) 35.75** near the number 35: not divided by 80. The others: no.
+
+The new design: blue 35, black 20, red 15, yellow 10: together 80 ✓. In percent: 43.75, 25, 18.75, 12.5.
+
+Interesting: black stays at 25%: because it had exactly the average share. Colours above the average gain, those below lose.
+
+So blue must be **more** than 40: (A) falls at once.
+
+A price up by 25% → quantity down by 20%: a pair to know:
+
+| price up | quantity down |
+|---|---|
+| 10% | 9.1% |
+| 20% | 16.7% |
+| **25%** | **20%** |
+| 50% | 33.3% |
+| 100% | 50% |
+
+= $\dfrac{r}{100 + r}$.
+
+```remember
+100 → 80, **5 off each**, then divide by 80.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2018-qGA9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A designer uses marbles of four different colours for his designs. The cost of each marble is the same, irrespective of the colour. The table below shows...'), stem_md = 'A designer uses marbles of four different colours for his designs. The cost of each marble is the same, irrespective of the colour. The table below shows the percentage of marbles of each colour used in the current design. The cost of each marble increased by 25%.
@@ -109404,14 +114819,41 @@ Therefore, the designer decided to reduce equal numbers of marbles of each colou
 | Blue | Black | Red | Yellow |
 |---|---|---|---|
 | 40% | 25% | 20% | 15% |
-', solution_md = '**Idea used:** take 100 marbles.
+', solution_md = '**Answer: (C) 43.75.**
 
-1. The price is 1.25 times, so the number must be $\dfrac{100}{1.25} = 80$.
-2. Reduce by 20 marbles: 5 of each colour.
-3. Blue: $40 - 5 = 35$.
-4. Percentage: $\dfrac{35}{80} \times 100 = 43.75\%$.
+### The idea
+Per cent = "of a hundred". So the best start is always: **take 100** (or another easy number) and count real people, rupees or marbles. Formulas are not needed.
 
-**Answer: (C) 43.75.**
+### This question, step by step
+1. 100 marbles. The price is 1.25 times: for the same money only $\dfrac{100}{1.25} = 80$.
+2. 20 fewer: **equal numbers** of each colour: 5 each.
+3. Blue: $40 - 5 = 35$ of 80: $\dfrac{35}{80} = $ **43.75%**, option **(C)**.
+
+### Why not the others
+- If each colour were reduced by the same **percentage**, blue would stay at 40%. This is the main trap: "equal numbers".
+- **(A) 35.75** near the number 35: not divided by 80. The others: no.
+
+The new design: blue 35, black 20, red 15, yellow 10: together 80 ✓. In percent: 43.75, 25, 18.75, 12.5.
+
+Interesting: black stays at 25%: because it had exactly the average share. Colours above the average gain, those below lose.
+
+So blue must be **more** than 40: (A) falls at once.
+
+A price up by 25% → quantity down by 20%: a pair to know:
+
+| price up | quantity down |
+|---|---|
+| 10% | 9.1% |
+| 20% | 16.7% |
+| **25%** | **20%** |
+| 50% | 33.3% |
+| 100% | 50% |
+
+= $\dfrac{r}{100 + r}$.
+
+```remember
+100 → 80, **5 off each**, then divide by 80.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-qGA9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), 'GA9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -109447,16 +114889,28 @@ Therefore, the designer decided to reduce equal numbers of marbles of each colou
 (v) Only one person can row during a trip.
 
 Who rowed twice?
-', '**Idea used:** five trips and four people, everybody rows. So exactly one person rows twice. Start with the person who has the hardest rule.
+', '**Answer: (C) R.**
 
-1. P rows only alone, so P rowed one of the **return** trips. P therefore went forward two times, each time as a passenger.
-2. The partner who rows P must be R or S (Q does not row with P). So the pairs are P+R and P+S (or the same one twice).
-3. The other return trip was rowed by X, who also went forward two times. So the six forward seats are P, P, X, X and the two others.
-4. X = Q: the seats left are Q, Q, R, S. P goes with R and with S, then Q would have to go with Q. Not possible.
-5. X = S: Q can row only with R, so one pair is Q+R. The others are P+S and P+S. S rows both and one return: three times, and R never rows. Not possible.
-6. X = R: pairs Q+R (Q rows), P+S (S rows), P+R (R rows). R also rows one return. Everybody rows, and **R rows twice**. It works.
+### The idea
+Five trips, four people, everybody rows at least once: so exactly **one** rows twice. Begin with the person who has the hardest rule.
 
-**Answer: (C) R.**
+### This question, step by step
+1. P rows only when alone: so he rows a **return** trip. So he goes over twice, each time as a passenger.
+2. Who rows P over? Not Q (rows only with R). So R or S.
+3. The other return trip is rowed by X, who also crosses twice. Seats on the three forward trips: P, P, X, X and the two others.
+4. X = Q: then P + R, P + S, and Q + Q: impossible. X = S: Q needs R: Q + R, P + S, P + S: S rows three times, R never: impossible.
+5. X = **R**: P + S (S rows), P + R (R rows), Q + R (Q rows), returns by P and by R. Everybody rows, R **twice** ✓. Option **(C)**.
+
+### Why not the others
+- The main trap: to try orders at random. First count (5 trips, 4 people), then use the strictest rule.
+
+An order that works: P + S go (S rows), P comes back; P + R go (R rows), R comes back; Q + R go (Q rows) ✓. S and P stay over at the end.
+
+A quicker thought: only R fits with Q; so R is needed for Q, and also for coming back.
+
+```remember
+Hardest rule first; then **count the trips**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2018-qGA10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'P, Q, R and S crossed a lake in a boat that can hold a maximum of two persons, with only one set of oars. The following additional facts are available. (i)...'), stem_md = 'P, Q, R and S crossed a lake in a boat that can hold a maximum of two persons, with only one set of oars. The following additional facts are available.
@@ -109472,16 +114926,28 @@ Who rowed twice?
 (v) Only one person can row during a trip.
 
 Who rowed twice?
-', solution_md = '**Idea used:** five trips and four people, everybody rows. So exactly one person rows twice. Start with the person who has the hardest rule.
+', solution_md = '**Answer: (C) R.**
 
-1. P rows only alone, so P rowed one of the **return** trips. P therefore went forward two times, each time as a passenger.
-2. The partner who rows P must be R or S (Q does not row with P). So the pairs are P+R and P+S (or the same one twice).
-3. The other return trip was rowed by X, who also went forward two times. So the six forward seats are P, P, X, X and the two others.
-4. X = Q: the seats left are Q, Q, R, S. P goes with R and with S, then Q would have to go with Q. Not possible.
-5. X = S: Q can row only with R, so one pair is Q+R. The others are P+S and P+S. S rows both and one return: three times, and R never rows. Not possible.
-6. X = R: pairs Q+R (Q rows), P+S (S rows), P+R (R rows). R also rows one return. Everybody rows, and **R rows twice**. It works.
+### The idea
+Five trips, four people, everybody rows at least once: so exactly **one** rows twice. Begin with the person who has the hardest rule.
 
-**Answer: (C) R.**
+### This question, step by step
+1. P rows only when alone: so he rows a **return** trip. So he goes over twice, each time as a passenger.
+2. Who rows P over? Not Q (rows only with R). So R or S.
+3. The other return trip is rowed by X, who also crosses twice. Seats on the three forward trips: P, P, X, X and the two others.
+4. X = Q: then P + R, P + S, and Q + Q: impossible. X = S: Q needs R: Q + R, P + S, P + S: S rows three times, R never: impossible.
+5. X = **R**: P + S (S rows), P + R (R rows), Q + R (Q rows), returns by P and by R. Everybody rows, R **twice** ✓. Option **(C)**.
+
+### Why not the others
+- The main trap: to try orders at random. First count (5 trips, 4 people), then use the strictest rule.
+
+An order that works: P + S go (S rows), P comes back; P + R go (R rows), R comes back; Q + R go (Q rows) ✓. S and P stay over at the end.
+
+A quicker thought: only R fits with Q; so R is needed for Q, and also for coming back.
+
+```remember
+Hardest rule first; then **count the trips**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2018-qGA10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2018'), 'GA10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -110943,19 +116409,75 @@ Parallel **½**, series **2**, times $\sqrt{L/C}$.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'I am not sure if the bus that has been booked will be able to all the students.', 'I am not sure if the bus that has been booked will be able to ___________ all the students.
-', '**Idea used:** *accommodate* = have enough room for.
+', '**Answer: (D) accommodate.**
 
-1. The students *sit*, not the bus. *Deteriorate* = become worse. A bus does not *fill* students.
+### The idea
+**ac-commod-ate**: have or make room for someone.
 
-**Answer: (D) accommodate.**
+### This question, step by step
+1. "The bus will be able to ___ all the students": have room for: **accommodate**. Option **(D)**.
+
+### Why not the others
+- **(A)** sit: the students sit, the bus does not "sit students". (*Seat* would work: "The bus **seats** 50".) This is the main trap.
+- **(C)** fill: students may fill the bus, not the other way round.
+- **(B)** deteriorate: get worse.
+
+So ask: who does what to whom? Subject: the bus.
+
+Spelling: two c, two m: the word is large enough to accommodate both pairs. It is one of the most misspelt words in English.
+
+Uses:
+
+- "The hall can accommodate 500 people."
+- "Is accommodation available?" (rooms; no plural in Indian/British use)
+- "She is very accommodating": ready to help, to adjust
+- the eye accommodates: changes for near and far
+
+The root *commod* = fit, useful: **commod**ity (useful thing, goods), in**commod**e (disturb).
+
+*deteriorate*: "His health deteriorated." The opposite: *improve*.
+
+*I am not sure **if***: here *if* = whether.
+
+```remember
+Room for = **accommodate** (cc, mm).
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2019-qGA1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'I am not sure if the bus that has been booked will be able to all the students.'), stem_md = 'I am not sure if the bus that has been booked will be able to ___________ all the students.
-', solution_md = '**Idea used:** *accommodate* = have enough room for.
+', solution_md = '**Answer: (D) accommodate.**
 
-1. The students *sit*, not the bus. *Deteriorate* = become worse. A bus does not *fill* students.
+### The idea
+**ac-commod-ate**: have or make room for someone.
 
-**Answer: (D) accommodate.**
+### This question, step by step
+1. "The bus will be able to ___ all the students": have room for: **accommodate**. Option **(D)**.
+
+### Why not the others
+- **(A)** sit: the students sit, the bus does not "sit students". (*Seat* would work: "The bus **seats** 50".) This is the main trap.
+- **(C)** fill: students may fill the bus, not the other way round.
+- **(B)** deteriorate: get worse.
+
+So ask: who does what to whom? Subject: the bus.
+
+Spelling: two c, two m: the word is large enough to accommodate both pairs. It is one of the most misspelt words in English.
+
+Uses:
+
+- "The hall can accommodate 500 people."
+- "Is accommodation available?" (rooms; no plural in Indian/British use)
+- "She is very accommodating": ready to help, to adjust
+- the eye accommodates: changes for near and far
+
+The root *commod* = fit, useful: **commod**ity (useful thing, goods), in**commod**e (disturb).
+
+*deteriorate*: "His health deteriorated." The opposite: *improve*.
+
+*I am not sure **if***: here *if* = whether.
+
+```remember
+Room for = **accommodate** (cc, mm).
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-qGA1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), 'GA1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -110979,19 +116501,93 @@ Parallel **½**, series **2**, times $\sqrt{L/C}$.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The passengers were angry the airline staff about the delay.', 'The passengers were angry _________ the airline staff about the delay.
-', '**Idea used:** angry **with** a person, angry **about** a thing.
+', '**Answer: (C) with.**
 
-1. "Angry with the airline staff about the delay."
+### The idea
+After *angry* there are two small words:
 
-**Answer: (C) with.**
+- angry **with** a person
+- angry **about** (or *at*) a thing
+
+### This question, step by step
+1. "angry ___ the airline staff **about** the delay": the staff are persons: **with**. Option **(C)**.
+
+### Why not the others
+- **(B)** about: is already used for the thing: the delay. This is the main trap.
+- **(A)** on: from Hindi *us par gussa*: not English. **(D)** towards: no.
+
+The sentence itself shows the pattern: person first, then the reason with *about*.
+
+The same pattern:
+
+| | person | thing |
+|---|---|---|
+| angry | with | about, at |
+| agree | with | to (a plan), on (a date) |
+| quarrel | with | over, about |
+| disappointed | with, in | with, at |
+| annoyed | with | at, about |
+
+Prepositions cannot be derived; they are learnt in whole phrases. So write sentences, not lists: "I am angry with you about the broken cup."
+
+Some that are often wrong in India:
+
+- married **to** (not with)
+- good **at** maths (not in)
+- different **from**
+- discuss a problem (no *about*)
+- reach home (no *to*)
+
+*staff* is singular in form, but often with a plural verb.
+
+```remember
+angry **with** you, **about** it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2019-qGA2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The passengers were angry the airline staff about the delay.'), stem_md = 'The passengers were angry _________ the airline staff about the delay.
-', solution_md = '**Idea used:** angry **with** a person, angry **about** a thing.
+', solution_md = '**Answer: (C) with.**
 
-1. "Angry with the airline staff about the delay."
+### The idea
+After *angry* there are two small words:
 
-**Answer: (C) with.**
+- angry **with** a person
+- angry **about** (or *at*) a thing
+
+### This question, step by step
+1. "angry ___ the airline staff **about** the delay": the staff are persons: **with**. Option **(C)**.
+
+### Why not the others
+- **(B)** about: is already used for the thing: the delay. This is the main trap.
+- **(A)** on: from Hindi *us par gussa*: not English. **(D)** towards: no.
+
+The sentence itself shows the pattern: person first, then the reason with *about*.
+
+The same pattern:
+
+| | person | thing |
+|---|---|---|
+| angry | with | about, at |
+| agree | with | to (a plan), on (a date) |
+| quarrel | with | over, about |
+| disappointed | with, in | with, at |
+| annoyed | with | at, about |
+
+Prepositions cannot be derived; they are learnt in whole phrases. So write sentences, not lists: "I am angry with you about the broken cup."
+
+Some that are often wrong in India:
+
+- married **to** (not with)
+- good **at** maths (not in)
+- different **from**
+- discuss a problem (no *about*)
+- reach home (no *to*)
+
+*staff* is singular in form, but often with a plural verb.
+
+```remember
+angry **with** you, **about** it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-qGA2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), 'GA2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -111087,21 +116683,67 @@ Cubes: $11^3 = 1331$, $12^3 = 1728$, **$13^3 = 2197$**, $14^3 = 2744$, $15^3 = 3
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'It takes two hours for a person X to mow the lawn. Y can mow the same lawn in four hours. How long (in minutes) will it take X and Y, if they work together...', 'It takes two hours for a person X to mow the lawn. Y can mow the same lawn in four hours. How long (in minutes) will it take X and Y, if they work together to mow the lawn?
-', '**Idea used:** add the work done in one hour.
+', '**Answer: (B) 80.**
 
-1. X: $\dfrac{1}{2}$, Y: $\dfrac{1}{4}$. Together: $\dfrac{3}{4}$ of the lawn in one hour.
-2. Time: $\dfrac{4}{3}$ hours = 80 minutes.
+### The idea
+Do not add the times. Add what each does **in one hour**.
 
-**Answer: (B) 80.**
+### This question, step by step
+1. X: ½ lawn per hour. Y: ¼.
+2. Together ¾.
+3. Time: $\dfrac{1}{3/4} = \dfrac43$ h = **80 minutes**, option **(B)**.
+
+### Why not the others
+- **(D) 120** X alone: with help it must be **less**. **(C) 90** is half of the average (3 h ÷ 2). This is the main trap.
+- **(A) 60**: would be right if Y were as fast as X.
+
+So the answer lies between 60 (two fast ones) and 120 (X alone) ✓.
+
+The formula for two: $\dfrac{ab}{a + b} = \dfrac{2\times4}{6} = 1.33$ h: like resistors in parallel ✓.
+
+With whole numbers: the lawn has 4 pieces. X: 2 an hour, Y: 1. Together 3: $\dfrac43$ h.
+
+Shares: X mows ⅔, Y ⅓: 2 : 1, as they are as fast. If they are paid 300 rupees: 200 and 100.
+
+If Y were a goat that lets the grass grow (works against): minus: ½ − ¼ = ¼: 4 hours: such "leak in the tank" questions work the same way.
+
+To mow: cut grass. *Lawn*: grass in a garden.
+
+```remember
+Rates add: **½ + ¼ = ¾** per hour.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2019-qGA4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'It takes two hours for a person X to mow the lawn. Y can mow the same lawn in four hours. How long (in minutes) will it take X and Y, if they work together...'), stem_md = 'It takes two hours for a person X to mow the lawn. Y can mow the same lawn in four hours. How long (in minutes) will it take X and Y, if they work together to mow the lawn?
-', solution_md = '**Idea used:** add the work done in one hour.
+', solution_md = '**Answer: (B) 80.**
 
-1. X: $\dfrac{1}{2}$, Y: $\dfrac{1}{4}$. Together: $\dfrac{3}{4}$ of the lawn in one hour.
-2. Time: $\dfrac{4}{3}$ hours = 80 minutes.
+### The idea
+Do not add the times. Add what each does **in one hour**.
 
-**Answer: (B) 80.**
+### This question, step by step
+1. X: ½ lawn per hour. Y: ¼.
+2. Together ¾.
+3. Time: $\dfrac{1}{3/4} = \dfrac43$ h = **80 minutes**, option **(B)**.
+
+### Why not the others
+- **(D) 120** X alone: with help it must be **less**. **(C) 90** is half of the average (3 h ÷ 2). This is the main trap.
+- **(A) 60**: would be right if Y were as fast as X.
+
+So the answer lies between 60 (two fast ones) and 120 (X alone) ✓.
+
+The formula for two: $\dfrac{ab}{a + b} = \dfrac{2\times4}{6} = 1.33$ h: like resistors in parallel ✓.
+
+With whole numbers: the lawn has 4 pieces. X: 2 an hour, Y: 1. Together 3: $\dfrac43$ h.
+
+Shares: X mows ⅔, Y ⅓: 2 : 1, as they are as fast. If they are paid 300 rupees: 200 and 100.
+
+If Y were a goat that lets the grass grow (works against): minus: ½ − ¼ = ¼: 4 hours: such "leak in the tank" questions work the same way.
+
+To mow: cut grass. *Lawn*: grass in a garden.
+
+```remember
+Rates add: **½ + ¼ = ¾** per hour.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-qGA4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), 'GA4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -111125,21 +116767,71 @@ Cubes: $11^3 = 1331$, $12^3 = 1728$, **$13^3 = 2197$**, $14^3 = 2744$, $15^3 = 3
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Newspapers are a constant source of delight and recreation for me. The trouble is that I read many of them.', 'Newspapers are a constant source of delight and recreation for me. The _____ trouble is that I read _____ many of them.
-', '**Idea used:** "The only trouble" = there is just one problem. "Too many" = more than is good.
+', '**Answer: (D) only, too.**
 
-1. *The even trouble* is not English. So (A) and (B) are out.
-2. A trouble needs *too* many. *Quite many* is not correct.
+### The idea
 
-**Answer: (D) only, too.**
+### This question, step by step
+1. "The ___ trouble": there is just one: "The **only** trouble".
+2. "Trouble": so it is **more than good**: "**too** many".
+3. Option **(D)**.
+
+### Why not the others
+- **(C)** only, quite: *quite many* is not said; and it would be no trouble. This is the main trap.
+- **(A)** and **(B)** "the even trouble": no English.
+
+The difference between *very* and *too*:
+
+- "The tea is **very** hot": hot, but perhaps just right.
+- "The tea is **too** hot": I cannot drink it: a problem.
+
+So *too* always contains a "not": too heavy to lift = one can**not** lift it. Mistake in India: "She is too beautiful!" (meant as praise): it should be *very* or *so*.
+
+*too many* + things that can be counted (newspapers), *too much* + not countable (tea, noise). *Of them* = of the newspapers: countable ✓.
+
+*quite* + a + adjective: "quite a nice day", "quite a few" = many (!).
+
+The sense of the whole: with a smile: he loves newspapers so much that he reads more than he should.
+
+*recreation*: re-create: make oneself new again: rest and pleasure. *constant*: never stopping.
+
+```remember
+Trouble needs **too**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2019-qGA5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Newspapers are a constant source of delight and recreation for me. The trouble is that I read many of them.'), stem_md = 'Newspapers are a constant source of delight and recreation for me. The _____ trouble is that I read _____ many of them.
-', solution_md = '**Idea used:** "The only trouble" = there is just one problem. "Too many" = more than is good.
+', solution_md = '**Answer: (D) only, too.**
 
-1. *The even trouble* is not English. So (A) and (B) are out.
-2. A trouble needs *too* many. *Quite many* is not correct.
+### The idea
 
-**Answer: (D) only, too.**
+### This question, step by step
+1. "The ___ trouble": there is just one: "The **only** trouble".
+2. "Trouble": so it is **more than good**: "**too** many".
+3. Option **(D)**.
+
+### Why not the others
+- **(C)** only, quite: *quite many* is not said; and it would be no trouble. This is the main trap.
+- **(A)** and **(B)** "the even trouble": no English.
+
+The difference between *very* and *too*:
+
+- "The tea is **very** hot": hot, but perhaps just right.
+- "The tea is **too** hot": I cannot drink it: a problem.
+
+So *too* always contains a "not": too heavy to lift = one can**not** lift it. Mistake in India: "She is too beautiful!" (meant as praise): it should be *very* or *so*.
+
+*too many* + things that can be counted (newspapers), *too much* + not countable (tea, noise). *Of them* = of the newspapers: countable ✓.
+
+*quite* + a + adjective: "quite a nice day", "quite a few" = many (!).
+
+The sense of the whole: with a smile: he loves newspapers so much that he reads more than he should.
+
+*recreation*: re-create: make oneself new again: rest and pleasure. *constant*: never stopping.
+
+```remember
+Trouble needs **too**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-qGA5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), 'GA5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -111239,29 +116931,59 @@ First place: no **zero**. The others: all five even digits.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The ratio of the number of boys and girls who participated in an examination is 4:3. The total percentage of candidates who passed the examination is 80 and...', 'The ratio of the number of boys and girls who participated in an examination is 4:3. The total percentage of candidates who passed the examination is 80 and the percentage of girls who passed is 90. The percentage of boys who passed is _______.
-', '**Idea used:** take 400 boys and 300 girls.
+', '**Answer: (B) 72.50.**
 
-1. Passed in total: 80% of 700 = 560.
-2. Girls passed: 90% of 300 = 270.
-3. Boys passed: $560 - 270 = 290$.
-4. $\dfrac{290}{400} = 72.5\%$.
+### The idea
+Per cent = "of a hundred". So the best start is always: **take 100** (or another easy number) and count real people, rupees or marbles. Formulas are not needed.
 
-**Quick way:** the girls are 10 above the average with weight 3. The boys must be $\dfrac{30}{4} = 7.5$ below: 72.5.
+### This question, step by step
+1. 4 : 3: take 400 boys, 300 girls: 700.
+2. Passed: 80% = 560. Girls: 90% of 300 = 270.
+3. Boys: $560 - 270 = 290$.
+4. $\dfrac{290}{400} = $ **72.5%**, option **(B)**.
 
-**Answer: (B) 72.50.**
+### Why not the others
+- 70 would come from "80 is the middle between 90 and 70": only for equal numbers of boys and girls. This is the main trap: it is not even offered, but many look for it.
+- **(D)** and **(C)**: above 80: impossible: the girls are above the average, so the boys must be **below** it.
+- **(A)** too low.
+
+So by sense alone: below 80, and nearer to 80 than the girls are, because the boys are more: between 70 and 80: only (B) ✓.
+
+The balance: girls are 10 above the average, weight 3: +30. Boys must make −30 with weight 4: −7.5: $80 - 7.5 = 72.5$ ✓. Like a see-saw: the heavier child sits nearer to the middle.
+
+It works for all mixtures: milk and water, two kinds of rice, two classes: "alligation": weights 4 : 3 ↔ distances 7.5 : 10 = 3 : 4: turned round.
+
+```remember
+Larger group lies **nearer** to the average.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-qGA7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The ratio of the number of boys and girls who participated in an examination is 4:3. The total percentage of candidates who passed the examination is 80 and...'), stem_md = 'The ratio of the number of boys and girls who participated in an examination is 4:3. The total percentage of candidates who passed the examination is 80 and the percentage of girls who passed is 90. The percentage of boys who passed is _______.
-', solution_md = '**Idea used:** take 400 boys and 300 girls.
+', solution_md = '**Answer: (B) 72.50.**
 
-1. Passed in total: 80% of 700 = 560.
-2. Girls passed: 90% of 300 = 270.
-3. Boys passed: $560 - 270 = 290$.
-4. $\dfrac{290}{400} = 72.5\%$.
+### The idea
+Per cent = "of a hundred". So the best start is always: **take 100** (or another easy number) and count real people, rupees or marbles. Formulas are not needed.
 
-**Quick way:** the girls are 10 above the average with weight 3. The boys must be $\dfrac{30}{4} = 7.5$ below: 72.5.
+### This question, step by step
+1. 4 : 3: take 400 boys, 300 girls: 700.
+2. Passed: 80% = 560. Girls: 90% of 300 = 270.
+3. Boys: $560 - 270 = 290$.
+4. $\dfrac{290}{400} = $ **72.5%**, option **(B)**.
 
-**Answer: (B) 72.50.**
+### Why not the others
+- 70 would come from "80 is the middle between 90 and 70": only for equal numbers of boys and girls. This is the main trap: it is not even offered, but many look for it.
+- **(D)** and **(C)**: above 80: impossible: the girls are above the average, so the boys must be **below** it.
+- **(A)** too low.
+
+So by sense alone: below 80, and nearer to 80 than the girls are, because the boys are more: between 70 and 80: only (B) ✓.
+
+The balance: girls are 10 above the average, weight 3: +30. Boys must make −30 with weight 4: −7.5: $80 - 7.5 = 72.5$ ✓. Like a see-saw: the heavier child sits nearer to the middle.
+
+It works for all mixtures: milk and water, two kinds of rice, two classes: "alligation": weights 4 : 3 ↔ distances 7.5 : 10 = 3 : 4: turned round.
+
+```remember
+Larger group lies **nearer** to the average.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-qGA7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), 'GA7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -111287,23 +117009,71 @@ First place: no **zero**. The others: all five even digits.
     VALUES (subj, tid, 'An award-winning study by a group of researchers suggests that men are as prone to buying on impulse as women but women feel more guilty about shopping....', 'An award-winning study by a group of researchers suggests that men are as prone to buying on impulse as women but women feel more guilty about shopping.
 
 Which one of the following statements can be inferred from the given text?
-', '**Idea used:** take the statement which claims the least.
+', '**Answer: (A) Some men and women indulge in buying on impulse.**
 
-1. The text says that both are equally likely to do it. It gives no number.
-2. So we cannot say *all*, *few* or *many*. *Some* (at least one) is safe.
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (A).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+### This question, step by step
+1. The text: men are **as** prone (likely) as women. That only compares: no number is given: perhaps 10% of both, perhaps 80%.
+2. So *all, many, few* are more than we know. The safest: **some** = at least a few. Option **(A)**.
+
+### Why not the others
+- **(D)** many: the main trap: one feels it must be many, since there was a study. But "as many as" is not "many".
+- **(B)** all: far too much. **(C)** few: also a claim about the number.
+
+In logic: *some* = at least one. If *many* or *all* were true, *some* would be true as well. So *some* is implied by all the others: only one can be right: the weakest.
+
+Rule: of several options of growing strength take the **weakest** in inference questions.
+
+Is even *some* sure? The study found that they are "prone to buying on impulse" and women "feel guilty about shopping": so it does happen ✓.
+
+*on impulse*: suddenly, without thinking: the chocolate beside the cash desk. An impulse δ(t): short and strong ✓: the same word.
+
+*prone to*: having a tendency (mostly to bad things): accident-prone, flood-prone areas of Assam.
+
+```remember
+Inference: take the **weakest** claim.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2019-qGA8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An award-winning study by a group of researchers suggests that men are as prone to buying on impulse as women but women feel more guilty about shopping....'), stem_md = 'An award-winning study by a group of researchers suggests that men are as prone to buying on impulse as women but women feel more guilty about shopping.
 
 Which one of the following statements can be inferred from the given text?
-', solution_md = '**Idea used:** take the statement which claims the least.
+', solution_md = '**Answer: (A) Some men and women indulge in buying on impulse.**
 
-1. The text says that both are equally likely to do it. It gives no number.
-2. So we cannot say *all*, *few* or *many*. *Some* (at least one) is safe.
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (A).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+### This question, step by step
+1. The text: men are **as** prone (likely) as women. That only compares: no number is given: perhaps 10% of both, perhaps 80%.
+2. So *all, many, few* are more than we know. The safest: **some** = at least a few. Option **(A)**.
+
+### Why not the others
+- **(D)** many: the main trap: one feels it must be many, since there was a study. But "as many as" is not "many".
+- **(B)** all: far too much. **(C)** few: also a claim about the number.
+
+In logic: *some* = at least one. If *many* or *all* were true, *some* would be true as well. So *some* is implied by all the others: only one can be right: the weakest.
+
+Rule: of several options of growing strength take the **weakest** in inference questions.
+
+Is even *some* sure? The study found that they are "prone to buying on impulse" and women "feel guilty about shopping": so it does happen ✓.
+
+*on impulse*: suddenly, without thinking: the chocolate beside the cash desk. An impulse δ(t): short and strong ✓: the same word.
+
+*prone to*: having a tendency (mostly to bad things): accident-prone, flood-prone areas of Assam.
+
+```remember
+Inference: take the **weakest** claim.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-qGA8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), 'GA8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -111327,21 +117097,57 @@ Which one of the following statements can be inferred from the given text?
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Given two sets X = {1, 2, 3} and Y = {2, 3, 4}, we construct a set Z of all possible fractions where the numerators belong to set X and the denominators...', 'Given two sets X = {1, 2, 3} and Y = {2, 3, 4}, we construct a set Z of all possible fractions where the numerators belong to set X and the denominators belong to set Y. The product of elements having minimum and maximum values in the set Z is _____.
-', '**Idea used:** smallest fraction = smallest top ÷ largest bottom. Largest = largest top ÷ smallest bottom.
+', '**Answer: (D) 3/8.**
 
-1. Minimum: $\dfrac{1}{4}$. Maximum: $\dfrac{3}{2}$.
-2. Product: $\dfrac{3}{8}$.
+### The idea
+A fraction is small if the top is small and the bottom large. It is large the other way round.
 
-**Answer: (D) 3/8.**
+### This question, step by step
+1. Smallest: $\dfrac14$.
+2. Largest: $\dfrac32$.
+3. Product: $\dfrac{1\times3}{4\times2} = $ **3/8**, option **(D)**.
+
+### Why not the others
+- **(B) 1/8**: takes ½ as the largest. **(C) 1/6** and **(A) 1/12**: other pairs. The main trap: pairing smallest with smallest (½) and largest with largest (¾): product 3/8 as well! By luck the same: since both ways multiply 1·3 and 2·4.
+
+All nine: ½, ⅓, ¼, 1, ⅔, ½, 3/2, 1, ¾: as a set there are 7 different values (½ and 1 appear twice).
+
+Comparing fractions quickly: cross-multiply: $\dfrac23$ and $\dfrac34$: $2\times4 = 8 < 3\times3 = 9$: ¾ is larger.
+
+The same thought in worst-case calculations of an engineer: largest current = largest voltage ÷ smallest resistance. Limiting errors ✓: V = 100 ± 1, R = 10 ± 0.1: $I_{max} = \dfrac{101}{9.9}$.
+
+*numerator* = top (it counts), *denominator* = bottom (it names the kind).
+
+```remember
+Smallest = **small top, large bottom**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2019-qGA9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Given two sets X = {1, 2, 3} and Y = {2, 3, 4}, we construct a set Z of all possible fractions where the numerators belong to set X and the denominators...'), stem_md = 'Given two sets X = {1, 2, 3} and Y = {2, 3, 4}, we construct a set Z of all possible fractions where the numerators belong to set X and the denominators belong to set Y. The product of elements having minimum and maximum values in the set Z is _____.
-', solution_md = '**Idea used:** smallest fraction = smallest top ÷ largest bottom. Largest = largest top ÷ smallest bottom.
+', solution_md = '**Answer: (D) 3/8.**
 
-1. Minimum: $\dfrac{1}{4}$. Maximum: $\dfrac{3}{2}$.
-2. Product: $\dfrac{3}{8}$.
+### The idea
+A fraction is small if the top is small and the bottom large. It is large the other way round.
 
-**Answer: (D) 3/8.**
+### This question, step by step
+1. Smallest: $\dfrac14$.
+2. Largest: $\dfrac32$.
+3. Product: $\dfrac{1\times3}{4\times2} = $ **3/8**, option **(D)**.
+
+### Why not the others
+- **(B) 1/8**: takes ½ as the largest. **(C) 1/6** and **(A) 1/12**: other pairs. The main trap: pairing smallest with smallest (½) and largest with largest (¾): product 3/8 as well! By luck the same: since both ways multiply 1·3 and 2·4.
+
+All nine: ½, ⅓, ¼, 1, ⅔, ½, 3/2, 1, ¾: as a set there are 7 different values (½ and 1 appear twice).
+
+Comparing fractions quickly: cross-multiply: $\dfrac23$ and $\dfrac34$: $2\times4 = 8 < 3\times3 = 9$: ¾ is larger.
+
+The same thought in worst-case calculations of an engineer: largest current = largest voltage ÷ smallest resistance. Limiting errors ✓: V = 100 ± 1, R = 10 ± 0.1: $I_{max} = \dfrac{101}{9.9}$.
+
+*numerator* = top (it counts), *denominator* = bottom (it names the kind).
+
+```remember
+Smallest = **small top, large bottom**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-qGA9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), 'GA9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -111375,13 +117181,30 @@ Which of the following conclusions are true?
 3. Rekha is taller than Sana
 
 4. Sana is shorter than Ganga
-', '**Idea used:** write the order: Mita > Ganga > Lakshmi > Sana, and Ganga > Rekha.
+', '**Answer: (C) 2 and 4.**
 
-1. Rekha is below Ganga, but we do not know her place against Lakshmi and Sana. So 1 and 3 are not certain.
-2. Rekha < Ganga < Mita: 2 is true.
-3. Sana < Lakshmi < Ganga: 4 is true.
+### The idea
+Draw a ladder: the taller, the higher. Put in only what is **sure**.
 
-**Answer: (C) 2 and 4.**
+### This question, step by step
+1. Mita above Ganga. Ganga above Rekha and above Lakshmi. Lakshmi above Sana.
+2. Ladder: Mita, Ganga, Lakshmi, Sana. Rekha hangs somewhere below Ganga: we do not know where.
+3. Test: 1 (Lakshmi, Rekha): unknown. **2** (Rekha below Mita): sure ✓. 3 (Rekha, Sana): unknown. **4** (Sana below Ganga): sure ✓.
+4. Option **(C)**.
+
+### Why not the others
+- **(A)** both are about Rekha''s unknown place. This is the main trap: "could be true" is not "is true".
+- **(B)** and **(D)** the same.
+
+The test for each statement: can I build an example in which it is **wrong**? For 1: Rekha 160 cm, Lakshmi 155: allowed: so 1 is not sure. For 2: try to make Rekha taller than Mita: she would have to be above Ganga: forbidden: so 2 is sure.
+
+"Taller" can be passed on: A > B and B > C gives A > C. "Is a friend of" cannot.
+
+Such chains appear in GATE nearly every year: heights, ages, seats, results. A small sketch takes 20 seconds and saves from mistakes.
+
+```remember
+Sure only if there is a **chain** between the two.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2019-qGA10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider five people – Mita, Ganga, Rekha, Lakshmi and Sana. Ganga is taller than both Rekha and Lakshmi. Lakshmi is taller than Sana. Mita is taller than...'), stem_md = 'Consider five people – Mita, Ganga, Rekha, Lakshmi and Sana. Ganga is taller than both Rekha and Lakshmi. Lakshmi is taller than Sana. Mita is taller than Ganga.
@@ -111395,13 +117218,30 @@ Which of the following conclusions are true?
 3. Rekha is taller than Sana
 
 4. Sana is shorter than Ganga
-', solution_md = '**Idea used:** write the order: Mita > Ganga > Lakshmi > Sana, and Ganga > Rekha.
+', solution_md = '**Answer: (C) 2 and 4.**
 
-1. Rekha is below Ganga, but we do not know her place against Lakshmi and Sana. So 1 and 3 are not certain.
-2. Rekha < Ganga < Mita: 2 is true.
-3. Sana < Lakshmi < Ganga: 4 is true.
+### The idea
+Draw a ladder: the taller, the higher. Put in only what is **sure**.
 
-**Answer: (C) 2 and 4.**
+### This question, step by step
+1. Mita above Ganga. Ganga above Rekha and above Lakshmi. Lakshmi above Sana.
+2. Ladder: Mita, Ganga, Lakshmi, Sana. Rekha hangs somewhere below Ganga: we do not know where.
+3. Test: 1 (Lakshmi, Rekha): unknown. **2** (Rekha below Mita): sure ✓. 3 (Rekha, Sana): unknown. **4** (Sana below Ganga): sure ✓.
+4. Option **(C)**.
+
+### Why not the others
+- **(A)** both are about Rekha''s unknown place. This is the main trap: "could be true" is not "is true".
+- **(B)** and **(D)** the same.
+
+The test for each statement: can I build an example in which it is **wrong**? For 1: Rekha 160 cm, Lakshmi 155: allowed: so 1 is not sure. For 2: try to make Rekha taller than Mita: she would have to be above Ganga: forbidden: so 2 is sure.
+
+"Taller" can be passed on: A > B and B > C gives A > C. "Is a friend of" cannot.
+
+Such chains appear in GATE nearly every year: heights, ages, seats, results. A small sketch takes 20 seconds and saves from mistakes.
+
+```remember
+Sure only if there is a **chain** between the two.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2019-qGA10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2019'), 'GA10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -112971,21 +118811,77 @@ $\dfrac{\mu_0}{2\pi} = 2\times10^{-7}$. Then × height × **ln(far/near)**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'This book, including all its chapters, interesting. The students as well as the instructor in agreement about it.', 'This book, including all its chapters, _____ interesting. The students as well as the instructor _____ in agreement about it.
-', '**Idea used:** words like *including*, *as well as*, *with* do not change the subject. The verb follows the **first** noun.
+', '**Answer: (C) is, are.**
 
-1. "This book ... **is**" (singular).
-2. "The students ... **are**" (plural).
+### The idea
+The verb belongs to the **real subject**, not to the noun that happens to stand next to it. Words like *including*, *as well as*, *along with*, *together with* only add something in brackets. Cross them out in your mind.
 
-**Answer: (C) is, are.**
+### This question, step by step
+1. "This book, ~~including all its chapters~~, … interesting": one book: **is**.
+2. "The students ~~as well as the instructor~~ … in agreement": students: many: **are**.
+3. Option **(C)**.
+
+### Why not the others
+- **(B)** are, are: looks at *chapters*. This is the main trap: the nearest noun is not the subject.
+- **(A)** is, was: takes *instructor*. **(D)** both wrong.
+
+The commas help: what stands between them can be left out.
+
+But with **and** it is really more: "The book **and** the pen **are** here."
+
+| words | verb |
+|---|---|
+| A and B | plural |
+| A as well as B, A with B | like **A** |
+| either A or B, neither A nor B | like the **nearer** one: B |
+| each, every, everyone, nobody | singular |
+| one of the boys | singular (*one*) |
+| the number of … | singular |
+| a number of … | plural |
+| news, mathematics, politics | singular |
+
+More examples to try: "The captain with his players **has** come." "Neither he nor his friends **were** there." "One of my friends **is** a doctor."
+
+```remember
+Cross out *including*, *as well as*: then the verb.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2020-qGA1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'This book, including all its chapters, interesting. The students as well as the instructor in agreement about it.'), stem_md = 'This book, including all its chapters, _____ interesting. The students as well as the instructor _____ in agreement about it.
-', solution_md = '**Idea used:** words like *including*, *as well as*, *with* do not change the subject. The verb follows the **first** noun.
+', solution_md = '**Answer: (C) is, are.**
 
-1. "This book ... **is**" (singular).
-2. "The students ... **are**" (plural).
+### The idea
+The verb belongs to the **real subject**, not to the noun that happens to stand next to it. Words like *including*, *as well as*, *along with*, *together with* only add something in brackets. Cross them out in your mind.
 
-**Answer: (C) is, are.**
+### This question, step by step
+1. "This book, ~~including all its chapters~~, … interesting": one book: **is**.
+2. "The students ~~as well as the instructor~~ … in agreement": students: many: **are**.
+3. Option **(C)**.
+
+### Why not the others
+- **(B)** are, are: looks at *chapters*. This is the main trap: the nearest noun is not the subject.
+- **(A)** is, was: takes *instructor*. **(D)** both wrong.
+
+The commas help: what stands between them can be left out.
+
+But with **and** it is really more: "The book **and** the pen **are** here."
+
+| words | verb |
+|---|---|
+| A and B | plural |
+| A as well as B, A with B | like **A** |
+| either A or B, neither A nor B | like the **nearer** one: B |
+| each, every, everyone, nobody | singular |
+| one of the boys | singular (*one*) |
+| the number of … | singular |
+| a number of … | plural |
+| news, mathematics, politics | singular |
+
+More examples to try: "The captain with his players **has** come." "Neither he nor his friends **were** there." "One of my friends **is** a doctor."
+
+```remember
+Cross out *including*, *as well as*: then the verb.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-qGA1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), 'GA1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -113009,15 +118905,75 @@ $\dfrac{\mu_0}{2\pi} = 2\times10^{-7}$. Then × height × **ln(far/near)**.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'People were prohibited their vehicles near the entrance of the main administrative building.', 'People were prohibited _____ their vehicles near the entrance of the main administrative building.
-', '**Idea used:** prohibit somebody **from doing** something. (But: forbid somebody **to do** something.)
+', '**Answer: (B) from parking.**
 
-**Answer: (B) from parking.**
+### The idea
+Two verbs with the same meaning, but different grammar:
+
+- **prohibit** somebody **from doing**
+- **forbid** somebody **to do**
+
+### This question, step by step
+1. "were prohibited ___ their vehicles": **from parking**. Option **(B)**.
+
+### Why not the others
+- **(A)** to park: right after *forbidden*. This is the main trap.
+- **(C)** parking without *from*: right only without the person: "They prohibited parking here."
+- **(D)** to have parked: no.
+
+A group of "keep away" verbs, all with **from … -ing**: prohibit, prevent, stop, ban, bar, discourage, protect, refrain (oneself).
+
+- "The rain prevented us from going out."
+- "She was banned from driving."
+- "Please refrain from smoking."
+
+Picture: *from* = away: one is held **away from** the action.
+
+The "push" verbs take **to**: allow, permit, order, ask, tell, advise, encourage, force: "They allowed us to park."
+
+So: pushed → *to*. Held back → *from -ing*. Only *forbid* breaks the rule.
+
+*prohibit*: *pro* = in front, *hib* = hold: hold something in front. In**hibit** = hold in (the INHIBIT gate in logic ✓). Ex**hibit** = hold out, show.
+
+```remember
+prohibit … **from -ing**, forbid … **to**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2020-qGA2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'People were prohibited their vehicles near the entrance of the main administrative building.'), stem_md = 'People were prohibited _____ their vehicles near the entrance of the main administrative building.
-', solution_md = '**Idea used:** prohibit somebody **from doing** something. (But: forbid somebody **to do** something.)
+', solution_md = '**Answer: (B) from parking.**
 
-**Answer: (B) from parking.**
+### The idea
+Two verbs with the same meaning, but different grammar:
+
+- **prohibit** somebody **from doing**
+- **forbid** somebody **to do**
+
+### This question, step by step
+1. "were prohibited ___ their vehicles": **from parking**. Option **(B)**.
+
+### Why not the others
+- **(A)** to park: right after *forbidden*. This is the main trap.
+- **(C)** parking without *from*: right only without the person: "They prohibited parking here."
+- **(D)** to have parked: no.
+
+A group of "keep away" verbs, all with **from … -ing**: prohibit, prevent, stop, ban, bar, discourage, protect, refrain (oneself).
+
+- "The rain prevented us from going out."
+- "She was banned from driving."
+- "Please refrain from smoking."
+
+Picture: *from* = away: one is held **away from** the action.
+
+The "push" verbs take **to**: allow, permit, order, ask, tell, advise, encourage, force: "They allowed us to park."
+
+So: pushed → *to*. Held back → *from -ing*. Only *forbid* breaks the rule.
+
+*prohibit*: *pro* = in front, *hib* = hold: hold something in front. In**hibit** = hold in (the INHIBIT gate in logic ✓). Ex**hibit** = hold out, show.
+
+```remember
+prohibit … **from -ing**, forbid … **to**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-qGA2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), 'GA2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -113043,23 +118999,79 @@ $\dfrac{\mu_0}{2\pi} = 2\times10^{-7}$. Then × height × **ln(far/near)**.
     VALUES (subj, tid, 'Select the word that fits the analogy: Do : Undo :: Trust :', 'Select the word that fits the analogy:
 
 Do : Undo :: Trust : ______
-', '**Idea used:** we need the opposite of *trust*.
+', '**Answer: (C) Distrust.**
 
-1. **Distrust** = no trust. Correct.
-2. *Entrust* = give something to a person to look after. *Intrust* is an old spelling of it. *Untrust* is not a word.
+### The idea
+Word pairs: make a **short exact sentence** with the first pair. Then put each option into the same sentence. If more than one fits, make the sentence more exact.
 
-**Answer: (C) Distrust.**
+### This question, step by step
+1. "Undo is the **opposite** of do."
+2. Opposite of trust: **distrust**. Option **(C)**.
+
+### Why not the others
+- **(D)** untrust: *un-* works in *undo*, but this word does not exist. This is the main trap: the pattern in form, not in meaning.
+- **(A)** entrust: give something into somebody''s care: "I entrusted the keys to her." **(B)** intrust: an old spelling of it.
+
+The "not" prefixes:
+
+| prefix | examples |
+|---|---|
+| un | unhappy, unlock, undo |
+| dis | distrust, disagree, disconnect |
+| in, im, il, ir | invisible, impossible, illegal, irregular |
+| mis (wrong) | mistrust, misuse, mislead |
+| non | non-linear, nonsense |
+
+*im* before p, b, m; *il* before l; *ir* before r: easier to say.
+
+*distrust* and *mistrust*: nearly the same; *mistrust* is a bit softer (a doubt).
+
+*disinterested* ≠ *uninterested*: a judge should be **dis**interested (not taking sides), but not **un**interested (bored).
+
+With verbs *un-* means: turn back: unlock, unpack, untie: do → undo ✓.
+
+```remember
+Not every opposite takes *un*: **dis**trust.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2020-qGA3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Select the word that fits the analogy: Do : Undo :: Trust :'), stem_md = 'Select the word that fits the analogy:
 
 Do : Undo :: Trust : ______
-', solution_md = '**Idea used:** we need the opposite of *trust*.
+', solution_md = '**Answer: (C) Distrust.**
 
-1. **Distrust** = no trust. Correct.
-2. *Entrust* = give something to a person to look after. *Intrust* is an old spelling of it. *Untrust* is not a word.
+### The idea
+Word pairs: make a **short exact sentence** with the first pair. Then put each option into the same sentence. If more than one fits, make the sentence more exact.
 
-**Answer: (C) Distrust.**
+### This question, step by step
+1. "Undo is the **opposite** of do."
+2. Opposite of trust: **distrust**. Option **(C)**.
+
+### Why not the others
+- **(D)** untrust: *un-* works in *undo*, but this word does not exist. This is the main trap: the pattern in form, not in meaning.
+- **(A)** entrust: give something into somebody''s care: "I entrusted the keys to her." **(B)** intrust: an old spelling of it.
+
+The "not" prefixes:
+
+| prefix | examples |
+|---|---|
+| un | unhappy, unlock, undo |
+| dis | distrust, disagree, disconnect |
+| in, im, il, ir | invisible, impossible, illegal, irregular |
+| mis (wrong) | mistrust, misuse, mislead |
+| non | non-linear, nonsense |
+
+*im* before p, b, m; *il* before l; *ir* before r: easier to say.
+
+*distrust* and *mistrust*: nearly the same; *mistrust* is a bit softer (a doubt).
+
+*disinterested* ≠ *uninterested*: a judge should be **dis**interested (not taking sides), but not **un**interested (bored).
+
+With verbs *un-* means: turn back: unlock, unpack, untie: do → undo ✓.
+
+```remember
+Not every opposite takes *un*: **dis**trust.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-qGA3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), 'GA3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -113083,21 +119095,85 @@ Do : Undo :: Trust : ______
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Stock markets at the news of the coup.', 'Stock markets ______ at the news of the coup.
-', '**Idea used:** a coup (army takes the government) is bad news. Markets fall.
+', '**Answer: (B) plunged.**
 
-1. **Plunged** = fell suddenly.
-2. *Poised* = ready. *Plugged* = closed a hole. *Probed* = examined.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (B) plunged.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+A **coup** (say "koo"): the army or a small group takes over the government by force. Bad news: buyers run away: prices fall.
+
+### This question, step by step
+1. Own word: *fell*. **plunged** = fell suddenly and deeply, like a diver. Option **(B)**.
+
+### Why not the others
+- **(C)** plugged: closed a hole, put a plug in. This is the main trap: one letter less.
+- **(A)** poised: ready, in balance: "poised to win". **(D)** probed: examined: a **probe** of an oscilloscope ✓.
+
+The language of the stock market is full of movement:
+
+| up | down |
+|---|---|
+| rise, climb, gain | fall, drop, slip |
+| soar, surge, rocket | **plunge**, crash, tumble |
+| edge up (a little) | dip, ease (a little) |
+| rally (recover) | slump |
+
+Bull = goes up (it pushes with its horns upwards). Bear = goes down (it strikes downwards with its paw).
+
+A *plunger*: pushes water down a blocked drain; the moving iron in a solenoid ✓.
+
+*at the news of*: when they heard it: *at* = because of: "She jumped at the sound."
+
+Plural: "Stock markets plunged": all over the world.
+
+```remember
+plun**g**ed = dived **down**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2020-qGA4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Stock markets at the news of the coup.'), stem_md = 'Stock markets ______ at the news of the coup.
-', solution_md = '**Idea used:** a coup (army takes the government) is bad news. Markets fall.
+', solution_md = '**Answer: (B) plunged.**
 
-1. **Plunged** = fell suddenly.
-2. *Poised* = ready. *Plugged* = closed a hole. *Probed* = examined.
+### The idea
+How to choose a word for a blank, without knowing long lists:
 
-**Answer: (B) plunged.**
+- cover the options and put **your own** simple word in
+- is the feeling of it good or bad? Throw out the options of the wrong colour
+- then compare the rest with your word
+
+A **coup** (say "koo"): the army or a small group takes over the government by force. Bad news: buyers run away: prices fall.
+
+### This question, step by step
+1. Own word: *fell*. **plunged** = fell suddenly and deeply, like a diver. Option **(B)**.
+
+### Why not the others
+- **(C)** plugged: closed a hole, put a plug in. This is the main trap: one letter less.
+- **(A)** poised: ready, in balance: "poised to win". **(D)** probed: examined: a **probe** of an oscilloscope ✓.
+
+The language of the stock market is full of movement:
+
+| up | down |
+|---|---|
+| rise, climb, gain | fall, drop, slip |
+| soar, surge, rocket | **plunge**, crash, tumble |
+| edge up (a little) | dip, ease (a little) |
+| rally (recover) | slump |
+
+Bull = goes up (it pushes with its horns upwards). Bear = goes down (it strikes downwards with its paw).
+
+A *plunger*: pushes water down a blocked drain; the moving iron in a solenoid ✓.
+
+*at the news of*: when they heard it: *at* = because of: "She jumped at the sound."
+
+Plural: "Stock markets plunged": all over the world.
+
+```remember
+plun**g**ed = dived **down**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-qGA4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), 'GA4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -113200,28 +119276,64 @@ If Q were not fixed, there would be $2^4 = 16$ groups. Without the empty one and
 in terms of the holding period of loans. The holding period was reduced by one quarter each time. In 1993, the holding period was four quarters (360 days).
 
 Based on the above paragraph, the holding period of loans in 2004 after the third revision was _____ days.
-', '**Idea used:** one quarter (of a year) = 90 days.
+', '**Answer: (B) 90.**
 
-1. Three revisions, one quarter less each time: $4 - 3 = 1$ quarter.
-2. 1 quarter = 90 days.
+### The idea
+A long text, a short sum. Find the numbers and the question; the rest is decoration.
 
-**Trap:** "by one quarter" is a quarter of the year here, not 25% of the last value.
+- 1993: 4 quarters (360 days)
+- three changes, each time one quarter less
 
-**Answer: (B) 90.**
+### This question, step by step
+1. $4 - 3 = 1$ quarter = $\dfrac{360}{4} = $ **90 days**, option **(B)**.
+
+### Why not the others
+- "reduced **by one quarter**": here a quarter of the **year** (90 days), as the text counts the time in quarters. If one takes it as "by 25% of the value": 360 → 270 → 202.5 → 152: not offered. This is the main trap: two meanings of *quarter*.
+- **(D) 180** after two changes. **(A)** and **(C)** no.
+
+If your reading gives a number that is not among the options, read again: perhaps a word has a second meaning.
+
+The background, useful for GK: NPA = non-performing asset: a loan on which the bank gets no interest or no repayment for 90 days. RBI: 1993: 4 quarters, 1994: 3, 1995: 2, 2004: **90 days**: this holds until today.
+
+*principal*: the borrowed sum itself. *asset*: for the bank a loan is something it owns. *thrice*: three times.
+
+A *quarter* in business: three months: Q1 = April to June in India.
+
+```remember
+One quarter = **¼ year = 90 days**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2020-qGA6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Non-performing Assets (NPAs) of a bank in India is defined as an asset, which remains unpaid by a borrower for a certain period of time in terms of...'), stem_md = 'Non-performing Assets (NPAs) of a bank in India is defined as an asset, which remains unpaid by a borrower for a certain period of time in terms of interest, principal, or both. Reserve Bank of India (RBI) has changed the definition of NPA thrice during 1993-2004,
 in terms of the holding period of loans. The holding period was reduced by one quarter each time. In 1993, the holding period was four quarters (360 days).
 
 Based on the above paragraph, the holding period of loans in 2004 after the third revision was _____ days.
-', solution_md = '**Idea used:** one quarter (of a year) = 90 days.
+', solution_md = '**Answer: (B) 90.**
 
-1. Three revisions, one quarter less each time: $4 - 3 = 1$ quarter.
-2. 1 quarter = 90 days.
+### The idea
+A long text, a short sum. Find the numbers and the question; the rest is decoration.
 
-**Trap:** "by one quarter" is a quarter of the year here, not 25% of the last value.
+- 1993: 4 quarters (360 days)
+- three changes, each time one quarter less
 
-**Answer: (B) 90.**
+### This question, step by step
+1. $4 - 3 = 1$ quarter = $\dfrac{360}{4} = $ **90 days**, option **(B)**.
+
+### Why not the others
+- "reduced **by one quarter**": here a quarter of the **year** (90 days), as the text counts the time in quarters. If one takes it as "by 25% of the value": 360 → 270 → 202.5 → 152: not offered. This is the main trap: two meanings of *quarter*.
+- **(D) 180** after two changes. **(A)** and **(C)** no.
+
+If your reading gives a number that is not among the options, read again: perhaps a word has a second meaning.
+
+The background, useful for GK: NPA = non-performing asset: a loan on which the bank gets no interest or no repayment for 90 days. RBI: 1993: 4 quarters, 1994: 3, 1995: 2, 2004: **90 days**: this holds until today.
+
+*principal*: the borrowed sum itself. *asset*: for the bank a loan is something it owns. *thrice*: three times.
+
+A *quarter* in business: three months: Q1 = April to June in India.
+
+```remember
+One quarter = **¼ year = 90 days**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-qGA6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), 'GA6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -113393,25 +119505,65 @@ Does the range matter? It begins at 1001. No number with 37 lies at 1000. So it 
     VALUES (subj, tid, 'Given a semicircle with O as the centre, as shown in the figure, the ratio $\dfrac{\overline{AC} + \overline{CB}}{\overline{AB}}$ is , where...', 'Given a semicircle with O as the centre, as shown in the figure, the ratio $\dfrac{\overline{AC} + \overline{CB}}{\overline{AB}}$ is _____, where $\overline{AC}$, $\overline{CB}$ and $\overline{AB}$ are chords.
 
 ![Semicircle on diameter AB with centre O. C is the top point, OC is perpendicular to AB](fig:q-gate2020-qga9)
-', '**Idea used:** take the radius as 1.
+', '**Answer: (A) $\sqrt2$.**
 
-1. $AO = OC = 1$ with a right angle at O: $AC = \sqrt2$. In the same way $CB = \sqrt2$.
-2. $AB = 2$.
-3. Ratio: $\dfrac{2\sqrt2}{2} = \sqrt2$.
+### The idea
+Only a ratio is asked: so take the easiest size: radius 1.
 
-**Answer: (A).**
+### This question, step by step
+1. AO = OC = 1, right angle at O: $AC = \sqrt{1 + 1} = \sqrt2$. CB the same.
+2. AB = 2.
+3. $\dfrac{2\sqrt2}{2} = $ **√2**, option **(A)**.
+
+### Why not the others
+- **(C) 2**: would mean that the detour over C is twice as long as the straight way. This is the main trap: too much: see the picture.
+- **(B)** and **(D)** no.
+
+A sense test: the way over C is longer than AB (more than 1), but the arc itself is only $\dfrac{\pi}{2} = 1.57$ times AB, and the two chords are shorter than the arc: so between 1 and 1.57: only √2 = 1.41 ✓. So no calculation is needed.
+
+Angle at C: over a diameter always 90° ✓ (Thales): so $AC^2 + CB^2 = AB^2$: $2 + 2 = 4$ ✓.
+
+If C is not in the middle of the arc: the ratio is $\sin\alpha + \cos\alpha$: smaller: at the ends 1, in the middle √2: the largest ✓.
+
+(For the general question the position of C must be known: here OC ⊥ AB is drawn.)
+
+*chord*: straight line between two points of a circle.
+
+```remember
+Ratio: take **r = 1**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2020-qGA9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Given a semicircle with O as the centre, as shown in the figure, the ratio $\dfrac{\overline{AC} + \overline{CB}}{\overline{AB}}$ is , where...'), stem_md = 'Given a semicircle with O as the centre, as shown in the figure, the ratio $\dfrac{\overline{AC} + \overline{CB}}{\overline{AB}}$ is _____, where $\overline{AC}$, $\overline{CB}$ and $\overline{AB}$ are chords.
 
 ![Semicircle on diameter AB with centre O. C is the top point, OC is perpendicular to AB](fig:q-gate2020-qga9)
-', solution_md = '**Idea used:** take the radius as 1.
+', solution_md = '**Answer: (A) $\sqrt2$.**
 
-1. $AO = OC = 1$ with a right angle at O: $AC = \sqrt2$. In the same way $CB = \sqrt2$.
-2. $AB = 2$.
-3. Ratio: $\dfrac{2\sqrt2}{2} = \sqrt2$.
+### The idea
+Only a ratio is asked: so take the easiest size: radius 1.
 
-**Answer: (A).**
+### This question, step by step
+1. AO = OC = 1, right angle at O: $AC = \sqrt{1 + 1} = \sqrt2$. CB the same.
+2. AB = 2.
+3. $\dfrac{2\sqrt2}{2} = $ **√2**, option **(A)**.
+
+### Why not the others
+- **(C) 2**: would mean that the detour over C is twice as long as the straight way. This is the main trap: too much: see the picture.
+- **(B)** and **(D)** no.
+
+A sense test: the way over C is longer than AB (more than 1), but the arc itself is only $\dfrac{\pi}{2} = 1.57$ times AB, and the two chords are shorter than the arc: so between 1 and 1.57: only √2 = 1.41 ✓. So no calculation is needed.
+
+Angle at C: over a diameter always 90° ✓ (Thales): so $AC^2 + CB^2 = AB^2$: $2 + 2 = 4$ ✓.
+
+If C is not in the middle of the arc: the ratio is $\sin\alpha + \cos\alpha$: smaller: at the ends 1, in the middle √2: the largest ✓.
+
+(For the general question the position of C must be known: here OC ⊥ AB is drawn.)
+
+*chord*: straight line between two points of a circle.
+
+```remember
+Ratio: take **r = 1**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-qGA9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), 'GA9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -113450,26 +119602,66 @@ Does the range matter? It begins at 1001. No number with 37 lies at 1000. So it 
 rupees) in 2014 was ______.
 
 ![Revenue and expenditure in 2015, million rupees. P: 35, 25. Q: 45, 35. R: 30, 40. S: 40, 50](fig:q-gate2020-qga10)
-', '**Idea used:** go back in two steps: from the 2015 revenue to the 2014 revenue, then to the expenditure.
+', '**Answer: (C) 34.1.**
 
-1. Revenue of Q in 2015: 45. In 2014: $\dfrac{45}{1.2} = 37.5$.
-2. Profit 10% on expenditure: revenue $= 1.1 \times$ expenditure.
-3. Expenditure: $\dfrac{37.5}{1.1} = 34.1$.
+### The idea
+Go backwards in time, one step after the other. Each "more by x%" is undone by **dividing**.
 
-**Answer: (C) 34.1.**
+### This question, step by step
+1. Revenue of Q in 2015: 45. It was 1.2 times that of 2014: $\dfrac{45}{1.2} = 37.5$.
+2. Profit 10% **on expenditure**: revenue = 1.1 × expenditure.
+3. $\dfrac{37.5}{1.1} = $ **34.1**, option **(C)**.
+
+### Why not the others
+- **(B) 33.7** takes 10% off: $37.5\times0.9 = 33.75$. This is the main trap: 10% of what? Of the expenditure, not of the revenue.
+- **(A)** and **(D)** other slips ($45\times0.8 = 36$; $\dfrac{36}{1.1} = 32.7$: that is (A)!).
+
+So (A) and (B) are exactly the two "subtract instead of divide" mistakes: once in step 1, once in step 2.
+
+The figure for the expenditure of 2015 (35) is not needed.
+
+"Profit on expenditure" (cost) is the usual meaning; "profit on sales" would be: expenditure = 0.9 × revenue.
+
+A check: 34.1 + 3.41 = 37.5 ✓. × 1.2 = 45 ✓. Going forwards is always the safest test.
+
+Dividing by 1.1 in the head: 37.5 ÷ 1.1 = 375 ÷ 11 = 34.09.
+
+```remember
+Undo "+x%" by **÷ (1 + x)**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2020-qGA10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The revenue and expenditure of four different companies P, Q, R and S in 2015 are shown in the figure. If the revenue of company Q in 2015 was 20% more than...'), stem_md = 'The revenue and expenditure of four different companies P, Q, R and S in 2015 are shown in the figure. If the revenue of company Q in 2015 was 20% more than that in 2014, and company Q had earned a profit of 10% on expenditure in 2014, then its expenditure (in million
 rupees) in 2014 was ______.
 
 ![Revenue and expenditure in 2015, million rupees. P: 35, 25. Q: 45, 35. R: 30, 40. S: 40, 50](fig:q-gate2020-qga10)
-', solution_md = '**Idea used:** go back in two steps: from the 2015 revenue to the 2014 revenue, then to the expenditure.
+', solution_md = '**Answer: (C) 34.1.**
 
-1. Revenue of Q in 2015: 45. In 2014: $\dfrac{45}{1.2} = 37.5$.
-2. Profit 10% on expenditure: revenue $= 1.1 \times$ expenditure.
-3. Expenditure: $\dfrac{37.5}{1.1} = 34.1$.
+### The idea
+Go backwards in time, one step after the other. Each "more by x%" is undone by **dividing**.
 
-**Answer: (C) 34.1.**
+### This question, step by step
+1. Revenue of Q in 2015: 45. It was 1.2 times that of 2014: $\dfrac{45}{1.2} = 37.5$.
+2. Profit 10% **on expenditure**: revenue = 1.1 × expenditure.
+3. $\dfrac{37.5}{1.1} = $ **34.1**, option **(C)**.
+
+### Why not the others
+- **(B) 33.7** takes 10% off: $37.5\times0.9 = 33.75$. This is the main trap: 10% of what? Of the expenditure, not of the revenue.
+- **(A)** and **(D)** other slips ($45\times0.8 = 36$; $\dfrac{36}{1.1} = 32.7$: that is (A)!).
+
+So (A) and (B) are exactly the two "subtract instead of divide" mistakes: once in step 1, once in step 2.
+
+The figure for the expenditure of 2015 (35) is not needed.
+
+"Profit on expenditure" (cost) is the usual meaning; "profit on sales" would be: expenditure = 0.9 × revenue.
+
+A check: 34.1 + 3.41 = 37.5 ✓. × 1.2 = 45 ✓. Going forwards is always the safest test.
+
+Dividing by 1.1 in the head: 37.5 ÷ 1.1 = 375 ÷ 11 = 34.09.
+
+```remember
+Undo "+x%" by **÷ (1 + x)**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2020-qGA10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2020'), 'GA10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -115847,21 +122039,75 @@ Both ways: multiply the two ratios, then **one** logarithm.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The people were at the demonstration were from all sections of society.', 'The people _____________ were at the demonstration were from all sections of society.
-', '**Idea used:** the missing word is the **subject** of "were at the demonstration", and it stands for people.
+', '**Answer: (C) who.**
 
-1. For people as subject: **who**.
-2. *Whom* is for the object. *Which* is for things. *Whose* shows possession.
+### The idea
+Four words, four jobs:
 
-**Answer: (C) who.**
+- **who**: people, they **do** something (subject)
+- **whom**: people, something is done **to** them (object)
+- **whose**: possession
+- **which**: things
+
+### This question, step by step
+1. What does the missing word do? "___ were at the demonstration": it is the subject of *were*, and it means people: **who**. Option **(C)**.
+
+### Why not the others
+- **(D)** whom: the main trap: sounds more elegant. But *whom* needs another subject after it: "the people whom **I** met".
+- **(B)** which: things or animals. **(A)** whose: a noun must follow: "the people whose **houses** …".
+
+The test with *he/him*: answer the blank with a pronoun:
+
+- "**He** was at the demonstration" → who
+- "I met **him**" → whom (both end with **m**)
+
+*They/them* works the same way: "**They** were" → who ✓.
+
+After a preposition: whom: "the man **to whom** I spoke".
+
+"That" could stand here too: "The people that were …": but it is not offered.
+
+"From all sections of society" = rich and poor, young and old.
+
+```remember
+He → **who**. Him → **whom**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2021-qGA1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The people were at the demonstration were from all sections of society.'), stem_md = 'The people _____________ were at the demonstration were from all sections of society.
-', solution_md = '**Idea used:** the missing word is the **subject** of "were at the demonstration", and it stands for people.
+', solution_md = '**Answer: (C) who.**
 
-1. For people as subject: **who**.
-2. *Whom* is for the object. *Which* is for things. *Whose* shows possession.
+### The idea
+Four words, four jobs:
 
-**Answer: (C) who.**
+- **who**: people, they **do** something (subject)
+- **whom**: people, something is done **to** them (object)
+- **whose**: possession
+- **which**: things
+
+### This question, step by step
+1. What does the missing word do? "___ were at the demonstration": it is the subject of *were*, and it means people: **who**. Option **(C)**.
+
+### Why not the others
+- **(D)** whom: the main trap: sounds more elegant. But *whom* needs another subject after it: "the people whom **I** met".
+- **(B)** which: things or animals. **(A)** whose: a noun must follow: "the people whose **houses** …".
+
+The test with *he/him*: answer the blank with a pronoun:
+
+- "**He** was at the demonstration" → who
+- "I met **him**" → whom (both end with **m**)
+
+*They/them* works the same way: "**They** were" → who ✓.
+
+After a preposition: whom: "the man **to whom** I spoke".
+
+"That" could stand here too: "The people that were …": but it is not offered.
+
+"From all sections of society" = rich and poor, young and old.
+
+```remember
+He → **who**. Him → **whom**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-qGA1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), 'GA1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -115889,15 +122135,31 @@ Both ways: multiply the two ratios, then **one** logarithm.
 ![Square sheet with the letter K. The dotted vertical fold line cuts the two slanted arms of K in the middle](fig:q-gate2021-qga2)
 
 ![Four options for the folded sheet](fig:q-gate2021-qga2-2)
-', '**Idea used:** folding makes a mirror image on the other side of the fold line. The sheet is transparent, so all lines are still seen.
+', '**Answer: (C) (C).**
 
-1. The left part does not move: the vertical line of K and the first half of both arms.
-2. The outer half of each arm goes away from the middle. After folding it comes back towards the left, but **keeps going up** (upper arm) or **down** (lower arm).
-3. So the upper arm makes a triangle with the vertical line above the middle. The lower arm makes one below. The result looks like the letter **B** with sharp corners.
+### The idea
+Folding along a line = each point on the moving part lands just as far on the **other** side of the line. As the sheet is transparent, one sees both layers.
+
+### This question, step by step
+1. The left half stays: the upright stroke of the K and the first half of both arms.
+2. The outer half of the upper arm ran away from the line, upwards to the right. After folding it runs upwards to the **left**: back to the stroke.
+3. So the upper arm forms a peak: a triangle with the stroke. The lower arm the same below.
+4. It looks like a **B** with sharp corners: option **(C)**.
+
+### Why not the others
+- The others leave out a part or turn it upside down. This is the main trap: in folding left and right change places, **up stays up**.
+
+How to do it safely: take one point, for example the tip of the upper arm. Before: far right, top. After: far left, top. Then look which option has something there. Often this one point rules out two options.
+
+Or really do it: in the exam you may draw on the rough paper and hold it against the light.
+
+Fold line vertical: left ↔ right. Fold line horizontal: top ↔ bottom. Two folds: one after the other.
 
 (The options are redrawn in a simple form.)
 
-**Answer: (C).**
+```remember
+Vertical fold: left ↔ right, **heights stay**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2021-qGA2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A transparent square sheet shown above is folded along the dotted line. The folded sheet will look like .'), stem_md = 'A transparent square sheet shown above is folded along the dotted line. The folded sheet will look like _________.
@@ -115905,15 +122167,31 @@ Both ways: multiply the two ratios, then **one** logarithm.
 ![Square sheet with the letter K. The dotted vertical fold line cuts the two slanted arms of K in the middle](fig:q-gate2021-qga2)
 
 ![Four options for the folded sheet](fig:q-gate2021-qga2-2)
-', solution_md = '**Idea used:** folding makes a mirror image on the other side of the fold line. The sheet is transparent, so all lines are still seen.
+', solution_md = '**Answer: (C) (C).**
 
-1. The left part does not move: the vertical line of K and the first half of both arms.
-2. The outer half of each arm goes away from the middle. After folding it comes back towards the left, but **keeps going up** (upper arm) or **down** (lower arm).
-3. So the upper arm makes a triangle with the vertical line above the middle. The lower arm makes one below. The result looks like the letter **B** with sharp corners.
+### The idea
+Folding along a line = each point on the moving part lands just as far on the **other** side of the line. As the sheet is transparent, one sees both layers.
+
+### This question, step by step
+1. The left half stays: the upright stroke of the K and the first half of both arms.
+2. The outer half of the upper arm ran away from the line, upwards to the right. After folding it runs upwards to the **left**: back to the stroke.
+3. So the upper arm forms a peak: a triangle with the stroke. The lower arm the same below.
+4. It looks like a **B** with sharp corners: option **(C)**.
+
+### Why not the others
+- The others leave out a part or turn it upside down. This is the main trap: in folding left and right change places, **up stays up**.
+
+How to do it safely: take one point, for example the tip of the upper arm. Before: far right, top. After: far left, top. Then look which option has something there. Often this one point rules out two options.
+
+Or really do it: in the exam you may draw on the rough paper and hold it against the light.
+
+Fold line vertical: left ↔ right. Fold line horizontal: top ↔ bottom. Two folds: one after the other.
 
 (The options are redrawn in a simple form.)
 
-**Answer: (C).**
+```remember
+Vertical fold: left ↔ right, **heights stay**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-qGA2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), 'GA2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -115973,25 +122251,77 @@ Both ways: multiply the two ratios, then **one** logarithm.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'For a regular polygon having 10 sides, the interior angle between the sides of the polygon, in degrees, is:', 'For a regular polygon having 10 sides, the interior angle between the sides of the polygon, in degrees, is:
-', '**Idea used:** the outside angles of any polygon add up to 360°.
+', '**Answer: (D) 144.**
 
-1. Outside angle: $\dfrac{360}{10} = 36^\circ$.
-2. Interior angle: $180 - 36 = 144^\circ$.
+### The idea
+Walk once round the polygon: at each corner you turn a little. After one round you have turned 360° in all. So with 10 equal corners: 36° each time.
 
-**Quick elimination:** an interior angle of a regular polygon is always below 180°. Only (D).
+### This question, step by step
+1. Outer angle: $\dfrac{360}{10} = 36^\circ$.
+2. Inner: $180 - 36 = $ **144°**, option **(D)**.
 
-**Answer: (D) 144.**
+### Why not the others
+- **(A)**, **(B)**, **(C)**: above 180°: impossible for a regular polygon: it would bend inwards. So (D) without any sum ✓.
+- The main trap for others would be 36 itself (not offered).
+
+(324 = 360 − 36, 216 = 360 − 144, 396 = 360 + 36: all made from the same numbers.)
+
+The other formula: $\dfrac{(n - 2)\,180}{n} = \dfrac{8\times180}{10} = 144$ ✓: a polygon can be cut into n − 2 triangles.
+
+| n | inner angle |
+|---|---|
+| 3 | 60 |
+| 4 | 90 |
+| 5 | 108 |
+| 6 | 120 |
+| 8 | 135 |
+| 10 | 144 |
+| 12 | 150 |
+
+With more corners it goes to 180: a circle.
+
+Only with 60, 90 and 120° can one tile a floor without gaps (360 divisible): that is why bees build hexagons.
+
+```remember
+Outer angle **360/n**, inner = 180 − it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2021-qGA3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'For a regular polygon having 10 sides, the interior angle between the sides of the polygon, in degrees, is:'), stem_md = 'For a regular polygon having 10 sides, the interior angle between the sides of the polygon, in degrees, is:
-', solution_md = '**Idea used:** the outside angles of any polygon add up to 360°.
+', solution_md = '**Answer: (D) 144.**
 
-1. Outside angle: $\dfrac{360}{10} = 36^\circ$.
-2. Interior angle: $180 - 36 = 144^\circ$.
+### The idea
+Walk once round the polygon: at each corner you turn a little. After one round you have turned 360° in all. So with 10 equal corners: 36° each time.
 
-**Quick elimination:** an interior angle of a regular polygon is always below 180°. Only (D).
+### This question, step by step
+1. Outer angle: $\dfrac{360}{10} = 36^\circ$.
+2. Inner: $180 - 36 = $ **144°**, option **(D)**.
 
-**Answer: (D) 144.**
+### Why not the others
+- **(A)**, **(B)**, **(C)**: above 180°: impossible for a regular polygon: it would bend inwards. So (D) without any sum ✓.
+- The main trap for others would be 36 itself (not offered).
+
+(324 = 360 − 36, 216 = 360 − 144, 396 = 360 + 36: all made from the same numbers.)
+
+The other formula: $\dfrac{(n - 2)\,180}{n} = \dfrac{8\times180}{10} = 144$ ✓: a polygon can be cut into n − 2 triangles.
+
+| n | inner angle |
+|---|---|
+| 3 | 60 |
+| 4 | 90 |
+| 5 | 108 |
+| 6 | 120 |
+| 8 | 135 |
+| 10 | 144 |
+| 12 | 150 |
+
+With more corners it goes to 180: a circle.
+
+Only with 60, 90 and 120° can one tile a floor without gaps (360 divisible): that is why bees build hexagons.
+
+```remember
+Outer angle **360/n**, inner = 180 − it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-qGA3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), 'GA3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -116015,29 +122345,73 @@ Both ways: multiply the two ratios, then **one** logarithm.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Which one of the following numbers is exactly divisible by $(11^{13} + 1)$?', 'Which one of the following numbers is exactly divisible by $(11^{13} + 1)$?
-', '**Idea used:** put $a = 11^{13}$. Then $a + 1 = 0$ means $a = -1$. The number is divisible if it becomes 0 for $a = -1$.
+', '**Answer: (D) $11^{52} - 1$.**
 
-1. (A) $a^2 + 1 = 2$. No.
-2. (C) $a^3 - 1 = -2$. No.
-3. (D) $a^4 - 1 = 0$. Yes.
-4. (B) 33 is not a multiple of 13: no.
+### The idea
+Call $a = 11^{13}$. The question: which one is divisible by a + 1? Rule: put a = −1: if the result is 0, it is divisible.
 
-**Same thing:** $a^4 - 1 = (a^2 + 1)(a - 1)(a + 1)$.
+### This question, step by step
+1. (D): $11^{52} = a^4$: $a^4 - 1$: $(-1)^4 - 1 = 0$ ✓: option **(D)**.
+2. (A): $a^2 + 1$: 2 ✗. (C): $a^3 - 1$: −2 ✗. (B): 33 is no multiple of 13 ✗.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** $a^2 + 1$: the main trap: it looks like the same pattern with a plus.
+
+By factors: $a^4 - 1 = (a^2 + 1)(a^2 - 1) = (a^2 + 1)(a - 1)(\mathbf{a + 1})$ ✓.
+
+A test with small numbers: instead of $11^{13}$ take a = 2: divisor 3: $a^2 + 1 = 5$ ✗, $a^3 - 1 = 7$ ✗, $a^4 - 1 = 15$ ✓. Ten seconds.
+
+The rules:
+
+| | divisible by |
+|---|---|
+| $a^n - 1$ | a − 1 always; **a + 1 if n is even** |
+| $a^n + 1$ | a + 1 if n is odd |
+
+So $11^{39} + 1$ would be divisible ($a^3 + 1$) ✓.
+
+Why does putting −1 work? The remainder theorem: the rest at division by (a + 1) is the value at a = −1.
+
+52 = 4 × 13 ✓: always look first whether the exponents are multiples.
+
+```remember
+Put **a = −1**: must give 0.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2021-qGA4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which one of the following numbers is exactly divisible by $(11^{13} + 1)$?'), stem_md = 'Which one of the following numbers is exactly divisible by $(11^{13} + 1)$?
-', solution_md = '**Idea used:** put $a = 11^{13}$. Then $a + 1 = 0$ means $a = -1$. The number is divisible if it becomes 0 for $a = -1$.
+', solution_md = '**Answer: (D) $11^{52} - 1$.**
 
-1. (A) $a^2 + 1 = 2$. No.
-2. (C) $a^3 - 1 = -2$. No.
-3. (D) $a^4 - 1 = 0$. Yes.
-4. (B) 33 is not a multiple of 13: no.
+### The idea
+Call $a = 11^{13}$. The question: which one is divisible by a + 1? Rule: put a = −1: if the result is 0, it is divisible.
 
-**Same thing:** $a^4 - 1 = (a^2 + 1)(a - 1)(a + 1)$.
+### This question, step by step
+1. (D): $11^{52} = a^4$: $a^4 - 1$: $(-1)^4 - 1 = 0$ ✓: option **(D)**.
+2. (A): $a^2 + 1$: 2 ✗. (C): $a^3 - 1$: −2 ✗. (B): 33 is no multiple of 13 ✗.
 
-**Answer: (D).**
+### Why not the others
+- **(A)** $a^2 + 1$: the main trap: it looks like the same pattern with a plus.
+
+By factors: $a^4 - 1 = (a^2 + 1)(a^2 - 1) = (a^2 + 1)(a - 1)(\mathbf{a + 1})$ ✓.
+
+A test with small numbers: instead of $11^{13}$ take a = 2: divisor 3: $a^2 + 1 = 5$ ✗, $a^3 - 1 = 7$ ✗, $a^4 - 1 = 15$ ✓. Ten seconds.
+
+The rules:
+
+| | divisible by |
+|---|---|
+| $a^n - 1$ | a − 1 always; **a + 1 if n is even** |
+| $a^n + 1$ | a + 1 if n is odd |
+
+So $11^{39} + 1$ would be divisible ($a^3 + 1$) ✓.
+
+Why does putting −1 work? The remainder theorem: the rest at division by (a + 1) is the value at a = −1.
+
+52 = 4 × 13 ✓: always look first whether the exponents are multiples.
+
+```remember
+Put **a = −1**: must give 0.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-qGA4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), 'GA4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -116063,21 +122437,63 @@ Both ways: multiply the two ratios, then **one** logarithm.
     VALUES (subj, tid, 'Oasis is to sand as island is to Which one of the following options maintains a similar logical relation in the above sentence?', '*Oasis* is to *sand* as *island* is to ________
 
 Which one of the following options maintains a similar logical relation in the above sentence?
-', '**Idea used:** an oasis (green place with water) has sand all around it. What is all around an island?
+', '**Answer: (C) Water.**
 
-1. **Water.**
+### The idea
+Word pairs: make a **short exact sentence** with the first pair. Then put each option into the same sentence. If more than one fits, make the sentence more exact.
 
-**Answer: (C).**
+### This question, step by step
+1. "An oasis is **surrounded by** sand."
+2. "An island is surrounded by **water**." Option **(C)**.
+
+### Why not the others
+- **(B)** land: an island **is** land. This is the main trap: a looser sentence ("has to do with").
+- **(A)** and **(D)** what one may find on it.
+
+An oasis: green place with water in the desert. So both are "one thing in the middle of another": in one case water in sand, in the other land in water: nearly mirror pictures!
+
+*Oasis* in a second sense: a quiet place in a noisy world: "The library is an oasis of peace." *Island* too: "traffic island" (raised place in the middle of a road), "kitchen island".
+
+From *insula* = island: **insul**ate: make an island of it: separate it on all sides: an insulated wire; **penin**sula: *paene* = almost: almost an island: South India. **Isol**ate: the same root ✓: an *isolator* in the substation.
+
+Majuli in the Brahmaputra: the largest river island of the world: surrounded by water ✓.
+
+*maintains a similar logical relation*: the same relation, in the same order.
+
+```remember
+Surrounded by: oasis: sand, **island: water**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2021-qGA5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Oasis is to sand as island is to Which one of the following options maintains a similar logical relation in the above sentence?'), stem_md = '*Oasis* is to *sand* as *island* is to ________
 
 Which one of the following options maintains a similar logical relation in the above sentence?
-', solution_md = '**Idea used:** an oasis (green place with water) has sand all around it. What is all around an island?
+', solution_md = '**Answer: (C) Water.**
 
-1. **Water.**
+### The idea
+Word pairs: make a **short exact sentence** with the first pair. Then put each option into the same sentence. If more than one fits, make the sentence more exact.
 
-**Answer: (C).**
+### This question, step by step
+1. "An oasis is **surrounded by** sand."
+2. "An island is surrounded by **water**." Option **(C)**.
+
+### Why not the others
+- **(B)** land: an island **is** land. This is the main trap: a looser sentence ("has to do with").
+- **(A)** and **(D)** what one may find on it.
+
+An oasis: green place with water in the desert. So both are "one thing in the middle of another": in one case water in sand, in the other land in water: nearly mirror pictures!
+
+*Oasis* in a second sense: a quiet place in a noisy world: "The library is an oasis of peace." *Island* too: "traffic island" (raised place in the middle of a road), "kitchen island".
+
+From *insula* = island: **insul**ate: make an island of it: separate it on all sides: an insulated wire; **penin**sula: *paene* = almost: almost an island: South India. **Isol**ate: the same root ✓: an *isolator* in the substation.
+
+Majuli in the Brahmaputra: the largest river island of the world: surrounded by water ✓.
+
+*maintains a similar logical relation*: the same relation, in the same order.
+
+```remember
+Surrounded by: oasis: sand, **island: water**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-qGA5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), 'GA5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -116104,26 +122520,72 @@ Which one of the following options maintains a similar logical relation in the a
 counterproductive.
 
 Which one of the following statements is the CORRECT inference from the above passage?
-', '**Idea used:** the message is: with too little sleep you forget what you studied.
+', '**Answer: (D) To do well in an exam, adequate sleep must be part of the preparation.**
 
-1. (D) says the same: enough sleep is a part of the preparation.
-2. (A) goes too far: "alone is enough" is not said.
-3. (B) and (C) say the opposite of the passage.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (D).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+### This question, step by step
+1. The chain: less sleep → one remembers less → long nights of study do harm.
+2. So enough sleep **belongs** to the preparation: **(D)**.
+
+### Why not the others
+- **(A)** sleep **alone** is enough: too strong. This is the main trap: the direction is right, the size wrong.
+- **(B)** sleep is a waste of time, **(C)** needs no sleep: against the text.
+
+(A) and (D) lean to the same side: then take the **milder** one. *must be part of* is supported; *alone is enough* is not.
+
+Look for dangerous words: alone, only, always, never, all, none, extremely, best. One such word often kills an option.
+
+*Hence* = therefore: after it stands the author''s conclusion: the most important sentence of the text. Other signs: thus, so, therefore, consequently.
+
+And it is true: while we sleep, the brain moves the day''s learning into long-term memory. So in the last days before an exam: revise in the evening, then sleep, instead of a night of cramming.
+
+Words: *overlooked* = not noticed. *deprivation* = not having what one needs. *recall* = call back to mind. *counterproductive* = bringing the opposite of what one wants. *consistently shown* = again and again, always the same. *adequate* = enough.
+
+```remember
+Same direction: take the **milder** option.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2021-qGA6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The importance of sleep is often overlooked by students when they are preparing for exams. Research has consistently shown that sleep deprivation greatly...'), stem_md = 'The importance of sleep is often overlooked by students when they are preparing for exams. Research has consistently shown that sleep deprivation greatly reduces the ability to recall the material learnt. Hence, cutting down on sleep to study longer hours can be
 counterproductive.
 
 Which one of the following statements is the CORRECT inference from the above passage?
-', solution_md = '**Idea used:** the message is: with too little sleep you forget what you studied.
+', solution_md = '**Answer: (D) To do well in an exam, adequate sleep must be part of the preparation.**
 
-1. (D) says the same: enough sleep is a part of the preparation.
-2. (A) goes too far: "alone is enough" is not said.
-3. (B) and (C) say the opposite of the passage.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (D).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+### This question, step by step
+1. The chain: less sleep → one remembers less → long nights of study do harm.
+2. So enough sleep **belongs** to the preparation: **(D)**.
+
+### Why not the others
+- **(A)** sleep **alone** is enough: too strong. This is the main trap: the direction is right, the size wrong.
+- **(B)** sleep is a waste of time, **(C)** needs no sleep: against the text.
+
+(A) and (D) lean to the same side: then take the **milder** one. *must be part of* is supported; *alone is enough* is not.
+
+Look for dangerous words: alone, only, always, never, all, none, extremely, best. One such word often kills an option.
+
+*Hence* = therefore: after it stands the author''s conclusion: the most important sentence of the text. Other signs: thus, so, therefore, consequently.
+
+And it is true: while we sleep, the brain moves the day''s learning into long-term memory. So in the last days before an exam: revise in the evening, then sleep, instead of a night of cramming.
+
+Words: *overlooked* = not noticed. *deprivation* = not having what one needs. *recall* = call back to mind. *counterproductive* = bringing the opposite of what one wants. *consistently shown* = again and again, always the same. *adequate* = enough.
+
+```remember
+Same direction: take the **milder** option.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-qGA6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), 'GA6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -116149,23 +122611,61 @@ Which one of the following statements is the CORRECT inference from the above pa
     VALUES (subj, tid, 'In the figure shown, each inside square is formed by joining the midpoints of the sides of the next larger square. The area of the smallest square (shaded)...', 'In the figure shown, each inside square is formed by joining the midpoints of the sides of the next larger square. The area of the smallest square (shaded) as shown, in cm² is:
 
 ![Square of side 10 cm with five more squares inside, each joining the midpoints of the one before. The smallest is shaded](fig:q-gate2021-qga7)
-', '**Idea used:** joining the midpoints gives a square with **half** of the area.
+', '**Answer: (C) 3.125.**
 
-1. Count the squares after the largest: 5 (the last one is shaded).
-2. $100 \to 50 \to 25 \to 12.5 \to 6.25 \to 3.125$.
+### The idea
+Fold the four corners of a sheet to the middle: a smaller square is left, and the four corners cover it exactly. So joining the midpoints gives **half** the area.
 
-**Answer: (C) 3.125.**
+### This question, step by step
+1. Large square: $10^2 = 100$.
+2. Five squares inside: halve five times: 50, 25, 12.5, 6.25, **3.125**: option **(C)**.
+
+### Why not the others
+- **(B) 6.25** halves four times, **(D)** six times. This is the main trap: count the squares carefully: the first one is not halved.
+
+As a power: $\dfrac{100}{2^5} = \dfrac{100}{32} = 3.125$ ✓.
+
+The sides: each time ÷ √2: 10, 7.07, 5, 3.54, 2.5, 1.77: $1.77^2 = 3.125$ ✓. Every **second** square has half the side and stands straight again: 10, 5, 2.5: so the 4th inner one has 6.25, the shaded one is the next, standing on its tip or not: compare with the figure ✓.
+
+Units: cm²: areas are halved, sides are not.
+
+The sum of all areas if it went on for ever: $100\times2 = 200$: like a geometric series: $\dfrac{1}{1 - \frac12}$.
+
+With triangles (joining midpoints): a **quarter** each time.
+
+```remember
+Midpoints: area **½** each time: count the steps.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2021-qGA7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the figure shown, each inside square is formed by joining the midpoints of the sides of the next larger square. The area of the smallest square (shaded)...'), stem_md = 'In the figure shown, each inside square is formed by joining the midpoints of the sides of the next larger square. The area of the smallest square (shaded) as shown, in cm² is:
 
 ![Square of side 10 cm with five more squares inside, each joining the midpoints of the one before. The smallest is shaded](fig:q-gate2021-qga7)
-', solution_md = '**Idea used:** joining the midpoints gives a square with **half** of the area.
+', solution_md = '**Answer: (C) 3.125.**
 
-1. Count the squares after the largest: 5 (the last one is shaded).
-2. $100 \to 50 \to 25 \to 12.5 \to 6.25 \to 3.125$.
+### The idea
+Fold the four corners of a sheet to the middle: a smaller square is left, and the four corners cover it exactly. So joining the midpoints gives **half** the area.
 
-**Answer: (C) 3.125.**
+### This question, step by step
+1. Large square: $10^2 = 100$.
+2. Five squares inside: halve five times: 50, 25, 12.5, 6.25, **3.125**: option **(C)**.
+
+### Why not the others
+- **(B) 6.25** halves four times, **(D)** six times. This is the main trap: count the squares carefully: the first one is not halved.
+
+As a power: $\dfrac{100}{2^5} = \dfrac{100}{32} = 3.125$ ✓.
+
+The sides: each time ÷ √2: 10, 7.07, 5, 3.54, 2.5, 1.77: $1.77^2 = 3.125$ ✓. Every **second** square has half the side and stands straight again: 10, 5, 2.5: so the 4th inner one has 6.25, the shaded one is the next, standing on its tip or not: compare with the figure ✓.
+
+Units: cm²: areas are halved, sides are not.
+
+The sum of all areas if it went on for ever: $100\times2 = 200$: like a geometric series: $\dfrac{1}{1 - \frac12}$.
+
+With triangles (joining midpoints): a **quarter** each time.
+
+```remember
+Midpoints: area **½** each time: count the steps.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-qGA7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), 'GA7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -116289,12 +122789,37 @@ Students always pass the exam in their second attempt.
 ![Year 1: 50 pass, 10 fail. Year 2: 60 pass, 5 fail. Year 3: 50 pass, 3 fail](fig:q-gate2021-qga9)
 
 The number of students who took the exam for the first time in the year 2 and the year 3 respectively, are ___________.
-', '**Idea used:** first timers = all students of that year − those who failed in the year before.
+', '**Answer: (D) 55 and 48.**
 
-1. Year 2: $60 + 5 = 65$ students. 10 of them are from year 1. First time: 55.
-2. Year 3: $50 + 3 = 53$ students. 5 of them are from year 2. First time: 48.
+### The idea
+In each year two kinds of students sit in the hall: new ones, and those who failed last year. So: new = all − last year''s failures.
 
-**Answer: (D) 55 and 48.**
+### This question, step by step
+1. Year 2: $60 + 5 = 65$ in total. 10 come from year 1: new: **55**.
+2. Year 3: $50 + 3 = 53$. 5 come from year 2: new: **48**.
+3. Option **(D)**.
+
+### Why not the others
+- **(A)** 65 and 53: all students. This is the main trap.
+- **(C)** 55 and 53: only the first one corrected. **(B)** only those who passed.
+
+Why is it so sure? The rules: who fails **must** come next year, and passes then. So nobody is missing and nobody comes a third time. Each sentence of the question is needed: check them off.
+
+A nice extra: how many of the new ones in year 2 passed at once? 60 passed, 10 of them were repeaters: 50 new: $\dfrac{50}{55} = 91\%$.
+
+A small table helps:
+
+| year | all | old | new |
+|---|---|---|---|
+| 1 | 60 | 0 | 60 |
+| 2 | 65 | 10 | 55 |
+| 3 | 53 | 5 | 48 |
+
+(For year 1 we do not know whether repeaters from an earlier year were there: so it is not asked.)
+
+```remember
+New = all − **failed the year before**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2021-qGA9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The number of students passing or failing in an exam for a particular subject are presented in the bar chart. Students who pass the exam cannot appear for...'), stem_md = 'The number of students passing or failing in an exam for a particular subject are presented in the bar chart. Students who pass the exam cannot appear for the exam again. Students who fail the exam in the first attempt must appear for the exam in the following year.
@@ -116303,12 +122828,37 @@ Students always pass the exam in their second attempt.
 ![Year 1: 50 pass, 10 fail. Year 2: 60 pass, 5 fail. Year 3: 50 pass, 3 fail](fig:q-gate2021-qga9)
 
 The number of students who took the exam for the first time in the year 2 and the year 3 respectively, are ___________.
-', solution_md = '**Idea used:** first timers = all students of that year − those who failed in the year before.
+', solution_md = '**Answer: (D) 55 and 48.**
 
-1. Year 2: $60 + 5 = 65$ students. 10 of them are from year 1. First time: 55.
-2. Year 3: $50 + 3 = 53$ students. 5 of them are from year 2. First time: 48.
+### The idea
+In each year two kinds of students sit in the hall: new ones, and those who failed last year. So: new = all − last year''s failures.
 
-**Answer: (D) 55 and 48.**
+### This question, step by step
+1. Year 2: $60 + 5 = 65$ in total. 10 come from year 1: new: **55**.
+2. Year 3: $50 + 3 = 53$. 5 come from year 2: new: **48**.
+3. Option **(D)**.
+
+### Why not the others
+- **(A)** 65 and 53: all students. This is the main trap.
+- **(C)** 55 and 53: only the first one corrected. **(B)** only those who passed.
+
+Why is it so sure? The rules: who fails **must** come next year, and passes then. So nobody is missing and nobody comes a third time. Each sentence of the question is needed: check them off.
+
+A nice extra: how many of the new ones in year 2 passed at once? 60 passed, 10 of them were repeaters: 50 new: $\dfrac{50}{55} = 91\%$.
+
+A small table helps:
+
+| year | all | old | new |
+|---|---|---|---|
+| 1 | 60 | 0 | 60 |
+| 2 | 65 | 10 | 55 |
+| 3 | 53 | 5 | 48 |
+
+(For year 1 we do not know whether repeaters from an earlier year were there: so it is not asked.)
+
+```remember
+New = all − **failed the year before**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-qGA9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), 'GA9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -116363,32 +122913,68 @@ The number of students who took the exam for the first time in the year 2 and th
 parked next to each other. R is parked to the immediate right of V. T is parked to the left of U.
 
 Based on the above statements, the only INCORRECT option given below is:
-', '**Idea used:** build one block from the rules.
+', '**Answer: (A) There are two cars parked in between Q and V.**
 
-1. R is directly right of V: V R.
-2. S is next to V. The right side is taken, so: S V R.
-3. Q is next to S: Q S V R.
-4. (A) Between Q and V there is only one car, S. "Two cars" is always **wrong**.
-5. (B) Q and R have S and V between them: right. (C) Between S and R there is only V: right.
-6. (D) The other parts are T U and P, and P may not stand next to Q. P can be at the end, for example Q S V R T U P. So (D) is possible (it is not forced: Q S V R P T U is also allowed).
+### The idea
+Glue the neighbours together to one block. Then try each option on it.
 
-**Answer: (A).**
+### This question, step by step
+1. R right of V: V R. S is also next to V: the right side is taken: **S V R**.
+2. Q next to S: **Q S V R**: a fixed block.
+3. T left of U, neighbours: **T U**. P is left; not beside Q.
+4. (A) "two cars between Q and V": there is only S: one: always **wrong**. Option **(A)**.
+
+### Why not the others
+- **(B)** Q and R: S and V lie between: true ✓. **(C)** between S and R only V ✓.
+- **(D)** P at the end: possible: Q S V R T U P ✓, but not in each case (Q S V R P T U). This is the main trap: *possible* or *always*? As (A) is certainly wrong, (D) must pass here.
+
+All orders: three pieces: [QSVR], [TU], [P]: 6 orders, without those where P stands directly left of Q:
+
+- QSVR TU P, QSVR P TU, TU QSVR P, P TU QSVR: 4. (TU P QSVR and P QSVR TU: forbidden.)
+
+In 3 of 4 P is at an end.
+
+Note *immediate right* (directly) and *to the left* (somewhere): here T and U are neighbours by another rule.
+
+INCORRECT: draw a circle round it.
+
+```remember
+Build the **block**, then test.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2021-qGA10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Seven cars P, Q, R, S, T, U and V are parked in a row not necessarily in that order. The cars T and U should be parked next to each other. The cars S and V...'), stem_md = 'Seven cars P, Q, R, S, T, U and V are parked in a row not necessarily in that order. The cars T and U should be parked next to each other. The cars S and V also should be parked next to each other, whereas P and Q cannot be parked next to each other. Q and S must be
 parked next to each other. R is parked to the immediate right of V. T is parked to the left of U.
 
 Based on the above statements, the only INCORRECT option given below is:
-', solution_md = '**Idea used:** build one block from the rules.
+', solution_md = '**Answer: (A) There are two cars parked in between Q and V.**
 
-1. R is directly right of V: V R.
-2. S is next to V. The right side is taken, so: S V R.
-3. Q is next to S: Q S V R.
-4. (A) Between Q and V there is only one car, S. "Two cars" is always **wrong**.
-5. (B) Q and R have S and V between them: right. (C) Between S and R there is only V: right.
-6. (D) The other parts are T U and P, and P may not stand next to Q. P can be at the end, for example Q S V R T U P. So (D) is possible (it is not forced: Q S V R P T U is also allowed).
+### The idea
+Glue the neighbours together to one block. Then try each option on it.
 
-**Answer: (A).**
+### This question, step by step
+1. R right of V: V R. S is also next to V: the right side is taken: **S V R**.
+2. Q next to S: **Q S V R**: a fixed block.
+3. T left of U, neighbours: **T U**. P is left; not beside Q.
+4. (A) "two cars between Q and V": there is only S: one: always **wrong**. Option **(A)**.
+
+### Why not the others
+- **(B)** Q and R: S and V lie between: true ✓. **(C)** between S and R only V ✓.
+- **(D)** P at the end: possible: Q S V R T U P ✓, but not in each case (Q S V R P T U). This is the main trap: *possible* or *always*? As (A) is certainly wrong, (D) must pass here.
+
+All orders: three pieces: [QSVR], [TU], [P]: 6 orders, without those where P stands directly left of Q:
+
+- QSVR TU P, QSVR P TU, TU QSVR P, P TU QSVR: 4. (TU P QSVR and P QSVR TU: forbidden.)
+
+In 3 of 4 P is at an end.
+
+Note *immediate right* (directly) and *to the left* (somewhere): here T and U are neighbours by another rule.
+
+INCORRECT: draw a circle round it.
+
+```remember
+Build the **block**, then test.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2021-qGA10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2021'), 'GA10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -118010,21 +124596,101 @@ A series reactor would need x = 0.4 for the same supply current. The torque woul
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'As you grow older, an injury to your may take longer to .', 'As you grow older, an injury to your __________ may take longer to _________.
-', '**Idea used:** two words with the same sound. *Heel* = back part of the foot. *Heal* = to become healthy again.
+', '**Answer: (D) heel / heal.**
 
-1. An injury to a part of the body: **heel**.
-2. It takes longer to become healthy: **heal**.
+### The idea
+- **heel**: the back part of the foot (noun)
+- **heal**: get healthy again (verb)
 
-**Answer: (D) heel / heal.**
+### This question, step by step
+1. "an injury to your ___": a part of the body: **heel**.
+2. "may take longer to ___": get well: **heal**.
+3. Option **(D)**.
+
+### Why not the others
+- **(B)** exchanged: the main trap.
+- **(A)** and **(C)** the same word twice.
+
+A help: h**eal** is inside h**eal**th. h**ee**l looks like f**ee**t.
+
+Grammar: after *your* a noun; after *to* a verb ✓.
+
+Pairs with *ea* and *ee*:
+
+| ea | ee |
+|---|---|
+| heal | heel |
+| meat | meet |
+| steal | steel |
+| weak | week |
+| peace | piece (ie) |
+| sea | see |
+| read | reed |
+
+Phrases:
+
+- *Achilles heel*: the one weak spot: the hero Achilles could be wounded only there. "Fielding is the team''s Achilles heel."
+- *head over heels* in love
+- *down at heel*: poor, shabby
+- *on the heels of*: right after
+- "Time heals all wounds."
+
+Why does it take longer when older? The body builds new cells more slowly.
+
+*As you grow older*: *as* = while.
+
+```remember
+**heal** → **heal**th. h**ee**l → f**ee**t.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2022-q1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'As you grow older, an injury to your may take longer to .'), stem_md = 'As you grow older, an injury to your __________ may take longer to _________.
-', solution_md = '**Idea used:** two words with the same sound. *Heel* = back part of the foot. *Heal* = to become healthy again.
+', solution_md = '**Answer: (D) heel / heal.**
 
-1. An injury to a part of the body: **heel**.
-2. It takes longer to become healthy: **heal**.
+### The idea
+- **heel**: the back part of the foot (noun)
+- **heal**: get healthy again (verb)
 
-**Answer: (D) heel / heal.**
+### This question, step by step
+1. "an injury to your ___": a part of the body: **heel**.
+2. "may take longer to ___": get well: **heal**.
+3. Option **(D)**.
+
+### Why not the others
+- **(B)** exchanged: the main trap.
+- **(A)** and **(C)** the same word twice.
+
+A help: h**eal** is inside h**eal**th. h**ee**l looks like f**ee**t.
+
+Grammar: after *your* a noun; after *to* a verb ✓.
+
+Pairs with *ea* and *ee*:
+
+| ea | ee |
+|---|---|
+| heal | heel |
+| meat | meet |
+| steal | steel |
+| weak | week |
+| peace | piece (ie) |
+| sea | see |
+| read | reed |
+
+Phrases:
+
+- *Achilles heel*: the one weak spot: the hero Achilles could be wounded only there. "Fielding is the team''s Achilles heel."
+- *head over heels* in love
+- *down at heel*: poor, shabby
+- *on the heels of*: right after
+- "Time heals all wounds."
+
+Why does it take longer when older? The body builds new cells more slowly.
+
+*As you grow older*: *as* = while.
+
+```remember
+**heal** → **heal**th. h**ee**l → f**ee**t.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -118144,23 +124810,73 @@ Same **time** → distances in the ratio of speeds. Same **distance** → times 
     VALUES (subj, tid, 'Three bells P, Q, and R are rung periodically in a school. P is rung every 20 minutes; Q is rung every 30 minutes and R is rung every 50 minutes. If all the...', 'Three bells P, Q, and R are rung periodically in a school. P is rung every 20 minutes; Q is rung every 30 minutes and R is rung every 50 minutes.
 
 If all the three bells are rung at 12:00 PM, when will the three bells ring together again the next time?
-', '**Idea used:** they ring together after the LCM of the three times.
+', '**Answer: (A) 5:00 PM.**
 
-1. LCM of 20, 30, 50 = 300 minutes.
-2. 300 minutes = 5 hours. Time: 5:00 PM.
+### The idea
+When do they ring together again? After a time that is a multiple of 20, of 30 **and** of 50: the smallest such number: the **LCM**.
 
-**Answer: (A) 5:00 PM.**
+### This question, step by step
+1. $20 = 2^2\cdot5$, $30 = 2\cdot3\cdot5$, $50 = 2\cdot5^2$.
+2. LCM: $2^2\cdot3\cdot5^2 = 300$ minutes = 5 h.
+3. 12:00 + 5 h = **5:00 PM**, option **(A)**.
+
+### Why not the others
+- **(C) 6:00**: 360 min: not divisible by 50. **(B)** and **(D)** no. The main trap: taking the product or adding (20 + 30 + 50 = 100 min).
+
+The quick way: take out 10: LCM of 2, 3, 5 = 30: × 10 = 300 ✓.
+
+With the options: 300 ÷ 50 = 6 ✓, 330 ÷ 50 ✗, 360 ✗, 390 ✗: only the largest bell must be tested!
+
+How often did each ring until then? 15, 10, 6 times.
+
+LCM or HCF?
+
+- "together again", "smallest number divisible by": **LCM**
+- "largest piece that divides all", "greatest number of equal groups": **HCF** (here 10)
+
+For two numbers: LCM × HCF = product.
+
+It is the same with periods of signals: sin with 20 ms and sin with 30 ms: together 60 ms ✓: the fundamental period of a sum.
+
+```remember
+Together again: **LCM**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2022-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Three bells P, Q, and R are rung periodically in a school. P is rung every 20 minutes; Q is rung every 30 minutes and R is rung every 50 minutes. If all the...'), stem_md = 'Three bells P, Q, and R are rung periodically in a school. P is rung every 20 minutes; Q is rung every 30 minutes and R is rung every 50 minutes.
 
 If all the three bells are rung at 12:00 PM, when will the three bells ring together again the next time?
-', solution_md = '**Idea used:** they ring together after the LCM of the three times.
+', solution_md = '**Answer: (A) 5:00 PM.**
 
-1. LCM of 20, 30, 50 = 300 minutes.
-2. 300 minutes = 5 hours. Time: 5:00 PM.
+### The idea
+When do they ring together again? After a time that is a multiple of 20, of 30 **and** of 50: the smallest such number: the **LCM**.
 
-**Answer: (A) 5:00 PM.**
+### This question, step by step
+1. $20 = 2^2\cdot5$, $30 = 2\cdot3\cdot5$, $50 = 2\cdot5^2$.
+2. LCM: $2^2\cdot3\cdot5^2 = 300$ minutes = 5 h.
+3. 12:00 + 5 h = **5:00 PM**, option **(A)**.
+
+### Why not the others
+- **(C) 6:00**: 360 min: not divisible by 50. **(B)** and **(D)** no. The main trap: taking the product or adding (20 + 30 + 50 = 100 min).
+
+The quick way: take out 10: LCM of 2, 3, 5 = 30: × 10 = 300 ✓.
+
+With the options: 300 ÷ 50 = 6 ✓, 330 ÷ 50 ✗, 360 ✗, 390 ✗: only the largest bell must be tested!
+
+How often did each ring until then? 15, 10, 6 times.
+
+LCM or HCF?
+
+- "together again", "smallest number divisible by": **LCM**
+- "largest piece that divides all", "greatest number of equal groups": **HCF** (here 10)
+
+For two numbers: LCM × HCF = product.
+
+It is the same with periods of signals: sin with 20 ms and sin with 30 ms: together 60 ms ✓: the fundamental period of a sum.
+
+```remember
+Together again: **LCM**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -118198,14 +124914,42 @@ Conclusion III: All cups are bottles.
 Conclusion IV: All knives are cups.
 
 Which one of the following options can be logically inferred?
-', '**Idea used:** draw circles: the circle "cups" is inside "knives". The circle "bottles" cuts "cups".
+', '**Answer: (A) Only conclusion I and conclusion II are correct.**
 
-1. I: the bottles that are cups are also knives. True.
-2. II: all cups are knives, so some knives are cups. True.
-3. III: only *some* bottles are cups. "All cups are bottles" does not follow.
-4. IV: "All cups are knives" cannot be turned around. Does not follow.
+### The idea
+Draw circles. "All cups are knives": the cup circle lies **inside** the knife circle. "Some bottles are cups": the bottle circle cuts into the cup circle.
 
-**Answer: (A).**
+### This question, step by step
+1. I: the bottles that are cups lie inside knives too: some bottles are knives ✓ sure.
+2. II: the cups lie inside the knives: so some knives are cups ✓ sure.
+3. III: all cups are bottles: only *some* were given ✗.
+4. IV: all knives are cups: "all" cannot be turned round ✗.
+5. **I and II**, option **(A)**.
+
+### Why not the others
+- **(C)** has IV: the main trap: "All cups are knives" → "All knives are cups": as with "All dogs are animals".
+- **(B)**, **(D)** have III.
+
+What may be turned round?
+
+| given | turned round |
+|---|---|
+| All A are B | only: **some** B are A |
+| Some A are B | some B are A ✓ |
+| No A is B | no B is A ✓ |
+| Some A are not B | nothing |
+
+And two *some* in a row give nothing: "Some A are B, some B are C": A and C unknown.
+
+*Some* + *all* → *some* ✓ (I).
+
+Forget that cups are no knives: the words are only names for circles.
+
+A conclusion is only right if it holds in **every** possible drawing.
+
+```remember
+"All" backwards is only **"some"**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2022-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Given below are two statements and four conclusions drawn based on the statements. Statement 1: Some bottles are cups. Statement 2: All cups are knives....'), stem_md = 'Given below are two statements and four conclusions drawn based on the statements.
@@ -118223,14 +124967,42 @@ Conclusion III: All cups are bottles.
 Conclusion IV: All knives are cups.
 
 Which one of the following options can be logically inferred?
-', solution_md = '**Idea used:** draw circles: the circle "cups" is inside "knives". The circle "bottles" cuts "cups".
+', solution_md = '**Answer: (A) Only conclusion I and conclusion II are correct.**
 
-1. I: the bottles that are cups are also knives. True.
-2. II: all cups are knives, so some knives are cups. True.
-3. III: only *some* bottles are cups. "All cups are bottles" does not follow.
-4. IV: "All cups are knives" cannot be turned around. Does not follow.
+### The idea
+Draw circles. "All cups are knives": the cup circle lies **inside** the knife circle. "Some bottles are cups": the bottle circle cuts into the cup circle.
 
-**Answer: (A).**
+### This question, step by step
+1. I: the bottles that are cups lie inside knives too: some bottles are knives ✓ sure.
+2. II: the cups lie inside the knives: so some knives are cups ✓ sure.
+3. III: all cups are bottles: only *some* were given ✗.
+4. IV: all knives are cups: "all" cannot be turned round ✗.
+5. **I and II**, option **(A)**.
+
+### Why not the others
+- **(C)** has IV: the main trap: "All cups are knives" → "All knives are cups": as with "All dogs are animals".
+- **(B)**, **(D)** have III.
+
+What may be turned round?
+
+| given | turned round |
+|---|---|
+| All A are B | only: **some** B are A |
+| Some A are B | some B are A ✓ |
+| No A is B | no B is A ✓ |
+| Some A are not B | nothing |
+
+And two *some* in a row give nothing: "Some A are B, some B are C": A and C unknown.
+
+*Some* + *all* → *some* ✓ (I).
+
+Forget that cups are no knives: the words are only names for circles.
+
+A conclusion is only right if it holds in **every** possible drawing.
+
+```remember
+"All" backwards is only **"some"**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -118258,13 +125030,31 @@ Which one of the following options can be logically inferred?
 What is the probability that the disc **DOES NOT** retain the same front and rear views after the flipping operation?
 
 ![Front and rear view of the disc. Both show the same picture: left sector with vertical lines, right sector and bottom sector with horizontal lines. Axis 1-1 is vertical, 2-2 and 3-3 are slanted](fig:q-gate2022-q5)
-', '**Idea used:** flipping about the vertical axis shows exactly the rear view. Flipping about another axis shows the rear view turned by some angle.
+', '**Answer: (C) $\frac{2}{3}$.**
 
-1. **Axis 1-1 (vertical):** the rear side comes to the front, as in the rear view picture. This picture is the same as the front view. So nothing changes.
-2. **Axis 2-2 or 3-3 (slanted):** the rear picture comes to the front but turned by 90°. The bottom sector goes to a side. The view changes.
-3. 2 of the 3 axes change the view: $\dfrac{2}{3}$.
+### The idea
+Flipping a disc = turning it over like a pancake. What was behind comes to the front. The axis decides how it lies then.
 
-**Answer: (C).**
+### This question, step by step
+1. The picture "rear view" is what one sees after turning it about the **vertical** axis. It is the same as the front: so axis 1-1 changes nothing.
+2. About a slanted axis the same rear picture comes to the front, but turned: the bottom sector goes to a side. The view changes.
+3. Two of three axes change it: $\dfrac23$, option **(C)**.
+
+### Why not the others
+- **(B)** $\dfrac13$ is the chance that it **does** stay the same. This is the main trap: "DOES NOT".
+- **(A)** and **(D)** all or none.
+
+Why does another axis give a turned picture? Two flips one after the other about two axes with the angle θ between them = a rotation by 2θ. With 45° between the axes: 90°. So: flip about 2-2 = flip about 1-1, then turn by 90°.
+
+You can try it with a coin or a slice of paper with one marked sector.
+
+If the pattern had been the same in all sectors, nothing would change with any axis: probability 0.
+
+"Uniformly at random": each axis has the chance $\dfrac13$.
+
+```remember
+Count the cases that change: **2 of 3**. Read the NOT.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2022-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure below shows the front and rear view of a disc, which is shaded with identical patterns. The disc is flipped once with respect to any one of the...'), stem_md = 'The figure below shows the front and rear view of a disc, which is shaded with identical patterns. The disc is flipped once with respect to any one of the fixed axes 1-1, 2-2 or 3-3 chosen uniformly at random.
@@ -118272,13 +125062,31 @@ What is the probability that the disc **DOES NOT** retain the same front and rea
 What is the probability that the disc **DOES NOT** retain the same front and rear views after the flipping operation?
 
 ![Front and rear view of the disc. Both show the same picture: left sector with vertical lines, right sector and bottom sector with horizontal lines. Axis 1-1 is vertical, 2-2 and 3-3 are slanted](fig:q-gate2022-q5)
-', solution_md = '**Idea used:** flipping about the vertical axis shows exactly the rear view. Flipping about another axis shows the rear view turned by some angle.
+', solution_md = '**Answer: (C) $\frac{2}{3}$.**
 
-1. **Axis 1-1 (vertical):** the rear side comes to the front, as in the rear view picture. This picture is the same as the front view. So nothing changes.
-2. **Axis 2-2 or 3-3 (slanted):** the rear picture comes to the front but turned by 90°. The bottom sector goes to a side. The view changes.
-3. 2 of the 3 axes change the view: $\dfrac{2}{3}$.
+### The idea
+Flipping a disc = turning it over like a pancake. What was behind comes to the front. The axis decides how it lies then.
 
-**Answer: (C).**
+### This question, step by step
+1. The picture "rear view" is what one sees after turning it about the **vertical** axis. It is the same as the front: so axis 1-1 changes nothing.
+2. About a slanted axis the same rear picture comes to the front, but turned: the bottom sector goes to a side. The view changes.
+3. Two of three axes change it: $\dfrac23$, option **(C)**.
+
+### Why not the others
+- **(B)** $\dfrac13$ is the chance that it **does** stay the same. This is the main trap: "DOES NOT".
+- **(A)** and **(D)** all or none.
+
+Why does another axis give a turned picture? Two flips one after the other about two axes with the angle θ between them = a rotation by 2θ. With 45° between the axes: 90°. So: flip about 2-2 = flip about 1-1, then turn by 90°.
+
+You can try it with a coin or a slice of paper with one marked sector.
+
+If the pattern had been the same in all sectors, nothing would change with any axis: probability 0.
+
+"Uniformly at random": each axis has the chance $\dfrac13$.
+
+```remember
+Count the cases that change: **2 of 3**. Read the NOT.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -118362,28 +125170,84 @@ What is the probability that the disc **DOES NOT** retain the same front and rea
 rejected.
 
 Which one of the following is the CORRECT logical inference based on the information in the above passage?
-', '**Idea used:** make two lists from the passage.
+', '**Answer: (C) Humans engage in altruism due to group identification but not empathy.**
 
-1. **Reasons that are true:** social bonding, familiarity, belonging to a group.
-2. **Reasons that are rejected:** empathy, guilt.
-3. (A) uses guilt, (B) and (D) use empathy: rejected.
-4. (C) group identification (true), not empathy (rejected). Fits.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (C).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+Make two lists: what the text accepts and what it rejects.
+
+### This question, step by step
+| accepted | rejected |
+|---|---|
+| social bonding | empathy |
+| familiarity | guilt |
+| belonging to a group | |
+
+Now each option needs its "due to" from the left and its "but not" from the right:
+1. (C): group identification (left) ✓, not empathy (right) ✓: **(C)**.
+
+### Why not the others
+- **(A)** due to guilt ✗, **(B)** and **(D)** due to empathy ✗.
+- The main trap: one''s own opinion: "Of course we help out of pity!" The text says that this has been rejected: and only the text counts.
+
+With the table each option takes three seconds.
+
+*may be attributed to* = may be explained by: *attribute A to B*: B is the cause: "He attributed his success to his mother."
+
+*The notion … has now been rejected*: the important verb comes at the very end of the sentence: whoever stops reading before it, gets the opposite!
+
+Words: *altruism* = caring for others without own gain (Latin *alter* = the other); the opposite: egoism, selfishness. *empathy* = feeling what the other feels; *sympathy* = being sorry for him. *guilt* = the bad feeling of having done wrong. *bonding* = growing together.
+
+```remember
+Two lists: **accepted | rejected**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2022-q6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Altruism is the human concern for the wellbeing of others. Altruism has been shown to be motivated more by social bonding, familiarity and identification of...'), stem_md = 'Altruism is the human concern for the wellbeing of others. Altruism has been shown to be motivated more by social bonding, familiarity and identification of belongingness to a group. The notion that altruism may be attributed to empathy or guilt has now been
 rejected.
 
 Which one of the following is the CORRECT logical inference based on the information in the above passage?
-', solution_md = '**Idea used:** make two lists from the passage.
+', solution_md = '**Answer: (C) Humans engage in altruism due to group identification but not empathy.**
 
-1. **Reasons that are true:** social bonding, familiarity, belonging to a group.
-2. **Reasons that are rejected:** empathy, guilt.
-3. (A) uses guilt, (B) and (D) use empathy: rejected.
-4. (C) group identification (true), not empathy (rejected). Fits.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (C).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+Make two lists: what the text accepts and what it rejects.
+
+### This question, step by step
+| accepted | rejected |
+|---|---|
+| social bonding | empathy |
+| familiarity | guilt |
+| belonging to a group | |
+
+Now each option needs its "due to" from the left and its "but not" from the right:
+1. (C): group identification (left) ✓, not empathy (right) ✓: **(C)**.
+
+### Why not the others
+- **(A)** due to guilt ✗, **(B)** and **(D)** due to empathy ✗.
+- The main trap: one''s own opinion: "Of course we help out of pity!" The text says that this has been rejected: and only the text counts.
+
+With the table each option takes three seconds.
+
+*may be attributed to* = may be explained by: *attribute A to B*: B is the cause: "He attributed his success to his mother."
+
+*The notion … has now been rejected*: the important verb comes at the very end of the sentence: whoever stops reading before it, gets the opposite!
+
+Words: *altruism* = caring for others without own gain (Latin *alter* = the other); the opposite: egoism, selfishness. *empathy* = feeling what the other feels; *sympathy* = being sorry for him. *guilt* = the bad feeling of having done wrong. *bonding* = growing together.
+
+```remember
+Two lists: **accepted | rejected**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -118497,29 +125361,65 @@ Counting: 36 cases. Good: the first has 3 possibilities, the second 3: $9$. $\df
     VALUES (subj, tid, 'The price of an item is 10% cheaper in an online store S compared to the price at another online store M. Store S charges ₹ 150 for delivery. There are no...', 'The price of an item is 10% cheaper in an online store S compared to the price at another online store M. Store S charges ₹ 150 for delivery. There are no delivery charges for orders from the store M. A person bought the item from the store S and saved ₹ 100.
 
 What is the price of the item at the online store S (in ₹) if there are no other charges than what is described above?
-', '**Idea used:** saving = discount − delivery charge.
+', '**Answer: (B) 2250.**
 
-1. Discount $= 100 + 150 = 250$.
-2. This is 10% of the price at M. So M: ₹ 2500.
-3. Price at S: $2500 - 250 = 2250$.
+### The idea
+He saves 100 although he pays 150 for delivery. So the item itself must be 250 cheaper.
 
-**Trap:** (A) 2500 is the price at store M.
+### This question, step by step
+1. Discount: $100 + 150 = 250$.
+2. That is 10% of the price at M: M = 2500.
+3. Price at S: $2500 - 250 = $ **2250**, option **(B)**.
 
-**Answer: (B) 2250.**
+### Why not the others
+- **(A) 2500** the price at **M**. This is the main trap: read which store is asked.
+- **(D) 1500** takes 150 as the 10%. **(C)** no.
+
+With an equation: $M - (0.9M + 150) = 100$: $0.1M = 250$ ✓.
+
+With the options: 2250 is 90% of 2500. He pays $2250 + 150 = 2400$: 100 less than 2500 ✓. Trying the options takes 10 seconds: for each: ÷ 0.9, then compare.
+
+(1500: M = 1667: he pays 1650: saves 17 ✗.)
+
+When is S worth it at all? If 10% is more than 150: above 1500 rupees. Below that M is cheaper. (That is where option (D) comes from.) Useful in real life: free delivery is often worth more than a discount.
+
+"10% cheaper than M" means: of M''s price. Turned round M is 11.1% dearer than S.
+
+```remember
+Saving = discount **− delivery**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The price of an item is 10% cheaper in an online store S compared to the price at another online store M. Store S charges ₹ 150 for delivery. There are no...'), stem_md = 'The price of an item is 10% cheaper in an online store S compared to the price at another online store M. Store S charges ₹ 150 for delivery. There are no delivery charges for orders from the store M. A person bought the item from the store S and saved ₹ 100.
 
 What is the price of the item at the online store S (in ₹) if there are no other charges than what is described above?
-', solution_md = '**Idea used:** saving = discount − delivery charge.
+', solution_md = '**Answer: (B) 2250.**
 
-1. Discount $= 100 + 150 = 250$.
-2. This is 10% of the price at M. So M: ₹ 2500.
-3. Price at S: $2500 - 250 = 2250$.
+### The idea
+He saves 100 although he pays 150 for delivery. So the item itself must be 250 cheaper.
 
-**Trap:** (A) 2500 is the price at store M.
+### This question, step by step
+1. Discount: $100 + 150 = 250$.
+2. That is 10% of the price at M: M = 2500.
+3. Price at S: $2500 - 250 = $ **2250**, option **(B)**.
 
-**Answer: (B) 2250.**
+### Why not the others
+- **(A) 2500** the price at **M**. This is the main trap: read which store is asked.
+- **(D) 1500** takes 150 as the 10%. **(C)** no.
+
+With an equation: $M - (0.9M + 150) = 100$: $0.1M = 250$ ✓.
+
+With the options: 2250 is 90% of 2500. He pays $2250 + 150 = 2400$: 100 less than 2500 ✓. Trying the options takes 10 seconds: for each: ÷ 0.9, then compare.
+
+(1500: M = 1667: he pays 1650: saves 17 ✗.)
+
+When is S worth it at all? If 10% is more than 150: above 1500 rupees. Below that M is cheaper. (That is where option (D) comes from.) Useful in real life: free delivery is often worth more than a discount.
+
+"10% cheaper than M" means: of M''s price. Turned round M is 11.1% dearer than S.
+
+```remember
+Saving = discount **− delivery**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -118551,17 +125451,27 @@ Consider the following statements:
 - The line segment joining R and U is parallel to the line segment joining T and Q.
 
 Based on the above statements, which one of the following options is CORRECT?
-', '**Idea used:** a hexagon has three kinds of lines: side, short diagonal, long diagonal. Number the corners 1 to 6 in order.
+', '**Answer: (A) The line segment joining R and T is parallel to the line segment joining Q and S.**
 
-1. RS is longer than PQ and at a right angle to it. A long diagonal is at a right angle to a **short** diagonal. So RS is a long diagonal and PQ is a short diagonal.
-2. Take R = 1 and S = 4. The short diagonals at a right angle to it are 2-6 and 3-5.
-3. The other corners are for T and U. RU must be parallel to TQ.
-4. Try Q = 3, P = 5. Left: 2 and 6. If U = 6 and T = 2: RU is the side 1-6, TQ is the side 2-3. They are not parallel (1-6 is parallel to 3-4). If U = 2 and T = 6: RU is the side 1-2, TQ is the long diagonal 6-3. A long diagonal 3-6 **is** parallel to the side 1-2. This works.
-5. So: R 1, U 2, Q 3, S 4, P 5, T 6.
-6. (A) RT is the side 1-6 and QS is the side 3-4: opposite sides, parallel. Correct.
-7. (With Q = 2 or 6 the third statement cannot hold. Q = 5 gives the mirror image of this order.)
+### The idea
+In a regular hexagon there are three kinds of lines between corners: side (1), short diagonal (√3), long diagonal (2). Number the corners 1 to 6.
 
-**Answer: (A).**
+### This question, step by step
+1. RS is at right angles to PQ and longer. A long diagonal is at right angles to **short** ones: so RS long, PQ short: R = 1, S = 4; PQ is 2-6 or 3-5.
+2. RU parallel to TQ. Try P = 5, Q = 3: left 2 and 6: U = 2, T = 6: RU = 1-2, TQ = 6-3: a side and the long diagonal parallel to it ✓.
+3. So in order: R, U, Q, S, P, T.
+4. (A): RT = 6-1, QS = 3-4: opposite sides: **parallel** ✓. Option **(A)**.
+
+### Why not the others
+- **(B)** TQ = 6-3, PU = 5-2: they cross. **(C)** RP = 1-5, UQ = 2-3: not at right angles. **(D)** QS = 3-4 and RP = 1-5: not at right angles either. The main trap: drawing the hexagon badly: draw it with one side at the bottom.
+
+Lines and their parallels: side 1-2 ∥ 3-6 ∥ 4-5. Rule: two lines are parallel if the **sums** of their corner numbers are equal (counted in sixes): 1+2 = 3, 3+6 = 9 = 3 ✓, 4+5 = 9 = 3 ✓. And 6+1 = 7 = 1, 3+4 = 7 = 1 ✓: so (A) in one second.
+
+At right angles: the sums differ by 3: 1+4 = 5, 3+5 = 8 = 2 ✓.
+
+```remember
+Hexagon: equal **sums of numbers** = parallel.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2022-q9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The letters P, Q, R, S, T and U are to be placed one per vertex on a regular convex hexagon, but not necessarily in the same order. Consider the following...'), stem_md = 'The letters P, Q, R, S, T and U are to be placed one per vertex on a regular convex hexagon, but not necessarily in the same order.
@@ -118573,17 +125483,27 @@ Consider the following statements:
 - The line segment joining R and U is parallel to the line segment joining T and Q.
 
 Based on the above statements, which one of the following options is CORRECT?
-', solution_md = '**Idea used:** a hexagon has three kinds of lines: side, short diagonal, long diagonal. Number the corners 1 to 6 in order.
+', solution_md = '**Answer: (A) The line segment joining R and T is parallel to the line segment joining Q and S.**
 
-1. RS is longer than PQ and at a right angle to it. A long diagonal is at a right angle to a **short** diagonal. So RS is a long diagonal and PQ is a short diagonal.
-2. Take R = 1 and S = 4. The short diagonals at a right angle to it are 2-6 and 3-5.
-3. The other corners are for T and U. RU must be parallel to TQ.
-4. Try Q = 3, P = 5. Left: 2 and 6. If U = 6 and T = 2: RU is the side 1-6, TQ is the side 2-3. They are not parallel (1-6 is parallel to 3-4). If U = 2 and T = 6: RU is the side 1-2, TQ is the long diagonal 6-3. A long diagonal 3-6 **is** parallel to the side 1-2. This works.
-5. So: R 1, U 2, Q 3, S 4, P 5, T 6.
-6. (A) RT is the side 1-6 and QS is the side 3-4: opposite sides, parallel. Correct.
-7. (With Q = 2 or 6 the third statement cannot hold. Q = 5 gives the mirror image of this order.)
+### The idea
+In a regular hexagon there are three kinds of lines between corners: side (1), short diagonal (√3), long diagonal (2). Number the corners 1 to 6.
 
-**Answer: (A).**
+### This question, step by step
+1. RS is at right angles to PQ and longer. A long diagonal is at right angles to **short** ones: so RS long, PQ short: R = 1, S = 4; PQ is 2-6 or 3-5.
+2. RU parallel to TQ. Try P = 5, Q = 3: left 2 and 6: U = 2, T = 6: RU = 1-2, TQ = 6-3: a side and the long diagonal parallel to it ✓.
+3. So in order: R, U, Q, S, P, T.
+4. (A): RT = 6-1, QS = 3-4: opposite sides: **parallel** ✓. Option **(A)**.
+
+### Why not the others
+- **(B)** TQ = 6-3, PU = 5-2: they cross. **(C)** RP = 1-5, UQ = 2-3: not at right angles. **(D)** QS = 3-4 and RP = 1-5: not at right angles either. The main trap: drawing the hexagon badly: draw it with one side at the bottom.
+
+Lines and their parallels: side 1-2 ∥ 3-6 ∥ 4-5. Rule: two lines are parallel if the **sums** of their corner numbers are equal (counted in sixes): 1+2 = 3, 3+6 = 9 = 3 ✓, 4+5 = 9 = 3 ✓. And 6+1 = 7 = 1, 3+4 = 7 = 1 ✓: so (A) in one second.
+
+At right angles: the sums differ by 3: 1+4 = 5, 3+5 = 8 = 2 ✓.
+
+```remember
+Hexagon: equal **sums of numbers** = parallel.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -118613,13 +125533,32 @@ Which one of the following is a part of a possible trajectory of the ant during 
 ![Grid of 4 by 4 squares with P at the bottom left corner](fig:q-gate2022-q10)
 
 ![Four paths starting at P](fig:q-gate2022-q10-2)
-', '**Idea used:** the distance to the top-right corner must get smaller at every moment. So the ant may only go **right** or **up**.
+', '**Answer: (C) (C).**
 
-1. (A) and (B) have a part that goes down at the end, and two lines leaving P.
-2. (D) is a closed square: the ant would come back.
-3. (C) goes up, right, up, right. Always allowed.
+### The idea
+"The distance to the corner **strictly decreases**": at every single moment the ant must come nearer. So on the grid only two moves are allowed: **right** and **up**.
 
-**Answer: (C).**
+### This question, step by step
+1. Look in each picture for a piece that goes left or down: if there is one, it is out.
+2. (A) and (B): a piece goes down. (D): a closed square: it comes back.
+3. (C): up, right, up, right ✓: option **(C)**.
+
+### Why not the others
+- The main trap: to think of the whole way ("in the end it is nearer") instead of each step. *Strictly* forbids even standing still.
+
+Is moving right really always nearer? The distance is $\sqrt{a^2 + b^2}$ with a to the right and b upwards. If a gets smaller: yes ✓.
+
+At the right edge (a = 0) going further right would make it larger again: but there the grid ends.
+
+How many such ways are there on a 4 × 4 grid? 8 moves, 4 of them up: $\dfrac{8!}{4!\,4!} = 70$. This is a favourite next question.
+
+For a 2 × 2 grid: 6: draw them once: then you believe the formula.
+
+Words in such questions: *strictly increasing* (never equal), *non-decreasing* (may stay equal).
+
+```remember
+Only **right and up**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2022-q10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'An ant is at the bottom-left corner of a grid (point P) as shown above. It aims to move to the top-right corner of the grid. The ant moves only along the...'), stem_md = 'An ant is at the bottom-left corner of a grid (point P) as shown above. It aims to move to the top-right corner of the grid. The ant moves only along the lines marked in the grid such that the current distance to the top-right corner strictly decreases.
@@ -118629,13 +125568,32 @@ Which one of the following is a part of a possible trajectory of the ant during 
 ![Grid of 4 by 4 squares with P at the bottom left corner](fig:q-gate2022-q10)
 
 ![Four paths starting at P](fig:q-gate2022-q10-2)
-', solution_md = '**Idea used:** the distance to the top-right corner must get smaller at every moment. So the ant may only go **right** or **up**.
+', solution_md = '**Answer: (C) (C).**
 
-1. (A) and (B) have a part that goes down at the end, and two lines leaving P.
-2. (D) is a closed square: the ant would come back.
-3. (C) goes up, right, up, right. Always allowed.
+### The idea
+"The distance to the corner **strictly decreases**": at every single moment the ant must come nearer. So on the grid only two moves are allowed: **right** and **up**.
 
-**Answer: (C).**
+### This question, step by step
+1. Look in each picture for a piece that goes left or down: if there is one, it is out.
+2. (A) and (B): a piece goes down. (D): a closed square: it comes back.
+3. (C): up, right, up, right ✓: option **(C)**.
+
+### Why not the others
+- The main trap: to think of the whole way ("in the end it is nearer") instead of each step. *Strictly* forbids even standing still.
+
+Is moving right really always nearer? The distance is $\sqrt{a^2 + b^2}$ with a to the right and b upwards. If a gets smaller: yes ✓.
+
+At the right edge (a = 0) going further right would make it larger again: but there the grid ends.
+
+How many such ways are there on a 4 × 4 grid? 8 moves, 4 of them up: $\dfrac{8!}{4!\,4!} = 70$. This is a favourite next question.
+
+For a 2 × 2 grid: 6: draw them once: then you believe the formula.
+
+Words in such questions: *strictly increasing* (never equal), *non-decreasing* (may stay equal).
+
+```remember
+Only **right and up**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2022-q10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2022'), '10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -121039,12 +127997,38 @@ Triangle into star, then a voltage divider per phase. The line''s coil and the l
 The following reports the above statement in indirect speech:
 
 Rafi told Mary that he _______ of watching a film that weekend.
-', '**Idea used:** in indirect speech after a past verb (*told*) the tense goes one step back.
+', '**Answer: (D) was thinking.**
 
-1. *am thinking* becomes *was thinking*. *This weekend* becomes *that weekend*.
-2. (A) *thought* would come from *I think*.
+### The idea
+Direct speech: his own words, in quotation marks. Indirect speech: I tell what he said. As I tell it later, everything moves one step into the past.
 
-**Answer: (D) was thinking.**
+### This question, step by step
+1. *am thinking* → **was thinking**. Option **(D)**.
+
+### Why not the others
+- **(A)** thought: comes from "I **think**". This is the main trap: the -ing form must stay.
+- **(B)** and **(C)**: present; and "he am" is no English at all.
+
+The steps:
+
+| direct | indirect |
+|---|---|
+| I go | he went |
+| I am going | he was going |
+| I went, I have gone | he had gone |
+| I will go | he would go |
+| I can, may | he could, might |
+| I must | he had to |
+
+The other words move too: this → that, today → that day, tomorrow → the next day, yesterday → the day before, here → there, I → he.
+
+In our sentence "this weekend" has become "that weekend" ✓: this shows that all is moved.
+
+When does nothing move? If the reporting verb is in the present ("Rafi **says** that he **is** thinking"), and for things that are always true ("He said that the earth **is** round").
+
+```remember
+Told → **one step back**, -ing stays.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2023-q1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Rafi told Mary, "I am thinking of watching a film this weekend." The following reports the above statement in indirect speech: Rafi told Mary that he of...'), stem_md = 'Rafi told Mary, "I am thinking of watching a film this weekend."
@@ -121052,12 +128036,38 @@ Rafi told Mary that he _______ of watching a film that weekend.
 The following reports the above statement in indirect speech:
 
 Rafi told Mary that he _______ of watching a film that weekend.
-', solution_md = '**Idea used:** in indirect speech after a past verb (*told*) the tense goes one step back.
+', solution_md = '**Answer: (D) was thinking.**
 
-1. *am thinking* becomes *was thinking*. *This weekend* becomes *that weekend*.
-2. (A) *thought* would come from *I think*.
+### The idea
+Direct speech: his own words, in quotation marks. Indirect speech: I tell what he said. As I tell it later, everything moves one step into the past.
 
-**Answer: (D) was thinking.**
+### This question, step by step
+1. *am thinking* → **was thinking**. Option **(D)**.
+
+### Why not the others
+- **(A)** thought: comes from "I **think**". This is the main trap: the -ing form must stay.
+- **(B)** and **(C)**: present; and "he am" is no English at all.
+
+The steps:
+
+| direct | indirect |
+|---|---|
+| I go | he went |
+| I am going | he was going |
+| I went, I have gone | he had gone |
+| I will go | he would go |
+| I can, may | he could, might |
+| I must | he had to |
+
+The other words move too: this → that, today → that day, tomorrow → the next day, yesterday → the day before, here → there, I → he.
+
+In our sentence "this weekend" has become "that weekend" ✓: this shows that all is moved.
+
+When does nothing move? If the reporting verb is in the present ("Rafi **says** that he **is** thinking"), and for things that are always true ("He said that the earth **is** round").
+
+```remember
+Told → **one step back**, -ing stays.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -121083,25 +128093,69 @@ Rafi told Mary that he _______ of watching a film that weekend.
     VALUES (subj, tid, 'Permit : : : Enforce : Relax (By word meaning)', 'Permit : _______ : : Enforce : Relax
 
 (By word meaning)
-', '**Idea used:** find the relation in the complete pair first.
+', '**Answer: (B) Forbid.**
 
-1. *Enforce* and *relax* (a rule) are opposites.
-2. The opposite of *permit* is *forbid*.
-3. *Allow* and *license* mean the same as permit.
+### The idea
+Word pairs: make a **short exact sentence** with the first pair. Then put each option into the same sentence. If more than one fits, make the sentence more exact.
 
-**Answer: (B) Forbid.**
+Here the second pair is complete: begin there.
+
+### This question, step by step
+1. *Enforce* (make people obey a rule) : *relax* (make it less strict): **opposites**.
+2. Opposite of *permit*: **forbid**. Option **(B)**.
+
+### Why not the others
+- **(A)** allow, **(C)** license: the **same** as permit. This is the main trap: one looks for a relative of the word instead of using the relation.
+- **(D)** reinforce: make stronger: picked for those who look at *enforce*.
+
+Two options with the same meaning (allow, license): neither can be right ✓.
+
+The words:
+
+- **permit**: *mit* = send: send through: per**mit**, sub**mit**, trans**mit**, e**mit** (LED = light **emitt**ing diode ✓). As a noun with the stress in front: a **PER**mit = a paper.
+- **enforce**: put in force: "The police enforce the law."
+- **relax**: *lax* = loose: "The rules were relaxed." **Relax**ation oscillator ✓: it charges slowly and lets go.
+- **reinforce**: reinforced concrete = with steel inside: ACSR: **reinforced** ✓.
+
+*Licence* (noun) and *license* (verb) in British spelling: like *advice* and *advise*, *practice* and *practise*.
+
+```remember
+Opposites: permit ↔ **forbid**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2023-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Permit : : : Enforce : Relax (By word meaning)'), stem_md = 'Permit : _______ : : Enforce : Relax
 
 (By word meaning)
-', solution_md = '**Idea used:** find the relation in the complete pair first.
+', solution_md = '**Answer: (B) Forbid.**
 
-1. *Enforce* and *relax* (a rule) are opposites.
-2. The opposite of *permit* is *forbid*.
-3. *Allow* and *license* mean the same as permit.
+### The idea
+Word pairs: make a **short exact sentence** with the first pair. Then put each option into the same sentence. If more than one fits, make the sentence more exact.
 
-**Answer: (B) Forbid.**
+Here the second pair is complete: begin there.
+
+### This question, step by step
+1. *Enforce* (make people obey a rule) : *relax* (make it less strict): **opposites**.
+2. Opposite of *permit*: **forbid**. Option **(B)**.
+
+### Why not the others
+- **(A)** allow, **(C)** license: the **same** as permit. This is the main trap: one looks for a relative of the word instead of using the relation.
+- **(D)** reinforce: make stronger: picked for those who look at *enforce*.
+
+Two options with the same meaning (allow, license): neither can be right ✓.
+
+The words:
+
+- **permit**: *mit* = send: send through: per**mit**, sub**mit**, trans**mit**, e**mit** (LED = light **emitt**ing diode ✓). As a noun with the stress in front: a **PER**mit = a paper.
+- **enforce**: put in force: "The police enforce the law."
+- **relax**: *lax* = loose: "The rules were relaxed." **Relax**ation oscillator ✓: it charges slowly and lets go.
+- **reinforce**: reinforced concrete = with steel inside: ACSR: **reinforced** ✓.
+
+*Licence* (noun) and *license* (verb) in British spelling: like *advice* and *advise*, *practice* and *practise*.
+
+```remember
+Opposites: permit ↔ **forbid**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -121215,27 +128269,77 @@ Order fixed: **one** case of 36. Order free: two.
     VALUES (subj, tid, 'A recent survey shows that 65% of tobacco users were advised to stop consuming tobacco. The survey also shows that 3 out of 10 tobacco users attempted to...', 'A recent survey shows that 65% of tobacco users were advised to stop consuming tobacco. The survey also shows that 3 out of 10 tobacco users attempted to stop using tobacco.
 
 Based only on the information in the above passage, which one of the following options can be logically inferred with certainty?
-', '**Idea used:** take 100 users and test the extreme case.
+', '**Answer: (B) A majority of tobacco users who were advised to stop consuming tobacco did not attempt to do so.**
 
-1. Advised: 65. Tried to stop: 30.
-2. Even if **all** 30 were among the advised, only 30 of the 65 tried. Half of 65 is 32.5.
-3. So more than half of the advised did not try. (B) is certain.
-4. (C) and (D): "tried" is not the same as "successfully stopped".
+### The idea
+Per cent = "of a hundred". So the best start is always: **take 100** (or another easy number) and count real people, rupees or marbles. Formulas are not needed.
 
-**Answer: (B).**
+And test the **most extreme** case that is still possible.
+
+### This question, step by step
+1. 100 users: 65 were advised, 30 tried.
+2. Extreme: all 30 who tried belong to the advised. Then 30 of 65 tried: less than half (32.5).
+3. So at least 35 of 65 did **not** try: a majority: certain. Option **(B)**.
+
+### Why not the others
+- **(A)** just the opposite: impossible.
+- **(C)** 30% *successfully* stopped: they **attempted**: trying is not succeeding. This is the main trap: one word.
+- **(D)** 65% were only advised.
+
+Two figures of the same group: one asks how far they can overlap:
+
+- at most: the smaller one: 30
+- at least: 65 + 30 − 100 < 0: so 0
+
+The number of advised who tried lies between 0 and 30: whatever it is, it is below 32.5 ✓. That is what "with certainty" means.
+
+If 40 had tried: between 5 and 40: nothing certain.
+
+The passage looks like a health report, but it is a small sum in sets.
+
+Reading traps: attempted/succeeded, advised/did, planned/carried out, may/will.
+
+```remember
+Even in the **best** case: 30 of 65 < half.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2023-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A recent survey shows that 65% of tobacco users were advised to stop consuming tobacco. The survey also shows that 3 out of 10 tobacco users attempted to...'), stem_md = 'A recent survey shows that 65% of tobacco users were advised to stop consuming tobacco. The survey also shows that 3 out of 10 tobacco users attempted to stop using tobacco.
 
 Based only on the information in the above passage, which one of the following options can be logically inferred with certainty?
-', solution_md = '**Idea used:** take 100 users and test the extreme case.
+', solution_md = '**Answer: (B) A majority of tobacco users who were advised to stop consuming tobacco did not attempt to do so.**
 
-1. Advised: 65. Tried to stop: 30.
-2. Even if **all** 30 were among the advised, only 30 of the 65 tried. Half of 65 is 32.5.
-3. So more than half of the advised did not try. (B) is certain.
-4. (C) and (D): "tried" is not the same as "successfully stopped".
+### The idea
+Per cent = "of a hundred". So the best start is always: **take 100** (or another easy number) and count real people, rupees or marbles. Formulas are not needed.
 
-**Answer: (B).**
+And test the **most extreme** case that is still possible.
+
+### This question, step by step
+1. 100 users: 65 were advised, 30 tried.
+2. Extreme: all 30 who tried belong to the advised. Then 30 of 65 tried: less than half (32.5).
+3. So at least 35 of 65 did **not** try: a majority: certain. Option **(B)**.
+
+### Why not the others
+- **(A)** just the opposite: impossible.
+- **(C)** 30% *successfully* stopped: they **attempted**: trying is not succeeding. This is the main trap: one word.
+- **(D)** 65% were only advised.
+
+Two figures of the same group: one asks how far they can overlap:
+
+- at most: the smaller one: 30
+- at least: 65 + 30 − 100 < 0: so 0
+
+The number of advised who tried lies between 0 and 30: whatever it is, it is below 32.5 ✓. That is what "with certainty" means.
+
+If 40 had tried: between 5 and 40: nothing certain.
+
+The passage looks like a health report, but it is a small sum in sets.
+
+Reading traps: attempted/succeeded, advised/did, planned/carried out, may/will.
+
+```remember
+Even in the **best** case: 30 of 65 < half.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -121261,33 +128365,61 @@ Based only on the information in the above passage, which one of the following o
     VALUES (subj, tid, 'How many triangles are present in the given figure?', 'How many triangles are present in the given figure?
 
 ![Parallelogram with both diagonals, and with the midpoints of its sides joined in order](fig:q-gate2023-q5)
-', '**Idea used:** count by size, from small to large.
+', '**Answer: (C) 20.**
 
-1. The lines are: 4 sides, 2 diagonals, and 4 lines joining the midpoints of the sides.
-2. **Triangles at the 4 corners** (cut off by the midpoint lines): 4. Each is divided into 2 by a diagonal: 8 more. Together 12.
-3. **Large triangles:** each diagonal divides the parallelogram into 2: 4 triangles.
-4. **Quarter triangles:** the two diagonals together make 4 triangles.
-5. Total: $12 + 4 + 4 = 20$.
+### The idea
+Do not count wildly. Sort by **size**, and for each size count all places. So nothing is counted twice or forgotten.
 
-**Check:** the middle part is cut by the diagonals into 4 parallelograms, so it gives no other triangle.
+### This question, step by step
+The lines: 4 sides, 2 diagonals, 4 lines that join the midpoints.
+1. Corner triangles (cut off by a midpoint line): 4. Each is halved by a diagonal: 8 small ones. Together 12.
+2. The two diagonals make 4 triangles that meet in the middle.
+3. Each diagonal alone halves the whole figure: 2 × 2 = 4 large ones.
+4. $12 + 4 + 4 = $ **20**, option **(C)**.
 
-**Answer: (C) 20.**
+### Why not the others
+- **(B) 16** forgets the 4 large ones. This is the main trap.
+- **(A) 12** only the corners. **(D) 24** counts something twice.
+
+Is there no triangle in the inner part? The midpoint lines make a smaller parallelogram inside, and the diagonals run **parallel** to its sides: they cut it into 4 small parallelograms: no triangle ✓.
+
+A good way to check: each triangle needs three lines that do not run parallel and do not all meet in one point. Name the lines and go through them.
+
+Formula for simple cases: a triangle with n lines from the top to the base: $\dfrac{(n+1)(n+2)}{2}$ triangles.
+
+```remember
+Count by **size**: 8 + 4 + 4 + 4.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2023-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'How many triangles are present in the given figure?'), stem_md = 'How many triangles are present in the given figure?
 
 ![Parallelogram with both diagonals, and with the midpoints of its sides joined in order](fig:q-gate2023-q5)
-', solution_md = '**Idea used:** count by size, from small to large.
+', solution_md = '**Answer: (C) 20.**
 
-1. The lines are: 4 sides, 2 diagonals, and 4 lines joining the midpoints of the sides.
-2. **Triangles at the 4 corners** (cut off by the midpoint lines): 4. Each is divided into 2 by a diagonal: 8 more. Together 12.
-3. **Large triangles:** each diagonal divides the parallelogram into 2: 4 triangles.
-4. **Quarter triangles:** the two diagonals together make 4 triangles.
-5. Total: $12 + 4 + 4 = 20$.
+### The idea
+Do not count wildly. Sort by **size**, and for each size count all places. So nothing is counted twice or forgotten.
 
-**Check:** the middle part is cut by the diagonals into 4 parallelograms, so it gives no other triangle.
+### This question, step by step
+The lines: 4 sides, 2 diagonals, 4 lines that join the midpoints.
+1. Corner triangles (cut off by a midpoint line): 4. Each is halved by a diagonal: 8 small ones. Together 12.
+2. The two diagonals make 4 triangles that meet in the middle.
+3. Each diagonal alone halves the whole figure: 2 × 2 = 4 large ones.
+4. $12 + 4 + 4 = $ **20**, option **(C)**.
 
-**Answer: (C) 20.**
+### Why not the others
+- **(B) 16** forgets the 4 large ones. This is the main trap.
+- **(A) 12** only the corners. **(D) 24** counts something twice.
+
+Is there no triangle in the inner part? The midpoint lines make a smaller parallelogram inside, and the diagonals run **parallel** to its sides: they cut it into 4 small parallelograms: no triangle ✓.
+
+A good way to check: each triangle needs three lines that do not run parallel and do not all meet in one point. Name the lines and go through them.
+
+Formula for simple cases: a triangle with n lines from the top to the base: $\dfrac{(n+1)(n+2)}{2}$ triangles.
+
+```remember
+Count by **size**: 8 + 4 + 4 + 4.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -121327,13 +128459,41 @@ Based only on the information provided above, which one of the following sets of
 (ii) None of the students from departments other than Human Sciences failed to complete the registration process within the due time.
 
 (iii) All the eligible voters would certainly be students who are not from the Department of Human Sciences.
-', '**Idea used:** we know only about Human Sciences: nobody there registered. We know nothing about how many registered in other departments.
+', '**Answer: (D) only (iii).**
 
-1. (iii) No Human Sciences student can vote. So every voter is from another department. **Certain.**
-2. (i) Some students of other departments may also have failed to register. Not certain.
-3. (ii) Same reason. Not certain.
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (D) only (iii).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+What do we know? Only one thing: in Human Sciences **nobody** registered. About the other departments: nothing.
+
+### This question, step by step
+1. (iii) Who can vote must have registered: so he is not from Human Sciences ✓ certain.
+2. (i) "all who cannot vote are from Human Sciences": in Physics someone may also have forgotten it ✗.
+3. (ii) "nobody elsewhere failed": the same ✗.
+4. **Only (iii)**, option **(D)**.
+
+### Why not the others
+- **(B)** and the others take (i): the main trap: "HS → no vote" is turned round into "no vote → HS".
+
+The logic: if A, then not B. What follows? If B, then not A ✓ (iii). Nothing else.
+
+An example like it: "No fish can fly" (nearly): "What flies is no fish" ✓. "What does not fly is a fish" ✗ (a stone).
+
+*certainly* and *all* in an option: ask for a single exception. For (i): one lazy student of Physics is enough to break it.
+
+"Surprisingly none": the surprise concerns HS: one feels that the others all registered: a feeling, no information.
+
+*eligible*: having the right (conditions are fulfilled). *due date*: last day.
+
+*to complete* the registration *within the due time*: not later.
+
+```remember
+Turn round only with **both** nots.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2023-q6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Students of all the departments of a college who have successfully completed the registration process are eligible to vote in the upcoming college...'), stem_md = 'Students of all the departments of a college who have successfully completed the registration process are eligible to vote in the upcoming college elections. However, by the time the due date for registration was over, it was found that suprisingly none of the students from the
@@ -121346,13 +128506,41 @@ Based only on the information provided above, which one of the following sets of
 (ii) None of the students from departments other than Human Sciences failed to complete the registration process within the due time.
 
 (iii) All the eligible voters would certainly be students who are not from the Department of Human Sciences.
-', solution_md = '**Idea used:** we know only about Human Sciences: nobody there registered. We know nothing about how many registered in other departments.
+', solution_md = '**Answer: (D) only (iii).**
 
-1. (iii) No Human Sciences student can vote. So every voter is from another department. **Certain.**
-2. (i) Some students of other departments may also have failed to register. Not certain.
-3. (ii) Same reason. Not certain.
+### The idea
+**Inference** = what follows **surely** from the given words, and only from them. Test for each option:
 
-**Answer: (D) only (iii).**
+- is it said, or does it follow directly?
+- or do I only know it from elsewhere? Then out.
+- does it say more than the text (*all, only, never*)? Then out.
+
+What do we know? Only one thing: in Human Sciences **nobody** registered. About the other departments: nothing.
+
+### This question, step by step
+1. (iii) Who can vote must have registered: so he is not from Human Sciences ✓ certain.
+2. (i) "all who cannot vote are from Human Sciences": in Physics someone may also have forgotten it ✗.
+3. (ii) "nobody elsewhere failed": the same ✗.
+4. **Only (iii)**, option **(D)**.
+
+### Why not the others
+- **(B)** and the others take (i): the main trap: "HS → no vote" is turned round into "no vote → HS".
+
+The logic: if A, then not B. What follows? If B, then not A ✓ (iii). Nothing else.
+
+An example like it: "No fish can fly" (nearly): "What flies is no fish" ✓. "What does not fly is a fish" ✗ (a stone).
+
+*certainly* and *all* in an option: ask for a single exception. For (i): one lazy student of Physics is enough to break it.
+
+"Surprisingly none": the surprise concerns HS: one feels that the others all registered: a feeling, no information.
+
+*eligible*: having the right (conditions are fulfilled). *due date*: last day.
+
+*to complete* the registration *within the due time*: not later.
+
+```remember
+Turn round only with **both** nots.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -121466,13 +128654,36 @@ Graph and formulas: test the **sign** at a negative $x$, and what happens **far 
 > We tend to think of cancer as a ''modern'' illness because its metaphors are so modern. It is a disease of overproduction, of sudden growth, a growth that is unstoppable, tipped into the abyss of no control. Modern cell biology encourages us to imagine the cell as a molecular machine. Cancer is that machine unable to quench its intial command (to grow) and thus transform into an indestructible, self-propelled automaton.
 >
 > [Adapted from *The Emperor of All Maladies* by Siddhartha Mukherjee]
-', '**Idea used:** look for the option that is against the passage.
+', '**Answer: (D) Modern cell biology never uses figurative language, such as metaphors, to describe or explain anything.**
 
-1. The passage says that cell biology asks us to imagine the cell as a machine. This **is** a metaphor.
-2. (D) says it *never* uses metaphors. This is the opposite of the passage.
-3. (A), (B) and (C) are all in the passage.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (D).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+And here the question is turned round: which one does **NOT** fit? Three options are right, one is wrong.
+
+### This question, step by step
+1. The text: cell biology "encourages us to **imagine the cell as a molecular machine**": that is a metaphor.
+2. (D) "**never** uses … metaphors": the opposite: **(D)**.
+
+### Why not the others
+- **(A)**, **(B)**, **(C)** all stand in the text. The main trap: overlooking NOT and ticking (A), because it is true. Write a large N beside the question.
+- *never* and *anything*: strong words in one sentence: always look there first.
+
+What is a metaphor? One says that A **is** B, to show something: "The cell is a machine", "Time is money". A **simile** says it with *like* or *as*: "The cell works **like** a machine".
+
+We use them in electricity too: current "flows", voltage is "pressure", electrons "jump". Pictures help, as long as one remembers that they are pictures.
+
+The book (*The Emperor of All Maladies*) tells the history of cancer; its author is a doctor of Indian origin.
+
+Words: *malady* = illness. *abyss* = a hole without bottom. *quench* = put out, stop (a fire, thirst). *automaton* = a machine that moves by itself. *self-propelled* = driving itself. *indestructible* = that cannot be destroyed.
+
+```remember
+**NOT** in the question: look for the false one.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2023-q8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which one of the options does NOT describe the passage below or follow from it? We tend to think of cancer as a ''modern'' illness because its metaphors are...'), stem_md = 'Which one of the options does NOT describe the passage below or follow from it?
@@ -121480,13 +128691,36 @@ Graph and formulas: test the **sign** at a negative $x$, and what happens **far 
 > We tend to think of cancer as a ''modern'' illness because its metaphors are so modern. It is a disease of overproduction, of sudden growth, a growth that is unstoppable, tipped into the abyss of no control. Modern cell biology encourages us to imagine the cell as a molecular machine. Cancer is that machine unable to quench its intial command (to grow) and thus transform into an indestructible, self-propelled automaton.
 >
 > [Adapted from *The Emperor of All Maladies* by Siddhartha Mukherjee]
-', solution_md = '**Idea used:** look for the option that is against the passage.
+', solution_md = '**Answer: (D) Modern cell biology never uses figurative language, such as metaphors, to describe or explain anything.**
 
-1. The passage says that cell biology asks us to imagine the cell as a machine. This **is** a metaphor.
-2. (D) says it *never* uses metaphors. This is the opposite of the passage.
-3. (A), (B) and (C) are all in the passage.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Answer: (D).**
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
+
+And here the question is turned round: which one does **NOT** fit? Three options are right, one is wrong.
+
+### This question, step by step
+1. The text: cell biology "encourages us to **imagine the cell as a molecular machine**": that is a metaphor.
+2. (D) "**never** uses … metaphors": the opposite: **(D)**.
+
+### Why not the others
+- **(A)**, **(B)**, **(C)** all stand in the text. The main trap: overlooking NOT and ticking (A), because it is true. Write a large N beside the question.
+- *never* and *anything*: strong words in one sentence: always look there first.
+
+What is a metaphor? One says that A **is** B, to show something: "The cell is a machine", "Time is money". A **simile** says it with *like* or *as*: "The cell works **like** a machine".
+
+We use them in electricity too: current "flows", voltage is "pressure", electrons "jump". Pictures help, as long as one remembers that they are pictures.
+
+The book (*The Emperor of All Maladies*) tells the history of cancer; its author is a doctor of Indian origin.
+
+Words: *malady* = illness. *abyss* = a hole without bottom. *quench* = put out, stop (a fire, thirst). *automaton* = a machine that moves by itself. *self-propelled* = driving itself. *indestructible* = that cannot be destroyed.
+
+```remember
+**NOT** in the question: look for the false one.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -121590,16 +128824,31 @@ Last digit: use the **circle of 4** (divide the power by 4, look at the rest). F
 The area of the shaded region is _______ cm².
 
 ![Square of side 6 cm. Two half circles of radius 3 cm stand on the left side and on the bottom side. Both are shaded, but not the part where they overlap](fig:q-gate2023-q10)
-', '**Idea used:** move the pieces. Each half circle is cut by the line from its end to the centre of the square.
+', '**Answer: (B) 18.**
 
-1. The overlap (white) is made of two equal circle segments, one on each side of the diagonal of the small 3 × 3 square.
-2. Area of one half circle: $\dfrac{9\pi}{2}$. Both: $9\pi$.
-3. One segment: quarter circle − triangle $= \dfrac{9\pi}{4} - \dfrac{9}{2}$. Overlap = 2 segments $= \dfrac{9\pi}{2} - 9$.
-4. The overlap is in **both** half circles, so take it away twice: $9\pi - 2\left(\dfrac{9\pi}{2} - 9\right) = 18$ cm².
+### The idea
+Curved areas are often easier if one **moves pieces**. The two half circles overlap in a white leaf. The shaded outer pieces fit just into the white gaps: a triangle remains.
 
-**Quick way:** the two outer segments fit exactly into the white places. Then the shaded part is a triangle: half of the square $= \dfrac{36}{2} = 18$.
+### This question, step by step
+1. The white leaf consists of two equal segments, one on each side of the diagonal.
+2. Take the two outer segments of the shaded part and put them into the leaf: what is shaded then is half of the square.
+3. $\dfrac{36}{2} = $ **18**, option **(B)**.
 
-**Answer: (B) 18.**
+### Why not the others
+- **(D)** $9\pi$: both half circles with the overlap counted twice. This is the main trap. **(A)** and **(C)** no.
+- After moving, π disappears: so options with π fall if one sees this.
+
+By calculation: one half circle $\dfrac{9\pi}{2}$, both $9\pi$. Segment: quarter circle − triangle: $\dfrac{9\pi}{4} - \dfrac92$. Leaf: $\dfrac{9\pi}{2} - 9$. Shaded = $9\pi - 2\times\left(\dfrac{9\pi}{2} - 9\right) = 18$ ✓.
+
+Why twice? The leaf lies in **both** half circles and must be white in both.
+
+A rough check: 18 is half of the square: looks right in the picture ✓. $9\pi = 28.3$ would be nearly 80%: too much.
+
+*boundary*: the border line.
+
+```remember
+Look for **pieces that fit** before you calculate.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2023-q10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A square with sides of length 6 cm is given. The boundary of the shaded region is defined by two semi-circles whose diameters are the sides of the square,...'), stem_md = 'A square with sides of length 6 cm is given. The boundary of the shaded region is defined by two semi-circles whose diameters are the sides of the square, as shown.
@@ -121607,16 +128856,31 @@ The area of the shaded region is _______ cm².
 The area of the shaded region is _______ cm².
 
 ![Square of side 6 cm. Two half circles of radius 3 cm stand on the left side and on the bottom side. Both are shaded, but not the part where they overlap](fig:q-gate2023-q10)
-', solution_md = '**Idea used:** move the pieces. Each half circle is cut by the line from its end to the centre of the square.
+', solution_md = '**Answer: (B) 18.**
 
-1. The overlap (white) is made of two equal circle segments, one on each side of the diagonal of the small 3 × 3 square.
-2. Area of one half circle: $\dfrac{9\pi}{2}$. Both: $9\pi$.
-3. One segment: quarter circle − triangle $= \dfrac{9\pi}{4} - \dfrac{9}{2}$. Overlap = 2 segments $= \dfrac{9\pi}{2} - 9$.
-4. The overlap is in **both** half circles, so take it away twice: $9\pi - 2\left(\dfrac{9\pi}{2} - 9\right) = 18$ cm².
+### The idea
+Curved areas are often easier if one **moves pieces**. The two half circles overlap in a white leaf. The shaded outer pieces fit just into the white gaps: a triangle remains.
 
-**Quick way:** the two outer segments fit exactly into the white places. Then the shaded part is a triangle: half of the square $= \dfrac{36}{2} = 18$.
+### This question, step by step
+1. The white leaf consists of two equal segments, one on each side of the diagonal.
+2. Take the two outer segments of the shaded part and put them into the leaf: what is shaded then is half of the square.
+3. $\dfrac{36}{2} = $ **18**, option **(B)**.
 
-**Answer: (B) 18.**
+### Why not the others
+- **(D)** $9\pi$: both half circles with the overlap counted twice. This is the main trap. **(A)** and **(C)** no.
+- After moving, π disappears: so options with π fall if one sees this.
+
+By calculation: one half circle $\dfrac{9\pi}{2}$, both $9\pi$. Segment: quarter circle − triangle: $\dfrac{9\pi}{4} - \dfrac92$. Leaf: $\dfrac{9\pi}{2} - 9$. Shaded = $9\pi - 2\times\left(\dfrac{9\pi}{2} - 9\right) = 18$ ✓.
+
+Why twice? The leaf lies in **both** half circles and must be white in both.
+
+A rough check: 18 is half of the square: looks right in the picture ✓. $9\pi = 28.3$ would be nearly 80%: too much.
+
+*boundary*: the border line.
+
+```remember
+Look for **pieces that fit** before you calculate.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2023-q10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2023'), '10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -123412,25 +130676,77 @@ $A_d = \dfrac{a_2 - a_1}{2}$ (**half**!), $A_c = a_1 + a_2$.
     VALUES (subj, tid, 'If ''→'' denotes increasing order of intensity, then the meaning of the words [talk → shout → scream] is analogous to [please → → pander]. Which one of the...', 'If ''→'' denotes increasing order of intensity, then the meaning of the words [talk → shout → scream] is analogous to [please → ________ → pander].
 
 Which one of the given options is appropriate to fill the blank?
-', '**Idea used:** find a word that is stronger than *please* and weaker than *pander*.
+', '**Answer: (A) flatter.**
 
-1. *Pander* = to do anything a person wants, even bad things, to get their favour.
-2. *Flatter* = to praise too much in order to please. It is in between.
-3. *Flutter* = to move quickly like wings. *Fritter* = to waste. *Frizzle* = to fry or curl. No relation.
+### The idea
+The row climbs: talk → shout → scream: always stronger. So between *please* (make somebody glad) and *pander* (do everything he wants, even bad things) stands something in the middle.
 
-**Answer: (A) flatter.**
+### This question, step by step
+1. **flatter**: say nice things that are more than true, in order to be liked. Option **(A)**.
+
+### Why not the others
+- **(B)** flutter: like a butterfly or a flag. **(C)** fritter (away): waste time or money bit by bit. **(D)** frizzle: fry until crisp, or curl hair.
+- The main trap: all four begin with *f* and sound alike: the sound decides nothing.
+
+The ladder of "being nice":
+
+please → praise → **flatter** → fawn on, toady → pander
+
+*pander to*: "The film panders to the lowest taste." "Politicians pander to voters." Always bad. From *Pandarus*, a man in an old story who brought lovers together.
+
+*flatter* also: make somebody look better: "This dress flatters you." "I am flattered" = your praise makes me glad.
+
+Other ladders:
+
+- warm → hot → scorching
+- annoyed → angry → furious
+- drizzle → rain → downpour
+- like → love → adore
+- big → huge → gigantic
+
+Such questions want the **degree**, not the opposite.
+
+```remember
+Middle step: please → **flatter** → pander.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2024-q1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If ''→'' denotes increasing order of intensity, then the meaning of the words [talk → shout → scream] is analogous to [please → → pander]. Which one of the...'), stem_md = 'If ''→'' denotes increasing order of intensity, then the meaning of the words [talk → shout → scream] is analogous to [please → ________ → pander].
 
 Which one of the given options is appropriate to fill the blank?
-', solution_md = '**Idea used:** find a word that is stronger than *please* and weaker than *pander*.
+', solution_md = '**Answer: (A) flatter.**
 
-1. *Pander* = to do anything a person wants, even bad things, to get their favour.
-2. *Flatter* = to praise too much in order to please. It is in between.
-3. *Flutter* = to move quickly like wings. *Fritter* = to waste. *Frizzle* = to fry or curl. No relation.
+### The idea
+The row climbs: talk → shout → scream: always stronger. So between *please* (make somebody glad) and *pander* (do everything he wants, even bad things) stands something in the middle.
 
-**Answer: (A) flatter.**
+### This question, step by step
+1. **flatter**: say nice things that are more than true, in order to be liked. Option **(A)**.
+
+### Why not the others
+- **(B)** flutter: like a butterfly or a flag. **(C)** fritter (away): waste time or money bit by bit. **(D)** frizzle: fry until crisp, or curl hair.
+- The main trap: all four begin with *f* and sound alike: the sound decides nothing.
+
+The ladder of "being nice":
+
+please → praise → **flatter** → fawn on, toady → pander
+
+*pander to*: "The film panders to the lowest taste." "Politicians pander to voters." Always bad. From *Pandarus*, a man in an old story who brought lovers together.
+
+*flatter* also: make somebody look better: "This dress flatters you." "I am flattered" = your praise makes me glad.
+
+Other ladders:
+
+- warm → hot → scorching
+- annoyed → angry → furious
+- drizzle → rain → downpour
+- like → love → adore
+- big → huge → gigantic
+
+Such questions want the **degree**, not the opposite.
+
+```remember
+Middle step: please → **flatter** → pander.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -123458,12 +130774,38 @@ Which one of the given options is appropriate to fill the blank?
 Which one of the following arrangements suits them the most?
 
 ![Four room plans (A) to (D) with window, table, fan, beds and almirah](fig:q-gate2024-q2)
-', '**Idea used:** two conditions: the **table at the window** (for P) and **bed Q near the fan**.
+', '**Answer: (A) (A).**
 
-1. Table at the window: (A) and (B). In (C) and (D) the table is in a corner away from the window.
-2. Bed Q near the fan: in (A) it is right beside the fan. In (B) it is in the far corner.
+### The idea
+Turn the story into conditions, and tick them off at each plan:
 
-**Answer: (A).**
+- P: the **table** must stand at the **window**
+- Q: **his** bed must be near the **fan**
+
+### This question, step by step
+1. Table at the window: (A) and (B). (C) and (D): out.
+2. Bed Q near the fan: in (A) right beside it, in (B) in the far corner: out.
+3. Option **(A)**.
+
+### Why not the others
+- **(B)** fulfils only the first. This is the main trap: one stops after one condition.
+- In some plans the bed of **P** is near the fan: check the letter.
+
+The almirah is not mentioned in the wishes: it does not matter where it stands.
+
+"suits them the **most**": both conditions if possible; if no plan had both, the one with more.
+
+The order: take first the condition that throws out most options.
+
+Words: *avid* = very keen: an avid reader. (*avid* from "greedy".) *Allot*, *allotted*: give as a share: "Seats were allotted." *Mind*: "I don''t mind" = it does not disturb me. *as long as* = on condition that.
+
+*almirah*: Indian English for a cupboard: from Portuguese *armário*: the Portuguese brought it to Goa.
+
+In a real hostel P gets the draught of the window, Q the breeze of the fan: both content.
+
+```remember
+List the conditions, **tick each plan**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2024-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'P and Q have been allotted a hostel room with two beds, a study table, and an almirah. P is an avid bird-watcher and wants to sit at the table and watch...'), stem_md = 'P and Q have been allotted a hostel room with two beds, a study table, and an almirah. P is an avid bird-watcher and wants to sit at the table and watch birds outside the window. Q does not mind that as long as his bed is close to the ceiling fan.
@@ -123471,12 +130813,38 @@ Which one of the following arrangements suits them the most?
 Which one of the following arrangements suits them the most?
 
 ![Four room plans (A) to (D) with window, table, fan, beds and almirah](fig:q-gate2024-q2)
-', solution_md = '**Idea used:** two conditions: the **table at the window** (for P) and **bed Q near the fan**.
+', solution_md = '**Answer: (A) (A).**
 
-1. Table at the window: (A) and (B). In (C) and (D) the table is in a corner away from the window.
-2. Bed Q near the fan: in (A) it is right beside the fan. In (B) it is in the far corner.
+### The idea
+Turn the story into conditions, and tick them off at each plan:
 
-**Answer: (A).**
+- P: the **table** must stand at the **window**
+- Q: **his** bed must be near the **fan**
+
+### This question, step by step
+1. Table at the window: (A) and (B). (C) and (D): out.
+2. Bed Q near the fan: in (A) right beside it, in (B) in the far corner: out.
+3. Option **(A)**.
+
+### Why not the others
+- **(B)** fulfils only the first. This is the main trap: one stops after one condition.
+- In some plans the bed of **P** is near the fan: check the letter.
+
+The almirah is not mentioned in the wishes: it does not matter where it stands.
+
+"suits them the **most**": both conditions if possible; if no plan had both, the one with more.
+
+The order: take first the condition that throws out most options.
+
+Words: *avid* = very keen: an avid reader. (*avid* from "greedy".) *Allot*, *allotted*: give as a share: "Seats were allotted." *Mind*: "I don''t mind" = it does not disturb me. *as long as* = on condition that.
+
+*almirah*: Indian English for a cupboard: from Portuguese *armário*: the Portuguese brought it to Goa.
+
+In a real hostel P gets the draught of the window, Q the breeze of the fan: both content.
+
+```remember
+List the conditions, **tick each plan**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -123649,25 +131017,65 @@ No digit 8 or 9 in octal. **Remainders from the bottom up.**
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A shopkeeper buys shirts from a producer and sells them at 20% profit. A customer has to pay ₹3,186.00 including 18% taxes, per shirt. At what price did the...', 'A shopkeeper buys shirts from a producer and sells them at 20% profit. A customer has to pay ₹3,186.00 including 18% taxes, per shirt. At what price did the shopkeeper buy each shirt from the producer?
-', '**Idea used:** go backwards: first take out the tax, then the profit. Divide, do not subtract the percentage.
+', '**Answer: (C) ₹2,250.00.**
 
-1. Price before tax: $\dfrac{3186}{1.18} = 2700$.
-2. Cost price: $\dfrac{2700}{1.2} = 2250$.
+### The idea
+The price has grown in two steps: first the profit, then the tax. Go back in the opposite order, each time by **dividing**.
 
-**Quick check:** $2250 + 450 = 2700$. $2700 + 486 = 3186$. Correct.
+### This question, step by step
+1. Without tax: $\dfrac{3186}{1.18} = 2700$.
+2. Without profit: $\dfrac{2700}{1.2} = $ **₹2250**, option **(C)**.
 
-**Answer: (C) ₹2,250.00.**
+### Why not the others
+- **(B) 1975.40**: takes 38% off: $3186\times0.62$. This is the main trap: percentages of different amounts must not be added.
+- **(D) 2548.80** takes off 20%. **(A)** no.
+
+Forwards as a test: 2250 + 450 = 2700; + 486 = 3186 ✓.
+
+With the options: only for (C) does $1.2\times1.18 = 1.416$ give 3186. Rough: 3186 ÷ 1.4 = 2275: nearest: 2250 ✓. That is enough to choose.
+
+The order of the two steps does not matter for the result: $1.18\times1.2 = 1.2\times1.18$.
+
+Who gets what? Producer 2250, shopkeeper 450, state 486. (With GST the shopkeeper pays only the difference to the tax he has already paid.)
+
+If the question had said "18% tax, 20% **discount**": $\times1.18\times0.8$.
+
+How does one see 1.18 → 2700? $2700\times0.18 = 486$; $2700 + 486 = 3186$: try round numbers.
+
+```remember
+Undo: **÷ 1.18, then ÷ 1.2**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2024-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A shopkeeper buys shirts from a producer and sells them at 20% profit. A customer has to pay ₹3,186.00 including 18% taxes, per shirt. At what price did the...'), stem_md = 'A shopkeeper buys shirts from a producer and sells them at 20% profit. A customer has to pay ₹3,186.00 including 18% taxes, per shirt. At what price did the shopkeeper buy each shirt from the producer?
-', solution_md = '**Idea used:** go backwards: first take out the tax, then the profit. Divide, do not subtract the percentage.
+', solution_md = '**Answer: (C) ₹2,250.00.**
 
-1. Price before tax: $\dfrac{3186}{1.18} = 2700$.
-2. Cost price: $\dfrac{2700}{1.2} = 2250$.
+### The idea
+The price has grown in two steps: first the profit, then the tax. Go back in the opposite order, each time by **dividing**.
 
-**Quick check:** $2250 + 450 = 2700$. $2700 + 486 = 3186$. Correct.
+### This question, step by step
+1. Without tax: $\dfrac{3186}{1.18} = 2700$.
+2. Without profit: $\dfrac{2700}{1.2} = $ **₹2250**, option **(C)**.
 
-**Answer: (C) ₹2,250.00.**
+### Why not the others
+- **(B) 1975.40**: takes 38% off: $3186\times0.62$. This is the main trap: percentages of different amounts must not be added.
+- **(D) 2548.80** takes off 20%. **(A)** no.
+
+Forwards as a test: 2250 + 450 = 2700; + 486 = 3186 ✓.
+
+With the options: only for (C) does $1.2\times1.18 = 1.416$ give 3186. Rough: 3186 ÷ 1.4 = 2275: nearest: 2250 ✓. That is enough to choose.
+
+The order of the two steps does not matter for the result: $1.18\times1.2 = 1.2\times1.18$.
+
+Who gets what? Producer 2250, shopkeeper 450, state 486. (With GST the shopkeeper pays only the difference to the tax he has already paid.)
+
+If the question had said "18% tax, 20% **discount**": $\times1.18\times0.8$.
+
+How does one see 1.18 → 2700? $2700\times0.18 = 486$; $2700 + 486 = 3186$: try round numbers.
+
+```remember
+Undo: **÷ 1.18, then ÷ 1.2**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -123695,15 +131103,36 @@ No digit 8 or 9 in octal. **Remainders from the bottom up.**
 $$x : y = (a + 1) : (a - 1),$$
 
 then, the ratio $(x^2 - y^2) : (x^2 + y^2)$ is
-', '**Idea used:** put $x = a + 1$ and $y = a - 1$.
+', '**Answer: (A) $2a : (a^2 + 1)$.**
 
-1. $x^2 - y^2 = (x - y)(x + y) = 2 \times 2a = 4a$.
-2. $x^2 + y^2 = 2a^2 + 2$.
-3. Ratio: $4a : 2(a^2 + 1) = 2a : (a^2 + 1)$.
+### The idea
+Only the **ratio** counts. So one may simply take x = a + 1 and y = a − 1.
 
-**Quick test:** $a = 2$: $x : y = 3 : 1$. $(9 - 1) : (9 + 1) = 4 : 5$. (A) gives $4 : 5$.
+### This question, step by step
+1. $x^2 - y^2 = (x - y)(x + y) = 2\times2a = 4a$.
+2. $x^2 + y^2 = (a^2 + 2a + 1) + (a^2 - 2a + 1) = 2a^2 + 2$.
+3. $4a : 2(a^2 + 1) = $ **$2a : (a^2 + 1)$**, option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** loses a factor 2. This is the main trap.
+- **(C)** and **(D)** have the wrong sign: a² − 1 comes from the product x·y.
+
+The quick test with a number: a = 2: x : y = 3 : 1: $(9 - 1) : (9 + 1) = 8 : 10 = 4 : 5$.
+
+- (A): $4 : 5$ ✓
+- (B): $2 : 5$
+- (C): $4 : 3$
+- (D): $2 : 3$
+
+10 seconds, no algebra. For all questions with letters in the options: put in a small number (not 0 or 1, these hide differences).
+
+A sense test: $x^2 - y^2$ is always smaller than $x^2 + y^2$: the ratio is below 1: (C) with a = 2 falls.
+
+The rule behind it (componendo and dividendo): $\dfrac xy = \dfrac{a+1}{a-1}$ ⇔ $\dfrac{x+y}{x-y} = a$.
+
+```remember
+Letters in the options: **put in a = 2**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2024-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'If, for non-zero real variables $x$, $y$, and real parameter $a 1$, $$x : y = (a + 1) : (a - 1),$$ then, the ratio $(x^2 - y^2) : (x^2 + y^2)$ is'), stem_md = 'If, for non-zero real variables $x$, $y$, and real parameter $a > 1$,
@@ -123711,15 +131140,36 @@ then, the ratio $(x^2 - y^2) : (x^2 + y^2)$ is
 $$x : y = (a + 1) : (a - 1),$$
 
 then, the ratio $(x^2 - y^2) : (x^2 + y^2)$ is
-', solution_md = '**Idea used:** put $x = a + 1$ and $y = a - 1$.
+', solution_md = '**Answer: (A) $2a : (a^2 + 1)$.**
 
-1. $x^2 - y^2 = (x - y)(x + y) = 2 \times 2a = 4a$.
-2. $x^2 + y^2 = 2a^2 + 2$.
-3. Ratio: $4a : 2(a^2 + 1) = 2a : (a^2 + 1)$.
+### The idea
+Only the **ratio** counts. So one may simply take x = a + 1 and y = a − 1.
 
-**Quick test:** $a = 2$: $x : y = 3 : 1$. $(9 - 1) : (9 + 1) = 4 : 5$. (A) gives $4 : 5$.
+### This question, step by step
+1. $x^2 - y^2 = (x - y)(x + y) = 2\times2a = 4a$.
+2. $x^2 + y^2 = (a^2 + 2a + 1) + (a^2 - 2a + 1) = 2a^2 + 2$.
+3. $4a : 2(a^2 + 1) = $ **$2a : (a^2 + 1)$**, option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** loses a factor 2. This is the main trap.
+- **(C)** and **(D)** have the wrong sign: a² − 1 comes from the product x·y.
+
+The quick test with a number: a = 2: x : y = 3 : 1: $(9 - 1) : (9 + 1) = 8 : 10 = 4 : 5$.
+
+- (A): $4 : 5$ ✓
+- (B): $2 : 5$
+- (C): $4 : 3$
+- (D): $2 : 3$
+
+10 seconds, no algebra. For all questions with letters in the options: put in a small number (not 0 or 1, these hide differences).
+
+A sense test: $x^2 - y^2$ is always smaller than $x^2 + y^2$: the ratio is below 1: (C) with a = 2 falls.
+
+The rule behind it (componendo and dividendo): $\dfrac xy = \dfrac{a+1}{a-1}$ ⇔ $\dfrac{x+y}{x-y} = a$.
+
+```remember
+Letters in the options: **put in a = 2**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -123745,25 +131195,83 @@ then, the ratio $(x^2 - y^2) : (x^2 + y^2)$ is
     VALUES (subj, tid, 'In the given text, the blanks are numbered (i)−(iv). Select the best match for all the blanks. Following a row (i) the shopkeeper (ii) the price of a frying...', 'In the given text, the blanks are numbered (i)−(iv). Select the best match for all the blanks.
 
 Following a row ___(i)___ the shopkeeper ___(ii)___ the price of a frying pan, the cook stood ___(iii)___ a row to withdraw cash ___(iv)___ the ATM booth.
-', '**Idea used:** *row* has two meanings here: a quarrel, and a line of people.
+', '**Answer: (C) (i) with (ii) over (iii) in (iv) at.**
 
-1. A quarrel is **with** a person **over** (about) a thing.
-2. You stand **in** a line.
-3. A place such as a booth: **at** the ATM booth.
+### The idea
+**Row** is two words in one:
 
-**Answer: (C).**
+- *row* (rhymes with *now*): a noisy quarrel
+- *row* (rhymes with *go*): a line of people or seats
+
+### This question, step by step
+1. First: a quarrel **with** the shopkeeper **over** the price: (i) with, (ii) over.
+2. Then he stood **in** a row to get cash: (iii) in.
+3. **at** the ATM booth: a point where something is done: (iv) at.
+4. Option **(C)**.
+
+### Why not the others
+- **(A)** at a row, with the booth ✗. **(B)** at the shopkeeper ✗. **(D)** over the shopkeeper with the price ✗: exchanged: the main trap.
+
+So two blanks are enough: "with … over" leaves (A) and (C); "in a row" leaves (C).
+
+Quarrel **with** a person **over/about** a thing: like *angry with … about*.
+
+At, in, on for places:
+
+- **at** a point: at the door, at the bus stop, at the ATM
+- **in** something that surrounds: in the room, in a queue, in Assam
+- **on** a surface or line: on the table, on the road
+
+"three times in a row" = one after the other, without a break.
+
+*Following* = after.
+
+Other double words: *lead* (metal / guide), *tear* (eye / rip), *wind* (air / turn), *bow* (bend / weapon).
+
+```remember
+Quarrel: **with** him **over** it.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2024-q6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the given text, the blanks are numbered (i)−(iv). Select the best match for all the blanks. Following a row (i) the shopkeeper (ii) the price of a frying...'), stem_md = 'In the given text, the blanks are numbered (i)−(iv). Select the best match for all the blanks.
 
 Following a row ___(i)___ the shopkeeper ___(ii)___ the price of a frying pan, the cook stood ___(iii)___ a row to withdraw cash ___(iv)___ the ATM booth.
-', solution_md = '**Idea used:** *row* has two meanings here: a quarrel, and a line of people.
+', solution_md = '**Answer: (C) (i) with (ii) over (iii) in (iv) at.**
 
-1. A quarrel is **with** a person **over** (about) a thing.
-2. You stand **in** a line.
-3. A place such as a booth: **at** the ATM booth.
+### The idea
+**Row** is two words in one:
 
-**Answer: (C).**
+- *row* (rhymes with *now*): a noisy quarrel
+- *row* (rhymes with *go*): a line of people or seats
+
+### This question, step by step
+1. First: a quarrel **with** the shopkeeper **over** the price: (i) with, (ii) over.
+2. Then he stood **in** a row to get cash: (iii) in.
+3. **at** the ATM booth: a point where something is done: (iv) at.
+4. Option **(C)**.
+
+### Why not the others
+- **(A)** at a row, with the booth ✗. **(B)** at the shopkeeper ✗. **(D)** over the shopkeeper with the price ✗: exchanged: the main trap.
+
+So two blanks are enough: "with … over" leaves (A) and (C); "in a row" leaves (C).
+
+Quarrel **with** a person **over/about** a thing: like *angry with … about*.
+
+At, in, on for places:
+
+- **at** a point: at the door, at the bus stop, at the ATM
+- **in** something that surrounds: in the room, in a queue, in Assam
+- **on** a surface or line: on the table, on the road
+
+"three times in a row" = one after the other, without a break.
+
+*Following* = after.
+
+Other double words: *lead* (metal / guide), *tear* (eye / rip), *wind* (air / turn), *bow* (bend / weapon).
+
+```remember
+Quarrel: **with** him **over** it.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -123791,14 +131299,35 @@ Following a row ___(i)___ the shopkeeper ___(ii)___ the price of a frying pan, t
 ![2010: Gen X 40000, Millennials 20000, fuel 50. 2015: Gen X about 30000, Millennials 45000, fuel 60. 2020: Gen X 25000, Millennials 60000, fuel 90](fig:q-gate2024-q8)
 
 Considering the data presented in the chart, which one of the following options is true?
-', '**Idea used:** read the values first (bars on the right scale, line on the left scale). Then test each option.
+', '**Answer: (C).**
 
-1. (A) Fuel: 50 → 60 is 20%. 60 → 90 is 50%. False.
-2. (B) Millennials 2015 → 2020: $60000 - 45000 = 15000$. Gen X 2010 → 2015: $40000 - 30000 = 10000$. 15000 is not less. False.
-3. (C) Millennials 2010 → 2015: $45000 - 20000 = 25000$. More than 10000. **True.**
-4. (D) Gen X 2015 → 2020: 5000. Not more than 25000. False.
+### The idea
+First write the values into a small table. Then test each sentence with it. Do not judge by the look of the bars.
 
-**Answer: (C).**
+| | 2010 | 2015 | 2020 |
+|---|---|---|---|
+| Gen X | 40 000 | 30 000 | 25 000 |
+| Millennials | 20 000 | 45 000 | 60 000 |
+| fuel | 50 | 60 | 90 |
+
+### This question, step by step
+1. (A) fuel: +20% and then +50%: "more" is false.
+2. (B) 15 000 less than 10 000? False.
+3. (C) 25 000 more than 10 000? **True**.
+4. (D) 5000 more than 25 000? False. Option **(C)**.
+
+### Why not the others
+- The main trap: two scales in one chart: the bars belong to the number of cars, the line to the fuel. And in (A) **percentages** are asked: 10 of 50, 30 of 60.
+
+Once (C) is found, one may stop: only one can be right. But if time is there, a second look at (D) is worth it.
+
+Long sentences: cut them: "increase of M, 2010 to 2015" = 25 000. "decrease of X, 2010 to 2015" = 10 000. Write the number above the words.
+
+An exact reading of the bars is not needed: the differences are large. In GATE the numbers are always chosen so that the answer is clear.
+
+```remember
+Chart → **table** → test.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2024-q8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The chart below shows the data of the number of cars bought by Millennials and Gen X people in a country from the year 2010 to 2020 as well as the yearly...'), stem_md = 'The chart below shows the data of the number of cars bought by Millennials and Gen X people in a country from the year 2010 to 2020 as well as the yearly fuel consumption of the country (in Million liters).
@@ -123806,14 +131335,35 @@ Considering the data presented in the chart, which one of the following options 
 ![2010: Gen X 40000, Millennials 20000, fuel 50. 2015: Gen X about 30000, Millennials 45000, fuel 60. 2020: Gen X 25000, Millennials 60000, fuel 90](fig:q-gate2024-q8)
 
 Considering the data presented in the chart, which one of the following options is true?
-', solution_md = '**Idea used:** read the values first (bars on the right scale, line on the left scale). Then test each option.
+', solution_md = '**Answer: (C).**
 
-1. (A) Fuel: 50 → 60 is 20%. 60 → 90 is 50%. False.
-2. (B) Millennials 2015 → 2020: $60000 - 45000 = 15000$. Gen X 2010 → 2015: $40000 - 30000 = 10000$. 15000 is not less. False.
-3. (C) Millennials 2010 → 2015: $45000 - 20000 = 25000$. More than 10000. **True.**
-4. (D) Gen X 2015 → 2020: 5000. Not more than 25000. False.
+### The idea
+First write the values into a small table. Then test each sentence with it. Do not judge by the look of the bars.
 
-**Answer: (C).**
+| | 2010 | 2015 | 2020 |
+|---|---|---|---|
+| Gen X | 40 000 | 30 000 | 25 000 |
+| Millennials | 20 000 | 45 000 | 60 000 |
+| fuel | 50 | 60 | 90 |
+
+### This question, step by step
+1. (A) fuel: +20% and then +50%: "more" is false.
+2. (B) 15 000 less than 10 000? False.
+3. (C) 25 000 more than 10 000? **True**.
+4. (D) 5000 more than 25 000? False. Option **(C)**.
+
+### Why not the others
+- The main trap: two scales in one chart: the bars belong to the number of cars, the line to the fuel. And in (A) **percentages** are asked: 10 of 50, 30 of 60.
+
+Once (C) is found, one may stop: only one can be right. But if time is there, a second look at (D) is worth it.
+
+Long sentences: cut them: "increase of M, 2010 to 2015" = 25 000. "decrease of X, 2010 to 2015" = 10 000. Write the number above the words.
+
+An exact reading of the bars is not needed: the differences are large. In GATE the numbers are always chosen so that the answer is clear.
+
+```remember
+Chart → **table** → test.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -123880,14 +131430,35 @@ Considering the data presented in the chart, which one of the following options 
 ![Rack A on top of pinion P. P touches pinion Q, Q touches pinion R. Rack B is under R](fig:q-gate2024-q9)
 
 If the object A (Rack) is translating towards the right (→) direction, the correct statement among the following is
-', '**Idea used:** two gears that touch turn in opposite directions.
+', '**Answer: (B) Object B translates towards the left direction.**
 
-1. A moves right on the top of P: the top of P goes right, so P turns **clockwise**.
-2. Q turns **anticlockwise**.
-3. R turns **clockwise**.
-4. B is under R. The bottom of a clockwise wheel moves **left**. So B moves left.
+### The idea
+Two wheels with teeth that touch turn in **opposite** directions. A rack is like a wheel with endless radius: it moves just as the teeth at the point of contact.
 
-**Answer: (B).**
+### This question, step by step
+1. A moves right and lies on **top** of P: the top of P goes right: P turns clockwise.
+2. Q: anticlockwise. R: clockwise.
+3. B lies **under** R. The bottom of a clockwise wheel moves left: B goes **left**. Option **(B)**.
+
+### Why not the others
+- **(A)** right: would be true with an even number of wheels in between. This is the main trap.
+- **(C)** R clockwise, **(D)** Q anticlockwise: both just reversed.
+
+A clock: at 12 the hand moves right, at 6 it moves left ✓: this picture gives the direction at top and bottom at once.
+
+Count the wheels: 1st, 3rd, 5th turn alike; 2nd, 4th the other way.
+
+How fast does B move? Just as fast as A: the size of the wheels does not matter: the teeth pass on the same speed.
+
+If B lay **above** R: right.
+
+Rack and pinion: the steering of a car: turning → left/right. The small mountain railways with a toothed rail. The CD drawer.
+
+If three wheels touch each other in a ring: nothing can turn at all.
+
+```remember
+Neighbours turn **opposite**; bottom of clockwise = **left**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2024-q9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The assembly shown below has three teethed circular objects (Pinions) and two teethed flat objects (Racks), which are perfectly mating with each other....'), stem_md = 'The assembly shown below has three teethed circular objects (Pinions) and two teethed flat objects (Racks), which are perfectly mating with each other. Pinions can only rotate clockwise or anti-clockwise staying at its own center. Racks can translate towards the left (←) or the right (→) direction.
@@ -123895,14 +131466,35 @@ If the object A (Rack) is translating towards the right (→) direction, the cor
 ![Rack A on top of pinion P. P touches pinion Q, Q touches pinion R. Rack B is under R](fig:q-gate2024-q9)
 
 If the object A (Rack) is translating towards the right (→) direction, the correct statement among the following is
-', solution_md = '**Idea used:** two gears that touch turn in opposite directions.
+', solution_md = '**Answer: (B) Object B translates towards the left direction.**
 
-1. A moves right on the top of P: the top of P goes right, so P turns **clockwise**.
-2. Q turns **anticlockwise**.
-3. R turns **clockwise**.
-4. B is under R. The bottom of a clockwise wheel moves **left**. So B moves left.
+### The idea
+Two wheels with teeth that touch turn in **opposite** directions. A rack is like a wheel with endless radius: it moves just as the teeth at the point of contact.
 
-**Answer: (B).**
+### This question, step by step
+1. A moves right and lies on **top** of P: the top of P goes right: P turns clockwise.
+2. Q: anticlockwise. R: clockwise.
+3. B lies **under** R. The bottom of a clockwise wheel moves left: B goes **left**. Option **(B)**.
+
+### Why not the others
+- **(A)** right: would be true with an even number of wheels in between. This is the main trap.
+- **(C)** R clockwise, **(D)** Q anticlockwise: both just reversed.
+
+A clock: at 12 the hand moves right, at 6 it moves left ✓: this picture gives the direction at top and bottom at once.
+
+Count the wheels: 1st, 3rd, 5th turn alike; 2nd, 4th the other way.
+
+How fast does B move? Just as fast as A: the size of the wheels does not matter: the teeth pass on the same speed.
+
+If B lay **above** R: right.
+
+Rack and pinion: the steering of a car: turning → left/right. The small mountain railways with a toothed rail. The CD drawer.
+
+If three wheels touch each other in a ring: nothing can turn at all.
+
+```remember
+Neighbours turn **opposite**; bottom of clockwise = **left**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -123941,29 +131533,67 @@ If the object A (Rack) is translating towards the right (→) direction, the cor
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'A surveyor has to measure the horizontal distance from her position to a distant reference point C. Using her position as the center, a 200 m horizontal...', 'A surveyor has to measure the horizontal distance from her position to a distant reference point C. Using her position as the center, a 200 m horizontal line segment is drawn with the two endpoints A and B. Points A, B, and C are not collinear. Each of the angles ∠CAB and ∠CBA are measured as 87.8°. The distance (in m) of the reference point C from her position is nearest to
-', '**Idea used:** the triangle has two equal angles. So the line from C to the middle of AB is at a right angle to AB: $d = 100\tan87.8^\circ$.
+', '**Answer: (A) 2603.**
 
+### The idea
+Two equal angles: the triangle is symmetric: C lies straight ahead of the middle of AB, where she stands. So there is a right angle.
+
+```formula
+$$d = 100\tan87.8°$$
+```
+
+### This question, step by step
 1. Half of AB: 100 m.
-2. $\tan87.8^\circ = \dfrac{1}{\tan2.2^\circ}$.
-3. $2.2^\circ = 0.03840$ rad. $\tan2.2^\circ = 0.03842$.
-4. $d = \dfrac{100}{0.03842} = 2603$ m.
+2. $\tan87.8^\circ = \dfrac{1}{\tan2.2^\circ} = \dfrac{1}{0.03842} = 26.03$.
+3. $d = $ **2603 m**, option **(A)**.
 
-**Without a calculator:** (A) and (B) are very close. The small-angle rule gives $\dfrac{100}{0.0384} = 2604$. The true tan is a little larger than the angle, so the distance is a little smaller: 2603.
+### Why not the others
+- **(B) 2606** is very near: this is the main trap: a rough value for the tangent is not enough; or taking the sloping side (AC = 2605).
+- **(C)** and **(D)** mix the digits.
 
-**Answer: (A) 2603.**
+Why the small angle? Near 90° the tangent grows wildly; the small angle at C is easier: $2.2^\circ = 0.0384$ rad, and $\tan x \approx x + \dfrac{x^3}{3} = 0.03842$.
+
+So the angle must be measured very exactly: with 87.7° it would be 2490 m, with 87.9° 2727 m: a tenth of a degree changes 110 m. That is why surveyors take a long base line and good instruments.
+
+It is the same method with which one found the distance of the moon and of the nearest stars: two points on earth (or half a year apart), one tiny angle.
+
+Our eyes do it too: two eyes, 6 cm apart.
+
+```remember
+Equal angles → right angle in the middle: **half base × tan**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2024-q10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'A surveyor has to measure the horizontal distance from her position to a distant reference point C. Using her position as the center, a 200 m horizontal...'), stem_md = 'A surveyor has to measure the horizontal distance from her position to a distant reference point C. Using her position as the center, a 200 m horizontal line segment is drawn with the two endpoints A and B. Points A, B, and C are not collinear. Each of the angles ∠CAB and ∠CBA are measured as 87.8°. The distance (in m) of the reference point C from her position is nearest to
-', solution_md = '**Idea used:** the triangle has two equal angles. So the line from C to the middle of AB is at a right angle to AB: $d = 100\tan87.8^\circ$.
+', solution_md = '**Answer: (A) 2603.**
 
+### The idea
+Two equal angles: the triangle is symmetric: C lies straight ahead of the middle of AB, where she stands. So there is a right angle.
+
+```formula
+$$d = 100\tan87.8°$$
+```
+
+### This question, step by step
 1. Half of AB: 100 m.
-2. $\tan87.8^\circ = \dfrac{1}{\tan2.2^\circ}$.
-3. $2.2^\circ = 0.03840$ rad. $\tan2.2^\circ = 0.03842$.
-4. $d = \dfrac{100}{0.03842} = 2603$ m.
+2. $\tan87.8^\circ = \dfrac{1}{\tan2.2^\circ} = \dfrac{1}{0.03842} = 26.03$.
+3. $d = $ **2603 m**, option **(A)**.
 
-**Without a calculator:** (A) and (B) are very close. The small-angle rule gives $\dfrac{100}{0.0384} = 2604$. The true tan is a little larger than the angle, so the distance is a little smaller: 2603.
+### Why not the others
+- **(B) 2606** is very near: this is the main trap: a rough value for the tangent is not enough; or taking the sloping side (AC = 2605).
+- **(C)** and **(D)** mix the digits.
 
-**Answer: (A) 2603.**
+Why the small angle? Near 90° the tangent grows wildly; the small angle at C is easier: $2.2^\circ = 0.0384$ rad, and $\tan x \approx x + \dfrac{x^3}{3} = 0.03842$.
+
+So the angle must be measured very exactly: with 87.7° it would be 2490 m, with 87.9° 2727 m: a tenth of a degree changes 110 m. That is why surveyors take a long base line and good instruments.
+
+It is the same method with which one found the distance of the moon and of the nearest stars: two points on earth (or half a year apart), one tiny angle.
+
+Our eyes do it too: two eyes, 6 cm apart.
+
+```remember
+Equal angles → right angle in the middle: **half base × tan**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2024-q10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2024'), '10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -126093,35 +133723,77 @@ Needed angle = wanted margin − present margin. Then **tan**.
     VALUES (subj, tid, 'Kavya go to work yesterday as she feeling well. Select the most appropriate option to complete the above sentence.', 'Kavya _________ go to work yesterday as she __________ feeling well.
 
 Select the most appropriate option to complete the above sentence.
-', '**Idea used:** "yesterday" puts the whole sentence in the past. The first blank also needs a helping verb that can stand before the base verb "go".
+', '**Answer: (D) couldn''t; wasn''t.**
 
-1. Second blank: "she ___ feeling well". In the past this is "wasn''t". So (A) with "isn''t" (present) is out.
-2. First blank, (C): "wasn''t go" is wrong grammar. "Was" needs "going", not "go". Out.
-3. (B) "wouldn''t go" means she refused or would not do it in an imagined case. It does not fit with being unwell.
-4. (D) "couldn''t go" means she was not able to go. The reason is that she wasn''t feeling well. This fits.
+### The idea
+Two keys: *yesterday* (past), and *go* without -ing or *to*: so before it a helping verb must stand: did, could, would.
 
-The full sentence: Kavya **couldn''t** go to work yesterday as she **wasn''t** feeling well.
+### This question, step by step
+1. Second blank: past: **wasn''t** feeling well: (A) falls.
+2. First blank: "wasn''t go" is no English: (C) falls.
+3. *wouldn''t go* = did not want to. *couldn''t go* = was not able to. The reason is illness: **couldn''t**. Option **(D)**.
 
-**Trap:** (A) starts well ("didn''t go"), but "isn''t" breaks the tense.
+### Why not the others
+- **(A)** begins well (*didn''t go*), but *isn''t* is present. This is the main trap: always read **both** blanks.
+- **(B)** grammar is right, the sense is not: she did not refuse.
 
-**Answer: (D).**
+So work from the easier blank: here the second one throws out one option at once.
+
+The helping verbs in the past:
+
+| | meaning |
+|---|---|
+| didn''t go | plain fact |
+| couldn''t go | not able |
+| wouldn''t go | refused, or a habit |
+| shouldn''t have gone | it was a mistake |
+| needn''t have gone | it was not necessary |
+
+*as* here = because. "As she wasn''t feeling well, she couldn''t go": the same.
+
+*feeling well* (health), not *feeling good* (mood).
+
+```remember
+Ill → **could not**. Yesterday → **was**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2025-q1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Kavya go to work yesterday as she feeling well. Select the most appropriate option to complete the above sentence.'), stem_md = 'Kavya _________ go to work yesterday as she __________ feeling well.
 
 Select the most appropriate option to complete the above sentence.
-', solution_md = '**Idea used:** "yesterday" puts the whole sentence in the past. The first blank also needs a helping verb that can stand before the base verb "go".
+', solution_md = '**Answer: (D) couldn''t; wasn''t.**
 
-1. Second blank: "she ___ feeling well". In the past this is "wasn''t". So (A) with "isn''t" (present) is out.
-2. First blank, (C): "wasn''t go" is wrong grammar. "Was" needs "going", not "go". Out.
-3. (B) "wouldn''t go" means she refused or would not do it in an imagined case. It does not fit with being unwell.
-4. (D) "couldn''t go" means she was not able to go. The reason is that she wasn''t feeling well. This fits.
+### The idea
+Two keys: *yesterday* (past), and *go* without -ing or *to*: so before it a helping verb must stand: did, could, would.
 
-The full sentence: Kavya **couldn''t** go to work yesterday as she **wasn''t** feeling well.
+### This question, step by step
+1. Second blank: past: **wasn''t** feeling well: (A) falls.
+2. First blank: "wasn''t go" is no English: (C) falls.
+3. *wouldn''t go* = did not want to. *couldn''t go* = was not able to. The reason is illness: **couldn''t**. Option **(D)**.
 
-**Trap:** (A) starts well ("didn''t go"), but "isn''t" breaks the tense.
+### Why not the others
+- **(A)** begins well (*didn''t go*), but *isn''t* is present. This is the main trap: always read **both** blanks.
+- **(B)** grammar is right, the sense is not: she did not refuse.
 
-**Answer: (D).**
+So work from the easier blank: here the second one throws out one option at once.
+
+The helping verbs in the past:
+
+| | meaning |
+|---|---|
+| didn''t go | plain fact |
+| couldn''t go | not able |
+| wouldn''t go | refused, or a habit |
+| shouldn''t have gone | it was a mistake |
+| needn''t have gone | it was not necessary |
+
+*as* here = because. "As she wasn''t feeling well, she couldn''t go": the same.
+
+*feeling well* (health), not *feeling good* (mood).
+
+```remember
+Ill → **could not**. Yesterday → **was**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -126147,35 +133819,69 @@ The full sentence: Kavya **couldn''t** go to work yesterday as she **wasn''t** f
     VALUES (subj, tid, 'Good : Evil :: Genuine : Select the most appropriate option to complete the analogy.', 'Good : Evil :: Genuine : _______
 
 Select the most appropriate option to complete the analogy.
-', '**Idea used:** find the relation in the first pair and use the same relation in the second pair.
+', '**Answer: (A) Counterfeit.**
 
-1. "Evil" is the opposite of "Good".
-2. So we need the opposite of "Genuine" (real, true).
-3. Counterfeit = fake, made to look real. This is the opposite of genuine.
-4. Contraband = goods brought in or sold against the law. They may be quite real.
-5. Counterfoil = the part of a cheque or ticket that you keep as a record.
-6. Counterpart = a person or thing in the same position elsewhere.
+### The idea
+Word pairs: make a **short exact sentence** with the first pair. Then put each option into the same sentence. If more than one fits, make the sentence more exact.
 
-**Trap:** three words start with "counter", but only one is about being fake.
+### This question, step by step
+1. Good ↔ evil: opposites.
+2. Genuine (real) ↔ **counterfeit** (made to look real, to cheat). Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** contraband: goods brought in against the law (*contra* = against, *ban*): may be quite genuine: gold in a suitcase. This is the main trap: also something criminal.
+- **(C)** counterfoil: the part of a cheque or ticket that one keeps.
+- **(D)** counterpart: the person in the same position elsewhere: "The minister met his Japanese counterpart."
+
+*counter* = against, opposite:
+
+- counterfeit: made (*feit* = made, like Hindi *banā huā*, French *fait*) against the real one: counterfeit money, medicines
+- counterclockwise, counter-attack, counterweight (in a lift ✓), counterproductive
+- but the shop *counter* comes from *count*
+
+Fake words: forged (signature, document), bogus (company), sham, spurious (medicine, **spurious** oscillation ✓), pseudo-, artificial (not bad as such).
+
+*genuine*: "a genuine leather bag", "a genuine friend". Similar: authentic, real, bona fide ("in good faith").
+
+*evil* as noun and adjective: the root of evil.
+
+```remember
+Real ↔ **counter-feit**: made against the real one.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2025-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Good : Evil :: Genuine : Select the most appropriate option to complete the analogy.'), stem_md = 'Good : Evil :: Genuine : _______
 
 Select the most appropriate option to complete the analogy.
-', solution_md = '**Idea used:** find the relation in the first pair and use the same relation in the second pair.
+', solution_md = '**Answer: (A) Counterfeit.**
 
-1. "Evil" is the opposite of "Good".
-2. So we need the opposite of "Genuine" (real, true).
-3. Counterfeit = fake, made to look real. This is the opposite of genuine.
-4. Contraband = goods brought in or sold against the law. They may be quite real.
-5. Counterfoil = the part of a cheque or ticket that you keep as a record.
-6. Counterpart = a person or thing in the same position elsewhere.
+### The idea
+Word pairs: make a **short exact sentence** with the first pair. Then put each option into the same sentence. If more than one fits, make the sentence more exact.
 
-**Trap:** three words start with "counter", but only one is about being fake.
+### This question, step by step
+1. Good ↔ evil: opposites.
+2. Genuine (real) ↔ **counterfeit** (made to look real, to cheat). Option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- **(B)** contraband: goods brought in against the law (*contra* = against, *ban*): may be quite genuine: gold in a suitcase. This is the main trap: also something criminal.
+- **(C)** counterfoil: the part of a cheque or ticket that one keeps.
+- **(D)** counterpart: the person in the same position elsewhere: "The minister met his Japanese counterpart."
+
+*counter* = against, opposite:
+
+- counterfeit: made (*feit* = made, like Hindi *banā huā*, French *fait*) against the real one: counterfeit money, medicines
+- counterclockwise, counter-attack, counterweight (in a lift ✓), counterproductive
+- but the shop *counter* comes from *count*
+
+Fake words: forged (signature, document), bogus (company), sham, spurious (medicine, **spurious** oscillation ✓), pseudo-, artificial (not bad as such).
+
+*genuine*: "a genuine leather bag", "a genuine friend". Similar: authentic, real, bona fide ("in good faith").
+
+*evil* as noun and adjective: the root of evil.
+
+```remember
+Real ↔ **counter-feit**: made against the real one.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -126203,17 +133909,35 @@ Select the most appropriate option to complete the analogy.
 *Note: The figure shown is representative.*
 
 ![A straight line on x and y axes through the points (−2, 0), (0, 4) and (3, 10)](fig:q-gate2025-q3)
-', '**Idea used:** every point on the line must satisfy its equation. Put in the two easiest points, the ones with a zero.
+', '**Answer: (A) $p = -\dfrac{1}{2};\ q = 2$.**
 
-1. Point $(-2, 0)$: $-2 + p \times 0 + q = 0$, so $q = 2$.
-2. Point $(0, 4)$: $0 + 4p + 2 = 0$.
-3. $4p = -2$, so $p = -\dfrac{1}{2}$.
+### The idea
+Each point on the line must fit into its equation. Take the points with a **zero**: then one letter disappears.
 
-**Quick check with the third point** $(3, 10)$: $3 - \dfrac{10}{2} + 2 = 3 - 5 + 2 = 0$. Right.
+### This question, step by step
+1. (−2, 0): $-2 + 0 + q = 0$: q = 2.
+2. (0, 4): $0 + 4p + 2 = 0$: $p = -\dfrac12$.
+3. Option **(A)**.
 
-**Without a calculator:** after step 1, only option (A) has $q = 2$. You can stop there.
+### Why not the others
+- After step 1 only (A) has q = 2: finished in five seconds.
+- **(D)** p = 2, q = 4: takes slope and intercept straight from the figure (y = 2x + 4). This is the main trap: the equation is written in another form.
+- **(B)** and **(C)** signs.
 
-**Answer: (A).**
+By the other way: y = 2x + 4 → x = $\dfrac{y - 4}{2}$ → $x - \dfrac12y + 2 = 0$ ✓: p = −½, q = 2.
+
+Third point as a test: (3, 10): $3 - 5 + 2 = 0$ ✓.
+
+What does the figure tell at once? Slope: from (−2, 0) to (0, 4): 4 up for 2 to the right: 2. Cuts the y-axis at 4.
+
+Two forms of the same line:
+
+- y = mx + c: slope m, height c
+- ax + by + c = 0: slope $-\dfrac ab$, x-cut $-\dfrac ca$, y-cut $-\dfrac cb$
+
+```remember
+Put in points **with a zero**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2025-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The relationship between two variables $x$ and $y$ is given by $x + py + q = 0$ and is shown in the figure. Find the values of $p$ and $q$. Note: The figure...'), stem_md = 'The relationship between two variables $x$ and $y$ is given by $x + py + q = 0$ and is shown in the figure. Find the values of $p$ and $q$.
@@ -126221,17 +133945,35 @@ Select the most appropriate option to complete the analogy.
 *Note: The figure shown is representative.*
 
 ![A straight line on x and y axes through the points (−2, 0), (0, 4) and (3, 10)](fig:q-gate2025-q3)
-', solution_md = '**Idea used:** every point on the line must satisfy its equation. Put in the two easiest points, the ones with a zero.
+', solution_md = '**Answer: (A) $p = -\dfrac{1}{2};\ q = 2$.**
 
-1. Point $(-2, 0)$: $-2 + p \times 0 + q = 0$, so $q = 2$.
-2. Point $(0, 4)$: $0 + 4p + 2 = 0$.
-3. $4p = -2$, so $p = -\dfrac{1}{2}$.
+### The idea
+Each point on the line must fit into its equation. Take the points with a **zero**: then one letter disappears.
 
-**Quick check with the third point** $(3, 10)$: $3 - \dfrac{10}{2} + 2 = 3 - 5 + 2 = 0$. Right.
+### This question, step by step
+1. (−2, 0): $-2 + 0 + q = 0$: q = 2.
+2. (0, 4): $0 + 4p + 2 = 0$: $p = -\dfrac12$.
+3. Option **(A)**.
 
-**Without a calculator:** after step 1, only option (A) has $q = 2$. You can stop there.
+### Why not the others
+- After step 1 only (A) has q = 2: finished in five seconds.
+- **(D)** p = 2, q = 4: takes slope and intercept straight from the figure (y = 2x + 4). This is the main trap: the equation is written in another form.
+- **(B)** and **(C)** signs.
 
-**Answer: (A).**
+By the other way: y = 2x + 4 → x = $\dfrac{y - 4}{2}$ → $x - \dfrac12y + 2 = 0$ ✓: p = −½, q = 2.
+
+Third point as a test: (3, 10): $3 - 5 + 2 = 0$ ✓.
+
+What does the figure tell at once? Slope: from (−2, 0) to (0, 4): 4 up for 2 to the right: 2. Cuts the y-axis at 4.
+
+Two forms of the same line:
+
+- y = mx + c: slope m, height c
+- ax + by + c = 0: slope $-\dfrac ab$, x-cut $-\dfrac ca$, y-cut $-\dfrac cb$
+
+```remember
+Put in points **with a zero**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -126286,20 +134028,36 @@ Identify the option that has the most appropriate match between Column-I and Col
 Column-II:
 
 ![P: a big circle with two smaller circles inside it that overlap each other. Q: a big circle with two smaller circles inside it that do not touch. R: three circles that all overlap one another. S: three circles, one inside the other](fig:q-gate2025-q4)
-', '**Idea used:** a circle inside another means "all of these are also that". Overlapping circles mean "some can be both". Separate circles mean "nothing can be both".
+', '**Answer: (B) (1)-(Q); (2)-(R); (3)-(S); (4)-(P).**
 
-1. **Animals, Zebra, Giraffe:** every zebra and every giraffe is an animal, but no animal is both a zebra and a giraffe. Two separate circles inside a big one: **Q**.
-2. **Director, Producer, Actor:** one person can be any one, any two or all three. Three overlapping circles: **R**.
-3. **Word, Sentence, Novel:** words are inside a sentence, and sentences are inside a novel. One circle inside the other: **S**.
-4. **Pianist, Guitarist, Instrumentalist:** both are instrumentalists, and one person can play both. Two overlapping circles inside a big one: **P**.
+### The idea
+Circles tell how groups lie to each other:
 
-This is option (B).
+- inside: all of these are also that
+- overlapping: some can be both
+- separate: nothing is both
 
-**Trap:** P and Q look alike. Ask "can one thing be both?" Pianist and guitarist: yes (P). Zebra and giraffe: no (Q).
+### This question, step by step
+Ask each time: "can one and the same thing be both?"
+1. Zebra and giraffe: both animals, but never both: two **separate** circles in a big one: **Q**.
+2. Director, producer, actor: one person can be all three: three **overlapping**: **R**.
+3. Word in a sentence in a novel: one **inside** the other: **S**.
+4. Pianist and guitarist: both instrumentalists, and one can play both: two **overlapping** in a big one: **P**.
+5. Option **(B)**.
 
-**Quick way:** (1)-(Q) leaves only (A) and (B). Then (2)-(R) decides (B).
+### Why not the others
+- P and Q look alike: this is the main trap: only the question "both?" separates them.
+- **(A)** exchanges P and R: directors are not inside another group.
 
-**Answer: (B).**
+The quick way: (1)-(Q) leaves (A) and (B). (2)-(R) decides.
+
+(3) is a slightly different relation: a word is a **part** of a sentence, not a kind of sentence. But the picture "one in the other" fits best: "most appropriate match".
+
+More to practise: India, Assam, Dima Hasao (S). Doctors, women, mothers: mothers inside women, doctors overlap both. Metals, copper, plastic: copper inside metals, plastic separate.
+
+```remember
+Ask: **"Can one be both?"**
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2025-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Each row of Column-I has three items and each item is represented by a circle in Column-II. The arrangement of circles in Column-II represents the...'), stem_md = 'Each row of Column-I has three items and each item is represented by a circle in Column-II. The arrangement of circles in Column-II represents the relationship among the items in Column-I.
@@ -126318,20 +134076,36 @@ Identify the option that has the most appropriate match between Column-I and Col
 Column-II:
 
 ![P: a big circle with two smaller circles inside it that overlap each other. Q: a big circle with two smaller circles inside it that do not touch. R: three circles that all overlap one another. S: three circles, one inside the other](fig:q-gate2025-q4)
-', solution_md = '**Idea used:** a circle inside another means "all of these are also that". Overlapping circles mean "some can be both". Separate circles mean "nothing can be both".
+', solution_md = '**Answer: (B) (1)-(Q); (2)-(R); (3)-(S); (4)-(P).**
 
-1. **Animals, Zebra, Giraffe:** every zebra and every giraffe is an animal, but no animal is both a zebra and a giraffe. Two separate circles inside a big one: **Q**.
-2. **Director, Producer, Actor:** one person can be any one, any two or all three. Three overlapping circles: **R**.
-3. **Word, Sentence, Novel:** words are inside a sentence, and sentences are inside a novel. One circle inside the other: **S**.
-4. **Pianist, Guitarist, Instrumentalist:** both are instrumentalists, and one person can play both. Two overlapping circles inside a big one: **P**.
+### The idea
+Circles tell how groups lie to each other:
 
-This is option (B).
+- inside: all of these are also that
+- overlapping: some can be both
+- separate: nothing is both
 
-**Trap:** P and Q look alike. Ask "can one thing be both?" Pianist and guitarist: yes (P). Zebra and giraffe: no (Q).
+### This question, step by step
+Ask each time: "can one and the same thing be both?"
+1. Zebra and giraffe: both animals, but never both: two **separate** circles in a big one: **Q**.
+2. Director, producer, actor: one person can be all three: three **overlapping**: **R**.
+3. Word in a sentence in a novel: one **inside** the other: **S**.
+4. Pianist and guitarist: both instrumentalists, and one can play both: two **overlapping** in a big one: **P**.
+5. Option **(B)**.
 
-**Quick way:** (1)-(Q) leaves only (A) and (B). Then (2)-(R) decides (B).
+### Why not the others
+- P and Q look alike: this is the main trap: only the question "both?" separates them.
+- **(A)** exchanges P and R: directors are not inside another group.
 
-**Answer: (B).**
+The quick way: (1)-(Q) leaves (A) and (B). (2)-(R) decides.
+
+(3) is a slightly different relation: a word is a **part** of a sentence, not a kind of sentence. But the picture "one in the other" fits best: "most appropriate match".
+
+More to practise: India, Assam, Dima Hasao (S). Doctors, women, mothers: mothers inside women, doctors overlap both. Metals, copper, plastic: copper inside metals, plastic separate.
+
+```remember
+Ask: **"Can one be both?"**
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -126374,31 +134148,85 @@ This is option (B).
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'The value of $\left(\dfrac{3^{81}}{27^4}\right)^{\frac{1}{3}}$ is:', 'The value of $\left(\dfrac{3^{81}}{27^4}\right)^{\frac{1}{3}}$ is:
-', '**Idea used:** write everything as a power of 3, then use the rules of powers.
+', '**Answer: (C) $3^{23}$.**
 
-1. $27 = 3^3$, so $27^4 = 3^{3 \times 4} = 3^{12}$.
-2. Dividing powers: subtract. $\dfrac{3^{81}}{3^{12}} = 3^{81 - 12} = 3^{69}$.
-3. The cube root divides the power by 3: $3^{69/3} = 3^{23}$.
+### The idea
+Bring everything to the same base: $27 = 3^3$. Then only the exponents have to be worked with.
 
-**Quick check:** the cube root of $3^{81}$ is $3^{27}$, and the cube root of $27^4$ is $3^4$. Then $3^{27-4} = 3^{23}$. Same.
+### This question, step by step
+1. $27^4 = 3^{12}$.
+2. $\dfrac{3^{81}}{3^{12}} = 3^{69}$.
+3. Cube root: exponent ÷ 3: **$3^{23}$**, option **(C)**.
 
-**Trap:** (D) $3^{69}$ is the value before the cube root.
+### Why not the others
+- **(D)** $3^{69}$: forgets the root. This is the main trap.
+- **(A)** $3^{13}$ and **(B)** $3^{96}$ no.
 
-**Answer: (C).**
+Or first the root: $3^{27}$ and $3^4$: $3^{27-4} = 3^{23}$ ✓: smaller numbers.
+
+The rules:
+
+| | |
+|---|---|
+| multiply | add exponents |
+| divide | subtract |
+| power of a power | multiply |
+| root | divide |
+
+Who divides the exponents (81 ÷ 12) or subtracts 4 from 81 (3^77) mixes the rules.
+
+Note: $27^4$ is $3^{3\times4}$, not $3^{3+4}$.
+
+How large is $3^{23}$? About $9.4\times10^{10}$. (log 3 = 0.477: × 23 = 10.97.)
+
+Powers of 3 worth knowing: 3, 9, 27, 81, 243, 729, 2187. Of 2: up to 1024.
+
+$a^{1/3}$ = cube root, $a^{1/2}$ = square root.
+
+```remember
+Same base; **root = exponent ÷ 3**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2025-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The value of $\left(\dfrac{3^{81}}{27^4}\right)^{\frac{1}{3}}$ is:'), stem_md = 'The value of $\left(\dfrac{3^{81}}{27^4}\right)^{\frac{1}{3}}$ is:
-', solution_md = '**Idea used:** write everything as a power of 3, then use the rules of powers.
+', solution_md = '**Answer: (C) $3^{23}$.**
 
-1. $27 = 3^3$, so $27^4 = 3^{3 \times 4} = 3^{12}$.
-2. Dividing powers: subtract. $\dfrac{3^{81}}{3^{12}} = 3^{81 - 12} = 3^{69}$.
-3. The cube root divides the power by 3: $3^{69/3} = 3^{23}$.
+### The idea
+Bring everything to the same base: $27 = 3^3$. Then only the exponents have to be worked with.
 
-**Quick check:** the cube root of $3^{81}$ is $3^{27}$, and the cube root of $27^4$ is $3^4$. Then $3^{27-4} = 3^{23}$. Same.
+### This question, step by step
+1. $27^4 = 3^{12}$.
+2. $\dfrac{3^{81}}{3^{12}} = 3^{69}$.
+3. Cube root: exponent ÷ 3: **$3^{23}$**, option **(C)**.
 
-**Trap:** (D) $3^{69}$ is the value before the cube root.
+### Why not the others
+- **(D)** $3^{69}$: forgets the root. This is the main trap.
+- **(A)** $3^{13}$ and **(B)** $3^{96}$ no.
 
-**Answer: (C).**
+Or first the root: $3^{27}$ and $3^4$: $3^{27-4} = 3^{23}$ ✓: smaller numbers.
+
+The rules:
+
+| | |
+|---|---|
+| multiply | add exponents |
+| divide | subtract |
+| power of a power | multiply |
+| root | divide |
+
+Who divides the exponents (81 ÷ 12) or subtracts 4 from 81 (3^77) mixes the rules.
+
+Note: $27^4$ is $3^{3\times4}$, not $3^{3+4}$.
+
+How large is $3^{23}$? About $9.4\times10^{10}$. (log 3 = 0.477: × 23 = 10.97.)
+
+Powers of 3 worth knowing: 3, 9, 27, 81, 243, 729, 2187. Of 2: up to 1024.
+
+$a^{1/3}$ = cube root, $a^{1/2}$ = square root.
+
+```remember
+Same base; **root = exponent ÷ 3**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -126430,20 +134258,34 @@ Q. Tigers spend most of their life searching for food.
 R. If they trace the scent of deer, tigers follow the trail, chase the deer for a mile or two in the dark, and yet may not catch them.
 
 S. For several nights, they relentlessly prowl through the forest, hunting for a trail that may lead to their prey.
-', '**Idea used:** the first sentence must stand on its own. Words like "it", "they" and "because" point back to an earlier sentence, so such sentences cannot come first.
+', '**Answer: (C) Q→S→R→P.**
 
-1. P starts with "It is because", so something must come before it.
-2. R and S use "they". The reader must already know who "they" are.
-3. Q names the tigers and gives the main topic. So **Q is first**.
-4. S explains how they search: they look for a trail. So **S is second**.
-5. R tells what happens when they find the scent: they chase and may still not catch the deer. So **R is third**.
-6. P gives the reason they may not catch them: the deer run faster. So **P is last**.
+### The idea
+Order of sentences: the first one must stand **alone**. Words like *it, they, this, because* point back: they cannot be first.
 
-Order: Q → S → R → P.
+### This question, step by step
+1. P: "It is because …": needs something before. R and S: "they": who?
+2. Q names the tigers and the topic: first.
+3. S: how they search: they look for a trail. R: "If they trace the scent": they have found one, chase, and may fail. P: the reason: deer run faster.
+4. **Q → S → R → P**, option **(C)**.
 
-**Quick way:** only option (C) starts with Q.
+### Why not the others
+- Only (C) begins with Q: finished in ten seconds.
+- **(A)** begins with S (*they*), **(B)** with R (names tigers in the middle: a trap: "If they trace …, tigers follow": *they* still comes first), **(D)** with P.
 
-**Answer: (C).**
+The way:
+
+- find the first sentence: names, no pointing words
+- find pairs that belong together: trail → trace the scent; may not catch them → "It is because"
+- compare with the options, not with your own order
+
+Signals: *however, but* (contrast before), *therefore, so* (reason before), *for example* (general statement before), *finally* (last).
+
+Words: *prey* = the hunted animal (pray = to God). *prowl* = move about quietly to hunt. *relentlessly* = without giving up. *scent* = smell. *big cats* = tigers, lions, leopards.
+
+```remember
+No **it / they / because** at the beginning.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2025-q6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Identify the option that has the most appropriate sequence such that a coherent paragraph is formed: P. It is because deer, like most of the animals that...'), stem_md = 'Identify the option that has the most appropriate sequence such that a coherent paragraph is formed:
@@ -126455,20 +134297,34 @@ Q. Tigers spend most of their life searching for food.
 R. If they trace the scent of deer, tigers follow the trail, chase the deer for a mile or two in the dark, and yet may not catch them.
 
 S. For several nights, they relentlessly prowl through the forest, hunting for a trail that may lead to their prey.
-', solution_md = '**Idea used:** the first sentence must stand on its own. Words like "it", "they" and "because" point back to an earlier sentence, so such sentences cannot come first.
+', solution_md = '**Answer: (C) Q→S→R→P.**
 
-1. P starts with "It is because", so something must come before it.
-2. R and S use "they". The reader must already know who "they" are.
-3. Q names the tigers and gives the main topic. So **Q is first**.
-4. S explains how they search: they look for a trail. So **S is second**.
-5. R tells what happens when they find the scent: they chase and may still not catch the deer. So **R is third**.
-6. P gives the reason they may not catch them: the deer run faster. So **P is last**.
+### The idea
+Order of sentences: the first one must stand **alone**. Words like *it, they, this, because* point back: they cannot be first.
 
-Order: Q → S → R → P.
+### This question, step by step
+1. P: "It is because …": needs something before. R and S: "they": who?
+2. Q names the tigers and the topic: first.
+3. S: how they search: they look for a trail. R: "If they trace the scent": they have found one, chase, and may fail. P: the reason: deer run faster.
+4. **Q → S → R → P**, option **(C)**.
 
-**Quick way:** only option (C) starts with Q.
+### Why not the others
+- Only (C) begins with Q: finished in ten seconds.
+- **(A)** begins with S (*they*), **(B)** with R (names tigers in the middle: a trap: "If they trace …, tigers follow": *they* still comes first), **(D)** with P.
 
-**Answer: (C).**
+The way:
+
+- find the first sentence: names, no pointing words
+- find pairs that belong together: trail → trace the scent; may not catch them → "It is because"
+- compare with the options, not with your own order
+
+Signals: *however, but* (contrast before), *therefore, so* (reason before), *for example* (general statement before), *finally* (last).
+
+Words: *prey* = the hunted animal (pray = to God). *prowl* = move about quietly to hunt. *relentlessly* = without giving up. *scent* = smell. *big cats* = tigers, lions, leopards.
+
+```remember
+No **it / they / because** at the beginning.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -126494,37 +134350,59 @@ Order: Q → S → R → P.
     VALUES (subj, tid, 'In the given figure, EF and HJ are coded as 30 and 80, respectively. Which one among the given options is most appropriate for the entries marked (i) and (ii)?', 'In the given figure, EF and HJ are coded as 30 and 80, respectively. Which one among the given options is most appropriate for the entries marked (i) and (ii)?
 
 ![A wheel cut into eight equal sectors. Clockwise from the top right: HJ, (i), (ii), 30, 80, 35, FG, EF. So the opposite pairs are HJ and 80, (i) and 35, (ii) and FG, 30 and EF](fig:q-gate2025-q7)
-', '**Idea used:** each pair of letters and its code sit in opposite sectors. Find the rule from the two known codes: use the place of each letter in the alphabet.
+', '**Answer: (C) (i) = EG; (ii) = 42.**
 
-1. EF: E is letter 5, F is letter 6. $5 \times 6 = 30$. This is the code.
-2. HJ: H is letter 8, J is letter 10. $8 \times 10 = 80$. The rule works again.
-3. So the code is the **product** of the two letter positions.
-4. (ii) is opposite FG: F is 6 and G is 7. $6 \times 7 = 42$.
-5. (i) is opposite 35: we need two letters with product 35. $5 \times 7$ gives E and G, so EG.
+### The idea
+The wheel gives two solved examples: EF is opposite 30, HJ is opposite 80. Find the rule from them. With letters the first thing to try is their **place in the alphabet**: A = 1, B = 2, …
 
-**Quick check:** only (C) has 42.
+### This question, step by step
+1. E = 5, F = 6: $5\times6 = 30$ ✓. H = 8, J = 10: $8\times10 = 80$ ✓. Rule: **product**.
+2. (ii) is opposite FG: $6\times7 = 42$.
+3. (i) is opposite 35: $5\times7$: E and G: **EG**.
+4. Option **(C)**.
 
-**Trap:** test the rule on both given codes. Two examples are given so that you do not guess a wrong rule from one.
+### Why not the others
+- Only (C) has 42: one half of the work is enough.
+- **(A)** EH = $5\times8 = 40$. **(B)** JK = 110. **(D)** PS = 304. The main trap: taking a rule that fits only the first example (e.g. 5 and 6 → 30 = 5 × 6 or 5 + 25). Therefore two are given: test both.
 
-**Answer: (C).**
+Places worth knowing: E 5, J 10, O 15, T 20, Y 25 ("EJOTY"). From them one counts one or two steps.
+
+From behind: A = 26 … Z = 1: place = 27 − n. This is the second most common code.
+
+Other usual rules: sum, difference, next letter, squares.
+
+```remember
+Letters → numbers (**EJOTY**), then + or ×.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2025-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the given figure, EF and HJ are coded as 30 and 80, respectively. Which one among the given options is most appropriate for the entries marked (i) and (ii)?'), stem_md = 'In the given figure, EF and HJ are coded as 30 and 80, respectively. Which one among the given options is most appropriate for the entries marked (i) and (ii)?
 
 ![A wheel cut into eight equal sectors. Clockwise from the top right: HJ, (i), (ii), 30, 80, 35, FG, EF. So the opposite pairs are HJ and 80, (i) and 35, (ii) and FG, 30 and EF](fig:q-gate2025-q7)
-', solution_md = '**Idea used:** each pair of letters and its code sit in opposite sectors. Find the rule from the two known codes: use the place of each letter in the alphabet.
+', solution_md = '**Answer: (C) (i) = EG; (ii) = 42.**
 
-1. EF: E is letter 5, F is letter 6. $5 \times 6 = 30$. This is the code.
-2. HJ: H is letter 8, J is letter 10. $8 \times 10 = 80$. The rule works again.
-3. So the code is the **product** of the two letter positions.
-4. (ii) is opposite FG: F is 6 and G is 7. $6 \times 7 = 42$.
-5. (i) is opposite 35: we need two letters with product 35. $5 \times 7$ gives E and G, so EG.
+### The idea
+The wheel gives two solved examples: EF is opposite 30, HJ is opposite 80. Find the rule from them. With letters the first thing to try is their **place in the alphabet**: A = 1, B = 2, …
 
-**Quick check:** only (C) has 42.
+### This question, step by step
+1. E = 5, F = 6: $5\times6 = 30$ ✓. H = 8, J = 10: $8\times10 = 80$ ✓. Rule: **product**.
+2. (ii) is opposite FG: $6\times7 = 42$.
+3. (i) is opposite 35: $5\times7$: E and G: **EG**.
+4. Option **(C)**.
 
-**Trap:** test the rule on both given codes. Two examples are given so that you do not guess a wrong rule from one.
+### Why not the others
+- Only (C) has 42: one half of the work is enough.
+- **(A)** EH = $5\times8 = 40$. **(B)** JK = 110. **(D)** PS = 304. The main trap: taking a rule that fits only the first example (e.g. 5 and 6 → 30 = 5 × 6 or 5 + 25). Therefore two are given: test both.
 
-**Answer: (C).**
+Places worth knowing: E 5, J 10, O 15, T 20, Y 25 ("EJOTY"). From them one counts one or two steps.
+
+From behind: A = 26 … Z = 1: place = 27 − n. This is the second most common code.
+
+Other usual rules: sum, difference, next letter, squares.
+
+```remember
+Letters → numbers (**EJOTY**), then + or ×.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -126569,22 +134447,38 @@ Order: Q → S → R → P.
 |---|---|---|---|---|---|---|---|
 | P | 22 | 89 | 50 | 45 | 78 | 60 | 39 |
 | Q | 35 | 65 | 60 | 56 | 81 | 45 | 50 |
-', '**Idea used:** the average is the total divided by 7. The median is the middle (4th) score after putting the 7 scores in order.
+', '**Answer: (B) Median score of P is same as the median score of Q.**
 
-1. P in order: 22, 39, 45, **50**, 60, 78, 89. Median 50.
-2. Q in order: 35, 45, 50, **56**, 60, 65, 81. Median 56.
-3. Total of P: $22 + 39 + 45 + 50 + 60 + 78 + 89 = 383$. Average $= 383/7 \approx 54.7$.
-4. Total of Q: $35 + 45 + 50 + 56 + 60 + 65 + 81 = 392$. Average $= 392/7 = 56$.
-5. (A) $54.7 < 56$: true.
-6. (B) The medians are 50 and 56, not the same: **false**.
-7. (C) Range of P: $89 - 22 = 67$. Range of Q: $81 - 35 = 46$. $67 > 46$: true.
-8. (D) Median of Q $= 56$, average of Q $= 56$: true.
+### The idea
+Two kinds of middle:
 
-**Trap:** the question asks for the INCORRECT statement. Also, sort the scores first: the middle number of the unsorted table is not the median.
+- **average**: all together ÷ number
+- **median**: put them in order: the one in the middle (of 7: the 4th)
 
-**Quick way:** check the medians first, because sorting is faster than adding. (B) is false straight away.
+### This question, step by step
+Wanted: the **incorrect** sentence. Begin with the medians: sorting is quicker than adding.
+1. P: 22, 39, 45, **50**, 60, 78, 89.
+2. Q: 35, 45, 50, **56**, 60, 65, 81.
+3. 50 ≠ 56: "same" is **false**: option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+The others are true:
+- **(A)** P: 383 ÷ 7 = 54.7 < Q: 392 ÷ 7 = 56 ✓.
+- **(C)** 89 − 22 = 67 > 81 − 35 = 46 ✓.
+- **(D)** Q: median 56, average 56 ✓.
+- The main trap: taking the 4th number of the **unsorted** table: P: 45, Q: 56. Or looking for a correct sentence.
+
+Which is better? The median does not care about extreme values: ten people earn 20 000 a month, one earns ten lakh: the average is 1.1 lakh, the median 20 000: it tells the truth about the group.
+
+With an even number: the average of the two in the middle.
+
+Mode: the value that comes most often: here none.
+
+Mark the word INCORRECT with a circle.
+
+```remember
+Median: **sort first**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2025-q8', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Scores obtained by two students P and Q in seven courses are given in the table below. Based on the information given in the table, which one of the...'), stem_md = 'Scores obtained by two students P and Q in seven courses are given in the table below. Based on the information given in the table, which one of the following statements is INCORRECT?
@@ -126593,22 +134487,38 @@ Order: Q → S → R → P.
 |---|---|---|---|---|---|---|---|
 | P | 22 | 89 | 50 | 45 | 78 | 60 | 39 |
 | Q | 35 | 65 | 60 | 56 | 81 | 45 | 50 |
-', solution_md = '**Idea used:** the average is the total divided by 7. The median is the middle (4th) score after putting the 7 scores in order.
+', solution_md = '**Answer: (B) Median score of P is same as the median score of Q.**
 
-1. P in order: 22, 39, 45, **50**, 60, 78, 89. Median 50.
-2. Q in order: 35, 45, 50, **56**, 60, 65, 81. Median 56.
-3. Total of P: $22 + 39 + 45 + 50 + 60 + 78 + 89 = 383$. Average $= 383/7 \approx 54.7$.
-4. Total of Q: $35 + 45 + 50 + 56 + 60 + 65 + 81 = 392$. Average $= 392/7 = 56$.
-5. (A) $54.7 < 56$: true.
-6. (B) The medians are 50 and 56, not the same: **false**.
-7. (C) Range of P: $89 - 22 = 67$. Range of Q: $81 - 35 = 46$. $67 > 46$: true.
-8. (D) Median of Q $= 56$, average of Q $= 56$: true.
+### The idea
+Two kinds of middle:
 
-**Trap:** the question asks for the INCORRECT statement. Also, sort the scores first: the middle number of the unsorted table is not the median.
+- **average**: all together ÷ number
+- **median**: put them in order: the one in the middle (of 7: the 4th)
 
-**Quick way:** check the medians first, because sorting is faster than adding. (B) is false straight away.
+### This question, step by step
+Wanted: the **incorrect** sentence. Begin with the medians: sorting is quicker than adding.
+1. P: 22, 39, 45, **50**, 60, 78, 89.
+2. Q: 35, 45, 50, **56**, 60, 65, 81.
+3. 50 ≠ 56: "same" is **false**: option **(B)**.
 
-**Answer: (B).**
+### Why not the others
+The others are true:
+- **(A)** P: 383 ÷ 7 = 54.7 < Q: 392 ÷ 7 = 56 ✓.
+- **(C)** 89 − 22 = 67 > 81 − 35 = 46 ✓.
+- **(D)** Q: median 56, average 56 ✓.
+- The main trap: taking the 4th number of the **unsorted** table: P: 45, Q: 56. Or looking for a correct sentence.
+
+Which is better? The median does not care about extreme values: ten people earn 20 000 a month, one earns ten lakh: the average is 1.1 lakh, the median 20 000: it tells the truth about the group.
+
+With an even number: the average of the two in the middle.
+
+Mode: the value that comes most often: here none.
+
+Mark the word INCORRECT with a circle.
+
+```remember
+Median: **sort first**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '8', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -126632,33 +134542,81 @@ Order: Q → S → R → P.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'Spheres of unit diameter are centered at $(l, m, n)$ where $l$, $m$, and $n$ take every possible integer values. The distance between two spheres is...', 'Spheres of unit diameter are centered at $(l, m, n)$ where $l$, $m$, and $n$ take every possible integer values. The distance between two spheres is computed from the center of one sphere to the center of the other sphere. For a given sphere, $x$ is the distance to its nearest sphere and $y$ is the distance to its next nearest sphere. The value of $\dfrac{y}{x}$ is:
-', '**Idea used:** the centres are the corners of unit cubes stacked together. Take one sphere at $(0,0,0)$. The distance to $(l, m, n)$ is $\sqrt{l^2 + m^2 + n^2}$.
+', '**Answer: (C) $\sqrt{2}$.**
 
-1. Nearest: change only one number by 1, for example $(1, 0, 0)$. Distance $x = \sqrt{1} = 1$ (one edge of the cube).
-2. Next nearest: change two numbers by 1, for example $(1, 1, 0)$. Distance $y = \sqrt{1 + 1} = \sqrt{2}$ (a diagonal of a face).
-3. After that comes $(1, 1, 1)$ at $\sqrt{3}$, and then $(2, 0, 0)$ at $2$.
-4. $\dfrac{y}{x} = \dfrac{\sqrt{2}}{1} = \sqrt{2}$.
+### The idea
+The centres are the corners of unit cubes that fill the room. How far is it from one corner to the others?
 
-**Trap:** (D) takes $(2, 0, 0)$ as the next nearest, along the same line. The face diagonal is shorter.
+```formula
+$$\sqrt{l^2 + m^2 + n^2}$$
+```
 
-**Quick way:** $y > x$, so the ratio must be more than 1. (B) is out at once.
+### This question, step by step
+1. Nearest: along an edge: (1, 0, 0): x = 1.
+2. Next: across a face: (1, 1, 0): $y = \sqrt2$.
+3. $\dfrac yx = $ **√2**, option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D) 2**: goes on straight to (2, 0, 0). This is the main trap: across the corner is shorter.
+- **(B)** below 1: "next nearest" cannot be nearer. **(A)** no.
+
+The order of the neighbours:
+
+| place | distance | how many |
+|---|---|---|
+| (1,0,0) | 1 | 6 |
+| (1,1,0) | √2 = 1.41 | 12 |
+| (1,1,1) | √3 = 1.73 | 8 |
+| (2,0,0) | 2 | 6 |
+
+The spheres have diameter 1: so the nearest touch each other. Between them is room: filled is only $\dfrac\pi6 = 52\%$. This is the way atoms lie in polonium ("simple cubic").
+
+In a chess board: king one field straight: 1, diagonal: 1.41.
+
+In two dimensions the answer would be the same.
+
+```remember
+Straight 1, face diagonal **√2**, room diagonal √3.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2025-q9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Spheres of unit diameter are centered at $(l, m, n)$ where $l$, $m$, and $n$ take every possible integer values. The distance between two spheres is...'), stem_md = 'Spheres of unit diameter are centered at $(l, m, n)$ where $l$, $m$, and $n$ take every possible integer values. The distance between two spheres is computed from the center of one sphere to the center of the other sphere. For a given sphere, $x$ is the distance to its nearest sphere and $y$ is the distance to its next nearest sphere. The value of $\dfrac{y}{x}$ is:
-', solution_md = '**Idea used:** the centres are the corners of unit cubes stacked together. Take one sphere at $(0,0,0)$. The distance to $(l, m, n)$ is $\sqrt{l^2 + m^2 + n^2}$.
+', solution_md = '**Answer: (C) $\sqrt{2}$.**
 
-1. Nearest: change only one number by 1, for example $(1, 0, 0)$. Distance $x = \sqrt{1} = 1$ (one edge of the cube).
-2. Next nearest: change two numbers by 1, for example $(1, 1, 0)$. Distance $y = \sqrt{1 + 1} = \sqrt{2}$ (a diagonal of a face).
-3. After that comes $(1, 1, 1)$ at $\sqrt{3}$, and then $(2, 0, 0)$ at $2$.
-4. $\dfrac{y}{x} = \dfrac{\sqrt{2}}{1} = \sqrt{2}$.
+### The idea
+The centres are the corners of unit cubes that fill the room. How far is it from one corner to the others?
 
-**Trap:** (D) takes $(2, 0, 0)$ as the next nearest, along the same line. The face diagonal is shorter.
+```formula
+$$\sqrt{l^2 + m^2 + n^2}$$
+```
 
-**Quick way:** $y > x$, so the ratio must be more than 1. (B) is out at once.
+### This question, step by step
+1. Nearest: along an edge: (1, 0, 0): x = 1.
+2. Next: across a face: (1, 1, 0): $y = \sqrt2$.
+3. $\dfrac yx = $ **√2**, option **(C)**.
 
-**Answer: (C).**
+### Why not the others
+- **(D) 2**: goes on straight to (2, 0, 0). This is the main trap: across the corner is shorter.
+- **(B)** below 1: "next nearest" cannot be nearer. **(A)** no.
+
+The order of the neighbours:
+
+| place | distance | how many |
+|---|---|---|
+| (1,0,0) | 1 | 6 |
+| (1,1,0) | √2 = 1.41 | 12 |
+| (1,1,1) | √3 = 1.73 | 8 |
+| (2,0,0) | 2 | 6 |
+
+The spheres have diameter 1: so the nearest touch each other. Between them is room: filled is only $\dfrac\pi6 = 52\%$. This is the way atoms lie in polonium ("simple cubic").
+
+In a chess board: king one field straight: 1, diagonal: 1.41.
+
+In two dimensions the answer would be the same.
+
+```remember
+Straight 1, face diagonal **√2**, room diagonal √3.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -126686,20 +134644,33 @@ Order: Q → S → R → P.
 *Note: The figure shown is representative.*
 
 ![Triangle PQR with PQ upright, P at the top. S is on PQ and T is on PR, and ST is parallel to QR. Two semicircles are drawn to the left of PQ, a small one on PS and a large one on PQ. The area between the two semicircles is shaded](fig:q-gate2025-q10)
-', '**Idea used:** a line parallel to one side of a triangle cuts the other two sides in the same ratio. The area of a semicircle goes as the **square** of its diameter.
+', '**Answer: (A) The shaded area is $\dfrac{16}{9}$ times the area of the semicircle with the diameter PS.**
 
-1. $PT : TR = 3 : 2$, so $PT : PR = 3 : 5$.
-2. $ST \parallel QR$, so $PS : PQ = 3 : 5$ as well.
-3. Areas go as squares: small semicircle : large semicircle $= 9 : 25$.
-4. Shaded area = large − small $= 25 - 9 = 16$ parts.
-5. Compared with the small one (on PS): $\dfrac{16}{9}$.
-6. Compared with the large one (on PQ): $\dfrac{16}{25}$.
+### The idea
+A line parallel to one side makes a small copy of the triangle: all sides shrink by the same factor. Areas shrink by the **square** of it.
 
-So (A) is true. (D) would need $\dfrac{16}{25}$, not $\dfrac{14}{25}$.
+### This question, step by step
+1. PT : TR = 3 : 2, so PT : PR = 3 : **5** (the whole).
+2. The same for PS : PQ = 3 : 5.
+3. Semicircles: $3^2 : 5^2 = 9 : 25$.
+4. Shaded = $25 - 9 = 16$ parts. Compared with the small one: $\dfrac{16}{9}$: option **(A)**.
 
-**Trap:** the ratio $PS : PQ$ is $3 : 5$, not $3 : 2$. PQ is the whole side.
+### Why not the others
+- **(D)** should be $\dfrac{16}{25}$: written with 14. This is the main trap: it looks nearly right.
+- **(C)** also 14. **(B)** equal: would need 18 : 9.
+- Who takes 3 : 2 for the diameters mixes up part and whole.
 
-**Answer: (A).**
+With real numbers: PS = 6, PQ = 10: small semicircle $\frac12\pi9$, large $\frac12\pi25$ ✓.
+
+π and ½ cancel: one never has to write them.
+
+Part and whole: 3 : 2 means 3 + 2 = 5 parts. This is the most common slip with ratios: "boys : girls = 3 : 2: which part are boys?" $\dfrac35$.
+
+Similar things: length × k, area × k², volume × k³. A pizza of 30 cm against 20 cm: 2.25 times as much.
+
+```remember
+Lengths 3 : 5 → areas **9 : 25** → ring 16.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2025-q10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the triangle PQR, the lengths of PT and TR are in the ratio of 3:2. ST is parallel to QR. Two semicircles are drawn with PS and PQ as diameters, as shown...'), stem_md = 'In the triangle PQR, the lengths of PT and TR are in the ratio of 3:2. ST is parallel to QR. Two semicircles are drawn with PS and PQ as diameters, as shown in the figure. Which one of the following statements is true about the shaded area PQS?
@@ -126707,20 +134678,33 @@ So (A) is true. (D) would need $\dfrac{16}{25}$, not $\dfrac{14}{25}$.
 *Note: The figure shown is representative.*
 
 ![Triangle PQR with PQ upright, P at the top. S is on PQ and T is on PR, and ST is parallel to QR. Two semicircles are drawn to the left of PQ, a small one on PS and a large one on PQ. The area between the two semicircles is shaded](fig:q-gate2025-q10)
-', solution_md = '**Idea used:** a line parallel to one side of a triangle cuts the other two sides in the same ratio. The area of a semicircle goes as the **square** of its diameter.
+', solution_md = '**Answer: (A) The shaded area is $\dfrac{16}{9}$ times the area of the semicircle with the diameter PS.**
 
-1. $PT : TR = 3 : 2$, so $PT : PR = 3 : 5$.
-2. $ST \parallel QR$, so $PS : PQ = 3 : 5$ as well.
-3. Areas go as squares: small semicircle : large semicircle $= 9 : 25$.
-4. Shaded area = large − small $= 25 - 9 = 16$ parts.
-5. Compared with the small one (on PS): $\dfrac{16}{9}$.
-6. Compared with the large one (on PQ): $\dfrac{16}{25}$.
+### The idea
+A line parallel to one side makes a small copy of the triangle: all sides shrink by the same factor. Areas shrink by the **square** of it.
 
-So (A) is true. (D) would need $\dfrac{16}{25}$, not $\dfrac{14}{25}$.
+### This question, step by step
+1. PT : TR = 3 : 2, so PT : PR = 3 : **5** (the whole).
+2. The same for PS : PQ = 3 : 5.
+3. Semicircles: $3^2 : 5^2 = 9 : 25$.
+4. Shaded = $25 - 9 = 16$ parts. Compared with the small one: $\dfrac{16}{9}$: option **(A)**.
 
-**Trap:** the ratio $PS : PQ$ is $3 : 5$, not $3 : 2$. PQ is the whole side.
+### Why not the others
+- **(D)** should be $\dfrac{16}{25}$: written with 14. This is the main trap: it looks nearly right.
+- **(C)** also 14. **(B)** equal: would need 18 : 9.
+- Who takes 3 : 2 for the diameters mixes up part and whole.
 
-**Answer: (A).**
+With real numbers: PS = 6, PQ = 10: small semicircle $\frac12\pi9$, large $\frac12\pi25$ ✓.
+
+π and ½ cancel: one never has to write them.
+
+Part and whole: 3 : 2 means 3 + 2 = 5 parts. This is the most common slip with ratios: "boys : girls = 3 : 2: which part are boys?" $\dfrac35$.
+
+Similar things: length × k, area × k², volume × k³. A pizza of 30 cm against 20 cm: 2.25 times as much.
+
+```remember
+Lengths 3 : 5 → areas **9 : 25** → ring 16.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2025-q10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2025'), '10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -128752,31 +136736,75 @@ Look back from the load with the source asleep. A voltage source asleep is a wir
     VALUES (subj, tid, '''The shopkeeper sells lemons.'' In this sentence, the word ''lemons'' is the .', '''The shopkeeper sells lemons.''
 
 In this sentence, the word ''lemons'' is the ________.
-', '**Idea used:** find the verb first. Then ask "who does it?" for the subject and "what?" for the object.
+', '**Answer: (A) object.**
 
-1. Verb: **sells**.
-2. Who sells? **The shopkeeper**. This is the subject.
-3. Sells what? **Lemons**. This is the object: the thing the action is done to.
-4. The predicate is everything said about the subject: "sells lemons", two words together, not only "lemons".
+### The idea
+Ask the verb three questions:
 
-**Trap:** "lemons" is a part of the predicate, but the word alone is the object.
+- **who** does it? → subject
+- does **what**? → verb
+- to **what** or whom? → object
 
-**Answer: (A).**
+### This question, step by step
+1. Verb: sells. Who? The shopkeeper: subject.
+2. Sells what? **Lemons**: object. Option **(A)**.
+
+### Why not the others
+- **(C)** predicate: all that is said about the subject: "sells lemons": two words. This is the main trap: *lemons* is a **part** of it.
+- **(B)** and **(D)** no.
+
+English order: subject, verb, object: "The shopkeeper sells lemons." In Assamese and Hindi: subject, object, verb: "Dukāndār nimbu bechtā hai": the verb at the end. That is why word order is so often a trouble for us.
+
+In English the order alone shows who does what: "The dog bites the man" and "The man bites the dog".
+
+Turn it into the passive: the object becomes the subject: "**Lemons** are sold by the shopkeeper." If this is possible, it was an object ✓.
+
+Two objects: "He gave **me** (indirect) **a pen** (direct)."
+
+Verbs without an object: sleep, go, come, arrive: intransitive. "He sleeps the bed" ✗.
+
+After *be* there is no object but a complement: "He is a **teacher**".
+
+```remember
+Sells **what?** → object.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2026-q1', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '''The shopkeeper sells lemons.'' In this sentence, the word ''lemons'' is the .'), stem_md = '''The shopkeeper sells lemons.''
 
 In this sentence, the word ''lemons'' is the ________.
-', solution_md = '**Idea used:** find the verb first. Then ask "who does it?" for the subject and "what?" for the object.
+', solution_md = '**Answer: (A) object.**
 
-1. Verb: **sells**.
-2. Who sells? **The shopkeeper**. This is the subject.
-3. Sells what? **Lemons**. This is the object: the thing the action is done to.
-4. The predicate is everything said about the subject: "sells lemons", two words together, not only "lemons".
+### The idea
+Ask the verb three questions:
 
-**Trap:** "lemons" is a part of the predicate, but the word alone is the object.
+- **who** does it? → subject
+- does **what**? → verb
+- to **what** or whom? → object
 
-**Answer: (A).**
+### This question, step by step
+1. Verb: sells. Who? The shopkeeper: subject.
+2. Sells what? **Lemons**: object. Option **(A)**.
+
+### Why not the others
+- **(C)** predicate: all that is said about the subject: "sells lemons": two words. This is the main trap: *lemons* is a **part** of it.
+- **(B)** and **(D)** no.
+
+English order: subject, verb, object: "The shopkeeper sells lemons." In Assamese and Hindi: subject, object, verb: "Dukāndār nimbu bechtā hai": the verb at the end. That is why word order is so often a trouble for us.
+
+In English the order alone shows who does what: "The dog bites the man" and "The man bites the dog".
+
+Turn it into the passive: the object becomes the subject: "**Lemons** are sold by the shopkeeper." If this is possible, it was an object ✓.
+
+Two objects: "He gave **me** (indirect) **a pen** (direct)."
+
+Verbs without an object: sleep, go, come, arrive: intransitive. "He sleeps the bed" ✗.
+
+After *be* there is no object but a complement: "He is a **teacher**".
+
+```remember
+Sells **what?** → object.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '1', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -128804,16 +136832,35 @@ In this sentence, the word ''lemons'' is the ________.
 ![An oval at the top left, a triangle at the top right and a triangle at the bottom, partly hidden by a blank rectangle marked with a question mark](fig:q-gate2026-q2)
 
 ![Four rectangles. P: a rounded piece at the top left, a narrow pointed piece at the top right touching the right side, and a triangle with its base on the lower side, right of the middle. Q: the same, but the lower triangle is at the left corner. R: like P, but the top piece is a triangle pointing down that does not touch the right side. S: like P, but the rounded piece is lower down and does not touch the top side](fig:q-gate2026-q2-2)
-', '**Idea used:** every shape edge must continue smoothly across the border of the missing rectangle. So look at which places on the border the black areas touch.
+', '**Answer: (A) P.**
 
-1. **Oval:** it is cut by the top side and the left side of the rectangle, at the upper left corner. So the missing piece must be black at this corner and touch the top side. In S the rounded piece is lower and does not touch the top side. S is out.
-2. **Upper triangle:** it is cut by the top side near the right end and by the **right side**. So the missing piece must touch both. In R the piece touches only the top side. R is out.
-3. **Lower triangle:** it is cut by the bottom side, a little to the right of the middle. In Q the triangle is at the bottom left corner. Q is out.
-4. **P** matches in all three places.
+### The idea
+Do not look at the whole. Go along the **border** of the gap: where black touches it from outside, the missing piece must be black too. Three shapes: three checks.
 
-**Quick way:** check one shape at a time and remove options. Do not try to see the full picture at once.
+### This question, step by step
+1. Oval: cut at the top left corner of the gap: the piece must be black there and touch the **top** side: S does not: out.
+2. Upper triangle: is cut by the top **and the right** side: R touches only the top: out.
+3. Lower triangle: is cut by the bottom, a bit right of the middle: Q has it at the left corner: out.
+4. **P** is left: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- All four look similar: the main trap is to choose by the general impression. Each wrong one has exactly **one** fault.
+
+So the way: find the differences between the options first (they are few), then check only these places in the figure.
+
+For all "missing part" and "which piece fits" questions:
+
+- lines must go on straight, curves smoothly
+- count what crosses each side
+- throw out one option after the other
+
+It takes 40 seconds, and no imagination is needed.
+
+One mark in the General Aptitude part for that: as much as for a formula in machines. So such questions are worth some practice.
+
+```remember
+Check the **border**, one shape at a time.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2026-q2', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'The figure below is supposed to show three non-overlapping shapes – one oval and two triangles. Which one of the following figures P, Q, R, or S fits the...'), stem_md = 'The figure below is supposed to show three non-overlapping shapes – one oval and two triangles. Which one of the following figures P, Q, R, or S fits the missing portion indicated by ''?'' and completes the oval and the two triangles?
@@ -128821,16 +136868,35 @@ In this sentence, the word ''lemons'' is the ________.
 ![An oval at the top left, a triangle at the top right and a triangle at the bottom, partly hidden by a blank rectangle marked with a question mark](fig:q-gate2026-q2)
 
 ![Four rectangles. P: a rounded piece at the top left, a narrow pointed piece at the top right touching the right side, and a triangle with its base on the lower side, right of the middle. Q: the same, but the lower triangle is at the left corner. R: like P, but the top piece is a triangle pointing down that does not touch the right side. S: like P, but the rounded piece is lower down and does not touch the top side](fig:q-gate2026-q2-2)
-', solution_md = '**Idea used:** every shape edge must continue smoothly across the border of the missing rectangle. So look at which places on the border the black areas touch.
+', solution_md = '**Answer: (A) P.**
 
-1. **Oval:** it is cut by the top side and the left side of the rectangle, at the upper left corner. So the missing piece must be black at this corner and touch the top side. In S the rounded piece is lower and does not touch the top side. S is out.
-2. **Upper triangle:** it is cut by the top side near the right end and by the **right side**. So the missing piece must touch both. In R the piece touches only the top side. R is out.
-3. **Lower triangle:** it is cut by the bottom side, a little to the right of the middle. In Q the triangle is at the bottom left corner. Q is out.
-4. **P** matches in all three places.
+### The idea
+Do not look at the whole. Go along the **border** of the gap: where black touches it from outside, the missing piece must be black too. Three shapes: three checks.
 
-**Quick way:** check one shape at a time and remove options. Do not try to see the full picture at once.
+### This question, step by step
+1. Oval: cut at the top left corner of the gap: the piece must be black there and touch the **top** side: S does not: out.
+2. Upper triangle: is cut by the top **and the right** side: R touches only the top: out.
+3. Lower triangle: is cut by the bottom, a bit right of the middle: Q has it at the left corner: out.
+4. **P** is left: option **(A)**.
 
-**Answer: (A).**
+### Why not the others
+- All four look similar: the main trap is to choose by the general impression. Each wrong one has exactly **one** fault.
+
+So the way: find the differences between the options first (they are few), then check only these places in the figure.
+
+For all "missing part" and "which piece fits" questions:
+
+- lines must go on straight, curves smoothly
+- count what crosses each side
+- throw out one option after the other
+
+It takes 40 seconds, and no imagination is needed.
+
+One mark in the General Aptitude part for that: as much as for a formula in machines. So such questions are worth some practice.
+
+```remember
+Check the **border**, one shape at a time.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '2', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -128885,33 +136951,57 @@ In this sentence, the word ''lemons'' is the ________.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'At how many points will the curves $y = x^2$ and $y = -x^2 - 2x - 1$ intersect in the real $(x, y)$ plane?', 'At how many points will the curves $y = x^2$ and $y = -x^2 - 2x - 1$ intersect in the real $(x, y)$ plane?
-', '**Idea used:** at a common point both $y$ values are the same. Make them equal and count the real roots.
+', '**Answer: (A) 0.**
 
-1. $x^2 = -x^2 - 2x - 1$.
-2. Bring everything to one side: $2x^2 + 2x + 1 = 0$.
-3. Discriminant: $b^2 - 4ac = 2^2 - 4 \times 2 \times 1 = 4 - 8 = -4$.
-4. It is negative, so there is no real root. The curves do not meet.
+### The idea
+Where two curves meet, both have the same y. So put them equal and ask: is there a real x?
 
-**Quick way (no algebra):** the second curve is $y = -(x+1)^2$. It is never above zero, and $y = x^2$ is never below zero. They could meet only where both are zero. The first is zero at $x = 0$ and the second at $x = -1$: different points. So they never meet.
+### This question, step by step
+1. $x^2 = -x^2 - 2x - 1$ → $2x^2 + 2x + 1 = 0$.
+2. Discriminant: $4 - 8 = -4 < 0$: no real solution: **0** points, option **(A)**.
 
-**Trap:** two parabolas often meet at two points, but always check the discriminant.
+### Why not the others
+- **(C) 2** "two parabolas meet twice". This is the main trap: not if they lie apart.
+- **(B) 1** when they just touch (discriminant 0). **(D) 3** impossible with a quadratic equation.
 
-**Answer: (A).**
+Without algebra: $-x^2 - 2x - 1 = -(x + 1)^2$: a hill that is never above 0, its top at (−1, 0). $x^2$: a valley that is never below 0, its bottom at (0, 0). They could only meet at height 0, but there one is at x = −1, the other at x = 0: never ✓. A sketch says it in ten seconds.
+
+How far apart are they? The smallest vertical distance: $2x^2 + 2x + 1$ at $x = -\dfrac12$: 0.5.
+
+The discriminant as a traffic light: positive: 2, zero: 1 (touching), negative: 0.
+
+If the second were $-(x+1)^2 + 1$: $2x^2 + 2x = 0$: x = 0 and −1: two points.
+
+```remember
+Put equal; **b² − 4ac** tells how many.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2026-q3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'At how many points will the curves $y = x^2$ and $y = -x^2 - 2x - 1$ intersect in the real $(x, y)$ plane?'), stem_md = 'At how many points will the curves $y = x^2$ and $y = -x^2 - 2x - 1$ intersect in the real $(x, y)$ plane?
-', solution_md = '**Idea used:** at a common point both $y$ values are the same. Make them equal and count the real roots.
+', solution_md = '**Answer: (A) 0.**
 
-1. $x^2 = -x^2 - 2x - 1$.
-2. Bring everything to one side: $2x^2 + 2x + 1 = 0$.
-3. Discriminant: $b^2 - 4ac = 2^2 - 4 \times 2 \times 1 = 4 - 8 = -4$.
-4. It is negative, so there is no real root. The curves do not meet.
+### The idea
+Where two curves meet, both have the same y. So put them equal and ask: is there a real x?
 
-**Quick way (no algebra):** the second curve is $y = -(x+1)^2$. It is never above zero, and $y = x^2$ is never below zero. They could meet only where both are zero. The first is zero at $x = 0$ and the second at $x = -1$: different points. So they never meet.
+### This question, step by step
+1. $x^2 = -x^2 - 2x - 1$ → $2x^2 + 2x + 1 = 0$.
+2. Discriminant: $4 - 8 = -4 < 0$: no real solution: **0** points, option **(A)**.
 
-**Trap:** two parabolas often meet at two points, but always check the discriminant.
+### Why not the others
+- **(C) 2** "two parabolas meet twice". This is the main trap: not if they lie apart.
+- **(B) 1** when they just touch (discriminant 0). **(D) 3** impossible with a quadratic equation.
 
-**Answer: (A).**
+Without algebra: $-x^2 - 2x - 1 = -(x + 1)^2$: a hill that is never above 0, its top at (−1, 0). $x^2$: a valley that is never below 0, its bottom at (0, 0). They could only meet at height 0, but there one is at x = −1, the other at x = 0: never ✓. A sketch says it in ten seconds.
+
+How far apart are they? The smallest vertical distance: $2x^2 + 2x + 1$ at $x = -\dfrac12$: 0.5.
+
+The discriminant as a traffic light: positive: 2, zero: 1 (touching), negative: 0.
+
+If the second were $-(x+1)^2 + 1$: $2x^2 + 2x = 0$: x = 0 and −1: two points.
+
+```remember
+Put equal; **b² − 4ac** tells how many.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '3', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -128937,31 +137027,85 @@ In this sentence, the word ''lemons'' is the ________.
     VALUES (subj, tid, '''If Anish had scored hundred runs in today''s match, he would have been made the captain of his team. He would have then become the youngest captain in his...', '''If Anish had scored hundred runs in today''s match, he would have been made the captain of his team. He would have then become the youngest captain in his team''s history. Unfortunately, he got out without scoring any runs. Hence, there won''t be any change in the captaincy for now.''
 
 Based on the paragraph above, which one of the following statements is true?
-', '**Idea used:** choose only what the paragraph says or what must follow from it.
+', '**Answer: (C) The current captain is older than Anish.**
 
-1. (A) "He got out without scoring any runs." So he did not make a hundred. False.
-2. (B) He "would have been made the captain", so he was not the captain. False.
-3. (C) He would have become the **youngest captain in the history** of the team. So every captain, and also the present one, was older when made captain. The present captain was older than Anish is now when he or she took over, so is older than Anish now. True.
-4. (D) Youngest **captain** does not mean youngest **player**. There can be younger players who were never captain. Not given.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Trap:** (D) mixes up "youngest captain" and "youngest player".
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
 
-**Answer: (C).**
+"**If** he **had scored** …, he **would have been** …": this form always tells what did **not** happen.
+
+### This question, step by step
+1. He made no run and did not become captain. (A), (B) out.
+2. "He would have become the **youngest captain** in the team''s history": so every captain so far was older when he or she began.
+3. The present captain too was older at the beginning than Anish is now, and has not become younger since: older than Anish: **(C)**.
+
+### Why not the others
+- **(D)** youngest **player**: the main trap: *captain* and *player* are mixed up. There may be younger players who never were captain.
+- **(B)** "would have been made": he is not.
+
+The three *if* sentences:
+
+| | form | sense |
+|---|---|---|
+| 1 | If it rains, I will stay | possible |
+| 2 | If I had wings, I would fly | not real now |
+| 3 | If I had studied, I would have passed | past, not changeable: I did not |
+
+Never *would* in the *if* part: "If I would have studied" ✗.
+
+*Hence* = therefore. *for now* = at the moment. *captaincy* = the office of captain.
+
+The step with the age is a small proof: older at the start → older today: as all people grow older equally fast ✓.
+
+```remember
+Youngest **captain** ≠ youngest **player**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2026-q4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '''If Anish had scored hundred runs in today''s match, he would have been made the captain of his team. He would have then become the youngest captain in his...'), stem_md = '''If Anish had scored hundred runs in today''s match, he would have been made the captain of his team. He would have then become the youngest captain in his team''s history. Unfortunately, he got out without scoring any runs. Hence, there won''t be any change in the captaincy for now.''
 
 Based on the paragraph above, which one of the following statements is true?
-', solution_md = '**Idea used:** choose only what the paragraph says or what must follow from it.
+', solution_md = '**Answer: (C) The current captain is older than Anish.**
 
-1. (A) "He got out without scoring any runs." So he did not make a hundred. False.
-2. (B) He "would have been made the captain", so he was not the captain. False.
-3. (C) He would have become the **youngest captain in the history** of the team. So every captain, and also the present one, was older when made captain. The present captain was older than Anish is now when he or she took over, so is older than Anish now. True.
-4. (D) Youngest **captain** does not mean youngest **player**. There can be younger players who were never captain. Not given.
+### The idea
+Reading passages: the answer stands **in the text**. For each option ask:
 
-**Trap:** (D) mixes up "youngest captain" and "youngest player".
+- where is it written? (put a finger on the line)
+- does it say more than the text?
+- are cause and result in the right order?
 
-**Answer: (C).**
+"**If** he **had scored** …, he **would have been** …": this form always tells what did **not** happen.
+
+### This question, step by step
+1. He made no run and did not become captain. (A), (B) out.
+2. "He would have become the **youngest captain** in the team''s history": so every captain so far was older when he or she began.
+3. The present captain too was older at the beginning than Anish is now, and has not become younger since: older than Anish: **(C)**.
+
+### Why not the others
+- **(D)** youngest **player**: the main trap: *captain* and *player* are mixed up. There may be younger players who never were captain.
+- **(B)** "would have been made": he is not.
+
+The three *if* sentences:
+
+| | form | sense |
+|---|---|---|
+| 1 | If it rains, I will stay | possible |
+| 2 | If I had wings, I would fly | not real now |
+| 3 | If I had studied, I would have passed | past, not changeable: I did not |
+
+Never *would* in the *if* part: "If I would have studied" ✗.
+
+*Hence* = therefore. *for now* = at the moment. *captaincy* = the office of captain.
+
+The step with the age is a small proof: older at the start → older today: as all people grow older equally fast ✓.
+
+```remember
+Youngest **captain** ≠ youngest **player**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q4', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '4', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -128989,18 +137133,32 @@ Based on the paragraph above, which one of the following statements is true?
 ![A square pattern of black and white cells, marked (I)](fig:q-gate2026-q5)
 
 ![Four diamond-shaped patterns marked P, Q, R and S. Each looks like figure (I) turned by 45°, but only one has every cell the same](fig:q-gate2026-q5-2)
-', '**Idea used:** in a clockwise turn of 45°, the top left corner of the square goes to the **top** of the diamond, the top right corner goes to the **right**, the bottom right corner goes to the **bottom**, and the bottom left corner goes to the **left**. Compare one corner or one edge at a time, and also the middle.
+', '**Answer: (B) Q.**
 
-1. **Right corner (top right corner of the square):** in figure (I) the cell at the top right corner is white. In R the cell at the right corner of the diamond is black. R is out.
-2. **Lower left side (bottom edge of the square):** in figure (I) the bottom left part has the same hook shape as the top left part: a black corner cell, with a bar of four cells under it. In S this part of the pattern is different: the corner cell has moved. R has the same fault. S is out.
-3. **Middle of the figure:** in figure (I) a long black bar starts at the middle and goes to the right edge, joined to a vertical bar that goes down. In P this long bar is broken by a white cell. P is out.
-4. **Q** has every part in the right place.
+### The idea
+A turn by 45° clockwise carries the corners of the square on: top left → **top**, top right → **right**, bottom right → **bottom**, bottom left → **left**. The pattern itself does not change.
 
-We also checked this by reading the figures cell by cell on a 12 × 12 grid: Q has no wrong cell, P has 12, R has 16 and S has 8.
+### This question, step by step
+Pick one small, striking piece, and look for it in each option.
+1. Top right corner cell of (I): white. So the right corner of the diamond must be white: R has black: out.
+2. The left lower part: a black corner with a bar beside it: S shows it moved: out.
+3. In the middle: a long black bar without a break: P has a gap: out.
+4. **Q**: option **(B)**.
 
-**Quick way in the exam:** do not turn the whole picture in your mind. Pick one small piece near a corner, find it in each option, and drop the options where it is different. Then do the same with a piece in the middle.
+### Why not the others
+- The main trap: turning the whole picture in the mind: too much for anybody. Or turning the wrong way (anti-clockwise): then top right would go to the top.
 
-**Answer: (B).**
+An aid that is allowed: draw the figure roughly on the paper and turn the **sheet**.
+
+Clockwise = like the hands of a clock: at the top one moves to the right.
+
+A check for turning or mirroring: go round the corner pieces in the same direction. If the order is reversed, it is a mirror image: no turn can make it.
+
+(We compared the figures cell by cell on a 12 × 12 grid: Q has no wrong cell.)
+
+```remember
+One **small piece** at a time.
+```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate2026-q5', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Which one of the following figures P, Q, R, or S, correctly shows the 45° clockwise-rotated version of figure (I)?'), stem_md = 'Which one of the following figures P, Q, R, or S, correctly shows the 45° clockwise-rotated version of figure (I)?
@@ -129008,18 +137166,32 @@ We also checked this by reading the figures cell by cell on a 12 × 12 grid: Q h
 ![A square pattern of black and white cells, marked (I)](fig:q-gate2026-q5)
 
 ![Four diamond-shaped patterns marked P, Q, R and S. Each looks like figure (I) turned by 45°, but only one has every cell the same](fig:q-gate2026-q5-2)
-', solution_md = '**Idea used:** in a clockwise turn of 45°, the top left corner of the square goes to the **top** of the diamond, the top right corner goes to the **right**, the bottom right corner goes to the **bottom**, and the bottom left corner goes to the **left**. Compare one corner or one edge at a time, and also the middle.
+', solution_md = '**Answer: (B) Q.**
 
-1. **Right corner (top right corner of the square):** in figure (I) the cell at the top right corner is white. In R the cell at the right corner of the diamond is black. R is out.
-2. **Lower left side (bottom edge of the square):** in figure (I) the bottom left part has the same hook shape as the top left part: a black corner cell, with a bar of four cells under it. In S this part of the pattern is different: the corner cell has moved. R has the same fault. S is out.
-3. **Middle of the figure:** in figure (I) a long black bar starts at the middle and goes to the right edge, joined to a vertical bar that goes down. In P this long bar is broken by a white cell. P is out.
-4. **Q** has every part in the right place.
+### The idea
+A turn by 45° clockwise carries the corners of the square on: top left → **top**, top right → **right**, bottom right → **bottom**, bottom left → **left**. The pattern itself does not change.
 
-We also checked this by reading the figures cell by cell on a 12 × 12 grid: Q has no wrong cell, P has 12, R has 16 and S has 8.
+### This question, step by step
+Pick one small, striking piece, and look for it in each option.
+1. Top right corner cell of (I): white. So the right corner of the diamond must be white: R has black: out.
+2. The left lower part: a black corner with a bar beside it: S shows it moved: out.
+3. In the middle: a long black bar without a break: P has a gap: out.
+4. **Q**: option **(B)**.
 
-**Quick way in the exam:** do not turn the whole picture in your mind. Pick one small piece near a corner, find it in each option, and drop the options where it is different. Then do the same with a piece in the middle.
+### Why not the others
+- The main trap: turning the whole picture in the mind: too much for anybody. Or turning the wrong way (anti-clockwise): then top right would go to the top.
 
-**Answer: (B).**
+An aid that is allowed: draw the figure roughly on the paper and turn the **sheet**.
+
+Clockwise = like the hands of a clock: at the top one moves to the right.
+
+A check for turning or mirroring: go round the corner pieces in the same direction. If the order is reversed, it is a mirror image: no turn can make it.
+
+(We compared the figures cell by cell on a 12 × 12 grid: Q has no wrong cell.)
+
+```remember
+One **small piece** at a time.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '5', qid, 1, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -129242,18 +137414,32 @@ We also checked this by reading the figures cell by cell on a 12 × 12 grid: Q h
 | (ii) Literal | (q) Solitary |
 | (iii) Lousy | (r) Deadly |
 | (iv) Lethal | (s) Terrible |
-', '**Idea used:** synonyms are words with nearly the same meaning. Start with the pair you are most sure of.
+', '**Answer: (A) (i)-(q); (ii)-(p); (iii)-(s); (iv)-(r).**
 
-1. **Lonely** = alone, without company = **solitary** (q).
-2. **Literal** = exactly as the words say, word for word = **verbatim** (p).
-3. **Lousy** = very bad = **terrible** (s).
-4. **Lethal** = able to cause death = **deadly** (r).
+### The idea
+Match first what you know surely, then cross out.
 
-So: (i)-(q), (ii)-(p), (iii)-(s), (iv)-(r).
+### This question, step by step
+1. **lethal** = deadly (r): (B) and (D) out.
+2. **lonely** = solitary (q): (C) out. Option **(A)**.
+3. Check: literal = verbatim (p) ✓, lousy = terrible (s) ✓.
 
-**Quick way:** "lethal = deadly" leaves (A) and (C). Then "lonely = solitary" leaves (A).
+### Why not the others
+- **(C)** has lethal and literal right: the main trap for those who test only these two.
 
-**Answer: (A).**
+The words:
+
+- **solit-ary**: *sol* = alone: **solo** song, **sole** owner, **solit**aire. "solitary confinement": alone in the cell.
+- **liter-al**: *littera* = letter: letter by letter. **Liter**ature, il**liter**ate. "He **literally** ran" = really. In programming: a string *literal* ✓.
+- **verb-atim**: *verb* = word: word for word: "She repeated his speech verbatim." **verb**al = in words.
+- **lousy**: full of lice (*louse*): dirty → very bad: "a lousy film".
+- **leth-al**: *lethe* = death, in Greek the river of forgetting: "a lethal dose", "lethal voltage" ✓: above 50 V ac is counted as dangerous.
+
+*lonely* and *alone*: alone = no one is there. Lonely = sad about it. One can be alone and not lonely, or lonely in a crowd.
+
+```remember
+**Two sure pairs** are enough.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2026-q6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Match the words in Column I with their synonyms in Column II. | Column I | Column II | |---|---| | (i) Lonely | (p) Verbatim | | (ii) Literal | (q) Solitary...'), stem_md = 'Match the words in Column I with their synonyms in Column II.
@@ -129264,18 +137450,32 @@ So: (i)-(q), (ii)-(p), (iii)-(s), (iv)-(r).
 | (ii) Literal | (q) Solitary |
 | (iii) Lousy | (r) Deadly |
 | (iv) Lethal | (s) Terrible |
-', solution_md = '**Idea used:** synonyms are words with nearly the same meaning. Start with the pair you are most sure of.
+', solution_md = '**Answer: (A) (i)-(q); (ii)-(p); (iii)-(s); (iv)-(r).**
 
-1. **Lonely** = alone, without company = **solitary** (q).
-2. **Literal** = exactly as the words say, word for word = **verbatim** (p).
-3. **Lousy** = very bad = **terrible** (s).
-4. **Lethal** = able to cause death = **deadly** (r).
+### The idea
+Match first what you know surely, then cross out.
 
-So: (i)-(q), (ii)-(p), (iii)-(s), (iv)-(r).
+### This question, step by step
+1. **lethal** = deadly (r): (B) and (D) out.
+2. **lonely** = solitary (q): (C) out. Option **(A)**.
+3. Check: literal = verbatim (p) ✓, lousy = terrible (s) ✓.
 
-**Quick way:** "lethal = deadly" leaves (A) and (C). Then "lonely = solitary" leaves (A).
+### Why not the others
+- **(C)** has lethal and literal right: the main trap for those who test only these two.
 
-**Answer: (A).**
+The words:
+
+- **solit-ary**: *sol* = alone: **solo** song, **sole** owner, **solit**aire. "solitary confinement": alone in the cell.
+- **liter-al**: *littera* = letter: letter by letter. **Liter**ature, il**liter**ate. "He **literally** ran" = really. In programming: a string *literal* ✓.
+- **verb-atim**: *verb* = word: word for word: "She repeated his speech verbatim." **verb**al = in words.
+- **lousy**: full of lice (*louse*): dirty → very bad: "a lousy film".
+- **leth-al**: *lethe* = death, in Greek the river of forgetting: "a lethal dose", "lethal voltage" ✓: above 50 V ac is counted as dangerous.
+
+*lonely* and *alone*: alone = no one is there. Lonely = sad about it. One can be alone and not lonely, or lonely in a crowd.
+
+```remember
+**Two sure pairs** are enough.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '6', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -129301,41 +137501,63 @@ So: (i)-(q), (ii)-(p), (iii)-(s), (iv)-(r).
     VALUES (subj, tid, 'In the given figure, $\overline{PQ}$ is the diameter of a circle with center $O$. Two points $R$ and $S$ are chosen on the circle such that $\angle ROS =...', 'In the given figure, $\overline{PQ}$ is the diameter of a circle with center $O$. Two points $R$ and $S$ are chosen on the circle such that $\angle ROS = 80^\circ$. When $\overline{PR}$ and $\overline{QS}$ are extended, they meet at $T$. The value of $\angle RTS$ is _________________
 
 ![A circle with centre O and diameter PQ. R and S are on the upper half of the circle, with angle ROS = 80°. The lines PR and QS meet at T above the circle](fig:q-gate2026-q7)
-', '**Idea used:** the angle at the edge of a circle is half of the angle at the centre on the same arc. The angle in a semicircle is 90°.
+', '**Answer: (B) 50°.**
 
-1. Join P and S. PQ is a diameter, so $\angle PSQ = 90^\circ$.
-2. T is on the line QS extended, so $\angle PST = 180^\circ - 90^\circ = 90^\circ$.
-3. The arc RS makes 80° at the centre, so it makes half of that at P: $\angle RPS = 40^\circ$.
-4. In triangle PST: the angle at P is $40^\circ$ (T is on the line PR), the angle at S is $90^\circ$.
-5. Angle at T: $180^\circ - 90^\circ - 40^\circ = 50^\circ$.
+### The idea
+Two rules of the circle:
 
-**Quick check with a special case:** let the figure be symmetric. Then the angles ROP and SOQ are $50^\circ$ each. Triangle OPR has two equal sides, so the angle at P is $\dfrac{180 - 50}{2} = 65^\circ$, and the same at Q. The angle at T is $180 - 65 - 65 = 50^\circ$. Same.
+- an angle on the edge is **half** of the angle at the centre over the same arc
+- over a diameter it is **90°**
 
-**Formula:** $\angle T = 90^\circ - \dfrac{1}{2}\angle ROS$.
+### This question, step by step
+1. Join P and S. PQ is a diameter: angle PSQ = 90°, so also PST = 90° (T lies on the line QS).
+2. Arc RS: 80° at the centre: at P half: 40°.
+3. Triangle PST: $180 - 90 - 40 = $ **50°**, option **(B)**.
 
-**Trap:** (A) 40° is the angle at P, not at T.
+### Why not the others
+- **(A) 40°** the angle at P. This is the main trap.
+- **(D) 80°** the centre. **(C)** no.
 
-**Answer: (B).**
+If you do not see the extra line: take the symmetrical case (the answer must hold for every position): angles POR = SOQ = 50°. Triangle OPR has two equal sides: angle at P: $\dfrac{180 - 50}{2} = 65^\circ$. The same at Q. At T: $180 - 130 = 50^\circ$ ✓. "Choose a simple special case" works for many geometry questions.
+
+Formula: $\angle T = 90^\circ - \dfrac{\angle ROS}{2}$.
+
+Limits as a test: ROS = 0 (R and S together): T lies on the circle itself: 90° ✓. ROS = 180°: the lines are parallel: 0° ✓.
+
+```remember
+Edge = **half the centre**; over the diameter 90°.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2026-q7', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'In the given figure, $\overline{PQ}$ is the diameter of a circle with center $O$. Two points $R$ and $S$ are chosen on the circle such that $\angle ROS =...'), stem_md = 'In the given figure, $\overline{PQ}$ is the diameter of a circle with center $O$. Two points $R$ and $S$ are chosen on the circle such that $\angle ROS = 80^\circ$. When $\overline{PR}$ and $\overline{QS}$ are extended, they meet at $T$. The value of $\angle RTS$ is _________________
 
 ![A circle with centre O and diameter PQ. R and S are on the upper half of the circle, with angle ROS = 80°. The lines PR and QS meet at T above the circle](fig:q-gate2026-q7)
-', solution_md = '**Idea used:** the angle at the edge of a circle is half of the angle at the centre on the same arc. The angle in a semicircle is 90°.
+', solution_md = '**Answer: (B) 50°.**
 
-1. Join P and S. PQ is a diameter, so $\angle PSQ = 90^\circ$.
-2. T is on the line QS extended, so $\angle PST = 180^\circ - 90^\circ = 90^\circ$.
-3. The arc RS makes 80° at the centre, so it makes half of that at P: $\angle RPS = 40^\circ$.
-4. In triangle PST: the angle at P is $40^\circ$ (T is on the line PR), the angle at S is $90^\circ$.
-5. Angle at T: $180^\circ - 90^\circ - 40^\circ = 50^\circ$.
+### The idea
+Two rules of the circle:
 
-**Quick check with a special case:** let the figure be symmetric. Then the angles ROP and SOQ are $50^\circ$ each. Triangle OPR has two equal sides, so the angle at P is $\dfrac{180 - 50}{2} = 65^\circ$, and the same at Q. The angle at T is $180 - 65 - 65 = 50^\circ$. Same.
+- an angle on the edge is **half** of the angle at the centre over the same arc
+- over a diameter it is **90°**
 
-**Formula:** $\angle T = 90^\circ - \dfrac{1}{2}\angle ROS$.
+### This question, step by step
+1. Join P and S. PQ is a diameter: angle PSQ = 90°, so also PST = 90° (T lies on the line QS).
+2. Arc RS: 80° at the centre: at P half: 40°.
+3. Triangle PST: $180 - 90 - 40 = $ **50°**, option **(B)**.
 
-**Trap:** (A) 40° is the angle at P, not at T.
+### Why not the others
+- **(A) 40°** the angle at P. This is the main trap.
+- **(D) 80°** the centre. **(C)** no.
 
-**Answer: (B).**
+If you do not see the extra line: take the symmetrical case (the answer must hold for every position): angles POR = SOQ = 50°. Triangle OPR has two equal sides: angle at P: $\dfrac{180 - 50}{2} = 65^\circ$. The same at Q. At T: $180 - 130 = 50^\circ$ ✓. "Choose a simple special case" works for many geometry questions.
+
+Formula: $\angle T = 90^\circ - \dfrac{\angle ROS}{2}$.
+
+Limits as a test: ROS = 0 (R and S together): T lies on the circle itself: 90° ✓. ROS = 180°: the lines are parallel: 0° ✓.
+
+```remember
+Edge = **half the centre**; over the diameter 90°.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q7', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '7', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -129483,38 +137705,36 @@ Factorials to know by sight: **1, 2, 6, 24, 120, 720, 5040**. See 6, 24, 120 any
 The state of bulbs at the end of Step 1 and Step 2 are also shown in the figure. The number of bulbs which are ON at the end of Step 8 is ______
 
 ![Seven bulbs in a row. Initial: only the 4th is ON. After Step 1: the 3rd, 4th and 5th are ON. After Step 2: the 2nd, 3rd, 5th and 6th are ON](fig:q-gate2026-q9)
-', '**Idea used:** write 1 for ON and 0 for OFF and apply the rules step by step. Always use the row of the **previous** step for all seven bulbs. The pattern soon stops changing.
+', '**Answer: (B) 4.**
 
-| After | Bulbs 1 to 7 | ON |
+### The idea
+Write a row of 0 and 1 and make it anew at each step. Always look only at the row **above**, never at values that you have just changed.
+
+### This question, step by step
+| after | bulbs 1 to 7 | on |
 |---|---|---|
-| Initial | 0 0 0 1 0 0 0 | 1 |
-| Step 1 | 0 0 1 1 1 0 0 | 3 |
-| Step 2 | 0 1 1 0 1 1 0 | 4 |
-| Step 3 | 1 1 1 0 1 1 1 | 6 |
-| Step 4 | 1 0 1 0 1 0 1 | 4 |
-| Step 5 | 1 0 1 0 1 0 1 | 4 |
+| start | 0 0 0 1 0 0 0 | 1 |
+| 1 | 0 0 1 1 1 0 0 | 3 |
+| 2 | 0 1 1 0 1 1 0 | 4 |
+| 3 | 1 1 1 0 1 1 1 | 6 |
+| 4 | 1 0 1 0 1 0 1 | 4 |
+| 5 | 1 0 1 0 1 0 1 | 4 |
 
-**How step 3 is made**
+From step 4 on nothing changes: each 0 has two neighbours that are on (not exactly one), each 1 has none. So after step 8: **4**, option **(B)**.
 
-1. Bulb 1 is OFF and its only neighbour (bulb 2) is ON: exactly one ON neighbour, so it turns ON. Bulb 7 the same.
-2. Bulb 4 is OFF with **two** ON neighbours: not exactly one, so it stays OFF.
-3. The others stay the same.
+### Why not the others
+- The main trap: bulb 4 is off in step 3 and has **two** lit neighbours: it stays off: *exactly one* is needed.
+- Bulbs 1 and 7 have only one neighbour: they can never have "both on".
 
-**How step 4 is made**
+It is symmetric: only bulbs 1 to 4 have to be worked out ✓.
 
-4. Bulb 2 is ON and both its neighbours are ON, so it turns OFF. Bulb 6 the same.
-5. Bulbs 1, 3, 5 and 7 do not have two ON neighbours, so they stay ON.
+One need not go to step 8: look for a row that repeats: then stop. Questions with "after step 100" always hide such a rest or a cycle.
 
-**After step 4**
+It is a "cellular automaton", like the Game of Life; also a set of flip-flops with a common clock: all change at the same moment, from the old values ✓.
 
-6. Every OFF bulb has two ON neighbours, so it stays OFF. Every ON bulb has no ON neighbour, so it stays ON. Nothing changes any more.
-7. So after step 8 the row is still 1 0 1 0 1 0 1: **4 bulbs ON**.
-
-**Quick way:** the pattern is symmetric about bulb 4, so work out only bulbs 1 to 4.
-
-**Trap:** an end bulb has only one neighbour. It can never have both neighbours ON.
-
-**Answer: (B).**
+```remember
+Old row → new row, until it **repeats**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate2026-q9', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), 'Consider a linear arrangement of seven bulbs, each of which can be in the ON or OFF states. The initial configuration of the bulbs is shown in the figure....'), stem_md = 'Consider a linear arrangement of seven bulbs, each of which can be in the ON or OFF states. The initial configuration of the bulbs is shown in the figure. In every Step, the states of the bulbs are changed based on the following rules:
@@ -129526,38 +137746,36 @@ The state of bulbs at the end of Step 1 and Step 2 are also shown in the figure.
 The state of bulbs at the end of Step 1 and Step 2 are also shown in the figure. The number of bulbs which are ON at the end of Step 8 is ______
 
 ![Seven bulbs in a row. Initial: only the 4th is ON. After Step 1: the 3rd, 4th and 5th are ON. After Step 2: the 2nd, 3rd, 5th and 6th are ON](fig:q-gate2026-q9)
-', solution_md = '**Idea used:** write 1 for ON and 0 for OFF and apply the rules step by step. Always use the row of the **previous** step for all seven bulbs. The pattern soon stops changing.
+', solution_md = '**Answer: (B) 4.**
 
-| After | Bulbs 1 to 7 | ON |
+### The idea
+Write a row of 0 and 1 and make it anew at each step. Always look only at the row **above**, never at values that you have just changed.
+
+### This question, step by step
+| after | bulbs 1 to 7 | on |
 |---|---|---|
-| Initial | 0 0 0 1 0 0 0 | 1 |
-| Step 1 | 0 0 1 1 1 0 0 | 3 |
-| Step 2 | 0 1 1 0 1 1 0 | 4 |
-| Step 3 | 1 1 1 0 1 1 1 | 6 |
-| Step 4 | 1 0 1 0 1 0 1 | 4 |
-| Step 5 | 1 0 1 0 1 0 1 | 4 |
+| start | 0 0 0 1 0 0 0 | 1 |
+| 1 | 0 0 1 1 1 0 0 | 3 |
+| 2 | 0 1 1 0 1 1 0 | 4 |
+| 3 | 1 1 1 0 1 1 1 | 6 |
+| 4 | 1 0 1 0 1 0 1 | 4 |
+| 5 | 1 0 1 0 1 0 1 | 4 |
 
-**How step 3 is made**
+From step 4 on nothing changes: each 0 has two neighbours that are on (not exactly one), each 1 has none. So after step 8: **4**, option **(B)**.
 
-1. Bulb 1 is OFF and its only neighbour (bulb 2) is ON: exactly one ON neighbour, so it turns ON. Bulb 7 the same.
-2. Bulb 4 is OFF with **two** ON neighbours: not exactly one, so it stays OFF.
-3. The others stay the same.
+### Why not the others
+- The main trap: bulb 4 is off in step 3 and has **two** lit neighbours: it stays off: *exactly one* is needed.
+- Bulbs 1 and 7 have only one neighbour: they can never have "both on".
 
-**How step 4 is made**
+It is symmetric: only bulbs 1 to 4 have to be worked out ✓.
 
-4. Bulb 2 is ON and both its neighbours are ON, so it turns OFF. Bulb 6 the same.
-5. Bulbs 1, 3, 5 and 7 do not have two ON neighbours, so they stay ON.
+One need not go to step 8: look for a row that repeats: then stop. Questions with "after step 100" always hide such a rest or a cycle.
 
-**After step 4**
+It is a "cellular automaton", like the Game of Life; also a set of flip-flops with a common clock: all change at the same moment, from the old values ✓.
 
-6. Every OFF bulb has two ON neighbours, so it stays OFF. Every ON bulb has no ON neighbour, so it stays ON. Nothing changes any more.
-7. So after step 8 the row is still 1 0 1 0 1 0 1: **4 bulbs ON**.
-
-**Quick way:** the pattern is symmetric about bulb 4, so work out only bulbs 1 to 4.
-
-**Trap:** an end bulb has only one neighbour. It can never have both neighbours ON.
-
-**Answer: (B).**
+```remember
+Old row → new row, until it **repeats**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '9', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;
@@ -129644,37 +137862,63 @@ The state of bulbs at the end of Step 1 and Step 2 are also shown in the figure.
     INSERT INTO question(subject_id, topic_id, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, '$P$ and $Q$ are two positive integers such that $P^2 = Q^2 + 13$. The product of the numbers $P$ and $Q$ is', '$P$ and $Q$ are two positive integers such that $P^2 = Q^2 + 13$. The product of the numbers $P$ and $Q$ is _________
-', '**Idea used:** $P^2 - Q^2 = (P - Q)(P + Q)$. And 13 is a prime number, so it has only one pair of factors.
+', '**Answer: (D) 42.**
 
-1. $P^2 - Q^2 = 13$.
-2. $(P - Q)(P + Q) = 13 = 1 \times 13$.
-3. $P + Q$ is the bigger factor: $P + Q = 13$ and $P - Q = 1$.
-4. Add: $2P = 14$, so $P = 7$.
-5. $Q = 13 - 7 = 6$.
-6. Product: $7 \times 6 = 42$.
+### The idea
+A difference of two squares: $(P - Q)(P + Q)$. And 13 is a **prime** number: it can be written as a product only as 1 × 13.
 
-**Quick check:** $7^2 = 49$ and $6^2 + 13 = 36 + 13 = 49$. Right.
+### This question, step by step
+1. P − Q = 1, P + Q = 13.
+2. Add: 2P = 14: P = 7, Q = 6.
+3. $7\times6 = $ **42**, option **(D)**.
 
-**Without a calculator:** the squares of neighbouring numbers differ by their sum. $13 = 6 + 7$, so the numbers are 6 and 7.
+### Why not the others
+- **(A) 13**: 1 × 13: the product of the factors, not of P and Q. This is the main trap.
+- **(B) 26** and **(C) 39**: multiples of 13. No.
 
-**Answer: (D).**
+Test: 49 = 36 + 13 ✓.
+
+The quick way: squares of neighbours differ by their **sum**: $7^2 - 6^2 = 7 + 6 = 13$ ✓. So for every odd prime p: the two numbers are $\dfrac{p+1}{2}$ and $\dfrac{p-1}{2}$.
+
+With 15 instead of 13: 1 × 15 (8, 7) and 3 × 5 (4, 1): two solutions. With 14: 1 × 14, 2 × 7: one even, one odd factor: no solution at all: a number of the form 4k + 2 is never a difference of squares.
+
+So the word *prime* makes the answer unique.
+
+Squares up to 30 by heart help everywhere: $13^2 = 169$, $17^2 = 289$, $19^2 = 361$ …
+
+```remember
+$P^2 - Q^2$ prime: **P − Q = 1**.
+```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate2026-q10', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET topic_id = COALESCE(tid, topic_id), subject_id = COALESCE(subj, subject_id), summary = COALESCE(NULLIF(summary, ''), '$P$ and $Q$ are two positive integers such that $P^2 = Q^2 + 13$. The product of the numbers $P$ and $Q$ is'), stem_md = '$P$ and $Q$ are two positive integers such that $P^2 = Q^2 + 13$. The product of the numbers $P$ and $Q$ is _________
-', solution_md = '**Idea used:** $P^2 - Q^2 = (P - Q)(P + Q)$. And 13 is a prime number, so it has only one pair of factors.
+', solution_md = '**Answer: (D) 42.**
 
-1. $P^2 - Q^2 = 13$.
-2. $(P - Q)(P + Q) = 13 = 1 \times 13$.
-3. $P + Q$ is the bigger factor: $P + Q = 13$ and $P - Q = 1$.
-4. Add: $2P = 14$, so $P = 7$.
-5. $Q = 13 - 7 = 6$.
-6. Product: $7 \times 6 = 42$.
+### The idea
+A difference of two squares: $(P - Q)(P + Q)$. And 13 is a **prime** number: it can be written as a product only as 1 × 13.
 
-**Quick check:** $7^2 = 49$ and $6^2 + 13 = 36 + 13 = 49$. Right.
+### This question, step by step
+1. P − Q = 1, P + Q = 13.
+2. Add: 2P = 14: P = 7, Q = 6.
+3. $7\times6 = $ **42**, option **(D)**.
 
-**Without a calculator:** the squares of neighbouring numbers differ by their sum. $13 = 6 + 7$, so the numbers are 6 and 7.
+### Why not the others
+- **(A) 13**: 1 × 13: the product of the factors, not of P and Q. This is the main trap.
+- **(B) 26** and **(C) 39**: multiples of 13. No.
 
-**Answer: (D).**
+Test: 49 = 36 + 13 ✓.
+
+The quick way: squares of neighbours differ by their **sum**: $7^2 - 6^2 = 7 + 6 = 13$ ✓. So for every odd prime p: the two numbers are $\dfrac{p+1}{2}$ and $\dfrac{p-1}{2}$.
+
+With 15 instead of 13: 1 × 15 (8, 7) and 3 × 5 (4, 1): two solutions. With 14: 1 × 14, 2 × 7: one even, one odd factor: no solution at all: a number of the form 4k + 2 is never a difference of squares.
+
+So the word *prime* makes the answer unique.
+
+Squares up to 30 by heart help everywhere: $13^2 = 169$, $17^2 = 289$, $19^2 = 361$ …
+
+```remember
+$P^2 - Q^2$ prime: **P − Q = 1**.
+```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate2026-q10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary) VALUES ((SELECT id FROM source WHERE code = 'GATE-2026'), '10', qid, 2, TRUE) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary;

@@ -1354,17 +1354,35 @@ PC = address of the **next** instruction. SP = address of the top of the stack. 
 ', '**Answer: (B) (v), (ii), (iii), (i), (iv).**
 
 ### The idea
-The nearer to the processor, the faster (and smaller and dearer).
+The nearer to the processor, the faster and the smaller. Like in a kitchen: in your hand, on the table, in the fridge, in the shop, in the warehouse.
 
-### This question
-Tape, CD, main memory, cache, registers. Option **(B)**.
+### This question, step by step
+1. Slowest to fastest: tape (v), CD (ii), dynamic RAM (iii), cache (i), registers (iv).
+2. Option **(B)**.
 
 ### Why not the others
-- **(A)** cache faster than registers. The great trap.
-- **(D)**, **(C)** no.
+- **(A)** registers before cache: the main trap: the registers are **inside** the processor: the fastest of all.
+- **(D)** cache slower than RAM: no. **(C)** no.
+
+"**Increasing** order of speed": the slow one first. For "increasing access **time**" it would be the reverse: read this word.
+
+| store | time | size |
+|---|---|---|
+| register | 0.3 ns | 1 kB |
+| cache (SRAM) | 1 to 10 ns | MB |
+| main memory (DRAM) | 60 to 100 ns | GB |
+| SSD | 0.1 ms | TB |
+| CD | 100 ms | 700 MB |
+| tape | seconds to minutes | many TB |
+
+Why is tape so slow? It has to be wound to the right place: **serial**. RAM: each place equally fast: **random** access.
+
+Static RAM: a flip-flop per bit: 6 transistors: fast, dear. Dynamic: one transistor and a tiny capacitor: cheap, but must be refreshed.
+
+Tapes are still used: for backups: cheap and safe.
 
 ```remember
-**Tape has to be wound. The register is inside the hand.**
+Tape < CD < DRAM < cache < **registers**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -1374,17 +1392,35 @@ Tape, CD, main memory, cache, registers. Option **(B)**.
 ', solution_md = '**Answer: (B) (v), (ii), (iii), (i), (iv).**
 
 ### The idea
-The nearer to the processor, the faster (and smaller and dearer).
+The nearer to the processor, the faster and the smaller. Like in a kitchen: in your hand, on the table, in the fridge, in the shop, in the warehouse.
 
-### This question
-Tape, CD, main memory, cache, registers. Option **(B)**.
+### This question, step by step
+1. Slowest to fastest: tape (v), CD (ii), dynamic RAM (iii), cache (i), registers (iv).
+2. Option **(B)**.
 
 ### Why not the others
-- **(A)** cache faster than registers. The great trap.
-- **(D)**, **(C)** no.
+- **(A)** registers before cache: the main trap: the registers are **inside** the processor: the fastest of all.
+- **(D)** cache slower than RAM: no. **(C)** no.
+
+"**Increasing** order of speed": the slow one first. For "increasing access **time**" it would be the reverse: read this word.
+
+| store | time | size |
+|---|---|---|
+| register | 0.3 ns | 1 kB |
+| cache (SRAM) | 1 to 10 ns | MB |
+| main memory (DRAM) | 60 to 100 ns | GB |
+| SSD | 0.1 ms | TB |
+| CD | 100 ms | 700 MB |
+| tape | seconds to minutes | many TB |
+
+Why is tape so slow? It has to be wound to the right place: **serial**. RAM: each place equally fast: **random** access.
+
+Static RAM: a flip-flop per bit: 6 transistors: fast, dear. Dynamic: one transistor and a tiny capacitor: cheap, but must be refreshed.
+
+Tapes are still used: for backups: cheap and safe.
 
 ```remember
-**Tape has to be wound. The register is inside the hand.**
+Tape < CD < DRAM < cache < **registers**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -1979,17 +2015,30 @@ Suppose Reg contains the 2''s complement number 11010110. If this number is divi
 ', '**Answer: (D) 11101011.**
 
 ### The idea
-A minus number halved stays minus: so when shifting right, the **sign bit** must come in again from the left.
+In decimal dividing by 10 means: shift one place to the right. In binary dividing by 2 is one place to the right.
 
-### This question
-11010110 = −42; −21 = 11101011. Option **(D)**.
+With negative numbers: which bit comes in at the left? The number must stay negative: so the **sign bit** is copied: arithmetic shift.
+
+### This question, step by step
+1. 1101 0110 → shift right, 1 in front: 1110 1011.
+2. Option **(D)**.
 
 ### Why not the others
-- **(A)** a 0 comes in: positive. The great trap.
-- **(B)**, **(C)** no.
+- **(A) 0110 1011** puts a 0 in front: suddenly positive (107). This is the main trap.
+- **(B)** and **(C)** other bit patterns.
+
+Test with numbers: 1101 0110: turn round and add 1: 0010 1010 = 42: so −42. Half: −21. 21 = 0001 0101: turned round + 1: 1110 1011 ✓.
+
+With odd numbers: −21 shifted: 1111 0101 = −11: rounds **down**, not towards zero. In Java: −21 >> 1 is −11, but −21 / 2 is −10.
+
+Java knows both: >> copies the sign, >>> puts in a 0.
+
+How does one do it with rotates? First bring the sign bit into the carry (rotate left once through C), then get the number back, then rotate right **through** C: the sign comes in at the left. That is the next question of this paper.
+
+Multiplying by 2: shift left, 0 behind: the same for both kinds.
 
 ```remember
-**Arithmetic shift: the sign is copied.**
+Signed ÷ 2: shift right, **copy the sign**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-82', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -2001,17 +2050,30 @@ Suppose Reg contains the 2''s complement number 11010110. If this number is divi
 ', solution_md = '**Answer: (D) 11101011.**
 
 ### The idea
-A minus number halved stays minus: so when shifting right, the **sign bit** must come in again from the left.
+In decimal dividing by 10 means: shift one place to the right. In binary dividing by 2 is one place to the right.
 
-### This question
-11010110 = −42; −21 = 11101011. Option **(D)**.
+With negative numbers: which bit comes in at the left? The number must stay negative: so the **sign bit** is copied: arithmetic shift.
+
+### This question, step by step
+1. 1101 0110 → shift right, 1 in front: 1110 1011.
+2. Option **(D)**.
 
 ### Why not the others
-- **(A)** a 0 comes in: positive. The great trap.
-- **(B)**, **(C)** no.
+- **(A) 0110 1011** puts a 0 in front: suddenly positive (107). This is the main trap.
+- **(B)** and **(C)** other bit patterns.
+
+Test with numbers: 1101 0110: turn round and add 1: 0010 1010 = 42: so −42. Half: −21. 21 = 0001 0101: turned round + 1: 1110 1011 ✓.
+
+With odd numbers: −21 shifted: 1111 0101 = −11: rounds **down**, not towards zero. In Java: −21 >> 1 is −11, but −21 / 2 is −10.
+
+Java knows both: >> copies the sign, >>> puts in a 0.
+
+How does one do it with rotates? First bring the sign bit into the carry (rotate left once through C), then get the number back, then rotate right **through** C: the sign comes in at the left. That is the next question of this paper.
+
+Multiplying by 2: shift left, 0 behind: the same for both kinds.
 
 ```remember
-**Arithmetic shift: the sign is copied.**
+Signed ÷ 2: shift right, **copy the sign**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-82', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -2167,20 +2229,33 @@ ADD R0, R1
 ', '**Answer: (B) 2.**
 
 ### The idea
-Add, then ask each flag its own question.
+Add two numbers with 8 bits and look at the four lamps afterwards.
 
 ### This question, step by step
-1. 60H + 46H = A6H = 1010 0110
-2. C: over 255? No: 0. A: 0 + 6 over 15? No: 0
-3. O: 96 + 70 = 166 over 127: yes: 1. P: four ones: even: 0
-4. 0010 = 2. Option **(B)**.
+1. 60H + 46H = A6H = 1010 0110.
+2. **C**: 96 + 70 = 166 < 256: 0.
+3. **A**: 0 + 6 = 6: no carry from the lower half: 0.
+4. **O**: both numbers positive (bit 7 = 0), the result has bit 7 = 1: negative: impossible: overflow 1.
+5. **P**: ones: 1, 1, 1, 1: four: even: here "even = 0": 0.
+6. C A O P = 0010 = **2**, option **(B)**.
 
 ### Why not the others
-- **(A)** overlooks the overflow. The great trap: plus and plus gave "minus".
-- **(C)**, **(D)** no.
+- **(C) 3** takes the parity as in the 8085 (even = 1). This is the main trap: read the definition in the question: the 8051 (which is meant here) does it the other way.
+- **(A) 0** forgets the overflow. **(D) 10** reads 1010.
+
+Carry and overflow are two different things:
+
+- carry: too large for **unsigned** numbers (above 255)
+- overflow: too large for **signed** ones (above 127 or below −128)
+
+Here 166 is fine without a sign, but as a signed number +96 + 70 = 166 does not fit: it reads −90.
+
+Quick rule for O: same signs in, other sign out.
+
+The original was a number to type in; the options are ours.
 
 ```remember
-**Carry: unsigned too big. Overflow: signed too big.**
+Overflow: **+ and + gives −**.
 ```
 ', 'READY', 'NAT', 2, 2, 2, 'UNVERIFIED', 'gate-2023-57', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -2200,20 +2275,33 @@ ADD R0, R1
 ', solution_md = '**Answer: (B) 2.**
 
 ### The idea
-Add, then ask each flag its own question.
+Add two numbers with 8 bits and look at the four lamps afterwards.
 
 ### This question, step by step
-1. 60H + 46H = A6H = 1010 0110
-2. C: over 255? No: 0. A: 0 + 6 over 15? No: 0
-3. O: 96 + 70 = 166 over 127: yes: 1. P: four ones: even: 0
-4. 0010 = 2. Option **(B)**.
+1. 60H + 46H = A6H = 1010 0110.
+2. **C**: 96 + 70 = 166 < 256: 0.
+3. **A**: 0 + 6 = 6: no carry from the lower half: 0.
+4. **O**: both numbers positive (bit 7 = 0), the result has bit 7 = 1: negative: impossible: overflow 1.
+5. **P**: ones: 1, 1, 1, 1: four: even: here "even = 0": 0.
+6. C A O P = 0010 = **2**, option **(B)**.
 
 ### Why not the others
-- **(A)** overlooks the overflow. The great trap: plus and plus gave "minus".
-- **(C)**, **(D)** no.
+- **(C) 3** takes the parity as in the 8085 (even = 1). This is the main trap: read the definition in the question: the 8051 (which is meant here) does it the other way.
+- **(A) 0** forgets the overflow. **(D) 10** reads 1010.
+
+Carry and overflow are two different things:
+
+- carry: too large for **unsigned** numbers (above 255)
+- overflow: too large for **signed** ones (above 127 or below −128)
+
+Here 166 is fine without a sign, but as a signed number +96 + 70 = 166 does not fit: it reads −90.
+
+Quick rule for O: same signs in, other sign out.
+
+The original was a number to type in; the options are ours.
 
 ```remember
-**Carry: unsigned too big. Overflow: signed too big.**
+Overflow: **+ and + gives −**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2023-57', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -2250,17 +2338,45 @@ JMP FC70H
 ', '**Answer: (B) 9FFDH.**
 
 ### The idea
-Each PUSH lays down two bytes: two places down. XTHL only swaps, JMP does not touch the stack.
+The **stack** is a pile of plates in the memory. SP shows the top plate. In the 8085 it grows **downwards**.
 
-### This question
-A001 → 9FFF → 9FFD. Option **(B)**.
+- PUSH: SP goes down by 2, two bytes are laid down
+- POP: two bytes are taken, SP goes up by 2
+- CALL: pushes the return address, RET pops it
+
+### This question, step by step
+1. Start A001H.
+2. PUSH PSW: − 2: 9FFFH.
+3. XTHL: exchanges HL with the top two bytes: SP stays.
+4. PUSH D: − 2: **9FFDH**.
+5. JMP: only PC changes. Option **(B)**.
 
 ### Why not the others
-- **(A)** only one PUSH. **(D)** counts XTHL. The great traps.
-- **(C)** upwards.
+- **(D) 9FFB** counts XTHL as a push. This is the main trap.
+- **(A) 9FFF** only one push. **(C) A005** upwards.
+
+Hex calculation: A001 − 2: A000 is one less, 9FFF two less. Just like 1000 − 1 = 999: here F instead of 9.
+
+Which instructions move SP?
+
+| | SP |
+|---|---|
+| PUSH, CALL, RST, interrupt | −2 |
+| POP, RET | +2 |
+| INX SP / DCX SP | ±1 |
+| LXI SP, SPHL | new value |
+| XTHL, PCHL, DAD SP, JMP | no change |
+
+XTHL needs 16 T-states: it reads two bytes and writes two.
+
+"PSW" = accumulator + flags: the only pair that has no name of its own.
+
+In a good program each PUSH has its POP: else RET takes a wrong address and the machine runs wild.
+
+In the paper this was a fill-in-the-blank; the four options are ours.
 
 ```remember
-**A000 − 1 = 9FFF. The stack grows downwards.**
+PUSH **−2**. XTHL and JMP: nothing.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-1994-4-16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -2275,17 +2391,45 @@ JMP FC70H
 ', solution_md = '**Answer: (B) 9FFDH.**
 
 ### The idea
-Each PUSH lays down two bytes: two places down. XTHL only swaps, JMP does not touch the stack.
+The **stack** is a pile of plates in the memory. SP shows the top plate. In the 8085 it grows **downwards**.
 
-### This question
-A001 → 9FFF → 9FFD. Option **(B)**.
+- PUSH: SP goes down by 2, two bytes are laid down
+- POP: two bytes are taken, SP goes up by 2
+- CALL: pushes the return address, RET pops it
+
+### This question, step by step
+1. Start A001H.
+2. PUSH PSW: − 2: 9FFFH.
+3. XTHL: exchanges HL with the top two bytes: SP stays.
+4. PUSH D: − 2: **9FFDH**.
+5. JMP: only PC changes. Option **(B)**.
 
 ### Why not the others
-- **(A)** only one PUSH. **(D)** counts XTHL. The great traps.
-- **(C)** upwards.
+- **(D) 9FFB** counts XTHL as a push. This is the main trap.
+- **(A) 9FFF** only one push. **(C) A005** upwards.
+
+Hex calculation: A001 − 2: A000 is one less, 9FFF two less. Just like 1000 − 1 = 999: here F instead of 9.
+
+Which instructions move SP?
+
+| | SP |
+|---|---|
+| PUSH, CALL, RST, interrupt | −2 |
+| POP, RET | +2 |
+| INX SP / DCX SP | ±1 |
+| LXI SP, SPHL | new value |
+| XTHL, PCHL, DAD SP, JMP | no change |
+
+XTHL needs 16 T-states: it reads two bytes and writes two.
+
+"PSW" = accumulator + flags: the only pair that has no name of its own.
+
+In a good program each PUSH has its POP: else RET takes a wrong address and the machine runs wild.
+
+In the paper this was a fill-in-the-blank; the four options are ours.
 
 ```remember
-**A000 − 1 = 9FFF. The stack grows downwards.**
+PUSH **−2**. XTHL and JMP: nothing.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-1994-4-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -2327,17 +2471,35 @@ The number of times that the operation NOP will be executed is equal to
 ', '**Answer: (C) 3.**
 
 ### The idea
-Add 10H, then double. Go on until the doubling runs over.
+| instruction | what happens |
+|---|---|
+| RLC | left; bit 7 goes to bit 0 **and** to CY |
+| RRC | right; bit 0 goes to bit 7 **and** to CY |
+| RAL | left **through** CY: 9 places in the ring |
+| RAR | right **through** CY |
 
-### This question
-10 → 20 → **40** → 50 → **A0** → B0 → over: carry. Third round ends. Option **(C)**.
+The loop runs until a 1 falls into the carry. ADD B also changes CY, but RLC comes after it and writes CY again.
+
+### This question, step by step
+1. Round 1: 10 + 10 = 20H. RLC: 40H. Bit 7 was 0: CY = 0: again.
+2. Round 2: 40 + 10 = 50H. RLC: A0H. CY = 0: again.
+3. Round 3: A0 + 10 = B0H = **1**011 0000. RLC: 61H, CY = 1: out.
+4. NOP was run **3** times. Option **(C)**.
 
 ### Why not the others
-- **(B)** counts only the jumps back. The great trap.
-- **(A)**, **(D)** no.
+- **(B) 2** stops at A0H because it "looks large". This is the main trap: only bit 7 **before** the rotation counts.
+- **(D)** and **(A)** miscounting.
+
+RLC = times 2 (as long as no bit is lost). So: $(16 + 16)\times2 = 64$, $(64 + 16)\times2 = 160$, $160 + 16 = 176 \ge 128$: carry ✓. In decimal it goes faster.
+
+For all trace questions make a table with one line per round: A, CY, jump? Do not do it in the head.
+
+What is in A at the end? 61H: B0H shifted: 60H plus the 1 that came round to bit 0.
+
+With **RAL** instead of RLC: the 1 would go to CY and only in the next round to bit 0: A = 60H.
 
 ```remember
-**RLC: times 2, if the top bit is 0.**
+Trace in a **table**, one line per round.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2001-2-20', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -2357,17 +2519,35 @@ The number of times that the operation NOP will be executed is equal to
 ', solution_md = '**Answer: (C) 3.**
 
 ### The idea
-Add 10H, then double. Go on until the doubling runs over.
+| instruction | what happens |
+|---|---|
+| RLC | left; bit 7 goes to bit 0 **and** to CY |
+| RRC | right; bit 0 goes to bit 7 **and** to CY |
+| RAL | left **through** CY: 9 places in the ring |
+| RAR | right **through** CY |
 
-### This question
-10 → 20 → **40** → 50 → **A0** → B0 → over: carry. Third round ends. Option **(C)**.
+The loop runs until a 1 falls into the carry. ADD B also changes CY, but RLC comes after it and writes CY again.
+
+### This question, step by step
+1. Round 1: 10 + 10 = 20H. RLC: 40H. Bit 7 was 0: CY = 0: again.
+2. Round 2: 40 + 10 = 50H. RLC: A0H. CY = 0: again.
+3. Round 3: A0 + 10 = B0H = **1**011 0000. RLC: 61H, CY = 1: out.
+4. NOP was run **3** times. Option **(C)**.
 
 ### Why not the others
-- **(B)** counts only the jumps back. The great trap.
-- **(A)**, **(D)** no.
+- **(B) 2** stops at A0H because it "looks large". This is the main trap: only bit 7 **before** the rotation counts.
+- **(D)** and **(A)** miscounting.
+
+RLC = times 2 (as long as no bit is lost). So: $(16 + 16)\times2 = 64$, $(64 + 16)\times2 = 160$, $160 + 16 = 176 \ge 128$: carry ✓. In decimal it goes faster.
+
+For all trace questions make a table with one line per round: A, CY, jump? Do not do it in the head.
+
+What is in A at the end? 61H: B0H shifted: 60H plus the 1 that came round to bit 0.
+
+With **RAL** instead of RLC: the 1 would go to CY and only in the next round to bit 0: A = 60H.
 
 ```remember
-**RLC: times 2, if the top bit is 0.**
+Trace in a **table**, one line per round.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2001-2-20', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -2410,17 +2590,36 @@ On completion of the execution of the program, the result of addition is found
 ', '**Answer: (C) at the memory address 1F00.**
 
 ### The idea
-INR L raises only L, 8 bits. FF + 1 = 00, and H does not notice.
+H and L are two separate 8-bit counters. INR L turns only the small one. If it goes over from FF to 00, H does **not** notice.
 
-### This question
-1FFE → 1FFF → 1F**00**. Option **(C)**.
+### This question, step by step
+1. HL = 1FFEH: B = first byte.
+2. INR L: 1FFFH: A = second byte. ADD B: sum in A.
+3. INR L: FF + 1 = 00: HL = **1F00H**, not 2000H.
+4. MOV M, A: the sum goes to 1F00H. Option **(C)**.
 
 ### Why not the others
-- **(D) 2000** that would be INX H. The great trap.
-- **(A)** XOR A empties A. **(B)** no.
+- **(D) 2000**: would be right with INX H. This is the main trap.
+- **(A)** register A: the last line clears A (XOR A). **(B)** no.
+
+The difference in a table:
+
+| | INR L | INX H |
+|---|---|---|
+| works on | 8 bits | 16 bits |
+| 1FFF → | 1F00 | 2000 |
+| flags | all except CY | none |
+
+Like a clock whose minute hand goes from 59 to 00 while the hour hand stands still.
+
+The programmer surely wanted 2000H: a real bug, which appears only at the end of a page: such errors are the hardest to find: with other addresses the program works.
+
+"XOR A" is written here for XRA A: accumulator zero.
+
+At 1F00H something else may have been: it is now overwritten.
 
 ```remember
-**INR: 8 bits. INX: 16 bits.**
+INR L: **no carry into H**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2003-70', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -2441,17 +2640,36 @@ On completion of the execution of the program, the result of addition is found
 ', solution_md = '**Answer: (C) at the memory address 1F00.**
 
 ### The idea
-INR L raises only L, 8 bits. FF + 1 = 00, and H does not notice.
+H and L are two separate 8-bit counters. INR L turns only the small one. If it goes over from FF to 00, H does **not** notice.
 
-### This question
-1FFE → 1FFF → 1F**00**. Option **(C)**.
+### This question, step by step
+1. HL = 1FFEH: B = first byte.
+2. INR L: 1FFFH: A = second byte. ADD B: sum in A.
+3. INR L: FF + 1 = 00: HL = **1F00H**, not 2000H.
+4. MOV M, A: the sum goes to 1F00H. Option **(C)**.
 
 ### Why not the others
-- **(D) 2000** that would be INX H. The great trap.
-- **(A)** XOR A empties A. **(B)** no.
+- **(D) 2000**: would be right with INX H. This is the main trap.
+- **(A)** register A: the last line clears A (XOR A). **(B)** no.
+
+The difference in a table:
+
+| | INR L | INX H |
+|---|---|---|
+| works on | 8 bits | 16 bits |
+| 1FFF → | 1F00 | 2000 |
+| flags | all except CY | none |
+
+Like a clock whose minute hand goes from 59 to 00 while the hour hand stands still.
+
+The programmer surely wanted 2000H: a real bug, which appears only at the end of a page: such errors are the hardest to find: with other addresses the program works.
+
+"XOR A" is written here for XRA A: accumulator zero.
+
+At 1F00H something else may have been: it is now overwritten.
 
 ```remember
-**INR: 8 bits. INX: 16 bits.**
+INR L: **no carry into H**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2003-70', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -2492,17 +2710,29 @@ How many times DCR L instruction will be executed?
 ', '**Answer: (D) 65279.**
 
 ### The idea
-L is loaded only once. After its first run it stands at 0, and then counts a full round: 256.
+Count carefully: the first time L starts at 255. But then? The program jumps back to LOOP, not to MVI L. So L goes on from 0.
 
-### This question
-$255+254\cdot256 = 65279$. Option **(D)**.
+DCR on 00 gives FF: so from 0 it takes **256** steps back to 0.
+
+### This question, step by step
+1. First inner loop: 255.
+2. H: 255 → 254. Then 254 more inner loops of 256 each: $254\times256 = 65\,024$.
+3. $65\,024 + 255 = $ **65 279**, option **(D)**.
 
 ### Why not the others
-- **(C) 65025** = 255 · 255: as if L were loaded anew. The great trap.
-- **(B)**, **(A)** no.
+- **(C) 65 025** = 255 × 255: as if L were loaded anew each time. This is the main trap: look where the arrow of JNZ points.
+- **(A)** and **(B)** no.
+
+Why 254 more? H starts at 255. After the first loop DCR H: 254: not zero: again. In total H is counted down 255 times: 255 inner loops: 1 × 255 + 254 × 256 ✓.
+
+The general rule: outer m, inner n without reloading: $n + (m-1)\,256$.
+
+If H = 0 and L = 0 were loaded: $256\times256 = 65\,536$: the longest delay with 8-bit counters. So 0 gives more than 255!
+
+How long does it take? DCR 4 T + JNZ 10 T = 14 T: $65\,279\times14 = 914\,000$ T: at 3 MHz about 0.3 s.
 
 ```remember
-**0 − 1 = FF: starting from 0 means 256 rounds.**
+From **00** down to 00: 256 steps.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2006-63', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -2521,17 +2751,29 @@ How many times DCR L instruction will be executed?
 ', solution_md = '**Answer: (D) 65279.**
 
 ### The idea
-L is loaded only once. After its first run it stands at 0, and then counts a full round: 256.
+Count carefully: the first time L starts at 255. But then? The program jumps back to LOOP, not to MVI L. So L goes on from 0.
 
-### This question
-$255+254\cdot256 = 65279$. Option **(D)**.
+DCR on 00 gives FF: so from 0 it takes **256** steps back to 0.
+
+### This question, step by step
+1. First inner loop: 255.
+2. H: 255 → 254. Then 254 more inner loops of 256 each: $254\times256 = 65\,024$.
+3. $65\,024 + 255 = $ **65 279**, option **(D)**.
 
 ### Why not the others
-- **(C) 65025** = 255 · 255: as if L were loaded anew. The great trap.
-- **(B)**, **(A)** no.
+- **(C) 65 025** = 255 × 255: as if L were loaded anew each time. This is the main trap: look where the arrow of JNZ points.
+- **(A)** and **(B)** no.
+
+Why 254 more? H starts at 255. After the first loop DCR H: 254: not zero: again. In total H is counted down 255 times: 255 inner loops: 1 × 255 + 254 × 256 ✓.
+
+The general rule: outer m, inner n without reloading: $n + (m-1)\,256$.
+
+If H = 0 and L = 0 were loaded: $256\times256 = 65\,536$: the longest delay with 8-bit counters. So 0 gives more than 255!
+
+How long does it take? DCR 4 T + JNZ 10 T = 14 T: $65\,279\times14 = 914\,000$ T: at 3 MHz about 0.3 s.
 
 ```remember
-**0 − 1 = FF: starting from 0 means 256 rounds.**
+From **00** down to 00: 256 steps.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2006-63', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -2561,17 +2803,30 @@ $255+254\cdot256 = 65279$. Option **(D)**.
 ', '**Answer: (A) XCHG, INR M.**
 
 ### The idea
-M always means "the memory at HL". So bring the address from DE to HL first.
+M in the 8085 always means: "the memory place whose address is in **HL**". But our address is in DE.
 
-### This question
-XCHG swaps, INR M adds 1 in place. Option **(A)**.
+### This question, step by step
+1. XCHG: swaps DE and HL: now the address is in HL.
+2. INR M: the byte there + 1.
+3. Option **(A)**.
 
 ### Why not the others
-- **(B) INX H** raises the address, not the content. The great trap.
-- **(D)** wrong order. **(C)** no.
+- **(B)** INX H: adds 1 to the **address**, not to the content. This is the main trap.
+- **(D)** right instructions, wrong order: INR M would work on the old HL.
+- **(C)** INX D: also the address.
+
+Address and content: house number and people in the house. INX: go to the next house. INR M: one more person in this house.
+
+Which instructions can work with DE directly? Only LDAX D and STAX D (load and store A). So the long way: LDAX D, INR A, STAX D: also right, but A is lost. XCHG is shorter: 1 byte, 4 T-states.
+
+INR M needs 10 T-states: fetch, read, write: three machine cycles. It changes Z, S, P, AC, but not CY.
+
+Usually one more XCHG follows, to bring both back.
+
+In Java: arr[i]++ (INR M) against i++ (INX H).
 
 ```remember
-**INR M: the content. INX H: the address.**
+M = place at **HL**. INR M: content. INX H: address.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2006-64', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -2579,17 +2834,30 @@ XCHG swaps, INR M adds 1 in place. Option **(A)**.
 ', solution_md = '**Answer: (A) XCHG, INR M.**
 
 ### The idea
-M always means "the memory at HL". So bring the address from DE to HL first.
+M in the 8085 always means: "the memory place whose address is in **HL**". But our address is in DE.
 
-### This question
-XCHG swaps, INR M adds 1 in place. Option **(A)**.
+### This question, step by step
+1. XCHG: swaps DE and HL: now the address is in HL.
+2. INR M: the byte there + 1.
+3. Option **(A)**.
 
 ### Why not the others
-- **(B) INX H** raises the address, not the content. The great trap.
-- **(D)** wrong order. **(C)** no.
+- **(B)** INX H: adds 1 to the **address**, not to the content. This is the main trap.
+- **(D)** right instructions, wrong order: INR M would work on the old HL.
+- **(C)** INX D: also the address.
+
+Address and content: house number and people in the house. INX: go to the next house. INR M: one more person in this house.
+
+Which instructions can work with DE directly? Only LDAX D and STAX D (load and store A). So the long way: LDAX D, INR A, STAX D: also right, but A is lost. XCHG is shorter: 1 byte, 4 T-states.
+
+INR M needs 10 T-states: fetch, read, write: three machine cycles. It changes Z, S, P, AC, but not CY.
+
+Usually one more XCHG follows, to bring both back.
+
+In Java: arr[i]++ (INR M) against i++ (INX H).
 
 ```remember
-**INR M: the content. INX H: the address.**
+M = place at **HL**. INR M: content. INX H: address.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2006-64', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -2636,17 +2904,30 @@ the contents of (SP) and (PC) at the end of execution will be
 ', '**Answer: (B) (PC) = 2700H, (SP) = 2700H.**
 
 ### The idea
-DAD SP adds the stack pointer''s **value** to HL. It does not read the memory.
+Read each instruction by its letters:
 
-### This question
-HL = 2700H; PCHL jumps there. SP stays. Option **(B)**.
+- **DAD SP**: Double ADd: HL = HL + SP
+- **PCHL**: PC ← HL: a jump to the address in HL
+
+### This question, step by step
+1. HL = 0000 + 2700 = 2700H.
+2. PC = **2700H**.
+3. SP has only been read: still **2700H**. Option **(B)**.
 
 ### Why not the others
-- **(D) 2A02** adds memory contents, like a POP. The great trap: the table is bait.
-- **(A)** forgets the jump. **(C)** no.
+- **(A)** PC = 2102: would be the next line if PCHL were an ordinary instruction. This is the main trap: PCHL is a jump.
+- **(C)** and **(D)** treat them as if they took something from the stack.
+
+The table with the memory contents is only there to confuse: none of the two instructions reads from memory. (With XTHL or RET it would be needed: RET: PC = 0100H, low byte first, and SP = 2702H.)
+
+What is it good for? DAD SP with HL = 0 is the only way to find out where SP is: there is no "MOV HL, SP". And PCHL makes a jump to an address that has been calculated: for tables of addresses: like a "switch" in Java.
+
+DAD changes only CY. 10 T-states. PCHL: 1 byte, 6 T.
+
+Now the processor goes on at 2700H and takes the bytes there (02, 03, …) as instructions.
 
 ```remember
-**PCHL = jump to HL.**
+PCHL: **jump** to HL. DAD SP: HL + SP, SP stays.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-45', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -2671,17 +2952,30 @@ the contents of (SP) and (PC) at the end of execution will be
 ', solution_md = '**Answer: (B) (PC) = 2700H, (SP) = 2700H.**
 
 ### The idea
-DAD SP adds the stack pointer''s **value** to HL. It does not read the memory.
+Read each instruction by its letters:
 
-### This question
-HL = 2700H; PCHL jumps there. SP stays. Option **(B)**.
+- **DAD SP**: Double ADd: HL = HL + SP
+- **PCHL**: PC ← HL: a jump to the address in HL
+
+### This question, step by step
+1. HL = 0000 + 2700 = 2700H.
+2. PC = **2700H**.
+3. SP has only been read: still **2700H**. Option **(B)**.
 
 ### Why not the others
-- **(D) 2A02** adds memory contents, like a POP. The great trap: the table is bait.
-- **(A)** forgets the jump. **(C)** no.
+- **(A)** PC = 2102: would be the next line if PCHL were an ordinary instruction. This is the main trap: PCHL is a jump.
+- **(C)** and **(D)** treat them as if they took something from the stack.
+
+The table with the memory contents is only there to confuse: none of the two instructions reads from memory. (With XTHL or RET it would be needed: RET: PC = 0100H, low byte first, and SP = 2702H.)
+
+What is it good for? DAD SP with HL = 0 is the only way to find out where SP is: there is no "MOV HL, SP". And PCHL makes a jump to an address that has been calculated: for tables of addresses: like a "switch" in Java.
+
+DAD changes only CY. 10 T-states. PCHL: 1 byte, 6 T.
+
+Now the processor goes on at 2700H and takes the bytes there (02, 03, …) as instructions.
 
 ```remember
-**PCHL = jump to HL.**
+PCHL: **jump** to HL. DAD SP: HL + SP, SP stays.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-45', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -2786,17 +3080,35 @@ It is desired that control be returned to LP + DISP + 3 when the RET instruction
 ', '**Answer: (C) POP H, DAD D, PUSH H.**
 
 ### The idea
-On the stack lies LP + 3 already (a CALL is 3 bytes long). Take it off, add DISP, put it back.
+The **stack** is a pile of plates in the memory. SP shows the top plate. In the 8085 it grows **downwards**.
 
-### This question
-Option **(C)**; RET then goes to LP + DISP + 3.
+- PUSH: SP goes down by 2, two bytes are laid down
+- POP: two bytes are taken, SP goes up by 2
+- CALL: pushes the return address, RET pops it
+
+CALL is 3 bytes long. So it puts the address of the next instruction on the stack: LP + 3. We want to come back at LP + 3 + DISP. So only DISP has to be added.
+
+### This question, step by step
+1. POP H: HL = LP + 3.
+2. DAD D: HL = LP + 3 + DISP (DE holds DISP).
+3. PUSH H: back on the stack. RET goes there. Option **(C)**.
 
 ### Why not the others
-- **(B)** adds another 3. The great trap.
-- **(D)** adds 3, not DISP. **(A)** adds HL to itself.
+- **(B)** adds 3 once more: LP + DISP + 6. This is the main trap: the 3 is already in it.
+- **(A)** POP D destroys DISP, and DAD H doubles HL. **(D)** changes DE, not the address.
+
+Test with numbers: LP = 2003H, DISP = 0010H: stack 2006H, + 10 = 2016H = 2003 + 10 + 3 ✓.
+
+Without PUSH H the RET would take whatever lies below: a crash.
+
+What is it for? Data can stand right behind the CALL (e.g. a text), and the subroutine skips it. Or the subroutine returns to different places, depending on the result.
+
+XTHL could do it as well: XTHL, DAD D, XTHL: and HL would be kept.
+
+The same trick, used by bad people, is a "buffer overflow": changing the return address on the stack.
 
 ```remember
-**DAD D: HL + DE → HL.**
+POP, change, PUSH: the return address is **just data**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2011-34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -2811,17 +3123,35 @@ It is desired that control be returned to LP + DISP + 3 when the RET instruction
 ', solution_md = '**Answer: (C) POP H, DAD D, PUSH H.**
 
 ### The idea
-On the stack lies LP + 3 already (a CALL is 3 bytes long). Take it off, add DISP, put it back.
+The **stack** is a pile of plates in the memory. SP shows the top plate. In the 8085 it grows **downwards**.
 
-### This question
-Option **(C)**; RET then goes to LP + DISP + 3.
+- PUSH: SP goes down by 2, two bytes are laid down
+- POP: two bytes are taken, SP goes up by 2
+- CALL: pushes the return address, RET pops it
+
+CALL is 3 bytes long. So it puts the address of the next instruction on the stack: LP + 3. We want to come back at LP + 3 + DISP. So only DISP has to be added.
+
+### This question, step by step
+1. POP H: HL = LP + 3.
+2. DAD D: HL = LP + 3 + DISP (DE holds DISP).
+3. PUSH H: back on the stack. RET goes there. Option **(C)**.
 
 ### Why not the others
-- **(B)** adds another 3. The great trap.
-- **(D)** adds 3, not DISP. **(A)** adds HL to itself.
+- **(B)** adds 3 once more: LP + DISP + 6. This is the main trap: the 3 is already in it.
+- **(A)** POP D destroys DISP, and DAD H doubles HL. **(D)** changes DE, not the address.
+
+Test with numbers: LP = 2003H, DISP = 0010H: stack 2006H, + 10 = 2016H = 2003 + 10 + 3 ✓.
+
+Without PUSH H the RET would take whatever lies below: a crash.
+
+What is it for? Data can stand right behind the CALL (e.g. a text), and the subroutine skips it. Or the subroutine returns to different places, depending on the result.
+
+XTHL could do it as well: XTHL, DAD D, XTHL: and HL would be kept.
+
+The same trick, used by bad people, is a "buffer overflow": changing the return address on the stack.
 
 ```remember
-**DAD D: HL + DE → HL.**
+POP, change, PUSH: the return address is **just data**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2011-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -2863,17 +3193,38 @@ At the end of program, register A contains
 ', '**Answer: (A) 60H.**
 
 ### The idea
-RAR turns through the carry: 9 places in the circle.
+| instruction | what happens |
+|---|---|
+| RLC | left; bit 7 goes to bit 0 **and** to CY |
+| RRC | right; bit 0 goes to bit 7 **and** to CY |
+| RAL | left **through** CY: 9 places in the ring |
+| RAR | right **through** CY |
 
-### This question
-03 (C = 0) → 01 (1) → 80 (1) → C0 (0) → 60. Four rounds: option **(A)**.
+RAR: nine places in a ring: eight bits and the carry.
+
+### This question, step by step
+1. XRA A: A = 0, **CY = 0**. B = 4: four rounds. A = 03H = 0000 0011.
+2. Round 1: 0000 0001, CY = 1.
+3. Round 2: **1**000 0000, CY = 1.
+4. Round 3: **1**100 0000, CY = 0.
+5. Round 4: **0**110 0000, CY = 0: **60H**, option **(A)**.
 
 ### Why not the others
-- **(B) 30** RRC, without the carry. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 30H**: with RRC (without the carry): 0011 0000: exactly swapped halves. This is the main trap.
+- **(C)** and **(D)** no.
+
+Does DCR B disturb the carry? No: DCR changes all flags **except** CY: just for such loops.
+
+A shortcut: write the ring as 9 bits: CY|A = 0|0000 0011. Four places to the right in the ring: the last four bits come to the front: 0 0110 0000: CY = 0, A = 0110 0000 ✓. In one step.
+
+Nine RARs bring everything back; eight RRCs do.
+
+Addresses: JNZ needs 3 bytes (2007 to 2009), so HLT at 200A ✓.
+
+What is it good for? With RAR one shifts 16-bit numbers: first H, then L: the bit passes through the carry from one to the other.
 
 ```remember
-**XRA A clears the carry; MVI and DCR leave it alone.**
+RAR: ring of **nine**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s2-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -2893,17 +3244,38 @@ At the end of program, register A contains
 ', solution_md = '**Answer: (A) 60H.**
 
 ### The idea
-RAR turns through the carry: 9 places in the circle.
+| instruction | what happens |
+|---|---|
+| RLC | left; bit 7 goes to bit 0 **and** to CY |
+| RRC | right; bit 0 goes to bit 7 **and** to CY |
+| RAL | left **through** CY: 9 places in the ring |
+| RAR | right **through** CY |
 
-### This question
-03 (C = 0) → 01 (1) → 80 (1) → C0 (0) → 60. Four rounds: option **(A)**.
+RAR: nine places in a ring: eight bits and the carry.
+
+### This question, step by step
+1. XRA A: A = 0, **CY = 0**. B = 4: four rounds. A = 03H = 0000 0011.
+2. Round 1: 0000 0001, CY = 1.
+3. Round 2: **1**000 0000, CY = 1.
+4. Round 3: **1**100 0000, CY = 0.
+5. Round 4: **0**110 0000, CY = 0: **60H**, option **(A)**.
 
 ### Why not the others
-- **(B) 30** RRC, without the carry. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 30H**: with RRC (without the carry): 0011 0000: exactly swapped halves. This is the main trap.
+- **(C)** and **(D)** no.
+
+Does DCR B disturb the carry? No: DCR changes all flags **except** CY: just for such loops.
+
+A shortcut: write the ring as 9 bits: CY|A = 0|0000 0011. Four places to the right in the ring: the last four bits come to the front: 0 0110 0000: CY = 0, A = 0110 0000 ✓. In one step.
+
+Nine RARs bring everything back; eight RRCs do.
+
+Addresses: JNZ needs 3 bytes (2007 to 2009), so HLT at 200A ✓.
+
+What is it good for? With RAR one shifts 16-bit numbers: first H, then L: the bit passes through the carry from one to the other.
 
 ```remember
-**XRA A clears the carry; MVI and DCR leave it alone.**
+RAR: ring of **nine**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -2945,17 +3317,33 @@ At the end of this program, the memory location 2003H contains the number in dec
 ', '**Answer: (B) 210.**
 
 ### The idea
-Watch HL: the first INX H skips 2001H. So only the second byte is added.
+Follow the pointer HL like a finger on a list. Trick of the question: the finger moves on **before** the first byte is read.
 
-### This question
-21H + B1H = D2H = $13\cdot16+2 = 210$. Option **(B)**.
+### This question, step by step
+1. HL = 2001H, A = 21H.
+2. INX H: 2002H.
+3. ADD M: 21H + B1H = D2H.
+4. INX H: 2003H. MOV M, A: D2H is stored there.
+5. D2H = $13\times16 + 2 = $ **210**, option **(B)**.
 
 ### Why not the others
-- **(A) 185** adds the first byte (98H). The great trap.
-- **(C)** both. **(D)** B1H alone.
+- **(A) 185** adds 98H from 2001H: B9H. This is the main trap.
+- **(D) 177** is B1H itself. **(C) 73** no (= 49H: the sum of 98 and B1 without the carry).
+
+So the number at 2001H is never used: it is a bait.
+
+Hex adding: 1 + 1 = 2; 2 + B = D ✓: no carry.
+
+In decimal: 33 + 177 = 210 ✓: good as a second way.
+
+"Contains the number in decimal": the memory only holds bits: 1101 0010. As a signed number it would be −46. The question means the plain value.
+
+In Java it would be: i = 1; a = 0x21; i++; a += m[i]; i++; m[i] = a.
+
+The original was a number to type in; the options are ours.
 
 ```remember
-**Trace the pointer first, then the sums.**
+Move the **finger** (HL) exactly in the order of the program.
 ```
 ', 'READY', 'NAT', 210, 210, 2, 'UNVERIFIED', 'gate-2020-54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -2975,17 +3363,33 @@ At the end of this program, the memory location 2003H contains the number in dec
 ', solution_md = '**Answer: (B) 210.**
 
 ### The idea
-Watch HL: the first INX H skips 2001H. So only the second byte is added.
+Follow the pointer HL like a finger on a list. Trick of the question: the finger moves on **before** the first byte is read.
 
-### This question
-21H + B1H = D2H = $13\cdot16+2 = 210$. Option **(B)**.
+### This question, step by step
+1. HL = 2001H, A = 21H.
+2. INX H: 2002H.
+3. ADD M: 21H + B1H = D2H.
+4. INX H: 2003H. MOV M, A: D2H is stored there.
+5. D2H = $13\times16 + 2 = $ **210**, option **(B)**.
 
 ### Why not the others
-- **(A) 185** adds the first byte (98H). The great trap.
-- **(C)** both. **(D)** B1H alone.
+- **(A) 185** adds 98H from 2001H: B9H. This is the main trap.
+- **(D) 177** is B1H itself. **(C) 73** no (= 49H: the sum of 98 and B1 without the carry).
+
+So the number at 2001H is never used: it is a bait.
+
+Hex adding: 1 + 1 = 2; 2 + B = D ✓: no carry.
+
+In decimal: 33 + 177 = 210 ✓: good as a second way.
+
+"Contains the number in decimal": the memory only holds bits: 1101 0010. As a signed number it would be −46. The question means the plain value.
+
+In Java it would be: i = 1; a = 0x21; i++; a += m[i]; i++; m[i] = a.
+
+The original was a number to type in; the options are ours.
 
 ```remember
-**Trace the pointer first, then the sums.**
+Move the **finger** (HL) exactly in the order of the program.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 210, nat_max = 210, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2020-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -3351,17 +3755,30 @@ Plain line: must be **1**. Line with a bubble: must be **0** (the bubble turns i
 ', '**Answer: (C) The INT pin is sampled after every instruction cycle, but the BRQ is sampled after every machine cycle.**
 
 ### The idea
-An instruction may not be cut in two: the interrupt waits. But the bus can be lent between two machine cycles; the instruction just pauses.
+Two kinds of guests want something from the processor:
 
-### This question
-Option **(C)**.
+- **INT** (interrupt): "please do something for me": the processor must stop its own work, remember where it was. That is only possible when an instruction is **finished**.
+- **BRQ** (bus request, HOLD): "please let me have the bus for a moment": the processor only has to let go of the wires. That is possible after each **machine cycle**.
+
+### This question, step by step
+1. INT: after each instruction. BRQ: after each machine cycle. Option **(C)**.
 
 ### Why not the others
-- **(A)** swapped. The great trap.
-- **(B)**, **(D)** both alike.
+- **(A)** exchanged. This is the main trap.
+- **(B)** and **(D)** both the same.
+
+An example: STA 2050H has 4 machine cycles: fetch, read, read, write. An interrupt waits until all four are over. A DMA request can come in after the first.
+
+Why is the bus given away so quickly? DMA (direct memory access) serves fast devices like a hard disk: they cannot wait.
+
+A cook: an order (interrupt) is taken when the dish is ready. But if someone only wants the salt (bus), he gets it between two movements.
+
+In the 8085: HOLD and HLDA are the wires; the processor cuts itself off from address, data and control lines (high impedance).
+
+Priority: HOLD is above all interrupts, even above TRAP.
 
 ```remember
-**DMA waits less than an interrupt.**
+Interrupt: end of **instruction**. Bus: end of **machine cycle**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2007-69', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -3369,17 +3786,30 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) The INT pin is sampled after every instruction cycle, but the BRQ is sampled after every machine cycle.**
 
 ### The idea
-An instruction may not be cut in two: the interrupt waits. But the bus can be lent between two machine cycles; the instruction just pauses.
+Two kinds of guests want something from the processor:
 
-### This question
-Option **(C)**.
+- **INT** (interrupt): "please do something for me": the processor must stop its own work, remember where it was. That is only possible when an instruction is **finished**.
+- **BRQ** (bus request, HOLD): "please let me have the bus for a moment": the processor only has to let go of the wires. That is possible after each **machine cycle**.
+
+### This question, step by step
+1. INT: after each instruction. BRQ: after each machine cycle. Option **(C)**.
 
 ### Why not the others
-- **(A)** swapped. The great trap.
-- **(B)**, **(D)** both alike.
+- **(A)** exchanged. This is the main trap.
+- **(B)** and **(D)** both the same.
+
+An example: STA 2050H has 4 machine cycles: fetch, read, read, write. An interrupt waits until all four are over. A DMA request can come in after the first.
+
+Why is the bus given away so quickly? DMA (direct memory access) serves fast devices like a hard disk: they cannot wait.
+
+A cook: an order (interrupt) is taken when the dish is ready. But if someone only wants the salt (bus), he gets it between two movements.
+
+In the 8085: HOLD and HLDA are the wires; the processor cuts itself off from address, data and control lines (high impedance).
+
+Priority: HOLD is above all interrupts, even above TRAP.
 
 ```remember
-**DMA waits less than an interrupt.**
+Interrupt: end of **instruction**. Bus: end of **machine cycle**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2007-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -3479,19 +3909,35 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
 ', '**Answer: (B) 5000 H.**
 
 ### The idea
-Write down what every wire must be: then read off the address.
+16 address lines. The lower ones go to the chip and choose a cell **inside** it. The upper ones go to gates and decide **which chip** is awake.
+
+n lines to the chip: $2^n$ cells.
+
+Go backwards from the wire that wakes the device: which values must the address lines have?
 
 ### This question, step by step
-1. Output 2: A15 A14 A13 = 010
-2. Enable: A12 = 1, A11 = 0
-3. IO/M = 0: memory, so 16 bits: 0101 0000 …: 5000H. Option **(B)**.
+1. The device hangs on output **2** of the decoder: select inputs $I_2I_1I_0$ = 010 = A15 A14 A13.
+2. The enables: A12 = 1 and A11 = 0.
+3. $\overline{E_2}$ gets IO/$\overline{M}$: must be 0: **memory** operation: so a 16-bit address.
+4. A15 … A11 = 0101 0, the rest 0: 0101 0000 0000 0000 = **5000H**, option **(B)**.
 
 ### Why not the others
-- **(A) 50H** an I/O port. The great trap: IO/M must be 0.
-- **(D)**, **(C)** bits in the wrong order.
+- **(A) 50H**: takes it as an I/O device with 8 bits. This is the main trap: IO/$\overline{M}$ = 0 means memory-mapped.
+- **(D) A000** reads the bits as 101. **(C)** both errors.
+
+Memory-mapped: the device looks like a memory cell: STA 5000H sends the accumulator to it. I/O-mapped: OUT 50H.
+
+| | memory-mapped | I/O-mapped |
+|---|---|---|
+| address | 16 bits | 8 bits |
+| IO/$\overline{M}$ | 0 | 1 |
+| instructions | all with memory | only IN, OUT |
+| how many | up to 64 K | 256 in, 256 out |
+
+A10 to A0 are not used: so 5000H to 57FFH all reach the same device: "fold-back". One names the lowest.
 
 ```remember
-**IO/M low = memory-mapped = 4 hex digits.**
+First look at **IO/M̄**: 0: 16-bit address.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s1-q52', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -3503,19 +3949,35 @@ The interfacing circuit makes use of 3 Line to 8 Line decoder having 3 enable li
 ', solution_md = '**Answer: (B) 5000 H.**
 
 ### The idea
-Write down what every wire must be: then read off the address.
+16 address lines. The lower ones go to the chip and choose a cell **inside** it. The upper ones go to gates and decide **which chip** is awake.
+
+n lines to the chip: $2^n$ cells.
+
+Go backwards from the wire that wakes the device: which values must the address lines have?
 
 ### This question, step by step
-1. Output 2: A15 A14 A13 = 010
-2. Enable: A12 = 1, A11 = 0
-3. IO/M = 0: memory, so 16 bits: 0101 0000 …: 5000H. Option **(B)**.
+1. The device hangs on output **2** of the decoder: select inputs $I_2I_1I_0$ = 010 = A15 A14 A13.
+2. The enables: A12 = 1 and A11 = 0.
+3. $\overline{E_2}$ gets IO/$\overline{M}$: must be 0: **memory** operation: so a 16-bit address.
+4. A15 … A11 = 0101 0, the rest 0: 0101 0000 0000 0000 = **5000H**, option **(B)**.
 
 ### Why not the others
-- **(A) 50H** an I/O port. The great trap: IO/M must be 0.
-- **(D)**, **(C)** bits in the wrong order.
+- **(A) 50H**: takes it as an I/O device with 8 bits. This is the main trap: IO/$\overline{M}$ = 0 means memory-mapped.
+- **(D) A000** reads the bits as 101. **(C)** both errors.
+
+Memory-mapped: the device looks like a memory cell: STA 5000H sends the accumulator to it. I/O-mapped: OUT 50H.
+
+| | memory-mapped | I/O-mapped |
+|---|---|---|
+| address | 16 bits | 8 bits |
+| IO/$\overline{M}$ | 0 | 1 |
+| instructions | all with memory | only IN, OUT |
+| how many | up to 64 K | 256 in, 256 out |
+
+A10 to A0 are not used: so 5000H to 57FFH all reach the same device: "fold-back". One names the lowest.
 
 ```remember
-**IO/M low = memory-mapped = 4 hex digits.**
+First look at **IO/M̄**: 0: 16-bit address.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-q52', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

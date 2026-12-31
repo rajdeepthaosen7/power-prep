@@ -26476,17 +26476,31 @@ Which function stays like itself when you derive it? $e^{mx}$: each derivative o
 ', '**Answer: (C) $f(a)\cdot f(b) > 0$.**
 
 ### The idea
-No zero: it never crosses. Both ends on the same side.
+A continuous curve can be drawn without lifting the pencil. To get from below the axis to above it, one must cross it: there is a root.
 
-### This question
-Same sign: product positive. Option **(C)**.
+No root: so it stays on one side all the time.
+
+### This question, step by step
+1. Both ends on the same side: both + or both −.
+2. Product: $(+)(+)$ or $(-)(-)$: **positive**. Option **(C)**.
 
 ### Why not the others
-- **(B)** then there would be a root. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** < 0: different signs: then there **must** be a root. This is the main trap: it is the condition for bisection.
+- **(A)** = 0: one end itself is a root.
+- **(D)** quotient ≤ 0: also different signs.
+
+Does it hold backwards? If the product is positive, is there surely no root? **No**: $x^2 - 1$ from −2 to 2: both ends +3, but two roots in between. So:
+
+- no root → product > 0 ✓
+- product > 0 → 0, 2, 4 … roots (nothing certain)
+- product < 0 → 1, 3, 5 … roots (at least one)
+
+And "continuous" is needed: $\dfrac1x$ from −1 to 1: product negative, but no root: it jumps.
+
+Everyday: this morning you were on this side of the river, in the evening too, and you never crossed the bridge.
 
 ```remember
-**The other way round it does not hold: same signs can hide two roots.**
+No crossing: **same sign** at both ends.
 ```
 
 *Official key: C.*
@@ -26496,17 +26510,31 @@ Same sign: product positive. Option **(C)**.
 ', solution_md = '**Answer: (C) $f(a)\cdot f(b) > 0$.**
 
 ### The idea
-No zero: it never crosses. Both ends on the same side.
+A continuous curve can be drawn without lifting the pencil. To get from below the axis to above it, one must cross it: there is a root.
 
-### This question
-Same sign: product positive. Option **(C)**.
+No root: so it stays on one side all the time.
+
+### This question, step by step
+1. Both ends on the same side: both + or both −.
+2. Product: $(+)(+)$ or $(-)(-)$: **positive**. Option **(C)**.
 
 ### Why not the others
-- **(B)** then there would be a root. The great trap.
-- **(A)**, **(D)** no.
+- **(B)** < 0: different signs: then there **must** be a root. This is the main trap: it is the condition for bisection.
+- **(A)** = 0: one end itself is a root.
+- **(D)** quotient ≤ 0: also different signs.
+
+Does it hold backwards? If the product is positive, is there surely no root? **No**: $x^2 - 1$ from −2 to 2: both ends +3, but two roots in between. So:
+
+- no root → product > 0 ✓
+- product > 0 → 0, 2, 4 … roots (nothing certain)
+- product < 0 → 1, 3, 5 … roots (at least one)
+
+And "continuous" is needed: $\dfrac1x$ from −1 to 1: product negative, but no root: it jumps.
+
+Everyday: this morning you were on this side of the river, in the evening too, and you never crossed the bridge.
 
 ```remember
-**The other way round it does not hold: same signs can hide two roots.**
+No crossing: **same sign** at both ends.
 ```
 
 *Official key: C.*
@@ -26538,40 +26566,68 @@ Same sign: product positive. Option **(C)**.
 ', '**Answer: (A) 10.**
 
 ### The idea
-Each step halves the interval.
+**Bisection**: a root lies between a and b. Look in the middle: on which side is the change of sign? Throw the other half away. Each step halves the interval.
 
-### This question
-$2^{10} = 1024 > 1000$. Option **(A)**.
-
-### Why not the others
-- **(B) 9** gives 1/512. The great trap: round up.
-- **(C)**, **(D)** no.
-
-```remember
-**10 halvings = a thousandth.**
+```formula
+$$\frac{b - a}{2^n} \le \text{error}$$
 ```
 
-*Official key: 10 to 10.*
+### This question, step by step
+1. Width: 1.
+2. $2^n \ge \dfrac{1}{0.001} = 1000$.
+3. $2^9 = 512$: too small. $2^{10} = 1024$ ✓: **10**, option **(A)**.
+
+### Why not the others
+- **(B) 9**: rounds 9.97 down. This is the main trap: always **up**.
+- **(D) 1000** steps: no halving. **(C) 11** one too many.
+
+The function does not matter at all: $x^6 - x - 1$ is only decoration. For each interval of length 1 it is the same.
+
+Useful: 10 steps give 3 decimal places ($2^{10} \approx 10^3$). So 20 steps: 6 places, for each further digit 3.3 steps.
+
+It is like guessing a number between 1 and 1000: always the middle: 10 questions are enough.
+
+Slow but sure: bisection never fails. Newton-Raphson needs perhaps 4 steps for the same, but may run away.
+
+The error after the first step is $\dfrac{b-a}{2}$ if one takes the middle as the guess: this counting is used here. Official key: 10.
+
+```remember
+$n = \log_2\dfrac{b-a}{\text{error}}$, round **up**.
+```
 ', 'READY', 'NAT', 10, 10, 2, 'OFFICIAL_KEY', 'gate-2017_1-42', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Only one of the real roots of $f(x) = x^6 - x - 1$ lies in the interval $1 \le x \le 2$ and bisection method is used to find its value. For achieving an...'), stem_md = 'Only one of the real roots of $f(x) = x^6 - x - 1$ lies in the interval $1 \le x \le 2$ and bisection method is used to find its value. For achieving an accuracy of $0.001$, the required minimum number of iterations is __________.
 ', solution_md = '**Answer: (A) 10.**
 
 ### The idea
-Each step halves the interval.
+**Bisection**: a root lies between a and b. Look in the middle: on which side is the change of sign? Throw the other half away. Each step halves the interval.
 
-### This question
-$2^{10} = 1024 > 1000$. Option **(A)**.
-
-### Why not the others
-- **(B) 9** gives 1/512. The great trap: round up.
-- **(C)**, **(D)** no.
-
-```remember
-**10 halvings = a thousandth.**
+```formula
+$$\frac{b - a}{2^n} \le \text{error}$$
 ```
 
-*Official key: 10 to 10.*
+### This question, step by step
+1. Width: 1.
+2. $2^n \ge \dfrac{1}{0.001} = 1000$.
+3. $2^9 = 512$: too small. $2^{10} = 1024$ ✓: **10**, option **(A)**.
+
+### Why not the others
+- **(B) 9**: rounds 9.97 down. This is the main trap: always **up**.
+- **(D) 1000** steps: no halving. **(C) 11** one too many.
+
+The function does not matter at all: $x^6 - x - 1$ is only decoration. For each interval of length 1 it is the same.
+
+Useful: 10 steps give 3 decimal places ($2^{10} \approx 10^3$). So 20 steps: 6 places, for each further digit 3.3 steps.
+
+It is like guessing a number between 1 and 1000: always the middle: 10 questions are enough.
+
+Slow but sure: bisection never fails. Newton-Raphson needs perhaps 4 steps for the same, but may run away.
+
+The error after the first step is $\dfrac{b-a}{2}$ if one takes the middle as the guess: this counting is used here. Official key: 10.
+
+```remember
+$n = \log_2\dfrac{b-a}{\text{error}}$, round **up**.
+```
 ', status = 'READY', answer_type = 'NAT', nat_min = 10, nat_max = 10, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2017_1-42', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
   INSERT INTO question_source(source_id, q_no, question_id, marks, is_primary, source_url) VALUES ((SELECT id FROM source WHERE code = 'GATE-2017_1'), '42', qid, 2, TRUE, NULL) ON CONFLICT (source_id, q_no) DO UPDATE SET question_id = EXCLUDED.question_id, marks = EXCLUDED.marks, is_primary = EXCLUDED.is_primary, source_url = EXCLUDED.source_url;
@@ -26601,17 +26657,29 @@ four are ours.)
 ', '**Answer: (A) 0.**
 
 ### The idea
-Look for the lowest point on the positive side.
+Where does a curve cross zero for s > 0? Two questions help:
 
-### This question
-Lowest at $\sqrt{2/3} = 0.82$: $0.54-1.63+2 = 0.91 > 0$. It never touches. Option **(A)**.
+- Descartes: count the changes of sign in the row of coefficients: this is the **most** positive roots there can be (or 2 less, 4 less)
+- how deep does the curve go?
+
+### This question, step by step
+1. $s^3 - 2s + 2$: signs +, −, +: 2 changes: so 2 **or 0** positive roots.
+2. Lowest point: $3s^2 - 2 = 0$: $s = 0.816$.
+3. Value there: $0.544 - 1.633 + 2 = 0.91$: still above zero.
+4. So the curve never touches zero: **0**, option **(A)**.
 
 ### Why not the others
-- **(C) 2** Descartes: "two or none". The great trap.
-- **(B)**, **(D)** no.
+- **(C) 2** stops after Descartes. This is the main trap: "2 changes" means 2 or 0.
+- **(B)** and **(D)**: with 2 changes an odd number is impossible.
+
+Where are the three roots then? One is real and negative: −1.77. Two are complex: $0.885\pm j0.59$. A complex pair with a positive real part: as a characteristic equation the system would be unstable.
+
+In control the same is asked with Routh: rows: 1, −2 | 0 (ε), 2 | −2 − 2/ε: negative | 2: two changes of sign: two roots in the right half: ✓ the complex pair. So "roots in the right half" is 2, but "positive **real** roots" is 0. Two different questions!
+
+The paper gave no options; these four are ours.
 
 ```remember
-**Descartes gives the most, not the number.**
+Descartes: number of changes, **or 2 less**. Then look at the lowest point.
 ```
 ', 'READY', 'NAT', 0, 0, 2, 'UNVERIFIED', 'gate-1994-4-9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26620,17 +26688,29 @@ four are ours.)
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-Look for the lowest point on the positive side.
+Where does a curve cross zero for s > 0? Two questions help:
 
-### This question
-Lowest at $\sqrt{2/3} = 0.82$: $0.54-1.63+2 = 0.91 > 0$. It never touches. Option **(A)**.
+- Descartes: count the changes of sign in the row of coefficients: this is the **most** positive roots there can be (or 2 less, 4 less)
+- how deep does the curve go?
+
+### This question, step by step
+1. $s^3 - 2s + 2$: signs +, −, +: 2 changes: so 2 **or 0** positive roots.
+2. Lowest point: $3s^2 - 2 = 0$: $s = 0.816$.
+3. Value there: $0.544 - 1.633 + 2 = 0.91$: still above zero.
+4. So the curve never touches zero: **0**, option **(A)**.
 
 ### Why not the others
-- **(C) 2** Descartes: "two or none". The great trap.
-- **(B)**, **(D)** no.
+- **(C) 2** stops after Descartes. This is the main trap: "2 changes" means 2 or 0.
+- **(B)** and **(D)**: with 2 changes an odd number is impossible.
+
+Where are the three roots then? One is real and negative: −1.77. Two are complex: $0.885\pm j0.59$. A complex pair with a positive real part: as a characteristic equation the system would be unstable.
+
+In control the same is asked with Routh: rows: 1, −2 | 0 (ε), 2 | −2 − 2/ε: negative | 2: two changes of sign: two roots in the right half: ✓ the complex pair. So "roots in the right half" is 2, but "positive **real** roots" is 0. Two different questions!
+
+The paper gave no options; these four are ours.
 
 ```remember
-**Descartes gives the most, not the number.**
+Descartes: number of changes, **or 2 less**. Then look at the lowest point.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1994-4-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26660,17 +26740,32 @@ Lowest at $\sqrt{2/3} = 0.82$: $0.54-1.63+2 = 0.91 > 0$. It never touches. Optio
 ', '**Answer: (A) $0.71828$.**
 
 ### The idea
-One step: $x-\dfrac{f}{f''}$.
+**Newton-Raphson**: stand at a guess, look at the slope there, and walk along the tangent until it hits zero. That is the next guess.
 
-### This question
-$-1-\dfrac{e^{-1}-1}{e^{-1}} = -1-1+e = 0.718$. Option **(A)**.
+```formula
+$$x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}$$
+```
+
+### This question, step by step
+1. $f(-1) = 0.36788 - 1 = -0.63212$.
+2. $f''(-1) = e^{-1} = 0.36788$.
+3. $x_1 = -1 + \dfrac{0.63212}{0.36788} = -1 + 1.71828 = $ **0.71828**, option **(A)**.
 
 ### Why not the others
-- **(B) 0.368** $e^{-1}$. The great trap.
-- **(D)** the true root. **(C)** no.
+- **(B) 0.36784** is the slope. This is the main trap: a number from the way.
+- **(D) 0** the true root: one step does not get there.
+- **(C)** no.
+
+Shorter: for this function $x_1 = x_0 - 1 + e^{-x_0} = -1 - 1 + e = e - 2 = 0.71828$ ✓. No calculator needed: everybody knows e.
+
+It started 1 below the root and landed 0.72 above: it overshot. Why? At −1 the curve is flat: the tangent runs far. Next step: $0.718 - 1 + 0.4876 = 0.2059$: this is option (C): the **second** step! Then 0.0198, 0.0002: very fast at the end: the number of right digits doubles each time.
+
+So (C) is for those who do one step too many.
+
+If one starts at −3: $e^3 - 4 = 16$: far away. A poor start with a flat slope throws one out: the weak side of the method.
 
 ```remember
-**e − 2.**
+One step: **−f/f''**, watch the double minus.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26678,17 +26773,32 @@ $-1-\dfrac{e^{-1}-1}{e^{-1}} = -1-1+e = 0.718$. Option **(A)**.
 ', solution_md = '**Answer: (A) $0.71828$.**
 
 ### The idea
-One step: $x-\dfrac{f}{f''}$.
+**Newton-Raphson**: stand at a guess, look at the slope there, and walk along the tangent until it hits zero. That is the next guess.
 
-### This question
-$-1-\dfrac{e^{-1}-1}{e^{-1}} = -1-1+e = 0.718$. Option **(A)**.
+```formula
+$$x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}$$
+```
+
+### This question, step by step
+1. $f(-1) = 0.36788 - 1 = -0.63212$.
+2. $f''(-1) = e^{-1} = 0.36788$.
+3. $x_1 = -1 + \dfrac{0.63212}{0.36788} = -1 + 1.71828 = $ **0.71828**, option **(A)**.
 
 ### Why not the others
-- **(B) 0.368** $e^{-1}$. The great trap.
-- **(D)** the true root. **(C)** no.
+- **(B) 0.36784** is the slope. This is the main trap: a number from the way.
+- **(D) 0** the true root: one step does not get there.
+- **(C)** no.
+
+Shorter: for this function $x_1 = x_0 - 1 + e^{-x_0} = -1 - 1 + e = e - 2 = 0.71828$ ✓. No calculator needed: everybody knows e.
+
+It started 1 below the root and landed 0.72 above: it overshot. Why? At −1 the curve is flat: the tangent runs far. Next step: $0.718 - 1 + 0.4876 = 0.2059$: this is option (C): the **second** step! Then 0.0198, 0.0002: very fast at the end: the number of right digits doubles each time.
+
+So (C) is for those who do one step too many.
+
+If one starts at −3: $e^3 - 4 = 16$: far away. A poor start with a flat slope throws one out: the weak side of the method.
 
 ```remember
-**e − 2.**
+One step: **−f/f''**, watch the double minus.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26718,16 +26828,37 @@ $-1-\dfrac{e^{-1}-1}{e^{-1}} = -1-1+e = 0.718$. Option **(A)**.
 ', '**Answer: (A) $x_{k+1} = \dfrac12\left(x_k + \dfrac{117}{x_k}\right)$.**
 
 ### The idea
-Root of 117: take a guess, divide, take the mean of both.
+**Newton-Raphson**: stand at a guess, look at the slope there, and walk along the tangent until it hits zero. That is the next guess.
 
-### This question
-Option **(A)**.
+```formula
+$$x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}$$
+```
+
+### This question, step by step
+1. $f = x^2 - 117$, $f'' = 2x$.
+2. $x - \dfrac{x^2 - 117}{2x} = x - \dfrac x2 + \dfrac{117}{2x}$.
+3. $= \dfrac12\left(x + \dfrac{117}{x}\right)$, option **(A)**.
 
 ### Why not the others
-Test with the true root: it must stay. **(B)** gives 0, **(D)** 0, **(C)** changes. The great trap is (D): the right piece taken away.
+- **(D)** subtracts the whole bracket once more. This is the main trap: looks nearly like (A).
+- **(B)** and **(C)**: the root would not stay: see the test.
+
+The quick test for such questions: put the true root in: $x = \sqrt{117}$. A right formula must give it back:
+
+- (A): $\frac12(\sqrt{117} + \sqrt{117}) = \sqrt{117}$ ✓
+- (B): $\sqrt{117} - \sqrt{117} = 0$ ✗
+- (D): 0 ✗
+
+So without any derivative (A) is found.
+
+What does the formula say? If x is too large, $\dfrac{117}{x}$ is too small. The truth lies between: take the average. The Babylonians did it so 4000 years ago.
+
+Try it: start 11: $\frac12(11 + 10.636) = 10.818$. $\sqrt{117} = 10.8167$. One step, three right digits!
+
+For $\dfrac1a$ without dividing: $x(2 - ax)$. For the cube root: $\dfrac13\left(2x + \dfrac{a}{x^2}\right)$.
 
 ```remember
-**The old Babylonian way.**
+Square root: **average of x and a/x**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-39', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26735,16 +26866,37 @@ Test with the true root: it must stay. **(B)** gives 0, **(D)** 0, **(C)** chang
 ', solution_md = '**Answer: (A) $x_{k+1} = \dfrac12\left(x_k + \dfrac{117}{x_k}\right)$.**
 
 ### The idea
-Root of 117: take a guess, divide, take the mean of both.
+**Newton-Raphson**: stand at a guess, look at the slope there, and walk along the tangent until it hits zero. That is the next guess.
 
-### This question
-Option **(A)**.
+```formula
+$$x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}$$
+```
+
+### This question, step by step
+1. $f = x^2 - 117$, $f'' = 2x$.
+2. $x - \dfrac{x^2 - 117}{2x} = x - \dfrac x2 + \dfrac{117}{2x}$.
+3. $= \dfrac12\left(x + \dfrac{117}{x}\right)$, option **(A)**.
 
 ### Why not the others
-Test with the true root: it must stay. **(B)** gives 0, **(D)** 0, **(C)** changes. The great trap is (D): the right piece taken away.
+- **(D)** subtracts the whole bracket once more. This is the main trap: looks nearly like (A).
+- **(B)** and **(C)**: the root would not stay: see the test.
+
+The quick test for such questions: put the true root in: $x = \sqrt{117}$. A right formula must give it back:
+
+- (A): $\frac12(\sqrt{117} + \sqrt{117}) = \sqrt{117}$ ✓
+- (B): $\sqrt{117} - \sqrt{117} = 0$ ✗
+- (D): 0 ✗
+
+So without any derivative (A) is found.
+
+What does the formula say? If x is too large, $\dfrac{117}{x}$ is too small. The truth lies between: take the average. The Babylonians did it so 4000 years ago.
+
+Try it: start 11: $\frac12(11 + 10.636) = 10.818$. $\sqrt{117} = 10.8167$. One step, three right digits!
+
+For $\dfrac1a$ without dividing: $x(2 - ax)$. For the cube root: $\dfrac13\left(2x + \dfrac{a}{x^2}\right)$.
 
 ```remember
-**The old Babylonian way.**
+Square root: **average of x and a/x**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-39', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26774,17 +26926,33 @@ Test with the true root: it must stay. **(B)** gives 0, **(D)** 0, **(C)** chang
 ', '**Answer: (C) $0.705$.**
 
 ### The idea
-Value, slope, step.
+**Newton-Raphson**: stand at a guess, look at the slope there, and walk along the tangent until it hits zero. That is the next guess.
 
-### This question
-$f = 3.128$; $f'' = 6.32$; $1.2-0.495 = 0.705$. Option **(C)**.
+```formula
+$$x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}$$
+```
+
+### This question, step by step
+1. $f(1.2) = 1.728 + 2.4 - 1 = 3.128$.
+2. $f''(1.2) = 3\times1.44 + 2 = 6.32$.
+3. $1.2 - \dfrac{3.128}{6.32} = 1.2 - 0.495 = $ **0.705**, option **(C)**.
 
 ### Why not the others
-- **(B) 0.49** only the step. **(D)** added. The great traps.
-- **(A)** no.
+- **(B) 0.49** is only the correction. This is the main trap.
+- **(D) 1.69** adds it. **(A)** no.
+
+A look at the function: f(0) = −1, f(1) = 2: the root lies between 0 and 1. From 1.2 the next guess must go **down**: (D) falls at once. (A) is negative: beyond the root and 0: too far for a curve that rises so steeply.
+
+The next steps: $f(0.705) = 0.350 + 1.41 - 1 = 0.760$; $f'' = 3.491$: $0.705 - 0.218 = 0.487$. Then 0.4540, 0.4534. True root: 0.4534.
+
+How fast? Errors: 0.75, 0.25, 0.034, 0.0006: from the second step on the square each time.
+
+$1.2^3$: $1.44\times1.2 = 1.728$: worth knowing.
+
+Is there only one real root? $f'' = 3x^2 + 2$ is always positive: the curve only rises: exactly one ✓.
 
 ```remember
-**New = old − value ÷ slope.**
+New = old **minus** f/f''.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2013-47', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26792,17 +26960,33 @@ $f = 3.128$; $f'' = 6.32$; $1.2-0.495 = 0.705$. Option **(C)**.
 ', solution_md = '**Answer: (C) $0.705$.**
 
 ### The idea
-Value, slope, step.
+**Newton-Raphson**: stand at a guess, look at the slope there, and walk along the tangent until it hits zero. That is the next guess.
 
-### This question
-$f = 3.128$; $f'' = 6.32$; $1.2-0.495 = 0.705$. Option **(C)**.
+```formula
+$$x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}$$
+```
+
+### This question, step by step
+1. $f(1.2) = 1.728 + 2.4 - 1 = 3.128$.
+2. $f''(1.2) = 3\times1.44 + 2 = 6.32$.
+3. $1.2 - \dfrac{3.128}{6.32} = 1.2 - 0.495 = $ **0.705**, option **(C)**.
 
 ### Why not the others
-- **(B) 0.49** only the step. **(D)** added. The great traps.
-- **(A)** no.
+- **(B) 0.49** is only the correction. This is the main trap.
+- **(D) 1.69** adds it. **(A)** no.
+
+A look at the function: f(0) = −1, f(1) = 2: the root lies between 0 and 1. From 1.2 the next guess must go **down**: (D) falls at once. (A) is negative: beyond the root and 0: too far for a curve that rises so steeply.
+
+The next steps: $f(0.705) = 0.350 + 1.41 - 1 = 0.760$; $f'' = 3.491$: $0.705 - 0.218 = 0.487$. Then 0.4540, 0.4534. True root: 0.4534.
+
+How fast? Errors: 0.75, 0.25, 0.034, 0.0006: from the second step on the square each time.
+
+$1.2^3$: $1.44\times1.2 = 1.728$: worth knowing.
+
+Is there only one real root? $f'' = 3x^2 + 2$ is always positive: the curve only rises: exactly one ✓.
 
 ```remember
-**New = old − value ÷ slope.**
+New = old **minus** f/f''.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2013-47', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26832,17 +27016,33 @@ $f = 3.128$; $f'' = 6.32$; $1.2-0.495 = 0.705$. Option **(C)**.
 ', '**Answer: (A) 0.06.**
 
 ### The idea
-The true root is 0: so the error is the value itself. Step: $x-1+e^{-x}$.
+**Newton-Raphson**: stand at a guess, look at the slope there, and walk along the tangent until it hits zero. That is the next guess.
 
-### This question
-1 → 0.368 → 0.060. Option **(A)**.
+```formula
+$$x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}$$
+```
+
+The true root of $e^x - 1 = 0$ is x = 0. So the error is simply the value itself.
+
+### This question, step by step
+1. For this function: $x_{n+1} = x_n - 1 + e^{-x_n}$.
+2. $x_1 = 1 - 1 + e^{-1} = 0.368$.
+3. $x_2 = 0.368 - 1 + e^{-0.368} = 0.368 - 1 + 0.692 = $ **0.06**, option **(A)**.
 
 ### Why not the others
-- **(B) 0.37** after one step. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0.37** after the first step. This is the main trap: what counts as "2nd iteration"? The start is number 0.
+- **(D) 0.31** is the difference between the two steps ($0.368 - 0.060$): that is not the true error. **(C)** no.
+
+First simplify the formula, then put in numbers: otherwise one needs $e^x$ in two places.
+
+$e^{-0.368}$ without a calculator: $1 - 0.368 + 0.0677 - 0.0083 + 0.0008 = 0.692$ ✓.
+
+The next: $0.0601 - 1 + e^{-0.0601} = 0.0018$. So the errors: 1, 0.37, 0.06, 0.0018: about $\dfrac{e_n^2}{2}$ each: $\dfrac{0.06^2}{2} = 0.0018$ ✓: **quadratic** convergence: this is the usual theory question.
+
+Official range: 0.05 to 0.07.
 
 ```remember
-**Near the root the error is about squared and halved.**
+Error = distance to the **true root**, not to the last guess.
 ```
 
 *Official key: 0.05 to 0.07.*
@@ -26852,17 +27052,33 @@ The true root is 0: so the error is the value itself. Step: $x-1+e^{-x}$.
 ', solution_md = '**Answer: (A) 0.06.**
 
 ### The idea
-The true root is 0: so the error is the value itself. Step: $x-1+e^{-x}$.
+**Newton-Raphson**: stand at a guess, look at the slope there, and walk along the tangent until it hits zero. That is the next guess.
 
-### This question
-1 → 0.368 → 0.060. Option **(A)**.
+```formula
+$$x_{n+1} = x_n - \frac{f(x_n)}{f''(x_n)}$$
+```
+
+The true root of $e^x - 1 = 0$ is x = 0. So the error is simply the value itself.
+
+### This question, step by step
+1. For this function: $x_{n+1} = x_n - 1 + e^{-x_n}$.
+2. $x_1 = 1 - 1 + e^{-1} = 0.368$.
+3. $x_2 = 0.368 - 1 + e^{-0.368} = 0.368 - 1 + 0.692 = $ **0.06**, option **(A)**.
 
 ### Why not the others
-- **(B) 0.37** after one step. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0.37** after the first step. This is the main trap: what counts as "2nd iteration"? The start is number 0.
+- **(D) 0.31** is the difference between the two steps ($0.368 - 0.060$): that is not the true error. **(C)** no.
+
+First simplify the formula, then put in numbers: otherwise one needs $e^x$ in two places.
+
+$e^{-0.368}$ without a calculator: $1 - 0.368 + 0.0677 - 0.0083 + 0.0008 = 0.692$ ✓.
+
+The next: $0.0601 - 1 + e^{-0.0601} = 0.0018$. So the errors: 1, 0.37, 0.06, 0.0018: about $\dfrac{e_n^2}{2}$ each: $\dfrac{0.06^2}{2} = 0.0018$ ✓: **quadratic** convergence: this is the usual theory question.
+
+Official range: 0.05 to 0.07.
 
 ```remember
-**Near the root the error is about squared and halved.**
+Error = distance to the **true root**, not to the last guess.
 ```
 
 *Official key: 0.05 to 0.07.*
@@ -26894,17 +27110,32 @@ The true root is 0: so the error is the value itself. Step: $x-1+e^{-x}$.
 ', '**Answer: (C) $0.0099$.**
 
 ### The idea
-Mean of both ends times the step.
+**Trapezoidal rule**: over a short time the curve is nearly a straight line. The area below it: a trapezium: average of both ends × width.
 
-### This question
-$0.01\cdot\dfrac{1+0.980}{2} = 0.0099$. Option **(C)**.
+```formula
+$$x(h) = x(0) + \frac h2\,[g(0) + g(h)]$$
+```
+
+### This question, step by step
+1. g(0) = 1 (the step has just come on), g(0.01) = $e^{-0.02} = 0.9802$.
+2. $\dfrac{0.01}{2}\times1.9802 = $ **0.0099**, option **(C)**.
 
 ### Why not the others
-- **(D) 0.0198** without the half. **(B)** halved again. The great traps.
-- **(A)** power of ten.
+- **(D) 0.0198** forgets the ½. This is the main trap.
+- **(B) 0.00495** takes only one end. **(A)** power of ten.
+
+In the head: the height is nearly 1, the width 0.01: the area just below 0.01: only (C) fits. No formula needed.
+
+$e^{-0.02}$: $1 - 0.02 + 0.0002 = 0.9802$ ✓.
+
+Exact: $\dfrac{1 - e^{-0.02}}{2} = 0.0099007$; trapezoidal: 0.0099010. A difference in the seventh place.
+
+What if one took $u(0) = 0$, since the input was off just before? Then only the second end: 0.0049: that is (B)! The question gives $x(0^-) = 0$ to tell that the integral begins at 0, and at the start the step is already 1.
+
+In simulators (EMTP) each coil and capacitor is treated with this rule: accurate, and stable for any step size.
 
 ```remember
-**Trapezium: mean height × width.**
+Average height **×** width.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-37', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26912,17 +27143,32 @@ $0.01\cdot\dfrac{1+0.980}{2} = 0.0099$. Option **(C)**.
 ', solution_md = '**Answer: (C) $0.0099$.**
 
 ### The idea
-Mean of both ends times the step.
+**Trapezoidal rule**: over a short time the curve is nearly a straight line. The area below it: a trapezium: average of both ends × width.
 
-### This question
-$0.01\cdot\dfrac{1+0.980}{2} = 0.0099$. Option **(C)**.
+```formula
+$$x(h) = x(0) + \frac h2\,[g(0) + g(h)]$$
+```
+
+### This question, step by step
+1. g(0) = 1 (the step has just come on), g(0.01) = $e^{-0.02} = 0.9802$.
+2. $\dfrac{0.01}{2}\times1.9802 = $ **0.0099**, option **(C)**.
 
 ### Why not the others
-- **(D) 0.0198** without the half. **(B)** halved again. The great traps.
-- **(A)** power of ten.
+- **(D) 0.0198** forgets the ½. This is the main trap.
+- **(B) 0.00495** takes only one end. **(A)** power of ten.
+
+In the head: the height is nearly 1, the width 0.01: the area just below 0.01: only (C) fits. No formula needed.
+
+$e^{-0.02}$: $1 - 0.02 + 0.0002 = 0.9802$ ✓.
+
+Exact: $\dfrac{1 - e^{-0.02}}{2} = 0.0099007$; trapezoidal: 0.0099010. A difference in the seventh place.
+
+What if one took $u(0) = 0$, since the input was off just before? Then only the second end: 0.0049: that is (B)! The question gives $x(0^-) = 0$ to tell that the integral begins at 0, and at the start the step is already 1.
+
+In simulators (EMTP) each coil and capacitor is treated with this rule: accurate, and stable for any step size.
 
 ```remember
-**Trapezium: mean height × width.**
+Average height **×** width.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-37', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26952,17 +27198,43 @@ $0.01\cdot\dfrac{1+0.980}{2} = 0.0099$. Option **(C)**.
 ', '**Answer: (D) $2\tau$.**
 
 ### The idea
-Each step multiplies the error by $1-\dfrac{\Delta T}{\tau}$. That must stay between −1 and 1.
+**Euler''s method**: the computer cannot follow a curve, so it takes small straight steps: look at the slope now, go on in this direction for a time h, look again.
 
-### This question
-Up to $2\tau$. Option **(D)**.
+```formula
+$$x_{n+1} = x_n + h\,f(x_n)$$
+```
+
+Too large a step, and it overshoots.
+
+The true answer creeps to 1 with the time constant τ. What does the computer do?
+
+### This question, step by step
+1. $x_{n+1} = x_n + \dfrac{\Delta T}{\tau}(1 - x_n)$.
+2. Distance to the goal: $e = x - 1$: $e_{n+1} = \left(1 - \dfrac{\Delta T}{\tau}\right)e_n$.
+3. It must get smaller: $\left|1 - \dfrac{\Delta T}{\tau}\right| \le 1$: $\Delta T \le $ **2τ**, option **(D)**.
 
 ### Why not the others
-- **(C) τ** from there on it swings, but still dies away. The great trap.
-- **(A)**, **(B)** no.
+- **(C) τ**: here the bracket is 0: in one step at the goal: the best jump, not the limit. This is the main trap.
+- **(A)** 1 has no relation to τ. **(B)** no.
+
+The different regions:
+
+| ΔT | factor | what one sees |
+|---|---|---|
+| 0.5 τ | 0.5 | creeps nicely |
+| τ | 0 | there at once |
+| 1.5 τ | −0.5 | swings, but settles |
+| 2 τ | −1 | swings for ever |
+| 2.5 τ | −1.5 | explodes |
+
+Although the real system is perfectly stable, the computer makes it unstable: a danger in each simulation. The smallest time constant of the system rules the step.
+
+In the language of z: the pole at $1 - \dfrac{\Delta T}{\tau}$ must lie inside the unit circle.
+
+Backward Euler: factor $\dfrac{1}{1 + \Delta T/\tau}$: always stable.
 
 ```remember
-**Below τ smooth, up to 2τ swinging, beyond: it explodes.**
+Forward Euler: step at most **2τ**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26970,17 +27242,43 @@ Up to $2\tau$. Option **(D)**.
 ', solution_md = '**Answer: (D) $2\tau$.**
 
 ### The idea
-Each step multiplies the error by $1-\dfrac{\Delta T}{\tau}$. That must stay between −1 and 1.
+**Euler''s method**: the computer cannot follow a curve, so it takes small straight steps: look at the slope now, go on in this direction for a time h, look again.
 
-### This question
-Up to $2\tau$. Option **(D)**.
+```formula
+$$x_{n+1} = x_n + h\,f(x_n)$$
+```
+
+Too large a step, and it overshoots.
+
+The true answer creeps to 1 with the time constant τ. What does the computer do?
+
+### This question, step by step
+1. $x_{n+1} = x_n + \dfrac{\Delta T}{\tau}(1 - x_n)$.
+2. Distance to the goal: $e = x - 1$: $e_{n+1} = \left(1 - \dfrac{\Delta T}{\tau}\right)e_n$.
+3. It must get smaller: $\left|1 - \dfrac{\Delta T}{\tau}\right| \le 1$: $\Delta T \le $ **2τ**, option **(D)**.
 
 ### Why not the others
-- **(C) τ** from there on it swings, but still dies away. The great trap.
-- **(A)**, **(B)** no.
+- **(C) τ**: here the bracket is 0: in one step at the goal: the best jump, not the limit. This is the main trap.
+- **(A)** 1 has no relation to τ. **(B)** no.
+
+The different regions:
+
+| ΔT | factor | what one sees |
+|---|---|---|
+| 0.5 τ | 0.5 | creeps nicely |
+| τ | 0 | there at once |
+| 1.5 τ | −0.5 | swings, but settles |
+| 2 τ | −1 | swings for ever |
+| 2.5 τ | −1.5 | explodes |
+
+Although the real system is perfectly stable, the computer makes it unstable: a danger in each simulation. The smallest time constant of the system rules the step.
+
+In the language of z: the pole at $1 - \dfrac{\Delta T}{\tau}$ must lie inside the unit circle.
+
+Backward Euler: factor $\dfrac{1}{1 + \Delta T/\tau}$: always stable.
 
 ```remember
-**Below τ smooth, up to 2τ swinging, beyond: it explodes.**
+Forward Euler: step at most **2τ**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27010,17 +27308,34 @@ Up to $2\tau$. Option **(D)**.
 ', '**Answer: (A) 1.00.**
 
 ### The idea
-x values −1, 0, 1: their mean is 0. Then slope = $\dfrac{\sum xy}{\sum x^2}$.
+Points never lie exactly on a line. The best line is the one for which the sum of the squares of the vertical misses is smallest.
 
-### This question
-$\dfrac{-0.8+2.8}{2} = 1$. Option **(A)**.
+```formula
+$$b = \frac{n\sum xy - \sum x\sum y}{n\sum x^2 - (\sum x)^2}$$
+```
+
+If $\sum x = 0$ it is simply $b = \dfrac{\sum xy}{\sum x^2}$.
+
+### This question, step by step
+1. $\sum x = -1 + 0 + 1 = 0$ ✓.
+2. $\sum xy = -0.8 + 0 + 2.8 = 2.0$.
+3. $\sum x^2 = 2$.
+4. $b = $ **1.00**, option **(A)**.
 
 ### Why not the others
-- **(B) 1.93** the height of the line (mean of y). The great trap.
-- **(C)** not divided. **(D)** first piece only.
+- **(B) 1.93** the intercept: the average of y: $\dfrac{5.8}{3}$. This is the main trap.
+- **(C) 2.00** forgets to divide. **(D) 1.40** the slope of the first piece alone.
+
+For three equally spaced points there is a nice short cut: the slope is just (last − first) ÷ 2: $\dfrac{2.8 - 0.8}{2} = 1$ ✓. The middle point has no influence on the slope, only on the height.
+
+The line: $y = 1.93 + x$. Values: 0.93, 1.93, 2.93. Misses: −0.13, +0.27, −0.13: sum zero ✓: always so.
+
+It always passes through the average point $(\bar x, \bar y)$.
+
+If the x''s do not add to zero: shift them first (subtract the average): the slope stays the same.
 
 ```remember
-**The middle point does not change the slope.**
+Σx = 0: **Σxy ÷ Σx²**.
 ```
 ', 'READY', 'NAT', 0.99, 1.01, 1, 'UNVERIFIED', 'gate-2023-35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27028,17 +27343,34 @@ $\dfrac{-0.8+2.8}{2} = 1$. Option **(A)**.
 ', solution_md = '**Answer: (A) 1.00.**
 
 ### The idea
-x values −1, 0, 1: their mean is 0. Then slope = $\dfrac{\sum xy}{\sum x^2}$.
+Points never lie exactly on a line. The best line is the one for which the sum of the squares of the vertical misses is smallest.
 
-### This question
-$\dfrac{-0.8+2.8}{2} = 1$. Option **(A)**.
+```formula
+$$b = \frac{n\sum xy - \sum x\sum y}{n\sum x^2 - (\sum x)^2}$$
+```
+
+If $\sum x = 0$ it is simply $b = \dfrac{\sum xy}{\sum x^2}$.
+
+### This question, step by step
+1. $\sum x = -1 + 0 + 1 = 0$ ✓.
+2. $\sum xy = -0.8 + 0 + 2.8 = 2.0$.
+3. $\sum x^2 = 2$.
+4. $b = $ **1.00**, option **(A)**.
 
 ### Why not the others
-- **(B) 1.93** the height of the line (mean of y). The great trap.
-- **(C)** not divided. **(D)** first piece only.
+- **(B) 1.93** the intercept: the average of y: $\dfrac{5.8}{3}$. This is the main trap.
+- **(C) 2.00** forgets to divide. **(D) 1.40** the slope of the first piece alone.
+
+For three equally spaced points there is a nice short cut: the slope is just (last − first) ÷ 2: $\dfrac{2.8 - 0.8}{2} = 1$ ✓. The middle point has no influence on the slope, only on the height.
+
+The line: $y = 1.93 + x$. Values: 0.93, 1.93, 2.93. Misses: −0.13, +0.27, −0.13: sum zero ✓: always so.
+
+It always passes through the average point $(\bar x, \bar y)$.
+
+If the x''s do not add to zero: shift them first (subtract the average): the slope stays the same.
 
 ```remember
-**The middle point does not change the slope.**
+Σx = 0: **Σxy ÷ Σx²**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.99, nat_max = 1.01, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
