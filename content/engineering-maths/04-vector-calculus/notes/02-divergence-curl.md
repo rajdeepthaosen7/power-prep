@@ -15,6 +15,22 @@ The gradient turns a scalar field into a vector field. Now we go the other way a
 - Each component is differentiated only with respect to its **own** variable: $F_1$ by $x$, $F_2$ by $y$, $F_3$ by $z$.
 ```
 
+### Why the divergence is this sum: count what leaves a small box
+
+Take a tiny box with sides $\Delta x, \Delta y, \Delta z$ in flowing water. How much more flows out than in?
+
+Look at the two faces that look along $x$. Through the left face $F_1$ comes in. Through the right face $F_1$ goes out, but there it is a little different, by $\dfrac{\partial F_1}{\partial x}\Delta x$. So the surplus of this pair is
+
+$$\frac{\partial F_1}{\partial x}\Delta x\times(\Delta y\,\Delta z)$$
+
+![A small box: what goes out minus what comes in](fig:vec-box)
+
+The parts $F_2, F_3$ only slide along these faces and don't pass through. That is why $F_1$ is differentiated **only** by $x$. The other two pairs of faces give $\dfrac{\partial F_2}{\partial y}$ and $\dfrac{\partial F_3}{\partial z}$ in the same way. Add the three and divide by the volume:
+
+$$\nabla\cdot\mathbf F = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z} = \frac{\text{surplus that flows out}}{\text{volume}}$$
+
+So a positive divergence means: there is a tap inside. And for the magnetic field it is always 0, because its lines have no beginning and no end.
+
 ```example Worked example 1: divergence at a point
 Find $\nabla\cdot\mathbf F$ for $\mathbf F = x^2y\,\mathbf i + yz\,\mathbf j + xz^2\,\mathbf k$ at $(1, 1, 1)$.
 :::given $F_1 = x^2y$, $F_2 = yz$, $F_3 = xz^2$
@@ -73,6 +89,23 @@ Find $a$ so that $\mathbf F = (x + 3y)\,\mathbf i + (y - 2z)\,\mathbf j + (x + a
 - $\nabla\cdot(\nabla\times\mathbf F) = 0$ always (a curl never spreads).
 - $\nabla\times(\phi\mathbf F) = \phi\,(\nabla\times\mathbf F) + \nabla\phi\times\mathbf F$.
 ```
+
+### Why the curl looks like this: put in a small paddle wheel
+
+Hold a tiny wheel in the water, its axis along $z$. Does it turn? Walk once round a small square with sides $\Delta x, \Delta y$, against the clock, and add up the push along the way.
+
+- Right side, up: $F_2$ there is larger by $\dfrac{\partial F_2}{\partial x}\Delta x$ than on the left side, where we walk down. The pair gives $\dfrac{\partial F_2}{\partial x}\Delta x\,\Delta y$.
+- Bottom, to the right, and top, to the left: at the top $F_1$ is larger by $\dfrac{\partial F_1}{\partial y}\Delta y$, and there we walk **against** it. The pair gives $-\dfrac{\partial F_1}{\partial y}\Delta y\,\Delta x$.
+
+![Walk round a small square: the sides that do not cancel make the curl](fig:vec-curl)
+
+Divide by the area: $\dfrac{\partial F_2}{\partial x} - \dfrac{\partial F_1}{\partial y}$. This is the $z$ part of the curl. The other two parts come from wheels with their axes along $x$ and $y$: just move the letters round, $x\to y\to z\to x$.
+
+**So curl is circulation for each unit of area**, and its arrow is the axis of the wheel.
+
+**Why is curl grad = 0?** A gradient is the slope of a hill. Walk round any closed path on a hill: you come back to the same height, so the total rise is 0. No circulation, no curl. (By letters: $\phi_{yx} - \phi_{xy} = 0$.)
+
+**Why is div curl = 0?** Cover a closed box with small loops. Each edge belongs to two faces and is walked in both directions. Everything cancels.
 
 ```example Worked example 5: a field that does not swirl
 Find $\nabla\times\mathbf F$ for $\mathbf F = yz\,\mathbf i + zx\,\mathbf j + xy\,\mathbf k$. Find a potential if one exists.

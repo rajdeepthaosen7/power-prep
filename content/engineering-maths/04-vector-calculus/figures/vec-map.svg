@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="450" viewBox="0 0 450 220">
+<rect x="10.0" y="38.0" width="110.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="65.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">small step</text>
+<line x1="122.0" y1="58.0" x2="152.0" y2="58.0" stroke="currentColor" stroke-width="1.8"/><polygon points="160.0,58.0 152.0,61.6 152.0,54.4" fill="currentColor"/>
+<rect x="164.0" y="38.0" width="110.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="219.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gradient</text>
+<line x1="276.0" y1="58.0" x2="316.0" y2="58.0" stroke="currentColor" stroke-width="1.8"/><polygon points="324.0,58.0 316.0,61.6 316.0,54.4" fill="currentColor"/>
+<rect x="328.0" y="38.0" width="114.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="385.0" y="58.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">end points</text>
+<rect x="10.0" y="98.0" width="110.0" height="40.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="65.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">small wheel</text>
+<line x1="122.0" y1="118.0" x2="152.0" y2="118.0" stroke="currentColor" stroke-width="1.8"/><polygon points="160.0,118.0 152.0,121.6 152.0,114.4" fill="currentColor"/>
+<rect x="164.0" y="98.0" width="110.0" height="40.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="219.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">curl</text>
+<line x1="276.0" y1="118.0" x2="316.0" y2="118.0" stroke="currentColor" stroke-width="1.8"/><polygon points="324.0,118.0 316.0,121.6 316.0,114.4" fill="currentColor"/>
+<rect x="328.0" y="98.0" width="114.0" height="40.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="385.0" y="118.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">rim: Stokes</text>
+<rect x="10.0" y="158.0" width="110.0" height="40.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="65.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">small box</text>
+<line x1="122.0" y1="178.0" x2="152.0" y2="178.0" stroke="currentColor" stroke-width="1.8"/><polygon points="160.0,178.0 152.0,181.6 152.0,174.4" fill="currentColor"/>
+<rect x="164.0" y="158.0" width="110.0" height="40.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="219.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">divergence</text>
+<line x1="276.0" y1="178.0" x2="316.0" y2="178.0" stroke="currentColor" stroke-width="1.8"/><polygon points="324.0,178.0 316.0,181.6 316.0,174.4" fill="currentColor"/>
+<rect x="328.0" y="158.0" width="114.0" height="40.0" rx="7" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/><text x="385.0" y="178.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">skin: Gauss</text>
+<text x="219.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">for one point</text>
+<text x="385.0" y="18.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">all added up</text>
+</svg>

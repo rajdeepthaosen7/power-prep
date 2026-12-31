@@ -9,6 +9,14 @@ Lesson 4 linked a closed surface to the volume inside it. This lesson links a cl
 - Clockwise round the curve changes every sign above.
 ```
 
+### Why Green's theorem is true: whirls inside don't count
+
+The same trick, one dimension lower. Cut the region into tiny squares. For each one we know from lesson 2: circulation = $\left(\dfrac{\partial Q}{\partial x} - \dfrac{\partial P}{\partial y}\right)\times$ its area. Add all squares. Each inner edge is walked twice, in opposite directions, so it cancels. Only the outer boundary is left.
+
+![Inner edges are walked both ways and cancel; the boundary is left](fig:vec-green)
+
+**And the area formulas?** Choose $P$ and $Q$ so that $Q_x - P_y = 1$. Then the right side is just the area. With $Q = x, P = 0$ you get $\oint x\,dy$. With $P = -y, Q = 0$ you get $-\oint y\,dx$. Half of each gives the third form.
+
 ```example Worked example 1: twice the area
 Find $\oint_C (-y\,dx + x\,dy)$ counter-clockwise round the circle of radius 3.
 :::given $P = -y$, $Q = x$
@@ -49,6 +57,19 @@ $1 - (-1) = 2$
 - The direction round $C$ and the normal of $S$ follow the right-hand rule: fingers along $C$, thumb along $\hat{\mathbf n}$. Counter-clockwise seen from above means $\hat{\mathbf n} = \mathbf k$.
 - If $\nabla\times\mathbf F = \mathbf 0$, the circulation round every closed loop is 0.
 - Green's theorem is Stokes' theorem for a flat region in the $xy$-plane.
+```
+
+### From Green to Stokes
+
+Bend the flat region into a bowl. Cover the bowl with tiny loops. Each has a circulation of (curl through it) × area. Inner edges cancel again, and the rim is left. The bowl may have **any** shape, as long as the rim is the same. This is a great help: choose the simplest surface, usually the flat disc.
+
+```remember
+One idea, four names. **The sum of the small changes inside = what you see at the edge.**
+
+- A line: $\int_a^b f'\,dx = f(b) - f(a)$
+- A path: $\int\nabla\phi\cdot d\mathbf r = \phi(B) - \phi(A)$
+- A surface: curl inside = circulation round the rim (Green, Stokes)
+- A volume: divergence inside = flux through the skin (Gauss)
 ```
 
 ```example Worked example 4: Stokes on a circle in a plane
