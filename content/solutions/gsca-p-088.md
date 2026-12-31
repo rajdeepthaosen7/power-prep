@@ -21,7 +21,7 @@ Two children in Chennai sit too long before the television. The parents bring th
 |---|---|
 | first grandmaster | **Viswanathan Anand**, 1988 |
 | first woman | Koneru Humpy, 2002 |
-| **world champion** | Anand (five times), **D. Gukesh** (December 2024) |
+| **world champion** | Anand (five times), **D. Gukesh** (December 2024 to December 2026) |
 | Olympiad 2024, Budapest | gold for men **and** women |
 | first from Assam | **Mayank Chakraborty**, March 2026 |
 

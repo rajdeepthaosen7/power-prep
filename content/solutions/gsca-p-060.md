@@ -17,7 +17,7 @@ The G20 was in the hands of developing countries four years running: Indonesia (
 
 - **(D) Johannesburg** is the main trap: the one before, the first in Africa.
 
-(The question says *will be held*: it was written before 14 December.)
+It met on 14 and 15 December and ended with the **Doral Declaration**, which Brazil did not join. South Africa had not been invited. **Next chair: United Kingdom, 2027.**
 
 ### Why was it founded?
 **1999**, after the Asian money crisis, for finance ministers; since **2008**, in the great bank crisis, the heads of state themselves meet: first in Washington.
