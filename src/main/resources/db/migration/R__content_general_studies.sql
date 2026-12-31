@@ -17169,9 +17169,137 @@ You don''t have to learn these. The story above has the ones that come most ofte
 | ISRO Chairman | **V. Narayanan** (since January 2025; S. Somanath before him) |
 | Union Power Minister | **Manohar Lal** (since June 2024) |
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ca-india'), 1, 'India: posts, events and Budget 2026-27', 'APSC asks current affairs from the **12 months before the exam**. The 2023 GS papers asked about things that happened in 2023 itself (Operation Kaveri, lithium in Reasi, India''s Oscar entry, the new ISRO chairman). So for the January 2027 exams, **2026 is the year to know**. This lesson covers India: who holds which post, the big laws and events, and the Budget.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ca-india'), 1, 'India: posts, events and Budget 2026-27', 'APSC takes current affairs mostly from the **twelve months before the exam**. So for January 2027, the year to know is **2026**. A list of a hundred news items can''t be remembered. But a year is a story, and in a story one thing leads to another. We will follow it with Anjali, who sells newspapers at the Nagaon bus stand and reads every one before she sells it.
 
-## Who holds which post (as of December 2026)
+## Part 1: The year opens with trade
+
+In 2025 America had put heavy taxes on Indian goods. Our exporters were worried. *The lesson was simple: don''t depend on one buyer.* So India went and opened other doors.
+
+- **27 January: the European Union.** Talks had gone on for almost **20 years**. Now a **Free Trade Agreement** was concluded.
+- **February: America** itself came down, to a tax of **18%**.
+- **February: Brazil**, for critical minerals. **April: New Zealand**, a free trade agreement. **July: Australia**, for defence and **uranium**. **Canada** became a friend again in March.
+
+*One closed door, five open ones.* If a question gives a country and a month, think which door it was.
+
+## Part 2: The Budget of 1 February
+
+**Nirmala Sitharaman** presented her **ninth** Budget. The notebook of the Union is the same as the notebook of the Saikia family in the Assam budget lesson, only bigger.
+
+- total spending **₹53.5 lakh crore**
+- of this, things that will stand (**capex**): **₹12.2 lakh crore**
+- new borrowing (**fiscal deficit**): **4.3%** of GDP. The year before it was 4.4%. *It is coming down one small step a year.*
+
+**What was new?** Look at what the country was short of:
+
+- *We buy chips and parts from outside* → **Semiconductor Mission 2.0**, and ₹40,000 crore for electronic parts.
+- *China holds the rare metals that every motor needs* → **rare earth corridors** in the four States with the right beach sand: **Odisha, Kerala, Andhra Pradesh, Tamil Nadu**.
+- *Factories and coal plants give out carbon* → ₹20,000 crore to catch it (**CCUS**).
+- *Costly medicines made from living cells* → **Biopharma SHAKTI**, ₹10,000 crore.
+
+And from **1 April 2026** the old Income-tax Act of **1961** was replaced by the **Income Tax Act, 2025**. The old one had grown so many patches that nobody could read it.
+
+```example Two numbers side by side
+The fiscal deficit target in the Union Budget 2026-27 is (A) 4.4% of GDP (B) 4.3% (C) 3.0% (D) 5.6%
+:::given four figures
+:::find the target for 2026-27
+:::idea All four are real figures of something. Ask *for which year* and *for whom*.
+:::step 4.4% is the figure of the year before, 2025-26.
+out
+:::step 3.0% is the safe line for a **State**, and Assam''s own target.
+out
+:::step The Union''s target for 2026-27.
+4.3%
+:::answer **(B) 4.3%**
+:::remember Union 4.3, Assam 3.0.
+```
+
+**A new ruler.** In February the government began to measure GDP with a new base year, **2022-23** in place of 2011-12. *Why?* In 2011 hardly anybody paid by phone or ordered food by app. An old ruler could not measure a new life.
+
+## Part 3: February belongs to AI
+
+From 16 to 20 February the whole world of computers came to **Bharat Mandapam, New Delhi**, for the **AI Impact Summit**. The earlier ones had been in rich countries: Britain, Korea, France. This was the **first in the Global South**. India gave it three *sutras*: **People, Planet, Progress**. It ended with a **New Delhi Declaration**. (In December, *TIME* magazine chose **Dario Amodei**, head of the AI company Anthropic, as Person of the Year.)
+
+## Part 4: Three things that ended
+
+- **30 March: the Naxal insurgency.** It began in 1967 in a village called Naxalbari in Bengal. The government had set March 2026 as the last date, and Home Minister **Amit Shah** declared it ended.
+- **30 June: MGNREGA.** For twenty years it promised **100 days** of work to village families. From **1 July** a new law took its place, the **VB-G RAM G Act, 2025**. It promises **125 days**.
+- **A long pain.** A young man, **Harish Rana**, had been lying without waking for years after a fall. On **11 March** the Supreme Court allowed his treatment to be stopped. It was India''s first **passive euthanasia** with a court''s permission.
+
+Also new: **Noida International Airport at Jewar** (28 March), the National Dental Commission, and a law against paper leaks (July).
+
+## Part 5: The biggest fight of the year: how many seats?
+
+This one you must understand and not only remember, because it changed the Constitution in December.
+
+**The problem.** The number of Lok Sabha seats, **543**, was fixed on the count of 1971. India has more than doubled since then. So one MP now speaks for about 25 lakh people. **But why was it frozen?** Because the southern States had controlled their population. If seats followed people, they would lose power for doing the right thing.
+
+**The women.** In 2023 a law gave women **one-third** of the seats, *but* only after the next redrawing of seats (**delimitation**). So women waited for delimitation, and delimitation waited for an agreement.
+
+**April: the first try.** The **131st Amendment Bill** wanted to raise the seats to 850. A Constitution amendment needs a **two-thirds** majority. It **failed**.
+
+**December: the second try.** This time the share of each State was kept as it is. Every State gets about **half more** seats, so nobody loses. The **132nd Amendment Bill** passed in the Lok Sabha on **1 December** and in the Rajya Sabha on 3 December. Then at least half of the States had to agree. **Assam** was one of the first fourteen. The President signed it on **12 December 2026**.
+
+> *A bill and an act are counted separately.* The bill was the 132nd. When it became law it was only the **107th Amendment Act**. Read the question to see which one is asked.
+
+So now: Lok Sabha up to **850** seats (815 for States, 35 for Union Territories), and one-third for women after the redrawing.
+
+```example Bill and Act
+Which statement is correct? (A) The 131st Amendment Bill became law in April 2026. (B) The new maximum strength of the Lok Sabha is 850. (C) The seats of each State will now follow the 2011 Census. (D) No State had to ratify the change.
+:::given four statements on the seats of the Lok Sabha
+:::find the correct one
+:::idea Tell the story once: failed in April, changed the plan, passed in December.
+:::step (A): the April bill failed.
+wrong
+:::step (C): the second bill passed because the States'' shares were *kept*, still tied to 1971.
+wrong
+:::step (D): half the States had to agree, and Assam was among the first.
+wrong
+:::answer **(B)**
+:::remember 543 → **850**. Bill 132nd, Act **107th**, 12 December 2026.
+```
+
+## Part 6: Summer and winter
+
+- **25 July:** **Sarnath**, where Buddha gave his first talk, became a **UNESCO World Heritage Site**.
+- **31 July:** the **Geological Survey of India**, 175 years old, got its first woman head, **Varsha Ashok Aglawe**.
+- **12 to 13 September:** the **BRICS** summit in New Delhi (see the World lesson).
+- **4 December:** prices were rising. In October inflation had gone above **6%**, the upper limit. So the RBI raised the **repo rate by half a point, from 5.5% to 6%**. *Repo is the rate at which the RBI lends to banks.* When it rises, loans become costly, people buy less, and prices cool down. It is a brake.
+- **December:** **Jagannath Nayak** became chairman of **DRDO**, and **Gagan Narang** head of the Indian Olympic Association after P. T. Usha. **Azim Premji** was chosen for the Indira Gandhi Prize.
+
+## Part 7: Who sits in which chair
+
+Tie each name to one thing.
+
+- **President Droupadi Murmu:** the first from a tribal community, 2022.
+- **Vice-President C. P. Radhakrishnan:** September 2025, after Jagdeep Dhankhar resigned.
+- **Chief Justice Surya Kant:** the 53rd, 24 November 2025. *He retires in February 2027, so he is right for your exam.*
+- **Chief Election Commissioner Gyanesh Kumar:** he ran the Assam election of April 2026.
+- **RBI Governor Sanjay Malhotra:** the man with the brake.
+- **Chief of Defence Staff N. S. Raja Subramani** (31 May) and **Army Chief Dhiraj Seth** (30 June): both changed in the summer of 2026.
+- **Speaker Om Birla:** second term.
+
+## Short summary for the exam
+
+```remember
+- **Trade:** EU agreement **27 January 2026**; New Zealand April; US tariff **18%**; Australia uranium.
+- **Budget 2026-27:** ₹53.5 lakh crore, capex **₹12.2 lakh crore**, fiscal deficit **4.3%**. Rare earth corridors: Odisha, Kerala, Andhra, Tamil Nadu. New Income Tax Act from **1 April 2026**. New GDP base year **2022-23**.
+- **AI Impact Summit:** New Delhi, February; People, Planet, Progress.
+- **VB-G RAM G Act** replaced MGNREGA, 1 July, **125 days**. Naxal end declared 30 March. Passive euthanasia: Harish Rana.
+- **Seats:** 131st Bill failed (April). 132nd Bill passed; **107th Amendment Act**, 12 December: Lok Sabha up to **850**, one-third for women after delimitation.
+- **Sarnath:** World Heritage. **Varsha Aglawe:** first woman head of GSI.
+- **Repo rate 6%** (4 December). DRDO: Jagannath Nayak.
+- CJI Surya Kant, CEC Gyanesh Kumar, RBI Sanjay Malhotra, CDS N. S. Raja Subramani, Army Dhiraj Seth.
+```
+
+**Typical APSC question:** The law that replaced MGNREGA from 1 July 2026 promises how many days of work a year? (A) 100 (B) 125 (C) 150 (D) 200. Answer: (B)
+
+*Updated on 31 December 2026 with the Press Information Bureau (107th Amendment Act), RBI news of 4 December and other press reports.*
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often.
+
+### Who holds which post (as of December 2026)
 
 | Post | Person | Remember |
 |---|---|---|
@@ -17186,11 +17314,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Lok Sabha Speaker | **Om Birla** | second term since 2024 |
 | First woman DG, Geological Survey of India | **Varsha Ashok Aglawe** | 31 July 2026 |
 
-```remember
-A post-holder question is the easiest mark in GK. Learn the table above by heart, with one extra fact for each person (the date or the "first").
-```
-
-## Big events in India, month by month
+### Big events in India, month by month
 
 | When (2026) | What happened |
 |---|---|
@@ -17201,18 +17325,14 @@ A post-holder question is the easiest mark in GK. Learn the table above by heart
 | 19 March | **National Dental Commission** set up (it replaces the Dental Council of India) |
 | 28 March | **Noida International Airport** (Jewar) inaugurated |
 | 30 March | Union Home Minister **Amit Shah** declared the **Naxal (Left-wing extremist) insurgency ended**, meeting the March 2026 deadline |
-| 17 April | The **131st Constitution Amendment Bill** on delimitation (Lok Sabha seats from 543 to 850) **failed** to get the special majority |
+| 17 April | The **131st Constitution Amendment Bill** on delimitation (Lok Sabha seats from 543 to 850) **failed** to get the special majority. A new Bill (132nd) passed in December: **107th Amendment Act**, 12 December |
 | 28 April | **India–New Zealand FTA** signed |
 | 1 July | The **VB-G RAM G Act, 2025** (Viksit Bharat – Guarantee for Rozgar and Ajeevika Mission, Gramin) came into force and **replaced MGNREGA**; it promises **125 days** of rural work a year (MGNREGA: 100) |
 | 25 July | **Sarnath** (Uttar Pradesh) became a **UNESCO World Heritage Site** |
 | 30 July | **Anti Paper Leak Bill 2026** passed |
 | 12–13 September | **18th BRICS Summit** in **New Delhi** (details in the World lesson) |
 
-```remember
-**"Firsts" of 2026 that make good questions:** first private orbital launch (Skyroot **Vikram-1**), first indigenous **hydrogen fuel-cell train** (Jind–Sonipat), first woman DG of GSI (**Varsha Aglawe**), first court-allowed **passive euthanasia**, first global AI summit in the Global South (**New Delhi**).
-```
-
-## India''s trade deals of 2026
+### India''s trade deals of 2026
 
 | Partner | What | When |
 |---|---|---|
@@ -17223,9 +17343,7 @@ A post-holder question is the easiest mark in GK. Learn the table above by heart
 | **New Zealand** | Free Trade Agreement signed | April |
 | **Australia** | Defence and **uranium supply** deals | July |
 
-## Union Budget 2026-27 (presented 1 February 2026)
-
-The Finance Minister is **Nirmala Sitharaman**; this was her **ninth** Budget.
+### Union Budget 2026-27 (presented 1 February 2026)
 
 | Item | Figure |
 |---|---|
@@ -17236,27 +17354,130 @@ The Finance Minister is **Nirmala Sitharaman**; this was her **ninth** Budget.
 | States'' share of central taxes | **41%** (16th Finance Commission period begins) |
 | New income-tax law | **Income Tax Act, 2025** replaced the **1961 Act** from **1 April 2026** |
 | Minimum Alternate Tax (MAT) | cut to **14%** |
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ca-power'), 1, 'Power and energy news 2026', 'If a power company sets the paper, it will ask about power. So this is the first current affairs lesson to read before APGCL. And you have one advantage: you know *why* each thing matters. We will follow the evening shift of Bikram, an engineer in the national load despatch centre in Delhi. His whole job is one sentence: **at every second, what is made must be equal to what is used.**
+
+## Part 1: The day of the record
+
+**21 May 2026, afternoon.** It is 45 degrees in the north. Every fan and AC is on. The needle climbs: 260, 268, 270. India uses **270.8 GW**, more than ever before. And the lights stay on.
+
+Ten years ago such a day meant darkness in half of the villages. In 2013-14 the shortage was 4.2%. In 2026 it is only about **0.2%**.
+
+How was it possible? In March 2014 India could make 249 GW. By October **2026** it could make about **563 GW**. *More than double in twelve years.*
+
+## Part 2: The milestone, and the trap behind it
+
+In Paris in 2015 India had promised: *by 2030, half of our capacity will not burn coal, oil or gas.* It reached **50% in 2025, five years early**. In October 2026 it was **55%**.
+
+The biggest part of it is the sun. **Solar: 2.8 GW in 2014, about 175 GW now.** Wind about 59, big hydro about 57 (in GW), nuclear about 8.8.
+
+> Bikram''s daughter says, "So more than half of our electricity is clean!"
+> "No," says Bikram. "Listen carefully. This is the question that everyone gets wrong."
+
+**Capacity** is how much a plant *can* make. **Generation** is how much it *did* make. A solar plant of 100 MW sleeps all night. A coal plant of 100 MW works at midnight also. So **coal still makes most of the electricity**.
+
+It is like a class with 60 students on the register, where 30 come only at noon.
+
+```example Capacity or generation?
+Which is correct about 2026? (A) More than half of India''s electricity is generated from renewables. (B) More than half of the installed capacity is non-fossil, but coal still generates most of the electricity. (C) Coal has less than 10% of generation. (D) Solar works at night with full output.
+:::given four statements
+:::find the correct one
+:::idea Look for the two words, *installed capacity* and *generation*.
+:::step Capacity, non-fossil: 55%.
+more than half
+:::step Generation: sun and wind work only some hours, coal works day and night.
+coal is still first
+:::answer **(B)**
+:::remember *Can make* and *did make* are two different things.
+```
+
+The next target: **500 GW** of non-fossil capacity by **2030**.
+
+## Part 3: Bikram''s new headache, the evening
+
+At noon there is too much solar power, and at 7 PM there is none, just when everyone comes home and switches on. *The success made a new problem.* What are the answers? Each one is a scheme of 2026.
+
+**Store it.** At noon pump water up a hill, and in the evening let it fall: **pumped storage**. Or use big batteries. The government gave **₹14,500 crore** for new storage.
+
+**Make it at home.** **PM Surya Ghar: Muft Bijli Yojana**, since February 2024: solar on **1 crore roofs**, up to **300 units free** a month. About 65 lakh homes were covered by November 2026.
+
+**No land? Use water.** **PM Surya Sarovar Yojana**, July 2026: solar panels **floating** on reservoirs. *Sarovar = lake, so you can''t forget it.* The panels stay cool, and less water dries up.
+
+**Turn it into a gas.** Split water with solar power, and you have **green hydrogen**. Target: **5 million tonnes a year by 2030**. In July 2026 **India''s first hydrogen train** ran between **Jind and Sonipat** in Haryana. It gives out only water.
+
+**Use the waste.** **GOBARdhan**: gas from dung and waste.
+
+**Save it.** The companies used to lose 22 of every 100 units (**AT&C losses**, 2013-14). Now it is about **15**. Under **RDSS**, 6.45 crore new meters had been put up by November 2026. In 2024-25 the distribution companies together made a small **profit**, for the first time in many years.
+
+## Part 4: The fire that makes its own wood
+
+**6 April 2026, Kalpakkam, Tamil Nadu.** At a quiet moment in the control room, a chain reaction begins to hold itself. It is called **first criticality**. The machine is the **Prototype Fast Breeder Reactor**, 500 MW, built by **BHAVINI**.
+
+Why was it such a big day? For that you must know an old plan. India has very little uranium but a **lot of thorium** in the sands of Kerala. Thorium does not burn by itself. In the 1950s **Homi Bhabha** made a plan of **three steps**:
+
+1. Burn the little natural **uranium** we have. The ash contains **plutonium**.
+2. Burn the plutonium in a **fast breeder**, with a blanket around it. It makes **more fuel than it burns**. *A fire that makes its own wood.*
+3. With enough of that, start burning **thorium**, for hundreds of years.
+
+For decades we stood on step 1. **On 6 April 2026 India put its foot on step 2.**
+
+```example Which step?
+In India''s three-stage nuclear programme, the third stage is based on (A) natural uranium (B) plutonium (C) thorium (D) enriched uranium
+:::given four fuels
+:::find the fuel of stage 3
+:::idea Remember why the plan was made: to use at last what India has most of.
+:::step Stage 1: natural uranium. Stage 2: plutonium, in fast breeders like Kalpakkam.
+two are used
+:::step India''s own treasure in the beach sand is kept for the last.
+thorium
+:::answer **(C) thorium**
+:::remember Uranium → plutonium → thorium. PFBR at **Kalpakkam** = stage 2.
+```
+
+**Money for more.** Only government companies could run nuclear plants, and they alone can''t build enough. So the **SHANTI Act, 2025** opened the door to **private companies**. The **Nuclear Energy Mission** wants **100 GW by 2047**, and at least five **Small Modular Reactors** by 2033, small ones made in a factory.
+
+*Don''t mix the places:* **Kalpakkam**, fast breeder. **Kudankulam**, also Tamil Nadu, big Russian reactors. **Tarapur**, Maharashtra, the oldest, 1969.
+
+## Part 5: And coal?
+
+Coal did not go away. India dug **more than 1 billion tonnes** in 2025-26 (1,040 million), and bought less from outside. There is a new scheme to turn coal into **gas** and chemicals. Under the sea, **Samudra Manthan** looks for oil and gas. *Samudra manthan was the churning of the ocean by gods and demons. A good name for drilling.*
+
+## Part 6: Our own corner
+
+- **Subansiri Lower** (NHPC, Assam and Arunachal border, **2,000 MW**): by November 2026 five of eight machines, **1,250 MW**, were running.
+- **Lower Kopili** (APGCL, 120 MW): opened on 13 March 2026.
+- **Assam''s own record:** **3,026 MW** on 11 August 2026.
+- The **Electricity (Amendment) Bill, 2026** wants tariffs that cover the real cost, and lets big factories buy power directly. *We found no report of it being passed by the end of December 2026.*
+
+> Midnight. The needle is quiet at 190. Bikram signs the log and goes home. Nobody in India thinks about him tonight. That is how he knows that he did it right.
+
+## Short summary for the exam
 
 ```remember
-**Budget schemes worth one line each:**
-- **Carbon capture (CCUS):** ₹20,000 crore.
-- **Biopharma SHAKTI:** ₹10,000 crore for biologic medicines.
-- **Electronics Components Manufacturing Scheme:** raised to ₹40,000 crore; **India Semiconductor Mission 2.0**.
-- **Rare earth corridors** in **Odisha, Kerala, Andhra Pradesh and Tamil Nadu**.
-- **20 new national waterways**; **Bharat-VISTAAR** (AI help for farmers).
+- **Peak demand:** **270.8 GW**, 21 May 2026. Shortage about 0.2%.
+- **Installed capacity:** about **563 GW** (31 October 2026); it was about 552 GW in mid-2026. **Non-fossil 55%** of *capacity*; coal still leads in *generation*. 50% reached in **2025**, five years early. Target **500 GW by 2030**.
+- **Solar about 175 GW**, wind about 59, large hydro about 57, nuclear about 8.8.
+- Added in 2025-26: record **64.7 GW**, of which **50.9 GW** renewable.
+- **PFBR Kalpakkam**, criticality **6 April 2026**, stage 2. Stage 3: thorium. **SHANTI Act:** private companies in nuclear. **100 GW by 2047.**
+- **PM Surya Ghar:** 1 crore homes. **Surya Sarovar:** floating solar. **Green hydrogen:** 5 million tonnes by 2030. Hydrogen train: **Jind to Sonipat**.
+- **AT&C losses** about **15%** (2024-25). RDSS: Revamped Distribution Sector Scheme.
+- Coal: over **1 billion tonnes**.
+- Subansiri Lower: 1,250 of 2,000 MW running (November 2026).
 ```
 
-```watchout
-**Fiscal deficit** = government''s total spending minus its income other than borrowing. 4.3% is the **target for 2026-27**; 4.4% is **2025-26**. Don''t mix them up.
-```
-', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ca-power'), 1, 'Power and energy news 2026', 'This is the current-affairs lesson that matters most for **APGCL, AEGCL and APDCL**. A power company''s GK part likes to ask about the power sector itself: capacity, targets, schemes and "firsts". Figures change every month, so learn them with their **date** and the **trend** (going up or down).
+**Typical APSC question:** The Prototype Fast Breeder Reactor that became critical in April 2026 is at (A) Tarapur (B) Kudankulam (C) Kalpakkam (D) Kakrapar. Answer: (C)
 
-## India''s power capacity in 2026
+*Updated on 31 December 2026 with the Power Ministry''s year-end review as reported in the press.*
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often.
+
+### India''s power capacity in 2026
 
 | Item | Figure | As of |
 |---|---|---|
-| Total installed capacity | about **552 GW** (about 560 GW by October) | July 2026 |
+| Total installed capacity | about **552 GW** in July, about **563 GW** in October | 2026 |
 | Capacity in 2014, for comparison | 249 GW | — |
 | Non-fossil share of capacity | **over half** (about 54–55%, about 300 GW) | 31 July 2026 |
 | Solar | about **175 GW** (only 2.8 GW in 2014) | 31 October 2026 |
@@ -17265,17 +17486,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Bio-power | about **11.75 GW** | October 2026 |
 | Nuclear | about **8.78 GW** | 2026 |
 
-```remember
-**The big milestone:** India reached **50% of its installed capacity from non-fossil sources** in 2025, **five years ahead** of its 2030 Paris (NDC) target. The 2030 goal is **500 GW** of non-fossil capacity.
-- India is **3rd in the world in total renewable capacity** and **4th in wind**.
-- India was the **2nd biggest solar market** in 2025 (over 37 GW added).
-```
-
-```watchout
-**Capacity is not generation.** Over half of India''s *capacity* is non-fossil, but **coal still produces most of the electricity** (*generation*), because solar works only in daylight and wind only when it blows. An exam option saying "more than half of India''s electricity comes from renewables" is wrong.
-```
-
-## Demand and supply records
+### Demand and supply records
 
 | Record | Figure |
 |---|---|
@@ -17287,18 +17498,10 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Record solar + wind output at one time | **103.7 GW** (July 2026; solar 75 GW) |
 | Coal production 2025-26 | **1,040 million tonnes** (over 1 billion tonnes) |
 | Coal imports for power plants 2025-26 | down **27.4%** to 45.4 million tonnes |
-| Per-person electricity use | **1,460 kWh** (2024-25) |
+| Per-person electricity use | **1,488 kWh** (2025-26) |
 | Peak demand expected by 2031-32 (National Electricity Plan) | about **458 GW** |
 
-## Nuclear power news
-
-```remember
-- **Prototype Fast Breeder Reactor (PFBR), Kalpakkam (Tamil Nadu), 500 MWe**, reached **first criticality on 6 April 2026**. It starts **stage 2** of India''s **three-stage nuclear programme** (stage 1: natural uranium in PHWRs; stage 2: fast breeders using plutonium; stage 3: **thorium**). It was built by **BHAVINI**.
-- **SHANTI Act, 2025** opened nuclear power to **private companies**; it caps an operator''s liability at **300 million SDR** and gives the **Atomic Energy Regulatory Board (AERB)** a law of its own (statutory status).
-- **Nuclear Energy Mission:** **100 GW** of nuclear power by **2047**; **₹20,000 crore** for **Small Modular Reactors (SMRs)**, with at least **5 SMRs working by 2033**.
-```
-
-## Schemes in the power sector
+### Schemes in the power sector
 
 | Scheme | Key facts |
 |---|---|
@@ -17308,28 +17511,107 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **Small Hydro scheme** (March 2026) | about 1,500 MW; ₹2,584.6 crore |
 | **Coal gasification scheme** (May 2026) | ₹37,500 crore, to turn coal into gas and chemicals |
 | **National Green Hydrogen Mission** | **5 million tonnes** a year of green hydrogen by **2030**; ₹19,744 crore |
-| **RDSS** (Revamped Distribution Sector Scheme) | ₹3.03 lakh crore; **smart meters** (about 5.6 crore installed) and less loss |
-
-```remember
-**Discoms are healing:** all-India **AT&C losses** (aggregate technical and commercial) fell from **22.62% in 2013-14 to 15.04% in 2024-25**, and the discoms together made a **profit of ₹2,701 crore** in 2024-25, the first in many years.
-```
-
-## "Firsts" and other power news of 2026
-
-```remember
-- **India''s first indigenous hydrogen fuel-cell train** ran between **Jind and Sonipat** (Haryana) in July 2026.
-- The **Electricity (Amendment) Bill, 2026** proposes tariffs that cover the real cost of supply, and lets big industries buy power directly.
-- Budget 2026-27 gave **₹20,000 crore for carbon capture (CCUS)**.
-- **Samudra Manthan** (₹84,084 crore) is the national mission to explore deep-sea oil and gas.
-```
-
-```watchout
-Two "breeder" words: a **fast breeder** reactor *makes more fuel than it burns* (it turns uranium-238 or thorium into new fuel). PFBR is India''s first, at **Kalpakkam**, not Tarapur or Kudankulam. **Kudankulam** (Tamil Nadu) has the large Russian-built VVER reactors; **Tarapur** (Maharashtra) has India''s oldest reactors (1969).
-```
+| **RDSS** (Revamped Distribution Sector Scheme) | ₹3.03 lakh crore; **smart meters** (about 6.45 crore new meters by November 2026) and less loss |
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ca-science'), 1, 'Space, science and defence 2026', 'Space and science questions in APSC are short: the mission''s **name**, its **rocket**, its **purpose**, and whether it was a "first". Learn this lesson as a table of names.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ca-science'), 1, 'Space, science and defence 2026', 'Space questions are short: the name, the rocket, the purpose, first or not. But 2026 was a year with a proper plot: it began with a fall, and it ended with a clock. We follow it with Tara, who runs a small science club in a school in Dibrugarh. On the wall she keeps a long paper and draws one picture for each month.
 
-## ISRO and Indian space, 2026
+## January: the rocket that did not reach
+
+**12 January.** The old and trusted **PSLV**, flight C62, carries a watching satellite, **EOS-N1**, with the name **Anvesha** (*anveshan* = search), and 15 small ones. It rises well. Then something goes wrong in the upper part, and it never reaches orbit. The children are silent.
+
+> "Do we draw it?" asks one.
+> "We draw this one biggest," says Tara. "Science that hides its failures is not science."
+
+## April: people go round the Moon again
+
+**1 April.** NASA''s **Artemis II** takes **four astronauts** around the Moon and brings them home. The last time people went so far was **Apollo 17, in 1972**. *It did not land.* It was a test drive: go round, come back. The landing comes later. So the correct words are *first **crewed flight around** the Moon since 1972*.
+
+## July: a private company reaches orbit
+
+For fifty years, space in India meant the government. In 2020 the door was opened to companies. In 2022 two young men who had left ISRO sent up a small rocket, **Vikram-S**. It went up and came down, like a ball. *Limit: not fast enough to stay up.*
+
+**18 July 2026.** Their company, **Skyroot Aerospace** of Hyderabad, launches **Vikram-1**. This one goes fast enough. The satellite stays. It is **India''s first private rocket to reach orbit**. *(Vikram, again after Vikram Sarabhai.)*
+
+```example Up and down, or round and round?
+Which is India''s first private rocket to put a satellite in **orbit**? (A) Vikram-S (B) Vikram-1 (C) RHUMI-1 (D) PSLV-C62
+:::given four rockets
+:::find the first private one to reach orbit
+:::idea Underline two words: *private* and *orbit*.
+:::step PSLV belongs to ISRO.
+not private
+:::step Vikram-S (2022) and RHUMI-1 (2024) went up and came down.
+no orbit
+:::step Vikram-1, July 2026, Skyroot.
+both
+:::answer **(B) Vikram-1**
+:::remember **S** went **s**traight up and down. **1** was number one in orbit.
+```
+
+## September and October: the bigger rocket saves the year
+
+**4 September:** the stronger **GSLV**, flight F17, puts up **EOS-05**, an eye that stays high above India and watches storms all day.
+
+**30 October:** GSLV F18 with **NVS-03**. Why does it matter? Your phone finds the way by **GPS**, and GPS belongs to America. It is often told that in the Kargil war of 1999 India asked for its data and did not get it. So India built its own navigation system: **NavIC**, *Navigation with Indian Constellation*. (*Navik* also means sailor.) To find a place, the satellite must know the time exactly, up to a billionth of a second. The first satellites had foreign clocks, and several failed. **NVS-03 carries an atomic clock made in India.** That is the clock at the end of our story.
+
+## What did not fly
+
+**Gaganyaan** will take Indians to space in our own ship. Before people, a robot goes: **Vyommitra** (*vyom* = sky, *mitra* = friend), a **half-humanoid** robot (a head and a body, but no legs). That first flight, **G1**, was expected in 2026. It is now expected in **2027**. *If an option says that it flew in 2026, it is false.*
+
+**And far away:** **Voyager 1**, launched in 1977, reached one **light-day** from us in November. A signal sent to it takes 24 hours to arrive. A light-day is a **distance**, like a light-year.
+
+## The ground: machines, medicine, law
+
+- The **AI Impact Summit** in New Delhi, February.
+- **BioE3**: **B**iotechnology for **E**conomy, **E**nvironment and **E**mployment. *One B, three E''s: the name is the answer.*
+- **Biopharma SHAKTI**: costly medicines made from living cells, at home.
+- **Aircraft law:** India was still flying under a British act of **1934**. Now it is the **Bharatiya Vayuyan Adhiniyam, 2024**, with new rules in 2026.
+- **Optogenetics** got the Nobel for medicine: put a light-sensitive switch into selected nerve cells, and then control them **with light** (*opto* = light).
+- **Ebola** came back in the **Democratic Republic of the Congo**.
+- A lake made of melted ice broke its wall on the border of **Nepal and Tibet** in August. Such a flood is a **GLOF**, *glacial lake outburst flood*. It matters for Assam also, as our rivers begin there.
+
+## COP31: the meeting that gave little
+
+Every year all countries meet about climate: the **COP**. In November 2026 it was in **Antalya, Türkiye**. Two countries had wanted it, Türkiye and Australia. The compromise: Türkiye gave the place and the president, **Murat Kurum**, and Australia''s **Chris Bowen** led the talks. It ended without a strong agreement.
+
+## Defence
+
+**Who leads?** In summer both top chairs changed. The **Chief of Defence Staff**, who joins the three forces, is **N. S. Raja Subramani** (31 May). The **Army Chief** is **General Dhiraj Seth** (30 June). In December **Jagannath Nayak**, a missile man, became chairman of **DRDO**.
+
+**What is a "2+2"?** Not two meetings and not four countries. **Two ministers from each side**, foreign and defence, sit together. Why? Because what one ministry promises, the other has to deliver. India has it with Japan, America, Australia and others.
+
+```example What is 2+2?
+A "2+2 dialogue" between India and Japan is a meeting of (A) two Prime Ministers and two Presidents (B) the foreign and defence ministers of both countries (C) four countries (D) two rounds of talks a year
+:::given four meanings
+:::find the correct one
+:::idea Ask who has to be in the room for a defence friendship to work.
+:::step One who talks to the world: foreign minister. One who has the weapons: defence minister.
+two from one side
+:::step The same two from the other side.
+2 + 2
+:::answer **(B)**
+:::remember Two chairs on each side of the table.
+```
+
+## Short summary for the exam
+
+```remember
+- **12 January:** PSLV-C62, EOS-N1 *Anvesha* and 15 others: **failed**.
+- **1 April:** **Artemis II**, four people around the Moon, first since 1972. No landing.
+- **18 July:** **Vikram-1**, **Skyroot**, first private Indian rocket in orbit.
+- **4 September:** GSLV-F17, EOS-05. **30 October:** GSLV-F18, **NVS-03**, NavIC, Indian atomic clock.
+- **Gaganyaan G1** with **Vyommitra:** not flown, expected 2027. **Voyager 1:** one light-day away.
+- **BioE3:** Economy, Environment, Employment. Aircraft Act **1934** → Bharatiya Vayuyan Adhiniyam 2024.
+- **COP31:** Antalya, Türkiye. Ebola: DR Congo. Optogenetics: nerve cells and light.
+- CDS **N. S. Raja Subramani**; Army **Dhiraj Seth**; DRDO Jagannath Nayak. **2+2:** foreign and defence ministers.
+```
+
+**Typical APSC question:** NVS-03, launched in October 2026, is part of (A) Gaganyaan (B) NavIC (C) Chandrayaan (D) Aditya. Answer: (B)
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often.
+
+### ISRO and Indian space, 2026
 
 | When | Mission | What happened |
 |---|---|---|
@@ -17339,20 +17621,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | 30 October | **GSLV-F18** with **NVS-03** | Success: a **NavIC** navigation satellite with an **Indian-made atomic clock** |
 | — | **Gaganyaan G1** (uncrewed, with the robot **Vyommitra**) | **Not flown yet**; now expected in **2027** |
 
-```remember
-- **NavIC** (Navigation with Indian Constellation) is India''s own GPS. The NVS series are its second-generation satellites.
-- **Vyommitra** is the half-humanoid robot that will fly on the first uncrewed Gaganyaan test.
-- **Skyroot''s** earlier rocket **Vikram-S** (2022) only went up and came down (sub-orbital). **Vikram-1** in 2026 was the first private Indian rocket to put a satellite **in orbit**.
-```
-
-## Space news from the world
-
-```remember
-- **Artemis II** (NASA) launched on **1 April 2026**: **four astronauts** flew **around the Moon** and back, the first crewed Moon flight since **Apollo 17 (1972)**. It did not land.
-- **Voyager 1** reached about **one light-day** from Earth (the distance light travels in 24 hours) in November 2026; it is the farthest human-made object.
-```
-
-## Science and technology in India
+### Science and technology in India
 
 | Item | Facts |
 |---|---|
@@ -17363,7 +17632,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **Rare earth corridors** | Odisha, Kerala, Andhra Pradesh, Tamil Nadu |
 | **Bharatiya Vayuyan Niyam, 2026** | new aircraft rules under the Bharatiya Vayuyan Adhiniyam, 2024 (which replaced the Aircraft Act, 1934) |
 
-## Defence
+### Defence
 
 | Item | Facts |
 |---|---|
@@ -17372,23 +17641,105 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Left-wing extremism | Home Minister declared the **Naxal insurgency ended** (30 March 2026) |
 | India–Japan **2+2** dialogue | foreign and defence ministers of both countries meet together |
 | India–Australia | defence agreement and **uranium supply** deal (July 2026) |
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ca-world'), 1, 'World: summits and leaders 2026', '"Where was the summit held?" comes almost every year. People learn a table of cities and forget it. Try another way. **A summit is a dinner.** Some families meet for money, some for defence, some for climate. If you know *why* a family meets, and *who is the host this year*, the city follows. Our guide is Farhan, an interpreter who travelled to almost every meeting of 2026 with one small suitcase. This is his diary.
 
-```watchout
-A **2+2 dialogue** means **two ministers from each side** (foreign + defence), not two meetings. India has 2+2 talks with the USA, Japan, Australia and Russia, among others.
+## Part 1: The families and their hosts
+
+**January, Davos (Switzerland).** Snow, and the richest people of the world. Not governments but **companies** started this one: the **World Economic Forum**, the 56th. *Assam came for the first time this year.*
+
+**February, New Delhi.** The **AI Impact Summit**. You know it.
+
+**March, Yaoundé (Cameroon).** The **WTO**, 166 countries that quarrel about trade. Their top meeting is called MC14. Africa was chosen because poor farmers there want the rules to change. *Hook: WTO went to **W**est-central Africa.*
+
+**May, Cebu (Philippines).** **ASEAN**, ten and now eleven neighbours of South-East Asia. The chair goes round, and in 2026 it was with the Philippines.
+
+**June, Évian (France).** The **G7**, seven rich democracies. Évian is the town where the bottled water comes from. *Rich people, costly water.*
+
+**July, Ankara (Türkiye).** **NATO**, the military family. *An attack on one is an attack on all.*
+
+**31 August, Bishkek (Kyrgyzstan).** **SCO**, the family of China, Russia, India, Pakistan and the "stans". It was 25 years old.
+
+**12 to 13 September, New Delhi.** **BRICS**, the 18th. India was the host, and the family was 20 years old. India made a clever theme: **B**uilding for **R**esilience, **I**nnovation, **C**ooperation and **S**ustainability. *Read the first letters.*
+
+**November, Antalya (Türkiye).** The climate meeting, **COP31**.
+
+**14 to 15 December, Miami (USA).** The **G20**, the twenty biggest economies. The host, America, had not invited South Africa, and **Brazil** refused the final paper, the **Doral Declaration**. So it was a divided dinner. In 2027 the chair goes to **Britain**.
+
+```example Two declarations with one name
+Consider: (1) The AI Impact Summit of February 2026 adopted a New Delhi Declaration. (2) The BRICS Summit of September 2026 adopted a New Delhi Declaration. Which is correct?
+:::given two statements with the same words
+:::find which is true
+:::idea A declaration takes the name of the **city**, not of the subject. So one city can have many.
+:::step AI Summit: held in New Delhi.
+true
+:::step BRICS: also held in New Delhi.
+true
+:::answer **Both**
+:::remember There was a third one, the G20 of 2023. See the year and the meeting.
 ```
 
-## Health and environment in the news
+**Where do the families live?** The dinner moves, but the office stays. WTO: **Geneva**. NATO: **Brussels**. ASEAN: **Jakarta**. SCO: **Beijing**. UN climate office: **Bonn**. BRICS has no office, but its **bank** is in **Shanghai**.
+
+## Part 2: The neighbours change their doors
+
+**Bangladesh.** In 2024 students came to the streets and Sheikh Hasina fled. For a year and a half there was a temporary government. In **February 2026** came the real election. The **BNP** won, and **Tarique Rahman**, who had lived in London for 17 years, became **Prime Minister on 17 February**. People also voted for the **July Charter**, a list of reforms. *In July 2024 the uprising began. So the name.*
+
+And the United Nations: its General Assembly chose **Khalilur Rahman** of **Bangladesh** as President of the 81st session.
+
+**Nepal.** In September 2025 young people there also brought down a government, angry about corruption. In the election of March 2026 they chose a rapper and engineer who had been **Mayor of Kathmandu**: **Balendra Shah**, "Balen". At **35** he is the **youngest Prime Minister** of Nepal, since 27 March.
+
+> *Two neighbours, the same story: the young pushed, and then they voted.*
+
+**Iran.** At the end of February America and Israel attacked. The Supreme Leader **Ali Khamenei** was killed, and his son **Mojtaba Khamenei** took his place on **8 March**. Iran blocked the **Strait of Hormuz**, a narrow door of the sea through which about one-fifth of the world''s oil goes. *And so petrol and gas became costly in Tezpur also.*
+
+```example The mayor who became Prime Minister
+Balendra Shah, who became Prime Minister of Nepal in 2026, was earlier (A) Army chief (B) Mayor of Kathmandu (C) Chief Justice (D) Ambassador to India
+:::given four posts
+:::find his earlier post
+:::idea Young people chose somebody from outside the old parties, whose work they had already seen in their own city.
+:::step A new man, 35 years old, can''t be an army chief or a chief justice.
+(A), (C) out
+:::step He was known for cleaning up the capital.
+Mayor
+:::answer **(B)**
+:::remember Balen: rapper, engineer, mayor, Prime Minister.
+```
+
+## Part 3: The rest of the world, quickly
+
+- **3 January, Venezuela:** American soldiers caught President **Nicolás Maduro** and took him away.
+- **April, Hungary:** **Viktor Orbán** lost after 16 years.
+- **October, Brazil:** **Lula** won again.
+- **November, America:** the **Democrats** won the Congress in the middle election.
+- **The world court** at The Hague gave its judgment on the **Rohingya** of Myanmar. It was not a neighbour that had brought the case, but little **Gambia** in Africa.
+
+**Who leads the United Nations now?** **António Guterres** ends his ten years on **31 December 2026**. The big powers could not agree on the next person. So on 1 January a caretaker sits in the chair for two months: **Catherine Pollard** of **Guyana**. She is the **first woman** to lead the UN. *She is only a caretaker, and the search goes on.*
+
+## Part 4: Where India stands
+
+India sold its friendship to no single side. In one year it signed with **Europe** (January) and **New Zealand** (April), made up with **America** (tax down to 18%), bought **uranium** from **Australia**, talked defence with **Japan**, and hosted **Russia and China** at BRICS. *A small shopkeeper who greets everybody in the street.*
+
+## Short summary for the exam
 
 ```remember
-- **Ebola** outbreak in the **Democratic Republic of the Congo** (Bundibugyo strain).
-- **Glacial lake outburst flood (GLOF)** on the **Nepal–Tibet** border, 26 August 2026.
-- **COP31** (UN climate conference) at **Antalya, Türkiye**, 9–20 November 2026, ended without a strong agreement. Australia''s **Chris Bowen** led the negotiations; Türkiye''s **Murat Kurum** was COP President.
-- India''s first **court-permitted passive euthanasia** (Harish Rana case), 11 March 2026.
+- **WEF:** Davos. **AI Summit:** New Delhi. **WTO MC14:** Yaoundé, Cameroon. **ASEAN:** Cebu, Philippines. **G7:** Évian, France. **NATO:** Ankara. **SCO:** Bishkek. **BRICS (18th):** New Delhi. **COP31:** Antalya. **G20 (21st):** Miami, USA.
+- BRICS theme: **B**uilding for **R**esilience, **I**nnovation, **C**ooperation, **S**ustainability.
+- **Bangladesh:** Tarique Rahman (BNP), 17 February. **Nepal:** Balendra Shah, 27 March, was Mayor of Kathmandu. **Iran:** Mojtaba Khamenei, 8 March.
+- **Venezuela:** Maduro captured. Hungary: Orbán lost. Brazil: Lula again.
+- **UN:** General Assembly President **Khalilur Rahman** (Bangladesh). Caretaker Secretary-General from 1 January 2027: **Catherine Pollard** (Guyana).
+- Offices: WTO Geneva, NATO Brussels, ASEAN Jakarta, SCO Beijing, BRICS bank **Shanghai**.
 ```
-', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ca-world'), 1, 'World: summits and leaders 2026', 'World questions in a state PSC paper are mostly: **which city hosted a summit**, **who became leader of a neighbour country**, and **who heads an international body**. Learn the summit table by heart: it gives one mark almost every year.
 
-## Summits of 2026
+**Typical APSC question:** The 18th BRICS Summit (2026) was held at (A) Rio de Janeiro (B) Kazan (C) New Delhi (D) Johannesburg. Answer: (C)
+
+*Updated on 31 December 2026 (G20 result, UN News on the caretaker Secretary-General).*
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often.
+
+### Summits of 2026
 
 | Summit | Where | When | One fact |
 |---|---|---|---|
@@ -17402,17 +17753,9 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | SCO Summit (26th) | **Bishkek, Kyrgyzstan** | 31 Aug–1 Sep | SCO''s 25th year |
 | **BRICS Summit (18th)** | **New Delhi** (Bharat Mandapam) | 12–13 September | India chaired BRICS in its 20th year |
 | UN climate conference **COP31** | **Antalya, Türkiye** | 9–20 November | ended without a strong deal |
-| G20 (21st) | **Miami (Doral), USA** | 14–15 December | the US holds the G20 chair |
+| G20 (21st) | **Miami (Doral), USA** | 14–15 December | Doral Declaration; Brazil did not accept it; next chair: UK |
 
-```remember
-**India''s BRICS chair (2026):** the theme was **"Building for Resilience, Innovation, Cooperation and Sustainability"** — the first letters spell **B-R-I-C-S**. The summit adopted a **New Delhi Declaration**. BRICS began as BRIC in **2006** (South Africa joined in 2010), so 2026 was its **20th anniversary**.
-```
-
-```watchout
-Two "New Delhi Declarations" in 2026: one from the **AI Impact Summit** (February) and one from the **BRICS Summit** (September). Read the question carefully. (There was also a G20 New Delhi Declaration in **2023**.)
-```
-
-## New leaders in India''s neighbourhood
+### New leaders in India''s neighbourhood
 
 | Country | What happened in 2026 |
 |---|---|
@@ -17420,19 +17763,7 @@ Two "New Delhi Declarations" in 2026: one from the **AI Impact Summit** (Februar
 | **Nepal** | **Balendra Shah ("Balen")**, former Mayor of Kathmandu, of the Rastriya Swatantra Party (RSP), sworn in as **Prime Minister on 27 March**; at 35 he is Nepal''s **youngest PM** |
 | **Iran** | After the US–Israel strikes, Supreme Leader **Ali Khamenei** was killed; his son **Mojtaba Khamenei** was named Supreme Leader (8 March). Shipping through the **Strait of Hormuz** was blocked |
 
-## Other world events
-
-```remember
-- **Venezuela:** US forces captured President **Nicolás Maduro** on 3 January 2026.
-- **Hungary:** **Viktor Orbán** lost the April election after 16 years in power.
-- **Brazil:** **Lula da Silva** re-elected President (October).
-- **United States:** the **Democrats** won Congress in the November mid-term elections.
-- **UN General Assembly, 81st session (2026-27):** President **Khalilur Rahman** of **Bangladesh**.
-- **UN Secretary-General:** the choice of the next Secretary-General (to follow **António Guterres** on 1 January 2027) was still going on in November 2026.
-- **International Court of Justice** ruled on the **Myanmar Rohingya genocide** case (The Gambia v. Myanmar).
-```
-
-## India''s world links in 2026
+### India''s world links in 2026
 
 | Partner | What |
 |---|---|
@@ -17442,14 +17773,107 @@ Two "New Delhi Declarations" in 2026: one from the **AI Impact Summit** (Februar
 | **Australia** | defence and uranium deals (July) |
 | **Japan** | 2+2 dialogue (foreign and defence ministers) |
 | **ASEAN** and **East Asia Summit** | India took part in both, held in the **Philippines** in 2026 |
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ca-awards'), 1, 'Awards and books 2026', 'An award question gives you a name and asks for the field, or the other way round. Forty names are too many. But behind each prize there is one sentence, *what did this person do that nobody had done?* Remember the sentence. We will hear them at Mina-baideo''s tea stall in Jorhat, where the radio is always on and everybody has an opinion.
+
+## Part 1: The Nobel week, October
+
+**Monday, medicine.** "They gave it for **light**," says the radio. Three scientists, **Karl Deisseroth, Peter Hegemann and Georg Nagel**, took a switch from tiny green algae and put it into brain cells. Now a cell can be turned on and off with a lamp: **optogenetics**. "Like my radio?" asks baideo. Exactly.
+
+**Tuesday, physics.** One man, **Francis Halzen**. He wanted to catch **neutrinos**, ghosts that pass through everything. For that he needed a lot of clean ice. So he went to the **South Pole** and buried thousands of eyes in a cubic kilometre of ice: **IceCube**.
+
+**Wednesday, chemistry.** Hold up your two hands. The same, but the left glove does not fit the right hand. Many molecules are like this, and in a medicine one hand heals and the other can harm. **Henri Kagan and Kenso Soai** taught us to make the hand that we want.
+
+**Thursday, literature.** **Anne Carson**, a **Canadian** poet who teaches ancient Greek.
+
+**Friday, peace.** **Navi Pillay** of **South Africa**. Daughter of a bus driver of Tamil family, a lawyer when the law was against her own colour, later a judge, and the UN''s chief for **human rights**.
+
+**Economics:** Robert Hall and Michael Woodford.
+
+```example Who is she?
+Navi Pillay, Nobel Peace laureate of 2026, is best known as (A) a poet (B) a former UN High Commissioner for Human Rights (C) a physicist (D) a President of South Africa
+:::given a name
+:::find her work
+:::idea Peace prizes go for work, so ask: what did she fight for all her life?
+:::step Anne Carson is the poet, Halzen the physicist.
+out
+:::step A judge who fought for people''s rights, then at the UN.
+human rights
+:::answer **(B)**
+:::remember Pillay: rights. Carson: poetry. Halzen: ice.
+```
+
+## Part 2: India gives its own
+
+**26 January.** The **Padma awards**: 131 people. Five got the second highest, the **Padma Vibhushan**. Two you know from the screen and the stage: **Dharmendra**, the hero of *Sholay*, who had died in November, and **N. Rajam**, who made the violin sing. With them the old communist leader **V. S. Achuthanandan** of Kerala, Judge **K. T. Thomas** and the writer **P. Narayanan**.
+
+**The Bharat Ratna** was given to **no one** in 2026. *An empty chair can also be a question.*
+
+**Jnanpith**, for literature: **R. Vairamuthu**, who writes in **Tamil**. He has also written thousands of film songs.
+
+**Dadasaheb Phalke**, for cinema: **Anant Nag** of **Kannada** films. Do you remember *Malgudi Days* on television, with the friendly face? His brother Shankar made it, and he acted in it.
+
+**National Film Awards (72nd):** best film ***Article 370***, best actress **Yami Gautam** from the same film. Best actor was shared by **Mammootty**, 74, and **Kartik Aaryan**, 35.
+
+**22 December: Azim Premji** of Wipro got the **Indira Gandhi Prize**. He has given most of what he owns to village schools. **Khel Ratna**, the highest sports award: nobody was named this time.
+
+From Assam, five got the **Padma Shri**. They are in the Assam lesson.
+
+## Part 3: Books, and one small word
+
+> "Booker, International Booker, what is the difference?" asks a student.
+> "Did somebody have to **translate** it?" says baideo. "Then it is the International one."
+
+- **Booker 2026**, written in English: **M. John Harrison**, *The End of Everything*.
+- **International Booker 2026**, translated: **Yáng Shuāng-zǐ** of Taiwan, *Taiwan Travelogue*. The translator, Lin King, gets half of the money.
+
+```example Booker or International Booker?
+The International Booker Prize differs from the Booker Prize because it is given for (A) a first novel (B) a book translated into English (C) poetry (D) a book for children
+:::given two prizes with nearly the same name
+:::find the difference
+:::idea The Booker shut the door on people who don''t write in English. The second prize was made to open it.
+:::step So the writer may use any language.
+Kannada, Hindi, Mandarin
+:::step But the judges read English, so someone must translate.
+translated
+:::answer **(B)**
+:::remember *Heart Lamp* (Kannada, 2025), *Tomb of Sand* (Hindi, 2022): both International.
+```
+
+## Part 4: The Oscars, March
+
+- **Best picture: *One Battle After Another*.** Its maker **Paul Thomas Anderson** had been called to the hall many times and always went home with nothing. This time he got best director too.
+- **Best actor: Michael B. Jordan**, *Sinners*. He played twin brothers. **Best actress: Jessie Buckley**, *Hamnet*, as Shakespeare''s wife.
+- **Best animated film and best song:** ***KPop Demon Hunters***, with the song *Golden*. Baideo''s granddaughter has been singing it for a year.
+- **Best international film:** *Sentimental Value*, from **Norway**.
+
+## Part 5: The Nobels that are not Nobel
+
+- Mathematics, **Abel Prize: Gerd Faltings**. He proved a thing about curves that had been open for 60 years.
+- Computers, **Turing Award: Charles Bennett and Gilles Brassard**. They found a way to send a secret so that if anybody listens, you will know: **quantum cryptography**.
+- Asia, **Ramon Magsaysay**, given in **Manila**: Tommy Koh (Singapore), Bo Kyi (Myanmar), Runa Khan (Bangladesh).
+- Food, **World Food Prize: Huub Lelieveld**, for safe food.
+- Football, **Ballon d''Or**: **Harry Kane** of England.
+
+## Short summary for the exam
 
 ```remember
-**Headquarters often asked with summits:** WTO — **Geneva**; NATO — **Brussels**; SCO — **Beijing**; ASEAN — **Jakarta**; New Development Bank (BRICS bank) — **Shanghai**; UN climate body (UNFCCC) — **Bonn**.
+- **Nobel 2026:** Physics **Francis Halzen** (IceCube, South Pole). Medicine Deisseroth, Hegemann, Nagel (**optogenetics**). Chemistry Kagan, Soai. Literature **Anne Carson** (Canada). Peace **Navi Pillay** (human rights). Economics Hall, Woodford.
+- **Padma Vibhushan, 5:** **Dharmendra**, V. S. Achuthanandan, K. T. Thomas, N. Rajam, P. Narayanan. **Bharat Ratna:** none in 2026.
+- **Jnanpith (60th):** R. Vairamuthu, **Tamil**. **Phalke:** **Anant Nag**. National Film Award: *Article 370*.
+- **Booker:** M. John Harrison. **International Booker:** *Taiwan Travelogue* (translated).
+- **Oscars:** *One Battle After Another*; Michael B. Jordan; Jessie Buckley; *KPop Demon Hunters*.
+- **Abel:** Gerd Faltings, mathematics. **Turing:** Bennett, Brassard. **Magsaysay:** Manila.
+- **Indira Gandhi Prize:** Azim Premji.
 ```
-', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ca-awards'), 1, 'Awards and books 2026', 'Award questions ask **who won** and **for what field**. The trick is to link each winner to one word: Anne Carson — **poetry**, Navi Pillay — **human rights**, Anant Nag — **Kannada cinema**.
 
-## Indian awards of 2026
+**Typical APSC question:** R. Vairamuthu, who received the 60th Jnanpith Award, writes in (A) Malayalam (B) Tamil (C) Kannada (D) Telugu. Answer: (B)
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often.
+
+### Indian awards of 2026
 
 | Award | Winner | Remember |
 |---|---|---|
@@ -17461,11 +17885,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **Dadasaheb Phalke** (for 2024) | **Anant Nag** | Kannada actor; announced 16 September 2026 |
 | **72nd National Film Awards** | best film **_Article 370_**; best actor **Mammootty** and **Kartik Aaryan** (shared); best actress **Yami Gautam** | — |
 
-```remember
-**Jnanpith** is India''s highest **literature** award; **Dadasaheb Phalke** is India''s highest **cinema** award; **Padma Vibhushan** is the second-highest civilian award after the **Bharat Ratna**.
-```
-
-## Nobel Prizes 2026
+### Nobel Prizes 2026
 
 | Field | Winner(s) | For |
 |---|---|---|
@@ -17476,7 +17896,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Peace | **Navi Pillay** | South African judge, former UN human rights chief |
 | Economics | **Robert E. Hall** and **Michael Woodford** | — |
 
-## Other world awards
+### Other world awards
 
 | Award | Winner |
 |---|---|
@@ -17488,18 +17908,101 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **Turing Award** (computing) | **Charles Bennett** and **Gilles Brassard** (quantum cryptography) |
 | **Templeton Prize** | **Simon Conway Morris** |
 | **World Food Prize** | **Huub Lelieveld** (food safety) |
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ca-sports'), 1, 'Sports 2026', '2026 had more sport in it than any year in memory: two World Cups, a Winter Olympics, a Commonwealth Games and an Asian Games. A result is easy to forget, a **match** is not. So let us sit in the barber shop of Nikhil in Silchar, where the television is never off, and watch the year.
 
-```watchout
-**Booker vs International Booker:** the **Booker** is for a novel **written in English**; the **International Booker** is for a book **translated into English** (the prize money is shared with the translator).
+## Part 1: The night of 8 March
+
+**Men''s T20 World Cup, India and Sri Lanka.** The final is against **New Zealand**. India bats and never stops. New Zealand falls short by **96 runs**. The shop closes early, because everybody is in the street.
+
+It is India''s **third** T20 title: **2007** with young Dhoni, **2024** in the West Indies, and **2026** at home. *No team had ever won it twice in a row before.*
+
+The boys of the **Under-19** team had shown the way in February with their **sixth** world title. In June the **women''s T20 World Cup** in England went to **Australia**.
+
+**At home:** the **IPL** again to **Royal Challengers Bengaluru**. For 17 years they had won nothing, and then two in a row. Their women won the **WPL**. But the best story was the **Ranji Trophy**: **Jammu and Kashmir**, a team that nobody feared, won it for the **first time**.
+
+```example How many titles?
+With the win of 2026, how many times has India won the men''s T20 World Cup? (A) 1 (B) 2 (C) 3 (D) 4
+:::given the men''s T20 World Cup
+:::find India''s total
+:::idea Count the captains, not the years.
+:::step Dhoni, South Africa.
+2007
+:::step Rohit Sharma, West Indies and USA.
+2024
+:::step At home and in Sri Lanka.
+2026
+:::answer **(C) 3**
+:::remember The World Cups of 1983 and 2011 were 50-over ones. Don''t add them.
 ```
+
+## Part 2: The summer of football
+
+**FIFA World Cup, USA, Canada and Mexico.** Three hosts for the first time, and **48 teams** in place of 32. On **19 July**, **Spain** and **Argentina** play ninety minutes without a goal. In extra time **Ferran Torres** scores. **Spain 1, Argentina 0.**
+
+But the man with the most goals was from France, **Kylian Mbappé**, with 10. He is the **first to win the Golden Boot twice**. The best player was **Rodri** of Spain.
+
+In India, **East Bengal**, a club made by people who had to leave their homes in the east, won the **Indian Super League** for the first time. In our shop nobody is neutral about that.
+
+## Part 3: The games with many games
+
+**February, Milan and Cortina, Italy: Winter Olympics.** India has mountains but hardly any ski schools. **No medal.**
+
+**July, Glasgow, Scotland: Commonwealth Games.** They were made smaller, because the first host had said that it had no money. Some of our best sports, wrestling and badminton among them, were left out. Still **39 medals**, 13 of them gold, 4th place. **Lovlina** got silver.
+
+**September, Aichi and Nagoya, Japan: Asian Games.** **85 medals**, 21 of them gold. **Lovlina Borgohain** of Golaghat won **gold**. In hockey India did something that had never been done: **both the men and the women won gold**. After them the **Para** athletes won **114**, our best ever.
+
+**What comes next?** **2028**: World **Indoor** Athletics in **Bhubaneswar**, and the Olympics in Los Angeles. **2030**: the Commonwealth Games in **Ahmedabad**. The Games will be 100 years old that year.
+
+```example Which city?
+The 2026 Commonwealth Games were held in (A) Birmingham (B) Glasgow (C) Nagoya (D) Ahmedabad
+:::given four cities, all linked with games
+:::find the one for the Commonwealth Games of 2026
+:::idea Each city has its own year. Put them on a line.
+:::step Birmingham 2022, Ahmedabad 2030.
+before and after
+:::step Nagoya is in Japan, which was never in the Commonwealth.
+Asian Games
+:::answer **(B) Glasgow**
+:::remember Scotland for the Commonwealth, Japan for Asia, Italy for winter.
+```
+
+## Part 4: One table, two chairs
+
+**Chess.** In December 2024 **D. Gukesh** had become the youngest world champion ever, at 18. In November 2026 he sat down in **Geneva** to defend it. In front of him was **Javokhir Sindarov** of **Uzbekistan**, who turned 21 during the match. On **10 December**, after 13 games, it was over: **Sindarov 7½, Gukesh 5½**. **There is a new world champion.** *(Books printed before December still say Gukesh.)*
+
+But another Indian is on the way. **R. Vaishali**, sister of Praggnanandhaa, won the **Women''s Candidates**, the first Indian woman to do it. She will play for the women''s title against Ju Wenjun of China.
+
+And from Assam, **Mayank Chakraborty**, 16, is the **first Grandmaster of the whole North-East**.
+
+## Part 5: The rest of the wall
+
+- **Wrestling:** **Manisha Bhanwala**, first Indian woman to become world champion.
+- **Badminton:** Satwik and Chirag won the Singapore Open, Sindhu the Japan Open. Our **Ashmita Chaliha** won her first world tour title, the **Korea Masters**.
+- **Football at home:** the Santosh Trophy, with the final round in **Assam**, went to **Services**.
+- **Swimming:** **Tirthank Pegu** of Jorhat, a bronze at the **Youth Olympics** in Dakar.
+
+## Short summary for the exam
 
 ```remember
-**Ramon Magsaysay Award** is often called **Asia''s Nobel Prize**; it is given in **Manila, Philippines**. **Abel Prize** is the "Nobel of maths"; **Turing Award** is the "Nobel of computing".
+- **T20 World Cup (men):** India beat **New Zealand** by 96 runs, 8 March. **Third** title (2007, 2024, 2026). Women: Australia. **Under-19:** India, **sixth**.
+- **IPL and WPL:** RCB. **Ranji:** **Jammu and Kashmir**, first time. **ISL:** **East Bengal**, first time.
+- **FIFA World Cup:** **Spain** 1, Argentina 0. **48 teams.** Golden Boot **Mbappé**, second time.
+- **Winter Olympics:** Milan and Cortina, no medal. **Commonwealth:** **Glasgow**, 39. **Asian Games:** **Aichi and Nagoya**, 85 (21 gold). Para: 114.
+- **World chess champion:** **Javokhir Sindarov** (Uzbekistan) beat D. Gukesh, December 2026. **R. Vaishali** won the Women''s Candidates.
+- Ahead: **Bhubaneswar 2028** (indoor athletics), **Ahmedabad 2030** (Commonwealth).
+- Assam: Lovlina gold at the Asian Games; Mayank Chakraborty Grandmaster; Ashmita Chaliha Korea Masters.
 ```
-', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ca-sports'), 1, 'Sports 2026', 'Sports questions ask **who won**, **where it was held**, and **India''s medal count**. 2026 was a huge sports year: a men''s T20 World Cup in India, a FIFA World Cup, a Commonwealth Games and an Asian Games.
 
-## Cricket
+**Typical APSC question:** The Ranji Trophy of 2025-26 was won for the first time by (A) Assam (B) Kerala (C) Jammu and Kashmir (D) Tripura. Answer: (C)
+
+*Updated on 31 December 2026 (world chess final, 10 December).*
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often.
+
+### Cricket
 
 | Event | Result |
 |---|---|
@@ -17510,7 +18013,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **WPL 2026** | **RCB** |
 | **Ranji Trophy 2025-26** | **Jammu and Kashmir**, its **first** title |
 
-## Football
+### Football
 
 | Event | Result |
 |---|---|
@@ -17522,7 +18025,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **Indian Super League** | **East Bengal**, first title |
 | **Santosh Trophy** | **Services** |
 
-## Multi-sport games
+### Multi-sport games
 
 | Games | Where, when | India |
 |---|---|---|
@@ -17530,22 +18033,6 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **Commonwealth Games** | **Glasgow, Scotland**, 23 July–2 August | **39 medals** (13 gold, 17 silver, 9 bronze), **4th** |
 | **Asian Games** | **Aichi–Nagoya, Japan**, 19 September–4 October | **85 medals** (21 gold, 27 silver, 37 bronze) |
 | **Asian Para Games** | Aichi–Nagoya, Japan | **114 medals** (30 gold) |
-
-```remember
-**Coming up:** **Bhubaneswar** will host the **World Athletics Indoor Championships 2028**; the next Summer Olympics are **Los Angeles 2028**; **Ahmedabad** will host the **2030 Commonwealth Games** (the centenary Games).
-```
-
-## Chess, badminton and others
-
-```remember
-- **Chess:** **R. Vaishali** won the **Women''s Candidates** tournament, so she will challenge for the women''s world title. **D. Gukesh** (world champion since December 2024) will defend his title against **Javokhir Sindarov** (Uzbekistan).
-- **Badminton:** **Satwiksairaj Rankireddy and Chirag Shetty** won the **Singapore Open**; **P. V. Sindhu** won the **Japan Open**; **Lakshya Sen** was runner-up at the **All England**.
-- **Hockey:** India''s women finished **5th** at the Hockey World Cup.
-```
-
-```watchout
-**T20 World Cup count:** India''s men have won it **three** times — **2007** (South Africa), **2024** (West Indies/USA) and **2026** (India/Sri Lanka). India''s first ODI World Cup was **1983**.
-```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 -- questions
   SELECT id INTO subj FROM subject WHERE slug = 'general-studies';
@@ -129073,7 +129560,7 @@ L, M, (Myanmar left out), **P**: **Philippines 2026, Cebu**.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'Where will the 21st G20 Summit (14–15 December 2026) be held?', 'Where will the 21st G20 Summit (14–15 December 2026) be held?
+    VALUES (subj, tid, 'THEORY', 'Where was the 21st G20 Summit (14–15 December 2026) held?', 'Where was the 21st G20 Summit (14–15 December 2026) held?
 ', '**Answer: (C) Miami (Doral), USA.**
 
 ### The idea, as a story
@@ -129111,7 +129598,7 @@ Bali, Delhi, Rio, Jo''burg, **Miami**: 22 to **26**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsca-p-060', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Where will the 21st G20 Summit (14–15 December 2026) be held?'), stem_md = 'Where will the 21st G20 Summit (14–15 December 2026) be held?
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Where was the 21st G20 Summit (14–15 December 2026) held?'), stem_md = 'Where was the 21st G20 Summit (14–15 December 2026) held?
 ', solution_md = '**Answer: (C) Miami (Doral), USA.**
 
 ### The idea, as a story
@@ -131785,7 +132272,7 @@ Pragg''s sister: **Vaishali, Candidates 2026**. Divya: World Cup 2025.
   IF qid IS NULL THEN
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
-    VALUES (subj, tid, 'THEORY', 'D. Gukesh''s challenger for the World Chess Championship is:', 'D. Gukesh''s challenger for the World Chess Championship is:
+    VALUES (subj, tid, 'THEORY', 'Who challenged D. Gukesh for the World Chess Championship in November and December 2026, and won?', 'Who challenged D. Gukesh for the World Chess Championship in November and December 2026, and won?
 ', '**Answer: (B) Javokhir Sindarov.**
 
 ### The idea, as a story
@@ -131819,7 +132306,7 @@ Gukesh beat **Ding**, now defends against **Sindarov** (Uzbekistan).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'REVIEWED', 'gsca-p-089', 'PRACTICE') RETURNING id INTO qid;
   ELSE
-    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'D. Gukesh''s challenger for the World Chess Championship is:'), stem_md = 'D. Gukesh''s challenger for the World Chess Championship is:
+    UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'Who challenged D. Gukesh for the World Chess Championship in November and December 2026, and won?'), stem_md = 'Who challenged D. Gukesh for the World Chess Championship in November and December 2026, and won?
 ', solution_md = '**Answer: (B) Javokhir Sindarov.**
 
 ### The idea, as a story
