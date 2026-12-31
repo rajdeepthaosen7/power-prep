@@ -1,0 +1,11 @@
+title: "Figures for the last ten APSC questions, and a complete APGCL syllabus page"
+lines:
+  - Ten APSC questions (EI / PED 2024, Forest 2025, UTO 2025) told their circuit only in words. Each now has its drawing, and the words stay under it.
+  - "The APGCL syllabus page now links every lesson: the newer topics of circuits, fields, signals, machines, control, electronics and power electronics were missing there."
+  - The Esc key closes the profile menu at the top right.
+links:
+  - page: /syllabus
+    label: Open the syllabus
+  - lesson: electric-circuits/theorems/ec4-thevenin-norton
+prs: [208]
+web_prs: [114]

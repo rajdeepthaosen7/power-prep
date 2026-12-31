@@ -259,6 +259,8 @@
   stem: |
     For the linear circuit shown in the figure below, when $R = \infty$, $V = 20$ V; when $R = 0$, $I = 4$ A. When $R = 5\ \Omega$, the current $I$ is
 
+    ![Source V, box marked Linear Network, resistor R with current I](fig:q-forest2025-4)
+
     *(Figure in words: a source $V$ feeds a box marked "Linear Network"; the box's output terminals are connected to a resistor $R$ that carries the current $I$.)*
   options:
   - label: A
@@ -319,6 +321,8 @@
   status: UNVERIFIED
   stem: |
     Norton equivalent between $A$ and $B$ for the circuit shown in Fig. 1 is
+
+    ![2 V source with 3 Ω, 2 Ω and 0.8 Ω, terminals A and B](fig:q-eiped2024-33)
 
     *(Figure in words: a 2 V source in series with 3 Ω feeds a node; 2 Ω goes from that node to the bottom wire; 0.8 Ω goes from the node to terminal $A$; terminal $B$ is the bottom wire.)*
   options:

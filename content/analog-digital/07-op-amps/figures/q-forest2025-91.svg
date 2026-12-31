@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 215">
+<polygon points="190.0,80.0 190.0,140.0 250.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="199.0" y="95.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<text x="199.0" y="125.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text>
+<line x1="40.0" y1="95.0" x2="40.0" y2="126.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="40" cy="140" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="40.0" y1="148.4" x2="40.0" y2="130.9" stroke="currentColor" stroke-width="1.3"/><polygon points="40.0,130.9 42.4,136.4 37.6,136.4" fill="currentColor"/>
+<line x1="40.0" y1="154.0" x2="40.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="40.0" y1="190.0" x2="40.0" y2="198.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="31.0" y1="198.0" x2="49.0" y2="198.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="34.0" y1="202.0" x2="46.0" y2="202.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="37.0" y1="206.0" x2="43.0" y2="206.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="62.0" y="144.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 mA</text>
+<line x1="40.0" y1="95.0" x2="60.0" y2="95.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="60.0,95.0 74.0,95.0 77.5,100.0 84.5,90.0 91.5,100.0 98.5,90.0 105.5,100.0 112.5,90.0 116.0,95.0 130.0,95.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="95.0" y="80.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 kΩ</text>
+<line x1="130.0" y1="95.0" x2="190.0" y2="95.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="155.0" cy="95.0" r="3" fill="currentColor"/>
+<line x1="190.0" y1="125.0" x2="165.0" y2="125.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="165.0" y1="125.0" x2="165.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="165.0" y1="190.0" x2="165.0" y2="198.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="156.0" y1="198.0" x2="174.0" y2="198.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="159.0" y1="202.0" x2="171.0" y2="202.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="162.0" y1="206.0" x2="168.0" y2="206.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="155.0" y1="95.0" x2="155.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="155.0" y1="40.0" x2="220.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="220.0,40.0 234.0,40.0 237.5,45.0 244.5,35.0 251.5,45.0 258.5,35.0 265.5,45.0 272.5,35.0 276.0,40.0 290.0,40.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="255.0" y="25.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 kΩ</text>
+<line x1="290.0" y1="40.0" x2="370.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="40.0" x2="370.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="250.0" y1="110.0" x2="275.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="275.0,110.0 289.0,110.0 292.5,115.0 299.5,105.0 306.5,115.0 313.5,105.0 320.5,115.0 327.5,105.0 331.0,110.0 345.0,110.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="310.0" y="95.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 kΩ</text>
+<line x1="345.0" y1="110.0" x2="370.0" y2="110.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="370.0" cy="110.0" r="3" fill="currentColor"/>
+<text x="384.0" y="114.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">X</text>
+<line x1="285.0" y1="130.0" x2="330.0" y2="130.0" stroke="currentColor" stroke-width="1.3"/><polygon points="330.0,130.0 324.5,132.4 324.5,127.6" fill="currentColor"/>
+<text x="307.0" y="146.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I</text>
+<polyline points="370.0,110.0 370.0,127.5 365.0,130.4 375.0,136.2 365.0,142.1 375.0,147.9 365.0,153.8 375.0,159.6 370.0,162.5 370.0,180.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="383.0" y="149.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 kΩ</text>
+<line x1="370.0" y1="180.0" x2="370.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="370.0" y1="190.0" x2="370.0" y2="198.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="361.0" y1="198.0" x2="379.0" y2="198.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="364.0" y1="202.0" x2="376.0" y2="202.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="367.0" y1="206.0" x2="373.0" y2="206.0" stroke="currentColor" stroke-width="1.5"/>
+</svg>

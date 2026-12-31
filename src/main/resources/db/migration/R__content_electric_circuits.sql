@@ -38762,6 +38762,8 @@ Number of links = number of **loop equations** (KVL). Number of tree branches (*
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The voltage of the node $a$ with respect to $o$ for the circuit shown in Fig. 2 is (Figure in words: a 20 A source pushes current up into node $a$ from the...', 'The voltage of the node $a$ with respect to $o$ for the circuit shown in Fig. 2 is
 
+![A 20 A source at a, a 10 A source at b, three resistors](fig:q-eiped2024-34)
+
 *(Figure in words: a 20 A source pushes current up into node $a$ from the bottom node $o$; 2 Ω from $a$ to $o$; 2 Ω from $a$ to node $b$; 1 Ω from $b$ to $o$; a 10 A source draws current down from $b$ to $o$.)*
 ', '**Answer: (A) 20 V.**
 
@@ -38787,6 +38789,8 @@ Two unknown heights, $a$ and $b$. Write for each: what comes in = what goes out.
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'eiped-2024-34', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The voltage of the node $a$ with respect to $o$ for the circuit shown in Fig. 2 is (Figure in words: a 20 A source pushes current up into node $a$ from the...'), stem_md = 'The voltage of the node $a$ with respect to $o$ for the circuit shown in Fig. 2 is
+
+![A 20 A source at a, a 10 A source at b, three resistors](fig:q-eiped2024-34)
 
 *(Figure in words: a 20 A source pushes current up into node $a$ from the bottom node $o$; 2 Ω from $a$ to $o$; 2 Ω from $a$ to node $b$; 1 Ω from $b$ to $o$; a 10 A source draws current down from $b$ to $o$.)*
 ', solution_md = '**Answer: (A) 20 V.**
@@ -38820,6 +38824,30 @@ Two unknown heights, $a$ and $b$. Write for each: what comes in = what goes out.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '50 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '60 V', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-eiped2024-34', '<svg xmlns="http://www.w3.org/2000/svg" width="430" viewBox="0 0 430 195">
+<line x1="45.0" y1="45.0" x2="45.0" y2="91.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="45" cy="105" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="45.0" y1="113.4" x2="45.0" y2="95.9" stroke="currentColor" stroke-width="1.3"/><polygon points="45.0,95.9 47.4,101.4 42.6,101.4" fill="currentColor"/>
+<line x1="45.0" y1="119.0" x2="45.0" y2="165.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="67.0" y="109.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">20 A</text>
+<line x1="45.0" y1="45.0" x2="160.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="45.0" r="3" fill="currentColor"/>
+<text x="150.0" y="31.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">a</text>
+<polyline points="150.0,45.0 150.0,75.0 145.0,80.0 155.0,90.0 145.0,100.0 155.0,110.0 145.0,120.0 155.0,130.0 150.0,135.0 150.0,165.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="163.0" y="109.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<polyline points="160.0,45.0 180.0,45.0 185.0,50.0 195.0,40.0 205.0,50.0 215.0,40.0 225.0,50.0 235.0,40.0 240.0,45.0 260.0,45.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="210.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<line x1="260.0" y1="45.0" x2="370.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="270.0" cy="45.0" r="3" fill="currentColor"/>
+<text x="270.0" y="31.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">b</text>
+<polyline points="270.0,45.0 270.0,75.0 265.0,80.0 275.0,90.0 265.0,100.0 275.0,110.0 265.0,120.0 275.0,130.0 270.0,135.0 270.0,165.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="283.0" y="109.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">1 Ω</text>
+<line x1="370.0" y1="45.0" x2="370.0" y2="91.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="370" cy="105" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="370.0" y1="96.6" x2="370.0" y2="114.1" stroke="currentColor" stroke-width="1.3"/><polygon points="370.0,114.1 367.6,108.6 372.4,108.6" fill="currentColor"/>
+<line x1="370.0" y1="119.0" x2="370.0" y2="165.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="392.0" y="109.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 A</text>
+<line x1="45.0" y1="165.0" x2="370.0" y2="165.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="150.0" cy="165.0" r="3" fill="currentColor"/>
+<circle cx="270.0" cy="165.0" r="3" fill="currentColor"/>
+<text x="150.0" y="183.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">o</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec3-nodal');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -40211,6 +40239,8 @@ $$P_{max} = \frac{V_{th}^2}{4R_{th}}$$
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'For the linear circuit shown in the figure below, when $R = \infty$, $V = 20$ V; when $R = 0$, $I = 4$ A. When $R = 5\ \Omega$, the current $I$ is (Figure...', 'For the linear circuit shown in the figure below, when $R = \infty$, $V = 20$ V; when $R = 0$, $I = 4$ A. When $R = 5\ \Omega$, the current $I$ is
 
+![Source V, box marked Linear Network, resistor R with current I](fig:q-forest2025-4)
+
 *(Figure in words: a source $V$ feeds a box marked "Linear Network"; the box''s output terminals are connected to a resistor $R$ that carries the current $I$.)*
 ', '**Answer: (D) 2 A.**
 
@@ -40239,6 +40269,8 @@ $I = \dfrac{20}{5+5} = 2$ A. Option **(D)**.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-4', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'For the linear circuit shown in the figure below, when $R = \infty$, $V = 20$ V; when $R = 0$, $I = 4$ A. When $R = 5\ \Omega$, the current $I$ is (Figure...'), stem_md = 'For the linear circuit shown in the figure below, when $R = \infty$, $V = 20$ V; when $R = 0$, $I = 4$ A. When $R = 5\ \Omega$, the current $I$ is
+
+![Source V, box marked Linear Network, resistor R with current I](fig:q-forest2025-4)
 
 *(Figure in words: a source $V$ feeds a box marked "Linear Network"; the box''s output terminals are connected to a resistor $R$ that carries the current $I$.)*
 ', solution_md = '**Answer: (D) 2 A.**
@@ -40275,6 +40307,23 @@ $I = \dfrac{20}{5+5} = 2$ A. Option **(D)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '3 A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '2 A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-forest2025-4', '<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 185">
+<line x1="50.0" y1="50.0" x2="50.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="50" cy="100" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="50.0" y="97.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="50.0" y="109.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="50.0" y1="114.0" x2="50.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="30.0" y="104.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">V</text>
+<line x1="50.0" y1="50.0" x2="120.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="50.0" y1="150.0" x2="120.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<rect x="120.0" y="35.0" width="120.0" height="130.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="180.0" y="97.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Linear</text>
+<text x="180.0" y="115.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">Network</text>
+<line x1="240.0" y1="50.0" x2="320.0" y2="50.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="240.0" y1="150.0" x2="320.0" y2="150.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="320.0,50.0 320.0,75.0 315.0,79.2 325.0,87.5 315.0,95.8 325.0,104.2 315.0,112.5 325.0,120.8 320.0,125.0 320.0,150.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="333.0" y="104.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R</text>
+<line x1="262.0" y1="38.0" x2="300.0" y2="38.0" stroke="currentColor" stroke-width="1.3"/><polygon points="300.0,38.0 294.5,40.4 294.5,35.6" fill="currentColor"/>
+<text x="281.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">I</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-thevenin-norton');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -40371,6 +40420,8 @@ Pure resistor load: match the **magnitude**. Full freedom: match the **conjugate
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'Norton equivalent between $A$ and $B$ for the circuit shown in Fig. 1 is (Figure in words: a 2 V source in series with 3 Ω feeds a node; 2 Ω goes from that...', 'Norton equivalent between $A$ and $B$ for the circuit shown in Fig. 1 is
 
+![2 V source with 3 Ω, 2 Ω and 0.8 Ω, terminals A and B](fig:q-eiped2024-33)
+
 *(Figure in words: a 2 V source in series with 3 Ω feeds a node; 2 Ω goes from that node to the bottom wire; 0.8 Ω goes from the node to terminal $A$; terminal $B$ is the bottom wire.)*
 ', '**Answer: (D) 0.4 A and 2 Ω.**
 
@@ -40394,6 +40445,8 @@ $I_N = \dfrac{V_{th}}{R_{th}}$, **with $V_{th}$, not with the source**. $R_N = R
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-33', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'Norton equivalent between $A$ and $B$ for the circuit shown in Fig. 1 is (Figure in words: a 2 V source in series with 3 Ω feeds a node; 2 Ω goes from that...'), stem_md = 'Norton equivalent between $A$ and $B$ for the circuit shown in Fig. 1 is
+
+![2 V source with 3 Ω, 2 Ω and 0.8 Ω, terminals A and B](fig:q-eiped2024-33)
 
 *(Figure in words: a 2 V source in series with 3 Ω feeds a node; 2 Ω goes from that node to the bottom wire; 0.8 Ω goes from the node to terminal $A$; terminal $B$ is the bottom wire.)*
 ', solution_md = '**Answer: (D) 0.4 A and 2 Ω.**
@@ -40425,6 +40478,26 @@ $I_N = \dfrac{V_{th}}{R_{th}}$, **with $V_{th}$, not with the source**. $R_N = R
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '1 A and 2 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '0.4 A and 2 Ω', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-eiped2024-33', '<svg xmlns="http://www.w3.org/2000/svg" width="340" viewBox="0 0 340 180">
+<line x1="50.0" y1="45.0" x2="50.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="50" cy="100" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="50.0" y="97.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="50.0" y="109.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="50.0" y1="114.0" x2="50.0" y2="155.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="30.0" y="104.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">2 V</text>
+<line x1="50.0" y1="45.0" x2="70.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="70.0,45.0 84.0,45.0 87.5,50.0 94.5,40.0 101.5,50.0 108.5,40.0 115.5,50.0 122.5,40.0 126.0,45.0 140.0,45.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="105.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3 Ω</text>
+<line x1="140.0" y1="45.0" x2="180.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="165.0" cy="45.0" r="3" fill="currentColor"/>
+<polyline points="165.0,45.0 165.0,72.5 160.0,77.1 170.0,86.2 160.0,95.4 170.0,104.6 160.0,113.8 170.0,122.9 165.0,127.5 165.0,155.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="178.0" y="104.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 Ω</text>
+<polyline points="180.0,45.0 196.0,45.0 200.0,50.0 208.0,40.0 216.0,50.0 224.0,40.0 232.0,50.0 240.0,40.0 244.0,45.0 260.0,45.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="220.0" y="30.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0.8 Ω</text>
+<line x1="260.0" y1="45.0" x2="296.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="300.0" cy="45.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="312.0" y="49.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">A</text>
+<line x1="50.0" y1="155.0" x2="296.0" y2="155.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="165.0" cy="155.0" r="3" fill="currentColor"/>
+<circle cx="300.0" cy="155.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="312.0" y="159.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">B</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec4-thevenin-norton');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -41991,6 +42064,8 @@ The provisional key gives (A) 30.45 A. After one time constant it is always 63.2
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'The time constant of the network shown in the figure below is (Figure in words: two identical branches are connected in parallel across the supply; each...', 'The time constant of the network shown in the figure below is
 
+![Two RC branches in parallel](fig:q-forest2025-6)
+
 *(Figure in words: two identical branches are connected in parallel across the supply; each branch is a resistor $R$ in series with a capacitor $C$.)*
 ', '**Answer: (A) $CR$.**
 
@@ -42014,6 +42089,8 @@ Parallel: **R''s shrink, C''s add.** Twins cancel. To find $\tau$: one capacitor
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'forest-2025-6', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'The time constant of the network shown in the figure below is (Figure in words: two identical branches are connected in parallel across the supply; each...'), stem_md = 'The time constant of the network shown in the figure below is
+
+![Two RC branches in parallel](fig:q-forest2025-6)
 
 *(Figure in words: two identical branches are connected in parallel across the supply; each branch is a resistor $R$ in series with a capacitor $C$.)*
 ', solution_md = '**Answer: (A) $CR$.**
@@ -42045,6 +42122,33 @@ Parallel: **R''s shrink, C''s add.** Twins cancel. To find $\tau$: one capacitor
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$CR/2$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$CR/4$', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-forest2025-6', '<svg xmlns="http://www.w3.org/2000/svg" width="285" viewBox="0 0 285 205">
+<circle cx="34.0" cy="40.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="34.0" cy="180.0" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<text x="22.0" y="44.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">+</text>
+<text x="22.0" y="184.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="38.0" y1="40.0" x2="240.0" y2="40.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="38.0" y1="180.0" x2="240.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="140.0" cy="40.0" r="3" fill="currentColor"/>
+<circle cx="140.0" cy="180.0" r="3" fill="currentColor"/>
+<polyline points="140.0,40.0 140.0,58.8 135.0,61.9 145.0,68.1 135.0,74.4 145.0,80.6 135.0,86.9 145.0,93.1 140.0,96.2 140.0,115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="153.0" y="81.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R</text>
+<line x1="140.0" y1="115.0" x2="140.0" y2="132.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="132.0" x2="140.0" y2="134.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="129.0" y1="134.0" x2="151.0" y2="134.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="129.0" y1="142.0" x2="151.0" y2="142.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="140.0" y1="142.0" x2="140.0" y2="144.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="140.0" y1="144.0" x2="140.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="158.0" y="143.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">C</text>
+<polyline points="240.0,40.0 240.0,58.8 235.0,61.9 245.0,68.1 235.0,74.4 245.0,80.6 235.0,86.9 245.0,93.1 240.0,96.2 240.0,115.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="253.0" y="81.5" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R</text>
+<line x1="240.0" y1="115.0" x2="240.0" y2="132.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="240.0" y1="132.0" x2="240.0" y2="134.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="229.0" y1="134.0" x2="251.0" y2="134.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="229.0" y1="142.0" x2="251.0" y2="142.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="240.0" y1="142.0" x2="240.0" y2="144.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="240.0" y1="144.0" x2="240.0" y2="180.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="258.0" y="143.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">C</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-first-order');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -42149,6 +42253,8 @@ Option **(D)**.
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In a given circuit in Fig. 4, the value of $R$ that will give critical damping is (Figure in words: a 100 V source, a switch closed at $t = 0$, a 4 F...', 'In a given circuit in Fig. 4, the value of $R$ that will give critical damping is
 
+![100 V, switch, 4 F, 1 H and R in series](fig:q-eiped2024-37)
+
 *(Figure in words: a 100 V source, a switch closed at $t = 0$, a 4 F capacitor, a 1 H inductor and a resistor $R$, all in series.)*
 ', '**Answer: (B) 1 Ω.**
 
@@ -42175,6 +42281,8 @@ $2\sqrt{\dfrac14} = 2\times0.5 = 1\ \Omega$. Option **(B)**.
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'eiped-2024-37', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In a given circuit in Fig. 4, the value of $R$ that will give critical damping is (Figure in words: a 100 V source, a switch closed at $t = 0$, a 4 F...'), stem_md = 'In a given circuit in Fig. 4, the value of $R$ that will give critical damping is
+
+![100 V, switch, 4 F, 1 H and R in series](fig:q-eiped2024-37)
 
 *(Figure in words: a 100 V source, a switch closed at $t = 0$, a 4 F capacitor, a 1 H inductor and a resistor $R$, all in series.)*
 ', solution_md = '**Answer: (B) 1 Ω.**
@@ -42209,6 +42317,32 @@ $2\sqrt{\dfrac14} = 2\times0.5 = 1\ \Omega$. Option **(B)**.
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '4 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '10 Ω', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-eiped2024-37', '<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 180">
+<g transform="translate(14,0)">
+<line x1="50.0" y1="45.0" x2="50.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="50" cy="100" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="50.0" y="97.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="50.0" y="109.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="50.0" y1="114.0" x2="50.0" y2="155.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="30.0" y="104.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 V</text>
+<line x1="50.0" y1="45.0" x2="75.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="110.0" cy="45.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="75.0" cy="45.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="107.0" y1="45.0" x2="79.0" y2="33.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="94.0" y="19.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">t = 0</text>
+<line x1="110.0" y1="45.0" x2="156.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="156.0" y1="45.0" x2="158.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="158.0" y1="34.0" x2="158.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="166.0" y1="34.0" x2="166.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="166.0" y1="45.0" x2="168.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="168.0" y1="45.0" x2="210.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="162.0" y="23.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4 F</text>
+<path d="M 210 45 c 1.4 -9, 12.6 -9, 14.0 0 c 1.4 -9, 12.6 -9, 14.0 0 c 1.4 -9, 12.6 -9, 14.0 0 c 1.4 -9, 12.6 -9, 14.0 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="238.0" y="23.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 H</text>
+<line x1="266.0" y1="45.0" x2="320.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="320.0,45.0 320.0,72.5 315.0,77.1 325.0,86.2 315.0,95.4 325.0,104.6 315.0,113.8 325.0,122.9 320.0,127.5 320.0,155.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="333.0" y="104.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R</text>
+<line x1="50.0" y1="155.0" x2="320.0" y2="155.0" stroke="currentColor" stroke-width="1.5"/>
+</g>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec5-second-order');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
@@ -43556,6 +43690,8 @@ A tank gets its water level only after the water has run in. So in a capacitor t
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'NUMERICAL', 'In the circuit shown below, if the frequency $f = 50$ Hz, the current $i(t)$ is (Figure in words: four branches meet at one node. A current of $(3 + j4)$ A...', 'In the circuit shown below, if the frequency $f = 50$ Hz, the current $i(t)$ is
 
+![Four branches with currents at one node](fig:q-uto2025-12)
+
 *(Figure in words: four branches meet at one node. A current of $(3 + j4)$ A leaves the node along one branch, $(2 + j5)$ A enters along another, 2 A enters along a third, and $i(t)$ A leaves along the fourth. The currents are phasors in rms.)*
 ', '**Answer: (C) $1.414\cos(100\pi t + 45°)$ A.**
 
@@ -43591,6 +43727,8 @@ Check frequency first ($2\pi f$), then the sign of the angle. Often this alone d
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'uto-2025-12', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'NUMERICAL', summary = COALESCE(NULLIF(summary, ''), 'In the circuit shown below, if the frequency $f = 50$ Hz, the current $i(t)$ is (Figure in words: four branches meet at one node. A current of $(3 + j4)$ A...'), stem_md = 'In the circuit shown below, if the frequency $f = 50$ Hz, the current $i(t)$ is
+
+![Four branches with currents at one node](fig:q-uto2025-12)
 
 *(Figure in words: four branches meet at one node. A current of $(3 + j4)$ A leaves the node along one branch, $(2 + j5)$ A enters along another, 2 A enters along a third, and $i(t)$ A leaves along the fourth. The currents are phasors in rms.)*
 ', solution_md = '**Answer: (C) $1.414\cos(100\pi t + 45°)$ A.**
@@ -43634,6 +43772,22 @@ Check frequency first ($2\pi f$), then the sign of the angle. Often this alone d
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'C', '$1.414\cos(100\pi t + 45°)$ A', TRUE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   INSERT INTO question_option(question_id, label, body_md, is_correct) VALUES (qid, 'D', '$1.414\cos(100\pi t - 45°)$ A', FALSE) ON CONFLICT (question_id, label) DO UPDATE SET body_md = EXCLUDED.body_md, is_correct = EXCLUDED.is_correct;
   DELETE FROM question_mcq_option WHERE question_id = qid;
+  INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'q-uto2025-12', '<svg xmlns="http://www.w3.org/2000/svg" width="320" viewBox="0 0 320 205">
+<circle cx="160.0" cy="105.0" r="4" fill="currentColor"/>
+<line x1="30.0" y1="105.0" x2="160.0" y2="105.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="60.0" y1="105.0" x2="100.0" y2="105.0" stroke="currentColor" stroke-width="1.3"/><polygon points="100.0,105.0 94.5,107.4 94.5,102.6" fill="currentColor"/>
+<text x="80.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2 + j5 A</text>
+<line x1="160.0" y1="105.0" x2="290.0" y2="105.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="200.0" y1="105.0" x2="246.0" y2="105.0" stroke="currentColor" stroke-width="1.3"/><polygon points="246.0,105.0 240.5,107.4 240.5,102.6" fill="currentColor"/>
+<text x="232.0" y="90.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3 + j4 A</text>
+<line x1="160.0" y1="20.0" x2="160.0" y2="105.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="160.0" y1="34.0" x2="160.0" y2="66.0" stroke="currentColor" stroke-width="1.3"/><polygon points="160.0,66.0 157.6,60.5 162.4,60.5" fill="currentColor"/>
+<text x="172.0" y="54.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">2 A</text>
+<line x1="160.0" y1="105.0" x2="160.0" y2="190.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="160.0" y1="125.0" x2="160.0" y2="168.0" stroke="currentColor" stroke-width="1.3"/><polygon points="160.0,168.0 157.6,162.5 162.4,162.5" fill="currentColor"/>
+<text x="172.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor" font-style="italic">i(t)</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   INSERT INTO figure(question_id, storage_key, svg, sort_order) VALUES (qid, 'sol-uto-2025-12', '<svg xmlns="http://www.w3.org/2000/svg" width="400" viewBox="0 0 400 175">
 <circle cx="200.0" cy="88.0" r="7" fill="#d9822b"/>
 <line x1="70.0" y1="88.0" x2="181.0" y2="88.0" stroke="#2f6bff" stroke-width="2.8"/><polygon points="190.0,88.0 181.0,92.0 181.0,84.0" fill="#2f6bff"/>
@@ -43645,7 +43799,7 @@ Check frequency first ($2\pi f$), then the sign of the angle. Often this alone d
 <text x="275.0" y="72.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">3 + j4 out</text>
 <text x="212.0" y="138.0" font-size="15" text-anchor="start" dominant-baseline="middle" fill="#1f9d55" font-weight="bold">I = 1 + j1 out</text>
 </svg>
-', 1) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+', 2) ON CONFLICT (storage_key) DO UPDATE SET question_id = EXCLUDED.question_id, concept_section_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
   DELETE FROM question_concept WHERE question_id = qid;
   INSERT INTO question_concept(question_id, concept_section_id) SELECT qid, cs.id FROM concept_section cs JOIN topic t ON t.id = cs.topic_id WHERE t.subject_id = subj AND cs.slug = 'main' AND t.slug IN ('ec6-phasors');
   SELECT id INTO subj FROM subject WHERE slug = 'electric-circuits';
