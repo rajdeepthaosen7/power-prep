@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 200">
+<line x1="130.0" y1="74.0" x2="210.0" y2="110.0" stroke="#2f6bff" stroke-width="5"/>
+<line x1="210.0" y1="110.0" x2="370.0" y2="182.0" stroke="#e5484d" stroke-width="5"/>
+<polygon points="210.0,112.0 196.0,138.0 224.0,138.0" stroke="currentColor" fill="currentColor" fill-opacity="0.3" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="60.0" y1="110.0" x2="400.0" y2="110.0" stroke="#9aa0b0" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="130.0" y1="92.0" x2="130.0" y2="82.0" stroke="currentColor" stroke-width="1.2"/><polygon points="130.0,76.0 132.7,82.0 127.3,82.0" fill="currentColor"/><line x1="130.0" y1="92.0" x2="130.0" y2="102.0" stroke="currentColor" stroke-width="1.2"/><polygon points="130.0,108.0 127.3,102.0 132.7,102.0" fill="currentColor"/>
+<line x1="370.0" y1="146.0" x2="370.0" y2="118.0" stroke="currentColor" stroke-width="1.2"/><polygon points="370.0,112.0 372.7,118.0 367.3,118.0" fill="currentColor"/><line x1="370.0" y1="146.0" x2="370.0" y2="174.0" stroke="currentColor" stroke-width="1.2"/><polygon points="370.0,180.0 367.3,174.0 372.7,174.0" fill="currentColor"/>
+<text x="116.0" y="92.0" font-size="14" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="700">v<tspan dy="4" font-size="78%">i</tspan></text>
+<text x="384.0" y="146.0" font-size="14" text-anchor="start" dominant-baseline="middle" fill="#e5484d" font-weight="700">v<tspan dy="4" font-size="78%">o</tspan></text>
+<text x="176.0" y="80.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">R<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="292.0" y="132.0" font-size="14" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">R<tspan dy="4" font-size="78%">f</tspan></text>
+<text x="210.0" y="156.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">virtual ground: 0 V</text>
+<text x="60.0" y="98.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0 V</text>
+</svg>
