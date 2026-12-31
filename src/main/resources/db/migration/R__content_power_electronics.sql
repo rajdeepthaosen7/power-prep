@@ -22991,17 +22991,26 @@ Centre-tap: **2 diodes, 2 V_m**. Bridge: 4 diodes, 1 V_m. Always × √2, since 
 ', '**Answer: (D) 800.**
 
 ### The idea
-For heat the sign does not matter. The full wave has the same rms as the supply.
+A bridge rectifier only turns the negative half-waves upwards. Squaring removes the sign anyway, so the **rms** value stays the same as that of the ac supply. For the heat in a resistor only the rms value counts:
 
-### This question
-$\dfrac{200^2}{50} = 800$ W. Option **(D)**.
+```formula
+$$P = \frac{V_{rms}^2}{R}$$
+```
+
+### This question, step by step
+1. The supply is 200 V. Without another word this is always the **rms** value.
+2. Through the bridge it stays 200 V rms.
+3. $P = \dfrac{200^2}{50} = \dfrac{40\,000}{50} = $ **800 W**, option **(D)**.
 
 ### Why not the others
-- **(B) 648** with the mean 180 V. The great trap.
-- **(A)** a half wave. **(C)** no.
+- **(B) 648** uses the average: $0.9\times200 = 180$ V, $180^2/50 = 648$. This is the main trap. It counts only the dc part. The ripple also heats the resistor. The missing 152 W are the ripple.
+- **(A) 400** takes 200 V as the **peak** value, or thinks of half-wave.
+- **(C) 720** multiplies 180 and 200 V: average times rms.
+
+When is the average right? For a load that takes only the dc part, such as charging a battery or the torque of a motor. For **heat**: rms.
 
 ```remember
-**Resistor + power → rms, never the mean.**
+Heat in a resistor: **rms**. Full-wave rectifying does not change it.
 ```
 ', 'READY', 'NAT', 800, 800, 1, 'UNVERIFIED', 'gate-2022-32', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23009,17 +23018,26 @@ $\dfrac{200^2}{50} = 800$ W. Option **(D)**.
 ', solution_md = '**Answer: (D) 800.**
 
 ### The idea
-For heat the sign does not matter. The full wave has the same rms as the supply.
+A bridge rectifier only turns the negative half-waves upwards. Squaring removes the sign anyway, so the **rms** value stays the same as that of the ac supply. For the heat in a resistor only the rms value counts:
 
-### This question
-$\dfrac{200^2}{50} = 800$ W. Option **(D)**.
+```formula
+$$P = \frac{V_{rms}^2}{R}$$
+```
+
+### This question, step by step
+1. The supply is 200 V. Without another word this is always the **rms** value.
+2. Through the bridge it stays 200 V rms.
+3. $P = \dfrac{200^2}{50} = \dfrac{40\,000}{50} = $ **800 W**, option **(D)**.
 
 ### Why not the others
-- **(B) 648** with the mean 180 V. The great trap.
-- **(A)** a half wave. **(C)** no.
+- **(B) 648** uses the average: $0.9\times200 = 180$ V, $180^2/50 = 648$. This is the main trap. It counts only the dc part. The ripple also heats the resistor. The missing 152 W are the ripple.
+- **(A) 400** takes 200 V as the **peak** value, or thinks of half-wave.
+- **(C) 720** multiplies 180 and 200 V: average times rms.
+
+When is the average right? For a load that takes only the dc part, such as charging a battery or the torque of a motor. For **heat**: rms.
 
 ```remember
-**Resistor + power → rms, never the mean.**
+Heat in a resistor: **rms**. Full-wave rectifying does not change it.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 800, nat_max = 800, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-32', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23249,17 +23267,27 @@ AC side: odd harmonics (50, 150, 250 ...). DC side: even harmonics (0, 100, 200 
 ', '**Answer: (C) 23.**
 
 ### The idea
-With constant load current the source sees ±10 A: a square wave, rms just 10 A. With a resistor it is a sine of the same rms.
+The current taken from the supply looks different in the two cases:
 
-### This question
-$\dfrac{230}{10} = 23\ \Omega$. Option **(C)**.
+- With a **constant current** load it jumps between +10 A and −10 A: a square wave. The rms value of a square wave is its height, 10 A.
+- With a **resistor** the current follows the voltage: a pure sine. Its rms value is $230/R$.
+
+The question asks for the same **rms** value.
+
+### This question, step by step
+1. Square wave: $I_{rms} = 10$ A. (The square of ±10 is always 100.)
+2. Resistor: $\dfrac{230}{R} = 10$.
+3. $R = $ **23 Ω**, option **(C)**.
 
 ### Why not the others
-- **(B) 20.7** $= \dfrac{207}{10}$: with the mean DC voltage. The great trap.
-- **(D)** with the peak. **(A)** half.
+- **(B) 20.7** is $\dfrac{0.9\times230}{10} = \dfrac{207}{10}$: it matches the **average** values on the dc side. This is the main trap.
+- **(D) 32.5** is $\dfrac{325}{10}$: the peak voltage was used.
+- **(A) 11.5** is half of the right value.
+
+Why does the rectifier not disturb? For the supply, a bridge with a resistor behind it looks just like the resistor itself: in the negative half-wave both the voltage and the current turn round.
 
 ```remember
-**The bridge changes signs, not rms values.**
+Square wave: **rms = height**. Bridge + resistor: the supply sees a **sine**.
 ```
 ', 'READY', 'NAT', 23, 23, 1, 'UNVERIFIED', 'gate-2014-s1-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23267,17 +23295,27 @@ $\dfrac{230}{10} = 23\ \Omega$. Option **(C)**.
 ', solution_md = '**Answer: (C) 23.**
 
 ### The idea
-With constant load current the source sees ±10 A: a square wave, rms just 10 A. With a resistor it is a sine of the same rms.
+The current taken from the supply looks different in the two cases:
 
-### This question
-$\dfrac{230}{10} = 23\ \Omega$. Option **(C)**.
+- With a **constant current** load it jumps between +10 A and −10 A: a square wave. The rms value of a square wave is its height, 10 A.
+- With a **resistor** the current follows the voltage: a pure sine. Its rms value is $230/R$.
+
+The question asks for the same **rms** value.
+
+### This question, step by step
+1. Square wave: $I_{rms} = 10$ A. (The square of ±10 is always 100.)
+2. Resistor: $\dfrac{230}{R} = 10$.
+3. $R = $ **23 Ω**, option **(C)**.
 
 ### Why not the others
-- **(B) 20.7** $= \dfrac{207}{10}$: with the mean DC voltage. The great trap.
-- **(D)** with the peak. **(A)** half.
+- **(B) 20.7** is $\dfrac{0.9\times230}{10} = \dfrac{207}{10}$: it matches the **average** values on the dc side. This is the main trap.
+- **(D) 32.5** is $\dfrac{325}{10}$: the peak voltage was used.
+- **(A) 11.5** is half of the right value.
+
+Why does the rectifier not disturb? For the supply, a bridge with a resistor behind it looks just like the resistor itself: in the negative half-wave both the voltage and the current turn round.
 
 ```remember
-**The bridge changes signs, not rms values.**
+Square wave: **rms = height**. Bridge + resistor: the supply sees a **sine**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 23, nat_max = 23, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23309,19 +23347,29 @@ $\dfrac{230}{10} = 23\ \Omega$. Option **(C)**.
 ', '**Answer: (C) 224.17.**
 
 ### The idea
-The coil in the source lets no current jump. So old and new diodes conduct together for a while: overlap μ. Each diode: 180° + μ.
+A real supply has some inductance $L_s$. A coil does not let its current jump. So when the voltage turns round, one diode cannot stop at once and the next one cannot start at once. For a short time **both** conduct. This is the **overlap angle** μ.
+
+So each diode conducts its half-cycle **plus** the overlap: $180^\circ + \mu$. How long is the overlap? During it the whole supply voltage falls on $L_s$ and turns the current from $-I_o$ to $+I_o$. That is a change of $2I_o$:
+
+```formula
+$$\cos\mu = 1 - \frac{2\,\omega L_s\,I_o}{V_m}$$
+```
 
 ### This question, step by step
-1. $\omega L = 3.14\ \Omega$
-2. $\cos\mu = 1-\dfrac{2\cdot3.14\cdot14}{311} = 0.717$: 44.2°
-3. 224.2°. Option **(C)**.
+1. $\omega L_s = 314.16\times0.01 = 3.14$ Ω. $V_m = 220\sqrt2 = 311$ V.
+2. $\cos\mu = 1 - \dfrac{2\times3.14\times14}{311} = 1 - 0.283 = 0.717$.
+3. $\mu = 44.17^\circ$.
+4. Conduction angle: $180 + 44.17 = $ **224.17°**, option **(C)**.
 
 ### Why not the others
-- **(A)** without coil. **(B) 202** half of μ. The great traps.
-- **(D)** no.
+- **(A) 180** is right only without $L_s$. This is the main trap.
+- **(B) 202.08** adds half of the overlap: $44.17/2 = 22.08$. The diode is on during the **whole** overlap.
+- **(D) 245.67** fits no correct step.
+
+If one forgets the 2 (the current turns from − to +, not only from 0), the result is $180 + 30.9$. The factor 2 belongs to the bridge; the half-wave circuit has 1.
 
 ```remember
-**In a bridge the current turns from +I to −I: hence the factor 2.**
+With source inductance each diode conducts **180° + μ**.
 ```
 ', 'READY', 'NAT', 223.5, 225, 3, 'UNVERIFIED', 'gate-2017-1-53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23331,19 +23379,29 @@ The coil in the source lets no current jump. So old and new diodes conduct toget
 ', solution_md = '**Answer: (C) 224.17.**
 
 ### The idea
-The coil in the source lets no current jump. So old and new diodes conduct together for a while: overlap μ. Each diode: 180° + μ.
+A real supply has some inductance $L_s$. A coil does not let its current jump. So when the voltage turns round, one diode cannot stop at once and the next one cannot start at once. For a short time **both** conduct. This is the **overlap angle** μ.
+
+So each diode conducts its half-cycle **plus** the overlap: $180^\circ + \mu$. How long is the overlap? During it the whole supply voltage falls on $L_s$ and turns the current from $-I_o$ to $+I_o$. That is a change of $2I_o$:
+
+```formula
+$$\cos\mu = 1 - \frac{2\,\omega L_s\,I_o}{V_m}$$
+```
 
 ### This question, step by step
-1. $\omega L = 3.14\ \Omega$
-2. $\cos\mu = 1-\dfrac{2\cdot3.14\cdot14}{311} = 0.717$: 44.2°
-3. 224.2°. Option **(C)**.
+1. $\omega L_s = 314.16\times0.01 = 3.14$ Ω. $V_m = 220\sqrt2 = 311$ V.
+2. $\cos\mu = 1 - \dfrac{2\times3.14\times14}{311} = 1 - 0.283 = 0.717$.
+3. $\mu = 44.17^\circ$.
+4. Conduction angle: $180 + 44.17 = $ **224.17°**, option **(C)**.
 
 ### Why not the others
-- **(A)** without coil. **(B) 202** half of μ. The great traps.
-- **(D)** no.
+- **(A) 180** is right only without $L_s$. This is the main trap.
+- **(B) 202.08** adds half of the overlap: $44.17/2 = 22.08$. The diode is on during the **whole** overlap.
+- **(D) 245.67** fits no correct step.
+
+If one forgets the 2 (the current turns from − to +, not only from 0), the result is $180 + 30.9$. The factor 2 belongs to the bridge; the half-wave circuit has 1.
 
 ```remember
-**In a bridge the current turns from +I to −I: hence the factor 2.**
+With source inductance each diode conducts **180° + μ**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 223.5, nat_max = 225, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23419,19 +23477,27 @@ The coil in the source lets no current jump. So old and new diodes conduct toget
 ![Half-wave rectifier with source inductance and freewheeling diode](fig:q-gate2017-2-12)
 
 (In words: an AC source in series with a small inductance feeds diode D$_1$; a freewheeling diode D$_2$ is across the load, and the load is a constant current $I_0$.)
-', '**Answer: (A) both conduct for greater than 180°.**
+', '**Answer: (A) D$_1$ conducts for greater than 180° and D$_2$ conducts for greater than 180°.**
 
 ### The idea
-The coil makes every hand-over slow. While one fades, the other already conducts.
+A real supply has some inductance $L_s$. A coil does not let its current jump. So when the voltage turns round, one diode cannot stop at once and the next one cannot start at once. For a short time **both** conduct. This is the **overlap angle** μ.
 
-### This question
-At 180° D₁ goes on for a while, at 360° D₂ does. Both longer: option **(A)**.
+In this circuit D1 brings the current from the supply, and D2 lets it run in circles when the supply is negative. The total $I_0$ is constant. So what one diode loses, the other gains.
+
+### This question, step by step
+1. At 180° the supply turns negative. D2 begins to take over. But the current of D1 can fall only slowly. So D1 conducts **longer** than 180°.
+2. At 360° the supply turns positive. D1 begins again. But its current can rise only slowly. The rest still flows through D2. So D2 also conducts **longer** than its 180°.
+3. Both conduct more than 180°. Option **(A)**.
+
+### Check
+The two times add up to $360° + $ two overlaps. That is possible, because during the overlap both are on.
 
 ### Why not the others
-**(C)** without coil. **(B)**, **(D)** see only one hand-over. The trap.
+- **(C)** both 180° is right without the inductance. This is the main trap. The text says "small", not "zero".
+- **(B)** and **(D)** see only one of the two hand-overs. But there are two in each period.
 
 ```remember
-**D₁ + D₂ = 360° + two overlaps.**
+Hand-over **twice** in a period: both diodes get longer.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2017-2-12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23440,19 +23506,27 @@ At 180° D₁ goes on for a while, at 360° D₂ does. Both longer: option **(A)
 ![Half-wave rectifier with source inductance and freewheeling diode](fig:q-gate2017-2-12)
 
 (In words: an AC source in series with a small inductance feeds diode D$_1$; a freewheeling diode D$_2$ is across the load, and the load is a constant current $I_0$.)
-', solution_md = '**Answer: (A) both conduct for greater than 180°.**
+', solution_md = '**Answer: (A) D$_1$ conducts for greater than 180° and D$_2$ conducts for greater than 180°.**
 
 ### The idea
-The coil makes every hand-over slow. While one fades, the other already conducts.
+A real supply has some inductance $L_s$. A coil does not let its current jump. So when the voltage turns round, one diode cannot stop at once and the next one cannot start at once. For a short time **both** conduct. This is the **overlap angle** μ.
 
-### This question
-At 180° D₁ goes on for a while, at 360° D₂ does. Both longer: option **(A)**.
+In this circuit D1 brings the current from the supply, and D2 lets it run in circles when the supply is negative. The total $I_0$ is constant. So what one diode loses, the other gains.
+
+### This question, step by step
+1. At 180° the supply turns negative. D2 begins to take over. But the current of D1 can fall only slowly. So D1 conducts **longer** than 180°.
+2. At 360° the supply turns positive. D1 begins again. But its current can rise only slowly. The rest still flows through D2. So D2 also conducts **longer** than its 180°.
+3. Both conduct more than 180°. Option **(A)**.
+
+### Check
+The two times add up to $360° + $ two overlaps. That is possible, because during the overlap both are on.
 
 ### Why not the others
-**(C)** without coil. **(B)**, **(D)** see only one hand-over. The trap.
+- **(C)** both 180° is right without the inductance. This is the main trap. The text says "small", not "zero".
+- **(B)** and **(D)** see only one of the two hand-overs. But there are two in each period.
 
 ```remember
-**D₁ + D₂ = 360° + two overlaps.**
+Hand-over **twice** in a period: both diodes get longer.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23488,17 +23562,27 @@ At 180° D₁ goes on for a while, at 360° D₂ does. Both longer: option **(A)
 ', '**Answer: (C) 32.5.**
 
 ### The idea
-Compare first: coil $314\cdot0.0005 = 0.16\ \Omega$, resistor 10 Ω. The coil hardly counts.
+Before calculating, compare the two parts of the load. How large is the coil at 50 Hz?
 
-### This question
-$\dfrac{325}{10} = 32.5$ A. Option **(C)**.
+```formula
+$$Z = \sqrt{R^2 + (\omega L)^2}$$
+```
+
+If $\omega L$ is much smaller than $R$, forget the coil.
+
+### This question, step by step
+1. $\omega L = 314\times0.0005 = 0.157$ Ω. That is only 1.6% of 10 Ω.
+2. $Z = \sqrt{100 + 0.025} \approx 10.0$ Ω.
+3. The peak voltage is 325 V. The current follows it almost at once (0.9° later).
+4. Peak current: $\dfrac{325}{10} = $ **32.5 A**, option **(C)**.
 
 ### Why not the others
-- **(A) 16.3** halves for *half-wave*. The great trap: the peak stays.
-- **(B)** the rms. **(D)** no.
+- **(A) 16.3** halves it: "half-wave rectifier, so half". This is the main trap. Half-wave means that every second hump is missing. But the hump that comes has its full **height**.
+- **(B) 23.0** is the rms value of the supply, 230 V, over 10 Ω.
+- **(D) 65.0** doubles it. That happens with a pure coil, where the current climbs to $2V_m/\omega L$.
 
 ```remember
-**First compare the sizes, then calculate.**
+Peak current from the **peak** voltage. First ask: is ωL small against R?
 ```
 ', 'READY', 'NAT', 32.3, 32.6, 2, 'UNVERIFIED', 'gate-2026-34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23510,17 +23594,27 @@ $\dfrac{325}{10} = 32.5$ A. Option **(C)**.
 ', solution_md = '**Answer: (C) 32.5.**
 
 ### The idea
-Compare first: coil $314\cdot0.0005 = 0.16\ \Omega$, resistor 10 Ω. The coil hardly counts.
+Before calculating, compare the two parts of the load. How large is the coil at 50 Hz?
 
-### This question
-$\dfrac{325}{10} = 32.5$ A. Option **(C)**.
+```formula
+$$Z = \sqrt{R^2 + (\omega L)^2}$$
+```
+
+If $\omega L$ is much smaller than $R$, forget the coil.
+
+### This question, step by step
+1. $\omega L = 314\times0.0005 = 0.157$ Ω. That is only 1.6% of 10 Ω.
+2. $Z = \sqrt{100 + 0.025} \approx 10.0$ Ω.
+3. The peak voltage is 325 V. The current follows it almost at once (0.9° later).
+4. Peak current: $\dfrac{325}{10} = $ **32.5 A**, option **(C)**.
 
 ### Why not the others
-- **(A) 16.3** halves for *half-wave*. The great trap: the peak stays.
-- **(B)** the rms. **(D)** no.
+- **(A) 16.3** halves it: "half-wave rectifier, so half". This is the main trap. Half-wave means that every second hump is missing. But the hump that comes has its full **height**.
+- **(B) 23.0** is the rms value of the supply, 230 V, over 10 Ω.
+- **(D) 65.0** doubles it. That happens with a pure coil, where the current climbs to $2V_m/\omega L$.
 
 ```remember
-**First compare the sizes, then calculate.**
+Peak current from the **peak** voltage. First ask: is ωL small against R?
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 32.3, nat_max = 32.6, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23725,20 +23819,29 @@ Diode with pure R: 180°. With R and L: between 180° and 360°. With pure **L: 
 ![A source v_s = 10 sin 100πt in series with an ideal diode and an inductor L = (0.1/π) H.](fig:q-gate2009-43)
 
 (The options in the paper are graphs of current against time in ms; they are described in words below.)
-', '**Answer: (C) a smooth wave, zero at 0, 20, 40 ms, peaks at 10 and 30 ms.**
+', '**Answer: (C) A smooth wave that is zero at 0, 20 and 40 ms and peaks at 10 and 30 ms, never going negative.**
 
 ### The idea
-In a pure coil the current grows as long as the voltage is plus, and sinks while it is minus. After one full cycle it is just back at zero. So the diode never blocks.
+A pure coil adds up the voltage: $i = \dfrac1L\displaystyle\int v\,dt$. As long as the voltage is positive, the current **rises**. When the voltage becomes negative, the current **falls**, but it does not become zero at once.
 
-### This question
-$i = 1-\cos\omega t$: option **(C)**.
+```formula
+$$i = \frac{V_m}{\omega L}\,(1 - \cos\omega t)$$
+```
+
+### This question, step by step
+1. From 0 to 10 ms the voltage is positive. The current climbs and is highest at 10 ms.
+2. From 10 to 20 ms the voltage is negative. The current goes down by just as much and reaches zero at 20 ms.
+3. There the next positive half-wave begins. So: smooth, zero at 0, 20, 40 ms, highest at 10 and 30 ms, never negative. Option **(C)**.
+
+With $\omega L = 10$ Ω: $i = 1 - \cos100\pi t$, highest value 2 A. The diode is always on.
 
 ### Why not the others
-- **(D)** a resistor. The great trap.
-- **(A)**, **(B)** sharp corners: a coil makes none.
+- **(D)** half-sine pulses with gaps is the current of a **resistor**. This is the main trap.
+- **(B)** looks like a full-wave rectifier with a resistor, sharp points at zero.
+- **(A)** has twice as many humps, 200 Hz.
 
 ```remember
-**Coil: current follows the area under the voltage.**
+Coil: the current is highest when the voltage goes through **zero**, not at its peak.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-43', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23747,20 +23850,29 @@ $i = 1-\cos\omega t$: option **(C)**.
 ![A source v_s = 10 sin 100πt in series with an ideal diode and an inductor L = (0.1/π) H.](fig:q-gate2009-43)
 
 (The options in the paper are graphs of current against time in ms; they are described in words below.)
-', solution_md = '**Answer: (C) a smooth wave, zero at 0, 20, 40 ms, peaks at 10 and 30 ms.**
+', solution_md = '**Answer: (C) A smooth wave that is zero at 0, 20 and 40 ms and peaks at 10 and 30 ms, never going negative.**
 
 ### The idea
-In a pure coil the current grows as long as the voltage is plus, and sinks while it is minus. After one full cycle it is just back at zero. So the diode never blocks.
+A pure coil adds up the voltage: $i = \dfrac1L\displaystyle\int v\,dt$. As long as the voltage is positive, the current **rises**. When the voltage becomes negative, the current **falls**, but it does not become zero at once.
 
-### This question
-$i = 1-\cos\omega t$: option **(C)**.
+```formula
+$$i = \frac{V_m}{\omega L}\,(1 - \cos\omega t)$$
+```
+
+### This question, step by step
+1. From 0 to 10 ms the voltage is positive. The current climbs and is highest at 10 ms.
+2. From 10 to 20 ms the voltage is negative. The current goes down by just as much and reaches zero at 20 ms.
+3. There the next positive half-wave begins. So: smooth, zero at 0, 20, 40 ms, highest at 10 and 30 ms, never negative. Option **(C)**.
+
+With $\omega L = 10$ Ω: $i = 1 - \cos100\pi t$, highest value 2 A. The diode is always on.
 
 ### Why not the others
-- **(D)** a resistor. The great trap.
-- **(A)**, **(B)** sharp corners: a coil makes none.
+- **(D)** half-sine pulses with gaps is the current of a **resistor**. This is the main trap.
+- **(B)** looks like a full-wave rectifier with a resistor, sharp points at zero.
+- **(A)** has twice as many humps, 200 Hz.
 
 ```remember
-**Coil: current follows the area under the voltage.**
+Coil: the current is highest when the voltage goes through **zero**, not at its peak.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -23920,18 +24032,30 @@ Diode + pure L: the current flows for the full 360° and its peak is **double**.
 ', '**Answer: (C) 17.07.**
 
 ### The idea
-The current gathers area from the moment of closing until the voltage turns negative.
+A coil adds up volt-seconds. The current rises as long as the voltage is positive, so until $\omega t = 180^\circ$. But here we begin later. What was missed before the switch closed is lost.
+
+```formula
+$$i = \frac{V_m}{\omega L}\,(\cos\theta_0 - \cos\omega t)$$
+```
+
+$\theta_0$ is the angle at which the switch closes.
 
 ### This question, step by step
-1. 2.5 ms = 45°; $\omega L = 10\ \Omega$
-2. $10\,(\cos45°-\cos180°) = 10\cdot1.707$. Option **(C)**.
+1. $\omega L = 100\pi\times0.03183 = 10$ Ω, so $\dfrac{V_m}{\omega L} = 10$ A.
+2. 2.5 ms of a 20 ms period is an eighth: $\theta_0 = 45^\circ$.
+3. Highest value at 180°: $i = 10\,(\cos45^\circ - \cos180^\circ) = 10\,(0.707 + 1)$.
+4. $= $ **17.07 A**, option **(C)**.
+
+### Check
+At the switching moment: $10(0.707 - 0.707) = 0$ ✓.
 
 ### Why not the others
-- **(D) 20** closed at 0°. The great trap.
-- **(B)** closed at 90°. **(A)** no.
+- **(D) 20.00** is the value for closing at $t = 0$. This is the main trap.
+- **(B) 10.00** is only $V_m/\omega L$, as for steady ac.
+- **(A) 7.07** is $10\cos45^\circ$: the second part was forgotten.
 
 ```remember
-**Later start, less area, less current.**
+Pure coil, diode: peak $= \dfrac{V_m}{\omega L}(1 + \cos\theta_0)$. Early closing: more current.
 ```
 ', 'READY', 'NAT', 16.9, 17.2, 2, 'UNVERIFIED', 'gate-2014-s3-54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -23941,18 +24065,30 @@ The current gathers area from the moment of closing until the voltage turns nega
 ', solution_md = '**Answer: (C) 17.07.**
 
 ### The idea
-The current gathers area from the moment of closing until the voltage turns negative.
+A coil adds up volt-seconds. The current rises as long as the voltage is positive, so until $\omega t = 180^\circ$. But here we begin later. What was missed before the switch closed is lost.
+
+```formula
+$$i = \frac{V_m}{\omega L}\,(\cos\theta_0 - \cos\omega t)$$
+```
+
+$\theta_0$ is the angle at which the switch closes.
 
 ### This question, step by step
-1. 2.5 ms = 45°; $\omega L = 10\ \Omega$
-2. $10\,(\cos45°-\cos180°) = 10\cdot1.707$. Option **(C)**.
+1. $\omega L = 100\pi\times0.03183 = 10$ Ω, so $\dfrac{V_m}{\omega L} = 10$ A.
+2. 2.5 ms of a 20 ms period is an eighth: $\theta_0 = 45^\circ$.
+3. Highest value at 180°: $i = 10\,(\cos45^\circ - \cos180^\circ) = 10\,(0.707 + 1)$.
+4. $= $ **17.07 A**, option **(C)**.
+
+### Check
+At the switching moment: $10(0.707 - 0.707) = 0$ ✓.
 
 ### Why not the others
-- **(D) 20** closed at 0°. The great trap.
-- **(B)** closed at 90°. **(A)** no.
+- **(D) 20.00** is the value for closing at $t = 0$. This is the main trap.
+- **(B) 10.00** is only $V_m/\omega L$, as for steady ac.
+- **(A) 7.07** is $10\cos45^\circ$: the second part was forgotten.
 
 ```remember
-**Later start, less area, less current.**
+Pure coil, diode: peak $= \dfrac{V_m}{\omega L}(1 + \cos\theta_0)$. Early closing: more current.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 16.9, nat_max = 17.2, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24112,19 +24248,27 @@ Battery on a diode: opens at $\sin\theta_1 = E/V_m$, closes at $180° - \theta_1
 ', '**Answer: (B) 1.09.**
 
 ### The idea
-The diode opens only when the sine is above the battery: from 30° to 150°.
+A diode lets current through only when the source is **higher** than the battery. So the diode does not conduct for the whole half-wave. It begins when the sine passes 50 V and ends when it falls below 50 V.
+
+During this time the current is $\dfrac{v_s - V_{dc}}{R}$. For the average we take the area and divide by the **whole** period, $2\pi$.
+
+```formula
+$$I_{avg} = \frac{2V_m\cos\theta_1 - V_{dc}(\pi - 2\theta_1)}{2\pi R} \qquad \sin\theta_1 = \frac{V_{dc}}{V_m}$$
+```
 
 ### This question, step by step
-1. Area of the sine: $2\cdot100\cos30° = 173.2$
-2. Minus battery: $50\cdot\dfrac{2\pi}{3} = 104.7$: 68.5
-3. ÷ $2\pi\cdot10$: 1.09 A. Option **(B)**.
+1. Begin: $\sin\theta_1 = \dfrac{50}{100}$, so $\theta_1 = 30^\circ$. End: 150°.
+2. Conduction: 120° $= 2.094$ rad.
+3. Area: $2\times100\times0.866 - 50\times2.094 = 173.2 - 104.7 = 68.5$.
+4. $I_{avg} = \dfrac{68.5}{2\pi\times10} = $ **1.09 A**, option **(B)**.
 
 ### Why not the others
-- **(C) 2.18** divided by π. The great trap: only one half wave per cycle.
-- **(D)** no battery. **(A)** no.
+- **(D) 3.18** is $\dfrac{100}{\pi\times10}$: the battery was forgotten. This is the main trap.
+- **(C) 2.18** divides by π instead of 2π. That would be a full-wave rectifier.
+- **(A) 0.50** is too low; it is about half of the right value.
 
 ```remember
-**Mean = area above the battery ÷ 2πR.**
+Battery and diode: first the **angle** where the sine passes the battery, then the area.
 ```
 ', 'READY', 'NAT', 1.07, 1.11, 2, 'UNVERIFIED', 'gate-2026-61', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -24134,19 +24278,27 @@ The diode opens only when the sine is above the battery: from 30° to 150°.
 ', solution_md = '**Answer: (B) 1.09.**
 
 ### The idea
-The diode opens only when the sine is above the battery: from 30° to 150°.
+A diode lets current through only when the source is **higher** than the battery. So the diode does not conduct for the whole half-wave. It begins when the sine passes 50 V and ends when it falls below 50 V.
+
+During this time the current is $\dfrac{v_s - V_{dc}}{R}$. For the average we take the area and divide by the **whole** period, $2\pi$.
+
+```formula
+$$I_{avg} = \frac{2V_m\cos\theta_1 - V_{dc}(\pi - 2\theta_1)}{2\pi R} \qquad \sin\theta_1 = \frac{V_{dc}}{V_m}$$
+```
 
 ### This question, step by step
-1. Area of the sine: $2\cdot100\cos30° = 173.2$
-2. Minus battery: $50\cdot\dfrac{2\pi}{3} = 104.7$: 68.5
-3. ÷ $2\pi\cdot10$: 1.09 A. Option **(B)**.
+1. Begin: $\sin\theta_1 = \dfrac{50}{100}$, so $\theta_1 = 30^\circ$. End: 150°.
+2. Conduction: 120° $= 2.094$ rad.
+3. Area: $2\times100\times0.866 - 50\times2.094 = 173.2 - 104.7 = 68.5$.
+4. $I_{avg} = \dfrac{68.5}{2\pi\times10} = $ **1.09 A**, option **(B)**.
 
 ### Why not the others
-- **(C) 2.18** divided by π. The great trap: only one half wave per cycle.
-- **(D)** no battery. **(A)** no.
+- **(D) 3.18** is $\dfrac{100}{\pi\times10}$: the battery was forgotten. This is the main trap.
+- **(C) 2.18** divides by π instead of 2π. That would be a full-wave rectifier.
+- **(A) 0.50** is too low; it is about half of the right value.
 
 ```remember
-**Mean = area above the battery ÷ 2πR.**
+Battery and diode: first the **angle** where the sine passes the battery, then the area.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.07, nat_max = 1.11, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2026-61', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24724,17 +24876,32 @@ Free-wheeling diode: across the load, pointing against the output voltage. Job: 
 ', '**Answer: (A) 69.3.**
 
 ### The idea
-The diode across the load cuts off all negative pieces. Then the mean is $\dfrac{V_m}{2\pi}(1+\cos\alpha)$.
+A **free-wheeling diode** lies across the load, pointing "backwards". As soon as the output voltage tries to become negative, the diode conducts and holds it at zero. The load current then runs in a circle through the diode. So the output can never go below zero.
 
-### This question
-$51.7\,(1+\cos\alpha) = 70$: $\cos\alpha = 0.353$: 69.3°. Option **(A)**.
+```formula
+half-wave with free-wheeling diode: $\displaystyle V_o = \frac{V_m}{2\pi}(1 + \cos\alpha)$
+```
+
+The later one fires, the smaller the piece of the sine that reaches the load.
+
+### This question, step by step
+1. $\dfrac{V_m}{2\pi} = \dfrac{325}{6.283} = 51.73$ V.
+2. $51.73\,(1 + \cos\alpha) = 70$.
+3. $1 + \cos\alpha = 1.353$, so $\cos\alpha = 0.353$.
+4. α = **69.3°**, option **(A)** (official range 69 to 70).
+
+### Check
+At α = 0 the output would be 103 V, at 90° it is 52 V. 70 V lies in between ✓.
 
 ### Why not the others
-- **(D) 110.7** sign. The great trap.
-- **(B)**, **(C)** no.
+- **(D) 110.7** is $180^\circ - 69.3^\circ$: a slip in the sign. This is the main trap. It would give only 33 V.
+- **(C) 90.0** gives 52 V.
+- **(B) 45.0** gives 88 V.
+
+The 10 Ω and 0.05 H are not needed. Because of the diode the output voltage does not depend on the load. **Without** the diode it would: the coil would pull the output below zero for a while, and one would have to know when the current stops.
 
 ```remember
-**With freewheeling diode: (1 + cos α), R and L do not matter.**
+With free-wheeling diode: the load does not matter for $V_o$.
 ```
 ', 'READY', 'NAT', 69, 70, 2, 'OFFICIAL_KEY', 'gate-2014-s1-53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -24744,17 +24911,32 @@ $51.7\,(1+\cos\alpha) = 70$: $\cos\alpha = 0.353$: 69.3°. Option **(A)**.
 ', solution_md = '**Answer: (A) 69.3.**
 
 ### The idea
-The diode across the load cuts off all negative pieces. Then the mean is $\dfrac{V_m}{2\pi}(1+\cos\alpha)$.
+A **free-wheeling diode** lies across the load, pointing "backwards". As soon as the output voltage tries to become negative, the diode conducts and holds it at zero. The load current then runs in a circle through the diode. So the output can never go below zero.
 
-### This question
-$51.7\,(1+\cos\alpha) = 70$: $\cos\alpha = 0.353$: 69.3°. Option **(A)**.
+```formula
+half-wave with free-wheeling diode: $\displaystyle V_o = \frac{V_m}{2\pi}(1 + \cos\alpha)$
+```
+
+The later one fires, the smaller the piece of the sine that reaches the load.
+
+### This question, step by step
+1. $\dfrac{V_m}{2\pi} = \dfrac{325}{6.283} = 51.73$ V.
+2. $51.73\,(1 + \cos\alpha) = 70$.
+3. $1 + \cos\alpha = 1.353$, so $\cos\alpha = 0.353$.
+4. α = **69.3°**, option **(A)** (official range 69 to 70).
+
+### Check
+At α = 0 the output would be 103 V, at 90° it is 52 V. 70 V lies in between ✓.
 
 ### Why not the others
-- **(D) 110.7** sign. The great trap.
-- **(B)**, **(C)** no.
+- **(D) 110.7** is $180^\circ - 69.3^\circ$: a slip in the sign. This is the main trap. It would give only 33 V.
+- **(C) 90.0** gives 52 V.
+- **(B) 45.0** gives 88 V.
+
+The 10 Ω and 0.05 H are not needed. Because of the diode the output voltage does not depend on the load. **Without** the diode it would: the coil would pull the output below zero for a while, and one would have to know when the current stops.
 
 ```remember
-**With freewheeling diode: (1 + cos α), R and L do not matter.**
+With free-wheeling diode: the load does not matter for $V_o$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 69, nat_max = 70, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s1-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24812,16 +24994,27 @@ $51.7\,(1+\cos\alpha) = 70$: $\cos\alpha = 0.353$: 69.3°. Option **(A)**.
 ', '**Answer: (A) 0.**
 
 ### The idea
-A freewheeling diode works only if a **coil** wants to push its current on. A resistor stores nothing: with the voltage the current is gone too.
+A **free-wheeling diode** lies across the load, pointing "backwards". As soon as the output voltage tries to become negative, the diode conducts and holds it at zero. The load current then runs in a circle through the diode. So the output can never go below zero.
 
-### This question
-Only R: D3 never conducts. Option **(A)**.
+```formula
+half-wave with free-wheeling diode: $\displaystyle V_o = \frac{V_m}{2\pi}(1 + \cos\alpha)$
+```
+
+But when does the diode really get a current? Only if the load has a **coil** that wants to push the current on. Here the load is a pure resistor.
+
+### This question, step by step
+1. In a resistor the current is $v_o/R$. It becomes zero at the same moment as the voltage.
+2. At the end of the half-wave nothing is left that could push a current through D3.
+3. The output never tries to become negative.
+4. So D3 never conducts. Its rms current is **0**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** calculate as with a coil. The great trap: all the data tempt one to reckon.
+- **(D) 3.25**, **(C) 2.30** and **(B) 1.15** are results of longer calculations, as if the load were a coil with constant current. This is the main trap: one sees a free-wheeling diode and begins to calculate at once.
+
+The question gives many numbers: 230 V, 10 : 1, two firing angles. None is needed. When that happens, look at the circuit once more. The examiner wants to see whether you understand what the diode is **for**.
 
 ```remember
-**No L, no freewheeling.**
+Free-wheeling diode + pure resistor: the diode has **nothing to do**.
 ```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2017-s2-16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -24831,16 +25024,27 @@ Only R: D3 never conducts. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.**
 
 ### The idea
-A freewheeling diode works only if a **coil** wants to push its current on. A resistor stores nothing: with the voltage the current is gone too.
+A **free-wheeling diode** lies across the load, pointing "backwards". As soon as the output voltage tries to become negative, the diode conducts and holds it at zero. The load current then runs in a circle through the diode. So the output can never go below zero.
 
-### This question
-Only R: D3 never conducts. Option **(A)**.
+```formula
+half-wave with free-wheeling diode: $\displaystyle V_o = \frac{V_m}{2\pi}(1 + \cos\alpha)$
+```
+
+But when does the diode really get a current? Only if the load has a **coil** that wants to push the current on. Here the load is a pure resistor.
+
+### This question, step by step
+1. In a resistor the current is $v_o/R$. It becomes zero at the same moment as the voltage.
+2. At the end of the half-wave nothing is left that could push a current through D3.
+3. The output never tries to become negative.
+4. So D3 never conducts. Its rms current is **0**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** calculate as with a coil. The great trap: all the data tempt one to reckon.
+- **(D) 3.25**, **(C) 2.30** and **(B) 1.15** are results of longer calculations, as if the load were a coil with constant current. This is the main trap: one sees a free-wheeling diode and begins to calculate at once.
+
+The question gives many numbers: 230 V, 10 : 1, two firing angles. None is needed. When that happens, look at the circuit once more. The examiner wants to see whether you understand what the diode is **for**.
 
 ```remember
-**No L, no freewheeling.**
+Free-wheeling diode + pure resistor: the diode has **nothing to do**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-s2-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24870,40 +25074,58 @@ Only R: D3 never conducts. Option **(A)**.
     VALUES (subj, tid, 'THEORY', 'A single phase fully controlled rectifier is supplying a load with an anti-parallel diode as shown in the figure. All switches and diodes are ideal. Which...', 'A single phase fully controlled rectifier is supplying a load with an anti-parallel diode as shown in the figure. All switches and diodes are ideal. Which one of the following is true for instantaneous load voltage and current?
 
 ![A single-phase bridge of four thyristors fed from an ac source; a diode is connected across the bridge output, anti-parallel to the load; load current io flows down through the load, load voltage vo with + at the top.](fig:q-gate2018-03)
-', '**Answer: (C) $v_o \ge 0$ and $i_o \ge 0$.**
+', '**Answer: (C) $v_o \ge 0$ & $i_o \ge 0$.**
 
 ### The idea
-The diode across the load: the output cannot go negative. The thyristors: current only one way.
+Two parts of the circuit each forbid something:
 
-### This question
-Both never negative: option **(C)**.
+- The **thyristors** let current through in one direction only. So the load current can never be negative.
+- The **diode** across the load conducts as soon as the voltage tries to become negative. So the load voltage can never be negative.
+
+### This question, step by step
+1. Diode: $v_o \ge 0$.
+2. Thyristors: $i_o \ge 0$.
+3. Option **(C)**.
+
+In the plane of voltage and current this is the **first quadrant** only. Power can only flow to the load.
 
 ### Why not the others
-- **(D)** the full bridge **without** this diode. The great trap.
-- **(A)**, **(B)** current backwards: impossible.
+- **(D)** $v_o < 0$ and $i_o \ge 0$ is the main trap. It is right for a full converter **without** the diode: above 90° it gives a negative voltage and works as an inverter. The diode takes this possibility away.
+- **(A)** and **(B)** have a negative current. That is never possible with thyristors in this direction.
+
+So a full bridge with such a diode is no better than a half-controlled bridge. But its power factor is better than without the diode.
 
 ```remember
-**With the diode: one quadrant, no power back.**
+Diode across the output: **no negative voltage**. Thyristor: **no negative current**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2018-3', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'A single phase fully controlled rectifier is supplying a load with an anti-parallel diode as shown in the figure. All switches and diodes are ideal. Which...'), stem_md = 'A single phase fully controlled rectifier is supplying a load with an anti-parallel diode as shown in the figure. All switches and diodes are ideal. Which one of the following is true for instantaneous load voltage and current?
 
 ![A single-phase bridge of four thyristors fed from an ac source; a diode is connected across the bridge output, anti-parallel to the load; load current io flows down through the load, load voltage vo with + at the top.](fig:q-gate2018-03)
-', solution_md = '**Answer: (C) $v_o \ge 0$ and $i_o \ge 0$.**
+', solution_md = '**Answer: (C) $v_o \ge 0$ & $i_o \ge 0$.**
 
 ### The idea
-The diode across the load: the output cannot go negative. The thyristors: current only one way.
+Two parts of the circuit each forbid something:
 
-### This question
-Both never negative: option **(C)**.
+- The **thyristors** let current through in one direction only. So the load current can never be negative.
+- The **diode** across the load conducts as soon as the voltage tries to become negative. So the load voltage can never be negative.
+
+### This question, step by step
+1. Diode: $v_o \ge 0$.
+2. Thyristors: $i_o \ge 0$.
+3. Option **(C)**.
+
+In the plane of voltage and current this is the **first quadrant** only. Power can only flow to the load.
 
 ### Why not the others
-- **(D)** the full bridge **without** this diode. The great trap.
-- **(A)**, **(B)** current backwards: impossible.
+- **(D)** $v_o < 0$ and $i_o \ge 0$ is the main trap. It is right for a full converter **without** the diode: above 90° it gives a negative voltage and works as an inverter. The diode takes this possibility away.
+- **(A)** and **(B)** have a negative current. That is never possible with thyristors in this direction.
+
+So a full bridge with such a diode is no better than a half-controlled bridge. But its power factor is better than without the diode.
 
 ```remember
-**With the diode: one quadrant, no power back.**
+Diode across the output: **no negative voltage**. Thyristor: **no negative current**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-3', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -24936,19 +25158,36 @@ Both never negative: option **(C)**.
 ', '**Answer: (A) positive, 96.4°.**
 
 ### The idea
-A coil has no mean voltage. So the mean output covers only battery and resistor.
+A trick used in all these questions: over a full period a **coil has no average voltage**. What it takes while the current grows, it gives back while the current falls. So for average values one can simply forget it:
+
+```formula
+$$V_o = E + I\,R$$
+```
+
+A **free-wheeling diode** lies across the load, pointing "backwards". As soon as the output voltage tries to become negative, the diode conducts and holds it at zero. The load current then runs in a circle through the diode. So the output can never go below zero.
+
+```formula
+half-wave with free-wheeling diode: $\displaystyle V_o = \frac{V_m}{2\pi}(1 + \cos\alpha)$
+```
 
 ### This question, step by step
-1. $20+100\cdot0.2 = 40$ V
-2. $\dfrac{282.8}{2\pi}(1+\cos\alpha) = 40$: $\cos\alpha = -0.111$
-3. 96.4°. Option **(A)**.
+1. Average voltage needed: $E + IR = 20 + 100\times0.2 = 40$ V.
+2. $\dfrac{V_m}{2\pi} = \dfrac{282.8}{6.283} = 45$ V.
+3. $45\,(1 + \cos\alpha) = 40$, so $\cos\alpha = -0.111$.
+4. α = **96.4°**.
+5. A thyristor conducts only when its anode is positive. That is in the **positive** half-cycle. Option **(A)**.
 
 ### Why not the others
-- **(C) 83.6** sign lost. The great trap.
-- **(B)** the thyristor would be reverse biased. **(D)** no.
+- **(C) 83.6°** is $180^\circ - 96.4^\circ$: the minus sign was lost. This is the main trap. A cosine below zero means an angle above 90°.
+- **(B)** the negative half-cycle: there the thyristor is reverse biased.
+- **(D) 66.4°** would give 63 V.
+
+A quick check: at 90° the output is 45 V. We need less, 40 V, so we must fire **later** than 90° ✓.
+
+(This was a question with blanks. The four options are ours. The resistor is blurred in our copy; we read 0.2 Ω.)
 
 ```remember
-**Below half of the highest output → α beyond 90°.**
+Large L: forget it. $V_o = E + IR$, then find α.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1992-2-12', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -24958,19 +25197,36 @@ A coil has no mean voltage. So the mean output covers only battery and resistor.
 ', solution_md = '**Answer: (A) positive, 96.4°.**
 
 ### The idea
-A coil has no mean voltage. So the mean output covers only battery and resistor.
+A trick used in all these questions: over a full period a **coil has no average voltage**. What it takes while the current grows, it gives back while the current falls. So for average values one can simply forget it:
+
+```formula
+$$V_o = E + I\,R$$
+```
+
+A **free-wheeling diode** lies across the load, pointing "backwards". As soon as the output voltage tries to become negative, the diode conducts and holds it at zero. The load current then runs in a circle through the diode. So the output can never go below zero.
+
+```formula
+half-wave with free-wheeling diode: $\displaystyle V_o = \frac{V_m}{2\pi}(1 + \cos\alpha)$
+```
 
 ### This question, step by step
-1. $20+100\cdot0.2 = 40$ V
-2. $\dfrac{282.8}{2\pi}(1+\cos\alpha) = 40$: $\cos\alpha = -0.111$
-3. 96.4°. Option **(A)**.
+1. Average voltage needed: $E + IR = 20 + 100\times0.2 = 40$ V.
+2. $\dfrac{V_m}{2\pi} = \dfrac{282.8}{6.283} = 45$ V.
+3. $45\,(1 + \cos\alpha) = 40$, so $\cos\alpha = -0.111$.
+4. α = **96.4°**.
+5. A thyristor conducts only when its anode is positive. That is in the **positive** half-cycle. Option **(A)**.
 
 ### Why not the others
-- **(C) 83.6** sign lost. The great trap.
-- **(B)** the thyristor would be reverse biased. **(D)** no.
+- **(C) 83.6°** is $180^\circ - 96.4^\circ$: the minus sign was lost. This is the main trap. A cosine below zero means an angle above 90°.
+- **(B)** the negative half-cycle: there the thyristor is reverse biased.
+- **(D) 66.4°** would give 63 V.
+
+A quick check: at 90° the output is 45 V. We need less, 40 V, so we must fire **later** than 90° ✓.
+
+(This was a question with blanks. The four options are ours. The resistor is blurred in our copy; we read 0.2 Ω.)
 
 ```remember
-**Below half of the highest output → α beyond 90°.**
+Large L: forget it. $V_o = E + IR$, then find α.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1992-2-12', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -25369,19 +25625,30 @@ Pulse number × 50: half wave 50, single-phase bridge 100, 3-phase half wave 150
 ', '**Answer: (C) 11.9 A.**
 
 ### The idea
-Gate always on: the thyristors work like diodes. One of the two paths is broken: only every second half wave charges. And only while the supply is above 200 V.
+A constant gate signal fires each SCR as soon as it can conduct. So the SCRs behave like plain diodes. A battery of 200 V stands against the supply. Current flows only while the sine is **above 200 V**.
+
+With SCR 2 broken, one of the two half-waves is lost. So there is only one pulse in each period.
+
+```formula
+$$I_{avg} = \frac{2V_m\cos\theta_1 - E(\pi - 2\theta_1)}{2\pi R} \qquad \sin\theta_1 = \frac{E}{V_m}$$
+```
 
 ### This question, step by step
-1. $\sin^{-1}\dfrac{200}{325} = 37.9°$, up to 142.1°
-2. Area: $2\cdot325\cos37.9°-200\cdot1.817 = 150$
-3. ÷ $2\pi\cdot2$: 11.9 A. Option **(C)**.
+1. $V_m = 325.3$ V. $\sin\theta_1 = \dfrac{200}{325.3}$, so $\theta_1 = 37.9^\circ$.
+2. Conduction from 37.9° to 142.1°: 104.2° $= 1.818$ rad.
+3. Area: $2\times325.3\times0.789 - 200\times1.818 = 513.3 - 363.6 = 149.7$.
+4. $I_{avg} = \dfrac{149.7}{2\pi\times2} = $ **11.9 A**, option **(C)**.
+
+```watchout
+Our copy prints the inner resistance as 0.2 Ω. That gives 119 A and fits no option. With 2 Ω the answer fits. So we have written 2 Ω.
+```
 
 ### Why not the others
-- **(A) 23.8** both paths. The great trap.
-- **(D)** simple mean 207 − 200. **(B)** no.
+- **(A) 23.8 A** is the healthy bridge with both half-waves. This is the main trap.
+- **(B) 15 A** and **(D) 3.54 A** come from wrong limits.
 
 ```remember
-**Half the paths, half the charge.**
+Battery load: conduction only **above E**. One SCR open: **half** the current.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2006-69', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -25391,19 +25658,30 @@ Gate always on: the thyristors work like diodes. One of the two paths is broken:
 ', solution_md = '**Answer: (C) 11.9 A.**
 
 ### The idea
-Gate always on: the thyristors work like diodes. One of the two paths is broken: only every second half wave charges. And only while the supply is above 200 V.
+A constant gate signal fires each SCR as soon as it can conduct. So the SCRs behave like plain diodes. A battery of 200 V stands against the supply. Current flows only while the sine is **above 200 V**.
+
+With SCR 2 broken, one of the two half-waves is lost. So there is only one pulse in each period.
+
+```formula
+$$I_{avg} = \frac{2V_m\cos\theta_1 - E(\pi - 2\theta_1)}{2\pi R} \qquad \sin\theta_1 = \frac{E}{V_m}$$
+```
 
 ### This question, step by step
-1. $\sin^{-1}\dfrac{200}{325} = 37.9°$, up to 142.1°
-2. Area: $2\cdot325\cos37.9°-200\cdot1.817 = 150$
-3. ÷ $2\pi\cdot2$: 11.9 A. Option **(C)**.
+1. $V_m = 325.3$ V. $\sin\theta_1 = \dfrac{200}{325.3}$, so $\theta_1 = 37.9^\circ$.
+2. Conduction from 37.9° to 142.1°: 104.2° $= 1.818$ rad.
+3. Area: $2\times325.3\times0.789 - 200\times1.818 = 513.3 - 363.6 = 149.7$.
+4. $I_{avg} = \dfrac{149.7}{2\pi\times2} = $ **11.9 A**, option **(C)**.
+
+```watchout
+Our copy prints the inner resistance as 0.2 Ω. That gives 119 A and fits no option. With 2 Ω the answer fits. So we have written 2 Ω.
+```
 
 ### Why not the others
-- **(A) 23.8** both paths. The great trap.
-- **(D)** simple mean 207 − 200. **(B)** no.
+- **(A) 23.8 A** is the healthy bridge with both half-waves. This is the main trap.
+- **(B) 15 A** and **(D) 3.54 A** come from wrong limits.
 
 ```remember
-**Half the paths, half the charge.**
+Battery load: conduction only **above E**. One SCR open: **half** the current.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2006-69', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -25954,19 +26232,25 @@ In its plus half it feeds the load as a diode would: whole half wave from 0. In 
 ', '**Answer: (A) 61.5.**
 
 ### The idea
-Only **one** device is a thyristor. The plus half starts late, the minus half comes whole.
+Only **one** of the four devices is a thyristor. The others are diodes, which conduct by themselves. So the two half-waves are different:
+
+- Positive half: the way goes through T1 and D2. It must wait for the firing, 30°.
+- Negative half: the way goes through D3 and D4. No waiting, the whole half-wave passes.
 
 ### This question, step by step
-1. Plus: $100(1+\cos30°) = 186.6$
-2. Minus: 200
-3. Sum ÷ 2π: 61.5 V. Option **(A)**.
+1. Positive half: from 30° to 180°, area $V_m(1 + \cos30^\circ) = 100\times1.866 = 186.6$.
+2. Negative half: full, area $2V_m = 200$.
+3. Sum over the whole period of $2\pi$: $V_o = \dfrac{386.6}{6.283} = $ **61.5 V**, option **(A)** (official range 61 to 62).
 
 ### Why not the others
-- **(B) 59.4** both halves delayed. The great trap.
-- **(D) 63.7** none delayed. **(C)** one half only.
+- **(B) 59.4** treats both halves as controlled: $\dfrac{100}{\pi}(1 + \cos30^\circ)$. This is the main trap: "a bridge with α = 30°".
+- **(D) 63.7** treats both as uncontrolled: $\dfrac{200}{\pi}$.
+- **(C) 31.8** is one single full half-wave: $\dfrac{100}{\pi}$.
+
+The right value lies just in the middle between (B) and (D) ✓. One half of each.
 
 ```remember
-**One thyristor, three diodes: (3 + cos α) · V_m/2π.**
+Mixed bridge: go through **each half-wave** by itself. Formula: $\dfrac{V_m}{2\pi}(3 + \cos\alpha)$.
 ```
 ', 'READY', 'NAT', 61, 62, 2, 'OFFICIAL_KEY', 'gate-2015-s2-43', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -25976,19 +26260,25 @@ Only **one** device is a thyristor. The plus half starts late, the minus half co
 ', solution_md = '**Answer: (A) 61.5.**
 
 ### The idea
-Only **one** device is a thyristor. The plus half starts late, the minus half comes whole.
+Only **one** of the four devices is a thyristor. The others are diodes, which conduct by themselves. So the two half-waves are different:
+
+- Positive half: the way goes through T1 and D2. It must wait for the firing, 30°.
+- Negative half: the way goes through D3 and D4. No waiting, the whole half-wave passes.
 
 ### This question, step by step
-1. Plus: $100(1+\cos30°) = 186.6$
-2. Minus: 200
-3. Sum ÷ 2π: 61.5 V. Option **(A)**.
+1. Positive half: from 30° to 180°, area $V_m(1 + \cos30^\circ) = 100\times1.866 = 186.6$.
+2. Negative half: full, area $2V_m = 200$.
+3. Sum over the whole period of $2\pi$: $V_o = \dfrac{386.6}{6.283} = $ **61.5 V**, option **(A)** (official range 61 to 62).
 
 ### Why not the others
-- **(B) 59.4** both halves delayed. The great trap.
-- **(D) 63.7** none delayed. **(C)** one half only.
+- **(B) 59.4** treats both halves as controlled: $\dfrac{100}{\pi}(1 + \cos30^\circ)$. This is the main trap: "a bridge with α = 30°".
+- **(D) 63.7** treats both as uncontrolled: $\dfrac{200}{\pi}$.
+- **(C) 31.8** is one single full half-wave: $\dfrac{100}{\pi}$.
+
+The right value lies just in the middle between (B) and (D) ✓. One half of each.
 
 ```remember
-**One thyristor, three diodes: (3 + cos α) · V_m/2π.**
+Mixed bridge: go through **each half-wave** by itself. Formula: $\dfrac{V_m}{2\pi}(3 + \cos\alpha)$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 61, nat_max = 62, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-43', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26059,18 +26349,31 @@ Only **one** device is a thyristor. The plus half starts late, the minus half co
 ', '**Answer: (A) 90.00.**
 
 ### The idea
-Battery power gives the current, the current gives the voltage, the voltage gives the angle.
+A trick used in all these questions: over a full period a **coil has no average voltage**. What it takes while the current grows, it gives back while the current falls. So for average values one can simply forget it:
+
+```formula
+$$V_o = E + I\,R$$
+```
+
+Go backwards from the end: from the battery power to the current, then to the voltage, then to the angle.
 
 ### This question, step by step
-1. $\dfrac{1600}{80} = 20$ A
-2. $80+20\cdot2 = 120$ V
-3. $40(3+\cos\alpha) = 120$: $\cos\alpha = 0$: 90°. Option **(A)**.
+1. Battery: $I = \dfrac{1600}{80} = 20$ A.
+2. Output voltage: $80 + 20\times2 = 120$ V.
+3. $\dfrac{V_m}{2\pi} = \dfrac{80\pi}{2\pi} = 40$. So $40\,(3 + \cos\alpha) = 120$.
+4. $3 + \cos\alpha = 3$, so $\cos\alpha = 0$.
+5. α = **90°**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** give 140, 100, 148 V. The trap: forgetting the 40 V on the resistor.
+- **(B) 60** gives 140 V, 30 A and 2400 W.
+- **(C) 120** gives 100 V, 10 A and 800 W.
+- **(D) 45** gives 148 V.
+- The main trap is to forget the resistor: with $V_o = 80$ V one gets $\cos\alpha = -1$, 180°. Then no current could flow at all.
+
+The factor $(3 + \cos\alpha)$ shows that this is a bridge with one thyristor and three diodes. But the formula is given, so one need not know that. The coil of 10 mH only smooths the current.
 
 ```remember
-**In steady state a coil has no mean voltage.**
+Power → **I** → **V_o** → α. Always in this order.
 ```
 ', 'READY', 'NAT', 90, 90, 2, 'OFFICIAL_KEY', 'gate-2018-49', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26080,18 +26383,31 @@ Battery power gives the current, the current gives the voltage, the voltage give
 ', solution_md = '**Answer: (A) 90.00.**
 
 ### The idea
-Battery power gives the current, the current gives the voltage, the voltage gives the angle.
+A trick used in all these questions: over a full period a **coil has no average voltage**. What it takes while the current grows, it gives back while the current falls. So for average values one can simply forget it:
+
+```formula
+$$V_o = E + I\,R$$
+```
+
+Go backwards from the end: from the battery power to the current, then to the voltage, then to the angle.
 
 ### This question, step by step
-1. $\dfrac{1600}{80} = 20$ A
-2. $80+20\cdot2 = 120$ V
-3. $40(3+\cos\alpha) = 120$: $\cos\alpha = 0$: 90°. Option **(A)**.
+1. Battery: $I = \dfrac{1600}{80} = 20$ A.
+2. Output voltage: $80 + 20\times2 = 120$ V.
+3. $\dfrac{V_m}{2\pi} = \dfrac{80\pi}{2\pi} = 40$. So $40\,(3 + \cos\alpha) = 120$.
+4. $3 + \cos\alpha = 3$, so $\cos\alpha = 0$.
+5. α = **90°**, option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** give 140, 100, 148 V. The trap: forgetting the 40 V on the resistor.
+- **(B) 60** gives 140 V, 30 A and 2400 W.
+- **(C) 120** gives 100 V, 10 A and 800 W.
+- **(D) 45** gives 148 V.
+- The main trap is to forget the resistor: with $V_o = 80$ V one gets $\cos\alpha = -1$, 180°. Then no current could flow at all.
+
+The factor $(3 + \cos\alpha)$ shows that this is a bridge with one thyristor and three diodes. But the formula is given, so one need not know that. The coil of 10 mH only smooths the current.
 
 ```remember
-**In steady state a coil has no mean voltage.**
+Power → **I** → **V_o** → α. Always in this order.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 90, nat_max = 90, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-49', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26278,16 +26594,27 @@ Match them with:
 ', '**Answer: (A) a-R, b-S, c-P, d-T, e-Q.**
 
 ### The idea
-Know the faces. **Stairs E/3, 2E/3:** phase voltage of an inverter. **Blocks of 120° with gaps:** its line voltage. **Dips below zero:** single-phase full converter. **Six small humps:** three-phase bridge. **Ramp up to 2E:** voltage-commutated chopper.
+Each converter has its own "handwriting". Learn the one sign by which you know it:
 
-### This question
-Option **(A)**.
+- **Steps of E/3 and 2E/3**: phase voltage of a star load on an inverter with 180° conduction. Always two loads are parallel and one is in series.
+- **±E with gaps of 60°**: line voltage of the same inverter.
+- **Dips below zero** after each zero crossing: single-phase full converter with a coil.
+- **Six small humps** in a period, close to the top: three-phase diode bridge.
+- **A rise to 2E** just before switching off: voltage-commutated chopper. The capacitor voltage adds to the supply.
+
+### This question, step by step
+1. (a) R. (b) S. (c) P. (d) T. (e) Q.
+2. a-R, b-S, c-P, d-T, e-Q: option **(A)**.
 
 ### Why not the others
-**(B)**, **(D)** exchange a and b: the great trap: stairs = phase, blocks = line. **(C)** c and d.
+- **(B)** exchanges phase and line voltage. This is the main trap. The steps of thirds can only come from a **divided** voltage, so a phase of a star.
+- **(C)** exchanges the two rectifiers. Six humps mean three phases.
+- **(D)** mixes up the chopper with a rectifier. (e) never goes below zero and repeats with its own period T.
+
+(The paper gave no options. These four are ours.)
 
 ```remember
-**Three-phase, 180° conduction: phase voltage has steps.**
+Thirds: **phase**. Full E with gaps: **line**. Six humps: three-phase. 2E: commutation.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1995-3-5', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26305,16 +26632,27 @@ Match them with:
 ', solution_md = '**Answer: (A) a-R, b-S, c-P, d-T, e-Q.**
 
 ### The idea
-Know the faces. **Stairs E/3, 2E/3:** phase voltage of an inverter. **Blocks of 120° with gaps:** its line voltage. **Dips below zero:** single-phase full converter. **Six small humps:** three-phase bridge. **Ramp up to 2E:** voltage-commutated chopper.
+Each converter has its own "handwriting". Learn the one sign by which you know it:
 
-### This question
-Option **(A)**.
+- **Steps of E/3 and 2E/3**: phase voltage of a star load on an inverter with 180° conduction. Always two loads are parallel and one is in series.
+- **±E with gaps of 60°**: line voltage of the same inverter.
+- **Dips below zero** after each zero crossing: single-phase full converter with a coil.
+- **Six small humps** in a period, close to the top: three-phase diode bridge.
+- **A rise to 2E** just before switching off: voltage-commutated chopper. The capacitor voltage adds to the supply.
+
+### This question, step by step
+1. (a) R. (b) S. (c) P. (d) T. (e) Q.
+2. a-R, b-S, c-P, d-T, e-Q: option **(A)**.
 
 ### Why not the others
-**(B)**, **(D)** exchange a and b: the great trap: stairs = phase, blocks = line. **(C)** c and d.
+- **(B)** exchanges phase and line voltage. This is the main trap. The steps of thirds can only come from a **divided** voltage, so a phase of a star.
+- **(C)** exchanges the two rectifiers. Six humps mean three phases.
+- **(D)** mixes up the chopper with a rectifier. (e) never goes below zero and repeats with its own period T.
+
+(The paper gave no options. These four are ours.)
 
 ```remember
-**Three-phase, 180° conduction: phase voltage has steps.**
+Thirds: **phase**. Full E with gaps: **line**. Six humps: three-phase. 2E: commutation.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1995-3-5', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26388,17 +26726,24 @@ Option **(A)**.
 ', '**Answer: (A) 0.5.**
 
 ### The idea
-The output consists of 60° pieces of a sine. Without delay from 60° to 120°. With 30° delay from 90° to 150°.
+The output of a three-phase bridge is made of small pieces of the line voltages, each 60° long. Without delay each piece lies around the top of the sine, from 60° to 120°. With a delay α all pieces begin and end later, by α.
 
-### This question
-Highest $\sin90° = 1$, lowest $\sin150° = 0.5$: ripple 0.5. Option **(A)**.
+### This question, step by step
+1. With α = 30° the piece goes from 90° to 150°.
+2. Highest value: at 90°, $V_{ml}$.
+3. Lowest value: at 150°, $V_{ml}\sin150^\circ = 0.5\,V_{ml}$.
+4. Ripple from top to bottom: $1 - 0.5 = 0.5$.
+5. Divided by the peak: **0.5**, option **(A)**.
 
 ### Why not the others
-- **(C) 0.134** without delay. The great trap.
-- **(B)**, **(D)** no.
+- **(C)** $1 - \dfrac{\sqrt3}{2} = 0.134$ is right for α = **0**: from 60° over 90° to 120°. This is the main trap.
+- **(B)** $\dfrac{\sqrt3}{2}$ is the lowest value at α = 0.
+- **(D)** has no base.
+
+Delay makes the output lower **and** rougher: the ripple grows from 13% to 50%. That is the price of control, and the reason for a large coil on the dc side.
 
 ```remember
-**Delay makes the ripple larger.**
+Piece from **60° + α to 120° + α**. Look for the top and the bottom in it.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2003-30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26406,17 +26751,24 @@ Highest $\sin90° = 1$, lowest $\sin150° = 0.5$: ripple 0.5. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.5.**
 
 ### The idea
-The output consists of 60° pieces of a sine. Without delay from 60° to 120°. With 30° delay from 90° to 150°.
+The output of a three-phase bridge is made of small pieces of the line voltages, each 60° long. Without delay each piece lies around the top of the sine, from 60° to 120°. With a delay α all pieces begin and end later, by α.
 
-### This question
-Highest $\sin90° = 1$, lowest $\sin150° = 0.5$: ripple 0.5. Option **(A)**.
+### This question, step by step
+1. With α = 30° the piece goes from 90° to 150°.
+2. Highest value: at 90°, $V_{ml}$.
+3. Lowest value: at 150°, $V_{ml}\sin150^\circ = 0.5\,V_{ml}$.
+4. Ripple from top to bottom: $1 - 0.5 = 0.5$.
+5. Divided by the peak: **0.5**, option **(A)**.
 
 ### Why not the others
-- **(C) 0.134** without delay. The great trap.
-- **(B)**, **(D)** no.
+- **(C)** $1 - \dfrac{\sqrt3}{2} = 0.134$ is right for α = **0**: from 60° over 90° to 120°. This is the main trap.
+- **(B)** $\dfrac{\sqrt3}{2}$ is the lowest value at α = 0.
+- **(D)** has no base.
+
+Delay makes the output lower **and** rougher: the ripple grows from 13% to 50%. That is the price of control, and the reason for a large coil on the dc side.
 
 ```remember
-**Delay makes the ripple larger.**
+Piece from **60° + α to 120° + α**. Look for the top and the bottom in it.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2003-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26561,17 +26913,32 @@ On for a fraction $D$ of the time: average = $D \times$ peak, rms = $\sqrt{D} \t
 ', '**Answer: (C) a peak value equal to the dc load current.**
 
 ### The idea
-The line current is made of blocks: $+I_d$ for 120°, nothing, $-I_d$ for 120°, nothing. Never more than $I_d$.
+In a three-phase bridge with a steady load current $I_d$, each supply line carries $+I_d$ for 120°, nothing for 60°, $-I_d$ for 120° and again nothing for 60°.
 
-### This question
-Peak: option **(C)**.
+| | Value |
+|---|---|
+| peak | $I_d$ |
+| rms | $\sqrt{2/3}\,I_d = 0.816\,I_d$ |
+| rms of the fundamental | $0.78\,I_d$ |
+| one thyristor: average, rms | $I_d/3$, $I_d/\sqrt3$ |
+
+### This question, step by step
+Test each statement with the table:
+
+1. (A) rms: $0.816\,I_d$, not $I_d$.
+2. (B) average: the positive and negative blocks are equal. It is **zero**. 
+3. (C) peak: just $I_d$. **True.** Option **(C)**.
+4. (D) fundamental: $0.78\,I_d$.
 
 ### Why not the others
-- **(A)** rms is 0.816. **(D)** fundamental 0.78. The great traps.
-- **(B)** mean: zero.
+- **(A)** is the main trap. It would be right for a **single-phase** bridge: there the current is $\pm I_d$ all the time, without gaps, and the rms value equals the height. In a three-phase bridge the gaps of 60° make it smaller.
+- **(B)** An ac line has no average current. If it had, the transformer would be magnetised in one direction.
+- **(D)** is also below $I_d$.
+
+Why the gaps? Three lines share the work, and always only two are busy: one brings the current, one takes it back.
 
 ```remember
-**Peak 1, rms 0.816, fundamental 0.78.**
+Line current of the bridge: blocks of **±I_d**, 120° wide, 60° pause.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2000-1-18', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26579,17 +26946,32 @@ Peak: option **(C)**.
 ', solution_md = '**Answer: (C) a peak value equal to the dc load current.**
 
 ### The idea
-The line current is made of blocks: $+I_d$ for 120°, nothing, $-I_d$ for 120°, nothing. Never more than $I_d$.
+In a three-phase bridge with a steady load current $I_d$, each supply line carries $+I_d$ for 120°, nothing for 60°, $-I_d$ for 120° and again nothing for 60°.
 
-### This question
-Peak: option **(C)**.
+| | Value |
+|---|---|
+| peak | $I_d$ |
+| rms | $\sqrt{2/3}\,I_d = 0.816\,I_d$ |
+| rms of the fundamental | $0.78\,I_d$ |
+| one thyristor: average, rms | $I_d/3$, $I_d/\sqrt3$ |
+
+### This question, step by step
+Test each statement with the table:
+
+1. (A) rms: $0.816\,I_d$, not $I_d$.
+2. (B) average: the positive and negative blocks are equal. It is **zero**. 
+3. (C) peak: just $I_d$. **True.** Option **(C)**.
+4. (D) fundamental: $0.78\,I_d$.
 
 ### Why not the others
-- **(A)** rms is 0.816. **(D)** fundamental 0.78. The great traps.
-- **(B)** mean: zero.
+- **(A)** is the main trap. It would be right for a **single-phase** bridge: there the current is $\pm I_d$ all the time, without gaps, and the rms value equals the height. In a three-phase bridge the gaps of 60° make it smaller.
+- **(B)** An ac line has no average current. If it had, the transformer would be magnetised in one direction.
+- **(D)** is also below $I_d$.
+
+Why the gaps? Three lines share the work, and always only two are busy: one brings the current, one takes it back.
 
 ```remember
-**Peak 1, rms 0.816, fundamental 0.78.**
+Line current of the bridge: blocks of **±I_d**, 120° wide, 60° pause.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2000-1-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26619,17 +27001,30 @@ Peak: option **(C)**.
 ', '**Answer: (A) 81.65.**
 
 ### The idea
-Blocks of 100 A, two thirds of the time.
+In a three-phase bridge with a steady load current $I_d$, each supply line carries $+I_d$ for 120°, nothing for 60°, $-I_d$ for 120° and again nothing for 60°.
 
-### This question
-$\sqrt{\tfrac23}\cdot100 = 81.65$ A. Option **(A)**.
+| | Value |
+|---|---|
+| peak | $I_d$ |
+| rms | $\sqrt{2/3}\,I_d = 0.816\,I_d$ |
+| rms of the fundamental | $0.78\,I_d$ |
+| one thyristor: average, rms | $I_d/3$, $I_d/\sqrt3$ |
+
+The rms value: take the square, average it over the time, and take the root. The current is there for 240° of 360°, two thirds of the time.
+
+### This question, step by step
+1. $I_{rms} = 100\times\sqrt{\dfrac{240}{360}}$.
+2. $= 100\times0.8165 = $ **81.65 A**, option **(A)** (official range 81 to 82).
 
 ### Why not the others
-- **(B) 57.74** one thyristor. **(C) 77.97** the fundamental. The great traps.
-- **(D)** the peak.
+- **(B) 57.74** is the rms value of **one thyristor**, $\dfrac{100}{\sqrt3}$. This is the main trap. A line feeds two thyristors, one above and one below.
+- **(C) 77.97** is only the fundamental, without the harmonics.
+- **(D) 100.00** forgets the gaps.
+
+The 415 V and 400 V fix the firing angle: $1.35\times415\cos\alpha = 400$, α = 44°. But for the size of the line current this is not needed. The angle only **shifts** the blocks, it does not change their form.
 
 ```remember
-**The 415 V and 400 V are not needed.**
+Line rms: **√(2/3) = 0.816**. Thyristor rms: 1/√3 = 0.577.
 ```
 ', 'READY', 'NAT', 81, 82, 1, 'OFFICIAL_KEY', 'gate-2019-54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26637,17 +27032,30 @@ $\sqrt{\tfrac23}\cdot100 = 81.65$ A. Option **(A)**.
 ', solution_md = '**Answer: (A) 81.65.**
 
 ### The idea
-Blocks of 100 A, two thirds of the time.
+In a three-phase bridge with a steady load current $I_d$, each supply line carries $+I_d$ for 120°, nothing for 60°, $-I_d$ for 120° and again nothing for 60°.
 
-### This question
-$\sqrt{\tfrac23}\cdot100 = 81.65$ A. Option **(A)**.
+| | Value |
+|---|---|
+| peak | $I_d$ |
+| rms | $\sqrt{2/3}\,I_d = 0.816\,I_d$ |
+| rms of the fundamental | $0.78\,I_d$ |
+| one thyristor: average, rms | $I_d/3$, $I_d/\sqrt3$ |
+
+The rms value: take the square, average it over the time, and take the root. The current is there for 240° of 360°, two thirds of the time.
+
+### This question, step by step
+1. $I_{rms} = 100\times\sqrt{\dfrac{240}{360}}$.
+2. $= 100\times0.8165 = $ **81.65 A**, option **(A)** (official range 81 to 82).
 
 ### Why not the others
-- **(B) 57.74** one thyristor. **(C) 77.97** the fundamental. The great traps.
-- **(D)** the peak.
+- **(B) 57.74** is the rms value of **one thyristor**, $\dfrac{100}{\sqrt3}$. This is the main trap. A line feeds two thyristors, one above and one below.
+- **(C) 77.97** is only the fundamental, without the harmonics.
+- **(D) 100.00** forgets the gaps.
+
+The 415 V and 400 V fix the firing angle: $1.35\times415\cos\alpha = 400$, α = 44°. But for the size of the line current this is not needed. The angle only **shifts** the blocks, it does not change their form.
 
 ```remember
-**The 415 V and 400 V are not needed.**
+Line rms: **√(2/3) = 0.816**. Thyristor rms: 1/√3 = 0.577.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 81, nat_max = 82, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26677,19 +27085,25 @@ $\sqrt{\tfrac23}\cdot100 = 81.65$ A. Option **(A)**.
 ', '**Answer: (D) 55°.**
 
 ### The idea
-The bridge works backwards: α beyond 90°. After its duty a thyristor has reverse voltage until the voltage across it turns plus again: 180° − α.
+Above α = 90° the average output voltage of a full converter becomes **negative**. The current still flows in the same direction. Voltage negative, current positive: the power flows backwards, from the dc side to the ac side. The converter works as an **inverter**. For this a source is needed on the dc side, such as a battery or solar cells.
+
+After a thyristor has stopped, it must be **reverse biased** for a while, so that it recovers. In a bridge this time is $180^\circ - \alpha$. In inverter mode α is large, so little time is left.
 
 ### This question, step by step
-1. $350-20\cdot0.5 = 340$ V
-2. $594\cos\alpha = -340$: $\alpha = 125°$
-3. $180-125 = 55°$. Option **(D)**.
+1. The solar cells lose some voltage inside: $350 - 20\times0.5 = 340$ V arrive at the bridge.
+2. So $V_{dc} = -340$ V. Formula: $1.35\times440\times\cos\alpha = -340$.
+3. $\cos\alpha = -0.572$, so α = 125°.
+4. Reverse bias: $180^\circ - 125^\circ = $ **55°**, option **(D)**.
 
 ### Why not the others
-- **(A) 125** is α. The great trap.
-- **(B)**, **(C)** usual numbers of the bridge.
+- **(A) 125°** is α. This is the main trap, one stops a step too early.
+- **(B) 120°** is how long a thyristor **conducts**.
+- **(C) 60°** is what one gets, about, if the 0.5 Ω are forgotten and one rounds: with 350 V it would be 54°.
+
+55° at 50 Hz are 3 ms. That is plenty for a normal thyristor, which needs about 0.1 ms.
 
 ```remember
-**This angle must be long enough for turn-off:** so α never near 180°.
+Reverse bias time: **180° − α**. In inverter mode keep it large enough.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2006-68', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26697,19 +27111,25 @@ The bridge works backwards: α beyond 90°. After its duty a thyristor has rever
 ', solution_md = '**Answer: (D) 55°.**
 
 ### The idea
-The bridge works backwards: α beyond 90°. After its duty a thyristor has reverse voltage until the voltage across it turns plus again: 180° − α.
+Above α = 90° the average output voltage of a full converter becomes **negative**. The current still flows in the same direction. Voltage negative, current positive: the power flows backwards, from the dc side to the ac side. The converter works as an **inverter**. For this a source is needed on the dc side, such as a battery or solar cells.
+
+After a thyristor has stopped, it must be **reverse biased** for a while, so that it recovers. In a bridge this time is $180^\circ - \alpha$. In inverter mode α is large, so little time is left.
 
 ### This question, step by step
-1. $350-20\cdot0.5 = 340$ V
-2. $594\cos\alpha = -340$: $\alpha = 125°$
-3. $180-125 = 55°$. Option **(D)**.
+1. The solar cells lose some voltage inside: $350 - 20\times0.5 = 340$ V arrive at the bridge.
+2. So $V_{dc} = -340$ V. Formula: $1.35\times440\times\cos\alpha = -340$.
+3. $\cos\alpha = -0.572$, so α = 125°.
+4. Reverse bias: $180^\circ - 125^\circ = $ **55°**, option **(D)**.
 
 ### Why not the others
-- **(A) 125** is α. The great trap.
-- **(B)**, **(C)** usual numbers of the bridge.
+- **(A) 125°** is α. This is the main trap, one stops a step too early.
+- **(B) 120°** is how long a thyristor **conducts**.
+- **(C) 60°** is what one gets, about, if the 0.5 Ω are forgotten and one rounds: with 350 V it would be 54°.
+
+55° at 50 Hz are 3 ms. That is plenty for a normal thyristor, which needs about 0.1 ms.
 
 ```remember
-**This angle must be long enough for turn-off:** so α never near 180°.
+Reverse bias time: **180° − α**. In inverter mode keep it large enough.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2006-68', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26745,17 +27165,22 @@ The maximum current through the battery will be
 ', '**Answer: (B) 40 A.**
 
 ### The idea
-Solar energy should go **into** the grid. So the bridge works as an inverter: α from 90° on. At 90° it gives no counter-voltage: the largest current.
+Above α = 90° the average output voltage of a full converter becomes **negative**. The current still flows in the same direction. Voltage negative, current positive: the power flows backwards, from the dc side to the ac side. The converter works as an **inverter**. For this a source is needed on the dc side, such as a battery or solar cells.
 
-### This question
-$\dfrac{400-0}{10} = 40$ A. Option **(B)**.
+The battery drives the current. The bridge stands against it with its negative voltage. The smaller this counter-voltage, the larger the current. When is it smallest? At α = 90°, where it is zero.
+
+### This question, step by step
+1. Bridge voltage: $540\cos\alpha$ (from $1.35\times400$).
+2. Loop: $I = \dfrac{400 + 540\cos\alpha}{10}$.
+3. The plant is to **feed** energy into the network. So $\cos\alpha$ must not be positive: α ≥ 90°.
+4. The largest current is at α = 90°: $I = \dfrac{400}{10} = $ **40 A**, option **(B)**.
 
 ### Why not the others
-- **(D) 94** α = 0: then the bridge **takes** from the grid. The great trap.
-- **(A)** both against each other. **(C)** no.
+- **(D) 94 A** is $\dfrac{400 + 540}{10}$, for α = 0. This is the main trap. Mathematically it is the largest, but then the bridge works as a rectifier: it takes energy **out** of the network, and all of it becomes heat in the choke.
+- **(C) 80 A** and **(A) 14 A** have no fit. (A) is $\dfrac{540 - 400}{10}$: the battery is being charged.
 
 ```remember
-**Read the purpose: feed in → α ≥ 90°.**
+Read what the plant is **for**. Feeding in: α from 90° up. Limit: I = E/R.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2011-54', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26769,17 +27194,22 @@ The maximum current through the battery will be
 ', solution_md = '**Answer: (B) 40 A.**
 
 ### The idea
-Solar energy should go **into** the grid. So the bridge works as an inverter: α from 90° on. At 90° it gives no counter-voltage: the largest current.
+Above α = 90° the average output voltage of a full converter becomes **negative**. The current still flows in the same direction. Voltage negative, current positive: the power flows backwards, from the dc side to the ac side. The converter works as an **inverter**. For this a source is needed on the dc side, such as a battery or solar cells.
 
-### This question
-$\dfrac{400-0}{10} = 40$ A. Option **(B)**.
+The battery drives the current. The bridge stands against it with its negative voltage. The smaller this counter-voltage, the larger the current. When is it smallest? At α = 90°, where it is zero.
+
+### This question, step by step
+1. Bridge voltage: $540\cos\alpha$ (from $1.35\times400$).
+2. Loop: $I = \dfrac{400 + 540\cos\alpha}{10}$.
+3. The plant is to **feed** energy into the network. So $\cos\alpha$ must not be positive: α ≥ 90°.
+4. The largest current is at α = 90°: $I = \dfrac{400}{10} = $ **40 A**, option **(B)**.
 
 ### Why not the others
-- **(D) 94** α = 0: then the bridge **takes** from the grid. The great trap.
-- **(A)** both against each other. **(C)** no.
+- **(D) 94 A** is $\dfrac{400 + 540}{10}$, for α = 0. This is the main trap. Mathematically it is the largest, but then the bridge works as a rectifier: it takes energy **out** of the network, and all of it becomes heat in the choke.
+- **(C) 80 A** and **(A) 14 A** have no fit. (A) is $\dfrac{540 - 400}{10}$: the battery is being charged.
 
 ```remember
-**Read the purpose: feed in → α ≥ 90°.**
+Read what the plant is **for**. Feeding in: α from 90° up. Limit: I = E/R.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2011-54', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26848,17 +27278,31 @@ The kVA rating of the input transformer is
 ', '**Answer: (C) 22.6 kVA.**
 
 ### The idea
-kVA from the line''s **rms** current, and that is 0.816 of the DC current.
+The transformer must be built for the rms current of its windings. So we go from the dc current to the line current, and then to the kVA.
 
-### This question
-$0.816\cdot40 = 32.7$ A; $\sqrt3\cdot400\cdot32.7 = 22.6$ kVA. Option **(C)**.
+In a three-phase bridge with a steady load current $I_d$, each supply line carries $+I_d$ for 120°, nothing for 60°, $-I_d$ for 120° and again nothing for 60°.
+
+| | Value |
+|---|---|
+| peak | $I_d$ |
+| rms | $\sqrt{2/3}\,I_d = 0.816\,I_d$ |
+| rms of the fundamental | $0.78\,I_d$ |
+| one thyristor: average, rms | $I_d/3$, $I_d/\sqrt3$ |
+
+### This question, step by step
+1. Largest dc current, from the first part of the question: 40 A.
+2. Line current: $0.816\times40 = 32.7$ A.
+3. $S = \sqrt3\times400\times32.7 = $ **22.6 kVA**, option **(C)**.
 
 ### Why not the others
-- **(A) 53.2** with 94 A. The great trap.
-- **(D)**, **(B)** no.
+- **(A) 53.2 kVA** uses 94 A. This is the main trap: a mistake in the first part goes on into the second.
+- **(D) 19.6** is about $\sqrt3\times400\times28.3$: 40 divided by √2, as if the current were a sine.
+- **(B) 46.0** has no clear base; it is about twice the right value.
+
+Note that the 22.6 kVA are not all useful. At α = 90° the active power is even zero. The transformer must still carry the current.
 
 ```remember
-**S = 1.05 × largest DC voltage × DC current:** 1.05 · 540 · 40.
+DC current × **0.816** = line current. Then √3 × V × I.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'UNVERIFIED', 'gate-2011-55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26872,17 +27316,31 @@ The kVA rating of the input transformer is
 ', solution_md = '**Answer: (C) 22.6 kVA.**
 
 ### The idea
-kVA from the line''s **rms** current, and that is 0.816 of the DC current.
+The transformer must be built for the rms current of its windings. So we go from the dc current to the line current, and then to the kVA.
 
-### This question
-$0.816\cdot40 = 32.7$ A; $\sqrt3\cdot400\cdot32.7 = 22.6$ kVA. Option **(C)**.
+In a three-phase bridge with a steady load current $I_d$, each supply line carries $+I_d$ for 120°, nothing for 60°, $-I_d$ for 120° and again nothing for 60°.
+
+| | Value |
+|---|---|
+| peak | $I_d$ |
+| rms | $\sqrt{2/3}\,I_d = 0.816\,I_d$ |
+| rms of the fundamental | $0.78\,I_d$ |
+| one thyristor: average, rms | $I_d/3$, $I_d/\sqrt3$ |
+
+### This question, step by step
+1. Largest dc current, from the first part of the question: 40 A.
+2. Line current: $0.816\times40 = 32.7$ A.
+3. $S = \sqrt3\times400\times32.7 = $ **22.6 kVA**, option **(C)**.
 
 ### Why not the others
-- **(A) 53.2** with 94 A. The great trap.
-- **(D)**, **(B)** no.
+- **(A) 53.2 kVA** uses 94 A. This is the main trap: a mistake in the first part goes on into the second.
+- **(D) 19.6** is about $\sqrt3\times400\times28.3$: 40 divided by √2, as if the current were a sine.
+- **(B) 46.0** has no clear base; it is about twice the right value.
+
+Note that the 22.6 kVA are not all useful. At α = 90° the active power is even zero. The transformer must still carry the current.
 
 ```remember
-**S = 1.05 × largest DC voltage × DC current:** 1.05 · 540 · 40.
+DC current × **0.816** = line current. Then √3 × V × I.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'UNVERIFIED', content_key = 'gate-2011-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -26945,17 +27403,30 @@ $0.816\cdot40 = 32.7$ A; $\sqrt3\cdot400\cdot32.7 = 22.6$ kVA. Option **(C)**.
 ', '**Answer: (C) 1200 Hz.**
 
 ### The idea
-Three phases, each gives one hump per cycle: three pulses.
+The **pulse number** says how many humps the output has in one period of the supply. Each hump comes from one conducting device.
 
-### This question
-$3\cdot400 = 1200$. Option **(C)**.
+- Three-phase half-wave: three diodes take turns. **3** pulses.
+- Three-phase bridge: **6** pulses.
+- Single-phase bridge: 2 pulses.
+
+```formula
+ripple frequency = pulse number × supply frequency
+```
+
+### This question, step by step
+1. Half-wave, three-phase: 3 pulses.
+2. The supply has 400 Hz, not 50. (Such a frequency is used in aircraft.)
+3. $3\times400 = $ **1200 Hz**, option **(C)**.
 
 ### Why not the others
-- **(D) 2400** a bridge (six pulses). The great trap.
-- **(A)**, **(B)** one and two pulses.
+- **(D) 2400 Hz** is for the **bridge**. This is the main trap, since the bridge is what one learns most.
+- **(A) 400 Hz** is the supply itself.
+- **(B) 800 Hz** would be a single-phase bridge.
+
+The 100 V are not needed. A high ripple frequency is welcome: the coil and the capacitor for smoothing become smaller. That is why aircraft use 400 Hz: light transformers and filters.
 
 ```remember
-**Ripple = number of pulses × supply frequency.**
+Half-wave **3**, bridge **6**, times the supply frequency.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2004-30', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -26963,17 +27434,30 @@ $3\cdot400 = 1200$. Option **(C)**.
 ', solution_md = '**Answer: (C) 1200 Hz.**
 
 ### The idea
-Three phases, each gives one hump per cycle: three pulses.
+The **pulse number** says how many humps the output has in one period of the supply. Each hump comes from one conducting device.
 
-### This question
-$3\cdot400 = 1200$. Option **(C)**.
+- Three-phase half-wave: three diodes take turns. **3** pulses.
+- Three-phase bridge: **6** pulses.
+- Single-phase bridge: 2 pulses.
+
+```formula
+ripple frequency = pulse number × supply frequency
+```
+
+### This question, step by step
+1. Half-wave, three-phase: 3 pulses.
+2. The supply has 400 Hz, not 50. (Such a frequency is used in aircraft.)
+3. $3\times400 = $ **1200 Hz**, option **(C)**.
 
 ### Why not the others
-- **(D) 2400** a bridge (six pulses). The great trap.
-- **(A)**, **(B)** one and two pulses.
+- **(D) 2400 Hz** is for the **bridge**. This is the main trap, since the bridge is what one learns most.
+- **(A) 400 Hz** is the supply itself.
+- **(B) 800 Hz** would be a single-phase bridge.
+
+The 100 V are not needed. A high ripple frequency is welcome: the coil and the capacitor for smoothing become smaller. That is why aircraft use 400 Hz: light transformers and filters.
 
 ```remember
-**Ripple = number of pulses × supply frequency.**
+Half-wave **3**, bridge **6**, times the supply frequency.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2004-30', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27005,19 +27489,31 @@ $3\cdot400 = 1200$. Option **(C)**.
 ', '**Answer: (A) 35.9.**
 
 ### The idea
-Heat gives the current, current gives the voltage, voltage gives the angle.
+A trick used in all these questions: over a full period a **coil has no average voltage**. What it takes while the current grows, it gives back while the current falls. So for average values one can simply forget it:
+
+```formula
+$$V_o = E + I\,R$$
+```
 
 ### This question, step by step
-1. $I^2 = 64$: 8 A
-2. $500+8 = 508$ V
-3. $\cos\alpha = 3\left(\dfrac{508}{400}-1\right) = 0.81$: 35.9°. Option **(A)**.
+1. Power in the resistor: $I^2\times1 = 64$, so $I = 8$ A.
+2. Output voltage: $500 + 8\times1 = 508$ V.
+3. $400\left(1 + \dfrac{\cos\alpha}{3}\right) = 508$.
+4. $\dfrac{\cos\alpha}{3} = 0.27$, so $\cos\alpha = 0.81$.
+5. α = **35.9°**, option **(A)**.
+
+### Check
+At α = 0 the output would be 533 V. We need 508, a little less ✓.
 
 ### Why not the others
-- **(C) 41.4** forgets the 8 V. The great trap.
-- **(B)**, **(D)** no.
+- **(C) 41.4** is $\cos^{-1}0.75$: that is $V_o = 500$ V, the 8 V on the resistor were forgotten. This is the main trap.
+- **(B) 46.4** goes the wrong way: $500 - 8 = 492$ V gives $\cos\alpha = 0.69$.
+- **(D) 0** would give 33 A.
+
+Notice how sensitive it is: only 8 V decide about 8 A. A small change of α makes a large change of the current, since the resistance is small. In practice a current controller sets α.
 
 ```remember
-**The coil 100 mH only smooths.**
+Drop in the resistor: **add** it to the battery. Then the angle.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2025-48', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27027,19 +27523,31 @@ Heat gives the current, current gives the voltage, voltage gives the angle.
 ', solution_md = '**Answer: (A) 35.9.**
 
 ### The idea
-Heat gives the current, current gives the voltage, voltage gives the angle.
+A trick used in all these questions: over a full period a **coil has no average voltage**. What it takes while the current grows, it gives back while the current falls. So for average values one can simply forget it:
+
+```formula
+$$V_o = E + I\,R$$
+```
 
 ### This question, step by step
-1. $I^2 = 64$: 8 A
-2. $500+8 = 508$ V
-3. $\cos\alpha = 3\left(\dfrac{508}{400}-1\right) = 0.81$: 35.9°. Option **(A)**.
+1. Power in the resistor: $I^2\times1 = 64$, so $I = 8$ A.
+2. Output voltage: $500 + 8\times1 = 508$ V.
+3. $400\left(1 + \dfrac{\cos\alpha}{3}\right) = 508$.
+4. $\dfrac{\cos\alpha}{3} = 0.27$, so $\cos\alpha = 0.81$.
+5. α = **35.9°**, option **(A)**.
+
+### Check
+At α = 0 the output would be 533 V. We need 508, a little less ✓.
 
 ### Why not the others
-- **(C) 41.4** forgets the 8 V. The great trap.
-- **(B)**, **(D)** no.
+- **(C) 41.4** is $\cos^{-1}0.75$: that is $V_o = 500$ V, the 8 V on the resistor were forgotten. This is the main trap.
+- **(B) 46.4** goes the wrong way: $500 - 8 = 492$ V gives $\cos\alpha = 0.69$.
+- **(D) 0** would give 33 A.
+
+Notice how sensitive it is: only 8 V decide about 8 A. A small change of α makes a large change of the current, since the resistance is small. In practice a current controller sets α.
 
 ```remember
-**The coil 100 mH only smooths.**
+Drop in the resistor: **add** it to the battery. Then the angle.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2025-48', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27327,19 +27835,25 @@ Half-wave 3, full 6, semi **3 or 6** (limit: α = 60°). More pulses = smoother 
 ', '**Answer: (A) 4.80.**
 
 ### The idea
-The supply''s coil makes the change of current last a while, and that costs a bit of voltage.
+The cable has an inductance. So the current cannot jump from one pair of thyristors to the other. During the **overlap** μ both pairs conduct, and the output is zero. The output loses a bit of voltage, in proportion to the current.
+
+```formula
+$$\cos(\alpha + \mu) = \cos\alpha - \frac{2\omega L_sI_d}{V_m} \qquad V_o = \frac{2V_m}{\pi}\cos\alpha - \frac{2\omega L_s}{\pi}I_d$$
+```
 
 ### This question, step by step
-1. $\omega L = 0.716\ \Omega$
-2. $146.4 = 10I+0.456I$: 14 A
-3. $\cos(45°+\mu) = 0.707-\dfrac{2\cdot0.716\cdot14}{325} = 0.645$: 49.8°: $\mu = 4.8°$. Option **(A)**.
+1. $\omega L_s = 314.16\times2.28\times10^{-3} = 0.716$ Ω.
+2. Loop: $146.4 - 0.456\,I_d = 10\,I_d$. So $I_d = \dfrac{146.4}{10.456} = 14.0$ A.
+3. $\cos(45^\circ + \mu) = 0.7071 - \dfrac{2\times0.716\times14}{325.3} = 0.6454$.
+4. $45^\circ + \mu = 49.8^\circ$, so μ = **4.80°**, option **(A)** (official range 4.51 to 5.10).
 
 ### Why not the others
-- **(B) 2.4** without the factor 2. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 2.40** forgets the factor 2: the current turns from $-I_d$ to $+I_d$, a change of $2I_d$. This is the main trap.
+- **(C) 9.60** has it twice.
+- **(D) 0.00** ignores the inductance.
 
 ```remember
-**From +I to −I: twice the current must be turned.**
+Single-phase bridge: change of **2I_d**. First the current, then the angle.
 ```
 ', 'READY', 'NAT', 4.51, 5.1, 3, 'OFFICIAL_KEY', 'gate-2020-51', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27347,19 +27861,25 @@ The supply''s coil makes the change of current last a while, and that costs a bi
 ', solution_md = '**Answer: (A) 4.80.**
 
 ### The idea
-The supply''s coil makes the change of current last a while, and that costs a bit of voltage.
+The cable has an inductance. So the current cannot jump from one pair of thyristors to the other. During the **overlap** μ both pairs conduct, and the output is zero. The output loses a bit of voltage, in proportion to the current.
+
+```formula
+$$\cos(\alpha + \mu) = \cos\alpha - \frac{2\omega L_sI_d}{V_m} \qquad V_o = \frac{2V_m}{\pi}\cos\alpha - \frac{2\omega L_s}{\pi}I_d$$
+```
 
 ### This question, step by step
-1. $\omega L = 0.716\ \Omega$
-2. $146.4 = 10I+0.456I$: 14 A
-3. $\cos(45°+\mu) = 0.707-\dfrac{2\cdot0.716\cdot14}{325} = 0.645$: 49.8°: $\mu = 4.8°$. Option **(A)**.
+1. $\omega L_s = 314.16\times2.28\times10^{-3} = 0.716$ Ω.
+2. Loop: $146.4 - 0.456\,I_d = 10\,I_d$. So $I_d = \dfrac{146.4}{10.456} = 14.0$ A.
+3. $\cos(45^\circ + \mu) = 0.7071 - \dfrac{2\times0.716\times14}{325.3} = 0.6454$.
+4. $45^\circ + \mu = 49.8^\circ$, so μ = **4.80°**, option **(A)** (official range 4.51 to 5.10).
 
 ### Why not the others
-- **(B) 2.4** without the factor 2. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 2.40** forgets the factor 2: the current turns from $-I_d$ to $+I_d$, a change of $2I_d$. This is the main trap.
+- **(C) 9.60** has it twice.
+- **(D) 0.00** ignores the inductance.
 
 ```remember
-**From +I to −I: twice the current must be turned.**
+Single-phase bridge: change of **2I_d**. First the current, then the angle.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4.51, nat_max = 5.1, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2020-51', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27604,36 +28124,66 @@ Overlap: single-phase bridge → **zero**, three-phase → **half way**. In both
     INSERT INTO question(subject_id, topic_id, nature, summary, stem_md, solution_md, status, answer_type, nat_min, nat_max,
                          difficulty, answer_status, content_key, origin)
     VALUES (subj, tid, 'THEORY', 'When a line commutated converter operates in the inverter mode', 'When a line commutated converter operates in the inverter mode
-', '**Answer: (C, D) it delivers real power and draws reactive power.**
+', '**Answer: (C), (D).**
 
 ### The idea
-As an inverter it sends real power into the grid. But its current always lags, whatever the angle: so it **always** takes reactive power.
+Above α = 90° the average output voltage of a full converter becomes **negative**. The current still flows in the same direction. Voltage negative, current positive: the power flows backwards, from the dc side to the ac side. The converter works as an **inverter**. For this a source is needed on the dc side, such as a battery or solar cells.
 
-### This question
-**(C)** and **(D)**.
+And the reactive power? The current of a thyristor bridge always comes **later** than the voltage, because a thyristor can only be fired late, never early. A late current means: reactive power is taken from the network. That is the same in both modes.
+
+```formula
+$$P \propto \cos\alpha \qquad Q \propto \sin\alpha$$
+```
+
+### This question, step by step
+1. α between 90° and 180°: $\cos\alpha$ is negative. Active power goes **to** the supply. (C) is true.
+2. $\sin\alpha$ is still positive. Reactive power is **drawn** from the supply. (D) is true.
+3. Answer: **(C) and (D)**.
+
+```watchout
+The answer list in our copy gives only (C). But (D) is true as well, as the sine shows. In this paper more than one option could be right.
+```
 
 ### Why not the others
-**(B)** gives both: the great trap. **(A)** takes both: the rectifier.
+- **(B)** "delivers both" is the main trap. One thinks: everything is turned round in inverter mode. Only the active power is.
+- **(A)** "draws both" describes the rectifier mode.
+
+This is why an HVDC station needs large capacitor banks at **both** ends, at the rectifier and at the inverter.
 
 ```remember
-**Line commutated: P can turn, Q never.** Like an induction generator.
+P changes its direction, **Q never does**: always drawn.
 ```
 ', 'READY', 'MSQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-1993-6-24', 'PYQ') RETURNING id INTO qid;
   ELSE
     UPDATE question SET subject_id = subj, topic_id = tid, nature = 'THEORY', summary = COALESCE(NULLIF(summary, ''), 'When a line commutated converter operates in the inverter mode'), stem_md = 'When a line commutated converter operates in the inverter mode
-', solution_md = '**Answer: (C, D) it delivers real power and draws reactive power.**
+', solution_md = '**Answer: (C), (D).**
 
 ### The idea
-As an inverter it sends real power into the grid. But its current always lags, whatever the angle: so it **always** takes reactive power.
+Above α = 90° the average output voltage of a full converter becomes **negative**. The current still flows in the same direction. Voltage negative, current positive: the power flows backwards, from the dc side to the ac side. The converter works as an **inverter**. For this a source is needed on the dc side, such as a battery or solar cells.
 
-### This question
-**(C)** and **(D)**.
+And the reactive power? The current of a thyristor bridge always comes **later** than the voltage, because a thyristor can only be fired late, never early. A late current means: reactive power is taken from the network. That is the same in both modes.
+
+```formula
+$$P \propto \cos\alpha \qquad Q \propto \sin\alpha$$
+```
+
+### This question, step by step
+1. α between 90° and 180°: $\cos\alpha$ is negative. Active power goes **to** the supply. (C) is true.
+2. $\sin\alpha$ is still positive. Reactive power is **drawn** from the supply. (D) is true.
+3. Answer: **(C) and (D)**.
+
+```watchout
+The answer list in our copy gives only (C). But (D) is true as well, as the sine shows. In this paper more than one option could be right.
+```
 
 ### Why not the others
-**(B)** gives both: the great trap. **(A)** takes both: the rectifier.
+- **(B)** "delivers both" is the main trap. One thinks: everything is turned round in inverter mode. Only the active power is.
+- **(A)** "draws both" describes the rectifier mode.
+
+This is why an HVDC station needs large capacitor banks at **both** ends, at the rectifier and at the inverter.
 
 ```remember
-**Line commutated: P can turn, Q never.** Like an induction generator.
+P changes its direction, **Q never does**: always drawn.
 ```
 ', status = 'READY', answer_type = 'MSQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-1993-6-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27794,18 +28344,28 @@ Circulating = both on = **smooth and fast**, but more loss. The angles always ad
 ', '**Answer: (C) 39°, 141°.**
 
 ### The idea
-Find the voltage the motor needs. One converter gives it as rectifier, the other as inverter: their angles add up to 180°.
+A **dual converter** has two bridges back to back. One can drive the motor, the other can brake it. Both must give the same average voltage, otherwise a large current runs between them. For this their angles must add up to 180°:
+
+```formula
+$$\alpha_1 + \alpha_2 = 180^\circ$$
+```
 
 ### This question, step by step
-1. $E = 204\cdot\dfrac{1000}{1400} = 145.7$; + 20 · 0.4 = 153.7 V
-2. $198\cos\alpha = 153.7$: 39°; other 141°. Option **(C)**.
+1. Back emf at rated speed: $220 - 40\times0.4 = 204$ V.
+2. At 1000 rpm: $204\times\dfrac{1000}{1400} = 145.7$ V.
+3. Half of the torque: half of the current, 20 A. $V = 145.7 + 20\times0.4 = 153.7$ V.
+4. Single-phase bridge: $0.9\times220\cos\alpha_1 = 198\cos\alpha_1 = 153.7$. So $\alpha_1 = 39^\circ$.
+5. $\alpha_2 = 180 - 39 = 141^\circ$. Option **(C)**.
 
 ### Why not the others
-- **(A) 43°** forgets the 8 V drop. The great trap.
-- **(D)**, **(B)** add up to 90°.
+- **(D) 39°, 51°** adds up to 90°. This is the main trap.
+- **(A) 43°, 137°** has the right sum, but forgets the drop of 8 V: $198\cos\alpha = 145.7$ gives 42.6°.
+- **(B)** makes both mistakes.
+
+The second bridge stands at 141°, as an inverter. It is ready to take over at once when the motor has to brake.
 
 ```remember
-**Dual converter: α₁ + α₂ = 180°.**
+Speed → E, torque → I, together **V** → α₁. Partner: **180° − α₁**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-58', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27813,18 +28373,28 @@ Find the voltage the motor needs. One converter gives it as rectifier, the other
 ', solution_md = '**Answer: (C) 39°, 141°.**
 
 ### The idea
-Find the voltage the motor needs. One converter gives it as rectifier, the other as inverter: their angles add up to 180°.
+A **dual converter** has two bridges back to back. One can drive the motor, the other can brake it. Both must give the same average voltage, otherwise a large current runs between them. For this their angles must add up to 180°:
+
+```formula
+$$\alpha_1 + \alpha_2 = 180^\circ$$
+```
 
 ### This question, step by step
-1. $E = 204\cdot\dfrac{1000}{1400} = 145.7$; + 20 · 0.4 = 153.7 V
-2. $198\cos\alpha = 153.7$: 39°; other 141°. Option **(C)**.
+1. Back emf at rated speed: $220 - 40\times0.4 = 204$ V.
+2. At 1000 rpm: $204\times\dfrac{1000}{1400} = 145.7$ V.
+3. Half of the torque: half of the current, 20 A. $V = 145.7 + 20\times0.4 = 153.7$ V.
+4. Single-phase bridge: $0.9\times220\cos\alpha_1 = 198\cos\alpha_1 = 153.7$. So $\alpha_1 = 39^\circ$.
+5. $\alpha_2 = 180 - 39 = 141^\circ$. Option **(C)**.
 
 ### Why not the others
-- **(A) 43°** forgets the 8 V drop. The great trap.
-- **(D)**, **(B)** add up to 90°.
+- **(D) 39°, 51°** adds up to 90°. This is the main trap.
+- **(A) 43°, 137°** has the right sum, but forgets the drop of 8 V: $198\cos\alpha = 145.7$ gives 42.6°.
+- **(B)** makes both mistakes.
+
+The second bridge stands at 141°, as an inverter. It is ready to take over at once when the motor has to brake.
 
 ```remember
-**Dual converter: α₁ + α₂ = 180°.**
+Speed → E, torque → I, together **V** → α₁. Partner: **180° − α₁**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-58', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27858,17 +28428,34 @@ The input power factor, (rounded off to two decimal places), is, _________ lag.
 ', '**Answer: (A) 0.45 lag.**
 
 ### The idea
-Only the fundamental brings power. The harmonics just heat the wires.
+When the current is not a pure sine, two things spoil the power factor:
 
-### This question
-Shape: $\dfrac{10}{\sqrt{100+16+9}} = 0.894$; shift: cos 60° = 0.5; product 0.447. Option **(A)**.
+- **Displacement**: the fundamental of the current comes later than the voltage, by the angle φ₁. Factor $\cos\phi_1$.
+- **Distortion**: the harmonics heat the wires but carry no power. Factor $\dfrac{I_1}{I_{rms}}$.
+
+```formula
+$$\text{PF} = \frac{I_1}{I_{rms}}\times\cos\phi_1$$
+```
+
+Why do the harmonics carry no power? The voltage is a pure sine. A current of three times the frequency is as often against the voltage as with it. Over a full period the sum is zero.
+
+### This question, step by step
+1. Fundamental: peak 10, angle −60°. $\cos60^\circ = 0.5$.
+2. All together: $\sqrt{10^2 + 4^2 + 3^2} = \sqrt{125} = 11.18$. (The √2 of the peak values cancels in the ratio.)
+3. Distortion factor: $\dfrac{10}{11.18} = 0.894$.
+4. PF $= 0.894\times0.5 = $ **0.45** lagging, option **(A)**.
 
 ### Why not the others
-- **(B) 0.50** only shift. **(C) 0.89** only shape. The great traps.
-- **(D)** no.
+- **(B) 0.50** forgets the harmonics. This is the main trap.
+- **(C) 0.89** is the distortion factor alone.
+- **(D) 0.97** has no base.
+
+The angles of the harmonics, 30° and 60°, are not needed at all. They are given to confuse. Also the size of the voltage does not matter.
+
+The power factor can never be better than the displacement factor. So everything above 0.5 falls at once.
 
 ```remember
-**The angles of the harmonics do not matter.**
+Harmonics: only in the **rms** value. Angle: only that of the **fundamental**.
 ```
 ', 'READY', 'NAT', 0.44, 0.46, 2, 'UNVERIFIED', 'gate-2022-33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27880,17 +28467,34 @@ The input power factor, (rounded off to two decimal places), is, _________ lag.
 ', solution_md = '**Answer: (A) 0.45 lag.**
 
 ### The idea
-Only the fundamental brings power. The harmonics just heat the wires.
+When the current is not a pure sine, two things spoil the power factor:
 
-### This question
-Shape: $\dfrac{10}{\sqrt{100+16+9}} = 0.894$; shift: cos 60° = 0.5; product 0.447. Option **(A)**.
+- **Displacement**: the fundamental of the current comes later than the voltage, by the angle φ₁. Factor $\cos\phi_1$.
+- **Distortion**: the harmonics heat the wires but carry no power. Factor $\dfrac{I_1}{I_{rms}}$.
+
+```formula
+$$\text{PF} = \frac{I_1}{I_{rms}}\times\cos\phi_1$$
+```
+
+Why do the harmonics carry no power? The voltage is a pure sine. A current of three times the frequency is as often against the voltage as with it. Over a full period the sum is zero.
+
+### This question, step by step
+1. Fundamental: peak 10, angle −60°. $\cos60^\circ = 0.5$.
+2. All together: $\sqrt{10^2 + 4^2 + 3^2} = \sqrt{125} = 11.18$. (The √2 of the peak values cancels in the ratio.)
+3. Distortion factor: $\dfrac{10}{11.18} = 0.894$.
+4. PF $= 0.894\times0.5 = $ **0.45** lagging, option **(A)**.
 
 ### Why not the others
-- **(B) 0.50** only shift. **(C) 0.89** only shape. The great traps.
-- **(D)** no.
+- **(B) 0.50** forgets the harmonics. This is the main trap.
+- **(C) 0.89** is the distortion factor alone.
+- **(D) 0.97** has no base.
+
+The angles of the harmonics, 30° and 60°, are not needed at all. They are given to confuse. Also the size of the voltage does not matter.
+
+The power factor can never be better than the displacement factor. So everything above 0.5 falls at once.
 
 ```remember
-**The angles of the harmonics do not matter.**
+Harmonics: only in the **rms** value. Angle: only that of the **fundamental**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.44, nat_max = 0.46, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27926,17 +28530,32 @@ where, $\omega = 2\pi\times50$ rad/s. The input power factor of the converter is
 ', '**Answer: (A) 0.845.**
 
 ### The idea
-Shape × shift.
+When the current is not a pure sine, two things spoil the power factor:
 
-### This question
-$\dfrac{10}{\sqrt{105}} = 0.976$; · cos 30° = 0.845. Option **(A)**.
+- **Displacement**: the fundamental of the current comes later than the voltage, by the angle φ₁. Factor $\cos\phi_1$.
+- **Distortion**: the harmonics heat the wires but carry no power. Factor $\dfrac{I_1}{I_{rms}}$.
+
+```formula
+$$\text{PF} = \frac{I_1}{I_{rms}}\times\cos\phi_1$$
+```
+
+### This question, step by step
+1. Displacement: the fundamental lags by $\dfrac\pi6 = 30^\circ$. $\cos30^\circ = 0.866$.
+2. All currents together: $\sqrt{10^2 + 2^2 + 1^2} = \sqrt{105} = 10.247$.
+3. Distortion factor: $\dfrac{10}{10.247} = 0.976$.
+4. PF $= 0.976\times0.866 = $ **0.845**, option **(A)**.
 
 ### Why not the others
-- **(B) 0.867** only the shift. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0.867** is only $\cos30^\circ$. This is the main trap. The harmonics are small here, so the two values lie near each other. That is why the options have three digits.
+- **(C) 0.887** is larger than 0.866. Harmonics can only make it **worse**, never better. So it falls at once.
+- **(D) 1.0** would need no shift and no harmonics.
+
+The last term, $\sin(5\omega t + \ldots)$, has no number in front. That means 1. Do not overlook it.
+
+Without a calculator: $\dfrac{1}{\sqrt{1.05}} \approx 1 - 0.024 = 0.976$ ✓.
 
 ```remember
-**Small harmonics cost little: 2 and 1 against 10.**
+Root of the **sum of the squares** for the whole. Then I₁/I × cos φ₁.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2025-27', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27950,17 +28569,32 @@ where, $\omega = 2\pi\times50$ rad/s. The input power factor of the converter is
 ', solution_md = '**Answer: (A) 0.845.**
 
 ### The idea
-Shape × shift.
+When the current is not a pure sine, two things spoil the power factor:
 
-### This question
-$\dfrac{10}{\sqrt{105}} = 0.976$; · cos 30° = 0.845. Option **(A)**.
+- **Displacement**: the fundamental of the current comes later than the voltage, by the angle φ₁. Factor $\cos\phi_1$.
+- **Distortion**: the harmonics heat the wires but carry no power. Factor $\dfrac{I_1}{I_{rms}}$.
+
+```formula
+$$\text{PF} = \frac{I_1}{I_{rms}}\times\cos\phi_1$$
+```
+
+### This question, step by step
+1. Displacement: the fundamental lags by $\dfrac\pi6 = 30^\circ$. $\cos30^\circ = 0.866$.
+2. All currents together: $\sqrt{10^2 + 2^2 + 1^2} = \sqrt{105} = 10.247$.
+3. Distortion factor: $\dfrac{10}{10.247} = 0.976$.
+4. PF $= 0.976\times0.866 = $ **0.845**, option **(A)**.
 
 ### Why not the others
-- **(B) 0.867** only the shift. The great trap.
-- **(C)**, **(D)** no.
+- **(B) 0.867** is only $\cos30^\circ$. This is the main trap. The harmonics are small here, so the two values lie near each other. That is why the options have three digits.
+- **(C) 0.887** is larger than 0.866. Harmonics can only make it **worse**, never better. So it falls at once.
+- **(D) 1.0** would need no shift and no harmonics.
+
+The last term, $\sin(5\omega t + \ldots)$, has no number in front. That means 1. Do not overlook it.
+
+Without a calculator: $\dfrac{1}{\sqrt{1.05}} \approx 1 - 0.024 = 0.976$ ✓.
 
 ```remember
-**Small harmonics cost little: 2 and 1 against 10.**
+Root of the **sum of the squares** for the whole. Then I₁/I × cos φ₁.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2025-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28430,17 +29064,31 @@ Single-phase **full** converter: $pf = 0.9\cos\alpha$. Three-phase full converte
 ', '**Answer: (A) 0.78.**
 
 ### The idea
-Two losses: the current comes late (cos α), and it is a block, not a sine (0.9).
+The power factor of a rectifier is made of two factors:
 
-### This question
-$0.9\cdot0.866 = 0.78$. Option **(A)**.
+- **Displacement**: the current starts α later than the voltage: $\cos\alpha$.
+- **Distortion**: the current is a square wave, not a sine. Only its fundamental carries power. For a square wave the fundamental is $\dfrac{2\sqrt2}{\pi} = 0.9$ of the rms value.
+
+```formula
+single-phase full bridge: PF $= 0.9\cos\alpha$
+```
+
+### This question, step by step
+1. $\cos30^\circ = 0.866$.
+2. $0.9\times0.866 = $ **0.78**, option **(A)** (official range 0.74 to 0.82).
+
+### Check
+By power: $V_o = 0.9\,V\cos\alpha$, so $P = 0.9\,V I\cos\alpha$. Apparent power: $V I$. Ratio: $0.9\cos\alpha$ ✓.
 
 ### Why not the others
-- **(B)** only late. **(C)** only the shape. The great traps.
-- **(D)** half.
+- **(B) 0.87** is only $\cos30^\circ$. This is the main trap. It is the displacement factor, not the power factor.
+- **(C) 0.90** is only the distortion factor.
+- **(D) 0.45** is the half of 0.9.
+
+A capacitor bank can improve the first factor. The second needs **filters**.
 
 ```remember
-**pf = shape × shift.** Single phase: 0.9 cos α.
+PF = **0.9 cos α** (single-phase), **0.955 cos α** (three-phase).
 ```
 ', 'READY', 'NAT', 0.74, 0.82, 1, 'OFFICIAL_KEY', 'gate-2014-s2-53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28450,17 +29098,31 @@ $0.9\cdot0.866 = 0.78$. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.78.**
 
 ### The idea
-Two losses: the current comes late (cos α), and it is a block, not a sine (0.9).
+The power factor of a rectifier is made of two factors:
 
-### This question
-$0.9\cdot0.866 = 0.78$. Option **(A)**.
+- **Displacement**: the current starts α later than the voltage: $\cos\alpha$.
+- **Distortion**: the current is a square wave, not a sine. Only its fundamental carries power. For a square wave the fundamental is $\dfrac{2\sqrt2}{\pi} = 0.9$ of the rms value.
+
+```formula
+single-phase full bridge: PF $= 0.9\cos\alpha$
+```
+
+### This question, step by step
+1. $\cos30^\circ = 0.866$.
+2. $0.9\times0.866 = $ **0.78**, option **(A)** (official range 0.74 to 0.82).
+
+### Check
+By power: $V_o = 0.9\,V\cos\alpha$, so $P = 0.9\,V I\cos\alpha$. Apparent power: $V I$. Ratio: $0.9\cos\alpha$ ✓.
 
 ### Why not the others
-- **(B)** only late. **(C)** only the shape. The great traps.
-- **(D)** half.
+- **(B) 0.87** is only $\cos30^\circ$. This is the main trap. It is the displacement factor, not the power factor.
+- **(C) 0.90** is only the distortion factor.
+- **(D) 0.45** is the half of 0.9.
+
+A capacitor bank can improve the first factor. The second needs **filters**.
 
 ```remember
-**pf = shape × shift.** Single phase: 0.9 cos α.
+PF = **0.9 cos α** (single-phase), **0.955 cos α** (three-phase).
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.74, nat_max = 0.82, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s2-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28533,17 +29195,35 @@ $0.9\cdot0.866 = 0.78$. Option **(A)**.
 ', '**Answer: (A) 0.78.**
 
 ### The idea
-Power factor = real power ÷ (volts × amperes). No formula needed.
+When the current is not a pure sine, two things spoil the power factor:
 
-### This question
-$\dfrac{180\cdot10}{230\cdot10} = 0.78$. Option **(A)**.
+- **Displacement**: the fundamental of the current comes later than the voltage, by the angle φ₁. Factor $\cos\phi_1$.
+- **Distortion**: the harmonics heat the wires but carry no power. Factor $\dfrac{I_1}{I_{rms}}$.
+
+```formula
+$$\text{PF} = \frac{I_1}{I_{rms}}\times\cos\phi_1$$
+```
+
+But here there is a way without any formula. Power factor is active power ÷ apparent power. The active power can be measured on the dc side, because the converter has no losses.
+
+### This question, step by step
+1. Active power: $180\times10 = 1800$ W.
+2. The supply current is a square wave of ±10 A. Its rms value is its height, 10 A.
+3. Apparent power: $230\times10 = 2300$ VA.
+4. PF $= \dfrac{1800}{2300} = $ **0.78**, option **(A)** (official range 0.75 to 0.80).
+
+### Check
+By formula: $0.9\times230\cos\alpha = 180$, so $\cos\alpha = 0.87$, and $0.9\times0.87 = 0.78$ ✓.
 
 ### Why not the others
-- **(B) 0.87** only the shift (cos 29.6°). The great trap.
-- **(C)** the shape alone. **(D)** no.
+- **(B) 0.87** is $\cos\alpha$, only the displacement factor. This is the main trap.
+- **(C) 0.90** is only the distortion factor.
+- **(D) 0.70** has no base.
+
+For the energy company 0.78 means: the cable carries 10 A, though 7.8 A would be enough for the same power.
 
 ```remember
-**Block of ±10 A: rms 10 A.**
+PF = **P (dc side) ÷ (V × I)** (ac side). No angle needed.
 ```
 ', 'READY', 'NAT', 0.75, 0.8, 2, 'OFFICIAL_KEY', 'gate-2019-55', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28551,17 +29231,35 @@ $\dfrac{180\cdot10}{230\cdot10} = 0.78$. Option **(A)**.
 ', solution_md = '**Answer: (A) 0.78.**
 
 ### The idea
-Power factor = real power ÷ (volts × amperes). No formula needed.
+When the current is not a pure sine, two things spoil the power factor:
 
-### This question
-$\dfrac{180\cdot10}{230\cdot10} = 0.78$. Option **(A)**.
+- **Displacement**: the fundamental of the current comes later than the voltage, by the angle φ₁. Factor $\cos\phi_1$.
+- **Distortion**: the harmonics heat the wires but carry no power. Factor $\dfrac{I_1}{I_{rms}}$.
+
+```formula
+$$\text{PF} = \frac{I_1}{I_{rms}}\times\cos\phi_1$$
+```
+
+But here there is a way without any formula. Power factor is active power ÷ apparent power. The active power can be measured on the dc side, because the converter has no losses.
+
+### This question, step by step
+1. Active power: $180\times10 = 1800$ W.
+2. The supply current is a square wave of ±10 A. Its rms value is its height, 10 A.
+3. Apparent power: $230\times10 = 2300$ VA.
+4. PF $= \dfrac{1800}{2300} = $ **0.78**, option **(A)** (official range 0.75 to 0.80).
+
+### Check
+By formula: $0.9\times230\cos\alpha = 180$, so $\cos\alpha = 0.87$, and $0.9\times0.87 = 0.78$ ✓.
 
 ### Why not the others
-- **(B) 0.87** only the shift (cos 29.6°). The great trap.
-- **(C)** the shape alone. **(D)** no.
+- **(B) 0.87** is $\cos\alpha$, only the displacement factor. This is the main trap.
+- **(C) 0.90** is only the distortion factor.
+- **(D) 0.70** has no base.
+
+For the energy company 0.78 means: the cable carries 10 A, though 7.8 A would be enough for the same power.
 
 ```remember
-**Block of ±10 A: rms 10 A.**
+PF = **P (dc side) ÷ (V × I)** (ac side). No angle needed.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.75, nat_max = 0.8, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2019-55', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28593,17 +29291,28 @@ $\dfrac{180\cdot10}{230\cdot10} = 0.78$. Option **(A)**.
 ', '**Answer: (B) 17.39.**
 
 ### The idea
-The block lasts only 150°. Its middle lies 15° late: so $\cos\dfrac\alpha2$ comes in.
+In a **half-controlled** bridge (semi-converter) the load current runs in a circle through the bridge from the end of each half-wave until the next firing. In this time the supply gives nothing. So the supply current is a block of height $I_d$, from α to 180°, then a gap of α. Its middle lies at $\alpha/2$ behind the middle of the voltage.
 
-### This question
-$0.9\cdot20\cdot\cos15° = 17.39$ A. Option **(B)**.
+```formula
+rms of the fundamental: $\displaystyle I_1 = \frac{2\sqrt2}{\pi}I_d\cos\frac\alpha2$
+```
+
+### This question, step by step
+1. The block begins at 30° and ends at 180°. So α = 30°.
+2. $\dfrac{2\sqrt2}{\pi} = 0.900$.
+3. $I_1 = 0.900\times20\times\cos15^\circ = 18.0\times0.966 = $ **17.39 A**, option **(B)** (official range 16.90 to 17.70).
 
 ### Why not the others
-- **(A) 15.59** with cos 30°. The great trap.
-- **(C) 18.0** without gap. **(D)** the whole rms nearly.
+- **(A) 15.59** uses $\cos30^\circ$ instead of $\cos15^\circ$. This is the main trap: **half** the angle belongs here.
+- **(C) 18.01** forgets the gap: a full square wave.
+- **(D) 19.32** is $20\times0.966$: the factor 0.9 is missing.
+
+Where does the half come from? The gap of 30° is at the beginning of each half-wave. It cuts the block on one side only. So its middle moves by half of this, 15°. And its fundamental becomes a little smaller, also by $\cos15^\circ$.
+
+Therefore the displacement factor of a semi-converter is $\cos\dfrac\alpha2$. It is better than that of a full converter, $\cos\alpha$.
 
 ```remember
-**Half controlled: cos(α/2). Fully controlled: always 0.9 I.**
+Semi-converter: **α/2** in both, size and angle. Full converter: α.
 ```
 ', 'READY', 'NAT', 16.9, 17.7, 2, 'OFFICIAL_KEY', 'gate-2018-23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28613,17 +29322,28 @@ $0.9\cdot20\cdot\cos15° = 17.39$ A. Option **(B)**.
 ', solution_md = '**Answer: (B) 17.39.**
 
 ### The idea
-The block lasts only 150°. Its middle lies 15° late: so $\cos\dfrac\alpha2$ comes in.
+In a **half-controlled** bridge (semi-converter) the load current runs in a circle through the bridge from the end of each half-wave until the next firing. In this time the supply gives nothing. So the supply current is a block of height $I_d$, from α to 180°, then a gap of α. Its middle lies at $\alpha/2$ behind the middle of the voltage.
 
-### This question
-$0.9\cdot20\cdot\cos15° = 17.39$ A. Option **(B)**.
+```formula
+rms of the fundamental: $\displaystyle I_1 = \frac{2\sqrt2}{\pi}I_d\cos\frac\alpha2$
+```
+
+### This question, step by step
+1. The block begins at 30° and ends at 180°. So α = 30°.
+2. $\dfrac{2\sqrt2}{\pi} = 0.900$.
+3. $I_1 = 0.900\times20\times\cos15^\circ = 18.0\times0.966 = $ **17.39 A**, option **(B)** (official range 16.90 to 17.70).
 
 ### Why not the others
-- **(A) 15.59** with cos 30°. The great trap.
-- **(C) 18.0** without gap. **(D)** the whole rms nearly.
+- **(A) 15.59** uses $\cos30^\circ$ instead of $\cos15^\circ$. This is the main trap: **half** the angle belongs here.
+- **(C) 18.01** forgets the gap: a full square wave.
+- **(D) 19.32** is $20\times0.966$: the factor 0.9 is missing.
+
+Where does the half come from? The gap of 30° is at the beginning of each half-wave. It cuts the block on one side only. So its middle moves by half of this, 15°. And its fundamental becomes a little smaller, also by $\cos15^\circ$.
+
+Therefore the displacement factor of a semi-converter is $\cos\dfrac\alpha2$. It is better than that of a full converter, $\cos\alpha$.
 
 ```remember
-**Half controlled: cos(α/2). Fully controlled: always 0.9 I.**
+Semi-converter: **α/2** in both, size and angle. Full converter: α.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 16.9, nat_max = 17.7, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2018-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28679,17 +29399,30 @@ $0.9\cdot20\cdot\cos15° = 17.39$ A. Option **(B)**.
 ', '**Answer: (A) 17.64.**
 
 ### The idea
-Half controlled: block of $180°-\alpha$. Its fundamental: $\dfrac{4I}{\pi}\cos\dfrac\alpha2$ as peak.
+In a **half-controlled** bridge (semi-converter) the load current runs in a circle through the bridge from the end of each half-wave until the next firing. In this time the supply gives nothing. So the supply current is a block of height $I_d$, from α to 180°, then a gap of α. Its middle lies at $\alpha/2$ behind the middle of the voltage.
 
-### This question
-$19.1\cdot\cos22.5° = 17.64$ A. Option **(A)**.
+```formula
+rms of the fundamental: $\displaystyle I_1 = \frac{2\sqrt2}{\pi}I_d\cos\frac\alpha2$
+```
+
+Two thyristors above and two diodes below: this is a semi-converter. The question asks for the **amplitude**, so the peak value and not the rms value. The factor is then $\dfrac4\pi$ instead of $\dfrac{2\sqrt2}{\pi}$.
+
+### This question, step by step
+1. A full square wave of ±15 A has a fundamental with the peak $\dfrac4\pi\times15 = 19.10$ A.
+2. The gap makes it smaller: $\times\cos\dfrac{45^\circ}{2} = 0.9239$.
+3. $19.10\times0.9239 = $ **17.64 A**, option **(A)**.
 
 ### Why not the others
-- **(B) 12.48** the rms. The great trap: *amplitude*.
-- **(D)** without gap. **(C)** cos 45°.
+- **(B) 12.48** is the rms value, $17.64/\sqrt2$. This is the main trap: the word "amplitude" means the peak.
+- **(D) 19.10** forgets the gap.
+- **(C) 13.50** is $19.10\times\cos45^\circ$: the whole angle, not half.
+
+So three traps in one question: rms or peak, gap or no gap, α or α/2. Take them one after the other.
+
+Note that the peak of the fundamental (17.64) is larger than the current itself (15). That is normal for a square wave.
 
 ```remember
-**Amplitude = peak.** ÷ √2 only for rms.
+Square wave: peak of the fundamental **4/π**. Semi-converter: × cos(α/2).
 ```
 ', 'READY', 'NAT', 17.6, 17.7, 2, 'UNVERIFIED', 'gate-2022-59', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28699,17 +29432,30 @@ $19.1\cdot\cos22.5° = 17.64$ A. Option **(A)**.
 ', solution_md = '**Answer: (A) 17.64.**
 
 ### The idea
-Half controlled: block of $180°-\alpha$. Its fundamental: $\dfrac{4I}{\pi}\cos\dfrac\alpha2$ as peak.
+In a **half-controlled** bridge (semi-converter) the load current runs in a circle through the bridge from the end of each half-wave until the next firing. In this time the supply gives nothing. So the supply current is a block of height $I_d$, from α to 180°, then a gap of α. Its middle lies at $\alpha/2$ behind the middle of the voltage.
 
-### This question
-$19.1\cdot\cos22.5° = 17.64$ A. Option **(A)**.
+```formula
+rms of the fundamental: $\displaystyle I_1 = \frac{2\sqrt2}{\pi}I_d\cos\frac\alpha2$
+```
+
+Two thyristors above and two diodes below: this is a semi-converter. The question asks for the **amplitude**, so the peak value and not the rms value. The factor is then $\dfrac4\pi$ instead of $\dfrac{2\sqrt2}{\pi}$.
+
+### This question, step by step
+1. A full square wave of ±15 A has a fundamental with the peak $\dfrac4\pi\times15 = 19.10$ A.
+2. The gap makes it smaller: $\times\cos\dfrac{45^\circ}{2} = 0.9239$.
+3. $19.10\times0.9239 = $ **17.64 A**, option **(A)**.
 
 ### Why not the others
-- **(B) 12.48** the rms. The great trap: *amplitude*.
-- **(D)** without gap. **(C)** cos 45°.
+- **(B) 12.48** is the rms value, $17.64/\sqrt2$. This is the main trap: the word "amplitude" means the peak.
+- **(D) 19.10** forgets the gap.
+- **(C) 13.50** is $19.10\times\cos45^\circ$: the whole angle, not half.
+
+So three traps in one question: rms or peak, gap or no gap, α or α/2. Take them one after the other.
+
+Note that the peak of the fundamental (17.64) is larger than the current itself (15). That is normal for a square wave.
 
 ```remember
-**Amplitude = peak.** ÷ √2 only for rms.
+Square wave: peak of the fundamental **4/π**. Semi-converter: × cos(α/2).
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 17.6, nat_max = 17.7, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2022-59', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28782,17 +29528,31 @@ $19.1\cdot\cos22.5° = 17.64$ A. Option **(A)**.
 ', '**Answer: (A) 0.955.**
 
 ### The idea
-How much of the current is a clean sine? Block of 120° here.
+In a **half-controlled** bridge (semi-converter) the load current runs in a circle through the bridge from the end of each half-wave until the next firing. In this time the supply gives nothing. So the supply current is a block of height $I_d$, from α to 180°, then a gap of α. Its middle lies at $\alpha/2$ behind the middle of the voltage.
 
-### This question
-Fundamental $0.9\cos30° = 0.78$; whole $\sqrt{\dfrac{120}{180}} = 0.816$; ratio 0.955. Option **(A)**.
+```formula
+rms of the fundamental: $\displaystyle I_1 = \frac{2\sqrt2}{\pi}I_d\cos\frac\alpha2$
+```
+
+We need two rms values: that of the fundamental and that of the whole current. The whole current is simply a block with gaps.
+
+### This question, step by step
+1. Fundamental: $0.9\,I_d\cos30^\circ = 0.780\,I_d$.
+2. Whole: the block is there for 120° of 180°. $I = I_d\sqrt{\dfrac{120}{180}} = 0.816\,I_d$.
+3. Ratio: $\dfrac{0.780}{0.816} = $ **0.955**, option **(A)**.
+
+### Check
+This is $\dfrac3\pi$, the same as for a **three-phase** bridge. Why? There, too, the blocks are 120° wide with gaps of 60°. The same form, the same number ✓.
 
 ### Why not the others
-- **(B) 0.900** full block. The great trap.
-- **(D) 0.78** the first part. **(C)** no.
+- **(B) 0.900** is for a square wave without gaps, a full converter. This is the main trap.
+- **(C) 0.866** is $\cos30^\circ$, the displacement factor.
+- **(D) 0.780** compares the fundamental with $I_d$ and not with the rms value.
+
+So a gap of 60° makes the current **more** like a sine. The 3rd harmonic even disappears completely.
 
 ```remember
-**A 120° block is the purest one: no third harmonic.** Same number as in the three-phase bridge.
+Block of 120°: ratio **3/π = 0.955**, no third harmonic.
 ```
 ', 'READY', 'NAT', 0.954, 0.956, 2, 'UNVERIFIED', 'gate-2024-62', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28800,17 +29560,31 @@ Fundamental $0.9\cos30° = 0.78$; whole $\sqrt{\dfrac{120}{180}} = 0.816$; ratio
 ', solution_md = '**Answer: (A) 0.955.**
 
 ### The idea
-How much of the current is a clean sine? Block of 120° here.
+In a **half-controlled** bridge (semi-converter) the load current runs in a circle through the bridge from the end of each half-wave until the next firing. In this time the supply gives nothing. So the supply current is a block of height $I_d$, from α to 180°, then a gap of α. Its middle lies at $\alpha/2$ behind the middle of the voltage.
 
-### This question
-Fundamental $0.9\cos30° = 0.78$; whole $\sqrt{\dfrac{120}{180}} = 0.816$; ratio 0.955. Option **(A)**.
+```formula
+rms of the fundamental: $\displaystyle I_1 = \frac{2\sqrt2}{\pi}I_d\cos\frac\alpha2$
+```
+
+We need two rms values: that of the fundamental and that of the whole current. The whole current is simply a block with gaps.
+
+### This question, step by step
+1. Fundamental: $0.9\,I_d\cos30^\circ = 0.780\,I_d$.
+2. Whole: the block is there for 120° of 180°. $I = I_d\sqrt{\dfrac{120}{180}} = 0.816\,I_d$.
+3. Ratio: $\dfrac{0.780}{0.816} = $ **0.955**, option **(A)**.
+
+### Check
+This is $\dfrac3\pi$, the same as for a **three-phase** bridge. Why? There, too, the blocks are 120° wide with gaps of 60°. The same form, the same number ✓.
 
 ### Why not the others
-- **(B) 0.900** full block. The great trap.
-- **(D) 0.78** the first part. **(C)** no.
+- **(B) 0.900** is for a square wave without gaps, a full converter. This is the main trap.
+- **(C) 0.866** is $\cos30^\circ$, the displacement factor.
+- **(D) 0.780** compares the fundamental with $I_d$ and not with the rms value.
+
+So a gap of 60° makes the current **more** like a sine. The 3rd harmonic even disappears completely.
 
 ```remember
-**A 120° block is the purest one: no third harmonic.** Same number as in the three-phase bridge.
+Block of 120°: ratio **3/π = 0.955**, no third harmonic.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0.954, nat_max = 0.956, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2024-62', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28941,17 +29715,28 @@ The firing angle of 30° does **not** matter: it moves the block, but does not c
 ', '**Answer: (C) 250 Hz.**
 
 ### The idea
-Six pulses: the line current contains the orders 6k ± 1: 5, 7, 11, 13 …
+The supply current of a six-pulse bridge is made of blocks with gaps. Which harmonics are in it?
 
-### This question
-$5\cdot50 = 250$ Hz. Option **(C)**.
+- The two halves are equal and opposite: no even ones.
+- The three lines share symmetrically, and three equal currents in step cannot flow without a neutral: no multiples of **three**.
+
+What is left: 5, 7, 11, 13, … In short: $6k \pm 1$.
+
+### This question, step by step
+1. The lowest is the **5th**.
+2. $5\times50 = $ **250 Hz**, option **(C)**.
 
 ### Why not the others
-- **(D) 300** the ripple on the **DC side**. The great trap.
-- **(B)** the third: cancels. **(A)** no even ones.
+- **(D) 300 Hz** is the ripple of the **output voltage**, on the dc side: 6 × 50. This is the main trap. Read which side is asked.
+- **(B) 150 Hz** is the third harmonic. It appears in **single-phase** converters.
+- **(A) 100 Hz** is an even harmonic.
+
+A memory help: the ac side has the neighbours of six (5 and 7), the dc side has six itself.
+
+The 5th has a height of $\frac15$ of the fundamental, the 7th $\frac17$. So filters are tuned to 250 and 350 Hz first. With 12 pulses both vanish, and one begins at 11 and 13.
 
 ```remember
-**AC side: 6k ± 1. DC side: 6k.**
+Pulse number p: ac side **p ± 1**, dc side **p**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28959,17 +29744,28 @@ $5\cdot50 = 250$ Hz. Option **(C)**.
 ', solution_md = '**Answer: (C) 250 Hz.**
 
 ### The idea
-Six pulses: the line current contains the orders 6k ± 1: 5, 7, 11, 13 …
+The supply current of a six-pulse bridge is made of blocks with gaps. Which harmonics are in it?
 
-### This question
-$5\cdot50 = 250$ Hz. Option **(C)**.
+- The two halves are equal and opposite: no even ones.
+- The three lines share symmetrically, and three equal currents in step cannot flow without a neutral: no multiples of **three**.
+
+What is left: 5, 7, 11, 13, … In short: $6k \pm 1$.
+
+### This question, step by step
+1. The lowest is the **5th**.
+2. $5\times50 = $ **250 Hz**, option **(C)**.
 
 ### Why not the others
-- **(D) 300** the ripple on the **DC side**. The great trap.
-- **(B)** the third: cancels. **(A)** no even ones.
+- **(D) 300 Hz** is the ripple of the **output voltage**, on the dc side: 6 × 50. This is the main trap. Read which side is asked.
+- **(B) 150 Hz** is the third harmonic. It appears in **single-phase** converters.
+- **(A) 100 Hz** is an even harmonic.
+
+A memory help: the ac side has the neighbours of six (5 and 7), the dc side has six itself.
+
+The 5th has a height of $\frac15$ of the fundamental, the 7th $\frac17$. So filters are tuned to 250 and 350 Hz first. With 12 pulses both vanish, and one begins at 11 and 13.
 
 ```remember
-**AC side: 6k ± 1. DC side: 6k.**
+Pulse number p: ac side **p ± 1**, dc side **p**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -29001,20 +29797,26 @@ $5\cdot50 = 250$ Hz. Option **(C)**.
 ![Three-phase supply lines R, Y, B (current IR in line R) feed the star primary of a transformer of ratio 1:K; its delta secondary feeds a three-phase thyristor bridge, which supplies a constant current Io to an R-L load.](fig:q-gate2014-s3-53)
 
 The converter is operated at a firing angle of 30°. Assuming the load current ($I_0$) to be virtually constant at 1 p.u. and transformer to be an ideal one, the input phase current waveform is
-', '**Answer: (B) steps of K/3 and 2K/3.**
+', '**Answer: (B) A stepped wave with levels K/3 and 2K/3: K/3, 2K/3, K/3 in one half cycle and the same negative in the other.**
 
 ### The idea
-The bridge takes blocks from the lines. In the delta they split: stairs with thirds. The primary carries K times as much, for the secondary has K times the voltage.
+The bridge takes blocks of ±1 from the lines of the delta. But inside the delta the current must divide between the windings. At each moment the line current has two ways: through **one** winding, or through the **two** others in series. The short way gets $\frac23$, the long way $\frac13$.
 
-### This question
-Stairs $\dfrac K3$, $\dfrac{2K}3$: option **(B)**.
+So the winding current is a staircase: $\frac13, \frac23, \frac13$, and then the same negative.
+
+### This question, step by step
+1. Delta winding: steps of $\frac13$ and $\frac23$.
+2. The ratio is 1 : K. The secondary has K times the turns. So the primary carries **K times** the current.
+3. Primary (star): steps of $\dfrac K3, \dfrac{2K}{3}, \dfrac K3$. Option **(B)**.
 
 ### Why not the others
-- **(A)** divided by K. The great trap: higher voltage out, more current in.
-- **(C)**, **(D)** blocks: star-star.
+- **(A)** divides by K. This is the main trap. Ampere-turns must be equal: fewer turns, more current.
+- **(C)** and **(D)** have blocks as in the line of a bridge without a transformer, or with star-star. They forget that the delta divides the current.
+
+The staircase looks more like a sine than the block. If one bridge is fed through star-star and another through star-delta, their currents together make a wave with 12 pulses. The 5th and 7th harmonics cancel.
 
 ```remember
-**Star-delta turns blocks into stairs: nearer to a sine.**
+Star-delta in front of a bridge: **stairs** ⅓, ⅔, ⅓. Times the turns ratio.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 3, 'OFFICIAL_KEY', 'gate-2014-s3-53', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -29023,20 +29825,26 @@ Stairs $\dfrac K3$, $\dfrac{2K}3$: option **(B)**.
 ![Three-phase supply lines R, Y, B (current IR in line R) feed the star primary of a transformer of ratio 1:K; its delta secondary feeds a three-phase thyristor bridge, which supplies a constant current Io to an R-L load.](fig:q-gate2014-s3-53)
 
 The converter is operated at a firing angle of 30°. Assuming the load current ($I_0$) to be virtually constant at 1 p.u. and transformer to be an ideal one, the input phase current waveform is
-', solution_md = '**Answer: (B) steps of K/3 and 2K/3.**
+', solution_md = '**Answer: (B) A stepped wave with levels K/3 and 2K/3: K/3, 2K/3, K/3 in one half cycle and the same negative in the other.**
 
 ### The idea
-The bridge takes blocks from the lines. In the delta they split: stairs with thirds. The primary carries K times as much, for the secondary has K times the voltage.
+The bridge takes blocks of ±1 from the lines of the delta. But inside the delta the current must divide between the windings. At each moment the line current has two ways: through **one** winding, or through the **two** others in series. The short way gets $\frac23$, the long way $\frac13$.
 
-### This question
-Stairs $\dfrac K3$, $\dfrac{2K}3$: option **(B)**.
+So the winding current is a staircase: $\frac13, \frac23, \frac13$, and then the same negative.
+
+### This question, step by step
+1. Delta winding: steps of $\frac13$ and $\frac23$.
+2. The ratio is 1 : K. The secondary has K times the turns. So the primary carries **K times** the current.
+3. Primary (star): steps of $\dfrac K3, \dfrac{2K}{3}, \dfrac K3$. Option **(B)**.
 
 ### Why not the others
-- **(A)** divided by K. The great trap: higher voltage out, more current in.
-- **(C)**, **(D)** blocks: star-star.
+- **(A)** divides by K. This is the main trap. Ampere-turns must be equal: fewer turns, more current.
+- **(C)** and **(D)** have blocks as in the line of a bridge without a transformer, or with star-star. They forget that the delta divides the current.
+
+The staircase looks more like a sine than the block. If one bridge is fed through star-star and another through star-delta, their currents together make a wave with 12 pulses. The 5th and 7th harmonics cancel.
 
 ```remember
-**Star-delta turns blocks into stairs: nearer to a sine.**
+Star-delta in front of a bridge: **stairs** ⅓, ⅔, ⅓. Times the turns ratio.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 3, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-53', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
