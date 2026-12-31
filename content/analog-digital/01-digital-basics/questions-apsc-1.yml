@@ -517,6 +517,8 @@
   stem: |
     The output of logic circuit shown in the figure below represents which gate?
 
+    ![Four NOR gates, inputs A and B, output Q](fig:q-forest2025-74)
+
     *(Figure in words: input $A$ goes into a NOR gate with both its inputs tied together, and so does input $B$. The two outputs feed a two-input NOR gate, whose output goes into another NOR gate with its inputs tied together, giving $Q$.)*
   options:
   - label: A
@@ -576,6 +578,8 @@
   status: UNVERIFIED
   stem: |
     The output $Y$ of the logic gate circuit shown in Fig. 10 is
+
+    ![X and its inverse into an EX-OR gate](fig:q-eiped2024-82)
 
     *(Figure in words: $X$ goes to one input of an EX-OR gate directly and to the other input through a NOT gate.)*
   options:

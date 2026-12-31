@@ -42,6 +42,8 @@
   stem: |
     An ideal OP-AMP is shown in the figure below. The current $I$ through the 1 kΩ resistor is
 
+    ![Op-amp fed by a 2 mA source, with three 1 kΩ resistors and one of 2 kΩ](fig:q-forest2025-91)
+
     *(Figure in words: a 2 mA current source (arrow up, from ground) feeds the inverting input through 1 kΩ; the non-inverting input is grounded. The output goes through 1 kΩ (carrying $I$ away from the op-amp) to node X; 2 kΩ goes from X to ground, and a 1 kΩ feedback resistor goes from X back to the inverting input.)*
   options:
   - label: A
@@ -74,6 +76,8 @@
   status: UNVERIFIED
   stem: |
     The circuit shown in Fig. 8 below is a
+
+    ![Two resistors, two capacitors and an op-amp follower](fig:q-eiped2024-68)
 
     *(Figure in words: $V_{in}$ goes through two resistors in series to the + input of an op-amp wired as a voltage follower. A capacitor goes from the + input to ground, and another capacitor goes from the junction of the two resistors back to the output.)*
   options:

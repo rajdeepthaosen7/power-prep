@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" viewBox="0 0 360 180">
+<g transform="translate(14,0)">
+<line x1="50.0" y1="45.0" x2="50.0" y2="86.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="50" cy="100" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="50.0" y="97.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">+</text><text x="50.0" y="109.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">−</text>
+<line x1="50.0" y1="114.0" x2="50.0" y2="155.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="30.0" y="104.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">100 V</text>
+<line x1="50.0" y1="45.0" x2="75.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="110.0" cy="45.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<circle cx="75.0" cy="45.0" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+<line x1="107.0" y1="45.0" x2="79.0" y2="33.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="94.0" y="19.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-style="italic">t = 0</text>
+<line x1="110.0" y1="45.0" x2="156.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="156.0" y1="45.0" x2="158.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="158.0" y1="34.0" x2="158.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="166.0" y1="34.0" x2="166.0" y2="56.0" stroke="currentColor" stroke-width="1.8"/>
+<line x1="166.0" y1="45.0" x2="168.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<line x1="168.0" y1="45.0" x2="210.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<text x="162.0" y="23.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4 F</text>
+<path d="M 210 45 c 1.4 -9, 12.6 -9, 14.0 0 c 1.4 -9, 12.6 -9, 14.0 0 c 1.4 -9, 12.6 -9, 14.0 0 c 1.4 -9, 12.6 -9, 14.0 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="238.0" y="23.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 H</text>
+<line x1="266.0" y1="45.0" x2="320.0" y2="45.0" stroke="currentColor" stroke-width="1.5"/>
+<polyline points="320.0,45.0 320.0,72.5 315.0,77.1 325.0,86.2 315.0,95.4 325.0,104.6 315.0,113.8 325.0,122.9 320.0,127.5 320.0,155.0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><text x="333.0" y="104.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">R</text>
+<line x1="50.0" y1="155.0" x2="320.0" y2="155.0" stroke="currentColor" stroke-width="1.5"/>
+</g>
+</svg>

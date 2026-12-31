@@ -112,6 +112,8 @@
   stem: |
     The time constant of the network shown in the figure below is
 
+    ![Two RC branches in parallel](fig:q-forest2025-6)
+
     *(Figure in words: two identical branches are connected in parallel across the supply; each branch is a resistor $R$ in series with a capacitor $C$.)*
   options:
   - label: A
@@ -170,6 +172,8 @@
   status: UNVERIFIED
   stem: |
     In a given circuit in Fig. 4, the value of $R$ that will give critical damping is
+
+    ![100 V, switch, 4 F, 1 H and R in series](fig:q-eiped2024-37)
 
     *(Figure in words: a 100 V source, a switch closed at $t = 0$, a 4 F capacitor, a 1 H inductor and a resistor $R$, all in series.)*
   options:
