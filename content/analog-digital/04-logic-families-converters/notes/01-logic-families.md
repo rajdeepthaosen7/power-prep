@@ -82,7 +82,8 @@ What do we want from a gate? Four things, and they fight each other.
 ![The sender promises more than the receiver needs; the gap is the room for noise](fig:ad4-noise)
 
 ```formula
-$$NM_H = V_{OH} - V_{IH}, \qquad NM_L = V_{IL} - V_{OL}$$
+$$NM_H = V_{OH} - V_{IH}$$
+$$NM_L = V_{IL} - V_{OL}$$
 $$\text{fan-out} = \min\left(\frac{I_{OH}}{I_{IH}},\ \frac{I_{OL}}{I_{IL}}\right)$$
 ```
 

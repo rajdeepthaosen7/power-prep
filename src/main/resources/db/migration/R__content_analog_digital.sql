@@ -2950,7 +2950,8 @@ What do we want from a gate? Four things, and they fight each other.
 ![The sender promises more than the receiver needs; the gap is the room for noise](fig:ad4-noise)
 
 ```formula
-$$NM_H = V_{OH} - V_{IH}, \qquad NM_L = V_{IL} - V_{OL}$$
+$$NM_H = V_{OH} - V_{IH}$$
+$$NM_L = V_{IL} - V_{OL}$$
 $$\text{fan-out} = \min\left(\frac{I_{OH}}{I_{IH}},\ \frac{I_{OL}}{I_{IL}}\right)$$
 ```
 
@@ -3185,7 +3186,8 @@ A staircase with more steps is finer. With $n$ bits there are $2^n$ steps. That 
 - Full scale $V_{FS}$: this is the voltage of the **highest** number, $2^n - 1$. There are $2^n - 1$ steps up to it. So one step is $V_{FS}/(2^n - 1)$.
 
 ```formula
-$$V_o = \text{step}\times\text{number}, \qquad \text{step} = \frac{V_{ref}}{2^n} = \frac{V_{FS}}{2^n - 1}$$
+$$V_o = \text{step}\times\text{number}$$
+$$\text{step} = \frac{V_{ref}}{2^n} = \frac{V_{FS}}{2^n - 1}$$
 Resolution in per cent: $\dfrac{100}{2^n - 1}$.
 ```
 

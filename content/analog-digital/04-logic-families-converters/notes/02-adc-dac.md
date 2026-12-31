@@ -17,7 +17,8 @@ A staircase with more steps is finer. With $n$ bits there are $2^n$ steps. That 
 - Full scale $V_{FS}$: this is the voltage of the **highest** number, $2^n - 1$. There are $2^n - 1$ steps up to it. So one step is $V_{FS}/(2^n - 1)$.
 
 ```formula
-$$V_o = \text{step}\times\text{number}, \qquad \text{step} = \frac{V_{ref}}{2^n} = \frac{V_{FS}}{2^n - 1}$$
+$$V_o = \text{step}\times\text{number}$$
+$$\text{step} = \frac{V_{ref}}{2^n} = \frac{V_{FS}}{2^n - 1}$$
 Resolution in per cent: $\dfrac{100}{2^n - 1}$.
 ```
 
