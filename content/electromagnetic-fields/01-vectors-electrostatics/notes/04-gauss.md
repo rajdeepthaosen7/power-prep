@@ -1,110 +1,241 @@
+## The idea: count the lines
+
+Adding up tiny pieces, as in the last lesson, works but is slow. Gauss found a way to get many of those answers in one line. His idea is so simple that you could have it yourself.
+
+Suppose each coulomb sends out one coulomb of "lines". Now put any closed bag round the charge, a ball, a box or a crumpled sack. Every line that starts inside must come out through the bag somewhere. So **the number of lines coming out tells you the charge inside**. The shape of the bag does not matter. A charge outside sends its lines in at one side and out at the other, so in total it gives nothing.
+
+That is Gauss's law. The rest of this lesson only puts it into numbers.
+
+![A line from an inside charge leaves the bag once; a line from an outside charge goes in and out again](fig:em1-flux-bag)
+
 ## Electric flux and flux density
 
+We need a quantity that counts lines for each square metre. $\vec E$ is not perfect for this, because $E$ depends on the material: put the same charge in water and $E$ falls to $1/80$, though the charge is still the same. So take the material out by multiplying with $\varepsilon$:
+
+$$\vec D = \varepsilon\vec E = \varepsilon_0\varepsilon_r\vec E$$
+
+For a point charge, $D = \varepsilon\times\dfrac{Q}{4\pi\varepsilon r^2} = \dfrac{Q}{4\pi r^2}$. The $\varepsilon$ is gone. What is left is simply the charge divided by the area of the ball: **coulombs of lines per square metre**. That is why it is called the electric flux **density**, with unit C/m².
+
+The **flux** $\psi$ through a surface is (density) × (area), but only the part of $\vec D$ that goes **through** counts, not the part that slides along. A net held edge-on to the wind catches nothing. So
+
+$$\psi = \int_S\vec D\cdot d\vec S$$
+
+where $d\vec S$ is a small area with its arrow square to the surface, pointing outwards.
+
 ```definition
-- **Electric flux density** $\vec D = \varepsilon\vec E = \varepsilon_0\varepsilon_r\vec E$, unit C/m². So $E = \dfrac{D}{\varepsilon_0\varepsilon_r}$.
-- $\vec D$ depends only on the free charges; $\vec E$ also depends on the medium.
-- **Electric flux** through a surface: $\psi = \int_S \vec D \cdot d\vec S$, unit coulomb (C). Only the part of $\vec D$ normal to the surface counts.
-- In a homogeneous, isotropic medium $\varepsilon$ is one constant, the same at every point and in every direction.
+- **Electric flux density** $\vec D = \varepsilon_0\varepsilon_r\vec E$, unit C/m². It depends only on the free charges, not on the material.
+- **Electric flux** $\psi = \int_S\vec D\cdot d\vec S$, unit C. Only the part normal to the surface counts.
+```
+
+```example Worked example 1: flux through one side of a box (GATE 2020 idea)
+$\vec D = 15\,\vec a_r + 2r\,\vec a_\phi - 3rz\,\vec a_z$ C/m² in cylindrical coordinates. Find the flux going out through the curved wall of the cylinder $r = 2$ m, $0 \le z \le 5$ m.
+:::given $\given{D_r = 15},\ \given{r = 2\ \text{m}},\ \given{h = 5\ \text{m}}$
+:::find $\psi$ through the curved wall
+:::idea The curved wall faces outwards, along $\vec a_r$. So only the $\vec a_r$ part goes through it. The two other parts slide along the wall.
+:::step The part through the wall.
+$\vec D\cdot\vec a_r = 15$ C/m², the same everywhere on it
+:::step Area of the curved wall.
+$2\pi rh = 2\pi\times2\times5 = 20\pi$ m²
+:::step Multiply.
+$15\times20\pi = 300\pi$
+:::answer $\ans{\psi = 300\pi \approx 942\ \text{C}}$
+:::remember **First ask which way the surface faces. Only that part of D counts.**
 ```
 
 ## Gauss's law
 
+Now the check with numbers. Put $Q$ in the centre of a ball of radius $r$. The density on the ball is $Q/4\pi r^2$, the area is $4\pi r^2$. Multiply: the flux is exactly $Q$. The radius cancels, because the lines thin out as fast as the ball grows.
+
+**And for a bag of any shape?** Take a narrow cone from the charge. It cuts out a small patch of the ball, and a patch of the bag further out. If the bag is $n$ times further, its patch is $n^2$ times larger, but $D$ is $n^2$ times weaker. If the patch is tilted, it is larger still, but only the part of $\vec D$ square to it counts, and that is smaller by the same factor. So each cone carries the same flux through both. The bag gets exactly what the ball gets: $Q$.
+
+$$\oint_S\vec D\cdot d\vec S = Q_{\text{enclosed}}$$
+
+### The same law at one point
+
+Take a very small bag of volume $dv$. The charge in it is $\rho_vdv$, and the outflow for each unit of volume is the divergence. So
+
+$$\nabla\cdot\vec D = \rho_v$$
+
+In words: **where lines begin, there is charge**. This is the first of Maxwell's four equations. Its magnetic partner is $\nabla\cdot\vec B = 0$: magnetic lines never begin anywhere, because there is no single magnetic pole.
+
 ```formula
 - **Integral form**: $\displaystyle\oint_S \vec D \cdot d\vec S = Q_{\text{enclosed}} = \int_V \rho_v\,dv$.
-- **Point (differential) form**: $\nabla \cdot \vec D = \rho_v$; in a homogeneous medium $\nabla \cdot \vec E = \dfrac{\rho_v}{\varepsilon}$ (in free space $\nabla \cdot \vec E = \rho_v/\varepsilon_0$).
-- In words: the total electric flux out of any closed surface equals the net (free) charge enclosed by it.
-- The flux of $\vec E$ (not $\vec D$) out of the closed surface is $Q/\varepsilon_0$.
+- **Point form**: $\nabla \cdot \vec D = \rho_v$. In a uniform material $\nabla \cdot \vec E = \dfrac{\rho_v}{\varepsilon}$.
+- Flux of $\vec D$ = $Q$. Flux of $\vec E$ = $Q/\varepsilon_0$.
 ```
 
-```remember
-- Gauss's law is one of **Maxwell's equations** ($\nabla \cdot \vec D = \rho_v$). Its magnetic partner is $\nabla \cdot \vec B = 0$.
-- The flux out depends only on the charge **inside**. Charges outside add as much flux in as they take out.
-- The total flux from a charge is the same through any closed surface around it, however large.
-- A point charge sitting in an infinite plane sends exactly **half** its flux through each side of the plane.
-- To get the charge density from a given field: $\rho_v = \nabla \cdot \vec D = \varepsilon\,\nabla \cdot \vec E$.
-```
-
-```example Worked example 1: charge density from a field
-Inside a dielectric with $\varepsilon_r = 2$, $\vec E = 3r\,\vec a_r + \dfrac{5}{r}\vec a_\phi$ V/m (cylindrical). Find the volume charge density.
-:::given $\given{\varepsilon_r = 2},\ \given{E_r = 3r},\ \given{E_\phi = 5/r},\ \given{E_z = 0}$
+```example Worked example 2: charge density from a field (GATE 2020 idea)
+Inside a dielectric with $\varepsilon_r = 2$, $\vec E = 3r\,\vec a_r + \dfrac{5}{r}\vec a_\phi + 6\,\vec a_z$ V/m (cylindrical). Find the volume charge density.
+:::given $\given{\varepsilon_r = 2},\ \given{E_r = 3r},\ \given{E_\phi = 5/r},\ \given{E_z = 6}$
 :::find $\rho_v$
-:::idea Where field lines begin, there is charge. The divergence of D counts them.
-:::step Cylindrical divergence.
-$\nabla \cdot \vec E = \dfrac{1}{r}\dfrac{\partial}{\partial r}(r \cdot 3r) + \dfrac{1}{r}\dfrac{\partial}{\partial \phi}\left(\dfrac{5}{r}\right) + 0$
-:::step Work each term; $E_\phi$ does not depend on $\phi$.
-$= \dfrac{6r}{r} + 0 = 6$
-:::step $\rho_v = \varepsilon_0\varepsilon_r\,\nabla \cdot \vec E$.
-$\rho_v = 2\varepsilon_0 \times 6$
+:::idea Where field lines begin, there is charge. The divergence counts them. A part that does not change along its own direction gives nothing.
+:::step Radial part: $\dfrac1r\dfrac{d}{dr}(r\times3r)$.
+$\dfrac1r\dfrac{d(3r^2)}{dr} = \dfrac{6r}{r} = 6$
+:::step $\phi$ part: $5/r$ does not change with $\phi$.
+$0$
+:::step $z$ part: 6 does not change with $z$.
+$0$
+:::step $\rho_v = \varepsilon_0\varepsilon_r\nabla\cdot\vec E$.
+$2\varepsilon_0\times6 = 12\varepsilon_0$
 :::answer $\ans{\rho_v = 12\varepsilon_0\ \text{C/m}^3}$
-:::remember **ρ = div D. In a cylinder: (1/r)·d(rE_r)/dr.**
+:::remember **ρ = div D. Don't forget ε_r.**
+```
+
+### Flux through a plane
+
+Put a charge above an endless floor. Half of its lines go down and half go up. Every line that goes down, even one that is almost level, hits the floor somewhere. So the floor catches exactly **half** the charge, at whatever height the charge is.
+
+```example Worked example 3: flux through a plane (GATE 2008)
+Charges of 10 μC at (1, 1, 0) and 20 μC at (−1, −1, 0). Find the total electric flux through the plane $z = 20$.
+:::given $\given{Q_1 = 10\ \mu\text{C}},\ \given{Q_2 = 20\ \mu\text{C}}$, both in $z = 0$
+:::find flux through $z = 20$
+:::idea An endless plane catches the upper half of the lines of every charge below it. Where they sit does not matter.
+:::step Half of each.
+$\psi = \tfrac12(10 + 20)$
+:::answer $\ans{\psi = 15\ \mu\text{C}}$
+:::remember **Endless plane: half the charge. All the coordinates are decoration.**
 ```
 
 ## Using Gauss's law: sphere, line and sheet
 
-Pick a closed "Gaussian surface" on which $D$ is the same everywhere and points straight out. Then $D \times (\text{area}) = Q_{\text{enclosed}}$.
-
-```formula
-| Charge | Gaussian surface | Result |
-|---|---|---|
-| Point charge $Q$ | sphere of radius $r$ | $D \cdot 4\pi r^2 = Q \Rightarrow E = \dfrac{Q}{4\pi\varepsilon_0 r^2}$ |
-| Uniformly charged solid sphere (radius $R$, charge $Q$), **outside** ($r > R$) | sphere of radius $r$ | $E = \dfrac{Q}{4\pi\varepsilon_0 r^2}$ (as if all charge were at the centre) |
-| Same sphere, **inside** ($r < R$) | sphere of radius $r$ | enclosed $= Q\dfrac{r^3}{R^3}$, so $E = \dfrac{Qr}{4\pi\varepsilon_0R^3}$ (rises linearly from zero) |
-| Infinite line $\rho_L$ | cylinder | $E = \dfrac{\rho_L}{2\pi\varepsilon_0 r}$ |
-| Infinite sheet $\rho_s$ | pill-box | $E = \dfrac{\rho_s}{2\varepsilon_0}$ |
-```
-
-```example Worked example 2: field inside a charged insulating sphere
-A solid insulating sphere of radius $R$ carries total charge $Q$ spread uniformly. Find $E$ at radius $r < R$.
-:::given $\given{Q},\ \given{R},\ \given{r < R}$
-:::find $E(r)$
-:::idea Only the charge **inside** your ball counts. It grows with r³, the surface only with r².
-:::step Charge per unit volume.
-$\rho_v = \dfrac{Q}{\tfrac{4}{3}\pi R^3}$
-:::step Charge inside the Gaussian sphere of radius $r$.
-$Q_{\text{enc}} = \rho_v \cdot \tfrac{4}{3}\pi r^3 = Q\dfrac{r^3}{R^3}$
-:::step Gauss: $\varepsilon_0E \cdot 4\pi r^2 = Q_{\text{enc}}$.
-$E = \dfrac{Qr^3/R^3}{4\pi\varepsilon_0 r^2}$
-:::answer $\ans{E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}}$ (zero at the centre, largest at the surface)
-:::remember **Inside E ∝ r, outside 1/r².**
-```
-
-```example Worked example 3: flux through a plane
-Charges of 10 μC and 20 μC lie in the plane $z = 0$. Find the total electric flux through the plane $z = -2$.
-:::given $\given{Q_1 = 10\ \mu\text{C}},\ \given{Q_2 = 20\ \mu\text{C}}$, both in $z = 0$
-:::find flux through $z = -2$
-:::idea Each charge sends half its lines up and half down. An endless plane below catches all of the lower half.
-:::step Each charge sends its flux equally up and down; all the downward half crosses the infinite plane $z = -2$.
-$\psi = \tfrac{1}{2}(Q_1 + Q_2)$
-:::step Add.
-$\psi = \tfrac{1}{2}(30\ \mu\text{C})$
-:::answer $\ans{\psi = 15\ \mu\text{C}}$
-:::remember **Infinite plane: half the charge, wherever it lies.**
-```
+Gauss's law gives the **total** flux. To get the field at one point we need to know that $D$ is the same all over the bag. So choose the bag to match the shape of the charge. Then (flux) = $D$ × (area), and one division gives the field.
 
 ![Choosing the Gaussian surface for a point, a line and a sheet of charge](fig:em1-gauss)
 
+**The endless line.** By symmetry $\vec D$ points straight away from the wire. Bag: a tin can of radius $r$ and length $l$ round the wire. Nothing goes through its flat ends, since $\vec D$ slides along them. Through the curved wall: $D\times2\pi rl$. Charge inside: $\rho_Ll$. So $D = \dfrac{\rho_L}{2\pi r}$ and $E = \dfrac{\rho_L}{2\pi\varepsilon_0r}$. The whole integral of the last lesson in one line!
+
+**The endless sheet.** Bag: a small flat tin (a pill-box) through the sheet, with lid area $A$. $\vec D$ leaves through **both** lids: $2DA$. Charge inside: $\rho_sA$. So $D = \rho_s/2$ and $E = \dfrac{\rho_s}{2\varepsilon_0}$. The 2 is there because the lines share themselves between two sides.
+
+**The ball with charge spread evenly through it** (an insulator). Radius $a$, total charge $Q$. Bag: a ball of radius $r$.
+
+- **Outside**, $r > a$: the bag holds all of $Q$. So $E = \dfrac{Q}{4\pi\varepsilon_0r^2}$, just as if all of it sat in the centre.
+- **Inside**, $r < a$: the bag holds only the charge within $r$. Charge goes with volume, so it is $Q\dfrac{r^3}{a^3}$. The area is $4\pi r^2$. Divide:
+
+$$E = \frac{Qr^3/a^3}{4\pi\varepsilon_0r^2} = \frac{Qr}{4\pi\varepsilon_0a^3}$$
+
+So inside, the field **rises in a straight line** from zero at the centre. Volume grows as $r^3$, the wall only as $r^2$, so one $r$ is left.
+
+![Field of a charged insulating ball: a straight rise inside, a 1/r² fall outside; a conducting ball has zero field inside](fig:em1-sphere-graph)
+
+If the ball holds electrons, the same graph is turned upside down, since $E_R$ is negative (GATE 2025).
+
+```formula
+| Charge | Bag | $E$ |
+|---|---|---|
+| Point $Q$ | ball | $\dfrac{Q}{4\pi\varepsilon_0 r^2}$ |
+| Even charge in a ball, outside | ball | $\dfrac{Q}{4\pi\varepsilon_0 r^2}$ |
+| Same, inside | ball | $\dfrac{Qr}{4\pi\varepsilon_0a^3} = \dfrac{\rho_vr}{3\varepsilon_0}$ |
+| Endless line $\rho_L$ | can | $\dfrac{\rho_L}{2\pi\varepsilon_0 r}$ |
+| Endless sheet $\rho_s$ | pill-box | $\dfrac{\rho_s}{2\varepsilon_0}$ |
+| Just outside a conductor | pill-box | $\dfrac{\rho_s}{\varepsilon_0}$ |
+```
+
+```example Worked example 4: inside and outside a charged insulating ball
+A solid insulating ball of radius 10 cm carries 4 nC, spread evenly. Find $E$ at 5 cm and at 20 cm from the centre.
+:::given $\given{Q = 4\ \text{nC}},\ \given{a = 0.1\ \text{m}}$
+:::find $E$ at 0.05 m and at 0.2 m
+:::idea Only the charge inside your bag counts. At half the radius the bag holds one eighth.
+:::step $kQ$.
+$9\times10^9\times4\times10^{-9} = 36$
+:::step At 5 cm: charge in the bag.
+$\left(\tfrac{5}{10}\right)^3 = \tfrac18$ of $Q$
+:::step Field at 5 cm.
+$\dfrac{36/8}{0.05^2} = \dfrac{4.5}{0.0025} = 1800$ V/m
+:::step Field at 20 cm: all of $Q$.
+$\dfrac{36}{0.2^2} = \dfrac{36}{0.04} = 900$ V/m
+:::answer $\ans{1800\ \text{V/m inside},\ 900\ \text{V/m outside}}$
+Check with the surface: $36/0.01 = 3600$. Half the radius gives half of it, 1800. Double the radius gives a fourth, 900.
+:::remember **Find the surface value first. Then: ×r/a inside, ×(a/r)² outside.**
+```
+
+```example Worked example 5: charge that is not spread evenly
+A ball of radius $a$ has $\rho_v = \rho_0\dfrac{r}{a}$. Find $E$ inside.
+:::given $\given{\rho_v = \rho_0r/a}$
+:::find $E(r)$ for $r < a$
+:::idea The charge in the bag must now be added shell by shell. The rest is the same.
+:::step Charge of a shell of radius $x$.
+$\rho_0\dfrac xa\times4\pi x^2dx$
+:::step Add from 0 to $r$.
+$Q_{\text{in}} = \dfrac{4\pi\rho_0}{a}\times\dfrac{r^4}{4} = \dfrac{\pi\rho_0r^4}{a}$
+:::step Gauss: divide by $\varepsilon_0\times4\pi r^2$.
+$E = \dfrac{\pi\rho_0r^4/a}{4\pi\varepsilon_0r^2}$
+:::answer $\ans{E = \dfrac{\rho_0r^2}{4\varepsilon_0a}}$
+:::remember **Uneven charge: integrate the charge, then use Gauss as usual.**
+```
+
 ## Conductors in electrostatics
 
+A metal is full of electrons that are free to walk. This one fact explains everything here.
+
+**The field inside is zero.** Suppose there were a field inside. The free electrons would feel it and move. They keep moving until they have piled up in such places that their own field cancels it everywhere inside. That takes far less than a nanosecond. "At rest" means this has already happened. So at rest, $E = 0$ inside.
+
+**Extra charge sits on the outer surface.** Draw a bag just under the skin of the metal. $E$ is zero all over it, so the flux is zero, so the charge inside is zero. The extra charge can only be outside this bag, on the skin. So a million electrons put on a solid metal ball spread evenly over its **outer surface** (GATE 2017).
+
+**The field is square to the surface.** If it had a part along the surface, the surface charges would slide. They have stopped, so there is no such part.
+
+**Its size just outside is $\rho_s/\varepsilon_0$.** Take a pill-box, half in the metal and half out. The inner lid gives nothing ($E = 0$ there). Only the outer lid counts: $DA = \rho_sA$. This is twice the field of a single sheet, because here all the lines go to one side.
+
+**A charge inside a hollow.** Hang $+q$ in the hollow of a metal shell. Draw the bag **within the metal**. $E = 0$ on it, so the total charge inside must be zero. So the inner wall must have pulled up $-q$. The shell was neutral, so $+q$ is left over for the outer wall.
+
+![A charge +q in the hollow of a metal shell draws −q to the inner wall and leaves +q on the outer wall](fig:em1-hollow)
+
+**An empty hollow** has no field at all, whatever stands outside. That is a Faraday cage, and why you are safe in a car when lightning strikes.
+
+**Sharp points.** Take a big ball (radius $a$) and a small ball (radius $b$), joined by a long wire. They have the same potential $V$. In lesson 5 you will see that the field at a ball's surface is $V/\text{radius}$. So the **small** ball has the stronger field. A sharp tip is like a very small ball: there the field is strongest, and there the air breaks down first. Corona and the tip of a lightning rod come from this. In a picture of two electrodes at one potential, look for the most sharply bent point that faces outwards. A point between two electrodes of the **same** potential is shielded, so the field is weak there (GATE 2016).
+
 ```remember
-- Inside a conductor (in the static state) $\vec E = 0$. Any extra charge moves to the **outer surface**.
-- Inside a **hollow** charged conductor (with no charge in the hollow) $E = 0$ everywhere, so the whole conductor and its hollow are at **one potential**, the potential $V$ of the conductor.
-- Just outside a conductor, $\vec E$ is **normal** to the surface and $E = \rho_s/\varepsilon_0$.
-- A charge $+q$ placed inside a hollow conductor draws $-q$ onto the inner wall and pushes $+q$ to the outer wall: **inside negative, outside positive**. The field in the cavity is due to the inner charges only.
-- A charged sphere at potential $V$ (radius $a$) holds $Q = 4\pi\varepsilon_0 aV$; the flux out of any bigger sphere around it is that $Q$.
-- Charge crowds at **sharp points** of a conductor, so the field is strongest there (that is why corona starts at sharp edges).
+- In a conductor at rest: $E = 0$ inside, one potential everywhere, extra charge only on the outer surface.
+- Just outside: $\vec E$ is normal to the surface, $E = \rho_s/\varepsilon_0$.
+- $+q$ in a hollow: $-q$ on the inner wall, $+q$ on the outer wall.
+- The field is strongest at sharp points.
+```
+
+```example Worked example 6: flux out of a charged metal ball (GATE 2014)
+A hollow metal ball of radius $r$ is at 1 V. Find the total electric flux out of a concentric ball of radius $R > r$.
+:::given $\given{V = 1\ \text{V}},\ \given{\text{radius } r}$
+:::find $\psi$
+:::idea The flux is the charge inside, whatever $R$ is. So find the charge that gives 1 V.
+:::step Potential of a charged ball (lesson 5).
+$V = \dfrac{Q}{4\pi\varepsilon_0r}$
+:::step Solve for $Q$ with $V = 1$.
+$Q = 4\pi\varepsilon_0r$
+:::answer $\ans{\psi = 4\pi\varepsilon_0r}$ coulomb. $R$ does not appear.
+:::remember **Flux = charge inside. The size of the outer bag never matters.**
 ```
 
 ```watchout
-- Gauss's law counts only the charge **enclosed**. The field at a point can still be made by outside charges; it is the **total flux** that ignores them.
-- Inside a solid charged **insulator** the field is not zero (it grows as $r$). Inside a **conductor** (solid or hollow) it is zero.
-- $\oint \vec D \cdot d\vec S = Q$, not $Q/\varepsilon_0$. It is the flux of $\vec E$ that equals $Q/\varepsilon_0$.
+- Outside charges do change the field at a point of the bag. It is only the **total** flux that they do not change.
+- Zero total flux does not mean zero field.
+- Inside a charged **insulator** $E$ grows as $r$. Inside a **conductor** it is zero.
+- $\oint\vec D\cdot d\vec S = Q$, but $\oint\vec E\cdot d\vec S = Q/\varepsilon_0$.
+- Sheet of charge: $\rho_s/2\varepsilon_0$. Skin of a conductor: $\rho_s/\varepsilon_0$.
 ```
+
+## The reason behind each result
+
+- **Total flux = charge inside:** lines thin out as $1/r^2$ while the wall grows as $r^2$.
+- **Outside charges give nothing:** their lines go in and come out.
+- **$\nabla\cdot\vec D = \rho_v$:** Gauss's law for a very small bag.
+- **Inside a ball $E \propto r$:** charge grows as $r^3$, area as $r^2$.
+- **Everything about conductors:** free electrons move until no field is left inside.
 
 ## How the exam asks it
 
-- $\vec D = \varepsilon_0\varepsilon_r\vec E$ (C/m²); flux $\psi = \int\vec D \cdot d\vec S$ (C).
-- Gauss: $\oint\vec D \cdot d\vec S = Q_{\text{enc}}$; point form $\nabla \cdot \vec D = \rho_v$.
-- Charged insulating sphere: $E \propto r$ inside, $E \propto 1/r^2$ outside.
-- Conductors: $E = 0$ inside, charge on the outer surface, field normal at the surface.
+### What APSC asks
+<!-- exam: apsc -->
+
+- $\oint\vec D\cdot d\vec S = Q$; $\nabla\cdot\vec D = \rho_v$. Unit of $D$: C/m².
+- Field inside a hollow charged conductor: zero. Charge sits on the outer surface.
+- $+q$ in a hollow conductor: inner wall negative, outer wall positive.
+- Line charge: $E \propto 1/r$.
+
+### What GATE asks
+<!-- exam: gate -->
+
+- Field inside a uniformly charged ball, as a formula (2007) or as a graph (2025).
+- $\rho_v$ from a given field in cylindrical form (2020). Watch $\varepsilon_r$ and the $r$ inside the bracket.
+- Flux through a plane or a curved wall (2008, 2020).
+- Where the field on an electrode is strongest (2016). Where the charge goes (2017).
+- Divergence of $\vec D$ is $\rho_v$, divergence of $\vec B$ is 0 (2006).
 
 **Typical GATE-style question:** The electric field at a distance r from an infinite line charge varies as (A) 1/r² (B) 1/r (C) r (D) independent of r. Answer: (B)

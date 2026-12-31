@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 260">
+<ellipse cx="180.0" cy="205.0" rx="110.0" ry="28.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="3"/>
+<line x1="180.0" y1="205.0" x2="180.0" y2="20.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="70.0" cy="205.0" r="6" fill="#e5484d"/>
+<circle cx="290.0" cy="205.0" r="6" fill="#e5484d"/>
+<line x1="70.0" y1="205.0" x2="180.0" y2="75.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="290.0" y1="205.0" x2="180.0" y2="75.0" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="180.0" cy="75.0" r="3.5" fill="currentColor"/>
+<line x1="180.0" y1="75.0" x2="220.8" y2="27.1" stroke="#e5484d" stroke-width="2.2"/><polygon points="226.0,21.0 223.6,29.4 218.1,24.8" fill="#e5484d"/>
+<line x1="180.0" y1="75.0" x2="139.2" y2="27.1" stroke="#e5484d" stroke-width="2.2"/><polygon points="134.0,21.0 141.9,24.8 136.4,29.4" fill="#e5484d"/>
+<line x1="180.0" y1="75.0" x2="180.0" y2="14.0" stroke="#1f9d55" stroke-width="3"/><polygon points="180.0,6.0 183.6,14.0 176.4,14.0" fill="#1f9d55"/>
+<text x="192.0" y="86.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">P</text>
+<text x="60.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dQ</text>
+<text x="302.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">dQ</text>
+<text x="125.0" y="215.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">a</text>
+<line x1="180.0" y1="205.0" x2="70.0" y2="205.0" stroke="#2f6bff" stroke-width="1"/>
+<text x="170.0" y="150.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">h</text>
+<text x="256.0" y="140.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">s</text>
+<polyline points="180.0,127.0 180.9,127.0 181.8,127.0 182.7,126.9 183.6,126.9 184.5,126.8 185.4,126.7 186.3,126.6 187.2,126.5 188.1,126.4 189.0,126.2 189.9,126.0 190.8,125.9 191.7,125.7 192.6,125.5 193.5,125.2 194.3,125.0 195.2,124.7 196.1,124.5 196.9,124.2 197.8,123.9 198.6,123.5 199.5,123.2 200.3,122.9 201.2,122.5 202.0,122.1 202.8,121.7 203.6,121.3 204.4,120.9 205.2,120.5 206.0,120.0 206.8,119.6 207.6,119.1 208.3,118.6 209.1,118.1 209.8,117.6 210.6,117.1 211.3,116.5 212.0,116.0 212.7,115.4 213.4,114.8" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<text x="203.0" y="138.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">α</text>
+<text x="340.0" y="60.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">Each piece: k dQ / s², slanting.</text>
+<text x="340.0" y="88.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Sideways parts cancel in pairs.</text>
+<text x="340.0" y="116.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">Along the axis: × cos α = h / s.</text>
+<text x="340.0" y="154.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Same s and α for every piece,</text><text x="340.0" y="173.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">so just put Q for dQ.</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" viewBox="0 0 600 240">
+<line x1="90.0" y1="180.0" x2="212.0" y2="180.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="220.0,180.0 212.0,183.6 212.0,176.4" fill="#1f9d55"/>
+<line x1="220.0" y1="180.0" x2="220.0" y2="58.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="220.0,50.0 223.6,58.0 216.4,58.0" fill="#1f9d55"/>
+<line x1="220.0" y1="50.0" x2="98.0" y2="50.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="90.0,50.0 98.0,46.4 98.0,53.6" fill="#1f9d55"/>
+<line x1="90.0" y1="50.0" x2="90.0" y2="172.0" stroke="#1f9d55" stroke-width="2.6"/><polygon points="90.0,180.0 86.4,172.0 93.6,172.0" fill="#1f9d55"/>
+<text x="155.0" y="198.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">+Aₓ Δx</text>
+<text x="155.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">−(Aₓ + change over Δy) Δx</text>
+<text x="230.0" y="115.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">+(A<tspan dy="4" font-size="78%">y</tspan><tspan dy="-4"> + change over Δx) Δy</tspan></text>
+<text x="80.0" y="115.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff">−A<tspan dy="4" font-size="78%">y</tspan><tspan dy="-4"> Δy</tspan></text>
+<polyline points="128.7,124.6 130.1,127.7 131.8,130.7 133.9,133.4 136.3,135.8 138.9,137.9 141.9,139.7 145.0,141.1 148.2,142.2 151.6,142.8 155.0,143.0 158.4,142.8 161.8,142.2 165.0,141.1 168.1,139.7 171.1,137.9 173.7,135.8 176.1,133.4 178.2,130.7 179.9,127.7 181.3,124.6 182.3,121.3 182.8,117.9 183.0,114.5 182.7,111.1 182.0,107.8 181.0,104.5 179.5,101.4 177.7,98.5 175.5,95.9 173.0,93.6 170.2,91.5 167.3,89.8 164.1,88.5 160.8,87.6 157.4,87.1 154.0,87.0 150.6,87.3 147.3,88.1 144.1,89.2 141.0,90.8" stroke="#d9822b" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/><polygon points="141.0,90.8 145.5,84.5 148.6,90.0" fill="#d9822b"/>
+<text x="400.0" y="90.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Go once round, anticlockwise.</text><text x="400.0" y="109.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Going with the field: plus.</text><text x="400.0" y="128.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="currentColor">Going against it: minus.</text>
+<text x="400.0" y="160.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">What is left, for each unit</text><text x="400.0" y="179.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">of area, is the curl.</text>
+</svg>
