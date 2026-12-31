@@ -1216,7 +1216,7 @@
   difficulty: 2
   status: REVIEWED
   stem: |
-    Where will the 21st G20 Summit (14–15 December 2026) be held?
+    Where was the 21st G20 Summit (14–15 December 2026) held?
   options:
   - label: A
     md: New Delhi, India
@@ -1800,7 +1800,7 @@
   difficulty: 2
   status: REVIEWED
   stem: |
-    D. Gukesh's challenger for the World Chess Championship is:
+    Who challenged D. Gukesh for the World Chess Championship in November and December 2026, and won?
   options:
   - label: A
     md: Magnus Carlsen
@@ -1812,7 +1812,7 @@
   - label: D
     md: Fabiano Caruana
   solution: |
-    **Idea:** **Javokhir Sindarov** of **Uzbekistan**. Gukesh beat **Ding Liren** in December 2024 to become champion.
+    **Idea:** **Javokhir Sindarov** of **Uzbekistan** won 7½–5½ in Geneva on 10 December 2026 and is the new world champion. Gukesh had beaten **Ding Liren** in December 2024.
 - key: gsca-p-090
   topic: gs-ca-sports
   type: MCQ
