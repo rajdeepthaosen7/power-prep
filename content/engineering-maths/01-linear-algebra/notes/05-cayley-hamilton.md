@@ -14,6 +14,14 @@ $$A^{-1} = -\frac{1}{c_n}\left(A^{n-1} + c_1A^{n-2} + \dots + c_{n-1}I\right) \q
 - If $\lambda$ is an eigenvalue, the same relation holds with $A$ replaced by $\lambda$. So for $A^m = \alpha A + \beta I$: $\lambda^m = \alpha\lambda + \beta$ for **each** eigenvalue.
 ```
 
+### Why it is true
+
+Try it on an eigenvector. Let $p(\lambda) = 0$ be the characteristic equation. On $x_1$ the matrix acts like the number $\lambda_1$, so $p(A)x_1 = p(\lambda_1)x_1 = 0$. The same holds for every other eigenvector. If the eigenvectors fill the whole space, $p(A)$ sends **everything** to zero. The only matrix that does this is $O$.
+
+(If some eigenvalues repeat there may be too few eigenvectors. The theorem still holds: change the matrix by a hair so that all eigenvalues differ, use the argument, and let the change go to zero.)
+
+**What it is good for.** It says that $A^2$ is not new: it is made of $A$ and $I$. So is $A^3$, and every higher power. Dividing $\lambda^9$ by the characteristic polynomial leaves a remainder $\alpha\lambda + \beta$. At the eigenvalues the divided part is zero, so $\lambda^9 = \alpha\lambda + \beta$ there. That is the trick of example 3.
+
 ```example Worked example 1: A² from the theorem
 $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$. Write $A^2$ as $\alpha A + \beta I$.
 :::given trace $= 5$, $|A| = 4 - 6 = -2$

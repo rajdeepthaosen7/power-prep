@@ -145,3 +145,82 @@ def axes(x0, y0, w, h, xl="", yl="", down=0):
 def save(out, name, w, h, parts):
     with open(os.path.join(out, name + ".svg"), "w") as f:
         f.write(svg(w, h, "\n".join(parts)))
+
+
+# ---- logic gates (body about 44 wide, 36 high; (x, y) = left middle of the body) ----
+
+def path(d, color=INK, w=1.8, fill="none", op=1):
+    return f'<path d="{d}" stroke="{color}" stroke-width="{w}" fill="{fill}" fill-opacity="{op}" stroke-linejoin="round"/>'
+
+
+def gate(kind, x, y, n=2, color=INK, lead=16, label=None, inv=()):
+    """AND OR NOT NAND NOR XOR XNOR BUF at (x, y). Returns (svg, [input points], output point). inv = inputs with a bubble."""
+    h, o = 18, []
+    bub = kind in ("NAND", "NOR", "XNOR", "NOT")
+    base = {"NAND": "AND", "NOR": "OR", "XNOR": "XOR"}.get(kind, kind)
+    if base == "AND":
+        o.append(path(f"M{x} {y - h} h22 a{h} {h} 0 0 1 0 {2 * h} h-22 z", color))
+        tip, dx = x + 40, 0
+    elif base in ("OR", "XOR"):
+        o.append(path(f"M{x} {y - h} q26 0 44 {h} q-18 {h} -44 {h} q10 {-h} 0 {-2 * h} z", color))
+        if base == "XOR":
+            o.append(path(f"M{x - 6} {y - h} q10 {h} 0 {2 * h}", color))
+        tip, dx = x + 44, 4
+    else:
+        o.append(path(f"M{x} {y - 13} L{x + 24} {y} L{x} {y + 13} z", color))
+        tip, dx, n = x + 24, 0, 1
+    if bub:
+        o.append(circle(tip + 4, y, 4, color, 1.8))
+        tip += 8
+    ins = []
+    ys = [y] if n == 1 else [y - 10 + 20 * i / (n - 1) for i in range(n)]
+    for i, yy in enumerate(ys):
+        a = x + dx - (6 if base == "XOR" else 0) + (1 if n == 3 and i == 1 and dx else 0)
+        if i in inv:
+            o.append(circle(a - 4, yy, 4, color, 1.8))
+            a -= 8
+        o.append(line(x - lead, yy, a, yy))
+        ins.append((x - lead, yy))
+    o.append(line(tip, y, tip + lead, y))
+    if label:
+        o.append(t(x + 19, y + 0.5, label, size=11))
+    return "".join(o), ins, (tip + lead, y)
+
+
+def wire(*pts, color=INK, w=1.6, dots=()):
+    """A wire through the points; between two points that differ in both x and y it goes horizontal, vertical, horizontal."""
+    p = [pts[0]]
+    for a, b in zip(pts, pts[1:]):
+        if a[0] != b[0] and a[1] != b[1]:
+            m = (a[0] + b[0]) / 2
+            p += [(m, a[1]), (m, b[1])]
+        p.append(b)
+    return poly(p, color, w) + "".join(dot(*d, color, 3) for d in dots)
+
+
+def pulse(x0, y0, h, steps, x1, color=INK, w=2):
+    """A digital wave: steps = [(x, level), ...] from x0 to x1; level 1 is h above y0."""
+    pts, lev = [], None
+    for x, v in steps:
+        if lev is not None:
+            pts.append((x, y0 - h * lev))
+        pts.append((x, y0 - h * v))
+        lev = v
+    return poly(pts + [(x1, y0 - h * lev)], color, w)
+
+
+def kmap(x0, y0, cells, rows=("00", "01", "11", "10"), cols=("00", "01", "11", "10"), name="AB \\ CD", c=44, size=15, colors=None):
+    """A K-map; cells = list of rows of labels. Returns svg; a cell's middle is at x0 + (k + .5)c, y0 + (r + .5)c."""
+    o = [line(x0, y0 + r * c, x0 + len(cols) * c, y0 + r * c, w=1.3) for r in range(len(rows) + 1)]
+    o += [line(x0 + k * c, y0, x0 + k * c, y0 + len(rows) * c, w=1.3) for k in range(len(cols) + 1)]
+    o += [t(x0 + (k + .5) * c, y0 - 11, g) for k, g in enumerate(cols)] + [t(x0 - 16, y0 + (r + .5) * c, g) for r, g in enumerate(rows)]
+    o.append(t(x0 - 20, y0 - 26, name, size=12))
+    for r, row in enumerate(cells):
+        for k, v in enumerate(row):
+            o.append(t(x0 + (k + .5) * c, y0 + (r + .5) * c, v, (colors or {}).get((r, k), "#8b8b99" if str(v) == "0" else INK), size, bold=str(v) == "1"))
+    return "".join(o)
+
+
+def group(x0, y0, r, k, nr, nk, color, c=44, pad=5):
+    """A ring round nr x nk boxes of a K-map, from row r and column k."""
+    return rect(x0 + k * c + pad, y0 + r * c + pad, nk * c - 2 * pad, nr * c - 2 * pad, color, 2.4, rx=12)

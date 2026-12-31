@@ -17,6 +17,8 @@ This topic collects the smaller ideas GATE asks about: vectors and their dot pro
 - Cross product as a matrix: $b \times x = \begin{bmatrix} 0 & -b_3 & b_2 \\ b_3 & 0 & -b_1 \\ -b_2 & b_1 & 0 \end{bmatrix}x$, a skew-symmetric matrix.
 ```
 
+**Why is $w$ normal to the plane $w^Tx = c$?** Take two points of the plane, $x$ and $y$. Then $w^Tx = c$ and $w^Ty = c$, so $w^T(x - y) = 0$. But $x - y$ is an arrow lying in the plane. So $w$ is square to every arrow in the plane.
+
 ```example Worked example 1: orthogonal or not?
 Are $u = [1, 1, 1]$ and $v = [1, a, a^2]$ orthogonal, where $a = -\tfrac12 + j\tfrac{\sqrt3}{2}$?
 :::given $\given{a}$ is a cube root of unity: $a^3 = 1$ and $1 + a + a^2 = 0$
@@ -60,6 +62,16 @@ same direction
 - Rotation by angle $\theta$ in the plane: $R = \begin{bmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{bmatrix}$ ($|R| = +1$). Rotation **clockwise** by $\theta$: $\begin{bmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{bmatrix}$.
 ```
 
+### Why these are true
+
+- **$Q^TQ = I$ means orthonormal columns:** the element in row $i$, column $j$ of $Q^TQ$ is (column $i$) · (column $j$). It must be 1 for $i = j$ and 0 otherwise.
+- **Lengths are kept:** $\|Qx\|^2 = (Qx)^T(Qx) = x^TQ^TQx = x^Tx$.
+- **$|Q| = \pm1$:** $|Q^TQ| = |Q|^2 = |I| = 1$.
+
+**The rotation matrix need not be learnt.** The columns are the places where the unit arrows land. Turn $[1, 0]^T$ by $\theta$ and it lands at $[\cos\theta, \sin\theta]^T$. Turn $[0, 1]^T$ and it lands at $[-\sin\theta, \cos\theta]^T$. Write these two side by side.
+
+![Turning the two unit arrows by θ gives the two columns of the rotation matrix](fig:la-rotation)
+
 ```example Worked example 3: a rotation that maps one vector to another (GATE 2023 style)
 $u = [4, 3]^T$ and $v = [5, 0]^T$ have the same length 5. Find the rotation $A$ with $Au = v$.
 :::given $\given{u}$ makes angle $\theta$ with the x-axis: $\cos\theta = \tfrac45$, $\sin\theta = \tfrac35$
@@ -78,6 +90,8 @@ $[5, 0]^T$
 ## A matrix as a transformation: circles and ellipses
 
 A matrix $P$ moves each point $x$ to $Px$. A symmetric $P$ stretches the plane along its eigenvectors by its eigenvalues.
+
+![A symmetric matrix turns a circle into an ellipse along its eigenvectors; the points that land on the circle form the opposite ellipse](fig:la-ellipse)
 
 ```example Worked example 4: which points map onto the unit circle? (GATE 2016 style)
 $P = \begin{bmatrix} 3 & 1 \\ 1 & 3 \end{bmatrix}$. Describe the set of points $x$ for which $Px$ lies on the circle of radius 1.
@@ -101,6 +115,8 @@ semi-axes $\tfrac14$ and $\tfrac12$
 - Doolittle form: $L$ has 1s on its diagonal. Crout form: $U$ has 1s on its diagonal.
 ```
 
+**How to find it.** Do the usual row clearing and write down what you subtract. For $\begin{bmatrix} 2 & 3 \\ 6 & 5 \end{bmatrix}$: row 2 minus **3** times row 1 gives $[0, -4]$. So $U = \begin{bmatrix} 2 & 3 \\ 0 & -4 \end{bmatrix}$, and the 3 goes into $L = \begin{bmatrix} 1 & 0 \\ 3 & 1 \end{bmatrix}$. It must work, because $L$ says: row 2 of $A$ = 3 × (row 1 of $U$) + 1 × (row 2 of $U$).
+
 ```example Worked example 5: checking an LU option (GATE 2011 style)
 Is $L = \begin{bmatrix} 2 & 0 \\ 4 & -3 \end{bmatrix}$, $U = \begin{bmatrix} 1 & 0.5 \\ 0 & 1 \end{bmatrix}$ a correct decomposition of $A = \begin{bmatrix} 2 & 1 \\ 4 & -1 \end{bmatrix}$?
 :::given $\given{L}$ and $\given{U}$
@@ -119,6 +135,8 @@ $[4, \; -1]$
 ```definition
 For an $m \times n$ matrix $A$ with $m > n$ and full column rank, the (left) **pseudo-inverse** is $A^+ = (A^TA)^{-1}A^T$. It gives the least-squares answer to $Ax = b$.
 ```
+
+**Where it comes from.** With more equations than unknowns, $Ax = b$ usually has no solution. We look for the $x$ that comes nearest. The error $b - Ax$ is shortest when it stands square to everything that $A$ can reach, as the shortest way from a point to a floor is straight down. Square to all columns of $A$ means $A^T(b - Ax) = 0$. So $A^TAx = A^Tb$ and $x = (A^TA)^{-1}A^Tb$.
 
 ```formula
 - $A^+A = I$ ($n \times n$), $\quad AA^+A = A$, $\quad (AA^+)^2 = AA^+$.

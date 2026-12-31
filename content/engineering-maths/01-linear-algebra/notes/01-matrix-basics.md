@@ -50,6 +50,22 @@ $AB$ is defined only when the **number of columns of $A$ = number of rows of $B$
 - $AB \ne BA$ in general. $A(BC) = (AB)C$. $A(B + C) = AB + AC$. $AI = IA = A$.
 ```
 
+### Why rows meet columns
+
+Rows times columns looks like a strange rule. It comes from two simple uses.
+
+**A bill.** You buy 2 pens and 3 books. In shop 1 a pen costs ₹10 and a book ₹50. In shop 2 the prices are ₹12 and ₹45. The bill in shop 1 is $2\times10 + 3\times50$: (your row) meets (the shop's column), multiply in pairs and add. With several buyers (rows) and several shops (columns), you get a whole table of bills. That table is the product.
+
+**A machine.** A matrix takes a point $x$ and moves it to $Ax$. Feed in the unit arrow $[1, 0]^T$, and out comes the **first column** of $A$. Feed in $[0, 1]^T$ and you get the second column. So the columns tell where the two unit arrows land, and everything else follows, because every point is made of these two.
+
+![A matrix moves the unit square: its columns are the places where the two unit arrows land](fig:la-machine)
+
+Now let $B$ work first and then $A$. The result is $A(Bx)$, and $AB$ is the one matrix that does both jobs in one go. This explains three things at once:
+
+- **$AB\ne BA$.** Putting on socks and then shoes is not the same as shoes and then socks.
+- **The inside numbers must match.** What comes out of $B$ must fit into $A$.
+- **$(AB)^T = B^TA^T$ and later $(AB)^{-1} = B^{-1}A^{-1}$ turn the order round.** To undo socks and shoes, the shoes come off first.
+
 ```example Worked example 2: multiplying two 2 × 2 matrices
 Find $AB$ for $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $B = \begin{bmatrix} 2 & 0 \\ 1 & 5 \end{bmatrix}$.
 :::given $\given{A}$ and $\given{B}$, both $2 \times 2$
@@ -93,6 +109,8 @@ This kind of matrix ($xx^T$) has **rank 1**: you will meet it again in the rank 
 - $(A^T)^T = A$, $\quad (A + B)^T = A^T + B^T$, $\quad (kA)^T = kA^T$, $\quad (AB)^T = B^TA^T$ (order reverses).
 - $\text{tr}(A + B) = \text{tr}A + \text{tr}B$, $\quad \text{tr}(kA) = k\,\text{tr}A$, $\quad \text{tr}(AB) = \text{tr}(BA)$.
 ```
+
+**Why is $\text{tr}(AB) = \text{tr}(BA)$?** The trace of $AB$ adds up all products $a_{ij}b_{ji}$ (row $i$ of $A$ with column $i$ of $B$, for every $i$). The trace of $BA$ adds up all $b_{ji}a_{ij}$. These are the same products, only collected in another order.
 
 ## Symmetric and skew-symmetric matrices
 

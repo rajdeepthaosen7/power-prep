@@ -1,0 +1,7 @@
+title: "Digital Chapter 1 rewritten from the basics, for GATE mock 1"
+lines:
+  - "Number systems, gates, Boolean algebra and K-maps now start from why each idea was needed. 14 pictures and 23 worked examples, most of them GATE questions of 2004 to 2025."
+  - "2's complement is taught with a clock, De Morgan with plain sentences, and the K-map as the picture of the algebra."
+links:
+  - chapter: analog-digital/digital-basics
+prs: []

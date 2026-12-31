@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" viewBox="0 0 640 220">
+<line x1="30.0" y1="150.0" x2="182.0" y2="150.0" stroke="currentColor" stroke-width="1"/><polygon points="190.0,150.0 182.0,153.6 182.0,146.4" fill="currentColor"/>
+<line x1="45.0" y1="165.0" x2="45.0" y2="23.0" stroke="currentColor" stroke-width="1"/><polygon points="45.0,15.0 48.6,23.0 41.4,23.0" fill="currentColor"/>
+<line x1="40.0" y1="60.0" x2="170.0" y2="140.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="55.0" y1="135.0" x2="165.0" y2="40.0" stroke="#e5484d" stroke-width="2.6"/>
+<circle cx="104.0" cy="99.5" r="6" fill="#1f9d55"/>
+<text x="110.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">cross: one solution</text>
+<text x="110.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">r(A) = 2, r(A|b) = 2</text>
+<line x1="240.0" y1="150.0" x2="392.0" y2="150.0" stroke="currentColor" stroke-width="1"/><polygon points="400.0,150.0 392.0,153.6 392.0,146.4" fill="currentColor"/>
+<line x1="255.0" y1="165.0" x2="255.0" y2="23.0" stroke="currentColor" stroke-width="1"/><polygon points="255.0,15.0 258.6,23.0 251.4,23.0" fill="currentColor"/>
+<line x1="250.0" y1="60.0" x2="380.0" y2="140.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="280.0" y1="40.0" x2="393.0" y2="110.0" stroke="#e5484d" stroke-width="2.6"/>
+<text x="320.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">parallel: none</text>
+<text x="320.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">r(A) = 1, r(A|b) = 2</text>
+<line x1="450.0" y1="150.0" x2="602.0" y2="150.0" stroke="currentColor" stroke-width="1"/><polygon points="610.0,150.0 602.0,153.6 602.0,146.4" fill="currentColor"/>
+<line x1="465.0" y1="165.0" x2="465.0" y2="23.0" stroke="currentColor" stroke-width="1"/><polygon points="465.0,15.0 468.6,23.0 461.4,23.0" fill="currentColor"/>
+<line x1="460.0" y1="60.0" x2="590.0" y2="140.0" stroke="#2f6bff" stroke-width="2.6"/>
+<line x1="460.0" y1="60.0" x2="590.0" y2="140.0" stroke="#e5484d" stroke-width="2.6" stroke-dasharray="10 8"/>
+<text x="530.0" y="184.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">same line: endless</text>
+<text x="530.0" y="204.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">r(A) = 1, r(A|b) = 1</text>
+</svg>
