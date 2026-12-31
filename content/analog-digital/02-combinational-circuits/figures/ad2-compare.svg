@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 230">
+<rect x="150.0" y="10.0" width="160.0" height="44.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="32.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">compare A<tspan dy="4" font-size="78%">1</tspan><tspan dy="-4"> and B</tspan><tspan dy="4" font-size="78%">1</tspan></text>
+<rect x="150.0" y="104.0" width="160.0" height="44.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="230.0" y="126.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">compare A<tspan dy="4" font-size="78%">0</tspan><tspan dy="-4"> and B</tspan><tspan dy="4" font-size="78%">0</tspan></text>
+<line x1="230.0" y1="55.0" x2="230.0" y2="94.0" stroke="currentColor" stroke-width="1.8"/><polygon points="230.0,102.0 226.4,94.0 233.6,94.0" fill="currentColor"/>
+<text x="240.0" y="78.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">equal</text>
+<line x1="230.0" y1="149.0" x2="230.0" y2="180.0" stroke="currentColor" stroke-width="1.8"/><polygon points="230.0,188.0 226.4,180.0 233.6,180.0" fill="currentColor"/>
+<text x="240.0" y="168.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">equal</text>
+<text x="230.0" y="204.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">A = B</text>
+<text x="60.0" y="82.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">A &gt; B</text>
+<text x="400.0" y="82.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">A &lt; B</text>
+<line x1="149.0" y1="32.0" x2="77.2" y2="66.5" stroke="#e5484d" stroke-width="1.8"/><polygon points="70.0,70.0 75.6,63.3 78.8,69.8" fill="#e5484d"/>
+<line x1="149.0" y1="126.0" x2="77.4" y2="97.0" stroke="#e5484d" stroke-width="1.8"/><polygon points="70.0,94.0 78.8,93.7 76.1,100.3" fill="#e5484d"/>
+<line x1="311.0" y1="32.0" x2="382.8" y2="66.5" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="390.0,70.0 381.2,69.8 384.4,63.3" fill="#8e4ec6"/>
+<line x1="311.0" y1="126.0" x2="382.6" y2="97.0" stroke="#8e4ec6" stroke-width="1.8"/><polygon points="390.0,94.0 383.9,100.3 381.2,93.7" fill="#8e4ec6"/>
+<text x="90.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1, 0</text>
+<text x="370.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">0, 1</text>
+<text x="90.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">1, 0</text>
+<text x="370.0" y="124.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">0, 1</text>
+</svg>

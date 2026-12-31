@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 170">
+<path d="M190 32 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><path d="M184 32 q10 18 0 36" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="174.0" y1="40.0" x2="188.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/><line x1="174.0" y1="60.0" x2="188.0" y2="60.0" stroke="currentColor" stroke-width="1.6"/><line x1="234.0" y1="50.0" x2="250.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M190 107 h22 a18 18 0 0 1 0 36 h-22 z" stroke="#e5484d" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><line x1="174.0" y1="115.0" x2="190.0" y2="115.0" stroke="currentColor" stroke-width="1.6"/><line x1="174.0" y1="135.0" x2="190.0" y2="135.0" stroke="currentColor" stroke-width="1.6"/><line x1="230.0" y1="125.0" x2="246.0" y2="125.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="40.0,40.0 174.0,40.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="40.0,60.0 174.0,60.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="90.0,40.0 90.0,115.0 174.0,115.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/><circle cx="90.0" cy="40.0" r="3" fill="currentColor"/>
+<polyline points="120.0,60.0 120.0,135.0 174.0,135.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/><circle cx="120.0" cy="60.0" r="3" fill="currentColor"/>
+<text x="26.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">A</text>
+<text x="26.0" y="60.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">B</text>
+<polyline points="250.0,50.0 270.0,50.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="246.0,125.0 270.0,125.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="280.0" y="50.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#2f6bff">S: different?</text>
+<text x="280.0" y="125.0" font-size="13" text-anchor="start" dominant-baseline="middle" fill="#e5484d">C: both 1?</text>
+</svg>

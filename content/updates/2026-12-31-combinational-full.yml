@@ -1,0 +1,7 @@
+title: "Combinational circuits rewritten from the basics, for GATE mock 2"
+lines:
+  - "Adders, multiplexers, decoders, comparators and parity are now built one from the other: what the simple circuit cannot do leads to the next one. 13 pictures and 14 worked examples."
+  - "The GATE questions of 2003 to 2024 on multiplexers and decoders are used as examples."
+links:
+  - chapter: analog-digital/combinational-circuits
+prs: []
