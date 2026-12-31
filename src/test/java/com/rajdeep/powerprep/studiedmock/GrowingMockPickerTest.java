@@ -31,7 +31,7 @@ class GrowingMockPickerTest {
         String[] k = key.split("/");
         for (int i = 0; i < n; i++) {
             int id = out.size() + 1;
-            out.add(new Candidate(id, k[0], k[1], 1 + i % 2, used.contains(id), knew.get(id), Instant.EPOCH, true));
+            out.add(new Candidate(id, k[0], k[1], key + "/" + i % 5, 1 + i % 2, used.contains(id), knew.get(id), Instant.EPOCH, true));
         }
     }
 
@@ -80,6 +80,31 @@ class GrowingMockPickerTest {
         Set<String> earlier = GrowingMock.of(3).earlier();
         assertEquals(7, all.stream().filter(c -> earlier.contains(c.key()) && Boolean.FALSE.equals(c.knew())).count());
         assertEquals(7, all.stream().filter(c -> c.knew() != null).count());
+    }
+
+    /** 5 topics a chapter, each with questions of both marks. */
+    @Test
+    void theQuestionsOfAChapterAreSpreadOverItsTopics() {
+        List<Candidate> pool = pool(Set.of(), Map.of());
+        Map<Integer, Candidate> byId = byId(pool);
+        for (int seed = 0; seed < 20; seed++) {
+            Map<String, Map<String, Long>> topics = pick(1, pool, List.of(), seed).stream().map(q -> byId.get(q.id()))
+                .collect(Collectors.groupingBy(Candidate::key, Collectors.groupingBy(Candidate::topic, Collectors.counting())));
+            topics.values().forEach(t -> assertEquals(Math.min(5, t.values().stream().mapToLong(n -> n).sum()), t.size(), t.toString()));
+        }
+    }
+
+    /** Magnetic circuits: topics A and B have both marks, C (one question) only 2 marks. All three come in every mock 1. */
+    @Test
+    void aTopicWithOnlyTwoMarkQuestionsIsNotMissed() {
+        List<Candidate> pool = pool(Set.of(), Map.of()).stream().map(c -> !c.chapter().equals("magnetic-basics") ? c
+            : new Candidate(c.id(), c.subject(), c.chapter(), c.id() % 16 == 2 ? "C" : c.id() % 16 < 9 ? "A" : "B", c.id() % 16 == 2 ? 2 : c.marks(), false, null, null, true)).toList();
+        Map<Integer, Candidate> byId = byId(pool);
+        for (int seed = 0; seed < 20; seed++) {
+            List<Marked> all = pick(1, pool, List.of(), seed);
+            assertEquals(100, all.stream().mapToInt(Marked::marks).sum());
+            assertEquals(3, all.stream().map(q -> byId.get(q.id())).filter(c -> c.chapter().equals("magnetic-basics")).map(Candidate::topic).distinct().count());
+        }
     }
 
     @Test

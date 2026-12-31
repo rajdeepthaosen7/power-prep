@@ -327,7 +327,7 @@ class JdbcStudiedMockRepository implements StudiedMockRepository {
                   WHERE ta.user_id = :uid AND ta.status = 'SUBMITTED' AND ta.mode = 'TEST' AND coalesce(ta.n_correct, 0) + coalesce(ta.n_wrong, 0) > 0
                     AND NOT EXISTS (SELECT 1 FROM attempt a WHERE a.test_attempt_id = ta.id AND a.question_id = tq.question_id)),
                 last AS (SELECT DISTINCT ON (question_id) question_id, knew, at FROM seen ORDER BY question_id, at DESC, knew)
-                SELECT q.id, sb.slug AS subject, c.slug AS chapter, asked.marks::int AS marks, (u.question_id IS NOT NULL) AS used,
+                SELECT q.id, sb.slug AS subject, c.slug AS chapter, t.slug AS topic, asked.marks::int AS marks, (u.question_id IS NOT NULL) AS used,
                        l.knew, l.at AS last_at, (%s) AS explained
                 FROM asked JOIN question q ON q.id = asked.question_id JOIN subject sb ON sb.id = q.subject_id
                 JOIN topic t ON t.id = q.topic_id JOIN chapter c ON c.id = t.chapter_id

@@ -53,7 +53,7 @@ interface StudiedMockRepository {
     /** The chapters' names, in the order given. */
     List<String> chapterNames(Collection<Integer> chapterIds);
 
-    /** The past questions of 2010 to 2022 a growing GATE mock may ask, and those already in one of the user's. */
+    /** The past questions of 2010 to 2021 a growing GATE mock may ask, and those already in one of the user's. */
     List<GrowingMock.Candidate> growingCandidates(long userId);
 
     /** The user's tries at the growing mocks, newest first. */
