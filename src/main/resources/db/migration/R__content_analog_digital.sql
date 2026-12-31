@@ -63,6 +63,9 @@ INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELEC
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'combinational-circuits'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('combinational-logic-adders-13', 'combinational-logic-comparator-127', 'combinational-logic-decoder-211', 'multiplexer-14');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), 'Latches and flip-flops', 'ad3-flip-flops', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), 'Counters, registers and sequence detectors', 'ad3-counters', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), 'State machines: designing a counter or a detector', 'ad3-state-machines', 3) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), 'Multivibrators and the 555 timer', 'ad3-timers', 4) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
+INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), 'Chapter 3 at a glance', 'ad3-chapter-summary', 5) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 UPDATE topic SET chapter_id = (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'sequential-circuits'), sort_order = 100 + sort_order % 100, updated_at = now() WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug IN ('flip-flops-sequential-circuits-15', 'multivibrators-263', '555-timer-194');
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'logic-families-converters'), 'Logic families', 'ad4-logic-families', 1) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
 INSERT INTO topic(subject_id, chapter_id, name, slug, sort_order) VALUES ((SELECT id FROM subject WHERE slug = 'analog-digital'), (SELECT id FROM chapter WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'logic-families-converters'), 'DAC and ADC', 'ad4-converters', 2) ON CONFLICT (subject_id, slug) DO UPDATE SET chapter_id = EXCLUDED.chapter_id, name = EXCLUDED.name, sort_order = EXCLUDED.sort_order, updated_at = now();
@@ -2590,279 +2593,1039 @@ INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SE
 <rect x="260.0" y="244.0" width="200.0" height="36.0" rx="7" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.12" stroke-width="1.6"/><text x="360.0" y="262.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">XOR: odd? parity, Gray</text>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-flip-flops'), 1, 'Latches and flip-flops', 'A gate forgets everything the moment its inputs change. A flip-flop remembers: it holds one bit until the clock tells it to look again. Every counter, register and memory is built from these one-bit memories, and almost every exam question here is just reading a truth table carefully, one clock edge at a time.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-flip-flops'), 1, 'Latches and flip-flops', '## The idea: a circuit that remembers
+
+Press the bell button: it rings. Let go: it stops. The bell remembers nothing. Now press the button in a lift. You let go, and the lamp in the button **stays on**, until the lift comes. Something in there has kept one fact: "this button was pressed".
+
+All gates of the last chapter are like the bell. Take away the input, and the output is gone. A computer that forgets every number at once would be of no use. So we ask: **how can a circuit made of gates keep one bit?** The whole chapter grows out of the answer.
 
 ## Combinational versus sequential
 
 ```definition
-- **Combinational circuit:** output depends only on the **present** inputs (adders, MUX).
-- **Sequential circuit:** output depends on present inputs **and past history** (stored state). It needs **memory** elements: latches and flip-flops.
+- **Combinational circuit:** the output depends only on the inputs **now**.
+- **Sequential circuit:** the output depends on the inputs now **and on what is stored**. What is stored is called the **state**.
 ```
 
 ## The basic memory: two inverters
 
-Two inverters in a loop (output of each feeding the other) have **two stable states**: (Q = 1, Q̄ = 0) or (Q = 0, Q̄ = 1). This is a **bistable multivibrator** — it stores one bit. Adding inputs to set or reset it gives a latch.
+The trick is very simple: **let the output feed itself.** Put two inverters in a loop. Suppose the first output is 1. The second makes 0 of it and gives this to the first. The first makes 1. That is what we began with, so everything agrees, and it stays so for ever. Now suppose the first output is 0. The second gives 1, the first gives 0. That agrees as well.
+
+So there are **two stable states**, and the loop stays in the one in which it is. It stores one bit. It is called **bistable**.
+
+![Two inverters in a loop: both states keep themselves alive](fig:ad3-loop)
+
+**Its limitation:** we cannot get in. There is no input to tell it which state to take. We need a door.
 
 ## SR latch (with NOR gates)
 
-| S | R | $Q^+$ | |
+Take a NOR gate in the place of each inverter. A NOR with a 0 on its second input is just an inverter, so with both extra inputs at 0 we have the old loop. But a 1 on the extra input forces the output of that gate to 0, whatever the loop says. Now we have two buttons:
+
+- $S = 1$ (set) forces $\bar Q = 0$, and then $Q$ becomes 1.
+- $R = 1$ (reset) forces $Q = 0$.
+- Both 0: the loop holds what it has.
+
+![The SR latch: S and R push the loop into one of its two states](fig:ad3-sr)
+
+| S | R | next Q | |
 |---|---|---|---|
-| 0 | 0 | $Q$ | hold |
+| 0 | 0 | Q | hold |
 | 0 | 1 | 0 | reset |
 | 1 | 0 | 1 | set |
-| 1 | 1 | — | **forbidden** (both outputs 0; final state unpredictable) |
+| 1 | 1 | not allowed | both outputs 0 |
 
-With NAND gates the inputs are active-low ($\bar S$, $\bar R$): 00 is forbidden.
+**Why is 11 not allowed?** Both gates are forced to 0. So $Q$ and $\bar Q$ are equal, which is already nonsense. Worse is what comes next: if both buttons are let go at the same moment, both gates want to become 1, and it is a matter of chance which one wins.
+
+With **NAND** gates it is the same with everything turned over: a **0** pushes, and 00 is the forbidden pair.
 
 ## Latch versus flip-flop
 
+The latch hears its inputs all the time. In a large circuit that is dangerous: signals arrive at slightly different moments, and the latch would swallow every wrong value on the way. We want it to look only when all is ready. So we add a **clock**, a line that goes up and down in a steady beat, and let the inputs in only through two gates that the clock opens.
+
+This **gated latch** is better, but the door is open for the whole time the clock is high. Whatever changes in that time still gets through. The final answer is to look only at **one instant**: the moment the clock goes up (or down).
+
 ```definition
-- **Latch:** level-sensitive — output follows the inputs whenever the enable (clock) is **high**.
-- **Flip-flop:** **edge-triggered** — output changes only at the rising (or falling) **edge** of the clock.
+- **Latch:** level-sensitive. It follows its inputs as long as the enable is high.
+- **Flip-flop:** edge-triggered. It looks at its inputs only at the **edge** of the clock. At all other times it is deaf.
 ```
+
+A latch is a window that stays open for a while. A flip-flop is a camera: click, and only that instant counts.
+
+![The latch follows D while the clock is high; the flip-flop takes D only at the edge](fig:ad3-latch-ff)
 
 ## The four flip-flops
 
+Each one was made because the one before had a fault.
+
+1. **SR**: set and reset. Fault: 11 is not allowed.
+2. **D**: give $S = D$ and $R = \bar D$, so 11 can never happen. It simply copies $D$ at the edge. This is the one used in registers.
+3. **JK**: use the forbidden case for something good. Send the outputs back to the input gates: $S = J\bar Q$, $R = KQ$. Now $S$ and $R$ can never both be 1, because $Q$ and $\bar Q$ are not both 1. And with $J = K = 1$ it does the opposite of what it has: it **toggles**.
+4. **T**: tie $J = K = T$. With $T = 1$ it toggles at each edge, with $T = 0$ it holds. This is the one for counters.
+
+**The equations need not be learnt.** They say the same in letters. Take the SR: "the next $Q$ is 1 if I set, or if it was 1 and I do not reset": $Q^+ = S + \bar RQ$. Put $S = J\bar Q$ and $R = KQ$ into it and simplify: $Q^+ = J\bar Q + \bar KQ$. For $J = K = T$: $Q^+ = T\bar Q + \bar TQ = T\oplus Q$.
+
 ```formula
-| Flip-flop | Characteristic equation | Behaviour |
+| Flip-flop | Next state | In words |
 |---|---|---|
-| **SR** | $Q^+ = S + \bar RQ$ ($SR = 0$) | set / reset / hold |
-| **D** | $Q^+ = D$ | copies D at the edge (delay) |
-| **JK** | $Q^+ = J\bar Q + \bar KQ$ | like SR, but J = K = 1 **toggles** |
-| **T** | $Q^+ = T\oplus Q$ | T = 1 toggles, T = 0 holds |
+| **SR** | $Q^+ = S + \bar RQ$, $SR = 0$ | set, reset, hold |
+| **D** | $Q^+ = D$ | copy |
+| **JK** | $Q^+ = J\bar Q + \bar KQ$ | set, reset, hold, toggle |
+| **T** | $Q^+ = T\oplus Q$ | toggle if $T = 1$ |
 ```
 
+**The other way round: excitation.** When you design a circuit you know what the flip-flop **should** do, and ask which inputs make it do so.
+
 ```remember
-**Excitation tables** (inputs needed for a transition $Q \to Q^+$):
-| $Q \to Q^+$ | D | T | J K |
+| Q goes | D | T | J K |
 |---|---|---|---|
-| 0 → 0 | 0 | 0 | 0 × |
-| 0 → 1 | 1 | 1 | 1 × |
-| 1 → 0 | 0 | 1 | × 1 |
-| 1 → 1 | 1 | 0 | × 0 |
+| 0 to 0 | 0 | 0 | 0 × |
+| 0 to 1 | 1 | 1 | 1 × |
+| 1 to 0 | 0 | 1 | × 1 |
+| 1 to 1 | 1 | 0 | × 0 |
 ```
+
+The × in the JK column means "does not matter". For example 0 to 1: you may set ($J = 1, K = 0$) or toggle ($J = K = 1$). Both have $J = 1$, so $K$ is free.
 
 ## Converting flip-flops
 
-```example D flip-flop as a T flip-flop
-:::given
-A D flip-flop with $D = X\oplus Q$.
-:::find
-What it acts as.
-:::idea Feeding back Q lets the D flip-flop decide between "stay" and "turn over".
-:::step X = 0: $D = Q$
-$Q^+ = Q$ (hold)
-:::step X = 1: $D = \bar Q$
-$Q^+ = \bar Q$ (toggle)
-:::answer
-**A T flip-flop** with input X.
-:::remember **D = T ⊕ Q makes a T.**
+You have one type and need another. The method is always the same: write what the new one should do as $Q^+$, and ask what input makes the old one do it.
+
+```example Worked example 1: what does this circuit do? (GATE 2005)
+A D flip-flop gets $D = X\oplus Q$. As what does it work?
+:::given $\given{D = X\oplus Q}$
+:::find the type
+:::idea A D flip-flop does what $D$ says. So put $D$ in the place of $Q^+$ and read.
+:::step Next state.
+$Q^+ = X\oplus Q$
+:::step $X = 0$: $Q^+ = Q$. $X = 1$: $Q^+ = \bar Q$.
+hold, toggle
+:::answer $\ans{\text{a T flip-flop with input } X}$
+:::remember **From D to T: $D = T\oplus Q$. From D to JK: $D = J\bar Q + \bar KQ$.**
 ```
 
-```example Frequency divider
-:::given
-Rising-edge D flip-flop with $\bar Q$ fed back to D; clock 10 kHz.
-:::find
-Frequency at Q.
-:::idea At each rising edge it turns over; for a full cycle it must turn twice.
-:::step Each rising edge: $Q^+ = \bar Q$
-toggles once per clock cycle
-:::step Two clock cycles make one Q cycle
+```example Worked example 2: JK from T (GATE 2014)
+Make a JK flip-flop from a T flip-flop. Find $T$.
+:::given $\given{Q^+ = J\bar Q + \bar KQ}$ is wanted
+:::find $T$
+:::idea $T$ must be 1 exactly when $Q$ is to change.
+:::step If $Q = 0$, it changes when $J = 1$.
+$J\bar Q$
+:::step If $Q = 1$, it changes when $K = 1$.
+$KQ$
+:::step Join them. The product of sums form is the same function.
+$T = J\bar Q + KQ = (J + Q)(K + \bar Q)$
+:::answer $\ans{T = J\bar Q + KQ = (J + Q)(K + \bar Q)}$
+:::remember **T asks only: does it change?**
+```
+
+```example Worked example 3: a strange flip-flop from a JK (GATE 2003)
+An XY flip-flop: 00 gives 1, 01 holds, 10 toggles, 11 gives 0. Make it from a JK.
+:::given $\given{XY: 00 \to 1,\ 01 \to Q,\ 10 \to \bar Q,\ 11 \to 0}$
+:::find $J$ and $K$
+:::idea For each line write the $J$ and $K$ that do the same. Then look for a simple rule.
+:::step Set, hold, toggle, reset.
+$JK = 10, 00, 11, 01$
+:::step $J$ is 1, 0, 1, 0: the opposite of $Y$. $K$ is 0, 0, 1, 1: the same as $X$.
+$J = \bar Y$, $K = X$
+:::answer $\ans{J = \bar Y,\quad K = X}$
+:::remember **Translate line by line into set, hold, toggle, reset.**
+```
+
+```example Worked example 4: halving the frequency
+A rising-edge D flip-flop has $\bar Q$ joined to $D$. The clock is 10 kHz. Find the frequency at $Q$.
+:::given $\given{D = \bar Q},\ \given{f = 10\ \text{kHz}}$
+:::find $f_Q$
+:::idea At each rising edge $Q$ turns over. One full wave of $Q$ needs two turns.
+:::step Two clock periods for one period of $Q$.
 $10/2$
-:::answer
-**5 kHz** (divide by 2).
-:::remember **Toggle = divide by 2.**
+:::answer $\ans{5\ \text{kHz}}$
+:::remember **Toggle = divide by 2.** All counters are built on this line.
 ```
 
-```example Clocking a D flip-flop with feedback logic
-:::given
-$D = X\oplus Y\oplus Q$ with $X = 1$, $Y = 0$; present $Q = 1$.
-:::find
-$D$ and $Q$ after one clock.
-:::idea First D from the old Q, then the clock, then D again from the new Q.
-:::step Before the clock: $D = 1\oplus0\oplus1$
-$0$
-:::step At the edge Q takes D
+```example Worked example 5: before and after the edge (GATE 2024)
+$D = X\oplus Y\oplus Q$ with $X = 1$, $Y = 0$, and now $Q = 1$. Find $D$ and $Q$ after one clock.
+:::given $\given{X = 1,\ Y = 0,\ Q = 1}$
+:::find $D$ and $Q$ after the edge
+:::idea Three moments: $D$ from the old $Q$; the edge; $D$ again from the new $Q$.
+:::step Before.
+$D = 1\oplus0\oplus1 = 0$
+:::step At the edge.
 $Q = 0$
-:::step New $D = 1\oplus0\oplus0$
-$1$
-:::answer
-**After the clock: D (= S) = 1, Q = 0.**
-:::remember **Old value in, clock, new value out.**
+:::step After. The gates see the new $Q$.
+$D = 1\oplus0\oplus0 = 1$
+:::answer $\ans{D = 1,\ Q = 0}$
+:::remember **Old value in, click, new value out.**
+```
+
+```example Worked example 6: two flip-flops on one clock (GATE 2016)
+Both start at 0. Flip-flop A has $J = K = 1$. Flip-flop B has $J = K = \bar Q_A$. Find the next state.
+:::given $\given{Q_AQ_B = 00},\ \given{J_A = K_A = 1},\ \given{J_B = K_B = \bar Q_A}$
+:::find next $Q_AQ_B$
+:::idea All flip-flops look at the **same instant**, and at that instant $Q_A$ is still the old one.
+:::step A toggles.
+$Q_A = 1$
+:::step B saw $\bar Q_A = 1$, the old value, so it toggles too.
+$Q_B = 1$
+:::answer $\ans{Q_AQ_B = 11}$
+:::remember **In a common-clock circuit everybody uses the old values.**
 ```
 
 ## Race-around condition
 
+Take a **level**-triggered JK with $J = K = 1$. The clock goes high and $Q$ toggles. But the outputs are led back to the input gates, and the door is still open. So the new $Q$ comes in and toggles it again, and again, as long as the clock stays high. When it falls, nobody knows where it stops. This is the **race-around** condition.
+
+It needs all of these: feedback from the output, $J = K = 1$, and a clock pulse longer than the delay of the flip-flop. The simple SR latch has no such feedback, so it has no race-around (GATE 2012).
+
 ```watchout
-In a **level-triggered JK** flip-flop with J = K = 1, the output toggles; if the clock stays high longer than the propagation delay, the new output goes back to the input and toggles it **again and again** while the clock is high. The final state is unpredictable — the **race-around** condition.
-Cures: make the clock pulse width shorter than the propagation delay, use **edge triggering**, or use a **master–slave** JK flip-flop.
+**Three cures:** make the pulse shorter than the delay (hard to do), use **edge triggering**, or use a **master-slave** JK.
 ```
+
+**Master-slave** is like an airlock with two doors. The master takes the input while the clock is high. The slave is closed at that time. When the clock falls, the master closes and the slave opens and shows the result. Both doors are never open together, so the new output cannot run back.
 
 ## Timing terms
 
-- **Setup time:** D must be stable for this time **before** the clock edge.
-- **Hold time:** D must stay stable for this time **after** the edge.
-- **Propagation delay:** clock edge to output change.
+A camera needs a still subject. If you move at the moment of the click, the picture is blurred.
+
+- **Setup time:** $D$ must be still for this time **before** the edge.
+- **Hold time:** and for this time **after** it.
+- **Propagation delay:** from the edge until the output has changed.
+
+So the clock can not be as fast as we like. The output must change ($t_{pd}$), pass through the gates ($t_{gate}$), and be still before the next edge ($t_{setup}$):
+
+$$T_{min} = t_{pd} + t_{gate} + t_{setup}$$
+
+## The reason behind each result
+
+```remember
+- **Memory = feedback:** an output that keeps itself alive.
+- **11 not allowed in SR:** both sides are forced to the same value.
+- **D** solves it by an inverter, **JK** by feedback, **T** is a JK with one input.
+- **Edge:** so that only one instant counts.
+- **Race-around:** feedback while the door is open.
+```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- SR: S = R = 1 is not allowed. JK: J = K = 1 toggles. D: Q follows D. T: T = 1 toggles.
-- Latch is level-triggered; flip-flop is edge-triggered.
-- Race-around happens in a level-triggered JK with J = K = 1 when the clock pulse is longer than the propagation delay; a master-slave or edge-triggered JK cures it.
-- To make a T flip-flop from a JK, tie J = K = T; a D from a JK: J = D, K = D''.
+- The two outputs of a flip-flop are complements.
+- $J = K = 1$ toggles. Latch: level. Flip-flop: edge.
+- Two inverters in a loop: bistable.
+- Race-around: JK, level-triggered, long pulse. Cure: master-slave or edge.
+```
+
+### What GATE asks
+
+```remember
+- What does a flip-flop with some gates do? Put the gates into $Q^+$.
+- Conversion of one type into another.
+- State after one or a few clock pulses, with the **old** values.
+- Frequency at the output.
 ```
 
 **Typical GATE-style question:** A JK flip-flop with J = K = 1 is clocked. Its output (A) stays the same (B) resets to 0 (C) sets to 1 (D) toggles. Answer: (D)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-counters'), 1, 'Counters, registers and sequence detectors', '## Counters
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-flip-flops') AND cs.slug = 'main'), 'ad3-loop', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 150">
+<path d="M60 37 L84 50 L60 63 z" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="88.0" cy="50.0" r="4.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="44.0" y1="50.0" x2="60.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/><line x1="92.0" y1="50.0" x2="108.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M140 37 L164 50 L140 63 z" stroke="#e5484d" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="168.0" cy="50.0" r="4.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="124.0" y1="50.0" x2="140.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/><line x1="172.0" y1="50.0" x2="188.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="108.0,50.0 124.0,50.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="188.0,50.0 200.0,50.0 200.0,100.0 30.0,100.0 30.0,50.0 44.0,50.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="34.0" y="34.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<text x="112.0" y="34.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">0</text>
+<text x="196.0" y="34.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<text x="115.0" y="126.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">state 1: agrees with itself</text>
+<path d="M290 37 L314 50 L290 63 z" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="318.0" cy="50.0" r="4.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="274.0" y1="50.0" x2="290.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/><line x1="322.0" y1="50.0" x2="338.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M370 37 L394 50 L370 63 z" stroke="#e5484d" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="398.0" cy="50.0" r="4.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="354.0" y1="50.0" x2="370.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/><line x1="402.0" y1="50.0" x2="418.0" y2="50.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="338.0,50.0 354.0,50.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="418.0,50.0 430.0,50.0 430.0,100.0 260.0,100.0 260.0,50.0 274.0,50.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="264.0" y="34.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">0</text>
+<text x="342.0" y="34.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<text x="426.0" y="34.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">0</text>
+<text x="345.0" y="126.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">state 0: agrees with itself</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-flip-flops') AND cs.slug = 'main'), 'ad3-sr', '<svg xmlns="http://www.w3.org/2000/svg" width="380" viewBox="0 0 380 210">
+<path d="M150 37 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="#2f6bff" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="198.0" cy="55.0" r="4.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="134.0" y1="45.0" x2="154.0" y2="45.0" stroke="currentColor" stroke-width="1.6"/><line x1="134.0" y1="65.0" x2="154.0" y2="65.0" stroke="currentColor" stroke-width="1.6"/><line x1="202.0" y1="55.0" x2="218.0" y2="55.0" stroke="currentColor" stroke-width="1.6"/>
+<path d="M150 137 q26 0 44 18 q-18 18 -44 18 q10 -18 0 -36 z" stroke="#e5484d" stroke-width="1.8" fill="none" fill-opacity="1" stroke-linejoin="round"/><circle cx="198.0" cy="155.0" r="4.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.8"/><line x1="134.0" y1="145.0" x2="154.0" y2="145.0" stroke="currentColor" stroke-width="1.6"/><line x1="134.0" y1="165.0" x2="154.0" y2="165.0" stroke="currentColor" stroke-width="1.6"/><line x1="202.0" y1="155.0" x2="218.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="60.0,45.0 134.0,45.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="60.0,165.0 134.0,165.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="46.0" y="45.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">R</text>
+<text x="46.0" y="165.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">S</text>
+<line x1="218.0" y1="55.0" x2="290.0" y2="55.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="218.0" y1="155.0" x2="290.0" y2="155.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="240.0" cy="55.0" r="3.5" fill="currentColor"/>
+<circle cx="240.0" cy="155.0" r="3.5" fill="currentColor"/>
+<text x="304.0" y="55.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">Q</text>
+<text x="304.0" y="155.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">Q̄</text>
+<polyline points="240.0,55.0 240.0,88.0 112.0,122.0 112.0,145.0 134.0,145.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="240.0,155.0 240.0,122.0 112.0,88.0 112.0,65.0 134.0,65.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="300.0" y="105.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">each feeds the other</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-flip-flops') AND cs.slug = 'main'), 'ad3-latch-ff', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 230">
+<text x="48.0" y="33.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-weight="700">clock</text>
+<polyline points="60.0,45.0 90.0,45.0 90.0,19.0 150.0,19.0 150.0,45.0 210.0,45.0 210.0,19.0 270.0,19.0 270.0,45.0 330.0,45.0 330.0,19.0 390.0,19.0 390.0,45.0 450.0,45.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<text x="48.0" y="83.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#8e4ec6" font-weight="700">D</text>
+<polyline points="60.0,95.0 105.0,95.0 105.0,69.0 130.0,69.0 130.0,95.0 180.0,95.0 180.0,69.0 240.0,69.0 240.0,95.0 300.0,95.0 300.0,69.0 450.0,69.0" stroke="#8e4ec6" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<text x="48.0" y="138.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="700">latch</text>
+<polyline points="60.0,150.0 105.0,150.0 105.0,124.0 130.0,124.0 130.0,150.0 210.0,150.0 210.0,124.0 240.0,124.0 240.0,150.0 330.0,150.0 330.0,124.0 450.0,124.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<text x="48.0" y="193.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="700">flip-flop</text>
+<polyline points="60.0,205.0 210.0,205.0 210.0,179.0 330.0,179.0 330.0,179.0 450.0,179.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<rect x="90.0" y="14.0" width="60.0" height="142.0" rx="0" stroke="currentColor" fill="#e5484d" fill-opacity="0.08" stroke-width="0"/>
+<line x1="90.0" y1="14.0" x2="90.0" y2="208.0" stroke="#2f6bff" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="210.0" y="14.0" width="60.0" height="142.0" rx="0" stroke="currentColor" fill="#e5484d" fill-opacity="0.08" stroke-width="0"/>
+<line x1="210.0" y1="14.0" x2="210.0" y2="208.0" stroke="#2f6bff" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="330.0" y="14.0" width="60.0" height="142.0" rx="0" stroke="currentColor" fill="#e5484d" fill-opacity="0.08" stroke-width="0"/>
+<line x1="330.0" y1="14.0" x2="330.0" y2="208.0" stroke="#2f6bff" stroke-width="1" stroke-dasharray="5 4"/>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-counters'), 1, 'Counters, registers and sequence detectors', '## The idea: a row of memories
 
-A counter is a group of flip-flops that steps through a fixed sequence of states, one step per clock pulse.
+One flip-flop keeps one bit. Put several in a row and you can keep a whole number. That is a **register**. Now join them so that at every clock pulse the number becomes the next one. That is a **counter**. A digital watch, the display of an energy meter, the program of a processor: all of them count.
+
+## Counters
 
 ```definition
-**Modulus (MOD):** the number of different states a counter goes through before repeating. $n$ flip-flops give at most $2^n$ states.
-A MOD-$N$ counter divides the clock frequency by $N$: $f_{out} = f_{clk}/N$.
+- **Modulus (MOD):** how many states the counter goes through before it starts again. With $n$ flip-flops there are at most $2^n$.
+- A MOD-$N$ counter **divides the frequency** by $N$, because its last output makes one full wave for $N$ clocks.
 ```
+
+A clock on the wall is a good picture. The second hand is MOD-60. The minute hand moves on once for each round of the second hand. So for one round of both, $60\times60$ seconds pass. **Counters one after the other: the moduli multiply.**
 
 ```remember
-- **Cascading** counters **multiplies** their moduli: MOD-2 followed by MOD-5 = MOD-10 (decade counter, e.g. IC 7490).
-- Flip-flops needed for MOD-$N$: smallest $n$ with $2^n \ge N$.
-```
-
-```example Cascaded counters
-:::given
-Three identical MOD-5 counters in cascade.
-:::find
-Overall modulus.
-:::idea The second counter moves once for each full round of the first.
-:::step Moduli multiply
-$5\times5\times5$
-:::answer
-**MOD-125.**
-:::remember **Cascade: moduli multiply.**
+- Cascade: moduli **multiply**. MOD-2 and MOD-5 give MOD-10 (GATE 2022, the IC 7490). Three MOD-5: 125.
+- Flip-flops for MOD-$N$: the smallest $n$ with $2^n \ge N$. MOD-10 needs 4, MOD-60 needs 6.
 ```
 
 ## Asynchronous (ripple) counter
 
-Only the first flip-flop gets the clock; each later flip-flop is clocked by the output of the previous one. The change "ripples" through.
+Write the binary numbers one below the other: 000, 001, 010, 011, 100. Look at the columns. The last bit changes every time. The next one changes only when the last bit goes **from 1 to 0**. The third changes only when the second goes from 1 to 0. In general, **a bit turns over when its right neighbour falls.**
 
-```formula
-Worst-case settling time $= n\,t_{pd}$ ($n$ stages).
-$$f_{max} = \frac{1}{n\,t_{pd}}$$
-```
-
-```example Maximum clock of a ripple counter
-:::given
-4-stage ripple counter; each flip-flop delay 20 ns.
-:::find
-Maximum clock frequency.
-:::idea The carry runs from stage to stage, like falling dominoes. The next clock must wait.
-:::step Total delay $= 4\times20$
-$80$ ns
-:::step $f_{max} = 1/80$ ns
-$12.5$ MHz
-:::answer
-**12.5 MHz.**
-:::remember **f_max = 1/(n·t).** Synchronous: only one delay.
-```
+So take flip-flops that toggle ($J = K = 1$) and react to the **falling** edge. Give the clock to the first one only. Connect each output to the clock input of the next. Done. No gates are needed.
 
 ![A 3-bit ripple counter counting 0 to 7](fig:ad3-ripple)
 
+If the flip-flops react to the **rising** edge, the same circuit counts **down** (each toggles when its neighbour rises). To count up with rising-edge types, take $\bar Q$ as the clock of the next.
+
+**Its limitation.** From 0111 to 1000 all four bits change, one after the other, like falling dominoes. The last one is ready after $n$ delays. In between, false numbers appear for a moment. The next clock must wait until the last domino has fallen:
+
+```formula
+$$f_{max} = \frac{1}{n\,t_{pd}}$$
+```
+
+```example Worked example 1: how fast? (GATE 2022)
+A 4-stage ripple counter has flip-flops with 20 ns delay. Find the largest clock frequency.
+:::given $\given{n = 4},\ \given{t_{pd} = 20\ \text{ns}}$
+:::find $f_{max}$
+:::idea In the worst case the change runs through all four.
+:::step Total delay.
+$4\times20 = 80$ ns
+:::step One over it.
+$1/(80\times10^{-9})$
+:::answer $\ans{12.5\ \text{MHz}}$
+:::remember **1/ns gives GHz: $1/80 = 0.0125$ GHz.**
+```
+
+### Counting to a number that is not a power of 2
+
+We want 0 to 9 and then 0 again. The simple way: let it run, and when the number 10 (1010) appears, throw it back to 0 at once with the **clear** input. 1010 is the first number with both $Q_3$ and $Q_1$ at 1, so a NAND of these two drives the active-low clear. State 10 lives only for a few nanoseconds, so the counter is MOD-10.
+
+```example Worked example 2: read the reset gate
+A 4-bit up counter has $Q_3$ and $Q_2$ on a NAND gate, which drives an asynchronous active-low clear. Find the modulus.
+:::given $\given{\text{NAND of } Q_3, Q_2},\ \given{\text{asynchronous clear}}$
+:::find MOD
+:::idea Which is the first number with both bits at 1?
+:::step $Q_3 = 8$ and $Q_2 = 4$.
+$1100 = 12$
+:::step It is wiped out at once, so the counter shows 0 to 11.
+12 states
+:::answer $\ans{\text{MOD-12}}$
+:::remember **Asynchronous clear at $N$: MOD-$N$. Synchronous clear at $N$ (it waits for the next clock): MOD-$(N + 1)$.**
+```
+
 ## Synchronous counter
 
-All flip-flops share the same clock, so they switch together. Faster ($f_{max}$ set by one flip-flop delay plus the gate delay), but needs more logic. Designed with excitation tables.
+The cure for the dominoes: give the **same clock to all**. Then all change together. But now each flip-flop must know **beforehand** whether to toggle at the next edge. Look at the columns again, from the other side: a bit toggles at the next step when **all bits to its right are 1** (as 0111 to 1000, or 199 to 200 in decimal). So
+
+$$T_0 = 1, \quad T_1 = Q_0, \quad T_2 = Q_1Q_0, \quad T_3 = Q_2Q_1Q_0$$
+
+The price is some AND gates. The gain is speed: the delay is one flip-flop and the gates, whatever the length.
 
 ## Reading counter outputs
 
-```example 16-bit counter with ORed MSBs
-:::given
-16-bit synchronous up-counter; the two MSBs are ORed to give Y; Y is high for 24 ms in each period.
-:::find
-Clock frequency.
-:::idea The two highest bits are both 0 only in the first quarter of the count.
-:::step Y = 0 only when both MSBs are 0: first quarter of the count. Y high for
-$\tfrac34\times2^{16} = 49\,152$ clock periods
-:::step $49152\,T = 24$ ms → $f = 49152/0.024$
-$2.048\times10^6$ Hz
-:::answer
-**$f_{CLK} \approx 2.05$ MHz.**
-:::remember **Y high: ¾ of 2¹⁶ clocks.**
+```example Worked example 3: the two highest bits (GATE 2021)
+A 16-bit synchronous up counter. The two highest bits go to an OR gate with output $Y$. $Y$ is high for 24 ms in each period. Find the clock frequency.
+:::given $\given{16\ \text{bits}},\ \given{Y = Q_{15} + Q_{14}},\ \given{24\ \text{ms high}}$
+:::find $f_{CLK}$
+:::idea The two highest bits show in which quarter of the count we are: 00, 01, 10, 11. OR is 0 only in the first quarter.
+:::step $Y$ is high for three quarters of the count.
+$\tfrac34\times65536 = 49152$ clocks
+:::step These last 24 ms.
+$f = 49152/0.024$
+:::answer $\ans{f_{CLK} = 2.05\ \text{MHz}}$
+:::remember **Top bit: halves. Top two bits: quarters.**
+```
+
+```example Worked example 4: a mixed counter (GATE 2015)
+FF0 toggles at each clock. Its output $Q_0$ is the clock (falling edge) of FF1 and FF2, with $J_1 = \bar Q_2$, $K_1 = 1$, $J_2 = Q_1$, $K_2 = 1$. After how many clocks does 000 come again?
+:::given $\given{J_1 = \bar Q_2,\ K_1 = 1},\ \given{J_2 = Q_1,\ K_2 = 1}$
+:::find the modulus
+:::idea FF0 alone divides by 2. The pair FF2, FF1 has its own clock $Q_0$. Find its modulus and multiply.
+:::step With $K = 1$ the next state is $J\bar Q$: $Q_1^+ = \bar Q_2\bar Q_1$, $Q_2^+ = Q_1\bar Q_2$. Start at $Q_2Q_1 = 00$.
+$00 \to 01 \to 10 \to 00$
+:::step Three states. Multiply with the 2 of FF0.
+$2\times3$
+:::answer $\ans{6\ \text{clocks}}$
+:::remember **Cut the circuit where the clock changes, and multiply.**
+```
+
+```example Worked example 5: after 333 clocks (GATE 2015)
+Two JK flip-flops on one clock: $J_1 = Q_0$, $K_1 = \bar Q_0$, $J_0 = \bar Q_1$, $K_0 = Q_1$. Start $Q_1Q_0 = 00$. Find the state after 333 clocks.
+:::given $\given{J_1 = Q_0,\ K_1 = \bar Q_0,\ J_0 = \bar Q_1,\ K_0 = Q_1}$
+:::find state after 333 clocks
+:::idea Nobody counts to 333. Find the round, then the rest.
+:::step $K$ is always the opposite of $J$. Then a JK is simply a D with $D = J$.
+$Q_1^+ = Q_0$, $Q_0^+ = \bar Q_1$
+:::step Run it.
+$00 \to 01 \to 11 \to 10 \to 00$: round of 4
+:::step $333 = 4\times83 + 1$. So only one step counts.
+$01$
+:::answer $\ans{Q_1Q_0 = 01}$
+:::remember **J = x, K = x̄ is a D flip-flop. Large number: use the rest after division.**
 ```
 
 ## Shift registers
 
-A chain of D flip-flops, each passing its bit to the next on every clock.
+Put D flip-flops in a row, each output to the next $D$. At every clock each one takes what its left neighbour had. The whole word moves one place to the right, like people in a queue who all step forward together. (This works only because all use the **old** values.)
 
-| Type | In | Out |
-|---|---|---|
-| SISO | serial | serial (delay line) |
-| SIPO | serial | parallel (serial-to-parallel) |
-| PISO | parallel | serial |
-| PIPO | parallel | parallel (storage) |
+![Shift register: every clock moves the word by one place](fig:ad3-shift)
 
-An $n$-bit SISO register delays data by $n$ clock periods.
+| Type | In | Out | Use |
+|---|---|---|---|
+| SISO | serial | serial | delay by $n$ clocks |
+| SIPO | serial | parallel | receive over one wire |
+| PISO | parallel | serial | send over one wire |
+| PIPO | parallel | parallel | store |
+
+A shift to the left is multiplication by 2, a shift to the right is division by 2, just as adding or dropping a zero does with 10 in decimal.
 
 ```definition
-**Shift-register counters:**
-- **Ring counter:** last output fed back to the first input; one 1 circulates. $n$ flip-flops → **MOD-$n$**.
-- **Johnson (twisted ring) counter:** **inverted** last output fed back. $n$ flip-flops → **MOD-$2n$**.
+- **Ring counter:** the last output goes back to the first input. Start with a single 1, and it runs round. $n$ flip-flops: **MOD-$n$**.
+- **Johnson (twisted ring) counter:** the **inverted** last output goes back. $n$ flip-flops: **MOD-$2n$**.
+```
+
+**Why $2n$?** With 3 flip-flops from 000: the inverted 0 pushes in ones: 100, 110, 111. Now the last is 1, so zeros are pushed in: 011, 001, 000. It needs $n$ clocks to fill and $n$ clocks to empty.
+
+![Ring: one 1 runs round. Johnson: fill with ones, then with zeros](fig:ad3-ring)
+
+```example Worked example 6: ring against Johnson (GATE 2017)
+A 3-bit ring counter and a 3-bit Johnson counter start together at 100. After how many clocks are they equal again for the first time?
+:::given $\given{\text{both start at } 100}$
+:::find number of clocks
+:::idea Write both lists side by side.
+:::step Ring: round of 3.
+$100, 010, 001, 100, 010, 001, 100$
+:::step Johnson: round of 6.
+$100, 110, 111, 011, 001, 000, 100$
+:::step Compare place by place. They agree first after 6 steps.
+6
+:::answer $\ans{6}$
+:::remember **3 and 6 meet at 6, unless they agree earlier by chance. So look at the list.**
+```
+
+```example Worked example 7: a divider with a NAND (GATE 2018)
+Three D flip-flops in a row on one clock. $D_1 = \overline{Q_2Q_3}$. By how much is the frequency divided at $Q_3$?
+:::given $\given{D_1 = \overline{Q_2Q_3}},\ D_2 = Q_1,\ D_3 = Q_2$
+:::find the modulus
+:::idea Start anywhere and walk until a state comes again.
+:::step From $Q_1Q_2Q_3 = 100$.
+$100 \to 110 \to 111 \to 011 \to 001 \to 100$
+:::step Count the states.
+5
+:::answer $\ans{\text{divides by 5}}$
+:::remember **Few states: write them out. It is quicker and safer than thinking.**
 ```
 
 ## Sequence detectors (state machines)
 
-A sequence detector watches a serial input and outputs 1 when a given pattern appears. With **overlapping** allowed, the end of one match can be the start of the next.
+A lock opens only for the right code. A circuit that watches a stream of bits and says "now!" when a pattern comes is a **sequence detector**. It must remember how much of the pattern has already come. **These "how much so far" are its states.** How to build one is the next lesson.
 
-```example Detecting 101 with overlap
-:::given
-Input bits 1,1,0,1,0,0,1,1,0,1,0,1,1,0; output after each group of 3 bits (12 outputs).
-:::find
-Output sequence.
-:::idea Slide a window of three bits over the stream. A 1 can end one hit and begin the next.
-:::step 3-bit windows
+```example Worked example 8: the pattern 101 with overlap (GATE 2020)
+The input is 1,1,0,1,0,0,1,1,0,1,0,1,1,0. The detector gives 1 whenever the last three bits are 101. Overlap is allowed. Find the output, beginning with the third bit.
+:::given $\given{\text{pattern } 101},\ \given{\text{overlap allowed}}$
+:::find the 12 outputs
+:::idea Slide a window of three over the stream. The last 1 of one hit may be the first 1 of the next.
+:::step The windows.
 110, 101, 010, 100, 001, 011, 110, 101, 010, 101, 011, 110
-:::step Output 1 for each 101
+:::step Write 1 for each 101.
 0,1,0,0,0,0,0,1,0,1,0,0
-:::answer
-**0,1,0,0,0,0,0,1,0,1,0,0** (three detections; the last two overlap).
+:::answer $\ans{0,1,0,0,0,0,0,1,0,1,0,0}$: three hits, the last two share a bit
 :::remember **Overlap: do not start afresh after a hit.**
 ```
 
+## The reason behind each result
+
 ```remember
-- **Moore machine:** output depends only on the present state.
-- **Mealy machine:** output depends on state **and** input (usually needs fewer states).
+- **Ripple counter:** a bit turns when its right neighbour falls.
+- **$n\,t_{pd}$:** the change must run through all stages.
+- **Synchronous: $T_k$ = AND of all lower bits:** a bit turns when all bits to its right are 1.
+- **Cascade multiplies:** the second moves once for a full round of the first.
+- **Johnson $2n$:** $n$ clocks to fill, $n$ to empty.
 ```
 
 ## How the exam asks it
 
+### What APSC asks
+
 ```remember
-- An n-bit counter has up to $2^n$ states; a mod-N counter needs $\lceil\log_2 N\rceil$ flip-flops.
-- Each ripple stage divides the frequency by 2.
-- Ripple counter delay = n × one flip-flop delay; a synchronous counter''s delay is one flip-flop delay.
-- Ring counter with n flip-flops: n states; Johnson (twisted-ring) counter: 2n states.
+- $n$ flip-flops: up to $2^n$ states. MOD-$N$ divides the frequency by $N$.
+- Cascade: moduli multiply.
+- Ripple: $f_{max} = 1/(n\,t_{pd})$. Synchronous is faster.
+- Ring $n$, Johnson $2n$.
+```
+
+### What GATE asks
+
+```remember
+- The modulus of a circuit with given $J$, $K$, $D$: write the next-state equations and walk.
+- State after many clocks: use the rest after division by the round.
+- Outputs of counters with gates: quarters and halves of the count.
+- Shift register with XOR feedback: write out the list.
 ```
 
 **Typical GATE-style question:** A 4-bit Johnson counter has (A) 4 states (B) 8 states (C) 16 states (D) 15 states. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-counters') AND cs.slug = 'main'), 'ad3-ripple', '<svg xmlns="http://www.w3.org/2000/svg" width="720" viewBox="0 0 720 325">
-<polyline points="110,66 110,66 110,40 140,40 140,66 170,66 170,40 200,40 200,66 230,66 230,40 260,40 260,66 290,66 290,40 320,40 320,66 350,66 350,40 380,40 380,66 410,66 410,40 440,40 440,66 470,66 470,40 500,40 500,66 530,66 530,40 560,40 560,66 590,66 590,40 602,40" stroke="currentColor" fill="none" stroke-width="2"/>
-<text x="98.0" y="57.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor" font-style="italic">clock</text>
-<polyline points="110,126 140,126 140,100 200,100 200,126 260,126 260,100 320,100 320,126 380,126 380,100 440,100 440,126 500,126 500,100 560,100 560,126 602,126" stroke="#2f6bff" fill="none" stroke-width="2"/>
-<text x="98.0" y="117.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-style="italic">Q0</text>
-<polyline points="110,186 200,186 200,160 320,160 320,186 440,186 440,160 560,160 560,186 602,186" stroke="#1f9d55" fill="none" stroke-width="2"/>
-<text x="98.0" y="177.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-style="italic">Q1</text>
-<polyline points="110,246 320,246 320,220 560,220 560,246 602,246" stroke="#e5484d" fill="none" stroke-width="2"/>
-<text x="98.0" y="237.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-style="italic">Q2</text>
-<text x="170.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
-<text x="230.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">2</text>
-<text x="290.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3</text>
-<text x="350.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">4</text>
-<text x="410.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">5</text>
-<text x="470.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">6</text>
-<text x="530.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">7</text>
-<text x="590.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<text x="125.0" y="282.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0</text>
-<text x="98.0" y="282.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">count</text>
-<text x="360.0" y="312.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">3-bit ripple counter: each flip-flop toggles when the one before it falls, so each halves the frequency</text>
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-counters') AND cs.slug = 'main'), 'ad3-ripple', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 300">
+<rect x="70.0" y="20.0" width="60.0" height="70.0" rx="4" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/><text x="84.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">T</text><text x="116.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Q<tspan dy="4" font-size="78%">0</tspan></text><polyline points="70.0,68.0 79.0,74.0 70.0,80.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="58.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<circle cx="66.0" cy="74.0" r="4.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<polyline points="130.0,40.0 154.0,40.0 154.0,74.0 192.0,74.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="200.0" y="20.0" width="60.0" height="70.0" rx="4" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/><text x="214.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">T</text><text x="246.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Q<tspan dy="4" font-size="78%">1</tspan></text><polyline points="200.0,68.0 209.0,74.0 200.0,80.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="188.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<circle cx="196.0" cy="74.0" r="4.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<polyline points="260.0,40.0 284.0,40.0 284.0,74.0 322.0,74.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<rect x="330.0" y="20.0" width="60.0" height="70.0" rx="4" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/><text x="344.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">T</text><text x="376.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Q<tspan dy="4" font-size="78%">2</tspan></text><polyline points="330.0,68.0 339.0,74.0 330.0,80.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="318.0" y="40.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1</text>
+<circle cx="326.0" cy="74.0" r="4.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6"/>
+<line x1="20.0" y1="74.0" x2="62.0" y2="74.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="22.0" y="62.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">clock</text>
+<line x1="390.0" y1="40.0" x2="416.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<polyline points="60.0,140.0 70.0,140.0 70.0,118.0 93.0,118.0 93.0,140.0 116.0,140.0 116.0,118.0 139.0,118.0 139.0,140.0 162.0,140.0 162.0,118.0 185.0,118.0 185.0,140.0 208.0,140.0 208.0,118.0 231.0,118.0 231.0,140.0 254.0,140.0 254.0,118.0 277.0,118.0 277.0,140.0 300.0,140.0 300.0,118.0 323.0,118.0 323.0,140.0 346.0,140.0 346.0,118.0 369.0,118.0 369.0,140.0 392.0,140.0 392.0,118.0 415.0,118.0 415.0,140.0 438.0,140.0 438.0,118.0 460.0,118.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.8" stroke-linejoin="round"/>
+<polyline points="60.0,180.0 93.0,180.0 93.0,158.0 139.0,158.0 139.0,180.0 185.0,180.0 185.0,158.0 231.0,158.0 231.0,180.0 277.0,180.0 277.0,158.0 323.0,158.0 323.0,180.0 369.0,180.0 369.0,158.0 415.0,158.0 415.0,180.0 460.0,180.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="60.0,220.0 139.0,220.0 139.0,198.0 231.0,198.0 231.0,220.0 323.0,220.0 323.0,198.0 415.0,198.0 415.0,220.0 460.0,220.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="60.0,260.0 231.0,260.0 231.0,238.0 415.0,238.0 415.0,260.0 460.0,260.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2" stroke-linejoin="round"/>
+<text x="50.0" y="130.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">clock</text>
+<text x="50.0" y="170.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Q<tspan dy="4" font-size="78%">0</tspan></text>
+<text x="50.0" y="210.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Q<tspan dy="4" font-size="78%">1</tspan></text>
+<text x="50.0" y="250.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">Q<tspan dy="4" font-size="78%">2</tspan></text>
+<text x="70.0" y="284.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">0</text>
+<text x="116.0" y="284.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">1</text>
+<text x="162.0" y="284.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">2</text>
+<text x="208.0" y="284.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">3</text>
+<text x="254.0" y="284.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">4</text>
+<text x="300.0" y="284.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">5</text>
+<text x="346.0" y="284.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">6</text>
+<text x="392.0" y="284.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor" font-weight="700">7</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-counters') AND cs.slug = 'main'), 'ad3-shift', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 190">
+<rect x="60.0" y="20.0" width="56.0" height="62.0" rx="4" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/><text x="74.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">D</text><text x="102.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Q</text><polyline points="60.0,60.0 69.0,66.0 60.0,72.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="30.0" y1="40.0" x2="60.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="46.0" cy="108.0" r="3" fill="currentColor"/>
+<polyline points="46.0,108.0 46.0,66.0 60.0,66.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="155.0" y="20.0" width="56.0" height="62.0" rx="4" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/><text x="169.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">D</text><text x="197.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Q</text><polyline points="155.0,60.0 164.0,66.0 155.0,72.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="116.0" y1="40.0" x2="155.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="141.0" cy="108.0" r="3" fill="currentColor"/>
+<polyline points="141.0,108.0 141.0,66.0 155.0,66.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="250.0" y="20.0" width="56.0" height="62.0" rx="4" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/><text x="264.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">D</text><text x="292.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Q</text><polyline points="250.0,60.0 259.0,66.0 250.0,72.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="211.0" y1="40.0" x2="250.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="236.0" cy="108.0" r="3" fill="currentColor"/>
+<polyline points="236.0,108.0 236.0,66.0 250.0,66.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<rect x="345.0" y="20.0" width="56.0" height="62.0" rx="4" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/><text x="359.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">D</text><text x="387.0" y="40.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Q</text><polyline points="345.0,60.0 354.0,66.0 345.0,72.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="306.0" y1="40.0" x2="345.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="331.0" cy="108.0" r="3" fill="currentColor"/>
+<polyline points="331.0,108.0 331.0,66.0 345.0,66.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-linejoin="round"/>
+<line x1="20.0" y1="108.0" x2="331.0" y2="108.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="24.0" y="122.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">clock</text>
+<line x1="401.0" y1="40.0" x2="426.0" y2="40.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="16.0" y="26.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="currentColor">in</text>
+<text x="428.0" y="26.0" font-size="12" text-anchor="end" dominant-baseline="middle" fill="currentColor">out</text>
+<text x="38.0" y="146.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">before</text>
+<text x="88.0" y="146.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<text x="183.0" y="146.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">0</text>
+<text x="278.0" y="146.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<text x="373.0" y="146.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55" font-weight="700">1</text>
+<text x="38.0" y="172.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">after</text>
+<text x="88.0" y="172.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">0</text>
+<text x="183.0" y="172.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">1</text>
+<text x="278.0" y="172.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">0</text>
+<text x="373.0" y="172.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">1</text>
+<line x1="98.0" y1="152.0" x2="167.1" y2="164.9" stroke="#1f9d55" stroke-width="1.3"/><polygon points="173.0,166.0 166.6,167.6 167.6,162.2" fill="#1f9d55"/>
+<line x1="193.0" y1="152.0" x2="262.1" y2="164.9" stroke="#1f9d55" stroke-width="1.3"/><polygon points="268.0,166.0 261.6,167.6 262.6,162.2" fill="#1f9d55"/>
+<line x1="288.0" y1="152.0" x2="357.1" y2="164.9" stroke="#1f9d55" stroke-width="1.3"/><polygon points="363.0,166.0 356.6,167.6 357.6,162.2" fill="#1f9d55"/>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-counters') AND cs.slug = 'main'), 'ad3-ring', '<svg xmlns="http://www.w3.org/2000/svg" width="460" viewBox="0 0 460 200">
+<rect x="90.0" y="14.0" width="40.0" height="24.0" rx="12" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="110.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">100</text>
+<line x1="150.6" y1="40.0" x2="171.9" y2="76.8" stroke="#2f6bff" stroke-width="1.6"/><polygon points="175.4,82.8 169.1,78.3 174.6,75.2" fill="#2f6bff"/>
+<rect x="147.2" y="113.0" width="40.0" height="24.0" rx="12" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="167.2" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">010</text>
+<line x1="134.7" y1="153.2" x2="92.3" y2="153.2" stroke="#2f6bff" stroke-width="1.6"/><polygon points="85.3,153.2 92.3,150.0 92.3,156.3" fill="#2f6bff"/>
+<rect x="32.8" y="113.0" width="40.0" height="24.0" rx="12" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="52.8" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">001</text>
+<line x1="44.6" y1="82.8" x2="65.9" y2="46.1" stroke="#2f6bff" stroke-width="1.6"/><polygon points="69.4,40.0 68.6,47.6 63.1,44.5" fill="#2f6bff"/>
+<text x="110.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">ring: 3 states</text>
+<rect x="310.0" y="14.0" width="40.0" height="24.0" rx="12" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="330.0" y="26.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">000</text>
+<line x1="356.8" y1="31.7" x2="364.6" y2="36.4" stroke="#e5484d" stroke-width="1.6"/><polygon points="370.6,40.0 363.0,39.1 366.3,33.7" fill="#e5484d"/>
+<rect x="367.2" y="47.0" width="40.0" height="24.0" rx="12" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="387.2" y="59.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">100</text>
+<line x1="395.6" y1="85.1" x2="395.5" y2="94.2" stroke="#e5484d" stroke-width="1.6"/><polygon points="395.4,101.2 392.3,94.1 398.6,94.2" fill="#e5484d"/>
+<rect x="367.2" y="113.0" width="40.0" height="24.0" rx="12" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="387.2" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">110</text>
+<line x1="368.8" y1="145.4" x2="360.8" y2="149.8" stroke="#e5484d" stroke-width="1.6"/><polygon points="354.7,153.2 359.3,147.0 362.4,152.6" fill="#e5484d"/>
+<rect x="310.0" y="146.0" width="40.0" height="24.0" rx="12" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="330.0" y="158.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">111</text>
+<line x1="303.2" y1="152.3" x2="295.4" y2="147.6" stroke="#e5484d" stroke-width="1.6"/><polygon points="289.4,144.0 297.0,144.9 293.7,150.3" fill="#e5484d"/>
+<rect x="252.8" y="113.0" width="40.0" height="24.0" rx="12" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="272.8" y="125.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">011</text>
+<line x1="264.4" y1="98.9" x2="264.5" y2="89.8" stroke="#e5484d" stroke-width="1.6"/><polygon points="264.6,82.8 267.7,89.9 261.4,89.8" fill="#e5484d"/>
+<rect x="252.8" y="47.0" width="40.0" height="24.0" rx="12" stroke="#e5484d" fill="#e5484d" fill-opacity="0.12" stroke-width="1.6"/>
+<text x="272.8" y="59.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">001</text>
+<line x1="291.2" y1="38.6" x2="299.2" y2="34.2" stroke="#e5484d" stroke-width="1.6"/><polygon points="305.3,30.8 300.7,37.0 297.6,31.4" fill="#e5484d"/>
+<text x="330.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">Johnson: 6 states</text>
+</svg>
+', 3) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-state-machines'), 1, 'State machines: designing a counter or a detector', '## The idea: a map of states
+
+In the last lesson the circuit was given and we found the sequence. Now we go the other way: **we want a sequence, and must find the circuit.** This is the real work of a designer, and GATE asks parts of it.
+
+The tool is a drawing. Make a circle for each state and an arrow for each clock pulse, with the input written on it. This **state diagram** is a map: stand in a circle, look at the input, follow the arrow.
+
+## From diagram to circuit
+
+There are only four steps, and no new idea in them:
+
+1. Draw the **state diagram** and give each state a binary number.
+2. Write the table: present state, input, **next state**.
+3. For each flip-flop ask what its input must be (excitation). For a **D** flip-flop this is the easiest: $D$ **is** the next state.
+4. Simplify each input with a K-map.
+
+![Any state machine: flip-flops keep the state, gates calculate the next one](fig:ad3-machine)
+
+```example Worked example 1: a Gray-code counter (GATE 2021)
+Three D flip-flops must run through $Q_2Q_1Q_0$ = 000, 001, 011, 010, 110, 111, 101, 100 and again. Find $D_1$.
+:::given the wanted sequence
+:::find $D_1$
+:::idea $D_1$ is the middle bit of the **next** state. So look for the states whose follower has a 1 in the middle.
+:::step Followers with middle bit 1: 011, 010, 110, 111. They come after
+$001, 011, 010, 110$
+:::step Join 001 and 011: $Q_2 = 0$ and $Q_0 = 1$ stay.
+$\bar Q_2Q_0$
+:::step Join 010 and 110: $Q_1 = 1$ and $Q_0 = 0$ stay.
+$Q_1\bar Q_0$
+:::answer $\ans{D_1 = \bar Q_2Q_0 + Q_1\bar Q_0}$
+:::remember **D = next state. Collect the rows where it is 1.**
+```
+
+```example Worked example 2: a MOD-3 counter with JK
+Two JK flip-flops must count 00, 01, 10, 00. Find the inputs.
+:::given $\given{Q_1Q_0: 00 \to 01 \to 10 \to 00}$, state 11 never comes
+:::find $J_1, K_1, J_0, K_0$
+:::idea Use the excitation table. Every × is a gift.
+:::step $Q_0$ goes 0→1, 1→0, 0→0.
+$J_0 = 1, ×, 0$ and $K_0 = ×, 1, ×$
+:::step $J_0$ is 1 in state 00 and 0 in state 10.
+$J_0 = \bar Q_1$, $K_0 = 1$
+:::step $Q_1$ goes 0→0, 0→1, 1→0.
+$J_1 = 0, 1, ×$ and $K_1 = ×, ×, 1$
+:::answer $\ans{J_1 = Q_0,\ K_1 = 1,\ J_0 = \bar Q_1,\ K_0 = 1}$
+:::remember **Unused states are "don''t care", too.** Check at the end that 11 does not trap the counter: here $11 \to 00$. Good.
+```
+
+## A sequence detector, step by step
+
+We want a circuit that gives 1 when the last three bits were 101, with overlap. What must it remember? Only how much of the pattern has come:
+
+- **A:** nothing useful yet.
+- **B:** the last bit was 1.
+- **C:** the last two bits were 10.
+
+Now go through the arrows:
+
+- From **A**: 1 brings us to B; 0 leaves us in A.
+- From **B**: 0 brings us to C; another 1 leaves us in B (the new 1 may be the beginning).
+- From **C**: 1 completes 101. Output 1. And where to go? This last 1 can begin a new pattern, so to **B**. A 0 gives 100, useless: back to A.
+
+![State diagram for 101 with overlap; the arrows show input / output](fig:ad3-101)
+
+Without overlap the only change is: after a hit go to A.
+
+```remember
+- **Mealy machine:** the output stands on the **arrow**; it depends on the state and the input. It answers at once and needs fewer states.
+- **Moore machine:** the output stands in the **circle**; it depends only on the state. It needs one more state here ("101 has come") and answers one clock later, but it is free of short false pulses.
+- A pattern of $n$ bits: Mealy $n$ states, Moore $n + 1$.
+```
+
+```example Worked example 3: read a small machine (GATE 2012 idea)
+A D flip-flop is fed by a 2:1 MUX with select $A$: input 0 is $\bar Q$, input 1 is $Q$. Describe its state diagram.
+:::given $\given{D = \bar A\bar Q + AQ}$
+:::find the arrows
+:::idea Put $D$ in the place of the next state and look at the two values of $A$.
+:::step $A = 1$: $D = Q$.
+it stays, in both states
+:::step $A = 0$: $D = \bar Q$.
+it changes, in both states
+:::answer $\ans{A = 1:\ \text{stay};\ A = 0:\ \text{change}}$
+:::remember **It is a T flip-flop with $T = \bar A$.**
+```
+
+```example Worked example 4: which states never change? (GATE 2023)
+$B = \overline{A + A}$, $D = B\oplus C$. A right flip-flop has input $D$ and output $C$. A left flip-flop has input $C$, and its $\bar Q$ output is $A$. Which $ABCD$ stays the same at every clock?
+:::given $\given{B = \bar A},\ \given{D = B\oplus C},\ \given{C^+ = D},\ \given{A^+ = \bar C}$
+:::find $ABCD$ as a decimal number
+:::idea "Does not change" means next state = present state. That gives equations.
+:::step $C = D$ and $A = \bar C$, so $B = \bar A = C$.
+$D = B\oplus C = C\oplus C = 0$
+:::step So $D = C = B = 0$ and $A = 1$.
+$ABCD = 1000$
+:::answer $\ans{8}$
+:::remember **A fixed point: put next = present and solve.**
+```
+
+## The reason behind each result
+
+```remember
+- **States = what must be remembered**, nothing more.
+- **$D$ = next state**, so D flip-flops are the easiest to design with.
+- **Overlap:** after a hit, ask which part of the pattern is already there.
+- **Mealy has fewer states:** it also uses the input.
+```
+
+## How the exam asks it
+
+### What APSC asks
+
+```remember
+- Moore: output from the state only. Mealy: from state and input.
+- State diagram: circles are states, arrows are clock steps.
+```
+
+### What GATE asks
+
+```remember
+- The logic for one flip-flop input of a given sequence.
+- The state diagram of a given small circuit.
+- Output list of a sequence detector.
+```
+
+**Typical GATE-style question:** The least number of flip-flops for a state machine with 9 states is (A) 3 (B) 4 (C) 8 (D) 9. Answer: (B)
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-state-machines') AND cs.slug = 'main'), 'ad3-machine', '<svg xmlns="http://www.w3.org/2000/svg" width="420" viewBox="0 0 420 170">
+<rect x="120.0" y="20.0" width="120.0" height="56.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="180.0" y="39.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">gates:</text><text x="180.0" y="56.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">next state</text>
+<rect x="290.0" y="20.0" width="90.0" height="56.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="335.0" y="39.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">flip-flops:</text><text x="335.0" y="56.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">state</text>
+<line x1="241.0" y1="48.0" x2="280.0" y2="48.0" stroke="currentColor" stroke-width="1.8"/><polygon points="288.0,48.0 280.0,51.6 280.0,44.4" fill="currentColor"/>
+<line x1="40.0" y1="36.0" x2="110.0" y2="36.0" stroke="currentColor" stroke-width="1.8"/><polygon points="118.0,36.0 110.0,39.6 110.0,32.4" fill="currentColor"/>
+<text x="74.0" y="24.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">input</text>
+<polyline points="381.0,48.0 404.0,48.0 404.0,120.0 90.0,120.0 90.0,62.0 112.0,62.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon points="118.0,62.0 110.0,65.6 110.0,58.4" fill="#2f6bff"/>
+<text x="250.0" y="136.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">the state goes back</text>
+<line x1="335.0" y1="100.0" x2="335.0" y2="86.0" stroke="currentColor" stroke-width="1.8"/><polygon points="335.0,78.0 338.6,86.0 331.4,86.0" fill="currentColor"/>
+<text x="335.0" y="108.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">clock</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-state-machines') AND cs.slug = 'main'), 'ad3-101', '<svg xmlns="http://www.w3.org/2000/svg" width="440" viewBox="0 0 440 210">
+<circle cx="80.0" cy="110.0" r="26.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="80.0" y="110.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">A</text>
+<circle cx="220.0" cy="110.0" r="26.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="220.0" y="110.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">B</text>
+<circle cx="360.0" cy="110.0" r="26.0" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="360.0" y="110.0" font-size="16" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff" font-weight="700">C</text>
+<line x1="108.0" y1="104.0" x2="184.0" y2="104.0" stroke="currentColor" stroke-width="1.8"/><polygon points="192.0,104.0 184.0,107.6 184.0,100.4" fill="currentColor"/>
+<text x="150.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/0</text>
+<line x1="248.0" y1="104.0" x2="324.0" y2="104.0" stroke="currentColor" stroke-width="1.8"/><polygon points="332.0,104.0 324.0,107.6 324.0,100.4" fill="currentColor"/>
+<text x="290.0" y="92.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0/0</text>
+<path d="M342 130 Q 290 166 240 131" stroke="#e5484d" stroke-width="2.4" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<polygon points="238.0,129.0 246.6,130.6 242.5,136.5" fill="#e5484d"/>
+<text x="290.0" y="166.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#e5484d" font-weight="700">1/1: hit!</text>
+<path d="M350 86 Q 220 6 92 84" stroke="currentColor" stroke-width="1.6" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<polygon points="90.0,86.0 94.5,78.5 98.6,84.4" fill="currentColor"/>
+<text x="220.0" y="34.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0/0</text>
+<path d="M60 92 C 20 50 80 40 76 82" stroke="currentColor" stroke-width="1.6" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<polygon points="77.0,83.0 72.7,75.3 79.9,74.7" fill="currentColor"/>
+<text x="36.0" y="52.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">0/0</text>
+<path d="M208 134 C 190 184 250 184 232 136" stroke="currentColor" stroke-width="1.6" fill="none" fill-opacity="1" stroke-linejoin="round"/>
+<polygon points="231.0,135.0 236.5,141.8 229.6,143.7" fill="currentColor"/>
+<text x="220.0" y="188.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1/0</text>
+<text x="80.0" y="154.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">nothing yet</text>
+<text x="376.0" y="154.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">10 seen</text>
+<text x="172.0" y="146.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="currentColor">1 seen</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-timers'), 1, 'Multivibrators and the 555 timer', '## The idea: making time with a capacitor
+
+Every counter needs a clock. Where does the clock come from? We need something that takes a known time, again and again. The oldest answer is a capacitor. Let it fill through a resistor, and it needs a known time to reach a known voltage. When it gets there, throw a switch and let it empty. When it is low enough, let it fill again. That is an oscillator.
+
+Circuits that jump between two states in this way are called **multivibrators**.
+
+```definition
+- **Bistable:** two stable states. It stays until it is pushed. This is the flip-flop: a memory.
+- **Monostable (one-shot):** one stable state. Push it, and it goes to the other state for a **fixed time**, then comes back by itself. A staircase light.
+- **Astable:** no stable state. It jumps for ever. A clock.
+```
+
+![Three multivibrators: how many states are stable?](fig:ad3-multi)
+
+## One formula for all timing
+
+A capacitor always runs towards a final voltage. The **distance** that is left shrinks as $e^{-t/RC}$. So the time to get from one level to another is
+
+```formula
+$$t = RC\ln\frac{V_{final} - V_{start}}{V_{final} - V_{end}}$$
+In words: distance at the beginning ÷ distance at the end.
+```
+
+Everything below is this one line with different numbers.
+
+## The 555 timer
+
+The 555 is a small chip that has all we need for such a circuit:
+
+- three equal resistors that make two marks: $\frac13V_{CC}$ and $\frac23V_{CC}$,
+- two comparators that say "above $\frac23$" and "below $\frac13$",
+- an SR flip-flop that keeps the state,
+- a transistor that can empty the capacitor.
+
+![Inside the 555: two marks, two comparators, one flip-flop, one switch](fig:ad3-555)
+
+**The story of the name:** the three resistors are 5 kΩ each. (A nice way to keep it, whether or not the name came from there.)
+
+### Astable: a clock
+
+The capacitor fills through $R_A + R_B$. At $\frac23V_{CC}$ the upper comparator resets the flip-flop, and the transistor turns on. Now the capacitor empties through $R_B$ only. At $\frac13V_{CC}$ the lower comparator sets it again. So the voltage swings between the two marks for ever.
+
+- **Rising:** from $\frac13$ to $\frac23$, on the way to 1. Distances: $\frac23$ at the beginning, $\frac13$ at the end. Ratio 2. So $t_H = (R_A + R_B)C\ln2$.
+- **Falling:** from $\frac23$ to $\frac13$, on the way to 0. Ratio 2 again: $t_L = R_BC\ln2$.
+
+$V_{CC}$ has cancelled. So the frequency does not depend on the supply. That is why the chip became so popular.
+
+```formula
+$$t_H = 0.693(R_A + R_B)C, \qquad t_L = 0.693R_BC$$
+$$f = \frac{1.44}{(R_A + 2R_B)C}, \qquad \text{duty} = \frac{R_A + R_B}{R_A + 2R_B}$$
+```
+
+The duty is always above 50 %, because the filling goes through more resistance than the emptying. A diode across $R_B$, which lets the filling skip it, cures this.
+
+```example Worked example 1: a 555 clock
+$R_A = 1$ kΩ, $R_B = 10$ kΩ, $C = 0.1$ µF. Find the frequency and the duty.
+:::given $\given{R_A = 1\ \text{k}\Omega},\ \given{R_B = 10\ \text{k}\Omega},\ \given{C = 0.1\ \mu\text{F}}$
+:::find $f$ and duty
+:::idea Filling through both, emptying through one.
+:::step $t_H$.
+$0.693\times11\times10^3\times10^{-7} = 0.762$ ms
+:::step $t_L$.
+$0.693\times10\times10^3\times10^{-7} = 0.693$ ms
+:::step Period and its inverse.
+$T = 1.455$ ms, $f = 687$ Hz
+:::answer $\ans{f \approx 687\ \text{Hz},\ \text{duty} = 11/21 = 52\ \%}$
+:::remember **kΩ × µF = ms.**
+```
+
+### Monostable: one pulse
+
+At rest the transistor holds the capacitor at 0. A short trigger below $\frac13V_{CC}$ sets the flip-flop. The transistor lets go, and the capacitor fills through $R$. At $\frac23V_{CC}$ it is reset and all is quiet again.
+
+From 0 to $\frac23$, on the way to 1: distances 1 and $\frac13$, ratio 3. So
+
+```formula
+$$T = RC\ln3 = 1.1RC$$
+```
+
+```example Worked example 2: a pulse of one second
+Which $R$ gives a pulse of 1 s with 100 µF?
+:::given $\given{T = 1\ \text{s}},\ \given{C = 100\ \mu\text{F}}$
+:::find $R$
+:::idea Turn the formula round.
+:::step $R = T/(1.1C)$.
+$1/(1.1\times10^{-4})$
+:::answer $\ans{R \approx 9.1\ \text{k}\Omega}$
+:::remember **Mono: 1.1RC. Astable: 0.693 each.**
+```
+
+## Multivibrators from transistors and gates
+
+The same three can be made from two transistors, each of which switches the other off. In the astable type each coupling capacitor charges from $-V_{CC}$ towards $+V_{CC}$, and the other transistor turns on at about 0. Distances: $2V_{CC}$ and $V_{CC}$, ratio 2. So each half lasts $0.693RC$, and for equal halves $T = 1.386RC$.
+
+```remember
+- Transistor astable, equal halves: $T = 1.386RC$, $f = \dfrac{0.72}{RC}$.
+- Transistor monostable: $T = 0.693RC$.
+- **Schmitt trigger:** two states with **two different** switching levels. It makes a clean square wave from a slow or noisy one. (Details in the op-amp chapter.)
+```
+
+```example Worked example 3: two one-shots in a ring (GATE 2008 idea)
+The first monoshot gives a pulse $T_1$. When it ends, it triggers the second with a pulse $T_2$. When this ends, it triggers the first again. Find the frequency and duty at $Q_1$.
+:::given $\given{T_1},\ \given{T_2}$
+:::find $f$ and duty of $Q_1$
+:::idea Two people throw a ball to each other. Each holds it for a fixed time.
+:::step One round.
+$T = T_1 + T_2$
+:::step $Q_1$ is high during $T_1$.
+duty $= T_1/(T_1 + T_2)$
+:::answer $\ans{f = \dfrac{1}{T_1 + T_2},\quad \text{duty} = \dfrac{T_1}{T_1 + T_2}}$
+:::remember **Two one-shots in a ring make an astable, with both times free to choose.**
+```
+
+## The reason behind each result
+
+```remember
+- **ln 2:** between the marks one third and two thirds the distance halves.
+- **ln 3 = 1.1:** from 0 to two thirds the distance falls to one third.
+- **No $V_{CC}$ in the formulas:** marks and charging both go with it.
+- **Duty above 50 %:** filling through two resistors, emptying through one.
+```
+
+## How the exam asks it
+
+### What APSC asks
+
+```remember
+- Bistable = flip-flop, monostable = one pulse, astable = clock.
+- 555 astable: $f = \dfrac{1.44}{(R_A + 2R_B)C}$. Monostable: $T = 1.1RC$.
+- The marks are $\frac13V_{CC}$ and $\frac23V_{CC}$.
+```
+
+### What GATE asks
+
+```remember
+- Frequency and duty of one-shots in a ring.
+- Time of an RC step between two levels: the ln formula.
+```
+
+**Typical GATE-style question:** In a 555 astable circuit the capacitor voltage swings between (A) 0 and V_CC (B) V_CC/3 and 2V_CC/3 (C) 0 and 2V_CC/3 (D) V_CC/2 and V_CC. Answer: (B)
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-timers') AND cs.slug = 'main'), 'ad3-multi', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 210">
+<text x="98.0" y="44.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#2f6bff" font-weight="700">bistable</text>
+<polyline points="110.0,56.0 190.0,56.0 190.0,28.0 320.0,28.0 320.0,56.0 450.0,56.0" stroke="#2f6bff" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="190.0" y1="78.0" x2="190.0" y2="66.0" stroke="currentColor" stroke-width="1.4"/><polygon points="190.0,60.0 192.7,66.0 187.3,66.0" fill="currentColor"/>
+<text x="196.0" y="74.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">push</text>
+<line x1="320.0" y1="78.0" x2="320.0" y2="66.0" stroke="currentColor" stroke-width="1.4"/><polygon points="320.0,60.0 322.7,66.0 317.3,66.0" fill="currentColor"/>
+<text x="326.0" y="74.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">push</text>
+<text x="98.0" y="108.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#1f9d55" font-weight="700">monostable</text>
+<polyline points="110.0,120.0 190.0,120.0 190.0,92.0 250.0,92.0 250.0,120.0 450.0,120.0" stroke="#1f9d55" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="190.0" y1="142.0" x2="190.0" y2="130.0" stroke="currentColor" stroke-width="1.4"/><polygon points="190.0,124.0 192.7,130.0 187.3,130.0" fill="currentColor"/>
+<text x="196.0" y="138.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="currentColor">push</text>
+<text x="98.0" y="172.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="#e5484d" font-weight="700">astable</text>
+<polyline points="110.0,184.0 140.0,184.0 140.0,156.0 180.0,156.0 180.0,184.0 220.0,184.0 220.0,156.0 260.0,156.0 260.0,184.0 300.0,184.0 300.0,156.0 340.0,156.0 340.0,184.0 380.0,184.0 380.0,156.0 420.0,156.0 420.0,184.0 450.0,184.0" stroke="#e5484d" fill="none" fill-opacity="1" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="220.0" y1="90.0" x2="196.0" y2="90.0" stroke="#1f9d55" stroke-width="1.2"/><polygon points="190.0,90.0 196.0,87.3 196.0,92.7" fill="#1f9d55"/><line x1="220.0" y1="90.0" x2="244.0" y2="90.0" stroke="#1f9d55" stroke-width="1.2"/><polygon points="250.0,90.0 244.0,92.7 244.0,87.3" fill="#1f9d55"/>
+<text x="264.0" y="98.0" font-size="11" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">fixed time, then back</text>
+</svg>
+', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-timers') AND cs.slug = 'main'), 'ad3-555', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 290">
+<rect x="120.0" y="16.0" width="300.0" height="250.0" rx="0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="70.0" y1="20.0" x2="170.0" y2="20.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="56.0" y="20.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">V<tspan dy="4" font-size="78%">CC</tspan></text>
+<polyline points="170.0,30.0 164.0,34.2 176.0,38.3 164.0,42.5 176.0,46.7 164.0,50.8 176.0,55.0 164.0,59.2 176.0,63.3 164.0,67.5 176.0,71.7 164.0,75.8 170.0,80.0" stroke="#8e4ec6" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="170.0" y1="20.0" x2="170.0" y2="30.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="152.0" y="55.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">R</text>
+<polyline points="170.0,110.0 164.0,114.2 176.0,118.3 164.0,122.5 176.0,126.7 164.0,130.8 176.0,135.0 164.0,139.2 176.0,143.3 164.0,147.5 176.0,151.7 164.0,155.8 170.0,160.0" stroke="#8e4ec6" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="170.0" y1="80.0" x2="170.0" y2="110.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="152.0" y="135.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">R</text>
+<polyline points="170.0,190.0 164.0,194.2 176.0,198.3 164.0,202.5 176.0,206.7 164.0,210.8 176.0,215.0 164.0,219.2 176.0,223.3 164.0,227.5 176.0,231.7 164.0,235.8 170.0,240.0" stroke="#8e4ec6" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="170.0" y1="160.0" x2="170.0" y2="190.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="152.0" y="215.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#8e4ec6">R</text>
+<line x1="170.0" y1="240.0" x2="170.0" y2="254.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="158.0" y1="254.0" x2="182.0" y2="254.0" stroke="currentColor" stroke-width="2.4"/>
+<circle cx="170.0" cy="95.0" r="3.5" fill="currentColor"/>
+<circle cx="170.0" cy="175.0" r="3.5" fill="currentColor"/>
+<polygon points="230.0,86.0 230.0,134.0 272.0,110.0" stroke="#e5484d" fill="#e5484d" fill-opacity="0.1" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="230.0,166.0 230.0,214.0 272.0,190.0" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.1" stroke-width="2" stroke-linejoin="round"/>
+<line x1="170.0" y1="95.0" x2="230.0" y2="95.0" stroke="currentColor" stroke-width="1.6"/>
+<line x1="170.0" y1="175.0" x2="230.0" y2="175.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="200.0" y="84.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#e5484d">⅔ V<tspan dy="4" font-size="78%">CC</tspan></text>
+<text x="200.0" y="164.0" font-size="11" text-anchor="middle" dominant-baseline="middle" fill="#1f9d55">⅓ V<tspan dy="4" font-size="78%">CC</tspan></text>
+<line x1="60.0" y1="125.0" x2="230.0" y2="125.0" stroke="#d9822b" stroke-width="1.6"/>
+<line x1="100.0" y1="125.0" x2="100.0" y2="205.0" stroke="#d9822b" stroke-width="1.6"/>
+<line x1="100.0" y1="205.0" x2="230.0" y2="205.0" stroke="#d9822b" stroke-width="1.6"/>
+<circle cx="100.0" cy="125.0" r="3" fill="#d9822b"/>
+<text x="56.0" y="112.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="#d9822b">capacitor</text>
+<rect x="310.0" y="110.0" width="56.0" height="80.0" rx="4" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.1" stroke-width="2"/>
+<text x="324.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">R</text>
+<text x="324.0" y="172.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">S</text>
+<text x="350.0" y="128.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#2f6bff">Q</text>
+<polyline points="272.0,110.0 290.0,110.0 290.0,128.0 310.0,128.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="272.0,190.0 290.0,190.0 290.0,172.0 310.0,172.0" stroke="currentColor" fill="none" fill-opacity="1" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="366.0" y1="128.0" x2="440.0" y2="128.0" stroke="currentColor" stroke-width="1.6"/>
+<text x="446.0" y="116.0" font-size="13" text-anchor="end" dominant-baseline="middle" fill="currentColor">out</text>
+<text x="300.0" y="88.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#e5484d">above ⅔: reset</text>
+<text x="286.0" y="214.0" font-size="12" text-anchor="start" dominant-baseline="middle" fill="#1f9d55">below ⅓: set</text>
+<text x="300.0" y="246.0" font-size="12" text-anchor="middle" dominant-baseline="middle" fill="currentColor">reset also empties the capacitor</text>
+</svg>
+', 2) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-chapter-summary'), 1, 'Chapter 3 at a glance', '## The whole chapter on one page
+
+### The chain of ideas
+
+1. An output that feeds itself **remembers**: two inverters in a loop.
+2. Give it two buttons: the **SR latch**. Fault: 11.
+3. Let it look only at the **edge** of a clock: the flip-flop.
+4. **D** copies, **JK** also toggles, **T** only toggles.
+5. Toggle = divide by 2. A row of them is a **counter**.
+6. A row of D''s is a **shift register**. Bend it round: ring and Johnson.
+7. Flip-flops for the state and gates for the next state: any **state machine**.
+8. An RC and two marks make the **clock** itself.
+
+![The chapter as one map](fig:ad3-map)
+
+### Formulas
+
+```formula
+- $Q^+$: SR $S + \bar RQ$; D $D$; JK $J\bar Q + \bar KQ$; T $T\oplus Q$.
+- $D = T\oplus Q$; $T = J\bar Q + KQ$.
+- Ripple counter $f_{max} = 1/(n\,t_{pd})$; synchronous $T_{min} = t_{pd} + t_{gate} + t_{setup}$.
+- MOD-$N$: $2^n \ge N$, $f/N$; cascade multiplies.
+- Synchronous up: $T_k = Q_{k-1}\cdots Q_1Q_0$.
+- Ring $n$, Johnson $2n$.
+- $t = RC\ln\dfrac{V_f - V_{start}}{V_f - V_{end}}$. 555: $0.693(R_A + R_B)C$, $0.693R_BC$, mono $1.1RC$.
+```
+
+### Facts that are asked again and again
+
+```remember
+- Excitation of JK: 0×, 1×, ×1, ×0.
+- $J = x$, $K = \bar x$ is a D flip-flop.
+- Race-around: level-triggered JK with 11. Cure: edge or master-slave.
+- Rising-edge ripple counter with $Q$ as clock counts down.
+- Mealy: $n$ states for an $n$-bit pattern. Moore: $n + 1$.
+```
+
+### Traps
+
+```watchout
+- With a common clock use the **old** values of all outputs.
+- Asynchronous clear at $N$: MOD-$N$. Synchronous clear at $N$: MOD-$(N + 1)$.
+- NAND latch: 0 pushes, 00 is forbidden.
+- Large number of clocks: only the rest after division counts.
+- Overlap: after a hit do not begin from zero.
+```
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO figure(concept_section_id, storage_key, svg, sort_order) VALUES ((SELECT cs.id FROM concept_section cs WHERE cs.topic_id = (SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad3-chapter-summary') AND cs.slug = 'main'), 'ad3-map', '<svg xmlns="http://www.w3.org/2000/svg" width="470" viewBox="0 0 470 290">
+<rect x="8.0" y="10.0" width="142.0" height="48.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="79.0" y="25.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two inverters</text><text x="79.0" y="42.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">in a loop</text>
+<line x1="151.0" y1="34.0" x2="157.0" y2="34.0" stroke="currentColor" stroke-width="1.8"/><polygon points="163.0,34.0 157.0,36.7 157.0,31.3" fill="currentColor"/>
+<rect x="164.0" y="10.0" width="142.0" height="48.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="235.0" y="25.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">SR latch</text><text x="235.0" y="42.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">two buttons</text>
+<line x1="307.0" y1="34.0" x2="313.0" y2="34.0" stroke="currentColor" stroke-width="1.8"/><polygon points="319.0,34.0 313.0,36.7 313.0,31.3" fill="currentColor"/>
+<rect x="320.0" y="10.0" width="142.0" height="48.0" rx="7" stroke="#2f6bff" fill="#2f6bff" fill-opacity="0.12" stroke-width="1.6"/><text x="391.0" y="25.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">flip-flop</text><text x="391.0" y="42.5" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">only at the edge</text>
+<rect x="60.0" y="104.0" width="150.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="135.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">T: toggles</text>
+<rect x="260.0" y="104.0" width="150.0" height="40.0" rx="7" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.12" stroke-width="1.6"/><text x="335.0" y="124.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">D: copies</text>
+<line x1="360.0" y1="59.0" x2="177.8" y2="100.2" stroke="currentColor" stroke-width="1.8"/><polygon points="170.0,102.0 177.0,96.7 178.6,103.7" fill="currentColor"/>
+<line x1="390.0" y1="59.0" x2="350.8" y2="96.5" stroke="currentColor" stroke-width="1.8"/><polygon points="345.0,102.0 348.3,93.9 353.3,99.1" fill="currentColor"/>
+<rect x="60.0" y="184.0" width="150.0" height="40.0" rx="7" stroke="#1f9d55" fill="#1f9d55" fill-opacity="0.12" stroke-width="1.6"/><text x="135.0" y="204.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">counters</text>
+<rect x="260.0" y="184.0" width="150.0" height="40.0" rx="7" stroke="#8e4ec6" fill="#8e4ec6" fill-opacity="0.12" stroke-width="1.6"/><text x="335.0" y="204.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">registers, ring</text>
+<line x1="135.0" y1="145.0" x2="135.0" y2="174.0" stroke="currentColor" stroke-width="1.8"/><polygon points="135.0,182.0 131.4,174.0 138.6,174.0" fill="currentColor"/>
+<line x1="335.0" y1="145.0" x2="335.0" y2="174.0" stroke="currentColor" stroke-width="1.8"/><polygon points="335.0,182.0 331.4,174.0 338.6,174.0" fill="currentColor"/>
+<rect x="110.0" y="246.0" width="250.0" height="36.0" rx="7" stroke="#d9822b" fill="#d9822b" fill-opacity="0.12" stroke-width="1.6"/><text x="235.0" y="264.0" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="currentColor">state machine: state + gates</text>
+<line x1="135.0" y1="225.0" x2="172.6" y2="240.9" stroke="currentColor" stroke-width="1.8"/><polygon points="180.0,244.0 171.2,244.2 174.0,237.6" fill="currentColor"/>
+<line x1="335.0" y1="225.0" x2="297.4" y2="240.9" stroke="currentColor" stroke-width="1.8"/><polygon points="290.0,244.0 296.0,237.6 298.8,244.2" fill="currentColor"/>
 </svg>
 ', 1) ON CONFLICT (storage_key) DO UPDATE SET concept_section_id = EXCLUDED.concept_section_id, question_id = NULL, svg = EXCLUDED.svg, sort_order = EXCLUDED.sort_order;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'analog-digital') AND slug = 'ad4-logic-families'), 1, 'Logic families', 'A logic gate on paper is just a truth table, but on a chip it is built from transistors, and the way it is built decides how fast it is, how much power it eats and how much noise it can shrug off. TTL and CMOS are the two families the exam keeps asking about, mostly by comparing their numbers.

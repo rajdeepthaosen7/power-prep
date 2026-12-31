@@ -1,0 +1,7 @@
+title: "Flip-flops, counters and timers rewritten from the basics, for GATE mock 3"
+lines:
+  - "Each flip-flop now comes from the fault of the one before it. Counters, shift registers and ring counters are built from what you see in the columns of the binary numbers. 11 pictures and 21 worked examples."
+  - "Two new lessons: designing a state machine step by step, and multivibrators with the 555 timer."
+links:
+  - chapter: analog-digital/sequential-circuits
+prs: []
