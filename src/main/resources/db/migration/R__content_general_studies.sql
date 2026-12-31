@@ -15517,9 +15517,152 @@ Pradip Baruah (founder-editor of *Prantik*), violinist **Minoti Khaund**, footba
 - Others: Birdie Boro (table tennis, All India Police Games), Avantika Das (wushu), Assam''s junior girls won the national football championship (Tier 2).
 ```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-days-awards'), 1, 'Days, awards, Constitution and abbreviations', 'Static GK is the one part of Paper II where thinking does not help and memory does. The good news is that the same facts come back year after year. Read the tables a little at a time, more than once, rather than all at once.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-days-awards'), 1, 'Days, awards, Constitution and abbreviations', 'A date without a story is only a number, and numbers leave the head by evening. But nobody picks an important day from a hat. **Something happened on that day.** Find what happened, and the date stays. So we will walk through one calendar, stop where something happened, and look.
 
-## Important days
+## Part 1: The year begins with India becoming a country
+
+Three days in January belong to one story.
+
+The Constitution was ready and **adopted on 26 November 1949**. So why wait two months to start it? Because of an old promise. Twenty years before, on **26 January 1930**, people all over India had taken a pledge for full freedom, *Purna Swaraj*. The leaders wanted that date to live. So the Constitution **came into force on 26 January 1950**.
+
+- **26 November:** adopted → **Constitution Day**.
+- **26 January:** in force → Republic Day.
+- **25 January:** one day before the Republic began, the Election Commission was set up, because a republic needs elections → **National Voters'' Day**.
+- **24 January:** two days before, *Jana Gana Mana* was adopted as the national anthem.
+
+> *Adopted in November, alive in January.* APSC likes to exchange the two.
+
+**How big was it?** At birth: **395 articles, 22 parts, 8 schedules**. As the country grew, new needs came: languages were added, panchayats, anti-defection. Today there are **12 schedules** and about 470 articles.
+
+A *schedule* is a list at the end of the book, so that the main text stays clean. Four are asked again and again:
+
+- **Fourth**: seats in the **Rajya Sabha** (Council of States).
+- **Sixth**: administration of **tribal areas**: Assam, Meghalaya, Tripura, Mizoram. *Our own hills are run by this one.*
+- **Seventh**: **three lists**, who makes laws on what: Union, State, Concurrent.
+- **Tenth**: **anti-defection**, so that a member cannot jump to another party.
+
+And one more idea. Parliament can change the Constitution. But can it change *everything*? In 1973, in the **Kesavananda Bharati** case, the Supreme Court said no: you may repair the house, but you may not pull out its pillars. The pillars are the **basic structure**: federalism, social justice, freedom and dignity of the individual, free elections. **Fundamental Duties are not named as a pillar**; they were added later, in 1976.
+
+```example Which are pillars? (EI 2024)
+Which belong to the basic structure of the Constitution? (i) Federalism (ii) Social justice (iii) Fundamental Duties (iv) Freedom and dignity of the individual
+:::given four features
+:::find those that courts have called basic structure
+:::idea A pillar was there from the start and the house falls without it. A thing added later as advice is not a pillar.
+:::step Federalism: without it the states vanish.
+pillar
+:::step Social justice, and freedom and dignity: the Preamble promises them.
+pillars
+:::step Fundamental Duties: added in 1976, and no court case can punish you for them directly.
+not a pillar
+:::answer **(i), (ii) and (iv)**
+:::remember In "basic structure" questions, *Fundamental Duties* is the usual odd one.
+```
+
+## Part 2: Days of science and nature
+
+**28 February, National Science Day.** On this day in **1928** C. V. Raman in Calcutta announced the **Raman effect**. It is *not* his birthday. It is the day of the discovery.
+
+**11 May, National Technology Day.** On 11 May 1998 India tested nuclear devices at **Pokhran**.
+
+**22 April, Earth Day**, began in America in 1970, when people came to the streets against dirty air. Two years later the United Nations called its first big meeting on the environment, in **Stockholm**. It opened on **5 June 1972**. So **5 June is World Environment Day**.
+
+**21 June, Yoga Day.** Why this one? It is the **longest day of the year** in our half of the world. India proposed it at the UN in 2014, and it began in 2015.
+
+**7 April, World Health Day:** the WHO was born on 7 April 1948.
+
+## Part 3: Days of people who said "enough"
+
+**1 May, Labour Day.** In 1886 workers of Chicago worked 10 to 14 hours a day. On 1 May they went on strike for an **8-hour day**. Many died in the days after. The world remembers that date.
+
+**8 March, Women''s Day.** It also began with working women, who marched for better pay and for the vote. In Russia in 1917 the women of Petrograd came out for bread on what is 8 March in our calendar.
+
+**Children have two days, and that is a favourite trap.** In India it is **14 November**, Nehru''s birthday. For the world it is **20 November**. On that date the UN adopted the *Declaration* of the Rights of the Child in **1959**, and on the same date, thirty years later in **1989**, the stronger *Convention*.
+
+**10 December, Human Rights Day:** the Universal Declaration was adopted on 10 December 1948.
+
+## Part 4: Days with a uniform
+
+**16 December 1971.** In Dhaka a Pakistani general signs the surrender, with about 93,000 soldiers. Bangladesh is born. That is **Vijay Diwas**, and Bangladesh celebrates it as Victory Day too. APGCL gave 17 December as the false statement.
+
+**26 July 1999.** In Kargil, Indian soldiers take back the heights: **Kargil Vijay Diwas**.
+
+**Birthdays:** 29 August, **National Sports Day**, is **Dhyan Chand''s**, the hockey wizard (not Milkha Singh''s). 5 September, Teachers'' Day, is S. Radhakrishnan''s. 12 January, Youth Day, is Swami Vivekananda''s. 31 October, Unity Day, is Sardar Patel''s. 1 July, Doctors'' Day, is Dr B. C. Roy''s. 2 October is Gandhiji''s, and the UN made it the Day of **Non-Violence**.
+
+**Assam:** **24 November, Lachit Divas**, for the general who said *"My uncle is not greater than my country"*. **2 December, Asom Divas**: the day Sukaphaa is said to have entered Assam in 1228.
+
+```example Two days for children (APGCL 2023)
+Which are true? (i) Children''s Day in India is on 14 November. (ii) World Children''s Day is on 20 November. (iii) 14 November is Nehru''s birthday. (iv) On 20 November 1959 the UN adopted the Declaration of the Rights of the Child.
+:::given four statements on two dates
+:::find the true ones
+:::idea One day belongs to a person, the other to a document. See if each statement stays on its own side.
+:::step 14 November: India, Nehru''s birthday.
+(i) and (iii) true
+:::step 20 November: the world, a UN paper of 1959.
+(ii) and (iv) true
+:::answer **All four**
+:::remember *Declaration 1959, Convention 1989.* Same date, thirty years apart.
+```
+
+## Part 5: Why are there so many prizes?
+
+In 1888 a newspaper wrongly printed that **Alfred Nobel**, the inventor of **dynamite**, was dead. It called him a merchant of death. He read it. He did not want to be remembered so. He left his money for people who help mankind: **Physics, Chemistry, Medicine, Literature and Peace**. (Economics was added later by the bank of Sweden, from 1969.)
+
+**Its limit:** Nobel forgot many fields. There was nothing for mathematics, for newspapers, for computers, and Asia was hardly noticed. So **each later prize fills a hole**:
+
+- **Mathematics:** the **Fields Medal**, every four years, only for people under 40. For those above 40 there is the **Abel Prize**.
+- **Newspapers:** the **Pulitzer**, from the American newspaper owner Joseph Pulitzer.
+- **Science fiction:** the **Hugo**, from Hugo Gernsback, who started the first science fiction magazine.
+- **Computers:** the **Turing Award**.
+- **Asia, public service:** the **Ramon Magsaysay Award**, named after a much-loved President of the Philippines who died in an air crash. It is called *Asia''s Nobel*.
+- **English fiction:** the **Booker**. Indian literature: the **Jnanpith**. Indian cinema: the **Dadasaheb Phalke**. Sports coaches: **Dronacharya**, because Dronacharya was a teacher.
+
+**Who did not get it?** *Leo Tolstoy* never won the Nobel, though many thought he should. **Winston Churchill** (1953) and **Ernest Hemingway** (1954) did win it for literature. People doubt Churchill, because he was a Prime Minister. That is why he is in the question.
+
+Prizes also cross borders. In 1947 **Biju Patnaik** of Odisha flew his own plane into Java, while the Dutch were shooting, and brought out two Indonesian leaders. **Indonesia** gave him its high honour, the **Bintang Jasa Utama**.
+
+India''s entry for the Oscars of 2023 was **Chhello Show**, a Gujarati film. (*RRR* won for a song but was not the official entry.)
+
+```example Fill the holes (APGCL 2023)
+Match: a. Ramon Magsaysay, b. Fields Medal, c. Pulitzer, d. Hugo with 1. Mathematics, 2. Novels and short stories, 3. Governance and public service, 4. Journalism.
+:::given four prizes, four fields
+:::find the matching
+:::idea Ask what kind of person the name was.
+:::step Magsaysay was a President.
+public service, a-3
+:::step Fields was a mathematician, Pulitzer owned newspapers.
+b-1, c-4
+:::step Hugo Gernsback printed science fiction stories.
+d-2
+:::answer **a-3, b-1, c-4, d-2**
+:::remember The prize carries the job of the man.
+```
+
+## Part 6: The freedom struggle in one breath
+
+EI 2024 asked the order of four events. Tell it as cause and effect, and you can''t lose the order:
+
+> Curzon divides Bengal (**1905**) → Muslim leaders form the **Muslim League** in Dhaka (**1906**) → after the First World War, the British fear revolt and pass the **Rowlatt Act** (**1919**), jail without trial → during the Second World War they need our help and send the **Cripps Mission** (**1942**).
+
+## Short summary for the exam
+
+```remember
+- Constitution: adopted **26 Nov 1949**, in force **26 Jan 1950**. **395 articles, 22 parts, 8 schedules**; now 12. 4th: Rajya Sabha seats. 6th: tribal areas. 7th: three lists. 10th: anti-defection.
+- Basic structure: Kesavananda **1973**. Fundamental Duties are not in it.
+- **28 Feb** Science (Raman effect 1928). **8 Mar** Women. **1 May** Labour. **5 Jun** Environment. **21 Jun** Yoga. **29 Aug** Sports (Dhyan Chand).
+- **14 Nov** Children''s Day in India. **20 Nov** World Children''s Day (1959, 1989).
+- **16 Dec** Vijay Diwas (1971). **26 Jul** Kargil. **24 Nov** Lachit Divas. **2 Dec** Asom Divas.
+- **Magsaysay:** public service. **Fields:** mathematics. **Pulitzer:** journalism. **Hugo:** science fiction. Tolstoy never won the Nobel.
+- **SDGs:** 2015, **17 goals, 169 targets**, by 2030.
+- 1905 Bengal → 1906 League → 1919 Rowlatt → 1942 Cripps.
+```
+
+**Typical APSC question:** National Science Day in India is celebrated on (A) 11 May (B) 28 February (C) 5 September (D) 14 November. Answer: (B)
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often. Come here when a question asks for one that is not in the story.
+
+### Important days
 
 | Date | Day |
 |---|---|
@@ -15550,7 +15693,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **16 Dec** | **Vijay Diwas** (1971 war; Pakistan''s surrender at Dhaka) |
 | 26 Jul | Kargil Vijay Diwas |
 
-## Awards and their fields
+### Awards and their fields
 
 | Award | Field |
 |---|---|
@@ -15565,49 +15708,137 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Jnanpith | highest literary award of India |
 | Dadasaheb Phalke | lifetime contribution to Indian cinema |
 | Dronacharya / Khel Ratna | sports coaches / sportspersons |
-
-```remember
-- **Nobel Prize** categories: Physics, Chemistry, Medicine, Literature, Peace (+ Economics since 1969). **Leo Tolstoy never won** the Nobel; Winston Churchill (1953) and Ernest Hemingway (1954) won it for literature.
-- **Biju Patnaik** (Odisha) was honoured by **Indonesia** with the **Bintang Jasa Utama** for flying out Indonesian leaders in 1947.
-- Best-selling book of all time: **the Bible**. Best-selling book series: **Harry Potter** (not *The Lord of the Rings*).
-```
-
-## Constitution in brief
-
-```remember
-- Adopted **26 November 1949**, came into force **26 January 1950**.
-- Original: **395 articles, 22 parts, 8 schedules**. Now about 470 articles and **12 schedules**.
-- **SDGs** (UN, 2015, Agenda 2030): **17 goals, 169 targets**.
-```
-
-## Abbreviations often asked
-
-(The full lists, with power-sector short forms and headquarters, are in the lesson "Abbreviations and who''s who".)
-
-**GPT** (ChatGPT) = **Generative Pre-trained Transformer**; ISRO = Indian Space Research Organisation; NITI = National Institution for Transforming India; SEBI = Securities and Exchange Board of India; UPI = Unified Payments Interface; GST = Goods and Services Tax; WHO = World Health Organization; NATO = North Atlantic Treaty Organization; BRICS = Brazil, Russia, India, China, South Africa, joined by Egypt, Ethiopia, Iran and the UAE (2024) and Indonesia (January 2025); OPEC = Organization of the Petroleum Exporting Countries; LIGO = Laser Interferometer Gravitational-wave Observatory.
-
-## How the exam asks it
-
-```remember
-- 5 June World Environment Day; 21 June Yoga Day; 14 November Children''s Day in India.
-- 28 February National Science Day (Raman effect).
-- 16 December Vijay Diwas; 26 July Kargil Vijay Diwas.
-```
-
-**Typical APSC question:** National Science Day in India is celebrated on (A) 11 May (B) 28 February (C) 5 September (D) 14 November. Answer: (B)
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-science'), 1, 'Science, world and sports', '## Science facts often asked
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-science'), 1, 'Science, world and sports', 'This lesson is a mixed bag: the Sun, vaccines, capitals, army operations, sport. In a mixed bag the only way to remember is to know **why each thing was in the news**. We will listen to Rupam, a news reader at a small radio station in Tezpur. Every evening he has to explain one item to his grandmother before he reads it on air. If she understands, it is ready.
 
-```remember
-- The part of the Sun we see is the **photosphere**; the corona is seen only during a total eclipse.
-- **mRNA vaccines** for COVID-19: **Pfizer-BioNTech and Moderna** (Sinovac uses inactivated virus; Sputnik V and Covishield use viral vectors; Novavax uses protein).
-- **J. Robert Oppenheimer** — "father of the atomic bomb"; he quoted the **Bhagavad Gita** ("Now I am become Death, the destroyer of worlds").
-- **Lithium** in India: the Geological Survey of India (GSI) found **5.9 million tonnes** (inferred) at **Salal-Haimana, Reasi (Jammu and Kashmir)** in February 2023. News in May 2023 also named **Degana (Rajasthan)**, and APSC''s 2023 key accepts both, but GSI called the Degana reports "baseless" (9 May 2023): it is still exploring there.
-- **Puri** (Odisha) — first Indian city with 24×7 **drink-from-tap** water.
-- **Chandrayaan-3** (ISRO alone, launched 14 July 2023 from Sriharikota; landed near the lunar south pole 23 August 2023, now **National Space Day**).
+## Evening 1: Which part of the Sun do we see?
+
+> "I see the whole Sun," says Aita.
+> "You see its skin."
+
+The heat is made in the **core**. It takes a very long time to come out. The light at last escapes from a thin layer, and this is the one our eyes get: the **photosphere** (*photo* = light). Above it is the thin **chromosphere** and then the huge, faint **corona**, like the glow around a street lamp in fog. The corona is always there, but the photosphere is so bright that it hides it. Only in a **total eclipse**, when the Moon covers the bright skin, can you see the corona.
+
+So: *visible part → photosphere.* *Eclipse → corona.*
+
+## Evening 2: Why was there a new kind of vaccine?
+
+The old way: grow the virus, kill it, and inject the dead body, so that the body learns to know the thief. **Covaxin** and China''s **Sinovac** are of this kind. It is safe and well known. Its limit is time: you must grow a lot of virus.
+
+The second way: put one piece of the virus into a harmless virus, which carries it like a postman. **Covishield** and **Sputnik V** are this kind. **Novavax** gives only a protein piece.
+
+The new way: don''t send the thief, don''t send a piece. **Send only a note** with instructions, and let the body make the piece itself. That note is **mRNA**. It can be written in days. **Moderna and Pfizer-BioNTech** did this.
+
+```example Find the mRNA vaccine (AEGCL 2023)
+Which is an mRNA vaccine against COVID-19? (A) Sinovac (B) Moderna (C) Sputnik (D) Novavax
+:::given four vaccines
+:::find the one that uses mRNA
+:::idea Look into the name. Mode**rna** has RNA in it.
+:::step Sinovac: dead virus. Sputnik: a carrier virus. Novavax: protein.
+all old ways
+:::step Mode-RNA
+mRNA
+:::answer **Moderna**
+:::remember The other one is Pfizer-BioNTech.
 ```
 
-## World geography: capitals often asked
+## Evening 3: The man who was sorry
+
+In July 1945, in a desert in America, the first atom bomb was tested. The leader of the scientists, **J. Robert Oppenheimer**, later said that a line of the **Bhagavad Gita** came to his mind: *"Now I am become Death, the destroyer of worlds."* He had learnt Sanskrit to read it. The bombs fell on Hiroshima and Nagasaki in August, and he was never at peace again. He is called the **father of the atomic bomb**. *(Einstein only signed a letter to the President. He did not build it.)*
+
+## Evening 4: From a crash to the south of the Moon
+
+**Chandrayaan-2 (2019).** The orbiter worked, but the lander **Vikram** crashed in the last minutes, with the rover **Pragyan** inside. The country saw the ISRO chief cry.
+
+What did they do then? They did not change the dream. They changed the legs, the fuel and the program: *"What can fail? Then let it still land."* **Chandrayaan-3** went up from **Sriharikota** on **14 July 2023** and landed near the Moon''s **south pole on 23 August 2023**. No one had landed there before. So **23 August is National Space Day**.
+
+It was made by **ISRO alone**. A statement that says *"with Roscosmos"* (Russia) is false. (Russia''s own Luna-25 crashed there in the same week.) S. Somanath was the ISRO chief then; since January 2025 it has been **V. Narayanan**.
+
+## Evening 5: The metal inside your phone
+
+> "What is lithium, and why is everyone happy?" asks Aita.
+
+It is the lightest metal, and every phone and electric car battery needs it. India buys almost all of it. So in February **2023** the news was big: the Geological Survey found an estimated **5.9 million tonnes** at Salal-Haimana in **Reasi, Jammu and Kashmir**. In May some reports also named **Degana in Rajasthan**. The Geological Survey called those reports baseless, but APGCL''s key accepts **both**, Reasi and Degana.
+
+## Evening 6: The names of rescue operations
+
+When there is a war, India brings its people home. The names are not random:
+
+- **Ukraine, 2022: Operation Ganga.** The mother river bringing her children home.
+- **Sudan, 2023: Operation Kaveri.** Again a river, now from the south, because many of the people were from there.
+- **Israel, 2023: Operation Ajay**, "the unbeaten".
+- **Türkiye earthquake, 2023: Operation Dost**, *friend*. Here we did not bring people back. We went to help.
+- **May 2025: Operation Sindoor.** After the attack on tourists in **Pahalgam**, where many women lost their husbands. *Sindoor* is what a married woman wears. It was a strike on terror camps, not a rescue.
+
+## Evening 7: The five "stans" and their neighbours
+
+When the Soviet Union broke in 1991, five new countries appeared in Central Asia. *Stan* means "land of". Travel by train from east to west:
+
+- **Kyrgyz**stan: **Bishkek**
+- **Tajik**istan: **Dushanbe** (it means *Monday*, because a Monday market was there)
+- **Uzbek**istan: **Tashkent**, where **Lal Bahadur Shastri** signed peace with Pakistan and died in 1966
+- **Turkmen**istan: **Ashgabat** (from *ishq*, "city of love")
+- **Kazakh**stan: **Astana** (the word itself means *capital*)
+
+And across the Caspian Sea, **Azerbaijan: Baku**, the oil city.
+
+*Countries whose capital is not their biggest city* are favourite traps: **Australia: Canberra** (not Sydney), **Canada: Ottawa** (not Toronto), **Myanmar: Naypyidaw** (not Yangon).
+
+```example Four capitals (AEGCL 2023)
+Match: a. Azerbaijan, b. Uzbekistan, c. Turkmenistan, d. Kazakhstan with 1. Ashgabat, 2. Astana, 3. Baku, 4. Tashkent.
+:::given four countries, four capitals
+:::find the matching
+:::idea Begin with the pairs that have a story.
+:::step Shastri-ji died in Tashkent, in Uzbekistan.
+b-4
+:::step Oil city Baku is across the sea, in Azerbaijan.
+a-3
+:::step Astana = capital, the biggest *stan*, Kazakhstan. What is left is Ashgabat.
+d-2, c-1
+:::answer **3, 4, 1, 2**
+:::remember Two sure pairs are usually enough to pick the option.
+```
+
+## Evening 8: Rivers, islands and water
+
+**Which city on which river?** Ayodhya is on the **Sarayu**, not on the Ganga (EI 2024 used this). Ahmedabad: Sabarmati. Sambalpur: Mahanadi, near the Hirakud dam.
+
+**Andaman and Nicobar.** Port Blair, with **Veer Savarkar airport**, was a British name. In 2024 it became **Sri Vijaya Puram**. Savarkar was kept there in the Cellular Jail. **Barren Island** has the only active volcano of India. Mount Harriet was renamed **Mount Manipur**, because the princes of Manipur were exiled there after 1891. The tribes are the Jarawa, the Onge, the Sentinelese. (*Uyghurs* live in China.)
+
+**Puri** in Odisha was the first Indian city where you can **drink straight from the tap**, day and night. Think of the lakhs who come for the Rath Yatra, all thirsty.
+
+**Two old doctors.** *Charaka* wrote on **medicine**, *Sushruta* on **surgery**. *S for Sushruta, S for surgery.* The three doshas are *vata, pitta, kapha*.
+
+## Evening 9: Sport
+
+- **Paris Olympics 2024:** India sent **117** athletes and won **6** medals: one silver (Neeraj Chopra) and five bronze. **Manu Bhaker** won the first. Vinesh Phogat was put out before the final for 100 grams.
+- **From Assam:** **Lovlina Borgohain**, boxing, bronze at Tokyo. **Hima Das**, the *Dhing Express*. **Bhogeswar Baruah**, our first Asian Games gold, 1966. **Shiva Thapa** boxing, **Jayanta Talukdar** archery, **Ashmita Chaliha** badminton, **Durga Boro** football.
+- A **yellow card** is a warning. Football has it, and also hockey, badminton, table tennis and horse riding. (In race walking the judge shows a yellow *paddle*.)
+- **RESET** is a government programme for **retired sportspersons**. After 35, what does a runner do? That is the question it answers.
+- **SARANG** is India''s cultural festival held every year in **South Korea**. (*Sarang* means *love* in Korean.)
+- **Vigyan Dhara** (2024) joined three older science schemes into one *dhara*, one stream: labs, research, women in science, and start-ups.
+
+## Short summary for the exam
+
+```remember
+- **Sun:** we see the **photosphere**. Corona: only in a total eclipse.
+- **mRNA:** Moderna, Pfizer. Sinovac: dead virus. Sputnik V, Covishield: carrier virus. Novavax: protein.
+- **Oppenheimer:** atomic bomb, Bhagavad Gita.
+- **Chandrayaan-3:** ISRO alone, Sriharikota, 14 July 2023; landed **23 August 2023**, National Space Day.
+- **Lithium:** Reasi (J&K). APSC''s 2023 key also takes Degana (Rajasthan), which GSI denied.
+- **Operations:** Ganga (Ukraine), **Kaveri (Sudan)**, Ajay (Israel), Dost (Türkiye), Sindoor (2025).
+- **Capitals:** Kazakhstan **Astana**, Uzbekistan **Tashkent**, Turkmenistan **Ashgabat**, Kyrgyzstan Bishkek, Tajikistan Dushanbe, Azerbaijan **Baku**.
+- **Ayodhya: Sarayu.** Port Blair is now **Sri Vijaya Puram**. **Puri:** tap water. **SARANG:** South Korea.
+- **Charaka:** medicine. **Sushruta:** surgery.
+- **Paris 2024:** 117 athletes, 6 medals. Lovlina: boxing bronze.
+```
+
+**Typical APSC question:** The capital of Kazakhstan is (A) Tashkent (B) Bishkek (C) Astana (D) Ashgabat. Answer: (C)
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often. Come here when a question asks for one that is not in the story.
+
+### World geography: capitals often asked
 
 | Country | Capital |
 |---|---|
@@ -15622,7 +15853,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Australia | Canberra |
 | Canada | Ottawa |
 
-## Operations and missions
+### Operations and missions
 
 | Name | Purpose |
 |---|---|
@@ -15631,26 +15862,131 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Operation **Ajay** (2023) | evacuating Indians from **Israel** |
 | Operation **Sindoor** (May 2025) | strikes on terror camps in Pakistan and PoK after the Pahalgam attack |
 | Operation Dost (2023) | help to Türkiye and Syria after earthquakes |
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-books'), 1, 'Books, authors, firsts and nicknames', 'A list of forty books and forty authors is a telephone directory. Nobody can love it. But if you put the same books on a **time line**, they become one long story: the story of India, told by the people who wrote it down. Come with Jonaki, who has found work in an old library in Jorhat. The shelves are arranged by time, and each day she dusts one shelf.
 
-## Sports basics
+## Shelf 1: Kings, guests and poets
 
-- **Yellow card** (caution) is used in football, hockey, badminton, table tennis and equestrian events; race-walking judges show a **yellow paddle**.
-- Assam sportspersons: **Hima Das** (athletics, "Dhing Express"), **Lovlina Borgohain** (boxing, Olympic bronze 2020), **Bhogeswar Baruah** (athletics, first Assamese Asian Games gold, 1966), **Shiva Thapa** (boxing), **Ashmita Chaliha** (badminton), **Durga Boro** (football), **Jayanta Talukdar** (archery).
-- India''s cultural festival **SARANG** is held in **South Korea**.
+The first book is about power. When young Chandragupta Maurya made an empire, his teacher **Kautilya** (also called Chanakya) wrote down how to run it: tax, spies, war. That is the ***Arthashastra***.
 
-## How the exam asks it
+To the same court came a guest from Greece, **Megasthenes**. He wrote what he saw: ***Indica***. *One court, two books: the teacher wrote how it should be, the guest wrote how it was.*
 
-```remember
-- Chandrayaan-3 landed near the lunar south pole on 23 August 2023 (now National Space Day).
-- mRNA COVID vaccines: Pfizer-BioNTech and Moderna.
-- Lithium: Reasi (J&K) is GSI''s confirmed find (2023). Degana (Rajasthan) was in the news and in APSC''s 2023 key, but GSI denied it.
+Six hundred years later, in the peaceful Gupta days, people had time for love stories. **Kalidasa** wrote ***Abhijnanashakuntalam*** and ***Meghaduta***. And Vishakhadatta wrote a play about the old teacher''s clever plans, *Mudrarakshasa*. **Aryabhata** measured the sky in the *Aryabhatiya*. Much before all of them, **Panini** had put Sanskrit grammar into short rules, the *Ashtadhyayi*.
+
+Then King Harsha. His court writer **Banabhatta** wrote his life: ***Harshacharita***. *(Charita = life story. So you can always read the king''s name in it.)*
+
+## Shelf 2: Mountains, songs and Sultans
+
+In Kashmir a poet, **Kalhana**, did something new. He did not praise one king. He wrote the history of *all* the kings of Kashmir, in the 12th century: ***Rajatarangini***, "the river of kings". In the same century **Jayadeva** in the east sang of Radha and Krishna: ***Gita Govinda***.
+
+A scholar, **Al-Biruni**, had come with Mahmud of Ghazni. The master looted. The scholar learned Sanskrit and wrote ***Kitab-ul-Hind***.
+
+Then came the Mughals. **Babur** wrote **his own** life, honest and full of melons and gardens: ***Baburnama***. His grandson Akbar could hardly read, so his friend **Abul Fazl** wrote for him: ***Akbarnama*** and ***Ain-i-Akbari***. In Akbar''s time **Tulsidas** gave the Ramayana to common people in their own Awadhi: ***Ramcharitmanas***.
+
+```example Whose own book?
+Which of these was written by the king himself? (A) Akbarnama (B) Harshacharita (C) Baburnama (D) Rajatarangini
+:::given four royal books
+:::find the one the king wrote himself
+:::idea Ask who held the pen in each.
+:::step Akbarnama: Abul Fazl. Harshacharita: Banabhatta. Rajatarangini: Kalhana.
+court writers
+:::step Babur kept a diary all his life.
+his own pen
+:::answer **(C) Baburnama**
+:::remember Babur wrote for himself. Akbar had a writer.
 ```
 
-**Typical APSC question:** The capital of Kazakhstan is (A) Tashkent (B) Bishkek (C) Astana (D) Ashgabat. Answer: (C)
-', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-books'), 1, 'Books, authors, firsts and nicknames', '"Who wrote this book?" and "who was the first to…?" are the two oldest GK questions in every state exam. The lists below are the ones that come back again and again. Read them a few rows at a time; link each book to **one picture** of its author.
+## Shelf 3: The books that made a nation
 
-## Old Indian classics
+The British rule, and people begin to ask questions.
+
+**First question: why are we so poor?** **Dadabhai Naoroji** did the sums and showed that India''s money was flowing to England every year: the **drain of wealth**. The book is ***Poverty and Un-British Rule in India***. He was the *Grand Old Man*, and it was his idea, not Lajpat Rai''s or Gandhi''s (EI 2024).
+
+**Second: do we love this land?** **Bankim Chandra** wrote ***Anandamath***, and in it the song **Vande Mataram**.
+
+**Third: who are we?** **Tagore**''s ***Gitanjali*** got the Nobel in **1913**, the first for an Indian. **Tilak**, in jail in Mandalay, wrote ***Gita Rahasya***. **Gandhi** wrote ***Hind Swaraj*** on a ship, and later ***My Experiments with Truth***.
+
+**Fourth: what will free India be?** **Nehru** wrote ***The Discovery of India*** in Ahmednagar jail. **Ambedkar** asked the hardest one in ***Annihilation of Caste***. And when it was over, **Maulana Azad** told how it happened: ***India Wins Freedom***.
+
+Beside them stood the story writers. **Premchand** wrote about the farmer and his cow: ***Godan***. **Sarat Chandra** wrote about a man who drank for love: ***Devdas***.
+
+```watchout
+**Two Chattopadhyays.** *Bankim* is the older one, with the nation: *Anandamath*. *Sarat* is the later one, with tears: *Devdas*. And *Gitanjali* is Tagore''s. Sarojini Naidu''s book is *The Golden Threshold*.
+```
+
+**Who built the societies?** In the same century people also tried to clean their own house. Brahmo Samaj: **Raja Ram Mohan Roy**. Arya Samaj: **Dayananda Saraswati**. Prarthana Samaj: **Atmaram Pandurang**. Ramakrishna Mission: **Swami Vivekananda**, for his teacher Ramakrishna. EI 2024 exchanged the middle two. *Hook: Arya, the Vedas, Dayananda, "go back to the Vedas". Prarthana, prayer, Pandurang: all the P''s.*
+
+## Shelf 4: The Booker shelf
+
+After freedom Indians began to win in the English language. The **Booker Prize** is for a novel in English.
+
+1. **1981: Salman Rushdie**, *Midnight''s Children*. Children born at the midnight of freedom.
+2. **1997: Arundhati Roy**, *The God of Small Things*. Fifty years after freedom.
+3. **2006: Kiran Desai**, *The Inheritance of Loss*.
+4. **2008: Aravind Adiga**, *The White Tiger*.
+
+**Its limit:** a person who writes in Hindi or Kannada could not enter. So there is a second prize, the **International Booker**, for books **translated** into English. **2022: Geetanjali Shree**, *Tomb of Sand* (Hindi). **2025: Banu Mushtaq**, *Heart Lamp* (Kannada).
+
+Near them: **R. K. Narayan**, *Malgudi Days*. **Khushwant Singh**, *Train to Pakistan*. **Vikram Seth**, *A Suitable Boy*. **Amartya Sen**, *The Argumentative Indian*. **A. P. J. Abdul Kalam**, *Wings of Fire*.
+
+**From the world:** Darwin, *The Origin of Species*. Marx, *Das Kapital*. Tolstoy, *War and Peace*. **The Bible** is the best-selling *book* of all time. The best-selling *series* is **Harry Potter**, not *The Lord of the Rings* (APGCL 2023).
+
+**The Assam corner.** *Kirtan Ghosha*: **Sankardeva**. *Nam Ghosha*: his disciple **Madhavdeva**. *Mrityunjay*, about 1942 in Assam: **Birendra Kumar Bhattacharya**, Jnanpith **1979**. The others with a Jnanpith: **Mamoni Raisom Goswami** (2000), **Nilmani Phookan** (2021).
+
+## Shelf 5: The firsts
+
+"First" questions are easier when you see that each first **opened a door**.
+
+**15 August 1947.** The British flag comes down, but the Governor-General is still an Englishman, **Mountbatten**, because both sides wanted a smooth change. In 1948 an Indian takes the chair: **C. Rajagopalachari**, the first and last Indian Governor-General. In 1950 the chair itself goes away, and there is a President: **Rajendra Prasad**. The first Prime Minister is Nehru, and the first Vice-President **S. Radhakrishnan**.
+
+Then the first general election has to be held with 17 crore voters, most of whom can''t read. The man who found the answer, a **symbol** for each party, was **Sukumar Sen**, first Chief Election Commissioner.
+
+**Women open the doors:** first Governor **Sarojini Naidu**, and first Chief Minister **Sucheta Kripalani**, both in **Uttar Pradesh**. First PM Indira Gandhi. First on Everest **Bachendri Pal** (1984). First IPS officer Kiran Bedi. First President **Pratibha Patil**. First tribal woman President **Droupadi Murmu**.
+
+**The sky:** first Indian in space **Rakesh Sharma**, 1984. When Indira Gandhi asked how India looked from there, he said *"Saare jahan se achchha"*. The first Indian on the **International Space Station** came 41 years later: **Shubhanshu Shukla**, 2025.
+
+**Olympics:** first *individual* gold, **Abhinav Bindra**, shooting, 2008. (Hockey gold came much earlier, but that is a team.)
+
+**From Assam:** first with the Bharat Ratna, **Gopinath Bordoloi** (1999, after his death). Then **Bhupen Hazarika** (2019).
+
+```example Which first?
+The first Indian to go to the International Space Station is (A) Rakesh Sharma (B) Kalpana Chawla (C) Shubhanshu Shukla (D) Sunita Williams
+:::given four names linked with space
+:::find the first **Indian** on the **ISS**
+:::idea Two conditions: a citizen of India, and the ISS.
+:::step Rakesh Sharma went in 1984 to a Soviet station. The ISS did not exist.
+out
+:::step Kalpana Chawla and Sunita Williams were of Indian origin, but American citizens.
+out
+:::step Shubhanshu Shukla, 2025, Axiom-4.
+both conditions
+:::answer **(C)**
+:::remember Underline the condition in every "first" question.
+```
+
+## Shelf 6: Names that people gave
+
+A nickname is a very short story. **Sardar Patel** joined more than 500 princely states with a firm hand: *Iron Man*. **Sarojini Naidu**''s poems sang: *Nightingale*. **Abdul Ghaffar Khan** brought non-violence to the wild north-west border: *Frontier Gandhi*. **Milkha Singh** ran as if he had wings: *Flying Sikh*. A runner from the village of Payyoli: *Payyoli Express*, **P. T. Usha**. A runner from the village of Dhing in Nagaon: *Dhing Express*, **Hima Das**. **Bhupen Hazarika** had honey in his voice: *Sudhakantha* (*sudha* = nectar, *kantha* = throat).
+
+## Short summary for the exam
+
+```remember
+- Maurya: Kautilya *Arthashastra*, Megasthenes *Indica*. Gupta: Kalidasa. Harsha: **Banabhatta**. Kashmir: **Kalhana**, *Rajatarangini*. Babur wrote *Baburnama* himself. **Abul Fazl:** *Akbarnama*.
+- Naoroji: **drain of wealth**, *Poverty and Un-British Rule*. Bankim: *Anandamath*. Sarat: *Devdas*. Azad: *India Wins Freedom*. Tilak: *Gita Rahasya*.
+- Brahmo: Ram Mohan Roy. Arya: Dayananda. Prarthana: Pandurang. Ramakrishna Mission: Vivekananda.
+- Booker: Rushdie 1981, Roy 1997, Kiran Desai 2006, Adiga 2008. International Booker: Geetanjali Shree 2022, **Banu Mushtaq 2025**.
+- Best-selling book: **the Bible**. Series: **Harry Potter**.
+- Firsts: Sukumar Sen (CEC), Sarojini Naidu (Governor), Sucheta Kripalani (CM), Rakesh Sharma (space), **Shubhanshu Shukla** (ISS), Bindra (individual gold), **Gopinath Bordoloi** (Bharat Ratna, Assam).
+- Jnanpith, Assam: Birendra Bhattacharya 1979, Mamoni Raisom Goswami 2000, Nilmani Phookan 2021.
+```
+
+**Typical APSC question:** *Rajatarangini*, a history of the kings of Kashmir, was written by (A) Banabhatta (B) Kalhana (C) Abul Fazl (D) Jayadeva. Answer: (B)
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often. Come here when a question asks for one that is not in the story.
+
+### Old Indian classics
 
 | Book | Author | One line to remember |
 |---|---|---|
@@ -15668,7 +16004,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | *Akbarnama*, *Ain-i-Akbari* | **Abul Fazl** | Akbar''s reign |
 | *Ramcharitmanas* | **Tulsidas** | Ramayana in Awadhi |
 
-## Books of the freedom struggle and after
+### Books of the freedom struggle and after
 
 | Book | Author |
 |---|---|
@@ -15684,7 +16020,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | *Godan*, *Gaban* | **Munshi Premchand** (Hindi) |
 | *Devdas* | **Sarat Chandra Chattopadhyay** |
 
-## Modern books often asked
+### Modern books often asked
 
 | Book | Author |
 |---|---|
@@ -15704,15 +16040,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | *Hamlet*, *Macbeth* | **William Shakespeare** |
 | *War and Peace* | **Leo Tolstoy** (he never won a Nobel) |
 
-```remember
-**Assam''s books:** *Kirtan Ghosha* — **Sankardeva**; *Nam Ghosha* — **Madhavdeva**; *Mrityunjay* (Jnanpith 1979) — **Birendra Kumar Bhattacharya**. Assam''s other two Jnanpith winners are **Mamoni Raisom Goswami** (2000) and **Nilmani Phookan** (2021). (Full list in the Assam GK chapter.)
-```
-
-```watchout
-**Two Chattopadhyays:** **Bankim** Chandra wrote *Anandamath*; **Sarat** Chandra wrote *Devdas*. And *Gitanjali* is Tagore''s, not Sarojini Naidu''s (her book is *The Golden Threshold*).
-```
-
-## Firsts in India
+### Firsts in India
 
 | First | Person |
 |---|---|
@@ -15734,11 +16062,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Individual Olympic gold | **Abhinav Bindra** (shooting, 2008) |
 | Bharat Ratna (1954) | C. Rajagopalachari, S. Radhakrishnan, C. V. Raman |
 
-```remember
-**Firsts from the Northeast:** first Assamese to get the Bharat Ratna — **Gopinath Bordoloi** (1999, posthumous); also **Bhupen Hazarika** (2019). First Asian Games gold from Assam — **Bhogeswar Baruah** (1966).
-```
-
-## Famous nicknames (sobriquets)
+### Famous nicknames (sobriquets)
 
 | Nickname | Person |
 |---|---|
@@ -15755,9 +16079,153 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Lokapriya | **Gopinath Bordoloi** |
 | Sudhakantha | **Bhupen Hazarika** |
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-inventions'), 1, 'Inventions, discoveries, instruments and units', 'As an engineer you already know many of these from your subjects. That is an advantage: for each invention, think **what problem it solved**, and the inventor''s name sticks better.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-inventions'), 1, 'Inventions, discoveries, instruments and units', 'You are an engineer, so this lesson is your family history. Don''t learn it as *thing, name, year*. **No invention came from the sky. Each one was born because the last one had a limit.** If you know the limit, you know what comes next, and the names walk in by themselves.
 
-## Inventions
+## Part 1: One chain, from paper to the web
+
+**About 1440.** Books are copied by hand. One Bible takes a year, so only the rich can read. *Limit: knowledge moves slowly.* **Johannes Gutenberg** makes letters of metal that can be moved and used again: the **printing press**.
+
+**1609.** Books spread, and people want to check if they are true. Do all things really go round the Earth? **Galileo** turns a **telescope** to the sky and sees moons going round Jupiter. *(He did not invent the telescope, but he was the first to use it well for the sky.)*
+
+**1769.** Mines are full of water and horses can''t pump it out. There was a steam engine, but it wasted most of its coal. **James Watt** gives it a separate cooler, and now it can run factories. *Watt improved it. He did not invent the first one.*
+
+**1800.** Steam is strong but can''t be carried in a pocket. **Alessandro Volta** piles up zinc, copper and wet cloth, and a steady current flows: the **battery**. *Limit: it is weak and costly.*
+
+**1831.** **Michael Faraday** thinks: if current makes a magnet, can a magnet make current? He moves a magnet in a coil, and the needle jumps. That is the **dynamo**, and the whole power sector starts here.
+
+**1830s.** Current runs in a wire faster than any horse. So send news with it. **Samuel Morse**: dots and dashes, the **telegraph**. *Limit: you need a trained man at both ends, and there is no voice.*
+
+**1876.** **Alexander Graham Bell** taught deaf children and thought about voice all day. He sends a voice through the wire: the **telephone**.
+
+**1879.** Evenings are still dark and gas lamps smoke. **Thomas Edison** finds a thread that glows for hours: the **practical bulb**. He sells direct current. *Limit: DC dies after two or three km.*
+
+**1888.** **Nikola Tesla** says: use AC, step it up, send it far. His **AC induction motor** runs with no brushes. You know the rest. It runs in your chapter on machines.
+
+**1895.** A ship at sea has no wire. **Guglielmo Marconi**: **radio**. *In Calcutta, our **J. C. Bose** had already shown short radio waves in public in the same years, but he did not take money or patents for it.* He also built the **crescograph**, which shows how a plant grows.
+
+**1903.** The **Wright brothers**, who repaired bicycles, fly for 12 seconds.
+
+**1926.** Voice has gone through the air. Can a picture? **John Logie Baird**: **television**.
+
+**1947.** Radios and computers use glass valves, hot and big, and they burn out. **Bardeen, Brattain and Shockley** make a small piece of crystal do the same work: the **transistor**.
+
+**1989.** Computers are now everywhere, but each keeps its papers to itself. At CERN **Tim Berners-Lee** links the papers: the **World Wide Web**. *(The internet is the road. The web is the traffic on it.)*
+
+And on the side: **Alfred Nobel** made nitroglycerine safe to carry, **dynamite**, 1867. **Rudolf Diesel** wanted an engine that wastes less than steam.
+
+```example Which one came first?
+Put in order of time: (i) transistor (ii) telephone (iii) dynamo (iv) radio
+:::given four inventions
+:::find the order
+:::idea Don''t recall years. Ask which one needs which.
+:::step To make steady current from motion we need the dynamo idea.
+dynamo, 1831
+:::step Voice in a wire comes next, then voice without a wire.
+telephone 1876, radio 1895
+:::step The transistor made the radio small.
+last, 1947
+:::answer **(iii), (ii), (iv), (i)**
+:::remember Wire → no wire → small.
+```
+
+## Part 2: Opening the atom, layer by layer
+
+People thought that the atom cannot be cut. Then someone opened it, and someone opened what was inside.
+
+1. **1895: Wilhelm Röntgen** sees strange rays pass through his wife''s hand and show the bones. He does not know what they are, so he calls them **X**.
+2. **1896: Henri Becquerel**, looking for X-rays, finds that uranium shines by itself: **radioactivity**. **Marie Curie** takes it further and finds polonium and radium.
+3. **1897: J. J. Thomson** finds the first piece: the **electron**. Light and negative.
+4. **Ernest Rutherford** shoots at gold foil, and some bullets come back. So there is a hard centre, the **nucleus**, and in it the **proton**.
+5. *But the weight does not match. Something heavy with no charge is hiding.* **1932: James Chadwick**: the **neutron**.
+
+> *Electron, proton, neutron: Thomson, Rutherford, Chadwick. Teacher, student, and the student''s student.*
+
+**Light, in India.** In **1928** **C. V. Raman** asked why the sea is blue and found that a little light changes its colour when it hits matter: the **Raman effect**, Nobel **1930**. **S. N. Bose** counted particles of light in a new way and sent it to Einstein. The particles are called **bosons**. **S. Chandrasekhar**, 19 years old, on a ship to England, worked out how heavy a dying star can be: the **Chandrasekhar limit**.
+
+## Part 3: How we learned to stay alive
+
+**1796: Edward Jenner** notices that girls who milk cows don''t get smallpox. He gives a boy cowpox on purpose: the first **vaccine** (*vacca* = cow). *But why it worked, nobody knew.*
+
+**Louis Pasteur** gives the reason: germs. So heat the milk (**pasteurisation**) and make a vaccine for **rabies**.
+
+In **1901 Karl Landsteiner** asks why blood sometimes saves and sometimes kills: there are **blood groups**.
+
+**1928: Alexander Fleming** goes on holiday and leaves a dirty plate. A mould has grown and killed the germs around it: **penicillin**. The untidy man saved millions.
+
+**1953: Watson and Crick** see the shape of the message of life: the **double helix** of DNA. Much earlier, **Robert Hooke** had looked at cork and given us the word **cell**.
+
+## Part 4: The meter whose name tells you
+
+Don''t learn the instruments. **Learn a few Greek pieces**, and the name opens like a box.
+
+- *baro* = weight → **barometer**, the weight of air, **pressure**
+- *hygro* = wet → **hygrometer**, **humidity**
+- *hydro* = water → **hydrometer**, **density of liquids**
+- *anemo* = wind → **anemometer**
+- *pyro* = fire → **pyrometer**, very **high heat**
+- *seismo* = shaking → **seismograph**
+- *lacto* = milk → **lactometer**, density of milk
+- *tacho* = speed → **tachometer**, **rpm** of your motor
+- *odo* = road → **odometer**, distance on the road
+- *alti* = high → **altimeter**
+- *sphygmo* = pulse → **sphygmomanometer**, **blood pressure**
+- *audio* = hearing → audiometer. *ondo* = wave → ondometer, frequency of waves.
+
+```example Hygro or hydro?
+An instrument to measure the humidity of air is the (A) hydrometer (B) hygrometer (C) barometer (D) lactometer
+:::given four meters
+:::find the one for humidity
+:::idea Take the first piece of the name and ask what it means.
+:::step *Hydro* is water as a liquid. So it is for the density of liquids.
+out
+:::step *Hygro* is wetness.
+humidity
+:::answer **(B) hygrometer**
+:::remember Hy**g**ro: **g** for gas, air. Hy**d**ro: **d** for density.
+```
+
+**A milk story with a limit.** A lactometer checks only **density**. A milkman adds water: density falls, he is caught. A clever milkman adds water *and* sugar: density comes back. He is not caught by this meter.
+
+**SONAR** sends **sound** in water. **RADAR** sends **radio** waves in air. Why not radio under water? Because water eats it. *Each one was born where the other fails.*
+
+## Part 5: Units carry people''s names
+
+Seven units are the **mothers**: metre, kilogram, second, **ampere**, kelvin, **mole**, **candela**. All the others are children, made from these. So **volt is not a base unit**, and that is a favourite question.
+
+The children are mostly surnames: newton (force), joule (energy), watt (power), pascal (pressure), hertz (frequency), coulomb, henry, farad, weber. **1 tesla = 1 weber per square metre.** 1 horsepower is about 746 W, because Watt had to tell mine owners how many horses his engine could replace. 1 unit on your bill is 1 kWh = 3.6 MJ.
+
+A **nautical mile** is **1,852 m**. A **light-year** sounds like time, but it is a **distance**: how far light goes in one year.
+
+## Part 6: Why "father of"?
+
+A person gets this name when he **stood at the beginning**. After freedom India had many beginnings:
+
+- not enough grain → **M. S. Swaminathan**, Green Revolution
+- not enough milk → **Verghese Kurien**, White Revolution, Operation Flood
+- *"Why should a poor country go to space?"* → **Vikram Sarabhai** gave the answer: for weather, TV and farmers. Space programme.
+- **Homi Bhabha**, nuclear programme. **B. R. Ambedkar**, Constitution. **Dadasaheb Phalke**, cinema, *Raja Harishchandra*, 1913.
+
+From the world: **Charles Babbage**, the computer, long before there was electricity for it. **Hippocrates**, medicine. **Euclid**, geometry. **Oppenheimer**, the atomic bomb. **Faraday** is most often called the father of electricity.
+
+## Short summary for the exam
+
+```remember
+- Chain: Gutenberg → Galileo → Watt → Volta → **Faraday** (dynamo 1831) → Morse → **Bell** (1876) → Edison (1879) → **Tesla** (AC motor 1888) → Marconi (1895) → Wright (1903) → Baird (TV) → **Bardeen, Brattain, Shockley** (1947) → **Berners-Lee** (WWW).
+- **J. C. Bose:** crescograph, radio waves. **S. N. Bose:** boson. Raman 1928, Nobel 1930.
+- X-rays **Röntgen**; radioactivity Becquerel; electron **Thomson**; proton Rutherford; neutron **Chadwick**.
+- Smallpox Jenner; rabies Pasteur; penicillin **Fleming**; blood groups **Landsteiner**; DNA Watson and Crick.
+- Hygrometer **humidity**; hydrometer density; tachometer **rpm**; pyrometer high heat; sphygmomanometer blood pressure; lactometer milk **density**.
+- 7 base units: m, kg, s, **A**, K, **mol**, **cd**. 1 T = 1 Wb/m². Light-year = distance. Nautical mile 1,852 m.
+- Kurien: White. Swaminathan: Green. Sarabhai: space. Bhabha: nuclear.
+```
+
+**Typical APSC question:** The instrument that measures the speed of rotation of a shaft is the (A) odometer (B) tachometer (C) anemometer (D) altimeter. Answer: (B)
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often. Come here when a question asks for one that is not in the story.
+
+### Inventions
 
 | Invention | Inventor | Year |
 |---|---|---|
@@ -15779,11 +16247,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Diesel engine | **Rudolf Diesel** | 1890s |
 | Crescograph (measures plant growth) | **J. C. Bose** | 1900s |
 
-```remember
-**India''s engineering link:** **J. C. Bose** also worked on **radio waves (microwaves)** in the 1890s, before Marconi''s radio. The IEEE counts him among the fathers of radio science.
-```
-
-## Discoveries
+### Discoveries
 
 | Discovery | Scientist |
 |---|---|
@@ -15804,7 +16268,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Bose–Einstein statistics (boson) | **S. N. Bose** |
 | Chandrasekhar limit (stars) | **S. Chandrasekhar** |
 
-## Scientific instruments
+### Scientific instruments
 
 | Instrument | Measures |
 |---|---|
@@ -15826,11 +16290,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **SONAR** | objects under water (by sound) |
 | **RADAR** | objects far away (by radio waves) |
 
-```watchout
-**Hygro**meter = humidity, **hydro**meter = liquid density. **Pyro**meter = high temperature. A **lactometer** checks milk only by its density, so watered milk shows up but fat content does not.
-```
-
-## Units
+### Units
 
 | Quantity | SI unit | Remember |
 |---|---|---|
@@ -15849,11 +16309,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Sea distance | **nautical mile** | 1,852 m |
 | Distance in space | **light-year** | a distance, not a time |
 
-```remember
-**The 7 SI base units:** metre, kilogram, second, **ampere**, kelvin, **mole**, **candela**. All the others (newton, joule, volt…) are built from these.
-```
-
-## "Father of …"
+### "Father of …"
 
 | Title | Person |
 |---|---|
@@ -15869,9 +16325,132 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Father of electricity (most often named) | **Michael Faraday** |
 | Father of the atomic bomb | **J. Robert Oppenheimer** |
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-culture'), 1, 'Dances, theatre, symbols and music', 'Culture questions are usually **"match the dance/theatre/festival with its state"**. APSC''s 2023 paper had a six-pair match of folk theatres. Learn them in pairs and keep Assam''s own forms firmly in mind; they are the easy marks.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-culture'), 1, 'Dances, theatre, symbols and music', '"Match the dance with the state" looks like pure memory. It is not. A dance grows out of a place, like a plant. If the place has temples, the dance has temple steps. If it has tigers and forests, the dance has masks. So don''t learn pairs. **Travel.** Mridul, a young khol player from Majuli, joins a travelling theatre group, and we go with him on one long train ride around India.
 
-## Classical dances (recognised by the Sangeet Natak Akademi)
+## Station 1: Majuli, Assam
+
+Mridul''s own dance is the one you should know best. Around 1500, **Srimanta Sankardeva** wanted to bring God to village people who could not read. *Books will not reach them. A play will.* So he wrote short plays, **Ankiya Naat**. When a play is performed with masks and drums in the namghar, it is called **Bhaona**. The dance part was kept alive by monks in the **satras** for 500 years. That is **Sattriya** (*satra* → *Sattriya*).
+
+For long the outside world did not count it. In **2000** the Sangeet Natak Akademi recognised it as a **classical dance**, the **last to join the list, the eighth**.
+
+In Assam also: **Bihu** for the spring; **Bagurumba**, where **Bodo** girls dance like butterflies; and **Jhumur** of the tea garden people.
+
+## Station 2: Down the east coast
+
+**Odisha: Odissi**, from the temple of Jagannath, with the body bent in three places as in the stone statues. The big temple in **Bhubaneswar** is **Lingaraj**.
+
+**Andhra: Kuchipudi.** It is simply the name of a village there. *A village gave its name to a dance.* The dancer stands on the edge of a brass plate.
+
+**Tamil Nadu: Bharatanatyam**, once danced by temple women. And at night in the villages there is theatre in the street: ***theru*** means street in Tamil, ***koothu*** means play. So **Therukoothu** is Tamil Nadu.
+
+## Station 3: Kerala, the State with two
+
+Only Kerala has **two** classical dances. One is for men with green faces and huge skirts, telling a story all night: **Kathakali** (*katha* = story, *kali* = play). The other is soft, for women: **Mohiniyattam**, the dance of the enchantress **Mohini**.
+
+And in the north of Kerala a man paints himself, puts on a tall crown and for one night *becomes a god*: **Theyyam** (from *daivam*, god). The rich old temple in **Thiruvananthapuram** is **Padmanabhaswamy**.
+
+## Station 4: Up the west coast
+
+**Karnataka: Yakshagana**, songs of the *yakshas*, with big headgear.
+
+**Goa and Konkan: Dashavatar.** *Das avatar*, the ten forms of Vishnu, played on the coast.
+
+**Maharashtra: Tamasha**, with jokes and the **Lavani** dance in a nine-yard sari.
+
+**Gujarat: Garba** and Dandiya in the nine nights. Theatre: **Bhavai**.
+
+## Station 5: The north
+
+**Rajasthan: Ghoomar**. *Ghoomna*, to turn around: the skirt opens like a flower.
+
+**Punjab: Bhangra** for men, **Giddha** for women. **Haryana: Swang.**
+
+**Uttar Pradesh: Kathak**. Again *katha*: storytellers told tales in temples, then the Mughal courts loved it, and so it has fast feet and many turns. Theatre: **Nautanki**.
+
+*Kathak and Kathakali both have **katha**. Kathak: north, the word is short. Kathakali: south, long.*
+
+**New Delhi** has the **Lakshmi Narayan** temple, the Birla Mandir. Gandhiji opened it on the condition that every caste could enter.
+
+## Station 6: Back home by the east
+
+**Bengal: Jatra**. *Jatra* is a journey, and these groups travel the whole winter. **Chhau**, with masks and jumps like a fight, lives where three States meet: Odisha, Jharkhand and Bengal.
+
+**Sikkim:** the big monastery **Rumtek**, near **Gangtok**.
+
+**The hills:** in **Mizoram** girls step between moving bamboos: **Cheraw**. In **Tripura** they balance on pots: **Hojagiri**. In **Meghalaya** the Garos thank God for the harvest with a hundred drums: **Wangala**. **Manipur: Manipuri**, slow, round, for Krishna.
+
+```example Six theatres (AEGCL 2023)
+Match: a. Tamasha, b. Therukoothu, c. Theyyam, d. Jatra, e. Bhaona, f. Dashavatar with 1. Tamil Nadu, 2. Maharashtra, 3. West Bengal, 4. Kerala, 5. Goa and Konkan, 6. Assam. Options: (A) 2 1 4 3 6 5 (B) 5 4 1 6 3 2 (C) 2 1 4 5 3 6 (D) 5 4 1 6 2 3
+:::given six theatres and six places
+:::find the right option
+:::idea Start at home. Use your sure pair to cut options.
+:::step Bhaona is Assam: e-6. See the fifth place in each option.
+only (A) has 6 there
+:::step Check with one more: *theru* = street, Tamil: b-1.
+(A) agrees
+:::answer **(A)**
+:::remember One pair from Assam solved a six-pair question. Our own things first.
+```
+
+**How many classical dances?** The Sangeet Natak Akademi says **8**. The Ministry of Culture adds Chhau and says **9**. If the question names the Akademi, or says nothing, take 8.
+
+## Part 2: How a new country chose its symbols
+
+In 1947 India needed a face. Each choice had a reason.
+
+- **Emblem:** the four lions of **Ashoka** from **Sarnath**, where Buddha gave his first talk. A king who gave up war. Under it the words ***Satyameva Jayate***, truth alone wins, from the **Mundaka Upanishad**.
+- **Anthem:** Tagore''s ***Jana Gana Mana***, adopted on **24 January 1950**, two days before the Republic. It takes about **52 seconds**.
+- **Song:** *Vande Mataram*, because people had gone to jail singing it.
+- **Calendar:** **Saka**, along with the usual one.
+- **Tiger** (from 1973; before that it was the lion) and **peacock**. **Lotus**, clean in dirty water. **Banyan**, which grows new trunks and never seems to die. **Mango**.
+- **Elephant:** *heritage* animal. **Ganga:** river. **Ganges river dolphin:** *aquatic* animal. It is almost blind and finds its way by sound. In Assam we call it **xihu**.
+
+**Assam:** rhino, white-winged wood duck, hollong and kopou, as you met them in the wildlife lesson.
+
+```watchout
+There are three animals. *National animal* is the tiger. *Heritage animal* is the elephant. *Aquatic animal* is the river dolphin. Read the small word.
+```
+
+## Part 3: The people and their instruments
+
+On the last night the group listens to old records.
+
+**Bismillah Khan** played the **shehnai** on the morning of 15 August 1947 at the Red Fort, and weddings have never been the same. **Ravi Shankar** took the **sitar** to the Beatles. Next to him, for many years, was **Alla Rakha** on the tabla, and then his son **Zakir Hussain**, who smiled while his fingers disappeared.
+
+The **santoor** was a folk instrument of Kashmir, and nobody took it seriously. **Shivkumar Sharma** made it classical. His friend **Hariprasad Chaurasia**, son of a wrestler, learned the **flute** in secret. The two made film music together as *Shiv-Hari*. **Amjad Ali Khan**: the **sarod**, on a skin, with no frets. On the violin: **N. Rajam**, who made it sing in the Hindustani way, and **L. Subramaniam**, Carnatic.
+
+```example Shehnai or santoor?
+Which pair is wrong? (A) Bismillah Khan: shehnai (B) Shivkumar Sharma: santoor (C) Hariprasad Chaurasia: sitar (D) Zakir Hussain: tabla
+:::given four pairs
+:::find the wrong one
+:::idea See each man in your mind with the thing in his hands.
+:::step Chaurasia holds something to his lips, sideways.
+a flute
+:::step The sitar is Ravi Shankar''s.
+(C) is wrong
+:::answer **(C)**
+:::remember Flute: Chaurasia. Santoor: Sharma. They played as Shiv-Hari.
+```
+
+## Short summary for the exam
+
+```remember
+- **Assam:** Sattriya (classical, **2000**, from Sankardeva''s satras), Bhaona, Bihu, Bagurumba (**Bodo**), Jhumur.
+- **Classical, 8:** Sattriya, Bharatanatyam (Tamil Nadu), **Kathakali and Mohiniyattam (Kerala)**, Kuchipudi (Andhra), Odissi, Manipuri, Kathak (north). With Chhau: 9.
+- **Theatre:** Tamasha Maharashtra; **Therukoothu** Tamil Nadu; **Theyyam** Kerala; Jatra Bengal; **Dashavatar** Goa, Konkan; Yakshagana Karnataka; Nautanki UP; Bhavai Gujarat; Swang Haryana.
+- **Folk:** Cheraw Mizoram; Hojagiri Tripura; Wangala Meghalaya; Ghoomar Rajasthan; Lavani Maharashtra.
+- **Temples:** Lingaraj Bhubaneswar; Rumtek Gangtok; Lakshmi Narayan New Delhi; Padmanabhaswamy Thiruvananthapuram.
+- *Satyameva Jayate*: **Mundaka Upanishad**. Anthem: **24 January 1950**. Aquatic animal: river dolphin. Heritage: elephant.
+- Shehnai Bismillah Khan; flute Chaurasia; santoor Shivkumar Sharma; sarod Amjad Ali Khan; tabla Zakir Hussain; sitar Ravi Shankar.
+```
+
+**Typical APSC question:** Theyyam is a traditional form of (A) Tamil Nadu (B) Kerala (C) Karnataka (D) Goa. Answer: (B)
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often. Come here when a question asks for one that is not in the story.
+
+### Classical dances (recognised by the Sangeet Natak Akademi)
 
 | Dance | State |
 |---|---|
@@ -15883,13 +16462,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Manipuri | Manipur |
 | Kathak | Uttar Pradesh (north India) |
 
-```remember
-There are **8 classical dances**. Kerala has **two** (Kathakali and Mohiniyattam). Sattriya was the **last** to be added (2000).
-
-The Ministry of Culture''s list also has **Chhau**, making **9**; if an option says 9, check whether Chhau is counted.
-```
-
-## Folk theatre
+### Folk theatre
 
 | Folk theatre | State |
 |---|---|
@@ -15904,7 +16477,7 @@ The Ministry of Culture''s list also has **Chhau**, making **9**; if an option s
 | Bhavai | Gujarat |
 | Swang | Haryana |
 
-## Folk dances
+### Folk dances
 
 | Folk dance | State |
 |---|---|
@@ -15918,7 +16491,7 @@ The Ministry of Culture''s list also has **Chhau**, making **9**; if an option s
 | Hojagiri | Tripura |
 | Wangala | Meghalaya (Garo) |
 
-## National symbols
+### National symbols
 
 | Symbol | What |
 |---|---|
@@ -15932,11 +16505,7 @@ The Ministry of Culture''s list also has **Chhau**, making **9**; if an option s
 | National calendar | **Saka** calendar |
 | National river | **Ganga** |
 
-```remember
-**Assam''s state symbols:** animal **one-horned rhinoceros**; bird **white-winged wood duck** (*Deo hanh*); flower **Kopou** (foxtail orchid); tree **Hollong**.
-```
-
-## Famous musicians and their instruments
+### Famous musicians and their instruments
 
 | Instrument | Musician |
 |---|---|
@@ -15948,9 +16517,126 @@ The Ministry of Culture''s list also has **Chhau**, making **9**; if an option s
 | Flute | **Pt Hariprasad Chaurasia** |
 | Violin (Carnatic) | **L. Subramaniam**, **N. Rajam** (Hindustani) |
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-computer'), 1, 'Computer basics', '**APDCL''s 2023 GK part had 7 computer questions** (SIM, control unit, frame, sentinel, 1''s complement, Murray code, data-flow method). As a software engineer you know most of this already; the job is to learn the **exam''s exact words**, because the options are often all "true-sounding".
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-computer'), 1, 'Computer basics', 'You use these things every day. So the danger is not that you don''t know. It is that all four options **sound** right, and the examiner wants one exact word. This lesson gives each word a job in one place, a busy **restaurant kitchen**, so that you will never exchange two of them.
 
-## Parts of a computer
+## Part 1: Inside the kitchen
+
+An order comes in on paper. That is an **instruction**.
+
+The **head chef** reads the order, understands it, and points: *you cut, you fry, now serve.* The head chef never cooks. That is the **Control Unit**: it **reads and interprets the instructions** and sends signals to the others.
+
+The **cook** adds, subtracts, compares: is it hot enough? That is the **ALU**, the Arithmetic Logic Unit. Head chef and cook together are the **CPU**.
+
+```example Who reads the order? (APDCL 2023)
+Which part would interpret a program''s instructions to initiate the control operation? (A) Logic unit (B) Control unit (C) Storage unit (D) Input
+:::given four parts
+:::find the one that reads and understands instructions
+:::idea In the kitchen, who reads the order slip?
+:::step The cook only works when told.
+not the logic unit
+:::step The store keeps things, and the door brings things in.
+not these
+:::step The head chef reads and gives the signs.
+Control unit
+:::answer **(B) Control unit**
+:::remember *Interpret instructions* → control. *Add or compare* → ALU.
+```
+
+**Why so many kinds of memory?** Because fast memory is costly, and cheap memory is slow. So every kitchen has steps:
+
+1. What is in the cook''s **hand**: **registers**. Fastest, tiny.
+2. The small bowl beside the stove: **cache**.
+3. The **table**: **RAM**. Everything for tonight. At closing time the table is wiped clean. So RAM is **volatile**: no power, no data.
+4. The **store room**: SSD, hard disk. Big, slow, keeps everything.
+
+And the **recipe on the wall**, printed, never wiped: **ROM**. It tells how to open the kitchen in the morning (the start-up program). It is **non-volatile**. Software living in ROM is **firmware**: between soft and hard.
+
+## Part 2: Why only 0 and 1?
+
+A wire can easily say *current* or *no current*. Ten different levels would get mixed up in the noise. So a computer counts with two fingers: 0 and 1.
+
+- One finger: a **bit**. Four bits: a **nibble**, a small bite. Eight bits: a **byte**.
+- 2, 4, 8, 16 … $2^{10}$ = **1,024**. It is the nearest to a thousand, so 1 KB is 1,024 bytes.
+
+**How to write "minus" when you have only 0 and 1?** First idea: turn every bit over. That is the **1''s complement**. 10 becomes **01**, and 1011 becomes 0100 (APDCL 2023). *Its limit:* now zero can be written in two ways, 0000 and 1111. The repair: **add 1**. That is the **2''s complement**, and all computers use it for negative numbers.
+
+**How to write letters?** Give each letter a number.
+
+- The telegraph printers had **5 bits**: the **Baudot or Murray code**. 5 bits give only 32 signs. *Limit: no small letters.*
+- **ASCII**: **7 bits**, 128 signs. Enough for English. *Limit: what about অসমীয়া?*
+- **Unicode**: room for every script of the world.
+
+*You see, 5 → 7 → more. Each time the world grew.*
+
+Two others: **BCD** writes each decimal digit in 4 bits, as in a digital clock. In the **Gray code** only **one bit changes** from a number to the next. It was made for turning wheels: if two bits had to change together, one would be late, and the reading would be wrong for a moment.
+
+## Part 3: Sending a letter to another city
+
+You write a long letter and want to send it by many hands.
+
+- At home you cut it into pages: **segments** (transport).
+- Each page goes into an envelope with the full address of the house: a **packet** (network layer). The address is the **IP address**: old style 32 bits, new style, **IPv6, 128 bits**, because the old addresses ran out.
+- The postman puts envelopes in a **bag** for the next post office only. On the **link** between two neighbours it is a **frame** (data link layer).
+
+So *"one packet on a data link is called"* → **frame** (APDCL 2023).
+
+The full journey is described in **7 layers**, the **OSI model**: physical, data link, network, transport, session, presentation, application. *Please Do Not Throw Sausage Pizza Away.*
+
+**Who works on the road?** A **switch** knows the people of one house and joins them. A **router** knows the way to other houses and joins **networks**. A **modem** changes the language: digital to wave and back (*mo*dulate, *dem*odulate). **DNS** is the phone book: you say the name, it gives the number. **SMTP** sends mail. **HTTPS** is HTTP inside a locked box.
+
+House, city, country: **LAN, MAN, WAN**.
+
+## Part 4: Words that confuse everybody
+
+**Sentinel.** A sentinel is a guard who stands at the end of the line. In a program, a special value like −1 stands at the end of the data and says *stop, nobody after me*. APDCL asked it as *"the datum that would indicate the important state in an input or output"*. (A **flag** is different: it goes up when something has happened.)
+
+**Data flow.** Before you change an office, you draw how papers move: from whom, to whom. That picture is a **data flow diagram**. It is used to **record and study a system**, one that exists or one you only imagine. A **flowchart** is smaller: the steps of **one program**.
+
+**Compiler and interpreter.** You get a book in a language you don''t know. One friend takes it home, translates the **whole book**, and returns it: **compiler**. Another sits next to you and translates **line by line**: **interpreter**. The first is quicker to read later. The second lets you begin now. An **assembler** translates only the machine''s own short language.
+
+**Bad guests (malware).** A **virus** can''t walk; it needs a file to ride on. A **worm** crawls **by itself** through the network. A **trojan** comes as a gift, like the wooden horse of Troy. **Ransomware** locks your house and asks for money. **Phishing** throws a hook: *"Your account is blocked, press here."*
+
+```example Virus or worm?
+Malware that spreads from computer to computer by itself, without joining any file, is a (A) virus (B) worm (C) trojan (D) cookie
+:::given four words
+:::find the one that spreads alone
+:::idea Think of the animal. Which one can crawl by itself?
+:::step A virus in the body also needs a cell to live in.
+virus needs a host
+:::step A worm crawls.
+worm
+:::answer **(B) worm**
+:::remember **V**irus needs a **v**ehicle.
+```
+
+## Part 5: The small card in your phone
+
+What is a **SIM**? It is the **Subscriber Identity Module**. *Subscriber* = customer, *identity* = who you are. The phone is only a machine. The card tells the network that *this machine is now you*. It is a **smart card**, a small **integrated circuit**, and it holds the data that ties the phone to one network. APDCL asked all these as four statements, and all were correct.
+
+The rest are easy if you read them as a sentence: **USB** Universal Serial Bus, **URL** Uniform Resource Locator, **HTML** HyperText Markup Language, **GPS** Global Positioning System, **PDF** Portable Document Format, **IoT** Internet of Things. **CAPTCHA** is the test that asks if you are a human.
+
+**GPT** = **Generative Pre-trained Transformer.** *Generative*: it makes new text. *Pre-trained*: it has already read a lot before you came. *Transformer*: the kind of network inside, which looks at all words together. (It has nothing to do with the transformer of your paper.)
+
+## Short summary for the exam
+
+```remember
+- **Control Unit** reads and interprets instructions. **ALU** calculates and compares.
+- Speed: registers > cache > RAM > SSD > hard disk. **RAM volatile**, ROM not. Firmware lives in ROM.
+- Nibble 4, **byte 8**, 1 KB **1,024**. 1''s complement: flip (10 → **01**). 2''s complement: flip **+ 1**.
+- **Murray/Baudot 5 bits**, ASCII 7, Unicode all scripts. Gray: one bit changes.
+- Data link: **frame**. Network: packet. Transport: segment. OSI: **7**. IPv4 32, **IPv6 128** bits.
+- **Sentinel:** marks the end. **Data flow:** records and studies a system. Compiler whole, interpreter line by line.
+- **Worm** spreads alone, virus needs a file.
+- **SIM:** Subscriber Identity Module. **GPT:** Generative Pre-trained Transformer.
+```
+
+**Typical APSC question:** The 1''s complement of 1011 is (A) 0100 (B) 0101 (C) 1100 (D) 1010. Answer: (A)
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often. Come here when a question asks for one that is not in the story.
+
+### Parts of a computer
 
 | Part | What it does |
 |---|---|
@@ -15963,11 +16649,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **ROM** | **non-volatile**; holds the start-up program (BIOS/firmware) |
 | Secondary storage | hard disk, SSD, pen drive: large, slow, non-volatile |
 
-```remember
-**Speed order (fastest first):** registers > cache > RAM > SSD > hard disk. **Size order** is the reverse.
-```
-
-## Number systems and codes
+### Number systems and codes
 
 | Item | Key fact |
 |---|---|
@@ -15982,7 +16664,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **Baudot / Murray code** | **5-bit** code used by **teleprinters** |
 | **Gray code** | only **one bit changes** between neighbours |
 
-## Networks
+### Networks
 
 | Term | Meaning |
 |---|---|
@@ -15998,11 +16680,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **DNS** | turns names like *example.com* into IP addresses |
 | **Bandwidth** | data per second, in bits per second (bps) |
 
-```remember
-**"Packet" vs "frame":** at the data link layer the unit is called a **frame**; at the network layer, a **packet**; at the transport layer, a **segment**. APDCL 2023 asked "one packet on a data link is called" → **frame**.
-```
-
-## Words that look alike
+### Words that look alike
 
 | Term | Meaning |
 |---|---|
@@ -16017,7 +16695,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **Malware** | harmful software: **virus** (needs a host file), **worm** (spreads by itself), **trojan** (looks useful), **ransomware** (locks files for money) |
 | **Phishing** | fake messages that trick you into giving passwords |
 
-## Abbreviations
+### Abbreviations
 
 | Short form | Full form |
 |---|---|
@@ -16033,14 +16711,141 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **GPT** | Generative Pre-trained Transformer |
 | **IoT** | Internet of Things |
 | **CAPTCHA** | Completely Automated Public Turing test to tell Computers and Humans Apart |
-
-```watchout
-**RAM is volatile, ROM is not.** And a **byte** is 8 bits, not 4 (4 bits is a **nibble**). Easy marks lost to a hurried read.
-```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-everyday-science'), 1, 'Everyday science, space and environment', '**This lesson is built from the APDCL 2023 GK part.** Of its 25 GK questions, about 13 were science, space and environment, and most were "identify the correct statement" questions. Each heading below matches a kind of question APDCL actually asked; the facts around it are the ones a setter would pick for the next paper.
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-everyday-science'), 1, 'Everyday science, space and environment', 'In 2023 APDCL filled half of its GK part with questions of this kind: *what is galinstan, why is water hard, who gave the name boson.* They look like strange facts from everywhere. But walk through one ordinary day with your eyes open, and you will meet nearly all of them. So here is one day in the house of Minu, who is in class nine and asks *why* until everyone is tired.
 
-## Chemistry in daily life
+## 6 AM: The kitchen
+
+**The knife, the pan and the old gate.** All are iron. Why is the pan brittle, the gate soft, and the knife sharp?
+
+The secret is **carbon**. When iron comes out of the big furnace it is full of coal''s carbon, about 4%: **pig iron**. Hard, but it breaks. Melt it and pour it into a mould: **cast iron**, still brittle. That is Minu''s heavy pan. Take most of the carbon away and you have **steel**. Take away nearly **all** of it: **wrought iron**, soft, and a blacksmith can bend it into flowers for a gate. So **the purest iron is wrought iron**. *Wrought* is an old word for *worked*.
+
+And the plate that never rusts? Steel with **chromium**: stainless.
+
+**Why mix metals?** Pure gold bends, pure copper is soft. A mixture, an **alloy**, can do what neither can.
+
+- copper + **zinc** = brass, the *pital* of Hajo. copper + **tin** = **bronze**, medals.
+- tin + lead = solder, melts easily and joins wires.
+- nickel + chromium = **nichrome**. It resists current and does not burn. So it is in your iron and heater.
+- copper + zinc + nickel = German **silver**, with no silver at all. A name can lie.
+
+**Then the thermometer falls and breaks.** Everybody shouts, because mercury is poison. So people looked for another metal that is **liquid in a room** and safe. They mixed **gal**lium, **in**dium and **stan**num, which is Latin for tin: **gal-in-stan**. The name is its own recipe.
+
+```example A name that sounds like a country (APDCL 2023)
+What is galinstan? (A) a province of Pakistan (B) an alloy of gallium, indium and tin, liquid at room temperature (C) the capital of Tajikistan (D) an alloy of gallium, indium and thallium
+:::given four meanings
+:::find the correct one
+:::idea Cut the name: gal, in, stan.
+:::step *Stan* here is not "land". It is stannum, tin (its symbol is Sn).
+tin, not thallium
+:::step The capital of Tajikistan is Dushanbe.
+out
+:::answer **(B)**
+:::remember Gal-in-stan = **ga**llium, **in**dium, **stan**num.
+```
+
+## 7 AM: The bucket and the soap
+
+Minu''s aunt lives in a place where soap makes no foam. "Hard water," she says.
+
+Water is hard when it carries a lot of dissolved **calcium and magnesium** from rocks. They catch the soap before the dirt does. Your kettle gets a white skin from the same thing.
+
+- If they came as **bicarbonates**, just **boil** the water: they fall down as chalk. It is **temporary** hardness.
+- If they came as **sulphates and chlorides**, boiling does nothing: **permanent**. Then washing soda or **ion exchange** is needed.
+
+*You know the end of this story.* A white skin inside a boiler tube means a burst tube. So a power station feeds its boiler only with **demineralised (DM)** water.
+
+## 8 AM: The milk
+
+Minu''s grandfather drinks milk and gets stomach pain. "He can''t digest **lactose**," says the doctor.
+
+Lactose is the **sugar** of milk (not the fat). To use it, the body needs a small pair of scissors, the enzyme **lactase**. *-ose is a sugar. -ase is an enzyme.* When people grow old, some lose the scissors. That is **lactose intolerance**. Curd is easier for them, because small living things have already cut much of the sugar and made **lactic acid**.
+
+Other sugars: **fructose** in fruit and honey, the sweetest; **sucrose** in the sugar pot; **glucose** in the blood.
+
+**Sour things are acids.** Lemon: **citric**. Vinegar: **acetic**. Tamarind: **tartaric**. Apple: malic. Tomato, spinach: oxalic. An ant''s bite: **formic** (*formica* is Latin for ant). Your own stomach: hydrochloric.
+
+## 9 AM: The sky from the school window
+
+Why is the sky blue? Sunlight hits the small particles of air and scatters, and blue scatters the most. The colour of each ray does **not** change: like a ball that bounces back with the same speed. It is called **elastic**, or **Rayleigh** scattering.
+
+C. V. Raman asked: does *every* ray come back unchanged? He found that a very few, about one in ten million, come back with a **little changed colour**. They gave some energy to the matter or took some. Like a ball that comes back slower. That is **inelastic**, the **Raman effect**. Now police use it to know a powder without opening the bag.
+
+> *Raman = inelastic. The colour changes.*
+
+**Who is the boson named after?** In 1924 **Satyendra Nath Bose** of Dhaka sent a paper to Einstein about how particles of light should be counted. **Paul Dirac** later gave the name **boson** in his honour. *Not* Jagadish Chandra Bose: he is the one with plants and radio. The other family of particles are **fermions**, after Fermi.
+
+And in the mathematics class: **Srinivasa Ramanujan** (1887 to 1920), a poor clerk from Madras who wrote thousands of results. Ill in an English hospital, he heard his friend''s taxi number, **1729**, and said at once, "It is the smallest number that is a sum of two cubes in two ways." His birthday, **22 December**, is **Mathematics Day**.
+
+## 11 AM: Things that are proudly Indian
+
+- **Samudrayaan.** We went up with Chandrayaan. Now down: three people, **6,000 metres** under the sea, in a round steel-hard ball, **Matsya 6000**. The job is with **NIOT, Chennai**. *(Mahasagaryaan is a made-up name in the options.)*
+- **Chandrayaan-2:** **Vikram** was the lander, **Pragyan** the rover. *Vikram (Sarabhai) carries, Pragyan (wisdom) walks.*
+- **Kanchan armour.** The skin of the **Arjun** tank. It was made in a DRDO lab at **Kanchanbagh**, Hyderabad. The place gave the name.
+- **The first 3-D printed post office: Bengaluru**, 2023, built in about 45 days.
+- **RHUMI-1**, 2024: India''s first **reusable hybrid rocket**, from a start-up in Chennai.
+- **Purabi honey**: brought out on **World Bee Day, 20 May 2023**, by **WAMUL**, our own West Assam milk union, which sells Purabi milk.
+- **Cheetahs** died out in India around 1952. In September 2022 the first **8** came from **Namibia** to **Kuno** in Madhya Pradesh, and then **12** from **South Africa**.
+
+## 2 PM: The plant that pushes others away
+
+Behind the school, *congress grass* (Parthenium) has covered everything. Nothing else grows near it. Why? It sends out **poison** from its roots and leaves, so that no neighbour can start life. That is **allelopathy**. (*Allelo* = each other, *pathy* = suffering.) Eucalyptus does it a little too.
+
+Living things can deal with each other in a few ways only: both gain (**mutualism**, bee and flower), one gains and the other does not care (**commensalism**, orchid on a tree), one gains and the other loses (**parasitism**), one loses and the other does not care (**amensalism**; allelopathy is here).
+
+## 4 PM: The hole in the umbrella
+
+About 15 to 35 km above us, in the **lower stratosphere**, there is a thin layer of **ozone**. It is our umbrella against **ultraviolet** rays.
+
+In the 1930s people were happy with a new gas for fridges, **CFC**. It does not burn, does not smell, does not poison. *Its limit was hidden:* it does not die either. It climbs up slowly for years and there it breaks ozone. **Halons and carbon tetrachloride** do the same. In **1985** scientists reported a **hole over Antarctica**.
+
+The world acted quickly: the **Montreal Protocol, 1987**. CFCs were stopped, and industry took **HFCs** in their place. Good for ozone, *but* HFCs are very strong **greenhouse** gases. So in **2016** the **Kigali Amendment** began to cut them too. *One solution, one new problem, one more solution.*
+
+## 6 PM: The warm blanket
+
+Carbon dioxide, methane, nitrous oxide, CFCs, HFCs: these are the gases of the warm blanket. In EI 2024 the list was given and the missing one was **HFC-23**.
+
+**Kyoto, 1997:** rich countries, who had burned the most, must cut. But a factory in Japan says: "It is very costly for me." A factory in another land says: "For me it is cheap." So let the first one **pay** the second to cut. The air does not care where. That is **carbon trading**. *(The other two such tools: Clean Development Mechanism and Joint Implementation.)* **Its limit:** only rich countries had to act. So came **Paris, 2015**: everybody promises something, and keep warming well below **2 °C**.
+
+**A riddle at the fire.** Which energy is **renewable and can still finish**? The Sun can''t be used up. Coal can''t come back. But wood grows again, and yet if you cut faster than it grows, it is gone. **Biomass.**
+
+```example The one that comes back and can also finish (APDCL 2023)
+Name the renewable natural energy resource that is exhaustible. (A) Biomass (B) Kerosene (C) Petroleum (D) Coal
+:::given four fuels
+:::find one that is renewable **and** can be used up
+:::idea Two conditions. First keep only the renewable ones.
+:::step Kerosene, petroleum and coal took millions of years to form.
+not renewable, out
+:::step Biomass: wood, dung, crop waste. It grows again, but slowly.
+renewable, and can finish
+:::answer **(A) Biomass**
+:::remember A bank account with salary: it fills again, but you can still empty it.
+```
+
+## 9 PM: The visitors from the sky
+
+At night Minu sees a falling star. **Asteroids** (rock), **comets** (ice, with a tail) and **meteoroids** (small pieces) sometimes get pulled by the planets into paths that come near us. All three together are called **Near-Earth Objects**.
+
+She closes the window. "Ma, why..." "Sleep," says her mother.
+
+## Short summary for the exam
+
+```remember
+- **Purest iron: wrought.** More carbon = harder and more brittle (cast, pig 4%). Stainless: chromium.
+- **Galinstan:** gallium, indium, tin. Bronze: copper + tin. Brass: + zinc. **Nichrome:** heaters.
+- **Hard water:** calcium and magnesium. Temporary: **bicarbonates**, boil. Permanent: sulphates, chlorides.
+- **Lactose** is a sugar; intolerance = shortage of **lactase**. Curd lactic, ant formic, tamarind tartaric.
+- **Raman: inelastic.** Rayleigh: elastic, blue sky. **Boson:** S. N. Bose, name by **Dirac**. Ramanujan: mathematics, 22 December.
+- **Vikram lander, Pragyan rover.** Samudrayaan: Matsya 6000, 3 people, NIOT. Kanchan: Arjun, India. 3-D post office: Bengaluru. Purabi honey: **WAMUL**. RHUMI-1: reusable hybrid rocket. Cheetah: Namibia, then South Africa, Kuno.
+- **Ozone:** lower stratosphere; hole 1985; CFC, halon, CCl₄; Montreal 1987; **Kigali 2016: HFC**.
+- **Kyoto 1997: carbon trading.** Paris 2015. **Biomass:** renewable but exhaustible. **Allelopathy:** plant poison. **NEO:** asteroids, comets, meteoroids.
+```
+
+**Typical APSC question:** The purest form of iron is (A) stainless steel (B) wrought iron (C) cast iron (D) pig iron. Answer: (B)
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often. Come here when a question asks for one that is not in the story.
 
 ### Iron and its forms
 
@@ -16051,10 +16856,6 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **Cast iron** | 2–4% | hard but **brittle** |
 | **Pig iron** | about 4% | iron straight from the blast furnace |
 | Stainless steel | steel + **chromium** (+ nickel) | does not rust |
-
-```remember
-APDCL 2023: "The purest form of iron is" → **wrought iron**. The more carbon, the harder and more brittle the iron.
-```
 
 ### Alloys
 
@@ -16069,18 +16870,12 @@ APDCL 2023: "The purest form of iron is" → **wrought iron**. The more carbon, 
 | **Nichrome** | nickel + chromium | **heating elements** (high resistance) |
 | Amalgam | **mercury** + another metal | dental fillings |
 
-```watchout
-**Galinstan** sounds like a place (APDCL''s options included a province of Pakistan and the capital of Tajikistan). It is **Ga + In + Sn**, and the "n" in the name is from **stannum**, tin. Thallium is not in it.
-```
-
 ### Hard water
 
 | Type | Caused by | Removed by |
 |---|---|---|
 | **Temporary hardness** | **bicarbonates** of calcium and magnesium | **boiling**, or adding lime (Clark''s method) |
 | **Permanent hardness** | **sulphates and chlorides** of calcium and magnesium | washing soda, **ion exchange** (zeolite or resin) |
-
-Hard water means water with a lot of dissolved **calcium and magnesium**. Soap does not lather well in it, and it leaves scale in boilers, which is why power plants **demineralise** (DM) their boiler water.
 
 ### Sugars and acids in food
 
@@ -16091,8 +16886,6 @@ Hard water means water with a lot of dissolved **calcium and magnesium**. Soap d
 | Fructose | fruits, honey (sweetest natural sugar) |
 | Glucose | blood sugar |
 | Maltose | malt (germinating grain) |
-
-**Lactose intolerance** means the body cannot digest lactose, usually because it makes too little **lactase**. Lactose is a **sugar**, not a fat.
 
 | Acid | Found in |
 |---|---|
@@ -16105,7 +16898,7 @@ Hard water means water with a lot of dissolved **calcium and magnesium**. Soap d
 | Malic acid | apple |
 | Hydrochloric acid | our stomach |
 
-## Physics, space and great scientists
+### Physics, space and great scientists
 
 | Fact | Detail |
 |---|---|
@@ -16115,7 +16908,7 @@ Hard water means water with a lot of dissolved **calcium and magnesium**. Soap d
 | **Near-Earth Objects** | **asteroids, comets and meteoroids** pushed by planets'' gravity into orbits that come close to Earth |
 | **Srinivasa Ramanujan** (1887–1920) | **mathematician**; Fellow of the Royal Society (1918); his birthday, **22 December**, is National Mathematics Day; **1729** is the Hardy–Ramanujan number |
 
-## India''s missions and technology
+### India''s missions and technology
 
 | Item | What to remember |
 |---|---|
@@ -16125,7 +16918,7 @@ Hard water means water with a lot of dissolved **calcium and magnesium**. Soap d
 | First **3-D printed post office** | **Bengaluru** (Cambridge Layout), opened August 2023 |
 | **Purabi honey** | launched on **World Bee Day (20 May) 2023** by **WAMUL** (West Assam Milk Producers'' Cooperative Union, maker of **Purabi** dairy products) |
 
-## Environment
+### Environment
 
 | Topic | Key facts |
 |---|---|
@@ -16135,14 +16928,125 @@ Hard water means water with a lot of dissolved **calcium and magnesium**. Soap d
 | Paris Agreement (2015) | keep warming well below 2 °C, try for 1.5 °C |
 | **Biomass** | a **renewable** source that can still be **exhausted** if used faster than it grows. Coal, petroleum and kerosene are non-renewable |
 | **Allelopathy** | one plant gives out **chemicals (toxins) that stop another from growing**. Examples: Parthenium (congress grass), eucalyptus, black walnut |
+', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
+INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-abbrev'), 1, 'Abbreviations and who''s who', 'A short form is a long name that got tired. If you know **what the office does**, you can build the long name yourself in the hall. If you learn only the letters, you will be stuck between two options. So in this lesson we follow things as they travel: first a unit of electricity, then a rupee, then a letter to the world. At each stop we meet an office and ask, *what is your job?*
+
+## Journey 1: One unit of electricity comes to your house
+
+**It is born.** At a coal plant of **NTPC** (Thermal), a dam of **NHPC** (Hydroelectric), or in our North-East, **NEEPCO** (North Eastern Electric Power Corporation), whose head office is in **Shillong**. In Assam: **APGCL**, Generation.
+
+**It travels.** On the big national lines of **PGCIL**, Power Grid. In Assam: **AEGCL**, Grid. When the road is very long, it goes as **HVDC**, High Voltage Direct Current.
+
+**Somebody controls the traffic.** Second by second, load and generation must match. That is **Grid-India**, the Grid Controller of India. Its old name was **POSOCO**. It sits in the load despatch centres and watches the screens of **SCADA** (Supervisory Control and Data Acquisition).
+
+**It reaches you.** **APDCL**, Distribution. On the way some units are lost: heat in wires (*technical*), and theft and unpaid bills (*commercial*). Together: **AT&C losses, Aggregate Technical and Commercial**.
+
+**Who decides the price?** Not the seller, or he would ask too much. A judge in the middle: a **regulatory commission**. For central companies and lines **between States**, **CERC**. For Assam, **AERC**. And **CEA**, the Central **Electricity Authority**, is not a judge. It is the engineer: it plans and sets technical standards.
+
+**When distribution companies go into loss.** First came **UDAY** (Ujwal DISCOM Assurance Yojana): the States took over their debts. *Limit: debts came back, because the wires and meters were still old.* So then **RDSS**, the **Revamped Distribution Sector Scheme**: money for new wires and smart meters, *only if you show results*.
+
+**Who gives the money and saves the power?** **PFC** and **REC** lend. **IREDA** lends for renewables. **SECI** arranges solar. **BEE** (Bureau of Energy **Efficiency**) puts stars on your fan, and runs **PAT**: *Perform, Achieve and Trade*. A factory that saves more than its target can **sell** the extra saving to one that failed. *(Carbon trading again, inside India.)*
+
+```example CEA or CERC?
+Which body fixes the tariff of central generating companies and of inter-State transmission? (A) CEA (B) CERC (C) AERC (D) BEE
+:::given four power sector bodies
+:::find the one that fixes this tariff
+:::idea Fixing a price is a judge''s work, so look for the word *Regulatory*. Then ask: State or Centre?
+:::step CEA plans and sets standards. BEE looks after saving.
+no R in them, out
+:::step AERC and CERC are both regulators. The question says *central* and *between States*.
+Central
+:::answer **(B) CERC**
+:::remember **R** for the one who can say no to a price.
+```
+
+## Journey 2: One rupee
+
+You pay by phone. The road under it is **UPI**, Unified Payments Interface, and it was built by **NPCI**, the National Payments Corporation of India.
+
+The shop pays **GST**, Goods and Services Tax. All that the country makes in a year is **GDP**. If things cost more this month, the shopkeeper sees it in **WPI** (Wholesale) and you see it in **CPI** (Consumer).
+
+You save it in a bank. The bank must keep some of it with the RBI in **cash**: **CRR**, Cash Reserve Ratio. And some in safe things like gold and government bonds: **SLR**, Statutory Liquidity Ratio. The rest it lends. If the borrower stops paying, the loan is an **NPA**, a Non-Performing Asset. *An asset that does not perform, like an actor who does not come on stage.*
+
+**A farmer** gets help through **NABARD** (Agriculture and Rural Development). **A small factory** through **SIDBI**. **A tea stall** through **MUDRA**, Micro Units Development and Refinance Agency. *Mudra also means coin.* If you buy shares, **SEBI** watches that nobody cheats you. If a foreign company builds a factory here it is **FDI**, *direct*. If it only buys shares, **FPI**, *portfolio*, and it can run away in one day.
+
+## Journey 3: Short forms that are little sentences
+
+**LASER**: **L**ight **A**mplification by **S**timulated **E**mission of **R**adiation. It tells how it works.
+**RADAR**: Radio Detection And Ranging. *Ranging* = finding how far. **SONAR**: the same with Sound.
+**DNA**: Deoxyribonucleic Acid. **AIDS**: *Acquired* (you were not born with it) Immune Deficiency Syndrome.
+**ISRO, DRDO, BARC, CSIR**: space, defence, atom, industry. **PSLV**: *Polar* Satellite Launch Vehicle, for paths over the poles. **GSLV**: *Geosynchronous*, for satellites that stay above one place.
+
+## Journey 4: Letters to the world
+
+After the Second World War people wanted to stop the third. So they made the **United Nations** and gave each problem its own office. **The city also has a reason.**
+
+- **New York:** the UN itself, with UNICEF and UNDP. America had the land and the money, and Europe was in ruins.
+- **Geneva:** Switzerland takes no side in wars, so everyone can meet there. Things about **people** are here: health (**WHO**), labour (**ILO**), trade (**WTO**), refugees (UNHCR), the Red Cross.
+- **Washington:** money. **IMF** and the **World Bank**, close to the American treasury.
+- **Paris:** culture and thinking. **UNESCO**, OECD, and the energy agency **IEA**.
+- **Vienna:** once between East and West in the cold war. Sensitive things: atom, **IAEA**, and oil, **OPEC**.
+- **Rome:** food. **FAO**. *Where else would food be?*
+- **The Hague:** the **International Court of Justice**.
+- **Nairobi:** environment, **UNEP**. The first big UN office in Africa.
+
+**Banks that the South made for itself.** The World Bank listens mostly to the rich. So Asia made the **ADB** in **Manila**, China led the **AIIB** in **Beijing**, and the BRICS made the **New Development Bank** in **Shanghai**. *It paid for the new Guwahati to North Guwahati bridge.*
+
+**Our neighbours.** **SAARC: Kathmandu.** It fell asleep because of the quarrel between India and Pakistan. So India turned to **BIMSTEC**, around the Bay of Bengal, with no Pakistan in it: office in **Dhaka**. **ASEAN: Jakarta.**
+
+**Renewables.** **IRENA: Abu Dhabi**, an oil city that thinks of the day after oil. **International Solar Alliance: Gurugram.** It was India''s idea, with France, in 2015, so it is the first such body with its home in India.
+
+```example One pair is right
+Which pair is correct? (A) IAEA: Geneva (B) FAO: Paris (C) IAEA: Vienna (D) UNEP: New York
+:::given organisations and cities
+:::find the correct pair
+:::idea Ask what each city stands for.
+:::step Geneva: people. The atom is not there.
+(A) out
+:::step Food is Rome, environment is Nairobi.
+(B) and (D) out
+:::step The atom is in Vienna, between East and West.
+(C)
+:::answer **(C)**
+:::remember People Geneva, money Washington, culture Paris, atom and oil Vienna, food Rome, green Nairobi.
+```
+
+**BRICS** grows: Brazil, Russia, India, China, South Africa; then Egypt, Ethiopia, Iran and the UAE (2024), and Indonesia (2025). **Türkiye is not a member.**
+
+## Journey 5: Who sits in the chair now?
+
+A chair stays, the person changes. So learn the chair **with a date**. This list is for December 2026.
+
+- President **Droupadi Murmu**, Vice-President **C. P. Radhakrishnan**
+- Chief Justice **Surya Kant**, Chief Election Commissioner **Gyanesh Kumar**
+- RBI Governor **Sanjay Malhotra**
+- ISRO: **V. Narayanan**, since January 2025. *(Before him S. Somanath, the man of Chandrayaan-3.)*
+- Power Minister: **Manohar Lal**, since June 2024. *This one is for your own exam.*
+
+```watchout
+In a 2023 paper the ISRO chief was S. Somanath. In your paper the answer is V. Narayanan. When you solve old papers, see the year first.
+```
+
+## Short summary for the exam
 
 ```remember
-**Ways species affect each other:** mutualism (both gain), commensalism (one gains, other unaffected), parasitism (one gains, other harmed), amensalism (one harmed, other unaffected; allelopathy is an example), competition (both lose), predation (one eats the other).
+- Makes: NTPC, NHPC, NEEPCO (**Shillong**), APGCL. Carries: PGCIL, AEGCL. Controls: **Grid-India (POSOCO)**. Sells: APDCL.
+- Price: **CERC** (Centre, between States), AERC (Assam). Plans: CEA. Saves: BEE, **PAT** (Perform, Achieve and Trade).
+- **AT&C:** Aggregate Technical and Commercial. **RDSS:** Revamped Distribution Sector Scheme.
+- **MUDRA:** Micro Units Development and Refinance Agency. CRR cash, SLR liquid.
+- **LASER:** Light Amplification by Stimulated Emission of Radiation.
+- **Geneva:** WHO, WTO, ILO. **Washington:** IMF, World Bank. **Paris:** UNESCO, IEA. **Vienna:** IAEA, OPEC. **Rome:** FAO. **Nairobi:** UNEP.
+- **ISA: Gurugram.** IRENA: Abu Dhabi. **BIMSTEC: Dhaka.** SAARC: Kathmandu. ADB: Manila. NDB: Shanghai.
+- ISRO **V. Narayanan**; Power Minister **Manohar Lal** (December 2026).
 ```
-', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
-INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-st-abbrev'), 1, 'Abbreviations and who''s who', '**Abbreviations and "who''s who" are asked in every power-exam GK part.** APGCL 2023 asked what GPT stands for; APDCL asked the full form of SIM; AEGCL and APGCL asked who headed ISRO and about the new posts of the year. This lesson keeps the lists a power engineer should know, starting with your own sector.
 
-## Power sector abbreviations
+**Typical APSC question:** The headquarters of the International Solar Alliance is at (A) Abu Dhabi (B) Paris (C) Gurugram (D) Geneva. Answer: (C)
+
+## The full lists, to look up later
+
+You don''t have to learn these. The story above has the ones that come most often. Come here when a question asks for one that is not in the story.
+
+### Power sector abbreviations
 
 | Short form | Full form |
 |---|---|
@@ -16167,7 +17071,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | **SCADA** | Supervisory Control and Data Acquisition |
 | **HVDC / FACTS** | High Voltage Direct Current / Flexible AC Transmission Systems |
 
-## Economy and banking
+### Economy and banking
 
 | Short form | Full form |
 |---|---|
@@ -16184,7 +17088,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | UPI / NPCI | Unified Payments Interface / National Payments Corporation of India |
 | IMF | International Monetary Fund |
 
-## Science, technology and health
+### Science, technology and health
 
 | Short form | Full form |
 |---|---|
@@ -16205,7 +17109,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | GPT | Generative Pre-trained Transformer |
 | SIM | Subscriber Identity Module |
 
-## Government and international groups
+### Government and international groups
 
 | Short form | Full form |
 |---|---|
@@ -16222,7 +17126,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | IUCN | International Union for Conservation of Nature |
 | UNESCO | United Nations Educational, Scientific and Cultural Organization |
 
-## Who''s who: organisations and their headquarters
+### Who''s who: organisations and their headquarters
 
 | Organisation | Headquarters |
 |---|---|
@@ -16253,9 +17157,7 @@ INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) 
 | Oil India Ltd | Duliajan (Assam) |
 | Digboi refinery | Assam; **India''s oldest working refinery (1901)** |
 
-## Who''s who: people in office
-
-The full table with dates is in the **Current affairs 2026** chapter, lesson "India: posts, events and Budget 2026-27". The ones most often asked:
+### Who''s who: people in office
 
 | Post | Person (December 2026) |
 |---|---|
@@ -16266,10 +17168,6 @@ The full table with dates is in the **Current affairs 2026** chapter, lesson "In
 | RBI Governor | Sanjay Malhotra |
 | ISRO Chairman | **V. Narayanan** (since January 2025; S. Somanath before him) |
 | Union Power Minister | **Manohar Lal** (since June 2024) |
-
-```watchout
-**People change, posts don''t.** Learn the **post and the year**, not only the name. APGCL 2023 asked whether S. Somanath was ISRO chairman; for a 2027 paper the answer is V. Narayanan. Re-check this table a week before the exam.
-```
 ', 'PUBLISHED', 'main') ON CONFLICT (topic_id, slug) DO UPDATE SET title = EXCLUDED.title, body_md = EXCLUDED.body_md, status = EXCLUDED.status, version = concept_section.version + 1, updated_at = now() WHERE concept_section.body_md IS DISTINCT FROM EXCLUDED.body_md OR concept_section.title IS DISTINCT FROM EXCLUDED.title;
 INSERT INTO concept_section(topic_id, sort_order, title, body_md, status, slug) VALUES ((SELECT id FROM topic WHERE subject_id = (SELECT id FROM subject WHERE slug = 'general-studies') AND slug = 'gs-ca-india'), 1, 'India: posts, events and Budget 2026-27', 'APSC asks current affairs from the **12 months before the exam**. The 2023 GS papers asked about things that happened in 2023 itself (Operation Kaveri, lithium in Reasi, India''s Oscar entry, the new ISRO chairman). So for the January 2027 exams, **2026 is the year to know**. This lesson covers India: who holds which post, the big laws and events, and the Budget.
 
