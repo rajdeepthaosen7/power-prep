@@ -1,0 +1,7 @@
+title: "Full solutions for 296 more GATE questions"
+lines:
+  - "296 more GATE past questions in the chapters of growing mocks 4 and 5 (choppers, diodes and Zener, induction motors, governor and swing, Fourier transform, vectors, Nyquist plots, starting and speed control of motors, alternators, inverters and more) now have a full solution with the idea, the steps and why the other options are wrong."
+links:
+  - page: /practise
+    label: Practise
+prs: [217]

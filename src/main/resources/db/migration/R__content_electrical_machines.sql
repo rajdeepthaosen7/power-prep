@@ -41962,17 +41962,24 @@ Shorten by $\dfrac1n$ of a pole pitch to kill harmonic $n$: 3rd → 60°, 5th �
 ', '**Answer: (A) P-U-X, Q-S-Y, R-V-Z.**
 
 ### The idea
-Each part cures one illness. **Damper bars:** the synchronous machine swings (hunting). **Skewed slots:** rotor teeth stick to stator teeth (locking). **Compensating winding:** the armature field of a DC machine bends the main field.
+Each of these three parts was invented because of one certain trouble. Learn the story, then the pairs come by themselves.
 
-### This question
-Option **(A)**.
+- **Damper bars** lie in the pole faces of a **synchronous machine**. If the rotor swings around its position (**hunting**), currents flow in them and brake the swing.
+- **Skewed slots**: in an **induction motor** the teeth of rotor and stator can stand face to face like two magnets, and the motor does not start (**magnetic locking**, cogging). If the slots are slightly inclined, this never happens over the whole length.
+- **Compensating winding**: in the pole faces of a **dc machine**. It carries the armature current in the opposite direction and removes the **armature reaction**.
+
+### This question, step by step
+P-U-X, Q-S-Y, R-V-Z: option **(A)**.
 
 ### Why not the others
-- **(B)** exchanges P and Q. The trap: both sit in the rotor.
-- **(C)**, **(D)** wrong illnesses.
+- **(B)** exchanges the first two. This is the main trap. But induction motors have no hunting: they have no fixed position to swing around.
+- **(C)** exchanges the problems of P and R.
+- **(D)** gives damper bars to a dc machine.
+
+A quick way: R with V and Z is quite certain. This leaves (A) and (B).
 
 ```remember
-**Damper: swinging. Skew: sticking. Compensating: armature reaction.**
+Damper: **hunting**. Skewed: **locking** (and noise). Compensating: **armature reaction**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2021-8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -41980,17 +41987,24 @@ Option **(A)**.
 ', solution_md = '**Answer: (A) P-U-X, Q-S-Y, R-V-Z.**
 
 ### The idea
-Each part cures one illness. **Damper bars:** the synchronous machine swings (hunting). **Skewed slots:** rotor teeth stick to stator teeth (locking). **Compensating winding:** the armature field of a DC machine bends the main field.
+Each of these three parts was invented because of one certain trouble. Learn the story, then the pairs come by themselves.
 
-### This question
-Option **(A)**.
+- **Damper bars** lie in the pole faces of a **synchronous machine**. If the rotor swings around its position (**hunting**), currents flow in them and brake the swing.
+- **Skewed slots**: in an **induction motor** the teeth of rotor and stator can stand face to face like two magnets, and the motor does not start (**magnetic locking**, cogging). If the slots are slightly inclined, this never happens over the whole length.
+- **Compensating winding**: in the pole faces of a **dc machine**. It carries the armature current in the opposite direction and removes the **armature reaction**.
+
+### This question, step by step
+P-U-X, Q-S-Y, R-V-Z: option **(A)**.
 
 ### Why not the others
-- **(B)** exchanges P and Q. The trap: both sit in the rotor.
-- **(C)**, **(D)** wrong illnesses.
+- **(B)** exchanges the first two. This is the main trap. But induction motors have no hunting: they have no fixed position to swing around.
+- **(C)** exchanges the problems of P and R.
+- **(D)** gives damper bars to a dc machine.
+
+A quick way: R with V and Z is quite certain. This leaves (A) and (B).
 
 ```remember
-**Damper: swinging. Skew: sticking. Compensating: armature reaction.**
+Damper: **hunting**. Skewed: **locking** (and noise). Compensating: **armature reaction**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -42020,17 +42034,28 @@ Option **(A)**.
 ', '**Answer: (B) 6, 2.**
 
 ### The idea
-One shaft, one speed. Frequency then goes with the number of poles. A third of the frequency: a third of the poles.
+Both machines sit on **one shaft**. So they turn with the same speed. The motor is fed with 50 Hz, the generator gives another frequency because it has another number of poles.
 
-### This question
-Motor 6, generator 2: both 1000 rpm. Option **(B)**.
+```formula
+$$N = \frac{120f}{P}\quad\Rightarrow\quad\frac{f_g}{f_m} = \frac{P_g}{P_m}$$
+```
+
+### This question, step by step
+1. Wanted: $\dfrac{16.67}{50} = \dfrac13$. So the generator has a third of the poles of the motor.
+2. Motor 6, generator 2: $\dfrac26 = \dfrac13$ ✓. Option **(B)**.
+
+### Check
+Motor: $\dfrac{120\times50}{6} = 1000$ rpm. Generator with 2 poles: $\dfrac{2\times1000}{120} = 16.67$ Hz ✓.
 
 ### Why not the others
-- **(A)** exchanged: gives 150 Hz. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 2, 6** has them exchanged: 3000 rpm and 150 Hz. This is the main trap. Read the order: motor first.
+- **(C) 4, 4** leaves 50 Hz.
+- **(D) 2, 4** gives 100 Hz.
+
+Who needs 16.67 Hz? The railways in Germany, Austria and Switzerland. In former times the big series motors of locomotives ran badly with 50 Hz, the commutator burned. So a third of it was taken. Today electronics do the conversion, but such machine sets are still in use.
 
 ```remember
-**16.67 Hz = the old railway frequency of Germany and its neighbours.**
+Same shaft: frequency goes **with** the poles.
 ```
 
 **Asked before (APSC):** JM AEGCL 2023 Q56 (6-pole alternator for 50 Hz runs at 1000 rpm)
@@ -42040,17 +42065,28 @@ Motor 6, generator 2: both 1000 rpm. Option **(B)**.
 ', solution_md = '**Answer: (B) 6, 2.**
 
 ### The idea
-One shaft, one speed. Frequency then goes with the number of poles. A third of the frequency: a third of the poles.
+Both machines sit on **one shaft**. So they turn with the same speed. The motor is fed with 50 Hz, the generator gives another frequency because it has another number of poles.
 
-### This question
-Motor 6, generator 2: both 1000 rpm. Option **(B)**.
+```formula
+$$N = \frac{120f}{P}\quad\Rightarrow\quad\frac{f_g}{f_m} = \frac{P_g}{P_m}$$
+```
+
+### This question, step by step
+1. Wanted: $\dfrac{16.67}{50} = \dfrac13$. So the generator has a third of the poles of the motor.
+2. Motor 6, generator 2: $\dfrac26 = \dfrac13$ ✓. Option **(B)**.
+
+### Check
+Motor: $\dfrac{120\times50}{6} = 1000$ rpm. Generator with 2 poles: $\dfrac{2\times1000}{120} = 16.67$ Hz ✓.
 
 ### Why not the others
-- **(A)** exchanged: gives 150 Hz. The great trap.
-- **(C)**, **(D)** no.
+- **(A) 2, 6** has them exchanged: 3000 rpm and 150 Hz. This is the main trap. Read the order: motor first.
+- **(C) 4, 4** leaves 50 Hz.
+- **(D) 2, 4** gives 100 Hz.
+
+Who needs 16.67 Hz? The railways in Germany, Austria and Switzerland. In former times the big series motors of locomotives ran badly with 50 Hz, the commutator burned. So a third of it was taken. Today electronics do the conversion, but such machine sets are still in use.
 
 ```remember
-**16.67 Hz = the old railway frequency of Germany and its neighbours.**
+Same shaft: frequency goes **with** the poles.
 ```
 
 **Asked before (APSC):** JM AEGCL 2023 Q56 (6-pole alternator for 50 Hz runs at 1000 rpm)
@@ -42082,17 +42118,28 @@ Motor 6, generator 2: both 1000 rpm. Option **(B)**.
 ', '**Answer: (D) reduction in both emf and harmonics.**
 
 ### The idea
-The coil sides are spread and shortened: their voltages no longer peak all together. So the sum is a little smaller. But for the harmonics the misfit is many times larger: they nearly vanish.
+The field in the air gap is not a pure sine. It contains harmonics, and these would also appear in the voltage. Two tricks help:
 
-### This question
-Both fall: option **(D)**.
+- **Distributed winding**: the coils of a phase are spread over several slots.
+- **Short chording**: each coil is a bit narrower than a pole pitch.
+
+In both cases voltages are added that do not come at the same moment. For the fundamental the time difference is small, so little is lost. For a harmonic the same distance is a large angle. There they nearly cancel.
+
+### This question, step by step
+1. The fundamental falls by about 5%.
+2. The 5th and 7th harmonic fall by 80% and more.
+3. So **both** become smaller: option **(D)**.
 
 ### Why not the others
-- **(A)** more emf: one would like it. The great trap.
-- **(B)**, **(C)** more harmonics: the opposite of the aim.
+- **(A)** "increase in emf" is the main trap. A better winding, so more voltage? No. A better **shape**, at the price of a slightly smaller voltage.
+- **(B)** and **(C)** let the harmonics grow. Then nobody would do it.
+
+An example: a coil that is shorter by a fifth of the pole pitch (36°) has the factor $\cos18^\circ = 0.951$ for the fundamental and $\cos90^\circ = 0$ for the 5th harmonic.
+
+There is another gain: the ends of the coils are shorter, so less copper is needed.
 
 ```remember
-**Lose 4% of the fundamental, gain a clean sine.** A good bargain.
+Little less voltage, **much** less harmonics, less copper.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -42100,17 +42147,28 @@ Both fall: option **(D)**.
 ', solution_md = '**Answer: (D) reduction in both emf and harmonics.**
 
 ### The idea
-The coil sides are spread and shortened: their voltages no longer peak all together. So the sum is a little smaller. But for the harmonics the misfit is many times larger: they nearly vanish.
+The field in the air gap is not a pure sine. It contains harmonics, and these would also appear in the voltage. Two tricks help:
 
-### This question
-Both fall: option **(D)**.
+- **Distributed winding**: the coils of a phase are spread over several slots.
+- **Short chording**: each coil is a bit narrower than a pole pitch.
+
+In both cases voltages are added that do not come at the same moment. For the fundamental the time difference is small, so little is lost. For a harmonic the same distance is a large angle. There they nearly cancel.
+
+### This question, step by step
+1. The fundamental falls by about 5%.
+2. The 5th and 7th harmonic fall by 80% and more.
+3. So **both** become smaller: option **(D)**.
 
 ### Why not the others
-- **(A)** more emf: one would like it. The great trap.
-- **(B)**, **(C)** more harmonics: the opposite of the aim.
+- **(A)** "increase in emf" is the main trap. A better winding, so more voltage? No. A better **shape**, at the price of a slightly smaller voltage.
+- **(B)** and **(C)** let the harmonics grow. Then nobody would do it.
+
+An example: a coil that is shorter by a fifth of the pole pitch (36°) has the factor $\cos18^\circ = 0.951$ for the fundamental and $\cos90^\circ = 0$ for the 5th harmonic.
+
+There is another gain: the ends of the coils are shorter, so less copper is needed.
 
 ```remember
-**Lose 4% of the fundamental, gain a clean sine.** A good bargain.
+Little less voltage, **much** less harmonics, less copper.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44123,17 +44181,33 @@ $$f_r = s\,f \qquad\qquad s = \frac{N_s - N}{N_s}$$
 ', '**Answer: (B) 3.33.**
 
 ### The idea
-The rotor feels only how much the field runs ahead of it: slip × 50 Hz.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-8 poles: 750 rpm; slip $\dfrac{50}{750} = \dfrac1{15}$; $\dfrac{50}{15} = 3.33$ Hz. Option **(B)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+The current in the rotor has a low frequency. The rotor turns almost as fast as the field. So a rotor bar sees the poles pass only slowly.
+
+### This question, step by step
+1. $N_s = \dfrac{120\times50}{8} = 750$ rpm.
+2. Slip: $\dfrac{750 - 700}{750} = \dfrac{1}{15} = 0.0667$.
+3. $f_{rotor} = \dfrac{50}{15} = $ **3.33 Hz**, option **(B)**.
+
+### Check
+Directly from the difference of the speeds: $\dfrac{8\times50\ \text{rpm}}{120} = 3.33$ ✓.
 
 ### Why not the others
-- **(A)**, **(C)** half and double: pole **pairs** mixed with poles. The trap.
-- **(D)** at standstill.
+- **(C) 6.67** is the slip in percent. This is the main trap, the two numbers look alike.
+- **(D) 50** would be right with the rotor at rest.
+- **(A) 1.67** is half of the right value, from counting pole pairs wrongly.
+
+A motor with slip rings shows this frequency on a dc meter in the rotor circuit: the needle swings slowly, here about three times per second. In former times the slip was measured in this way.
+
+Low frequency also means: hardly any iron loss in the rotor during normal running.
 
 ```remember
-**Direct: missing rpm × poles ÷ 120** = 50·8/120.
+Rotor frequency = **slip × f**. It is highest at the start.
 ```
 ', 'READY', 'NAT', 3.3, 3.4, 1, 'UNVERIFIED', 'gate-2014-s1-11', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44141,17 +44215,33 @@ The rotor feels only how much the field runs ahead of it: slip × 50 Hz.
 ', solution_md = '**Answer: (B) 3.33.**
 
 ### The idea
-The rotor feels only how much the field runs ahead of it: slip × 50 Hz.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-8 poles: 750 rpm; slip $\dfrac{50}{750} = \dfrac1{15}$; $\dfrac{50}{15} = 3.33$ Hz. Option **(B)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+The current in the rotor has a low frequency. The rotor turns almost as fast as the field. So a rotor bar sees the poles pass only slowly.
+
+### This question, step by step
+1. $N_s = \dfrac{120\times50}{8} = 750$ rpm.
+2. Slip: $\dfrac{750 - 700}{750} = \dfrac{1}{15} = 0.0667$.
+3. $f_{rotor} = \dfrac{50}{15} = $ **3.33 Hz**, option **(B)**.
+
+### Check
+Directly from the difference of the speeds: $\dfrac{8\times50\ \text{rpm}}{120} = 3.33$ ✓.
 
 ### Why not the others
-- **(A)**, **(C)** half and double: pole **pairs** mixed with poles. The trap.
-- **(D)** at standstill.
+- **(C) 6.67** is the slip in percent. This is the main trap, the two numbers look alike.
+- **(D) 50** would be right with the rotor at rest.
+- **(A) 1.67** is half of the right value, from counting pole pairs wrongly.
+
+A motor with slip rings shows this frequency on a dc meter in the rotor circuit: the needle swings slowly, here about three times per second. In former times the slip was measured in this way.
+
+Low frequency also means: hardly any iron loss in the rotor during normal running.
 
 ```remember
-**Direct: missing rpm × poles ÷ 120** = 50·8/120.
+Rotor frequency = **slip × f**. It is highest at the start.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 3.3, nat_max = 3.4, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-11', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44181,17 +44271,32 @@ The rotor feels only how much the field runs ahead of it: slip × 50 Hz.
 ', '**Answer: (B) 585.**
 
 ### The idea
-Rotor frequency ÷ stator frequency = slip. And the synchronous speed comes from 40 Hz.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-$\dfrac{120\cdot40}8 = 600$; slip $\dfrac1{40}$: 585 rpm. Option **(B)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+Both frequencies are given. Their ratio is the slip. And careful: the stator has 40 Hz, not 50.
+
+### This question, step by step
+1. $N_s = \dfrac{120\times40}{8} = 600$ rpm.
+2. Slip: $\dfrac{1}{40} = 0.025$.
+3. $N = 600\times0.975 = $ **585 rpm**, option **(B)**.
+
+### Check
+Shorter: the rotor turns with the difference of the frequencies, $40 - 1 = 39$ Hz. $\dfrac{120\times39}{8} = 585$ ✓.
 
 ### Why not the others
-- **(D) 615** generator. The trap.
-- **(C)** the field. **(A)** double slip.
+- **(C) 600** is the synchronous speed. This is the main trap, one stops too early.
+- **(D) 615** adds the slip. That would be a generator.
+- **(A) 570** takes off twice as much.
+- With 50 Hz out of habit you would get 731 or 735. This is not offered.
+
+Where do 40 Hz come from? From a frequency converter. With it the speed of an induction motor is set today: in lifts, pumps, trains and electric cars. The slip speed stays about the same, here 15 rpm, and the whole curve is moved with the frequency.
 
 ```remember
-**1 Hz with 8 poles = 15 rpm.**
+Rotor speed = 120 × **(f_stator − f_rotor)** / P.
 ```
 ', 'READY', 'NAT', 585, 585, 1, 'UNVERIFIED', 'gate-2022-35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44199,17 +44304,32 @@ $\dfrac{120\cdot40}8 = 600$; slip $\dfrac1{40}$: 585 rpm. Option **(B)**.
 ', solution_md = '**Answer: (B) 585.**
 
 ### The idea
-Rotor frequency ÷ stator frequency = slip. And the synchronous speed comes from 40 Hz.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-$\dfrac{120\cdot40}8 = 600$; slip $\dfrac1{40}$: 585 rpm. Option **(B)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+Both frequencies are given. Their ratio is the slip. And careful: the stator has 40 Hz, not 50.
+
+### This question, step by step
+1. $N_s = \dfrac{120\times40}{8} = 600$ rpm.
+2. Slip: $\dfrac{1}{40} = 0.025$.
+3. $N = 600\times0.975 = $ **585 rpm**, option **(B)**.
+
+### Check
+Shorter: the rotor turns with the difference of the frequencies, $40 - 1 = 39$ Hz. $\dfrac{120\times39}{8} = 585$ ✓.
 
 ### Why not the others
-- **(D) 615** generator. The trap.
-- **(C)** the field. **(A)** double slip.
+- **(C) 600** is the synchronous speed. This is the main trap, one stops too early.
+- **(D) 615** adds the slip. That would be a generator.
+- **(A) 570** takes off twice as much.
+- With 50 Hz out of habit you would get 731 or 735. This is not offered.
+
+Where do 40 Hz come from? From a frequency converter. With it the speed of an induction motor is set today: in lifts, pumps, trains and electric cars. The slip speed stays about the same, here 15 rpm, and the whole curve is moved with the frequency.
 
 ```remember
-**1 Hz with 8 poles = 15 rpm.**
+Rotor speed = 120 × **(f_stator − f_rotor)** / P.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 585, nat_max = 585, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44239,17 +44359,29 @@ $\dfrac{120\cdot40}8 = 600$; slip $\dfrac1{40}$: 585 rpm. Option **(B)**.
 ', '**Answer: (C) 1950.**
 
 ### The idea
-Generator: the rotor is faster than the field. By how much? 5 Hz with 4 poles = 150 rpm.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-$1800+150 = 1950$ rpm. Option **(C)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+As a **generator** the rotor is driven faster than the field. The slip is negative. The frequency in the rotor is given as a size, 5 Hz. The direction we must know ourselves.
+
+### This question, step by step
+1. $N_s = \dfrac{120\times60}{4} = 1800$ rpm.
+2. Difference of the speeds: 5 Hz belong to $\dfrac{120\times5}{4} = 150$ rpm.
+3. Generator: $1800 + 150 = $ **1950 rpm**, option **(C)**.
 
 ### Why not the others
-- **(B) 1650** as a motor. The great trap.
-- **(A)** $1500-150$. **(D)** no.
+- **(B) 1650** is the value for a motor, $1800 - 150$. This is the main trap.
+- **(A) 1350** and **(D) 2250** are at a distance of 450 rpm. That is $3\times150$. Or: 1350 comes from 1500 − 150, if one takes 50 Hz out of habit.
+
+Two words decide this question: "generator" and "60 Hz".
+
+A wind turbine with a doubly fed generator works just like this. When the wind is strong, the rotor runs above the synchronous speed, and 5 or 10 Hz flow in the rotor. When the wind is weak, it runs below, and still it can feed power into the grid, since a converter supplies the rotor.
 
 ```remember
-**Watch the frequency: here 60 Hz, so 1800.**
+Generator: **add** the slip speed. Motor: subtract.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-1-8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44257,17 +44389,29 @@ $1800+150 = 1950$ rpm. Option **(C)**.
 ', solution_md = '**Answer: (C) 1950.**
 
 ### The idea
-Generator: the rotor is faster than the field. By how much? 5 Hz with 4 poles = 150 rpm.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-$1800+150 = 1950$ rpm. Option **(C)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+As a **generator** the rotor is driven faster than the field. The slip is negative. The frequency in the rotor is given as a size, 5 Hz. The direction we must know ourselves.
+
+### This question, step by step
+1. $N_s = \dfrac{120\times60}{4} = 1800$ rpm.
+2. Difference of the speeds: 5 Hz belong to $\dfrac{120\times5}{4} = 150$ rpm.
+3. Generator: $1800 + 150 = $ **1950 rpm**, option **(C)**.
 
 ### Why not the others
-- **(B) 1650** as a motor. The great trap.
-- **(A)** $1500-150$. **(D)** no.
+- **(B) 1650** is the value for a motor, $1800 - 150$. This is the main trap.
+- **(A) 1350** and **(D) 2250** are at a distance of 450 rpm. That is $3\times150$. Or: 1350 comes from 1500 − 150, if one takes 50 Hz out of habit.
+
+Two words decide this question: "generator" and "60 Hz".
+
+A wind turbine with a doubly fed generator works just like this. When the wind is strong, the rotor runs above the synchronous speed, and 5 or 10 Hz flow in the rotor. When the wind is weak, it runs below, and still it can feed power into the grid, since a converter supplies the rotor.
 
 ```remember
-**Watch the frequency: here 60 Hz, so 1800.**
+Generator: **add** the slip speed. Motor: subtract.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44297,17 +44441,36 @@ $1800+150 = 1950$ rpm. Option **(C)**.
 ', '**Answer: (A) a-r, b-p, c-q.**
 
 ### The idea
-Slip = how much the rotor lags the field. **Motor:** a little behind: 0 to 1. **Generator:** ahead: negative. **Plugging:** turns against the field: more than 1.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-Option **(A)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+Imagine that you slowly raise the speed of the rotor, from backwards to too fast, and watch the slip:
+
+| Rotor | Slip | Mode |
+|---|---|---|
+| turns **against** the field | 1 to 2 | plugging (braking) |
+| stands still | 1 | start |
+| turns with the field, slower | 0 to 1 | motor |
+| turns just as fast | 0 | no torque |
+| turns **faster** | below 0 | generator |
+
+### This question, step by step
+1. (a) Generator: slip below zero, (r).
+2. (b) Motor: 0 to 1, (p).
+3. (c) Plugging: 1 to 2, (q).
+4. **a-r, b-p, c-q**: option **(A)**.
 
 ### Why not the others
-- **(C)** motor and generator exchanged. The great trap.
-- **(B)**, **(D)** no.
+- **(D)** exchanges generator and plugging. This is the main trap, both are "not normal". But in plugging the rotor turns against the field, $N$ is negative, and $N_s - N$ becomes larger than $N_s$.
+- **(B)** and **(C)** put the motor in a wrong range.
+
+How does one make plugging? Two of the three supply lines are exchanged while the motor runs. The field then turns the other way. The motor stops very fast. But at zero it must be switched off, or it starts backwards. The rotor becomes very hot.
 
 ```remember
-**s = 0 with the field, s = 1 standing still, s = 2 full speed backwards.**
+Slip: **< 0** generator, **0 to 1** motor, **> 1** brake.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44315,17 +44478,36 @@ Option **(A)**.
 ', solution_md = '**Answer: (A) a-r, b-p, c-q.**
 
 ### The idea
-Slip = how much the rotor lags the field. **Motor:** a little behind: 0 to 1. **Generator:** ahead: negative. **Plugging:** turns against the field: more than 1.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-Option **(A)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+Imagine that you slowly raise the speed of the rotor, from backwards to too fast, and watch the slip:
+
+| Rotor | Slip | Mode |
+|---|---|---|
+| turns **against** the field | 1 to 2 | plugging (braking) |
+| stands still | 1 | start |
+| turns with the field, slower | 0 to 1 | motor |
+| turns just as fast | 0 | no torque |
+| turns **faster** | below 0 | generator |
+
+### This question, step by step
+1. (a) Generator: slip below zero, (r).
+2. (b) Motor: 0 to 1, (p).
+3. (c) Plugging: 1 to 2, (q).
+4. **a-r, b-p, c-q**: option **(A)**.
 
 ### Why not the others
-- **(C)** motor and generator exchanged. The great trap.
-- **(B)**, **(D)** no.
+- **(D)** exchanges generator and plugging. This is the main trap, both are "not normal". But in plugging the rotor turns against the field, $N$ is negative, and $N_s - N$ becomes larger than $N_s$.
+- **(B)** and **(C)** put the motor in a wrong range.
+
+How does one make plugging? Two of the three supply lines are exchanged while the motor runs. The field then turns the other way. The motor stops very fast. But at zero it must be switched off, or it starts backwards. The rotor becomes very hot.
 
 ```remember
-**s = 0 with the field, s = 1 standing still, s = 2 full speed backwards.**
+Slip: **< 0** generator, **0 to 1** motor, **> 1** brake.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44355,17 +44537,24 @@ Option **(A)**.
 ', '**Answer: (C) 157.**
 
 ### The idea
-The rotor itself runs a bit slow. But its field runs on the rotor by just the missing bit. Seen from outside: always **synchronous** speed.
+Two speeds are often mixed up: that of the **rotor** (the iron) and that of the **rotor field**. The field of the rotor runs a little ahead of the iron, just by the slip. Together it moves as fast as the field of the stator.
 
-### This question
-1500 rpm = $1500\cdot\dfrac{2\pi}{60} = 157$ rad/s. Option **(C)**.
+### This question, step by step
+1. Iron: $(1 - s)N_s = 1470$ rpm.
+2. Rotor field against the iron: $sN_s = 30$ rpm.
+3. Seen from outside: $1470 + 30 = 1500$ rpm, the synchronous speed.
+4. In rad/s: $1500\times\dfrac{2\pi}{60} = $ **157**, option **(C)**.
 
 ### Why not the others
-- **(D) 154** the rotor''s own speed. The great trap: *rotor flux* is asked.
-- **(A)**, **(B)** in rpm.
+- **(D) 154** is the speed of the iron: $1470\times\dfrac{2\pi}{60}$. This is the main trap. Read "rotor **flux**".
+- **(A) 1500** and **(B) 1470** are in rpm. But rad/s is asked.
+
+Why must both fields run equally fast? Only then does the angle between them stay the same, and the torque is steady. If one overtook the other, the torque would go up and down, with the average zero.
+
+Useful to know: $\dfrac{2\pi}{60} \approx 0.105$. So divide rpm by 9.55 to get rad/s.
 
 ```remember
-**Rotor field: (1 − s) + s = 1.** Stator and rotor field always stand still to each other.
+Seen from outside all fields run with **synchronous** speed. The slip does not matter.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2017-2-14', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44373,17 +44562,24 @@ The rotor itself runs a bit slow. But its field runs on the rotor by just the mi
 ', solution_md = '**Answer: (C) 157.**
 
 ### The idea
-The rotor itself runs a bit slow. But its field runs on the rotor by just the missing bit. Seen from outside: always **synchronous** speed.
+Two speeds are often mixed up: that of the **rotor** (the iron) and that of the **rotor field**. The field of the rotor runs a little ahead of the iron, just by the slip. Together it moves as fast as the field of the stator.
 
-### This question
-1500 rpm = $1500\cdot\dfrac{2\pi}{60} = 157$ rad/s. Option **(C)**.
+### This question, step by step
+1. Iron: $(1 - s)N_s = 1470$ rpm.
+2. Rotor field against the iron: $sN_s = 30$ rpm.
+3. Seen from outside: $1470 + 30 = 1500$ rpm, the synchronous speed.
+4. In rad/s: $1500\times\dfrac{2\pi}{60} = $ **157**, option **(C)**.
 
 ### Why not the others
-- **(D) 154** the rotor''s own speed. The great trap: *rotor flux* is asked.
-- **(A)**, **(B)** in rpm.
+- **(D) 154** is the speed of the iron: $1470\times\dfrac{2\pi}{60}$. This is the main trap. Read "rotor **flux**".
+- **(A) 1500** and **(B) 1470** are in rpm. But rad/s is asked.
+
+Why must both fields run equally fast? Only then does the angle between them stay the same, and the torque is steady. If one overtook the other, the torque would go up and down, with the average zero.
+
+Useful to know: $\dfrac{2\pi}{60} \approx 0.105$. So divide rpm by 9.55 to get rad/s.
 
 ```remember
-**Rotor field: (1 − s) + s = 1.** Stator and rotor field always stand still to each other.
+Seen from outside all fields run with **synchronous** speed. The slip does not matter.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-2-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44542,16 +44738,31 @@ Option **(D)**.
 ', '**Answer: (C) 96.**
 
 ### The idea
-Of the power crossing the gap the slip part becomes heat in the rotor. If there is no other loss, efficiency = 1 − slip.
+Let the power walk through the motor like water through a pipe with three leaks:
 
-### This question
-1000 rpm, slip 4%: 96%. Option **(C)**.
+input → *stator losses* → **air gap** $P_g$ → *rotor copper loss* $sP_g$ → mechanical $(1 - s)P_g$ → *friction* → output
+
+```formula
+$$P_g : P_{rotor\ loss} : P_{mech} = 1 : s : (1 - s)$$
+```
+
+All losses except one are neglected. What cannot be neglected is the copper loss in the rotor. Without it there would be no slip and no torque.
+
+### This question, step by step
+1. $N_s = \dfrac{120\times50}{6} = 1000$ rpm.
+2. $s = \dfrac{1000 - 960}{1000} = 0.04$.
+3. Input = air-gap power. Output = $(1 - s)$ of it.
+4. Efficiency $= 1 - 0.04 = $ **96%**, option **(C)**.
 
 ### Why not the others
-**(D) 98**, **(B)**, **(A)** guesses. The trap: to look for data on power; none is needed.
+- 100% is the thought "all losses neglected". This is the main trap, but the question does not offer it. Stator copper, core and rotation are named. The rotor copper is **not** named.
+- **(B) 94** and **(A) 92** take off additional losses. 
+- **(D) 98** takes only half of the slip.
+
+This is also the upper limit for a real motor: an induction motor can never be better than $\dfrac{N}{N_s}$. A motor that runs at half of the synchronous speed loses at least half of its power as heat in the rotor. So lowering the speed by a larger slip (for example with a lower voltage) is a bad idea for long running.
 
 ```remember
-**An induction motor is never better than 1 − s.** So a large slip is always waste.
+Best possible efficiency: **1 − s = N/N_s**.
 ```
 
 **Asked before (APSC):** GATE 2005 Q16 (gross output / air-gap power = 1 − s)
@@ -44561,16 +44772,31 @@ Of the power crossing the gap the slip part becomes heat in the rotor. If there 
 ', solution_md = '**Answer: (C) 96.**
 
 ### The idea
-Of the power crossing the gap the slip part becomes heat in the rotor. If there is no other loss, efficiency = 1 − slip.
+Let the power walk through the motor like water through a pipe with three leaks:
 
-### This question
-1000 rpm, slip 4%: 96%. Option **(C)**.
+input → *stator losses* → **air gap** $P_g$ → *rotor copper loss* $sP_g$ → mechanical $(1 - s)P_g$ → *friction* → output
+
+```formula
+$$P_g : P_{rotor\ loss} : P_{mech} = 1 : s : (1 - s)$$
+```
+
+All losses except one are neglected. What cannot be neglected is the copper loss in the rotor. Without it there would be no slip and no torque.
+
+### This question, step by step
+1. $N_s = \dfrac{120\times50}{6} = 1000$ rpm.
+2. $s = \dfrac{1000 - 960}{1000} = 0.04$.
+3. Input = air-gap power. Output = $(1 - s)$ of it.
+4. Efficiency $= 1 - 0.04 = $ **96%**, option **(C)**.
 
 ### Why not the others
-**(D) 98**, **(B)**, **(A)** guesses. The trap: to look for data on power; none is needed.
+- 100% is the thought "all losses neglected". This is the main trap, but the question does not offer it. Stator copper, core and rotation are named. The rotor copper is **not** named.
+- **(B) 94** and **(A) 92** take off additional losses. 
+- **(D) 98** takes only half of the slip.
+
+This is also the upper limit for a real motor: an induction motor can never be better than $\dfrac{N}{N_s}$. A motor that runs at half of the synchronous speed loses at least half of its power as heat in the rotor. So lowering the speed by a larger slip (for example with a lower voltage) is a bad idea for long running.
 
 ```remember
-**An induction motor is never better than 1 − s.** So a large slip is always waste.
+Best possible efficiency: **1 − s = N/N_s**.
 ```
 
 **Asked before (APSC):** GATE 2005 Q16 (gross output / air-gap power = 1 − s)
@@ -44602,19 +44828,34 @@ Of the power crossing the gap the slip part becomes heat in the rotor. If there 
 ', '**Answer: (B) 90.**
 
 ### The idea
-Follow the power on its way: input, minus stator loss, crosses the gap; the slip part stays as heat in the rotor; then friction.
+Let the power walk through the motor like water through a pipe with three leaks:
+
+input → *stator losses* → **air gap** $P_g$ → *rotor copper loss* $sP_g$ → mechanical $(1 - s)P_g$ → *friction* → output
+
+```formula
+$$P_g : P_{rotor\ loss} : P_{mech} = 1 : s : (1 - s)$$
+```
 
 ### This question, step by step
-1. $40-1 = 39$ kW
-2. Slip 2.5%: $39\cdot0.975 = 38.025$
-3. $38.025-2.025 = 36$: 90%. Option **(B)**.
+1. $N_s = 1000$ rpm (6 poles). $s = \dfrac{25}{1000} = 0.025$.
+2. Air gap: $40 - 1 = 39$ kW.
+3. Mechanical: $39\times0.975 = 38.025$ kW.
+4. Output: $38.025 - 2.025 = 36$ kW.
+5. Efficiency: $\dfrac{36}{40} = $ **90%**, option **(B)**.
 
 ### Why not the others
-- **(C) 92.5** forgets the rotor''s loss. The great trap: it is not written, only hidden in the speed.
-- **(A)**, **(D)** no.
+- **(C) 92.5** forgets the copper loss in the rotor: $\dfrac{40 - 1 - 2.025}{40} = 92.4\%$. This is the main trap. The question does not mention this loss. But the **speed** tells it: 975 rpm means 2.5% slip.
+- **(D) 95** forgets also the friction.
+- **(A) 87.5** counts a loss twice.
+
+The given 2.025 kW was chosen so that the output is a round number. If you get exactly 36, you are on the right way.
+
+The voltage 500 V is not needed. Everything is about power.
+
+Why are the stator losses taken away first? Because the current passes the stator first. Only what is left goes over the air gap to the rotor. And the slip share is taken from this rest, not from the 40.
 
 ```remember
-**The speed tells the rotor copper loss: s × air-gap power.**
+Speed given: calculate the **rotor loss s·P_g** yourself.
 ```
 ', 'READY', 'NAT', 90, 90, 1, 'UNVERIFIED', 'gate-2021-18', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44622,19 +44863,34 @@ Follow the power on its way: input, minus stator loss, crosses the gap; the slip
 ', solution_md = '**Answer: (B) 90.**
 
 ### The idea
-Follow the power on its way: input, minus stator loss, crosses the gap; the slip part stays as heat in the rotor; then friction.
+Let the power walk through the motor like water through a pipe with three leaks:
+
+input → *stator losses* → **air gap** $P_g$ → *rotor copper loss* $sP_g$ → mechanical $(1 - s)P_g$ → *friction* → output
+
+```formula
+$$P_g : P_{rotor\ loss} : P_{mech} = 1 : s : (1 - s)$$
+```
 
 ### This question, step by step
-1. $40-1 = 39$ kW
-2. Slip 2.5%: $39\cdot0.975 = 38.025$
-3. $38.025-2.025 = 36$: 90%. Option **(B)**.
+1. $N_s = 1000$ rpm (6 poles). $s = \dfrac{25}{1000} = 0.025$.
+2. Air gap: $40 - 1 = 39$ kW.
+3. Mechanical: $39\times0.975 = 38.025$ kW.
+4. Output: $38.025 - 2.025 = 36$ kW.
+5. Efficiency: $\dfrac{36}{40} = $ **90%**, option **(B)**.
 
 ### Why not the others
-- **(C) 92.5** forgets the rotor''s loss. The great trap: it is not written, only hidden in the speed.
-- **(A)**, **(D)** no.
+- **(C) 92.5** forgets the copper loss in the rotor: $\dfrac{40 - 1 - 2.025}{40} = 92.4\%$. This is the main trap. The question does not mention this loss. But the **speed** tells it: 975 rpm means 2.5% slip.
+- **(D) 95** forgets also the friction.
+- **(A) 87.5** counts a loss twice.
+
+The given 2.025 kW was chosen so that the output is a round number. If you get exactly 36, you are on the right way.
+
+The voltage 500 V is not needed. Everything is about power.
+
+Why are the stator losses taken away first? Because the current passes the stator first. Only what is left goes over the air gap to the rotor. And the slip share is taken from this rest, not from the 40.
 
 ```remember
-**The speed tells the rotor copper loss: s × air-gap power.**
+Speed given: calculate the **rotor loss s·P_g** yourself.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 90, nat_max = 90, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44758,17 +45014,28 @@ Shaft torque → **real** speed N. Air-gap torque → **synchronous** speed. And
 ', '**Answer: (B) 4.21.**
 
 ### The idea
-Speed regulation: how far does the speed fall from no load to full load, compared with the **full-load** speed.
+**Speed regulation** says: how much does the speed rise when the load is taken away? The change is compared with the speed at **full load**. (With transformers and generators it is the same for the voltage: always "no load minus full load by full load".)
 
-### This question
-1485 and 1425 rpm: $\dfrac{60}{1425} = 4.21\%$. Option **(B)**.
+```formula
+$$\frac{N_{no\ load} - N_{full\ load}}{N_{full\ load}}\times100\%$$
+```
+
+### This question, step by step
+1. $N_s = 1500$. Without load: $1500\times0.99 = 1485$. Full load: $1500\times0.95 = 1425$.
+2. $\dfrac{60}{1425} = 0.0421 = $ **4.21%**, option **(B)**.
+
+### Check
+Even without $N_s$: $\dfrac{0.99 - 0.95}{0.95} = \dfrac{4}{95} = 4.21\%$ ✓. Number of poles and frequency are not needed.
 
 ### Why not the others
-- **(C) 4.04** divided by the no-load speed. The great trap.
-- **(A) 4** difference of the slips. **(D)** the slip itself.
+- **(C) 4.04** divides by the speed without load, $\frac{4}{99}$. This is the main trap.
+- **(A) 4.00** is only the difference of the slips.
+- **(D) 5.00** is the slip at full load.
+
+The three values lie close together. So here everything depends on what stands below. That is why the question asks for two decimals.
 
 ```remember
-**Regulation divides by the full-load value**, like for a line''s voltage.
+Regulation: always divided by the **full-load** value.
 ```
 ', 'READY', 'NAT', 4.2, 4.22, 1, 'UNVERIFIED', 'gate-2020-17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44776,17 +45043,28 @@ Speed regulation: how far does the speed fall from no load to full load, compare
 ', solution_md = '**Answer: (B) 4.21.**
 
 ### The idea
-Speed regulation: how far does the speed fall from no load to full load, compared with the **full-load** speed.
+**Speed regulation** says: how much does the speed rise when the load is taken away? The change is compared with the speed at **full load**. (With transformers and generators it is the same for the voltage: always "no load minus full load by full load".)
 
-### This question
-1485 and 1425 rpm: $\dfrac{60}{1425} = 4.21\%$. Option **(B)**.
+```formula
+$$\frac{N_{no\ load} - N_{full\ load}}{N_{full\ load}}\times100\%$$
+```
+
+### This question, step by step
+1. $N_s = 1500$. Without load: $1500\times0.99 = 1485$. Full load: $1500\times0.95 = 1425$.
+2. $\dfrac{60}{1425} = 0.0421 = $ **4.21%**, option **(B)**.
+
+### Check
+Even without $N_s$: $\dfrac{0.99 - 0.95}{0.95} = \dfrac{4}{95} = 4.21\%$ ✓. Number of poles and frequency are not needed.
 
 ### Why not the others
-- **(C) 4.04** divided by the no-load speed. The great trap.
-- **(A) 4** difference of the slips. **(D)** the slip itself.
+- **(C) 4.04** divides by the speed without load, $\frac{4}{99}$. This is the main trap.
+- **(A) 4.00** is only the difference of the slips.
+- **(D) 5.00** is the slip at full load.
+
+The three values lie close together. So here everything depends on what stands below. That is why the question asks for two decimals.
 
 ```remember
-**Regulation divides by the full-load value**, like for a line''s voltage.
+Regulation: always divided by the **full-load** value.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 4.2, nat_max = 4.22, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -44816,16 +45094,30 @@ Speed regulation: how far does the speed fall from no load to full load, compare
 ', '**Answer: (D) core-loss component.**
 
 ### The idea
-Slip compares rotor speed and synchronous speed. The load on the shaft sets how far the rotor falls back. What the iron of the stator eats does not touch that.
+The slip is defined by two speeds:
 
-### This question
-Option **(D)**.
+```formula
+$$s = \frac{N_s - N}{N_s}$$
+```
+
+So everything that changes one of the two speeds changes the slip.
+
+### This question, step by step
+1. (A) Rotor speed N: stands in the formula.
+2. (B) Synchronous speed $N_s$: also in the formula.
+3. (C) Shaft torque: more load, the rotor falls back a little, more slip. So yes.
+4. (D) Core loss: it heats the iron of the stator. The current for it flows in a branch beside the rotor. The rotor does not notice it. The slip does **not** depend on it.
+5. Option **(D)**.
 
 ### Why not the others
-**(A)**, **(B)** stand in the formula. **(C)** more load, more slip: the trap, because it is not in the formula.
+**(C)** is the main trap, because the torque does not stand in the formula. But it determines N. In the normal range the slip is even proportional to the torque: half load, half slip.
+
+The word "normally" is there because of a very small effect: the core loss current makes a little more voltage drop in the stator, so the rotor gets slightly less voltage. This is neglected.
+
+Remember who is on which side of the air gap: core loss before it, slip and rotor loss after it.
 
 ```remember
-$s = \dfrac{N_s-N}{N_s}$. **And N is set by the torque.**
+Slip: speed and **load torque**. Losses in the stator do not matter.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2012-10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -44833,16 +45125,30 @@ $s = \dfrac{N_s-N}{N_s}$. **And N is set by the torque.**
 ', solution_md = '**Answer: (D) core-loss component.**
 
 ### The idea
-Slip compares rotor speed and synchronous speed. The load on the shaft sets how far the rotor falls back. What the iron of the stator eats does not touch that.
+The slip is defined by two speeds:
 
-### This question
-Option **(D)**.
+```formula
+$$s = \frac{N_s - N}{N_s}$$
+```
+
+So everything that changes one of the two speeds changes the slip.
+
+### This question, step by step
+1. (A) Rotor speed N: stands in the formula.
+2. (B) Synchronous speed $N_s$: also in the formula.
+3. (C) Shaft torque: more load, the rotor falls back a little, more slip. So yes.
+4. (D) Core loss: it heats the iron of the stator. The current for it flows in a branch beside the rotor. The rotor does not notice it. The slip does **not** depend on it.
+5. Option **(D)**.
 
 ### Why not the others
-**(A)**, **(B)** stand in the formula. **(C)** more load, more slip: the trap, because it is not in the formula.
+**(C)** is the main trap, because the torque does not stand in the formula. But it determines N. In the normal range the slip is even proportional to the torque: half load, half slip.
+
+The word "normally" is there because of a very small effect: the core loss current makes a little more voltage drop in the stator, so the rotor gets slightly less voltage. This is neglected.
+
+Remember who is on which side of the air gap: core loss before it, slip and rotor loss after it.
 
 ```remember
-$s = \dfrac{N_s-N}{N_s}$. **And N is set by the torque.**
+Slip: speed and **load torque**. Losses in the stator do not matter.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2012-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -45035,17 +45341,27 @@ Fixed **voltage** → fixed flux. Bigger gap → **more magnetising current → 
 ', '**Answer: (C) magnetizing reactance.**
 
 ### The idea
-Less voltage at the same frequency: less flux: the iron comes out of saturation and conducts flux better. So the reactance that belongs to the **iron** path changes.
+Which parts of the equivalent circuit depend on the voltage? Ask what lies behind each of them:
 
-### This question
-Option **(C)**.
+- **Resistances**: copper. The voltage does not change copper.
+- **Leakage reactances**: flux that goes mostly through **air**. Air never saturates. So they are constant.
+- **Magnetizing reactance**: the main flux, through **iron**. Iron saturates.
+
+### This question, step by step
+1. Lower voltage at the same frequency: less flux (flux ∝ V/f).
+2. The iron is less saturated. It conducts the flux more easily.
+3. For the same flux less current is needed: $X_m$ becomes **larger**.
+4. So the **magnetizing reactance** is affected: option **(C)**.
 
 ### Why not the others
-- **(B)** leakage goes mostly through air: hardly changes. The great trap.
-- **(A)**, **(D)** resistance: wire and temperature.
+**(B)** is the main trap: a reactance too. But its way lies in the air of the slots. It would change with the frequency, and this is held constant here.
+
+**(A)** and **(D)**: the resistance changes with the temperature, and in the rotor with the slip frequency. Not directly with the voltage.
+
+A picture: a sponge that is nearly full takes up more water only with difficulty. A half-empty one takes it easily.
 
 ```remember
-**Only what lies in iron depends on the voltage.**
+Iron: depends on **saturation**. Air and copper: constant.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-10', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -45053,17 +45369,27 @@ Option **(C)**.
 ', solution_md = '**Answer: (C) magnetizing reactance.**
 
 ### The idea
-Less voltage at the same frequency: less flux: the iron comes out of saturation and conducts flux better. So the reactance that belongs to the **iron** path changes.
+Which parts of the equivalent circuit depend on the voltage? Ask what lies behind each of them:
 
-### This question
-Option **(C)**.
+- **Resistances**: copper. The voltage does not change copper.
+- **Leakage reactances**: flux that goes mostly through **air**. Air never saturates. So they are constant.
+- **Magnetizing reactance**: the main flux, through **iron**. Iron saturates.
+
+### This question, step by step
+1. Lower voltage at the same frequency: less flux (flux ∝ V/f).
+2. The iron is less saturated. It conducts the flux more easily.
+3. For the same flux less current is needed: $X_m$ becomes **larger**.
+4. So the **magnetizing reactance** is affected: option **(C)**.
 
 ### Why not the others
-- **(B)** leakage goes mostly through air: hardly changes. The great trap.
-- **(A)**, **(D)** resistance: wire and temperature.
+**(B)** is the main trap: a reactance too. But its way lies in the air of the slots. It would change with the frequency, and this is held constant here.
+
+**(A)** and **(D)**: the resistance changes with the temperature, and in the rotor with the slip frequency. Not directly with the voltage.
+
+A picture: a sponge that is nearly full takes up more water only with difficulty. A half-empty one takes it easily.
 
 ```remember
-**Only what lies in iron depends on the voltage.**
+Iron: depends on **saturation**. Air and copper: constant.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-10', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -45255,17 +45581,30 @@ No-load test: what remains at **V = 0** = mechanical. What rises with V² = iron
 ', '**Answer: (C) $f_1, f_2 < 50$ Hz and $f_2 > f_1$.**
 
 ### The idea
-As a generator the rotor runs **ahead** of its field. The rotor turns at 1500, so the field is slower: below 50 Hz. More load, more lead.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-Less load: the field comes nearer to 1500: the frequency rises a bit, but stays below 50. Option **(C)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+An induction **generator** is driven faster than its field. The speed of the shaft is held at 1500 rpm. So the field must turn more **slowly** than 1500. And the frequency belongs to the field.
+
+### This question, step by step
+1. Field below 1500 rpm with 4 poles: the frequency is **below 50 Hz**, in both cases.
+2. Less load: less torque, so a smaller difference between shaft and field.
+3. The field comes nearer to 1500. The frequency rises: $f_2 > f_1$.
+4. Option **(C)**.
 
 ### Why not the others
-- **(A)** above 50: would be a motor. The great trap.
-- **(B)**, **(D)** cross 50 Hz.
+- **(A)** thinks that a generator gives more than 50 Hz because it runs "too fast". This is the main trap. But here the shaft is fixed and not the frequency.
+- **(B)** and **(D)** put 50 Hz between the two. This would mean that once the machine works as a motor.
+
+An example: full load with 4% slip: $f = 48$ Hz. Half load with 2%: 49 Hz. Without load: nearly 50 Hz.
+
+On the grid it would be different. There 50 Hz is fixed, and the shaft must run faster than 1500. "Self excited" means: it works alone, with capacitors that give the magnetizing current.
 
 ```remember
-**Generator: rotor faster than field. Motor: slower.** No load: equal.
+Generator alone: f is **below** P·N/120, and falls with load.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s2-13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -45273,17 +45612,30 @@ Less load: the field comes nearer to 1500: the frequency rises a bit, but stays 
 ', solution_md = '**Answer: (C) $f_1, f_2 < 50$ Hz and $f_2 > f_1$.**
 
 ### The idea
-As a generator the rotor runs **ahead** of its field. The rotor turns at 1500, so the field is slower: below 50 Hz. More load, more lead.
+The field turns with the **synchronous speed**, the rotor a little slower. The difference, as a part of the synchronous speed, is the **slip**.
 
-### This question
-Less load: the field comes nearer to 1500: the frequency rises a bit, but stays below 50. Option **(C)**.
+```formula
+$$N_s = \frac{120f}{P},\qquad s = \frac{N_s - N}{N_s},\qquad f_{rotor} = s\,f$$
+```
+
+An induction **generator** is driven faster than its field. The speed of the shaft is held at 1500 rpm. So the field must turn more **slowly** than 1500. And the frequency belongs to the field.
+
+### This question, step by step
+1. Field below 1500 rpm with 4 poles: the frequency is **below 50 Hz**, in both cases.
+2. Less load: less torque, so a smaller difference between shaft and field.
+3. The field comes nearer to 1500. The frequency rises: $f_2 > f_1$.
+4. Option **(C)**.
 
 ### Why not the others
-- **(A)** above 50: would be a motor. The great trap.
-- **(B)**, **(D)** cross 50 Hz.
+- **(A)** thinks that a generator gives more than 50 Hz because it runs "too fast". This is the main trap. But here the shaft is fixed and not the frequency.
+- **(B)** and **(D)** put 50 Hz between the two. This would mean that once the machine works as a motor.
+
+An example: full load with 4% slip: $f = 48$ Hz. Half load with 2%: 49 Hz. Without load: nearly 50 Hz.
+
+On the grid it would be different. There 50 Hz is fixed, and the shaft must run faster than 1500. "Self excited" means: it works alone, with capacitors that give the magnetizing current.
 
 ```remember
-**Generator: rotor faster than field. Motor: slower.** No load: equal.
+Generator alone: f is **below** P·N/120, and falls with load.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -45313,17 +45665,28 @@ Less load: the field comes nearer to 1500: the frequency rises a bit, but stays 
 ', '**Answer: (B) 95 Hz.**
 
 ### The idea
-A single-phase field = two half fields turning opposite ways. The rotor runs along with one and against the other.
+A field that only goes up and down can be seen as **two** fields of half size that turn in opposite directions. The rotor follows the one (forward, slip s). For the other (backward) its slip is $2 - s$.
 
-### This question
-$600+540 = 1140$ rpm; $\dfrac{1140\cdot10}{120} = 95$ Hz. Option **(B)**.
+### This question, step by step
+1. $N_s = \dfrac{120\times50}{10} = 600$ rpm.
+2. Forward slip: $s = \dfrac{600 - 540}{600} = 0.1$.
+3. Backward slip: $2 - 0.1 = 1.9$.
+4. Frequency: $1.9\times50 = $ **95 Hz**, option **(B)**.
+
+### Check
+Directly: the backward field turns with −600, the rotor with +540. They meet with 1140 rpm. $\dfrac{10\times1140}{120} = 95$ ✓.
 
 ### Why not the others
-- **(D) 5** the **forward** field. The great trap.
-- **(A)** forgets the slip. **(C)** no.
+- **(D) 5 Hz** is from the forward field. This is the main trap. Read "backward".
+- **(A) 100** forgets the slip.
+- **(C) 10** is the slip in percent.
+
+So two currents flow in the rotor at the same time: a slow one of 5 Hz that makes the torque, and a fast one of 95 Hz that only heats and brakes. This is why a single-phase motor is never as good as a three-phase motor of the same size. It also hums: the torque goes up and down with 100 Hz.
+
+At standstill both have 50 Hz and are equally strong. So no torque remains.
 
 ```remember
-**Forward s·f, backward (2 − s)·f. Together always 100 Hz.**
+Forward **s**, backward **2 − s**. Together always 2 f.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-16', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -45331,17 +45694,28 @@ $600+540 = 1140$ rpm; $\dfrac{1140\cdot10}{120} = 95$ Hz. Option **(B)**.
 ', solution_md = '**Answer: (B) 95 Hz.**
 
 ### The idea
-A single-phase field = two half fields turning opposite ways. The rotor runs along with one and against the other.
+A field that only goes up and down can be seen as **two** fields of half size that turn in opposite directions. The rotor follows the one (forward, slip s). For the other (backward) its slip is $2 - s$.
 
-### This question
-$600+540 = 1140$ rpm; $\dfrac{1140\cdot10}{120} = 95$ Hz. Option **(B)**.
+### This question, step by step
+1. $N_s = \dfrac{120\times50}{10} = 600$ rpm.
+2. Forward slip: $s = \dfrac{600 - 540}{600} = 0.1$.
+3. Backward slip: $2 - 0.1 = 1.9$.
+4. Frequency: $1.9\times50 = $ **95 Hz**, option **(B)**.
+
+### Check
+Directly: the backward field turns with −600, the rotor with +540. They meet with 1140 rpm. $\dfrac{10\times1140}{120} = 95$ ✓.
 
 ### Why not the others
-- **(D) 5** the **forward** field. The great trap.
-- **(A)** forgets the slip. **(C)** no.
+- **(D) 5 Hz** is from the forward field. This is the main trap. Read "backward".
+- **(A) 100** forgets the slip.
+- **(C) 10** is the slip in percent.
+
+So two currents flow in the rotor at the same time: a slow one of 5 Hz that makes the torque, and a fast one of 95 Hz that only heats and brakes. This is why a single-phase motor is never as good as a three-phase motor of the same size. It also hums: the torque goes up and down with 100 Hz.
+
+At standstill both have 50 Hz and are equally strong. So no torque remains.
 
 ```remember
-**Forward s·f, backward (2 − s)·f. Together always 100 Hz.**
+Forward **s**, backward **2 − s**. Together always 2 f.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-16', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -45371,17 +45745,27 @@ $600+540 = 1140$ rpm; $\dfrac{1140\cdot10}{120} = 95$ Hz. Option **(B)**.
 ', '**Answer: (D) capacitor start, capacitor run.**
 
 ### The idea
-A motor needs reactive power. A capacitor that **stays** in the circuit supplies it on the spot.
+A single-phase motor takes much magnetizing current from the supply. So its power factor is poor, about 0.5 to 0.6. A capacitor can deliver this current on the spot. But it helps only as long as it is **connected**.
 
-### This question
-Only one keeps its capacitor while running: option **(D)**.
+### This question, step by step
+Which motor has a capacitor in the circuit while running?
+
+1. Split phase: no capacitor at all.
+2. Shaded pole: none.
+3. Capacitor start: it has one, but a switch takes it out at about 75% of the speed.
+4. Capacitor start, capacitor **run**: one capacitor always remains. So it has the best power factor: option **(D)**.
 
 ### Why not the others
-- **(C) capacitor start** throws it out at 70% speed. The great trap.
-- **(A)** has none. **(B)** the worst of all.
+**(C)** is the main trap. The name says it: only for the **start**. In steady running it is no better than a split phase motor.
+
+Why two capacitors? The start needs a large one, for a high torque. Running needs a small one, that is made for continuous work. A single one can only be a compromise. That is the ceiling fan: one small capacitor always in, moderate starting torque.
+
+The run capacitor also makes the motor quieter, since the second winding helps to make a nearly round field.
+
+Where are they used? Refrigerators and air conditioners: (D). Small table fans and toys: shaded pole.
 
 ```remember
-**Ceiling fan: a capacitor that always stays in.** Quiet too.
+Only what is connected **while running** improves the running power factor.
 ```
 
 **Asked before (APSC):** GATE 2004 Q8 and UTO 2025 Q29 (highest pf at full load: capacitor run)
@@ -45391,17 +45775,27 @@ Only one keeps its capacitor while running: option **(D)**.
 ', solution_md = '**Answer: (D) capacitor start, capacitor run.**
 
 ### The idea
-A motor needs reactive power. A capacitor that **stays** in the circuit supplies it on the spot.
+A single-phase motor takes much magnetizing current from the supply. So its power factor is poor, about 0.5 to 0.6. A capacitor can deliver this current on the spot. But it helps only as long as it is **connected**.
 
-### This question
-Only one keeps its capacitor while running: option **(D)**.
+### This question, step by step
+Which motor has a capacitor in the circuit while running?
+
+1. Split phase: no capacitor at all.
+2. Shaded pole: none.
+3. Capacitor start: it has one, but a switch takes it out at about 75% of the speed.
+4. Capacitor start, capacitor **run**: one capacitor always remains. So it has the best power factor: option **(D)**.
 
 ### Why not the others
-- **(C) capacitor start** throws it out at 70% speed. The great trap.
-- **(A)** has none. **(B)** the worst of all.
+**(C)** is the main trap. The name says it: only for the **start**. In steady running it is no better than a split phase motor.
+
+Why two capacitors? The start needs a large one, for a high torque. Running needs a small one, that is made for continuous work. A single one can only be a compromise. That is the ceiling fan: one small capacitor always in, moderate starting torque.
+
+The run capacitor also makes the motor quieter, since the second winding helps to make a nearly round field.
+
+Where are they used? Refrigerators and air conditioners: (D). Small table fans and toys: shaded pole.
 
 ```remember
-**Ceiling fan: a capacitor that always stays in.** Quiet too.
+Only what is connected **while running** improves the running power factor.
 ```
 
 **Asked before (APSC):** GATE 2004 Q8 and UTO 2025 Q29 (highest pf at full load: capacitor run)
@@ -45604,17 +45998,23 @@ magnitude of the starting current of the motor is given by
 ', '**Answer: (A) $\dfrac{V}{\sqrt{(r_s + r_r'')^2 + (x_s + x_r'')^2}}$.**
 
 ### The idea
-At start the rotor stands: it is like a **shorted transformer**. The magnetising path has a high reactance and takes hardly anything. So the current passes both windings one after the other.
+At the start the rotor stands still. The slip is 1. The motor is then like a transformer with a short circuit on the other side.
 
-### This question
-Both resistances, both leakages: option **(A)**.
+In the equivalent circuit the rotor branch $\dfrac{r_r''}{s} + jx_r''$ becomes very small. The magnetizing reactance $X_m$ lies in parallel and is much larger. So nearly all the current takes the rotor way, and $X_m$ may be left out.
+
+### This question, step by step
+1. $s = 1$: rotor branch $r_r'' + jx_r''$.
+2. In series with the stator: $(r_s + r_r'') + j(x_s + x_r'')$.
+3. $I_{start} = \dfrac{V}{\sqrt{(r_s + r_r'')^2 + (x_s + x_r'')^2}}$, option **(A)**.
 
 ### Why not the others
-- **(B)** only stator and $X_m$: the **no-load** current. The great trap.
-- **(C)**, **(D)** $X_m$ in the rotor path.
+- **(B)** is the current **without load**. There the slip is about 0, the rotor branch is open, and only $X_m$ is left. This is the main trap.
+- **(C)** and **(D)** put $X_m$ in series with the rotor. It lies in parallel, never in series with it.
+
+The size: the start current is 5 to 7 times the rated current. Therefore large motors are started with star-delta, with a transformer or with a soft starter. All these lower the V in the formula.
 
 ```remember
-**Start = short circuit, no load = open circuit.** So the start draws 5 to 7 times.
+Start: s = 1, forget $X_m$. No load: s = 0, forget the rotor.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2010-15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -45625,17 +46025,23 @@ magnitude of the starting current of the motor is given by
 ', solution_md = '**Answer: (A) $\dfrac{V}{\sqrt{(r_s + r_r'')^2 + (x_s + x_r'')^2}}$.**
 
 ### The idea
-At start the rotor stands: it is like a **shorted transformer**. The magnetising path has a high reactance and takes hardly anything. So the current passes both windings one after the other.
+At the start the rotor stands still. The slip is 1. The motor is then like a transformer with a short circuit on the other side.
 
-### This question
-Both resistances, both leakages: option **(A)**.
+In the equivalent circuit the rotor branch $\dfrac{r_r''}{s} + jx_r''$ becomes very small. The magnetizing reactance $X_m$ lies in parallel and is much larger. So nearly all the current takes the rotor way, and $X_m$ may be left out.
+
+### This question, step by step
+1. $s = 1$: rotor branch $r_r'' + jx_r''$.
+2. In series with the stator: $(r_s + r_r'') + j(x_s + x_r'')$.
+3. $I_{start} = \dfrac{V}{\sqrt{(r_s + r_r'')^2 + (x_s + x_r'')^2}}$, option **(A)**.
 
 ### Why not the others
-- **(B)** only stator and $X_m$: the **no-load** current. The great trap.
-- **(C)**, **(D)** $X_m$ in the rotor path.
+- **(B)** is the current **without load**. There the slip is about 0, the rotor branch is open, and only $X_m$ is left. This is the main trap.
+- **(C)** and **(D)** put $X_m$ in series with the rotor. It lies in parallel, never in series with it.
+
+The size: the start current is 5 to 7 times the rated current. Therefore large motors are started with star-delta, with a transformer or with a soft starter. All these lower the V in the formula.
 
 ```remember
-**Start = short circuit, no load = open circuit.** So the start draws 5 to 7 times.
+Start: s = 1, forget $X_m$. No load: s = 0, forget the rotor.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2010-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -46452,17 +46858,27 @@ Flux in a motor is $\dfrac Vf$: how long a push the voltage can give in each cyc
 ', '**Answer: (B) At low frequency, the stator flux decreases from its rated value.**
 
 ### The idea
-V/f constant keeps the flux only if all the voltage reaches the flux. A bit is lost on the stator''s resistance. At 50 Hz that bit is nothing; at 3 Hz, with only 24 V, it is a large part.
+**V/f control**: when the frequency is lowered, the voltage is lowered in the same ratio. Then the flux in the motor stays the same, and so does its strength. The whole torque curve only slides to the left, without changing its shape.
 
-### This question
-Less left: less flux: option **(B)**.
+So for the same load the **slip speed in rpm** stays the same (not the slip in percent).
+
+But this is only true as long as the voltage drop in the **stator resistance** can be neglected. The drop $I_1R_1$ does not become smaller with the frequency. It depends on the load.
+
+### This question, step by step
+1. At 50 Hz: 230 V at the winding, 5 V lost in the resistance. Nobody notices it.
+2. At 2 Hz: the voltage is only 9 V, and still 5 V are lost. Only about half is left for the flux.
+3. So the flux **decreases** at low frequency: option **(B)**.
 
 ### Why not the others
-- **(D)** the ideal. The great trap.
-- **(A)**, **(C)** would come with **too much** boost.
+- **(D)** "unchanged" is the main trap. It is the idea of the method, and true for a motor without resistance.
+- **(A)** and **(C)** more flux and saturation would come from too **much** voltage at low frequency.
+
+What does one do? One adds a little voltage at low speeds, the **voltage boost**. Each converter has a setting for it. If the boost is too large, the motor is saturated and becomes hot without load. If it is too small, the motor does not start under load.
+
+Modern converters measure the current and calculate the drop themselves (vector control).
 
 ```remember
-**So drives give a voltage boost at low speed.**
+Low frequency: **I·R** eats up the voltage. Flux and torque fall.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2014-s2-25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -46470,17 +46886,27 @@ Less left: less flux: option **(B)**.
 ', solution_md = '**Answer: (B) At low frequency, the stator flux decreases from its rated value.**
 
 ### The idea
-V/f constant keeps the flux only if all the voltage reaches the flux. A bit is lost on the stator''s resistance. At 50 Hz that bit is nothing; at 3 Hz, with only 24 V, it is a large part.
+**V/f control**: when the frequency is lowered, the voltage is lowered in the same ratio. Then the flux in the motor stays the same, and so does its strength. The whole torque curve only slides to the left, without changing its shape.
 
-### This question
-Less left: less flux: option **(B)**.
+So for the same load the **slip speed in rpm** stays the same (not the slip in percent).
+
+But this is only true as long as the voltage drop in the **stator resistance** can be neglected. The drop $I_1R_1$ does not become smaller with the frequency. It depends on the load.
+
+### This question, step by step
+1. At 50 Hz: 230 V at the winding, 5 V lost in the resistance. Nobody notices it.
+2. At 2 Hz: the voltage is only 9 V, and still 5 V are lost. Only about half is left for the flux.
+3. So the flux **decreases** at low frequency: option **(B)**.
 
 ### Why not the others
-- **(D)** the ideal. The great trap.
-- **(A)**, **(C)** would come with **too much** boost.
+- **(D)** "unchanged" is the main trap. It is the idea of the method, and true for a motor without resistance.
+- **(A)** and **(C)** more flux and saturation would come from too **much** voltage at low frequency.
+
+What does one do? One adds a little voltage at low speeds, the **voltage boost**. Each converter has a setting for it. If the boost is too large, the motor is saturated and becomes hot without load. If it is too small, the motor does not start under load.
+
+Modern converters measure the current and calculate the drop themselves (vector control).
 
 ```remember
-**So drives give a voltage boost at low speed.**
+Low frequency: **I·R** eats up the voltage. Flux and torque fall.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -47427,16 +47853,27 @@ Lowest → option **(B)**.
 ', '**Answer: (D) 1000 V.**
 
 ### The idea
-In short circuit the whole inner voltage is used up inside. With 20 A field: 2000 V drive 400 A. So half the current uses up half.
+The **synchronous reactance** holds two things in one number: the leakage and the weakening of the field by the armature current. It is found from two simple tests:
 
-### This question
-$\dfrac{2000}{400} = 5\ \Omega$; $\cdot200 = 1000$ V. Option **(D)**.
+```formula
+$$Z_s = \frac{\text{open-circuit voltage (phase)}}{\text{short-circuit current (phase)}}\quad\text{at the \textbf{same} field current}$$
+```
+
+### This question, step by step
+1. At a field of 20 A: open circuit 2000 V, short circuit 400 A.
+2. $Z_s = \dfrac{2000}{400} = 5$ Ω.
+3. Drop at 200 A: $200\times5 = $ **1000 V**, option **(D)**.
 
 ### Why not the others
-**(C)**, **(B)**, **(A)** divide by the field current or slip a power of ten. The trap: the 20 A only says that both tests had the same field.
+- **(C) 100**, **(B) 10** and **(A) 1** are smaller by powers of ten. They catch those who do not trust such a large drop. Is it possible that a machine loses 1000 V inside? Yes. The synchronous reactance of large machines is about 1 pu: at full load the drop is about as large as the voltage itself. But the drop stands nearly across to the voltage, so the terminal voltage does not fall by the full 1000 V.
+- The field current of 20 A is only there to say that both values belong together.
+
+A fast way without $Z_s$: on short circuit the whole 2000 V are lost inside, at 400 A. At half the current half of it is lost: 1000 V ✓.
+
+This method is called the EMF method, or the pessimistic one. It gives a regulation that is too large, because the short-circuit test runs with little flux. There the iron is not full, and $X_s$ is larger than on load.
 
 ```remember
-**Synchronous impedance = open-circuit voltage ÷ short-circuit current, at the same field.**
+On short circuit the **whole** inner voltage is lost inside.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -47444,16 +47881,27 @@ $\dfrac{2000}{400} = 5\ \Omega$; $\cdot200 = 1000$ V. Option **(D)**.
 ', solution_md = '**Answer: (D) 1000 V.**
 
 ### The idea
-In short circuit the whole inner voltage is used up inside. With 20 A field: 2000 V drive 400 A. So half the current uses up half.
+The **synchronous reactance** holds two things in one number: the leakage and the weakening of the field by the armature current. It is found from two simple tests:
 
-### This question
-$\dfrac{2000}{400} = 5\ \Omega$; $\cdot200 = 1000$ V. Option **(D)**.
+```formula
+$$Z_s = \frac{\text{open-circuit voltage (phase)}}{\text{short-circuit current (phase)}}\quad\text{at the \textbf{same} field current}$$
+```
+
+### This question, step by step
+1. At a field of 20 A: open circuit 2000 V, short circuit 400 A.
+2. $Z_s = \dfrac{2000}{400} = 5$ Ω.
+3. Drop at 200 A: $200\times5 = $ **1000 V**, option **(D)**.
 
 ### Why not the others
-**(C)**, **(B)**, **(A)** divide by the field current or slip a power of ten. The trap: the 20 A only says that both tests had the same field.
+- **(C) 100**, **(B) 10** and **(A) 1** are smaller by powers of ten. They catch those who do not trust such a large drop. Is it possible that a machine loses 1000 V inside? Yes. The synchronous reactance of large machines is about 1 pu: at full load the drop is about as large as the voltage itself. But the drop stands nearly across to the voltage, so the terminal voltage does not fall by the full 1000 V.
+- The field current of 20 A is only there to say that both values belong together.
+
+A fast way without $Z_s$: on short circuit the whole 2000 V are lost inside, at 400 A. At half the current half of it is lost: 1000 V ✓.
+
+This method is called the EMF method, or the pessimistic one. It gives a regulation that is too large, because the short-circuit test runs with little flux. There the iron is not full, and $X_s$ is larger than on load.
 
 ```remember
-**Synchronous impedance = open-circuit voltage ÷ short-circuit current, at the same field.**
+On short circuit the **whole** inner voltage is lost inside.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -47483,18 +47931,31 @@ $\dfrac{2000}{400} = 5\ \Omega$; $\cdot200 = 1000$ V. Option **(D)**.
 ', '**Answer: (B) 15.06.**
 
 ### The idea
-Both tests must be at the **same** field current. The short-circuit current grows in a straight line with the field, so scale it up to 2.3 A.
+The **synchronous reactance** holds two things in one number: the leakage and the weakening of the field by the armature current. It is found from two simple tests:
+
+```formula
+$$Z_s = \frac{\text{open-circuit voltage (phase)}}{\text{short-circuit current (phase)}}\quad\text{at the \textbf{same} field current}$$
+```
+
+Here the two tests were made at **different** field currents. So first bring them together. The short-circuit line is straight (there is little flux, no saturation), so it can be scaled. The open-circuit curve bends, so it should not be scaled.
 
 ### This question, step by step
-1. $10\cdot\dfrac{2.3}{1.5} = 15.33$ A
-2. $\dfrac{231}{15.33} = 15.06\ \Omega$. Option **(B)**.
+1. Field current for rated voltage: 2.3 A.
+2. Short-circuit current at 2.3 A: $10\times\dfrac{2.3}{1.5} = 15.33$ A.
+3. Phase voltage: $\dfrac{400}{\sqrt3} = 230.9$ V.
+4. $Z_s = \dfrac{230.9}{15.33} = $ **15.06 Ω**, option **(B)**.
 
 ### Why not the others
-- **(C) 23.1** not scaled. The great trap.
-- **(D) 26.1** with 400 V. **(A)** no.
+- **(D) 26.1** uses the line voltage: $\dfrac{400}{15.33}$. This is the main trap.
+- **(C) 23.1** divides 230.9 by 10 A. The different field currents are overlooked.
+- **(A) 9.8** has no clear base.
+
+Each step has its own trap: scale the current, and take the phase voltage. Both are needed.
+
+"At rated voltage" tells which field current counts: the one of the open-circuit test at 400 V. This gives the **saturated** value. With a small field current one would get a larger, unsaturated value.
 
 ```remember
-**Scale the short-circuit line, never the open-circuit curve:** that one bends.
+Scale the **short-circuit** current, never the open-circuit voltage.
 ```
 ', 'READY', 'NAT', 14.9, 15.2, 1, 'UNVERIFIED', 'gate-2014-s1-13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -47502,18 +47963,31 @@ Both tests must be at the **same** field current. The short-circuit current grow
 ', solution_md = '**Answer: (B) 15.06.**
 
 ### The idea
-Both tests must be at the **same** field current. The short-circuit current grows in a straight line with the field, so scale it up to 2.3 A.
+The **synchronous reactance** holds two things in one number: the leakage and the weakening of the field by the armature current. It is found from two simple tests:
+
+```formula
+$$Z_s = \frac{\text{open-circuit voltage (phase)}}{\text{short-circuit current (phase)}}\quad\text{at the \textbf{same} field current}$$
+```
+
+Here the two tests were made at **different** field currents. So first bring them together. The short-circuit line is straight (there is little flux, no saturation), so it can be scaled. The open-circuit curve bends, so it should not be scaled.
 
 ### This question, step by step
-1. $10\cdot\dfrac{2.3}{1.5} = 15.33$ A
-2. $\dfrac{231}{15.33} = 15.06\ \Omega$. Option **(B)**.
+1. Field current for rated voltage: 2.3 A.
+2. Short-circuit current at 2.3 A: $10\times\dfrac{2.3}{1.5} = 15.33$ A.
+3. Phase voltage: $\dfrac{400}{\sqrt3} = 230.9$ V.
+4. $Z_s = \dfrac{230.9}{15.33} = $ **15.06 Ω**, option **(B)**.
 
 ### Why not the others
-- **(C) 23.1** not scaled. The great trap.
-- **(D) 26.1** with 400 V. **(A)** no.
+- **(D) 26.1** uses the line voltage: $\dfrac{400}{15.33}$. This is the main trap.
+- **(C) 23.1** divides 230.9 by 10 A. The different field currents are overlooked.
+- **(A) 9.8** has no clear base.
+
+Each step has its own trap: scale the current, and take the phase voltage. Both are needed.
+
+"At rated voltage" tells which field current counts: the one of the open-circuit test at 400 V. This gives the **saturated** value. With a small field current one would get a larger, unsaturated value.
 
 ```remember
-**Scale the short-circuit line, never the open-circuit curve:** that one bends.
+Scale the **short-circuit** current, never the open-circuit voltage.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 14.9, nat_max = 15.2, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s1-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

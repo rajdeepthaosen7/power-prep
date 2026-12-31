@@ -17152,17 +17152,34 @@ One clock, one bit, from the largest down: too big → 0, not too big → 1. An 
 ', '**Answer: (B) $T_A/2$, $T_B$.**
 
 ### The idea
-A ramp climbs until it reaches the input: small input, short climb. Successive approximation asks 8 questions, always.
+The two converters measure in different ways:
 
-### This question
-Option **(B)**.
+- **Single slope**: a ramp rises evenly, and a counter counts until the ramp reaches the input. A small voltage is reached soon.
+- **Successive approximation**: like weighing with weights of 128, 64, 32, … One tries each weight once. Always 8 steps, whatever lies on the scale.
+
+### This question, step by step
+1. Half the voltage: the ramp needs half the time. $\dfrac{T_A}{2}$.
+2. Successive approximation: still 8 steps. $T_B$.
+3. Option **(B)**.
 
 ### Why not the others
-- **(D)** both halved. The great trap.
-- **(A)**, **(C)** no.
+- **(D)** halves both. This is the main trap, a general feeling "less voltage, less time".
+- **(A)** changes nothing.
+- **(C)** has them exchanged.
+
+What about the other types?
+
+| Type | Time |
+|---|---|
+| flash | 1 step, always |
+| successive approximation | N steps, always |
+| counter, single slope | depends on the input, up to $2^N$ |
+| dual slope | fixed part + part that depends on the input |
+
+For 8 bits a counter needs up to 255 steps. Successive approximation needs 8. So it is the usual one in microcontrollers.
 
 ```remember
-**Flash: 1 clock. SAR: n. Ramp: depends on the voltage.**
+Ramp and counter: time ∝ **input**. Successive approximation: **N** steps.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2008-9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -17170,17 +17187,34 @@ Option **(B)**.
 ', solution_md = '**Answer: (B) $T_A/2$, $T_B$.**
 
 ### The idea
-A ramp climbs until it reaches the input: small input, short climb. Successive approximation asks 8 questions, always.
+The two converters measure in different ways:
 
-### This question
-Option **(B)**.
+- **Single slope**: a ramp rises evenly, and a counter counts until the ramp reaches the input. A small voltage is reached soon.
+- **Successive approximation**: like weighing with weights of 128, 64, 32, … One tries each weight once. Always 8 steps, whatever lies on the scale.
+
+### This question, step by step
+1. Half the voltage: the ramp needs half the time. $\dfrac{T_A}{2}$.
+2. Successive approximation: still 8 steps. $T_B$.
+3. Option **(B)**.
 
 ### Why not the others
-- **(D)** both halved. The great trap.
-- **(A)**, **(C)** no.
+- **(D)** halves both. This is the main trap, a general feeling "less voltage, less time".
+- **(A)** changes nothing.
+- **(C)** has them exchanged.
+
+What about the other types?
+
+| Type | Time |
+|---|---|
+| flash | 1 step, always |
+| successive approximation | N steps, always |
+| counter, single slope | depends on the input, up to $2^N$ |
+| dual slope | fixed part + part that depends on the input |
+
+For 8 bits a counter needs up to 255 steps. Successive approximation needs 8. So it is the usual one in microcontrollers.
 
 ```remember
-**Flash: 1 clock. SAR: n. Ramp: depends on the voltage.**
+Ramp and counter: time ∝ **input**. Successive approximation: **N** steps.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2008-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18298,17 +18332,34 @@ For $R$: **lowest input, highest load**. For the Zener''s power: **highest input
 ', '**Answer: (C) 30 Ω.**
 
 ### The idea
-Worst for the **regulation**: the lowest input. Then there is little current, and the load may take at most all of it.
+A **Zener diode** in breakdown holds its voltage, whatever current flows through it (within limits). The series resistor takes the rest of the input voltage. Its current is therefore given, and it splits between the Zener and the load.
 
-### This question
-$\dfrac{6-5}{6} = \dfrac16$ A; $\dfrac{5}{1/6} = 30\ \Omega$. Option **(C)**.
+```formula
+$$I_s = \frac{V_{in} - V_Z}{R_s} = I_Z + I_L$$
+```
+
+- The Zener has the **most** current without load and at the highest input.
+- It has the **least** at full load and at the lowest input.
+
+A small $R_L$ takes much current. When it takes more than the series resistor can deliver, the Zener gets nothing and the voltage falls. The most difficult case is the **lowest** input.
+
+### This question, step by step
+1. At 6 V: $I_s = \dfrac{6 - 5}{6} = 0.167$ A.
+2. The Zener is ideal, it needs no current. So the load may take all of it.
+3. $R_L = \dfrac{5}{0.167} = $ **30 Ω**, option **(C)**.
+
+### Check
+Highest input, 8 V: $\dfrac{3}{6} = 0.5$ A. Without load all goes into the Zener: $5\times0.5 = 2.5$ W. Just the rating ✓. So the 2.5 W belong to $R_s$ and not to this question.
 
 ### Why not the others
-- **(A) 10** with 8 V. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 10** uses the highest input: $\dfrac{5}{0.5}$. This is the main trap. At 6 V such a load would pull the voltage down.
+- **(B) 20** has no clear base; it takes perhaps the middle, 7 V: $\dfrac{5}{0.33} = 15$.
+- **(D) 60** is twice the right value.
+
+Short form: at 6 V the resistor has 1 V and the load 5 V, with the same current. So the load has 5 times the 6 Ω: 30 ✓.
 
 ```remember
-**Smallest R_L: lowest input. Zener power: highest input.**
+Smallest load resistance: at the **lowest** input.
 ```
 ', 'READY', 'NAT', 30, 30, 1, 'UNVERIFIED', 'gate-2021-25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18316,17 +18367,34 @@ $\dfrac{6-5}{6} = \dfrac16$ A; $\dfrac{5}{1/6} = 30\ \Omega$. Option **(C)**.
 ', solution_md = '**Answer: (C) 30 Ω.**
 
 ### The idea
-Worst for the **regulation**: the lowest input. Then there is little current, and the load may take at most all of it.
+A **Zener diode** in breakdown holds its voltage, whatever current flows through it (within limits). The series resistor takes the rest of the input voltage. Its current is therefore given, and it splits between the Zener and the load.
 
-### This question
-$\dfrac{6-5}{6} = \dfrac16$ A; $\dfrac{5}{1/6} = 30\ \Omega$. Option **(C)**.
+```formula
+$$I_s = \frac{V_{in} - V_Z}{R_s} = I_Z + I_L$$
+```
+
+- The Zener has the **most** current without load and at the highest input.
+- It has the **least** at full load and at the lowest input.
+
+A small $R_L$ takes much current. When it takes more than the series resistor can deliver, the Zener gets nothing and the voltage falls. The most difficult case is the **lowest** input.
+
+### This question, step by step
+1. At 6 V: $I_s = \dfrac{6 - 5}{6} = 0.167$ A.
+2. The Zener is ideal, it needs no current. So the load may take all of it.
+3. $R_L = \dfrac{5}{0.167} = $ **30 Ω**, option **(C)**.
+
+### Check
+Highest input, 8 V: $\dfrac{3}{6} = 0.5$ A. Without load all goes into the Zener: $5\times0.5 = 2.5$ W. Just the rating ✓. So the 2.5 W belong to $R_s$ and not to this question.
 
 ### Why not the others
-- **(A) 10** with 8 V. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 10** uses the highest input: $\dfrac{5}{0.5}$. This is the main trap. At 6 V such a load would pull the voltage down.
+- **(B) 20** has no clear base; it takes perhaps the middle, 7 V: $\dfrac{5}{0.33} = 15$.
+- **(D) 60** is twice the right value.
+
+Short form: at 6 V the resistor has 1 V and the load 5 V, with the same current. So the load has 5 times the 6 Ω: 30 ✓.
 
 ```remember
-**Smallest R_L: lowest input. Zener power: highest input.**
+Smallest load resistance: at the **lowest** input.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 30, nat_max = 30, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18362,18 +18430,31 @@ A 1 kΩ resistor from the collector to the base and a 6.6 V Zener from the base 
 ', '**Answer: (B) 2.4 W.**
 
 ### The idea
-The transistor eats what the load does not want: the difference of voltage, times the load current.
+In a **series regulator** a transistor stands between input and output. Its base is held by a Zener. The emitter follows, one $V_{BE}$ lower. The transistor must carry the full load current and swallow the voltage that is too much.
+
+```formula
+$V_{out} = V_Z - V_{BE}$, lost power $= (V_{in} - V_{out})\,I_L$
+```
 
 ### This question, step by step
-1. Out: $6.6-0.6 = 6$ V: 0.6 A
-2. $4\cdot0.6 = 2.4$ W. Option **(B)**.
+1. Output: $6.6 - 0.6 = 6$ V.
+2. Load current: $\dfrac{6}{10} = 0.6$ A. The transistor carries the same.
+3. Voltage across the transistor: $10 - 6 = 4$ V.
+4. Power: $4\times0.6 = $ **2.4 W**, option **(B)**.
 
 ### Why not the others
-- **(A)** only the current. **(D)** no.
-- **(C)** no. The great trap: 3.6 W is the load.
+- $6\times0.6 = 3.6$ W is the power of the **load**. This is the main trap, though it is not offered.
+- **(C) 4.2** and **(D) 5.4** come from using 7 V or 9 V across the transistor.
+- **(A) 0.6** is the current.
+
+With $V_{BE} = 0.7$ V: $4.1\times0.59 = 2.42$ W. Practically the same. So do not worry about 0.6 or 0.7.
+
+The transistor becomes hot: 2.4 W without a cooling plate is too much for a small one. The whole circuit takes 6 W from the source, and 40% of it are lost. This is the great disadvantage of such regulators.
+
+The current through 1 kΩ is only 3.4 mA. It may be neglected against 600 mA.
 
 ```remember
-**Linear regulator: gets warm by (in − out) · I.**
+Transistor: **(V_in − V_out) × load current**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2007-2', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18387,18 +18468,31 @@ A 1 kΩ resistor from the collector to the base and a 6.6 V Zener from the base 
 ', solution_md = '**Answer: (B) 2.4 W.**
 
 ### The idea
-The transistor eats what the load does not want: the difference of voltage, times the load current.
+In a **series regulator** a transistor stands between input and output. Its base is held by a Zener. The emitter follows, one $V_{BE}$ lower. The transistor must carry the full load current and swallow the voltage that is too much.
+
+```formula
+$V_{out} = V_Z - V_{BE}$, lost power $= (V_{in} - V_{out})\,I_L$
+```
 
 ### This question, step by step
-1. Out: $6.6-0.6 = 6$ V: 0.6 A
-2. $4\cdot0.6 = 2.4$ W. Option **(B)**.
+1. Output: $6.6 - 0.6 = 6$ V.
+2. Load current: $\dfrac{6}{10} = 0.6$ A. The transistor carries the same.
+3. Voltage across the transistor: $10 - 6 = 4$ V.
+4. Power: $4\times0.6 = $ **2.4 W**, option **(B)**.
 
 ### Why not the others
-- **(A)** only the current. **(D)** no.
-- **(C)** no. The great trap: 3.6 W is the load.
+- $6\times0.6 = 3.6$ W is the power of the **load**. This is the main trap, though it is not offered.
+- **(C) 4.2** and **(D) 5.4** come from using 7 V or 9 V across the transistor.
+- **(A) 0.6** is the current.
+
+With $V_{BE} = 0.7$ V: $4.1\times0.59 = 2.42$ W. Practically the same. So do not worry about 0.6 or 0.7.
+
+The transistor becomes hot: 2.4 W without a cooling plate is too much for a small one. The whole circuit takes 6 W from the source, and 40% of it are lost. This is the great disadvantage of such regulators.
+
+The current through 1 kΩ is only 3.4 mA. It may be neglected against 600 mA.
 
 ```remember
-**Linear regulator: gets warm by (in − out) · I.**
+Transistor: **(V_in − V_out) × load current**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2007-2', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18438,16 +18532,24 @@ If such a diode is used in clipper circuit of figure given above, the output vol
 ', '**Answer: (A) A sine wave of peak +5 V and −5 V (no clipping).**
 
 ### The idea
-First without the diode: what would the output be? Two equal resistors: half: 5 V at most. The diode wants 5.7 V.
+A clipper cuts off everything above a certain level. But first ask: does the signal reach this level at all? So take the diode branch away in your mind and see what the output would be.
 
-### This question
-Never reached: nothing is clipped. Option **(A)**.
+### This question, step by step
+1. Without the diode: 10 kΩ in series and 10 kΩ as load. The input is halved: $5\sin\omega t$, so ±5 V.
+2. The diode branch conducts only above $5 + 0.7 = 5.7$ V.
+3. The output never comes above 5 V. The diode **never** conducts.
+4. The output is a plain sine of ±5 V: option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)** clip out of habit. The great trap: they forget the load resistor. **(D)** no.
+- **(B)** and **(C)** clip at 5.7 V and go to −10 V. This is the main trap: the load of 10 kΩ was overlooked. Without it the output would follow the full 10 V.
+- **(D)** has the diode the wrong way round, and also no load.
+
+If the input had a peak of 20 V, the output without diode would be ±10 V. Then it would be clipped at a little above 5.7 V on the positive side and reach −10 V on the negative side.
+
+Such questions like to put a detail in the figure that makes the whole effect vanish. So always begin with "what happens without the diode?".
 
 ```remember
-**Clipper: always first the divider, then the diode.**
+First the **divider**, then compare with battery + 0.7 V.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2008-8', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18463,16 +18565,24 @@ If such a diode is used in clipper circuit of figure given above, the output vol
 ', solution_md = '**Answer: (A) A sine wave of peak +5 V and −5 V (no clipping).**
 
 ### The idea
-First without the diode: what would the output be? Two equal resistors: half: 5 V at most. The diode wants 5.7 V.
+A clipper cuts off everything above a certain level. But first ask: does the signal reach this level at all? So take the diode branch away in your mind and see what the output would be.
 
-### This question
-Never reached: nothing is clipped. Option **(A)**.
+### This question, step by step
+1. Without the diode: 10 kΩ in series and 10 kΩ as load. The input is halved: $5\sin\omega t$, so ±5 V.
+2. The diode branch conducts only above $5 + 0.7 = 5.7$ V.
+3. The output never comes above 5 V. The diode **never** conducts.
+4. The output is a plain sine of ±5 V: option **(A)**.
 
 ### Why not the others
-**(B)**, **(C)** clip out of habit. The great trap: they forget the load resistor. **(D)** no.
+- **(B)** and **(C)** clip at 5.7 V and go to −10 V. This is the main trap: the load of 10 kΩ was overlooked. Without it the output would follow the full 10 V.
+- **(D)** has the diode the wrong way round, and also no load.
+
+If the input had a peak of 20 V, the output without diode would be ±10 V. Then it would be clipped at a little above 5.7 V on the positive side and reach −10 V on the negative side.
+
+Such questions like to put a detail in the figure that makes the whole effect vanish. So always begin with "what happens without the diode?".
 
 ```remember
-**Clipper: always first the divider, then the diode.**
+First the **divider**, then compare with battery + 0.7 V.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2008-8', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18619,17 +18729,26 @@ pointing towards X in series with 10 kΩ. As printed, the 15 V cell has its long
 ', '**Answer: (B) 5 V.**
 
 ### The idea
-Which diode really conducts? The 15 V cell is drawn with its plus at the **bottom**: its diode is shut.
+With ideal diodes: **guess, calculate, check**. Take a diode as closed or open. Then test: a closed diode must carry current in the direction of its arrow. An open one must have the lower voltage at its arrow tail. If the test fails, the guess was wrong.
 
-### This question
-Only 10 V feeds X; two equal resistors: 5 V. Option **(B)**.
+First look at the batteries. The **long** line is plus. In the printed figure the 15 V cell has its long line below, at ground. So its upper end is at −15 V.
+
+### This question, step by step
+1. The 10 V source has plus above. It pushes current through the left diode into X. The diode conducts: $V_X = 10$ V.
+2. The right branch has −15 V at the tail of the diode. X is at 10 V. The diode is blocked.
+3. $V_o$ lies in the middle of two equal resistors from X to ground: $\dfrac{10}{2} = $ **5 V**, option **(B)**.
+
+### Check
+And if the 15 V cell were the other way round? Then $15\times\dfrac{20}{30} = 10$ V at X. Again 10 V! The answer stays 5 V.
 
 ### Why not the others
-- **(C) 7.5** X at 15 V. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 7.5** puts X directly at 15 V. This is the main trap. The 10 kΩ in this branch was forgotten.
+- **(D) 12.12** and **(A) 4** come from formulas that take both sources at the same time as conducting.
+
+When several sources feed one point through diodes, the strongest one wins, and the others are blocked. This is a "diode OR", as in devices with a battery and a mains adapter.
 
 ```remember
-**Long plate = plus. Look before you count.** (With the plus on top, X would be 10 V as well.)
+Long line = **plus**. The highest voltage at X wins.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2010-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18642,17 +18761,26 @@ pointing towards X in series with 10 kΩ. As printed, the 15 V cell has its long
 ', solution_md = '**Answer: (B) 5 V.**
 
 ### The idea
-Which diode really conducts? The 15 V cell is drawn with its plus at the **bottom**: its diode is shut.
+With ideal diodes: **guess, calculate, check**. Take a diode as closed or open. Then test: a closed diode must carry current in the direction of its arrow. An open one must have the lower voltage at its arrow tail. If the test fails, the guess was wrong.
 
-### This question
-Only 10 V feeds X; two equal resistors: 5 V. Option **(B)**.
+First look at the batteries. The **long** line is plus. In the printed figure the 15 V cell has its long line below, at ground. So its upper end is at −15 V.
+
+### This question, step by step
+1. The 10 V source has plus above. It pushes current through the left diode into X. The diode conducts: $V_X = 10$ V.
+2. The right branch has −15 V at the tail of the diode. X is at 10 V. The diode is blocked.
+3. $V_o$ lies in the middle of two equal resistors from X to ground: $\dfrac{10}{2} = $ **5 V**, option **(B)**.
+
+### Check
+And if the 15 V cell were the other way round? Then $15\times\dfrac{20}{30} = 10$ V at X. Again 10 V! The answer stays 5 V.
 
 ### Why not the others
-- **(C) 7.5** X at 15 V. The great trap.
-- **(A)**, **(D)** no.
+- **(C) 7.5** puts X directly at 15 V. This is the main trap. The 10 kΩ in this branch was forgotten.
+- **(D) 12.12** and **(A) 4** come from formulas that take both sources at the same time as conducting.
+
+When several sources feed one point through diodes, the strongest one wins, and the others are blocked. This is a "diode OR", as in devices with a battery and a mains adapter.
 
 ```remember
-**Long plate = plus. Look before you count.** (With the plus on top, X would be 10 V as well.)
+Long line = **plus**. The highest voltage at X wins.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2010-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18729,18 +18857,35 @@ $R_L$ in parallel.)
 ', '**Answer: (C) 300.**
 
 ### The idea
-Worst for the Zener: **no load**. Then it gets all the current.
+A **Zener diode** in breakdown holds its voltage, whatever current flows through it (within limits). The series resistor takes the rest of the input voltage. Its current is therefore given, and it splits between the Zener and the load.
+
+```formula
+$$I_s = \frac{V_{in} - V_Z}{R_s} = I_Z + I_L$$
+```
+
+- The Zener has the **most** current without load and at the highest input.
+- It has the **least** at full load and at the lowest input.
+
+"Considering all possible values of $R_L$": so also no load at all. That is the worst case for the Zener. Then it must swallow the whole current.
 
 ### This question, step by step
-1. Peak 20 V. Allowed: $\dfrac{0.25}{5} = 50$ mA
-2. $\dfrac{15}{0.05} = 300\ \Omega$. Option **(C)**.
+1. Source: rms $\dfrac{20}{\sqrt2}$, so the peak is 20 V. The capacitor holds this peak.
+2. The Zener may carry at most $\dfrac{0.25\ \text{W}}{5\ \text{V}} = 50$ mA.
+3. Without load: $\dfrac{20 - 5}{R_s} \le 50$ mA.
+4. $R_s \ge \dfrac{15}{0.05} = $ **300 Ω**, option **(C)**.
 
 ### Why not the others
-- **(D) 400** forgets the 5 V. The great trap.
-- **(A)**, **(B)** too much current.
+- **(D) 400** is $\dfrac{20}{0.05}$: the 5 V of the Zener were not taken off. This is the main trap.
+- **(A) 100** is $\dfrac{5}{0.05}$: the voltage of the Zener instead of that of the resistor.
+- **(B) 250** has no clear base.
+- With the rms value 14.1 V one would get 183 Ω. The Zener would burn.
+
+A larger $R_s$ is always safe for the Zener. But then less current is left for the load: with 300 Ω at most 50 mA. So one takes just the smallest value.
+
+The power of the resistor: $15\times0.05 = 0.75$ W. It needs a 1 W type.
 
 ```remember
-**Zener safe: no load, highest input.**
+Burning: **no load**, highest input. $R_s = \dfrac{V_{in} - V_Z}{I_{Zmax}}$.
 ```
 ', 'READY', 'NAT', 300, 300, 2, 'UNVERIFIED', 'gate-2014-s2-23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18754,18 +18899,35 @@ $R_L$ in parallel.)
 ', solution_md = '**Answer: (C) 300.**
 
 ### The idea
-Worst for the Zener: **no load**. Then it gets all the current.
+A **Zener diode** in breakdown holds its voltage, whatever current flows through it (within limits). The series resistor takes the rest of the input voltage. Its current is therefore given, and it splits between the Zener and the load.
+
+```formula
+$$I_s = \frac{V_{in} - V_Z}{R_s} = I_Z + I_L$$
+```
+
+- The Zener has the **most** current without load and at the highest input.
+- It has the **least** at full load and at the lowest input.
+
+"Considering all possible values of $R_L$": so also no load at all. That is the worst case for the Zener. Then it must swallow the whole current.
 
 ### This question, step by step
-1. Peak 20 V. Allowed: $\dfrac{0.25}{5} = 50$ mA
-2. $\dfrac{15}{0.05} = 300\ \Omega$. Option **(C)**.
+1. Source: rms $\dfrac{20}{\sqrt2}$, so the peak is 20 V. The capacitor holds this peak.
+2. The Zener may carry at most $\dfrac{0.25\ \text{W}}{5\ \text{V}} = 50$ mA.
+3. Without load: $\dfrac{20 - 5}{R_s} \le 50$ mA.
+4. $R_s \ge \dfrac{15}{0.05} = $ **300 Ω**, option **(C)**.
 
 ### Why not the others
-- **(D) 400** forgets the 5 V. The great trap.
-- **(A)**, **(B)** too much current.
+- **(D) 400** is $\dfrac{20}{0.05}$: the 5 V of the Zener were not taken off. This is the main trap.
+- **(A) 100** is $\dfrac{5}{0.05}$: the voltage of the Zener instead of that of the resistor.
+- **(B) 250** has no clear base.
+- With the rms value 14.1 V one would get 183 Ω. The Zener would burn.
+
+A larger $R_s$ is always safe for the Zener. But then less current is left for the load: with 300 Ω at most 50 mA. So one takes just the smallest value.
+
+The power of the resistor: $15\times0.05 = 0.75$ W. It needs a 1 W type.
 
 ```remember
-**Zener safe: no load, highest input.**
+Burning: **no load**, highest input. $R_s = \dfrac{V_{in} - V_Z}{I_{Zmax}}$.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 300, nat_max = 300, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -18859,17 +19021,25 @@ diode junction and the capacitor junction; the load $R$ is across both capacitor
 ', '**Answer: (C) 200.**
 
 ### The idea
-Each half wave fills its own capacitor to the peak. The load sees both in series.
+In this circuit each half-wave fills one of the two capacitors. The positive half charges the upper one to the peak, the negative half the lower one. The load sees both **in series**. This is a **voltage doubler**.
 
-### This question
-Large RC (8 periods): hardly any ripple: $2\cdot100 = 200$ V. Option **(C)**.
+### This question, step by step
+1. Peak of the input: 100 V.
+2. Each capacitor: 100 V. Both together: 200 V.
+3. Do they keep this voltage between the peaks? $\omega RC = 50$, so $RC = \dfrac{50}{314} = 0.16$ s. The period is 0.02 s, eight times shorter. So they lose only a little.
+4. Nearest value: **200 V**, option **(C)**.
 
 ### Why not the others
-- **(D) 63.6** a rectifier without capacitors. The great trap.
-- **(A)** one. **(B)** no.
+- **(D) 63.6** is $\dfrac{2\times100}{\pi}$: the average of a full-wave rectifier **without** capacitor. This is the main trap.
+- **(B) 31.8** is the half-wave rectifier without capacitor.
+- **(A) 100** is a normal rectifier with a capacitor.
+
+So the four options are four different circuits. The word "nearest" is honest: in reality it is some volts less.
+
+One can go on: with more diodes and capacitors in a chain one gets 4, 6, 8 times the peak. In this way high voltages are made in laboratories, up to a million volts.
 
 ```remember
-**Voltage doubler: 2 × peak. Each diode must bear 2 × peak too.**
+Two capacitors in series: **2 V_m**, if RC is much longer than the period.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-18', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -18883,17 +19053,25 @@ diode junction and the capacitor junction; the load $R$ is across both capacitor
 ', solution_md = '**Answer: (C) 200.**
 
 ### The idea
-Each half wave fills its own capacitor to the peak. The load sees both in series.
+In this circuit each half-wave fills one of the two capacitors. The positive half charges the upper one to the peak, the negative half the lower one. The load sees both **in series**. This is a **voltage doubler**.
 
-### This question
-Large RC (8 periods): hardly any ripple: $2\cdot100 = 200$ V. Option **(C)**.
+### This question, step by step
+1. Peak of the input: 100 V.
+2. Each capacitor: 100 V. Both together: 200 V.
+3. Do they keep this voltage between the peaks? $\omega RC = 50$, so $RC = \dfrac{50}{314} = 0.16$ s. The period is 0.02 s, eight times shorter. So they lose only a little.
+4. Nearest value: **200 V**, option **(C)**.
 
 ### Why not the others
-- **(D) 63.6** a rectifier without capacitors. The great trap.
-- **(A)** one. **(B)** no.
+- **(D) 63.6** is $\dfrac{2\times100}{\pi}$: the average of a full-wave rectifier **without** capacitor. This is the main trap.
+- **(B) 31.8** is the half-wave rectifier without capacitor.
+- **(A) 100** is a normal rectifier with a capacitor.
+
+So the four options are four different circuits. The word "nearest" is honest: in reality it is some volts less.
+
+One can go on: with more diodes and capacitors in a chain one gets 4, 6, 8 times the peak. In this way high voltages are made in laboratories, up to a million volts.
 
 ```remember
-**Voltage doubler: 2 × peak. Each diode must bear 2 × peak too.**
+Two capacitors in series: **2 V_m**, if RC is much longer than the period.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -19010,17 +19188,26 @@ worst-case peak-inverse voltage seen across any diode is ______ V. (Round off to
 ', '**Answer: (C) 390.32.**
 
 ### The idea
-Bridge: a shut diode sees the peak once. Worst case: mains 20% high.
+In a bridge always two diodes conduct and two are blocked. A blocked diode lies between a point at the peak of the voltage and a point that the conducting diodes connect with the other end. So it sees the **peak** of the input once.
 
-### This question
-$230\cdot1.2\cdot\sqrt2 = 390.3$ V. Option **(C)**.
+"Worst case" means: take the highest possible input.
+
+### This question, step by step
+1. Highest rms value: $230\times1.2 = 276$ V.
+2. Peak: $276\times1.4142 = $ **390.32 V**.
+3. This is the peak inverse voltage: option **(C)**.
 
 ### Why not the others
-- **(D) 780.64** twice: centre tap or half wave with capacitor. The great trap.
-- **(B)** without the 20%. **(A)** rms.
+- **(D) 780.64** is $2V_m$. This is the main trap. It belongs to a centre-tapped rectifier, or to a half-wave rectifier with a capacitor. There the capacitor holds the one side at $+V_m$ while the source goes to $-V_m$.
+- **(B) 325.27** forgets the +20%.
+- **(A) 276.00** forgets the root of 2.
+
+Why not $2V_m$ in a bridge with a capacitor? The diodes come in pairs. While two of them conduct, they bind the other two to the capacitor voltage. So each one gets only $V_m$.
+
+In practice one takes a diode for 600 V or more, since the grid also has short peaks.
 
 ```remember
-**Bridge 1 × peak, centre tap 2 × peak.**
+Bridge: **V_m**. Centre tap: **2 V_m**. Half-wave with C: 2 V_m.
 ```
 ', 'READY', 'NAT', 390, 391, 1, 'UNVERIFIED', 'gate-2021-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -19033,17 +19220,26 @@ worst-case peak-inverse voltage seen across any diode is ______ V. (Round off to
 ', solution_md = '**Answer: (C) 390.32.**
 
 ### The idea
-Bridge: a shut diode sees the peak once. Worst case: mains 20% high.
+In a bridge always two diodes conduct and two are blocked. A blocked diode lies between a point at the peak of the voltage and a point that the conducting diodes connect with the other end. So it sees the **peak** of the input once.
 
-### This question
-$230\cdot1.2\cdot\sqrt2 = 390.3$ V. Option **(C)**.
+"Worst case" means: take the highest possible input.
+
+### This question, step by step
+1. Highest rms value: $230\times1.2 = 276$ V.
+2. Peak: $276\times1.4142 = $ **390.32 V**.
+3. This is the peak inverse voltage: option **(C)**.
 
 ### Why not the others
-- **(D) 780.64** twice: centre tap or half wave with capacitor. The great trap.
-- **(B)** without the 20%. **(A)** rms.
+- **(D) 780.64** is $2V_m$. This is the main trap. It belongs to a centre-tapped rectifier, or to a half-wave rectifier with a capacitor. There the capacitor holds the one side at $+V_m$ while the source goes to $-V_m$.
+- **(B) 325.27** forgets the +20%.
+- **(A) 276.00** forgets the root of 2.
+
+Why not $2V_m$ in a bridge with a capacitor? The diodes come in pairs. While two of them conduct, they bind the other two to the capacitor voltage. So each one gets only $V_m$.
+
+In practice one takes a diode for 600 V or more, since the grid also has short peaks.
 
 ```remember
-**Bridge 1 × peak, centre tap 2 × peak.**
+Bridge: **V_m**. Centre tap: **2 V_m**. Half-wave with C: 2 V_m.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 390, nat_max = 391, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2021-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -19122,17 +19318,22 @@ the output; the − output terminal returns through $D_2$ (pointing towards the 
 ', '**Answer: (A) $V_{out} = V_{in}$ for $V_{in} > 0$.**
 
 ### The idea
-Both diodes stand in the same loop and point the same way round. So current one way only.
+Follow the current round the circle: plus of the input → $D_1$ → $R_1$ → $D_2$ → minus of the input. Both diodes point in the **same** direction of this circle. So they work together like a single diode.
 
-### This question
-Plus: both conduct, output = input. Minus: both shut: 0. Option **(A)**.
+### This question, step by step
+1. Positive input: the current can run round. Both diodes are closed. The output is $V_{in}$.
+2. Negative input: the current would have to go backwards through both. Nothing flows. The output is 0.
+3. So $V_{out} = V_{in}$ for $V_{in} > 0$: option **(A)**, a half-wave rectifier.
 
 ### Why not the others
-- **(D)** a full bridge would do that. The great trap.
-- **(B)**, **(C)** no.
+- **(D)** $V_{out} = -V_{in}$ for negative input would be the second half of a **full-wave** rectifier. This is the main trap: two diodes look like full-wave. But they lie in the same circle, one behind the other.
+- **(B)** has the wrong half.
+- **(C)** turns the voltage over. But a diode connects directly, it never changes the sign.
+
+Why would one use two? With real diodes the voltage drop is doubled, to 1.4 V, which is a disadvantage. But the load is separated from both input lines when the input is negative. For safety this is sometimes wanted.
 
 ```remember
-**Just a half-wave rectifier with two diodes.**
+Diodes one **behind** the other in one loop: like one diode.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2022-25', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -19145,17 +19346,22 @@ the output; the − output terminal returns through $D_2$ (pointing towards the 
 ', solution_md = '**Answer: (A) $V_{out} = V_{in}$ for $V_{in} > 0$.**
 
 ### The idea
-Both diodes stand in the same loop and point the same way round. So current one way only.
+Follow the current round the circle: plus of the input → $D_1$ → $R_1$ → $D_2$ → minus of the input. Both diodes point in the **same** direction of this circle. So they work together like a single diode.
 
-### This question
-Plus: both conduct, output = input. Minus: both shut: 0. Option **(A)**.
+### This question, step by step
+1. Positive input: the current can run round. Both diodes are closed. The output is $V_{in}$.
+2. Negative input: the current would have to go backwards through both. Nothing flows. The output is 0.
+3. So $V_{out} = V_{in}$ for $V_{in} > 0$: option **(A)**, a half-wave rectifier.
 
 ### Why not the others
-- **(D)** a full bridge would do that. The great trap.
-- **(B)**, **(C)** no.
+- **(D)** $V_{out} = -V_{in}$ for negative input would be the second half of a **full-wave** rectifier. This is the main trap: two diodes look like full-wave. But they lie in the same circle, one behind the other.
+- **(B)** has the wrong half.
+- **(C)** turns the voltage over. But a diode connects directly, it never changes the sign.
+
+Why would one use two? With real diodes the voltage drop is doubled, to 1.4 V, which is a disadvantage. But the load is separated from both input lines when the input is negative. For safety this is sometimes wanted.
 
 ```remember
-**Just a half-wave rectifier with two diodes.**
+Diodes one **behind** the other in one loop: like one diode.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-25', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -19225,17 +19431,35 @@ fed from 10 V through 5 kΩ and held at 5.4 V by the Zener.)
 ', '**Answer: (B) 48.0.**
 
 ### The idea
-The same current goes in and out. So the efficiency is just out ÷ in, in volts.
+In a **series regulator** a transistor stands between input and output. Its base is held by a Zener. The emitter follows, one $V_{BE}$ lower. The transistor must carry the full load current and swallow the voltage that is too much.
 
-### This question
-$5.4-0.6 = 4.8$; $\dfrac{4.8}{10} = 48\%$. Option **(B)**.
+```formula
+$V_{out} = V_Z - V_{BE}$, lost power $= (V_{in} - V_{out})\,I_L$
+```
+
+The small currents for Zener and base are neglected. Then the same current runs through input and output. So it cancels in the efficiency, and only the two voltages are left.
+
+```formula
+$$\eta = \frac{V_{out}I_L}{V_{in}I_L} = \frac{V_{out}}{V_{in}}$$
+```
+
+### This question, step by step
+1. Output: $5.4 - 0.6 = 4.8$ V.
+2. $\eta = \dfrac{4.8}{10} = $ **48.0%**, option **(B)**.
 
 ### Why not the others
-- **(C) 54** the Zener. **(D) 60** added. The great traps.
-- **(A)** no.
+- **(C) 54.0** takes the voltage of the Zener as the output. This is the main trap. The emitter lies 0.6 V below.
+- **(D) 60.0** adds the 0.6 V.
+- **(A) 4.8** is the voltage, not the efficiency in percent.
+
+The load current of 100 mA is not needed.
+
+Why "maximum possible"? Because all small currents are left out. In reality the 5 kΩ takes about 1 mA, and the efficiency is 47.5%.
+
+So more than half of the energy becomes heat, whatever good parts one uses. This is a law for all linear regulators. If the input were 6 V, the efficiency would be 80%. For large differences one takes a switching regulator. It reaches 90%.
 
 ```remember
-**That is why switching converters replaced it.**
+Linear regulator: never better than **V_out / V_in**.
 ```
 ', 'READY', 'NAT', 48, 48, 1, 'UNVERIFIED', 'gate-2026-33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -19250,17 +19474,35 @@ fed from 10 V through 5 kΩ and held at 5.4 V by the Zener.)
 ', solution_md = '**Answer: (B) 48.0.**
 
 ### The idea
-The same current goes in and out. So the efficiency is just out ÷ in, in volts.
+In a **series regulator** a transistor stands between input and output. Its base is held by a Zener. The emitter follows, one $V_{BE}$ lower. The transistor must carry the full load current and swallow the voltage that is too much.
 
-### This question
-$5.4-0.6 = 4.8$; $\dfrac{4.8}{10} = 48\%$. Option **(B)**.
+```formula
+$V_{out} = V_Z - V_{BE}$, lost power $= (V_{in} - V_{out})\,I_L$
+```
+
+The small currents for Zener and base are neglected. Then the same current runs through input and output. So it cancels in the efficiency, and only the two voltages are left.
+
+```formula
+$$\eta = \frac{V_{out}I_L}{V_{in}I_L} = \frac{V_{out}}{V_{in}}$$
+```
+
+### This question, step by step
+1. Output: $5.4 - 0.6 = 4.8$ V.
+2. $\eta = \dfrac{4.8}{10} = $ **48.0%**, option **(B)**.
 
 ### Why not the others
-- **(C) 54** the Zener. **(D) 60** added. The great traps.
-- **(A)** no.
+- **(C) 54.0** takes the voltage of the Zener as the output. This is the main trap. The emitter lies 0.6 V below.
+- **(D) 60.0** adds the 0.6 V.
+- **(A) 4.8** is the voltage, not the efficiency in percent.
+
+The load current of 100 mA is not needed.
+
+Why "maximum possible"? Because all small currents are left out. In reality the 5 kΩ takes about 1 mA, and the efficiency is 47.5%.
+
+So more than half of the energy becomes heat, whatever good parts one uses. This is a law for all linear regulators. If the input were 6 V, the efficiency would be 80%. For large differences one takes a switching regulator. It reaches 90%.
 
 ```remember
-**That is why switching converters replaced it.**
+Linear regulator: never better than **V_out / V_in**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 48, nat_max = 48, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2026-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

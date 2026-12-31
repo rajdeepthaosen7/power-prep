@@ -39692,17 +39692,33 @@ Option **(C)**.
 ', '**Answer: (C) 130.00.**
 
 ### The idea
-Droop: the frequency falls in a straight line with the load.
+A **governor with droop** lets the speed fall a little when the load rises. This is wanted: so several generators can share the load. All have the same frequency. Each gives as much more power as its own line tells for this frequency.
 
-### This question
-0.25 Hz ↔ 10 MW. From 50 to 49.25: 0.75 Hz ↔ 30 MW: $100+30 = 130$. Option **(C)**.
+```formula
+$$\Delta P = -\frac{\Delta f}{R}$$
+```
+
+A small R (flat line) means a **large** share.
+
+The line is straight. So equal steps of frequency mean equal steps of power.
+
+### This question, step by step
+1. From 50 to 49.75 Hz: 0.25 Hz for 10 MW.
+2. From 50 to 49.25 Hz: 0.75 Hz. That is three times as much: 30 MW.
+3. $100 + 30 = $ **130 MW**, option **(C)**.
 
 ### Why not the others
-- **(A) 120** counts from 49.75 but adds to 100. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 120** counts the 0.5 Hz from the second point (+20 MW), but adds them to the first 100. This is the main trap. From 49.75 on it would be $110 + 20 = 130$ ✓.
+- **(B) 125** and **(D) 150** come from a wrong slope.
+
+Slope of this generator: 40 MW for each hertz. The droop in percent cannot be told, because the rating is not given.
+
+Is 50 Hz the frequency at zero load? No. Here it is the frequency at 100 MW. The line goes on: at $50 + 2.5 = 52.5$ Hz the power would be zero.
+
+In reality the operator would soon raise the set point, so that the frequency comes back to 50 Hz. The whole line is then moved upwards. This is the second step of the control, the droop is only the first.
 
 ```remember
-**Always count from the same starting point.**
+Equal hertz, equal megawatts. Always count from the **same** point.
 ```
 ', 'READY', 'NAT', 130, 130, 1, 'UNVERIFIED', 'gate-2020-23', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -39710,17 +39726,33 @@ Droop: the frequency falls in a straight line with the load.
 ', solution_md = '**Answer: (C) 130.00.**
 
 ### The idea
-Droop: the frequency falls in a straight line with the load.
+A **governor with droop** lets the speed fall a little when the load rises. This is wanted: so several generators can share the load. All have the same frequency. Each gives as much more power as its own line tells for this frequency.
 
-### This question
-0.25 Hz ↔ 10 MW. From 50 to 49.25: 0.75 Hz ↔ 30 MW: $100+30 = 130$. Option **(C)**.
+```formula
+$$\Delta P = -\frac{\Delta f}{R}$$
+```
+
+A small R (flat line) means a **large** share.
+
+The line is straight. So equal steps of frequency mean equal steps of power.
+
+### This question, step by step
+1. From 50 to 49.75 Hz: 0.25 Hz for 10 MW.
+2. From 50 to 49.25 Hz: 0.75 Hz. That is three times as much: 30 MW.
+3. $100 + 30 = $ **130 MW**, option **(C)**.
 
 ### Why not the others
-- **(A) 120** counts from 49.75 but adds to 100. The great trap.
-- **(B)**, **(D)** no.
+- **(A) 120** counts the 0.5 Hz from the second point (+20 MW), but adds them to the first 100. This is the main trap. From 49.75 on it would be $110 + 20 = 130$ ✓.
+- **(B) 125** and **(D) 150** come from a wrong slope.
+
+Slope of this generator: 40 MW for each hertz. The droop in percent cannot be told, because the rating is not given.
+
+Is 50 Hz the frequency at zero load? No. Here it is the frequency at 100 MW. The line goes on: at $50 + 2.5 = 52.5$ Hz the power would be zero.
+
+In reality the operator would soon raise the set point, so that the frequency comes back to 50 Hz. The whole line is then moved upwards. This is the second step of the control, the droop is only the first.
 
 ```remember
-**Always count from the same starting point.**
+Equal hertz, equal megawatts. Always count from the **same** point.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 130, nat_max = 130, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-23', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -40412,20 +40444,31 @@ there is no fault), then it is seen that the generator undergoes a stable transi
 of the rotor angle $\delta$ shows the transient correctly?
 
 ![The system and four rotor-angle waveforms](fig:q-gate2015-s2-26)
-', '**Answer: (A) δ starts positive, rises at $t_1$ and oscillates about a higher positive value.**
+', '**Answer: (A).**
 
 ### The idea
-Two roads, one is closed. The same power must now go over one line: more reactance, so a **larger** angle.
+The generator hangs at the network like a weight at a rubber band. The rotor angle δ is the stretch of the band. Two lines are two bands side by side. If one is cut, the other must stretch more to carry the same weight.
 
-### This question
-Generator: δ positive. After the trip: a new, higher rest point; the rotor overshoots and swings about it. Option **(A)**.
+```formula
+$$P = \frac{EV}{X}\sin\delta$$
+```
+
+### This question, step by step
+1. The generator **gives** power. So δ is positive from the beginning. This removes (C) and (D).
+2. One line less: X becomes larger. For the same P the angle must be **larger**.
+3. The rotor cannot jump there. It speeds up, swings beyond the new place, comes back, and settles.
+4. So: start positive, rise, swing around a **higher** value: option **(A)**.
 
 ### Why not the others
-- **(B)** smaller angle: when a line is **added**. The great trap.
-- **(C)**, **(D)** negative: a motor.
+- **(B)** falling to a lower value would come from **adding** a line. This is the main trap.
+- **(C)** and **(D)** begin with a negative angle: that would be a motor.
+
+In the first moment after the cut the angle is still the old one, but the electrical power is already lower. The turbine goes on pushing. The difference speeds up the rotor. That is why the angle rises.
+
+"Stable" means: the swings die out. If the angle went too far, the machine would fall out of step.
 
 ```remember
-$P = \dfrac{EV}{X}\sin\delta$: **X up, δ up.**
+X larger → δ **larger**. It swings around the new value.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-26', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -40436,20 +40479,31 @@ there is no fault), then it is seen that the generator undergoes a stable transi
 of the rotor angle $\delta$ shows the transient correctly?
 
 ![The system and four rotor-angle waveforms](fig:q-gate2015-s2-26)
-', solution_md = '**Answer: (A) δ starts positive, rises at $t_1$ and oscillates about a higher positive value.**
+', solution_md = '**Answer: (A).**
 
 ### The idea
-Two roads, one is closed. The same power must now go over one line: more reactance, so a **larger** angle.
+The generator hangs at the network like a weight at a rubber band. The rotor angle δ is the stretch of the band. Two lines are two bands side by side. If one is cut, the other must stretch more to carry the same weight.
 
-### This question
-Generator: δ positive. After the trip: a new, higher rest point; the rotor overshoots and swings about it. Option **(A)**.
+```formula
+$$P = \frac{EV}{X}\sin\delta$$
+```
+
+### This question, step by step
+1. The generator **gives** power. So δ is positive from the beginning. This removes (C) and (D).
+2. One line less: X becomes larger. For the same P the angle must be **larger**.
+3. The rotor cannot jump there. It speeds up, swings beyond the new place, comes back, and settles.
+4. So: start positive, rise, swing around a **higher** value: option **(A)**.
 
 ### Why not the others
-- **(B)** smaller angle: when a line is **added**. The great trap.
-- **(C)**, **(D)** negative: a motor.
+- **(B)** falling to a lower value would come from **adding** a line. This is the main trap.
+- **(C)** and **(D)** begin with a negative angle: that would be a motor.
+
+In the first moment after the cut the angle is still the old one, but the electrical power is already lower. The turbine goes on pushing. The difference speeds up the rotor. That is why the angle rises.
+
+"Stable" means: the swings die out. If the angle went too far, the machine would fall out of step.
 
 ```remember
-$P = \dfrac{EV}{X}\sin\delta$: **X up, δ up.**
+X larger → δ **larger**. It swings around the new value.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-26', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

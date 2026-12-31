@@ -27859,18 +27859,25 @@ At $-180°$ the gain is 0.5, less than 1. So the danger has not been reached: th
 ', '**Answer: (C) 1.05.**
 
 ### The idea
-The delay costs phase, not size. So the crossing is where the integrator alone is 1: at $\omega = K$.
+The **phase margin** is the reserve of angle up to −180°, at the frequency where the size is just 1. A delay does not change the size, but it turns the angle by −ω (in radians, for one second).
 
 ### This question, step by step
-1. Phase there: $-90°-K$ (radian)
-2. Margin: $90°-K = 30°$: $K = 60° = 1.05$. Option **(C)**.
+1. Size: $\dfrac K\omega = 1$, so $\omega = K$.
+2. Angle there: $-\dfrac\pi2 - K$.
+3. Reserve: $\pi - \dfrac\pi2 - K = \dfrac\pi2 - K$. This shall be $30^\circ = \dfrac\pi6$.
+4. $K = \dfrac\pi2 - \dfrac\pi6 = \dfrac\pi3 = $ **1.05**, option **(C)**.
 
 ### Why not the others
-- **(A) 0.52** = 30° in radian. The great trap.
-- **(D) 1.57** margin 0. **(B)** 45°.
+- **(A) 0.52** is $\dfrac\pi6$, the margin itself. This is the main trap.
+- **(D) 1.57** is $\dfrac\pi2$: there the margin would be zero, the limit of stability.
+- **(B) 0.79** is $\dfrac\pi4$, for a margin of 45°.
+
+So all four options are a K with a certain margin. It is worth knowing: K = 1.57 is the limit. Larger margin, smaller K.
+
+Without the delay the margin of $\dfrac Ks$ would always be 90°, for each K. The delay makes even such a simple loop unstable, if one is too impatient. You know it from a shower with a long pipe: who turns too strongly gets burnt and frozen in turns.
 
 ```remember
-**Degrees and radians: $e^{-s}$ works in radian.** Largest stable K: 1.57.
+Delay T: phase loss **ω · T radians**.
 ```
 ', 'READY', 'NAT', 1.04, 1.06, 1, 'UNVERIFIED', 'gate-2017-1-22', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27878,18 +27885,25 @@ The delay costs phase, not size. So the crossing is where the integrator alone i
 ', solution_md = '**Answer: (C) 1.05.**
 
 ### The idea
-The delay costs phase, not size. So the crossing is where the integrator alone is 1: at $\omega = K$.
+The **phase margin** is the reserve of angle up to −180°, at the frequency where the size is just 1. A delay does not change the size, but it turns the angle by −ω (in radians, for one second).
 
 ### This question, step by step
-1. Phase there: $-90°-K$ (radian)
-2. Margin: $90°-K = 30°$: $K = 60° = 1.05$. Option **(C)**.
+1. Size: $\dfrac K\omega = 1$, so $\omega = K$.
+2. Angle there: $-\dfrac\pi2 - K$.
+3. Reserve: $\pi - \dfrac\pi2 - K = \dfrac\pi2 - K$. This shall be $30^\circ = \dfrac\pi6$.
+4. $K = \dfrac\pi2 - \dfrac\pi6 = \dfrac\pi3 = $ **1.05**, option **(C)**.
 
 ### Why not the others
-- **(A) 0.52** = 30° in radian. The great trap.
-- **(D) 1.57** margin 0. **(B)** 45°.
+- **(A) 0.52** is $\dfrac\pi6$, the margin itself. This is the main trap.
+- **(D) 1.57** is $\dfrac\pi2$: there the margin would be zero, the limit of stability.
+- **(B) 0.79** is $\dfrac\pi4$, for a margin of 45°.
+
+So all four options are a K with a certain margin. It is worth knowing: K = 1.57 is the limit. Larger margin, smaller K.
+
+Without the delay the margin of $\dfrac Ks$ would always be 90°, for each K. The delay makes even such a simple loop unstable, if one is too impatient. You know it from a shower with a long pipe: who turns too strongly gets burnt and frozen in turns.
 
 ```remember
-**Degrees and radians: $e^{-s}$ works in radian.** Largest stable K: 1.57.
+Delay T: phase loss **ω · T radians**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 1.04, nat_max = 1.06, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2017-1-22', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27919,18 +27933,26 @@ The delay costs phase, not size. So the crossing is where the integrator alone i
 ', '**Answer: (A) $(-0.5, j0)$.**
 
 ### The idea
-Negative real axis = phase −180°. The integrator already gives −90°. The delay must bring the other 90°.
+The negative real axis means: the angle is −180°. So first find the frequency with this angle. Then calculate the size there.
+
+Two parts turn the angle: the integrator $\dfrac1s$ always by −90°, the delay $e^{-0.25s}$ by $-0.25\,\omega$ (radians).
 
 ### This question, step by step
-1. $0.25\omega = \dfrac\pi2\Rightarrow\omega = 2\pi$
-2. Size: $\dfrac{\pi}{2\pi} = 0.5$. Option **(A)**.
+1. $-\dfrac\pi2 - 0.25\,\omega = -\pi$.
+2. $0.25\,\omega = \dfrac\pi2$, so $\omega = 2\pi$.
+3. Size: the delay does not change it. $\dfrac{\pi}{\omega} = \dfrac{\pi}{2\pi} = 0.5$.
+4. The point is **(−0.5, j0)**, option **(A)**.
 
 ### Why not the others
-- 0.25 (the delay alone making 180°) would be the great trap.
-- **(C)**, **(D)** beyond −1: would be unstable. **(B)** no.
+- Forgetting the −90° of the integrator gives $\omega = 4\pi$ and −0.25. This is the main trap (not offered).
+- **(B)**, **(C)**, **(D)** come from other mistakes with the angle. For (C) and (D) the loop would even be unstable.
+
+What do we learn from −0.5? The gain could be doubled before the loop becomes unstable. Gain margin 2, that is 6 dB.
+
+The plot crosses the axis infinitely often, since the delay turns further and further. The next crossing is at $-0.1$ ($\omega = 10\pi$). Only the first, the largest, is important.
 
 ```remember
-**The delay turns, but does not weaken.** Gain margin: $\dfrac1{0.5} = 2$ (6 dB).
+Angle −180° → ω → size. Delay: **radians**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-14', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27938,18 +27960,26 @@ Negative real axis = phase −180°. The integrator already gives −90°. The d
 ', solution_md = '**Answer: (A) $(-0.5, j0)$.**
 
 ### The idea
-Negative real axis = phase −180°. The integrator already gives −90°. The delay must bring the other 90°.
+The negative real axis means: the angle is −180°. So first find the frequency with this angle. Then calculate the size there.
+
+Two parts turn the angle: the integrator $\dfrac1s$ always by −90°, the delay $e^{-0.25s}$ by $-0.25\,\omega$ (radians).
 
 ### This question, step by step
-1. $0.25\omega = \dfrac\pi2\Rightarrow\omega = 2\pi$
-2. Size: $\dfrac{\pi}{2\pi} = 0.5$. Option **(A)**.
+1. $-\dfrac\pi2 - 0.25\,\omega = -\pi$.
+2. $0.25\,\omega = \dfrac\pi2$, so $\omega = 2\pi$.
+3. Size: the delay does not change it. $\dfrac{\pi}{\omega} = \dfrac{\pi}{2\pi} = 0.5$.
+4. The point is **(−0.5, j0)**, option **(A)**.
 
 ### Why not the others
-- 0.25 (the delay alone making 180°) would be the great trap.
-- **(C)**, **(D)** beyond −1: would be unstable. **(B)** no.
+- Forgetting the −90° of the integrator gives $\omega = 4\pi$ and −0.25. This is the main trap (not offered).
+- **(B)**, **(C)**, **(D)** come from other mistakes with the angle. For (C) and (D) the loop would even be unstable.
+
+What do we learn from −0.5? The gain could be doubled before the loop becomes unstable. Gain margin 2, that is 6 dB.
+
+The plot crosses the axis infinitely often, since the delay turns further and further. The next crossing is at $-0.1$ ($\omega = 10\pi$). Only the first, the largest, is important.
 
 ```remember
-**The delay turns, but does not weaken.** Gain margin: $\dfrac1{0.5} = 2$ (6 dB).
+Angle −180° → ω → size. Delay: **radians**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -27980,17 +28010,30 @@ Negative real axis = phase −180°. The integrator already gives −90°. The d
 ', '**Answer: (C) 2.**
 
 ### The idea
-Bad closed poles = bad open poles + clockwise turns.
+The point −1 is the critical point: there the signal comes back with full size and turned over, so it feeds itself for ever. **Nyquist** counts how the plot goes round this point.
 
-### This question
-Open: one ($s = b$). Turns: one clockwise. $1+1 = 2$. Option **(C)**.
+```formula
+$$Z = P + N$$
+```
+
+Z: unstable poles of the closed loop, P: those of the open loop, N: clockwise turns around −1.
+
+### This question, step by step
+1. Poles of the open loop: $-a$, $+b$, $-c$. One of them, $+b$, lies in the right half. So P = 1.
+2. The plot of $1 + G$ goes once clockwise round the origin. (This is the same as G going round −1.) N = 1.
+3. $Z = P + N = 1 + 1 = $ **2**, option **(C)**.
 
 ### Why not the others
-- **(B) 1** forgets the open-loop pole. The great trap.
-- **(A) 0** counts the turn as anticlockwise (that would save it). **(D)** no.
+- **(B) 1** forgets the unstable pole of the open loop. This is the main trap: one counts only the turns.
+- **(A) 0** subtracts: $1 - 1$. That would be right for one turn **anticlockwise**.
+- **(D) 3** has no base.
+
+So how could this system become stable? P = 1 needs one turn in the anticlockwise direction. An unstable plant needs a certain least gain, so that its controller can hold it. Like balancing a stick on the hand: doing nothing is not enough.
+
+Watch the plane: for $1 + G$ the critical point is the **origin**. For G it is −1. The picture is the same, only shifted by 1.
 
 ```remember
-$Z = P+N$ (N clockwise). $1+G$ round 0 = $G$ round −1.
+Clockwise counts **plus**: Z = P + N.
 ```
 ', 'READY', 'NAT', 2, 2, 1, 'UNVERIFIED', 'gate-2020-24', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -27998,17 +28041,30 @@ $Z = P+N$ (N clockwise). $1+G$ round 0 = $G$ round −1.
 ', solution_md = '**Answer: (C) 2.**
 
 ### The idea
-Bad closed poles = bad open poles + clockwise turns.
+The point −1 is the critical point: there the signal comes back with full size and turned over, so it feeds itself for ever. **Nyquist** counts how the plot goes round this point.
 
-### This question
-Open: one ($s = b$). Turns: one clockwise. $1+1 = 2$. Option **(C)**.
+```formula
+$$Z = P + N$$
+```
+
+Z: unstable poles of the closed loop, P: those of the open loop, N: clockwise turns around −1.
+
+### This question, step by step
+1. Poles of the open loop: $-a$, $+b$, $-c$. One of them, $+b$, lies in the right half. So P = 1.
+2. The plot of $1 + G$ goes once clockwise round the origin. (This is the same as G going round −1.) N = 1.
+3. $Z = P + N = 1 + 1 = $ **2**, option **(C)**.
 
 ### Why not the others
-- **(B) 1** forgets the open-loop pole. The great trap.
-- **(A) 0** counts the turn as anticlockwise (that would save it). **(D)** no.
+- **(B) 1** forgets the unstable pole of the open loop. This is the main trap: one counts only the turns.
+- **(A) 0** subtracts: $1 - 1$. That would be right for one turn **anticlockwise**.
+- **(D) 3** has no base.
+
+So how could this system become stable? P = 1 needs one turn in the anticlockwise direction. An unstable plant needs a certain least gain, so that its controller can hold it. Like balancing a stick on the hand: doing nothing is not enough.
+
+Watch the plane: for $1 + G$ the critical point is the **origin**. For G it is −1. The picture is the same, only shifted by 1.
 
 ```remember
-$Z = P+N$ (N clockwise). $1+G$ round 0 = $G$ round −1.
+Clockwise counts **plus**: Z = P + N.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 2, nat_max = 2, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2020-24', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28038,17 +28094,27 @@ $Z = P+N$ (N clockwise). $1+G$ round 0 = $G$ round −1.
 ', '**Answer: (A) The system is always stable.**
 
 ### The idea
-Trouble needs $GH = -1$. If its size is always below 1, it never gets there. A whisper that gets weaker on each round cannot build up.
+The poles of the closed loop are the points where $1 + GH = 0$. There $GH = -1$, so its size is exactly 1.
 
-### This question
-**Small gain theorem**: option **(A)**.
+If the size is always below 1, this can never happen.
+
+### This question, step by step
+1. An unstable pole would be a point s in the right half with $G(s)H(s) = -1$.
+2. The question says $|GH| < 1$.
+3. So there is no such point. The system is **always stable**: option **(A)** (official key).
+
+### Check
+With Nyquist: the whole plot stays inside a circle of radius 1. It never reaches −1 and cannot go round it ✓.
 
 ### Why not the others
-- **(D)**, **(C)** want to know more. The trap: but a size below 1 everywhere already excludes poles on the right.
-- **(B)** zeros do not matter.
+- **(C)** is the main trap, and it sounds more careful: "if the poles of GH lie in the left half". But near a pole the size becomes infinite. So if $|GH| < 1$ holds in the whole right half, no pole can be there. The condition of (C) is already contained. (If the condition were meant only for the jω axis, (C) would be the right one. The key takes the first reading.)
+- **(B)** zeros of GH do not matter for this.
+- **(D)** gives up too early.
+
+This idea is called the **small gain** theorem: a loop that always weakens cannot swing up. A microphone in front of a quiet loudspeaker does not whistle.
 
 ```remember
-**Loop gain below 1 everywhere → stable, whatever the phase.** Safe, but weak control.
+$|GH| < 1$ everywhere: the loop **cannot** swing.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'OFFICIAL_KEY', 'gate-2014-s3-18', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28056,17 +28122,27 @@ Trouble needs $GH = -1$. If its size is always below 1, it never gets there. A w
 ', solution_md = '**Answer: (A) The system is always stable.**
 
 ### The idea
-Trouble needs $GH = -1$. If its size is always below 1, it never gets there. A whisper that gets weaker on each round cannot build up.
+The poles of the closed loop are the points where $1 + GH = 0$. There $GH = -1$, so its size is exactly 1.
 
-### This question
-**Small gain theorem**: option **(A)**.
+If the size is always below 1, this can never happen.
+
+### This question, step by step
+1. An unstable pole would be a point s in the right half with $G(s)H(s) = -1$.
+2. The question says $|GH| < 1$.
+3. So there is no such point. The system is **always stable**: option **(A)** (official key).
+
+### Check
+With Nyquist: the whole plot stays inside a circle of radius 1. It never reaches −1 and cannot go round it ✓.
 
 ### Why not the others
-- **(D)**, **(C)** want to know more. The trap: but a size below 1 everywhere already excludes poles on the right.
-- **(B)** zeros do not matter.
+- **(C)** is the main trap, and it sounds more careful: "if the poles of GH lie in the left half". But near a pole the size becomes infinite. So if $|GH| < 1$ holds in the whole right half, no pole can be there. The condition of (C) is already contained. (If the condition were meant only for the jω axis, (C) would be the right one. The key takes the first reading.)
+- **(B)** zeros of GH do not matter for this.
+- **(D)** gives up too early.
+
+This idea is called the **small gain** theorem: a loop that always weakens cannot swing up. A microphone in front of a quiet loudspeaker does not whistle.
 
 ```remember
-**Loop gain below 1 everywhere → stable, whatever the phase.** Safe, but weak control.
+$|GH| < 1$ everywhere: the loop **cannot** swing.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2014-s3-18', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28096,17 +28172,22 @@ Trouble needs $GH = -1$. If its size is always below 1, it never gets there. A w
 ', '**Answer: (C) $G(s)H(s) = 3$.**
 
 ### The idea
-On the infinite arc $s$ is huge. The 5 and the −1 do not matter any more.
+The Nyquist path goes up the whole imaginary axis and then back in an infinitely large half circle through the right half. On this large half circle s is infinite. So ask: what is GH for infinite s?
 
-### This question
-$\dfrac{3s}{s} = 3$. Option **(C)**.
+### This question, step by step
+1. $\dfrac{3s + 5}{s - 1}$: for very large s only the highest powers count.
+2. $\dfrac{3s}{s} = 3$.
+3. The whole half circle becomes a single point at **3**, option **(C)**.
 
 ### Why not the others
-- **(D) −5** the value at $s = 0$. The great trap.
-- **(B) 0** right only if the bottom has the higher power. **(A)** if the top has.
+- **(D) −5** is the value at **s = 0**. This is the main trap.
+- **(B) 0** is right for most systems, where the denominator has a higher degree. One has learnt "the big circle goes to the origin". But here both degrees are equal.
+- **(A) ∞** would need a higher degree above.
+
+What about the stability of this loop? P = 1 (pole at +1). $1 + GH = \dfrac{4s + 4}{s - 1}$. The closed pole is at −1: stable. So the plot must go once anticlockwise round −1. It is a circle between −5 and 3, and −1 lies in its middle ✓.
 
 ```remember
-**Same degree above and below: ratio of the first numbers.**
+Large circle: ratio of the **highest powers**. Lower degree above: 0.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-13', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28114,17 +28195,22 @@ $\dfrac{3s}{s} = 3$. Option **(C)**.
 ', solution_md = '**Answer: (C) $G(s)H(s) = 3$.**
 
 ### The idea
-On the infinite arc $s$ is huge. The 5 and the −1 do not matter any more.
+The Nyquist path goes up the whole imaginary axis and then back in an infinitely large half circle through the right half. On this large half circle s is infinite. So ask: what is GH for infinite s?
 
-### This question
-$\dfrac{3s}{s} = 3$. Option **(C)**.
+### This question, step by step
+1. $\dfrac{3s + 5}{s - 1}$: for very large s only the highest powers count.
+2. $\dfrac{3s}{s} = 3$.
+3. The whole half circle becomes a single point at **3**, option **(C)**.
 
 ### Why not the others
-- **(D) −5** the value at $s = 0$. The great trap.
-- **(B) 0** right only if the bottom has the higher power. **(A)** if the top has.
+- **(D) −5** is the value at **s = 0**. This is the main trap.
+- **(B) 0** is right for most systems, where the denominator has a higher degree. One has learnt "the big circle goes to the origin". But here both degrees are equal.
+- **(A) ∞** would need a higher degree above.
+
+What about the stability of this loop? P = 1 (pole at +1). $1 + GH = \dfrac{4s + 4}{s - 1}$. The closed pole is at −1: stable. So the plot must go once anticlockwise round −1. It is a circle between −5 and 3, and −1 lies in its middle ✓.
 
 ```remember
-**Same degree above and below: ratio of the first numbers.**
+Large circle: ratio of the **highest powers**. Lower degree above: 0.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-13', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28154,17 +28240,31 @@ $\dfrac{3s}{s} = 3$. Option **(C)**.
 ', '**Answer: (C) unstable.**
 
 ### The idea
-Seen from the origin, the curve crosses the negative axis **beyond** −1. So it goes round the critical point. For an open-loop stable system that is the end.
+The point −1 is the critical point: there the signal comes back with full size and turned over, so it feeds itself for ever. **Nyquist** counts how the plot goes round this point.
 
-### This question
-$1.42>1$: unstable. Option **(C)**.
+```formula
+$$Z = P + N$$
+```
+
+Z: unstable poles of the closed loop, P: those of the open loop, N: clockwise turns around −1.
+
+### This question, step by step
+1. The open loop is stable: P = 0.
+2. The plot crosses the negative real axis at −1.42. That is **beyond** −1. So −1 lies inside the curve.
+3. The full plot (with the mirror half for negative ω) goes round −1.
+4. $Z = N \ne 0$: the closed loop is **unstable**, option **(C)**.
 
 ### Why not the others
-- **(D)** *one pole*: a real system gives them in pairs here: the mirror half also goes round: two. The great trap.
-- **(A)** stable would be inside. **(B)** exactly at −1.
+- **(D)** "with one pole in the right half" is the main trap. For ω from −∞ to +∞ there are **two** halves. Each adds. So there are two unstable poles, a pair. "Moving clockwise" with one crossing for positive ω means N = 2.
+- **(B)** would need the plot to go exactly through −1.
+- **(A)** forgets everything.
+
+In words: at this frequency the signal comes back turned over and 1.42 times as large. So each round makes it larger.
+
+By how much must the gain be reduced? By more than 1.42, to below 70%. The gain margin is $\dfrac{1}{1.42} = 0.7$, that is −3 dB. Negative means unstable.
 
 ```remember
-**Gain margin $\dfrac{1}{1.42} = 0.7$:** the gain would have to be lowered to 70%.
+Crossing left of −1 (open loop stable): **unstable**, with a pair of poles.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2009-17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28172,17 +28272,31 @@ $1.42>1$: unstable. Option **(C)**.
 ', solution_md = '**Answer: (C) unstable.**
 
 ### The idea
-Seen from the origin, the curve crosses the negative axis **beyond** −1. So it goes round the critical point. For an open-loop stable system that is the end.
+The point −1 is the critical point: there the signal comes back with full size and turned over, so it feeds itself for ever. **Nyquist** counts how the plot goes round this point.
 
-### This question
-$1.42>1$: unstable. Option **(C)**.
+```formula
+$$Z = P + N$$
+```
+
+Z: unstable poles of the closed loop, P: those of the open loop, N: clockwise turns around −1.
+
+### This question, step by step
+1. The open loop is stable: P = 0.
+2. The plot crosses the negative real axis at −1.42. That is **beyond** −1. So −1 lies inside the curve.
+3. The full plot (with the mirror half for negative ω) goes round −1.
+4. $Z = N \ne 0$: the closed loop is **unstable**, option **(C)**.
 
 ### Why not the others
-- **(D)** *one pole*: a real system gives them in pairs here: the mirror half also goes round: two. The great trap.
-- **(A)** stable would be inside. **(B)** exactly at −1.
+- **(D)** "with one pole in the right half" is the main trap. For ω from −∞ to +∞ there are **two** halves. Each adds. So there are two unstable poles, a pair. "Moving clockwise" with one crossing for positive ω means N = 2.
+- **(B)** would need the plot to go exactly through −1.
+- **(A)** forgets everything.
+
+In words: at this frequency the signal comes back turned over and 1.42 times as large. So each round makes it larger.
+
+By how much must the gain be reduced? By more than 1.42, to below 70%. The gain margin is $\dfrac{1}{1.42} = 0.7$, that is −3 dB. Negative means unstable.
 
 ```remember
-**Gain margin $\dfrac{1}{1.42} = 0.7$:** the gain would have to be lowered to 70%.
+Crossing left of −1 (open loop stable): **unstable**, with a pair of poles.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2009-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28319,17 +28433,31 @@ transfer functions best describes the plant?
 ', '**Answer: (D) $\dfrac{s+1000}{10(s+10)}$.**
 
 ### The idea
-Flat at both ends: no bare $s$. Falls in the middle: first the pole, then the zero. Then check the heights: +20 dB = 10, −20 dB = 0.1.
+Read a Bode magnitude plot from left to right:
 
-### This question
-Low: $\dfrac{1000}{100} = 10$ ✓. High: $\dfrac1{10}$ ✓. Option **(D)**.
+- The slope at the beginning tells the integrators: −20 dB per decade for each $\frac1s$.
+- At a corner **down** (20 steeper): a pole.
+- At a corner **up** (20 flatter): a zero.
+- One known height gives the gain.
+
+This plot is flat at both ends: +20 dB on the left, −20 dB on the right. In between it falls. So first a pole (down), later a zero (flat again).
+
+### This question, step by step
+1. Flat at the left end: no $\dfrac1s$. (B) and (C) fall.
+2. +20 dB = a factor of 10 for small s. −20 dB = 0.1 for large s.
+3. (D): small s: $\dfrac{1000}{10\times10} = 10$ ✓. Large s: $\dfrac{1}{10} = 0.1$ ✓.
+4. Option **(D)**.
 
 ### Why not the others
-- **(A)** zero first: would rise. The great trap.
-- **(B)**, **(C)** bare $s$: never flat at the left.
+- **(A)**: small s: $\dfrac{1000\times10}{1000} = 10$ ✓. Large s: 1000 = +60 dB. It **rises**. This is the main trap, since its left end is right.
+- **(B)** and **(C)** go to infinity on the left.
+
+The axis is in hertz, the corners in the formula are in rad/s. $10$ rad/s = 1.6 Hz, $1000$ rad/s = 160 Hz. In the picture one reads "about 1 Hz and some hundred". So do not try to read the corners exactly. The two ends are safer.
+
+A pole before the zero: this is a **lag** network.
 
 ```remember
-**Two quick looks: $s = 0$ and $s = \infty$.** The rest one need not know.
+Test the options at **s → 0 and s → ∞**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s1-34', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28343,17 +28471,31 @@ transfer functions best describes the plant?
 ', solution_md = '**Answer: (D) $\dfrac{s+1000}{10(s+10)}$.**
 
 ### The idea
-Flat at both ends: no bare $s$. Falls in the middle: first the pole, then the zero. Then check the heights: +20 dB = 10, −20 dB = 0.1.
+Read a Bode magnitude plot from left to right:
 
-### This question
-Low: $\dfrac{1000}{100} = 10$ ✓. High: $\dfrac1{10}$ ✓. Option **(D)**.
+- The slope at the beginning tells the integrators: −20 dB per decade for each $\frac1s$.
+- At a corner **down** (20 steeper): a pole.
+- At a corner **up** (20 flatter): a zero.
+- One known height gives the gain.
+
+This plot is flat at both ends: +20 dB on the left, −20 dB on the right. In between it falls. So first a pole (down), later a zero (flat again).
+
+### This question, step by step
+1. Flat at the left end: no $\dfrac1s$. (B) and (C) fall.
+2. +20 dB = a factor of 10 for small s. −20 dB = 0.1 for large s.
+3. (D): small s: $\dfrac{1000}{10\times10} = 10$ ✓. Large s: $\dfrac{1}{10} = 0.1$ ✓.
+4. Option **(D)**.
 
 ### Why not the others
-- **(A)** zero first: would rise. The great trap.
-- **(B)**, **(C)** bare $s$: never flat at the left.
+- **(A)**: small s: $\dfrac{1000\times10}{1000} = 10$ ✓. Large s: 1000 = +60 dB. It **rises**. This is the main trap, since its left end is right.
+- **(B)** and **(C)** go to infinity on the left.
+
+The axis is in hertz, the corners in the formula are in rad/s. $10$ rad/s = 1.6 Hz, $1000$ rad/s = 160 Hz. In the picture one reads "about 1 Hz and some hundred". So do not try to read the corners exactly. The two ends are safer.
+
+A pole before the zero: this is a **lag** network.
 
 ```remember
-**Two quick looks: $s = 0$ and $s = \infty$.** The rest one need not know.
+Test the options at **s → 0 and s → ∞**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-34', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28393,17 +28535,27 @@ Nyquist plot of the product of $G_1(s)$ and $G_2(s)$ is
 ', '**Answer: (B) A single point at $+1$ on the real axis.**
 
 ### The idea
-Read each curve as an old friend. Coming from $-j\infty$ into 0: $\dfrac1s$. From 0 up to $+j\infty$: $s$. Their product: 1.
+Read each plot like a sentence: where is it, and what happens with its size when ω grows?
 
-### This question
-At every frequency 1: a single point. Option **(B)**.
+- $G_1$: on the negative imaginary axis (−90°), from infinity to zero. That is $\dfrac1s$, an integrator.
+- $G_2$: on the positive imaginary axis (+90°), from zero to infinity. That is $s$, a differentiator.
+
+### This question, step by step
+1. Product: $\dfrac1s\times s = 1$.
+2. For each ω: size 1, angle $-90^\circ + 90^\circ = 0^\circ$.
+3. The whole plot is a single **point at +1**: option **(B)**.
 
 ### Why not the others
-- **(C) origin**: thinks ∞ times 0 is 0. The great trap.
-- **(A)**, **(D)** a line: would need changing size.
+- **(C)** the origin is the main trap: "they cancel, so zero". The angles cancel to 0°, but the sizes multiply to **1**.
+- **(D)** puts the two plots side by side. That would be a drawing of both, not the product.
+- **(A)** would need the phase of 180°.
+
+Integrating and then differentiating brings back the original signal. So of course nothing changes.
+
+For products always: sizes **multiply**, angles **add**. On a Bode plot, with its logarithms, both add. That is why it is so convenient.
 
 ```remember
-**Product: sizes multiply, angles add:** $-90+90 = 0°$.
+$\dfrac1s$: from −j∞ to 0. $s$: from 0 to +j∞.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-35', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28419,17 +28571,27 @@ Nyquist plot of the product of $G_1(s)$ and $G_2(s)$ is
 ', solution_md = '**Answer: (B) A single point at $+1$ on the real axis.**
 
 ### The idea
-Read each curve as an old friend. Coming from $-j\infty$ into 0: $\dfrac1s$. From 0 up to $+j\infty$: $s$. Their product: 1.
+Read each plot like a sentence: where is it, and what happens with its size when ω grows?
 
-### This question
-At every frequency 1: a single point. Option **(B)**.
+- $G_1$: on the negative imaginary axis (−90°), from infinity to zero. That is $\dfrac1s$, an integrator.
+- $G_2$: on the positive imaginary axis (+90°), from zero to infinity. That is $s$, a differentiator.
+
+### This question, step by step
+1. Product: $\dfrac1s\times s = 1$.
+2. For each ω: size 1, angle $-90^\circ + 90^\circ = 0^\circ$.
+3. The whole plot is a single **point at +1**: option **(B)**.
 
 ### Why not the others
-- **(C) origin**: thinks ∞ times 0 is 0. The great trap.
-- **(A)**, **(D)** a line: would need changing size.
+- **(C)** the origin is the main trap: "they cancel, so zero". The angles cancel to 0°, but the sizes multiply to **1**.
+- **(D)** puts the two plots side by side. That would be a drawing of both, not the product.
+- **(A)** would need the phase of 180°.
+
+Integrating and then differentiating brings back the original signal. So of course nothing changes.
+
+For products always: sizes **multiply**, angles **add**. On a Bode plot, with its logarithms, both add. That is why it is so convenient.
 
 ```remember
-**Product: sizes multiply, angles add:** $-90+90 = 0°$.
+$\dfrac1s$: from −j∞ to 0. $s$: from 0 to +j∞.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-35', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -28644,18 +28806,30 @@ shown. Its transfer function is
 ', '**Answer: (B) $\dfrac{1000(s+5)}{s^2(s+2)(s+25)}$.**
 
 ### The idea
-Read from left to right. Starting slope: number of integrators. Steeper: pole. Gentler: zero. The height gives the gain.
+Read a Bode magnitude plot from left to right:
+
+- The slope at the beginning tells the integrators: −20 dB per decade for each $\frac1s$.
+- At a corner **down** (20 steeper): a pole.
+- At a corner **up** (20 flatter): a zero.
+- One known height gives the gain.
 
 ### This question, step by step
-1. −40 at the start: $s^2$ below: A, C out
-2. Low down: $G\approx\dfrac{5K}{50s^2} = \dfrac{K}{10s^2}$
-3. At 0.1: $10K$; 80 dB = 10 000: $K = 1000$. Option **(B)**.
+1. Beginning: −40 dB per decade. So $s^2$ below. (A) and (C) fall.
+2. At 2 steeper: pole. At 5 flatter: zero. At 25 steeper: pole. $\dfrac{K(s + 5)}{s^2(s + 2)(s + 25)}$.
+3. Gain: at ω = 0.1 all brackets have their low value: $\dfrac{5K}{s^2\times2\times25} = \dfrac{K}{10\,\omega^2} = 10K$.
+4. 80 dB is a factor of $10^4$. So $K = $ **1000**, option **(B)**.
 
 ### Why not the others
-**(D) 80** writes the decibels in. The great trap.
+- **(D)** puts the number 80 directly as K. This is the main trap. Decibels must be changed into a factor: $10^{80/20}$. And the 80 dB hold at 0.1, not at 1.
+- **(A)** and **(C)** have only one s below. Their slope at the beginning would be −20.
+
+### Check
+At ω = 1 the first line has gone down by 40 dB: 40 dB = 100. Formula: $\dfrac{1000}{10\times1} = 100$ ✓.
+
+When only one point is given at low frequency, use only the low values of the brackets. No exact calculation is needed.
 
 ```remember
-**First ask how many s, then the height.** Far below the corners each bracket is just its number.
+Order: **slope at the start, corners, then the gain**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2009-19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -28669,18 +28843,30 @@ shown. Its transfer function is
 ', solution_md = '**Answer: (B) $\dfrac{1000(s+5)}{s^2(s+2)(s+25)}$.**
 
 ### The idea
-Read from left to right. Starting slope: number of integrators. Steeper: pole. Gentler: zero. The height gives the gain.
+Read a Bode magnitude plot from left to right:
+
+- The slope at the beginning tells the integrators: −20 dB per decade for each $\frac1s$.
+- At a corner **down** (20 steeper): a pole.
+- At a corner **up** (20 flatter): a zero.
+- One known height gives the gain.
 
 ### This question, step by step
-1. −40 at the start: $s^2$ below: A, C out
-2. Low down: $G\approx\dfrac{5K}{50s^2} = \dfrac{K}{10s^2}$
-3. At 0.1: $10K$; 80 dB = 10 000: $K = 1000$. Option **(B)**.
+1. Beginning: −40 dB per decade. So $s^2$ below. (A) and (C) fall.
+2. At 2 steeper: pole. At 5 flatter: zero. At 25 steeper: pole. $\dfrac{K(s + 5)}{s^2(s + 2)(s + 25)}$.
+3. Gain: at ω = 0.1 all brackets have their low value: $\dfrac{5K}{s^2\times2\times25} = \dfrac{K}{10\,\omega^2} = 10K$.
+4. 80 dB is a factor of $10^4$. So $K = $ **1000**, option **(B)**.
 
 ### Why not the others
-**(D) 80** writes the decibels in. The great trap.
+- **(D)** puts the number 80 directly as K. This is the main trap. Decibels must be changed into a factor: $10^{80/20}$. And the 80 dB hold at 0.1, not at 1.
+- **(A)** and **(C)** have only one s below. Their slope at the beginning would be −20.
+
+### Check
+At ω = 1 the first line has gone down by 40 dB: 40 dB = 100. Formula: $\dfrac{1000}{10\times1} = 100$ ✓.
+
+When only one point is given at low frequency, use only the low values of the brackets. No exact calculation is needed.
 
 ```remember
-**First ask how many s, then the height.** Far below the corners each bracket is just its number.
+Order: **slope at the start, corners, then the gain**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2009-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

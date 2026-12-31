@@ -45190,16 +45190,26 @@ Option **(C)**.
 ', '**Answer: (C) 250.**
 
 ### The idea
-$Q$ = how sharp the peak: middle frequency divided by width.
+A good radio picks out one station and leaves its neighbours. The narrow band that it lets through is the **bandwidth**. The narrower the band compared with the frequency itself, the better the quality.
 
-### This question
-$\dfrac{150{,}000}{600} = 250$. Option **(C)**.
+```formula
+$$Q = \frac{f_0}{\text{bandwidth}}$$
+```
+
+### This question, step by step
+1. Same unit for both: 150 kHz = 150 000 Hz.
+2. $Q = \dfrac{150\,000}{600} = $ **250**, option **(C)**.
 
 ### Why not the others
-- **(A) 25** and others: kHz and Hz mixed up. The trap: make both hertz first.
+- **(A) 25** has lost a zero in changing kHz to Hz. This is the main trap.
+- **(B) 150** and **(D) 600** are only the given numbers.
+
+What does the bandwidth mean exactly? It is the distance between the two frequencies where the power has fallen to a half (the current to 70.7%, that is −3 dB). Here: from about 149.7 to 150.3 kHz.
+
+A Q of 250 is high. A normal coil with a capacitor reaches perhaps 100 to 200. Higher values need special coils, or a quartz crystal with $Q$ above 10 000. That is why watches use a quartz.
 
 ```remember
-**Narrow = high Q = picks out one station well.** Radio needs high $Q$, but not too high, or the music loses its high tones.
+High Q = **narrow** band. Always bring to the same unit first.
 ```
 ', 'READY', 'NAT', 250, 250, 1, 'UNVERIFIED', 'gate-2022-28', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -45207,16 +45217,26 @@ $\dfrac{150{,}000}{600} = 250$. Option **(C)**.
 ', solution_md = '**Answer: (C) 250.**
 
 ### The idea
-$Q$ = how sharp the peak: middle frequency divided by width.
+A good radio picks out one station and leaves its neighbours. The narrow band that it lets through is the **bandwidth**. The narrower the band compared with the frequency itself, the better the quality.
 
-### This question
-$\dfrac{150{,}000}{600} = 250$. Option **(C)**.
+```formula
+$$Q = \frac{f_0}{\text{bandwidth}}$$
+```
+
+### This question, step by step
+1. Same unit for both: 150 kHz = 150 000 Hz.
+2. $Q = \dfrac{150\,000}{600} = $ **250**, option **(C)**.
 
 ### Why not the others
-- **(A) 25** and others: kHz and Hz mixed up. The trap: make both hertz first.
+- **(A) 25** has lost a zero in changing kHz to Hz. This is the main trap.
+- **(B) 150** and **(D) 600** are only the given numbers.
+
+What does the bandwidth mean exactly? It is the distance between the two frequencies where the power has fallen to a half (the current to 70.7%, that is −3 dB). Here: from about 149.7 to 150.3 kHz.
+
+A Q of 250 is high. A normal coil with a capacitor reaches perhaps 100 to 200. Higher values need special coils, or a quartz crystal with $Q$ above 10 000. That is why watches use a quartz.
 
 ```remember
-**Narrow = high Q = picks out one station well.** Radio needs high $Q$, but not too high, or the music loses its high tones.
+High Q = **narrow** band. Always bring to the same unit first.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 250, nat_max = 250, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-28', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -45246,17 +45266,30 @@ $\dfrac{150{,}000}{600} = 250$. Option **(C)**.
 ', '**Answer: (A) 48.**
 
 ### The idea
-$Q$ is quality, so $\dfrac1Q$ is **loss**. Losses add. Two parts together can never be better than the worse one.
+In this circuit both parts have losses: the coil and the capacitor. The losses add up. Q is "stored energy by lost energy", so the lost energy stands below. Therefore it is the turned values $\frac1Q$ that are added.
 
-### This question
-$\dfrac1{60}+\dfrac1{240} = \dfrac{5}{240} = \dfrac1{48}$. Option **(A)**.
+```formula
+$$\frac1Q = \frac{1}{Q_L} + \frac{1}{Q_C}$$
+```
+
+### This question, step by step
+1. $\dfrac{1}{60} + \dfrac{1}{240} = \dfrac{4 + 1}{240} = \dfrac{5}{240}$.
+2. $Q = \dfrac{240}{5} = $ **48**, option **(A)**.
 
 ### Why not the others
-- **(D) 300** adds, **(C) 150** averages. The great trap.
-- **(B) 60** forgets the capacitor.
+- **(D) 300** adds the Q values. This is the main trap. Two parts with losses cannot be better than one.
+- **(C) 150** is the average.
+- **(B) 60** neglects the capacitor. That is often done, because capacitors have small losses, but here it changes the result by a fifth.
+
+### Check
+The total must be **smaller** than the smaller one, 60. Only 48 is ✓. So no calculation was needed.
+
+It is the same formula as for two resistors in parallel: product by sum, $\dfrac{60\times240}{300} = 48$ ✓.
+
+Do not mix this with two **coils** in series. There the reactances add, too, and the result lies between the two.
 
 ```remember
-**Like resistors in parallel: always below the smaller.** Only (A) is below 60: done without a sum.
+L with C: losses add, so **1/Q** add.
 ```
 ', 'READY', 'NAT', 48, 48, 1, 'UNVERIFIED', 'gate-2022-27', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -45264,17 +45297,30 @@ $\dfrac1{60}+\dfrac1{240} = \dfrac{5}{240} = \dfrac1{48}$. Option **(A)**.
 ', solution_md = '**Answer: (A) 48.**
 
 ### The idea
-$Q$ is quality, so $\dfrac1Q$ is **loss**. Losses add. Two parts together can never be better than the worse one.
+In this circuit both parts have losses: the coil and the capacitor. The losses add up. Q is "stored energy by lost energy", so the lost energy stands below. Therefore it is the turned values $\frac1Q$ that are added.
 
-### This question
-$\dfrac1{60}+\dfrac1{240} = \dfrac{5}{240} = \dfrac1{48}$. Option **(A)**.
+```formula
+$$\frac1Q = \frac{1}{Q_L} + \frac{1}{Q_C}$$
+```
+
+### This question, step by step
+1. $\dfrac{1}{60} + \dfrac{1}{240} = \dfrac{4 + 1}{240} = \dfrac{5}{240}$.
+2. $Q = \dfrac{240}{5} = $ **48**, option **(A)**.
 
 ### Why not the others
-- **(D) 300** adds, **(C) 150** averages. The great trap.
-- **(B) 60** forgets the capacitor.
+- **(D) 300** adds the Q values. This is the main trap. Two parts with losses cannot be better than one.
+- **(C) 150** is the average.
+- **(B) 60** neglects the capacitor. That is often done, because capacitors have small losses, but here it changes the result by a fifth.
+
+### Check
+The total must be **smaller** than the smaller one, 60. Only 48 is ✓. So no calculation was needed.
+
+It is the same formula as for two resistors in parallel: product by sum, $\dfrac{60\times240}{300} = 48$ ✓.
+
+Do not mix this with two **coils** in series. There the reactances add, too, and the result lies between the two.
 
 ```remember
-**Like resistors in parallel: always below the smaller.** Only (A) is below 60: done without a sum.
+L with C: losses add, so **1/Q** add.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 48, nat_max = 48, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2022-27', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -46538,17 +46584,32 @@ $L \propto N^2$. Same core, same $L$ → same turns. $K$ is only for $M$.
 ', '**Answer: (A) 35.**
 
 ### The idea
-Two coils in a row: once they help each other, once they fight. Helping: $+2M$. Fighting: $-2M$. Between both lies $4M$.
+Two coils in series share a part of their flux. If the fluxes help each other, the total inductance is larger than the plain sum. If they work against each other, it is smaller.
 
-### This question
-$\dfrac{380-240}{4} = 35\ \mu$H. Option **(A)**.
+```formula
+$$L = L_1 + L_2 \pm 2M,\qquad M \le \sqrt{L_1L_2}$$
+```
+
+### This question, step by step
+1. Helping: $L_1 + L_2 + 2M = 380$.
+2. Opposing: $L_1 + L_2 - 2M = 240$.
+3. Subtract: $4M = 140$.
+4. $M = $ **35 µH**, option **(A)**.
+
+### Check
+Add both: $2(L_1 + L_2) = 620$, so each coil has 155 µH. The coupling factor: $\dfrac{35}{155} = 0.23$. Below 1 ✓.
 
 ### Why not the others
-- **(B) 70** divides by 2. The great trap.
-- **(C) 140** is the difference, **(D) 310** the average: that is $L_1+L_2$, so each coil 155.
+- **(B) 70** divides by 2 only. This is the main trap. The change from +2M to −2M is **four** M.
+- **(C) 140** is the plain difference.
+- **(D) 310** is $L_1 + L_2$, the average of both values.
+
+This is really the way to measure M in the laboratory. One needs only an inductance meter: measure once, exchange the ends of one coil, measure again.
+
+It also tells the dots: in the connection with the larger value the current enters both coils at the dot.
 
 ```remember
-**M = difference ÷ 4.** The usual way to measure M in the laboratory. $k = \dfrac{35}{155} = 0.23$.
+M = **difference ÷ 4**.
 ```
 ', 'READY', 'NAT', 35, 35, 1, 'UNVERIFIED', 'gate-2014-s2-6', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -46556,17 +46617,32 @@ $\dfrac{380-240}{4} = 35\ \mu$H. Option **(A)**.
 ', solution_md = '**Answer: (A) 35.**
 
 ### The idea
-Two coils in a row: once they help each other, once they fight. Helping: $+2M$. Fighting: $-2M$. Between both lies $4M$.
+Two coils in series share a part of their flux. If the fluxes help each other, the total inductance is larger than the plain sum. If they work against each other, it is smaller.
 
-### This question
-$\dfrac{380-240}{4} = 35\ \mu$H. Option **(A)**.
+```formula
+$$L = L_1 + L_2 \pm 2M,\qquad M \le \sqrt{L_1L_2}$$
+```
+
+### This question, step by step
+1. Helping: $L_1 + L_2 + 2M = 380$.
+2. Opposing: $L_1 + L_2 - 2M = 240$.
+3. Subtract: $4M = 140$.
+4. $M = $ **35 µH**, option **(A)**.
+
+### Check
+Add both: $2(L_1 + L_2) = 620$, so each coil has 155 µH. The coupling factor: $\dfrac{35}{155} = 0.23$. Below 1 ✓.
 
 ### Why not the others
-- **(B) 70** divides by 2. The great trap.
-- **(C) 140** is the difference, **(D) 310** the average: that is $L_1+L_2$, so each coil 155.
+- **(B) 70** divides by 2 only. This is the main trap. The change from +2M to −2M is **four** M.
+- **(C) 140** is the plain difference.
+- **(D) 310** is $L_1 + L_2$, the average of both values.
+
+This is really the way to measure M in the laboratory. One needs only an inductance meter: measure once, exchange the ends of one coil, measure again.
+
+It also tells the dots: in the connection with the larger value the current enters both coils at the dot.
 
 ```remember
-**M = difference ÷ 4.** The usual way to measure M in the laboratory. $k = \dfrac{35}{155} = 0.23$.
+M = **difference ÷ 4**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 35, nat_max = 35, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s2-6', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;

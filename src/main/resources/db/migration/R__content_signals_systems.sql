@@ -29255,18 +29255,30 @@ Even ↔ cosine ↔ **real**. Odd ↔ sine ↔ **imaginary**. Odd stays odd, eve
 ', '**Answer: (A) $\dfrac{4}{\omega^2}\sin\left(\dfrac\omega2\right)\sin(2\omega)$.**
 
 ### The idea
-Convolving = multiplying the transforms. $x(2t)$ is a box from −½ to ½, $x(t/2)$ a box from −2 to 2.
+The basic pair: a pulse of height 1 from −1 to 1 has the transform $\dfrac{2\sin\omega}{\omega}$. All others are made of it by shifting and stretching.
+
+Two rules are needed:
+
+```formula
+stretching: $x(at) \leftrightarrow \dfrac{1}{|a|}X\left(\dfrac\omega a\right)$, and convolution in time ↔ **product** in frequency
+```
 
 ### This question, step by step
-1. Box from $-a$ to $a$: $\dfrac{2\sin a\omega}{\omega}$
-2. $\dfrac{2\sin\frac\omega2}{\omega}\times\dfrac{2\sin2\omega}{\omega}$. Option **(A)**.
+1. $x(2t)$: a pulse from −½ to ½, width 1. Transform $\dfrac12\times\dfrac{2\sin(\omega/2)}{\omega/2} = \dfrac{2\sin(\omega/2)}{\omega}$.
+2. $x(t/2)$: a pulse from −2 to 2, width 4. Transform $\dfrac{2\sin2\omega}{\omega}$.
+3. Product: $\dfrac{4}{\omega^2}\sin\dfrac\omega2\,\sin2\omega$, option **(A)**.
+
+### Check
+At ω → 0: $\dfrac{4}{\omega^2}\times\dfrac\omega2\times2\omega = 4$. The areas: $1\times4 = 4$ ✓.
 
 ### Why not the others
-- **(D)** without scaling: twice the same box. The great trap.
-- **(B)**, **(C)** one sine missing.
+- **(D)** $\dfrac{4}{\omega^2}\sin^2\omega$ is $x(t) * x(t)$ without any stretching. Here the area is also 4, so this is the main trap.
+- **(B)** and **(C)** contain only one of the two sines. At ω → 0 they become infinite.
+
+A general form saves the stretching rule: a pulse of height 1 from −b to b has $\dfrac{2\sin b\omega}{\omega}$. With $b = \frac12$ and $b = 2$ you can write the result at once.
 
 ```remember
-**Check at 0:** areas $1\times4 = 4$; (A): $\dfrac{4}{\omega^2}\cdot\dfrac\omega2\cdot2\omega = 4$ ✓.
+Pulse from −b to b: **2 sin(bω)/ω**. Convolution: multiply.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2014-s3-9', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -29274,18 +29286,30 @@ Convolving = multiplying the transforms. $x(2t)$ is a box from −½ to ½, $x(t
 ', solution_md = '**Answer: (A) $\dfrac{4}{\omega^2}\sin\left(\dfrac\omega2\right)\sin(2\omega)$.**
 
 ### The idea
-Convolving = multiplying the transforms. $x(2t)$ is a box from −½ to ½, $x(t/2)$ a box from −2 to 2.
+The basic pair: a pulse of height 1 from −1 to 1 has the transform $\dfrac{2\sin\omega}{\omega}$. All others are made of it by shifting and stretching.
+
+Two rules are needed:
+
+```formula
+stretching: $x(at) \leftrightarrow \dfrac{1}{|a|}X\left(\dfrac\omega a\right)$, and convolution in time ↔ **product** in frequency
+```
 
 ### This question, step by step
-1. Box from $-a$ to $a$: $\dfrac{2\sin a\omega}{\omega}$
-2. $\dfrac{2\sin\frac\omega2}{\omega}\times\dfrac{2\sin2\omega}{\omega}$. Option **(A)**.
+1. $x(2t)$: a pulse from −½ to ½, width 1. Transform $\dfrac12\times\dfrac{2\sin(\omega/2)}{\omega/2} = \dfrac{2\sin(\omega/2)}{\omega}$.
+2. $x(t/2)$: a pulse from −2 to 2, width 4. Transform $\dfrac{2\sin2\omega}{\omega}$.
+3. Product: $\dfrac{4}{\omega^2}\sin\dfrac\omega2\,\sin2\omega$, option **(A)**.
+
+### Check
+At ω → 0: $\dfrac{4}{\omega^2}\times\dfrac\omega2\times2\omega = 4$. The areas: $1\times4 = 4$ ✓.
 
 ### Why not the others
-- **(D)** without scaling: twice the same box. The great trap.
-- **(B)**, **(C)** one sine missing.
+- **(D)** $\dfrac{4}{\omega^2}\sin^2\omega$ is $x(t) * x(t)$ without any stretching. Here the area is also 4, so this is the main trap.
+- **(B)** and **(C)** contain only one of the two sines. At ω → 0 they become infinite.
+
+A general form saves the stretching rule: a pulse of height 1 from −b to b has $\dfrac{2\sin b\omega}{\omega}$. With $b = \frac12$ and $b = 2$ you can write the result at once.
 
 ```remember
-**Check at 0:** areas $1\times4 = 4$; (A): $\dfrac{4}{\omega^2}\cdot\dfrac\omega2\cdot2\omega = 4$ ✓.
+Pulse from −b to b: **2 sin(bω)/ω**. Convolution: multiply.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2014-s3-9', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -29750,16 +29774,28 @@ The value of the derivative of $X(\omega)$ at $\omega = 0$ is ______ (rounded of
 ', '**Answer: (A) 0.0.**
 
 ### The idea
-$e^{-t^4}$ cannot be transformed by hand. But one need not: both factors are mirror symmetric, so $x$ is even, so $X(\omega)$ is even too. A smooth even curve lies flat at the middle.
+Nobody can calculate the transform of $e^{-t^4}\cos t$ in a simple form. So there must be a trick. It is **symmetry**.
 
-### This question
-Slope at 0: 0. Option **(A)**.
+A signal that is real and even (the same to the left and right of zero) has a transform that is also even. And an even smooth curve is **flat** at its middle.
+
+### This question, step by step
+1. $e^{-t^4}$ is even, $\cos t$ is even. The product is even.
+2. So $X(\omega)$ is even.
+3. The slope of an even function at ω = 0 is **0**, option **(A)**.
+
+### Check
+With the formula: $\dfrac{dX}{d\omega}$ at 0 is $-j\displaystyle\int t\,x(t)\,dt$. Here $t\,x(t)$ is odd. The left and the right half cancel: 0 ✓.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** guess. **(C)** is $x(0)$. The trap: trying to integrate.
+- **(C) 1.0** and **(D) −1.0** try to use the frequency of the cosine. This is the main trap.
+- **(B) 0.5** has no base.
+
+If a question looks impossible to calculate, look first at the special point (0), at the symmetry, and at the area. One of these three is nearly always the key.
+
+With $\sin t$ instead of $\cos t$ the signal would be odd. Then $X(0)$ would be 0, but not the slope.
 
 ```remember
-$X''(0) = -j\int t\,x(t)dt$: **t odd, x even: 0.** If something cannot be integrated, look for symmetry.
+Even signal: X is even, **slope 0** in the middle.
 ```
 ', 'READY', 'NAT', 0, 0, 1, 'UNVERIFIED', 'gate-2024-33', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -29771,16 +29807,28 @@ The value of the derivative of $X(\omega)$ at $\omega = 0$ is ______ (rounded of
 ', solution_md = '**Answer: (A) 0.0.**
 
 ### The idea
-$e^{-t^4}$ cannot be transformed by hand. But one need not: both factors are mirror symmetric, so $x$ is even, so $X(\omega)$ is even too. A smooth even curve lies flat at the middle.
+Nobody can calculate the transform of $e^{-t^4}\cos t$ in a simple form. So there must be a trick. It is **symmetry**.
 
-### This question
-Slope at 0: 0. Option **(A)**.
+A signal that is real and even (the same to the left and right of zero) has a transform that is also even. And an even smooth curve is **flat** at its middle.
+
+### This question, step by step
+1. $e^{-t^4}$ is even, $\cos t$ is even. The product is even.
+2. So $X(\omega)$ is even.
+3. The slope of an even function at ω = 0 is **0**, option **(A)**.
+
+### Check
+With the formula: $\dfrac{dX}{d\omega}$ at 0 is $-j\displaystyle\int t\,x(t)\,dt$. Here $t\,x(t)$ is odd. The left and the right half cancel: 0 ✓.
 
 ### Why not the others
-**(B)**, **(C)**, **(D)** guess. **(C)** is $x(0)$. The trap: trying to integrate.
+- **(C) 1.0** and **(D) −1.0** try to use the frequency of the cosine. This is the main trap.
+- **(B) 0.5** has no base.
+
+If a question looks impossible to calculate, look first at the special point (0), at the symmetry, and at the area. One of these three is nearly always the key.
+
+With $\sin t$ instead of $\cos t$ the signal would be odd. Then $X(0)$ would be 0, but not the slope.
 
 ```remember
-$X''(0) = -j\int t\,x(t)dt$: **t odd, x even: 0.** If something cannot be integrated, look for symmetry.
+Even signal: X is even, **slope 0** in the middle.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 0, nat_max = 0, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2024-33', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30376,17 +30424,39 @@ Final value of a stable equation with a constant input: drop all the derivatives
 ', '**Answer: (D) $\dfrac{2s+1}{(s^2+s+1)^2}$.**
 
 ### The idea
-Times $t$ in time = differentiate in $s$, with a **minus**.
+Four pairs and three rules solve most Laplace questions:
 
-### This question
-$\dfrac{d}{ds}\dfrac{1}{s^2+s+1} = -\dfrac{2s+1}{(\ldots)^2}$, minus of it: option **(D)**.
+| Time (t > 0) | s |
+|---|---|
+| step | $1/s$ |
+| $e^{-at}$ | $1/(s + a)$ |
+| $t\,e^{-at}$ | $1/(s + a)^2$ |
+| $\sin\omega t$ | $\omega/(s^2 + \omega^2)$ |
+
+- times $e^{at}$: replace s by $s - a$
+- delay by τ: times $e^{-s\tau}$
+- derivative: times s; times t: $-\dfrac{d}{ds}$
+
+Times t in the time domain means: derive by s and put a **minus** in front.
+
+### This question, step by step
+1. $F(s) = (s^2 + s + 1)^{-1}$.
+2. Derivative: $-\dfrac{2s + 1}{(s^2 + s + 1)^2}$.
+3. With the minus: $+\dfrac{2s + 1}{(s^2 + s + 1)^2}$, option **(D)**.
 
 ### Why not the others
-- **(B)** forgets the minus. The great trap.
-- **(A)**, **(C)** differentiate $s^2+s$ wrongly.
+- **(B)** forgets the minus. This is the main trap.
+- **(C)** and **(A)** forget the +1 of the inner derivative. The derivative of $s^2 + s + 1$ is $2s + 1$.
+
+### Check
+Test with a simple function: $f(t) = e^{-at}$, $F = \dfrac{1}{s + a}$. $t\,e^{-at}$ has $\dfrac{1}{(s + a)^2}$, positive. And $-\dfrac{d}{ds}\dfrac{1}{s + a} = +\dfrac{1}{(s + a)^2}$ ✓.
+
+Another test at s = 0: there the transform is the area. $\displaystyle\int t\,f(t)\,dt$ from (D): 1. From (B): −1. Since f begins with a large positive half-wave and dies out fast, the positive value is plausible.
+
+Where does the minus come from? From $e^{-st}$: deriving by s brings down $-t$.
 
 ```remember
-**Test with $1\to t$:** $\dfrac1s\to\dfrac1{s^2}$: the derivative alone would give $-\dfrac{1}{s^2}$. So a minus belongs there.
+× t ↔ **−d/ds**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'UNVERIFIED', 'gate-2012-15', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -30394,17 +30464,39 @@ $\dfrac{d}{ds}\dfrac{1}{s^2+s+1} = -\dfrac{2s+1}{(\ldots)^2}$, minus of it: opti
 ', solution_md = '**Answer: (D) $\dfrac{2s+1}{(s^2+s+1)^2}$.**
 
 ### The idea
-Times $t$ in time = differentiate in $s$, with a **minus**.
+Four pairs and three rules solve most Laplace questions:
 
-### This question
-$\dfrac{d}{ds}\dfrac{1}{s^2+s+1} = -\dfrac{2s+1}{(\ldots)^2}$, minus of it: option **(D)**.
+| Time (t > 0) | s |
+|---|---|
+| step | $1/s$ |
+| $e^{-at}$ | $1/(s + a)$ |
+| $t\,e^{-at}$ | $1/(s + a)^2$ |
+| $\sin\omega t$ | $\omega/(s^2 + \omega^2)$ |
+
+- times $e^{at}$: replace s by $s - a$
+- delay by τ: times $e^{-s\tau}$
+- derivative: times s; times t: $-\dfrac{d}{ds}$
+
+Times t in the time domain means: derive by s and put a **minus** in front.
+
+### This question, step by step
+1. $F(s) = (s^2 + s + 1)^{-1}$.
+2. Derivative: $-\dfrac{2s + 1}{(s^2 + s + 1)^2}$.
+3. With the minus: $+\dfrac{2s + 1}{(s^2 + s + 1)^2}$, option **(D)**.
 
 ### Why not the others
-- **(B)** forgets the minus. The great trap.
-- **(A)**, **(C)** differentiate $s^2+s$ wrongly.
+- **(B)** forgets the minus. This is the main trap.
+- **(C)** and **(A)** forget the +1 of the inner derivative. The derivative of $s^2 + s + 1$ is $2s + 1$.
+
+### Check
+Test with a simple function: $f(t) = e^{-at}$, $F = \dfrac{1}{s + a}$. $t\,e^{-at}$ has $\dfrac{1}{(s + a)^2}$, positive. And $-\dfrac{d}{ds}\dfrac{1}{s + a} = +\dfrac{1}{(s + a)^2}$ ✓.
+
+Another test at s = 0: there the transform is the area. $\displaystyle\int t\,f(t)\,dt$ from (D): 1. From (B): −1. Since f begins with a large positive half-wave and dies out fast, the positive value is plausible.
+
+Where does the minus come from? From $e^{-st}$: deriving by s brings down $-t$.
 
 ```remember
-**Test with $1\to t$:** $\dfrac1s\to\dfrac1{s^2}$: the derivative alone would give $-\dfrac{1}{s^2}$. So a minus belongs there.
+× t ↔ **−d/ds**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'UNVERIFIED', content_key = 'gate-2012-15', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30615,18 +30707,29 @@ Output exponents = system exponents + input exponents. Take away the ones in $h(
 ', '**Answer: (B) 90.**
 
 ### The idea
-Averaging over the last $T$ seconds: the average belongs to the **middle** of this stretch, so it is $\dfrac T2$ late.
+A moving average takes the mean of the last T seconds. So its result is always a bit old. How old? The values lie between 0 and T seconds back, on average **T/2**. So the output is like the input with a delay of T/2 (and a bit smaller).
 
 ### This question, step by step
-1. Period of the sine: $2T$
-2. Late by $\dfrac T2$: a quarter of the period: 90°. Option **(B)**.
+1. Frequency $\dfrac{1}{2T}$: the period is 2T.
+2. The delay T/2 is a quarter of the period.
+3. A quarter of 360° is **90°**, option **(B)**.
+
+### Check
+By formula: $H(j\omega) = \dfrac{1 - e^{-j\omega T}}{j\omega T} = \dfrac{\sin(\omega T/2)}{\omega T/2}\,e^{-j\omega T/2}$. Phase: $\dfrac{\omega T}{2} = \dfrac{\pi}{2}$ ✓.
 
 ### Why not the others
-- **(D) 180** takes the whole $T$. The great trap.
-- **(A)**, **(C)** no.
+- **(D) 180** takes the whole window T as the delay. This is the main trap.
+- **(A) 45** halves once too often.
+- **(C) 135** has no base.
+
+The size here is $\dfrac{\sin90^\circ}{\pi/2} = 0.64$.
+
+You know this from news: "the average of the last 7 days" runs about three days behind the truth.
+
+At the frequency $\dfrac1T$ the average over a full period is zero. So with T = 20 ms the hum of 50 Hz disappears completely.
 
 ```remember
-**Moving average = delay of half the window.** That is true for every frequency (below the first zero).
+Average over T: delay **T/2**.
 ```
 ', 'READY', 'NAT', 90, 90, 2, 'OFFICIAL_KEY', 'gate-2015-s1-19', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -30634,18 +30737,29 @@ Averaging over the last $T$ seconds: the average belongs to the **middle** of th
 ', solution_md = '**Answer: (B) 90.**
 
 ### The idea
-Averaging over the last $T$ seconds: the average belongs to the **middle** of this stretch, so it is $\dfrac T2$ late.
+A moving average takes the mean of the last T seconds. So its result is always a bit old. How old? The values lie between 0 and T seconds back, on average **T/2**. So the output is like the input with a delay of T/2 (and a bit smaller).
 
 ### This question, step by step
-1. Period of the sine: $2T$
-2. Late by $\dfrac T2$: a quarter of the period: 90°. Option **(B)**.
+1. Frequency $\dfrac{1}{2T}$: the period is 2T.
+2. The delay T/2 is a quarter of the period.
+3. A quarter of 360° is **90°**, option **(B)**.
+
+### Check
+By formula: $H(j\omega) = \dfrac{1 - e^{-j\omega T}}{j\omega T} = \dfrac{\sin(\omega T/2)}{\omega T/2}\,e^{-j\omega T/2}$. Phase: $\dfrac{\omega T}{2} = \dfrac{\pi}{2}$ ✓.
 
 ### Why not the others
-- **(D) 180** takes the whole $T$. The great trap.
-- **(A)**, **(C)** no.
+- **(D) 180** takes the whole window T as the delay. This is the main trap.
+- **(A) 45** halves once too often.
+- **(C) 135** has no base.
+
+The size here is $\dfrac{\sin90^\circ}{\pi/2} = 0.64$.
+
+You know this from news: "the average of the last 7 days" runs about three days behind the truth.
+
+At the frequency $\dfrac1T$ the average over a full period is zero. So with T = 20 ms the hum of 50 Hz disappears completely.
 
 ```remember
-**Moving average = delay of half the window.** That is true for every frequency (below the first zero).
+Average over T: delay **T/2**.
 ```
 ', status = 'READY', answer_type = 'NAT', nat_min = 90, nat_max = 90, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s1-19', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30675,17 +30789,36 @@ Averaging over the last $T$ seconds: the average belongs to the **middle** of th
 ', '**Answer: (B) $s^{-1/2}$.**
 
 ### The idea
-Is $g$ perhaps the derivative of $f$? $\sqrt t$ differentiated gives $\dfrac{1}{2\sqrt t}$: yes, exactly. Then just multiply by $s$.
+Four pairs and three rules solve most Laplace questions:
 
-### This question
-$s\cdot s^{-3/2} = s^{-1/2}$ (with $f(0) = 0$). Option **(B)**.
+| Time (t > 0) | s |
+|---|---|
+| step | $1/s$ |
+| $e^{-at}$ | $1/(s + a)$ |
+| $t\,e^{-at}$ | $1/(s + a)^2$ |
+| $\sin\omega t$ | $\omega/(s^2 + \omega^2)$ |
+
+- times $e^{at}$: replace s by $s - a$
+- delay by τ: times $e^{-s\tau}$
+- derivative: times s; times t: $-\dfrac{d}{ds}$
+
+Compare the two functions: f contains $\sqrt t$, g contains $\dfrac{1}{\sqrt t}$. That smells of a derivative.
+
+### This question, step by step
+1. $\dfrac{d}{dt}\left(\dfrac{2}{\sqrt\pi}\sqrt t\right) = \dfrac{2}{\sqrt\pi}\times\dfrac{1}{2\sqrt t} = \dfrac{1}{\sqrt{\pi t}} = g(t)$ ✓.
+2. $f(0) = 0$. So $G(s) = s\,F(s)$.
+3. $s\times s^{-3/2} = $ **s^(−1/2)**, option **(B)**.
 
 ### Why not the others
-- **(A)** differentiates in $s$: that would be $tf(t)$. The great trap.
-- **(C)**, **(D)** grow with $s$: no ordinary function does that.
+- **(A)** $\dfrac32s^{-5/2}$ is the derivative by **s**. This is the main trap. It belongs to $t\,f(t)$.
+- **(C)** and **(D)** have positive powers. The transform of a normal function must go to zero for large s. So both fall at once.
+
+A general rule: $t^n$ has the transform $\dfrac{n!}{s^{n+1}}$. For $n = \frac12$: $s^{-3/2}$. For $n = -\frac12$: $s^{-1/2}$ ✓. So the power of s can be seen without any calculation. Only the factor must fit.
+
+Time derivative: one power of s more. Integral: one less.
 
 ```remember
-**Derivative in time: × s. Times t: −d/ds.**
+$t^n$ ↔ $s^{-(n+1)}$, also for halves.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 2, 'OFFICIAL_KEY', 'gate-2015-s2-14', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -30693,17 +30826,36 @@ $s\cdot s^{-3/2} = s^{-1/2}$ (with $f(0) = 0$). Option **(B)**.
 ', solution_md = '**Answer: (B) $s^{-1/2}$.**
 
 ### The idea
-Is $g$ perhaps the derivative of $f$? $\sqrt t$ differentiated gives $\dfrac{1}{2\sqrt t}$: yes, exactly. Then just multiply by $s$.
+Four pairs and three rules solve most Laplace questions:
 
-### This question
-$s\cdot s^{-3/2} = s^{-1/2}$ (with $f(0) = 0$). Option **(B)**.
+| Time (t > 0) | s |
+|---|---|
+| step | $1/s$ |
+| $e^{-at}$ | $1/(s + a)$ |
+| $t\,e^{-at}$ | $1/(s + a)^2$ |
+| $\sin\omega t$ | $\omega/(s^2 + \omega^2)$ |
+
+- times $e^{at}$: replace s by $s - a$
+- delay by τ: times $e^{-s\tau}$
+- derivative: times s; times t: $-\dfrac{d}{ds}$
+
+Compare the two functions: f contains $\sqrt t$, g contains $\dfrac{1}{\sqrt t}$. That smells of a derivative.
+
+### This question, step by step
+1. $\dfrac{d}{dt}\left(\dfrac{2}{\sqrt\pi}\sqrt t\right) = \dfrac{2}{\sqrt\pi}\times\dfrac{1}{2\sqrt t} = \dfrac{1}{\sqrt{\pi t}} = g(t)$ ✓.
+2. $f(0) = 0$. So $G(s) = s\,F(s)$.
+3. $s\times s^{-3/2} = $ **s^(−1/2)**, option **(B)**.
 
 ### Why not the others
-- **(A)** differentiates in $s$: that would be $tf(t)$. The great trap.
-- **(C)**, **(D)** grow with $s$: no ordinary function does that.
+- **(A)** $\dfrac32s^{-5/2}$ is the derivative by **s**. This is the main trap. It belongs to $t\,f(t)$.
+- **(C)** and **(D)** have positive powers. The transform of a normal function must go to zero for large s. So both fall at once.
+
+A general rule: $t^n$ has the transform $\dfrac{n!}{s^{n+1}}$. For $n = \frac12$: $s^{-3/2}$. For $n = -\frac12$: $s^{-1/2}$ ✓. So the power of s can be seen without any calculation. Only the factor must fit.
+
+Time derivative: one power of s more. Integral: one less.
 
 ```remember
-**Derivative in time: × s. Times t: −d/ds.**
+$t^n$ ↔ $s^{-(n+1)}$, also for halves.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 2, answer_status = 'OFFICIAL_KEY', content_key = 'gate-2015-s2-14', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30733,17 +30885,38 @@ $s\cdot s^{-3/2} = s^{-1/2}$ (with $f(0) = 0$). Option **(B)**.
 ', '**Answer: (C) $2te^{-t} + e^{-t}$.**
 
 ### The idea
-Below is $(s+1)^2$. So write the top also with $s+1$: $s+3 = (s+1)+2$.
+Four pairs and three rules solve most Laplace questions:
 
-### This question
-$\dfrac{1}{s+1}+\dfrac{2}{(s+1)^2}\to e^{-t}+2te^{-t}$. Option **(C)**.
+| Time (t > 0) | s |
+|---|---|
+| step | $1/s$ |
+| $e^{-at}$ | $1/(s + a)$ |
+| $t\,e^{-at}$ | $1/(s + a)^2$ |
+| $\sin\omega t$ | $\omega/(s^2 + \omega^2)$ |
+
+- times $e^{at}$: replace s by $s - a$
+- delay by τ: times $e^{-s\tau}$
+- derivative: times s; times t: $-\dfrac{d}{ds}$
+
+The denominator is $(s + 1)^2$. So the answer has $e^{-t}$ and $t\,e^{-t}$. Write the numerator with the same bracket.
+
+### This question, step by step
+1. $s + 3 = (s + 1) + 2$.
+2. $\dfrac{(s + 1) + 2}{(s + 1)^2} = \dfrac{1}{s + 1} + \dfrac{2}{(s + 1)^2}$.
+3. Back to time: $e^{-t} + 2t\,e^{-t}$, option **(C)**.
+
+### Check
+At the beginning: $h(0) = 1$. The initial value rule: $\lim sH(s) = \dfrac{s^2}{s^2} = 1$ ✓. The area: $1 + 2 = 3$, and $H(0) = 3$ ✓.
 
 ### Why not the others
-- **(A)** takes the 3 as it stands. The great trap.
-- **(D)**, **(B)** no.
+- **(A)** takes the 3 directly from the numerator. This is the main trap. Its area would be 4.
+- **(D)** adds $3 + 1 = 4$. Area 5.
+- **(B)** has no part with t. A double pole always brings one.
+
+The two tests, begin and area, are quick and remove all wrong options here: the area must be 3. (B) also has the area 3, but it begins with 3 instead of 1.
 
 ```remember
-**Check at 0:** value $= \lim sH = 1$ ✓ ((B) gives 3). Then the slope decides.
+Write the numerator with **(s + a)**, the rest is the factor of t·e^(−at).
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2019-1', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -30751,17 +30924,38 @@ $\dfrac{1}{s+1}+\dfrac{2}{(s+1)^2}\to e^{-t}+2te^{-t}$. Option **(C)**.
 ', solution_md = '**Answer: (C) $2te^{-t} + e^{-t}$.**
 
 ### The idea
-Below is $(s+1)^2$. So write the top also with $s+1$: $s+3 = (s+1)+2$.
+Four pairs and three rules solve most Laplace questions:
 
-### This question
-$\dfrac{1}{s+1}+\dfrac{2}{(s+1)^2}\to e^{-t}+2te^{-t}$. Option **(C)**.
+| Time (t > 0) | s |
+|---|---|
+| step | $1/s$ |
+| $e^{-at}$ | $1/(s + a)$ |
+| $t\,e^{-at}$ | $1/(s + a)^2$ |
+| $\sin\omega t$ | $\omega/(s^2 + \omega^2)$ |
+
+- times $e^{at}$: replace s by $s - a$
+- delay by τ: times $e^{-s\tau}$
+- derivative: times s; times t: $-\dfrac{d}{ds}$
+
+The denominator is $(s + 1)^2$. So the answer has $e^{-t}$ and $t\,e^{-t}$. Write the numerator with the same bracket.
+
+### This question, step by step
+1. $s + 3 = (s + 1) + 2$.
+2. $\dfrac{(s + 1) + 2}{(s + 1)^2} = \dfrac{1}{s + 1} + \dfrac{2}{(s + 1)^2}$.
+3. Back to time: $e^{-t} + 2t\,e^{-t}$, option **(C)**.
+
+### Check
+At the beginning: $h(0) = 1$. The initial value rule: $\lim sH(s) = \dfrac{s^2}{s^2} = 1$ ✓. The area: $1 + 2 = 3$, and $H(0) = 3$ ✓.
 
 ### Why not the others
-- **(A)** takes the 3 as it stands. The great trap.
-- **(D)**, **(B)** no.
+- **(A)** takes the 3 directly from the numerator. This is the main trap. Its area would be 4.
+- **(D)** adds $3 + 1 = 4$. Area 5.
+- **(B)** has no part with t. A double pole always brings one.
+
+The two tests, begin and area, are quick and remove all wrong options here: the area must be 3. (B) also has the area 3, but it begins with 3 instead of 1.
 
 ```remember
-**Check at 0:** value $= \lim sH = 1$ ✓ ((B) gives 3). Then the slope decides.
+Write the numerator with **(s + a)**, the rest is the factor of t·e^(−at).
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2019-1', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
@@ -30861,17 +31055,27 @@ $s\to0$ gives the **end**, $s\to\infty$ gives the **start**. Time and $s$ are op
 ', '**Answer: (C) $2e^{-3t}u(t)$.**
 
 ### The idea
-$H = \dfrac{2}{s+3}$. The 3 beside $y$ is the speed of dying, the 2 beside $x$ the size.
+From a differential equation to the impulse response: replace each derivative by s, form $H(s) = \dfrac YX$, split it into simple fractions, and go back to time.
 
-### This question
-Option **(C)**.
+### This question, step by step
+1. $sY + 3Y = 2X$.
+2. $H(s) = \dfrac{2}{s + 3}$.
+3. $h(t) = $ **2e^(−3t) u(t)**, option **(C)**.
 
 ### Why not the others
-- **(A)**, **(B)** exchange 2 and 3. The great trap.
-- **(D)** without $u(t)$: not causal.
+- **(D)** is the same without $u(t)$. This is the main trap. Without the step the function would also exist before t = 0, and even be very large there. A real system does not react before the impulse comes.
+- **(A)** exchanges 2 and 3.
+- **(B)** has $\frac13$ and the wrong exponent. It would come from dividing in the wrong place.
+
+### Check
+Area of h: $\dfrac23$. In steady state with a constant input: $3y = 2x$, so $y = \dfrac23x$ ✓. The area of the impulse response is always the dc gain.
+
+What tells what? The number at y (3) is the speed: time constant ⅓ s. The number at x (2) is the height at the beginning.
+
+Such an equation describes an RC circuit, a heating kettle, a tank with an outlet.
 
 ```remember
-$y''+ay = bx\Rightarrow h = be^{-at}u(t)$. **Final value for a step: b/a.**
+$\dot y + a\,y = b\,x$: $h = b\,e^{-at}$. And do not forget **u(t)**.
 ```
 ', 'READY', 'MCQ', NULL, NULL, 1, 'UNVERIFIED', 'gate-2023-17', 'PYQ') RETURNING id INTO qid;
   ELSE
@@ -30879,17 +31083,27 @@ $y''+ay = bx\Rightarrow h = be^{-at}u(t)$. **Final value for a step: b/a.**
 ', solution_md = '**Answer: (C) $2e^{-3t}u(t)$.**
 
 ### The idea
-$H = \dfrac{2}{s+3}$. The 3 beside $y$ is the speed of dying, the 2 beside $x$ the size.
+From a differential equation to the impulse response: replace each derivative by s, form $H(s) = \dfrac YX$, split it into simple fractions, and go back to time.
 
-### This question
-Option **(C)**.
+### This question, step by step
+1. $sY + 3Y = 2X$.
+2. $H(s) = \dfrac{2}{s + 3}$.
+3. $h(t) = $ **2e^(−3t) u(t)**, option **(C)**.
 
 ### Why not the others
-- **(A)**, **(B)** exchange 2 and 3. The great trap.
-- **(D)** without $u(t)$: not causal.
+- **(D)** is the same without $u(t)$. This is the main trap. Without the step the function would also exist before t = 0, and even be very large there. A real system does not react before the impulse comes.
+- **(A)** exchanges 2 and 3.
+- **(B)** has $\frac13$ and the wrong exponent. It would come from dividing in the wrong place.
+
+### Check
+Area of h: $\dfrac23$. In steady state with a constant input: $3y = 2x$, so $y = \dfrac23x$ ✓. The area of the impulse response is always the dc gain.
+
+What tells what? The number at y (3) is the speed: time constant ⅓ s. The number at x (2) is the height at the beginning.
+
+Such an equation describes an RC circuit, a heating kettle, a tank with an outlet.
 
 ```remember
-$y''+ay = bx\Rightarrow h = be^{-at}u(t)$. **Final value for a step: b/a.**
+$\dot y + a\,y = b\,x$: $h = b\,e^{-at}$. And do not forget **u(t)**.
 ```
 ', status = 'READY', answer_type = 'MCQ', nat_min = NULL, nat_max = NULL, difficulty = 1, answer_status = 'UNVERIFIED', content_key = 'gate-2023-17', origin = 'PYQ', updated_at = now() WHERE id = qid;
   END IF;
